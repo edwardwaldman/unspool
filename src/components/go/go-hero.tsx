@@ -256,7 +256,7 @@ export type GoCopy = {
   /** replaces the plain wordmark at the top (e.g. "unspool teams") */
   brand?: ReactNode;
   /** a call to action for the top bar and under the hero, e.g. /teams' "Request a demo" */
-  cta?: { label: string; href: string };
+  cta?: { label: string; href: string; /** shorter label for narrow phones */ short?: string };
   /** sales-led hero (/teams): one big call to action and a "see how it works" cue instead of the upload and topic box,
    *  with the rest of the page sliding up over the pinned hero like the main site */
   demoHero?: boolean;
@@ -324,18 +324,26 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
   const barShown = usePullDownBar();
   const ctaButton = (extra = "") =>
     copy.cta && (
-      <Link href={copy.cta.href} className={`inline-flex shrink-0 items-center whitespace-nowrap bg-ink px-4 py-2.5 text-[14px] sm:px-5 sm:text-[15px] font-semibold text-paper transition-opacity hover:opacity-90 ${extra}`}>
-        {copy.cta.label}
+      <Link href={copy.cta.href} className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-[13.5px] sm:px-5 sm:py-2.5 sm:text-[15px] font-semibold text-paper transition-opacity hover:opacity-90 ${extra}`}>
+        {/* narrow phones get a shorter label so it never runs into the logo */}
+        {copy.cta.short ? (
+          <>
+            <span className="min-[400px]:hidden">{copy.cta.short}</span>
+            <span className="hidden min-[400px]:inline">{copy.cta.label}</span>
+          </>
+        ) : (
+          copy.cta.label
+        )}
       </Link>
     );
   return (
     <div className={copy.demoHero ? "bg-paper text-ink" : "flex min-h-[100dvh] flex-col items-center bg-paper px-4 pb-24 pt-3 text-ink lg:px-0 lg:pb-16 lg:pt-0"}>
       {/* the pull-down bar: comes down when you scroll back up, like the main site's */}
       <div
-        className={`fixed inset-x-0 top-0 z-40 flex h-16 items-center border-b border-line bg-paper px-5 transition-transform duration-300 lg:h-20 lg:px-10 ${barShown ? "translate-y-0" : "-translate-y-full"}`}
+        className={`fixed inset-x-0 top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-paper px-4 transition-transform duration-300 sm:px-5 lg:h-20 lg:px-10 ${barShown ? "translate-y-0" : "-translate-y-full"}`}
         aria-hidden={!barShown}
       >
-        <Link href="/" aria-label="unspool home" tabIndex={barShown ? 0 : -1} className="inline-block origin-left transition-opacity hover:opacity-80 lg:scale-[1.3]">{brand}</Link>
+        <Link href="/" aria-label="unspool home" tabIndex={barShown ? 0 : -1} className="inline-block shrink-0 origin-left transition-opacity hover:opacity-80 max-[359px]:[zoom:0.8] lg:scale-[1.3]">{brand}</Link>
         {ctaButton("ml-auto")}
       </div>
       <div className={copy.demoHero ? "relative z-0 flex flex-col items-center px-4 pb-16 pt-3 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:px-0 lg:pt-0" : "contents"}>
@@ -357,7 +365,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         </div>
         {copy.demoHero && copy.cta ? (
           <div className="mt-6 flex flex-wrap items-center justify-center gap-6 lg:mt-8">
-            <Link href={copy.cta.href} className="flex items-center justify-center whitespace-nowrap bg-thread px-12 py-5 text-[19px] font-semibold text-paper transition-opacity hover:opacity-90 lg:px-20 lg:py-7 lg:text-[22px]">
+            <Link href={copy.cta.href} className="flex items-center justify-center whitespace-nowrap rounded-full bg-thread px-12 py-5 text-[19px] font-semibold text-paper transition-opacity hover:opacity-90 lg:px-20 lg:py-7 lg:text-[22px]">
               {copy.cta.label}
             </Link>
             <div className="hidden sm:block"><SeeHowItWorks /></div>

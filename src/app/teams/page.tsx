@@ -69,7 +69,7 @@ const TEAMS_COPY: GoCopy = {
   ticks: ["First reel free", "No card needed", "Your files stay private"],
   reels: ["/go/phish", "/go/lift", "/go/fire"],
   plus: { label: "Upload a training PDF", sub: "a handbook, SOP, policy or slides" },
-  cta: { label: "Request a demo", href: "#enterprise" },
+  cta: { label: "Request a demo", short: "Get a demo", href: "#enterprise" },
   demoHero: true,
   // "unspool Teams", the way Google writes "Google Docs": the wordmark, then the product name in the plain UI sans,
   // bold, in the Unspool lime

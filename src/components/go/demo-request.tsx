@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const SIZES = ["1-25", "26-100", "101-500", "500+"];
-const field = "w-full border border-line bg-paper px-4 py-3 text-[15px] text-ink outline-none placeholder:text-muted/70 focus:border-thread";
+const field = "w-full rounded-[12px] border border-line bg-paper px-4 py-3 text-[15px] text-ink outline-none placeholder:text-muted/70 focus:border-thread";
 
 /** The Enterprise "Request a demo" form: a short form, then a thank-you. Sends to /api/demo-request. */
 export function DemoRequestForm() {
@@ -11,7 +11,7 @@ export function DemoRequestForm() {
   const [err, setErr] = useState<string | null>(null);
   if (state === "sent")
     return (
-      <div className="border border-thread p-8" role="status">
+      <div className="rounded-[20px] border border-thread p-8" role="status">
         <div className="font-headline text-[24px] font-bold leading-tight">Thanks, we&apos;ve got it.</div>
         <p className="mt-2 text-[15px] text-muted">We&apos;ll email you to set up a time for the demo.</p>
       </div>
@@ -46,7 +46,7 @@ export function DemoRequestForm() {
       {/* bots fill this in; people never see it */}
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button type="submit" disabled={state === "sending"} className="inline-flex min-h-[50px] items-center bg-thread px-7 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="inline-flex min-h-[50px] items-center rounded-full bg-thread px-7 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60">
           {state === "sending" ? "Sending…" : "Request a demo"}
         </button>
         {err && <p role="alert" className="text-[14px] text-coral">{err}</p>}
