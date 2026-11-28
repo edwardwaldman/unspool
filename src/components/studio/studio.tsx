@@ -27,6 +27,7 @@ import { PromptBox } from "../go/go-hero";
 import { PICK_EVENT, WelcomeTour } from "./welcome-tour";
 import { ReelStylePanel, StyleUpsell } from "./reel-style-panel";
 import { DailyRefresh, type DailyRefreshQ } from "./daily-refresh";
+import { NotifyCard } from "../push/notify-ui";
 
 export type StudioDoc = {
   id: string;
@@ -589,6 +590,10 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
           <DailyRefresh q={refresh} />
         </div>
       )}
+      {/* Turn on notifications (hidden once on, blocked or dismissed) */}
+      <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 empty:hidden ipad:max-w-[680px]">
+        <NotifyCard />
+      </div>
       {/* Still being made (queued, planning, writing): up front, under the timer */}
       {active.length > 0 && <ActiveList docs={active} nextAt={queue?.nextAt ?? null} ready={Boolean(queue?.ready)} />}
 

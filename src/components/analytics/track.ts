@@ -5,6 +5,10 @@
 
 export type TrackName =
   | "starter_topic"
+  | "push_enabled"
+  | "push_denied"
+  | "push_disabled"
+  | "push_card_dismissed"
   | "refresh_shown"
   | "refresh_answered"
   | "refresh_rewatch"

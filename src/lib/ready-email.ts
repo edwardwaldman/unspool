@@ -1,17 +1,21 @@
 import "server-only";
 import { siteUrl } from "./config";
 import { compose, emailConfigured, sendEmail } from "./email";
+import { sendPush } from "./push";
 import { adminClient } from "./supabase/admin";
 
-// "Your reels are ready" email, sent once per document when its first reel finishes.
+// "Your reels are ready" email and push, sent once per document when its first reel finishes.
 // Why: people upload, wait for the first reel, close the tab and never come back (several early accounts made
 // 9-15 reels and watched none). Signed-in documents only (anonymous uploads have no address); never test mode.
 
 export async function notifyFirstReelReady(documentId: string) {
-  if (!emailConfigured()) return;
   const db = adminClient();
   const { data: doc } = await db.from("documents").select("id,user_id,title,test_mode").eq("id", documentId).maybeSingle<{ id: string; user_id: string | null; title: string | null; test_mode: boolean | null }>();
   if (!doc?.user_id || doc.test_mode) return;
+  // A push to every device that turned notifications on (works even when email isn't set up).
+  const title = doc.title?.trim();
+  await sendPush(doc.user_id, { title: "Your reels are ready 🎬", body: title ? `Your first reel of “${title}” is ready to watch.` : "Your first reel is ready to watch.", url: `/s/${doc.id}`, tag: `ready-${doc.id}` });
+  if (!emailConfigured()) return;
   const { data: u } = await db.auth.admin.getUserById(doc.user_id);
   const to = u?.user?.email;
   if (!to) return;

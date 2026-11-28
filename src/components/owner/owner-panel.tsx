@@ -66,6 +66,10 @@ const stay = (ms: number) => {
 
 const EVENT_LABELS: Record<string, string> = {
   starter_topic: "Tapped a starter topic",
+  push_enabled: "Turned on notifications",
+  push_denied: "Said no to notifications",
+  push_disabled: "Turned off notifications",
+  push_card_dismissed: "Dismissed notifications card",
   refresh_shown: "Saw daily refresh",
   refresh_answered: "Answered daily refresh",
   refresh_rewatch: "Rewatched from daily refresh",

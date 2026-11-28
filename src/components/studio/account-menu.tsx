@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { openAccount } from "../account/account-store";
 import { SOCIALS } from "../shell/social-links";
+import { NotifyToggle } from "../push/notify-ui";
 import { supabaseBrowser } from "../auth/supabase-browser";
 import { getPrefs, setPrefs, usePrefs } from "../reel/prefs";
 import { AnimatePresence, motion } from "motion/react";
@@ -102,6 +103,7 @@ export function AccountMenu({ email, name, onReelStyle }: { email?: string | nul
 
           <div className="mx-3 mt-3 rounded-[20px] bg-surface/70 py-1">
             {label("Preferences")}
+            <NotifyToggle row={row} />
             <button type="button" className={row} onClick={() => setPrefs({ muted: !getPrefs().muted, autoMuted: false })} aria-pressed={!prefs.muted}>
               Sound {toggle(!prefs.muted)}
             </button>

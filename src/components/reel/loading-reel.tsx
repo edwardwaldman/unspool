@@ -9,6 +9,7 @@ import { reelAccent, reelVars } from "./accent";
 import { ParticleField } from "./particle-field";
 import { ThreadGame } from "./thread-game";
 import { track } from "../analytics/track";
+import { NotifyWhenReady } from "../push/notify-ui";
 
 const STAGES = ["Upload", "Read", "Plan", "Write"] as const;
 
@@ -122,6 +123,7 @@ export function LoadingReel({
             : `${stage < 3 ? (spool?.fileType === "prompt" ? "Usually a minute or two: it researches the topic first. " : "Usually about a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
         </p>
         {!isError && stage < 3 && <WaitClock since={spool?.createdAt} topic={spool?.fileType === "prompt"} />}
+        {!isError && spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
         {spool && spool.status === "scripting" && !isError && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
         {isError && (
           <div className="mt-5 flex flex-wrap items-center gap-3">

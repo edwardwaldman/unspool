@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  serverExternalPackages: ["mammoth"],
+  serverExternalPackages: ["mammoth", "web-push"],
   // The per-reel job renders video in-function: ship the ffmpeg-static binary (resolved by path in
   // src/lib/video/render.ts, never imported, so no other route carries it) and the caption font.
   outputFileTracingIncludes: {
@@ -57,6 +57,14 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: CSP },
           { key: "Strict-Transport-Security", value: "max-age=63072000" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+        ],
+      },
+      {
+        // the push service worker: never cached, so a fix reaches every phone straight away
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
         ],
       },
       {
