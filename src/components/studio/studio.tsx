@@ -21,6 +21,7 @@ import { QueueTimer, SkipPopup } from "./queue-timer";
 import { toast } from "../ui/toast";
 import { AccountMenu } from "./account-menu";
 import { useStreak } from "./streak";
+import { StreakPopup } from "./streak-popup";
 import { track } from "../analytics/track";
 import { PromptBox } from "../go/go-hero";
 import { PICK_EVENT, WelcomeTour } from "./welcome-tour";
@@ -219,15 +220,23 @@ function Greeting({ name }: { name?: string | null }) {
   });
   const date = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
   const streak = useStreak();
+  const [streakOpen, setStreakOpen] = useState(false);
   return (
     <div data-testid="studio-greeting">
+      <StreakPopup open={streakOpen} onClose={() => setStreakOpen(false)} />
       <div className="flex items-center justify-between gap-3 text-[13px] text-muted">
         <span>{date}</span>
         {streak >= 2 && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line py-0.5 pl-2 pr-2.5 text-[12px]" title="Days in a row you watched a reel (counted on this device)" data-testid="streak">
+          <button
+            type="button"
+            onClick={() => setStreakOpen(true)}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line py-1 pl-2 pr-2.5 text-[12px] transition-colors hover:border-[#ff8b3d]"
+            aria-label={`${streak}-day streak. See your week`}
+            data-testid="streak"
+          >
             <Flame size={13} strokeWidth={2.2} className="fill-[#ff8b3d] text-[#ff8b3d]" aria-hidden />
             <span className="font-semibold text-ink">{streak}-day streak</span>
-          </span>
+          </button>
         )}
       </div>
       <h1 className="mt-0.5 font-display text-[26px] leading-[1.1] text-ink">

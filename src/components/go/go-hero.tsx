@@ -346,7 +346,8 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         <Link href="/" aria-label="unspool home" tabIndex={barShown ? 0 : -1} className="inline-block shrink-0 origin-left transition-opacity hover:opacity-80 max-[359px]:[zoom:0.8] lg:scale-[1.3]">{brand}</Link>
         {ctaButton("ml-auto")}
       </div>
-      <div className={copy.demoHero ? "relative z-0 flex flex-col items-center px-4 pb-16 pt-3 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:px-0 lg:pt-0" : "contents"}>
+      {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}
+      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-center px-4 pb-14 pt-3 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
       <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
         <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
         {ctaButton("ml-auto")}
