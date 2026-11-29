@@ -46,7 +46,7 @@ export function dailyFor(day: string): Daily {
   // Built from the defaults (never the player's own settings), so everyone plays the same rules.
   const rules = rulesFromSettings({ ...DEFAULT_GAME_SETTINGS, difficulty, walls: true });
   // The daily baseline is tougher than free play: faster, more scrolls, rarer gold, walls and sway sooner.
-  Object.assign(rules, { speedMul: 1.12, badBoost: 0.06, goldRate: 0.035, wallStart: 3, swayFrom: 8 });
+  Object.assign(rules, { speedMul: 1.12, badBoost: 0.06, goldRate: 0.035, wallStart: 3, swayFrom: 8, crushers: true, crushFrom: 6 });
   twists.forEach((t) => t.apply(rules));
   // Twists that set a value keep it; the ones that add on top of the baseline combine with it.
   if (twists.some((t) => t.id === "rush")) rules.speedMul = 1.12 * 1.2;

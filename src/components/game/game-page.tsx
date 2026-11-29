@@ -133,7 +133,7 @@ export function GamePage() {
           <span className="font-semibold text-ink">{mode === "daily" ? "Today's challenge" : "Free play"}</span>
           <span className="text-muted">{mode === "daily" ? "Fixed rules, your settings are paused" : "Using your settings"}</span>
         </div>
-        <ThreadGame key={mode} height={420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className="mt-2" />
+        <ThreadGame key={mode} autoStart={false} height={420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className="mt-2" />
         <p className="mt-3 text-center text-[12.5px] text-muted">Slide (or use the arrow keys) to catch the key ideas. Dodge the scrolls, grab the gold tips, and watch the walls.</p>
       </div>
     </div>

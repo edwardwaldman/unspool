@@ -57,6 +57,9 @@ type Kind = "good" | "gold" | "heart" | "blink" | "bad";
  * doesn't teleport it. Once it has caught up with your finger, dragging follows it closely again. */
 const MAX_SPEED = 1.9;
 const BLINK_S = 5;
+/** A crusher: a bar across the lane with one gap. Being anywhere but the gap when it reaches you costs a life. */
+type Crusher = { id: number; y: number; gapX: number; gapW: number; v: number; el: HTMLDivElement | null; done: boolean };
+const CRUSH_H = 18;
 type Drop = { id: number; x: number; y: number; good: boolean; kind: Kind; word: string; v: number; sway: number; phase: number; el: HTMLSpanElement | null };
 /** The walls close in as the score climbs: each side's share of the width, capped so a lane always stays open. */
 const wallFor = (score: number, from = 6) => Math.min(0.27, Math.max(0, (score - from) * 0.0065));
@@ -74,7 +77,10 @@ export function ThreadGame({
   onOver,
   className = "mt-6",
   rules,
+  autoStart = true,
 }: {
+  /** The loading screen starts by itself; the Game page waits for its Start button. */
+  autoStart?: boolean;
   height?: number;
   /** Called with the score when a round ends (the Game page's daily challenge). */
   onOver?: (score: number, difficulty: Difficulty) => void;
@@ -110,7 +116,7 @@ export function ThreadGame({
   const layer = useRef<HTMLDivElement>(null);
   const spool = useRef<HTMLDivElement>(null);
   const [pop, setPop] = useState<{ id: number; x: number; good: boolean; pts?: number; label?: string } | null>(null);
-  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0, spoolW: 64, blink: 0, chasing: false });
+  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0, spoolW: 64, blink: 0, chasing: false, crushers: [] as Crusher[], nextCrush: 0 });
   const wallL = useRef<HTMLDivElement>(null);
   const wallR = useRef<HTMLDivElement>(null);
   const placeSpool = () => {
@@ -122,7 +128,7 @@ export function ThreadGame({
     const w = area.current?.clientWidth ?? 300;
     layer.current?.replaceChildren();
     const rr = R();
-    Object.assign(s.current, { streak: 0, score: 0, lives: rr.lives, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5, sx: 0.5, spoolW: rr.spoolW, blink: 0, chasing: false });
+    Object.assign(s.current, { streak: 0, score: 0, lives: rr.lives, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5, sx: 0.5, spoolW: rr.spoolW, blink: 0, chasing: false, crushers: [], nextCrush: 5 });
     setScore(0);
     setLives(rr.lives);
     setBlink(0);
@@ -133,6 +139,7 @@ export function ThreadGame({
 
   // Already going when the loading screen opens (no "tap to play"), and back on by itself after a game over.
   useEffect(() => {
+    if (!autoStart) return;
     const id = requestAnimationFrame(() => start());
     return () => cancelAnimationFrame(id);
     // start reads the latest rules through a ref, so it needn't be a dependency
@@ -200,7 +207,9 @@ export function ThreadGame({
       const cfg = getGameSettings();
       const rr = R();
       const diff = DIFFICULTY[rr.difficulty] ?? DIFFICULTY.normal;
-      const speed = (1.35 + st.score * 0.07) * diff.speed * rr.speedMul; // starts fast, keeps climbing
+      // Starts fast and climbs quickly, then levels off past ~40 so a long run is down to skill, not an impossible wall.
+      const ramp = Math.min(st.score, 40) * 0.07 + Math.max(0, st.score - 40) * 0.012;
+      const speed = Math.min(5.2, 1.35 + ramp) * diff.speed * rr.speedMul;
       // spawn
       st.next -= dt;
       if (st.next <= 0) {
@@ -218,7 +227,7 @@ export function ThreadGame({
         const base = kind === "gold" ? 150 : good ? 75 + Math.random() * 45 : 95 + Math.random() * 55; // distractions drop faster
         const sway = st.score >= rr.swayFrom && Math.random() < Math.min(0.5, 0.08 + (st.score - rr.swayFrom) * 0.025) ? 0.04 + Math.random() * 0.05 : 0;
         st.drops.push({ id: ++st.id, x: st.wall + 0.08 + Math.random() * lane, y: -24, good, kind, word, v: base * speed, sway, phase: Math.random() * 6.28, el });
-        st.next = Math.max(0.28, 0.72 - st.score * 0.02) * diff.spawn;
+        st.next = Math.max(0.3, 0.72 - Math.min(st.score, 30) * 0.014) * diff.spawn;
       }
       st.t += dt;
       // the walls ease in towards where the score puts them
@@ -249,8 +258,48 @@ export function ThreadGame({
         } else st.sx += step;
       }
       placeSpool();
-      // fall + catch
+      // crushers: a bar with one gap every few seconds once the score is high enough
       const half = st.spoolW / 2 / st.width;
+      if (rr.crushers && st.score >= rr.crushFrom) {
+        st.nextCrush -= dt;
+        if (st.nextCrush <= 0 && layer.current) {
+          const lane0 = st.wall + 0.02, lane1 = 1 - st.wall - 0.02;
+          const gapW = Math.max(half * 2 + 0.1, 0.3 - Math.min(st.score, 80) * 0.0015);
+          const gapX = lane0 + gapW / 2 + Math.random() * Math.max(0, lane1 - lane0 - gapW);
+          const el = document.createElement("div");
+          el.className = "absolute left-0 top-0 will-change-transform";
+          el.style.width = "100%";
+          el.style.height = `${CRUSH_H}px`;
+          const bar = "rounded-[6px] bg-[repeating-linear-gradient(135deg,#e5484d_0_8px,#b8323a_8px_16px)] shadow-[0_4px_14px_rgba(229,72,77,.45)]";
+          el.innerHTML = `<div class="absolute inset-y-0 left-0 ${bar}" style="width:${((gapX - gapW / 2) * 100).toFixed(2)}%"></div><div class="absolute inset-y-0 right-0 ${bar}" style="width:${((1 - gapX - gapW / 2) * 100).toFixed(2)}%"></div>`;
+          layer.current.appendChild(el);
+          st.crushers.push({ id: ++st.id, y: -CRUSH_H, gapX, gapW, v: 70 * Math.min(2.2, speed * 0.6), el, done: false });
+          st.nextCrush = Math.max(2.6, 6.5 - Math.min(st.score, 80) * 0.045) + Math.random() * 1.5;
+        }
+      }
+      const liveCrush: Crusher[] = [];
+      for (const c of st.crushers) {
+        c.y += c.v * dt;
+        // Reaches the spool's row: only the gap is safe.
+        if (!c.done && c.y + CRUSH_H > H - 44) {
+          c.done = true;
+          const safe = Math.abs(st.sx - c.gapX) <= c.gapW / 2 - half * 0.6;
+          if (!safe) {
+            st.streak = 0;
+            st.lives -= 1;
+            setLives(st.lives);
+            sfx.miss();
+            setPop({ id: c.id, x: st.sx, good: false, label: "crushed!" });
+            if (c.el) c.el.style.opacity = "0.35";
+          } else setPop({ id: c.id, x: c.gapX, good: true, pts: 0, label: "close one!" });
+        }
+        if (c.y < H + 20) {
+          if (c.el) c.el.style.transform = `translate3d(0,${c.y}px,0)`;
+          liveCrush.push(c);
+        } else c.el?.remove();
+      }
+      st.crushers = liveCrush;
+      // fall + catch
       const kept: Drop[] = [];
       for (const d of st.drops) {
         d.y += d.v * dt;
@@ -301,6 +350,7 @@ export function ThreadGame({
         sfx.over();
         layer.current?.replaceChildren();
         st.drops = [];
+        st.crushers = [];
         setMode("over");
       }
     };
@@ -387,10 +437,16 @@ export function ThreadGame({
           ) : (
             <>
               <div className="font-display text-[22px] leading-tight text-white">Catch the key ideas</div>
-              <div className="mt-1 max-w-[260px] text-[13px] text-white/70">Slide the spool (or use the arrow keys). 3 in a row = double points. The walls close in.</div>
+              <div className="mt-1 max-w-[270px] text-[13px] text-white/70">Slide the spool (or use the arrow keys). 3 in a row = double points. Dodge the red scrolls and slip through the gap in the crushers.</div>
             </>
           )}
-          <div className="mt-3 rounded-full bg-thread px-4 py-1.5 text-[14px] font-semibold text-[#0f1d18]">{mode === "over" ? (!rules && !settings.autoRestart ? "Tap to play again" : "Next round…") : "Starting…"}</div>
+          {mode === "idle" && !autoStart ? (
+            <span className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-start">
+              Start game
+            </span>
+          ) : (
+            <div className="mt-3 rounded-full bg-thread px-4 py-1.5 text-[14px] font-semibold text-[#0f1d18]">{mode === "over" ? (!rules && !settings.autoRestart ? "Tap to play again" : "Next round…") : "Starting…"}</div>
+          )}
         </div>
       )}
     </div>

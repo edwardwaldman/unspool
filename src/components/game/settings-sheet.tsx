@@ -35,7 +35,7 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
       {note && <p className="mt-1.5 text-[12px] text-muted">{note}</p>}
     </div>
   );
-  const toggle = (key: "sound" | "walls" | "powerups" | "sway" | "fog" | "mirror" | "autoRestart", label: string, sub: string) => (
+  const toggle = (key: "sound" | "walls" | "powerups" | "sway" | "fog" | "mirror" | "autoRestart" | "crushers", label: string, sub: string) => (
     <button type="button" role="switch" aria-checked={s[key]} onClick={() => setGameSettings({ [key]: !s[key] })} className="flex w-full items-center justify-between gap-3 py-3 text-left">
       <span>
         <span className="block text-[14.5px] font-medium text-ink">{label}</span>
@@ -79,6 +79,7 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
               {toggle("powerups", "Power-ups", "Hearts and ⚡ blink can fall")}
               {section("Twists")}
               {toggle("walls", "Closing walls", "The walls slide in as your score climbs")}
+              {toggle("crushers", "Crushers", "Bars fall with a gap: get under it or lose a life")}
               {toggle("sway", "Wobbly ideas", "Ideas sway side to side later on")}
               {toggle("fog", "Fog", "The top is hidden, so ideas appear late")}
               {toggle("mirror", "Mirror controls", "Left is right, right is left")}

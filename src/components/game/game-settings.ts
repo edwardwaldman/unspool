@@ -27,6 +27,8 @@ export type GameSettings = {
   mirror: boolean;
   /** Start the next round by itself after a game over (off: tap to play again). */
   autoRestart: boolean;
+  /** Crusher bars that fall with a gap: be under the gap or lose a life. */
+  crushers: boolean;
 };
 
 const KEY = "unspool_game_settings";
@@ -44,6 +46,7 @@ export const DEFAULT_GAME_SETTINGS: GameSettings = {
   fog: false,
   mirror: false,
   autoRestart: true,
+  crushers: true,
 };
 const CHANGED = "unspool:game-settings";
 
@@ -103,6 +106,9 @@ export type Rules = {
   speedMul: number;
   /** Extra share of distractions on top of the difficulty. */
   badBoost: number;
+  /** Crusher bars fall (from this score on). */
+  crushers: boolean;
+  crushFrom: number;
 };
 
 export function rulesFromSettings(s: GameSettings): Rules {
@@ -120,5 +126,7 @@ export function rulesFromSettings(s: GameSettings): Rules {
     lives: s.lives,
     speedMul: { chill: 0.82, normal: 1, turbo: 1.25 }[s.speed] ?? 1,
     badBoost: 0,
+    crushers: s.crushers,
+    crushFrom: 10,
   };
 }
