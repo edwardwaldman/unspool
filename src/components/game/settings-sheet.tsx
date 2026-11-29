@@ -66,7 +66,7 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
             </button>
             <h2 className="font-display text-[22px] text-ink">Game settings</h2>
             <div className="mt-2">
-              {choice("difficulty", "Difficulty", [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]], "The daily challenge counts on Normal and Hard.")}
+              {choice("difficulty", "Difficulty", [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]], "Free play only. The daily challenge has its own fixed rules.")}
               {toggle("walls", "Closing walls", "The walls slide in as your score climbs")}
               {toggle("sound", "Sound effects", "Blips, chimes and the game-over tune")}
               {choice("keySpeed", "Arrow key speed", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]])}

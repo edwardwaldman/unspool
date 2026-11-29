@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics/track";
 import { getPrefs } from "./prefs";
-import { DIFFICULTY, KEY_SPEED, getGameSettings, type Difficulty } from "../game/game-settings";
+import { DIFFICULTY, KEY_SPEED, getGameSettings, rulesFromSettings, type Difficulty, type Rules } from "../game/game-settings";
 import { playbackSession } from "./audio-session";
 
 // Little synthesized sounds (Web Audio, no files): a bright blip per catch that climbs with the streak, a chime on a
@@ -48,14 +48,13 @@ const sfx = {
 
 const GOOD = ["key idea", "fact", "date", "formula", "cause", "effect", "term", "name", "rule", "example"];
 const BAD = "📱 scroll";
-const SPOOL_W = 64;
 const BEST_KEY = "unspool:game-best";
 
 /** good: a key idea (+1). gold: an exam tip (+5, rare, fast). heart: one life back (rare, only when one's lost). bad: a distraction. */
 type Kind = "good" | "gold" | "heart" | "bad";
 type Drop = { id: number; x: number; y: number; good: boolean; kind: Kind; word: string; v: number; sway: number; phase: number; el: HTMLSpanElement | null };
 /** The walls close in as the score climbs: each side's share of the width, capped so a lane always stays open. */
-const wallFor = (score: number) => Math.min(0.27, Math.max(0, (score - 6) * 0.0065));
+const wallFor = (score: number, from = 6) => Math.min(0.27, Math.max(0, (score - from) * 0.0065));
 
 function readBest() {
   try {
@@ -65,11 +64,29 @@ function readBest() {
   }
 }
 
-export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { height?: number; /** Called with the score when a round ends (the Game page's daily challenge). */ onOver?: (score: number, difficulty: Difficulty) => void; className?: string } = {}) {
+export function ThreadGame({
+  height: H = 250,
+  onOver,
+  className = "mt-6",
+  rules,
+}: {
+  height?: number;
+  /** Called with the score when a round ends (the Game page's daily challenge). */
+  onOver?: (score: number, difficulty: Difficulty) => void;
+  className?: string;
+  /** Fixed rules (the daily challenge). Without them a round follows the player's game settings. */
+  rules?: Rules;
+} = {}) {
   const overRef = useRef(onOver);
+  const rulesRef = useRef(rules);
   useEffect(() => {
     overRef.current = onOver;
-  }, [onOver]);
+    rulesRef.current = rules;
+  }, [onOver, rules]);
+  /** The rules for this moment: fixed ones, or the player's settings (which can change between rounds). */
+  const R = () => rulesRef.current ?? rulesFromSettings(getGameSettings());
+  const spoolW = rules?.spoolW ?? 64;
+  const maxLives = rules?.lives ?? 3;
   const area = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"idle" | "play" | "over">("idle");
   const [score, setScore] = useState(0);
@@ -80,20 +97,21 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
   const layer = useRef<HTMLDivElement>(null);
   const spool = useRef<HTMLDivElement>(null);
   const [pop, setPop] = useState<{ id: number; x: number; good: boolean; pts?: number; label?: string } | null>(null);
-  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0 });
+  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0, spoolW: 64 });
   const wallL = useRef<HTMLDivElement>(null);
   const wallR = useRef<HTMLDivElement>(null);
   const placeSpool = () => {
     const st = s.current;
-    if (spool.current) spool.current.style.transform = `translate3d(${st.sx * st.width - SPOOL_W / 2}px,0,0)`;
+    if (spool.current) spool.current.style.transform = `translate3d(${st.sx * st.width - st.spoolW / 2}px,0,0)`;
   };
 
   const start = () => {
     const w = area.current?.clientWidth ?? 300;
     layer.current?.replaceChildren();
-    Object.assign(s.current, { streak: 0, score: 0, lives: 3, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5 });
+    const rr = R();
+    Object.assign(s.current, { streak: 0, score: 0, lives: rr.lives, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5, spoolW: rr.spoolW });
     setScore(0);
-    setLives(3);
+    setLives(rr.lives);
     setMode("play");
     track("game_start");
     setBest(readBest());
@@ -103,11 +121,14 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
   useEffect(() => {
     const id = requestAnimationFrame(() => start());
     return () => cancelAnimationFrame(id);
+    // start reads the latest rules through a ref, so it needn't be a dependency
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (mode !== "over") return;
     const id = window.setTimeout(() => start(), 2200);
     return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
 
 
@@ -116,7 +137,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
     const r = area.current?.getBoundingClientRect();
     if (!r) return;
     const x = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
-    s.current.x = x;
+    s.current.x = R().mirror ? 1 - x : x;
   };
 
   // Keyboards: the left and right arrows (or A and D) slide the spool.
@@ -163,13 +184,14 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
       const dt = st.last ? Math.min(0.05, (now - st.last) / 1000) : 0;
       st.last = now;
       const cfg = getGameSettings();
-      const diff = DIFFICULTY[cfg.difficulty] ?? DIFFICULTY.normal;
-      const speed = (1.35 + st.score * 0.07) * diff.speed; // starts fast, keeps climbing
+      const rr = R();
+      const diff = DIFFICULTY[rr.difficulty] ?? DIFFICULTY.normal;
+      const speed = (1.35 + st.score * 0.07) * diff.speed * rr.speedMul; // starts fast, keeps climbing
       // spawn
       st.next -= dt;
       if (st.next <= 0) {
         const roll = Math.random();
-        const kind: Kind = roll < 0.05 && st.score >= 4 ? "gold" : roll < 0.08 && st.lives < 3 ? "heart" : roll > diff.bad ? "good" : "bad"; // more distractions to dodge
+        const kind: Kind = roll < rr.goldRate && st.score >= 4 ? "gold" : rr.hearts && roll < rr.goldRate + 0.03 && st.lives < rr.lives ? "heart" : roll > diff.bad + rr.badBoost ? "good" : "bad"; // more distractions to dodge
         const good = kind !== "bad";
         const word = kind === "gold" ? "★ exam tip" : kind === "heart" ? "♥" : good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
         const el = document.createElement("span");
@@ -180,25 +202,25 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
         // Only inside the open lane between the walls; later on some of them sway from side to side.
         const lane = 1 - 2 * st.wall - 0.16;
         const base = kind === "gold" ? 150 : good ? 75 + Math.random() * 45 : 95 + Math.random() * 55; // distractions drop faster
-        const sway = st.score >= 12 && Math.random() < Math.min(0.5, (st.score - 10) * 0.025) ? 0.04 + Math.random() * 0.05 : 0;
+        const sway = st.score >= rr.swayFrom && Math.random() < Math.min(0.5, 0.08 + (st.score - rr.swayFrom) * 0.025) ? 0.04 + Math.random() * 0.05 : 0;
         st.drops.push({ id: ++st.id, x: st.wall + 0.08 + Math.random() * lane, y: -24, good, kind, word, v: base * speed, sway, phase: Math.random() * 6.28, el });
         st.next = Math.max(0.28, 0.72 - st.score * 0.02) * diff.spawn;
       }
       st.t += dt;
       // the walls ease in towards where the score puts them
-      st.wall += ((cfg.walls ? wallFor(st.score) : 0) - st.wall) * (1 - Math.exp(-dt * 3));
+      st.wall += ((rr.walls ? wallFor(st.score, rr.wallStart) : 0) - st.wall) * (1 - Math.exp(-dt * 3));
       const wallPx = `${st.wall * 100}%`;
       if (wallL.current) wallL.current.style.width = wallPx;
       if (wallR.current) wallR.current.style.width = wallPx;
       // arrow keys push the target; finger and keys both stay inside the walls
-      if (st.keys) st.x += st.keys * dt * (KEY_SPEED[cfg.keySpeed] ?? 1.5);
-      const half0 = SPOOL_W / 2 / st.width;
+      if (st.keys) st.x += st.keys * (rr.mirror ? -1 : 1) * dt * (KEY_SPEED[cfg.keySpeed] ?? 1.5);
+      const half0 = st.spoolW / 2 / st.width;
       st.x = Math.min(1 - st.wall - half0, Math.max(st.wall + half0, st.x));
       // the spool glides after the finger (frame-rate independent easing, no lag spikes)
       st.sx += (st.x - st.sx) * (1 - Math.exp(-dt * (st.keys ? 40 : 22)));
       placeSpool();
       // fall + catch
-      const half = SPOOL_W / 2 / st.width;
+      const half = st.spoolW / 2 / st.width;
       const kept: Drop[] = [];
       for (const d of st.drops) {
         d.y += d.v * dt;
@@ -207,7 +229,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
           d.el?.remove();
           let pts = 0;
           if (d.kind === "heart") {
-            st.lives = Math.min(3, st.lives + 1);
+            st.lives = Math.min(rr.lives, st.lives + 1);
             setLives(st.lives);
             sfx.bonus();
           } else if (d.good) {
@@ -241,7 +263,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
           localStorage.setItem(BEST_KEY, String(b));
         } catch {}
         setBest(b);
-        overRef.current?.(st.score, getGameSettings().difficulty);
+        overRef.current?.(st.score, rr.difficulty);
         sfx.over();
         layer.current?.replaceChildren();
         st.drops = [];
@@ -282,8 +304,8 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
         <span className="font-bold text-thread">{score}</span> pts{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
       </div>
       {mode === "play" && (
-        <div className="absolute right-3 top-1.5 z-10 flex gap-1 text-[22px] leading-none" aria-label={`${lives} of 3 lives left`}>
-          {[0, 1, 2].map((i) => (
+        <div className="absolute right-3 top-1.5 z-10 flex gap-1 text-[22px] leading-none" aria-label={`${lives} of ${maxLives} lives left`}>
+          {Array.from({ length: maxLives }, (_, i) => i).map((i) => (
             <span key={i} className={`transition-transform ${i < lives ? "text-[#ff6b8a] drop-shadow-[0_0_6px_rgba(255,107,138,.55)]" : "scale-90 text-white/20"}`}>♥</span>
           ))}
         </div>
@@ -295,6 +317,8 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
 
       {/* falling ideas: drawn by the loop above */}
       <div ref={layer} className="pointer-events-none absolute inset-0" aria-hidden />
+      {/* Fog (a daily twist): the top of the play area is hidden, so ideas appear late */}
+      {rules?.fog && <div className="pointer-events-none absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-[#0d1612] from-60% to-transparent" aria-hidden />}
 
       {/* +1 / ouch */}
       {pop && mode === "play" && (
@@ -304,9 +328,9 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
       )}
 
       {/* the spool: the thread on it thickens as you catch ideas */}
-      <div ref={spool} className="absolute bottom-3 left-0 will-change-transform" style={{ width: SPOOL_W }}>
+      <div ref={spool} className="absolute bottom-3 left-0 will-change-transform" style={{ width: spoolW }}>
         <div className="mx-auto h-[6px] w-full rounded-full bg-[#c9b48a]" />
-        <div className="mx-auto rounded-[4px] bg-thread" style={{ width: SPOOL_W - 18, height: thread, transition: "height .2s" }} />
+        <div className="mx-auto rounded-[4px] bg-thread" style={{ width: spoolW - 18, height: thread, transition: "height .2s" }} />
         <div className="mx-auto h-[6px] w-full rounded-full bg-[#c9b48a]" />
       </div>
 

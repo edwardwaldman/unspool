@@ -48,3 +48,32 @@ export const DIFFICULTY = {
   hard: { speed: 1.22, spawn: 0.82, bad: 0.44 },
 } as const;
 export const KEY_SPEED = { slow: 1, normal: 1.5, fast: 2.2 } as const;
+
+/** Everything that shapes a round. Free play builds it from the settings above; the daily challenge fixes its own. */
+export type Rules = {
+  difficulty: Difficulty;
+  walls: boolean;
+  /** Score at which the walls start closing in. */
+  wallStart: number;
+  /** Spool width in px (64 normal). */
+  spoolW: number;
+  /** Chance a drop is a gold exam tip. */
+  goldRate: number;
+  /** Heart pickups can fall. */
+  hearts: boolean;
+  /** Score from which drops can sway. */
+  swayFrom: number;
+  /** The top of the play area is fogged, so drops appear late. */
+  fog: boolean;
+  /** Left is right and right is left. */
+  mirror: boolean;
+  lives: number;
+  /** Extra fall-speed multiplier on top of the difficulty. */
+  speedMul: number;
+  /** Extra share of distractions on top of the difficulty. */
+  badBoost: number;
+};
+
+export function rulesFromSettings(s: GameSettings): Rules {
+  return { difficulty: s.difficulty, walls: s.walls, wallStart: 6, spoolW: 64, goldRate: 0.05, hearts: true, swayFrom: 12, fog: false, mirror: false, lives: 3, speedMul: 1, badBoost: 0 };
+}
