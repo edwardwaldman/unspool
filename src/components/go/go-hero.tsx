@@ -142,7 +142,7 @@ function useTypewriter(words: string[], on: boolean) {
 }
 
 /** "or type a prompt": a topic instead of a file. Unspool researches it and makes the reels. */
-export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider = true }: { className?: string; topics?: string[]; /** The "or type a topic" rule above the box. */ divider?: boolean }) {
+export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider = true, hint = true }: { className?: string; topics?: string[]; /** The "or type a topic" rule above the box. */ divider?: boolean; /** The "Type a topic, paste your notes..." line under it. */ hint?: boolean }) {
   const [text, setText] = useState("");
   const upload = useUploader();
   const pending = usePendingUpload();
@@ -238,7 +238,7 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
           </svg>
         </button>
       </div>
-      <p className="mt-2 text-center text-[12.5px] text-muted">{pasted ? "We turn your pasted notes into TikToks." : "Type a topic, paste your notes, or snap a photo of a page."}</p>
+      {hint && <p className="mt-2 text-center text-[12.5px] text-muted">{pasted ? "We turn your pasted notes into TikToks." : "Type a topic, paste your notes, or snap a photo of a page."}</p>}
     </form>
   );
 }

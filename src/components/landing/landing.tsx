@@ -24,7 +24,7 @@ const ANIM_H = 336;
 // can't know the screen, and the guess it renders with (1440x900) would otherwise show a giant animation
 // on phones until JavaScript hydrates. Desktop/iPad (>= 900px) are measured after hydration as before.
 const HERO_FIT = `(function(){var w=innerWidth,h=innerHeight;if(w>=900)return;var a=document.getElementById("hero-anim"),b=document.getElementById("hero-anim-inner");if(!a||!b)return;
-var k=Math.max(0.35,Math.min((w-48)/${ANIM_W},(h-(h>=640?476:430))/${ANIM_H}));a.style.width=${ANIM_W}*k+"px";a.style.height=${ANIM_H}*k+"px";b.style.transform="scale("+k+")";})();`;
+var k=Math.max(0.35,Math.min((w-48)/${ANIM_W},(h-(h>=640?452:406))/${ANIM_H}));a.style.width=${ANIM_W}*k+"px";a.style.height=${ANIM_H}*k+"px";b.style.transform="scale("+k+")";})();`;
 
 function useViewport(dim: "innerHeight" | "innerWidth", fallback: number) {
   return useSyncExternalStore(
@@ -94,7 +94,7 @@ function UploadButton({ toStudio }: { toStudio: boolean }) {
         <UploadIcon size={26} /> Upload a document
       </button>
       {/* Upload first, then type a topic. ("Watch a demo" left the hero to give the animation room; it's still further down.) */}
-      <PromptBox divider={false} className="mt-1 max-w-[420px] min-[900px]:max-w-[520px]" />
+      <PromptBox divider={false} hint={false} className="mt-1 max-w-[420px] min-[900px]:max-w-[520px]" />
     </>
   );
 }
@@ -181,7 +181,7 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
   const CUE_ROOM = 46;
   const HERO_GAP = Math.round(Math.min(56, Math.max(24, vh * 0.045)));
   const free = vh - TOP_BAND - BOTTOM - (headH || 70) - (rowH || 150) - HERO_GAP * 3;
-  const k = lg ? Math.max(0.6, Math.min(2.8, free / ANIM_H, (vw - 480) / ANIM_W)) : Math.max(0.35, Math.min((vw - 48) / ANIM_W, (vh - PHONE_CHROME - (vh >= 640 ? CUE_ROOM : 0) - (headH || 70) - (rowH || 156)) / ANIM_H));
+  const k = lg ? Math.max(0.6, Math.min(2.8, free / ANIM_H, (vw - 480) / ANIM_W)) : Math.max(0.35, Math.min((vw - 48) / ANIM_W, (vh - PHONE_CHROME - (vh >= 640 ? CUE_ROOM : 0) - (headH || 70) - (rowH || 132)) / ANIM_H));
 
   return (
     <div>
