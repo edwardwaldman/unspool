@@ -43,6 +43,7 @@ export function dailyFor(day: string): Daily {
     if (twists.some((x) => (x.id === "tiny" && t.id === "wide") || (x.id === "wide" && t.id === "tiny") || (x.id === "walls" && t.id === "open") || (x.id === "open" && t.id === "walls") || (x.id === "onelife" && t.id === "nohearts") || (x.id === "nohearts" && t.id === "onelife"))) continue;
     twists.push(t);
   }
+  // Built from the defaults (never the player's own settings), so everyone plays the same rules.
   const rules = rulesFromSettings({ ...DEFAULT_GAME_SETTINGS, difficulty, walls: true });
   // The daily baseline is tougher than free play: faster, more scrolls, rarer gold, walls and sway sooner.
   Object.assign(rules, { speedMul: 1.12, badBoost: 0.06, goldRate: 0.035, wallStart: 3, swayFrom: 8 });

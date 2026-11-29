@@ -3,9 +3,9 @@
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
-import { setGameSettings, useGameSettings, type GameSettings } from "./game-settings";
+import { DEFAULT_GAME_SETTINGS, setGameSettings, useGameSettings, type GameSettings } from "./game-settings";
 
-/** The Game's settings pop-up: sound, difficulty, the closing walls and arrow-key speed. */
+/** The Game's settings pop-up: difficulty, speed, lives, spool size, pickups, twists, controls and sound. */
 export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: () => void }) {
   const s = useGameSettings();
   useEffect(() => {
@@ -35,7 +35,7 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
       {note && <p className="mt-1.5 text-[12px] text-muted">{note}</p>}
     </div>
   );
-  const toggle = (key: "sound" | "walls", label: string, sub: string) => (
+  const toggle = (key: "sound" | "walls" | "powerups" | "sway" | "fog" | "mirror" | "autoRestart", label: string, sub: string) => (
     <button type="button" role="switch" aria-checked={s[key]} onClick={() => setGameSettings({ [key]: !s[key] })} className="flex w-full items-center justify-between gap-3 py-3 text-left">
       <span>
         <span className="block text-[14.5px] font-medium text-ink">{label}</span>
@@ -46,6 +46,8 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
       </span>
     </button>
   );
+
+  const section = (t: string) => <div className="pb-1 pt-4 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-thread">{t}</div>;
 
   return (
     <AnimatePresence>
@@ -59,18 +61,35 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97, transition: { duration: 0.15 } }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="relative w-full max-w-[380px] rounded-[26px] bg-surface px-5 pb-4 pt-5 shadow-[0_24px_70px_rgba(0,0,0,.55)]"
+            className="relative max-h-[86dvh] w-full max-w-[380px] overflow-y-auto overscroll-contain rounded-[26px] bg-surface px-5 pb-4 pt-5 shadow-[0_24px_70px_rgba(0,0,0,.55)]"
           >
             <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
               <X size={17} strokeWidth={2} aria-hidden />
             </button>
             <h2 className="font-display text-[22px] text-ink">Game settings</h2>
+            <p className="mt-1 text-[12.5px] text-muted">Free play only. The daily challenge has its own fixed rules.</p>
             <div className="mt-2">
-              {choice("difficulty", "Difficulty", [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]], "Free play only. The daily challenge has its own fixed rules.")}
+              {section("Challenge")}
+              {choice("difficulty", "Difficulty", [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]])}
+              {choice("speed", "Game speed", [["chill", "Chill"], ["normal", "Normal"], ["turbo", "Turbo"]])}
+              {choice("lives", "Lives", [[1, "1"], [3, "3"], [5, "5"]])}
+              {choice("spool", "Spool size", [["small", "Small"], ["normal", "Normal"], ["big", "Big"]])}
+              {section("Pickups")}
+              {choice("gold", "Gold exam tips (+5)", [["rare", "Rare"], ["normal", "Normal"], ["lots", "Lots"]])}
+              {toggle("powerups", "Power-ups", "Hearts and ⚡ blink can fall")}
+              {section("Twists")}
               {toggle("walls", "Closing walls", "The walls slide in as your score climbs")}
-              {toggle("sound", "Sound effects", "Blips, chimes and the game-over tune")}
+              {toggle("sway", "Wobbly ideas", "Ideas sway side to side later on")}
+              {toggle("fog", "Fog", "The top is hidden, so ideas appear late")}
+              {toggle("mirror", "Mirror controls", "Left is right, right is left")}
+              {section("Controls and sound")}
               {choice("keySpeed", "Arrow key speed", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]])}
+              {toggle("sound", "Sound effects", "Blips, chimes and the game-over tune")}
+              {toggle("autoRestart", "Auto restart", "Start the next round by itself after a game over")}
             </div>
+            <button type="button" onClick={() => setGameSettings({ ...DEFAULT_GAME_SETTINGS })} className="mt-2 w-full rounded-full bg-paper py-2.5 text-[13.5px] font-semibold text-muted hover:text-ink" data-testid="game-settings-reset">
+              Reset to defaults
+            </button>
             <p className="mt-1 text-[12px] text-muted">Saved on this device.</p>
           </motion.div>
         </motion.div>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics/track";
 import { getPrefs } from "./prefs";
-import { DIFFICULTY, KEY_SPEED, getGameSettings, rulesFromSettings, type Difficulty, type Rules } from "../game/game-settings";
+import { DIFFICULTY, KEY_SPEED, getGameSettings, rulesFromSettings, useGameSettings, type Difficulty, type Rules } from "../game/game-settings";
 import { playbackSession } from "./audio-session";
 
 // Little synthesized sounds (Web Audio, no files): a bright blip per catch that climbs with the streak, a chime on a
@@ -89,8 +89,11 @@ export function ThreadGame({
   }, [onOver, rules]);
   /** The rules for this moment: fixed ones, or the player's settings (which can change between rounds). */
   const R = () => rulesRef.current ?? rulesFromSettings(getGameSettings());
-  const spoolW = rules?.spoolW ?? 64;
-  const maxLives = rules?.lives ?? 3;
+  // What's drawn follows the same rules (re-rendered when the settings change).
+  const settings = useGameSettings();
+  const view = rules ?? rulesFromSettings(settings);
+  const spoolW = view.spoolW;
+  const maxLives = view.lives;
   const area = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"idle" | "play" | "over">("idle");
   const [score, setScore] = useState(0);
@@ -135,7 +138,7 @@ export function ThreadGame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    if (mode !== "over") return;
+    if (mode !== "over" || (!rulesRef.current && !getGameSettings().autoRestart)) return;
     const id = window.setTimeout(() => start(), 2200);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -201,7 +204,7 @@ export function ThreadGame({
       st.next -= dt;
       if (st.next <= 0) {
         const roll = Math.random();
-        const kind: Kind = roll < rr.goldRate && st.score >= 4 ? "gold" : rr.hearts && roll < rr.goldRate + 0.03 && st.lives < rr.lives ? "heart" : roll > 0.975 && st.score >= 8 && !st.blink ? "blink" : roll > diff.bad + rr.badBoost ? "good" : "bad"; // more distractions to dodge
+        const kind: Kind = roll < rr.goldRate && st.score >= 4 ? "gold" : rr.hearts && roll < rr.goldRate + 0.03 && st.lives < rr.lives ? "heart" : rr.blink && roll > 0.975 && st.score >= 8 && !st.blink ? "blink" : roll > diff.bad + rr.badBoost ? "good" : "bad"; // more distractions to dodge
         const good = kind !== "bad";
         const word = kind === "gold" ? "★ exam tip" : kind === "heart" ? "♥" : kind === "blink" ? "⚡ blink" : good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
         const el = document.createElement("span");
@@ -349,7 +352,7 @@ export function ThreadGame({
       {/* falling ideas: drawn by the loop above */}
       <div ref={layer} className="pointer-events-none absolute inset-0" aria-hidden />
       {/* Fog (a daily twist): the top of the play area is hidden, so ideas appear late */}
-      {rules?.fog && <div className="pointer-events-none absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-[#0d1612] from-60% to-transparent" aria-hidden />}
+      {view.fog && <div className="pointer-events-none absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-[#0d1612] from-60% to-transparent" aria-hidden />}
 
       {/* +1 / ouch */}
       {pop && mode === "play" && (
@@ -379,7 +382,7 @@ export function ThreadGame({
               <div className="mt-1 max-w-[260px] text-[13px] text-white/70">Slide the spool (or use the arrow keys). 3 in a row = double points. The walls close in.</div>
             </>
           )}
-          <div className="mt-3 rounded-full bg-thread px-4 py-1.5 text-[14px] font-semibold text-[#0f1d18]">{mode === "over" ? "Next round…" : "Starting…"}</div>
+          <div className="mt-3 rounded-full bg-thread px-4 py-1.5 text-[14px] font-semibold text-[#0f1d18]">{mode === "over" ? (!rules && !settings.autoRestart ? "Tap to play again" : "Next round…") : "Starting…"}</div>
         </div>
       )}
     </div>

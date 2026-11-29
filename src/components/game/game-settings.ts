@@ -12,10 +12,39 @@ export type GameSettings = {
   walls: boolean;
   /** How fast the arrow keys slide the spool. */
   keySpeed: "slow" | "normal" | "fast";
+  spool: "small" | "normal" | "big";
+  lives: 1 | 3 | 5;
+  /** Overall fall speed on top of the difficulty. */
+  speed: "chill" | "normal" | "turbo";
+  gold: "rare" | "normal" | "lots";
+  /** Heart and ⚡ blink pickups. */
+  powerups: boolean;
+  /** Ideas sway side to side as the score climbs. */
+  sway: boolean;
+  /** The top of the play area is fogged. */
+  fog: boolean;
+  /** Left is right, right is left. */
+  mirror: boolean;
+  /** Start the next round by itself after a game over (off: tap to play again). */
+  autoRestart: boolean;
 };
 
 const KEY = "unspool_game_settings";
-export const DEFAULT_GAME_SETTINGS: GameSettings = { sound: true, difficulty: "normal", walls: true, keySpeed: "normal" };
+export const DEFAULT_GAME_SETTINGS: GameSettings = {
+  sound: true,
+  difficulty: "normal",
+  walls: true,
+  keySpeed: "normal",
+  spool: "normal",
+  lives: 3,
+  speed: "normal",
+  gold: "normal",
+  powerups: true,
+  sway: true,
+  fog: false,
+  mirror: false,
+  autoRestart: true,
+};
 const CHANGED = "unspool:game-settings";
 
 let cache: GameSettings | null = null;
@@ -61,6 +90,8 @@ export type Rules = {
   goldRate: number;
   /** Heart pickups can fall. */
   hearts: boolean;
+  /** ⚡ blink pickups can fall. */
+  blink: boolean;
   /** Score from which drops can sway. */
   swayFrom: number;
   /** The top of the play area is fogged, so drops appear late. */
@@ -75,5 +106,19 @@ export type Rules = {
 };
 
 export function rulesFromSettings(s: GameSettings): Rules {
-  return { difficulty: s.difficulty, walls: s.walls, wallStart: 6, spoolW: 64, goldRate: 0.05, hearts: true, swayFrom: 12, fog: false, mirror: false, lives: 3, speedMul: 1, badBoost: 0 };
+  return {
+    difficulty: s.difficulty,
+    walls: s.walls,
+    wallStart: 6,
+    spoolW: { small: 46, normal: 64, big: 88 }[s.spool] ?? 64,
+    goldRate: { rare: 0.02, normal: 0.05, lots: 0.12 }[s.gold] ?? 0.05,
+    hearts: s.powerups,
+    blink: s.powerups,
+    swayFrom: s.sway ? 12 : 9999,
+    fog: s.fog,
+    mirror: s.mirror,
+    lives: s.lives,
+    speedMul: { chill: 0.82, normal: 1, turbo: 1.25 }[s.speed] ?? 1,
+    badBoost: 0,
+  };
 }
