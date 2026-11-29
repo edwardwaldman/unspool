@@ -922,7 +922,7 @@ export default function Scene3D({ visual, progress, accent, colors, beatKey, sce
         camera={{ position: [0, 2, 7], fov: 36 }}
         // The floor would end in a hard line where the stage stops above the captions: fade its last 4%
         // (below SAFE.bottom, so the content itself is never faded).
-        style={{ position: "absolute", inset: 0, maskImage: "linear-gradient(#000 96%, transparent)", WebkitMaskImage: "linear-gradient(#000 96%, transparent)" }}
+        style={{ position: "absolute", inset: 0, maskImage: "linear-gradient(#000 84%, transparent)", WebkitMaskImage: "linear-gradient(#000 84%, transparent)" }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener("webglcontextlost", (e) => {
             e.preventDefault();
@@ -954,8 +954,9 @@ export default function Scene3D({ visual, progress, accent, colors, beatKey, sce
       {term && (
         <div key={beatKey} className="pointer-events-none absolute inset-x-4 top-2 text-center" data-testid="scene-term">
           <span
-            className={`relative inline-block animate-[term-in_.35s_cubic-bezier(.3,1.5,.5,1)] font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${termBacking ? "rounded-[8px] px-[0.35em] pb-[0.2em] pt-[0.12em]" : ""}`}
-            style={{ color: accent, fontSize: `min(40px, ${(170 / Math.max(6, term.length)).toFixed(1)}cqw)`, textShadow: termBacking ? "none" : "0 2px 12px rgba(0,0,0,.5)", ...(termBacking ? { background: termBacking, boxShadow: "0 3px 10px rgba(0,0,0,.35)" } : {}) }}
+            className={`relative inline-block animate-[term-in_.35s_cubic-bezier(.3,1.5,.5,1)] font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${term.length <= 30 ? "whitespace-nowrap" : ""} ${termBacking ? "rounded-[8px] px-[0.35em] pb-[0.2em] pt-[0.12em]" : ""}`}
+            // One line when it can be: sized from its length so it never wraps over the scene below it.
+            style={{ color: accent, fontSize: `min(38px, ${(142 / Math.max(6, term.length)).toFixed(1)}cqw)`, textShadow: termBacking ? "none" : "0 2px 12px rgba(0,0,0,.5)", ...(termBacking ? { background: termBacking, boxShadow: "0 3px 10px rgba(0,0,0,.35)" } : {}) }}
             data-backing={termBacking ? "dark" : undefined}
           >
             {sentence(term)}
@@ -964,7 +965,11 @@ export default function Scene3D({ visual, progress, accent, colors, beatKey, sce
         </div>
       )}
       {/* The pinned label chips */}
-      <div className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${bare ? "opacity-0" : ""}`}>
+      {/* Under the key term, chips fade out instead of colliding with it */}
+      <div
+        className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${bare ? "opacity-0" : ""}`}
+        style={term ? { maskImage: "linear-gradient(transparent 0, transparent 62px, #000 86px)", WebkitMaskImage: "linear-gradient(transparent 0, transparent 62px, #000 86px)" } : undefined}
+      >
         {list.map((p) => (
           <div
             key={p.id}

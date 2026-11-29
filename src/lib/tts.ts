@@ -162,6 +162,9 @@ async function elevenlabsSpeech(text: string): Promise<TtsResult> {
  * the other configured provider, then to null: the reel is still made, with captions timed from estimates,
  * instead of failing outright.
  */
+/** The last voiceover failure (for the owner's alert), e.g. an out-of-credits message. */
+export let lastTtsError = "";
+
 export async function synthesize(text: string): Promise<TtsResult | null> {
   const provider = ttsProvider();
   if (provider === "none") return null;
@@ -172,6 +175,7 @@ export async function synthesize(text: string): Promise<TtsResult | null> {
     try {
       return p === "elevenlabs" ? await elevenlabsSpeech(text) : await openaiSpeech(text);
     } catch (err) {
+      lastTtsError = `${p}: ${(err as Error).message?.slice(0, 300) ?? ""}`;
       console.error(`[tts] ${p} failed, trying the next voice`, (err as Error).message?.slice(0, 300));
     }
   }

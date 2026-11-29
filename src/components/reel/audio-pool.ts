@@ -37,6 +37,10 @@ export function unlockAudio() {
   ensure();
   if (unlocked || !pool) return;
   unlocked = true;
+  // iPhones also only let the built-in voice (used when a reel has no voiceover) speak after a tap: say nothing once now.
+  try {
+    if ("speechSynthesis" in window) window.speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(" "), { volume: 0 }));
+  } catch {}
   for (const a of pool) {
     // Already playing (with or without sound): it's allowed to play, leave it alone.
     if (!a.paused) continue;

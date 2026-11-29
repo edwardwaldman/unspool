@@ -246,8 +246,8 @@ export function ReelView({
       {/* Top: the document chip, as in the demo ("| AP STATS · UNIT 3"), and the wordmark */}
       {!preview && !record && (
         <div className="pointer-events-none absolute inset-x-0 z-10 flex items-start justify-between px-3.5" style={{ top: top + 14 }}>
-          <span className={`${unlockAll ? "max-w-[52%]" : "max-w-[70%]"} truncate rounded-[3px] bg-black/80 px-2 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white`} data-testid="reel-chip">
-            {chipText(spool.title ?? spool.fileName, reel.index)}
+          <span className={`${unlockAll ? "max-w-[56%]" : "max-w-[72%]"} flex min-w-0 items-center gap-1.5 rounded-[6px] bg-black/70 px-2 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white backdrop-blur-[2px]`} data-testid="reel-chip">
+            <ChipLabel doc={spool.title ?? spool.fileName} index={reel.index} />
           </span>
           <span className="flex shrink-0 items-center gap-1.5">
             {unlockAll && (
@@ -274,8 +274,8 @@ export function ReelView({
       {/* Recording: the chip and a small watermark, nothing that only makes sense in the app */}
       {record && (
         <div className="pointer-events-none absolute inset-x-0 z-10 flex items-start justify-between px-3.5" style={{ top: top + 14 }}>
-          <span className="max-w-[64%] truncate rounded-[3px] bg-black/80 px-2 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white">
-            {chipText(spool.title ?? spool.fileName, reel.index)}
+          <span className="flex min-w-0 max-w-[64%] items-center gap-1.5 rounded-[6px] bg-black/70 px-2 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white">
+            <ChipLabel doc={spool.title ?? spool.fileName} index={reel.index} />
           </span>
           <span className="rounded-[3px] bg-black/60 px-2 py-[3px] font-hook text-[10.5px] font-extrabold tracking-[0.02em] text-white" data-testid="record-watermark">
             unspool<span className="text-thread">.cc</span>
@@ -416,11 +416,15 @@ export function ReelView({
 
 const plainText = (t: string) => t.replace(/[*#^~]/g, "");
 
-/** "AP STATS · PART 4": the document's name, shortened, and which part this reel is. */
-function chipText(doc: string, index: number) {
+/** "AP STATS  PART 4": the document's name (cut short to fit) and, always visible, which part this reel is. */
+function ChipLabel({ doc, index }: { doc: string; index: number }) {
   const name = doc.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[+_]+/g, " ").replace(/\s+/g, " ").trim();
-  const short = name.length > 22 ? `${name.slice(0, 21).trim()}…` : name;
-  return `${short} | Part ${index}`.toUpperCase();
+  return (
+    <>
+      <span className="min-w-0 truncate">{name}</span>
+      <span className="shrink-0 text-thread">Part {index}</span>
+    </>
+  );
 }
 
 /** The reel as text: its summary, the points it makes in order, and its quick-check question. */

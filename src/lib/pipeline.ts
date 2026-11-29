@@ -15,6 +15,7 @@ import { renderReelVideo, videoRenderEnabled, type ReelVideo } from "./video/ree
 import { refundUnreadableUpload } from "./usage";
 import { notifyFirstReelReady } from "./ready-email";
 import { alertOnFailureStreak } from "./failure-alert";
+import { alertIfVoiceDown } from "./voice-repair";
 
 const STALE_MS = 6 * 60 * 1000;
 /** The per-reel job route's maxDuration is 300s; finish (and save) the reel well inside it. */
@@ -323,7 +324,10 @@ export async function generateReel(reelId: string) {
 
     // Video (images + ffmpeg). Best effort: any failure keeps the animated player for this reel.
     let video: ReelVideo | null = null;
-    if (videoRenderEnabled()) {
+    // No voice at all (the voice service is down): no video either, it would be silent for good. The clips get
+    // added later by repairVoiceless, and the animated player uses them.
+    const voiced = clips.size > 0;
+    if (videoRenderEnabled() && voiced) {
       try {
         // Free tier: burn in a small watermark (frozen on the document at plan time from the owner's tier).
         const watermark = doc.watermark && !doc.unlocked;
@@ -346,6 +350,8 @@ export async function generateReel(reelId: string) {
       // Before the video columns exist (migration not applied yet), save without them.
       if (error) await db.from("reels").update(ready).eq("id", reelId).eq("status", "generating");
     }
+
+    if (!voiced && segments.length) await alertIfVoiceDown(reelId).catch((err) => console.error("[pipeline] voice alert failed", err));
 
     // The first reel of a document just finished (only once: a ready reel is never generated again): email the owner a link.
     if (reel.index === 1 && !edit) {

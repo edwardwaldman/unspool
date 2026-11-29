@@ -70,7 +70,7 @@ export function Captions({ text, words, fraction, variant = "spotlight" }: { tex
             className="mx-[0.13em] inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out"
             style={
               variant === "spotlight"
-                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.38, transform: isNow ? "scale(1.04)" : undefined }
+                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.55, transform: isNow ? "scale(1.04)" : undefined }
                 : variant === "clean"
                 ? { color: isNow ? "var(--thread)" : w.color ? COLOR_VAR[w.color] : "#fff", opacity: spoken ? 1 : 0.72 }
                 : variant === "karaoke"

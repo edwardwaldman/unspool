@@ -308,7 +308,11 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
       className="relative flex h-40 w-40 shrink-0 items-center justify-center"
       aria-hidden
     >
-      <span className="absolute inset-3 border-[3px]" style={{ borderColor: color }} />
+      {/* A soft glowing disc with a slowly turning dashed ring, instead of a flat square outline */}
+      <span className="absolute -inset-6 rounded-full" style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${color} 30%, transparent), color-mix(in srgb, ${color} 12%, transparent) 55%, transparent 100%)` }} />
+      <motion.svg className="absolute inset-0" viewBox="0 0 160 160" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }} aria-hidden>
+        <circle cx="80" cy="80" r="74" fill="none" stroke={color} strokeOpacity="0.55" strokeWidth="2" strokeDasharray="3 9" strokeLinecap="round" />
+      </motion.svg>
       <motion.div
         key={pulse}
         initial={pulse && !reduce ? { scale: 1.22, rotate: -6 } : false}
@@ -316,7 +320,7 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
         transition={{ type: "spring", stiffness: 500, damping: 12 }}
         style={{ color }}
       >
-        <ReelIcon name={icon} size={76} strokeWidth={1.75} />
+        <ReelIcon name={icon} size={82} strokeWidth={1.9} />
       </motion.div>
       <span className="absolute left-1/2 top-1/2">
         <HitBurst pulse={pulse} radius={84} />
