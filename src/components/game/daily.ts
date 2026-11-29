@@ -33,7 +33,8 @@ export type Daily = { day: string; difficulty: Difficulty; twists: Twist[]; rule
 
 export function dailyFor(day: string): Daily {
   const rand = seeded(`unspool-game:${day}`);
-  const difficulty: Difficulty = rand() < 0.6 ? "normal" : "hard";
+  // Meant to be a real challenge: mostly Hard, and always a notch above free play (see below).
+  const difficulty: Difficulty = rand() < 0.25 ? "normal" : "hard";
   const pool = [...TWISTS];
   const twists: Twist[] = [];
   while (twists.length < 2 && pool.length) {
@@ -43,8 +44,13 @@ export function dailyFor(day: string): Daily {
     twists.push(t);
   }
   const rules = rulesFromSettings({ ...DEFAULT_GAME_SETTINGS, difficulty, walls: true });
+  // The daily baseline is tougher than free play: faster, more scrolls, rarer gold, walls and sway sooner.
+  Object.assign(rules, { speedMul: 1.12, badBoost: 0.06, goldRate: 0.035, wallStart: 3, swayFrom: 8 });
   twists.forEach((t) => t.apply(rules));
-  const base = difficulty === "hard" ? 18 : 22;
-  const target = Math.max(8, Math.round((base + twists.reduce((a, t) => a + t.target, 0) + Math.floor(rand() * 5)) / 1));
+  // Twists that set a value keep it; the ones that add on top of the baseline combine with it.
+  if (twists.some((t) => t.id === "rush")) rules.speedMul = 1.12 * 1.2;
+  if (twists.some((t) => t.id === "doom")) rules.badBoost = 0.06 + 0.12;
+  const base = difficulty === "hard" ? 34 : 40;
+  const target = Math.max(15, Math.round(base + twists.reduce((a, t) => a + t.target * 1.5, 0) + Math.floor(rand() * 6)));
   return { day, difficulty, twists, rules, target };
 }
