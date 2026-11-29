@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { AuthError, AuthTokenResponsePassword, UserResponse } from "@supabase/supabase-js";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
@@ -16,7 +17,9 @@ export type AccountInfo = {
   email: string | null;
   plan: string;
   tier: "free" | "plus" | "pro" | "ultra";
-  accountNumber: number | null;
+  /** Short account ID to quote to support. */
+  accountId: string;
+  name: string;
   provider: string;
   hasPassword: boolean;
   hasBilling: boolean;
@@ -64,20 +67,19 @@ function AccountDialog() {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       <motion.div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" onClick={closeAccount} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
-      {/* Phones: rises from the bottom as a rounded sheet with a soft spring. Larger screens: a centred card that settles in. */}
+      {/* A centred pop-up card that settles in with a soft spring, on phones too. */}
       <motion.div
         role="dialog"
         aria-modal
         aria-labelledby="account-title"
-        initial={{ opacity: 0, y: 60, scale: 0.97 }}
+        initial={{ opacity: 0, y: 24, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 40, scale: 0.98, transition: { duration: 0.18 } }}
+        exit={{ opacity: 0, y: 16, scale: 0.96, transition: { duration: 0.18 } }}
         transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.9 }}
-        className="safe-bottom relative max-h-[92dvh] w-full max-w-[494px] overflow-y-auto overscroll-contain rounded-t-[28px] bg-paper px-5 pb-6 pt-3 font-sans text-ink shadow-[0_-12px_60px_rgba(0,0,0,.55)] sm:rounded-[28px] sm:pt-6 sm:shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-7"
+        className="relative max-h-[86dvh] w-full max-w-[494px] overflow-y-auto overscroll-contain rounded-[28px] bg-paper px-5 pb-6 pt-5 font-sans text-ink shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-7 sm:pt-6"
       >
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line sm:hidden" aria-hidden />
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h2 id="account-title" className="font-display text-[28px] leading-[1.05] text-ink">
@@ -87,7 +89,7 @@ function AccountDialog() {
               {info ? (
                 <>
                   Current plan: <span className="text-thread">{info.plan}</span>
-                  {info.accountNumber != null && <>, account #{info.accountNumber.toLocaleString("en-US")}</>}
+                  <span className="mt-0.5 block font-mono text-[12px] text-muted/80">Account ID {info.accountId}</span>
                 </>
               ) : loadErr ? (
                 <span className="text-coral">{loadErr}</span>
@@ -111,6 +113,7 @@ function AccountDialog() {
 function AccountSections({ info, email }: { info: AccountInfo; email: string }) {
   return (
     <>
+      <NameSection initial={info.name} />
       <EmailSection email={email} />
       <div className="h-9" aria-hidden />
       <PasswordSection email={email} />
@@ -118,6 +121,59 @@ function AccountSections({ info, email }: { info: AccountInfo; email: string }) 
       <div className="h-9" aria-hidden />
       <DangerZone />
     </>
+  );
+}
+
+/** Your name: shown in the Studio greeting, the menu, and to your team's managers. */
+function NameSection({ initial }: { initial: string }) {
+  const router = useRouter();
+  const [value, setValue] = useState(initial);
+  const [saved, setSaved] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const next = value.trim().replace(/\s+/g, " ").slice(0, 60);
+    setErr(null);
+    if (!next) return setErr("Enter your name.");
+    setBusy(true);
+    try {
+      const { error } = await withTimeout<UserResponse>((await supabaseBrowser()).auth.updateUser({ data: { display_name: next } }));
+      if (error) setErr(error.message);
+      else {
+        setSaved(next);
+        setValue(next);
+        toast("Name saved");
+        router.refresh();
+      }
+    } catch {
+      setErr(UNREACHABLE);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const changed = value.trim() !== saved;
+  return (
+    <form onSubmit={submit} className="mt-7" data-testid="account-name">
+      <label htmlFor="account-name-input" className={fieldLabel}>
+        Name
+      </label>
+      <div className="mt-2.5 flex gap-2">
+        <input
+          id="account-name-input"
+          value={value}
+          onChange={(e) => (setValue(e.target.value), setErr(null))}
+          maxLength={60}
+          autoComplete="name"
+          placeholder="Your name"
+          className="field min-w-0 flex-1 rounded-[16px] border border-line bg-surface px-4 py-3.5 text-[16px] text-ink"
+        />
+        <button type="submit" disabled={busy || !changed} className="shrink-0 rounded-full bg-thread px-5 text-[15px] font-semibold text-paper transition-opacity disabled:opacity-40">
+          {busy ? "Saving..." : "Save"}
+        </button>
+      </div>
+      {err ? <p className="mt-2 text-[13px] text-coral">{err}</p> : <p className={helper}>Shown in your Studio greeting and to your team&apos;s managers.</p>}
+    </form>
   );
 }
 

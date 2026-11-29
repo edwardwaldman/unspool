@@ -10,7 +10,7 @@ import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
-/** What the Manage account popup shows: email, plan name, signup rank and how the account signs in. */
+/** What the Manage account popup shows: name, email, plan name, a short account ID and how the account signs in. */
 export async function GET() {
   if (!supabaseConfigured) return notConfigured();
   const viewer = await getViewer();
@@ -19,20 +19,17 @@ export async function GET() {
   const { data: auth } = await supabase.auth.getUser();
   const user = auth.user;
 
-  // Account #n: how many accounts were created at or before this one (one profile per auth user).
-  let accountNumber: number | null = null;
-  // The profile row is written by the signup trigger, so its own timestamp keeps this account inside the count.
-  const createdAt = (viewer.profile as { created_at?: string } | null)?.created_at ?? user?.created_at;
-  if (createdAt) {
-    const { count } = await adminClient().from("profiles").select("id", { count: "exact", head: true }).lte("created_at", createdAt);
-    accountNumber = count ?? null;
-  }
+  // A short, stable ID to quote to support (the start of the account's id), not a signup count.
+  const accountId = viewer.userId.replace(/-/g, "").slice(0, 8).toUpperCase();
+  const meta = (user?.user_metadata ?? {}) as { display_name?: string; full_name?: string; name?: string };
+  const name = (meta.display_name ?? meta.full_name ?? meta.name ?? "").trim();
   const providers = (user?.app_metadata?.providers as string[] | undefined) ?? [];
   return json({
     email: user?.email ?? viewer.email,
     plan: PLANS[tierOf(viewer.profile)].name,
     tier: tierOf(viewer.profile),
-    accountNumber,
+    accountId,
+    name,
     provider: (user?.app_metadata?.provider as string | undefined) ?? "email",
     hasPassword: providers.length === 0 || providers.includes("email"),
     hasBilling: Boolean(viewer.profile?.stripe_customer_id),

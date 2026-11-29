@@ -59,8 +59,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/teams/[id]">) {
     members = await Promise.all(
       (memberRows ?? []).map(async (m) => {
         const { data: u } = await db.auth.admin.getUserById(m.user_id as string);
-        const meta = (u?.user?.user_metadata ?? {}) as { full_name?: string; name?: string };
-        const first = (meta.full_name ?? meta.name ?? "").trim();
+        const meta = (u?.user?.user_metadata ?? {}) as { display_name?: string; full_name?: string; name?: string };
+        const first = (meta.display_name ?? meta.full_name ?? meta.name ?? "").trim();
         return { id: m.user_id as string, name: first || maskEmail(u?.user?.email), role: m.role as string, you: m.user_id === viewer.userId, progress: statsFor(m.user_id as string) };
       }),
     );

@@ -28,8 +28,9 @@ export default async function StudioPage() {
   const { data: auth } = await adminClient().auth.admin.getUserById(viewer.realUserId ?? viewer.userId).catch(() => ({ data: { user: null } }));
   const isNew = isNewAccount(auth.user?.created_at);
   // First name for the Studio greeting (Google gives a full name; email sign-ups may have none).
-  const meta = (auth.user?.user_metadata ?? {}) as { full_name?: string; name?: string };
-  const firstName = (meta.full_name ?? meta.name ?? "").trim().split(/\s+/)[0] || null;
+  // display_name is what they set in Manage account (Google sign-in can rewrite full_name each time).
+  const meta = (auth.user?.user_metadata ?? {}) as { display_name?: string; full_name?: string; name?: string };
+  const firstName = (meta.display_name ?? meta.full_name ?? meta.name ?? "").trim().split(/\s+/)[0] || null;
   // The queue, read only: nothing starts on its own. When a queued upload's turn comes it shows a Ready button.
   const free = tierOf(viewer.profile) === "free";
   const moved = await queueState(viewer).catch((err) => (console.error("studio: queue", err), { queued: 0, nextAt: null, ready: false }));
