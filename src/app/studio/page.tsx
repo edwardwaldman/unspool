@@ -71,6 +71,7 @@ async function studioDocs(viewer: Viewer): Promise<{ docs: StudioDoc[]; dripAt: 
       fileType: extensionOf(d.file_name),
       rawType: d.file_type ?? "",
       status: d.status,
+      error: d.status === "failed" ? d.error : null,
       unlocked,
       freeReels: playable,
       createdAt: d.created_at,

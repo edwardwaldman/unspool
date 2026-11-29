@@ -36,6 +36,8 @@ export type StudioDoc = {
   /** The stored file type (prompt, paste, pdf, ...), for the library grid's chip. */
   rawType: string;
   status: string;
+  /** Why it failed, in plain words (failed documents only). */
+  error?: string | null;
   unlocked: boolean;
   /** Reels playable for free (the drip). */
   freeReels: number;
@@ -132,6 +134,7 @@ function DocItem({ doc, open, onToggle, size = "md" }: { doc: StudioDoc; open: b
                 {s.label}
               </span>
             </span>
+            {doc.status === "failed" && <span className="mt-0.5 line-clamp-2 block text-[11.5px] leading-snug text-coral ipad:text-[13px]">{failReason(doc).replace(/^Failed: /, "")}</span>}
           </span>
         </Link>
         <button type="button" onClick={onToggle} aria-expanded={open} aria-label={open ? "Hide reels" : "Show reels"} className="flex h-10 w-10 shrink-0 items-center justify-center text-muted hover:text-ink" data-testid="studio-doc-toggle">
@@ -360,6 +363,9 @@ function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string
   );
 }
 
+/** "Failed: <why>", first sentence only so it fits the row. */
+const failReason = (d: StudioDoc) => `Failed: ${(d.error ?? "something went wrong. Open it to retry.").split(/(?<=\.)\s/)[0]}`;
+
 /** Finished spools as a list: thumbnail, name, how many reels are unlocked. Edit shows a delete button per row. */
 function DoneList({ docs }: { docs: StudioDoc[] }) {
   const [items, setItems] = useState(docs);
@@ -389,9 +395,13 @@ function DoneList({ docs }: { docs: StudioDoc[] }) {
                 <DocThumb doc={d} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-medium text-ink">{d.name}</span>
-                  <span className="mt-0.5 block font-mono text-[12.5px] text-muted">
-                    {d.status === "failed" ? "Failed" : total ? `${open} of ${total} unlocked` : `${d.readyCount} ready`}
-                  </span>
+                  {d.status === "failed" ? (
+                    <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-coral" data-testid="failed-reason">
+                      {failReason(d)}
+                    </span>
+                  ) : (
+                    <span className="mt-0.5 block font-mono text-[12.5px] text-muted">{total ? `${open} of ${total} unlocked` : `${d.readyCount} ready`}</span>
+                  )}
                 </span>
               </Link>
               {editing ? (

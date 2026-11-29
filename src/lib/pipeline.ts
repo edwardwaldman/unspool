@@ -33,7 +33,13 @@ function errorDetail(err: unknown): string {
 function friendlyError(err: unknown): string {
   if (err instanceof ExtractionError) return err.message;
   const msg = err instanceof Error ? err.message : String(err);
+  const status = (err as { status?: number })?.status ?? 0;
   if (/declined/i.test(msg)) return "We couldn't turn this document into reels.";
+  // Say what actually happened, in plain words (the raw error stays in error_detail for the owner).
+  if (status === 429 || status === 529 || /overloaded|rate.?limit/i.test(msg)) return "Unspool was too busy right then. Tap retry in a minute.";
+  if (status === 401 || status === 403 || /api.?key|authentication|not scoped/i.test(msg)) return "Our reel writer had a problem on our end, not yours. Tap retry.";
+  if (/timed? ?out|timeout|deadline|aborted/i.test(msg)) return "This one took too long to make. Tap retry, or try a shorter document.";
+  if (status >= 500) return "Our reel writer hit a hiccup. Tap retry.";
   return "Something went wrong while unspooling. Tap retry.";
 }
 
