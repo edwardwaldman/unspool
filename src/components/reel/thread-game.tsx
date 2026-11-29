@@ -50,8 +50,12 @@ const GOOD = ["key idea", "fact", "date", "formula", "cause", "effect", "term", 
 const BAD = "📱 scroll";
 const BEST_KEY = "unspool:game-best";
 
-/** good: a key idea (+1). gold: an exam tip (+5, rare, fast). heart: one life back (rare, only when one's lost). bad: a distraction. */
-type Kind = "good" | "gold" | "heart" | "bad";
+/** good: a key idea (+1). gold: an exam tip (+5, rare, fast). heart: one life back (rare, only when one's lost).
+ * blink: a few seconds where the spool jumps straight to your finger. bad: a distraction. */
+type Kind = "good" | "gold" | "heart" | "blink" | "bad";
+/** How fast the spool can travel (play-area widths per second): tapping far away no longer teleports it. */
+const MAX_SPEED = 1.4;
+const BLINK_S = 5;
 type Drop = { id: number; x: number; y: number; good: boolean; kind: Kind; word: string; v: number; sway: number; phase: number; el: HTMLSpanElement | null };
 /** The walls close in as the score climbs: each side's share of the width, capped so a lane always stays open. */
 const wallFor = (score: number, from = 6) => Math.min(0.27, Math.max(0, (score - from) * 0.0065));
@@ -92,12 +96,17 @@ export function ThreadGame({
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [best, setBest] = useState(0);
+  const [blink, setBlink] = useState(0);
+  const blinkShown = useRef(0);
+  useEffect(() => {
+    blinkShown.current = blink;
+  }, [blink]);
   // Smoothness: the falling pills and the spool are moved straight on the DOM with GPU transforms inside one
   // requestAnimationFrame loop. React only re-renders for the score, lives and the +1 pop, never per frame.
   const layer = useRef<HTMLDivElement>(null);
   const spool = useRef<HTMLDivElement>(null);
   const [pop, setPop] = useState<{ id: number; x: number; good: boolean; pts?: number; label?: string } | null>(null);
-  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0, spoolW: 64 });
+  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0, spoolW: 64, blink: 0 });
   const wallL = useRef<HTMLDivElement>(null);
   const wallR = useRef<HTMLDivElement>(null);
   const placeSpool = () => {
@@ -109,9 +118,10 @@ export function ThreadGame({
     const w = area.current?.clientWidth ?? 300;
     layer.current?.replaceChildren();
     const rr = R();
-    Object.assign(s.current, { streak: 0, score: 0, lives: rr.lives, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5, spoolW: rr.spoolW });
+    Object.assign(s.current, { streak: 0, score: 0, lives: rr.lives, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5, sx: 0.5, spoolW: rr.spoolW, blink: 0 });
     setScore(0);
     setLives(rr.lives);
+    setBlink(0);
     setMode("play");
     track("game_start");
     setBest(readBest());
@@ -191,12 +201,12 @@ export function ThreadGame({
       st.next -= dt;
       if (st.next <= 0) {
         const roll = Math.random();
-        const kind: Kind = roll < rr.goldRate && st.score >= 4 ? "gold" : rr.hearts && roll < rr.goldRate + 0.03 && st.lives < rr.lives ? "heart" : roll > diff.bad + rr.badBoost ? "good" : "bad"; // more distractions to dodge
+        const kind: Kind = roll < rr.goldRate && st.score >= 4 ? "gold" : rr.hearts && roll < rr.goldRate + 0.03 && st.lives < rr.lives ? "heart" : roll > 0.975 && st.score >= 8 && !st.blink ? "blink" : roll > diff.bad + rr.badBoost ? "good" : "bad"; // more distractions to dodge
         const good = kind !== "bad";
-        const word = kind === "gold" ? "★ exam tip" : kind === "heart" ? "♥" : good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
+        const word = kind === "gold" ? "★ exam tip" : kind === "heart" ? "♥" : kind === "blink" ? "⚡ blink" : good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
         const el = document.createElement("span");
         el.textContent = word;
-        const look = kind === "gold" ? "bg-[#ffd166] text-[#0f1d18] shadow-[0_0_14px_rgba(255,209,102,.6)]" : kind === "heart" ? "bg-[#ff6b8a] text-white text-[14px]" : good ? "bg-thread text-[#0f1d18]" : "bg-[#e5484d] text-white shadow-[0_0_10px_rgba(229,72,77,.45)]";
+        const look = kind === "gold" ? "bg-[#ffd166] text-[#0f1d18] shadow-[0_0_14px_rgba(255,209,102,.6)]" : kind === "blink" ? "bg-[#72c7ff] text-[#0f1d18] shadow-[0_0_14px_rgba(114,199,255,.6)]" : kind === "heart" ? "bg-[#ff6b8a] text-white text-[14px]" : good ? "bg-thread text-[#0f1d18]" : "bg-[#e5484d] text-white shadow-[0_0_10px_rgba(229,72,77,.45)]";
         el.className = `absolute left-0 top-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold will-change-transform ${look}`;
         layer.current?.appendChild(el);
         // Only inside the open lane between the walls; later on some of them sway from side to side.
@@ -216,8 +226,18 @@ export function ThreadGame({
       if (st.keys) st.x += st.keys * (rr.mirror ? -1 : 1) * dt * (KEY_SPEED[cfg.keySpeed] ?? 1.5);
       const half0 = st.spoolW / 2 / st.width;
       st.x = Math.min(1 - st.wall - half0, Math.max(st.wall + half0, st.x));
-      // the spool glides after the finger (frame-rate independent easing, no lag spikes)
-      st.sx += (st.x - st.sx) * (1 - Math.exp(-dt * (st.keys ? 40 : 22)));
+      // the spool glides after the finger (frame-rate independent easing), at a capped speed so a tap far away
+      // doesn't teleport it; during a ⚡ blink it jumps straight there
+      if (st.blink > 0) {
+        st.blink = Math.max(0, st.blink - dt);
+        st.sx = st.x;
+        if (st.blink === 0) setBlink(0);
+        else if (Math.ceil(st.blink) !== blinkShown.current) setBlink(Math.ceil(st.blink));
+      } else {
+        const step = (st.x - st.sx) * (1 - Math.exp(-dt * (st.keys ? 40 : 22)));
+        const cap = MAX_SPEED * dt;
+        st.sx += Math.max(-cap, Math.min(cap, step));
+      }
       placeSpool();
       // fall + catch
       const half = st.spoolW / 2 / st.width;
@@ -228,7 +248,11 @@ export function ThreadGame({
         if (d.y > H - 58 && d.y < H - 22 && Math.abs(d.x - st.sx) < half + 0.06) {
           d.el?.remove();
           let pts = 0;
-          if (d.kind === "heart") {
+          if (d.kind === "blink") {
+            st.blink = BLINK_S;
+            setBlink(BLINK_S);
+            sfx.bonus();
+          } else if (d.kind === "heart") {
             st.lives = Math.min(rr.lives, st.lives + 1);
             setLives(st.lives);
             sfx.bonus();
@@ -245,7 +269,7 @@ export function ThreadGame({
             setLives(st.lives);
             sfx.miss();
           }
-          setPop({ id: d.id, x: d.x, good: d.good, pts, label: d.kind === "heart" ? "+♥" : d.kind === "gold" ? "+5 exam tip!" : undefined });
+          setPop({ id: d.id, x: d.x, good: d.good, pts, label: d.kind === "heart" ? "+♥" : d.kind === "gold" ? "+5 exam tip!" : d.kind === "blink" ? "⚡ blink!" : undefined });
           continue;
         }
         if (d.y < H + 10) {
@@ -308,6 +332,13 @@ export function ThreadGame({
           {Array.from({ length: maxLives }, (_, i) => i).map((i) => (
             <span key={i} className={`transition-transform ${i < lives ? "text-[#ff6b8a] drop-shadow-[0_0_6px_rgba(255,107,138,.55)]" : "scale-90 text-white/20"}`}>♥</span>
           ))}
+        </div>
+      )}
+
+      {/* ⚡ blink: seconds left of jumping straight to your finger */}
+      {mode === "play" && blink > 0 && (
+        <div className="absolute left-1/2 top-2 z-10 -translate-x-1/2 rounded-full bg-[#72c7ff] px-2.5 py-0.5 font-mono text-[12px] font-bold text-[#0f1d18]" data-testid="blink-timer">
+          ⚡ {blink}s
         </div>
       )}
 
