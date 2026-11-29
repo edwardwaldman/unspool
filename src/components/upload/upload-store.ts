@@ -181,21 +181,30 @@ export async function startPrompt(text: string, onCreated: (documentId: string) 
 
 // The instant "starting" card: on screen from the tap that starts an unspool until its feed (the real loading
 // screen) mounts, so there's never a dead moment while the server creates the document and the page changes.
-let launching: { title: string; since: number } | null = null;
+export type LaunchKind = "topic" | "file" | "photo";
+let launching: { title: string; since: number; kind: LaunchKind } | null = null;
 let launchTimer: ReturnType<typeof setTimeout> | undefined;
+/** How long the card stays at least, so its steps (searching, reading...) can actually be seen. */
+const LAUNCH_MIN_MS: Record<LaunchKind, number> = { topic: 4200, file: 3000, photo: 3000 };
 
-export function beginLaunch(title: string) {
-  launching = { title, since: Date.now() };
+export function beginLaunch(title: string, kind: LaunchKind = "file") {
+  launching = { title, since: Date.now(), kind };
   clearTimeout(launchTimer);
   // Never strand it: if nothing ends it (a slow page, an error path we didn't see), it goes after 20 s.
   launchTimer = setTimeout(endLaunch, 20_000);
   emit();
 }
 
-export function endLaunch() {
+/** The feed is in: let the card go once it has had its minimum time. `now` skips that (errors, the queue). */
+export function endLaunch(now = false) {
   if (!launching) return;
-  launching = null;
+  const left = now ? 0 : LAUNCH_MIN_MS[launching.kind] - (Date.now() - launching.since);
   clearTimeout(launchTimer);
+  if (left > 0) {
+    launchTimer = setTimeout(() => endLaunch(true), left);
+    return;
+  }
+  launching = null;
   emit();
 }
 

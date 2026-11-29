@@ -2,25 +2,33 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { useLaunching } from "./upload-store";
+import { useLaunching, type LaunchKind } from "./upload-store";
 
-const STEPS = ["Reading it", "Finding the key ideas", "Planning your reels", "Writing your first reel"];
+// What it's doing, in order. A typed topic really is researched on the web first (claude.ts researchTopic runs web
+// searches), so its card shows a search; files and photos are read page by page.
+const STEPS: Record<LaunchKind, string[]> = {
+  topic: ["Searching the web", "Reading the best sources", "Checking facts against each other", "Pulling out the key ideas", "Planning your reels"],
+  file: ["Reading every page", "Finding the key ideas", "Checking definitions and numbers", "Planning your reels"],
+  photo: ["Reading the text in your photo", "Finding the key ideas", "Checking definitions and numbers", "Planning your reels"],
+};
+const STEP_MS = 800;
 
 /**
- * The card in the middle of the screen the moment someone starts an unspool: the spool spins and it works through
- * what it's doing, until the real loading screen (the feed) takes over.
+ * The card in the middle of the screen the moment someone starts an unspool: a checklist that works through what
+ * it's doing (and, for a topic, a little live search), until the real loading screen (the feed) takes over.
  */
 export function LaunchCard() {
   const launch = useLaunching();
   const [step, setStep] = useState(0);
+  const steps = STEPS[launch?.kind ?? "file"];
   useEffect(() => {
     if (!launch) return;
-    const t = setInterval(() => setStep((s) => Math.min(STEPS.length - 1, s + 1)), 1100);
+    const t = setInterval(() => setStep((s) => Math.min(steps.length - 1, s + 1)), STEP_MS);
     return () => {
       clearInterval(t);
       setStep(0);
     };
-  }, [launch]);
+  }, [launch, steps.length]);
 
   return (
     <AnimatePresence>
@@ -29,7 +37,7 @@ export function LaunchCard() {
           key="launch"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0.25 } }}
           transition={{ duration: 0.18 }}
           className="fixed inset-0 z-[90] flex items-center justify-center bg-black/55 px-6 backdrop-blur-[3px]"
           role="status"
@@ -37,32 +45,93 @@ export function LaunchCard() {
           data-testid="launch-card"
         >
           <motion.div
-            initial={{ scale: 0.85, y: 12 }}
+            initial={{ scale: 0.9, y: 14 }}
             animate={{ scale: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 420, damping: 26 }}
-            className="w-full max-w-[340px] border border-line bg-surface px-6 py-7 text-center shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            className="w-full max-w-[350px] rounded-[28px] bg-surface px-6 pb-6 pt-7 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
           >
-            {/* a spool unwinding */}
-            <div className="relative mx-auto h-16 w-16">
-              <motion.span
-                className="absolute inset-0 rounded-full border-[5px] border-thread/25 border-t-thread"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
-              />
-              <span className="absolute inset-[22px] rounded-full bg-thread" />
+            <div className="flex items-center gap-3.5">
+              {/* a spool unwinding */}
+              <div className="relative h-11 w-11 shrink-0">
+                <motion.span className="absolute inset-0 rounded-full border-[4px] border-thread/25 border-t-thread" animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
+                <span className="absolute inset-[15px] rounded-full bg-thread" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-display text-[21px] leading-tight text-ink">Unspooling</div>
+                <div className="truncate text-[13.5px] text-muted">{launch.title}</div>
+              </div>
             </div>
-            <div className="mt-5 font-display text-[22px] leading-tight text-ink">Unspooling</div>
-            <div className="mt-1 truncate text-[14px] text-muted">{launch.title}</div>
-            <div className="mt-4 h-5 text-[14.5px] font-semibold text-thread">
-              <AnimatePresence mode="wait">
-                <motion.span key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="inline-block">
-                  {STEPS[step]}…
-                </motion.span>
-              </AnimatePresence>
-            </div>
+
+            {launch.kind === "topic" && <SearchPanel query={launch.title} step={step} />}
+
+            {/* the checklist */}
+            <ul className="mt-5 space-y-2.5">
+              {steps.map((label, i) => {
+                const done = i < step;
+                const now = i === step;
+                return (
+                  <motion.li key={label} initial={{ opacity: 0, x: -6 }} animate={{ opacity: i <= step ? 1 : 0.35, x: 0 }} transition={{ delay: i * 0.05, duration: 0.25 }} className="flex items-center gap-3 text-[14px]">
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${done ? "bg-thread text-paper" : now ? "border-2 border-thread" : "border-2 border-white/15"}`}>
+                      {done ? (
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="M5 12l5 5 9-10" />
+                        </svg>
+                      ) : now ? (
+                        <motion.span className="h-1.5 w-1.5 rounded-full bg-thread" animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 0.9, repeat: Infinity }} />
+                      ) : null}
+                    </span>
+                    <span className={done ? "text-muted" : now ? "font-semibold text-ink" : "text-muted"}>
+                      {label}
+                      {now ? "…" : ""}
+                    </span>
+                  </motion.li>
+                );
+              })}
+            </ul>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
+  );
+}
+
+/** A topic's live search: the query in a search bar, then result rows found and read one by one. */
+function SearchPanel({ query, step }: { query: string; step: number }) {
+  const rows = [0, 1, 2, 3];
+  return (
+    <div className="mt-5 rounded-[18px] bg-paper p-3" aria-hidden>
+      <div className="flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-2 text-[13px] text-ink">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="shrink-0 text-thread">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <span className="min-w-0 truncate">{query}</span>
+      </div>
+      <div className="mt-2.5 space-y-2">
+        {rows.map((r) => {
+          const found = step >= 1 || r < 1;
+          const read = step >= 2 + Math.floor(r / 2);
+          return (
+            <motion.div key={r} initial={{ opacity: 0, y: 4 }} animate={{ opacity: found ? 1 : 0.25, y: 0 }} transition={{ delay: r * 0.18 + 0.2, duration: 0.3 }} className="flex items-center gap-2.5">
+              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${read ? "bg-thread/20 text-thread" : "bg-white/[0.06] text-white/40"}`}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+                </svg>
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <motion.span className="h-2 rounded-full bg-white/15" style={{ width: `${[78, 64, 84, 56][r]}%` }} animate={found && !read ? { opacity: [0.5, 1, 0.5] } : { opacity: 1 }} transition={{ duration: 1.2, repeat: found && !read ? Infinity : 0 }} />
+                <span className="h-1.5 rounded-full bg-white/[0.07]" style={{ width: `${[52, 70, 46, 60][r]}%` }} />
+              </span>
+              {read && (
+                <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-[11px] font-semibold text-thread">
+                  read
+                </motion.span>
+              )}
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
