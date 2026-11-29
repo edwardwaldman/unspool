@@ -112,43 +112,71 @@ export function LoadingReel({
     <div className="relative flex h-full w-full flex-col overflow-hidden px-6 text-white" style={{ ...reelVars(reelIndex), paddingBottom: bottomInset + 28 }}>
       <ParticleField active pulse={stage} />
 
+      {!isError && (
       <div className="relative z-10 pt-[64px]">
         <div className="truncate text-[13px] font-medium text-white/70">{name}</div>
         <h2 className="mt-4 font-display text-[32px] leading-[1.02]">
-          {isError ? "That didn't work." : reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}.` : "Unspooling your doc."}
+          {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}.` : "Unspooling your doc."}
         </h2>
         <p className="mt-2 text-[14.5px] text-muted">
-          {isError
-            ? errorText
-            : `${stage < 3 ? (spool?.fileType === "prompt" ? "Usually a minute or two: it researches the topic first. " : "Usually about a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
+          {`${stage < 3 ? (spool?.fileType === "prompt" ? "Usually a minute or two: it researches the topic first. " : "Usually about a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
         </p>
-        {!isError && stage < 3 && <WaitClock since={spool?.createdAt} topic={spool?.fileType === "prompt"} />}
-        {!isError && spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
-        {spool && spool.status === "scripting" && !isError && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
-        {isError && (
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            {onRetry && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onRetry();
-            }}
-            className="bg-white px-5 py-2.5 text-[15px] font-semibold text-[#08110e]"
-          >
-            Retry
-          </button>
-            )}
-            {/* A way out: on iPad and phones the reel screen has no top bar. */}
-            <Link href="/studio" onClick={(e) => e.stopPropagation()} className="border border-white/40 px-5 py-2.5 text-[15px] font-semibold text-white hover:border-white">
-              Back to Studio
-            </Link>
-            <Link href="/" onClick={(e) => e.stopPropagation()} className="px-2 py-2.5 text-[15px] font-semibold text-white/70 hover:text-white">
-              Home
-            </Link>
-          </div>
-        )}
+        {stage < 3 && <WaitClock since={spool?.createdAt} topic={spool?.fileType === "prompt"} />}
+        {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
+        {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
       </div>
+      )}
+      {/* Failed: a pop-up card over the dimmed particles, with a clear way forward */}
+      {isError && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+          className="absolute inset-0 z-20 flex items-center justify-center bg-black/35 px-5 backdrop-blur-[2px]"
+          role="alertdialog"
+          aria-label="That didn't work"
+          onClick={(e) => e.stopPropagation()}
+          data-testid="loading-error"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 340, damping: 30, delay: 0.05 }}
+            className="w-full max-w-[360px] rounded-[26px] border border-white/10 bg-[#13201b]/95 p-6 shadow-[0_24px_70px_rgba(0,0,0,.55)]"
+          >
+            <span className="inline-flex max-w-full items-center rounded-full bg-white/[0.08] px-3 py-1 text-[12.5px] font-medium text-white/70">
+              <span className="truncate">{name}</span>
+            </span>
+            <h2 className="mt-4 font-display text-[26px] leading-[1.05] text-white">That didn&apos;t work</h2>
+            <p className="mt-2 text-[14.5px] leading-snug text-white/65">{errorText}</p>
+            <div className="mt-6 flex flex-col gap-2">
+              {onRetry && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRetry();
+                  }}
+                  className="min-h-[50px] rounded-full bg-thread px-5 text-[15.5px] font-semibold text-[#08110e] transition-opacity hover:opacity-90"
+                >
+                  Try again
+                </button>
+              )}
+              {/* A way out: on iPad and phones the reel screen has no top bar. */}
+              <Link
+                href="/studio"
+                onClick={(e) => e.stopPropagation()}
+                className={`flex min-h-[50px] items-center justify-center rounded-full px-5 text-[15.5px] font-semibold transition-colors ${onRetry ? "bg-white/[0.08] text-white hover:bg-white/[0.14]" : "bg-thread text-[#08110e] hover:opacity-90"}`}
+              >
+                Back to Studio
+              </Link>
+              <Link href="/" onClick={(e) => e.stopPropagation()} className="py-2 text-center text-[14px] text-white/55 hover:text-white">
+                Home
+              </Link>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
 
       {/* Something to watch while it's made: the document turning into reels */}
       {/* Something to do while it's made: the catch-the-key-ideas mini game */}

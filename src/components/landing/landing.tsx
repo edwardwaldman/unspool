@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { PlayIcon, UploadIcon, Wordmark } from "../ui/icons";
+import { UploadIcon, Wordmark } from "../ui/icons";
 import { useMedia } from "../ui/use-media";
 import { usePendingUpload } from "../upload/upload-store";
 import { useRouter } from "next/navigation";
@@ -24,7 +24,7 @@ const ANIM_H = 336;
 // can't know the screen, and the guess it renders with (1440x900) would otherwise show a giant animation
 // on phones until JavaScript hydrates. Desktop/iPad (>= 900px) are measured after hydration as before.
 const HERO_FIT = `(function(){var w=innerWidth,h=innerHeight;if(w>=900)return;var a=document.getElementById("hero-anim"),b=document.getElementById("hero-anim-inner");if(!a||!b)return;
-var k=Math.max(0.35,Math.min((w-48)/${ANIM_W},(h-490)/${ANIM_H}));a.style.width=${ANIM_W}*k+"px";a.style.height=${ANIM_H}*k+"px";b.style.transform="scale("+k+")";})();`;
+var k=Math.max(0.35,Math.min((w-48)/${ANIM_W},(h-(h>=640?476:430))/${ANIM_H}));a.style.width=${ANIM_W}*k+"px";a.style.height=${ANIM_H}*k+"px";b.style.transform="scale("+k+")";})();`;
 
 function useViewport(dim: "innerHeight" | "innerWidth", fallback: number) {
   return useSyncExternalStore(
@@ -93,14 +93,8 @@ function UploadButton({ toStudio }: { toStudio: boolean }) {
         {/* The "Unspooling" card in the middle of the screen covers the wait; the button just stays itself. */}
         <UploadIcon size={26} /> Upload a document
       </button>
-      {/* Upload first, then type a topic, then the demo */}
+      {/* Upload first, then type a topic. ("Watch a demo" left the hero to give the animation room; it's still further down.) */}
       <PromptBox divider={false} className="mt-1 max-w-[420px] min-[900px]:max-w-[520px]" />
-      <Link href="/s/demo" onClick={() => track("demo_click", "hero")} className="group mt-1 flex items-center justify-center gap-3 border border-line px-6 py-3 text-[17px] font-medium text-ink transition-colors hover:border-thread min-[900px]:px-8 min-[900px]:py-3.5 min-[900px]:text-[20px]">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-thread text-paper transition-transform group-hover:scale-110 min-[900px]:h-9 min-[900px]:w-9">
-          <PlayIcon size={14} />
-        </span>
-        Watch a demo
-      </Link>
     </>
   );
 }
@@ -183,9 +177,11 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
   // Phones: what the hero needs besides the headline, animation and buttons: top padding (80), two gaps (48),
   // bottom padding (40) and the pull-up tab (36), so the prompt box always ends above the tab.
   const PHONE_CHROME = 204;
+  // Phones tall enough for the "see how it works" badge: keep the hint line above it.
+  const CUE_ROOM = 46;
   const HERO_GAP = Math.round(Math.min(56, Math.max(24, vh * 0.045)));
   const free = vh - TOP_BAND - BOTTOM - (headH || 70) - (rowH || 150) - HERO_GAP * 3;
-  const k = lg ? Math.max(0.6, Math.min(2.8, free / ANIM_H, (vw - 480) / ANIM_W)) : Math.max(0.35, Math.min((vw - 48) / ANIM_W, (vh - PHONE_CHROME - (headH || 70) - (rowH || 216)) / ANIM_H));
+  const k = lg ? Math.max(0.6, Math.min(2.8, free / ANIM_H, (vw - 480) / ANIM_W)) : Math.max(0.35, Math.min((vw - 48) / ANIM_W, (vh - PHONE_CHROME - (vh >= 640 ? CUE_ROOM : 0) - (headH || 70) - (rowH || 156)) / ANIM_H));
 
   return (
     <div>
