@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Wordmark } from "../ui/icons";
+import { TeamCode } from "../teams/team-code";
 import { SiteFooter } from "../shell/site-footer";
 import { PROMPT_MAX_CHARS, isPastedDocument } from "@/lib/prompt-text";
 import { promptFile, usePendingUpload } from "../upload/upload-store";
@@ -362,7 +363,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         {ctaButton("ml-auto")}
       </div>
       {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}
-      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-center px-4 pb-14 pt-20 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
+      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[84px] lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
       <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
         <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
         {ctaButton("ml-auto")}
@@ -400,9 +401,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
             Watch a sample reel first
           </Link>
           {copy.demoHero && (
-            <Link href="/teams/app" className="font-semibold text-thread underline underline-offset-4 hover:opacity-80" data-testid="open-team">
-              Open your team
-            </Link>
+            <TeamCode />
           )}
           {copy.cta && !copy.demoHero && (
             <Link href={copy.cta.href} className="font-semibold text-thread underline underline-offset-4 hover:opacity-80">

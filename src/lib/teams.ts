@@ -1,5 +1,5 @@
 import "server-only";
-import { randomBytes } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { adminClient } from "./supabase/admin";
 
 // Unspool for Teams, version 1. A team has one owner (a manager), members who join with a link, a list of training
@@ -9,12 +9,9 @@ import { adminClient } from "./supabase/admin";
 export type Role = "manager" | "member";
 export type TeamRow = { id: string; name: string; owner_id: string; join_code: string; created_at: string };
 
-const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L
-
-/** An 8-character join code, easy to read out loud. */
+/** A 6-digit join code people can type (joins are capped per account, so codes can't be guessed). */
 export function newJoinCode() {
-  const b = randomBytes(8);
-  return Array.from(b, (x) => CODE_CHARS[x % CODE_CHARS.length]).join("");
+  return String(randomInt(0, 1_000_000)).padStart(6, "0");
 }
 
 /** Starting a team is for enterprise accounts (profiles.teams_enabled) and the owner; everyone else joins by invite link. */

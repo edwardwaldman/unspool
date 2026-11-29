@@ -199,8 +199,9 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
       {manager && invite && (
         <section className={card} data-testid="invite">
           <div className={label}>Invite your team</div>
-          <p className="mt-1.5 text-[13px] text-muted">Anyone with this link joins after they sign in.</p>
-          <div className="mt-2.5 truncate rounded-[12px] bg-paper px-3.5 py-2.5 font-mono text-[13px] text-ink">{invite}</div>
+          <p className="mt-1.5 text-[13px] text-muted">Share the link, or have people type the code at unspool.cc/teams.</p>
+          <div className="mt-3 text-center font-mono text-[34px] font-bold tracking-[0.25em] text-ink" data-testid="team-join-code">{team.joinCode}</div>
+          <div className="mt-2 truncate rounded-[12px] bg-paper px-3.5 py-2.5 font-mono text-[13px] text-muted">{invite}</div>
           <div className="mt-2.5 flex gap-2">
             <button type="button" onClick={share} className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-full bg-thread text-[14.5px] font-semibold text-paper">
               <Share2 size={16} strokeWidth={2.2} aria-hidden /> Share invite

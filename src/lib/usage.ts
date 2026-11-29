@@ -1,6 +1,6 @@
 import { adminClient } from "./supabase/admin";
 
-export type UsageKind = "upload" | "retry";
+export type UsageKind = "upload" | "retry" | "team_join";
 /** What the 24h limit counts by: this user, this user or this IP (first_user_or_ip: and only if the user has never uploaded), or this document. */
 export type UsageScope = "user" | "user_or_ip" | "first_user_or_ip" | "document";
 
