@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useSpring, useTransform } from "motion/react";
+import { track as trackEvent } from "../analytics/track";
 import { useEffect, useRef, useState } from "react";
 import { ProcessDemo } from "./process-demo";
 import { useMainScroll } from "./use-main-scroll";
@@ -36,6 +37,16 @@ export function InfoSlide({ toStudio = true }: { toStudio?: boolean } = {}) {
   }, []);
 
   const raw = useTransform(scrollY, range, [0, 1], { clamp: true });
+  // Analytics: how far people get through the scrolling animation (each step once per page view).
+  const seen = useRef(new Set<string>());
+  useMotionValueEvent(raw, "change", (v) => {
+    for (const [at, step] of [[0.02, "started"], [0.4, "half"], [0.8, "finished"]] as const) {
+      if (v >= at && !seen.current.has(step)) {
+        seen.current.add(step);
+        trackEvent("scroll_demo", step);
+      }
+    }
+  });
   // Smooth the scrub so fast flicks still play out gently.
   const smooth = useSpring(raw, { stiffness: 60, damping: 22, mass: 0.6 });
   // The demo plays over the first 80% of the track; the rest holds the last frame and eases it out.
@@ -153,7 +164,7 @@ export function BigUpload({ onClick, demoLink = true, wideTags = true, big = fal
         </button>
         {/* Type a topic too, as at the top of the page (not on the demo's gate, where the button signs people up first) */}
         {!onClick && <PromptBox divider={false} className="relative z-10 mx-auto mt-5 max-w-[420px] md:max-w-[560px]" />}
-          {demoLink && <Link href="/s/demo" className="group relative z-10 mx-auto mt-6 flex w-fit items-center justify-center gap-3 border border-line bg-paper px-6 py-3 text-[17px] font-medium text-ink transition-colors hover:border-thread md:px-8 md:py-4 md:text-[22px]">
+          {demoLink && <Link href="/s/demo" onClick={() => trackEvent("demo_click", "lower")} className="group relative z-10 mx-auto mt-6 flex w-fit items-center justify-center gap-3 border border-line bg-paper px-6 py-3 text-[17px] font-medium text-ink transition-colors hover:border-thread md:px-8 md:py-4 md:text-[22px]">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-thread text-paper transition-transform group-hover:scale-110 md:h-10 md:w-10">
               <PlayIcon size={15} />
             </span>
