@@ -101,17 +101,20 @@ function PlusUpload({ label = "Snap a photo", sub = "or upload a PDF, slides or 
 }
 
 /** Example topics the empty prompt box types out, one after another. */
+// Short enough to fit the box on the narrowest phone (iPhone SE) with "e.g. " in front, so none ends in "...".
+// Keep each one at most MAX_TOPIC characters; longer ones are skipped.
+export const MAX_TOPIC = 18;
 const EXAMPLE_TOPICS = [
-  "Photosynthesis, AP Bio",
-  "The causes of World War I",
-  "How the stock market works",
+  "Photosynthesis",
+  "World War I",
+  "The stock market",
   "Supply and demand",
-  "The French Revolution",
+  "French Revolution",
   "Mitosis vs meiosis",
-  "Newton's three laws",
+  "Newton's laws",
   "The Krebs cycle",
-  "Derivatives in calculus",
-  "The Great Gatsby, chapter 1",
+  "Derivatives",
+  "The Great Gatsby",
   "How vaccines work",
   "The Cold War",
 ];
@@ -150,7 +153,8 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
   const multi = text.includes("\n") || text.length > 60;
   const pasted = isPastedDocument(text);
   const [focused, setFocused] = useState(false);
-  const example = useTypewriter(topics, !text && !focused);
+  const short = topics.filter((t) => t.length <= MAX_TOPIC);
+  const example = useTypewriter(short.length ? short : EXAMPLE_TOPICS, !text && !focused);
   const camera = useRef<HTMLInputElement>(null);
   return (
     <form
@@ -194,7 +198,7 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
           aria-label="Type a topic, or paste your notes"
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder={focused ? `e.g. ${topics[0]}` : ""}
+          placeholder={focused ? `e.g. ${short[0] ?? EXAMPLE_TOPICS[0]}` : ""}
           className="min-w-0 flex-1 resize-none self-center bg-transparent py-2 text-[16px] leading-snug text-ink outline-none placeholder:text-muted/70"
         />
         </div>
