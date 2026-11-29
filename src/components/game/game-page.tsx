@@ -64,7 +64,7 @@ export function GamePage() {
   return (
     <div className="safe-bottom flex h-full w-full flex-col overflow-y-auto bg-paper" data-testid="game-page">
       <div className="flex h-14 shrink-0 items-center gap-2 border-b border-line px-4">
-        <Link href="/studio" aria-label="Back to Studio" className="-ml-2 flex h-10 w-10 items-center justify-center text-muted hover:text-ink">
+        <Link href="/" aria-label="Back" className="-ml-2 flex h-10 w-10 items-center justify-center text-muted hover:text-ink">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M15 18l-6-6 6-6" />
           </svg>
@@ -100,7 +100,7 @@ export function GamePage() {
         </section>
 
         <ThreadGame height={420} onOver={onOver} className="mt-4" />
-        <p className="mt-3 text-center text-[12.5px] text-muted">Slide to catch the key ideas. Miss the scrolls. 3 in a row = double points.</p>
+        <p className="mt-3 text-center text-[12.5px] text-muted">Slide (or use the arrow keys) to catch the key ideas. Dodge the scrolls, grab the gold tips, and watch the walls.</p>
       </div>
     </div>
   );

@@ -50,7 +50,11 @@ const BAD = "📱 scroll";
 const SPOOL_W = 64;
 const BEST_KEY = "unspool:game-best";
 
-type Drop = { id: number; x: number; y: number; good: boolean; word: string; v: number; el: HTMLSpanElement | null };
+/** good: a key idea (+1). gold: an exam tip (+5, rare, fast). heart: one life back (rare, only when one's lost). bad: a distraction. */
+type Kind = "good" | "gold" | "heart" | "bad";
+type Drop = { id: number; x: number; y: number; good: boolean; kind: Kind; word: string; v: number; sway: number; phase: number; el: HTMLSpanElement | null };
+/** The walls close in as the score climbs: each side's share of the width, capped so a lane always stays open. */
+const wallFor = (score: number) => Math.min(0.27, Math.max(0, (score - 6) * 0.0065));
 
 function readBest() {
   try {
@@ -74,8 +78,10 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
   // requestAnimationFrame loop. React only re-renders for the score, lives and the +1 pop, never per frame.
   const layer = useRef<HTMLDivElement>(null);
   const spool = useRef<HTMLDivElement>(null);
-  const [pop, setPop] = useState<{ id: number; x: number; good: boolean; pts?: number } | null>(null);
-  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300 });
+  const [pop, setPop] = useState<{ id: number; x: number; good: boolean; pts?: number; label?: string } | null>(null);
+  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0 });
+  const wallL = useRef<HTMLDivElement>(null);
+  const wallR = useRef<HTMLDivElement>(null);
   const placeSpool = () => {
     const st = s.current;
     if (spool.current) spool.current.style.transform = `translate3d(${st.sx * st.width - SPOOL_W / 2}px,0,0)`;
@@ -84,7 +90,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
   const start = () => {
     const w = area.current?.clientWidth ?? 300;
     layer.current?.replaceChildren();
-    Object.assign(s.current, { streak: 0, score: 0, lives: 3, drops: [], next: 0, last: 0, started: Date.now(), width: w });
+    Object.assign(s.current, { streak: 0, score: 0, lives: 3, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5 });
     setScore(0);
     setLives(3);
     setMode("play");
@@ -112,6 +118,29 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
     s.current.x = x;
   };
 
+  // Keyboards: the left and right arrows (or A and D) slide the spool.
+  useEffect(() => {
+    const dir = (k: string) => (k === "ArrowLeft" || k === "a" || k === "A" ? -1 : k === "ArrowRight" || k === "d" || k === "D" ? 1 : 0);
+    const held = new Set<number>();
+    const sync = () => (s.current.keys = (held.has(1) ? 1 : 0) - (held.has(-1) ? 1 : 0));
+    const down = (e: KeyboardEvent) => {
+      const d = dir(e.key);
+      if (!d || (e.target as HTMLElement | null)?.closest?.("input,textarea")) return;
+      e.preventDefault();
+      held.add(d);
+      sync();
+    };
+    const up = (e: KeyboardEvent) => {
+      const d = dir(e.key);
+      if (!d) return;
+      held.delete(d);
+      sync();
+    };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    return () => (window.removeEventListener("keydown", down), window.removeEventListener("keyup", up));
+  }, []);
+
   // Keep the play area's width current (rotation, resizes) and put the spool in place on first paint.
   useEffect(() => {
     const el = area.current;
@@ -136,30 +165,54 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
       // spawn
       st.next -= dt;
       if (st.next <= 0) {
-        const good = Math.random() > 0.36; // more distractions to dodge
-        const word = good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
+        const roll = Math.random();
+        const kind: Kind = roll < 0.05 && st.score >= 4 ? "gold" : roll < 0.08 && st.lives < 3 ? "heart" : roll > 0.36 ? "good" : "bad"; // more distractions to dodge
+        const good = kind !== "bad";
+        const word = kind === "gold" ? "★ exam tip" : kind === "heart" ? "♥" : good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
         const el = document.createElement("span");
         el.textContent = word;
-        el.className = `absolute left-0 top-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold will-change-transform ${good ? "bg-thread text-[#0f1d18]" : "bg-white/15 text-white/80"}`;
+        const look = kind === "gold" ? "bg-[#ffd166] text-[#0f1d18] shadow-[0_0_14px_rgba(255,209,102,.6)]" : kind === "heart" ? "bg-[#ff6b8a] text-white text-[14px]" : good ? "bg-thread text-[#0f1d18]" : "bg-white/15 text-white/80";
+        el.className = `absolute left-0 top-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold will-change-transform ${look}`;
         layer.current?.appendChild(el);
-        st.drops.push({ id: ++st.id, x: 0.08 + Math.random() * 0.84, y: -24, good, word, v: (good ? 75 + Math.random() * 45 : 95 + Math.random() * 55) * speed, el }); // distractions drop faster
+        // Only inside the open lane between the walls; later on some of them sway from side to side.
+        const lane = 1 - 2 * st.wall - 0.16;
+        const base = kind === "gold" ? 150 : good ? 75 + Math.random() * 45 : 95 + Math.random() * 55; // distractions drop faster
+        const sway = st.score >= 12 && Math.random() < Math.min(0.5, (st.score - 10) * 0.025) ? 0.04 + Math.random() * 0.05 : 0;
+        st.drops.push({ id: ++st.id, x: st.wall + 0.08 + Math.random() * lane, y: -24, good, kind, word, v: base * speed, sway, phase: Math.random() * 6.28, el });
         st.next = Math.max(0.28, 0.72 - st.score * 0.02);
       }
+      st.t += dt;
+      // the walls ease in towards where the score puts them
+      st.wall += (wallFor(st.score) - st.wall) * (1 - Math.exp(-dt * 3));
+      const wallPx = `${st.wall * 100}%`;
+      if (wallL.current) wallL.current.style.width = wallPx;
+      if (wallR.current) wallR.current.style.width = wallPx;
+      // arrow keys push the target; finger and keys both stay inside the walls
+      if (st.keys) st.x += st.keys * dt * 1.5;
+      const half0 = SPOOL_W / 2 / st.width;
+      st.x = Math.min(1 - st.wall - half0, Math.max(st.wall + half0, st.x));
       // the spool glides after the finger (frame-rate independent easing, no lag spikes)
-      st.sx += (st.x - st.sx) * (1 - Math.exp(-dt * 22));
+      st.sx += (st.x - st.sx) * (1 - Math.exp(-dt * (st.keys ? 40 : 22)));
       placeSpool();
       // fall + catch
       const half = SPOOL_W / 2 / st.width;
       const kept: Drop[] = [];
       for (const d of st.drops) {
         d.y += d.v * dt;
+        if (d.sway) d.x = Math.min(1 - st.wall - 0.05, Math.max(st.wall + 0.05, d.x + Math.cos(st.t * 3 + d.phase) * d.sway * dt * 3));
         if (d.y > H - 58 && d.y < H - 22 && Math.abs(d.x - st.sx) < half + 0.06) {
           d.el?.remove();
-          if (d.good) {
+          let pts = 0;
+          if (d.kind === "heart") {
+            st.lives = Math.min(3, st.lives + 1);
+            setLives(st.lives);
+            sfx.bonus();
+          } else if (d.good) {
             st.streak = (st.streak ?? 0) + 1;
-            st.score += st.streak >= 3 ? 2 : 1;
+            pts = d.kind === "gold" ? 5 : st.streak >= 3 ? 2 : 1;
+            st.score += pts;
             setScore(st.score);
-            if (st.streak === 3) sfx.bonus();
+            if (st.streak === 3 || d.kind === "gold") sfx.bonus();
             else sfx.catch(st.streak);
           } else {
             st.streak = 0;
@@ -167,7 +220,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
             setLives(st.lives);
             sfx.miss();
           }
-          setPop({ id: d.id, x: d.x, good: d.good, pts: d.good ? (st.streak >= 3 ? 2 : 1) : 0 });
+          setPop({ id: d.id, x: d.x, good: d.good, pts, label: d.kind === "heart" ? "+♥" : d.kind === "gold" ? "+5 exam tip!" : undefined });
           continue;
         }
         if (d.y < H + 10) {
@@ -225,7 +278,17 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
       <div className="absolute left-3 top-2.5 font-mono text-[13px] text-white/80">
         <span className="font-bold text-thread">{score}</span> pts{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
       </div>
-      {mode === "play" && <div className="absolute right-3 top-2 text-[13px] tracking-[2px]">{"♥".repeat(lives)}<span className="text-white/25">{"♥".repeat(3 - lives)}</span></div>}
+      {mode === "play" && (
+        <div className="absolute right-3 top-1.5 z-10 flex gap-1 text-[22px] leading-none" aria-label={`${lives} of 3 lives left`}>
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={`transition-transform ${i < lives ? "text-[#ff6b8a] drop-shadow-[0_0_6px_rgba(255,107,138,.55)]" : "scale-90 text-white/20"}`}>♥</span>
+          ))}
+        </div>
+      )}
+
+      {/* the walls: they close in as the score climbs */}
+      <div ref={wallL} className="pointer-events-none absolute inset-y-0 left-0 bg-[repeating-linear-gradient(135deg,rgba(255,255,255,.07)_0_6px,transparent_6px_14px)] shadow-[inset_-2px_0_0_rgba(211,240,90,.35)]" style={{ width: 0 }} aria-hidden />
+      <div ref={wallR} className="pointer-events-none absolute inset-y-0 right-0 bg-[repeating-linear-gradient(45deg,rgba(255,255,255,.07)_0_6px,transparent_6px_14px)] shadow-[inset_2px_0_0_rgba(211,240,90,.35)]" style={{ width: 0 }} aria-hidden />
 
       {/* falling ideas: drawn by the loop above */}
       <div ref={layer} className="pointer-events-none absolute inset-0" aria-hidden />
@@ -233,7 +296,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
       {/* +1 / ouch */}
       {pop && mode === "play" && (
         <span key={pop.id} className="pointer-events-none absolute -translate-x-1/2 animate-[ping_0.6s_ease-out_1] font-mono text-[14px] font-bold" style={{ left: `${pop.x * 100}%`, top: H - 92, color: pop.good ? "var(--thread)" : "#ff6b6b" }}>
-          {pop.good ? `+${pop.pts ?? 1}${(pop.pts ?? 1) > 1 ? " streak!" : ""}` : "✕"}
+          {pop.label ?? (pop.good ? `+${pop.pts ?? 1}${(pop.pts ?? 1) > 1 ? " streak!" : ""}` : "✕")}
         </span>
       )}
 
@@ -255,7 +318,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
           ) : (
             <>
               <div className="font-display text-[22px] leading-tight text-white">Catch the key ideas</div>
-              <div className="mt-1 max-w-[240px] text-[13px] text-white/70">Slide the spool to wind them in. 3 in a row = double points.</div>
+              <div className="mt-1 max-w-[260px] text-[13px] text-white/70">Slide the spool (or use the arrow keys). 3 in a row = double points. The walls close in.</div>
             </>
           )}
           <div className="mt-3 rounded-full bg-thread px-4 py-1.5 text-[14px] font-semibold text-[#0f1d18]">{mode === "over" ? "Next round…" : "Starting…"}</div>
