@@ -321,7 +321,11 @@ function usePullDownBar() {
  */
 export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; children?: ReactNode }) {
   const brand = copy.brand ?? <Wordmark size={24} />;
-  const barShown = usePullDownBar();
+  // /teams keeps its bar from the start (with a way back to the main site); /go shows it once you scroll
+  const scrolled = usePullDownBar();
+  const barShown = scrolled || Boolean(copy.demoHero);
+  // desktops already have their own header at the top, so there the bar still waits for a scroll
+  const deskHide = copy.demoHero && !scrolled ? "lg:-translate-y-full" : "";
   const ctaButton = (extra = "") =>
     copy.cta && (
       <Link href={copy.cta.href} className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-[13.5px] sm:px-5 sm:py-2.5 sm:text-[15px] font-semibold text-paper transition-opacity hover:opacity-90 ${extra}`}>
@@ -340,20 +344,25 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
     <div className={copy.demoHero ? "bg-paper text-ink" : "flex min-h-[100dvh] flex-col items-center bg-paper px-4 pb-24 pt-3 text-ink lg:px-0 lg:pb-16 lg:pt-0"}>
       {/* the pull-down bar: comes down when you scroll back up, like the main site's */}
       <div
-        className={`fixed inset-x-0 top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-paper px-4 transition-transform duration-300 sm:px-5 lg:h-20 lg:px-10 ${barShown ? "translate-y-0" : "-translate-y-full"}`}
+        className={`fixed inset-x-0 top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-paper px-4 transition-transform duration-300 sm:px-5 lg:h-20 lg:px-10 ${barShown ? "translate-y-0" : "-translate-y-full"} ${deskHide}`}
         aria-hidden={!barShown}
       >
+        {copy.demoHero && (
+          <Link href="/" aria-label="Back to Unspool" className="-ml-2 flex h-10 w-8 shrink-0 items-center justify-center text-muted hover:text-ink lg:hidden" data-testid="teams-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M15 18l-6-6 6-6" /></svg>
+          </Link>
+        )}
         <Link href="/" aria-label="unspool home" tabIndex={barShown ? 0 : -1} className="inline-block shrink-0 origin-left transition-opacity hover:opacity-80 max-[359px]:[zoom:0.8] lg:scale-[1.3]">{brand}</Link>
         {ctaButton("ml-auto")}
       </div>
       {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}
-      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-center px-4 pb-14 pt-3 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
+      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-center px-4 pb-14 pt-20 lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
       <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
         <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
         {ctaButton("ml-auto")}
       </header>
       <div className="flex w-full max-w-[460px] flex-col items-center lg:mt-8 lg:max-w-[880px] lg:px-10">
-        <Link href="/" aria-label="unspool home" className="lg:hidden">{brand}</Link>
+        {!copy.demoHero && <Link href="/" aria-label="unspool home" className="lg:hidden">{brand}</Link>}
         <h1 className="mt-3 text-center font-headline text-[30px] font-bold leading-[1.05] tracking-[-0.02em] lg:mt-0 lg:text-[62px] lg:leading-[1.02]">
           {copy.headline}
         </h1>
