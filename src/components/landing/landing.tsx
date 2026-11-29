@@ -24,7 +24,7 @@ const ANIM_H = 336;
 // can't know the screen, and the guess it renders with (1440x900) would otherwise show a giant animation
 // on phones until JavaScript hydrates. Desktop/iPad (>= 900px) are measured after hydration as before.
 const HERO_FIT = `(function(){var w=innerWidth,h=innerHeight;if(w>=900)return;var a=document.getElementById("hero-anim"),b=document.getElementById("hero-anim-inner");if(!a||!b)return;
-var k=Math.max(0.35,Math.min((w-48)/${ANIM_W},(h-(h>=640?476:430))/${ANIM_H}));a.style.width=${ANIM_W}*k+"px";a.style.height=${ANIM_H}*k+"px";b.style.transform="scale("+k+")";})();`;
+var k=Math.max(0.35,Math.min((w-48)/${ANIM_W},(h-(h>=640?436:398))/${ANIM_H}));a.style.width=${ANIM_W}*k+"px";a.style.height=${ANIM_H}*k+"px";b.style.transform="scale("+k+")";})();`;
 
 function useViewport(dim: "innerHeight" | "innerWidth", fallback: number) {
   return useSyncExternalStore(
@@ -176,9 +176,9 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
   const TOP_BAND = 48, BOTTOM = 28;
   // Phones: what the hero needs besides the headline, animation and buttons: top padding (80), two gaps (48),
   // bottom padding (40) and the pull-up tab (36), so the prompt box always ends above the tab.
-  const PHONE_CHROME = 204;
+  const PHONE_CHROME = 172;
   // Phones tall enough for the "see how it works" badge: keep the hint line above it.
-  const CUE_ROOM = 46;
+  const CUE_ROOM = 38;
   const HERO_GAP = Math.round(Math.min(56, Math.max(24, vh * 0.045)));
   const free = vh - TOP_BAND - BOTTOM - (headH || 70) - (rowH || 150) - HERO_GAP * 3;
   const k = lg ? Math.max(0.6, Math.min(2.8, free / ANIM_H, (vw - 480) / ANIM_W)) : Math.max(0.35, Math.min((vw - 48) / ANIM_W, (vh - PHONE_CHROME - (vh >= 640 ? CUE_ROOM : 0) - (headH || 70) - (rowH || 156)) / ANIM_H));
@@ -203,7 +203,7 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
             track("cue_tap", "phone");
             e.currentTarget.closest("main")?.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
           }}
-          className="absolute bottom-2 right-2 z-10"
+          className="absolute bottom-1.5 right-1.5 z-10"
           style={{ opacity: cueFade }}
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
@@ -211,7 +211,7 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
           whileTap={{ scale: 0.94 }}
           data-testid="phone-cue"
         >
-          <span className="relative flex h-[76px] w-[76px] items-center justify-center">
+          <span className="relative flex h-[70px] w-[70px] items-center justify-center">
             <motion.svg viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
               <defs>
                 <path id="cue-ring-sm" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
