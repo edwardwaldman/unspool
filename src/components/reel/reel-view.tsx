@@ -13,7 +13,7 @@ import { ActionRail } from "./action-rail";
 import { CaptionBlock } from "./caption-block";
 import { Captions } from "./captions";
 import { useHitCount } from "./hook-scene";
-import { setMusic } from "./music";
+import { setMusic, trackFor } from "./music";
 import { getPrefs, setPrefs, usePrefs } from "./prefs";
 import { ReelMedia } from "./reel-media";
 import { usePlayback } from "./use-playback";
@@ -145,8 +145,8 @@ export function ReelView({
   // The soft music bed plays under the reel on screen while it plays with sound (rendered videos carry their own).
   const wantMusic = active && !preview && !record && pb.playing && !muted && !pb.videoMode && prefs.music !== false;
   useEffect(() => {
-    setMusic(reel.id, wantMusic);
-  }, [reel.id, wantMusic]);
+    setMusic(reel.id, wantMusic, trackFor(reel.index));
+  }, [reel.id, reel.index, wantMusic]);
   useEffect(() => () => setMusic(reel.id, false), [reel.id]);
 
   // Sound effects: a whoosh as each new beat lands, a chime or thud when the quiz is answered.
