@@ -174,7 +174,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
         const word = kind === "gold" ? "★ exam tip" : kind === "heart" ? "♥" : good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
         const el = document.createElement("span");
         el.textContent = word;
-        const look = kind === "gold" ? "bg-[#ffd166] text-[#0f1d18] shadow-[0_0_14px_rgba(255,209,102,.6)]" : kind === "heart" ? "bg-[#ff6b8a] text-white text-[14px]" : good ? "bg-thread text-[#0f1d18]" : "bg-white/15 text-white/80";
+        const look = kind === "gold" ? "bg-[#ffd166] text-[#0f1d18] shadow-[0_0_14px_rgba(255,209,102,.6)]" : kind === "heart" ? "bg-[#ff6b8a] text-white text-[14px]" : good ? "bg-thread text-[#0f1d18]" : "bg-[#e5484d] text-white shadow-[0_0_10px_rgba(229,72,77,.45)]";
         el.className = `absolute left-0 top-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold will-change-transform ${look}`;
         layer.current?.appendChild(el);
         // Only inside the open lane between the walls; later on some of them sway from side to side.
