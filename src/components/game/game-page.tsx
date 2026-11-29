@@ -1,10 +1,12 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Settings } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { track } from "../analytics/track";
 import { ThreadGame } from "../reel/thread-game";
+import type { Difficulty } from "./game-settings";
+import { GameSettingsPopup } from "./settings-sheet";
 
 // "Catch the key ideas" on its own page, plus one small daily challenge: a target score for today (the same for
 // everyone, picked from the Eastern date), today's best, and how many days in a row it's been beaten.
@@ -36,6 +38,7 @@ function read(): Saved {
 
 export function GamePage() {
   const [saved, setSaved] = useState<Saved | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   useEffect(() => {
     const t = window.setTimeout(() => setSaved(read()), 0);
     return () => window.clearTimeout(t);
@@ -43,7 +46,9 @@ export function GamePage() {
   const target = targetFor(saved?.day ?? today());
 
   const onOver = useCallback(
-    (score: number) => {
+    (score: number, difficulty: Difficulty) => {
+      // Easy rounds are just for fun: the daily challenge counts on Normal and Hard.
+      if (difficulty === "easy") return;
       const s = read();
       const next = { ...s, best: Math.max(s.best, score) };
       if (!s.done && score >= targetFor(s.day)) {
@@ -70,7 +75,11 @@ export function GamePage() {
           </svg>
         </Link>
         <span className="text-[16px] font-semibold text-ink">Game</span>
+        <button type="button" onClick={() => setSettingsOpen(true)} aria-label="Game settings" className="-mr-2 ml-auto flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink" data-testid="game-settings-open">
+          <Settings size={20} strokeWidth={2} aria-hidden />
+        </button>
       </div>
+      <GameSettingsPopup open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
       <div className="mx-auto w-full max-w-[560px] px-4 pb-8 pt-5">
         {/* Daily challenge */}

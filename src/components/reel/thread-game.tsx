@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics/track";
 import { getPrefs } from "./prefs";
+import { DIFFICULTY, KEY_SPEED, getGameSettings, type Difficulty } from "../game/game-settings";
 import { playbackSession } from "./audio-session";
 
 // Little synthesized sounds (Web Audio, no files): a bright blip per catch that climbs with the streak, a chime on a
@@ -10,7 +11,7 @@ import { playbackSession } from "./audio-session";
 // audio context starts on the first touch (phones only allow sound after a tap).
 let actx: AudioContext | null = null;
 function audio() {
-  if (typeof window === "undefined" || getPrefs().muted) return null;
+  if (typeof window === "undefined" || getPrefs().muted || !getGameSettings().sound) return null;
   try {
     playbackSession();
     actx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
@@ -64,7 +65,7 @@ function readBest() {
   }
 }
 
-export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { height?: number; /** Called with the score when a round ends (the Game page's daily challenge). */ onOver?: (score: number) => void; className?: string } = {}) {
+export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { height?: number; /** Called with the score when a round ends (the Game page's daily challenge). */ onOver?: (score: number, difficulty: Difficulty) => void; className?: string } = {}) {
   const overRef = useRef(onOver);
   useEffect(() => {
     overRef.current = onOver;
@@ -161,12 +162,14 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
       const st = s.current;
       const dt = st.last ? Math.min(0.05, (now - st.last) / 1000) : 0;
       st.last = now;
-      const speed = 1.35 + st.score * 0.07; // starts fast, keeps climbing
+      const cfg = getGameSettings();
+      const diff = DIFFICULTY[cfg.difficulty] ?? DIFFICULTY.normal;
+      const speed = (1.35 + st.score * 0.07) * diff.speed; // starts fast, keeps climbing
       // spawn
       st.next -= dt;
       if (st.next <= 0) {
         const roll = Math.random();
-        const kind: Kind = roll < 0.05 && st.score >= 4 ? "gold" : roll < 0.08 && st.lives < 3 ? "heart" : roll > 0.36 ? "good" : "bad"; // more distractions to dodge
+        const kind: Kind = roll < 0.05 && st.score >= 4 ? "gold" : roll < 0.08 && st.lives < 3 ? "heart" : roll > diff.bad ? "good" : "bad"; // more distractions to dodge
         const good = kind !== "bad";
         const word = kind === "gold" ? "★ exam tip" : kind === "heart" ? "♥" : good ? GOOD[Math.floor(Math.random() * GOOD.length)] : BAD;
         const el = document.createElement("span");
@@ -179,16 +182,16 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
         const base = kind === "gold" ? 150 : good ? 75 + Math.random() * 45 : 95 + Math.random() * 55; // distractions drop faster
         const sway = st.score >= 12 && Math.random() < Math.min(0.5, (st.score - 10) * 0.025) ? 0.04 + Math.random() * 0.05 : 0;
         st.drops.push({ id: ++st.id, x: st.wall + 0.08 + Math.random() * lane, y: -24, good, kind, word, v: base * speed, sway, phase: Math.random() * 6.28, el });
-        st.next = Math.max(0.28, 0.72 - st.score * 0.02);
+        st.next = Math.max(0.28, 0.72 - st.score * 0.02) * diff.spawn;
       }
       st.t += dt;
       // the walls ease in towards where the score puts them
-      st.wall += (wallFor(st.score) - st.wall) * (1 - Math.exp(-dt * 3));
+      st.wall += ((cfg.walls ? wallFor(st.score) : 0) - st.wall) * (1 - Math.exp(-dt * 3));
       const wallPx = `${st.wall * 100}%`;
       if (wallL.current) wallL.current.style.width = wallPx;
       if (wallR.current) wallR.current.style.width = wallPx;
       // arrow keys push the target; finger and keys both stay inside the walls
-      if (st.keys) st.x += st.keys * dt * 1.5;
+      if (st.keys) st.x += st.keys * dt * (KEY_SPEED[cfg.keySpeed] ?? 1.5);
       const half0 = SPOOL_W / 2 / st.width;
       st.x = Math.min(1 - st.wall - half0, Math.max(st.wall + half0, st.x));
       // the spool glides after the finger (frame-rate independent easing, no lag spikes)
@@ -238,7 +241,7 @@ export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { he
           localStorage.setItem(BEST_KEY, String(b));
         } catch {}
         setBest(b);
-        overRef.current?.(st.score);
+        overRef.current?.(st.score, getGameSettings().difficulty);
         sfx.over();
         layer.current?.replaceChildren();
         st.drops = [];
