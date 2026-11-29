@@ -12,6 +12,9 @@ const MAX_MS = 8000;
 export function NavLoader() {
   const path = usePathname();
   const [on, setOn] = useState(false);
+  // Buttons (open a pop-up, save, log in...): just a quick lime sweep across the top, no dim.
+  const [tick, setTick] = useState(0);
+  const tickTimer = useRef(0);
   const started = useRef(0);
   const from = useRef(path);
   const timers = useRef<number[]>([]);
@@ -33,7 +36,17 @@ export function NavLoader() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as HTMLElement | null)?.closest?.("a");
+      const el = e.target as HTMLElement | null;
+      const btn = el?.closest?.("button");
+      if (btn) {
+        // Not in the game (taps there are play), not on disabled buttons or ones that opt out.
+        if (btn.disabled || btn.closest("[data-no-loader],[data-testid='thread-game']")) return;
+        window.clearTimeout(tickTimer.current);
+        setTick((t) => t + 1);
+        tickTimer.current = window.setTimeout(() => setTick(0), 420);
+        return;
+      }
+      const a = el?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download") || a.dataset.noLoader !== undefined) return;
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
@@ -51,6 +64,7 @@ export function NavLoader() {
       document.removeEventListener("click", onClick, true);
       window.removeEventListener("popstate", onPop);
       clear();
+      window.clearTimeout(tickTimer.current);
     };
     // begin/clear only touch refs and state setters
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -65,6 +79,21 @@ export function NavLoader() {
   }, [path, on]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
+    <>
+    <AnimatePresence>
+      {tick > 0 && !on && (
+        <motion.div
+          key={`tap-${tick}`}
+          className="pointer-events-none fixed left-0 top-0 z-[120] h-[3px] rounded-r-full bg-thread shadow-[0_0_12px_rgba(211,240,90,.7)]"
+          initial={{ width: "0%", opacity: 1 }}
+          animate={{ width: "100%", opacity: [1, 1, 0] }}
+          exit={{ opacity: 0, transition: { duration: 0.1 } }}
+          transition={{ width: { duration: 0.34, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.42, times: [0, 0.7, 1] } }}
+          aria-hidden
+          data-testid="tap-loader"
+        />
+      )}
+    </AnimatePresence>
     <AnimatePresence>
       {on && (
         <motion.div
@@ -93,5 +122,6 @@ export function NavLoader() {
         </motion.div>
       )}
     </AnimatePresence>
+    </>
   );
 }

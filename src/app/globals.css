@@ -196,3 +196,8 @@ em.font-display {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
+
+/* Every button gives a little under the finger (the game area and opted-out controls stay still). */
+button:not(:disabled) { transition-property: color, background-color, border-color, opacity, transform, box-shadow; }
+button:not(:disabled):active { transform: scale(0.97); }
+[data-testid="thread-game"] button:active, [data-no-press] :is(button):active, button[data-no-press]:active { transform: none; }
