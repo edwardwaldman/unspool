@@ -102,7 +102,7 @@ export function ThreadGame({
   const spoolW = view.spoolW;
   const maxLives = view.lives;
   const area = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<"idle" | "play" | "over">("idle");
+  const [mode, setMode] = useState<"idle" | "play" | "paused" | "over">("idle");
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [best, setBest] = useState(0);
@@ -160,6 +160,27 @@ export function ThreadGame({
     const x = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
     s.current.x = R().mirror ? 1 - x : x;
   };
+
+  // Pause and resume. Resuming carries on exactly where it was (the frame clock restarts so nothing jumps).
+  const pause = () => setMode((m) => (m === "play" ? "paused" : m));
+  const resume = () => {
+    s.current.last = 0;
+    setMode((m) => (m === "paused" ? "play" : m));
+  };
+  // P, Escape or Space pause and resume; switching apps or tabs pauses by itself.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!["p", "P", "Escape", " "].includes(e.key) || (e.target as HTMLElement | null)?.closest?.("input,textarea,button,[role='dialog']")) return;
+      if (mode !== "play" && mode !== "paused") return;
+      e.preventDefault();
+      if (mode === "play") pause();
+      else resume();
+    };
+    const onHide = () => document.visibilityState === "hidden" && pause();
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("visibilitychange", onHide);
+    return () => (window.removeEventListener("keydown", onKey), document.removeEventListener("visibilitychange", onHide));
+  }, [mode]);
 
   // Keyboards: the left and right arrows (or A and D) slide the spool.
   useEffect(() => {
@@ -374,6 +395,7 @@ export function ThreadGame({
       onPointerDown={(e) => {
         audio(); // phones only start sound after a tap
         e.stopPropagation();
+        if (mode === "paused") return resume();
         if (mode !== "play") start();
         s.current.chasing = true; // a tap: travel there, don't teleport
         move(e.clientX);
@@ -384,11 +406,28 @@ export function ThreadGame({
       style={{ height: H }}
       data-testid="thread-game"
     >
+      {/* pause */}
+      {mode === "play" && (
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => (e.stopPropagation(), pause())}
+          aria-label="Pause"
+          data-no-loader
+          className="absolute left-1/2 top-1.5 z-20 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/20"
+          data-testid="game-pause"
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden>
+            <rect x="2" y="1" width="3" height="10" rx="1" />
+            <rect x="7" y="1" width="3" height="10" rx="1" />
+          </svg>
+        </button>
+      )}
       {/* score */}
       <div className="absolute left-3 top-2.5 font-mono text-[13px] text-white/80">
         <span className="font-bold text-thread">{score}</span> pts{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
       </div>
-      {mode === "play" && (
+      {(mode === "play" || mode === "paused") && (
         <div className="absolute right-3 top-1.5 z-10 flex gap-1 text-[22px] leading-none" aria-label={`${lives} of ${maxLives} lives left`}>
           {Array.from({ length: maxLives }, (_, i) => i).map((i) => (
             <span key={i} className={`transition-transform ${i < lives ? "text-[#ff6b8a] drop-shadow-[0_0_6px_rgba(255,107,138,.55)]" : "scale-90 text-white/20"}`}>♥</span>
@@ -429,7 +468,12 @@ export function ThreadGame({
       {/* start / game over */}
       {mode !== "play" && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 text-center">
-          {mode === "over" ? (
+          {mode === "paused" ? (
+            <>
+              <div className="font-display text-[24px] leading-tight text-white">Paused</div>
+              <div className="mt-1 text-[13px] text-white/70">{score} pts so far. Tap anywhere or press P to carry on.</div>
+            </>
+          ) : mode === "over" ? (
             <>
               <div className="font-display text-[24px] leading-tight text-white">You wound {score} ideas</div>
               <div className="mt-1 text-[13px] text-white/70">{score >= best && score > 0 ? "New best!" : `Best: ${best}`}</div>
@@ -440,7 +484,11 @@ export function ThreadGame({
               <div className="mt-1 max-w-[270px] text-[13px] text-white/70">Slide the spool (or use the arrow keys). 3 in a row = double points. Dodge the red scrolls and slip through the gap in the crushers.</div>
             </>
           )}
-          {mode === "idle" && !autoStart ? (
+          {mode === "paused" ? (
+            <span className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-resume">
+              Resume
+            </span>
+          ) : mode === "idle" && !autoStart ? (
             <span className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-start">
               Start game
             </span>
