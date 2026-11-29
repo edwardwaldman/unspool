@@ -278,13 +278,8 @@ function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string
     setStarting(null);
     router.refresh();
   };
-  const removeBtn = (d: StudioDoc, light = false) => (
-    <button
-      type="button"
-      onClick={() => remove(d.id)}
-      aria-label={`Remove ${d.name} from the queue`}
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-[18px] hover:border-coral hover:text-coral ${light ? "border-paper/15 text-paper/55" : "border-line text-muted"}`}
-    >
+  const removeBtn = (d: StudioDoc) => (
+    <button type="button" onClick={() => remove(d.id)} aria-label={`Remove ${d.name} from the queue`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-[18px] text-muted hover:border-coral hover:text-coral">
       <X size={18} strokeWidth={2} aria-hidden />
     </button>
   );
@@ -329,30 +324,30 @@ function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string
           );
         })}
         {rest.map((d) => (
-          <li key={d.id} className="flex items-start gap-3 rounded-[18px] bg-ink px-4 py-4 text-paper shadow-[0_10px_30px_rgba(0,0,0,.35)]" data-testid="queued-row">
+          <li key={d.id} className="flex items-start gap-3 rounded-[18px] border border-line bg-surface px-4 py-4" data-testid="queued-row">
             <div className="min-w-0 flex-1">
-              <div className="line-clamp-2 text-[17px] font-semibold leading-snug">{d.name}</div>
+              <div className="line-clamp-2 text-[17px] font-semibold leading-snug text-ink">{d.name}</div>
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                 {left > 0 ? (
                   <span className="flex items-baseline gap-2">
-                    <span className="text-[12.5px] text-paper/60">Ready in</span>
-                    <span className="font-mono text-[20px] font-bold tabular-nums">{formatCountdown(left)}</span>
+                    <span className="text-[12.5px] text-muted">Ready in</span>
+                    <span className="font-mono text-[20px] font-bold tabular-nums text-ink">{formatCountdown(left)}</span>
                   </span>
                 ) : (
-                  <span className="text-[12.5px] text-paper/60">{next ? "After the one above" : "Waiting for the one being made"}</span>
+                  <span className="text-[12.5px] text-muted">{next ? "After the one above" : "Waiting for the one being made"}</span>
                 )}
                 {/* Right next to the countdown: skip it */}
                 <button
                   type="button"
                   onClick={() => setSkipOpen(true)}
-                  className="min-h-[36px] rounded-full bg-paper px-4 text-[13.5px] font-semibold text-thread transition-opacity hover:opacity-90"
+                  className="min-h-[36px] rounded-full bg-ink px-4 text-[13.5px] font-semibold text-paper shadow-[0_4px_16px_rgba(0,0,0,.35)] transition-opacity hover:opacity-90"
                   data-testid="row-skip"
                 >
                   Skip the wait
                 </button>
               </div>
             </div>
-            {removeBtn(d, true)}
+            {removeBtn(d)}
           </li>
         ))}
       </ul>
