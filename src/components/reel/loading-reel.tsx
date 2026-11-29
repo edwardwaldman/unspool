@@ -275,7 +275,7 @@ function StopButton({ id }: { id: string }) {
         setState("idle");
         window.dispatchEvent(new Event("unspool:reload"));
       }}
-      className="mt-3 text-[13px] text-white/60 underline underline-offset-4 hover:text-white disabled:opacity-50"
+      className="mt-3 block text-[13px] text-white/60 underline underline-offset-4 hover:text-white disabled:opacity-50"
       data-testid="stop-reels"
     >
       {state === "busy" ? "Stopping…" : state === "err" ? "Couldn't stop. Try again" : "Stop making reels"}
