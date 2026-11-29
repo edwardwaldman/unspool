@@ -53,8 +53,9 @@ const BEST_KEY = "unspool:game-best";
 /** good: a key idea (+1). gold: an exam tip (+5, rare, fast). heart: one life back (rare, only when one's lost).
  * blink: a few seconds where the spool jumps straight to your finger. bad: a distraction. */
 type Kind = "good" | "gold" | "heart" | "blink" | "bad";
-/** How fast the spool can travel (play-area widths per second): tapping far away no longer teleports it. */
-const MAX_SPEED = 1.4;
+/** How fast the spool can travel after a tap somewhere else (play-area widths per second), so a tap far away
+ * doesn't teleport it. Once it has caught up with your finger, dragging follows it closely again. */
+const MAX_SPEED = 1.9;
 const BLINK_S = 5;
 type Drop = { id: number; x: number; y: number; good: boolean; kind: Kind; word: string; v: number; sway: number; phase: number; el: HTMLSpanElement | null };
 /** The walls close in as the score climbs: each side's share of the width, capped so a lane always stays open. */
@@ -109,7 +110,7 @@ export function ThreadGame({
   const layer = useRef<HTMLDivElement>(null);
   const spool = useRef<HTMLDivElement>(null);
   const [pop, setPop] = useState<{ id: number; x: number; good: boolean; pts?: number; label?: string } | null>(null);
-  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0, spoolW: 64, blink: 0 });
+  const s = useRef({ streak: 0, score: 0, lives: 3, drops: [] as Drop[], x: 0.5, sx: 0.5, next: 0, id: 0, last: 0, started: 0, width: 300, keys: 0, wall: 0, t: 0, spoolW: 64, blink: 0, chasing: false });
   const wallL = useRef<HTMLDivElement>(null);
   const wallR = useRef<HTMLDivElement>(null);
   const placeSpool = () => {
@@ -121,7 +122,7 @@ export function ThreadGame({
     const w = area.current?.clientWidth ?? 300;
     layer.current?.replaceChildren();
     const rr = R();
-    Object.assign(s.current, { streak: 0, score: 0, lives: rr.lives, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5, sx: 0.5, spoolW: rr.spoolW, blink: 0 });
+    Object.assign(s.current, { streak: 0, score: 0, lives: rr.lives, drops: [], next: 0, last: 0, started: Date.now(), width: w, wall: 0, t: 0, x: 0.5, sx: 0.5, spoolW: rr.spoolW, blink: 0, chasing: false });
     setScore(0);
     setLives(rr.lives);
     setBlink(0);
@@ -237,9 +238,15 @@ export function ThreadGame({
         if (st.blink === 0) setBlink(0);
         else if (Math.ceil(st.blink) !== blinkShown.current) setBlink(Math.ceil(st.blink));
       } else {
-        const step = (st.x - st.sx) * (1 - Math.exp(-dt * (st.keys ? 40 : 22)));
-        const cap = MAX_SPEED * dt;
-        st.sx += Math.max(-cap, Math.min(cap, step));
+        // Dragging: snappy, close tracking (like before). Right after a tap somewhere else: it travels there at a
+        // capped speed instead of jumping, then goes back to close tracking once it has caught up.
+        const gap = st.x - st.sx;
+        if (st.chasing && Math.abs(gap) < 0.025) st.chasing = false;
+        const step = gap * (1 - Math.exp(-dt * (st.keys ? 40 : 34)));
+        if (st.chasing) {
+          const cap = MAX_SPEED * dt;
+          st.sx += Math.max(-cap, Math.min(cap, step));
+        } else st.sx += step;
       }
       placeSpool();
       // fall + catch
@@ -318,6 +325,7 @@ export function ThreadGame({
         audio(); // phones only start sound after a tap
         e.stopPropagation();
         if (mode !== "play") start();
+        s.current.chasing = true; // a tap: travel there, don't teleport
         move(e.clientX);
       }}
       onPointerMove={(e) => mode === "play" && move(e.clientX)}
