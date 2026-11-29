@@ -10,6 +10,8 @@ import { SeeAllPlans } from "../billing/plan-picker";
 import { toast } from "../ui/toast";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { useCredits } from "./credit-bar";
+import { NotifyPopup } from "../push/notify-ui";
+import { usePush } from "../push/use-push";
 
 /**
  * Tapping the timer: skip the wait (the free trial, or Plus once the trial is used), see every plan, or keep waiting.
@@ -73,10 +75,28 @@ export function SkipPopup({ left, onClose, justQueued = false }: { left: number;
   );
 }
 
-/** Right after an upload is queued (the uploader lands on /?queued=1): say so once, with Skip the wait. */
+const ASKED = "unspool_notify_ask"; // the day the notifications pop-up was last shown
+
+/**
+ * Right after an upload is queued (the uploader lands on /?queued=1): say so once, with Skip the wait. Then, for
+ * anyone waiting on a free reel without notifications (at most once a day), offer a ping for when it's ready.
+ */
 export function QueuedNotice({ nextAt }: { nextAt: string | null }) {
   const left = useCountdown(nextAt);
   const [open, setOpen] = useState(false);
+  const [notify, setNotify] = useState(false);
+  const { state: push } = usePush();
+  const canAsk = push === "off" || push === "needs-install";
+  const askNotify = () => {
+    if (!canAsk || !nextAt || Date.parse(nextAt) <= Date.now()) return;
+    const today = new Date().toDateString();
+    try {
+      if (localStorage.getItem(ASKED) === today) return;
+      localStorage.setItem(ASKED, today);
+    } catch {}
+    setNotify(true);
+  };
+
   const wanted = useRef<boolean | null>(null); // read the URL once, even when effects run twice
   useEffect(() => {
     if (wanted.current === null) {
@@ -91,7 +111,25 @@ export function QueuedNotice({ nextAt }: { nextAt: string | null }) {
     const t = window.setTimeout(() => setOpen(true), 0);
     return () => window.clearTimeout(t);
   }, []);
-  return open ? <SkipPopup left={left} justQueued onClose={() => setOpen(false)} /> : null;
+  // Waiting without notifications and no queued pop-up on screen: ask a moment after the Studio opens.
+  useEffect(() => {
+    if (!canAsk || wanted.current) return;
+    const t = window.setTimeout(askNotify, 1500);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canAsk]);
+  if (open)
+    return (
+      <SkipPopup
+        left={left}
+        justQueued
+        onClose={() => {
+          setOpen(false);
+          askNotify();
+        }}
+      />
+    );
+  return notify ? <NotifyPopup onClose={() => setNotify(false)} /> : null;
 }
 
 /**

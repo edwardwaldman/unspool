@@ -9,6 +9,7 @@ export type TrackName =
   | "push_denied"
   | "push_disabled"
   | "push_card_dismissed"
+  | "push_popup_shown"
   | "refresh_shown"
   | "refresh_answered"
   | "refresh_rewatch"

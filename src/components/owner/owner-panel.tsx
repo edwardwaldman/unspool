@@ -70,6 +70,7 @@ const EVENT_LABELS: Record<string, string> = {
   push_denied: "Said no to notifications",
   push_disabled: "Turned off notifications",
   push_card_dismissed: "Dismissed notifications card",
+  push_popup_shown: "Saw the queue notifications pop-up",
   refresh_shown: "Saw daily refresh",
   refresh_answered: "Answered daily refresh",
   refresh_rewatch: "Rewatched from daily refresh",
