@@ -1,0 +1,39 @@
+import { supabaseConfigured } from "@/lib/config";
+import { error, json, notConfigured } from "@/lib/http";
+import { adminClient } from "@/lib/supabase/admin";
+import { roleIn } from "@/lib/teams";
+import { getViewer } from "@/lib/viewer";
+
+export const dynamic = "force-dynamic";
+
+async function managerOf(ctx: RouteContext<"/api/teams/[id]/spools">) {
+  const { id } = await ctx.params;
+  const viewer = await getViewer();
+  if (!viewer.userId) return { err: error(401, "Sign in first.", { code: "auth" }) };
+  if ((await roleIn(id, viewer.userId)) !== "manager") return { err: error(403, "Only managers can change the training list.") };
+  return { id, userId: viewer.userId };
+}
+
+/** A manager adds one of their own spools to the team's training. */
+export async function POST(req: Request, ctx: RouteContext<"/api/teams/[id]/spools">) {
+  if (!supabaseConfigured) return notConfigured();
+  const m = await managerOf(ctx);
+  if ("err" in m) return m.err;
+  const body = (await req.json().catch(() => null)) as { documentId?: unknown } | null;
+  const docId = typeof body?.documentId === "string" ? body.documentId : "";
+  const db = adminClient();
+  const { data: doc } = await db.from("documents").select("id,user_id").eq("id", docId).maybeSingle<{ id: string; user_id: string | null }>();
+  if (!doc || doc.user_id !== m.userId) return error(404, "You can only add spools you made.");
+  await db.from("team_spools").upsert({ team_id: m.id, document_id: doc.id, added_by: m.userId }, { onConflict: "team_id,document_id", ignoreDuplicates: true });
+  return json({ ok: true });
+}
+
+/** A manager takes a spool off the team's training (progress is kept). */
+export async function DELETE(req: Request, ctx: RouteContext<"/api/teams/[id]/spools">) {
+  if (!supabaseConfigured) return notConfigured();
+  const m = await managerOf(ctx);
+  if ("err" in m) return m.err;
+  const body = (await req.json().catch(() => null)) as { documentId?: unknown } | null;
+  if (typeof body?.documentId === "string") await adminClient().from("team_spools").delete().eq("team_id", m.id).eq("document_id", body.documentId);
+  return json({ ok: true });
+}

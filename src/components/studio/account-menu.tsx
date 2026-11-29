@@ -92,10 +92,10 @@ export function AccountMenu({ email, name, onReelStyle }: { email?: string | nul
                 Reel style <span aria-hidden className="text-muted">›</span>
               </button>
             )}
-            <Link href="/teams" className={row} onClick={close} data-testid="menu-teams">
+            <Link href="/teams/app" className={row} onClick={close} data-testid="menu-teams">
               <span>
-                <span className="block">Unspool for Teams</span>
-                <span className="block text-[12.5px] text-muted">Training videos from handbooks and SOPs</span>
+                <span className="block">Your team</span>
+                <span className="block text-[12.5px] text-muted">Train a team with reels and see who finished</span>
               </span>
               <span aria-hidden className="text-muted">›</span>
             </Link>

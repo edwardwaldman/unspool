@@ -192,6 +192,9 @@ export function Feed({
     if (viewedId) {
       track("reel_viewed", active?.reel?.index);
       markStudied();
+      // Teams progress: signed-in people's watched reels (their own documents, or their team's training)
+      const sid = active?.spool?.id ?? "";
+      if (viewer?.signedIn && /^[0-9a-f-]{36}$/i.test(viewedId) && !sid.startsWith("share-")) void fetch("/api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reelId: viewedId }), keepalive: true }).catch(() => undefined);
     }
   }, [viewedId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {

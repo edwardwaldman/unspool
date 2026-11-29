@@ -393,6 +393,11 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
           <Link href="/s/demo" className="text-muted underline underline-offset-4 hover:text-ink">
             Watch a sample reel first
           </Link>
+          {copy.demoHero && (
+            <Link href="/teams/app" className="font-semibold text-thread underline underline-offset-4 hover:opacity-80" data-testid="open-team">
+              Open your team
+            </Link>
+          )}
           {copy.cta && !copy.demoHero && (
             <Link href={copy.cta.href} className="font-semibold text-thread underline underline-offset-4 hover:opacity-80">
               {copy.cta.label}

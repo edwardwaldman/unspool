@@ -295,7 +295,11 @@ export function ReelView({
       {isQuiz && <div aria-hidden className="pointer-events-none absolute inset-0 z-[15] bg-black/40" />}
       {isQuiz && (
         <div className="absolute left-3 z-20 flex items-center" style={{ right: GUTTER, top: below + 4, bottom: bottom + 20 }}>
-          <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} onAnswer={pb.answer} />
+          <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} onAnswer={(i) => {
+            pb.answer(i);
+            // Teams progress: the server checks who's signed in and whether the answer is right
+            if (!spool.id.startsWith("share-") && spool.id !== "demo") void fetch("/api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reelId: reel.id, answer: i }), keepalive: true }).catch(() => undefined);
+          }} />
         </div>
       )}
 
