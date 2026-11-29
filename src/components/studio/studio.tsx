@@ -498,7 +498,7 @@ function DesktopStudio({ docs, style, canEdit, plan, queue, refresh }: StudioPro
           <p className="relative mt-2 max-w-[260px] text-[13.5px] leading-snug text-muted">{TYPES_HINT}. Or drop a file anywhere here.</p>
           <PromptBox divider={false} className="relative mt-5 w-full max-w-[360px] text-left" />
           {refresh && (
-            <div className="relative mt-6 w-full max-w-[420px] text-left">
+            <div className="relative mt-6 w-full max-w-[420px] text-left empty:hidden">
               <DailyRefresh q={refresh} />
             </div>
           )}
@@ -584,9 +584,11 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
           </button>
         </div>
       </div>
-      {/* Once a day: one question from a spool they've already watched */}
+      {/* Still being made (queued, planning, writing): up front, under the timer */}
+      {active.length > 0 && <ActiveList docs={active} nextAt={queue?.nextAt ?? null} ready={Boolean(queue?.ready)} />}
+      {/* Once a day: one question from a spool they've already watched; folds away once answered */}
       {refresh && (
-        <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 ipad:max-w-[680px]">
+        <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 empty:hidden ipad:max-w-[680px]">
           <DailyRefresh q={refresh} />
         </div>
       )}
@@ -594,8 +596,6 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
       <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 empty:hidden ipad:max-w-[680px]">
         <NotifyCard />
       </div>
-      {/* Still being made (queued, planning, writing): up front, under the timer */}
-      {active.length > 0 && <ActiveList docs={active} nextAt={queue?.nextAt ?? null} ready={Boolean(queue?.ready)} />}
 
       {/* Done and watched: behind a pull-down bar, the grid of spools (with Edit to delete) */}
       {done.length > 0 ? (
