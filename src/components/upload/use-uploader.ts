@@ -45,9 +45,9 @@ export function useUploader() {
         if (result.queued || result.code || result.error) endLaunch();
         if (result.queued) {
           // Free account past its free document: it's in the queue on the Studio, with the countdown to its turn.
+          // ?queued=1 opens the "Added to your queue" pop-up there (QueuedNotice), with Skip the wait.
           track("upload_queued");
-          toast("Added to your queue. It starts when your next free reel is ready.", 4500);
-          router.push("/");
+          router.push("/?queued=1");
           router.refresh();
         } else if (result.code === "auth") gate();
         else if (result.error && (result.code === "limit" || result.code === "free_used")) {

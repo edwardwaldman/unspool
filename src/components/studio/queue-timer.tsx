@@ -11,8 +11,11 @@ import { toast } from "../ui/toast";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { useCredits } from "./credit-bar";
 
-/** Tapping the timer: skip the wait (the free trial, or Plus once the trial is used), see every plan, or keep waiting. */
-export function SkipPopup({ left, onClose }: { left: number; onClose: () => void }) {
+/**
+ * Tapping the timer: skip the wait (the free trial, or Plus once the trial is used), see every plan, or keep waiting.
+ * With `justQueued` it's the pop-up right after an upload joins the queue.
+ */
+export function SkipPopup({ left, onClose, justQueued = false }: { left: number; onClose: () => void; justQueued?: boolean }) {
   const usage = useCredits();
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -33,7 +36,7 @@ export function SkipPopup({ left, onClose }: { left: number; onClose: () => void
       className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 px-5"
       role="dialog"
       aria-modal
-      aria-label="Skip the wait"
+      aria-label={justQueued ? "Added to your queue" : "Skip the wait"}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       data-testid="skip-popup"
     >
@@ -41,7 +44,8 @@ export function SkipPopup({ left, onClose }: { left: number; onClose: () => void
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
           <X size={18} strokeWidth={2} aria-hidden />
         </button>
-        <h2 className="px-10 font-display text-[24px] leading-[1.05] text-ink">Don&apos;t want to wait?</h2>
+        <h2 className="px-10 font-display text-[24px] leading-[1.05] text-ink">{justQueued ? "Added to your queue" : <>Don&apos;t want to wait?</>}</h2>
+        {justQueued && <p className="mt-2 text-[14px] leading-snug text-muted">Free accounts make one spool at a time. This one starts when your next free reel is ready.</p>}
         {left > 0 && (
           <>
             <p className="mt-3 text-[12.5px] font-semibold text-muted">Next free reel in</p>
@@ -60,13 +64,34 @@ export function SkipPopup({ left, onClose }: { left: number; onClose: () => void
           {busy ? "Loading..." : "Skip the wait"}
         </button>
         <SeeAllPlans returnTo="/studio" />
-        <button type="button" onClick={onClose} className="w-full py-2 text-[13.5px] text-muted hover:text-ink">
-          Keep waiting
+        <button type="button" onClick={onClose} className="w-full py-2 text-[13.5px] text-muted hover:text-ink" data-testid="skip-keep">
+          {justQueued ? "Got it, I'll wait" : "Keep waiting"}
         </button>
       </div>
     </div>,
     document.body,
   );
+}
+
+/** Right after an upload is queued (the uploader lands on /?queued=1): say so once, with Skip the wait. */
+export function QueuedNotice({ nextAt }: { nextAt: string | null }) {
+  const left = useCountdown(nextAt);
+  const [open, setOpen] = useState(false);
+  const wanted = useRef<boolean | null>(null); // read the URL once, even when effects run twice
+  useEffect(() => {
+    if (wanted.current === null) {
+      const url = new URL(window.location.href);
+      wanted.current = url.searchParams.has("queued");
+      if (wanted.current) {
+        url.searchParams.delete("queued");
+        window.history.replaceState(window.history.state, "", url);
+      }
+    }
+    if (!wanted.current) return;
+    const t = window.setTimeout(() => setOpen(true), 0);
+    return () => window.clearTimeout(t);
+  }, []);
+  return open ? <SkipPopup left={left} justQueued onClose={() => setOpen(false)} /> : null;
 }
 
 /**

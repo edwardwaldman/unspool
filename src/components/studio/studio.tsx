@@ -13,11 +13,10 @@ import { Sheet } from "../ui/sheet";
 import { useLayout } from "../ui/use-media";
 import { promptFile, usePendingUpload } from "../upload/upload-store";
 import { FILE_ACCEPT, useUploader } from "../upload/use-uploader";
-import { CreditBar, RechargeButton, useCredits } from "./credit-bar";
-import { startCheckout } from "../billing/checkout";
+import { CreditBar, RechargeButton } from "./credit-bar";
 import { SeeAllPlans } from "../billing/plan-picker";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
-import { QueueTimer, SkipPopup } from "./queue-timer";
+import { QueuedNotice, QueueTimer, SkipPopup } from "./queue-timer";
 import { toast } from "../ui/toast";
 import { AccountMenu } from "./account-menu";
 import { useStreak } from "./streak";
@@ -252,8 +251,6 @@ function Greeting({ name }: { name?: string | null }) {
  * remove one added by accident, plus "Unlock the reels now" (the free trial, or Plus once the trial is used). */
 function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string | null; /** A queued upload may be started now. */ ready: boolean }) {
   const [items, setItems] = useState(docs);
-  const [busy, setBusy] = useState(false);
-  const usage = useCredits();
   const left = useCountdown(nextAt);
   const queued = items.some((d) => d.status === "queued");
   const [skipOpen, setSkipOpen] = useState(false);
@@ -264,14 +261,6 @@ function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string
       setItems((list) => list.filter((d) => d.id !== id));
       toast("Removed from your queue");
     } else toast("Couldn't remove it. Try again.");
-  };
-  const unlock = async () => {
-    setBusy(true);
-    const err = await startCheckout(usage?.trialEligible ? { kind: "trial", returnTo: "/studio" as const } : { kind: "subscription", tier: "plus", returnTo: "/studio" as const });
-    if (err) {
-      toast(err, 4000);
-      setBusy(false);
-    }
   };
   // Ready: the oldest queued upload, once its turn has come. It is only made when they tap Ready (nothing starts on its own).
   const waiting = items.filter((d) => d.status === "queued").sort((a, b) => a.createdAt.localeCompare(b.createdAt));
@@ -335,27 +324,33 @@ function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string
           );
         })}
         {rest.map((d) => (
-          <li key={d.id} className="flex items-center gap-3 rounded-[18px] border border-line bg-surface px-4 py-4" data-testid="queued-row">
+          <li key={d.id} className="flex items-start gap-3 rounded-[18px] border border-line bg-surface px-4 py-4" data-testid="queued-row">
             <div className="min-w-0 flex-1">
               <div className="line-clamp-2 text-[17px] font-semibold leading-snug text-ink">{d.name}</div>
-              {left > 0 ? (
-                <button type="button" onClick={() => setSkipOpen(true)} className="mt-1.5 flex items-baseline gap-2 text-left" aria-label={`Ready in ${formatCountdown(left)}. Tap to skip the wait`}>
-                  <span className="text-[12.5px] text-muted">Ready in</span>
-                  <span className="font-mono text-[20px] font-bold tabular-nums text-ink">{formatCountdown(left)}</span>
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                {left > 0 ? (
+                  <span className="flex items-baseline gap-2">
+                    <span className="text-[12.5px] text-muted">Ready in</span>
+                    <span className="font-mono text-[20px] font-bold tabular-nums text-ink">{formatCountdown(left)}</span>
+                  </span>
+                ) : (
+                  <span className="text-[12.5px] text-muted">{next ? "After the one above" : "Waiting for the one being made"}</span>
+                )}
+                {/* Right next to the countdown: skip it */}
+                <button
+                  type="button"
+                  onClick={() => setSkipOpen(true)}
+                  className="min-h-[36px] rounded-full bg-thread px-4 text-[13.5px] font-semibold text-paper transition-opacity hover:opacity-90"
+                  data-testid="row-skip"
+                >
+                  Skip the wait
                 </button>
-              ) : (
-                <div className="mt-1.5 text-[12.5px] text-muted">{next ? "After the one above" : "Waiting for the one being made"}</div>
-              )}
+              </div>
             </div>
             {removeBtn(d)}
           </li>
         ))}
       </ul>
-      {queued && (
-        <button type="button" onClick={unlock} disabled={busy} className="mt-3 min-h-[52px] w-full rounded-full bg-ink text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60" data-testid="unlock-now">
-          {busy ? "Loading..." : "Unlock the reels now"}
-        </button>
-      )}
       {queued && <SeeAllPlans returnTo="/studio" />}
       {skipOpen && <SkipPopup left={left} onClose={() => setSkipOpen(false)} />}
     </div>
@@ -462,6 +457,7 @@ function DesktopStudio({ docs, style, canEdit, plan, queue, refresh }: StudioPro
   const [openId, setOpenId] = useState<string | null>(docs[0]?.id ?? null);
   return (
     <div className="flex h-full w-full min-h-0" data-testid="studio" data-layout="desktop">
+      <QueuedNotice nextAt={queue?.nextAt ?? null} />
       {picker.el}
       {/* Left: the account's documents */}
       <aside className="flex w-[280px] shrink-0 flex-col overflow-y-auto border-r border-line xl:w-[320px]">
@@ -540,6 +536,7 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
   return (
     <div className="safe-bottom flex h-full w-full flex-col overflow-y-auto bg-paper" data-testid="studio" data-layout="mobile">
       {picker.el}
+      <QueuedNotice nextAt={queue?.nextAt ?? null} />
       <div className="flex h-14 shrink-0 items-center gap-2 border-b border-line px-4 ipad:h-16 ipad:px-6">
         <Link href="/" aria-label="Unspool" className="mr-auto">
           <Wordmark size={22} />
