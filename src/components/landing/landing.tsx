@@ -196,6 +196,38 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
       <Link href="/" aria-label="unspool" className="absolute left-5 top-5 origin-top-left min-[900px]:left-10 min-[900px]:top-[22px] ipad:scale-[1.5]">
         <Wordmark size={24} />
       </Link>
+      {/* Phones: a smaller "see how it works" badge in the bottom-right corner, across from the Pull up tab
+          (only when the screen is tall enough that it can't touch the Watch a demo button) */}
+      {!lg && vh >= 640 && (
+        <motion.button
+          type="button"
+          aria-label="See how it works"
+          onClick={(e) => e.currentTarget.closest("main")?.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" })}
+          className="absolute bottom-2 right-2 z-10"
+          style={{ opacity: cueFade }}
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.4, type: "spring", stiffness: 320, damping: 16 }}
+          whileTap={{ scale: 0.94 }}
+          data-testid="phone-cue"
+        >
+          <span className="relative flex h-[76px] w-[76px] items-center justify-center">
+            <motion.svg viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
+              <defs>
+                <path id="cue-ring-sm" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+              </defs>
+              <text className="fill-ink font-mono uppercase" style={{ fontSize: 11 }}>
+                <textPath href="#cue-ring-sm" textLength="236" lengthAdjust="spacing">see how it works ✦ see how it works ✦</textPath>
+              </text>
+            </motion.svg>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-thread text-paper">
+              <motion.svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" animate={{ y: [-2, 3, -2] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}>
+                <path d="M12 4v15M5 12l7 7 7-7" />
+              </motion.svg>
+            </span>
+          </span>
+        </motion.button>
+      )}
       {/* Parallax: each layer leaves at its own speed as you scroll */}
       <motion.div ref={headRef} className="relative" style={lg ? { y: headY, opacity: headFade } : undefined}>
         <Headline />

@@ -172,9 +172,10 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
         <div className="relative flex min-w-0 flex-1 self-center">
         {/* While empty and not focused, an example topic types itself out behind the box (the real placeholder stays for screen readers). */}
         {!text && !focused && (
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 flex items-center truncate text-[16px] leading-snug text-muted/70">
-            e.g. {example}
-            <span className="typing-caret ml-px inline-block h-[1.1em] w-[2px] translate-y-[1px] bg-thread" />
+          // Bounded on both sides and clipped, so a long example never runs under the arrow button.
+          <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center overflow-hidden pr-1 text-[16px] leading-snug text-muted/70">
+            <span className="min-w-0 truncate">e.g. {example}</span>
+            <span className="typing-caret ml-px inline-block h-[1.1em] w-[2px] shrink-0 translate-y-[1px] bg-thread" />
           </span>
         )}
         {/* A textarea, not an input: an input flattens a pasted study guide's line breaks into one run-on line. */}
