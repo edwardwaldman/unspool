@@ -111,7 +111,8 @@ export function NotifyPopup({ onClose, name }: { onClose: () => void; /** The qu
           className="mt-5 flex items-start gap-3 rounded-[18px] bg-ink/[0.07] p-3 text-left"
           aria-hidden
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-thread font-wordmark text-[17px] font-bold text-[#08110e]">u</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static app icon */}
+          <img src="/apple-touch-icon-180.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-[9px]" />
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline justify-between gap-2">
               <span className="text-[13.5px] font-semibold text-ink">Your free reel is ready</span>
