@@ -444,14 +444,14 @@ export function AuthModal() {
     <div data-auth-modal className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       {/* Tapping outside never closes it: a stray tap lost what was typed (and the code step). Only the X closes it. */}
       <div className="absolute inset-0 bg-paper/80" />
-      <div role="dialog" aria-modal aria-label={heading} className="relative max-h-[94dvh] w-full max-w-[440px] overflow-y-auto border border-line border-t-2 border-t-thread bg-surface px-6 pb-6 pt-7 sm:px-9">
-        <button type="button" onClick={dismiss} aria-label="Close" className="absolute right-4 top-4 text-muted hover:text-ink">
+      <div role="dialog" aria-modal aria-label={heading} className="relative max-h-[94dvh] w-full max-w-[440px] overflow-y-auto rounded-[28px] bg-surface px-6 pb-6 pt-7 shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-9">
+        <button type="button" onClick={dismiss} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
           <X size={18} strokeWidth={1.5} />
         </button>
 
         {file && (
-          <div className="mb-5 mr-6 flex items-center gap-3 border border-line bg-paper px-3 py-2" data-testid="file-chip">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-thread font-mono text-[9px] text-thread" aria-hidden>
+          <div className="mb-5 mr-8 flex items-center gap-3 rounded-[16px] bg-paper px-3 py-2" data-testid="file-chip">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-thread font-mono text-[9px] text-thread" aria-hidden>
               {fileLabel(file.name.split(".").pop() ?? "")}
             </span>
             <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink">
@@ -464,7 +464,7 @@ export function AuthModal() {
         <h2 className="text-center font-display text-[26px] leading-tight">{heading}</h2>
 
         {!supabaseConfigured ? (
-          <div className="mt-5 border border-line p-4 text-center text-[14.5px]" role="alert">
+          <div className="mt-5 rounded-[18px] bg-paper p-4 text-center text-[14.5px]" role="alert">
             Sign-up is temporarily unavailable. Please try again in a little while.
           </div>
         ) : step === "code" ? (
@@ -516,7 +516,7 @@ export function AuthModal() {
               <GoogleG size={22} /> Continue with Google
             </button>
             <div className="label my-3.5 flex items-center gap-3 !text-[10px]">
-              <div className="h-px flex-1 bg-line" /> Or with email <div className="h-px flex-1 bg-line" />
+              <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or with email <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
             </div>
             <form onSubmit={submit} className="space-y-3">
               <label className="block">
