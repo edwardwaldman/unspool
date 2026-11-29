@@ -3,6 +3,7 @@ import { LaunchCard } from "@/components/upload/launch-card";
 import { SOCIALS } from "@/components/shell/social-links";
 import { Archivo, Bricolage_Grotesque, Instrument_Sans, Martian_Mono, Syne, Unbounded } from "next/font/google";
 import { VisitTracker } from "@/components/analytics/visit-tracker";
+import { NavLoader } from "@/components/shell/nav-loader";
 import { OwnerViewBox } from "@/components/owner/owner-view-box";
 import "./globals.css";
 
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full bg-paper text-ink">
         {children}
         <VisitTracker />
+        <NavLoader />
         <OwnerViewBox />
         <LaunchCard />
       </body>
