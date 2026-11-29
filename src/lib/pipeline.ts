@@ -106,7 +106,7 @@ async function promptSource(request: string, maxWords: number) {
 async function researchedNotes(request: string) {
   const notes = await withRetry(() => researchTopic(request.trim()), 2);
   if (!notes || notes.split(/\s+/).length < 150) {
-    throw new ExtractionError("We couldn't find enough to study on that. Try naming the topic, class or chapter.");
+    throw new ExtractionError("That's not specific enough to study. Try naming the topic, class or chapter, like \u201cPhotosynthesis, AP Bio\u201d.");
   }
   const text = `Topic requested: ${request.trim()}\n\n${notes}`;
   return { text, pageCount: null, wordCount: text.split(/\s+/).filter(Boolean).length, truncated: false, method: "text" as const };

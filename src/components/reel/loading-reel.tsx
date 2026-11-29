@@ -92,6 +92,8 @@ export function LoadingReel({
   const reels = spool?.reels ?? [];
   const isError = failed || spool?.status === "failed" || upload?.phase === "error";
   const errorText = upload?.error ?? spool?.error ?? "Something went wrong.";
+  // A typed topic too vague to research (older documents carry the earlier wording).
+  const vague = /not specific enough|couldn't find enough to study/i.test(errorText);
   const name = spool?.title ?? spool?.fileName ?? upload?.fileName ?? "Your document";
   const stage = stageIndex(spool, upload);
   const ready = reels.filter((r) => r.status === "ready").length;
@@ -147,10 +149,16 @@ export function LoadingReel({
             <span className="inline-flex max-w-full items-center rounded-full bg-white/[0.08] px-3 py-1 text-[12.5px] font-medium text-white/70">
               <span className="truncate">{name}</span>
             </span>
-            <h2 className="mt-4 font-display text-[26px] leading-[1.05] text-white">That didn&apos;t work</h2>
-            <p className="mt-2 text-[14.5px] leading-snug text-white/65">{errorText}</p>
+            <h2 className="mt-4 font-display text-[26px] leading-[1.05] text-white">{vague ? "Not specific enough" : <>That didn&apos;t work</>}</h2>
+            <p className="mt-2 text-[14.5px] leading-snug text-white/65">{vague ? "That's not specific enough to study. Try naming the topic, class or chapter, like \u201cPhotosynthesis, AP Bio\u201d." : errorText}</p>
             <div className="mt-6 flex flex-col gap-2">
-              {onRetry && (
+              {/* Too vague: retrying the same words won't help, so the way forward is typing a clearer topic */}
+              {vague && (
+                <Link href="/studio" onClick={(e) => e.stopPropagation()} className="flex min-h-[50px] items-center justify-center rounded-full bg-thread px-5 text-[15.5px] font-semibold text-[#08110e] transition-opacity hover:opacity-90">
+                  Type a clearer topic
+                </Link>
+              )}
+              {onRetry && !vague && (
                 <button
                   type="button"
                   onClick={(e) => {
@@ -166,7 +174,7 @@ export function LoadingReel({
               <Link
                 href="/studio"
                 onClick={(e) => e.stopPropagation()}
-                className={`flex min-h-[50px] items-center justify-center rounded-full px-5 text-[15.5px] font-semibold transition-colors ${onRetry ? "bg-white/[0.08] text-white hover:bg-white/[0.14]" : "bg-thread text-[#08110e] hover:opacity-90"}`}
+                className={`flex min-h-[50px] items-center justify-center rounded-full px-5 text-[15.5px] font-semibold transition-colors ${onRetry || vague ? "bg-white/[0.08] text-white hover:bg-white/[0.14]" : "bg-thread text-[#08110e] hover:opacity-90"}`}
               >
                 Back to Studio
               </Link>
