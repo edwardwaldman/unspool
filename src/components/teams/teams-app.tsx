@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronLeft, Copy, Plus, Share2, Users, X } from "lucide-react";
+import { Check, ChevronLeft, Copy, Plus, Share2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -36,7 +36,7 @@ function Bar({ value, max }: { value: number; max: number }) {
 }
 
 /** Unspool for Teams: start or pick a team, invite people, assign training spools, see who's done them. */
-export function TeamsApp() {
+export function TeamsApp({ canCreate = false }: { /** Enterprise accounts and the owner can start teams. */ canCreate?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const [teams, setTeams] = useState<TeamSummary[] | null>(null);
@@ -111,10 +111,14 @@ export function TeamsApp() {
               <p className="py-10 text-center text-[14px] text-muted">Loading the team</p>
             ) : null}
 
-            {/* Start a team (always available; the first screen when you have none) */}
+            {/* Start a team: enterprise accounts only (everyone else joins with an invite link) */}
+            {canCreate && (
             <section className={card} data-testid="start-team">
-              <div className="flex items-center gap-2 text-[16px] font-semibold text-ink">
-                <Users size={18} strokeWidth={2.2} className="text-thread" aria-hidden /> {teams.length ? "Start another team" : "Start your team"}
+              <div className="flex items-center gap-2.5 text-[16px] font-semibold text-ink">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-thread text-paper" aria-hidden>
+                  <Plus size={16} strokeWidth={2.6} />
+                </span>
+                {teams.length ? "Start another team" : "Start your team"}
               </div>
               <p className="mt-1 text-[13px] leading-snug text-muted">Turn your training docs into reels, invite your team with a link, and see who has watched them and passed the quizzes.</p>
               <form className="mt-3 flex gap-2" onSubmit={(e) => (e.preventDefault(), void create())}>
@@ -125,6 +129,7 @@ export function TeamsApp() {
               </form>
               {!teams.length && <p className="mt-3 text-[12.5px] text-muted">Got an invite link from your manager? Just open it and you&apos;ll join.</p>}
             </section>
+            )}
             <button type="button" onClick={() => router.push("/teams")} className="w-full text-center text-[13px] text-muted underline underline-offset-4 hover:text-ink">
               What is Unspool for Teams?
             </button>

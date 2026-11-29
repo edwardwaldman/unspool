@@ -337,8 +337,8 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         {/* narrow phones get a shorter label so it never runs into the logo */}
         {copy.cta.short ? (
           <>
-            <span className="min-[400px]:hidden">{copy.cta.short}</span>
-            <span className="hidden min-[400px]:inline">{copy.cta.label}</span>
+            <span className="sm:hidden">{copy.cta.short}</span>
+            <span className="hidden sm:inline">{copy.cta.label}</span>
           </>
         ) : (
           copy.cta.label
@@ -357,7 +357,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M15 18l-6-6 6-6" /></svg>
           </Link>
         )}
-        <Link href="/" aria-label="unspool home" tabIndex={barShown ? 0 : -1} className="inline-block shrink-0 origin-left transition-opacity hover:opacity-80 max-[359px]:[zoom:0.8] lg:scale-[1.3]">{brand}</Link>
+        <Link href="/" aria-label="unspool home" tabIndex={barShown ? 0 : -1} className="inline-block min-w-0 shrink origin-left transition-opacity hover:opacity-80 max-[440px]:[zoom:0.84] max-[359px]:[zoom:0.68] lg:scale-[1.3]">{brand}</Link>
         {ctaButton("ml-auto")}
       </div>
       {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}

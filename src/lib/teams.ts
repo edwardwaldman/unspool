@@ -17,6 +17,11 @@ export function newJoinCode() {
   return Array.from(b, (x) => CODE_CHARS[x % CODE_CHARS.length]).join("");
 }
 
+/** Starting a team is for enterprise accounts (profiles.teams_enabled) and the owner; everyone else joins by invite link. */
+export function canCreateTeams(viewer: { ownerUnlimited: boolean; profile: { teams_enabled?: boolean } | null }) {
+  return viewer.ownerUnlimited || Boolean(viewer.profile?.teams_enabled);
+}
+
 export async function roleIn(teamId: string, userId: string): Promise<Role | null> {
   if (!/^[0-9a-f-]{36}$/i.test(teamId)) return null;
   const { data } = await adminClient().from("team_members").select("role").eq("team_id", teamId).eq("user_id", userId).maybeSingle<{ role: Role }>();

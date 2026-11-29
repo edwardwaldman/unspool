@@ -22,6 +22,8 @@ export type Profile = {
   trial_used?: boolean | null;
   /** Plan granted from the owner panel, no payment (null = none). */
   comp_tier?: "plus" | "pro" | "ultra" | null;
+  /** Enterprise account: may start Unspool for Teams teams (set by the owner). */
+  teams_enabled?: boolean;
   /** The owner's stored test view (see /api/owner/view), for background jobs that have no cookie. */
   owner_view?: TestTier | null;
   /** Pro/Ultra reel look (see lib/reel-style.ts); raw JSON, parse before use. */

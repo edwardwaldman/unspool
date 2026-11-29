@@ -1,7 +1,7 @@
 import { supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { adminClient } from "@/lib/supabase/admin";
-import { myTeams, newJoinCode } from "@/lib/teams";
+import { canCreateTeams, myTeams, newJoinCode } from "@/lib/teams";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +19,7 @@ export async function POST(req: Request) {
   if (!supabaseConfigured) return notConfigured();
   const viewer = await getViewer();
   if (!viewer.userId) return error(401, "Sign in first.", { code: "auth" });
+  if (!canCreateTeams(viewer)) return error(403, "Teams are part of Unspool for Teams. Request a demo, or join with your manager's invite link.", { code: "teams_enterprise" });
   const body = (await req.json().catch(() => null)) as { name?: unknown } | null;
   const name = typeof body?.name === "string" ? body.name.trim().replace(/\s+/g, " ").slice(0, 80) : "";
   if (!name) return error(400, "Give your team a name.");
