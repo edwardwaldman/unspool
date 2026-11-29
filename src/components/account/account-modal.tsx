@@ -78,9 +78,10 @@ function AccountDialog() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.96, transition: { duration: 0.18 } }}
         transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.9 }}
-        className="relative max-h-[86dvh] w-full max-w-[494px] overflow-y-auto overscroll-contain rounded-[28px] bg-paper px-5 pb-6 pt-5 font-sans text-ink shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-7 sm:pt-6"
+        className="relative max-h-[86dvh] w-full max-w-[494px] overflow-y-auto overscroll-contain rounded-[28px] bg-paper px-5 pb-6 font-sans text-ink shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-7"
       >
-        <div className="flex items-start justify-between gap-4">
+        {/* The header stays put while the rest moves under it */}
+        <div className="sticky top-0 z-10 -mx-5 flex items-start justify-between gap-4 bg-paper px-5 pb-3 pt-5 sm:-mx-7 sm:px-7 sm:pt-6">
           <div className="min-w-0">
             <h2 id="account-title" className="font-display text-[28px] leading-[1.05] text-ink">
               Manage account
@@ -110,17 +111,58 @@ function AccountDialog() {
   );
 }
 
+/**
+ * Name up top, then Email, Password and Delete as rows that open in place, so the card stays short and nothing
+ * scrolls inside it unless a row is open. Opened from the menu's "Delete account", that row starts open.
+ */
 function AccountSections({ info, email }: { info: AccountInfo; email: string }) {
+  const [open, setOpen] = useState<string | null>(accountFocus() === "delete" ? "delete" : null);
+  const toggle = (k: string) => setOpen((o) => (o === k ? null : k));
   return (
     <>
       <NameSection initial={info.name} />
-      <EmailSection email={email} />
-      <div className="h-9" aria-hidden />
-      <PasswordSection email={email} />
+      <div className="mt-6 space-y-2">
+        <Fold id="email" title="Email" value={email} open={open === "email"} onToggle={() => toggle("email")}>
+          <EmailSection email={email} />
+        </Fold>
+        <Fold id="password" title="Password" value="Change or reset" open={open === "password"} onToggle={() => toggle("password")}>
+          <PasswordSection email={email} />
+        </Fold>
+        <Fold id="delete" title="Delete account" value="Permanent" danger open={open === "delete"} onToggle={() => toggle("delete")}>
+          <DangerZone />
+        </Fold>
+      </div>
       <SubscriptionLink info={info} />
-      <div className="h-9" aria-hidden />
-      <DangerZone />
     </>
+  );
+}
+
+/** One row that opens in place with a smooth height animation. */
+function Fold({ id, title, value, open, onToggle, danger = false, children }: { id: string; title: string; value: string; open: boolean; onToggle: () => void; danger?: boolean; children: React.ReactNode }) {
+  return (
+    <div className="overflow-hidden rounded-[20px] bg-surface" data-testid={`fold-${id}`}>
+      <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-4 text-left">
+        <span className={`shrink-0 text-[15.5px] font-medium ${danger ? "text-coral" : "text-ink"}`}>{title}</span>
+        <span className="min-w-0 flex-1 truncate text-right text-[13.5px] text-muted">{value}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 text-muted transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden>
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="body"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 420, damping: 40 }}
+          >
+            {/* the sections bring their own top margins and labels; trim them inside a row */}
+            <div className="px-4 pb-4 [&>*:first-child]:mt-0">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
