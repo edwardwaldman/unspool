@@ -1,5 +1,6 @@
 "use client";
 
+import { playbackSession } from "./audio-session";
 // Small synthesized sound effects under the voiceover (no files to load): a soft whoosh on every new beat, a
 // bright chime for a right answer, a low thud for a wrong one. Quiet on purpose; they follow the reel's mute.
 
@@ -8,6 +9,7 @@ let ctx: AudioContext | null = null;
 function audio() {
   if (typeof window === "undefined") return null;
   if (!ctx) {
+    playbackSession();
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();

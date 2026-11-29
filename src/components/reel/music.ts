@@ -4,6 +4,8 @@
 // for the whole page: it keeps going as you swipe between reels instead of restarting, sits well under the
 // voiceover, and fades in and out with play, pause and mute.
 
+import { playbackSession } from "./audio-session";
+
 const SRC = "/music/bed.mp3";
 const LEVEL = 0.1;
 
@@ -26,6 +28,7 @@ async function update() {
   const on = wants.size > 0;
   if (!on && !ctx) return;
   if (!ctx) {
+    playbackSession();
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     ctx = new AC();

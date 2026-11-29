@@ -7,6 +7,7 @@ import type { SegmentAudioDTO } from "@/lib/spool-types";
 import type { VideoTimeline } from "@/lib/video/types";
 import { estimateDuration, estimateWordFractions } from "@/lib/timing";
 import { claimSound, releaseSound, returnAudio, takeAudio, unlockAudio } from "./audio-pool";
+import { playbackSession } from "./audio-session";
 import { getPrefs, rateOf, setPrefs, usePrefs } from "./prefs";
 
 export const QUIZ_WAIT_MS = 7000;
@@ -301,7 +302,10 @@ export function usePlayback(opts: {
       const el = audios.current[i];
       const p = getPrefs();
       // Only one reel talks at a time (silent loops and recordings don't count).
-      if (!silent && !record) claimSound(yieldSound);
+      if (!silent && !record) {
+        claimSound(yieldSound);
+        playbackSession();
+      }
       if (vt) {
         // Video mode: seek to the segment and play (picture and voice come from the same element).
         const v = videoRef.current;

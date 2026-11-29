@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics/track";
 import { getPrefs } from "./prefs";
+import { playbackSession } from "./audio-session";
 
 // Little synthesized sounds (Web Audio, no files): a bright blip per catch that climbs with the streak, a chime on a
 // streak bonus, a low buzz for a distraction, a falling tune on game over. Silent while the app's sound is off; the
@@ -11,6 +12,7 @@ let actx: AudioContext | null = null;
 function audio() {
   if (typeof window === "undefined" || getPrefs().muted) return null;
   try {
+    playbackSession();
     actx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
     if (actx.state === "suspended") void actx.resume();
     return actx;
