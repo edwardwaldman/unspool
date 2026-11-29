@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-// A short loading moment between pages: tapping a link (or the browser's back button) shows a soft spinner over
-// the page for at least MIN_MS, then it fades once the new page is in. Feels intentional instead of a hard jump.
-const MIN_MS = 450;
+// A quick loading moment between pages: tapping a link (or the browser's back button) sweeps a lime bar across the
+// top and softly dims the page for at least MIN_MS, then fades once the new page is in. Well under a second.
+const MIN_MS = 280;
 const MAX_MS = 8000;
 
 export function NavLoader() {
@@ -71,16 +71,24 @@ export function NavLoader() {
           key="nav-loader"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.25 } }}
-          transition={{ duration: 0.15 }}
-          className="pointer-events-none fixed inset-0 z-[120] flex items-center justify-center bg-paper/80 backdrop-blur-[2px]"
+          exit={{ opacity: 0, transition: { duration: 0.18 } }}
+          transition={{ duration: 0.1 }}
+          className="pointer-events-none fixed inset-0 z-[120] bg-paper/35"
           aria-hidden
           data-testid="nav-loader"
         >
+          {/* the bar races most of the way at once, then creeps until the page is in */}
+          <motion.div
+            className="absolute left-0 top-0 h-[3px] rounded-r-full bg-thread shadow-[0_0_12px_rgba(211,240,90,.7)]"
+            initial={{ width: "0%" }}
+            animate={{ width: ["0%", "70%", "92%"] }}
+            transition={{ duration: 1.6, times: [0, 0.15, 1], ease: "easeOut" }}
+          />
           <motion.span
-            className="block h-10 w-10 rounded-full border-[3px] border-thread/25 border-t-thread"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+            className="absolute left-1/2 top-1/2 -ml-4 -mt-4 block h-8 w-8 rounded-full border-[3px] border-thread/25 border-t-thread"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1, rotate: 360 }}
+            transition={{ opacity: { duration: 0.15 }, scale: { duration: 0.15 }, rotate: { duration: 0.7, repeat: Infinity, ease: "linear" } }}
           />
         </motion.div>
       )}
