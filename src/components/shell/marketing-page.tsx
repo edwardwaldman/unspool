@@ -22,9 +22,6 @@ export function MarketingPage({ children }: { children: React.ReactNode }) {
           <Link href="/studio" className="hidden hover:text-ink sm:inline">
             Studio
           </Link>
-          <Link href="/pricing" className="hover:text-ink">
-            Pricing
-          </Link>
           <Link href="/teams" className="hidden hover:text-ink sm:inline">
             Teams
           </Link>
