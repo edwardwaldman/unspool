@@ -74,6 +74,8 @@ const EVENT_LABELS: Record<string, string> = {
   scroll_demo: "Scrolled the home animation",
   demo_click: "Tapped Watch a demo",
   cue_tap: "Tapped See how it works",
+  game_daily_done: "Beat the daily game challenge",
+  game_open: "Opened the Game from the menu",
   refresh_shown: "Saw daily refresh",
   refresh_answered: "Answered daily refresh",
   refresh_rewatch: "Rewatched from daily refresh",

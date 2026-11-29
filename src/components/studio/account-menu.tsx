@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { openAccount } from "../account/account-store";
 import { SOCIALS } from "../shell/social-links";
+import { track } from "../analytics/track";
 import { NotifyToggle } from "../push/notify-ui";
 import { supabaseBrowser } from "../auth/supabase-browser";
 import { getPrefs, setPrefs, usePrefs } from "../reel/prefs";
@@ -193,8 +194,15 @@ export function AccountMenu({ email, name, onReelStyle }: { email?: string | nul
             </div>
           </div>
 
-          {/* About, at the very bottom */}
+          {/* Game and About, at the very bottom */}
           <div className="mx-3 mt-4 rounded-[20px] bg-surface/70 py-1">
+            <Link href="/game" className={row} onClick={() => (track("game_open"), close())} data-testid="menu-game">
+              <span>
+                <span className="block">Game</span>
+                <span className="block text-[12.5px] text-muted">Catch the key ideas, plus a daily challenge</span>
+              </span>
+              <span aria-hidden className="text-muted">›</span>
+            </Link>
             <Link href="/about" className={row} onClick={close} data-testid="menu-about">
               <span>
                 <span className="block">About Unspool</span>

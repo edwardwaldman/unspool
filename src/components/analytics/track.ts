@@ -13,6 +13,8 @@ export type TrackName =
   | "scroll_demo"
   | "demo_click"
   | "cue_tap"
+  | "game_daily_done"
+  | "game_open"
   | "refresh_shown"
   | "refresh_answered"
   | "refresh_rewatch"

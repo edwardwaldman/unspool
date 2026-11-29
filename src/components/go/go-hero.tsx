@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Wordmark } from "../ui/icons";
 import { SiteFooter } from "../shell/site-footer";
 import { PROMPT_MAX_CHARS, isPastedDocument } from "@/lib/prompt-text";
@@ -153,7 +153,8 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
   const multi = text.includes("\n") || text.length > 60;
   const pasted = isPastedDocument(text);
   const [focused, setFocused] = useState(false);
-  const short = topics.filter((t) => t.length <= MAX_TOPIC);
+  // Memoised: a new array each render restarted the typewriter on every keystroke (it stuck on the first word).
+  const short = useMemo(() => topics.filter((t) => t.length <= MAX_TOPIC), [topics]);
   const example = useTypewriter(short.length ? short : EXAMPLE_TOPICS, !text && !focused);
   const camera = useRef<HTMLInputElement>(null);
   return (

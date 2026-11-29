@@ -47,7 +47,6 @@ const sfx = {
 
 const GOOD = ["key idea", "fact", "date", "formula", "cause", "effect", "term", "name", "rule", "example"];
 const BAD = "📱 scroll";
-const H = 250;
 const SPOOL_W = 64;
 const BEST_KEY = "unspool:game-best";
 
@@ -61,7 +60,11 @@ function readBest() {
   }
 }
 
-export function ThreadGame() {
+export function ThreadGame({ height: H = 250, onOver, className = "mt-6" }: { height?: number; /** Called with the score when a round ends (the Game page's daily challenge). */ onOver?: (score: number) => void; className?: string } = {}) {
+  const overRef = useRef(onOver);
+  useEffect(() => {
+    overRef.current = onOver;
+  }, [onOver]);
   const area = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"idle" | "play" | "over">("idle");
   const [score, setScore] = useState(0);
@@ -182,6 +185,7 @@ export function ThreadGame() {
           localStorage.setItem(BEST_KEY, String(b));
         } catch {}
         setBest(b);
+        overRef.current?.(st.score);
         sfx.over();
         layer.current?.replaceChildren();
         st.drops = [];
@@ -190,7 +194,7 @@ export function ThreadGame() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [mode]);
+  }, [mode, H]);
 
   // A game left half-played (the reel arrived, or they left): still counts.
   useEffect(
@@ -213,7 +217,7 @@ export function ThreadGame() {
       }}
       onPointerMove={(e) => mode === "play" && move(e.clientX)}
       onClick={(e) => e.stopPropagation()}
-      className="relative mt-6 touch-none select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25"
+      className={`relative ${className} touch-none select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25`}
       style={{ height: H }}
       data-testid="thread-game"
     >
