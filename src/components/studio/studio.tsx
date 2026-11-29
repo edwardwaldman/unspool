@@ -249,6 +249,9 @@ function Greeting({ name }: { name?: string | null }) {
 
 /** Still being made / waiting in the queue: queued uploads get a big row with their own countdown and a way to
  * remove one added by accident, plus "Unlock the reels now" (the free trial, or Plus once the trial is used). */
+/** The oldest upload still waiting in the queue (the one the next free reel goes to). */
+const nextQueuedName = (docs: StudioDoc[]) => docs.filter((d) => d.status === "queued").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]?.name ?? null;
+
 function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string | null; /** A queued upload may be started now. */ ready: boolean }) {
   const [items, setItems] = useState(docs);
   const left = useCountdown(nextAt);
@@ -457,7 +460,7 @@ function DesktopStudio({ docs, style, canEdit, plan, queue, refresh }: StudioPro
   const [openId, setOpenId] = useState<string | null>(docs[0]?.id ?? null);
   return (
     <div className="flex h-full w-full min-h-0" data-testid="studio" data-layout="desktop">
-      <QueuedNotice nextAt={queue?.nextAt ?? null} />
+      <QueuedNotice nextAt={queue?.nextAt ?? null} name={nextQueuedName(docs)} />
       {picker.el}
       {/* Left: the account's documents */}
       <aside className="flex w-[280px] shrink-0 flex-col overflow-y-auto border-r border-line xl:w-[320px]">
@@ -536,7 +539,7 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
   return (
     <div className="safe-bottom flex h-full w-full flex-col overflow-y-auto bg-paper" data-testid="studio" data-layout="mobile">
       {picker.el}
-      <QueuedNotice nextAt={queue?.nextAt ?? null} />
+      <QueuedNotice nextAt={queue?.nextAt ?? null} name={nextQueuedName(docs)} />
       <div className="flex h-14 shrink-0 items-center gap-2 border-b border-line px-4 ipad:h-16 ipad:px-6">
         <Link href="/" aria-label="Unspool" className="mr-auto">
           <Wordmark size={22} />

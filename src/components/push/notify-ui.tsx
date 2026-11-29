@@ -69,10 +69,11 @@ export function NotifyCard() {
 }
 
 /**
- * Pop-up for someone waiting on the queue without notifications: a ping when their next free reel is ready.
+ * Bottom sheet for someone waiting on the queue without notifications. Instead of an icon and a pitch, it shows the
+ * actual notification they'd get (with their upload's name), so the ask explains itself.
  * Only shown while push is "off" or "needs-install" (the caller checks); "Not now" just closes it.
  */
-export function NotifyPopup({ onClose }: { onClose: () => void }) {
+export function NotifyPopup({ onClose, name }: { onClose: () => void; /** The queued upload, for the preview. */ name?: string | null }) {
   const { state, busy, enable } = usePush();
   useEffect(() => {
     track("push_popup_shown", state);
@@ -81,11 +82,13 @@ export function NotifyPopup({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
+  const install = state === "needs-install";
+  const title = name?.trim() ? `\u201c${name.trim()}\u201d is waiting. Tap Ready to make it.` : "Your queued upload is waiting. Tap Ready to make it.";
   return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 px-5"
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/55 sm:items-center sm:px-5"
       role="dialog"
       aria-modal
       aria-label="Get a ping when it's ready"
@@ -93,25 +96,43 @@ export function NotifyPopup({ onClose }: { onClose: () => void }) {
       data-testid="notify-popup"
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.92, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-        className="relative w-full max-w-[340px] rounded-[24px] border border-line bg-surface p-5 text-center shadow-[0_20px_60px_rgba(0,0,0,.5)]"
+        initial={{ y: "100%" }}
+        animate={{ y: 0 }}
+        transition={{ type: "spring", stiffness: 380, damping: 36 }}
+        className="w-full max-w-[440px] rounded-t-[28px] bg-surface px-5 pt-3 sm:rounded-[28px]"
+        style={{ paddingBottom: "max(20px, calc(env(safe-area-inset-bottom) + 12px))" }}
       >
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
-          <X size={18} strokeWidth={2} aria-hidden />
-        </button>
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-thread/15 text-thread" aria-hidden>
-          <BellRing size={26} strokeWidth={2.1} />
-        </span>
-        <h2 className="mt-4 px-6 font-display text-[23px] leading-[1.08] text-ink">Want a ping when you can upload again?</h2>
-        {state === "needs-install" ? (
-          <p className="mt-2 text-[14px] leading-snug text-muted">
-            On iPhone, add Unspool to your Home Screen first: tap <b className="text-ink">Share</b>, then <b className="text-ink">Add to Home Screen</b>, and open it from there.
-          </p>
-        ) : (
-          <>
-            <p className="mt-2 text-[14px] leading-snug text-muted">We&apos;ll let you know when your next free reel is ready. No spam.</p>
+        <div className="mx-auto h-1 w-10 rounded-full bg-ink/15" aria-hidden />
+        {/* The notification itself, as it would land on their lock screen */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.18, type: "spring", stiffness: 300, damping: 24 }}
+          className="mt-5 flex items-start gap-3 rounded-[18px] bg-ink/[0.07] p-3 text-left"
+          aria-hidden
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-thread font-wordmark text-[17px] font-bold text-[#08110e]">u</span>
+          <span className="min-w-0 flex-1">
+            <span className="flex items-baseline justify-between gap-2">
+              <span className="text-[13.5px] font-semibold text-ink">Your free reel is ready</span>
+              <span className="shrink-0 text-[11.5px] text-muted">now</span>
+            </span>
+            <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted">{title}</span>
+          </span>
+        </motion.div>
+
+        <h2 className="mt-5 font-display text-[22px] leading-tight text-ink">Get this when it&apos;s your turn</h2>
+        <p className="mt-1.5 text-[14px] leading-snug text-muted">
+          {install ? (
+            <>
+              iPhones only allow it from the Home Screen. Tap <b className="font-semibold text-ink">Share</b>, then <b className="font-semibold text-ink">Add to Home Screen</b>, and open Unspool from there.
+            </>
+          ) : (
+            "One ping when your next free reel is ready. Nothing else unless you want it."
+          )}
+        </p>
+        <div className="mt-5 flex items-center gap-2">
+          {!install && (
             <button
               type="button"
               disabled={busy}
@@ -120,16 +141,21 @@ export function NotifyPopup({ onClose }: { onClose: () => void }) {
                 if (err) toast(err, 4000);
                 else onClose();
               }}
-              className="mt-5 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
+              className="min-h-[50px] flex-1 rounded-full bg-thread px-4 text-[15.5px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
               data-testid="notify-popup-enable"
             >
-              {busy ? "Turning on..." : "Turn on notifications"}
+              {busy ? "Turning on..." : "Notify me"}
             </button>
-          </>
-        )}
-        <button type="button" onClick={onClose} className="mt-1 w-full py-2.5 text-[13.5px] text-muted hover:text-ink" data-testid="notify-popup-later">
-          {state === "needs-install" ? "Got it" : "Not now"}
-        </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className={`min-h-[50px] rounded-full px-5 text-[15px] font-medium text-muted hover:text-ink ${install ? "flex-1 bg-ink/[0.07] text-ink" : ""}`}
+            data-testid="notify-popup-later"
+          >
+            {install ? "Got it" : "Not now"}
+          </button>
+        </div>
       </motion.div>
     </motion.div>,
     document.body,

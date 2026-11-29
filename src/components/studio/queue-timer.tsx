@@ -81,7 +81,7 @@ const ASKED = "unspool_notify_ask"; // the day the notifications pop-up was last
  * Right after an upload is queued (the uploader lands on /?queued=1): say so once, with Skip the wait. Then, for
  * anyone waiting on a free reel without notifications (at most once a day), offer a ping for when it's ready.
  */
-export function QueuedNotice({ nextAt }: { nextAt: string | null }) {
+export function QueuedNotice({ nextAt, name }: { nextAt: string | null; /** The next queued upload. */ name?: string | null }) {
   const left = useCountdown(nextAt);
   const [open, setOpen] = useState(false);
   const [notify, setNotify] = useState(false);
@@ -129,7 +129,7 @@ export function QueuedNotice({ nextAt }: { nextAt: string | null }) {
         }}
       />
     );
-  return notify ? <NotifyPopup onClose={() => setNotify(false)} /> : null;
+  return notify ? <NotifyPopup name={name} onClose={() => setNotify(false)} /> : null;
 }
 
 /**
