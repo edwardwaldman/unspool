@@ -175,6 +175,16 @@ export function usePlayback(opts: {
 
   const engine = useRef<Engine>(freshEngine(initialDurations));
   const audios = useRef<(HTMLAudioElement | null)[]>([]);
+  /**
+   * The one clip this reel means to be heard right now. Any other clip of this reel that ends up playing with sound
+   * is paused on the spot: unlocking audio on the first tap starts every preloaded clip muted, and unmuting at that
+   * moment let every reel's voice through at once ("all the voices played").
+   */
+  const voiced = useRef<HTMLAudioElement | null>(null);
+  const activeRef = useRef(active);
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
   const onEndedRef = useRef(opts.onEnded);
   useEffect(() => {
     onEndedRef.current = opts.onEnded;
@@ -226,6 +236,11 @@ export function usePlayback(opts: {
       const el = takeAudio();
       el.preload = "auto";
       el.src = url;
+      const stray = () => {
+        if (!el.muted && !el.paused && (el !== voiced.current || !activeRef.current)) el.pause();
+      };
+      el.addEventListener("playing", stray, { signal: off.signal });
+      el.addEventListener("volumechange", stray, { signal: off.signal });
       el.addEventListener("loadedmetadata", () => {
         if (Number.isFinite(el.duration) && el.duration > 0) engine.current.durations[i] = el.duration;
       }, { signal: off.signal });
@@ -324,6 +339,7 @@ export function usePlayback(opts: {
         return;
       }
       if (el) {
+        voiced.current = el;
         el.currentTime = 0;
         el.muted = p.muted;
         el.playbackRate = rateOf(p);
@@ -516,7 +532,7 @@ export function usePlayback(opts: {
     if (vt && v) {
       v.muted = silent || prefs.muted;
       v.playbackRate = rateOf(prefs);
-    } else if (el) {
+    } else if (el && activeRef.current) {
       el.muted = prefs.muted;
       el.playbackRate = rateOf(prefs);
     } else if (prefs.muted && e.speaking && canSpeak()) {
@@ -562,6 +578,7 @@ export function usePlayback(opts: {
     const el = audios.current[e.seg];
     if (e.playing) {
       if (el) {
+        voiced.current = el;
         el.muted = getPrefs().muted;
         el.play().catch(() => undefined);
       }
@@ -589,6 +606,7 @@ export function usePlayback(opts: {
     }
     const el = audios.current[e.seg];
     if (el) {
+      voiced.current = el;
       el.muted = muted;
       if (el.paused) el.play().catch(() => undefined);
     }
