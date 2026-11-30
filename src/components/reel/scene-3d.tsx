@@ -19,7 +19,7 @@ import { FRAME_BASE } from "./accent";
 // pushes in while the beat plays. One scene per visual type, built from the beat's own words and icons.
 
 type SceneVisual = Exclude<Visual, { type: "quiz" }>;
-export type Scene3DProps = { visual: SceneVisual; progress: number; accent: string; colors: Record<HighlightColor, string>; beatKey: string; scene?: SceneSpec; mood?: Mood; onLost?: () => void; /** Behind the quiz: the scene plays on, without its heading and labels competing with the question. */ bare?: boolean };
+export type Scene3DProps = { visual: SceneVisual; progress: number; accent: string; colors: Record<HighlightColor, string>; beatKey: string; scene?: SceneSpec; mood?: Mood; onLost?: () => void; /** Behind the quiz: the scene plays on, without its heading and labels competing with the question. */ bare?: boolean; /** The reel is playing. When it isn't (the first frame before play, or paused) the scene settles and then holds still, like a paused video. */ playing?: boolean };
 
 const SCENE_TYPES = new Set(["hook", "bigword", "split", "flow", "list", "icons", "crowd", "stat"]);
 export const hasScene = (v: { type: string }) => SCENE_TYPES.has(v.type);
@@ -864,8 +864,18 @@ function Setting({ name }: { name: SettingName }) {
   );
 }
 
-export default function Scene3D({ visual, progress, accent, colors, beatKey, scene, mood, onLost, bare }: Scene3DProps) {
+export default function Scene3D({ visual, progress, accent, colors, beatKey, scene, mood, onLost, bare, playing = true }: Scene3DProps) {
   const story = Boolean(scene?.objects?.length);
+  // Not playing: let the objects land (about 1.8 s), then stop rendering so nothing floats on a paused frame.
+  const [frozen, setFrozen] = useState(false);
+  useEffect(() => {
+    if (playing) {
+      const go = window.setTimeout(() => setFrozen(false), 0);
+      return () => window.clearTimeout(go);
+    }
+    const t = window.setTimeout(() => setFrozen(true), 1800);
+    return () => window.clearTimeout(t);
+  }, [playing]);
   const lostRef = useRef(onLost);
   useEffect(() => {
     lostRef.current = onLost;
@@ -916,6 +926,7 @@ export default function Scene3D({ visual, progress, accent, colors, beatKey, sce
         ))}
       </div>
       <Canvas
+        frameloop={frozen ? "never" : "always"}
         shadows="percentage"
         dpr={[1, 2]}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance", toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.02 }}
