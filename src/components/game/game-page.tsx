@@ -34,6 +34,26 @@ const DIFF_LABEL = { easy: "Easy", normal: "Normal", hard: "Hard" } as const;
 export function GamePage() {
   const [saved, setSaved] = useState<Saved | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Full screen: the game fills the window (with a slim bar of its own on top), keeping the round in progress.
+  const [big, setBig] = useState(false);
+  const [vh, setVh] = useState(800);
+  useEffect(() => {
+    const fit = () => setVh(window.innerHeight);
+    fit();
+    window.addEventListener("resize", fit);
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement | null)?.closest?.("input,textarea")) return;
+      if (e.key === "f" || e.key === "F") setBig((b) => !b);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => (window.removeEventListener("resize", fit), window.removeEventListener("keydown", onKey));
+  }, []);
+  useEffect(() => {
+    if (!big) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => void (document.body.style.overflow = prev);
+  }, [big]);
   const [mode, setMode] = useState<"daily" | "free">("free");
   useEffect(() => {
     const t = window.setTimeout(() => setSaved(read()), 0);
@@ -133,7 +153,31 @@ export function GamePage() {
           <span className="font-semibold text-ink">{mode === "daily" ? "Today's challenge" : "Free play"}</span>
           <span className="text-muted">{mode === "daily" ? "Fixed rules, your settings are paused" : "Using your settings"}</span>
         </div>
-        <ThreadGame key={mode} autoStart={false} height={420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className="mt-2" />
+        {/* The same game element in both layouts, so going full screen never restarts the round */}
+        <div className={big ? "fixed inset-0 z-[70] flex flex-col bg-paper" : ""} data-testid={big ? "game-fullscreen" : undefined}>
+          {big && (
+            <div className="flex h-14 shrink-0 items-center gap-2 px-4">
+              <span className="text-[16px] font-semibold text-ink">{mode === "daily" ? "Today's challenge" : "Free play"}</span>
+              <button type="button" onClick={() => setSettingsOpen(true)} aria-label="Game settings" className="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink">
+                <Settings size={20} strokeWidth={2} aria-hidden />
+              </button>
+              <button type="button" onClick={() => setBig(false)} className="rounded-full bg-surface px-4 py-2 text-[14px] font-semibold text-ink hover:opacity-90" data-testid="game-exit-fullscreen">
+                Exit full screen
+              </button>
+            </div>
+          )}
+          <div className={big ? "mx-auto w-full max-w-[1000px] flex-1 px-3 pb-3" : ""}>
+            <ThreadGame key={mode} autoStart={false} height={big ? Math.max(320, vh - 56 - 12) : 420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className={big ? "" : "mt-2"} />
+          </div>
+        </div>
+        {!big && (
+          <button type="button" onClick={() => setBig(true)} className="mx-auto mt-3 flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-[13.5px] font-semibold text-ink hover:opacity-90" data-testid="game-fullscreen-open">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+            </svg>
+            Full screen <span className="font-normal text-muted">(F)</span>
+          </button>
+        )}
         <p className="mt-3 text-center text-[12.5px] text-muted">Slide (or use the arrow keys) to catch the key ideas. Dodge the scrolls, grab the gold tips, and watch the walls.</p>
       </div>
     </div>
