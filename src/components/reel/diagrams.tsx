@@ -275,7 +275,9 @@ function FitHeight({ children }: { children: React.ReactNode }) {
     if (!b || !i) return;
     const fit = () => {
       const room = b.clientHeight - 8, h = i.scrollHeight;
-      setScale(h > room && h > 0 ? Math.max(0.5, room / h) : 1);
+      // Shrink to fit, or grow a little (up to 1.2x) when the diagram leaves the stage half empty.
+      const wide = i.scrollWidth, roomW = b.clientWidth;
+      setScale(h > room && h > 0 ? Math.max(0.5, room / h) : h > 0 ? Math.min(1.2, room / h, wide > 0 ? roomW / wide : 1) : 1);
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -285,7 +287,7 @@ function FitHeight({ children }: { children: React.ReactNode }) {
   }, []);
   return (
     <div ref={box} className="flex h-full w-full items-center justify-center overflow-hidden">
-      <div ref={inner} className="flex w-full origin-center justify-center" style={{ transform: scale < 1 ? `scale(${scale})` : undefined }}>
+      <div ref={inner} className="flex w-full origin-center justify-center" style={{ transform: scale !== 1 ? `scale(${scale})` : undefined }}>
         {children}
       </div>
     </div>

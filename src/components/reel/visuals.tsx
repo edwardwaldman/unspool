@@ -118,23 +118,25 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
   const color = (i: number) => (i === 0 ? "#fff" : "var(--thread)");
   if (!figures) {
     const title = fitWord([v.left.title, v.right.title], 262 - 32 - 60 - 16, 32);
+    // Two solid colour blocks, not two bordered cards: the "before" (or first side) muted, the "after" (or second
+    // side) in the reel's colour with dark type, so the change reads at a glance.
     const row = (s: typeof v.left, i: number) => (
       <motion.div
         key={i}
-        initial={{ opacity: 0, y: i === 0 ? -18 : 18 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: i === 0 ? -18 : 18, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ delay: i * 0.3, duration: 0.55, ease }}
-        className="flex w-full items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] px-4 py-5"
-        style={{ borderColor: i === 1 ? "var(--thread)" : "rgba(255,255,255,.12)" }}
+        className="flex w-full items-center gap-4 rounded-[26px] px-5 py-6"
+        style={{ background: i === 1 ? "var(--thread)" : "#1c2622", color: i === 1 ? "#08110e" : "#fff" }}
       >
-        <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[14px]" style={{ background: i === 1 ? "var(--thread)" : "rgba(255,255,255,.1)", color: i === 1 ? "#08110e" : "#fff" }}>
-          <ReelIcon name={s.icon} size={30} strokeWidth={2} />
+        <span className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full" style={{ background: i === 1 ? "#08110e" : "rgba(255,255,255,0.12)", color: i === 1 ? "var(--thread)" : "#fff" }}>
+          <ReelIcon name={s.icon} size={32} strokeWidth={2} />
         </span>
         <div className="min-w-0">
-          <div className="font-hook font-extrabold leading-[1.05] tracking-[-0.02em]" style={{ color: color(i), fontSize: title }}>
+          <div className={`font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${i === 0 && v.mode === "to" ? "opacity-80" : ""}`} style={{ fontSize: title }}>
             {sentence(s.title)}
           </div>
-          {s.sub.trim() && <div className="mt-1 text-[17px] leading-snug text-white/75">{sentence(s.sub)}</div>}
+          {s.sub.trim() && !echoes(s.sub, s.title) && <div className="mt-1 text-[18px] font-medium leading-snug" style={{ opacity: 0.8 }}>{sentence(s.sub)}</div>}
         </div>
       </motion.div>
     );
@@ -177,41 +179,56 @@ function FlowVisual({ v, progress, say }: { v: Extract<Visual, { type: "flow" }>
   // A step lights as the voice reaches it (by its title in the line), not on a fixed clock.
   const cues = cueTimes(say, v.steps.map((s) => s.title));
   const shown = Math.max(1, cues.filter((t) => progress >= t - 0.02).length);
-  // Few steps get big cards: two small cards in a 480px-tall stage left most of the frame empty.
   const big = n <= 3;
-  const title = fitWord(v.steps.map((s) => s.title), 262 - (big ? 32 : 28) - (big ? 60 : 48) - 16, big ? 27 : 20);
+  const title = fitWord(v.steps.map((s) => s.title), 262 - 24 - (big ? 56 : 46) - 16, big ? 30 : 23);
+  // A timeline, not a stack of cards: numbered dots on a line that fills in as the steps are reached.
   return (
-    <div className="relative flex w-full flex-col items-stretch px-1">
+    <div className="relative flex w-full flex-col items-stretch px-2" data-testid="flow">
       {v.steps.map((s, i) => {
         const on = i < shown;
+        const now = i === shown - 1;
+        const dot = big ? 56 : 46;
+        const sub = s.sub.trim() && !echoes(s.sub, s.title) && !v.steps.some((o, j) => j < i && (echoes(s.sub, o.sub) || echoes(s.sub, o.title))) ? s.sub : "";
         return (
-          <div key={i} className="flex flex-col items-stretch">
-            {i > 0 && (
-              <div className={`flex items-center justify-center ${big ? "h-8" : "h-5"}`} style={{ color: on ? "var(--thread)" : "rgba(255,255,255,.35)" }}>
-                <ArrowRight size={big ? 24 : 18} strokeWidth={2.5} className="rotate-90" />
-              </div>
-            )}
+          <div key={i} className="relative flex items-stretch gap-4">
+            <div className="relative flex w-[56px] shrink-0 flex-col items-center">
+              {i > 0 && <span className="absolute -top-1 h-[calc(50%-24px)] w-[4px] rounded-full" style={{ background: on ? "var(--thread)" : "rgba(255,255,255,.16)" }} />}
+              <motion.span
+                initial={{ scale: 0.6, opacity: 0 }}
+                animate={{ scale: now ? 1.08 : 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20, delay: i * 0.08 }}
+                className="relative z-10 my-auto flex items-center justify-center rounded-full font-hook text-[22px] font-extrabold"
+                style={{ width: dot, height: dot, background: on ? "var(--thread)" : "#141c19", color: on ? "#08110e" : "rgba(255,255,255,.6)", boxShadow: now ? "0 0 0 6px color-mix(in srgb, var(--thread) 25%, transparent)" : "inset 0 0 0 2px rgba(255,255,255,.14)" }}
+              >
+                {on ? <ReelIcon name={s.icon} size={big ? 26 : 22} strokeWidth={2.2} /> : i + 1}
+              </motion.span>
+              {i < n - 1 && <span className="absolute -bottom-1 h-[calc(50%-24px)] w-[4px] rounded-full" style={{ background: i + 1 < shown ? "var(--thread)" : "rgba(255,255,255,.16)" }} />}
+            </div>
             <motion.div
-              initial={{ opacity: 0, x: 18 }}
+              initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: on ? 1 : 0.45, x: 0 }}
               transition={{ duration: 0.45, ease, delay: i * 0.05 }}
-              className={`relative flex items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] ${big ? "p-4" : "p-3 pr-4"}`}
-              style={{ borderColor: on && i === shown - 1 ? "var(--thread)" : "rgba(255,255,255,.12)" }}
+              className={`min-w-0 flex-1 ${big ? "py-4" : "py-2.5"}`}
             >
-              <span className="flex shrink-0 items-center justify-center rounded-[14px]" style={{ width: big ? 60 : 48, height: big ? 60 : 48, background: on ? "var(--thread)" : "color-mix(in srgb, var(--thread) 16%, transparent)", color: on ? "#08110e" : "var(--thread)" }}>
-                <ReelIcon name={s.icon} size={big ? 30 : 24} strokeWidth={2} />
-              </span>
-              <div className="min-w-0">
-                <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-thread">Step {i + 1}</div>
-                <div className="font-hook font-extrabold leading-[1.05] tracking-[-0.02em] text-white" style={{ fontSize: title }}>{sentence(s.title)}</div>
-                {s.sub.trim() && <div className={`mt-0.5 leading-snug text-white/75 ${big ? "text-[16px]" : "text-[13px]"}`}>{sentence(s.sub)}</div>}
-              </div>
+              <div className="text-[13px] font-bold uppercase tracking-[0.1em]" style={{ color: on ? "var(--thread)" : "rgba(255,255,255,.5)" }}>Step {i + 1}</div>
+              <div className="font-hook font-extrabold leading-[1.05] tracking-[-0.02em] text-white" style={{ fontSize: title }}>{sentence(s.title)}</div>
+              {sub && <div className={`mt-1 leading-snug text-white/80 ${big ? "text-[18px]" : "text-[15px]"}`}>{sentence(sub)}</div>}
             </motion.div>
           </div>
         );
       })}
     </div>
   );
+}
+
+/** True when a subtitle only repeats its title or another line ("Shape changes" / "Also changes shape"). */
+function echoes(a: string, b: string) {
+  const words = (x: string) => new Set(x.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !["the", "and", "also", "with", "for", "its"].includes(w)));
+  const A = words(a), B = words(b);
+  if (!A.size || !B.size) return false;
+  let same = 0;
+  for (const w of A) if (B.has(w) || B.has(w.replace(/s$/, "")) || B.has(`${w}s`)) same++;
+  return same / A.size >= 0.6;
 }
 
 /** "PAPER · background": the name on its own line and its job under it, instead of one line broken at the dot. */
@@ -222,7 +239,7 @@ function ItemLabel({ label, size = 21 }: { label: string; size?: number }) {
   return (
     <span className="flex min-w-0 flex-col">
       <span className="font-hook font-extrabold leading-[1.05] tracking-[-0.02em] text-white" style={{ fontSize: size }}>{sentence(rest.length ? name : label)}</span>
-      {rest.length > 0 && <span className="mt-1 font-medium leading-tight text-white/70" style={{ fontSize: Math.round(size * 0.62) }}>{sentence(rest.join(", "))}</span>}
+      {rest.length > 0 && <span className="mt-1 font-medium leading-tight text-white/70" style={{ fontSize: Math.max(15, Math.round(size * 0.7)) }}>{sentence(rest.join(", "))}</span>}
     </span>
   );
 }
@@ -253,28 +270,33 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
   const box = n <= 3 ? 60 : n === 4 ? 52 : 46;
   // Big, but a long word ("Stratified", "Assassination") never runs past its card: the row's text room decides.
   const size = fitWord(v.items.map((it) => splitDots(it.label)[0] ?? it.label), 262 - (n <= 3 ? 32 : 28) - box - 16, n <= 3 ? 30 : n === 4 ? 25 : 22);
+  // One panel with a coloured header and divided rows (a cheat sheet), not a stack of separate cards.
   return (
-    <div className="flex w-full flex-col gap-2.5 px-1">
-      <div className="flex items-center gap-2 px-1 font-hook text-[15px] font-extrabold uppercase tracking-[0.06em] text-thread">
-        <span className="h-[3px] w-5 bg-thread" />
-        {v.title}
+    <div className="w-full px-1" data-testid="list">
+      <div className="overflow-hidden rounded-[26px] bg-[#0a100e]/[0.95] shadow-[0_16px_40px_rgba(0,0,0,0.4)]" style={{ boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--thread) 40%, transparent), 0 16px 40px rgba(0,0,0,.4)" }}>
+        {v.title && (
+          <div className="flex items-center gap-2 px-5 py-3 font-hook text-[16px] font-extrabold uppercase tracking-[0.06em] text-[#08110e]" style={{ background: "var(--thread)" }}>
+            {v.title}
+          </div>
+        )}
+        {v.items.map((it, i) => {
+          const now = i === said - 1;
+          return (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: i < said ? 1 : 0.55, x: 0 }}
+              transition={{ duration: 0.4, ease, delay: progress < 0.05 ? i * 0.08 : 0 }}
+              className={`relative flex items-center gap-4 ${n <= 3 ? "px-5 py-4" : "px-4 py-3"} ${i > 0 ? "border-t border-white/[0.08]" : ""}`}
+              style={{ background: now ? "color-mix(in srgb, var(--thread) 12%, transparent)" : undefined }}
+            >
+              {now && <span className="absolute inset-y-2 left-0 w-[5px] rounded-r-full" style={{ background: "var(--thread)" }} />}
+              <ItemTile icon={it.icon} label={it.label} color={it.color} box={box} lit={now} />
+              <ItemLabel label={it.label} size={size} />
+            </motion.div>
+          );
+        })}
       </div>
-      {v.items.map((it, i) => {
-        const now = i === said - 1;
-        return (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: i < said ? 1 : 0.5, x: 0, scale: now ? 1.03 : 1 }}
-            transition={{ duration: 0.4, ease, delay: progress < 0.05 ? i * 0.08 : 0 }}
-            className={`flex items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] ${n <= 3 ? "px-4 py-4" : "px-3.5 py-3"}`}
-            style={{ borderColor: now ? "var(--thread)" : "rgba(255,255,255,.12)", boxShadow: now ? "0 0 28px color-mix(in srgb, var(--thread) 35%, transparent)" : undefined }}
-          >
-            <ItemTile icon={it.icon} label={it.label} color={it.color} box={box} lit={now} />
-            <ItemLabel label={it.label} size={size} />
-          </motion.div>
-        );
-      })}
     </div>
   );
 }
@@ -285,32 +307,37 @@ function IconsVisual({ v }: { v: Extract<Visual, { type: "icons" }> }) {
   // 130px ("f of x near" / "7" broken over two lines at 18px) in a row a third of the stage tall.
   // Two rows get bigger type and taller cards (they sat at 28px with half the stage empty below them).
   const wordSize = fitWord(v.items.map((it) => it.label), 262 - 32 - (v.items.length <= 2 ? 64 : 56) - 16, v.items.length <= 2 ? 34 : 28);
+  // Big round badges with the words beside them and a dotted line between: no cards (lists and steps have those).
   if (!v.items.some((it) => it.color))
     return (
-      <div className="relative flex w-full flex-col items-stretch px-1">
-        {v.items.map((it, i) => (
-          <div key={i} className="flex flex-col items-stretch">
-            {i > 0 && (
-              <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.45 - 0.15 }} className="flex h-10 items-center pl-[34px] text-white/60">
-                {v.arrow ? <ArrowRight size={26} strokeWidth={2.25} className="rotate-90" /> : null}
+      <div className="relative flex w-full flex-col items-stretch px-2" data-testid="icons">
+        {v.items.map((it, i) => {
+          const last = i === v.items.length - 1;
+          const disc = v.items.length <= 2 ? 84 : 70;
+          return (
+            <div key={i} className="flex flex-col items-stretch">
+              {i > 0 && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.45 - 0.15 }} className="flex h-9 items-center" style={{ paddingLeft: disc / 2 - 2 }}>
+                  <span className="h-full border-l-[4px] border-dotted" style={{ borderColor: v.arrow ? "var(--thread)" : "rgba(255,255,255,.25)" }} />
+                </motion.div>
+              )}
+              <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.45, duration: 0.45, ease }} className="flex items-center gap-4">
+                <motion.span
+                  initial={{ scale: 0.5 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 16, delay: i * 0.45 }}
+                  className="flex shrink-0 items-center justify-center rounded-full"
+                  style={{ width: disc, height: disc, background: last ? "var(--thread)" : "rgba(255,255,255,0.1)", color: last ? "#08110e" : "var(--thread)", boxShadow: last ? "0 0 0 8px color-mix(in srgb, var(--thread) 18%, transparent)" : "inset 0 0 0 2px rgba(255,255,255,.16)" }}
+                >
+                  <ReelIcon name={it.icon} size={Math.round(disc * 0.46)} strokeWidth={2} />
+                </motion.span>
+                <span className={`min-w-0 font-hook font-extrabold leading-[1.08] tracking-[-0.02em] ${it.label.length <= 16 && /[=()0-9→<>^√]/.test(it.label) ? "whitespace-nowrap" : ""}`} style={{ color: last ? "var(--thread)" : "#fff", fontSize: wordSize }}>
+                  {sentence(it.label)}
+                </span>
               </motion.div>
-            )}
-            <motion.div
-              initial={{ opacity: 0, x: -14 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: i * 0.45, duration: 0.45, ease }}
-              className={`flex items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] px-4 ${v.items.length <= 2 ? "py-5" : "py-3.5"}`}
-              style={{ borderColor: i === v.items.length - 1 ? "var(--thread)" : "rgba(255,255,255,.12)" }}
-            >
-              <ItemTile icon={it.icon} label={it.label} color="" box={v.items.length <= 2 ? 64 : 56} lit={i === v.items.length - 1} />
-              {/* A short formula ("lim f(x) = 7") never breaks; the stage scales it to fit instead. Words wrap: kept on one
-                  line, "Swap the text" ran out of its card and was cut off at the frame's edge. */}
-              <span className={`min-w-0 font-hook font-extrabold leading-[1.08] tracking-[-0.02em] ${it.label.length <= 16 && /[=()0-9→<>^√]/.test(it.label) ? "whitespace-nowrap" : ""}`} style={{ color: i === v.items.length - 1 ? "var(--thread)" : "#fff", fontSize: wordSize }}>
-                {sentence(it.label)}
-              </span>
-            </motion.div>
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
     );
   return (

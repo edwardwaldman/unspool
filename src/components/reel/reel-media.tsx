@@ -59,6 +59,7 @@ const ALLOW_3D = process.env.NEXT_PUBLIC_REEL_3D === "1";
 const GUIDE_TYPES = new Set<string>(["bigword", "stat", "equation", "emoji"]);
 
 export function ReelMedia({
+  index,
   active,
   onScreen = false,
   playing,
@@ -176,7 +177,7 @@ export function ReelMedia({
           </motion.div>
         </AnimatePresence>
         {/* A person beside the simpler visuals, reacting to the beat: a reel with people in it, not only boxes. */}
-        {stage && !stage.bare && GUIDE_TYPES.has(stage.visual.type) && <Guide mood={mood} />}
+        {stage && !stage.bare && GUIDE_TYPES.has(stage.visual.type) && <Guide mood={mood} who={`guide-${index}`} />}
       </div>
         </>
       )}

@@ -160,7 +160,7 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
 }
 
 /** The small guide who stands beside a simple visual and reacts to the beat (waves at the hook, worries at a warning). */
-export function Guide({ mood }: { mood?: Mood }) {
+export function Guide({ mood, who = "unspool-guide" }: { mood?: Mood; /** Picks the person, so each reel has its own guide. */ who?: string }) {
   const pose: Pose = mood === "hot" ? "wave" : mood === "warn" ? "worried" : mood === "win" ? "cheer" : "point";
   const face: Face = mood === "warn" ? "worried" : mood === "hot" ? "surprised" : "happy";
   return (
@@ -171,7 +171,7 @@ export function Guide({ mood }: { mood?: Mood }) {
       transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 }}
       aria-hidden
     >
-      <Person2D who="unspool-guide" pose={pose} face={face} size={150} />
+      <Person2D who={who} pose={pose} face={face} size={150} />
     </motion.div>
   );
 }
@@ -190,7 +190,7 @@ export function Doodles({ seedKey }: { seedKey: string }) {
   ];
   // Side margins and the strip under the top bar only, so a doodle never sits on a card, the captions or the side buttons.
   const spots = [
-    [2, 15], [90, 13], [3, 34], [91, 30], [2, 52], [44, 11.5], [20, 12.5], [70, 12],
+    [2, 15], [90, 13], [3, 34], [91, 30], [2, 52], [1, 70],
   ];
   return (
     <div className="pointer-events-none absolute inset-0 z-[4] text-[color:var(--thread)]" aria-hidden>

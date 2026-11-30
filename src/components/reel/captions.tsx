@@ -56,11 +56,13 @@ export function Captions({ text, words, fraction, variant = "spotlight" }: { tex
   let current = 0;
   for (let i = 0; i < Math.min(words.length, list.length); i++) if (words[i] <= fraction) current = i;
   const chunk = chunks.find((c) => c.includes(current)) ?? chunks[0] ?? [];
+  // A long phrase steps down a size so it stays at three lines (it ran to four over the anatomy diagrams).
+  const chunkChars = chunk.reduce((n, k) => n + list[k].text.length + 1, 0);
 
   return (
     <p
       className={`text-center font-hook leading-[1.3] tracking-[-0.015em] text-white [text-wrap:balance] ${variant === "clean" ? "font-bold" : "font-extrabold"}`}
-      style={{ textShadow: variant === "clean" ? "0 1px 3px rgba(0,0,0,.7)" : variant === "spotlight" ? "0 0 2px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.75)" : "0 2px 0 rgba(0,0,0,.6)", fontSize: variant === "spotlight" ? "min(32px, 7.8cqw, 4.2cqh)" : "min(30px, 7.2cqw, 3.9cqh)" }}
+      style={{ textShadow: variant === "clean" ? "0 1px 3px rgba(0,0,0,.7)" : variant === "spotlight" ? "0 0 2px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.75)" : "0 2px 0 rgba(0,0,0,.6)", fontSize: chunkChars > 44 ? (variant === "spotlight" ? "min(27px, 6.6cqw, 3.6cqh)" : "min(26px, 6.3cqw, 3.4cqh)") : variant === "spotlight" ? "min(32px, 7.8cqw, 4.2cqh)" : "min(30px, 7.2cqw, 3.9cqh)" }}
       aria-live="off"
     >
       {chunk.map((i) => {

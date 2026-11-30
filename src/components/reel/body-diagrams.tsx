@@ -10,8 +10,8 @@ type Anatomy = Extract<Visual, { type: "anatomy" }>;
 type Cycle = Extract<Visual, { type: "cycle" }>;
 
 const ACCENT = "var(--thread)";
-const FAINT = "rgba(255,255,255,0.14)";
-const LINE = "rgba(255,255,255,0.28)";
+const FAINT = "rgba(255,255,255,0.26)";
+const LINE = "rgba(255,255,255,0.45)";
 
 /** Where each organ sits on the 200 x 330 body, and how it's drawn. */
 const ORGAN: Record<Anatomy["parts"][number]["organ"], { x: number; y: number; draw: (fill: string) => React.ReactNode }> = {
@@ -53,8 +53,8 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
   return (
     <div className="flex w-full flex-col items-center px-[4cqw]" data-testid="anatomy">
       {v.title && <div className="mb-[2cqw] text-center font-hook text-[6cqw] font-extrabold uppercase leading-tight text-white">{v.title}</div>}
-      <svg viewBox="-66 4 332 322" className="w-full max-w-[100cqw]" style={{ fontFamily: "var(--font-hook, inherit)" }} aria-hidden>
-        <path d={BODY} fill="rgba(255,255,255,0.06)" stroke={LINE} strokeWidth="1.6" />
+      <svg viewBox="-58 6 316 318" className="w-full max-w-[104cqw]" style={{ fontFamily: "var(--font-hook, inherit)" }} aria-hidden>
+        <path d={BODY} fill="rgba(255,255,255,0.11)" stroke={LINE} strokeWidth="2" />
         {/* every part involved, faint until its turn */}
         {v.parts.map((p, k) => (
           <g key={`f${k}`} opacity={lit(k) ? 0 : 1}>
@@ -65,7 +65,7 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
           const o = ORGAN[p.organ];
           const on = lit(k);
           const left = sides[k] === "l";
-          const lx = left ? -62 : 262;
+          const lx = left ? -54 : 254;
           const y = ys[k];
           return (
             <g key={k}>

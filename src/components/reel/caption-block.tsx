@@ -7,8 +7,6 @@ import { track } from "../analytics/track";
 
 const TIKTOK = SOCIALS.find((s) => s.name === "TikTok")?.href ?? "https://www.tiktok.com/@unspoolcc";
 
-const plain = (t: string) => t.replace(/[*#^~]/g, "");
-
 /** "#apstats #studytok": a tag from the document's name, plus the study tag. */
 function hashtags(doc: string) {
   const words = doc.replace(/\.[a-z0-9]{2,5}$/i, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 1 && !/^(the|and|for|of|to|a|an|test|practice|notes|pdf)$/.test(w));
@@ -20,7 +18,7 @@ function hashtags(doc: string) {
  * Bottom-left block, exactly as in the demo reels: the unspool account with a Follow button, a caption (the
  * reel's hook and hashtags; tap to read the summary), and the "Original audio" line.
  */
-export function CaptionBlock({ title, hook, docName, summary, sensitive }: { title: string; hook: string; docName: string; summary: string; sensitive?: boolean }) {
+export function CaptionBlock({ title, docName, summary, sensitive }: { title: string; /** Kept for callers; no longer shown (the hook is already the first line said). */ hook?: string; docName: string; summary: string; sensitive?: boolean }) {
   const [open, setOpen] = useState(false);
   const [following, setFollowing] = useState(false);
   return (
@@ -62,7 +60,9 @@ export function CaptionBlock({ title, hook, docName, summary, sensitive }: { tit
           </>
         ) : (
           <>
-            {plain(hook)} {hashtags(docName)}
+            {/* The reel's name (the hook is already the first thing said and shown; repeating it here on every
+                screen read as filler). Tap for the summary. */}
+            <span className="font-semibold">{sentenceCase(title)}</span> <span className="text-white/70">· tap for the summary</span> {hashtags(docName)}
           </>
         )}
       </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Person2D } from "./people-2d";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { COLOR_VAR, markupWords } from "@/lib/markup";
@@ -123,11 +124,11 @@ function Sticker({ text, color, delay }: { text: string; color: string; delay: n
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, scale: 1.55, rotate: -14, y: 6 }}
-      animate={{ opacity: 1, scale: 1, rotate: -4, y: 0 }}
+      initial={reduce ? false : { opacity: 0, scale: 1.4, y: 6 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 700, damping: 30, mass: 0.8, delay }}
       // The tag is the first frame's headline: big, not a 16px label (a phone viewer decides in a second).
-      className="relative max-w-[300px] shrink-0 px-4 py-2 text-center font-hook font-extrabold leading-[1.02] tracking-[-0.02em]"
+      className="relative max-w-[300px] shrink-0 rounded-[18px] px-5 py-2.5 text-center font-hook font-extrabold leading-[1.02] tracking-[-0.02em] shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
       style={{ background: color, color: INK, fontSize: text.length <= 14 ? 34 : text.length <= 24 ? 28 : 22 }}
     >
       {sentenceCase(text)}
@@ -308,19 +309,34 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
       className="relative flex h-40 w-40 shrink-0 items-center justify-center"
       aria-hidden
     >
-      {/* A soft glowing disc with a slowly turning dashed ring, instead of a flat square outline */}
-      <span className="absolute -inset-6 rounded-full" style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${color} 30%, transparent), color-mix(in srgb, ${color} 12%, transparent) 55%, transparent 100%)` }} />
-      <motion.svg className="absolute inset-0" viewBox="0 0 160 160" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }} aria-hidden>
-        <circle cx="80" cy="80" r="74" fill="none" stroke={color} strokeOpacity="0.55" strokeWidth="2" strokeDasharray="3 9" strokeLinecap="round" />
-      </motion.svg>
+      {/* A solid disc in the reel's colour with the subject's icon in dark ink, three dots circling it, and a person
+          waving beside it: the opener used to be a thin icon in a dashed circle, generic and mostly empty. */}
+      <span className="absolute -inset-8 rounded-full" style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${color} 28%, transparent), transparent)` }} />
+      <motion.span
+        className="absolute inset-2 rounded-full"
+        style={{ background: color, boxShadow: `0 18px 40px rgba(0,0,0,.4), 0 0 0 10px color-mix(in srgb, ${color} 18%, transparent)` }}
+        animate={reduce ? undefined : { scale: [1, 1.04, 1] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      />
+      {!reduce && (
+        <motion.svg className="absolute -inset-5" viewBox="0 0 200 200" animate={{ rotate: 360 }} transition={{ duration: 9, repeat: Infinity, ease: "linear" }} aria-hidden>
+          <circle cx="100" cy="6" r="6" fill={color} />
+          <circle cx="182" cy="140" r="4.5" fill={color} opacity="0.8" />
+          <circle cx="22" cy="146" r="3.5" fill={color} opacity="0.6" />
+        </motion.svg>
+      )}
       <motion.div
         key={pulse}
+        className="relative"
         initial={pulse && !reduce ? { scale: 1.22, rotate: -6 } : false}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 500, damping: 12 }}
-        style={{ color }}
+        style={{ color: INK }}
       >
-        <ReelIcon name={icon} size={82} strokeWidth={1.9} />
+        <ReelIcon name={icon} size={78} strokeWidth={2.1} />
+      </motion.div>
+      <motion.div className="absolute -left-[30px] -bottom-[34px] z-10" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7, type: "spring", stiffness: 260, damping: 20 }}>
+        <Person2D who={`hook-${icon}`} pose="wave" face="surprised" size={108} />
       </motion.div>
       <span className="absolute left-1/2 top-1/2">
         <HitBurst pulse={pulse} radius={84} />
