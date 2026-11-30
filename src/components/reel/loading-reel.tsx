@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import type { SpoolDTO } from "@/lib/spool-types";
-import type { UploadState } from "../upload/upload-store";
+import { useLaunching, type UploadState } from "../upload/upload-store";
 import { reelAccent, reelVars } from "./accent";
 import { ParticleField } from "./particle-field";
 import { ThreadGame } from "./thread-game";
@@ -95,6 +95,7 @@ export function LoadingReel({
   onRetry?: () => void;
   bottomInset: number;
 }) {
+  const launching = useLaunching();
   const reels = spool?.reels ?? [];
   const isError = failed || spool?.status === "failed" || upload?.phase === "error";
   const errorText = upload?.error ?? spool?.error ?? "Something went wrong.";
@@ -196,7 +197,8 @@ export function LoadingReel({
 
       {/* Something to watch while it's made: the document turning into reels */}
       {/* Something to do while it's made: the catch-the-key-ideas mini game */}
-      {!isError && <div className="relative z-10"><ThreadGame /></div>}
+      {/* The game waits for the "Unspooling" card to finish: it used to start (and score, and lose lives) underneath it. */}
+      {!isError && <div className="relative z-10">{launching ? <div className="mt-6 h-[250px]" aria-hidden /> : <ThreadGame />}</div>}
       {!isError && (
         <div className="relative z-10 mt-6 grid grid-cols-4 gap-1.5">
           {STAGES.map((s, i) => (
