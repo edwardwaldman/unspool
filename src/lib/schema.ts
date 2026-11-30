@@ -114,6 +114,20 @@ export const VisualSchema = z.discriminatedUnion("type", [
       .describe("1-4 body parts, in the order they matter (they light up one after another)"),
   }),
   z.object({
+    type: z.literal("people"),
+    title: z.string().describe('short line above them, e.g. "TWO DRIVERS"; or ""'),
+    people: z
+      .array(
+        z.object({
+          label: z.string().describe('who they are, 1-3 words, e.g. "MAYA", "THE MANAGER", "YOU"'),
+          pose: z.enum(["idle", "wave", "point", "think", "cheer", "worried", "explain"]),
+          face: z.enum(["happy", "neutral", "worried", "surprised"]),
+          says: z.string().describe('a short speech bubble, at most 8 words, e.g. "I drove 120 miles!"; or ""'),
+        }),
+      )
+      .describe("1-3 people"),
+  }),
+  z.object({
     type: z.literal("cycle"),
     title: z.string().describe('short line in the middle of the loop, e.g. "THE STRESS LOOP"; or ""'),
     steps: z.array(z.object({ title: z.string().describe("1-3 words"), sub: z.string().describe('2-5 words; or ""') })).describe("3-6 steps that loop back to the first"),
@@ -211,7 +225,7 @@ export type VisualType = Visual["type"] | "quiz" | "outro";
 export type Beat = Omit<z.infer<typeof BeatSchema>, "image_prompt" | "scene" | "mood"> & { image_prompt?: string; scene?: SceneSpec; mood?: Mood };
 export type GraphVisual = Extract<Visual, { type: "graph" }>;
 /** Full-frame diagram visuals: drawn flat over the whole stage, never inside the 3D scene. */
-export const DIAGRAM_TYPES = new Set<string>(["graph", "equation", "emoji", "swatch", "compare", "specimen", "typeset", "anatomy", "cycle"]);
+export const DIAGRAM_TYPES = new Set<string>(["graph", "equation", "emoji", "swatch", "compare", "specimen", "typeset", "anatomy", "cycle", "people"]);
 export type ReelScript = Omit<z.infer<typeof ReelScriptSchema>, "beats"> & { beats: Beat[] };
 export type HighlightColor = z.infer<typeof ColorSchema>;
 export type Stat = z.infer<typeof StatSchema>;
@@ -463,6 +477,10 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     if (v.type === "anatomy") {
       const parts = v.parts.filter((p) => (ORGANS as readonly string[]).includes(p.organ)).slice(0, 4).map((p) => ({ ...p, label: clip(p.label, 22), note: clip(p.note, 36) }));
       return parts.length ? { ...b, visual: { ...v, title: clip(v.title, 36), parts } } : word(v.title || "THE BODY");
+    }
+    if (v.type === "people") {
+      const people = v.people.slice(0, 3).map((pp) => ({ ...pp, label: clip(pp.label, 20), says: clip(pp.says, 60) }));
+      return people.length ? { ...b, visual: { ...v, title: clip(v.title, 36), people } } : word(v.title || "PEOPLE");
     }
     if (v.type === "cycle") {
       const steps = v.steps.slice(0, 6).map((st) => ({ title: clip(st.title, 20), sub: clip(st.sub, 32) }));

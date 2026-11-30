@@ -6,6 +6,7 @@ import { compileExpr } from "@/lib/expr";
 import type { GraphVisual, Mood, Visual } from "@/lib/schema";
 import { CompareVisual, SpecimenVisual, SwatchVisual, TypesetVisual } from "./design-visuals";
 import { AnatomyVisual, CycleVisual } from "./body-diagrams";
+import { PeopleVisual } from "./people-2d";
 
 // Full-frame "explainer" visuals (as in hand-made study reels): plotted graphs on a dark grid panel,
 // a big equation header, and a big emoji prop. Drawn flat over the whole stage, never in the 3D scene.
@@ -313,6 +314,8 @@ export function DiagramStage({ visual, progress }: { visual: Visual; progress: n
         <AnatomyVisual v={visual} progress={progress} />
       ) : visual.type === "cycle" ? (
         <CycleVisual v={visual} progress={progress} />
+      ) : visual.type === "people" ? (
+        <PeopleVisual v={visual} progress={progress} />
       ) : null}
       </FitHeight>
     </div>

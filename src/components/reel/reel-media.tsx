@@ -1,5 +1,6 @@
 "use client";
 
+import { Doodles, Guide } from "./people-2d";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -54,6 +55,8 @@ function useSceneColors() {
  * (via `videoRef`): it plays, pauses and seeks it, and reads its clock.
  */
 const ALLOW_3D = process.env.NEXT_PUBLIC_REEL_3D === "1";
+/** Visuals with room beside them for the guide (the wide ones, lists and diagrams fill the frame). */
+const GUIDE_TYPES = new Set<string>(["bigword", "stat", "equation", "emoji", "hook"]);
 
 export function ReelMedia({
   active,
@@ -156,6 +159,8 @@ export function ReelMedia({
       ) : (
         <>
       {!diagram && <ParticleField active={active && playing} pulse={pulse} />}
+      {/* Doodles around the edges (new ones each beat): a produced look rather than a lone box on black. */}
+      {stage && !stage.bare && <Doodles seedKey={stageKey} />}
       {/* Behind the quiz card the last flat graphic fades out (its list or card peeked out above the question). */}
       <div className={`absolute inset-x-0 z-[5] flex items-center justify-center transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`} style={stageBox}>
         <AnimatePresence mode="popLayout" initial={false}>
@@ -170,6 +175,8 @@ export function ReelMedia({
             {stage ? <VisualStage {...stage} /> : null}
           </motion.div>
         </AnimatePresence>
+        {/* A person beside the simpler visuals, reacting to the beat: a reel with people in it, not only boxes. */}
+        {stage && !stage.bare && GUIDE_TYPES.has(stage.visual.type) && <Guide mood={mood} />}
       </div>
         </>
       )}

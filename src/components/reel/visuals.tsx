@@ -676,6 +676,7 @@ function StageInner({ visual, script, progress, last, pulse = 0, say }: StagePro
     case "typeset":
     case "anatomy":
     case "cycle":
+    case "people":
       return <DiagramStage visual={visual} progress={progress} />;
     case "quiz":
       return null;
