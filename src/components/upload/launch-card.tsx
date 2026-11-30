@@ -53,11 +53,10 @@ export function LaunchCard() {
             className="w-full max-w-[350px] rounded-[28px] bg-surface px-6 pb-6 pt-7 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
           >
             <div className="flex items-center gap-3.5">
-              {/* the Unspool logo inside a turning ring */}
-              <div className="relative h-12 w-12 shrink-0">
-                <motion.span className="absolute inset-0 rounded-full border-[3px] border-thread/20 border-t-thread" animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
-                {/* eslint-disable-next-line @next/next/no-img-element -- a tiny static app icon */}
-                <img src="/apple-touch-icon-180.png" alt="" width={32} height={32} className="absolute inset-[8px] h-8 w-8 rounded-[8px]" />
+              {/* a spool unwinding */}
+              <div className="relative h-11 w-11 shrink-0">
+                <motion.span className="absolute inset-0 rounded-full border-[4px] border-thread/25 border-t-thread" animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
+                <span className="absolute inset-[15px] rounded-full bg-thread" />
               </div>
               <div className="min-w-0">
                 <div className="font-display text-[21px] leading-tight text-ink">Unspooling</div>
@@ -116,20 +115,24 @@ function SearchPanel({ query, step }: { query: string; step: number }) {
           const read = step >= 1 + r * 0.75;
           return (
             <motion.div key={r} initial={{ opacity: 0, y: 4 }} animate={{ opacity: found ? 1 : 0.25, y: 0 }} transition={{ delay: r * 0.18 + 0.2, duration: 0.3 }} className="flex items-center gap-2.5">
-              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${read ? "bg-thread/20 text-thread" : "bg-white/[0.06] text-white/40"}`}>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+              {/* a site's favicon: a little page in a coloured tile */}
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px]" style={{ background: read ? ["#3b5bdb33", "#e8590c33", "#2b8a3e33", "#9c36b533"][r] : "rgba(255,255,255,.06)", color: read ? ["#91a7ff", "#ffa94d", "#8ce99a", "#e599f7"][r] : "rgba(255,255,255,.4)" }}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
+                  <path d="M14 3v5h5M9 13h6M9 17h4" />
                 </svg>
               </span>
-              {/* the line runs right across while it loads; once read, the kind of site shows at the end */}
               <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <motion.span className="h-2 rounded-full bg-white/15" initial={{ width: "18%" }} animate={{ width: read ? `${[70, 58, 76, 52][r]}%` : found ? "100%" : "40%", opacity: found && !read ? [0.5, 1, 0.5] : 1 }} transition={{ width: { duration: 0.6, ease: "easeOut" }, opacity: { duration: 1.2, repeat: found && !read ? Infinity : 0 } }} />
+                {/* the blurred title line ends in the site's kind (.org, .edu...) */}
+                <span className="flex items-center gap-1.5">
+                  <motion.span className="h-2 rounded-full bg-white/15" style={{ width: `${[62, 50, 68, 44][r]}%` }} animate={found && !read ? { opacity: [0.5, 1, 0.5] } : { opacity: 1 }} transition={{ duration: 1.2, repeat: found && !read ? Infinity : 0 }} />
+                  <span className={`shrink-0 font-mono text-[10.5px] leading-none ${found ? "text-white/45" : "text-white/15"}`}>{[".org", ".edu", ".com", ".gov"][r]}</span>
+                </span>
                 <span className="h-1.5 rounded-full bg-white/[0.07]" style={{ width: `${[52, 70, 46, 60][r]}%` }} />
               </span>
               {read && (
-                <motion.span initial={{ opacity: 0, x: 6 }} animate={{ opacity: 1, x: 0 }} className="shrink-0 font-mono text-[11px] font-semibold text-thread">
-                  {[".org", ".edu", ".com", ".gov"][r]}
+                <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-[11px] font-semibold text-thread">
+                  read
                 </motion.span>
               )}
             </motion.div>
