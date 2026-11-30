@@ -42,6 +42,8 @@ export function NavLoader() {
         // Not in the game (taps there are play), not on disabled buttons or ones that opt out.
         if (btn.disabled || btn.closest("[data-no-loader],[data-testid='thread-game']")) return;
         // Menus, toggles, fold-outs and close buttons just open, flip or close: no sweep for those.
+        // Upload, + and camera buttons just open the file picker or camera: no sweep.
+        if (/upload|add a document|photo|camera|snap/i.test(`${btn.getAttribute("aria-label") ?? ""} ${btn.textContent ?? ""}`)) return;
         if (btn.matches("[role='switch'],[role='radio'],[role='tab'],[aria-expanded],[aria-haspopup],[aria-label='Menu'],[aria-label^='Close'],[aria-label^='Back'],[data-no-press]")) return;
         window.clearTimeout(tickTimer.current);
         setTick((t) => t + 1);
