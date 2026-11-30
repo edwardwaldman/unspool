@@ -369,7 +369,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         {ctaButton("ml-auto")}
       </div>
       {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}
-      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[100px] [@media(min-height:620px)]:sticky [@media(min-height:620px)]:top-0 [@media(min-height:620px)]:h-[100svh] [@media(min-height:620px)]:overflow-hidden lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
+      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[100px] [@media(min-height:620px)]:justify-center [@media(min-height:620px)]:pb-[47px] [@media(min-height:620px)]:pt-[64px] [@media(min-height:620px)]:sticky [@media(min-height:620px)]:top-0 [@media(min-height:620px)]:h-[100svh] [@media(min-height:620px)]:overflow-hidden lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
       <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
         <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
         {ctaButton("ml-auto")}
@@ -383,7 +383,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
           {copy.subline}
         </p>
         {/* Phones: kept small so the + and the topic box fit above in-app browser toolbars (TikTok, Instagram) */}
-        <div className="mt-1 w-full max-w-[300px] lg:mt-8 lg:max-w-[560px]">
+        <div className={`mt-1 w-full lg:mt-8 lg:max-w-[560px] ${copy.demoHero ? "max-w-[340px] [@media(min-height:740px)]:max-w-[380px]" : "max-w-[300px]"}`}>
           <AdAnimation docTitle={copy.docTitle} reels={copy.reels} />
         </div>
         {copy.demoHero && copy.cta ? (
