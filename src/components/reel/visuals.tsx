@@ -15,11 +15,11 @@ import { cueTimes, fitWord, flagOf, isNumber, sentenceCase, splitDots } from "./
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
-// (set on the frame), sits on the flat tinted backdrop, and uses flat, square, bordered panels.
+// (set on the frame), sits on the flat tinted backdrop, and uses solid, rounded, bordered panels.
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const TEXT_SHADOW = { textShadow: "0 2px 0 rgba(0,0,0,.45)" };
-const glass = "border border-white/[0.16] bg-black/40 backdrop-blur-[2px]";
+const glass = "rounded-[16px] border border-white/[0.16] bg-[#0a100e]/[0.9] backdrop-blur-[2px]";
 
 function colorOf(c: HighlightColor | undefined) {
   return COLOR_VAR[c ?? "primary"];
@@ -109,7 +109,7 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       transition={{ delay: 0.2, duration: 0.4, ease }}
-      className="absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center border-[3px] font-hook text-[15px] font-extrabold text-[#08110e]"
+      className="absolute left-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] font-hook text-[15px] font-extrabold text-[#08110e]"
       style={{ background: "var(--thread)", borderColor: "var(--paper)" }}
     >
       {v.mode === "vs" ? "vs" : <ArrowRight size={20} strokeWidth={2.5} className={vertical ? "rotate-90" : undefined} />}
@@ -124,10 +124,10 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
         initial={{ opacity: 0, y: i === 0 ? -18 : 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: i * 0.3, duration: 0.55, ease }}
-        className="flex w-full items-center gap-4 border-2 bg-black/45 px-4 py-5"
+        className="flex w-full items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] px-4 py-5"
         style={{ borderColor: i === 1 ? "var(--thread)" : "rgba(255,255,255,.12)" }}
       >
-        <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center" style={{ background: i === 1 ? "var(--thread)" : "rgba(255,255,255,.1)", color: i === 1 ? "#08110e" : "#fff" }}>
+        <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[14px]" style={{ background: i === 1 ? "var(--thread)" : "rgba(255,255,255,.1)", color: i === 1 ? "#08110e" : "#fff" }}>
           <ReelIcon name={s.icon} size={30} strokeWidth={2} />
         </span>
         <div className="min-w-0">
@@ -195,10 +195,10 @@ function FlowVisual({ v, progress, say }: { v: Extract<Visual, { type: "flow" }>
               initial={{ opacity: 0, x: 18 }}
               animate={{ opacity: on ? 1 : 0.45, x: 0 }}
               transition={{ duration: 0.45, ease, delay: i * 0.05 }}
-              className={`relative flex items-center gap-4 border-2 bg-black/45 ${big ? "p-4" : "p-3 pr-4"}`}
+              className={`relative flex items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] ${big ? "p-4" : "p-3 pr-4"}`}
               style={{ borderColor: on && i === shown - 1 ? "var(--thread)" : "rgba(255,255,255,.12)" }}
             >
-              <span className="flex shrink-0 items-center justify-center" style={{ width: big ? 60 : 48, height: big ? 60 : 48, background: on ? "var(--thread)" : "color-mix(in srgb, var(--thread) 16%, transparent)", color: on ? "#08110e" : "var(--thread)" }}>
+              <span className="flex shrink-0 items-center justify-center rounded-[14px]" style={{ width: big ? 60 : 48, height: big ? 60 : 48, background: on ? "var(--thread)" : "color-mix(in srgb, var(--thread) 16%, transparent)", color: on ? "#08110e" : "var(--thread)" }}>
                 <ReelIcon name={s.icon} size={big ? 30 : 24} strokeWidth={2} />
               </span>
               <div className="min-w-0">
@@ -233,7 +233,7 @@ function ItemTile({ icon, label, color, box, lit }: { icon: string; label: strin
   if (color) return <span className="shrink-0 rounded-[10px]" style={{ width: box, height: box, background: color, boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.16)" }} />;
   return (
     <span
-      className="flex shrink-0 items-center justify-center transition-colors duration-300"
+      className="flex shrink-0 items-center justify-center rounded-[14px] transition-colors duration-300"
       style={{ width: box, height: box, background: flag ? "transparent" : lit ? "var(--thread)" : "color-mix(in srgb, var(--thread) 16%, transparent)", color: lit ? "#08110e" : "var(--thread)" }}
     >
       {flag ? <span style={{ fontSize: box * 0.82, lineHeight: 1 }}>{flag}</span> : <ReelIcon name={icon} size={Math.round(box * 0.5)} strokeWidth={2} />}
@@ -267,7 +267,7 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: i < said ? 1 : 0.5, x: 0, scale: now ? 1.03 : 1 }}
             transition={{ duration: 0.4, ease, delay: progress < 0.05 ? i * 0.08 : 0 }}
-            className={`flex items-center gap-4 border-2 bg-black/45 ${n <= 3 ? "px-4 py-4" : "px-3.5 py-3"}`}
+            className={`flex items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] ${n <= 3 ? "px-4 py-4" : "px-3.5 py-3"}`}
             style={{ borderColor: now ? "var(--thread)" : "rgba(255,255,255,.12)", boxShadow: now ? "0 0 28px color-mix(in srgb, var(--thread) 35%, transparent)" : undefined }}
           >
             <ItemTile icon={it.icon} label={it.label} color={it.color} box={box} lit={now} />
@@ -299,7 +299,7 @@ function IconsVisual({ v }: { v: Extract<Visual, { type: "icons" }> }) {
               initial={{ opacity: 0, x: -14 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.45, duration: 0.45, ease }}
-              className={`flex items-center gap-4 border-2 bg-black/45 px-4 ${v.items.length <= 2 ? "py-5" : "py-3.5"}`}
+              className={`flex items-center gap-4 rounded-[20px] border-2 bg-[#0a100e]/[0.94] shadow-[0_10px_30px_rgba(0,0,0,0.35)] px-4 ${v.items.length <= 2 ? "py-5" : "py-3.5"}`}
               style={{ borderColor: i === v.items.length - 1 ? "var(--thread)" : "rgba(255,255,255,.12)" }}
             >
               <ItemTile icon={it.icon} label={it.label} color="" box={v.items.length <= 2 ? 64 : 56} lit={i === v.items.length - 1} />
@@ -451,7 +451,7 @@ export function QuizCard({
         initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -1.5 }}
         animate={wrong && !reduce ? { opacity: 1, y: 0, scale: 1, rotate: 0, x: [0, -10, 9, -6, 4, 0] } : { opacity: 1, y: 0, scale: 1, rotate: 0 }}
         transition={wrong ? { duration: 0.45 } : { type: "spring", stiffness: 260, damping: 20 }}
-        className="relative w-full overflow-visible border bg-black/55 p-4 backdrop-blur-md"
+        className="relative w-full overflow-visible rounded-[22px] border bg-[#0a100e]/[0.92] p-4 shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-md"
         style={{ borderColor: right ? "var(--sage)" : wrong ? "var(--coral)" : "rgba(255,255,255,.16)", boxShadow: right ? "0 0 40px color-mix(in srgb, var(--sage) 45%, transparent)" : wrong ? "0 0 40px color-mix(in srgb, var(--coral) 40%, transparent)" : "0 18px 50px rgba(0,0,0,.45)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -475,7 +475,7 @@ export function QuizCard({
             initial={{ scale: 0, rotate: -20 }}
             animate={{ scale: 1, rotate: -4 }}
             transition={{ type: "spring", stiffness: 420, damping: 14, delay: 0.1 }}
-            className="inline-block bg-thread px-2.5 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-paper"
+            className="inline-block rounded-full bg-thread px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-paper"
           >
             ⚡ Quick check
           </motion.span>
@@ -521,7 +521,7 @@ export function QuizCard({
                 whileTap={{ scale: 0.96 }}
                 // A spring can't run three keyframes (the [1, 1.05, 1] pop threw a page error): the pop is a short tween.
                 transition={{ delay: revealed ? 0 : 0.2 + i * 0.1, type: "spring", stiffness: 300, damping: 22, scale: { duration: 0.35, ease: "easeOut" } }}
-                className="flex items-center gap-3 border px-3 py-2.5 text-left text-[15px] font-semibold text-white transition-colors enabled:hover:bg-white/[0.12]"
+                className="flex items-center gap-3 rounded-[14px] border px-3 py-3 text-left text-[15.5px] font-semibold text-white transition-colors enabled:hover:bg-white/[0.12]"
                 style={{
                   borderColor: tone ?? "rgba(255,255,255,.16)",
                   background: tone ? `color-mix(in srgb, ${tone} 22%, transparent)` : "rgba(255,255,255,.04)",

@@ -59,7 +59,7 @@ export function Captions({ text, words, fraction, variant = "spotlight" }: { tex
 
   return (
     <p
-      className={`text-center font-hook leading-[1.3] tracking-[-0.015em] text-white ${variant === "clean" ? "font-bold" : "font-extrabold"}`}
+      className={`text-center font-hook leading-[1.3] tracking-[-0.015em] text-white [text-wrap:balance] ${variant === "clean" ? "font-bold" : "font-extrabold"}`}
       style={{ textShadow: variant === "clean" ? "0 1px 3px rgba(0,0,0,.7)" : variant === "spotlight" ? "0 0 2px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.75)" : "0 2px 0 rgba(0,0,0,.6)", fontSize: variant === "spotlight" ? "min(32px, 7.8cqw, 4.2cqh)" : "min(30px, 7.2cqw, 3.9cqh)" }}
       aria-live="off"
     >
@@ -73,7 +73,7 @@ export function Captions({ text, words, fraction, variant = "spotlight" }: { tex
             className="mx-[0.13em] inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out"
             style={
               variant === "spotlight"
-                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.55, transform: isNow ? "scale(1.04)" : undefined }
+                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.7, transform: isNow ? "scale(1.04)" : undefined }
                 : variant === "clean"
                 ? { color: isNow ? "var(--thread)" : w.color ? COLOR_VAR[w.color] : "#fff", opacity: spoken ? 1 : 0.72 }
                 : variant === "karaoke"

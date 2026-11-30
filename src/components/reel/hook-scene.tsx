@@ -362,8 +362,9 @@ export function HookScene({ icon, tag, color, pulse, progress }: { icon: string;
       transition={{ duration: 0.34, times: [0, 0.01, 0.35, 0.7, 1], delay: 0.33 }}
     >
       <Sticker text={tag} color={color} delay={0.2} />
-      <div className="relative flex justify-center" style={{ height: natural * scale, width: 240 * scale }}>
-        <div className="absolute left-1/2 top-0 origin-top" style={{ transform: `translateX(-50%) scale(${scale})` }}>
+      {/* 25% bigger than it used to be: the opener's picture should fill the frame, not sit small under the tag */}
+      <div className="relative flex justify-center" style={{ height: natural * scale * 1.25, width: 240 * scale * 1.25 }}>
+        <div className="absolute left-1/2 top-0 origin-top" style={{ transform: `translateX(-50%) scale(${scale * 1.25})` }}>
           {soup ? <SoupStage pulse={pulse} salt={progress > 0.8} /> : <IconScene icon={icon} color={color} pulse={pulse} />}
         </div>
       </div>
@@ -377,7 +378,8 @@ function SoupStage({ pulse, salt }: { pulse: number; salt: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [accent, setAccent] = useState("#d3f05a");
   useEffect(() => setAccent(threadHex(ref.current)), []);
-  if (reduce) return <SoupScene pulse={pulse} salt={salt} />;
+  // Every reel is flat 2D now: the soup stays the flat drawing (the 3D one is kept for NEXT_PUBLIC_REEL_3D=1).
+  if (reduce || process.env.NEXT_PUBLIC_REEL_3D !== "1") return <SoupScene pulse={pulse} salt={salt} />;
   return (
     <div ref={ref} className="h-[196px] w-[240px]" aria-hidden>
       <Soup3D accent={accent} pulse={pulse} salt={salt} />

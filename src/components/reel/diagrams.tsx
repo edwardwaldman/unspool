@@ -222,8 +222,8 @@ export function EquationHeader({ v, progress }: { v: Extract<Visual, { type: "eq
           </span>
         ))}
       </motion.div>
-      {v.note && <motion.div {...show(0.3)} className={`mt-6 max-w-[88%] text-[14px] uppercase leading-tight ${bold} text-white`}>{v.note}</motion.div>}
-      {v.ask && <motion.div {...show(0.55)} className={`mt-6 text-[18px] ${bold}`} style={{ color: YELLOW }}>{v.ask}</motion.div>}
+      {v.note && <motion.div {...show(0.3)} className={`mt-6 max-w-[88%] text-[17px] leading-tight [text-wrap:balance] ${bold} text-white`}>{v.note}</motion.div>}
+      {v.ask && <motion.div {...show(0.55)} className={`mt-6 text-[22px] ${bold}`} style={{ color: YELLOW }}>{v.ask.charAt(0).toUpperCase() + v.ask.slice(1)}</motion.div>}
     </div>
   );
 }

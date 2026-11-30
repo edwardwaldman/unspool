@@ -117,11 +117,13 @@ type People = Extract<Visual, { type: "people" }>;
 /** People in the beat: side by side, each with a label under them and an optional speech bubble that pops up in turn. */
 export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
   const n = v.people.length;
-  const size = n === 1 ? 210 : n === 2 ? 170 : 132;
+  const size = n === 1 ? 300 : n === 2 ? 236 : 172;
   return (
     <div className="flex w-full flex-col items-center px-[4cqw]" data-testid="people">
       {v.title && <div className="mb-[3cqw] text-center font-hook text-[6cqw] font-extrabold uppercase leading-tight text-white">{v.title}</div>}
-      <div className="flex w-full items-end justify-center gap-[4cqw]">
+      <div className="relative flex w-full items-end justify-center gap-[4cqw]">
+        {/* a soft floor under them, so they stand somewhere instead of floating in the dark */}
+        <span aria-hidden className="pointer-events-none absolute bottom-[7cqw] left-1/2 h-[14cqw] w-[92cqw] -translate-x-1/2 rounded-[50%]" style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--thread) 22%, transparent), transparent)" }} />
         {v.people.map((p, k) => {
           const shown = progress >= (k / Math.max(1, n)) * 0.5;
           const talking = p.says && progress >= 0.12 + (k * 0.6) / n;
@@ -139,7 +141,7 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
                     initial={{ opacity: 0, scale: 0.6, y: 8 }}
                     animate={talking ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.6, y: 8 }}
                     transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                    className="relative mb-[2cqw] max-w-[44cqw] rounded-[3.5cqw] bg-white px-[3cqw] py-[2cqw] text-center text-[3.8cqw] font-bold leading-tight text-[#111]"
+                    className="relative mb-[2cqw] min-w-[26cqw] max-w-[46cqw] rounded-[3.5cqw] bg-white px-[3.2cqw] py-[2.2cqw] text-center text-[4.4cqw] font-bold leading-tight text-[#111] [text-wrap:balance]"
                     style={{ transformOrigin: "50% 100%" }}
                   >
                     {p.says}
@@ -148,7 +150,7 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
                 )}
               </div>
               <Person2D who={p.label || `p${k}`} pose={p.pose} face={p.face} size={size} />
-              {p.label && <div className="mt-[2cqw] rounded-full bg-black/45 px-[3cqw] py-[1cqw] text-center font-hook text-[3.6cqw] font-extrabold uppercase tracking-wide text-white">{p.label}</div>}
+              {p.label && <div className="mt-[2cqw] rounded-full border-2 border-[color:var(--thread)] bg-[#0a100e]/90 px-[3.4cqw] py-[1.2cqw] text-center font-hook text-[4.2cqw] font-extrabold uppercase tracking-wide text-[color:var(--thread)]">{p.label}</div>}
             </motion.div>
           );
         })}
@@ -163,13 +165,13 @@ export function Guide({ mood }: { mood?: Mood }) {
   const face: Face = mood === "warn" ? "worried" : mood === "hot" ? "surprised" : "happy";
   return (
     <motion.div
-      className="pointer-events-none absolute bottom-[9cqh] left-[3cqw] z-[6]"
+      className="pointer-events-none absolute bottom-[4cqh] left-[1cqw] z-[6]"
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 }}
       aria-hidden
     >
-      <Person2D who="unspool-guide" pose={pose} face={face} size={82} />
+      <Person2D who="unspool-guide" pose={pose} face={face} size={150} />
     </motion.div>
   );
 }
@@ -186,25 +188,25 @@ export function Doodles({ seedKey }: { seedKey: string }) {
     <path key="a" d="M3 18C8 6 16 6 21 10m0 0l-5-1m5 1l-2 5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />,
     <path key="t" d="M12 3l9 16H3z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />,
   ];
-  // Edge spots only, so a doodle never sits behind the visual or the captions.
+  // Side margins and the strip under the top bar only, so a doodle never sits on a card, the captions or the side buttons.
   const spots = [
-    [6, 15], [84, 14], [3, 36], [90, 32], [8, 60], [86, 55],
+    [2, 15], [90, 13], [3, 34], [91, 30], [2, 52], [44, 11.5], [20, 12.5], [70, 12],
   ];
   return (
     <div className="pointer-events-none absolute inset-0 z-[4] text-[color:var(--thread)]" aria-hidden>
       {spots.map(([x, y], i) => {
         const shape = shapes[(n + i * 5) % shapes.length];
-        const size = 18 + ((n >> (i + 2)) % 4) * 6;
+        const size = 26 + ((n >>> (i + 2)) % 4) * 9;
         return (
           <motion.svg
             key={`${seedKey}-${i}`}
             viewBox="0 0 24 24"
             width={size}
             height={size}
-            className="absolute opacity-[0.28]"
+            className="absolute opacity-[0.32]"
             style={{ left: `${x}%`, top: `${y}%` }}
             initial={{ opacity: 0, scale: 0.4, rotate: -20 }}
-            animate={reduce ? { opacity: 0.28, scale: 1, rotate: 0 } : { opacity: 0.28, scale: 1, rotate: [0, 8, 0], y: [0, -6, 0] }}
+            animate={reduce ? { opacity: 0.32, scale: 1, rotate: 0 } : { opacity: 0.32, scale: 1, rotate: [0, 8, 0], y: [0, -6, 0] }}
             transition={{ opacity: { duration: 0.4, delay: i * 0.06 }, scale: { duration: 0.4, delay: i * 0.06 }, rotate: { duration: 4 + i, repeat: Infinity }, y: { duration: 3 + i * 0.5, repeat: Infinity } }}
           >
             {shape}

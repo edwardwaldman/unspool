@@ -56,7 +56,7 @@ function useSceneColors() {
  */
 const ALLOW_3D = process.env.NEXT_PUBLIC_REEL_3D === "1";
 /** Visuals with room beside them for the guide (the wide ones, lists and diagrams fill the frame). */
-const GUIDE_TYPES = new Set<string>(["bigword", "stat", "equation", "emoji", "hook"]);
+const GUIDE_TYPES = new Set<string>(["bigword", "stat", "equation", "emoji"]);
 
 export function ReelMedia({
   active,
