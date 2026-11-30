@@ -76,4 +76,6 @@ export type ViewerDTO = {
   email: string | null;
   subscribed: boolean;
   usage?: UsageDTO | null;
+  /** At least one reel of theirs is made (the "All spools" tab only shows from then on). */
+  madeReel?: boolean;
 };

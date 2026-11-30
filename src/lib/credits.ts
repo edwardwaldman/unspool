@@ -226,6 +226,20 @@ export async function refundReel(reelId: string) {
 
 /** The client view of the viewer, with their usage meter. */
 export async function viewerDTO(viewer: import("./viewer").Viewer): Promise<import("./spool-types").ViewerDTO> {
-  const usage = viewer.userId ? await usageFor(entitlementFor(viewer.profile), viewer.profile).catch(() => null) : null;
-  return { signedIn: Boolean(viewer.userId), email: viewer.email, subscribed: viewer.subscribed, usage };
+  const [usage, madeReel] = await Promise.all([
+    viewer.userId ? usageFor(entitlementFor(viewer.profile), viewer.profile).catch(() => null) : null,
+    viewer.userId ? hasMadeReel(viewer.userId) : Promise.resolve(false),
+  ]);
+  return { signedIn: Boolean(viewer.userId), email: viewer.email, subscribed: viewer.subscribed, usage, madeReel };
+}
+
+/** Has any of this account's reels been made yet? (On a lookup error, say yes: never hide the tab by mistake.) */
+async function hasMadeReel(userId: string) {
+  const { count, error } = await adminClient()
+    .from("reels")
+    .select("id, documents!inner(user_id)", { count: "exact", head: true })
+    .eq("status", "ready")
+    .eq("documents.user_id", userId)
+    .limit(1);
+  return error ? true : (count ?? 0) > 0;
 }

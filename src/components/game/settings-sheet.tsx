@@ -35,7 +35,7 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
       {note && <p className="mt-1.5 text-[12px] text-muted">{note}</p>}
     </div>
   );
-  const toggle = (key: "sound" | "walls" | "powerups" | "sway" | "fog" | "mirror" | "autoRestart" | "crushers", label: string, sub: string) => (
+  const toggle = (key: "sound" | "walls" | "powerups" | "sway" | "fog" | "mirror" | "autoRestart" | "crushers" | "invincible", label: string, sub: string) => (
     <button type="button" role="switch" aria-checked={s[key]} onClick={() => setGameSettings({ [key]: !s[key] })} className="flex w-full items-center justify-between gap-3 py-3 text-left">
       <span>
         <span className="block text-[14.5px] font-medium text-ink">{label}</span>
@@ -83,6 +83,7 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
               {toggle("sway", "Wobbly ideas", "Ideas sway side to side later on")}
               {toggle("fog", "Fog", "The top is hidden, so ideas appear late")}
               {toggle("mirror", "Mirror controls", "Left is right, right is left")}
+              {toggle("invincible", "Invincible", "Nothing costs a life. Practice only: doesn't count towards your best")}
               {section("Controls and sound")}
               {choice("keySpeed", "Arrow key speed", [["slow", "Slow"], ["normal", "Normal"], ["fast", "Fast"]])}
               {toggle("sound", "Sound effects", "Blips, chimes and the game-over tune")}

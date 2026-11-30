@@ -129,7 +129,7 @@ export function Feed({
   const [index, setIndex] = useState(initialIndex);
   const router = useRouter();
   // "Are you sure?" before leaving for the Studio while this document is still being unspooled.
-  const [leaving, setLeaving] = useState(false);
+  const [leaving, setLeaving] = useState<string | false>(false); // where they were heading
   const cur = items[index];
   const working = Boolean(
     cur &&
@@ -289,10 +289,23 @@ export function Feed({
           ) : (
             <span className={tab === "doc" ? "text-white" : "text-white/60"}>This doc</span>
           )}
-          <span className="h-3.5 w-px bg-white/30" />
-          <Link href="/feed" className={tab === "all" ? "text-white" : "text-white/60"}>
-            All spools
-          </Link>
+          {/* "All spools" only once they have a reel made (a first-timer tapped it mid-load and lost their reel) */}
+          {(tab === "all" || viewer?.madeReel || items.some((it) => it.reel?.status === "ready")) && (
+            <>
+              <span className="h-3.5 w-px bg-white/30" />
+              <Link
+                href="/feed"
+                onClick={(e) => {
+                  if (!working || tab === "all") return;
+                  e.preventDefault();
+                  setLeaving("/feed");
+                }}
+                className={tab === "all" ? "text-white" : "text-white/60"}
+              >
+                All spools
+              </Link>
+            </>
+          )}
         </div>
         {/* Phones: a way out of the reels, back to the Studio ("/" shows it when signed in). Desktop has the side nav. */}
         <Link
@@ -301,7 +314,7 @@ export function Feed({
           onClick={(e) => {
             if (!working) return;
             e.preventDefault();
-            setLeaving(true);
+            setLeaving("/");
           }}
           className="pointer-events-auto absolute left-4 top-3 text-white lg:hidden"
           data-testid="feed-home"
@@ -322,7 +335,7 @@ export function Feed({
               <button type="button" onClick={() => setLeaving(false)} className="min-h-[46px] rounded-full bg-thread text-[15px] font-semibold text-paper">
                 Stay
               </button>
-              <button type="button" onClick={() => router.push("/")} className="min-h-[46px] rounded-full border border-line text-[15px] font-semibold text-ink">
+              <button type="button" onClick={() => router.push(leaving || "/")} className="min-h-[46px] rounded-full border border-line text-[15px] font-semibold text-ink">
                 Leave
               </button>
             </div>

@@ -2,7 +2,7 @@
 
 import { Check, Settings } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { track } from "../analytics/track";
 import { ThreadGame } from "../reel/thread-game";
 import { dailyFor } from "./daily";
@@ -36,6 +36,8 @@ export function GamePage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   // Full screen: the game fills the window (with a slim bar of its own on top), keeping the round in progress.
   const [big, setBig] = useState(false);
+  const [gameMode, setGameMode] = useState<"idle" | "play" | "paused" | "over">("idle");
+  const playingRef = useRef(false);
   const [vh, setVh] = useState(800);
   useEffect(() => {
     const fit = () => setVh(window.innerHeight);
@@ -43,11 +45,15 @@ export function GamePage() {
     window.addEventListener("resize", fit);
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement | null)?.closest?.("input,textarea")) return;
-      if (e.key === "f" || e.key === "F") setBig((b) => !b);
+      // F goes into full screen any time, but only comes out of it while no round is running (pause first).
+      if (e.key === "f" || e.key === "F") setBig((b) => (b && playingRef.current ? b : !b));
     };
     window.addEventListener("keydown", onKey);
     return () => (window.removeEventListener("resize", fit), window.removeEventListener("keydown", onKey));
   }, []);
+  useEffect(() => {
+    playingRef.current = gameMode === "play";
+  }, [gameMode]);
   useEffect(() => {
     if (!big) return;
     const prev = document.body.style.overflow;
@@ -156,18 +162,25 @@ export function GamePage() {
         {/* The same game element in both layouts, so going full screen never restarts the round */}
         <div className={big ? "fixed inset-0 z-[70] flex flex-col bg-paper" : ""} data-testid={big ? "game-fullscreen" : undefined}>
           {big && (
-            <div className="flex h-14 shrink-0 items-center gap-2 px-4">
+            // Mid-round the bar has no buttons, so a stray click can't knock you out; pause to get them back.
+            <div className={`flex h-14 shrink-0 items-center gap-2 px-4 ${gameMode === "play" ? "pointer-events-none" : ""}`}>
               <span className="text-[16px] font-semibold text-ink">{mode === "daily" ? "Today's challenge" : "Free play"}</span>
-              <button type="button" onClick={() => setSettingsOpen(true)} aria-label="Game settings" className="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink">
-                <Settings size={20} strokeWidth={2} aria-hidden />
-              </button>
-              <button type="button" onClick={() => setBig(false)} className="rounded-full bg-surface px-4 py-2 text-[14px] font-semibold text-ink hover:opacity-90" data-testid="game-exit-fullscreen">
-                Exit full screen
-              </button>
+              {gameMode === "play" ? (
+                <span className="ml-auto text-[12.5px] text-muted">Pause (P) to exit full screen</span>
+              ) : (
+                <>
+                  <button type="button" onClick={() => setSettingsOpen(true)} aria-label="Game settings" className="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink">
+                    <Settings size={20} strokeWidth={2} aria-hidden />
+                  </button>
+                  <button type="button" onClick={() => setBig(false)} className="rounded-full bg-surface px-4 py-2 text-[14px] font-semibold text-ink hover:opacity-90" data-testid="game-exit-fullscreen">
+                    Exit full screen
+                  </button>
+                </>
+              )}
             </div>
           )}
           <div className={big ? "mx-auto w-full max-w-[1000px] flex-1 px-3 pb-3" : ""}>
-            <ThreadGame key={mode} autoStart={false} height={big ? Math.max(320, vh - 56 - 12) : 420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className={big ? "" : "mt-2"} />
+            <ThreadGame key={mode} autoStart={false} onMode={setGameMode} height={big ? Math.max(320, vh - 56 - 12) : 420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className={big ? "" : "mt-2"} />
           </div>
         </div>
         {!big && (

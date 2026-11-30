@@ -29,6 +29,8 @@ export type GameSettings = {
   autoRestart: boolean;
   /** Crusher bars that fall with a gap: be under the gap or lose a life. */
   crushers: boolean;
+  /** Nothing costs a life (for practice). Rounds don't count towards your best. */
+  invincible: boolean;
 };
 
 const KEY = "unspool_game_settings";
@@ -47,6 +49,7 @@ export const DEFAULT_GAME_SETTINGS: GameSettings = {
   mirror: false,
   autoRestart: true,
   crushers: true,
+  invincible: false,
 };
 const CHANGED = "unspool:game-settings";
 
@@ -109,6 +112,7 @@ export type Rules = {
   /** Crusher bars fall (from this score on). */
   crushers: boolean;
   crushFrom: number;
+  invincible: boolean;
 };
 
 export function rulesFromSettings(s: GameSettings): Rules {
@@ -128,5 +132,6 @@ export function rulesFromSettings(s: GameSettings): Rules {
     badBoost: 0,
     crushers: s.crushers,
     crushFrom: 10,
+    invincible: s.invincible,
   };
 }

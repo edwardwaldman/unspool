@@ -78,7 +78,10 @@ export function ThreadGame({
   className = "mt-6",
   rules,
   autoStart = true,
+  onMode,
 }: {
+  /** Told whenever a round starts, pauses or ends (the Game page hides its full-screen buttons mid-round). */
+  onMode?: (mode: "idle" | "play" | "paused" | "over") => void;
   /** The loading screen starts by itself; the Game page waits for its Start button. */
   autoStart?: boolean;
   height?: number;
@@ -103,6 +106,11 @@ export function ThreadGame({
   const maxLives = view.lives;
   const area = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"idle" | "play" | "paused" | "over">("idle");
+  const onModeRef = useRef(onMode);
+  useEffect(() => {
+    onModeRef.current = onMode;
+  }, [onMode]);
+  useEffect(() => onModeRef.current?.(mode), [mode]);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [best, setBest] = useState(0);
@@ -182,7 +190,9 @@ export function ThreadGame({
     return () => (window.removeEventListener("keydown", onKey), document.removeEventListener("visibilitychange", onHide));
   }, [mode]);
 
-  // Keyboards: the left and right arrows (or A and D) slide the spool.
+  // Keyboards: the left and right arrows (or A and D) slide the spool. While the keys are in use, a mouse that
+  // drifts over the game doesn't take the spool back (it did, so the arrows seemed to stop working).
+  const lastKey = useRef(0);
   useEffect(() => {
     const dir = (k: string) => (k === "ArrowLeft" || k === "a" || k === "A" ? -1 : k === "ArrowRight" || k === "d" || k === "D" ? 1 : 0);
     const held = new Set<number>();
@@ -192,6 +202,7 @@ export function ThreadGame({
       if (!d || (e.target as HTMLElement | null)?.closest?.("input,textarea")) return;
       e.preventDefault();
       held.add(d);
+      lastKey.current = Date.now();
       sync();
     };
     const up = (e: KeyboardEvent) => {
@@ -307,7 +318,7 @@ export function ThreadGame({
           const safe = Math.abs(st.sx - c.gapX) <= c.gapW / 2 - half * 0.6;
           if (!safe) {
             st.streak = 0;
-            st.lives -= 1;
+            if (!rr.invincible) st.lives -= 1;
             setLives(st.lives);
             sfx.miss();
             setPop({ id: c.id, x: st.sx, good: false, label: "crushed!" });
@@ -345,7 +356,7 @@ export function ThreadGame({
             else sfx.catch(st.streak);
           } else {
             st.streak = 0;
-            st.lives -= 1;
+            if (!rr.invincible) st.lives -= 1;
             setLives(st.lives);
             sfx.miss();
           }
@@ -362,7 +373,7 @@ export function ThreadGame({
         cancelAnimationFrame(raf);
         const secs = Math.round((Date.now() - st.started) / 1000);
         track("game_over", `${st.score} pts, ${secs}s`);
-        const b = Math.max(readBest(), st.score);
+        const b = rr.invincible ? readBest() : Math.max(readBest(), st.score);
         try {
           localStorage.setItem(BEST_KEY, String(b));
         } catch {}
@@ -405,7 +416,11 @@ export function ThreadGame({
         s.current.chasing = true; // a tap: travel there, don't teleport
         move(e.clientX);
       }}
-      onPointerMove={(e) => mode === "play" && move(e.clientX)}
+      onPointerMove={(e) => {
+        if (mode !== "play") return;
+        if (e.pointerType === "mouse" && (s.current.keys || Date.now() - lastKey.current < 2500) && e.buttons === 0) return;
+        move(e.clientX);
+      }}
       onClick={(e) => e.stopPropagation()}
       className={`relative ${className} ${mode === "play" ? "touch-none" : "touch-pan-y"} select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25`}
       style={{ height: H }}
@@ -430,7 +445,7 @@ export function ThreadGame({
       )}
       {/* score */}
       <div className="absolute left-3 top-2.5 font-mono text-[13px] text-white/80">
-        <span className="font-bold text-thread">{score}</span> pts{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
+        <span className="font-bold text-thread">{score}</span> pts{view.invincible && !rules ? <span className="ml-2 rounded-full bg-[#72c7ff]/20 px-1.5 text-[11px] font-semibold text-[#72c7ff]">invincible</span> : null}{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
       </div>
       {(mode === "play" || mode === "paused") && (
         <div className="absolute right-3 top-1.5 z-10 flex gap-1 text-[22px] leading-none" aria-label={`${lives} of ${maxLives} lives left`}>
