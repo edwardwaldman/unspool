@@ -73,18 +73,44 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   const timerUp = !spool.nextFreeUnlockAt || left === 0;
   const canFree = timerUp && !capped && reel === nextReel;
 
+  // Callbacks kept in a ref, so a parent re-render never restarts (and re-sends) the unlock below.
+  const latest = useRef({ onClose, setErr, freePerDay: usage.freePerDay });
+  useEffect(() => {
+    latest.current = { onClose, setErr, freePerDay: usage.freePerDay };
+  });
   // Timer is up and they opened the next reel: unlock it (the server checks again) and generate it now.
   useEffect(() => {
     if (!open || !canFree || tried.current) return;
     tried.current = true;
     setUnlocking(true);
-    unlockReels(spool.id, "free").then((r) => {
+    // The phone's clock can run a second or two ahead of the server's, so the server may still say "wait" right as
+    // the countdown hits zero. Keep asking for a little while instead of giving up silently (the reel only started
+    // after scrolling away and back, which reopened this and asked again).
+    let cancelled = false;
+    let timer = 0;
+    const attempt = (n: number) =>
+      unlockReels(spool.id, "free").then((r) => {
+        if (cancelled) return;
+        if (r.status === "wait" && n < 12) {
+          timer = window.setTimeout(() => attempt(n + 1), 2500);
+          return;
+        }
+        setUnlocking(false);
+        const { onClose: close, setErr: fail, freePerDay } = latest.current;
+        if (r.status === "ok") close();
+        else if (r.status === "cap") fail(`You've used today's ${freePerDay} free reels.`);
+        else if (r.status === "wait") fail("Almost ready. Try again in a few seconds.");
+        else fail(r.error ?? "Couldn't unlock this reel.");
+      });
+    void attempt(0);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      // Closed mid-retry: let the next open try again.
+      tried.current = false;
       setUnlocking(false);
-      if (r.status === "ok") onClose();
-      else if (r.status === "cap") setErr(`You've used today's ${usage.freePerDay} free reels.`);
-      else if (r.status !== "wait") setErr(r.error ?? "Couldn't unlock this reel.");
-    });
-  }, [open, canFree, spool.id, onClose, setErr, usage.freePerDay]);
+    };
+  }, [open, canFree, spool.id]);
 
   if (!open) return null;
   const unlockAll = () => (usage.trialEligible ? go("trial", { kind: "trial" }) : go("plus", { kind: "subscription", tier: "plus" }));

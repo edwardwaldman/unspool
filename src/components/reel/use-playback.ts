@@ -142,7 +142,15 @@ export function usePlayback(opts: {
   record?: boolean;
 }): Playback {
   const { script, active, silent, hold, record } = opts;
-  const audio = silent ? undefined : opts.audio;
+  // The spool page polls while later reels are still being made, and every poll hands over a new audio object with
+  // the same clips. Keep the previous one while its clips are unchanged, so the reel doesn't drop and reload every
+  // clip mid-play every few seconds (that tore playback apart and let voices overlap).
+  const audioSig = silent || !opts.audio ? "" : JSON.stringify(Object.entries(opts.audio).map(([k, v]) => [k, v.url ?? ""]).sort());
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the clips themselves, not the object's identity
+  const audio = useMemo(() => (silent ? undefined : opts.audio), [audioSig, silent]);
+  // The phone's own voice only for a reel that has no voiceover at all, never for one clip that's missing or still
+  // arriving (it started reading over the real voice on a brand-new reel whose clips landed a moment later).
+  const voiceless = !audio || Object.values(audio).every((a) => !a?.url);
   const prefs = usePrefs();
   const segments = useMemo(() => buildSegments(script), [script]);
   const timeline = opts.video?.timeline;
@@ -359,7 +367,7 @@ export function usePlayback(opts: {
         });
         return;
       }
-      if (!silent && !record && p.deviceVoice && !p.muted && canSpeak()) {
+      if (!silent && !record && voiceless && p.deviceVoice && !p.muted && canSpeak()) {
         const u = new SpeechSynthesisUtterance(segments[i].speech);
         u.rate = 1.08 * rateOf(p);
         u.onend = () => {
@@ -374,7 +382,7 @@ export function usePlayback(opts: {
         window.speechSynthesis.speak(u);
       }
     },
-    [segments, silent, record, vt, block, yieldSound],
+    [segments, silent, record, vt, block, yieldSound, voiceless],
   );
 
   const startSeg = useCallback(

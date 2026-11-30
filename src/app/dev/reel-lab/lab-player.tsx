@@ -1,10 +1,46 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Feed } from "@/components/reel/feed";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import type { ReelScript } from "@/lib/schema";
 
-export function LabPlayer({ script, gate = false }: { script: ReelScript; gate?: boolean }) {
+/** A short tone as a WAV data URI (dev only): lets the lab test real <audio> playback without a voice service. */
+function tone(freq: number, seconds = 2.5) {
+  const rate = 8000, n = Math.floor(rate * seconds);
+  const buf = new Uint8Array(44 + n);
+  const dv = new DataView(buf.buffer);
+  const w = (o: number, t: string) => [...t].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); dv.setUint32(4, 36 + n, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, rate, true); dv.setUint32(28, rate, true); dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); w(36, "data"); dv.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) buf[44 + i] = 128 + Math.round(40 * Math.sin((2 * Math.PI * freq * i) / rate));
+  let bin = "";
+  buf.forEach((b) => (bin += String.fromCharCode(b)));
+  return `data:audio/wav;base64,${btoa(bin)}`;
+}
+
+export function LabPlayer({ script, gate = false, multi = false }: { script: ReelScript; gate?: boolean; /** Three reels with tone "voices", to test that only one plays. */ multi?: boolean }) {
+  // ?multi=1 re-creates the reels every 2 s, like the spool page's polling while later reels are still being made.
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (!multi) return;
+    const t = setInterval(() => setTick((n) => n + 1), 2000);
+    return () => clearInterval(t);
+  }, [multi]);
+  if (multi) {
+    void tick;
+    const keys = [...script.beats.map((_, i) => `b${i}`), "quiz_q", "quiz_a", "outro"];
+    const reels = [1, 2, 3].map((n) => ({
+      id: `lab-${n}`, index: n, title: script.title, hook: "", status: "ready" as const, locked: false, script: { ...script, index: n },
+      audio: Object.fromEntries(keys.map((k, j) => [k, { url: tone(220 * n + j * 10), duration: 2.5, words: [] }])),
+    }));
+    const sp = { ...SAMPLE_SPOOL, id: "lab", demo: false, title: script.title, totalReels: 3, freeReels: 3, reels };
+    return (
+      <div style={{ height: "100dvh" }}>
+        <Feed items={reels.map((r) => ({ key: r.id, spool: sp, reel: r }))} viewer={null} tab="doc" />
+      </div>
+    );
+  }
   const spool = { ...SAMPLE_SPOOL, id: "lab", demo: false, title: script.title, totalReels: 1, freeReels: 1, reels: [{ id: "lab-1", index: script.index, title: script.title, hook: "", status: "ready" as const, locked: false, script }] };
   return (
     <div style={{ height: "100dvh" }}>
