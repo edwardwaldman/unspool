@@ -478,7 +478,7 @@ export function ThreadGame({
       )}
       {/* score */}
       <div className="absolute left-3 top-2.5 font-mono text-[13px] text-white/80">
-        <span className="font-bold text-thread">{score}</span> pts{view.invincible && !rules ? <span className="ml-2 rounded-full bg-[#72c7ff]/20 px-1.5 text-[11px] font-semibold text-[#72c7ff]">invincible</span> : null}{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
+        <span className="font-bold text-thread">{score}</span> {score === 1 ? "pt" : "pts"}{view.invincible && !rules ? <span className="ml-2 rounded-full bg-[#72c7ff]/20 px-1.5 text-[11px] font-semibold text-[#72c7ff]">invincible</span> : null}{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
       </div>
       {(mode === "play" || mode === "paused") && (
         <div className="absolute right-3 top-1.5 z-10 flex gap-1 text-[22px] leading-none" aria-label={`${lives} of ${maxLives} lives left`}>
@@ -524,7 +524,7 @@ export function ThreadGame({
           {mode === "paused" ? (
             <>
               <div className="font-display text-[24px] leading-tight text-white">Paused</div>
-              <div className="mt-1 text-[13px] text-white/70">{score} pts so far. {autoStart ? "Tap anywhere or press P to carry on." : "Press Resume or P to carry on."}</div>
+              <div className="mt-1 text-[13px] text-white/70">{score} {score === 1 ? "point" : "points"} so far. {autoStart ? "Tap anywhere or press P to carry on." : "Press Resume or P to carry on."}</div>
             </>
           ) : mode === "over" ? (
             <>

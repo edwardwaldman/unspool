@@ -97,7 +97,7 @@ export function GamePage() {
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </Link>
-        <span className="text-[16px] font-semibold text-ink">Game</span>
+        <h1 className="text-[16px] font-semibold text-ink">Game</h1>
         <button type="button" onClick={() => setSettingsOpen(true)} aria-label="Game settings" className="-mr-2 ml-auto flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink" data-testid="game-settings-open">
           <Settings size={20} strokeWidth={2} aria-hidden />
         </button>

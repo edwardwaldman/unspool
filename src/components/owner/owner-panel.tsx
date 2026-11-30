@@ -55,8 +55,8 @@ const ago = (iso: string | null) => {
   return `${Math.round(s / 86400)}d ago`;
 };
 const TIERS = ["free", "plus", "pro", "ultra"] as const;
-const card = "border border-line bg-surface p-5";
-const scroll = "mt-3 overflow-y-auto border border-line bg-paper/40";
+const card = "rounded-[20px] border border-line bg-surface p-5";
+const scroll = "mt-3 overflow-y-auto rounded-[14px] border border-line bg-paper/40";
 
 /** 3m 12s / 45s / 1h 4m. */
 const stay = (ms: number) => {
@@ -342,7 +342,7 @@ export function OwnerPanel() {
               ["Reels made", data.stats.readyReels],
             ] as const
           ).map(([label, n]) => (
-            <div key={label} className="border border-line p-3">
+            <div key={label} className="rounded-[14px] border border-line p-3">
               <div className="font-mono text-[22px]">{n}</div>
               <div className="text-[12px] text-muted">{label}</div>
             </div>
@@ -578,7 +578,7 @@ function WhatPeopleDid({ data: bySegment, build }: { data: Data["visits"]; build
             ["% of them pressed", `${data.stats.pressedPct}%`],
           ] as const
         ).map(([label, n]) => (
-          <div key={label} className="border border-line p-3">
+          <div key={label} className="rounded-[14px] border border-line p-3">
             <div className="font-mono text-[22px]">{n}</div>
             <div className="text-[12px] text-muted">{label}</div>
           </div>
@@ -656,7 +656,7 @@ function BeforeTheySignedUp({ data }: { data: BeforeSignup }) {
             ["Longest", stay(data.longest)],
           ] as const
         ).map(([label, n]) => (
-          <div key={label} className="border border-line p-3">
+          <div key={label} className="rounded-[14px] border border-line p-3">
             <div className="font-mono text-[20px]">{n}</div>
             <div className="text-[12px] text-muted">{label}</div>
           </div>
@@ -927,7 +927,7 @@ function IpEmailLookup() {
       {res && (
         <div className="mt-3 space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="border border-line p-3">
+            <div className="rounded-[14px] border border-line p-3">
               <h3 className="label">IP → emails</h3>
               <ul className="mt-2 space-y-1.5">
                 {res.ipToEmails.map((r) => (
@@ -942,7 +942,7 @@ function IpEmailLookup() {
                 {!res.ipToEmails.length && <li className="text-[12.5px] text-muted">No IP matches.</li>}
               </ul>
             </div>
-            <div className="border border-line p-3">
+            <div className="rounded-[14px] border border-line p-3">
               <h3 className="label">Email → IPs</h3>
               <ul className="mt-2 space-y-1.5">
                 {res.emailToIps.map((r) => (

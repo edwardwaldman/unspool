@@ -158,14 +158,14 @@ export function BigUpload({ onClick, demoLink = true, wideTags = true, big = fal
         <button
           type="button"
           onClick={() => (onClick ? onClick() : studioIfSignedIn && user ? router.push("/studio") : input.current?.click())}
-          className={`relative z-10 mx-auto flex items-center justify-center gap-3 whitespace-nowrap bg-thread px-8 py-6 text-[20px] md:gap-4 md:px-24 md:py-10 md:text-[36px] ${big ? "xl:gap-5 xl:px-32 xl:py-14 xl:text-[50px]" : ""} font-medium text-paper transition-opacity hover:opacity-90`}
+          className={`relative z-10 mx-auto flex items-center justify-center gap-3 whitespace-nowrap rounded-full bg-thread px-8 py-6 text-[20px] md:gap-4 md:px-24 md:py-10 md:text-[36px] ${big ? "xl:gap-5 xl:px-32 xl:py-14 xl:text-[50px]" : ""} font-medium text-paper transition-opacity hover:opacity-90`}
         >
           <UploadIcon size={big ? 40 : 28} /> Upload a document
         </button>
         {/* Type a topic too, as at the top of the page (not on the demo's gate, where the button signs people up first) */}
         {/* Type a topic or snap a page, under the upload button, everywhere it appears (the end of the demo too) */}
         <PromptBox divider={false} className="relative z-10 mx-auto mt-5 max-w-[420px] md:max-w-[560px]" />
-          {demoLink && <Link href="/s/demo" onClick={() => trackEvent("demo_click", "lower")} className="group relative z-10 mx-auto mt-6 flex w-fit items-center justify-center gap-3 border border-line bg-paper px-6 py-3 text-[17px] font-medium text-ink transition-colors hover:border-thread md:px-8 md:py-4 md:text-[22px]">
+          {demoLink && <Link href="/s/demo" onClick={() => trackEvent("demo_click", "lower")} className="rounded-[16px] group relative z-10 mx-auto mt-6 flex w-fit items-center justify-center gap-3 border border-line bg-paper px-6 py-3 text-[17px] font-medium text-ink transition-colors hover:border-thread md:px-8 md:py-4 md:text-[22px]">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-thread text-paper transition-transform group-hover:scale-110 md:h-10 md:w-10">
               <PlayIcon size={15} />
             </span>
@@ -180,7 +180,7 @@ function Float({ children, className, delay, mobile = false, big = false, show =
   return (
     <motion.span
       aria-hidden
-      className={`absolute border border-line bg-paper px-2.5 py-1 font-mono text-[12px] text-muted md:px-4 md:py-2 md:text-[17px] ${big ? "xl:px-5 xl:py-2.5 xl:text-[22px]" : ""} ${mobile ? "block" : `hidden ${show}`} ${className}`}
+      className={`rounded-[8px] absolute border border-line bg-paper px-2.5 py-1 font-mono text-[12px] text-muted md:px-4 md:py-2 md:text-[17px] ${big ? "xl:px-5 xl:py-2.5 xl:text-[22px]" : ""} ${mobile ? "block" : `hidden ${show}`} ${className}`}
       initial={{ opacity: 0, y: 8, scale: 0.85 }}
       whileInView={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
       viewport={{ once: true, amount: 0 }}

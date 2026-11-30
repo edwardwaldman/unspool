@@ -32,7 +32,7 @@ export default function LearnPage() {
         </p>
         <nav className="mt-6 flex flex-wrap gap-2" aria-label="Subjects">
           {SUBJECTS.map((s) => (
-            <a key={s} href={`#${s.toLowerCase()}`} className="border border-line px-3 py-1.5 text-[13px] text-muted hover:text-ink">
+            <a key={s} href={`#${s.toLowerCase()}`} className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted hover:text-ink">
               {s}
             </a>
           ))}
@@ -43,7 +43,7 @@ export default function LearnPage() {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {TOPICS.filter((t) => t.subject === s).map((t) => (
                 <li key={t.slug}>
-                  <Link href={`/learn/${t.slug}`} className="block h-full border border-line p-4 hover:border-ink">
+                  <Link href={`/learn/${t.slug}`} className="block h-full rounded-[16px] border border-line p-4 hover:border-ink">
                     <div className="text-[17px] font-semibold">{t.title}</div>
                     <p className="mt-1 text-[13.5px] leading-[1.45] text-muted">{t.blurb}</p>
                   </Link>
@@ -52,7 +52,7 @@ export default function LearnPage() {
             </ul>
           </section>
         ))}
-        <section className="mt-16 border border-line p-6">
+        <section className="mt-16 rounded-[22px] border border-line p-6">
           <div className="label">Your own class</div>
           <p className="mt-2 text-[17px]">Have notes, slides or a textbook chapter? Unspool turns them into short reels with voiceover, captions and a quiz.</p>
           <Link href="/" className="btn-primary mt-4 inline-block px-5 py-3 text-[15px]">Try it free</Link>

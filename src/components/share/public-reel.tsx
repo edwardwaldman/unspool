@@ -17,7 +17,7 @@ const CTA = "Unspool your own doc. First reel free";
 
 function Promo({ slug, compact = false }: { slug: string; compact?: boolean }) {
   return (
-    <div className={compact ? "" : "border border-line bg-surface p-6"} data-testid="share-promo">
+    <div className={compact ? "" : "rounded-[16px] border border-line bg-surface p-6"} data-testid="share-promo">
       <p className="font-display text-[26px] leading-[1.08] text-ink lg:text-[30px]">Made with Unspool. Turn any document into reels</p>
       <p className="mt-3 text-[15px] leading-snug text-muted">Class notes, a textbook chapter, a work PDF. Drop it in and get short reels with voiceover, visuals and a quick quiz.</p>
       <Link href={ctaHref(slug)} className="mt-5 flex w-full items-center justify-center bg-thread px-5 py-3.5 text-[15.5px] font-semibold text-paper transition-opacity hover:opacity-90">
@@ -144,7 +144,7 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
         <Link href="/" aria-label="Unspool home" className="text-ink">
           <Wordmark size={22} />
         </Link>
-        <Link href={ctaHref(slug)} className="border border-line px-3 py-1.5 text-[13px] font-medium text-ink hover:border-muted">
+        <Link href={ctaHref(slug)} className="rounded-[16px] border border-line px-3 py-1.5 text-[13px] font-medium text-ink hover:border-muted">
           Try it free
         </Link>
       </header>

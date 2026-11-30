@@ -52,7 +52,7 @@ export function ReadyNotify({ docId, title, ready, waiting }: { docId: string; t
     return <p className="mt-2 text-[12px] text-muted" data-testid="notify-on">🔔 We&apos;ll notify you when your first reel is ready. You can switch tabs.</p>;
   if (dismissed) return null;
   return (
-    <div className="mt-3 flex items-center justify-between gap-3 border border-line px-3 py-2 text-[12.5px]" data-testid="notify-offer">
+    <div className="mt-3 flex items-center justify-between gap-3 rounded-[16px] border border-line px-3 py-2 text-[12.5px]" data-testid="notify-offer">
       <span className="text-muted">Get a notification when your first reel is ready?</span>
       <span className="flex shrink-0 gap-3">
         <button

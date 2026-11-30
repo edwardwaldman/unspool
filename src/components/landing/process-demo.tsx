@@ -13,7 +13,7 @@ const H = 520;
 const REELS = SAMPLE_SPOOL.reels.slice(0, 5);
 /** How many reels the sample document plans; the loading bar fills one segment per reel. */
 const PLANNED = SAMPLE_SPOOL.reels.length;
-const FILES = ["Q3-report.pdf", "board-deck.pptx", "onboarding-guide.docx"];
+const FILES = ["stats-chapter-5.pdf", "board-deck.pptx", "onboarding-guide.docx"];
 const STAGES = ["Read", "Plan", "Write"];
 const TILE = 420;
 
@@ -66,7 +66,7 @@ function Stage({ p, narrow, h }: { p: number; narrow: boolean; h: number }) {
 
       {id === "pick" && (
         <div
-          className="absolute left-1/2 top-1/2 z-20 border border-line bg-paper"
+          className="rounded-[16px] absolute left-1/2 top-1/2 z-20 border border-line bg-paper"
           style={{ width: narrow ? 300 : 380, transform: `translate(-50%, calc(-50% + ${lerp(20, 0, t / 0.3)}px))`, opacity: lerp(0, 1, t / 0.3) }}
         >
           <div className="label border-b border-line px-4 py-2.5">Choose a file</div>
@@ -90,7 +90,7 @@ function Stage({ p, narrow, h }: { p: number; narrow: boolean; h: number }) {
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <div className="flex items-center gap-3 text-muted">
             <FileText size={18} strokeWidth={1.5} />
-            <span className="font-display text-[14px] font-semibold tracking-[-0.01em] text-ink/80">Q3-report.pdf</span>
+            <span className="font-display text-[14px] font-semibold tracking-[-0.01em] text-ink/80">stats-chapter-5.pdf</span>
           </div>
           <div className={`mt-5 text-center font-display leading-none ${narrow ? "text-[32px]" : "text-[40px]"}`}>Unspooling your doc</div>
           <div className={`mt-8 flex ${narrow ? "flex-col gap-3" : "gap-8"}`}>
@@ -157,7 +157,7 @@ export function ProcessDemo({ progress }: { progress: MotionValue<number> }) {
   return (
     <div className="mx-auto" style={{ width: w * k }} aria-hidden>
       <div style={{ width: w * k, height: h * k }}>
-        <div className="relative origin-top-left overflow-hidden border border-line bg-surface" style={{ width: w, height: h, transform: `scale(${k})` }}>
+        <div className="relative origin-top-left overflow-hidden rounded-[22px] border border-line bg-surface" style={{ width: w, height: h, transform: `scale(${k})` }}>
           <div className="flex h-10 items-center gap-2 border-b border-line px-4">
             <span className="font-mono text-[11px] text-muted">unspool.cc</span>
           </div>

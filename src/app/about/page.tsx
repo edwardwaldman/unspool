@@ -49,7 +49,7 @@ function ReelAnatomy() {
     count: segs.filter((s) => s.kind === k).length,
   }));
   return (
-    <div className="border border-line p-6">
+    <div className="rounded-[20px] border border-line p-6">
       <div className="flex items-baseline justify-between">
         <span className="label">Anatomy of one reel</span>
         <span className="font-mono text-[12px] text-muted">{Math.round(total)}s, {segs.length} beats</span>
@@ -94,11 +94,11 @@ export default function AboutPage() {
           <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-ink/80">
             Drop in any document. Unspool turns it into short reels with a hook, voiceover, visuals and a quiz, so you actually remember it.
           </p>
-          <div className="mt-8 flex gap-3">
-            <Link href="/" className="btn-primary px-6 py-3 text-[15px]">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/" className="btn-primary whitespace-nowrap px-6 py-3 text-[15px]">
               Upload a document
             </Link>
-            <Link href="/s/demo" className="btn-secondary px-6 py-3 text-[15px]">
+            <Link href="/s/demo" className="btn-secondary whitespace-nowrap px-6 py-3 text-[15px]">
               Watch a sample
             </Link>
           </div>

@@ -36,6 +36,9 @@ export function MarketingPage({ children }: { children: React.ReactNode }) {
         <Link href="/privacy" className="hover:text-ink">Privacy</Link>
         <Link href="/terms" className="hover:text-ink">Terms</Link>
         <Link href="/pricing" className="hover:text-ink">Pricing</Link>
+        <Link href="/about" className="hover:text-ink">How it works</Link>
+        <Link href="/teams" className="hover:text-ink">Teams</Link>
+        <Link href="/game" className="hover:text-ink">Game</Link>
         <Link href="/learn" className="hover:text-ink">Study topics</Link>
         <Link href="/pdf-to-video" className="hover:text-ink">PDF to video</Link>
         <Link href="/notes-to-video" className="hover:text-ink">Notes to video</Link>

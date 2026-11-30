@@ -55,7 +55,7 @@ export function LegalH3({ children }: { children: React.ReactNode }) {
 /** Flat, bordered table that scrolls sideways on narrow screens instead of widening the page. */
 export function LegalTable({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   return (
-    <div className="my-5 overflow-x-auto border border-line">
+    <div className="rounded-[16px] my-5 overflow-x-auto border border-line">
       <table className="w-full min-w-[560px] border-collapse text-left text-[13.5px] leading-[1.55]">
         <thead>
           <tr className="border-b border-line bg-surface">

@@ -108,10 +108,10 @@ export default async function TopicPage({ params }: PageProps<"/learn/[slug]">) 
           <TopicQuiz quiz={t.quiz} />
         </div>
 
-        <section className="mt-14 border border-line p-6 sm:flex sm:items-center sm:gap-6">
+        <section className="mt-14 rounded-[22px] border border-line p-6 sm:flex sm:items-center sm:gap-6">
           <Link href="/s/demo" className="block shrink-0" aria-label="Watch a sample study reel">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/reel-1.jpg" alt="A sample Unspool study reel" width={120} height={213} className="h-[213px] w-[120px] border border-line object-cover" loading="lazy" />
+            <img src="/demo/reel-1.jpg" alt="A sample Unspool study reel" width={120} height={213} className="h-[213px] w-[120px] rounded-[14px] border border-line object-cover" loading="lazy" />
           </Link>
           <div className="mt-5 sm:mt-0">
             <div className="label">Studying {t.title.toLowerCase()} for a class?</div>
@@ -124,7 +124,7 @@ export default async function TopicPage({ params }: PageProps<"/learn/[slug]">) 
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {relatedTopics(t).map((r) => (
             <li key={r.slug}>
-              <Link href={`/learn/${r.slug}`} className="block border border-line p-4 hover:border-ink">
+              <Link href={`/learn/${r.slug}`} className="block rounded-[16px] border border-line p-4 hover:border-ink">
                 <div className="font-mono text-[11.5px] text-muted">{r.subject}</div>
                 <div className="mt-1 text-[16px] font-semibold">{r.title}</div>
               </Link>

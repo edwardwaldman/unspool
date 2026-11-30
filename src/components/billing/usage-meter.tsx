@@ -28,7 +28,7 @@ export function UsageMeter({ usage, compact = false, onUpgrade }: { usage: Usage
   const trialH = usage.trialing ? hoursLeft(usage.trialEndsAt) : null;
 
   return (
-    <div className={compact ? "" : "border border-line p-4"} data-testid="usage-meter">
+    <div className={compact ? "" : "rounded-[18px] border border-line p-4"} data-testid="usage-meter">
       <div className="flex items-baseline justify-between gap-3 text-[12.5px]">
         <span className="font-medium text-ink">
           {TIER_NAME[usage.tier]}

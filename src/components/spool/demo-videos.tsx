@@ -215,12 +215,13 @@ export function DemoVideos() {
                 <RailButton label="More" onClick={() => setSheet("more")}>
                   <MoreHorizontal size={24} strokeWidth={1.8} />
                 </RailButton>
-                <span className="h-7 w-7 rounded-[7px] border-2 border-white bg-thread" aria-hidden />
+                <span className="h-7 w-7 rounded-full border-2 border-white bg-thread" aria-hidden />
               </div>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3.5 pb-4 pt-20 pr-16 text-white ipad:[zoom:1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.5)]">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-thread font-wordmark text-[14px] font-bold text-[#08110e] ring-2 ring-white/90">u</span>
-                  <span className="text-[14px] font-semibold">unspool</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- the small static app icon, as on every reel */}
+                  <img src="/apple-touch-icon-180.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-full ring-2 ring-white/90" />
+                  <span className="text-[14px] font-semibold">unspool.cc</span>
                   <button
                     type="button"
                     onClick={() => setFollowing((f) => !f)}
@@ -247,10 +248,10 @@ export function DemoVideos() {
         </div>
       </div>
       <div className="hidden flex-col items-center gap-2 lg:flex ipad:lg:hidden">
-        <button type="button" aria-label="Previous reel" onClick={() => go(index - 1)} disabled={index === 0} className="flex h-12 w-12 items-center justify-center border border-line text-ink disabled:opacity-30">
+        <button type="button" aria-label="Previous reel" onClick={() => go(index - 1)} disabled={index === 0} className="rounded-full flex h-12 w-12 items-center justify-center border border-line text-ink disabled:opacity-30">
           <ChevronUp size={20} />
         </button>
-        <button type="button" aria-label="Next reel" onClick={() => go(index + 1)} className="flex h-12 w-12 items-center justify-center border border-line text-ink">
+        <button type="button" aria-label="Next reel" onClick={() => go(index + 1)} className="rounded-full flex h-12 w-12 items-center justify-center border border-line text-ink">
           <ChevronDown size={20} />
         </button>
       </div>
@@ -360,13 +361,13 @@ function ShareDemo({ reel, index, onDone }: { reel: DemoReel; index: number; onD
       <h2 className="mt-1 text-[19px] font-semibold">{reel.title}</h2>
       <p className="mt-1 text-[13.5px] text-muted">Shares with the unspool watermark and a link back, so friends can make their own.</p>
       <div className="mt-5 grid grid-cols-3 gap-2">
-        <button type="button" onClick={native} className="flex flex-col items-center gap-2 border border-line py-4 text-[13px] hover:border-thread">
+        <button type="button" onClick={native} className="rounded-[16px] flex flex-col items-center gap-2 border border-line py-4 text-[13px] hover:border-thread">
           <Send size={22} strokeWidth={1.6} /> Share
         </button>
-        <button type="button" onClick={copy} className="flex flex-col items-center gap-2 border border-line py-4 text-[13px] hover:border-thread">
+        <button type="button" onClick={copy} className="rounded-[16px] flex flex-col items-center gap-2 border border-line py-4 text-[13px] hover:border-thread">
           <Link2 size={22} strokeWidth={1.6} /> Copy link
         </button>
-        <a href={reel.src} download={`unspool-${index + 1}.mp4`} onClick={onDone} className="flex flex-col items-center gap-2 border border-line py-4 text-[13px] hover:border-thread">
+        <a href={reel.src} download={`unspool-${index + 1}.mp4`} onClick={onDone} className="rounded-[16px] flex flex-col items-center gap-2 border border-line py-4 text-[13px] hover:border-thread">
           <Download size={22} strokeWidth={1.6} /> Save video
         </a>
       </div>
@@ -419,7 +420,7 @@ function EndQuiz({ reel, last, onReplay, onNext }: { reel: DemoReel; last: boole
       data-testid="demo-end-quiz"
     >
       <motion.div
-        className="w-full max-w-[400px] border border-line bg-paper p-5 ipad:max-w-[560px] ipad:p-8 ipad:text-[1.25em]"
+        className="rounded-[16px] w-full max-w-[400px] border border-line bg-paper p-5 ipad:max-w-[560px] ipad:p-8 ipad:text-[1.25em]"
         initial={{ y: 24, scale: 0.97 }}
         animate={{ y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 320, damping: 28 }}
@@ -450,7 +451,7 @@ function QuizDemo({ reel }: { reel: DemoReel }) {
         {reel.quiz.options.map((o, k) => {
           const state = pick === null ? "" : k === reel.quiz.answer ? "border-sage bg-sage/15" : k === pick ? "border-coral bg-coral/10" : "opacity-50";
           return (
-            <button key={o} type="button" disabled={pick !== null} onClick={() => setPick(k)} className={`border border-line px-4 py-3 text-left text-[15px] ${state}`}>
+            <button key={o} type="button" disabled={pick !== null} onClick={() => setPick(k)} className={`rounded-[16px] border border-line px-4 py-3 text-left text-[15px] ${state}`}>
               {o}
             </button>
           );
@@ -510,7 +511,7 @@ function DemoLeft({ index, onPick }: { index: number; onPick: (i: number) => voi
         {LOCKED.map((r, k) => (
           <li key={r.id}>
             <button type="button" onClick={() => onPick(REELS.length)} className="flex w-full items-center gap-3 p-2 text-left hover:bg-white/[0.03]">
-              <span className="flex h-[78px] w-[44px] shrink-0 items-center justify-center border border-line bg-white/[0.03] text-muted">
+              <span className="rounded-[16px] flex h-[78px] w-[44px] shrink-0 items-center justify-center border border-line bg-white/[0.03] text-muted">
                 <Lock size={14} />
               </span>
               <span className="min-w-0 flex-1">
@@ -546,7 +547,7 @@ function DemoRight({ reel, index }: { reel: DemoReel; index: number }) {
         <div className="text-[13px] font-semibold text-thread">Key point</div>
         <p className="mt-1.5 text-[14.5px] leading-snug text-ink">{reel.summary[reel.summary.length - 1]}</p>
       </div>
-      <div className="mt-5 border border-line p-4">
+      <div className="rounded-[16px] mt-5 border border-line p-4">
         <div className="flex items-baseline justify-between">
           <span className="text-[14px] font-semibold">Transcript</span>
           <span className="text-[12px] text-muted">{reel.transcript.length} lines</span>
@@ -560,7 +561,7 @@ function DemoRight({ reel, index }: { reel: DemoReel; index: number }) {
           ))}
         </ol>
       </div>
-      <div className="mt-4 border border-line p-4">
+      <div className="rounded-[16px] mt-4 border border-line p-4">
         <div className="text-[14px] font-semibold">Quick check</div>
         <div className="mt-3">
           <QuizDemo key={index} reel={reel} />

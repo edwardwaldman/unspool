@@ -47,10 +47,9 @@ export function ReelMock({ r, width, height, liked = false }: { r: Reel; width: 
         {/* account + caption */}
         <div className="absolute bottom-3.5 left-3 right-10 text-white">
           <div className="flex items-center gap-1.5">
-            <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full font-wordmark text-[9px] font-bold text-[#08110e]" style={{ background: accent }}>
-              u
-            </span>
-            <span className="text-[10px] font-semibold">unspool</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- the small static app icon, as on real reels */}
+            <img src="/apple-touch-icon-180.png" alt="" width={18} height={18} className="h-[18px] w-[18px] rounded-full" />
+            <span className="text-[10px] font-semibold">unspool.cc</span>
             <span className="rounded-[4px] border border-white/60 px-1.5 py-[1px] text-[8px] font-semibold">Follow</span>
           </div>
           <div className="mt-1.5 truncate text-[9px] text-white/90">

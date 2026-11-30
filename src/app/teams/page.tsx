@@ -103,7 +103,7 @@ function TeamsSections() {
         </h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {USES.map(([t, d]) => (
-            <li key={t} className="border border-line bg-surface p-6">
+            <li key={t} className="rounded-[20px] border border-line bg-surface p-6">
               <div className="text-[17px] font-semibold">{t}</div>
               <div className="mt-1.5 text-[14.5px] text-muted">{d}</div>
             </li>
@@ -111,16 +111,16 @@ function TeamsSections() {
         </ul>
       </section>
 
-      <section aria-labelledby="inside" className="mt-20 grid gap-10 border border-line p-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:p-12">
+      <section aria-labelledby="inside" className="mt-20 grid gap-10 rounded-[26px] border border-line p-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:p-12">
         <div>
           <h2 id="inside" className="font-headline text-[28px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[36px]">Built for a phone, made from your document.</h2>
           <p className="mt-4 max-w-[460px] text-[15.5px] leading-relaxed text-muted">
             Start with one document. The first reel is free and needs no card; plans for more reels are on the{" "}
             <Link href="/pricing" className="text-ink underline underline-offset-4">pricing page</Link>.
           </p>
-          <a href="#" className="mt-7 inline-flex min-h-[50px] items-center bg-thread px-6 text-[16px] font-semibold text-paper hover:opacity-90">
+          <Link href="/" className="mt-7 inline-flex min-h-[50px] items-center rounded-full bg-thread px-7 text-[16px] font-semibold text-paper hover:opacity-90">
             Upload a training PDF
-          </a>
+          </Link>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
           {IN_A_REEL.map((x) => (
@@ -146,7 +146,7 @@ function TeamsSections() {
         </div>
       </section>
 
-      <section id="enterprise" aria-labelledby="ent" className="mt-20 scroll-mt-28 grid gap-10 border border-thread p-8 lg:grid-cols-[1fr_1.1fr] lg:p-12">
+      <section id="enterprise" aria-labelledby="ent" className="mt-20 scroll-mt-28 grid gap-10 rounded-[26px] border border-thread p-8 lg:grid-cols-[1fr_1.1fr] lg:p-12">
         <div>
           <h2 id="ent" className="font-headline text-[28px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[36px]">
             Enterprise

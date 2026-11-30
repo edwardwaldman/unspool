@@ -40,7 +40,7 @@ function PriceCell({ tier, billing }: { tier: Tier; billing: Billing }) {
       {billing === "year" ? (
         <div className="mt-1.5 text-[12.5px] text-muted">
           billed {formatCents(PLANS[tier].yearlyCents)} yearly{" "}
-          <span className="whitespace-nowrap bg-thread px-1.5 py-[1px] font-mono text-[11px] font-semibold text-paper">save {yearlySavingsPct(tier)}%</span>
+          <span className="whitespace-nowrap rounded-full bg-thread px-2 py-[1px] font-mono text-[11px] font-semibold text-paper">save {yearlySavingsPct(tier)}%</span>
         </div>
       ) : (
         <div className="mt-1.5 font-mono text-[11.5px] text-muted">billed weekly ({approxMonthly(weekly)})</div>
@@ -73,7 +73,7 @@ export function PricingTable() {
             role="tab"
             aria-selected={billing === b}
             onClick={() => setBilling(b)}
-            className={`-ml-px flex items-center gap-2 border px-5 py-2.5 text-[14px] font-medium ${billing === b ? "border-ink bg-ink text-paper" : "border-line text-muted hover:text-ink"}`}
+            className={`-ml-px flex items-center gap-2 border px-5 py-2.5 text-[14px] font-medium first:rounded-l-full last:rounded-r-full ${billing === b ? "border-ink bg-ink text-paper" : "border-line text-muted hover:text-ink"}`}
           >
             {b === "year" ? "Yearly" : "Weekly"}
             {b === "year" && <span className={`font-mono text-[11px] font-semibold ${billing === b ? "text-paper/80" : "text-thread"}`}>save up to {MAX_SAVE}%</span>}
@@ -82,7 +82,7 @@ export function PricingTable() {
       </div>
 
       {/* Desktop: comparison table */}
-      <section className="mt-6 hidden overflow-x-auto md:block" data-testid="tier-table">
+      <section className="mt-6 hidden overflow-hidden overflow-x-auto rounded-[22px] border border-line md:block" data-testid="tier-table">
         <table className="w-full border-collapse text-left text-[14px]">
           <thead>
             <tr>
@@ -125,7 +125,7 @@ export function PricingTable() {
       {/* Phones: one block per plan */}
       <section className="mt-6 md:hidden">
         {COLS.map((t) => (
-          <div key={t} className={`-mt-px border p-5 ${t === "plus" ? "border-thread" : "border-line"}`}>
+          <div key={t} className={`mt-3 rounded-[22px] border p-5 ${t === "plus" ? "border-thread" : "border-line"}`}>
             <div className="label" style={t === "plus" ? { color: "var(--thread)" } : undefined}>
               {PLANS[t].name}
             </div>

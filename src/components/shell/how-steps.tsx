@@ -34,7 +34,7 @@ export function HowSteps({ steps }: { steps: readonly Step[] }) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative mx-auto flex h-[300px] w-full max-w-[420px] items-center justify-center overflow-hidden border border-line bg-surface">
+      <div className="rounded-[16px] relative mx-auto flex h-[300px] w-full max-w-[420px] items-center justify-center overflow-hidden border border-line bg-surface">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
@@ -91,12 +91,12 @@ function DropScene() {
   return (
     <div className="relative flex h-[190px] w-[260px] flex-col items-center justify-end border-2 border-dashed border-thread/50 pb-5">
       <motion.div
-        className="absolute top-0 flex items-center gap-2 border border-line bg-paper px-3 py-2 font-mono text-[12px] text-ink"
+        className="rounded-[16px] absolute top-0 flex items-center gap-2 border border-line bg-paper px-3 py-2 font-mono text-[12px] text-ink"
         initial={{ y: -90, rotate: -8, opacity: 0 }}
         animate={{ y: 52, rotate: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 160, damping: 13, delay: 0.25 }}
       >
-        <FileText size={15} strokeWidth={1.6} /> Q3-report.pdf
+        <FileText size={15} strokeWidth={1.6} /> stats-chapter-5.pdf
       </motion.div>
       <motion.div
         className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-thread"
@@ -113,9 +113,9 @@ function DropScene() {
 function ReadScene() {
   return (
     <div className="flex items-center gap-6">
-      <div className="relative w-[150px] overflow-hidden border border-line bg-paper p-3">
+      <div className="rounded-[16px] relative w-[150px] overflow-hidden border border-line bg-paper p-3">
         <div className="mb-2 flex items-center gap-1.5 font-mono text-[9px] text-muted">
-          <FileText size={11} strokeWidth={1.6} /> Q3-report.pdf
+          <FileText size={11} strokeWidth={1.6} /> stats-chapter-5.pdf
         </div>
         {Array.from({ length: 9 }, (_, k) => (
           <div key={k} className="mb-[7px] h-[4px] bg-line" style={{ width: `${70 + ((k * 17) % 30)}%` }} />

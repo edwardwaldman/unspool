@@ -75,7 +75,7 @@ function NewUploadButton() {
         type="button"
         onClick={() => input.current?.click()}
         disabled={Boolean(pending)}
-        className="mt-3 flex w-full items-center justify-center gap-2 border border-line py-2.5 text-[13.5px] font-medium text-ink transition-colors hover:border-muted hover:bg-white/[0.03] disabled:opacity-50"
+        className="rounded-[16px] mt-3 flex w-full items-center justify-center gap-2 border border-line py-2.5 text-[13.5px] font-medium text-ink transition-colors hover:border-muted hover:bg-white/[0.03] disabled:opacity-50"
       >
         <UploadIcon size={15} /> {pending ? "Starting upload" : "New upload"}
       </button>
@@ -143,7 +143,7 @@ function ReelThumb({ reel, state, on }: { reel: ReelDTO; state: ReelState; on: b
 function Section({ title, meta, children, defaultOpen = true }: { title: string; meta?: string; children: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="border border-line">
+    <section className="rounded-[16px] border border-line">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -178,7 +178,7 @@ function QuizPreview({ quiz }: { quiz: NonNullable<ReelDTO["script"]>["quiz"] })
               type="button"
               disabled={shown}
               onClick={() => setPicked(i)}
-              className="flex w-full items-center gap-3 border border-line px-3 py-2.5 text-left text-[13.5px] transition-colors enabled:hover:border-muted enabled:hover:bg-white/[0.03]"
+              className="rounded-[16px] flex w-full items-center gap-3 border border-line px-3 py-2.5 text-left text-[13.5px] transition-colors enabled:hover:border-muted enabled:hover:bg-white/[0.03]"
               style={color ? { borderColor: color, color, background: `color-mix(in srgb, ${color} 10%, transparent)` } : undefined}
             >
               <span
@@ -250,7 +250,7 @@ function UnlockCta({ spool, viewer, onUnlock }: { spool: SpoolDTO; viewer: Viewe
   if (!locked) return null;
   const free = !viewer?.usage || viewer.usage.tier === "free";
   return (
-    <div className="border border-line bg-surface p-4">
+    <div className="rounded-[16px] border border-line bg-surface p-4">
       <div className="text-[14.5px] font-semibold text-ink">
         {locked} {locked === 1 ? "reel" : "reels"} locked
       </div>
@@ -328,7 +328,7 @@ function Details({ spool, reel, viewer = null, onUnlock, onRetry }: { spool: Spo
           <UnlockCta spool={spool} viewer={viewer} onUnlock={onUnlock} />
         </div>
       ) : state === "failed" ? (
-        <div className="border border-line p-4">
+        <div className="rounded-[16px] border border-line p-4">
           <p className="text-[14px] text-coral">{reel.error ?? "This reel didn't come out right."}</p>
           <button type="button" onClick={onRetry} className="mt-3 bg-ink px-5 py-2.5 text-[14px] font-semibold text-paper">
             Retry
@@ -355,7 +355,7 @@ function NavButton({ label, disabled, onClick, children }: { label: string; disa
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex h-10 w-10 items-center justify-center border border-line bg-paper text-ink transition-colors hover:border-muted disabled:opacity-25 disabled:hover:border-line"
+      className="rounded-full flex h-10 w-10 items-center justify-center border border-line bg-paper text-ink transition-colors hover:border-muted disabled:opacity-25 disabled:hover:border-line"
     >
       {children}
     </button>
@@ -728,7 +728,7 @@ export function Workbench({
               items={items}
               index={cur}
               onStep={select}
-              className="relative aspect-[9/16] h-[calc(100dvh-112px)] max-h-[920px] min-h-[520px] shrink-0 overflow-hidden border border-line bg-black"
+              className="rounded-[16px] relative aspect-[9/16] h-[calc(100dvh-112px)] max-h-[920px] min-h-[520px] shrink-0 overflow-hidden border border-line bg-black"
             >
               {(it, i) => (
                 <ReelSlot
@@ -764,10 +764,10 @@ export function Workbench({
           </div>
           <p className="pointer-events-none absolute bottom-2 left-1/2 hidden -translate-x-1/2 items-center gap-1.5 whitespace-nowrap text-[11.5px] text-muted/80 [@media(min-height:760px)]:flex">
             Scroll, drag or press
-            <kbd className="border border-line px-1.5 py-px text-[10px]">↑</kbd>
-            <kbd className="border border-line px-1.5 py-px text-[10px]">↓</kbd>
+            <kbd className="rounded-[5px] border border-line px-1.5 py-px text-[10px]">↑</kbd>
+            <kbd className="rounded-[5px] border border-line px-1.5 py-px text-[10px]">↓</kbd>
             to switch reels. Click the video to pause,
-            <kbd className="border border-line px-1.5 py-px text-[10px]">M</kbd>
+            <kbd className="rounded-[5px] border border-line px-1.5 py-px text-[10px]">M</kbd>
             to mute.
           </p>
         </div>

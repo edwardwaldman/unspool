@@ -31,7 +31,7 @@ export default function PricingPage() {
 
       <PricingTable />
 
-      <section className="mt-10 flex flex-wrap items-center justify-between gap-6 border border-line p-6">
+      <section className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[22px] border border-line p-6">
         <div>
           <div className="label">Enterprise</div>
           <p className="mt-2 max-w-[560px] text-[14.5px] text-ink/85">
@@ -43,7 +43,7 @@ export default function PricingPage() {
         </Link>
       </section>
 
-      <section className="mt-10 grid gap-px border border-line bg-line md:grid-cols-2">
+      <section className="mt-10 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-2">
         <div className="bg-paper p-6">
           <div className="label">Top-up</div>
           <div className="mt-3 flex items-baseline gap-2">
@@ -67,7 +67,7 @@ export default function PricingPage() {
         </div>
       </section>
       <p className="mt-6 text-[13px] text-muted">
-        Prices in USD, billed weekly. Monthly figures are approximate (52 weeks ÷ 12). Switch plans anytime in billing; Stripe prorates the change. A reel
+        Prices in USD, billed weekly or yearly (yearly shows its price per week). Monthly figures are approximate (52 weeks ÷ 12). Switch plans anytime in billing; Stripe prorates the change. A reel
         that fails for good gives its credit back. Payments by Stripe; we never see your card.
       </p>
     </MarketingPage>

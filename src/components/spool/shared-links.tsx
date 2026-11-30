@@ -27,7 +27,7 @@ export function SharedLinks({ reelId, onShare }: { reelId: string; onShare: () =
   };
 
   return (
-    <section className="mt-4 border border-line p-4" data-testid="shared-links">
+    <section className="mt-4 rounded-[18px] border border-line p-4" data-testid="shared-links">
       <div className="flex items-center justify-between">
         <span className="text-[14px] font-semibold text-ink">Shared links</span>
         <button type="button" onClick={onShare} className="text-[12.5px] text-thread hover:underline">

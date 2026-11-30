@@ -54,7 +54,7 @@ export function GuidePage({ slug }: { slug: string }) {
         <h2 className="mt-14 font-display text-[30px]">How it works</h2>
         <ol className="mt-5 grid gap-3">
           {g.steps.map(([name, text], i) => (
-            <li key={name} className="flex gap-4 border border-line p-5">
+            <li key={name} className="flex gap-4 rounded-[18px] border border-line p-5">
               <span className="font-mono text-[22px] text-thread">{i + 1}</span>
               <div>
                 <div className="text-[17px] font-semibold">{name}</div>
@@ -75,7 +75,7 @@ export function GuidePage({ slug }: { slug: string }) {
           </div>
           <Link href="/s/demo" className="block" aria-label="Watch a sample study reel">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/demo/reel-2.jpg" alt="A sample Unspool study reel" width={160} height={284} className="h-[284px] w-[160px] border border-line object-cover" loading="lazy" />
+            <img src="/demo/reel-2.jpg" alt="A sample Unspool study reel" width={160} height={284} className="h-[284px] w-[160px] rounded-[16px] border border-line object-cover" loading="lazy" />
             <span className="mt-2 block text-center font-mono text-[12px] text-muted">Watch a sample →</span>
           </Link>
         </section>
@@ -96,7 +96,7 @@ export function GuidePage({ slug }: { slug: string }) {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {topics.map((t) => (
                 <li key={t.slug}>
-                  <Link href={`/learn/${t.slug}`} className="block border border-line p-4 hover:border-ink">
+                  <Link href={`/learn/${t.slug}`} className="block rounded-[16px] border border-line p-4 hover:border-ink">
                     <div className="font-mono text-[11.5px] text-muted">{t.subject}</div>
                     <div className="mt-1 text-[16px] font-semibold">{t.title}, explained</div>
                   </Link>
@@ -111,7 +111,7 @@ export function GuidePage({ slug }: { slug: string }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {GUIDES.filter((x) => x.slug !== g.slug).map((x) => (
             <li key={x.slug}>
-              <Link href={`/${x.slug}`} className="block border border-line px-3 py-1.5 text-[13.5px] text-muted hover:text-ink">{x.title}</Link>
+              <Link href={`/${x.slug}`} className="block rounded-full border border-line px-3.5 py-1.5 text-[13.5px] text-muted hover:text-ink">{x.title}</Link>
             </li>
           ))}
         </ul>
