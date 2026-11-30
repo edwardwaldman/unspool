@@ -395,14 +395,19 @@ export function ThreadGame({
       onPointerDown={(e) => {
         audio(); // phones only start sound after a tap
         e.stopPropagation();
-        if (mode === "paused") return resume();
-        if (mode !== "play") start();
+        // On the Game page a touch outside a round is just scrolling: only the Start / Resume / Play again buttons
+        // start it. The loading screen's game still starts on any tap.
+        if (mode !== "play") {
+          if (!autoStart) return;
+          if (mode === "paused") return resume();
+          start();
+        }
         s.current.chasing = true; // a tap: travel there, don't teleport
         move(e.clientX);
       }}
       onPointerMove={(e) => mode === "play" && move(e.clientX)}
       onClick={(e) => e.stopPropagation()}
-      className={`relative ${className} touch-none select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25`}
+      className={`relative ${className} ${mode === "play" ? "touch-none" : "touch-pan-y"} select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25`}
       style={{ height: H }}
       data-testid="thread-game"
     >
@@ -471,7 +476,7 @@ export function ThreadGame({
           {mode === "paused" ? (
             <>
               <div className="font-display text-[24px] leading-tight text-white">Paused</div>
-              <div className="mt-1 text-[13px] text-white/70">{score} pts so far. Tap anywhere or press P to carry on.</div>
+              <div className="mt-1 text-[13px] text-white/70">{score} pts so far. {autoStart ? "Tap anywhere or press P to carry on." : "Press Resume or P to carry on."}</div>
             </>
           ) : mode === "over" ? (
             <>
@@ -485,13 +490,17 @@ export function ThreadGame({
             </>
           )}
           {mode === "paused" ? (
-            <span className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-resume">
+            <button type="button" data-no-loader onPointerDown={(e) => e.stopPropagation()} onClick={(e) => (e.stopPropagation(), resume())} className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-resume">
               Resume
-            </span>
+            </button>
           ) : mode === "idle" && !autoStart ? (
-            <span className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-start">
+            <button type="button" data-no-loader onPointerDown={(e) => e.stopPropagation()} onClick={(e) => (e.stopPropagation(), audio(), start())} className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-start">
               Start game
-            </span>
+            </button>
+          ) : mode === "over" && !autoStart && !rules && !settings.autoRestart ? (
+            <button type="button" data-no-loader onPointerDown={(e) => e.stopPropagation()} onClick={(e) => (e.stopPropagation(), start())} className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-again">
+              Play again
+            </button>
           ) : (
             <div className="mt-3 rounded-full bg-thread px-4 py-1.5 text-[14px] font-semibold text-[#0f1d18]">{mode === "over" ? (!rules && !settings.autoRestart ? "Tap to play again" : "Next round…") : "Starting…"}</div>
           )}
