@@ -107,3 +107,9 @@ export function fitWord(texts: string[], width: number, max: number): number {
   const longest = Math.max(1, ...texts.flatMap((t) => t.split(/[\s-]+/)).map((w) => w.length));
   return Math.max(15, Math.min(max, Math.floor(width / (longest * 0.62))));
 }
+
+/** Keeps a little formula on one line ("tangent slope = 4" broke as "tangent slope =" / "4"): the spaces around a
+ * maths sign become non-breaking, so a line can only wrap between words. */
+export function glue(s: string): string {
+  return s.replace(/ ([=<>≤≥≠≈+−×÷→]) /g, " $1 ");
+}

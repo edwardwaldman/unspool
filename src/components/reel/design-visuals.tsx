@@ -77,10 +77,10 @@ export function SwatchVisual({ v }: { v: Extract<Visual, { type: "swatch" }> }) 
           {v.colors.map((c, i) => (
             <motion.div key={i} {...deal(i)} className="relative overflow-hidden" style={{ background: c.hex, borderRadius: 12, aspectRatio: v.colors.length <= 2 ? "1.8 / 1" : v.colors.length === 3 ? "3.2 / 1" : "1 / 1.05", boxShadow: "0 10px 26px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.14)" }}>
               <div className="absolute inset-x-[3cqw] bottom-[2.5cqw]" style={{ color: ink(c.hex) }}>
-                <div className="font-display leading-none" style={{ fontSize: v.colors.length <= 2 ? "min(40px, 10cqw)" : v.colors.length === 3 ? "min(30px, 7.5cqw)" : "min(17px, 4.3cqw)" }}>
+                <div className="font-display leading-none" style={{ fontSize: v.colors.length <= 2 ? "min(40px, 10cqw)" : v.colors.length === 3 ? "min(30px, 7.5cqw)" : v.colors.length === 4 ? "min(26px, 6.6cqw)" : "min(19px, 4.8cqw)" }}>
                   {c.name}
                 </div>
-                <div className="mt-[1cqw] font-mono opacity-80" style={{ fontSize: v.colors.length <= 2 ? "min(18px, 4.5cqw)" : v.colors.length === 3 ? "min(15px, 3.8cqw)" : "min(11px, 2.8cqw)" }}>
+                <div className="mt-[1cqw] font-mono opacity-80" style={{ fontSize: v.colors.length <= 2 ? "min(18px, 4.5cqw)" : v.colors.length === 3 ? "min(15px, 3.8cqw)" : v.colors.length === 4 ? "min(14px, 3.6cqw)" : "min(12px, 3.1cqw)" }}>
                   {c.hex.toUpperCase()}
                 </div>
               </div>
@@ -99,18 +99,18 @@ export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "com
     const side = good ? v.good : v.bad;
     const col = good ? "#3fd27e" : "#ff5a52";
     return (
-      <div className="w-full p-[5cqw]" style={{ background: "rgba(10,14,12,.78)", border: `3px solid ${col}`, borderRadius: 18, boxShadow: good && !reduce ? `0 0 40px ${col}55` : "0 14px 34px rgba(0,0,0,.4)" }}>
+      <div className="w-full p-[5cqw]" style={{ background: "rgba(10,14,12,.82)", border: `3px solid ${col}`, borderRadius: 24, boxShadow: good && !reduce ? `0 0 40px ${col}55` : "0 14px 34px rgba(0,0,0,.4)" }}>
         <div className="flex items-center gap-[3cqw]">
           <span className="flex shrink-0 items-center justify-center rounded-full font-display text-[#0b0f0d]" style={{ width: "10cqw", height: "10cqw", background: col, fontSize: "min(26px, 6.5cqw)" }}>
             {good ? "✓" : "✗"}
           </span>
-          <span className="font-display leading-none" style={{ color: col, fontSize: "min(30px, 7.5cqw)" }}>
-            {side.title}
+          <span className="font-display leading-none" style={{ color: col, fontSize: "min(34px, 8.5cqw)" }}>
+            {sentenceCase(side.title)}
           </span>
         </div>
         <ul className="mt-[3.5cqw] space-y-[2cqw]">
           {side.points.map((p, i) => (
-            <li key={i} className="font-hook font-bold leading-snug text-white" style={{ fontSize: "min(20px, 5cqw)" }}>
+            <li key={i} className="font-hook font-bold leading-snug text-white" style={{ fontSize: "min(23px, 6cqw)", opacity: good ? 1 : 0.85 }}>
               {/* The "don't" side gets crossed out as the voice moves on: a strike through the words only (a line the
                   width of the card ran on past short points), on every line of a point that wraps. */}
               <span
@@ -118,7 +118,8 @@ export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "com
                   good
                     ? undefined
                     : {
-                        backgroundImage: `linear-gradient(${col}, ${col})`,
+                        // Half-strength, so the words stay readable under the line (a solid 3px bar hid them).
+                        backgroundImage: `linear-gradient(color-mix(in srgb, ${col} 75%, transparent), color-mix(in srgb, ${col} 75%, transparent))`,
                         backgroundRepeat: "no-repeat",
                         backgroundPosition: "0 55%",
                         backgroundSize: `${progress > 0.25 + i * 0.06 ? 100 : 0}% 3px`,
@@ -137,7 +138,7 @@ export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "com
     );
   };
   return (
-    <div className="flex w-full flex-col gap-[4cqw] px-[6cqw]" data-testid="compare">
+    <div className="flex w-full flex-col gap-[4cqw] px-[2cqw]" data-testid="compare">
       <motion.div initial={reduce ? false : { x: -30, opacity: 0 }} animate={reduce ? undefined : { x: [-30, 0, -6, 6, -3, 0], opacity: 1 }} transition={{ duration: 0.6 }}>
         {card(false)}
       </motion.div>
@@ -163,7 +164,7 @@ export function SpecimenVisual({ v, progress }: { v: Extract<Visual, { type: "sp
   const per = Math.min(0.03, 0.4 / Math.max(1, v.text.length));
   return (
     <div className="flex w-full flex-col items-center px-[7cqw] text-center" data-testid="specimen">
-      <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={SPRING} className="max-w-full text-balance text-center font-hook font-extrabold uppercase leading-tight tracking-[0.1em]" style={{ background: "var(--thread)", color: "#0b0f0d", padding: "0.35em 0.8em", fontSize: "min(14px, 3.6cqw)" }}>
+      <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={SPRING} className="max-w-full rounded-full text-balance text-center font-hook font-extrabold uppercase leading-tight tracking-[0.08em]" style={{ background: "var(--thread)", color: "#0b0f0d", padding: "0.4em 1em", fontSize: "min(17px, 4.4cqw)" }}>
         {v.label}
       </motion.span>
       <div className="mt-[6cqw] leading-[1.05] text-white" style={{ fontFamily: FAMILY[v.style], fontSize: v.text.length > 24 ? "min(40px, 10cqw)" : "min(60px, 15cqw)", fontWeight: v.style === "display" ? 800 : 600, textShadow: "0 4px 18px rgba(0,0,0,.4)" }}>
@@ -175,7 +176,7 @@ export function SpecimenVisual({ v, progress }: { v: Extract<Visual, { type: "sp
         <span aria-hidden className="ml-[0.05em] inline-block w-[0.06em] translate-y-[0.1em] bg-[var(--thread)]" style={{ height: "0.9em", opacity: Math.floor(progress * 8) % 2 ? 1 : 0.2 }} />
       </div>
       {v.note && (
-        <motion.div initial={false} animate={progress > 0.5 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className="mt-[5cqw] font-hook font-bold text-white/80" style={{ fontSize: "min(18px, 4.6cqw)" }}>
+        <motion.div initial={false} animate={progress > 0.5 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className="mt-[5cqw] font-hook font-bold text-white/80" style={{ fontSize: "min(22px, 5.6cqw)" }}>
           {v.note}
         </motion.div>
       )}
@@ -187,7 +188,7 @@ export function SpecimenVisual({ v, progress }: { v: Extract<Visual, { type: "sp
 export function TypesetVisual({ v }: { v: Extract<Visual, { type: "typeset" }> }) {
   const reduce = useReducedMotion();
   return (
-    <div className="flex w-full flex-col items-stretch gap-[3.5cqw] px-[6cqw]" data-testid="typeset">
+    <div className="flex w-full flex-col items-stretch gap-[3.5cqw] px-[2cqw]" data-testid="typeset">
       {v.title && (
         <div className="mb-[1cqw] text-center font-display leading-[1.05] text-white" style={{ fontSize: "min(32px, 8cqw)" }}>
           {v.title}
@@ -200,7 +201,7 @@ export function TypesetVisual({ v }: { v: Extract<Visual, { type: "typeset" }> }
           animate={{ x: 0, opacity: 1 }}
           transition={{ ...SPRING, delay: 0.1 + i * 0.25 }}
           className="flex items-center gap-[4cqw] p-[4cqw]"
-          style={{ background: "rgba(10,14,12,.72)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 16 }}
+          style={{ background: "rgba(10,14,12,.78)", border: "1.5px solid rgba(255,255,255,.14)", borderRadius: 22 }}
         >
           <span className="shrink-0 leading-none text-[var(--thread)]" style={{ fontFamily: FAMILY[it.style], fontSize: "min(56px, 14cqw)", fontWeight: it.style === "display" ? 800 : 600 }}>
             Aa
@@ -209,7 +210,7 @@ export function TypesetVisual({ v }: { v: Extract<Visual, { type: "typeset" }> }
             <span className="block leading-tight text-white" style={{ fontFamily: FAMILY[it.style], fontSize: "min(26px, 6.5cqw)", fontWeight: it.style === "display" ? 800 : 600 }}>
               {it.name}
             </span>
-            <span className="mt-[1cqw] block font-hook font-bold text-white/75" style={{ fontSize: "min(17px, 4.4cqw)" }}>
+            <span className="mt-[1cqw] block font-hook font-bold text-white/75" style={{ fontSize: "min(19px, 4.9cqw)" }}>
               {it.role}
             </span>
           </span>

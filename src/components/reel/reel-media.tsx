@@ -57,6 +57,8 @@ function useSceneColors() {
 const ALLOW_3D = process.env.NEXT_PUBLIC_REEL_3D === "1";
 /** Visuals with room beside them for the guide (the wide ones, lists and diagrams fill the frame). */
 const GUIDE_TYPES = new Set<string>(["bigword", "stat", "equation", "emoji"]);
+/** The strip kept free at the bottom of the stage for the guide (the person is GUIDE_SIZE tall). */
+const GUIDE_ROOM = "min(168px, 34%)";
 
 export function ReelMedia({
   index,
@@ -115,10 +117,13 @@ export function ReelMedia({
   // labelled "+62%", a target labelled "62% YOY"). Stats and number-vs-number splits are drawn flat.
   const numbers = visual?.type === "stat" || (visual?.type === "split" && isNumber(visual.left.title) && isNumber(visual.right.title));
   const diagram = Boolean(visual && (DIAGRAM_TYPES.has(visual.type) || colours || sheet || numbers));
-  const mood = stage?.mood ?? (diagram ? "calm" : undefined);
+  // Every beat gets a mood backdrop (calm by default): a beat without one (the outro, older reels) sat on the bare,
+  // brighter accent wash and looked washed out next to the beats around it.
+  const mood = stage?.mood ?? "calm";
   // Only beats the writer made into a real 3D scene (with objects) go 3D. A text visual (bigword, split, list,
   // icons) with no objects is drawn flat: in 3D it became small labelled pedestals floating in empty space.
   // Every reel plays in flat 2D (the owner's call), old 3D ones included. NEXT_PUBLIC_REEL_3D=1 allows 3D scenes again.
+  const guide = Boolean(stage && !stage.bare && GUIDE_TYPES.has(stage.visual.type));
   const can3d = Boolean(ALLOW_3D && !diagram && !glLost && !reduce && sceneColors && visual && story && SCENE_TYPES.has(visual.type));
   // The reel on screen keeps its 3D scene even while a pop-up or sheet covers it (and it isn't "active"), so it
   // never swaps to the flat version under the pop-up.
@@ -165,23 +170,28 @@ export function ReelMedia({
         <>
       {!diagram && <ParticleField active={active && playing} pulse={pulse} />}
       {/* Doodles around the edges (new ones each beat): a produced look rather than a lone box on black. */}
-      {stage && !stage.bare && <Doodles seedKey={stageKey} />}
+      {/* Not behind people: a doodle beside a figure read as something they were holding or touching. */}
+      {stage && !stage.bare && stage.visual.type !== "people" && <Doodles seedKey={stageKey} />}
       {/* Behind the quiz card the last flat graphic fades out (its list or card peeked out above the question). */}
       <div className={`absolute inset-x-0 z-[5] flex items-center justify-center transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`} style={stageBox}>
-        <AnimatePresence mode="popLayout" initial={false}>
+        {/* One visual at a time: the old one leaves quickly, then the new one comes in (cross-fading them stacked two
+            half-transparent graphics on top of each other for a moment, a grey mush mid-cut). */}
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={stageKey}
             className="flex h-full w-full items-center justify-center"
+            // Room under the visual for the guide, so the person never stands on the word, the number or its label.
+            style={guide ? { paddingBottom: GUIDE_ROOM } : undefined}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16, transition: { duration: 0.18 } }}
-            transition={{ duration: 0.35 }}
+            exit={{ opacity: 0, y: -12, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.3 }}
           >
             {stage ? <VisualStage {...stage} /> : null}
           </motion.div>
         </AnimatePresence>
         {/* A person beside the simpler visuals, reacting to the beat: a reel with people in it, not only boxes. */}
-        {stage && !stage.bare && GUIDE_TYPES.has(stage.visual.type) && <Guide mood={mood} who={`guide-${index}`} />}
+        {guide && <Guide mood={mood} who={`guide-${index}`} still={still} />}
       </div>
         </>
       )}

@@ -16,9 +16,11 @@ export function BeatPop({ seg }: { seg: number }) {
           key={`flash-${seg}`}
           aria-hidden
           className="pointer-events-none absolute inset-0 z-[25] bg-white"
-          initial={{ opacity: 0.22 }}
+          // A hint of a flash: at 22% (with the zoom punch, the colour wipe and the mood fade on the same cut) every
+          // beat change washed the whole frame grey for a third of a second.
+          initial={{ opacity: 0.08 }}
           animate={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: 0.22 }}
         />
       </AnimatePresence>
     </>

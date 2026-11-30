@@ -50,7 +50,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-const W = 360, H = 250, PAD = { l: 26, r: 14, t: 14, b: 22 };
+// Close to square (it was 360 x 250, a letterbox strip across the top third of a tall stage), with room for ticks
+// big enough to read on a phone.
+const W = 340, H = 300, PAD = { l: 30, r: 14, t: 14, b: 26 };
 
 /** Sample a curve densely into SVG path data, breaking at NaN, off-panel blowups, jumps and asymptotes. */
 function curvePath(pieces: { f: (x: number) => number; from: number; to: number }[], xr: number[], yr: number[], breaks: number[]) {
@@ -115,8 +117,8 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
 
   return (
     <div className="flex w-full flex-col items-stretch px-1" data-testid="graph">
-      {v.title && <div className={`mb-1.5 pl-1 text-[15px] ${bold}`} style={{ color: YELLOW }}>{v.title}</div>}
-      <div className="relative w-full overflow-hidden rounded-[6px] border border-white/10" style={{ background: "linear-gradient(#1c1a3c, #17162f)", boxShadow: "0 18px 40px rgba(0,0,0,.45)" }}>
+      {v.title && <div className={`mb-2 pl-1 text-[20px] ${bold}`} style={{ color: YELLOW }}>{v.title}</div>}
+      <div className="relative w-full overflow-hidden rounded-[22px] border border-white/10" style={{ background: "linear-gradient(#1c1a3c, #17162f)", boxShadow: "0 18px 40px rgba(0,0,0,.45)" }}>
         <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={v.title || "graph"}>
           <defs>
             <clipPath id={clip}><rect x={PAD.l} y={PAD.t} width={W - PAD.l - PAD.r} height={H - PAD.t - PAD.b} /></clipPath>
@@ -127,14 +129,14 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
           {/* axes */}
           <line x1={PAD.l} x2={W - PAD.r} y1={ay} y2={ay} stroke="rgba(255,255,255,.55)" strokeWidth={1.2} />
           <line x1={ax} x2={ax} y1={PAD.t} y2={H - PAD.b} stroke="rgba(255,255,255,.55)" strokeWidth={1.2} />
-          {xt.filter((t) => t !== 0).map((t) => <text key={`tx${t}`} x={sx(t)} y={Math.min(ay + 11, H - 4)} fontSize={7.5} fill="rgba(255,255,255,.6)" textAnchor="middle">{fmt(t)}</text>)}
-          {yt.filter((t) => t !== 0).map((t) => <text key={`ty${t}`} x={ax - 4} y={sy(t) + 2.5} fontSize={7.5} fill="rgba(255,255,255,.6)" textAnchor="end">{fmt(t)}</text>)}
+          {xt.filter((t) => t !== 0).map((t) => <text key={`tx${t}`} x={sx(t)} y={Math.min(ay + 14, H - 5)} fontSize={10.5} fontWeight={600} fill="rgba(255,255,255,.7)" textAnchor="middle">{fmt(t)}</text>)}
+          {yt.filter((t) => t !== 0).map((t) => <text key={`ty${t}`} x={ax - 5} y={sy(t) + 3.5} fontSize={10.5} fontWeight={600} fill="rgba(255,255,255,.7)" textAnchor="end">{fmt(t)}</text>)}
           <g clipPath={`url(#${clip})`}>
             {/* bounds (dashed orange) */}
             {v.bounds.map((b, i) => (
               <g key={`b${i}`}>
                 <line x1={PAD.l} x2={W - PAD.r} y1={sy(b.y)} y2={sy(b.y)} stroke={ORANGE} strokeWidth={1.4} strokeDasharray="5 4" opacity={draw > 0.2 ? 1 : 0} style={{ transition: "opacity .4s" }} />
-                {b.label && <text x={W - PAD.r - 3} y={sy(b.y) - 4} fontSize={9} fontWeight={700} fill={ORANGE} textAnchor="end">{b.label}</text>}
+                {b.label && <text x={W - PAD.r - 4} y={sy(b.y) - 5} fontSize={12} fontWeight={800} fill={ORANGE} textAnchor="end">{b.label}</text>}
               </g>
             ))}
             {/* asymptotes */}
@@ -142,24 +144,24 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
               a.axis === "x" ? (
                 <g key={`a${i}`}>
                   <line x1={sx(a.at)} x2={sx(a.at)} y1={PAD.t} y2={H - PAD.b} stroke="rgba(255,255,255,.35)" strokeWidth={1} strokeDasharray="3 4" />
-                  {a.label && <text x={sx(a.at) + 4} y={PAD.t + 10} fontSize={8.5} fontWeight={700} fill={RED}>{a.label}</text>}
+                  {a.label && <text x={sx(a.at) + 5} y={PAD.t + 13} fontSize={12} fontWeight={800} fill={RED}>{a.label}</text>}
                 </g>
               ) : (
                 <g key={`a${i}`}>
                   <line y1={sy(a.at)} y2={sy(a.at)} x1={PAD.l} x2={W - PAD.r} stroke="rgba(255,255,255,.35)" strokeWidth={1} strokeDasharray="3 4" />
-                  {a.label && <text x={PAD.l + 4} y={sy(a.at) - 4} fontSize={8.5} fontWeight={700} fill={RED}>{a.label}</text>}
+                  {a.label && <text x={PAD.l + 5} y={sy(a.at) - 5} fontSize={12} fontWeight={800} fill={RED}>{a.label}</text>}
                 </g>
               ),
             )}
             {/* curves, drawing in */}
             {paths.map((c, i) => (
-              <path key={`c${i}`} d={c.d} pathLength={1} fill="none" stroke={c.color} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={draw > 0.01 ? 1 : 0} style={{ filter: `drop-shadow(0 0 3px ${c.color})` }} />
+              <path key={`c${i}`} d={c.d} pathLength={1} fill="none" stroke={c.color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={draw > 0.01 ? 1 : 0} style={{ filter: `drop-shadow(0 0 3px ${c.color})` }} />
             ))}
             {/* points */}
             {v.points.filter((pt) => inside(pt.x, pt.y)).map((pt, i) => (
               <g key={`p${i}`} opacity={draw >= 0.95 ? 1 : 0} style={{ transition: "opacity .3s" }}>
-                <circle cx={sx(pt.x)} cy={sy(pt.y)} r={3.4} fill={pt.open ? "#1b1a3a" : CURVE[v.curves[0]?.color ?? "cyan"] ?? CURVE.cyan} stroke={CURVE[v.curves[0]?.color ?? "cyan"] ?? CURVE.cyan} strokeWidth={1.6} />
-                {pt.label && <text x={sx(pt.x) + 6} y={sy(pt.y) - 5} fontSize={8.5} fontWeight={700} fill="#fff">{pt.label}</text>}
+                <circle cx={sx(pt.x)} cy={sy(pt.y)} r={4.2} fill={pt.open ? "#1b1a3a" : CURVE[v.curves[0]?.color ?? "cyan"] ?? CURVE.cyan} stroke={CURVE[v.curves[0]?.color ?? "cyan"] ?? CURVE.cyan} strokeWidth={1.6} />
+                {pt.label && <text x={sx(pt.x) + 7} y={sy(pt.y) - 7} fontSize={12} fontWeight={800} fill="#fff">{pt.label}</text>}
               </g>
             ))}
             {/* highlight: a red circle popping on the key point */}
@@ -179,12 +181,12 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
         </svg>
       </div>
       {hl.show && hl.label && (
-        <motion.div initial={false} animate={pop ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 8, scale: 0.9 }} className={`mt-3 text-center text-[17px] ${bold}`} style={{ color: RED, textShadow: "0 2px 6px rgba(0,0,0,.6)" }}>
+        <motion.div initial={false} animate={pop ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 8, scale: 0.9 }} className={`mt-3 text-center text-[21px] ${bold}`} style={{ color: RED, textShadow: "0 2px 6px rgba(0,0,0,.6)" }}>
           {hl.label}
         </motion.div>
       )}
       {v.zoom.show && v.zoom.label && (
-        <motion.div initial={false} animate={{ opacity: z > 0.05 ? 1 : 0 }} className={`mt-2 text-center text-[14px] ${bold}`} style={{ color: YELLOW }}>
+        <motion.div initial={false} animate={{ opacity: z > 0.05 ? 1 : 0 }} className={`mt-2 text-center text-[18px] ${bold}`} style={{ color: YELLOW }}>
           {v.zoom.label}
         </motion.div>
       )}
@@ -202,28 +204,86 @@ function eqLines(expr: string) {
 }
 const longest = (lines: string[]) => Math.max(...lines.map((l) => l.length));
 
+/** "[f(b) − f(a)] / (b − a)" → ["f(b) − f(a)", "b − a"]: a division at the top level (spaces round the slash, outside
+ * any brackets), so it can be drawn as a real fraction instead of a long line of brackets and a slash. */
+export function fraction(text: string): [string, string] | null {
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) depth--;
+    else if (c === "/" && depth === 0 && text[i - 1] === " " && text[i + 1] === " ") {
+      const top = unwrap(text.slice(0, i)), bottom = unwrap(text.slice(i + 1));
+      return top && bottom ? [top, bottom] : null;
+    }
+  }
+  return null;
+}
+/** Drops one pair of brackets round the whole of a part ("(b − a)" → "b − a"), never a pair that closes early ("(a)(b)"). */
+function unwrap(part: string) {
+  const t = part.trim();
+  if (!/^[([{]/.test(t) || !/[)\]}]$/.test(t)) return t;
+  let depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    if ("([{".includes(t[i])) depth++;
+    else if (")]}".includes(t[i])) depth--;
+    if (depth === 0 && i < t.length - 1) return t;
+  }
+  return t.slice(1, -1).trim();
+}
+const partLength = (t: string) => {
+  const f = fraction(t);
+  return f ? Math.max(f[0].length, f[1].length) + 1 : t.length;
+};
+function EqPart({ text }: { text: string }) {
+  const f = fraction(text);
+  if (!f) return <span className="whitespace-nowrap">{text}</span>;
+  return (
+    <span className="mx-[0.1em] inline-flex flex-col items-stretch text-center leading-[1.08]">
+      <span className="whitespace-nowrap px-[0.12em]">{f[0]}</span>
+      <span aria-hidden className="my-[0.1em] block h-[0.08em] min-h-[3px] rounded-full bg-current" />
+      <span className="whitespace-nowrap px-[0.12em]">{f[1]}</span>
+    </span>
+  );
+}
+
 export function EquationHeader({ v, progress }: { v: Extract<Visual, { type: "equation" }>; progress: number }) {
+  const eq = v.expr.indexOf("=");
+  const sides = eq > 0 && eq < v.expr.length - 1 ? [v.expr.slice(0, eq).trim(), v.expr.slice(eq + 1).trim()] : [v.expr];
+  const eqLength = sides.some((x) => fraction(x)) ? sides.reduce((n, x) => n + partLength(x), 0) + 2 * (sides.length - 1) : longest(eqLines(v.expr));
   const show = (at: number) => ({ initial: false as const, animate: progress >= at ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }, transition: { duration: 0.35 } });
   return (
     <div className="flex w-full flex-col items-center px-4 text-center" data-testid="equation">
-      {v.label && <motion.div {...show(0)} className={`text-[15px] uppercase tracking-[0.06em] ${bold}`} style={{ color: PINK }}>{v.label}</motion.div>}
+      {v.label && <motion.div {...show(0)} className={`rounded-full px-3.5 py-1 text-[15px] uppercase tracking-[0.06em] ${bold}`} style={{ color: PINK, background: "color-mix(in srgb, #ff4f9a 16%, transparent)" }}>{v.label}</motion.div>}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
-        // Never a stray wrap ("f′(c) = [f(b) − f(a)] / (b −" then "a)"): a long expression breaks at its "=" into two
-        // lines, each sized to fit on one line, so both halves stay big.
+        // Never a stray wrap ("f′(c) = [f(b) − f(a)] / (b −" then "a)"): a division is drawn as a stacked fraction on one
+        // line ("f′(c) =" beside "f(b) − f(a)" over "b − a"), else a long expression breaks at its "=" into two lines,
+        // each sized to fit on one line, so it all stays big.
         className={`mt-3 flex flex-col items-center leading-[1.15] ${bold}`}
-        style={{ color: "#2fd6ff", fontSize: `min(44px, ${(84 / Math.max(6, longest(eqLines(v.expr)) * 0.56)).toFixed(2)}cqw)`, textShadow: "0 0 18px rgba(47,214,255,.35)" }}
+        style={{ color: "#2fd6ff", fontSize: `min(48px, ${(84 / Math.max(6, eqLength * 0.56)).toFixed(2)}cqw)`, textShadow: "0 0 18px rgba(47,214,255,.35)" }}
       >
-        {eqLines(v.expr).map((l, i) => (
-          <span key={i} className="whitespace-nowrap">
-            {l}
+        {sides.some((x) => fraction(x)) ? (
+          <span className="flex items-center gap-[0.25em]">
+            {sides.map((x, i) => (
+              <span key={i} className="flex items-center gap-[0.25em]">
+                {i > 0 && <span>=</span>}
+                <EqPart text={x} />
+              </span>
+            ))}
           </span>
-        ))}
+        ) : (
+          eqLines(v.expr).map((l, i) => (
+            <span key={i} className="whitespace-nowrap">
+              {l}
+            </span>
+          ))
+        )}
       </motion.div>
-      {v.note && <motion.div {...show(0.3)} className={`mt-6 max-w-[88%] text-[17px] leading-tight [text-wrap:balance] ${bold} text-white`}>{v.note}</motion.div>}
-      {v.ask && <motion.div {...show(0.55)} className={`mt-6 text-[22px] ${bold}`} style={{ color: YELLOW }}>{v.ask.charAt(0).toUpperCase() + v.ask.slice(1)}</motion.div>}
+      {v.note && <motion.div {...show(0.3)} className={`mt-6 max-w-[92%] text-[20px] leading-tight [text-wrap:balance] ${bold} text-white`}>{v.note}</motion.div>}
+      {v.ask && <motion.div {...show(0.55)} className={`mt-5 text-[25px] ${bold}`} style={{ color: YELLOW }}>{v.ask.charAt(0).toUpperCase() + v.ask.slice(1)}</motion.div>}
     </div>
   );
 }
@@ -241,20 +301,24 @@ export function EmojiProp({ v, progress }: { v: Extract<Visual, { type: "emoji" 
   const reduce = useReducedMotion();
   return (
     <div className="flex w-full flex-col items-center px-4 text-center" data-testid="emoji">
-      {v.title && <div className={`leading-none text-white ${bold}`} style={{ fontSize: "min(40px, 10cqw)", textShadow: "0 3px 10px rgba(0,0,0,.25)" }}>{v.title}</div>}
+      {v.title && <div className={`leading-none text-white ${bold}`} style={{ fontSize: "min(46px, 11cqw)", textShadow: "0 3px 10px rgba(0,0,0,.25)" }}>{v.title}</div>}
       <motion.div initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 14 }} className="relative mt-8">
-        <motion.div animate={reduce ? undefined : MOTION[v.motion] ?? MOTION.pulse} className="leading-none" style={{ fontSize: "min(110px, 26cqw)", filter: "drop-shadow(0 10px 18px rgba(0,0,0,.35))" }}>
+        <motion.div animate={reduce ? undefined : MOTION[v.motion] ?? MOTION.pulse} className="leading-none" style={{ fontSize: "min(150px, 40cqw)", filter: "drop-shadow(0 10px 18px rgba(0,0,0,.35))" }}>
           {v.emoji}
         </motion.div>
         {v.motion === "vibrate" && !reduce && (
           <>
-            <span aria-hidden className="absolute -left-6 top-1/2 -translate-y-1/2 text-[40px] font-bold text-white/70">(</span>
-            <span aria-hidden className="absolute -right-6 top-1/2 -translate-y-1/2 text-[40px] font-bold text-white/70">)</span>
+            {/* Shake lines either side (they were a "(" and a ")" in type, which read as brackets round the emoji). */}
+            {[-1, 1].map((side) => (
+              <svg key={side} aria-hidden viewBox="0 0 20 60" className="absolute top-1/2 h-[46%]" style={{ [side < 0 ? "left" : "right"]: "-16%", transform: `translateY(-50%) scaleX(${side})` }}>
+                <path d="M16 8C6 20 6 40 16 52M8 18C3 26 3 34 8 42" fill="none" stroke="rgba(255,255,255,.7)" strokeWidth="3.5" strokeLinecap="round" />
+              </svg>
+            ))}
           </>
         )}
       </motion.div>
       {v.caption && (
-        <motion.div initial={false} animate={progress >= 0.35 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className={`mt-8 text-[20px] ${bold}`} style={{ color: YELLOW }}>
+        <motion.div initial={false} animate={progress >= 0.35 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className={`mt-8 text-[26px] ${bold}`} style={{ color: YELLOW }}>
           {v.caption}
         </motion.div>
       )}

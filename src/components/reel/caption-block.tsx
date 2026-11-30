@@ -7,9 +7,13 @@ import { track } from "../analytics/track";
 
 const TIKTOK = SOCIALS.find((s) => s.name === "TikTok")?.href ?? "https://www.tiktok.com/@unspoolcc";
 
+const STOP = /^(the|and|for|of|to|a|an|in|on|at|by|with|from|into|is|are|was|be|its|it|their|your|our|my|his|her|this|that|these|those|how|what|why|when|who|which|you|we|they|vs|test|practice|notes|pdf|part|unit|chapter)$/;
+
 /** "#apstats #studytok": a tag from the document's name, plus the study tag. */
 function hashtags(doc: string) {
-  const words = doc.replace(/\.[a-z0-9]{2,5}$/i, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 1 && !/^(the|and|for|of|to|a|an|test|practice|notes|pdf)$/.test(w));
+  // Only words that carry the topic ("Enzymes and their blockers" made "#enzymestheir", "Stress is your body's
+  // reaction" made "#stressis").
+  const words = doc.replace(/\.[a-z0-9]{2,5}$/i, "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.test(w));
   const tag = words.slice(0, 2).join("");
   return [tag && `#${tag.slice(0, 20)}`, "#studytok"].filter(Boolean).join(" ");
 }
@@ -38,7 +42,7 @@ export function CaptionBlock({ title, docName, summary, sensitive }: { title: st
             track("follow_tiktok");
           }}
           onPointerDown={(e) => e.stopPropagation()}
-          className="rounded-[8px] border border-white/80 px-3 py-[3px] text-[13px] font-semibold"
+          className="rounded-full border border-white/80 px-3 py-[3px] text-[13px] font-semibold"
           data-no-loader
         >
           {following ? "Following" : "Follow"}
@@ -50,7 +54,9 @@ export function CaptionBlock({ title, docName, summary, sensitive }: { title: st
           e.stopPropagation();
           setOpen((o) => !o);
         }}
-        className={`mt-1.5 block w-full text-left text-[14px] leading-snug ${open ? "" : "line-clamp-1"}`}
+        // line-clamp needs its own display (-webkit-box): with "block" beside it the clamp never applied and the line
+        // ran onto a second row.
+        className={`mt-1.5 w-full text-left text-[14px] leading-snug ${open ? "block" : "line-clamp-1"}`}
         data-testid="reel-caption"
       >
         {open ? (

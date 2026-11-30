@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { Mood, Visual } from "@/lib/schema";
+import { sentenceCase } from "./text";
 
 // Flat 2D people for the reels: a figure in one of a few poses and expressions, with varied skin tones, hair and
 // clothes, so examples, stories and conversations have real people in them instead of only boxes and icons.
@@ -117,10 +118,11 @@ type People = Extract<Visual, { type: "people" }>;
 /** People in the beat: side by side, each with a label under them and an optional speech bubble that pops up in turn. */
 export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
   const n = v.people.length;
-  const size = n === 1 ? 300 : n === 2 ? 236 : 172;
+    // As big as the stage allows (FitHeight shrinks the group if it runs out of height): people are the picture here.
+  const size = n === 1 ? 330 : n === 2 ? 270 : 200;
   return (
     <div className="flex w-full flex-col items-center px-[4cqw]" data-testid="people">
-      {v.title && <div className="mb-[3cqw] text-center font-hook text-[6cqw] font-extrabold uppercase leading-tight text-white">{v.title}</div>}
+      {v.title && <div className="mb-[3cqw] text-center font-hook text-[7cqw] font-extrabold leading-tight tracking-[-0.01em] text-white">{sentenceCase(v.title)}</div>}
       <div className="relative flex w-full items-end justify-center gap-[4cqw]">
         {/* a soft floor under them, so they stand somewhere instead of floating in the dark */}
         <span aria-hidden className="pointer-events-none absolute bottom-[7cqw] left-1/2 h-[14cqw] w-[92cqw] -translate-x-1/2 rounded-[50%]" style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--thread) 22%, transparent), transparent)" }} />
@@ -141,16 +143,16 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
                     initial={{ opacity: 0, scale: 0.6, y: 8 }}
                     animate={talking ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.6, y: 8 }}
                     transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                    className="relative mb-[2cqw] min-w-[26cqw] max-w-[46cqw] rounded-[3.5cqw] bg-white px-[3.2cqw] py-[2.2cqw] text-center text-[4.4cqw] font-bold leading-tight text-[#111] [text-wrap:balance]"
+                    className={`relative mb-[2.4cqw] min-w-[24cqw] rounded-[4cqw] bg-white px-[3.4cqw] py-[2.2cqw] text-center font-bold leading-[1.15] text-[#111] shadow-[0_8px_20px_rgba(0,0,0,.35)] [text-wrap:balance] ${n === 1 ? "max-w-[72cqw] text-[6.2cqw]" : n === 2 ? "max-w-[44cqw] text-[5.2cqw]" : "max-w-[30cqw] text-[4.4cqw]"}`}
                     style={{ transformOrigin: "50% 100%" }}
                   >
                     {p.says}
-                    <span className="absolute -bottom-[1.6cqw] left-1/2 h-[3.2cqw] w-[3.2cqw] -translate-x-1/2 rotate-45 bg-white" />
+                    <span className="absolute -bottom-[1.6cqw] left-1/2 h-[3.4cqw] w-[3.4cqw] -translate-x-1/2 rotate-45 rounded-[0.8cqw] bg-white" />
                   </motion.div>
                 )}
               </div>
               <Person2D who={p.label || `p${k}`} pose={p.pose} face={p.face} size={size} />
-              {p.label && <div className="mt-[2cqw] rounded-full border-2 border-[color:var(--thread)] bg-[#0a100e]/90 px-[3.4cqw] py-[1.2cqw] text-center font-hook text-[4.2cqw] font-extrabold uppercase tracking-wide text-[color:var(--thread)]">{p.label}</div>}
+              {p.label && <div className={`mt-[2cqw] max-w-full rounded-full bg-[color:var(--thread)] px-[3.6cqw] py-[1.3cqw] text-center font-hook font-extrabold leading-tight text-[#08110e] ${n === 3 ? "text-[4.4cqw]" : "text-[5.2cqw]"}`}>{sentenceCase(p.label)}</div>}
             </motion.div>
           );
         })}
@@ -159,22 +161,26 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
   );
 }
 
-/** The small guide who stands beside a simple visual and reacts to the beat (waves at the hook, worries at a warning). */
-export function Guide({ mood, who = "unspool-guide" }: { mood?: Mood; /** Picks the person, so each reel has its own guide. */ who?: string }) {
+/** The guide who stands beside a simple visual and reacts to the beat (waves at the hook, worries at a warning). */
+export function Guide({ mood, who = "unspool-guide", still = false }: { mood?: Mood; /** Picks the person, so each reel has its own guide. */ who?: string; /** The held first frame: standing still. */ still?: boolean }) {
   const pose: Pose = mood === "hot" ? "wave" : mood === "warn" ? "worried" : mood === "win" ? "cheer" : "point";
   const face: Face = mood === "warn" ? "worried" : mood === "hot" ? "surprised" : "happy";
   return (
+    // In the strip ReelMedia keeps free under the visual (GUIDE_ROOM), standing on the bottom of the stage.
     <motion.div
-      className="pointer-events-none absolute bottom-[4cqh] left-[1cqw] z-[6]"
-      initial={{ opacity: 0, y: 30 }}
+      className="pointer-events-none absolute bottom-0 left-[2cqw] z-[6]"
+      initial={still ? false : { opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 }}
       aria-hidden
     >
-      <Person2D who={who} pose={pose} face={face} size={150} />
+      <Person2D who={who} pose={pose} face={face} size={GUIDE_SIZE} bob={!still} />
     </motion.div>
   );
 }
+
+/** How tall the guide stands (px). */
+export const GUIDE_SIZE = 164;
 
 /** Hand-drawn doodles (sparkles, squiggles, arrows, rings) floating around the edges of a flat beat, in the reel's colour. */
 export function Doodles({ seedKey }: { seedKey: string }) {

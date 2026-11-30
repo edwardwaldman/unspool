@@ -11,7 +11,7 @@ import { MarkedText } from "../ui/marked-text";
 import { CrowdCanvas } from "./crowd-canvas";
 import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
-import { cueTimes, fitWord, flagOf, isNumber, sentenceCase, splitDots } from "./text";
+import { cueTimes, fitWord, flagOf, glue, isNumber, sentenceCase, splitDots } from "./text";
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
@@ -59,12 +59,14 @@ function BigWordVisual({ v }: { v: Extract<Visual, { type: "bigword" }> }) {
             initial={{ opacity: 0, x: i % 2 ? 24 : -24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease, delay: i * 0.22 }}
-            className={`flex items-baseline justify-between gap-5 px-5 py-4 ${glass}`}
+            // The word, then its line under it: side by side, the line got what was left of the row and wrapped at
+            // 18px into a two-line scrap squeezed against the edge ("you pull it" / "out").
+            className={`flex flex-col gap-1.5 px-5 py-4 ${glass}`}
           >
-            <span className="font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ color: c, fontSize: fitWord(parts, 170, 54) }}>
+            <span className="font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ color: c, fontSize: fitWord(parts, 240, 58) }}>
               {p}
             </span>
-            <span className="text-right text-[18px] font-semibold leading-tight text-white/85">{sentence(subs[i])}</span>
+            <span className="text-[19px] font-semibold leading-snug text-white/85 [text-wrap:balance]">{glue(sentence(subs[i]))}</span>
           </motion.div>
         ))}
       </div>
@@ -90,10 +92,10 @@ function BigWordVisual({ v }: { v: Extract<Visual, { type: "bigword" }> }) {
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className={`relative mt-5 max-w-[300px] px-4 py-2 text-[19px] font-semibold leading-snug text-white ${glass}`}
+          className={`relative mt-5 max-w-[300px] rounded-[18px] px-4 py-2 text-[19px] font-semibold leading-snug text-white [text-wrap:balance] ${glass}`}
         >
           {/* "…bees are honey bees" carries on the big word's sentence, so it stays lower case. */}
-          {v.sub.trim().startsWith("…") ? sentence(subs.join(", ")).replace(/^…(\p{Lu})/u, (_, c: string) => `…${c.toLowerCase()}`) : sentence(subs.join(", "))}
+          {glue(v.sub.trim().startsWith("…") ? sentence(subs.join(", ")).replace(/^…(\p{Lu})/u, (_, c: string) => `…${c.toLowerCase()}`) : sentence(subs.join(", ")))}
         </motion.div>
       )}
     </div>
@@ -115,9 +117,9 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
       {v.mode === "vs" ? "vs" : <ArrowRight size={20} strokeWidth={2.5} className={vertical ? "rotate-90" : undefined} />}
     </motion.div>
   );
-  const color = (i: number) => (i === 0 ? "#fff" : "var(--thread)");
   if (!figures) {
-    const title = fitWord([v.left.title, v.right.title], 262 - 32 - 60 - 16, 32);
+    // A smaller icon disc leaves the titles more of the row (a long one, "Dauerstress", shrank both to ~20px).
+    const title = fitWord([v.left.title, v.right.title], 262 - 32 - 52 - 14, 34);
     // Two solid colour blocks, not two bordered cards: the "before" (or first side) muted, the "after" (or second
     // side) in the reel's colour with dark type, so the change reads at a glance.
     const row = (s: typeof v.left, i: number) => (
@@ -126,17 +128,17 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
         initial={{ opacity: 0, y: i === 0 ? -18 : 18, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ delay: i * 0.3, duration: 0.55, ease }}
-        className="flex w-full items-center gap-4 rounded-[26px] px-5 py-6"
+        className="flex w-full items-center gap-3.5 rounded-[26px] px-4 py-6"
         style={{ background: i === 1 ? "var(--thread)" : "#1c2622", color: i === 1 ? "#08110e" : "#fff" }}
       >
-        <span className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full" style={{ background: i === 1 ? "#08110e" : "rgba(255,255,255,0.12)", color: i === 1 ? "var(--thread)" : "#fff" }}>
-          <ReelIcon name={s.icon} size={32} strokeWidth={2} />
+        <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full" style={{ background: i === 1 ? "#08110e" : "rgba(255,255,255,0.12)", color: i === 1 ? "var(--thread)" : "#fff" }}>
+          <ReelIcon name={s.icon} size={27} strokeWidth={2} />
         </span>
         <div className="min-w-0">
           <div className={`font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${i === 0 && v.mode === "to" ? "opacity-80" : ""}`} style={{ fontSize: title }}>
             {sentence(s.title)}
           </div>
-          {s.sub.trim() && !echoes(s.sub, s.title) && <div className="mt-1 text-[18px] font-medium leading-snug" style={{ opacity: 0.8 }}>{sentence(s.sub)}</div>}
+          {s.sub.trim() && !echoes(s.sub, s.title) && <div className="mt-1 text-[18px] font-medium leading-snug [text-wrap:balance]" style={{ opacity: 0.8 }}>{glue(sentence(s.sub))}</div>}
         </div>
       </motion.div>
     );
@@ -149,26 +151,29 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
       </div>
     );
   }
-  // Two figures stack, one above the other, so each can be big without the "vs" badge landing on a number. The
-  // figures are the picture (a clock and a calendar beside "22%" and "62%" were filler).
+  // Two figures stack, one above the other, in the same two solid blocks as a split of words (the "before" muted, the
+  // "after" in the reel's colour), with the badge in the flow between them: centred on the stack it sat across the
+  // edges of both cards. The figures are the picture (a clock and a calendar beside "22%" and "62%" were filler).
+  const fig = fitWord([v.left.title, v.right.title], 262 - 40, 76);
   const side = (s: typeof v.left, i: number) => (
     <motion.div
       key={i}
-      initial={{ opacity: 0, x: i === 0 ? -24 : 24 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0, y: i === 0 ? -18 : 18, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: i * 0.3, duration: 0.55, ease }}
-      className={`flex w-full min-w-0 flex-col items-center justify-center px-5 py-5 text-center ${glass}`}
+      className="flex w-full min-w-0 flex-col items-center justify-center rounded-[26px] px-5 py-5 text-center"
+      style={{ background: i === 1 ? "var(--thread)" : "#1c2622", color: i === 1 ? "#08110e" : "#fff" }}
     >
-      <div className="font-hook text-[60px] font-extrabold leading-none tracking-[-0.035em]" style={{ color: color(i) }}>
+      <div className="whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ fontSize: Math.max(48, fig) }}>
         {sentence(s.title)}
       </div>
-      <div className="mt-2 text-[17px] leading-snug text-white/75">{sentence(s.sub)}</div>
+      {s.sub.trim() && <div className="mt-2 text-[18px] font-medium leading-snug [text-wrap:balance]" style={{ opacity: 0.8 }}>{glue(sentence(s.sub))}</div>}
     </motion.div>
   );
   return (
-    <div className="relative flex w-full flex-col items-center gap-3 px-1">
+    <div className="relative flex w-full flex-col items-center gap-2 px-1">
       {side(v.left, 0)}
-      {badge(true)}
+      <div className="relative h-12 w-12">{badge(true)}</div>
       {side(v.right, 1)}
     </div>
   );
@@ -212,7 +217,7 @@ function FlowVisual({ v, progress, say }: { v: Extract<Visual, { type: "flow" }>
             >
               <div className="text-[13px] font-bold uppercase tracking-[0.1em]" style={{ color: on ? "var(--thread)" : "rgba(255,255,255,.5)" }}>Step {i + 1}</div>
               <div className="font-hook font-extrabold leading-[1.05] tracking-[-0.02em] text-white" style={{ fontSize: title }}>{sentence(s.title)}</div>
-              {sub && <div className={`mt-1 leading-snug text-white/80 ${big ? "text-[18px]" : "text-[15px]"}`}>{sentence(sub)}</div>}
+              {sub && <div className={`mt-1 leading-snug text-white/80 ${big ? "text-[18px]" : "text-[15px]"}`}>{glue(sentence(sub))}</div>}
             </motion.div>
           </div>
         );
@@ -275,8 +280,9 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
     <div className="w-full px-1" data-testid="list">
       <div className="overflow-hidden rounded-[26px] bg-[#0a100e]/[0.95] shadow-[0_16px_40px_rgba(0,0,0,0.4)]" style={{ boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--thread) 40%, transparent), 0 16px 40px rgba(0,0,0,.4)" }}>
         {v.title && (
-          <div className="flex items-center gap-2 px-5 py-3 font-hook text-[16px] font-extrabold uppercase tracking-[0.06em] text-[#08110e]" style={{ background: "var(--thread)" }}>
-            {v.title}
+          // Sentence case, on one line: in spaced capitals a three-word title ("FREE RESPONSE CHECK") broke onto two.
+          <div className="flex items-center gap-2 px-5 py-3 font-hook font-extrabold leading-tight tracking-[-0.01em] text-[#08110e]" style={{ background: "var(--thread)", fontSize: v.title.length > 22 ? 17 : 20 }}>
+            {sentence(v.title)}
           </div>
         )}
         {v.items.map((it, i) => {
@@ -301,8 +307,13 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
   );
 }
 
-function IconsVisual({ v }: { v: Extract<Visual, { type: "icons" }> }) {
+function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" }>; progress: number; say?: string }) {
   const many = v.items.length > 2;
+  // A chain (arrow) ends on its result, which stays lit. Items side by side ("school, bullying, money") are equals: each
+  // lights as the voice says it, instead of the last one glowing as if it were the answer.
+  const cues = cueTimes(say, v.items.map((it) => it.label));
+  const said = Math.max(1, cues.filter((t) => progress >= t - 0.02).length);
+  const hot = (i: number) => (v.arrow ? i === v.items.length - 1 : i === said - 1);
   // Words, not colour chips: one item per row, big, with the arrow pointing down. Side by side, each label got
   // 130px ("f of x near" / "7" broken over two lines at 18px) in a row a third of the stage tall.
   // Two rows get bigger type and taller cards (they sat at 28px with half the stage empty below them).
@@ -312,15 +323,21 @@ function IconsVisual({ v }: { v: Extract<Visual, { type: "icons" }> }) {
     return (
       <div className="relative flex w-full flex-col items-stretch px-2" data-testid="icons">
         {v.items.map((it, i) => {
-          const last = i === v.items.length - 1;
+          const last = hot(i);
           const disc = v.items.length <= 2 ? 84 : 70;
           return (
             <div key={i} className="flex flex-col items-stretch">
-              {i > 0 && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.45 - 0.15 }} className="flex h-9 items-center" style={{ paddingLeft: disc / 2 - 2 }}>
-                  <span className="h-full border-l-[4px] border-dotted" style={{ borderColor: v.arrow ? "var(--thread)" : "rgba(255,255,255,.25)" }} />
-                </motion.div>
-              )}
+              {/* A chain gets an arrow pointing on to the next item (a dotted line alone had no direction); equals just
+                  get a gap (a line between them read as a sequence they aren't). */}
+              {i > 0 &&
+                (v.arrow ? (
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.45 - 0.15 }} className="flex h-11 flex-col items-center" style={{ width: disc }}>
+                    <span className="w-0 flex-1 border-l-[4px] border-dotted" style={{ borderColor: "var(--thread)" }} />
+                    <ChevronUp size={22} strokeWidth={3} className="-mt-2.5 rotate-180" style={{ color: "var(--thread)" }} />
+                  </motion.div>
+                ) : (
+                  <div className="h-4" />
+                ))}
               <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.45, duration: 0.45, ease }} className="flex items-center gap-4">
                 <motion.span
                   initial={{ scale: 0.5 }}
@@ -380,11 +397,11 @@ function CrowdVisual({ v, progress }: { v: Extract<Visual, { type: "crowd" }>; p
       </div>
       <div className="mt-2 flex items-center gap-2">
         <span className="flex items-center gap-2 px-1 py-1 text-[12.5px] font-medium text-white/85">
-          <span className="h-2 w-2 bg-white/50" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/50" />
           {sentence(v.total_label)}
         </span>
         <span className="flex items-center gap-2 px-1 py-1 text-[12.5px] font-semibold text-thread">
-          <span className="h-2 w-2 bg-thread" />
+          <span className="h-2.5 w-2.5 rounded-full bg-thread" />
           {sentence(v.highlight_label)}, {pct}%
         </span>
       </div>
@@ -400,8 +417,10 @@ function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
         initial={{ opacity: 0, y: 12, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease }}
-        className={`relative font-mono font-bold leading-none tracking-[-0.05em] ${v.value.length > 8 ? "text-[48px]" : "text-[76px]"}`}
-        style={{ color: c, ...TEXT_SHADOW }}
+        // The reel's display face on one line, sized by its length ("60 mph" in the code font broke as "60" / "mph"
+        // and looked like a terminal, not the rest of the reel).
+        className="relative whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.04em]"
+        style={{ color: c, fontSize: v.value.length <= 4 ? 96 : v.value.length <= 7 ? 76 : v.value.length <= 10 ? 58 : 44, ...TEXT_SHADOW }}
       >
         {sentence(v.value)}
       </motion.div>
@@ -409,9 +428,9 @@ function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className={`relative mt-5 px-4 py-2 text-[19px] font-semibold leading-snug text-white ${glass}`}
+        className={`relative mt-5 max-w-[300px] px-4 py-2 text-[19px] font-semibold leading-snug text-white [text-wrap:balance] ${glass}`}
       >
-        {sentence(v.label)}
+        {glue(sentence(v.label))}
       </motion.div>
     </div>
   );
@@ -478,7 +497,7 @@ export function QuizCard({
         initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -1.5 }}
         animate={wrong && !reduce ? { opacity: 1, y: 0, scale: 1, rotate: 0, x: [0, -10, 9, -6, 4, 0] } : { opacity: 1, y: 0, scale: 1, rotate: 0 }}
         transition={wrong ? { duration: 0.45 } : { type: "spring", stiffness: 260, damping: 20 }}
-        className="relative w-full overflow-visible rounded-[22px] border bg-[#0a100e]/[0.92] p-4 shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-md"
+        className="relative w-full overflow-visible rounded-[24px] border bg-[#0a100e]/[0.92] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-md"
         style={{ borderColor: right ? "var(--sage)" : wrong ? "var(--coral)" : "rgba(255,255,255,.16)", boxShadow: right ? "0 0 40px color-mix(in srgb, var(--sage) 45%, transparent)" : wrong ? "0 0 40px color-mix(in srgb, var(--coral) 40%, transparent)" : "0 18px 50px rgba(0,0,0,.45)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -525,7 +544,7 @@ export function QuizCard({
             </motion.span>
           ) : null}
         </div>
-        <div className="mt-3 text-[18px] font-bold leading-snug tracking-[-0.01em] text-white">
+        <div className="mt-3.5 text-[21px] font-bold leading-snug tracking-[-0.01em] text-white [text-wrap:pretty]">
           <MarkedText text={quiz.question} />
         </div>
         <div className="mt-3 flex flex-col gap-2">
@@ -548,14 +567,14 @@ export function QuizCard({
                 whileTap={{ scale: 0.96 }}
                 // A spring can't run three keyframes (the [1, 1.05, 1] pop threw a page error): the pop is a short tween.
                 transition={{ delay: revealed ? 0 : 0.2 + i * 0.1, type: "spring", stiffness: 300, damping: 22, scale: { duration: 0.35, ease: "easeOut" } }}
-                className="flex items-center gap-3 rounded-[14px] border px-3 py-3 text-left text-[15.5px] font-semibold text-white transition-colors enabled:hover:bg-white/[0.12]"
+                className="flex items-center gap-3 rounded-[18px] border px-3.5 py-3.5 text-left text-[17px] font-semibold leading-snug text-white transition-colors enabled:hover:bg-white/[0.12]"
                 style={{
                   borderColor: tone ?? "rgba(255,255,255,.16)",
                   background: tone ? `color-mix(in srgb, ${tone} 22%, transparent)` : "rgba(255,255,255,.04)",
                 }}
               >
                 <span
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-black"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-black"
                   style={{ background: tone ?? BADGE[i % BADGE.length], color: "#0b0f0d" }}
                 >
                   {revealed && correct ? <Check size={15} strokeWidth={3.2} /> : revealed && chosen ? <X size={15} strokeWidth={3.2} /> : LETTERS[i]}
@@ -566,7 +585,7 @@ export function QuizCard({
           })}
         </div>
         {state.revealed && (
-          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mt-3 text-[14px] leading-snug text-white/85">
+          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mt-3.5 text-[15.5px] leading-snug text-white/85">
             {right && <span className="mr-1.5 font-black text-sage">+1 🧠</span>}
             <MarkedText text={quiz.explain} />
           </motion.p>
@@ -579,12 +598,12 @@ export function QuizCard({
 function OutroVisual({ outro, last }: { outro: ReelScript["outro"]; last: boolean }) {
   return (
     <div className="relative flex flex-col items-center px-6 text-center">
-      <span className="text-[14px] font-medium text-white/75">{last ? "End of document" : "Up next"}</span>
+      <span className="rounded-full bg-white/[0.12] px-3.5 py-1 font-hook text-[15px] font-extrabold text-white">{last ? "End of document" : "Up next"}</span>
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15, duration: 0.55, ease }}
-        className="relative mt-4 max-w-[320px] font-hook text-[38px] font-extrabold leading-[1.02] tracking-[-0.03em] text-thread"
+        className="relative mt-4 max-w-[320px] font-hook text-[46px] font-extrabold leading-[1.02] tracking-[-0.03em] text-thread [text-wrap:balance]"
         style={TEXT_SHADOW}
       >
         {sentence(outro.next_title)}
@@ -601,7 +620,7 @@ function OutroVisual({ outro, last }: { outro: ReelScript["outro"]; last: boolea
               <ChevronUp size={28} strokeWidth={2} />
             </motion.div>
           ))}
-          <div className="mt-2 text-[13px] font-medium text-white/75">Swipe for the next reel</div>
+          <div className="mt-2 text-[15px] font-semibold text-white/80">Swipe for the next reel</div>
         </div>
       )}
     </div>
@@ -689,7 +708,7 @@ function StageInner({ visual, script, progress, last, pulse = 0, say }: StagePro
     case "list":
       return <ListVisual v={visual} progress={progress} say={say} />;
     case "icons":
-      return <IconsVisual v={visual} />;
+      return <IconsVisual v={visual} progress={progress} say={say} />;
     case "crowd":
       return <CrowdVisual v={visual} progress={progress} />;
     case "stat":

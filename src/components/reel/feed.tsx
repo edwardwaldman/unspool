@@ -395,15 +395,17 @@ function PlayGate({ onPlay }: { onPlay: () => void }) {
         onPlay();
       }}
       aria-label="Play your reel (sign up free)"
-      className="absolute inset-0 z-40 flex cursor-pointer items-center justify-center bg-black/10"
+      // One pill low in the frame, between the picture and the captions: a big round button in the middle sat right on
+      // the hook's picture (the stopwatch, the heart), the one thing the first frame has to show.
+      className="absolute inset-0 z-40 cursor-pointer bg-black/10"
       data-no-press
       data-testid="play-gate"
     >
-      <span className="flex flex-col items-center gap-3">
-        <span className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-black/40 pl-1.5 text-white backdrop-blur-[2px] shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-          <PlayIcon size={40} />
+      <span className="absolute left-1/2 top-[59%] flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-black/65 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,.35)] backdrop-blur-[2px]">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-thread pl-0.5 text-[#08110e]">
+          <PlayIcon size={20} />
         </span>
-        <span className="rounded-full bg-black/55 px-3.5 py-1.5 text-[14px] font-semibold text-white">Your reel is ready. Tap to play</span>
+        Your reel is ready. Tap to play
       </span>
     </button>
   );

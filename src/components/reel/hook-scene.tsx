@@ -147,7 +147,7 @@ function HitBurst({ pulse, radius }: { pulse: number; radius: number }) {
       {RAYS.map((deg, i) => (
         <span key={deg} className="absolute left-0 top-0 block" style={{ transform: `rotate(${deg + (pulse % 2) * 22}deg)` }}>
           <motion.span
-            className="absolute -top-[2.5px] left-0 block h-[5px] w-[22px] origin-left"
+            className="absolute -top-[2.5px] left-0 block h-[5px] w-[22px] origin-left rounded-full"
             style={{ background: i % 2 ? "var(--thread)" : "#ffffff" }}
             initial={{ x: radius * 0.7, scaleX: 0, opacity: 1 }}
             animate={{ x: radius * 1.15, scaleX: [0, 1, 0], opacity: [1, 1, 0] }}
@@ -191,7 +191,7 @@ function SoupScene({ pulse, salt }: { pulse: number; salt: boolean }) {
         SALT.map((g, i) => (
           <motion.span
             key={i}
-            className="absolute block bg-white"
+            className="absolute block rounded-full bg-white"
             style={{ left: g.x, top: 0, width: g.s, height: g.s }}
             initial={{ y: -30, opacity: 0, rotate: 0 }}
             animate={{ y: [-30, 104], opacity: [0, 1, 1, 0], rotate: 180 }}
@@ -211,7 +211,7 @@ function SoupScene({ pulse, salt }: { pulse: number; salt: boolean }) {
           animate={reduce ? { opacity: 0.6 } : { opacity: [0, 0.95, 0], y: [14, -6, -26], x: [0, 3, -2] }}
           transition={reduce ? { duration: 0 } : { duration: 1.9, repeat: Infinity, ease: "easeOut", delay: 0.5 + i * 0.38 }}
         >
-          <path d="M9 42 C2 34 16 28 9 20 C2 12 16 8 9 2" fill="none" stroke="rgba(255,255,255,.9)" strokeWidth="5" strokeLinecap="square" />
+          <path d="M9 42 C2 34 16 28 9 20 C2 12 16 8 9 2" fill="none" stroke="rgba(255,255,255,.9)" strokeWidth="5" strokeLinecap="round" />
         </motion.svg>
       ))}
 
@@ -230,7 +230,7 @@ function SoupScene({ pulse, salt }: { pulse: number; salt: boolean }) {
         {/* The spoonful */}
         {!reduce && (
           <motion.span
-            className="absolute left-[4px] top-[78px] block h-[9px] w-[12px]"
+            className="absolute left-[4px] top-[78px] block h-[9px] w-[12px] rounded-full"
             style={{ background: "var(--butter)" }}
             animate={{ opacity: [0, 0, 1, 1, 0], scale: [0.4, 0.4, 1, 1, 0.4] }}
             transition={{ duration: PERIOD, times: [0, 0.44, 0.5, 0.7, 0.76], repeat: Infinity, delay: 0.95 }}
@@ -243,7 +243,7 @@ function SoupScene({ pulse, salt }: { pulse: number; salt: boolean }) {
         DROPS.map((d, i) => (
           <motion.span
             key={i}
-            className="absolute block h-[6px] w-[6px]"
+            className="absolute block h-[6px] w-[6px] rounded-full"
             style={{ left: 153, top: 64, background: i % 2 ? "var(--thread)" : "var(--butter)" }}
             initial={{ opacity: 0 }}
             animate={{
@@ -276,7 +276,7 @@ function SoupScene({ pulse, salt }: { pulse: number; salt: boolean }) {
                 <path d="M12 12 C16 60 50 78 100 78 C150 78 184 60 188 12 Z" />
               </clipPath>
             </defs>
-            <path d="M8 10 C12 62 48 82 100 82 C152 82 188 62 192 10 Z" fill="var(--surface)" stroke="var(--thread)" strokeWidth="7" strokeLinejoin="miter" />
+            <path d="M8 10 C12 62 48 82 100 82 C152 82 188 62 192 10 Z" fill="var(--surface)" stroke="var(--thread)" strokeWidth="7" strokeLinejoin="round" />
             {/* Soup surface, sloshing */}
             <g clipPath={`url(#${clip})`}>
               <motion.path
@@ -286,8 +286,8 @@ function SoupScene({ pulse, salt }: { pulse: number; salt: boolean }) {
                 transition={{ duration: 1.4, ease: "linear", repeat: Infinity }}
               />
             </g>
-            <rect x="0" y="4" width="200" height="8" fill="var(--thread)" />
-            <rect x="72" y="84" width="56" height="10" fill="var(--thread)" />
+            <rect x="0" y="4" width="200" height="8" rx="4" fill="var(--thread)" />
+            <rect x="72" y="84" width="56" height="10" rx="5" fill="var(--thread)" />
           </svg>
         </motion.div>
       </motion.div>
@@ -320,9 +320,10 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
       />
       {!reduce && (
         <motion.svg className="absolute -inset-5" viewBox="0 0 200 200" animate={{ rotate: 360 }} transition={{ duration: 9, repeat: Infinity, ease: "linear" }} aria-hidden>
-          <circle cx="100" cy="6" r="6" fill={color} />
-          <circle cx="182" cy="140" r="4.5" fill={color} opacity="0.8" />
-          <circle cx="22" cy="146" r="3.5" fill={color} opacity="0.6" />
+          {/* Starting on the right, lower right and left: one at the top sat under the sticker like a speech-bubble tail. */}
+          <circle cx="194" cy="100" r="6" fill={color} />
+          <circle cx="150" cy="182" r="4.5" fill={color} opacity="0.8" />
+          <circle cx="8" cy="78" r="3.5" fill={color} opacity="0.6" />
         </motion.svg>
       )}
       <motion.div
@@ -335,8 +336,10 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
       >
         <ReelIcon name={icon} size={78} strokeWidth={2.1} />
       </motion.div>
-      <motion.div className="absolute -left-[30px] -bottom-[34px] z-10" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7, type: "spring", stiffness: 260, damping: 20 }}>
-        <Person2D who={`hook-${icon}`} pose="wave" face="surprised" size={108} />
+      {/* Big and standing in front of the disc's lower left edge (small and level with the icon, it hid a third of the
+          disc and read as a sticker). */}
+      <motion.div className="absolute -left-[24px] -bottom-[58px] z-10" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7, type: "spring", stiffness: 260, damping: 20 }}>
+        <Person2D who={`hook-${icon}`} pose="wave" face="surprised" size={132} />
       </motion.div>
       <span className="absolute left-1/2 top-1/2">
         <HitBurst pulse={pulse} radius={84} />
@@ -354,7 +357,7 @@ function useFit(natural: number) {
     if (!el) return;
     const ro = new ResizeObserver(() => {
       const { height, width } = el.getBoundingClientRect();
-      setScale(Math.max(0.35, Math.min(1.3, (height - 64) / natural, (width - 40) / 240)));
+      setScale(Math.max(0.35, Math.min(1.3, (height - 84) / natural, (width - 40) / 240)));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -371,7 +374,8 @@ export function HookScene({ icon, tag, color, pulse, progress }: { icon: string;
   return (
     <motion.div
       ref={ref}
-      className="flex flex-col items-center gap-5"
+      // A clear gap between the sticker and the disc's glow ring (they touched).
+      className="flex flex-col items-center gap-9"
       initial={false}
       // A small jolt when the sticker lands.
       animate={reduce ? undefined : { y: [0, 0, 5, -2, 0] }}

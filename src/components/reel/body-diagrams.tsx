@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { Visual } from "@/lib/schema";
+import { sentenceCase } from "./text";
 
 // Flat 2D explainer diagrams for how-it-works beats, drawn instead of a 3D figure with props when a diagram shows
 // the mechanism better: a body with the organs involved lighting up in order, and a loop of steps.
@@ -36,25 +37,51 @@ const ORGAN: Record<Anatomy["parts"][number]["organ"], { x: number; y: number; d
 const BODY =
   "M100 12c16 0 26 12 26 28s-10 28-26 28-26-12-26-28 10-28 26-28zM88 70h24l2 12c14 2 26 8 30 16l10 60c1 6-8 8-10 2l-10-48-4 50 2 60-6 110c0 6-12 6-12 0l-6-104h-4l-6 104c0 6-12 6-12 0l-6-110 2-60-4-50-10 48c-2 6-11 4-10-2l10-60c4-8 16-14 30-16z";
 
+/** Greedy word wrap to at most `max` characters a line (a single longer word keeps its own line). */
+function wrap(text: string, max: number) {
+  const lines: string[] = [];
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    const last = lines.at(-1);
+    if (last !== undefined && last.length + 1 + w.length <= max) lines[lines.length - 1] = `${last} ${w}`;
+    else lines.push(w);
+  }
+  return lines;
+}
+
+const LABEL = 17, NOTE = 13.5, LABEL_LINE = 18, NOTE_LINE = 15.5;
+
 /** A body with the parts involved lighting up one after another, each with a label and what it does. */
 export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number }) {
   const reduce = useReducedMotion();
   const n = v.parts.length;
   const lit = (k: number) => progress >= 0.08 + (k * 0.72) / Math.max(1, n);
-  // Labels sit on the side of the organ, stacked so they never overlap.
+  // Labels sit in a column either side of the body, wrapped to fit it ("ADRENAL GLANDS" on one line ran across the
+  // torso), and stack top to bottom by the height they really take, so two on one side never overlap ("LUNGS" and
+  // "HEART" landed on the same line).
   const sides = v.parts.map((p, k) => (ORGAN[p.organ].x < 100 ? "l" : ORGAN[p.organ].x > 100 ? "r" : k % 2 ? "r" : "l"));
-  const rows = { l: 0, r: 0 };
-  const ys = sides.map((s, k) => {
-    const want = ORGAN[v.parts[k].organ].y;
-    const y = Math.max(want, 30 + rows[s as "l" | "r"] * 64);
-    rows[s as "l" | "r"]++;
-    return Math.min(y, 300);
+  const blocks = v.parts.map((p) => {
+    const label = wrap(p.label.toUpperCase(), 10);
+    const note = p.note ? wrap(p.note, 16) : [];
+    return { label, note, h: label.length * LABEL_LINE + (note.length ? 4 + note.length * NOTE_LINE : 0) };
   });
+  const tops: number[] = new Array(n).fill(0);
+  for (const side of ["l", "r"] as const) {
+    let floor = 16;
+    v.parts
+      .map((p, k) => ({ k, want: ORGAN[p.organ].y - 9 }))
+      .filter(({ k }) => sides[k] === side)
+      .sort((a, b) => a.want - b.want)
+      .forEach(({ k, want }) => {
+        tops[k] = Math.max(want, floor);
+        floor = tops[k] + blocks[k].h + 12;
+      });
+  }
+  const bottom = Math.max(324, ...tops.map((t, k) => t + blocks[k].h + 8));
   return (
-    <div className="flex w-full flex-col items-center px-[4cqw]" data-testid="anatomy">
-      {v.title && <div className="mb-[2cqw] text-center font-hook text-[6cqw] font-extrabold uppercase leading-tight text-white">{v.title}</div>}
-      <svg viewBox="-58 6 316 318" className="w-full max-w-[104cqw]" style={{ fontFamily: "var(--font-hook, inherit)" }} aria-hidden>
-        <path d={BODY} fill="rgba(255,255,255,0.11)" stroke={LINE} strokeWidth="2" />
+    <div className="flex w-full flex-col items-center px-[2cqw]" data-testid="anatomy">
+      {v.title && <div className="mb-[2cqw] text-center font-hook text-[7cqw] font-extrabold leading-tight tracking-[-0.01em] text-white">{sentenceCase(v.title)}</div>}
+      <svg viewBox={`-78 6 356 ${bottom - 6}`} className="w-full" style={{ fontFamily: "var(--font-hook, inherit)" }} aria-hidden>
+        <path d={BODY} fill="rgba(255,255,255,0.13)" stroke={LINE} strokeWidth="2.4" />
         {/* every part involved, faint until its turn */}
         {v.parts.map((p, k) => (
           <g key={`f${k}`} opacity={lit(k) ? 0 : 1}>
@@ -65,8 +92,10 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
           const o = ORGAN[p.organ];
           const on = lit(k);
           const left = sides[k] === "l";
-          const lx = left ? -54 : 254;
-          const y = ys[k];
+          const lx = left ? -74 : 274;
+          const top = tops[k];
+          const lineY = top + LABEL_LINE / 2;
+          const b = blocks[k];
           return (
             <g key={k}>
               <motion.g
@@ -78,14 +107,22 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
                 {o.draw(ACCENT)}
               </motion.g>
               <motion.g initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: 0.35, delay: on ? 0.15 : 0 }}>
-                <polyline points={`${o.x},${o.y} ${left ? o.x - 18 : o.x + 18},${y} ${left ? -8 : 208},${y}`} fill="none" stroke={ACCENT} strokeWidth="1.4" />
-                <circle cx={o.x} cy={o.y} r="2.6" fill={ACCENT} />
-                <text x={lx} y={y - 4} textAnchor={left ? "start" : "end"} fill="#fff" fontSize="15" fontWeight="800" letterSpacing="0.3">
-                  {p.label.toUpperCase()}
+                <polyline points={`${o.x},${o.y} ${left ? Math.min(o.x - 14, 56) : Math.max(o.x + 14, 144)},${lineY} ${left ? 42 : 158},${lineY}`} fill="none" stroke={ACCENT} strokeWidth="1.8" strokeLinejoin="round" />
+                <circle cx={o.x} cy={o.y} r="3.2" fill={ACCENT} />
+                <text textAnchor={left ? "start" : "end"} fill="#fff" fontSize={LABEL} fontWeight="800" letterSpacing="0.2">
+                  {b.label.map((l, i) => (
+                    <tspan key={i} x={lx} y={top + 14 + i * LABEL_LINE}>
+                      {l}
+                    </tspan>
+                  ))}
                 </text>
-                {p.note && (
-                  <text x={lx} y={y + 14} textAnchor={left ? "start" : "end"} fill="rgba(255,255,255,0.75)" fontSize="12" fontWeight="600">
-                    {p.note}
+                {b.note.length > 0 && (
+                  <text textAnchor={left ? "start" : "end"} fill="rgba(255,255,255,0.8)" fontSize={NOTE} fontWeight="600">
+                    {b.note.map((l, i) => (
+                      <tspan key={i} x={lx} y={top + b.label.length * LABEL_LINE + 4 + 12 + i * NOTE_LINE}>
+                        {l}
+                      </tspan>
+                    ))}
                   </text>
                 )}
               </motion.g>
@@ -101,51 +138,61 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
 export function CycleVisual({ v, progress }: { v: Cycle; progress: number }) {
   const reduce = useReducedMotion();
   const n = v.steps.length;
-  const R = 112, C = 160;
-  // An even number of steps starts off-centre, so none sits level with the title in the middle.
-  const start = -Math.PI / 2 + (n % 2 === 0 ? Math.PI / n : 0);
+  // A tall oval, not a circle: the stage is taller than wide, and on a circle six steps crowded into each other.
+  const RX = 104, RY = 146, CX = 160, CY = 190;
+  // Four (or eight) steps start off-centre, so none sits level with the title in the middle; three, five and six
+  // start at the top (six then has none level with it either).
+  const start = -Math.PI / 2 + (n % 4 === 0 ? Math.PI / n : 0);
   const at = (k: number) => {
     const a = start + (k / n) * Math.PI * 2;
-    return { x: C + Math.cos(a) * R, y: C + Math.sin(a) * R, a };
+    return { x: CX + Math.cos(a) * RX, y: CY + Math.sin(a) * RY, a };
   };
   const lit = (k: number) => progress >= 0.06 + (k * 0.7) / n;
   const arc = (k: number) => {
-    // From just after step k to just before step k+1, along the circle.
-    const gap = 0.32;
+    // From just after step k to just before step k+1, along the oval.
+    const gap = n >= 5 ? 0.36 : 0.3;
     const a0 = start + ((k + gap) / n) * Math.PI * 2;
     const a1 = start + ((k + 1 - gap) / n) * Math.PI * 2;
-    const p0 = { x: C + Math.cos(a0) * R, y: C + Math.sin(a0) * R };
-    const p1 = { x: C + Math.cos(a1) * R, y: C + Math.sin(a1) * R };
-    return { d: `M${p0.x} ${p0.y} A${R} ${R} 0 0 1 ${p1.x} ${p1.y}`, end: p1, a: a1 };
+    const p0 = { x: CX + Math.cos(a0) * RX, y: CY + Math.sin(a0) * RY };
+    const p1 = { x: CX + Math.cos(a1) * RX, y: CY + Math.sin(a1) * RY };
+    return { d: `M${p0.x} ${p0.y} A${RX} ${RY} 0 0 1 ${p1.x} ${p1.y}`, end: p1, tip: Math.atan2(RY * Math.cos(a1), -RX * Math.sin(a1)) };
   };
+  // Pills as wide as the layout allows, and type sized so the longest word fits on one line ("CONDENSATION" ran out
+  // of its pill at a fixed size).
+  const pill = n <= 4 ? 40 : 35;
+  const words = v.steps.flatMap((st) => sentenceCase(st.title).split(/\s+/));
+  const longest = Math.max(4, ...words.map((w) => w.length));
+  const titleSize = Math.min(5.6, (pill - 4) / (longest * 0.6));
   return (
-    <div className="relative mx-auto aspect-square w-[88cqw]" data-testid="cycle">
-      <svg viewBox="0 0 320 320" className="absolute inset-0 h-full w-full" aria-hidden>
-        <circle cx={C} cy={C} r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" />
+    <div className="relative mx-auto w-[94cqw]" style={{ aspectRatio: "320 / 380" }} data-testid="cycle">
+      <svg viewBox="0 0 320 380" className="absolute inset-0 h-full w-full" aria-hidden>
+        <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" />
         {v.steps.map((_, k) => {
-          const { d, end, a } = arc(k);
+          const { d, end, tip } = arc(k);
           const on = lit((k + 1) % n) || (k === n - 1 && progress > 0.85);
-          const tip = a + Math.PI / 2; // direction of travel at the arrow's end
           return (
             <g key={k} opacity={on ? 1 : 0.3}>
-              <path d={d} fill="none" stroke={on ? ACCENT : LINE} strokeWidth="2.6" strokeLinecap="round" />
+              <path d={d} fill="none" stroke={on ? ACCENT : LINE} strokeWidth="3" strokeLinecap="round" />
               <path
-                d={`M${end.x} ${end.y} l${Math.cos(tip + 2.6) * 9} ${Math.sin(tip + 2.6) * 9} M${end.x} ${end.y} l${Math.cos(tip - 2.6) * 9} ${Math.sin(tip - 2.6) * 9}`}
+                d={`M${end.x} ${end.y} l${Math.cos(tip + 2.6) * 10} ${Math.sin(tip + 2.6) * 10} M${end.x} ${end.y} l${Math.cos(tip - 2.6) * 10} ${Math.sin(tip - 2.6) * 10}`}
                 stroke={on ? ACCENT : LINE}
-                strokeWidth="2.6"
+                strokeWidth="3"
                 strokeLinecap="round"
               />
             </g>
           );
         })}
         {!reduce && (
-          <motion.g style={{ transformOrigin: `${C}px ${C}px` }} animate={{ rotate: 360 }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>
-            <circle cx={C} cy={C - R} r="5" fill={ACCENT} style={{ filter: "drop-shadow(0 0 6px var(--thread))" }} />
-          </motion.g>
+          // The dot runs round the oval: a circle orbit squashed to the oval's shape.
+          <g transform={`translate(${CX} ${CY}) scale(1 ${RY / RX})`}>
+            <motion.g animate={{ rotate: 360 }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>
+              <circle cx={0} cy={-RX} r="5" fill={ACCENT} style={{ filter: "drop-shadow(0 0 6px var(--thread))" }} />
+            </motion.g>
+          </g>
         )}
       </svg>
       {v.title && (
-        <div className="absolute inset-[32%] flex items-center justify-center text-center font-hook text-[4.8cqw] font-extrabold uppercase leading-tight text-white">{v.title}</div>
+        <div className="absolute inset-x-[24%] top-1/2 flex -translate-y-1/2 items-center justify-center text-center font-hook text-[5.8cqw] font-extrabold leading-tight tracking-[-0.01em] text-white [text-wrap:balance]">{sentenceCase(v.title)}</div>
       )}
       {v.steps.map((st, k) => {
         const p = at(k);
@@ -153,14 +200,14 @@ export function CycleVisual({ v, progress }: { v: Cycle; progress: number }) {
         return (
           <motion.div
             key={k}
-            className="absolute flex w-[30cqw] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-[3cqw] px-[2cqw] py-[1.6cqw] text-center"
-            style={{ left: `${(p.x / 320) * 100}%`, top: `${(p.y / 320) * 100}%`, background: on ? ACCENT : "rgba(255,255,255,0.08)", color: on ? "#08110e" : "rgba(255,255,255,0.75)" }}
+            className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-[4cqw] px-[2cqw] py-[1.8cqw] text-center"
+            style={{ width: `${pill}cqw`, left: `${(p.x / 320) * 100}%`, top: `${(p.y / 380) * 100}%`, background: on ? ACCENT : "#1b2420", color: on ? "#08110e" : "rgba(255,255,255,0.8)", boxShadow: on ? "0 8px 22px rgba(0,0,0,.35)" : "inset 0 0 0 1.5px rgba(255,255,255,.12)" }}
             initial={false}
-            animate={{ scale: on ? 1 : 0.92, opacity: on ? 1 : 0.6 }}
+            animate={{ scale: on ? 1 : 0.94, opacity: on ? 1 : 0.75 }}
             transition={{ type: "spring", stiffness: 300, damping: 22 }}
           >
-            <span className="font-hook text-[3.9cqw] font-extrabold uppercase leading-tight">{st.title}</span>
-            {st.sub && <span className="mt-[0.4cqw] text-[2.9cqw] font-medium leading-tight opacity-80">{st.sub}</span>}
+            <span className="font-hook font-extrabold leading-[1.1]" style={{ fontSize: `${titleSize.toFixed(2)}cqw` }}>{sentenceCase(st.title)}</span>
+            {st.sub && <span className="mt-[0.5cqw] text-[3.7cqw] font-semibold leading-tight opacity-80 [text-wrap:balance]">{st.sub}</span>}
           </motion.div>
         );
       })}

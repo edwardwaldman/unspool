@@ -238,7 +238,7 @@ export function ReelView({
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="pointer-events-none absolute left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 bg-black/60 px-3 py-1.5 font-mono text-[13px] font-semibold text-white"
+            className="pointer-events-none absolute left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-1.5 font-hook text-[13px] font-extrabold text-white"
             style={{ top: below - 6 }}
             data-testid="boost"
           >
@@ -250,7 +250,7 @@ export function ReelView({
       {/* Top: the document chip, as in the demo ("| AP STATS · UNIT 3"), and the wordmark */}
       {!preview && !record && (
         <div className="pointer-events-none absolute inset-x-0 z-10 flex items-start justify-between px-3.5" style={{ top: top + 14 }}>
-          <span className={`${unlockAll ? "max-w-[56%]" : "max-w-[72%]"} flex min-w-0 items-center gap-1.5 rounded-[6px] bg-black/70 px-2 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white backdrop-blur-[2px]`} data-testid="reel-chip">
+          <span className={`${unlockAll ? "max-w-[56%]" : "max-w-[72%]"} flex min-w-0 items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white backdrop-blur-[2px]`} data-testid="reel-chip">
             <ChipLabel doc={spool.title ?? spool.fileName} index={reel.index} />
           </span>
           <span className="flex shrink-0 items-center gap-1.5">
@@ -278,10 +278,10 @@ export function ReelView({
       {/* Recording: the chip and a small watermark, nothing that only makes sense in the app */}
       {record && (
         <div className="pointer-events-none absolute inset-x-0 z-10 flex items-start justify-between px-3.5" style={{ top: top + 14 }}>
-          <span className="flex min-w-0 max-w-[64%] items-center gap-1.5 rounded-[6px] bg-black/70 px-2 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white">
+          <span className="flex min-w-0 max-w-[64%] items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-[3px] font-hook text-[10.5px] font-extrabold uppercase tracking-[0.04em] text-white">
             <ChipLabel doc={spool.title ?? spool.fileName} index={reel.index} />
           </span>
-          <span className="rounded-[3px] bg-black/60 px-2 py-[3px] font-hook text-[10.5px] font-extrabold tracking-[0.02em] text-white" data-testid="record-watermark">
+          <span className="rounded-full bg-black/60 px-2.5 py-[3px] font-hook text-[10.5px] font-extrabold tracking-[0.02em] text-white" data-testid="record-watermark">
             unspool<span className="text-thread">.cc</span>
           </span>
         </div>
@@ -296,7 +296,8 @@ export function ReelView({
 
       {/* Quiz: an overlay card inside the frame */}
       {/* The quiz is the moment: the scene dims behind it and the card sits centre stage */}
-      {isQuiz && <div aria-hidden className="pointer-events-none absolute inset-0 z-[15] bg-black/40" />}
+      {/* Under the top chip (z-10), which stays readable: the dim covered it too and the reel lost its name mid-quiz. */}
+      {isQuiz && <div aria-hidden className="pointer-events-none absolute inset-0 z-[9] bg-black/40" />}
       {isQuiz && (
         <div className="absolute left-3 z-20 flex items-center" style={{ right: GUTTER, top: below + 4, bottom: bottom + 20 }}>
           <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} onAnswer={(i) => {
@@ -310,7 +311,7 @@ export function ReelView({
       {/* Burned-in captions, lower third (already in the frames when playing a rendered video) */}
       {!isQuiz && !pb.burnedCaptions && (
         <div className="absolute left-5 right-16 z-10" style={look?.position === "middle" ? { top: "50%", transform: "translateY(-50%)" } : { bottom: bottom + 178 }}>
-          <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} />
+          <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} lit={still} />
         </div>
       )}
 
@@ -390,7 +391,7 @@ export function ReelView({
               <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-black/30 pl-1.5 text-white/90 backdrop-blur-[2px]" data-testid="paused">
                 <PlayIcon size={36} />
               </div>
-              {pb.blocked && <span className="bg-black/60 px-3 py-1.5 text-[14px] font-semibold text-white">Tap to play with sound</span>}
+              {pb.blocked && <span className="rounded-full bg-black/60 px-3.5 py-1.5 text-[14px] font-semibold text-white">Tap to play with sound</span>}
             </div>
           </motion.div>
         )}
@@ -404,7 +405,7 @@ export function ReelView({
             // Carry on from here with sound (restarting the reel made it repeat itself).
             pb.resume();
           }}
-          className="absolute left-1/2 top-[50%] z-30 flex -translate-x-1/2 items-center gap-2 bg-thread px-4 py-2.5 text-[14px] font-semibold text-[#08110e]"
+          className="absolute left-1/2 top-[50%] z-30 flex -translate-x-1/2 items-center gap-2 rounded-full bg-thread px-4 py-2.5 text-[14px] font-semibold text-[#08110e] shadow-[0_6px_18px_rgba(0,0,0,.35)]"
         >
           <VolumeIcon size={17} muted strokeWidth={2} /> Tap for sound
         </button>
@@ -425,9 +426,11 @@ const plainText = (t: string) => t.replace(/[*#^~]/g, "");
 /** "AP STATS  PART 4": the document's name (cut short to fit) and, always visible, which part this reel is. */
 function ChipLabel({ doc, index }: { doc: string; index: number }) {
   const name = doc.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[+_]+/g, " ").replace(/\s+/g, " ").trim();
+  // A long name is cut at a word ("STRESS IS YOUR BODY'S…"), not mid-word ("…BODY'S REACT…").
+  const short = name.length > 30 ? `${name.slice(0, 30).replace(/\s+\S*$/, "").replace(/[\s,:;·-]+$/, "")}…` : name;
   return (
     <>
-      <span className="min-w-0 truncate">{name}</span>
+      <span className="min-w-0 truncate">{short}</span>
       <span className="shrink-0 text-thread">Part {index}</span>
     </>
   );
@@ -456,7 +459,7 @@ function ReelSummary({ script, index, sensitive }: { script: ReelDTO["script"] &
           </ol>
         </>
       )}
-      <div className="mt-5 border border-line p-4">
+      <div className="mt-5 rounded-[18px] border border-line p-4">
         <div className="label">Quick check</div>
         <p className="mt-1.5 text-[15px] font-semibold leading-snug text-ink">{plainText(script.quiz.question)}</p>
         <p className="mt-2 text-[13.5px] text-muted">Answer: {plainText(script.quiz.options[script.quiz.answer] ?? "")}</p>
