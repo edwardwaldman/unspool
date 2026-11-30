@@ -78,6 +78,7 @@ const EVENT_LABELS: Record<string, string> = {
   cue_tap: "Tapped See how it works",
   game_daily_done: "Beat the daily game challenge",
   game_open: "Opened the Game from the menu",
+  follow_tiktok: "Tapped Follow on a reel (to TikTok)",
   refresh_shown: "Saw daily refresh",
   refresh_answered: "Answered daily refresh",
   refresh_rewatch: "Rewatched from daily refresh",

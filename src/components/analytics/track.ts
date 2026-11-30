@@ -15,6 +15,7 @@ export type TrackName =
   | "cue_tap"
   | "game_daily_done"
   | "game_open"
+  | "follow_tiktok"
   | "refresh_shown"
   | "refresh_answered"
   | "refresh_rewatch"
