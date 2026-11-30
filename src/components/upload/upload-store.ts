@@ -182,13 +182,39 @@ export async function startPrompt(text: string, onCreated: (documentId: string) 
 // The instant "starting" card: on screen from the tap that starts an unspool until its feed (the real loading
 // screen) mounts, so there's never a dead moment while the server creates the document and the page changes.
 export type LaunchKind = "topic" | "file" | "photo";
-let launching: { title: string; since: number; kind: LaunchKind } | null = null;
+type Launch = { title: string; since: number; kind: LaunchKind };
+let launching: Launch | null = null;
 let launchTimer: ReturnType<typeof setTimeout> | undefined;
 /** How long the card stays at least, so its steps (searching, reading...) can actually be seen. */
 const LAUNCH_MIN_MS: Record<LaunchKind, number> = { topic: 14000, file: 3200, photo: 3200 };
 
+// Kept in sessionStorage too: if the page changes with a full reload (a new version of the site went live while
+// the tab was open, so Next.js reloads instead of navigating), the card picks up where it was instead of
+// vanishing after a second.
+const LAUNCH_KEY = "unspool:launch";
+function saveLaunch() {
+  try {
+    if (launching) sessionStorage.setItem(LAUNCH_KEY, JSON.stringify(launching));
+    else sessionStorage.removeItem(LAUNCH_KEY);
+  } catch {}
+}
+if (typeof window !== "undefined") {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(LAUNCH_KEY) ?? "null") as Launch | null;
+    if (saved && saved.kind in LAUNCH_MIN_MS && Date.now() - saved.since < LAUNCH_MIN_MS[saved.kind]) {
+      // After hydration (the server never renders the card), then the feed ends it as usual.
+      setTimeout(() => {
+        launching = saved;
+        launchTimer = setTimeout(() => endLaunch(true), Math.max(0, LAUNCH_MIN_MS[saved.kind] - (Date.now() - saved.since)));
+        emit();
+      }, 0);
+    } else sessionStorage.removeItem(LAUNCH_KEY);
+  } catch {}
+}
+
 export function beginLaunch(title: string, kind: LaunchKind = "file") {
   launching = { title, since: Date.now(), kind };
+  saveLaunch();
   clearTimeout(launchTimer);
   // Never strand it: if nothing ends it (a slow page, an error path we didn't see), it goes after 20 s.
   launchTimer = setTimeout(endLaunch, 20_000);
@@ -205,6 +231,7 @@ export function endLaunch(now = false) {
     return;
   }
   launching = null;
+  saveLaunch();
   emit();
 }
 

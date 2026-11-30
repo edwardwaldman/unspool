@@ -25,8 +25,13 @@ export function LaunchCard() {
   const steps = STEPS[launch?.kind ?? "file"];
   useEffect(() => {
     if (!launch) return;
-    const t = setInterval(() => setStep((s) => Math.min(steps.length - 1, s + 1)), launch.kind === "topic" ? TOPIC_STEP_MS : STEP_MS);
+    const every = launch.kind === "topic" ? TOPIC_STEP_MS : STEP_MS;
+    // Picked up after a reload: carry on from the step it had reached.
+    const at = Math.min(steps.length - 1, Math.floor((Date.now() - launch.since) / every));
+    const resume = window.setTimeout(() => at > 0 && setStep(at), 0);
+    const t = setInterval(() => setStep((s) => Math.min(steps.length - 1, s + 1)), every);
     return () => {
+      clearTimeout(resume);
       clearInterval(t);
       setStep(0);
     };
