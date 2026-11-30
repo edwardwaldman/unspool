@@ -132,7 +132,11 @@ export function ThreadGame({
     if (spool.current) spool.current.style.transform = `translate3d(${st.sx * st.width - st.spoolW / 2}px,0,0)`;
   };
 
+  // Keep the keyboard on the game: the Start / Resume / Pause buttons vanish once pressed, and Safari (iPad most of all)
+  // then stopped sending key presses until the page was tapped again ("the keys disconnect").
+  const focusGame = () => window.setTimeout(() => area.current?.focus({ preventScroll: true }), 0);
   const start = () => {
+    focusGame();
     const w = area.current?.clientWidth ?? 300;
     layer.current?.replaceChildren();
     const rr = R();
@@ -170,8 +174,12 @@ export function ThreadGame({
   };
 
   // Pause and resume. Resuming carries on exactly where it was (the frame clock restarts so nothing jumps).
-  const pause = () => setMode((m) => (m === "play" ? "paused" : m));
+  const pause = () => {
+    focusGame(); // so P or Space can resume it straight away
+    setMode((m) => (m === "play" ? "paused" : m));
+  };
   const resume = () => {
+    focusGame();
     s.current.last = 0;
     setMode((m) => (m === "paused" ? "play" : m));
   };
@@ -188,6 +196,8 @@ export function ThreadGame({
     window.addEventListener("keydown", onKey);
     document.addEventListener("visibilitychange", onHide);
     return () => (window.removeEventListener("keydown", onKey), document.removeEventListener("visibilitychange", onHide));
+    // pause/resume only use refs and state setters
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode]);
 
   // Keyboards: the left and right arrows (or A and D) slide the spool. While the keys are in use, a mouse that
@@ -211,9 +221,15 @@ export function ThreadGame({
       held.delete(d);
       sync();
     };
+    // Focus leaving the page (or the game) can swallow the key-up: drop held keys so the spool never sticks moving.
+    const clear = () => {
+      held.clear();
+      sync();
+    };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
-    return () => (window.removeEventListener("keydown", down), window.removeEventListener("keyup", up));
+    window.addEventListener("blur", clear);
+    return () => (window.removeEventListener("keydown", down), window.removeEventListener("keyup", up), window.removeEventListener("blur", clear));
   }, []);
 
   // Keep the play area's width current (rotation, resizes) and put the spool in place on first paint.
@@ -403,9 +419,11 @@ export function ThreadGame({
   return (
     <div
       ref={area}
+      tabIndex={-1}
       onPointerDown={(e) => {
         audio(); // phones only start sound after a tap
         e.stopPropagation();
+        area.current?.focus({ preventScroll: true });
         // On the Game page a touch outside a round is just scrolling: only the Start / Resume / Play again buttons
         // start it. The loading screen's game still starts on any tap.
         if (mode !== "play") {
@@ -422,7 +440,7 @@ export function ThreadGame({
         move(e.clientX);
       }}
       onClick={(e) => e.stopPropagation()}
-      className={`relative ${className} ${mode === "play" ? "touch-none" : "touch-pan-y"} select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25`}
+      className={`relative ${className} ${mode === "play" ? "touch-none" : "touch-pan-y"} select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25 outline-none`}
       style={{ height: H }}
       data-testid="thread-game"
     >
