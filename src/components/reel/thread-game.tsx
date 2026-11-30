@@ -472,7 +472,7 @@ export function ThreadGame({
 
       {/* start / game over */}
       {mode !== "play" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/35 text-center">
+        <div className={`absolute inset-0 z-10 flex flex-col items-center justify-center text-center ${mode === "paused" ? "bg-black/70 backdrop-blur-[3px]" : "bg-black/35"}`}>
           {mode === "paused" ? (
             <>
               <div className="font-display text-[24px] leading-tight text-white">Paused</div>
@@ -490,9 +490,21 @@ export function ThreadGame({
             </>
           )}
           {mode === "paused" ? (
+            <div className="flex flex-col items-center">
             <button type="button" data-no-loader onPointerDown={(e) => e.stopPropagation()} onClick={(e) => (e.stopPropagation(), resume())} className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-resume">
               Resume
             </button>
+            <button
+              type="button"
+              data-no-loader
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => (e.stopPropagation(), track("game_over", `${s.current.score} pts, restarted`), start())}
+              className="mt-2 rounded-full bg-white/10 px-6 py-2.5 text-[14.5px] font-semibold text-white hover:bg-white/15"
+              data-testid="game-restart"
+            >
+              Restart
+            </button>
+            </div>
           ) : mode === "idle" && !autoStart ? (
             <button type="button" data-no-loader onPointerDown={(e) => e.stopPropagation()} onClick={(e) => (e.stopPropagation(), audio(), start())} className="mt-4 rounded-full bg-thread px-7 py-3 text-[16px] font-semibold text-[#0f1d18] shadow-[0_8px_24px_rgba(211,240,90,.35)]" data-testid="game-start">
               Start game
