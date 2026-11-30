@@ -125,7 +125,7 @@ function RechargePopup({ open, onClose }: { open: boolean; onClose: () => void }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12, transition: { duration: 0.15 } }}
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="relative max-h-[88dvh] w-full max-w-[400px] overflow-y-auto overscroll-contain rounded-[24px] bg-surface shadow-[0_24px_70px_rgba(0,0,0,.55)]"
+            className="relative flex max-h-[88dvh] w-full max-w-[400px] flex-col overflow-hidden rounded-[24px] bg-surface shadow-[0_24px_70px_rgba(0,0,0,.55)]"
           >
             <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
               <X size={18} strokeWidth={2} aria-hidden />
@@ -157,10 +157,12 @@ function RechargePanel() {
     }
   };
   return (
-    <div className="w-full px-5 pb-5 pt-5" data-testid="recharge-panel">
-      <h2 className="pr-12 font-display text-[24px] leading-[1.1] text-ink">Recharge credits</h2>
-      <p className="mt-1.5 text-[13px] leading-snug text-muted">1 credit = 1 reel. Top-up credits never expire and are used after your weekly ones. The bigger the pack, the less each credit costs.</p>
-      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Credit pack">
+    <div className="flex min-h-0 w-full flex-1 flex-col" data-testid="recharge-panel">
+      <div className="shrink-0 px-5 pb-3 pt-5">
+        <h2 className="pr-12 font-display text-[24px] leading-[1.1] text-ink">Recharge credits</h2>
+        <p className="mt-1.5 text-[13px] leading-snug text-muted">1 credit = 1 reel. Top-up credits never expire and are used after your weekly ones. The bigger the pack, the less each credit costs.</p>
+      </div>
+      <div className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-5 py-2 [mask-image:linear-gradient(transparent,#000_14px,#000_calc(100%-14px),transparent)]" role="radiogroup" aria-label="Credit pack">
         {TOPUP_PACKS.map((p) => {
           const save = topupSavingsPct(p);
           const on = p.id === picked;
@@ -194,16 +196,18 @@ function RechargePanel() {
           );
         })}
       </div>
-      <button
-        type="button"
-        onClick={buy}
-        disabled={busy}
-        className="mt-4 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper transition-opacity hover:opacity-90 disabled:opacity-60"
-        data-testid="recharge-buy"
-      >
-        {busy ? "Opening checkout..." : `Buy ${pack.credits} credits for ${formatCents(pack.priceCents)}`}
-      </button>
-      {err && <p className="mt-3 text-center text-[13px] text-coral">{err}</p>}
+      <div className="shrink-0 px-5 pb-5 pt-3 shadow-[0_-10px_20px_-12px_rgba(0,0,0,.6)]">
+        <button
+          type="button"
+          onClick={buy}
+          disabled={busy}
+          className="min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper transition-opacity hover:opacity-90 disabled:opacity-60"
+          data-testid="recharge-buy"
+        >
+          {busy ? "Opening checkout..." : `Buy ${pack.credits} credits for ${formatCents(pack.priceCents)}`}
+        </button>
+        {err && <p className="mt-3 text-center text-[13px] text-coral">{err}</p>}
+      </div>
     </div>
   );
 }

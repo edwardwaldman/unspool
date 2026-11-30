@@ -444,13 +444,17 @@ export function AuthModal() {
     <div data-auth-modal className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       {/* Tapping outside never closes it: a stray tap lost what was typed (and the code step). Only the X closes it. */}
       <div className="absolute inset-0 bg-paper/80" />
-      <div role="dialog" aria-modal aria-label={heading} className="relative max-h-[94dvh] w-full max-w-[440px] overflow-y-auto rounded-[28px] bg-surface px-6 pb-6 pt-7 shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-9">
-        <button type="button" onClick={dismiss} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
-          <X size={18} strokeWidth={1.5} />
-        </button>
+      <div role="dialog" aria-modal aria-label={heading} className="relative max-h-[94dvh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[28px] bg-surface px-6 pb-6 shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-9">
+        {/* The heading and close stay at the top on short screens while the form scrolls under them */}
+        <div className="sticky top-0 z-10 -mx-6 mb-1 bg-surface px-6 pb-3 pt-7 sm:-mx-9 sm:px-9">
+          <button type="button" onClick={dismiss} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
+            <X size={18} strokeWidth={1.5} />
+          </button>
+          <h2 className="px-8 text-center font-display text-[26px] leading-tight">{heading}</h2>
+        </div>
 
         {file && (
-          <div className="mb-5 mr-8 flex items-center gap-3 rounded-[16px] bg-paper px-3 py-2" data-testid="file-chip">
+          <div className="mb-3 flex items-center gap-3 rounded-[16px] bg-paper px-3 py-2" data-testid="file-chip">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-thread font-mono text-[9px] text-thread" aria-hidden>
               {fileLabel(file.name.split(".").pop() ?? "")}
             </span>
@@ -461,7 +465,6 @@ export function AuthModal() {
           </div>
         )}
 
-        <h2 className="text-center font-display text-[26px] leading-tight">{heading}</h2>
 
         {!supabaseConfigured ? (
           <div className="mt-5 rounded-[18px] bg-paper p-4 text-center text-[14.5px]" role="alert">

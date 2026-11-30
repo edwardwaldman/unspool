@@ -61,14 +61,17 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97, transition: { duration: 0.15 } }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="relative max-h-[86dvh] w-full max-w-[380px] overflow-y-auto overscroll-contain rounded-[26px] bg-surface px-5 pb-4 pt-5 shadow-[0_24px_70px_rgba(0,0,0,.55)]"
+            className="relative flex max-h-[86dvh] w-full max-w-[380px] flex-col overflow-hidden rounded-[26px] bg-surface shadow-[0_24px_70px_rgba(0,0,0,.55)]"
           >
-            <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
-              <X size={17} strokeWidth={2} aria-hidden />
-            </button>
-            <h2 className="font-display text-[22px] text-ink">Game settings</h2>
-            <p className="mt-1 text-[12.5px] text-muted">Free play only. The daily challenge has its own fixed rules.</p>
-            <div className="mt-2">
+            {/* Header and footer stay put; only the settings scroll between them (no "hole in the card") */}
+            <div className="relative shrink-0 px-5 pb-3 pt-5">
+              <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
+                <X size={17} strokeWidth={2} aria-hidden />
+              </button>
+              <h2 className="font-display text-[22px] text-ink">Game settings</h2>
+              <p className="mt-1 pr-10 text-[12.5px] text-muted">Free play only. The daily challenge has its own fixed rules.</p>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-2 [mask-image:linear-gradient(transparent,#000_14px,#000_calc(100%-14px),transparent)]">
               {section("Challenge")}
               {choice("difficulty", "Difficulty", [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]])}
               {choice("speed", "Game speed", [["chill", "Chill"], ["normal", "Normal"], ["turbo", "Turbo"]])}
@@ -89,10 +92,17 @@ export function GameSettingsPopup({ open, onClose }: { open: boolean; onClose: (
               {toggle("sound", "Sound effects", "Blips, chimes and the game-over tune")}
               {toggle("autoRestart", "Auto restart", "Start the next round by itself after a game over")}
             </div>
-            <button type="button" onClick={() => setGameSettings({ ...DEFAULT_GAME_SETTINGS })} className="mt-2 w-full rounded-full bg-paper py-2.5 text-[13.5px] font-semibold text-muted hover:text-ink" data-testid="game-settings-reset">
-              Reset to defaults
-            </button>
-            <p className="mt-1 text-[12px] text-muted">Saved on this device.</p>
+            <div className="shrink-0 px-5 pb-4 pt-3 shadow-[0_-10px_20px_-12px_rgba(0,0,0,.6)]">
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setGameSettings({ ...DEFAULT_GAME_SETTINGS })} className="flex-1 rounded-full bg-paper py-2.5 text-[13.5px] font-semibold text-muted hover:text-ink" data-testid="game-settings-reset">
+                  Reset to defaults
+                </button>
+                <button type="button" onClick={onClose} className="flex-1 rounded-full bg-thread py-2.5 text-[13.5px] font-semibold text-paper hover:opacity-90" data-testid="game-settings-done">
+                  Done
+                </button>
+              </div>
+              <p className="mt-2 text-center text-[12px] text-muted">Saved on this device.</p>
+            </div>
           </motion.div>
         </motion.div>
       )}

@@ -78,7 +78,7 @@ function AccountDialog() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.96, transition: { duration: 0.18 } }}
         transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.9 }}
-        className="relative max-h-[86dvh] w-full max-w-[494px] overflow-y-auto overscroll-contain rounded-[28px] bg-paper px-5 pb-6 font-sans text-ink shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-7"
+        className="relative max-h-[86dvh] w-full max-w-[494px] overflow-y-auto overscroll-contain rounded-[28px] bg-paper px-5 font-sans text-ink shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-7"
       >
         {/* The header stays put while the rest moves under it */}
         <div className="sticky top-0 z-10 -mx-5 flex items-start justify-between gap-4 bg-paper px-5 pb-3 pt-5 sm:-mx-7 sm:px-7 sm:pt-6">
@@ -106,6 +106,12 @@ function AccountDialog() {
 
         {info?.email && <AccountSections info={info} email={info.email} />}
         {info && <ScrollToFocus />}
+        {/* The footer stays at the bottom while the middle scrolls */}
+        <div className="sticky bottom-0 z-10 -mx-5 mt-6 bg-paper px-5 pb-5 pt-3 shadow-[0_-10px_20px_-12px_rgba(0,0,0,.6)] sm:-mx-7 sm:px-7">
+          <button type="button" onClick={closeAccount} className="min-h-[48px] w-full rounded-full bg-surface text-[15px] font-semibold text-ink hover:opacity-90" data-testid="account-done">
+            Done
+          </button>
+        </div>
       </motion.div>
     </div>
   );
