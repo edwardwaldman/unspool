@@ -269,7 +269,12 @@ export type GoCopy = {
   demoHero?: boolean;
 };
 
-const scrollDown = () => window.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
+/** Scroll whatever actually scrolls here (the app shell's <main>, or the window) down most of a screen. */
+const scrollDown = () => {
+  const main = document.querySelector("main");
+  const target = main && main.scrollHeight > main.clientHeight + 4 ? main : null;
+  (target ?? window).scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
+};
 
 /** The main site's scroll cue: a spinning "see how it works" ring around a bouncing arrow. */
 function SeeHowItWorks() {
@@ -363,7 +368,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         {ctaButton("ml-auto")}
       </div>
       {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}
-      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[84px] lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
+      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[100px] lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
       <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
         <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
         {ctaButton("ml-auto")}
@@ -414,7 +419,21 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
       <div className={copy.demoHero ? "relative z-10 flex flex-col items-center rounded-t-[32px] border-t border-line bg-paper px-4 shadow-[0_-24px_60px_rgba(0,0,0,0.45)]" : "contents"}>
         {copy.demoHero && (
           // the main site's slim tab riding on the card's top edge
-          <button type="button" onClick={scrollDown} className="absolute -top-9 left-5 z-20 flex h-9 items-center gap-1.5 rounded-t-[10px] bg-ink px-4 text-[13px] font-medium text-paper lg:left-10">
+          <button
+            type="button"
+            onClick={scrollDown}
+            // Swiping up on the tab pulls the card up too
+            onPointerDown={(e) => {
+              const y0 = e.clientY;
+              const up = (ev: PointerEvent) => {
+                window.removeEventListener("pointerup", up);
+                if (y0 - ev.clientY > 12) scrollDown();
+              };
+              window.addEventListener("pointerup", up);
+            }}
+            className="absolute -top-9 left-5 z-20 flex h-9 touch-none items-center gap-1.5 rounded-t-[10px] bg-ink px-4 text-[13px] font-medium text-paper lg:left-10"
+            data-testid="teams-pull-up"
+          >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
             Pull up
           </button>

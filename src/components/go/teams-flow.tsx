@@ -156,7 +156,7 @@ function Flow({ L }: { L: Layout }) {
 
   return (
     <section ref={track} aria-labelledby="how" className="relative border-t border-line" style={{ height: L.arrows ? "340vh" : "320vh" }}>
-      <div className="sticky top-0 flex h-[100dvh] flex-col justify-center overflow-hidden pt-14 lg:pt-0">
+      <div className="sticky top-0 flex h-[100dvh] flex-col justify-center overflow-hidden pt-20 lg:pt-0">
         <h2 id="how" className="mx-auto max-w-[640px] text-center font-headline text-[24px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[40px]">
           From a PDF nobody reads to reels people finish.
         </h2>
