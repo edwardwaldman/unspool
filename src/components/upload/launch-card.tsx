@@ -13,7 +13,7 @@ const STEPS: Record<LaunchKind, string[]> = {
 };
 const STEP_MS = 800;
 /** A topic's search gets a little longer per step, so the research is there to see. */
-const TOPIC_STEP_MS = 1900;
+const TOPIC_STEP_MS = 2700;
 
 /**
  * The card in the middle of the screen the moment someone starts an unspool: a checklist that works through what
@@ -100,6 +100,7 @@ export function LaunchCard() {
 /** A topic's live search: the query in a search bar, then result rows found and read one by one. */
 function SearchPanel({ query, step }: { query: string; step: number }) {
   const rows = [0, 1, 2, 3];
+  const typed = useTypedSearches(query);
   return (
     <div className="mt-5 rounded-[18px] bg-paper p-3" aria-hidden>
       <div className="flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-2 text-[13px] text-ink">
@@ -107,7 +108,10 @@ function SearchPanel({ query, step }: { query: string; step: number }) {
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-3.5-3.5" />
         </svg>
-        <span className="min-w-0 truncate">{query}</span>
+        <span className="flex min-w-0 items-center">
+          <span className="min-w-0 truncate">{typed}</span>
+          <span className="typing-caret ml-px inline-block h-[1.1em] w-[1.5px] shrink-0 bg-thread" />
+        </span>
       </div>
       <div className="mt-2.5 space-y-2">
         {rows.map((r) => {
@@ -141,4 +145,52 @@ function SearchPanel({ query, step }: { query: string; step: number }) {
       </div>
     </div>
   );
+}
+
+const STUDY = /\b(ap|ib|gcse|a-?level|sat|act|mcat|lsat|exam|test|quiz|final|midterm|unit|chapter|ch\.?|lesson|class|course|homework|bio(logy)?|chem(istry)?|physics|calc(ulus)?|algebra|geometry|history|apush|econ(omics)?|psych(ology)?|gov(ernment)?|lit(erature)?|stats?|statistics|vocab|grammar|spanish|french)\b/i;
+const HOW = /^(how (to|do|does|can)|learn|make|build|write|cook|start|fix|use|draw|play|solve|study|calculate|memori[sz]e)\b/i;
+
+/**
+ * The searches the panel types out, one after another, built from what they typed: the topic as typed, then the
+ * kind of follow-ups a researcher runs ("what is ...", "how to ...", "... study guide" for a class).
+ */
+export function searchesFor(raw: string) {
+  const t = raw.trim().replace(/\?+$/, "");
+  const base = t.replace(/^(what (is|are|was|were)|who (is|was)|explain|define|tell me about)\s+/i, "").replace(/^how (to|do|does|can)\s+/i, "") || t;
+  const q = base.length > 34 ? `${base.slice(0, 32).trimEnd()}…` : base;
+  let next: string[];
+  if (STUDY.test(t)) next = [`study guide for ${q}`, `${q} key terms`, `${q} practice questions`, `${q} exam review`];
+  else if (HOW.test(t)) next = [`how to ${q.replace(/^(learn|make|build|write|cook|start|fix|use|draw|play|solve|study|calculate)\b/i, (m) => m.toLowerCase())}`, `${q} step by step`, `${q} tips`, `${q} common mistakes`];
+  else next = [`what is ${q}`, `${q} explained`, `how does ${q} work`, `${q} key facts`];
+  return [t.length > 34 ? `${t.slice(0, 32).trimEnd()}…` : t, ...next.map((n) => n.toLowerCase()).filter((n) => n !== t.toLowerCase())];
+}
+
+/** Types each search into the bar, holds it, deletes it and types the next (the last one stays). */
+function useTypedSearches(query: string) {
+  const [text, setText] = useState("");
+  useEffect(() => {
+    const list = searchesFor(query);
+    let i = 0, n = 0, del = false;
+    let id = 0;
+    const tick = () => {
+      const q = list[i];
+      if (!del) {
+        n++;
+        setText(q.slice(0, n));
+        if (n < q.length) return (id = window.setTimeout(tick, 42));
+        if (i === list.length - 1) return; // the last search stays
+        del = true;
+        return (id = window.setTimeout(tick, 1150));
+      }
+      n = Math.max(0, n - 2);
+      setText(q.slice(0, n));
+      if (n > 0) return (id = window.setTimeout(tick, 18));
+      del = false;
+      i++;
+      id = window.setTimeout(tick, 160);
+    };
+    id = window.setTimeout(tick, 120);
+    return () => window.clearTimeout(id);
+  }, [query]);
+  return text;
 }

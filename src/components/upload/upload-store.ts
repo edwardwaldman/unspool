@@ -185,7 +185,7 @@ export type LaunchKind = "topic" | "file" | "photo";
 let launching: { title: string; since: number; kind: LaunchKind } | null = null;
 let launchTimer: ReturnType<typeof setTimeout> | undefined;
 /** How long the card stays at least, so its steps (searching, reading...) can actually be seen. */
-const LAUNCH_MIN_MS: Record<LaunchKind, number> = { topic: 10000, file: 3200, photo: 3200 };
+const LAUNCH_MIN_MS: Record<LaunchKind, number> = { topic: 14000, file: 3200, photo: 3200 };
 
 export function beginLaunch(title: string, kind: LaunchKind = "file") {
   launching = { title, since: Date.now(), kind };
