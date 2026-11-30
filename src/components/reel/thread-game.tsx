@@ -21,7 +21,13 @@ function audio() {
     return null;
   }
 }
+/**
+ * Sound only once the player has touched this game (a tap or an arrow key). The loading screen's game starts by
+ * itself, and its misses were buzzing while someone was only watching the search card or the Studio.
+ */
+let armed = false;
 function tone(freq: number, dur: number, type: OscillatorType, vol: number, delay = 0, slideTo?: number) {
+  if (!armed) return;
   const a = audio();
   if (!a || a.state !== "running") return;
   const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
@@ -149,6 +155,13 @@ export function ThreadGame({
     setBest(readBest());
   };
 
+  // Silent until played: armed by a tap or an arrow key in this game, disarmed when it goes away.
+  useEffect(() => {
+    armed = false;
+    return () => {
+      armed = false;
+    };
+  }, []);
   // Already going when the loading screen opens (no "tap to play"), and back on by itself after a game over.
   useEffect(() => {
     if (!autoStart) return;
@@ -211,6 +224,7 @@ export function ThreadGame({
       const d = dir(e.key);
       if (!d || (e.target as HTMLElement | null)?.closest?.("input,textarea")) return;
       e.preventDefault();
+      armed = true;
       held.add(d);
       lastKey.current = Date.now();
       sync();
@@ -421,6 +435,7 @@ export function ThreadGame({
       ref={area}
       tabIndex={-1}
       onPointerDown={(e) => {
+        armed = true;
         audio(); // phones only start sound after a tap
         e.stopPropagation();
         area.current?.focus({ preventScroll: true });

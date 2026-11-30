@@ -104,8 +104,15 @@ async function promptSource(request: string, maxWords: number) {
 }
 
 async function researchedNotes(request: string) {
-  const notes = await withRetry(() => researchTopic(request.trim()), 2);
-  if (!notes || notes.split(/\s+/).length < 150) {
+  const ask = request.trim();
+  let notes = await withRetry(() => researchTopic(ask), 2);
+  // A short bare name ("unspool.cc", "Notion", "Kahoot") can come back empty where "what is unspool.cc" works: ask
+  // that way once more before calling it too vague.
+  const thin = (n: string | null) => !n || n.split(/\s+/).length < 150;
+  if (thin(notes) && ask.split(/\s+/).length <= 6 && !/^(what|who|how|why|when|where|explain)\b/i.test(ask)) {
+    notes = (await withRetry(() => researchTopic(`What is ${ask}? Explain it.`), 1).catch(() => null)) ?? notes;
+  }
+  if (!notes || thin(notes)) {
     throw new ExtractionError("That's not specific enough to study. Try naming the topic, class or chapter, like \u201cPhotosynthesis, AP Bio\u201d.");
   }
   const text = `Topic requested: ${request.trim()}\n\n${notes}`;
