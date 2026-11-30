@@ -342,7 +342,9 @@ const FLAT_RULES = `ALL 2D (this overrides every instruction above about 3D scen
 - The whole reel is high-quality flat 2D motion graphics. On every beat set "scene": {"camera": "front", "objects": []} with no setting. Never plan a 3D story.
 - Pick the flat visual that best SHOWS each beat: anatomy for the body, cycle for loops, flow for a chain of cause and effect, graph or equation for maths and science, split or compare for a contrast or before/after, list or icons for a group of things, stat for a number, specimen for a quote, a foreign word or code, swatch and typeset for design, emoji for one vivid metaphor prop, bigword (at most two) for a punchline.
 - High quality: at least five different visual types in a reel, never the same type twice in a row, and every visual adds something the voice doesn't say (the name, the number, the parts, the order).
-- Open on a striking visual that already shows the subject: an equation or emoji question, a stat, a split, an anatomy or cycle, or a hook with a precise tag.`;
+- Open on a striking visual that already shows the subject: an equation or emoji question, a stat, a split, an anatomy or a cycle. Use the "hook" type only when nothing else shows the subject, and then its icon must picture the subject itself.
+- Icons picture the exact thing on their row (a lock for "blocks the active site", a thermometer for temperature, a car for a trip). Never a generic icon as decoration (a lightning bolt, a chart line, a target, a star, a check) on a row it doesn't literally depict.
+- Every title and sub on screen makes sense on its own and says something different: never two steps or rows that repeat each other ("Shape changes" then "Also changes shape"), and never a sub that just restates its title.`;
 
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
 const FIRST_REEL = `THIS IS REEL 1: the viewer's free first reel, their first impression of Unspool. Make it the most fun, most visual reel of the set:

@@ -53,6 +53,8 @@ function useSceneColors() {
  * graphics are skipped; ReelView's overlays stay as they are. The video is driven by usePlayback
  * (via `videoRef`): it plays, pauses and seeks it, and reads its clock.
  */
+const ALLOW_3D = process.env.NEXT_PUBLIC_REEL_3D === "1";
+
 export function ReelMedia({
   active,
   onScreen = false,
@@ -109,7 +111,8 @@ export function ReelMedia({
   const mood = stage?.mood ?? (diagram ? "calm" : undefined);
   // Only beats the writer made into a real 3D scene (with objects) go 3D. A text visual (bigword, split, list,
   // icons) with no objects is drawn flat: in 3D it became small labelled pedestals floating in empty space.
-  const can3d = Boolean(!diagram && !glLost && !reduce && sceneColors && visual && story && SCENE_TYPES.has(visual.type));
+  // Every reel plays in flat 2D (the owner's call), old 3D ones included. NEXT_PUBLIC_REEL_3D=1 allows 3D scenes again.
+  const can3d = Boolean(ALLOW_3D && !diagram && !glLost && !reduce && sceneColors && visual && story && SCENE_TYPES.has(visual.type));
   // The reel on screen keeps its 3D scene even while a pop-up or sheet covers it (and it isn't "active"), so it
   // never swaps to the flat version under the pop-up.
   const in3d = can3d && (active || onScreen) && hasWebGL();
@@ -155,7 +158,7 @@ export function ReelMedia({
       {!diagram && <ParticleField active={active && playing} pulse={pulse} />}
       {/* Behind the quiz card the last flat graphic fades out (its list or card peeked out above the question). */}
       <div className={`absolute inset-x-0 z-[5] flex items-center justify-center transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`} style={stageBox}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={stageKey}
             className="flex h-full w-full items-center justify-center"

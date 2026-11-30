@@ -193,19 +193,33 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
 
 // ------------------------------------------------------------------ equation header
 
+/** An expression as one line, or two split after its first "=" when it's long. */
+function eqLines(expr: string) {
+  const at = expr.indexOf("=");
+  if (expr.length <= 16 || at < 1 || at > expr.length - 3) return [expr];
+  return [`${expr.slice(0, at + 1).trim()}`, expr.slice(at + 1).trim()];
+}
+const longest = (lines: string[]) => Math.max(...lines.map((l) => l.length));
+
 export function EquationHeader({ v, progress }: { v: Extract<Visual, { type: "equation" }>; progress: number }) {
   const show = (at: number) => ({ initial: false as const, animate: progress >= at ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }, transition: { duration: 0.35 } });
   return (
     <div className="flex w-full flex-col items-center px-4 text-center" data-testid="equation">
-      {v.label && <motion.div {...show(0)} className={`text-[13px] uppercase tracking-[0.06em] ${bold}`} style={{ color: PINK }}>{v.label}</motion.div>}
+      {v.label && <motion.div {...show(0)} className={`text-[15px] uppercase tracking-[0.06em] ${bold}`} style={{ color: PINK }}>{v.label}</motion.div>}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
-        className={`mt-3 leading-[1.1] ${bold}`}
-        style={{ color: "#2fd6ff", fontSize: v.expr.length > 14 ? "min(34px, 8.5cqw)" : "min(44px, 11cqw)", textShadow: "0 0 18px rgba(47,214,255,.35)" }}
+        // Never a stray wrap ("f′(c) = [f(b) − f(a)] / (b −" then "a)"): a long expression breaks at its "=" into two
+        // lines, each sized to fit on one line, so both halves stay big.
+        className={`mt-3 flex flex-col items-center leading-[1.15] ${bold}`}
+        style={{ color: "#2fd6ff", fontSize: `min(44px, ${(84 / Math.max(6, longest(eqLines(v.expr)) * 0.56)).toFixed(2)}cqw)`, textShadow: "0 0 18px rgba(47,214,255,.35)" }}
       >
-        {v.expr}
+        {eqLines(v.expr).map((l, i) => (
+          <span key={i} className="whitespace-nowrap">
+            {l}
+          </span>
+        ))}
       </motion.div>
       {v.note && <motion.div {...show(0.3)} className={`mt-6 max-w-[88%] text-[14px] uppercase leading-tight ${bold} text-white`}>{v.note}</motion.div>}
       {v.ask && <motion.div {...show(0.55)} className={`mt-6 text-[18px] ${bold}`} style={{ color: YELLOW }}>{v.ask}</motion.div>}

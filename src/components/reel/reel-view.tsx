@@ -106,9 +106,10 @@ export function ReelView({
   // Under the top chip (the demo layout: chip and wordmark on top, everything else is the scene).
   const below = top + 58;
   const heart = useDoubleTapHeart();
-  // "Know someone studying this?" once per visit, two-thirds of the way through a reel that can be shared.
+  // "Know someone studying this?" once per visit, once the quiz is answered (or the reel ends): two-thirds of the way
+  // in, it covered the payoff, the one screen people screenshot.
   const [nudge, setNudge] = useState<"off" | "on" | "done">("off");
-  const nudgeable = Boolean(onShare) && active && !preview && !record && pb.progress > 0.66;
+  const nudgeable = Boolean(onShare) && active && !preview && !record && (pb.quiz.revealed || pb.ended);
   useEffect(() => {
     if (!nudgeable || nudge !== "off") return;
     let seen = false;
