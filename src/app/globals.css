@@ -164,14 +164,15 @@ em.font-display {
   0% { transform: scale(1); opacity: 0.55; }
   70%, 100% { transform: scale(1.25); opacity: 0; }
 }
-/* Studio "+": a thread orbiting it and the + turning a quarter now and then */
-@keyframes studio-orbit {
-  to { transform: rotate(360deg); }
+/* Studio "+": a ring rippling out now and then, and the + flipping over to the Unspool mark for a moment */
+@keyframes plus-ripple {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(1.32); opacity: 0; }
 }
-@keyframes plus-turn {
-  0%, 78% { transform: rotate(0deg); }
-  88% { transform: rotate(100deg); }
-  94%, 100% { transform: rotate(90deg); }
+@keyframes plus-flip {
+  0%, 70% { transform: rotateY(0deg); }
+  76%, 90% { transform: rotateY(180deg); }
+  96%, 100% { transform: rotateY(360deg); }
 }
 @keyframes shimmer {
   0%, 100% { opacity: 1; }

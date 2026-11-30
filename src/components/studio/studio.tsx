@@ -207,16 +207,38 @@ function PlusButton({ onClick, pending, size }: { onClick: () => void; pending: 
       data-tour="studio-plus"
       className={`group relative flex ${box} shrink-0 items-center justify-center rounded-full bg-thread text-paper transition-transform hover:scale-[1.04] active:scale-[0.97] disabled:opacity-60`}
     >
-      {/* a lime thread orbiting the button (stays within a few px of it, clear of the title and timer) */}
-      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute left-[-9px] top-[-9px] h-[calc(100%+18px)] w-[calc(100%+18px)] origin-center motion-safe:animate-[studio-orbit_5s_linear_infinite]">
-        <circle cx="50" cy="50" r="48" fill="none" stroke="var(--thread)" strokeOpacity="0.18" strokeWidth="1.2" />
-        <circle cx="50" cy="50" r="48" fill="none" stroke="var(--thread)" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="38 264" />
-        <circle cx="83.9" cy="83.9" r="3.2" fill="var(--thread)" />
-      </svg>
-      <span className="motion-safe:animate-[plus-turn_4.5s_cubic-bezier(.3,1.4,.5,1)_infinite]">
-        <PlusIcon size={size === "lg" ? 58 : 50} strokeWidth={2} />
+      {/* a thin ring that ripples out now and then */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full border-2 border-thread motion-safe:animate-[plus-ripple_3.6s_ease-out_infinite]" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full border-2 border-thread motion-safe:animate-[plus-ripple_3.6s_ease-out_1.8s_infinite]" />
+      {/* the + flips over to the Unspool mark for a moment, then back */}
+      <span className="relative block [perspective:600px]" style={{ width: size === "lg" ? 58 : 50, height: size === "lg" ? 58 : 50 }}>
+        <span className="absolute inset-0 [transform-style:preserve-3d] motion-safe:animate-[plus-flip_7s_cubic-bezier(.45,0,.2,1)_infinite]">
+          <span className="absolute inset-0 flex items-center justify-center [backface-visibility:hidden]">
+            <PlusIcon size={size === "lg" ? 58 : 50} strokeWidth={2} />
+          </span>
+          <span className="absolute inset-0 flex items-center justify-center [backface-visibility:hidden] [transform:rotateY(180deg)]" aria-hidden>
+            <SpoolMark size={size === "lg" ? 54 : 46} />
+          </span>
+        </span>
       </span>
     </button>
+  );
+}
+
+/** The Unspool mark (public/icon.svg's spool and reel) drawn in the button's dark ink, for the flip. */
+function SpoolMark({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="6 8 52 48" fill="currentColor">
+      <rect x="8" y="10" width="26" height="5" rx="1" />
+      <rect x="8" y="49" width="26" height="5" rx="1" />
+      <rect x="12" y="15" width="18" height="34" />
+      <rect x="12" y="23" width="18" height="2" fill="var(--thread)" />
+      <rect x="12" y="31" width="18" height="2" fill="var(--thread)" />
+      <rect x="12" y="39" width="18" height="2" fill="var(--thread)" />
+      <path d="M30 19 H46 V24" fill="none" stroke="currentColor" strokeWidth="3" />
+      <rect x="38" y="24" width="18" height="30" rx="2" />
+      <path d="M44 32 L52 39 L44 46 Z" fill="var(--thread)" />
+    </svg>
   );
 }
 
