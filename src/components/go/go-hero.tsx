@@ -376,19 +376,19 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
       </header>
       <div className="flex w-full max-w-[460px] flex-col items-center lg:mt-8 lg:max-w-[880px] lg:px-10">
         {!copy.demoHero && <Link href="/" aria-label="unspool home" className="lg:hidden">{brand}</Link>}
-        <h1 className="mt-3 text-center font-headline text-[30px] font-bold leading-[1.05] tracking-[-0.02em] lg:mt-0 lg:text-[62px] lg:leading-[1.02]">
+        <h1 className={`mt-3 text-center font-headline text-[30px] ${copy.demoHero ? "max-lg:[@media(min-height:800px)]:text-[34px]" : ""} font-bold leading-[1.05] tracking-[-0.02em] lg:mt-0 lg:text-[62px] lg:leading-[1.02]`}>
           {copy.headline}
         </h1>
-        <p className="mt-2 text-center text-[14.5px] leading-[1.4] text-muted lg:mt-5 lg:max-w-[620px] lg:text-[19px] lg:leading-[1.45]">
+        <p className={`mt-2 text-center text-[14.5px] ${copy.demoHero ? "max-lg:[@media(min-height:800px)]:mt-[calc(12px+(100svh-800px)*0.05)] max-lg:[@media(min-height:800px)]:text-[15.5px]" : ""} leading-[1.4] text-muted lg:mt-5 lg:max-w-[620px] lg:text-[19px] lg:leading-[1.45]`}>
           {copy.subline}
         </p>
         {/* Phones: kept small so the + and the topic box fit above in-app browser toolbars (TikTok, Instagram) */}
-        <div className={`mt-1 w-full lg:mt-8 lg:max-w-[560px] ${copy.demoHero ? "max-w-[340px] [@media(min-height:740px)]:max-w-[380px]" : "max-w-[300px]"}`}>
+        <div className={`mt-1 w-full lg:mt-8 lg:max-w-[560px] ${copy.demoHero ? "max-w-[340px] [@media(min-height:740px)]:max-w-[380px] max-lg:[@media(min-height:800px)]:mt-[calc(20px+(100svh-800px)*0.2)] max-lg:[@media(min-height:800px)]:max-w-[410px]" : "max-w-[300px]"}`}>
           <AdAnimation docTitle={copy.docTitle} reels={copy.reels} />
         </div>
         {copy.demoHero && copy.cta ? (
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 lg:mt-8">
-            <Link href={copy.cta.href} className="flex items-center justify-center whitespace-nowrap rounded-full bg-thread px-12 py-5 text-[19px] font-semibold text-paper transition-opacity hover:opacity-90 lg:px-20 lg:py-7 lg:text-[22px]">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 max-lg:[@media(min-height:800px)]:mt-[calc(40px+(100svh-800px)*0.3)] lg:mt-8">
+            <Link href={copy.cta.href} className="flex items-center justify-center whitespace-nowrap rounded-full bg-thread px-12 py-5 text-[19px] max-lg:[@media(min-height:880px)]:py-6 max-lg:[@media(min-height:880px)]:text-[21px] font-semibold text-paper transition-opacity hover:opacity-90 lg:px-20 lg:py-7 lg:text-[22px]">
               {copy.cta.label}
             </Link>
             <div className="hidden sm:block"><SeeHowItWorks /></div>
@@ -402,7 +402,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
             </ul>
           </>
         )}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14.5px]">
+        <div className={`mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14.5px] ${copy.demoHero ? "max-lg:[@media(min-height:800px)]:mt-[calc(32px+(100svh-800px)*0.2)]" : ""}`}>
           <Link href="/s/demo" className="text-muted underline underline-offset-4 hover:text-ink">
             Watch a sample reel first
           </Link>
