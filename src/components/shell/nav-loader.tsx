@@ -42,7 +42,7 @@ export function NavLoader() {
         // Not in the game (taps there are play), not on disabled buttons or ones that opt out.
         if (btn.disabled || btn.closest("[data-no-loader],[data-testid='thread-game']")) return;
         // Menus, toggles, fold-outs and close buttons just open, flip or close: no sweep for those.
-        if (btn.matches("[role='switch'],[role='radio'],[role='tab'],[aria-expanded],[aria-haspopup],[aria-label='Menu'],[aria-label='Close']")) return;
+        if (btn.matches("[role='switch'],[role='radio'],[role='tab'],[aria-expanded],[aria-haspopup],[aria-label='Menu'],[aria-label^='Close'],[aria-label^='Back'],[data-no-press]")) return;
         window.clearTimeout(tickTimer.current);
         setTick((t) => t + 1);
         tickTimer.current = window.setTimeout(() => setTick(0), 420);
