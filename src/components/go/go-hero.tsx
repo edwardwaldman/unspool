@@ -333,6 +333,7 @@ function usePullDownBar() {
  */
 export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; children?: ReactNode }) {
   const brand = copy.brand ?? <Wordmark size={24} />;
+  const swiped = useRef(0);
   // /teams keeps its bar from the start (with a way back to the main site); /go shows it once you scroll
   const scrolled = usePullDownBar();
   const barShown = scrolled || Boolean(copy.demoHero);
@@ -368,7 +369,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         {ctaButton("ml-auto")}
       </div>
       {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}
-      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[100px] lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
+      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[100px] [@media(min-height:620px)]:sticky [@media(min-height:620px)]:top-0 [@media(min-height:620px)]:h-[100svh] [@media(min-height:620px)]:overflow-hidden lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
       <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
         <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
         {ctaButton("ml-auto")}
@@ -421,13 +422,20 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
           // the main site's slim tab riding on the card's top edge
           <button
             type="button"
-            onClick={scrollDown}
+            onClick={() => {
+              // A swipe already pulled it up: don't scroll a second time on the click that follows
+              if (Date.now() - swiped.current < 600) return;
+              scrollDown();
+            }}
             // Swiping up on the tab pulls the card up too
             onPointerDown={(e) => {
               const y0 = e.clientY;
               const up = (ev: PointerEvent) => {
                 window.removeEventListener("pointerup", up);
-                if (y0 - ev.clientY > 12) scrollDown();
+                if (y0 - ev.clientY > 12) {
+                  swiped.current = Date.now();
+                  scrollDown();
+                }
               };
               window.addEventListener("pointerup", up);
             }}
