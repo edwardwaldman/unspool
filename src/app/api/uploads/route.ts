@@ -69,12 +69,14 @@ export async function POST(req: Request) {
       .is("user_id", null)
       .eq("anon_token", viewer.anonToken)
       .gt("created_at", new Date(Date.now() - 24 * 3600e3).toISOString());
-    if ((count ?? 0) >= ANON_PREVIEWS_PER_BROWSER) return error(401, SIGN_UP, { code: "auth" });
+    // Out of free signed-out tries: say so, so the sign-up card explains itself instead of appearing out of nowhere.
+    const USED = "You've used today's free tries without an account. Make one free account to keep going.";
+    if ((count ?? 0) >= ANON_PREVIEWS_PER_BROWSER) return error(401, USED, { code: "auth" });
     // A few per network a day, not one: schools and phone carriers put many students behind one address, and with
     // a limit of 1 everyone after the first went straight to the sign-up wall without seeing their reel.
     const ok = await claimUsage({ kind: "upload", scope: "user_or_ip", limit: ANON_PREVIEWS_PER_NETWORK, userId: null, ipHash });
     if (ok === null) return error(503, "Uploads are briefly unavailable. Try again in a minute.");
-    if (!ok) return error(401, SIGN_UP, { code: "auth" });
+    if (!ok) return error(401, USED, { code: "auth" });
     return createDocument(db, viewer, ipHash, prompt, pasted, fileName, size, body);
   }
 

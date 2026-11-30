@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Eye, EyeOff, X } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff, Search, X } from "lucide-react";
 import Link from "next/link";
 import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -191,7 +191,7 @@ function friendly(e: AuthErr) {
  * parked in IndexedDB across the redirect).
  */
 export function AuthModal() {
-  const { open, mode, next, onDone } = useAuthModal();
+  const { open, mode, next, onDone, reason } = useAuthModal();
   const file = useHeldFile();
   const [step, setStep] = useState<"form" | "code">("form");
   const [email, setEmail] = useState("");
@@ -451,15 +451,18 @@ export function AuthModal() {
             <X size={18} strokeWidth={1.5} />
           </button>
           <h2 className="px-8 text-center font-display text-[26px] leading-tight">{heading}</h2>
+          {reason && <p className="mt-1.5 px-6 text-center text-[13.5px] leading-snug text-muted" data-testid="auth-reason">{reason}</p>}
         </div>
 
         {file && (
           <div className="mb-3 flex items-center gap-3 rounded-[16px] bg-paper px-3 py-2" data-testid="file-chip">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-thread font-mono text-[9px] text-thread" aria-hidden>
-              {fileLabel(file.name.split(".").pop() ?? "")}
+              {/* A typed topic gets a search mark ("TOPIC" didn't fit the little box); files show their type. */}
+              {isPromptFile(file) ? <Search size={14} strokeWidth={2.2} /> : fileLabel(file.name.split(".").pop() ?? "")}
             </span>
+            {/* Not "ready": nothing is made until they're signed in. It starts the moment they are. */}
             <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink">
-              {displayName(file)} <span className="text-muted">is ready to unspool</span>
+              {displayName(file)} <span className="text-muted">starts as soon as you&apos;re in</span>
             </span>
             <Check size={15} strokeWidth={2} className="hidden shrink-0 text-thread sm:block" aria-hidden />
           </div>

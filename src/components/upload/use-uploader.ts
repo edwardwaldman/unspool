@@ -23,9 +23,10 @@ export function useUploader() {
       const invalid = typed ? null : validateFile(file);
       if (invalid) return toast(invalid, 4000);
 
-      const gate = () => {
+      const gate = (reason?: string) => {
         holdFile(file);
         openAuth("signup", {
+          reason,
           onDone: () => {
             holdFile(null);
             void run();
@@ -50,7 +51,7 @@ export function useUploader() {
           track("upload_queued");
           router.push("/?queued=1");
           router.refresh();
-        } else if (result.code === "auth") gate();
+        } else if (result.code === "auth") gate(result.error && result.error !== "Create a free account to unspool your document." ? result.error : undefined);
         else if (result.error && (result.code === "limit" || result.code === "free_used")) {
           toast(result.error, 4500);
           router.push("/pricing");
