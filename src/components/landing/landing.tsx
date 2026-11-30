@@ -7,7 +7,6 @@ import { useMedia } from "../ui/use-media";
 import { usePendingUpload } from "../upload/upload-store";
 import { useRouter } from "next/navigation";
 import { useSessionUser } from "../auth/use-session";
-import { openAuth } from "../auth/auth-store";
 import { FILE_ACCEPT, useUploader } from "../upload/use-uploader";
 import { PromptBox } from "../go/go-hero";
 import { motion, useSpring, useTransform } from "motion/react";
@@ -154,7 +153,6 @@ function Headline() {
 
 /** First-visit home: one line, the upload reel, and a big document-to-reels animation beside it. */
 export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owner tests as a signed-out visitor (the server keeps showing them the landing). */ studioOnSignIn?: boolean; /** Server-rendered FAQ section, above the footer. */ faq?: React.ReactNode } = {}) {
-  const heroUser = useSessionUser();
   // The side-by-side hero starts at 900px so landscape iPads (about 1000px wide) get it too.
   const lg = useMedia("(min-width: 900px)");
   const vh = useViewport("innerHeight", 900);
@@ -195,17 +193,6 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
       <Link href="/" aria-label="unspool" className="absolute left-5 top-5 origin-top-left min-[900px]:left-10 min-[900px]:top-[22px] ipad:scale-[1.5]">
         <Wordmark size={24} />
       </Link>
-      {/* Returning visitors need a way in from the first screen (Log in only appeared in the bar after scrolling). */}
-      {!heroUser && (
-        <button
-          type="button"
-          onClick={() => openAuth("login")}
-          className="absolute right-4 top-3.5 z-10 rounded-full px-3.5 py-2 text-[14px] font-semibold text-ink/80 hover:text-ink min-[900px]:right-10 min-[900px]:top-4 min-[900px]:text-[15px]"
-          data-testid="hero-login"
-        >
-          Log in
-        </button>
-      )}
       {/* Phones: a smaller "see how it works" badge in the bottom-right corner, across from the Pull up tab
           (only when the screen is tall enough that it can't touch the Watch a demo button) */}
       {!lg && vh >= 640 && (

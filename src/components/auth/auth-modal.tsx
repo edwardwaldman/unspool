@@ -444,13 +444,13 @@ export function AuthModal() {
     <div data-auth-modal className="fixed inset-0 z-[90] flex items-center justify-center p-4">
       {/* Tapping outside never closes it: a stray tap lost what was typed (and the code step). Only the X closes it. */}
       <div className="absolute inset-0 bg-paper/80" />
-      <div role="dialog" aria-modal aria-label={heading} className="relative max-h-[94dvh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[28px] bg-surface px-6 pb-6 shadow-[0_24px_80px_rgba(0,0,0,.55)] sm:px-9">
+      <div role="dialog" aria-modal aria-label={heading} className="relative max-h-[88dvh] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[28px] bg-surface px-6 pb-8 shadow-[0_24px_80px_rgba(0,0,0,.55)] [mask-image:linear-gradient(#000,#000_calc(100%-22px),transparent)] sm:px-9">
         {/* The heading and close stay at the top on short screens while the form scrolls under them */}
         <div className="sticky top-0 z-10 -mx-6 mb-1 bg-surface px-6 pb-3 pt-7 sm:-mx-9 sm:px-9">
           <button type="button" onClick={dismiss} aria-label="Close" className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-paper text-muted hover:text-ink">
             <X size={18} strokeWidth={1.5} />
           </button>
-          <h2 className="px-8 text-center font-display text-[26px] leading-tight">{heading}</h2>
+          <h2 className="px-8 text-center font-display text-[23px] leading-tight sm:text-[26px]">{heading}</h2>
           {reason && <p className="mt-1.5 px-6 text-center text-[13.5px] leading-snug text-muted" data-testid="auth-reason">{reason}</p>}
         </div>
 
