@@ -235,7 +235,10 @@ export function endLaunch(now = false) {
   emit();
 }
 
+const noSubscribe = () => () => {};
 export function useLaunching() {
   useSyncExternalStore(subscribe, () => version, () => 0);
-  return launching;
+  // Null while hydrating (the server never renders the card), so a card restored after a reload can't mismatch.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  return hydrated ? launching : null;
 }
