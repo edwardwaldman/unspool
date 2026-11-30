@@ -1,7 +1,7 @@
 "use client";
 
 import { Doodles, Guide } from "./people-2d";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DIAGRAM_TYPES, cleanObjects, type HighlightColor } from "@/lib/schema";
@@ -60,6 +60,7 @@ const GUIDE_TYPES = new Set<string>(["bigword", "stat", "equation", "emoji"]);
 
 export function ReelMedia({
   index,
+  still = false,
   active,
   onScreen = false,
   playing,
@@ -72,6 +73,8 @@ export function ReelMedia({
   videoRef,
 }: {
   index: number;
+  /** The held first frame: everything built and nothing moving (no bobbing people, drifting doodles or spinning dots). */
+  still?: boolean;
   active: boolean;
   /** The reel is the one on screen, even if a sheet over it has paused it. */
   onScreen?: boolean;
@@ -121,6 +124,7 @@ export function ReelMedia({
   // never swaps to the flat version under the pop-up.
   const in3d = can3d && (active || onScreen) && hasWebGL();
   return (
+    <MotionConfig reducedMotion={still ? "always" : "user"}>
     <>
       <div ref={probe} aria-hidden className="hidden" />
       {/* A deep, lit backdrop (as in the ads): the reel's accent glowing behind the graphic, falling off to near-black. */}
@@ -182,6 +186,7 @@ export function ReelMedia({
         </>
       )}
     </>
+    </MotionConfig>
   );
 }
 

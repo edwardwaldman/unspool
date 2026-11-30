@@ -90,7 +90,9 @@ export function ReelView({
   const pb = usePlayback({ script, audio: reel.audio, active, hold: summaryOpen, onEnded, silent: preview, video, record });
   const prefs = usePrefs();
   const opening0 = pb.seg === 0;
-  const still = poster && opening0 && !pb.playing;
+  // The first frame a new user sees before it plays (the signed-out preview, or a phone waiting on "Tap to play with
+  // sound") is the built, rich moment of the opening beat, held completely still, never its empty first instant.
+  const still = (poster || pb.blocked) && opening0 && !pb.playing && pb.elapsed < 0.05;
   const fraction = still ? 0.92 : pb.duration > 0 ? pb.t / pb.duration : 0;
   // The still's caption: the hook's first phrase fully lit ("A chef never eats"), which makes people want the rest.
   const capFraction = still ? Math.max(0, (pb.words[4] ?? 0.35) - 0.005) : fraction;
@@ -211,6 +213,7 @@ export function ReelView({
         active={active}
         onScreen={onScreen || active}
         playing={pb.playing}
+        still={still}
         muted={muted || preview}
         pulse={pb.seg}
         videoUrl={pb.videoMode ? reel.videoUrl : undefined}
@@ -316,7 +319,7 @@ export function ReelView({
           iPad layout shows, 1.6x made them huge. */}
       {!record && (<>
       <div className="absolute right-2 z-20 origin-bottom-right @min-[560px]:right-5 @min-[560px]:scale-[1.6]" style={{ bottom: bottom + 96 }}>
-        <ActionRail reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={pb.replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} />
+        <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={pb.replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} />
       </div>
 
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
