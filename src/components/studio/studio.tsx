@@ -205,10 +205,10 @@ function PlusButton({ onClick, pending, size }: { onClick: () => void; pending: 
       aria-label="Upload a document"
       data-testid="studio-plus"
       data-tour="studio-plus"
-      className={`group relative flex ${box} shrink-0 items-center justify-center rounded-full bg-thread text-paper transition-transform motion-safe:animate-[studio-breathe_3.2s_ease-in-out_infinite] hover:scale-[1.04] active:scale-[0.97] disabled:opacity-60`}
+      className={`group relative flex ${box} shrink-0 items-center justify-center rounded-full bg-thread text-paper transition-transform hover:scale-[1.04] active:scale-[0.97] disabled:opacity-60`}
     >
       {/* a lime thread orbiting the button (stays within a few px of it, clear of the title and timer) */}
-      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute -inset-[9px] motion-safe:animate-[studio-orbit_5s_linear_infinite]">
+      <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute left-[-9px] top-[-9px] h-[calc(100%+18px)] w-[calc(100%+18px)] origin-center motion-safe:animate-[studio-orbit_5s_linear_infinite]">
         <circle cx="50" cy="50" r="48" fill="none" stroke="var(--thread)" strokeOpacity="0.18" strokeWidth="1.2" />
         <circle cx="50" cy="50" r="48" fill="none" stroke="var(--thread)" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="38 264" />
         <circle cx="83.9" cy="83.9" r="3.2" fill="var(--thread)" />

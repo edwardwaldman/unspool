@@ -164,13 +164,9 @@ em.font-display {
   0% { transform: scale(1); opacity: 0.55; }
   70%, 100% { transform: scale(1.25); opacity: 0; }
 }
-/* Studio "+": a thread orbiting it, a soft breathing glow, and the + turning a quarter now and then */
+/* Studio "+": a thread orbiting it and the + turning a quarter now and then */
 @keyframes studio-orbit {
   to { transform: rotate(360deg); }
-}
-@keyframes studio-breathe {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--thread) 0%, transparent), 0 10px 30px -10px color-mix(in srgb, var(--thread) 35%, transparent); }
-  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--thread) 14%, transparent), 0 14px 40px -8px color-mix(in srgb, var(--thread) 55%, transparent); }
 }
 @keyframes plus-turn {
   0%, 78% { transform: rotate(0deg); }
