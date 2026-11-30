@@ -218,10 +218,10 @@ function PlusButton({ onClick, pending, size }: { onClick: () => void; pending: 
       {/* the + turns, then spins away into the Unspool logo, which spins round too, then the + spins back */}
       <span className="absolute inset-0 flex items-center justify-center rounded-full bg-thread text-paper">
         <span className="relative block" style={{ width: icon, height: icon }}>
-          <span className="absolute inset-0 flex items-center justify-center motion-safe:animate-[plus-spin_16s_cubic-bezier(.45,0,.25,1)_infinite]">
+          <span className="absolute inset-0 flex items-center justify-center motion-safe:animate-[plus-spin_11s_cubic-bezier(.45,0,.25,1)_infinite]">
             <PlusIcon size={icon} strokeWidth={2} />
           </span>
-          <span className="absolute inset-0 flex items-center justify-center opacity-0 motion-safe:animate-[logo-spin_16s_cubic-bezier(.45,0,.25,1)_infinite]" aria-hidden>
+          <span className="absolute inset-0 flex items-center justify-center opacity-0 motion-safe:animate-[logo-spin_11s_cubic-bezier(.45,0,.25,1)_infinite]" aria-hidden>
             <SpoolMark size={icon - 6} />
           </span>
         </span>

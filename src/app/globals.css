@@ -184,20 +184,20 @@ em.font-display {
   30%, 70% { opacity: 0.85; }
   100% { transform: rotate(140deg) scale(1.02); opacity: 0; }
 }
-/* 16 s cycle: still for about 8 s, then the + turns, spins into the logo, the logo spins, and the + comes back */
+/* 11 s cycle: still for about 4 s, then the + turns, spins into the logo, the logo spins, and the + comes back */
 @keyframes plus-spin {
-  0%, 50% { transform: rotate(0deg) scale(1); opacity: 1; }
-  61%, 72% { transform: rotate(90deg) scale(1); opacity: 1; }
-  76%, 88% { transform: rotate(270deg) scale(0.35); opacity: 0; }
-  92%, 100% { transform: rotate(360deg) scale(1); opacity: 1; }
+  0%, 36% { transform: rotate(0deg) scale(1); opacity: 1; }
+  52%, 68% { transform: rotate(90deg) scale(1); opacity: 1; }
+  74%, 91.5% { transform: rotate(270deg) scale(0.35); opacity: 0; }
+  97.5%, 100% { transform: rotate(360deg) scale(1); opacity: 1; }
 }
 @keyframes logo-spin {
-  0%, 72% { transform: rotate(-180deg) scale(0.35); opacity: 0; }
-  76% { transform: rotate(0deg) scale(1); opacity: 1; }
+  0%, 68% { transform: rotate(-180deg) scale(0.35); opacity: 0; }
+  74% { transform: rotate(0deg) scale(1); opacity: 1; }
   80% { transform: rotate(0deg) scale(1); opacity: 1; }
-  84% { transform: rotate(360deg) scale(1); opacity: 1; }
-  87% { transform: rotate(360deg) scale(1); opacity: 1; }
-  90.5%, 100% { transform: rotate(540deg) scale(0.35); opacity: 0; }
+  86% { transform: rotate(360deg) scale(1); opacity: 1; }
+  90% { transform: rotate(360deg) scale(1); opacity: 1; }
+  95%, 100% { transform: rotate(540deg) scale(0.35); opacity: 0; }
 }
 @keyframes shimmer {
   0%, 100% { opacity: 1; }
