@@ -179,8 +179,8 @@ const ROWS: [ReelStyleKey, string][] = [
 ];
 
 function Swatch({ k, id }: { k: ReelStyleKey; id: string }) {
-  if (k === "accent") return <span className="h-3 w-3 shrink-0 border border-white/20" style={{ background: ACCENT_HEX[id as ReelStyle["accent"]] }} aria-hidden />;
-  if (k === "theme") return <span className="h-3 w-3 shrink-0 border border-white/20" style={{ background: id === "paper" ? "#ece7da" : "#08110e" }} aria-hidden />;
+  if (k === "accent") return <span className="h-3 w-3 shrink-0 rounded-full border border-white/20" style={{ background: ACCENT_HEX[id as ReelStyle["accent"]] }} aria-hidden />;
+  if (k === "theme") return <span className="h-3 w-3 shrink-0 rounded-full border border-white/20" style={{ background: id === "paper" ? "#ece7da" : "#08110e" }} aria-hidden />;
   return null;
 }
 

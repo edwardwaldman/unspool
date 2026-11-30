@@ -180,7 +180,7 @@ export function DemoVideos() {
                 </button>
               )}
               {i === index && paused && !muted && (
-                <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-white/20 bg-paper/85 pl-1 text-white">
+                <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-paper/85 pl-1 text-white">
                   <PlayIcon size={34} />
                 </div>
               )}

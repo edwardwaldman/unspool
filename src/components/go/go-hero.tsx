@@ -168,9 +168,9 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
     >
       {divider && (
         <div className="mb-2 flex items-center gap-3 text-[13px] text-muted" aria-hidden>
-          <span className="h-px flex-1 bg-line" />
+          <span className="h-px flex-1 rounded-full bg-white/[0.06]" />
           or type a topic or paste notes
-          <span className="h-px flex-1 bg-line" />
+          <span className="h-px flex-1 rounded-full bg-white/[0.06]" />
         </div>
       )}
       <div className="flex items-end gap-2">

@@ -38,14 +38,14 @@ function OutroCard({ slug, onReplay }: { slug: string; onReplay: () => void }) {
       <Link href={ctaHref(slug)} className="mt-6 flex items-center justify-center bg-thread px-4 py-3.5 text-[15px] font-semibold text-paper hover:opacity-90">
         {CTA}
       </Link>
-      <button type="button" onClick={onReplay} className="mt-3 flex items-center justify-center gap-2 border border-white/25 py-3 text-[14px] text-white hover:border-white/50">
+      <button type="button" onClick={onReplay} className="mt-3 flex items-center justify-center gap-2 rounded-full border border-white/25 py-3 text-[14px] text-white hover:border-white/50">
         <ReplayIcon size={16} /> Watch again
       </button>
     </div>
   );
 }
 
-const SIGN_UP = "/login?next=%2Fstudio";
+const SIGN_UP = "/login?mode=signup&next=%2Fstudio";
 const plainText = (t: string) => t.replace(/[*#^~]/g, "");
 
 /** Locked, blurred reels: the ones a free account opens up (Unspool's sample reels). Tapping one asks to sign up. */

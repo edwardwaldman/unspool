@@ -112,9 +112,9 @@ export function MoreSheet({
       </Link>
       {canDelete &&
         (confirm ? (
-          <div className="mt-4 border border-coral/50 p-4">
+          <div className="mt-4 rounded-[18px] border border-coral/50 p-4">
             <p className="text-[14px] text-ink/85">Delete the file, its reels and audio? This can&apos;t be undone.</p>
-            <div className="mt-3 flex">
+            <div className="mt-3 flex gap-2">
               <button type="button" onClick={() => setConfirm(false)} className="btn-secondary flex-1 py-2.5 text-[14px]">
                 Cancel
               </button>
@@ -126,7 +126,7 @@ export function MoreSheet({
                   await onDelete();
                   setBusy(false);
                 }}
-                className="-ml-px flex-1 border border-coral py-2.5 text-[14px] text-coral"
+                className="flex-1 rounded-full border border-coral py-2.5 text-[14px] text-coral"
               >
                 {busy ? "Deleting…" : "Delete"}
               </button>

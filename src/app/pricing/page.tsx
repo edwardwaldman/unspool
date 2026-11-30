@@ -38,7 +38,7 @@ export default function PricingPage() {
             For teams training a lot of people: everything in Ultra, a reel volume agreed with you, billed by invoice. Custom pricing.
           </p>
         </div>
-        <Link href="/teams#enterprise" className="inline-flex min-h-[46px] items-center border border-ink px-6 text-[15px] font-semibold hover:bg-ink hover:text-paper">
+        <Link href="/teams#enterprise" className="inline-flex min-h-[46px] items-center rounded-full border border-ink px-6 text-[15px] font-semibold hover:bg-ink hover:text-paper">
           Request a demo
         </Link>
       </section>
