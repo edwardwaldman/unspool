@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { HighlightColor, Mood, SceneSpec, Visual } from "@/lib/schema";
-import { STORY_SHOTS, StoryObjects, focusIndex, impact, layoutScene } from "./story-scene";
+import { MoodCtx, STORY_SHOTS, StoryObjects, focusIndex, impact, layoutScene } from "./story-scene";
 import { mat, popEase, rbox, rcyl, tone } from "./toy-kit";
 import { ReelIcon } from "./icon";
 import { sentenceCase } from "./text";
@@ -950,7 +950,9 @@ export default function Scene3D({ visual, progress, accent, colors, beatKey, sce
             <group ref={content}>
               {story ? (
                 // Not keyed by beat: objects that carry on into the next beat stay put and glide.
-                <StoryScene scene={scene!} progress={progress} accent={accent} heading={term} />
+                <MoodCtx.Provider value={mood}>
+                  <StoryScene scene={scene!} progress={progress} accent={accent} heading={term} />
+                </MoodCtx.Provider>
               ) : (
                 <group key={beatKey}>
                   <SceneFor visual={visual} progress={progress} accent={accent} colors={colors} />

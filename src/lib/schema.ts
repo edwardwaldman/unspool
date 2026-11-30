@@ -398,7 +398,8 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
             label: clip(o.label.trim(), 28),
             x: Math.max(-3, Math.min(3, o.x)),
             z: Math.max(-2, Math.min(2, o.z)),
-            size: Math.max(0.4, Math.min(2.5, o.size || 1)),
+            // A prop with a label is something the viewer must read and recognise: never tiny beside the hero.
+            size: Math.max(o.label.trim() ? 1 : 0.4, Math.min(2.5, o.size || 1)),
           })),
         }
       : undefined;

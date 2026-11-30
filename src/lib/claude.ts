@@ -255,7 +255,14 @@ const SCRIPT_GUIDE = `Reel format:
 - Then 5–8 BODY beats (a hard cap: a reel that runs long loses people, so cut the weakest beat rather than add one) that explain the concept with stories, analogies, concrete examples and memory hacks. Cover every detail of this reel's section: definitions, numbers, dates, rules, exceptions.
 - The quiz and outro are separate fields (don't add them as beats).
 - The hook's promise is kept in THIS reel: if the hook asks a question ("Can you guess which one viruses break?"), a body beat answers it plainly, from the document. Never open on a question only a later reel answers; if the answer belongs to the next reel, ask a different question.
-- Build to a PAYOFF: the last body beat is the punchline the hook promised (mood "win", the boldest visual of the reel), not one more fact and never a preview of the next reel ("Next, we check margins" with steps marked "NEXT REEL" is the outro's job, and the outro already says it). When the reel covers several items (colours, fonts, steps, rules), the payoff is a cheat sheet of all of them on one screen (a swatch with focus -1, a typeset, or a list) that someone would screenshot.
+- Build to a PAYOFF: the last body beat is the punchline the hook promised (mood "win", the boldest visual of the reel). It must ADD something the reel hasn't said yet (the consequence, the twist, the rule of thumb, the cheat sheet), never the hook or an earlier beat said again in other words ("Short bursts sharpen you, long stress damages you" after a reel that already said exactly that is a wasted beat). Not one more fact and never a preview of the next reel ("Next, we check margins" with steps marked "NEXT REEL" is the outro's job, and the outro already says it). When the reel covers several items (colours, fonts, steps, rules), the payoff is a cheat sheet of all of them on one screen (a swatch with focus -1, a typeset, or a list) that someone would screenshot.
+
+Depth:
+- Every reel teaches at least two SPECIFIC things from its section that a viewer couldn't guess: a mechanism (what actually happens, in order), a named term with what it does, a number, a date, an example from the document. A reel that only says the general idea ("short stress helps, long stress hurts") in five ways is a failure: say the idea once, then spend the beats on how and why.
+- No two beats teach the same point. Before writing each beat, check it says something the earlier beats didn't.
+
+One language:
+- Write the whole reel (voice, on-screen words, quiz) in ONE language. When the document is in a different language from the reel, keep its key terms as named terms the viewer must learn, introduced once ("German calls this Dauerstress"), and translate everything around them. Never mix languages inside a sentence, a caption or a quiz option, and never put articles or grammar from the other language on screen ("der Dauerstress" → "Dauerstress").
 
 Writing for the screen:
 - Never read a list of more than 3 items aloud. Show the list (list, swatch, icons) and say the point ("Nine colours, each with one job.").

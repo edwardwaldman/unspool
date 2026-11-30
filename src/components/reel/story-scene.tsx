@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { SceneObject, SceneSpec } from "@/lib/schema";
 import { capsule, cone, contactMaterial, cyl, disc, lathe, mat, plane, popEase, rbox, rcyl, ring, roundedRect, slab, sphere, tone, torus, unitBox, wedge } from "./toy-kit";
@@ -73,14 +73,22 @@ const roofShape = () => {
   return s;
 };
 
-/** A little face (eyes and a smile) on the front of a round head of radius r centred at the origin. */
+/** The beat's mood, so faces match what's being said (a frown on a warning, not a grin at "damage your body"). */
+export const MoodCtx = createContext<string | undefined>(undefined);
+
+/** A little face (eyes and a smile, or a frown on a warning beat) on the front of a round head of radius r. */
 function Face({ r }: { r: number }) {
   const ink = mat(INK, "ink");
+  const frown = useContext(MoodCtx) === "warn";
   return (
     <group>
       <P g={sphere(r * 0.12, 12, 8)} m={ink} p={[-r * 0.36, r * 0.12, r * 0.93]} s={[1, 1.25, 0.6]} cast={false} />
       <P g={sphere(r * 0.12, 12, 8)} m={ink} p={[r * 0.36, r * 0.12, r * 0.93]} s={[1, 1.25, 0.6]} cast={false} />
-      <P g={torus(r * 0.26, r * 0.045, Math.PI, 6, 16)} m={ink} p={[0, -r * 0.2, r * 0.95]} r={[0.25, 0, Math.PI]} cast={false} />
+      {frown ? (
+        <P g={torus(r * 0.2, r * 0.045, Math.PI, 6, 16)} m={ink} p={[0, -r * 0.44, r * 0.95]} r={[0.45, 0, 0]} cast={false} />
+      ) : (
+        <P g={torus(r * 0.26, r * 0.045, Math.PI, 6, 16)} m={ink} p={[0, -r * 0.2, r * 0.95]} r={[0.25, 0, Math.PI]} cast={false} />
+      )}
     </group>
   );
 }
