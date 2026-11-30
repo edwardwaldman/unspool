@@ -197,6 +197,13 @@ function usePicker() {
 /** The big round "+": the one thing to do here. */
 function PlusButton({ onClick, pending, size }: { onClick: () => void; pending: boolean; size: "lg" | "md" }) {
   const box = size === "lg" ? "h-[132px] w-[132px]" : "h-[112px] w-[112px] ipad:h-[150px] ipad:w-[150px]";
+  const icon = size === "lg" ? 58 : 50;
+  // A different effect around the circle each time: a ripple, a line drawing round it, a burst of dots, a dashed ring.
+  const [fx, setFx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setFx((n) => n + 1), 3200);
+    return () => clearInterval(t);
+  }, []);
   return (
     <button
       type="button"
@@ -205,39 +212,68 @@ function PlusButton({ onClick, pending, size }: { onClick: () => void; pending: 
       aria-label="Upload a document"
       data-testid="studio-plus"
       data-tour="studio-plus"
-      className={`group relative flex ${box} shrink-0 items-center justify-center rounded-full bg-thread text-paper transition-transform hover:scale-[1.04] active:scale-[0.97] disabled:opacity-60`}
+      className={`group relative flex ${box} shrink-0 items-center justify-center rounded-full transition-transform [perspective:700px] hover:scale-[1.04] active:scale-[0.97] disabled:opacity-60`}
     >
-      {/* a thin ring that ripples out now and then */}
-      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full border-2 border-thread motion-safe:animate-[plus-ripple_3.6s_ease-out_infinite]" />
-      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full border-2 border-thread motion-safe:animate-[plus-ripple_3.6s_ease-out_1.8s_infinite]" />
-      {/* the + flips over to the Unspool mark for a moment, then back */}
-      <span className="relative block [perspective:600px]" style={{ width: size === "lg" ? 58 : 50, height: size === "lg" ? 58 : 50 }}>
-        <span className="absolute inset-0 [transform-style:preserve-3d] motion-safe:animate-[plus-flip_7s_cubic-bezier(.45,0,.2,1)_infinite]">
-          <span className="absolute inset-0 flex items-center justify-center [backface-visibility:hidden]">
-            <PlusIcon size={size === "lg" ? 58 : 50} strokeWidth={2} />
-          </span>
-          <span className="absolute inset-0 flex items-center justify-center [backface-visibility:hidden] [transform:rotateY(180deg)]" aria-hidden>
-            <SpoolMark size={size === "lg" ? 54 : 46} />
-          </span>
+      <CircleFx key={fx} kind={fx % 4} />
+      {/* the whole disc flips like a coin: the + on the front, the Unspool logo on the back, then back again */}
+      <span className="absolute inset-0 [transform-style:preserve-3d] motion-safe:animate-[plus-flip_7s_cubic-bezier(.45,0,.2,1)_infinite]">
+        <span className="absolute inset-0 flex items-center justify-center rounded-full bg-thread text-paper [backface-visibility:hidden]">
+          <PlusIcon size={icon} strokeWidth={2} />
+        </span>
+        <span className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-thread bg-paper [backface-visibility:hidden] [transform:rotateY(180deg)]" aria-hidden>
+          <SpoolMark size={icon - 4} />
         </span>
       </span>
     </button>
   );
 }
 
-/** The Unspool mark (public/icon.svg's spool and reel) drawn in the button's dark ink, for the flip. */
+/** One effect around the "+" (it plays once; the key changes to play the next one). */
+function CircleFx({ kind }: { kind: number }) {
+  const base = "pointer-events-none absolute inset-0";
+  if (kind === 0)
+    return (
+      <span aria-hidden className={base}>
+        <span className="absolute inset-0 rounded-full border-2 border-thread motion-safe:animate-[plus-ripple_2.4s_ease-out_both]" />
+        <span className="absolute inset-0 rounded-full border-2 border-thread opacity-0 motion-safe:animate-[plus-ripple_2.4s_ease-out_0.5s_both]" />
+      </span>
+    );
+  if (kind === 1)
+    return (
+      <svg aria-hidden viewBox="0 0 100 100" className={`${base} -m-[10px] h-[calc(100%+20px)] w-[calc(100%+20px)] -rotate-90`}>
+        <circle cx="50" cy="50" r="47" fill="none" stroke="var(--thread)" strokeWidth="2" strokeLinecap="round" pathLength="100" strokeDasharray="100" className="motion-safe:animate-[plus-draw_2.6s_ease-in-out_both]" />
+      </svg>
+    );
+  if (kind === 2)
+    return (
+      <span aria-hidden className={base}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <span key={i} className="absolute left-1/2 top-1/2 h-0 w-0" style={{ transform: `rotate(${i * 30}deg)` }}>
+            <span className="absolute -left-[3px] -top-[3px] h-[6px] w-[6px] rounded-full bg-thread opacity-0 motion-safe:animate-[plus-burst_1.6s_cubic-bezier(.2,.7,.3,1)_both]" style={{ animationDelay: `${(i % 2) * 0.08}s` }} />
+          </span>
+        ))}
+      </span>
+    );
+  return (
+    <svg aria-hidden viewBox="0 0 100 100" className={`${base} -m-[9px] h-[calc(100%+18px)] w-[calc(100%+18px)] opacity-0 motion-safe:animate-[plus-dash_2.6s_ease-in-out_both]`}>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="var(--thread)" strokeWidth="1.6" strokeDasharray="3 6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** The Unspool logo (public/icon.svg's spool and reel, in its own colours) for the back of the flipping disc. */
 function SpoolMark({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="6 8 52 48" fill="currentColor">
-      <rect x="8" y="10" width="26" height="5" rx="1" />
-      <rect x="8" y="49" width="26" height="5" rx="1" />
-      <rect x="12" y="15" width="18" height="34" />
-      <rect x="12" y="23" width="18" height="2" fill="var(--thread)" />
-      <rect x="12" y="31" width="18" height="2" fill="var(--thread)" />
-      <rect x="12" y="39" width="18" height="2" fill="var(--thread)" />
-      <path d="M30 19 H46 V24" fill="none" stroke="currentColor" strokeWidth="3" />
-      <rect x="38" y="24" width="18" height="30" rx="2" />
-      <path d="M44 32 L52 39 L44 46 Z" fill="var(--thread)" />
+    <svg width={size} height={size} viewBox="6 8 52 48">
+      <rect x="8" y="10" width="26" height="5" rx="1" fill="#e9f0e4" />
+      <rect x="8" y="49" width="26" height="5" rx="1" fill="#e9f0e4" />
+      <rect x="12" y="15" width="18" height="34" fill="var(--thread)" />
+      <rect x="12" y="23" width="18" height="2" fill="var(--paper)" />
+      <rect x="12" y="31" width="18" height="2" fill="var(--paper)" />
+      <rect x="12" y="39" width="18" height="2" fill="var(--paper)" />
+      <path d="M30 19 H46 V24" fill="none" stroke="var(--thread)" strokeWidth="3" />
+      <rect x="38" y="24" width="18" height="30" rx="2" fill="#e9f0e4" />
+      <path d="M44 32 L52 39 L44 46 Z" fill="var(--paper)" />
     </svg>
   );
 }
