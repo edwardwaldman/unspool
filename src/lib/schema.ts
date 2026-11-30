@@ -9,6 +9,9 @@ import { ICON_NAMES } from "./icons";
 export const ColorSchema = z.enum(["primary", "warn", "yellow", "cyan"]);
 export const IconSchema = z.enum(ICON_NAMES);
 
+/** Body parts the anatomy diagram can draw and light up (components/reel/body-diagrams.tsx). */
+export const ORGANS = ["brain", "eyes", "throat", "heart", "lungs", "stomach", "liver", "kidneys", "adrenals", "intestines", "muscles", "bones", "skin", "blood", "nerves"] as const;
+
 const Side = z.object({
   icon: IconSchema,
   title: z.string(),
@@ -103,6 +106,18 @@ export const VisualSchema = z.discriminatedUnion("type", [
     caption: z.string().describe('short yellow line under it, e.g. "no limit"; or ""'),
     motion: z.enum(["vibrate", "bounce", "spin", "pulse"]),
   }),
+  z.object({
+    type: z.literal("anatomy"),
+    title: z.string().describe('short line above the body, e.g. "WHERE CORTISOL ACTS"; or ""'),
+    parts: z
+      .array(z.object({ organ: z.enum(ORGANS), label: z.string().describe("1-3 words, e.g. ADRENAL GLANDS"), note: z.string().describe('what it does here, 2-6 words, e.g. "release cortisol"; or ""') }))
+      .describe("1-4 body parts, in the order they matter (they light up one after another)"),
+  }),
+  z.object({
+    type: z.literal("cycle"),
+    title: z.string().describe('short line in the middle of the loop, e.g. "THE STRESS LOOP"; or ""'),
+    steps: z.array(z.object({ title: z.string().describe("1-3 words"), sub: z.string().describe('2-5 words; or ""') })).describe("3-6 steps that loop back to the first"),
+  }),
 ]);
 
 export const MOODS = ["hot", "calm", "warn", "win"] as const;
@@ -196,7 +211,7 @@ export type VisualType = Visual["type"] | "quiz" | "outro";
 export type Beat = Omit<z.infer<typeof BeatSchema>, "image_prompt" | "scene" | "mood"> & { image_prompt?: string; scene?: SceneSpec; mood?: Mood };
 export type GraphVisual = Extract<Visual, { type: "graph" }>;
 /** Full-frame diagram visuals: drawn flat over the whole stage, never inside the 3D scene. */
-export const DIAGRAM_TYPES = new Set<string>(["graph", "equation", "emoji", "swatch", "compare", "specimen", "typeset"]);
+export const DIAGRAM_TYPES = new Set<string>(["graph", "equation", "emoji", "swatch", "compare", "specimen", "typeset", "anatomy", "cycle"]);
 export type ReelScript = Omit<z.infer<typeof ReelScriptSchema>, "beats"> & { beats: Beat[] };
 export type HighlightColor = z.infer<typeof ColorSchema>;
 export type Stat = z.infer<typeof StatSchema>;
@@ -438,6 +453,14 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     if (v.type === "typeset") {
       const items = v.items.slice(0, 3).map((it) => ({ ...it, name: clip(it.name, 24), role: clip(it.role, 40) }));
       return items.length ? { ...b, visual: { ...v, title: clip(v.title, 40), items } } : word(v.title || "FONTS");
+    }
+    if (v.type === "anatomy") {
+      const parts = v.parts.filter((p) => (ORGANS as readonly string[]).includes(p.organ)).slice(0, 4).map((p) => ({ ...p, label: clip(p.label, 22), note: clip(p.note, 36) }));
+      return parts.length ? { ...b, visual: { ...v, title: clip(v.title, 36), parts } } : word(v.title || "THE BODY");
+    }
+    if (v.type === "cycle") {
+      const steps = v.steps.slice(0, 6).map((st) => ({ title: clip(st.title, 20), sub: clip(st.sub, 32) }));
+      return steps.length >= 3 ? { ...b, visual: { ...v, title: clip(v.title, 28), steps } } : { ...b, visual: { type: "flow" as const, steps: steps.map((st) => ({ ...st, icon: "repeat" as const })) } };
     }
     if (v.type === "emoji") return { ...b, visual: { ...v, emoji: [...(v.emoji.trim() || "💡")].slice(0, 4).join(""), title: clip(v.title, 40), caption: clip(v.caption, 40) } };
     if (v.type === "equation") return { ...b, visual: { ...v, label: clip(v.label, 24), expr: v.expr.slice(0, 40), note: clip(v.note, 80), ask: clip(v.ask, 40) } };

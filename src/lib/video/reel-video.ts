@@ -74,6 +74,10 @@ function cardTitle(v: Visual): string {
       return v.text;
     case "typeset":
       return v.title || v.items.map((i) => i.name).join(" / ");
+    case "anatomy":
+      return v.title || v.parts.map((p) => p.label).join(" / ");
+    case "cycle":
+      return v.title || v.steps.map((st) => st.title).join(" → ");
   }
 }
 

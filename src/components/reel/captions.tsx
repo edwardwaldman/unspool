@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import type { ReelStyle } from "@/lib/reel-style";
 
 /**
- * Burned-in TikTok-style captions: a short chunk of words, the word being said lit up in the reel's accent.
+ * Burned-in TikTok-style captions: a whole phrase at a time, the word being said lit up in the reel's accent.
  * `variant` (Pro reel style): "spotlight" (the default, as in the ads) shows spoken words white, the ones still
  * coming dim and every marked key term yellow; "pop" boxes and tilts the current word, "clean" just colors it,
  * "karaoke" fills every spoken word with the accent.
@@ -17,36 +17,39 @@ const WEAK = new Set(["a", "an", "the", "and", "or", "but", "of", "to", "in", "o
 
 export function Captions({ text, words, fraction, variant = "spotlight" }: { text: string; words: number[]; fraction: number; variant?: ReelStyle["captions"] }) {
   const list = useMemo(() => markupWords(text), [text]);
-  // Phrase-sized chunks: break at punctuation, or when a chunk gets long, but never right after a little joining
-  // word ("Surface is for cards and" read as a broken thought): that word starts the next chunk instead.
+  // Whole phrases, not fragments: a sentence is one caption when it fits (up to ~9 words), else it's cut in two (or
+  // more) balanced halves at the best place: a comma near the middle, never after a little joining word, never
+  // leaving a scrap of under 3 words ("to pressure." on its own read as half a thought).
   const chunks = useMemo(() => {
-    const out: number[][] = [];
-    let cur: number[] = [];
     const weak = (k: number) => WEAK.has(list[k].text.toLowerCase().replace(/[^a-z']/g, ""));
+    const len = (ids: number[]) => ids.reduce((n, k) => n + list[k].text.length + 1, 0);
+    const fits = (ids: number[]) => ids.length <= 11 && len(ids) <= 60;
+    const cut = (ids: number[]): number[][] => {
+      if (fits(ids) || ids.length < 6) return [ids];
+      let best = -1, score = Infinity;
+      for (let j = 3; j <= ids.length - 3; j++) {
+        const last = ids[j - 1];
+        if (weak(last)) continue;
+        const balance = Math.abs(len(ids.slice(0, j)) - len(ids.slice(j)));
+        const s = balance - (/[,;:—]$/.test(list[last].text) ? 60 : 0);
+        if (s < score) {
+          score = s;
+          best = j;
+        }
+      }
+      if (best < 0) best = Math.ceil(ids.length / 2);
+      return [...cut(ids.slice(0, best)), ...cut(ids.slice(best))];
+    };
+    const out: number[][] = [];
+    let sentence: number[] = [];
     list.forEach((w, i) => {
-      cur.push(i);
-      const chars = cur.reduce((n, k) => n + list[k].text.length + 1, 0);
-      // A sentence end always breaks; a comma, colon or dash only once the chunk is a phrase (3+ words): breaking at
-      // every comma flashed "France," and "first," up alone, half a thought each.
-      if (/[.!?]$/.test(w.text) || (/[,;:—]$/.test(w.text) && cur.length >= 3)) {
-        // A sentence's last word left alone ("groups.") finishes the chunk before it instead.
-        const prev = out[out.length - 1];
-        if (cur.length === 1 && prev && prev.length <= 5 && !/[.!?]$/.test(list[prev[prev.length - 1]].text)) prev.push(...cur);
-        else out.push(cur);
-        cur = [];
-      } else if (cur.length >= 5 || chars >= 26) {
-        // Carry trailing joining words over to the next chunk.
-        const carry: number[] = [];
-        while (cur.length > 2 && weak(cur[cur.length - 1])) carry.unshift(cur.pop()!);
-        out.push(cur);
-        cur = carry;
+      sentence.push(i);
+      if (/[.!?]["”')]*$/.test(w.text)) {
+        out.push(...cut(sentence));
+        sentence = [];
       }
     });
-    if (cur.length) {
-      // A one-word tail joins the chunk before it rather than flashing up alone.
-      if (cur.length === 1 && out.length && out[out.length - 1].length <= 4 && !/[.!?]$/.test(list[out[out.length - 1].at(-1)!].text)) out[out.length - 1].push(...cur);
-      else out.push(cur);
-    }
+    if (sentence.length) out.push(...cut(sentence));
     return out;
   }, [list]);
 
