@@ -1,3 +1,4 @@
+import { networkOf } from "./network";
 import { isOwnerEmail } from "./owner";
 import { rememberOwnerNetwork } from "./settings";
 import { cookies, headers } from "next/headers";
@@ -142,7 +143,7 @@ export async function getViewer(): Promise<Viewer> {
 
 export async function clientIpHash(): Promise<string> {
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const ip = networkOf(h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown");
   const salt = process.env.IP_HASH_SALT ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "unspool";
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${ip}`));
   return Buffer.from(digest).toString("hex").slice(0, 32);
