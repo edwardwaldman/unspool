@@ -136,7 +136,7 @@ function DemoGate({ open, onUpload }: { open: boolean; onUpload: () => void }) {
     if (!open) return;
     track("demo_gate");
     const block = (e: KeyboardEvent) => {
-      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", " ", "Escape", "j", "k"].includes(e.key) && !(e.target instanceof HTMLInputElement)) {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", " ", "Escape", "j", "k"].includes(e.key) && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
         e.stopImmediatePropagation();
         e.preventDefault();
       }
