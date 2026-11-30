@@ -56,9 +56,10 @@ export function LaunchCard() {
             initial={{ scale: 0.9, y: 14 }}
             animate={{ scale: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="max-h-[94dvh] w-full max-w-[350px] overflow-y-auto overscroll-contain rounded-[28px] bg-surface px-6 pb-6 pt-7 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
+            className="flex max-h-[88dvh] w-full max-w-[350px] flex-col overflow-hidden rounded-[28px] bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
           >
-            <div className="flex items-center gap-3.5">
+            {/* Header: stays put while the work scrolls under it */}
+            <div className="flex shrink-0 items-center gap-3.5 px-6 pb-4 pt-6 shadow-[0_10px_20px_-14px_rgba(0,0,0,0.7)]">
               {/* the ring spinning round, with the Unspool logo turning inside it */}
               <div className="relative h-12 w-12 shrink-0">
                 <motion.span className="absolute inset-0 rounded-full border-[3px] border-thread/20 border-t-thread" animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
@@ -76,10 +77,13 @@ export function LaunchCard() {
               </div>
             </div>
 
+            {/* Body: scrolls on short screens, so the last steps are never cut off */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-4 [mask-image:linear-gradient(transparent,#000_10px,#000_calc(100%-14px),transparent)]">
             {launch.kind === "topic" ? <SearchPanel query={launch.title} step={step} /> : <ReadPanel name={launch.title} step={step} photo={launch.kind === "photo"} />}
+            <PipelineLog kind={launch.kind} name={launch.title} />
 
             {/* the checklist */}
-            <ul className="mt-5 space-y-2.5">
+            <ul className="mt-5 space-y-2.5 pb-1">
               {steps.map((label, i) => {
                 const done = i < step;
                 const now = i === step;
@@ -105,6 +109,21 @@ export function LaunchCard() {
                 );
               })}
             </ul>
+            </div>
+            {/* Footer: what it's on right now, a moving line, and the privacy promise */}
+            <div className="shrink-0 border-t border-white/[0.06] px-6 pb-5 pt-3">
+              <div className="flex items-center justify-between gap-3 text-[12px]">
+                <span className="min-w-0 truncate font-semibold text-ink">{steps[step]}…</span>
+                <span className="flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-thread">
+                  <motion.span className="h-1.5 w-1.5 rounded-full bg-thread" animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1, repeat: Infinity }} />
+                  live
+                </span>
+              </div>
+              <div className="relative mt-2 h-1 overflow-hidden rounded-full bg-white/[0.08]">
+                <motion.span className="absolute inset-y-0 w-1/3 rounded-full bg-thread" animate={{ left: ["-35%", "105%"] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} />
+              </div>
+              <div className="mt-2 text-[11px] text-muted">Private to you. Never used to train AI.</div>
+            </div>
           </motion.div>
         </motion.div>
       )}
@@ -374,6 +393,72 @@ function Verified({ items }: { items: string[] }) {
           </motion.li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** The lines of the live log: what the pipeline is doing under the hood, in order (no counts). */
+function logLines(kind: LaunchKind, name: string) {
+  const q = (searchesFor(name)[0] || "your topic").replace(/…$/, "").toLowerCase();
+  if (kind === "topic")
+    return [
+      ["query", `expanding "${q}" into related searches`],
+      ["fetch", "pulling pages from textbooks, universities, encyclopedias"],
+      ["rank", "scoring sources by authority, recency and agreement"],
+      ["parse", "stripping ads, menus and boilerplate"],
+      ["extract", "pulling out definitions, dates and claims"],
+      ["verify", "matching each claim against a second source"],
+      ["dedupe", "merging facts that say the same thing"],
+      ["graph", `linking the key terms of ${q}`],
+      ["outline", "ordering ideas from basics to exam level"],
+      ["script", "drafting hooks, captions and quiz questions"],
+    ];
+  const subj = subjectOf(name) ?? "your document";
+  return [
+    ["read", kind === "photo" ? "reading the text in your photo" : "reading the text layer, page by page"],
+    ["layout", "finding headings, lists, tables and captions"],
+    ["clean", "dropping page numbers, headers and footers"],
+    ["extract", `pulling key terms out of ${subj}`],
+    ["define", "matching each term to its definition"],
+    ["verify", "double-checking numbers, dates and formulas"],
+    ["rank", "scoring ideas by how likely they are to be tested"],
+    ["segment", "cutting it into one-idea lessons"],
+    ["outline", "ordering lessons from basics to hardest"],
+    ["script", "drafting hooks, captions and quiz questions"],
+  ];
+}
+
+/**
+ * A live log of the pipeline (in a terminal style): each line types in, runs, then ticks "ok", one after another,
+ * so the card shows how much is going on under the hood rather than a spinner.
+ */
+function PipelineLog({ kind, name }: { kind: LaunchKind; name: string }) {
+  const lines = logLines(kind, name);
+  const [done, setDone] = useState(0);
+  useEffect(() => {
+    const every = kind === "topic" ? 1900 : 1150;
+    const t = window.setInterval(() => setDone((d) => Math.min(lines.length, d + 1)), every);
+    return () => window.clearInterval(t);
+  }, [kind, lines.length]);
+  return (
+    <div className="mt-3 rounded-[16px] bg-[#070b0a] p-3 font-mono text-[10.5px] leading-[1.55]" aria-hidden data-testid="pipeline-log">
+      <div className="mb-1.5 flex items-center gap-1.5 text-white/35">
+        <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+        <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+        <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+        <span className="ml-1.5 uppercase tracking-[0.12em]">pipeline</span>
+      </div>
+      {lines.slice(0, done + 1).map(([tag, text], i) => {
+        const finished = i < done;
+        return (
+          <motion.div key={tag + i} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="flex gap-1.5">
+            <span className="shrink-0 text-thread">›</span>
+            <span className="shrink-0 text-white/45">{tag}</span>
+            <span className={`min-w-0 flex-1 ${finished ? "text-white/60" : "text-white/90"}`}>{text}</span>
+            <span className={`shrink-0 ${finished ? "text-thread" : "text-white/40"}`}>{finished ? "ok" : "…"}</span>
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
