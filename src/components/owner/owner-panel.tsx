@@ -10,6 +10,7 @@ type Ip = { ip: string; country: string | null };
 type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[] };
 type TrailEvent = { t: number; name: string; detail?: string };
 type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; events: TrailEvent[] };
+type StartCounts = { file: number; photo: number; topic: number; paste: number };
 type Address = { ip: string; country: string | null; emails: string[]; lastSeen: string; visits: number; shared: boolean };
 type BeforeSignup = {
   visits: number;
@@ -42,6 +43,7 @@ type Data = {
   visits: Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number }; recent: Visit[] }>;
   addresses: Address[];
   beforeSignup: BeforeSignup;
+  starts?: { last90: StartCounts; last7: StartCounts };
 };
 
 const ago = (iso: string | null) => {
@@ -368,6 +370,7 @@ export function OwnerPanel() {
 
       <OpenAccess on={data.openAccess} onChange={() => void load()} />
       <IpEmailLookup />
+      {data.starts && <HowTheyStart starts={data.starts} />}
       <WhatPeopleDid data={data.visits} build={data.build} />
       <BeforeTheySignedUp data={data.beforeSignup} />
       <AccountsByAddress rows={data.addresses} />
@@ -488,6 +491,60 @@ export function OwnerPanel() {
 
 type Segment = "external" | "tiktok" | "instagram" | "youtube" | "google" | "adpage" | "all";
 const SEGMENT_LABELS: [Segment, string][] = [["external", "Not me"], ["tiktok", "TikTok"], ["instagram", "Instagram"], ["youtube", "YouTube"], ["google", "Google"], ["adpage", "Ad page"], ["all", "All"]];
+
+/** Files and photos vs typing a topic: how people start, and by how much one beats the other. */
+function HowTheyStart({ starts }: { starts: { last90: StartCounts; last7: StartCounts } }) {
+  const [range, setRange] = useState<"last7" | "last90">("last90");
+  const c = starts[range];
+  const uploads = c.file + c.photo;
+  const typed = c.topic + c.paste;
+  const total = uploads + typed;
+  const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0);
+  const lead = uploads === typed ? "Even so far" : uploads > typed ? `Uploads lead: ${typed ? `${(uploads / typed).toFixed(1)}x` : "all"} as many as typed` : `Typing leads: ${uploads ? `${(typed / uploads).toFixed(1)}x` : "all"} as many as uploads`;
+  const rows: [string, number, string][] = [
+    ["Files (PDF, Word, slides)", c.file, "bg-thread"],
+    ["Photos of a page", c.photo, "bg-[#72c7ff]"],
+    ["Typed topics", c.topic, "bg-[#ffd166]"],
+    ["Pasted notes", c.paste, "bg-[#e599f7]"],
+  ];
+  return (
+    <section className="mt-8" data-testid="how-they-start">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-display text-[20px]">How people start</h2>
+        <div className="flex gap-1 rounded-full bg-surface p-1 text-[12px]">
+          {(["last7", "last90"] as const).map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={range === k} onClick={() => setRange(k)} className={`rounded-full px-3 py-1 ${range === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
+              {k === "last7" ? "7 days" : "90 days"}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-1 text-[12.5px] text-muted">Every unspool started, your own visits left out. {total} in all.</p>
+      <div className="mt-3 rounded-[18px] bg-surface p-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-[15px] font-semibold text-ink">{lead}</span>
+          <span className="font-mono text-[12.5px] text-muted">
+            uploads {uploads} ({pct(uploads)}%) vs typed {typed} ({pct(typed)}%)
+          </span>
+        </div>
+        <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-white/10">
+          {rows.map(([label, n, color]) => (n ? <span key={label} className={color} style={{ width: `${pct(n)}%` }} title={`${label}: ${n}`} /> : null))}
+        </div>
+        <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px]">
+          {rows.map(([label, n, color]) => (
+            <li key={label} className="flex items-center gap-2">
+              <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${color}`} />
+              <span className="min-w-0 flex-1 truncate text-muted">{label}</span>
+              <span className="font-mono text-ink">
+                {n} <span className="text-muted">({pct(n)}%)</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 function WhatPeopleDid({ data: bySegment, build }: { data: Data["visits"]; build: string }) {
   const [seg, setSeg] = useState<Segment>("external");

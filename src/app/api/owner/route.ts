@@ -153,6 +153,7 @@ export async function GET(req: Request) {
     visits: analytics.visits,
     addresses: analytics.addresses,
     beforeSignup: analytics.beforeSignup,
+    starts: analytics.starts,
     documents: (docs ?? []).map((d) => {
       const mine = (reelRows ?? []).filter((r) => r.document_id === d.id);
       return {

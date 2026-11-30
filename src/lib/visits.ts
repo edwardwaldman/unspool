@@ -171,6 +171,7 @@ export async function visitAnalytics() {
       }),
     ) as Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number }; recent: unknown[] }>,
     addresses,
+    starts: startSplit(visits.filter((v) => !isMine(v))),
     beforeSignup: {
       visits: anon.length,
       medianStay: median(stayed),
@@ -254,4 +255,24 @@ export async function visitById(id: string) {
     device: (v.user_agent as string | null) ?? null,
     events: (v.events as VisitEvent[]) ?? [],
   };
+}
+
+/**
+ * How people start an unspool: a file, a photo (a snapped or picked image), a typed topic or pasted notes. Counted from
+ * each "upload_started" (its detail is the file's extension; typed topics travel as .prompt, pasted notes as .paste).
+ */
+function startSplit(visits: VisitRow[]) {
+  const counts = { file: 0, photo: 0, topic: 0, paste: 0 };
+  const week = { file: 0, photo: 0, topic: 0, paste: 0 };
+  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
+  for (const v of visits) {
+    for (const e of v.events) {
+      if (e.name !== "upload_started") continue;
+      const d = (e.detail ?? "").toLowerCase();
+      const kind = d === "prompt" ? "topic" : d === "paste" ? "paste" : /^(jpe?g|png|webp|heic|gif)$/.test(d) ? "photo" : "file";
+      counts[kind] += 1;
+      if (v.started_at >= weekAgo) week[kind] += 1;
+    }
+  }
+  return { last90: counts, last7: week };
 }
