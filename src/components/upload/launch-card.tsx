@@ -116,7 +116,6 @@ export function LaunchCard() {
 function SearchPanel({ query, step }: { query: string; step: number }) {
   const rows = [0, 1, 2, 3];
   const typed = useTypedSearches(query);
-  const q = searchesFor(query)[0].replace(/…$/, "").toLowerCase();
   const checks = ["Definitions match the textbooks", "Dates confirmed across sources", "Outdated information filtered out", "Common mix-ups flagged for your quiz"];
   return (
     <div className="mt-5 rounded-[18px] bg-paper p-3" aria-hidden>
