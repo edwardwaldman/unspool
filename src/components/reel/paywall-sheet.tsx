@@ -56,6 +56,16 @@ export function PaywallSheet({
   };
 
   const startUpload = () => openAuth("signup", { next: "/studio", onDone: () => (window.location.href = "/studio") });
+  // Signed out on a locked reel: the normal sign-up pop-up (the same one as everywhere else), coming back to this
+  // reel afterwards. The old sheet below (Google, email link) was a different, rougher sign-up.
+  const useNormal = open && wanted && !signedIn && !spool.demo;
+  useEffect(() => {
+    if (!useNormal) return;
+    openAuth("signup", { next: nextPath(), onDone: () => window.location.reload() });
+    onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useNormal]);
+  if (useNormal) return null;
   // The demo: no sheet, just the upload block centered on a full-screen gate that can't be dismissed.
   if (spool.demo) return <DemoGate open={open} onUpload={startUpload} />;
   return (
