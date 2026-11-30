@@ -94,7 +94,7 @@ function UploadButton({ toStudio }: { toStudio: boolean }) {
         <UploadIcon size={26} /> Upload a document
       </button>
       {/* Upload first, then type a topic. ("Watch a demo" left the hero to give the animation room; it's still further down.) */}
-      <PromptBox divider={false} className="mt-1 max-w-[420px] min-[900px]:max-w-[520px]" />
+      <PromptBox divider={false} className="mt-2 max-w-[420px] min-[900px]:max-w-[520px]" />
     </>
   );
 }
@@ -232,7 +232,7 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
       <motion.div ref={headRef} className="relative" style={lg ? { y: headY, opacity: headFade } : undefined}>
         <Headline />
       </motion.div>
-      <div className="flex flex-col items-center gap-6 min-[900px]:contents">
+      <div className="flex flex-col items-center gap-5 min-[900px]:contents">
         <motion.div id="hero-anim" suppressHydrationWarning className="relative" style={lg ? { width: ANIM_W * k, height: ANIM_H * k, scale: animScale, opacity: animFade } : { width: ANIM_W * k, height: ANIM_H * k }}>
           {/* Floating gimmicks around the animation (desktop) */}
           <Tag className="-left-36 top-[30%] -rotate-3 ipad:left-auto ipad:right-[calc(100%+56px)]" delay={0.9}>.docx</Tag>
