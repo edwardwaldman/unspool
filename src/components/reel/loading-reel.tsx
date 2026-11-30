@@ -100,6 +100,8 @@ export function LoadingReel({
   const errorText = upload?.error ?? spool?.error ?? "Something went wrong.";
   // A typed topic too vague to research (older documents carry the earlier wording).
   const vague = /not specific enough|couldn't find enough to study/i.test(errorText);
+  // Broke the content rules: retrying the same thing would only add a strike.
+  const blocked = /content rules/i.test(errorText);
   const name = spool?.title ?? spool?.fileName ?? upload?.fileName ?? "Your document";
   const stage = stageIndex(spool, upload);
   const ready = reels.filter((r) => r.status === "ready").length;
@@ -164,7 +166,7 @@ export function LoadingReel({
                   Type a clearer topic
                 </Link>
               )}
-              {onRetry && !vague && (
+              {onRetry && !vague && !blocked && (
                 <button
                   type="button"
                   onClick={(e) => {

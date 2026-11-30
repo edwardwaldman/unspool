@@ -1,3 +1,4 @@
+import { ContentBlockedError, enforceContentRules } from "./moderation";
 import { researchTopic, writeReelScript, planSpool } from "./claude";
 import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel } from "./credits";
@@ -142,12 +143,17 @@ export async function processDocument(documentId: string) {
     }).catch(() => null);
     if (!file) throw new ExtractionError("We couldn't read the uploaded file. Try uploading it again.");
     const fromPrompt = isPromptDocument(doc.file_path);
-    const extracted = fromPrompt
-      ? await promptSource(await file.text(), maxWordsFor(ent.tier))
+    // Content rules first: a typed topic or paste is checked before it's researched; a file once its text is read.
+    // Nothing that breaks them goes on to research, the writer or the voice service.
+    const typed = fromPrompt ? await file.text() : null;
+    if (typed !== null) await enforceContentRules(typed, doc);
+    const extracted = typed !== null
+      ? await promptSource(typed, maxWordsFor(ent.tier))
       : await extractDocument(Buffer.from(await file.arrayBuffer()), doc.file_name, {
           maxPages: plan_.maxPages,
           maxWords: maxWordsFor(ent.tier),
         });
+    if (typed === null) await enforceContentRules(extracted.text, doc);
 
     await db
       .from("documents")
@@ -214,7 +220,7 @@ export async function processDocument(documentId: string) {
     console.error("[pipeline] processDocument failed", documentId, err);
     await db.from("documents").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err) }).eq("id", documentId);
     // The file couldn't be read, so nothing was made: don't let it count as the free document.
-    if (err instanceof ExtractionError && doc.user_id) await refundUnreadableUpload(doc.user_id).catch(() => {});
+    if (err instanceof ExtractionError && !(err instanceof ContentBlockedError) && doc.user_id) await refundUnreadableUpload(doc.user_id).catch(() => {});
     // A server-side failure (not an unreadable file): tell the owner if uploads are now failing in a row.
     if (!(err instanceof ExtractionError) && !doc.test_mode) await alertOnFailureStreak(documentId).catch((e) => console.error("[pipeline] failure alert failed", e));
   }

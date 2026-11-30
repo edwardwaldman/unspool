@@ -1,0 +1,45 @@
+import { adminClient } from "./supabase/admin";
+import { checkContent } from "./claude";
+import { ExtractionError } from "./extract";
+
+/** Shown on the failed spool. It's an ExtractionError so the message reaches the user, but it is never refunded. */
+export class ContentBlockedError extends ExtractionError {
+  constructor(public category: string) {
+    super("This can't be made into reels: it goes against Unspool's content rules. Upload study material instead.");
+  }
+}
+
+/** Blocked uploads in this window count as strikes; this many and uploads stop for that account or network. */
+export const STRIKE_DAYS = 30;
+export const STRIKE_LIMIT = 3;
+
+/**
+ * Check what's about to be made into reels against the content rules, before it reaches research, the writer or
+ * the voice service. Blocked: logged as a strike and thrown as a ContentBlockedError.
+ */
+export async function enforceContentRules(text: string, doc: { id: string; user_id: string | null; ip_hash: string | null }) {
+  let verdict: Awaited<ReturnType<typeof checkContent>> | null = null;
+  for (let i = 0; i < 3 && !verdict; i++) {
+    verdict = await checkContent(text).catch((e) => {
+      if (i === 2) throw e; // the check keeps failing: stop rather than send it on unchecked
+      return null;
+    });
+  }
+  if (!verdict || verdict.allowed) return;
+  console.warn("[moderation] blocked", doc.id, verdict.category);
+  await adminClient()
+    .from("usage_events")
+    .insert({ kind: "content_blocked", user_id: doc.user_id, ip_hash: doc.ip_hash, document_id: doc.id })
+    .then(({ error }) => error && console.error("[moderation] strike not saved", error));
+  throw new ContentBlockedError(verdict.category);
+}
+
+/** True when this account (or, signed out, this network) has hit the strike limit. */
+export async function uploadsPaused(userId: string | null, ipHash: string | null) {
+  if (!userId && !ipHash) return false;
+  const since = new Date(Date.now() - STRIKE_DAYS * 24 * 3600e3).toISOString();
+  let q = adminClient().from("usage_events").select("id", { count: "exact", head: true }).eq("kind", "content_blocked").gte("created_at", since);
+  q = userId ? q.eq("user_id", userId) : q.eq("ip_hash", ipHash!);
+  const { count } = await q;
+  return (count ?? 0) >= STRIKE_LIMIT;
+}

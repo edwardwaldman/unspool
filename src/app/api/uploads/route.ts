@@ -1,3 +1,4 @@
+import { uploadsPaused } from "@/lib/moderation";
 import { ACCEPTED_EXTENSIONS, LIMITS, MAX_FILE_BYTES, extensionOf, isAccepted, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { appSettings } from "@/lib/settings";
@@ -40,6 +41,10 @@ export async function POST(req: Request) {
   const viewer = await getViewer();
   const ipHash = await clientIpHash();
   const db = adminClient();
+  // Repeated uploads that broke the content rules: uploads stop for this account (signed out: this network).
+  if (await uploadsPaused(viewer.userId, viewer.userId ? null : ipHash)) {
+    return error(403, "Uploads are paused on this account because recent uploads broke Unspool's content rules.", { code: "content_rules" });
+  }
   const SIGN_UP = "Create a free account to unspool your document.";
   if (!viewer.userId) {
     // Signed out: a few preview documents per browser and per network a day, made so they can see their first
