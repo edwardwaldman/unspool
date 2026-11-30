@@ -13,7 +13,7 @@ const STEPS: Record<LaunchKind, string[]> = {
 };
 const STEP_MS = 800;
 /** A topic's search gets a little longer per step, so the research is there to see. */
-const TOPIC_STEP_MS = 1150;
+const TOPIC_STEP_MS = 1900;
 
 /**
  * The card in the middle of the screen the moment someone starts an unspool: a checklist that works through what
