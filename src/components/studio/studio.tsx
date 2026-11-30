@@ -212,16 +212,18 @@ function PlusButton({ onClick, pending, size }: { onClick: () => void; pending: 
       aria-label="Upload a document"
       data-testid="studio-plus"
       data-tour="studio-plus"
-      className={`group relative flex ${box} shrink-0 items-center justify-center rounded-full transition-transform [perspective:700px] hover:scale-[1.04] active:scale-[0.97] disabled:opacity-60`}
+      className={`group relative flex ${box} shrink-0 items-center justify-center rounded-full transition-transform hover:scale-[1.04] active:scale-[0.97] disabled:opacity-60`}
     >
       <CircleFx key={fx} kind={fx % 4} />
-      {/* the whole disc flips like a coin: the + on the front, the Unspool logo on the back, then back again */}
-      <span className="absolute inset-0 [transform-style:preserve-3d] motion-safe:animate-[plus-flip_7s_cubic-bezier(.45,0,.2,1)_infinite]">
-        <span className="absolute inset-0 flex items-center justify-center rounded-full bg-thread text-paper [backface-visibility:hidden]">
-          <PlusIcon size={icon} strokeWidth={2} />
-        </span>
-        <span className="absolute inset-0 flex items-center justify-center rounded-full border-2 border-thread bg-paper [backface-visibility:hidden] [transform:rotateY(180deg)]" aria-hidden>
-          <SpoolMark size={icon - 4} />
+      {/* the + turns, then spins away into the Unspool logo, which spins round too, then the + spins back */}
+      <span className="absolute inset-0 flex items-center justify-center rounded-full bg-thread text-paper">
+        <span className="relative block" style={{ width: icon, height: icon }}>
+          <span className="absolute inset-0 flex items-center justify-center motion-safe:animate-[plus-spin_7s_cubic-bezier(.45,0,.25,1)_infinite]">
+            <PlusIcon size={icon} strokeWidth={2} />
+          </span>
+          <span className="absolute inset-0 flex items-center justify-center opacity-0 motion-safe:animate-[logo-spin_7s_cubic-bezier(.45,0,.25,1)_infinite]" aria-hidden>
+            <SpoolMark size={icon - 6} />
+          </span>
         </span>
       </span>
     </button>
@@ -261,19 +263,19 @@ function CircleFx({ kind }: { kind: number }) {
   );
 }
 
-/** The Unspool logo (public/icon.svg's spool and reel, in its own colours) for the back of the flipping disc. */
+/** The Unspool logo (public/icon.svg's spool and reel) in the button's dark ink, for the spin. */
 function SpoolMark({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="6 8 52 48">
-      <rect x="8" y="10" width="26" height="5" rx="1" fill="#e9f0e4" />
-      <rect x="8" y="49" width="26" height="5" rx="1" fill="#e9f0e4" />
-      <rect x="12" y="15" width="18" height="34" fill="var(--thread)" />
-      <rect x="12" y="23" width="18" height="2" fill="var(--paper)" />
-      <rect x="12" y="31" width="18" height="2" fill="var(--paper)" />
-      <rect x="12" y="39" width="18" height="2" fill="var(--paper)" />
-      <path d="M30 19 H46 V24" fill="none" stroke="var(--thread)" strokeWidth="3" />
-      <rect x="38" y="24" width="18" height="30" rx="2" fill="#e9f0e4" />
-      <path d="M44 32 L52 39 L44 46 Z" fill="var(--paper)" />
+    <svg width={size} height={size} viewBox="6 8 52 48" fill="currentColor">
+      <rect x="8" y="10" width="26" height="5" rx="1" />
+      <rect x="8" y="49" width="26" height="5" rx="1" />
+      <rect x="12" y="15" width="18" height="34" />
+      <rect x="12" y="23" width="18" height="2" fill="var(--thread)" />
+      <rect x="12" y="31" width="18" height="2" fill="var(--thread)" />
+      <rect x="12" y="39" width="18" height="2" fill="var(--thread)" />
+      <path d="M30 19 H46 V24" fill="none" stroke="currentColor" strokeWidth="3" />
+      <rect x="38" y="24" width="18" height="30" rx="2" />
+      <path d="M44 32 L52 39 L44 46 Z" fill="var(--thread)" />
     </svg>
   );
 }
