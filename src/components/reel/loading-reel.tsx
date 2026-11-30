@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import type { SpoolDTO } from "@/lib/spool-types";
 import { useLaunching, type UploadState } from "../upload/upload-store";
+import { searchesFor, subjectOf } from "../upload/launch-card";
 import { reelAccent, reelVars } from "./accent";
 import { ParticleField } from "./particle-field";
 import { ThreadGame } from "./thread-game";
@@ -265,13 +266,7 @@ export function LoadingReel({
             </div>
           </>
         ) : (
-          !isError && (
-            <div className="space-y-2.5">
-              <div className="shimmer h-3 w-[70%]" />
-              <div className="shimmer h-3 w-[55%]" />
-              <div className="shimmer h-3 w-[62%]" />
-            </div>
-          )
+          !isError && <WorkLog name={spool?.title ?? spool?.fileName ?? upload?.fileName ?? ""} topic={spool?.fileType === "prompt"} />
         )}
       </div>
     </div>
@@ -298,5 +293,81 @@ function StopButton({ id }: { id: string }) {
     >
       {state === "busy" ? "Stopping…" : state === "err" ? "Couldn't stop. Try again" : "Stop making reels"}
     </button>
+  );
+}
+
+/** What the work log says it's doing, specific to this document or topic. */
+function workLines(name: string, topic: boolean) {
+  if (topic) {
+    const [, ...follow] = searchesFor(name || "your topic");
+    return [
+      ...follow.slice(0, 3).map((q) => `Searching "${q}"`),
+      "Reading a .edu source",
+      "Reading a .org source",
+      "Cross-checking facts between sources",
+      "Pulling out the key ideas",
+      "Grouping them into short lessons",
+      "Writing a hook for each reel",
+    ];
+  }
+  const subj = subjectOf(name);
+  return [
+    subj ? `Reading ${subj}` : "Reading every page",
+    subj ? `Marking key terms in ${subj}` : "Marking key terms",
+    "Underlining definitions",
+    "Pulling out dates and numbers",
+    subj ? `Finding examples in ${subj}` : "Finding worked examples",
+    "Spotting likely test questions",
+    "Grouping ideas into short lessons",
+    "Writing a hook for each reel",
+  ];
+}
+
+/**
+ * Before the reel list exists: a little log of the work, typed out one line at a time (the finished ones tick
+ * off above it). It replaces three grey shimmer bars that said nothing about the document.
+ */
+function WorkLog({ name, topic }: { name: string; topic: boolean }) {
+  const lines = workLines(name, topic).join("\n");
+  const [done, setDone] = useState<string[]>([]);
+  const [typed, setTyped] = useState("");
+  useEffect(() => {
+    const list = lines.split("\n");
+    let i = 0, n = 0, id = 0;
+    const tick = () => {
+      const line = list[i % list.length];
+      n++;
+      setTyped(line.slice(0, n));
+      if (n < line.length) return (id = window.setTimeout(tick, 32));
+      // Hold the finished line, then tick it off and start the next (looping, if it's still working).
+      id = window.setTimeout(() => {
+        setDone((d) => [...d, line].slice(-2));
+        setTyped("");
+        i++;
+        n = 0;
+        id = window.setTimeout(tick, 250);
+      }, 1700);
+    };
+    id = window.setTimeout(tick, 300);
+    return () => window.clearTimeout(id);
+  }, [lines]);
+  return (
+    <div className="space-y-1.5 font-mono text-[12px]" aria-hidden data-testid="work-log">
+      {done.map((l, k) => (
+        <motion.div key={`${k}-${l}`} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 text-white/45">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--thread)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+            <path d="M5 12l5 5 9-10" />
+          </svg>
+          <span className="truncate">{l}</span>
+        </motion.div>
+      ))}
+      <div className="flex items-center gap-2 text-white/85">
+        <span className="h-[11px] w-[11px] shrink-0 rounded-full border-2 border-thread/70" />
+        <span className="flex min-w-0 items-center">
+          <span className="truncate">{typed}</span>
+          <span className="typing-caret ml-px inline-block h-[1.1em] w-[1.5px] shrink-0 bg-thread" />
+        </span>
+      </div>
+    </div>
   );
 }
