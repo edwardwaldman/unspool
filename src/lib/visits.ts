@@ -231,3 +231,27 @@ export async function lookupVisits(raw: string) {
     .map((v) => ({ id: v.id, email: v.email, owner: isOwnerEmail(v.email), ip: v.ip, country: v.country, at: v.started_at, duration: v.duration_ms, events: v.events }));
   return { q, ipToEmails, emailToIps, visits };
 }
+
+/** One visit by id, shaped like the owner panel's list rows (for its own page, /owner/visit/[id]). */
+export async function visitById(id: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const db = adminClient();
+  const { data: v } = await db.from("visits").select("id,visitor_id,email,ip,country,user_agent,referrer,started_at,duration_ms,events,signed_up,checkout").eq("id", id).maybeSingle();
+  if (!v) return null;
+  const { data: earlier } = await db.from("visits").select("id").eq("visitor_id", v.visitor_id).lt("started_at", v.started_at).limit(1);
+  return {
+    id: v.id as string,
+    email: (v.email as string | null) ?? null,
+    owner: false,
+    ip: (v.ip as string | null) ?? null,
+    country: (v.country as string | null) ?? null,
+    returning: Boolean(earlier?.length),
+    checkout: Boolean(v.checkout),
+    signedUp: Boolean(v.signed_up),
+    duration: Number(v.duration_ms) || 0,
+    at: v.started_at as string,
+    referrer: (v.referrer as string | null) ?? null,
+    device: (v.user_agent as string | null) ?? null,
+    events: (v.events as VisitEvent[]) ?? [],
+  };
+}

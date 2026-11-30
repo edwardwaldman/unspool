@@ -132,7 +132,9 @@ const maskEmail = (e: string) => e.replace(/^(.{1,2})[^@]*(@.*)$/, "$1***$2");
 const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, "0")}`;
 
 /** One visit as plain text, step by step with the time into the visit. The email is masked and the IP left out. */
-type Shareable = Pick<Visit, "at" | "duration" | "events"> & Partial<Pick<Visit, "email" | "country" | "device" | "referrer" | "returning" | "signedUp" | "checkout" | "owner">>;
+type Shareable = Pick<Visit, "at" | "duration" | "events"> & Partial<Pick<Visit, "id" | "email" | "country" | "device" | "referrer" | "returning" | "signedUp" | "checkout" | "owner">>;
+/** The visit's own page (owner-only), to paste anywhere. */
+const visitLink = (id: string) => `${typeof window === "undefined" ? "https://www.unspool.cc" : window.location.origin}/owner/visit/${id}`;
 function visitText(v: Shareable) {
   const tags = [v.returning && "returning", v.signedUp && "signed up", v.checkout && "pressed checkout", v.owner && "owner"].filter(Boolean).join(", ");
   const head = [
@@ -140,9 +142,73 @@ function visitText(v: Shareable) {
     `${v.email ? maskEmail(v.email) : "Signed out"}${v.country ? `, ${v.country}` : ""}${v.device ? `, ${v.device}` : ""}`,
     `Stayed ${stay(v.duration)}${tags ? `, ${tags}` : ""}`,
     v.referrer ? `From ${v.referrer}` : "",
+    v.id ? visitLink(v.id) : "",
   ].filter(Boolean);
   const steps = v.events.map((e, i) => `${String(i + 1).padStart(2, " ")}. ${clock(e.t)}  ${EVENT_LABELS[e.name] ?? e.name}${e.detail ? ` ${e.detail}` : ""}`);
   return [...head, "", ...steps].join("\n");
+}
+
+/** Copy the visit's link. */
+function CopyVisitLink({ id }: { id: string }) {
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(visitLink(id));
+          toast("Link copied");
+        } catch {
+          toast("Couldn't copy it");
+        }
+      }}
+      className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-muted hover:border-thread hover:text-ink"
+      aria-label="Copy a link to this visit"
+      data-testid="copy-visit-link"
+    >
+      Link
+    </button>
+  );
+}
+
+/** One visit on its own page (/owner/visit/[id]): who, how long, and every step, with Share and Link. */
+export function VisitDetail({ v }: { v: Visit }) {
+  return (
+    <div className="mx-auto w-full max-w-[720px] px-4 py-6" data-testid="visit-detail">
+      <a href="/owner" className="text-[13px] text-muted hover:text-ink">
+        ← Owner panel
+      </a>
+      <h1 className="mt-3 font-display text-[24px] text-ink" suppressHydrationWarning>
+        Visit, {new Date(v.at).toLocaleString()}
+      </h1>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+        <span className="font-mono text-ink">{v.email ? maskEmail(v.email) : "Signed out"}</span>
+        <IpTag ip={v.ip} country={v.country} />
+        {v.returning && <Badge tone="border-line text-muted">RETURNING</Badge>}
+        {v.signedUp && <Badge tone="border-sage text-sage">SIGNED UP</Badge>}
+        {v.checkout && <Badge tone="border-thread text-thread">CHECKOUT</Badge>}
+        <span className="font-mono">Stayed {stay(v.duration)}</span>
+        <span className="ml-auto flex gap-2">
+          <ShareVisit v={v} />
+          <CopyVisitLink id={v.id} />
+        </span>
+      </div>
+      {v.device && <div className="mt-1 truncate font-mono text-[11px] text-muted">{v.device}</div>}
+      {v.referrer && <div className="mt-1 truncate font-mono text-[11px] text-muted">from {v.referrer}</div>}
+      <ol className="mt-4 space-y-1 rounded-[18px] bg-surface p-4 font-mono text-[13px]">
+        {v.events.map((e, i) => (
+          <li key={i} className="flex gap-3">
+            <span className="w-6 shrink-0 text-right text-muted">{i + 1}.</span>
+            <span className="w-12 shrink-0 text-muted">{clock(e.t)}</span>
+            <span className="min-w-0 text-ink">
+              {EVENT_LABELS[e.name] ?? e.name}
+              {e.detail ? <span className="text-muted"> {e.detail}</span> : null}
+            </span>
+          </li>
+        ))}
+        {!v.events.length && <li className="text-muted">No steps recorded.</li>}
+      </ol>
+    </div>
+  );
 }
 
 /** Share one visit: the phone's share menu where there is one, else copy it. */
@@ -477,6 +543,7 @@ function WhatPeopleDid({ data: bySegment, build }: { data: Data["visits"]; build
                 {stay(v.duration)}, {ago(v.at)}
               </span>
               <ShareVisit v={v} />
+              <CopyVisitLink id={v.id} />
             </div>
             <Trail events={v.events} />
             {v.referrer && <div className="mt-1 truncate font-mono text-[11px] text-muted">from {v.referrer}</div>}
