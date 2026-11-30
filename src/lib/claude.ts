@@ -333,6 +333,17 @@ Other fields:
 - "image_prompt" (on every beat): the scene for an illustration shown behind that beat in the video, 8–20 words. Concrete and visual: objects, people, places or a simple visual metaphor for what the beat says (e.g. "a chef tasting one spoon of soup beside a huge steaming pot"). Never ask for words, letters, numbers, charts, logos, UI or real named people in the image, and don't describe an art style (the style is added automatically).
 - "stats": 0–3 numbers from the document shown in a live monospace stat line, counting up when they're mentioned: {label (1–2 lowercase words), value (number), prefix (e.g. "$" or ""), suffix (e.g. "%", " days" or ""), at_beat (index of the beat where it's first mentioned)}. Only real numbers from the document; use [] if the reel has none.`;
 
+/**
+ * Every new reel is flat 2D motion graphics (the owner's call: the 3D figure-with-props scenes read as a template).
+ * Set REEL_3D=1 to let the writer use 3D scenes again.
+ */
+const FLAT_ONLY = process.env.REEL_3D !== "1";
+const FLAT_RULES = `ALL 2D (this overrides every instruction above about 3D scenes, shapes, settings and the STORY style):
+- The whole reel is high-quality flat 2D motion graphics. On every beat set "scene": {"camera": "front", "objects": []} with no setting. Never plan a 3D story.
+- Pick the flat visual that best SHOWS each beat: anatomy for the body, cycle for loops, flow for a chain of cause and effect, graph or equation for maths and science, split or compare for a contrast or before/after, list or icons for a group of things, stat for a number, specimen for a quote, a foreign word or code, swatch and typeset for design, emoji for one vivid metaphor prop, bigword (at most two) for a punchline.
+- High quality: at least five different visual types in a reel, never the same type twice in a row, and every visual adds something the voice doesn't say (the name, the number, the parts, the order).
+- Open on a striking visual that already shows the subject: an equation or emoji question, a stat, a split, an anatomy or cycle, or a hook with a precise tag.`;
+
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
 const FIRST_REEL = `THIS IS REEL 1: the viewer's free first reel, their first impression of Unspool. Make it the most fun, most visual reel of the set:
 - For a STORY topic, every beat (except the quiz and outro) is a 3D scene with 3-4 objects, or a flat diagram (anatomy, cycle, flow, graph) for a beat that explains how something works; mix both. For a MOTION topic, every beat is a striking flat visual (swatch, compare, specimen, flow, list, stat, bigword) and none use unrelated 3D props.
@@ -382,6 +393,7 @@ ${index === 1 ? FIRST_REEL : ""}
 
 ${input.long ? SCRIPT_GUIDE.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : input.quick ? SCRIPT_GUIDE.replace("~30–45 seconds", "~25–35 seconds (keep it SHORT)").replace("5–8 BODY beats", "4–6 BODY beats, each ONE short punchy sentence,") : SCRIPT_GUIDE}
 
+${FLAT_ONLY ? `\n${FLAT_RULES}\n` : ""}
 Set "index" to ${index} and "title" to "${reel.title}".${input.edit ? editBrief(input.edit) : ""}`;
 
   const script = await structured({
@@ -391,7 +403,10 @@ Set "index" to ${index} and "title" to "${reel.title}".${input.edit ? editBrief(
     maxTokens: 16000,
     validate: reelScriptProblems,
   });
-  return normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : input.quick ? 7 : 9 });
+  const out = normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : input.quick ? 7 : 9 });
+  // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
+  if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
+  return out;
 }
 
 // ---------------------------------------------------------------------------
