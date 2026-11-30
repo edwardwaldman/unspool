@@ -68,12 +68,12 @@ export function LockedReel({
           }}
           aria-hidden={gateOpen}
           tabIndex={gateOpen ? -1 : undefined}
-          className={`${gateOpen ? "invisible " : ""}mt-5 flex min-h-[52px] w-full max-w-[300px] items-center justify-center gap-2 px-5 text-[16px] font-semibold text-[#08110e] shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:opacity-90`}
+          className={`${gateOpen ? "invisible " : ""}mt-5 flex min-h-[52px] w-full max-w-[300px] items-center justify-center gap-2 rounded-full px-5 text-[16px] font-semibold text-[#08110e] shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:opacity-90`}
           style={{ background: "#d3f05a" }}
         >
-          {trialEligible ? "Unlock the rest of your reels FREE" : "Unlock all reels"}
+          {trialEligible ? "Unlock the rest of your reels" : "Unlock all reels"}
         </button>
-        {trialEligible && <p className="mt-2 text-[13px] text-white/70">FREE for 1 day. Cancel anytime.</p>}
+        {trialEligible && <p className="mt-2 text-[13px] text-white/70">1-day trial. Cancel anytime.</p>}
       </div>
     </div>
   );
