@@ -116,9 +116,6 @@ export function LaunchCard() {
 function SearchPanel({ query, step }: { query: string; step: number }) {
   const rows = [0, 1, 2, 3];
   const typed = useTypedSearches(query);
-  const tick = useTicker(step);
-  const found = Math.min(48, 6 + step * 9 + tick * 2);
-  const readCount = rows.filter((r) => step >= 1 + r * 0.75).length; // the same rule the rows use for "read"
   const q = searchesFor(query)[0].replace(/…$/, "").toLowerCase();
   const notes = [`what ${q} is, in one line`, "the key terms and dates", `how ${q} works, step by step`, "what students usually get wrong"];
   return (
@@ -133,11 +130,7 @@ function SearchPanel({ query, step }: { query: string; step: number }) {
           <span className="typing-caret ml-px inline-block h-[1.1em] w-[1.5px] shrink-0 bg-thread" />
         </span>
       </div>
-      <div className="mt-2 flex justify-between px-1 font-mono text-[10.5px] text-muted tabular-nums">
-        <span>{found} results</span>
-        <span>{readCount} of 4 sources read</span>
-      </div>
-      <div className="mt-2 space-y-2">
+      <div className="mt-2.5 space-y-2">
         {rows.map((r) => {
           const found = step >= 1 || r < 1;
           const read = step >= 1 + r * 0.75;
@@ -172,7 +165,7 @@ function SearchPanel({ query, step }: { query: string; step: number }) {
         <div className="mt-3 border-t border-white/[0.06] px-1 pt-2.5">
           <div className="font-mono text-[10.5px] text-muted">Notes so far</div>
           <ul className="mt-1.5 space-y-1">
-            {notes.slice(0, Math.min(notes.length, step - 1 + (tick > 3 ? 1 : 0))).map((n) => (
+            {notes.slice(0, Math.min(notes.length, step)).map((n) => (
               <motion.li key={n} initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2 text-[12.5px] text-ink/85">
                 <span className="h-1 w-1 shrink-0 rounded-full bg-thread" />
                 <span className="truncate">{n}</span>
@@ -257,9 +250,6 @@ function findingsFor(fileName: string) {
  */
 function ReadPanel({ name, step, photo }: { name: string; step: number; photo: boolean }) {
   const finding = useTypedList(findingsFor(name).join("\n"));
-  const tick = useTicker(step);
-  const terms = step === 0 ? 0 : Math.min(18, step * 4 + tick);
-  const facts = step < 2 ? 0 : Math.min(14, (step - 1) * 3 + tick);
   const lines = [88, 72, 94, 60, 82, 90, 54, 76];
   const marked = [1, 4, 6]; // the "key" lines that get a lime highlight
   return (
@@ -282,10 +272,7 @@ function ReadPanel({ name, step, photo }: { name: string; step: number; photo: b
         <span className="min-w-0 truncate text-ink">{photo ? "Your photo" : "Your document"}</span>
         <span className="ml-auto shrink-0 font-mono text-[10.5px]">{step === 0 ? "reading" : step < 3 ? "marking" : "done"}</span>
       </div>
-      <div className="mt-1.5 flex justify-between px-1 font-mono text-[10.5px] text-muted tabular-nums">
-        <span>{terms} key terms</span>
-        <span>{facts} numbers and dates</span>
-      </div>
+
       {/* the page */}
       <div className="relative mt-2.5 overflow-hidden rounded-[12px] bg-white/[0.04] px-3.5 py-3">
         <div className="space-y-[7px]">
@@ -333,36 +320,20 @@ function ReadPanel({ name, step, photo }: { name: string; step: number; photo: b
   );
 }
 
-/** Counts up while a step runs (resets on the next step), for the numbers that tick along. */
-function useTicker(step: number) {
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    const reset = window.setTimeout(() => setTick(0), 0);
-    const t = window.setInterval(() => setTick((n) => n + 1), 450);
-    return () => {
-      window.clearTimeout(reset);
-      window.clearInterval(t);
-    };
-  }, [step]);
-  return tick;
-}
-
-/** A small live line under the step that's running: what it's on, with a number that ticks up. */
+/** A small line under the step that's running, saying what it's on (no counts: small numbers read as "not much"). */
 function StepDetail({ kind, step, name }: { kind: LaunchKind; step: number; name: string }) {
-  const tick = useTicker(step);
-  const n = (from: number, to: number) => Math.min(to, from + tick);
   const subj = subjectOf(name);
   const lines =
     kind === "topic"
-      ? [`Search ${Math.min(5, 1 + Math.floor(tick / 2))} of 5`, `Source ${Math.min(4, 1 + Math.floor(tick / 2))} of 4`, `${n(1, 6)} facts matched across sources`, `${n(2, 9)} key ideas so far`, `Outlining ${Math.min(8, 3 + Math.floor(tick / 2))} reels`]
+      ? ["Looking across trusted sources", "Textbooks, universities and encyclopedias first", "Keeping only what the sources agree on", "Picking the ideas worth a reel", "Outlining your reels"]
       : [
-          `Page ${n(1, 12)}${subj ? ` of ${subj}` : ""}`,
-          `${n(2, 16)} terms marked`,
-          `${n(1, 11)} numbers and dates checked`,
-          `${Math.min(8, 2 + Math.floor(tick / 2))} short lessons`,
-          `Outlining ${Math.min(8, 3 + Math.floor(tick / 2))} reels`,
+          subj ? `Going page by page through ${subj}` : "Going page by page",
+          "The terms you're likely to be tested on",
+          "Double-checking every number and date",
+          "Splitting it into bite-size lessons",
+          "Outlining your reels",
         ];
-  return <span className="mt-0.5 block truncate font-mono text-[11px] font-normal text-muted tabular-nums">{lines[step] ?? ""}</span>;
+  return <span className="mt-0.5 block truncate text-[12px] font-normal text-muted">{lines[step] ?? ""}</span>;
 }
 
 /** The Unspool logo (public/icon.svg's spool and reel) in its own colours, for the spinner. */
