@@ -7,6 +7,7 @@ const LINKS = [
   ["/terms", "Terms"],
   ["/privacy", "Privacy"],
   ["/pricing", "Pricing"],
+  ["/teams", "Teams"],
   ["/learn", "Study topics"],
   ["/how-to-study-a-textbook-fast", "Study guide"],
   ["mailto:hello@unspool.cc", "Contact"],
