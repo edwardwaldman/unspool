@@ -123,7 +123,9 @@ export const DEAL = {
   yearPct: 40,
   coupon: { week: "unspool_bf2026_week", year: "unspool_bf2026_year" } as const,
 };
-export const dealActive = (now = Date.now()) => now >= Date.parse(DEAL.startsAt) && now < Date.parse(DEAL.endsAt);
+/** Switched off by the owner (Nov 30): no banner, no discount at checkout; Plus is its normal $3.99 a week. */
+const DEAL_ON = false;
+export const dealActive = (now = Date.now()) => DEAL_ON && now >= Date.parse(DEAL.startsAt) && now < Date.parse(DEAL.endsAt);
 /** The deal in one line, for the billing interval being bought. */
 export const dealLine = (billing: "week" | "year" = "week") => (billing === "year" ? `${DEAL.yearPct}% off your first year` : `${DEAL.weekPct}% off your first month`);
 
