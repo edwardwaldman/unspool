@@ -186,7 +186,7 @@ type Launch = { title: string; since: number; kind: LaunchKind };
 let launching: Launch | null = null;
 let launchTimer: ReturnType<typeof setTimeout> | undefined;
 /** How long the card stays at least, so its steps (searching, reading...) can actually be seen. */
-const LAUNCH_MIN_MS: Record<LaunchKind, number> = { topic: 14000, file: 3200, photo: 3200 };
+const LAUNCH_MIN_MS: Record<LaunchKind, number> = { topic: 20000, file: 3200, photo: 3200 };
 
 // Kept in sessionStorage too: if the page changes with a full reload (a new version of the site went live while
 // the tab was open, so Next.js reloads instead of navigating), the card picks up where it was instead of
@@ -216,8 +216,8 @@ export function beginLaunch(title: string, kind: LaunchKind = "file") {
   launching = { title, since: Date.now(), kind };
   saveLaunch();
   clearTimeout(launchTimer);
-  // Never strand it: if nothing ends it (a slow page, an error path we didn't see), it goes after 20 s.
-  launchTimer = setTimeout(endLaunch, 20_000);
+  // Never strand it: if nothing ends it (a slow page, an error path we didn't see), it goes after 30 s.
+  launchTimer = setTimeout(endLaunch, 30_000);
   emit();
 }
 

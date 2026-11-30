@@ -41,6 +41,14 @@ export async function POST(req: Request) {
   const viewer = await getViewer();
   const ipHash = await clientIpHash();
   const db = adminClient();
+  // Burst limit: starting reel after reel in a few minutes (going in and out of the loading screen, spamming
+  // random topics) is stopped for a little while. Each start runs research and the writer, so it costs money.
+  // The owner's account and the networks the owner uses are never limited, so testing stays free of it.
+  const trusted = viewer.isOwner || viewer.ownerUnlimited || (await appSettings()).ownerNetworks.includes(ipHash ?? "");
+  if (!trusted) {
+    const wait = await burstWait(db, viewer.userId, ipHash);
+    if (wait) return error(429, `You're starting reels too fast. Try again in ${wait}.`, { code: "slow_down" });
+  }
   // Repeated uploads that broke the content rules: uploads stop for this account (signed out: this network).
   if (await uploadsPaused(viewer.userId, viewer.userId ? null : ipHash)) {
     return error(403, "Uploads are paused on this account because recent uploads broke Unspool's content rules.", { code: "content_rules" });
@@ -177,4 +185,22 @@ async function createDocument(
   await db.from("documents").update({ file_path: path }).eq("id", doc.id);
 
   return json({ documentId: doc.id, path, token: signed.token, ...(queued ? { queued: true } : {}) });
+}
+
+/** Starts allowed in a short window, per account and per network: [count, minutes]. */
+const BURSTS: [number, number][] = [
+  [4, 5],
+  [12, 60],
+];
+
+/** How long to wait ("a few minutes", "an hour") when this account or network is over a burst limit, else null. */
+async function burstWait(db: ReturnType<typeof adminClient>, userId: string | null, ipHash: string | null) {
+  for (const [max, minutes] of BURSTS) {
+    const since = new Date(Date.now() - minutes * 60e3).toISOString();
+    const count = async (col: "user_id" | "ip_hash", val: string) =>
+      (await db.from("documents").select("id", { count: "exact", head: true }).eq(col, val).gt("created_at", since)).count ?? 0;
+    const [byUser, byIp] = await Promise.all([userId ? count("user_id", userId) : 0, ipHash ? count("ip_hash", ipHash) : 0]);
+    if (Math.max(byUser, byIp) >= max) return minutes >= 60 ? "an hour" : "a few minutes";
+  }
+  return null;
 }

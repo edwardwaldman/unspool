@@ -13,7 +13,7 @@ const STEPS: Record<LaunchKind, string[]> = {
 };
 const STEP_MS = 800;
 /** A topic's search gets a little longer per step, so the research is there to see. */
-const TOPIC_STEP_MS = 2700;
+const TOPIC_STEP_MS = 3800;
 
 /**
  * The card in the middle of the screen the moment someone starts an unspool: a checklist that works through what
@@ -182,10 +182,10 @@ function useTypedSearches(query: string) {
       if (!del) {
         n++;
         setText(q.slice(0, n));
-        if (n < q.length) return (id = window.setTimeout(tick, 42));
+        if (n < q.length) return (id = window.setTimeout(tick, 55));
         if (i === list.length - 1) return; // the last search stays
         del = true;
-        return (id = window.setTimeout(tick, 1150));
+        return (id = window.setTimeout(tick, 1900));
       }
       n = Math.max(0, n - 2);
       setText(q.slice(0, n));
