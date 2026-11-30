@@ -8,10 +8,11 @@ import { useLaunching, type LaunchKind } from "./upload-store";
 // searches), so its card shows a search; files and photos are read page by page.
 const STEPS: Record<LaunchKind, string[]> = {
   topic: ["Searching the web", "Reading the best sources", "Checking facts against each other", "Pulling out the key ideas", "Planning your reels"],
-  file: ["Reading every page", "Finding the key ideas", "Checking definitions and numbers", "Planning your reels"],
-  photo: ["Reading the text in your photo", "Finding the key ideas", "Checking definitions and numbers", "Planning your reels"],
+  file: ["Reading every page", "Marking key terms and definitions", "Checking numbers and dates", "Cutting it into short lessons", "Planning your reels"],
+  photo: ["Reading the text in your photo", "Marking key terms and definitions", "Checking numbers and dates", "Cutting it into short lessons", "Planning your reels"],
 };
-const STEP_MS = 800;
+/** Files and photos: long enough per step to watch the page being read and marked up. */
+const STEP_MS = 2400;
 /** A topic's search gets a little longer per step, so the research is there to see. */
 const TOPIC_STEP_MS = 3800;
 
@@ -69,7 +70,7 @@ export function LaunchCard() {
               </div>
             </div>
 
-            {launch.kind === "topic" && <SearchPanel query={launch.title} step={step} />}
+            {launch.kind === "topic" ? <SearchPanel query={launch.title} step={step} /> : <ReadPanel name={launch.title} step={step} photo={launch.kind === "photo"} />}
 
             {/* the checklist */}
             <ul className="mt-5 space-y-2.5">
@@ -172,9 +173,14 @@ export function searchesFor(raw: string) {
 
 /** Types each search into the bar, holds it, deletes it and types the next (the last one stays). */
 function useTypedSearches(query: string) {
+  return useTypedList(searchesFor(query).join("\n"));
+}
+
+/** Types each line of `lines` (newline-separated, so it's a stable dependency), holds it, deletes it, types the next. */
+function useTypedList(lines: string) {
   const [text, setText] = useState("");
   useEffect(() => {
-    const list = searchesFor(query);
+    const list = lines.split("\n");
     let i = 0, n = 0, del = false;
     let id = 0;
     const tick = () => {
@@ -196,6 +202,94 @@ function useTypedSearches(query: string) {
     };
     id = window.setTimeout(tick, 120);
     return () => window.clearTimeout(id);
-  }, [query]);
+  }, [lines]);
   return text;
+}
+
+/** "BIO_CHAPTER_19 (1).pdf" → "bio chapter 19"; camera names (IMG_7840, long digit strings) → null. */
+export function subjectOf(fileName: string) {
+  const base = fileName.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/\(\d+\)/g, "").replace(/[_\-.]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!base || /^(img|image|photo|scan|file|document|screenshot)( ?\d+)?$/i.test(base) || /^[\d\sA-F-]{8,}$/i.test(base) || !/[a-z]{3}/i.test(base)) return null;
+  return (base.length > 30 ? `${base.slice(0, 28).trimEnd()}…` : base).toLowerCase();
+}
+
+/** What the panel says it's marking up, one after another. */
+function findingsFor(fileName: string) {
+  const s = subjectOf(fileName);
+  return [s ? `key terms in ${s}` : "key terms", "definitions", "dates and numbers", s ? `examples from ${s}` : "worked examples", "likely test questions"];
+}
+
+/**
+ * A file or photo being read: a page with a scan line going down it, lines it passes getting marked (the key ones in
+ * lime), and what it's picking out typed underneath.
+ */
+function ReadPanel({ name, step, photo }: { name: string; step: number; photo: boolean }) {
+  const finding = useTypedList(findingsFor(name).join("\n"));
+  const lines = [88, 72, 94, 60, 82, 90, 54, 76];
+  const marked = [1, 4, 6]; // the "key" lines that get a lime highlight
+  return (
+    <div className="mt-5 rounded-[18px] bg-paper p-3" aria-hidden>
+      <div className="flex items-center gap-2 px-1 text-[12.5px] text-muted">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-thread">
+          {photo ? (
+            <>
+              <rect x="3" y="6" width="18" height="14" rx="3" />
+              <circle cx="12" cy="13" r="3.5" />
+              <path d="M8 6l1.5-2h5L16 6" />
+            </>
+          ) : (
+            <>
+              <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
+              <path d="M14 3v5h5" />
+            </>
+          )}
+        </svg>
+        <span className="min-w-0 truncate text-ink">{photo ? "Your photo" : "Your document"}</span>
+        <span className="ml-auto shrink-0 font-mono text-[10.5px]">{step === 0 ? "reading" : step < 3 ? "marking" : "done"}</span>
+      </div>
+      {/* the page */}
+      <div className="relative mt-2.5 overflow-hidden rounded-[12px] bg-white/[0.04] px-3.5 py-3">
+        <div className="space-y-[7px]">
+          {lines.map((w, i) => {
+            const key = marked.includes(i) && step >= 1;
+            return (
+              <div key={i} className="relative h-[6px]" style={{ width: `${w}%` }}>
+                <span className="absolute inset-0 rounded-full bg-white/[0.13]" />
+                {key && (
+                  <motion.span
+                    className="absolute -inset-y-[3px] left-0 rounded-[3px] bg-thread/35"
+                    initial={{ width: 0 }}
+                    animate={{ width: "100%" }}
+                    transition={{ duration: 0.5, delay: marked.indexOf(i) * 0.35 }}
+                  />
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {/* the scan line, sweeping down the page while it reads */}
+        {step < 3 && (
+          <motion.span
+            className="pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-thread/10 to-thread/25"
+            style={{ top: 0 }}
+            initial={{ y: -32 }}
+            animate={{ y: [-32, 120] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          />
+        )}
+      </div>
+      {/* what it's picking out */}
+      <div className="mt-2.5 flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-2 text-[13px] text-ink">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-thread">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />
+        </svg>
+        <span className="shrink-0 text-muted">Marking</span>
+        <span className="flex min-w-0 items-center">
+          <span className="min-w-0 truncate">{finding}</span>
+          <span className="typing-caret ml-px inline-block h-[1.1em] w-[1.5px] shrink-0 bg-thread" />
+        </span>
+      </div>
+    </div>
+  );
 }
