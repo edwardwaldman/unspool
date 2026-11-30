@@ -228,6 +228,12 @@ export function reelScriptProblems(s: ReelScript): string[] {
   if (spoken.length < 3) problems.push("needs at least 3 beats with something said (hook + body)");
   if (s.quiz.options.length < 2) problems.push("quiz needs 2–4 options");
   if (s.quiz.answer < 0 || s.quiz.answer >= Math.min(4, s.quiz.options.length)) problems.push("quiz.answer out of range");
+  // A quiz that gives itself away (seen in a real reel: bare terms beside one with "because ..." tacked on).
+  const opts = s.quiz.options.map((o) => o.trim());
+  const lens = opts.map((o) => o.length);
+  if (opts.length >= 2 && Math.max(...lens) > 30 && Math.max(...lens) > Math.min(...lens) * 2.2) problems.push("quiz options must be about the same length and form, so none stands out");
+  const reasons = opts.filter((o) => /\b(because|since|so that)\b/i.test(o)).length;
+  if (reasons > 0 && reasons < opts.length) problems.push("quiz: give every option the same form (no reasoning tacked onto only some options)");
   return problems;
 }
 
