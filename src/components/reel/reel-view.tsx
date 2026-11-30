@@ -310,15 +310,17 @@ export function ReelView({
         </div>
       )}
 
-      {/* Right rail, as in the demo: like, summary, share, save, more, and the audio square */}
+      {/* Right rail, as in the demo: like, summary, share, save, more, and the audio square. It (and the caption block)
+          grow only when the reel itself is wide (a full-screen iPad), not on any iPad: in the phone-width column the
+          iPad layout shows, 1.6x made them huge. */}
       {!record && (<>
-      <div className="absolute right-2 z-20 origin-bottom-right ipad:right-5 ipad:scale-[1.6]" style={{ bottom: bottom + 96 }}>
+      <div className="absolute right-2 z-20 origin-bottom-right @min-[560px]:right-5 @min-[560px]:scale-[1.6]" style={{ bottom: bottom + 96 }}>
         <ActionRail reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={pb.replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} />
       </div>
 
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
       {/* Hidden during the quiz, which takes the bottom of the frame. */}
-      <div className={`absolute inset-x-0 z-20 origin-bottom-left px-3.5 pr-16 transition-opacity duration-300 ipad:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 16 }}>
+      <div className={`absolute inset-x-0 z-20 origin-bottom-left px-3.5 pr-16 transition-opacity duration-300 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 16 }}>
         <CaptionBlock title={script.title} hook={script.headline} docName={spool.title ?? spool.fileName} summary={script.summary} sensitive={spool.sensitive} />
       </div>
       <button
