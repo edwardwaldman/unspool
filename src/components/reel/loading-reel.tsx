@@ -50,26 +50,32 @@ export function stageLine(spool: SpoolDTO | null, upload: UploadState | null) {
 }
 
 // Measured on real uploads (first reel ready, last 14 days, Nov 2026): 80% of documents within ~75 s,
-// 80% of typed topics within ~115 s. Shown as "most are ready by", never as a promise.
+// 80% of typed topics within ~115 s. Used to pace the progress bar, never shown as a promise.
 const MOST_READY_BY_S = { doc: 75, topic: 115 };
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-/** An honest wait: how long it has been, and when most are ready. */
+/**
+ * How far along the first reel is, as a bar (not a countdown): fills towards ~90% over the usual time for this kind
+ * of upload, then creeps on slowly, and only completes when the reel is actually ready (the feed swaps it in).
+ */
 function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
   // Starts empty and fills on the first tick, so the server and browser render the same thing.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
+    const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
   }, []);
   const start = since ? Date.parse(since) : NaN;
   if (now === null || !Number.isFinite(start)) return null;
   const elapsed = Math.max(0, (now - start) / 1000);
   const target = topic ? MOST_READY_BY_S.topic : MOST_READY_BY_S.doc;
+  const pct = elapsed < target ? (elapsed / target) * 90 : Math.min(97, 90 + (elapsed - target) / 12);
   return (
-    <p className="mt-2 font-mono text-[12.5px] text-white/70" aria-live="off" data-testid="wait-clock">
-      {clock(elapsed)} so far, {elapsed < target ? `most are ready by ${clock(target)}` : "almost there, bigger files take longer"}
-    </p>
+    <div className="mt-3 max-w-[320px]" aria-live="off" data-testid="wait-clock">
+      <div className="h-2 overflow-hidden rounded-full bg-white/12">
+        <div className="h-full rounded-full bg-thread transition-[width] duration-500 ease-out" style={{ width: `${pct.toFixed(1)}%` }} />
+      </div>
+      <p className="mt-1.5 text-[12.5px] text-white/70">{pct < 90 ? `${Math.round(pct)}% there` : "Almost there, bigger files take a little longer"}</p>
+    </div>
   );
 }
 
@@ -123,7 +129,7 @@ export function LoadingReel({
         <p className="mt-2 text-[14.5px] text-muted">
           {`${stage < 3 ? (spool?.fileType === "prompt" ? "Usually a minute or two: it researches the topic first. " : "Usually about a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
         </p>
-        {stage < 3 && <WaitClock since={spool?.createdAt} topic={spool?.fileType === "prompt"} />}
+        <WaitClock since={spool?.createdAt} topic={spool?.fileType === "prompt"} />
         {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
         {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
       </div>

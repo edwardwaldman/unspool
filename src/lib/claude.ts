@@ -407,7 +407,7 @@ export async function transcribeWithClaude(
             type: "text",
             text:
               file.kind === "image"
-                ? "Transcribe all of the readable text in this photo, in reading order, verbatim. Keep headings, lists and tables as plain text (use simple line breaks). For handwritten notes, transcribe as faithfully as you can. If the photo is mostly a diagram, chart or figure, also describe what it shows (its labels, parts and how they connect) in a few plain sentences, so someone could study from it. Output only the transcription."
+                ? "Transcribe all of the readable text in this photo, in reading order, verbatim. Keep headings, lists and tables as plain text (use simple line breaks). For handwritten notes, transcribe as faithfully as you can. If the photo is mostly a diagram, chart or figure, also describe what it shows (its labels, parts and how they connect) in a few plain sentences, so someone could study from it. If there is nothing you can actually read or study from (the photo is too blurry, dark, cropped or out of focus, or it isn't of notes, a page, a diagram or a slide), output exactly UNREADABLE and nothing else: never describe the photo's problems instead. Output only the transcription."
                 : "Transcribe all of the readable text in this file, in reading order, verbatim. Keep headings, lists and tables as plain text (use simple line breaks). For handwritten notes, transcribe as faithfully as you can. Describe diagrams in one short bracketed line. Output only the transcription.",
           },
         ],

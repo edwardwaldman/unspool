@@ -198,6 +198,13 @@ export async function extractDocument(
   } else if (IMAGE_TYPES[ext]) {
     if (buf.length > 5 * 1024 * 1024) throw new ExtractionError("Images must be under 5 MB.");
     text = await transcribeWithClaude({ kind: "image", mediaType: IMAGE_TYPES[ext], data: buf.toString("base64") });
+    // An unreadable photo: the reader says so (UNREADABLE), or it slipped and wrote about the photo instead of its
+    // contents ("the photo is too blurry"), which once got made into reels titled "Your Photo Needs a Retake".
+    const t = text.trim();
+    const aboutThePhoto = /\b(too blurry|blurry|out of focus|not legible|illegible|unreadable|can(?:no|')t (?:be )?(?:read|made out|make out)|unable to (?:read|transcribe|make out)|retake|no readable text|not clear enough)\b/i;
+    if (/^UNREADABLE\b/i.test(t) || (t.split(/\s+/).length < 120 && aboutThePhoto.test(t))) {
+      throw new ExtractionError("We couldn't read enough in this photo. Try a closer, well-lit shot of the page, with the text in focus.");
+    }
     pageCount = 1;
     method = "ocr";
   } else {
