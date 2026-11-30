@@ -104,33 +104,18 @@ export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "com
           <span className="flex shrink-0 items-center justify-center rounded-full font-display text-[#0b0f0d]" style={{ width: "10cqw", height: "10cqw", background: col, fontSize: "min(26px, 6.5cqw)" }}>
             {good ? "✓" : "✗"}
           </span>
-          <span className="font-display leading-none" style={{ color: col, fontSize: "min(34px, 8.5cqw)" }}>
+          <span className="font-display leading-[1.05] [text-wrap:balance]" style={{ color: col, fontSize: side.title.length > 14 ? "min(28px, 7cqw)" : "min(34px, 8.5cqw)" }}>
             {sentenceCase(side.title)}
           </span>
         </div>
         <ul className="mt-[3.5cqw] space-y-[2cqw]">
           {side.points.map((p, i) => (
-            <li key={i} className="font-hook font-bold leading-snug text-white" style={{ fontSize: "min(23px, 6cqw)", opacity: good ? 1 : 0.85 }}>
-              {/* The "don't" side gets crossed out as the voice moves on: a strike through the words only (a line the
-                  width of the card ran on past short points), on every line of a point that wraps. */}
-              <span
-                style={
-                  good
-                    ? undefined
-                    : {
-                        // Half-strength, so the words stay readable under the line (a solid 3px bar hid them).
-                        backgroundImage: `linear-gradient(color-mix(in srgb, ${col} 75%, transparent), color-mix(in srgb, ${col} 75%, transparent))`,
-                        backgroundRepeat: "no-repeat",
-                        backgroundPosition: "0 55%",
-                        backgroundSize: `${progress > 0.25 + i * 0.06 ? 100 : 0}% 3px`,
-                        transition: reduce ? undefined : "background-size .3s ease-out",
-                        WebkitBoxDecorationBreak: "clone",
-                        boxDecorationBreak: "clone",
-                      }
-                }
-              >
-                {p}
+            <li key={i} className="flex items-start gap-[2.4cqw] font-hook font-bold leading-snug" style={{ fontSize: "min(23px, 6cqw)", color: good ? "#fff" : "rgba(255,255,255,.62)" }}>
+              {/* A small mark per point instead of a strike-through, which made the "don't" side hard to read. */}
+              <span className="mt-[0.15em] shrink-0 font-display" style={{ color: col, fontSize: "0.9em" }} aria-hidden>
+                {good ? "✓" : "✗"}
               </span>
+              <span>{p}</span>
             </li>
           ))}
         </ul>

@@ -196,7 +196,7 @@ export function Doodles({ seedKey }: { seedKey: string }) {
   ];
   // Side margins and the strip under the top bar only, so a doodle never sits on a card, the captions or the side buttons.
   const spots = [
-    [2, 15], [90, 13], [3, 34], [91, 30], [2, 52], [1, 70],
+    [3, 14], [90, 12], [2, 60],
   ];
   return (
     <div className="pointer-events-none absolute inset-0 z-[4] text-[color:var(--thread)]" aria-hidden>
@@ -209,10 +209,10 @@ export function Doodles({ seedKey }: { seedKey: string }) {
             viewBox="0 0 24 24"
             width={size}
             height={size}
-            className="absolute opacity-[0.32]"
+            className="absolute opacity-[0.22]"
             style={{ left: `${x}%`, top: `${y}%` }}
             initial={{ opacity: 0, scale: 0.4, rotate: -20 }}
-            animate={reduce ? { opacity: 0.32, scale: 1, rotate: 0 } : { opacity: 0.32, scale: 1, rotate: [0, 8, 0], y: [0, -6, 0] }}
+            animate={reduce ? { opacity: 0.22, scale: 1, rotate: 0 } : { opacity: 0.22, scale: 1, rotate: [0, 8, 0], y: [0, -6, 0] }}
             transition={{ opacity: { duration: 0.4, delay: i * 0.06 }, scale: { duration: 0.4, delay: i * 0.06 }, rotate: { duration: 4 + i, repeat: Infinity }, y: { duration: 3 + i * 0.5, repeat: Infinity } }}
           >
             {shape}

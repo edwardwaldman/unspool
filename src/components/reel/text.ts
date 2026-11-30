@@ -104,7 +104,7 @@ export function cueTimes(say: string | undefined, labels: string[]): number[] {
 
 /** The largest font size (up to max) at which the longest word of the text still fits in width px (bold display face). */
 export function fitWord(texts: string[], width: number, max: number): number {
-  const longest = Math.max(1, ...texts.flatMap((t) => t.split(/[\s-]+/)).map((w) => w.length));
+  const longest = Math.max(1, ...texts.flatMap((t) => t.split(/\s+/)).map((w) => w.length));
   return Math.max(15, Math.min(max, Math.floor(width / (longest * 0.62))));
 }
 

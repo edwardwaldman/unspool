@@ -21,11 +21,18 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const TEXT_SHADOW = { textShadow: "0 2px 0 rgba(0,0,0,.45)" };
 const glass = "rounded-[16px] border border-white/[0.16] bg-[#0a100e]/[0.9] backdrop-blur-[2px]";
 
+/** A visual that uses the same icon twice (rivers and streams both as waves) shows numbers instead: the same picture
+ * on two rows said nothing. */
+function dupIcons(items: { icon: string }[]) {
+  return new Set(items.map((it) => it.icon)).size < items.length;
+}
+
 function colorOf(c: HighlightColor | undefined) {
   return COLOR_VAR[c ?? "primary"];
 }
 
-const sentence = sentenceCase;
+// Hyphenated words stay whole ("Oxygen-rich" broke as "Oxygen-" / "rich water" in big type): a non-breaking hyphen.
+const sentence = (t: string) => sentenceCase(t).replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2");
 
 function Tile({ name, size = 28, on = true, delay = 0, box = 56 }: { name: string; size?: number; on?: boolean; delay?: number; box?: number }) {
   return (
@@ -250,7 +257,7 @@ function ItemLabel({ label, size = 21 }: { label: string; size?: number }) {
 }
 
 /** An item's picture: its colour chip, its country's flag, or its icon on an accent tile. */
-function ItemTile({ icon, label, color, box, lit }: { icon: string; label: string; color: string; box: number; lit: boolean }) {
+function ItemTile({ icon, label, color, box, lit, num }: { icon: string; label: string; color: string; box: number; lit: boolean; /** Shown instead of the icon when the visual repeats icons. */ num?: number }) {
   const flag = flagOf(label);
   if (color) return <span className="shrink-0 rounded-[10px]" style={{ width: box, height: box, background: color, boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.16)" }} />;
   return (
@@ -258,7 +265,7 @@ function ItemTile({ icon, label, color, box, lit }: { icon: string; label: strin
       className="flex shrink-0 items-center justify-center rounded-[14px] transition-colors duration-300"
       style={{ width: box, height: box, background: flag ? "transparent" : lit ? "var(--thread)" : "color-mix(in srgb, var(--thread) 16%, transparent)", color: lit ? "#08110e" : "var(--thread)" }}
     >
-      {flag ? <span style={{ fontSize: box * 0.82, lineHeight: 1 }}>{flag}</span> : <ReelIcon name={icon} size={Math.round(box * 0.5)} strokeWidth={2} />}
+      {flag ? <span style={{ fontSize: box * 0.82, lineHeight: 1 }}>{flag}</span> : num ? <span className="font-hook font-extrabold" style={{ fontSize: Math.round(box * 0.42) }}>{num}</span> : <ReelIcon name={icon} size={Math.round(box * 0.5)} strokeWidth={2} />}
     </span>
   );
 }
@@ -297,7 +304,7 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
               style={{ background: now ? "color-mix(in srgb, var(--thread) 12%, transparent)" : undefined }}
             >
               {now && <span className="absolute inset-y-2 left-0 w-[5px] rounded-r-full" style={{ background: "var(--thread)" }} />}
-              <ItemTile icon={it.icon} label={it.label} color={it.color} box={box} lit={now} />
+              <ItemTile icon={it.icon} label={it.label} color={it.color} box={box} lit={now} num={dupIcons(v.items) ? i + 1 : undefined} />
               <ItemLabel label={it.label} size={size} />
             </motion.div>
           );
@@ -346,7 +353,7 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
                   className="flex shrink-0 items-center justify-center rounded-full"
                   style={{ width: disc, height: disc, background: last ? "var(--thread)" : "rgba(255,255,255,0.1)", color: last ? "#08110e" : "var(--thread)", boxShadow: last ? "0 0 0 8px color-mix(in srgb, var(--thread) 18%, transparent)" : "inset 0 0 0 2px rgba(255,255,255,.16)" }}
                 >
-                  <ReelIcon name={it.icon} size={Math.round(disc * 0.46)} strokeWidth={2} />
+                  {dupIcons(v.items) ? <span className="font-hook font-extrabold" style={{ fontSize: Math.round(disc * 0.4) }}>{i + 1}</span> : <ReelIcon name={it.icon} size={Math.round(disc * 0.46)} strokeWidth={2} />}
                 </motion.span>
                 <span className={`min-w-0 font-hook font-extrabold leading-[1.08] tracking-[-0.02em] ${it.label.length <= 16 && /[=()0-9→<>^√]/.test(it.label) ? "whitespace-nowrap" : ""}`} style={{ color: last ? "var(--thread)" : "#fff", fontSize: wordSize }}>
                   {sentence(it.label)}

@@ -346,6 +346,9 @@ const FLAT_RULES = `ALL 2D (this overrides every instruction above about 3D scen
 - High quality: at least five different visual types in a reel, never the same type twice in a row, and every visual adds something the voice doesn't say (the name, the number, the parts, the order).
 - Open on a striking visual that already shows the subject: an equation or emoji question, a stat, a split, an anatomy or a cycle. Use the "hook" type only when nothing else shows the subject, and then its icon must picture the subject itself.
 - Icons picture the exact thing on their row (a lock for "blocks the active site", a thermometer for temperature, a car for a trip). Never a generic icon as decoration (a lightning bolt, a chart line, a target, a star, a check) on a row it doesn't literally depict.
+- No phrase twice: a list of words ("cold, clean, oxygen-rich") is said once in the reel, or twice at most when the payoff is the cheat sheet; never in three beats. Each beat moves the viewer forward with something new.
+- split "vs" only for real opposites or alternatives (warm vs cold, competitive vs noncompetitive). Two things that are both needed or both true are a list or icons, never "vs".
+- Never the same icon twice in one visual (rivers and streams both as waves): pick a different icon or drop the icons.
 - Every title and sub on screen makes sense on its own and says something different: never two steps or rows that repeat each other ("Shape changes" then "Also changes shape"), and never a sub that just restates its title.`;
 
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */

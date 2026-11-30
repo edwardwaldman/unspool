@@ -266,7 +266,7 @@ export function ReelView({
               </button>
             )}
             <span className="rounded-full bg-thread px-2.5 py-[3px] font-hook text-[10.5px] font-extrabold tabular-nums text-[#08110e] shadow-[0_2px_8px_rgba(0,0,0,.35)]" data-testid="reel-pill">
-              {reel.index}/{total}
+              {reel.index}/{Math.max(total, reel.index)}
             </span>
           </span>
         </div>
