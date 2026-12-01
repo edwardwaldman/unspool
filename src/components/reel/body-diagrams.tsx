@@ -48,7 +48,8 @@ function wrap(text: string, max: number) {
   return lines;
 }
 
-const LABEL = 17, NOTE = 13.5, LABEL_LINE = 18, NOTE_LINE = 15.5;
+// The notes are read on a phone at ~86% of these sizes: at 13.5 they came out ~11px, too small to read in a reel.
+const LABEL = 18, NOTE = 15, LABEL_LINE = 19.5, NOTE_LINE = 17;
 
 /** A body with the parts involved lighting up one after another, each with a label and what it does. */
 export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number }) {
@@ -61,7 +62,7 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
   const sides = v.parts.map((p, k) => (ORGAN[p.organ].x < 100 ? "l" : ORGAN[p.organ].x > 100 ? "r" : k % 2 ? "r" : "l"));
   const blocks = v.parts.map((p) => {
     const label = wrap(p.label.toUpperCase(), 10);
-    const note = p.note ? wrap(p.note, 16) : [];
+    const note = p.note ? wrap(p.note, 15) : [];
     return { label, note, h: label.length * LABEL_LINE + (note.length ? 4 + note.length * NOTE_LINE : 0) };
   });
   const tops: number[] = new Array(n).fill(0);

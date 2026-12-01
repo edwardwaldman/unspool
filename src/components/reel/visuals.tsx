@@ -147,6 +147,26 @@ function BigWordVisual({ v }: { v: Extract<Visual, { type: "bigword" }> }) {
   );
 }
 
+/**
+ * A ring rippling out, again and again, from whatever the voice is on right now (a step, a row, a badge). Not on
+ * the held first frame (nothing moves there).
+ */
+function Ping({ shape = "rounded-full" }: { shape?: string }) {
+  const still = useContext(MotionConfigContext).reducedMotion === "always";
+  const reduce = useReducedMotion();
+  if (still || reduce) return null;
+  return (
+    <motion.span
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 ${shape}`}
+      style={{ boxShadow: "0 0 0 3px var(--thread)" }}
+      initial={{ scale: 1, opacity: 0.75 }}
+      animate={{ scale: 1.5, opacity: 0 }}
+      transition={{ duration: 1.15, repeat: Infinity, ease: "easeOut" }}
+    />
+  );
+}
+
 function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
   const figures = isNumber(v.left.title) && isNumber(v.right.title);
   // Words always stack as two full-width rows, big: side by side, each card got ~110px beside the action rail, so
@@ -250,6 +270,7 @@ function FlowVisual({ v, progress, say }: { v: Extract<Visual, { type: "flow" }>
                 className="relative z-10 my-auto flex items-center justify-center rounded-full font-hook text-[22px] font-extrabold"
                 style={{ width: dot, height: dot, background: on ? "var(--thread)" : "#141c19", color: on ? "#08110e" : "rgba(255,255,255,.6)", boxShadow: now ? "0 0 0 6px color-mix(in srgb, var(--thread) 25%, transparent)" : "inset 0 0 0 2px rgba(255,255,255,.14)" }}
               >
+                {now && <Ping />}
                 {on ? <ReelIcon name={s.icon} size={big ? 26 : 22} strokeWidth={2.2} /> : i + 1}
               </motion.span>
               {i < n - 1 && <span className="absolute -bottom-1 h-[calc(50%-24px)] w-[4px] rounded-full" style={{ background: i + 1 < shown ? "var(--thread)" : "rgba(255,255,255,.16)" }} />}
@@ -300,9 +321,10 @@ function ItemTile({ icon, label, color, box, lit, num }: { icon: string; label: 
   if (color) return <span className="shrink-0 rounded-[10px]" style={{ width: box, height: box, background: color, boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,.16)" }} />;
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded-[14px] transition-colors duration-300"
+      className="relative flex shrink-0 items-center justify-center rounded-[14px] transition-colors duration-300"
       style={{ width: box, height: box, background: flag ? "transparent" : lit ? "var(--thread)" : "color-mix(in srgb, var(--thread) 16%, transparent)", color: lit ? "#08110e" : "var(--thread)" }}
     >
+      {lit && !flag && <Ping shape="rounded-[14px]" />}
       {flag ? <span style={{ fontSize: box * 0.82, lineHeight: 1 }}>{flag}</span> : num ? <span className="font-hook font-extrabold" style={{ fontSize: Math.round(box * 0.42) }}>{num}</span> : <ReelIcon name={icon} size={Math.round(box * 0.5)} strokeWidth={2} />}
     </span>
   );
@@ -388,9 +410,10 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
                   initial={{ scale: 0.5 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 16, delay: i * 0.45 }}
-                  className="flex shrink-0 items-center justify-center rounded-full"
+                  className="relative flex shrink-0 items-center justify-center rounded-full"
                   style={{ width: disc, height: disc, background: last ? "var(--thread)" : "rgba(255,255,255,0.1)", color: last ? "#08110e" : "var(--thread)", boxShadow: last ? "0 0 0 8px color-mix(in srgb, var(--thread) 18%, transparent)" : "inset 0 0 0 2px rgba(255,255,255,.16)" }}
                 >
+                  {last && <Ping />}
                   {dupIcons(v.items) ? <span className="font-hook font-extrabold" style={{ fontSize: Math.round(disc * 0.4) }}>{i + 1}</span> : <ReelIcon name={it.icon} size={Math.round(disc * 0.46)} strokeWidth={2} />}
                 </motion.span>
                 <span className={`min-w-0 font-hook font-extrabold leading-[1.08] tracking-[-0.02em] ${it.label.length <= 16 && /[=()0-9→<>^√]/.test(it.label) ? "whitespace-nowrap" : ""}`} style={{ color: last ? "var(--thread)" : "#fff", fontSize: wordSize }}>
