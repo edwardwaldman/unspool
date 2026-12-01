@@ -106,11 +106,14 @@ export async function getViewer(): Promise<Viewer> {
   const admin = adminClient();
   let { data: profile } = await admin.from("profiles").select("*").eq("id", userId).maybeSingle<Profile>();
   if (!profile) {
-    const { data: created } = await admin
+    const { data: created, error: createErr } = await admin
       .from("profiles")
       .upsert({ id: userId, email }, { onConflict: "id" })
       .select("*")
       .single<Profile>();
+    // The account no longer exists (deleted, while this browser or another device still holds a login token that
+    // hasn't expired): the profile can't be re-created for it, so treat the visit as signed out.
+    if (createErr?.code === "23503") return out;
     profile = created;
   }
   // The owner bypass hangs off the email, so never trust it from the token or the profile alone: confirm with

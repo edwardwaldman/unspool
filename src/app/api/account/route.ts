@@ -61,9 +61,18 @@ export async function DELETE() {
   const { data: docs } = await db.from("documents").select("id,file_path").eq("user_id", viewer.userId);
   for (const doc of docs ?? []) await deleteDocument(doc);
 
-  // Unlink rather than delete: the hashed-IP rows must keep counting toward the 24h per-IP upload cap, or
-  // delete-and-re-sign-up would hand out unlimited free documents. The nightly cleanup drops them after 3 days.
-  await db.from("usage_events").update({ user_id: null, document_id: null }).eq("user_id", viewer.userId);
+  // Unlink rather than delete: the hashed-IP rows must keep counting toward the 24h per-IP upload cap (and the
+  // per-network first-document cap, through account_deleted), or delete-and-re-sign-up would hand out unlimited free
+  // documents. The nightly cleanup drops them after 3 days.
+  await db.from("usage_events").update({ user_id: null, document_id: null, account_deleted: true }).eq("user_id", viewer.userId);
+  // The visit log keeps the account's email and IP address otherwise (it has no link to the account to cascade from):
+  // strip both, keeping only the anonymous visit for the totals.
+  await db.from("visits").update({ user_id: null, email: null, ip: null }).eq("user_id", viewer.userId);
+  const email = viewer.realEmail ?? viewer.email;
+  if (email) {
+    await db.from("visits").update({ user_id: null, email: null, ip: null }).eq("email", email);
+    if (email !== email.toLowerCase()) await db.from("visits").update({ user_id: null, email: null, ip: null }).eq("email", email.toLowerCase());
+  }
   // Profiles and any remaining rows cascade from auth.users.
   const { error: delErr } = await db.auth.admin.deleteUser(viewer.userId);
   if (delErr) return error(500, "Couldn't delete your account. Try again or contact us.");

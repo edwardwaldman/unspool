@@ -31,7 +31,37 @@ export async function GET(req: Request) {
   await adminClient().from("usage_events").update({ ip_hash: null, document_id: null }).lt("created_at", usageCutoff).eq("kind", "upload").not("user_id", "is", null);
   // Visit log (raw IPs): kept 90 days, as the privacy policy says.
   await adminClient().from("visits").delete().lt("started_at", new Date(Date.now() - 90 * 864e5).toISOString());
+  // Files left behind by a document deleted while its reels were still being made (a voice clip written just after
+  // the delete listed the folder): any audio or video folder whose document is gone, and that's over an hour old.
+  await sweepOrphanFiles().catch((err) => console.error("[cleanup] orphan sweep failed", err));
   // Reels saved without a voiceover (voice service was down): add it now if the service works again.
   await repairVoiceless(12, 150_000).catch((err) => console.error("[cleanup] voice repair failed", err));
   return json({ deleted: data?.length ?? 0 });
+}
+
+/** Remove storage folders ({docId}/...) in the audio and video buckets whose document no longer exists. */
+async function sweepOrphanFiles() {
+  const db = adminClient();
+  const hourAgo = Date.now() - 3600e3;
+  for (const bucket of ["audio", "videos"]) {
+    const { data: folders } = await db.storage.from(bucket).list("", { limit: 1000 });
+    const ids = (folders ?? []).map((f) => f.name).filter((n) => /^[0-9a-f-]{36}$/i.test(n));
+    if (!ids.length) continue;
+    const { data: docs } = await db.from("documents").select("id").in("id", ids);
+    const alive = new Set((docs ?? []).map((d) => d.id as string));
+    for (const id of ids) {
+      if (alive.has(id)) continue;
+      const paths: string[] = [];
+      const { data: subs } = await db.storage.from(bucket).list(id, { limit: 200 });
+      for (const sub of subs ?? []) {
+        const { data: files } = await db.storage.from(bucket).list(`${id}/${sub.name}`, { limit: 200 });
+        for (const f of files ?? []) {
+          // Still being written a moment ago: leave it for the next run (its document may be mid-creation).
+          if (f.created_at && Date.parse(f.created_at) > hourAgo) continue;
+          paths.push(`${id}/${sub.name}/${f.name}`);
+        }
+      }
+      if (paths.length) await db.storage.from(bucket).remove(paths);
+    }
+  }
 }
