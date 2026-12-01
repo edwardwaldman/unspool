@@ -57,11 +57,27 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
 
   useEffect(() => {
     let cancelled = false;
+    let loadedOnce = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
     const schedule = (ms: number) => {
       if (!cancelled) timer = setTimeout(load, ms);
     };
+    // Hidden tab or locked phone: don't poll every second for nobody (server load and cost); fetch the moment it's
+    // back on screen instead.
+    let waiting: (() => void) | null = null;
+    const whenVisible = () => {
+      if (waiting) return;
+      waiting = () => {
+        if (document.hidden) return;
+        document.removeEventListener("visibilitychange", waiting!);
+        waiting = null;
+        if (!cancelled) void load();
+      };
+      document.addEventListener("visibilitychange", waiting);
+    };
     async function load() {
+      if (document.hidden && loadedOnce) return whenVisible();
+      loadedOnce = true;
       try {
         const res = await fetch(`/api/documents/${id}`, { cache: "no-store" });
         const body = await res.json().catch(() => ({}));
@@ -85,6 +101,7 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
     return () => {
       cancelled = true;
       if (timer) clearTimeout(timer);
+      if (waiting) document.removeEventListener("visibilitychange", waiting);
     };
   }, [id, nonce]);
 

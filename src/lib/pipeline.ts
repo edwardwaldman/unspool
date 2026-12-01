@@ -18,6 +18,13 @@ import { notifyFirstReelReady } from "./ready-email";
 import { alertOnFailureStreak } from "./failure-alert";
 import { alertIfVoiceDown } from "./voice-repair";
 
+/** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
+function cleanText(t: string) {
+  return t
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ")
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "");
+}
+
 const STALE_MS = 6 * 60 * 1000;
 /** The per-reel job route's maxDuration is 300s; finish (and save) the reel well inside it. */
 const REEL_BUDGET_MS = 285_000;
@@ -155,18 +162,22 @@ export async function processDocument(documentId: string) {
         });
     if (typed === null) await enforceContentRules(extracted.text, doc);
 
-    await db
+    // Postgres refuses text with NUL characters or broken surrogate pairs (PDFs are full of them). The save failed
+    // silently, planning carried on, and every reel then failed with "document text missing".
+    const text = cleanText(extracted.text);
+    const { error: textErr } = await db
       .from("documents")
       .update({
         status: "planning",
-        extracted_text: extracted.text,
+        extracted_text: text,
         word_count: extracted.wordCount,
         page_count: extracted.pageCount,
         truncated: extracted.truncated,
       })
       .eq("id", documentId);
+    if (textErr) throw new Error(`couldn't save the document text: ${textErr.message}`);
 
-    const plan = await withRetry(() => planSpool(doc.file_name, extracted.text), 2);
+    const plan = await withRetry(() => planSpool(doc.file_name, text), 2);
 
     const { data: reels, error: insErr } = await db
       .from("reels")
