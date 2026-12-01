@@ -35,6 +35,8 @@ export type ReelChrome = {
 // left of it. The motion graphic sits between the headline/stats at the top and the top of the rail,
 // so nothing in the frame ever overlaps, at any frame size.
 const GUTTER = 76;
+/** Room each side of the stage: clear of the side buttons on the right, and the same on the left so it stays centred. */
+const STAGE_SIDE = 44;
 /** Where the stage ends: above the captions (which sit at bottom + 178 and are at most two lines). Nothing in the scene can reach them. */
 const RAIL_TOP = 280;
 
@@ -219,7 +221,9 @@ export function ReelView({
         videoUrl={pb.videoMode ? reel.videoUrl : undefined}
         videoRef={pb.videoRef}
         stageKey={stageKey}
-        stageBox={{ top: below, bottom: bottom + RAIL_TOP, right: preview ? 0 : GUTTER - 8, left: preview ? 0 : 8 }}
+        // Equal room on both sides, so the picture sits in the middle of the screen (it was centred in the space left of the
+        // side buttons, which put everything to the left).
+        stageBox={{ top: below, bottom: bottom + RAIL_TOP, right: preview ? 0 : STAGE_SIDE, left: preview ? 0 : STAGE_SIDE }}
         stage={
           (active || pb.seg > 0 || still) && !isQuiz
             ? { visual: pb.segment.visual, script, progress: fraction, last: reel.index === total, pulse: hits, scene: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.scene : undefined, mood: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.mood : undefined, say: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.say : undefined }
@@ -310,7 +314,7 @@ export function ReelView({
 
       {/* Burned-in captions, lower third (already in the frames when playing a rendered video) */}
       {!isQuiz && !pb.burnedCaptions && (
-        <div className="absolute left-5 right-16 z-10" style={look?.position === "middle" ? { top: "50%", transform: "translateY(-50%)" } : { bottom: bottom + 178 }}>
+        <div className="absolute left-14 right-14 z-10" style={look?.position === "middle" ? { top: "50%", transform: "translateY(-50%)" } : { bottom: bottom + 178 }}>
           <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} lit={still} />
         </div>
       )}
