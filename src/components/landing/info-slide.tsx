@@ -158,7 +158,7 @@ export function BigUpload({ onClick, demoLink = true, wideTags = true, big = fal
         <button
           type="button"
           onClick={() => (onClick ? onClick() : studioIfSignedIn && user ? router.push("/studio") : input.current?.click())}
-          className={`relative z-10 mx-auto flex items-center justify-center gap-3 whitespace-nowrap rounded-full bg-thread px-8 py-6 text-[20px] md:gap-4 md:px-24 md:py-10 md:text-[36px] ${big ? "xl:gap-5 xl:px-32 xl:py-14 xl:text-[50px]" : ""} font-medium text-paper transition-opacity hover:opacity-90`}
+          className={`relative z-10 mx-auto flex items-center justify-center gap-3 whitespace-nowrap bg-thread px-8 py-6 text-[20px] md:gap-4 md:px-24 md:py-10 md:text-[36px] ${big ? "xl:gap-5 xl:px-32 xl:py-14 xl:text-[50px]" : ""} font-medium text-paper transition-opacity hover:opacity-90`}
         >
           <UploadIcon size={big ? 40 : 28} /> Upload a document
         </button>
