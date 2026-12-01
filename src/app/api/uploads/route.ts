@@ -93,7 +93,9 @@ export async function POST(req: Request) {
     if ((await topupBalance(entitlementFor(viewer.profile).subject)) === 0) {
       // No refusal: the upload joins the queue and starts when the account's next free reel is allowed
       // (src/lib/queue.ts). Still capped per day, so the queue can't be filled with junk.
-      const queuedOk = await claimUsage({ kind: "upload", scope: "user", limit: LIMITS.freeUploadsPerDay, userId: viewer.userId, ipHash });
+      // Per account only, and without the network: it isn't a free first document, so it mustn't count against the
+      // next new account on the same wifi.
+      const queuedOk = await claimUsage({ kind: "upload", scope: "user", limit: LIMITS.freeUploadsPerDay, userId: viewer.userId, ipHash: null });
       if (queuedOk === null) return error(503, "Uploads are briefly unavailable. Try again in a minute.");
       if (!queuedOk) return error(429, "You've queued today's uploads. Upgrade, or try again tomorrow.", { code: "limit" });
       // A free reel is available now and nothing is waiting or being made: start it straight away (it opens its reels)
@@ -107,20 +109,24 @@ export async function POST(req: Request) {
 
   // Daily upload limits to keep AI costs in check. Claimed atomically in a ledger that deleting a
   // document or account doesn't shrink; free accounts are also capped per IP so new accounts don't reset it.
-  const limit = owner ? 1_000_000 : viewer.subscribed ? LIMITS.subscriberUploadsPerDay : LIMITS.freeUploadsPerDay;
+  const perAccount = viewer.subscribed || paidByTopup || ownerNetwork;
+  const scope = perAccount ? "user" : oneFree ? "first_user_or_ip" : "user_or_ip";
+  const limit = owner ? 1_000_000 : viewer.subscribed ? LIMITS.subscriberUploadsPerDay : scope === "first_user_or_ip" ? LIMITS.freeFirstDocsPerNetwork : LIMITS.freeUploadsPerDay;
   const allowed = await claimUsage({
     kind: "upload",
     // first_user_or_ip re-checks "never uploaded" under the same lock, so parallel requests can't each get a free document.
-    scope: viewer.subscribed || paidByTopup || ownerNetwork ? "user" : oneFree ? "first_user_or_ip" : "user_or_ip",
+    scope,
     limit,
     userId: viewer.userId,
-    ipHash,
+    // Paid and per-account uploads are recorded without the network, so a subscriber's uploads never use up the
+    // free documents of other people on the same wifi (a Pro sibling's three uploads blocked the free one's first).
+    ipHash: scope === "user" ? null : ipHash,
   });
   if (allowed === null) return error(503, "Uploads are briefly unavailable. Try again in a minute.");
   if (!allowed) {
     return error(
       429,
-      viewer.subscribed || paidByTopup || ownerNetwork
+      perAccount
         ? "You've hit today's upload limit. Try again tomorrow."
         : "Too many free documents from this network today. Upgrade, or try again tomorrow.",
       { code: "limit" },
@@ -201,8 +207,10 @@ async function burstWait(db: ReturnType<typeof adminClient>, userId: string | nu
     const since = new Date(Date.now() - minutes * 60e3).toISOString();
     const count = async (col: "user_id" | "ip_hash", val: string) =>
       (await db.from("documents").select("id", { count: "exact", head: true }).eq(col, val).gt("created_at", since)).count ?? 0;
-    const [byUser, byIp] = await Promise.all([userId ? count("user_id", userId) : 0, ipHash ? count("ip_hash", ipHash) : 0]);
-    if (Math.max(byUser, byIp) >= max) return minutes >= 60 ? "an hour" : "a few minutes";
+    // Signed in: this account's own starts only (a classroom starting reels together on one wifi blocked everyone,
+    // paying students too). Signed out: the network's.
+    const used = userId ? await count("user_id", userId) : ipHash ? await count("ip_hash", ipHash) : 0;
+    if (used >= max) return minutes >= 60 ? "an hour" : "a few minutes";
   }
   return null;
 }

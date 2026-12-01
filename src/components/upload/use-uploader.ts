@@ -38,7 +38,9 @@ export function useUploader() {
         // The instant card in the middle of the screen; the feed ends it when it mounts (the real loading screen).
         const photo = /\.(png|jpe?g|webp|heic)$/i.test(file.name);
         beginLaunch(typed ? (await file.text()).trim().replace(/\s+/g, " ").slice(0, 60) : file.name, typed ? "topic" : photo ? "photo" : "file");
+        let feedOpened = false;
         const opened = (id: string) => {
+          feedOpened = true;
           track("upload_done");
           router.push(`/s/${id}`);
         };
@@ -55,7 +57,11 @@ export function useUploader() {
         else if (result.error && (result.code === "limit" || result.code === "free_used")) {
           toast(result.error, 4500);
           router.push("/pricing");
-        } else if (result.error && result.error !== "Upload failed." && result.error !== "start failed") {
+        } else if (result.error === "Upload failed." || result.error === "start failed") {
+          // The feed shows these with a retry button; with no feed open (a queued upload) say it here, or nothing
+          // at all was shown and the upload just vanished.
+          if (!feedOpened) toast(result.error === "Upload failed." ? "Upload failed. Check your connection and try again." : "Couldn't start unspooling. Try again.", 4500);
+        } else if (result.error) {
           toast(result.error, 4000);
         }
       };

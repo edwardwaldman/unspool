@@ -1,5 +1,5 @@
 import type { DocumentRow } from "./db-types";
-import { FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TOPUP, TRIAL, type Tier } from "./plans";
+import { FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TIERS, TOPUP, TRIAL, type Tier } from "./plans";
 import type { UsageDTO } from "./spool-types";
 import { adminClient } from "./supabase/admin";
 import { isSubscribed, ownerUnlimited, withStoredView, type Profile } from "./viewer";
@@ -26,10 +26,11 @@ const weekStart = (d = new Date()) => new Date(Date.UTC(d.getUTCFullYear(), d.ge
 
 export function tierOf(profile: Profile | null): Tier {
   if (ownerUnlimited(profile)) return "ultra";
-  if (profile?.comp_tier) return profile.comp_tier;
-  if (!isSubscribed(profile)) return "free";
-  const t = profile!.tier;
-  return t && t !== "free" ? t : "plus"; // the old single subscription is Plus
+  const paid: Tier = !isSubscribed(profile) ? "free" : profile!.tier && profile!.tier !== "free" ? profile!.tier : "plus"; // the old single subscription is Plus
+  // A plan the owner granted, or what they pay for, whichever is higher: a comp Plus account that bought Ultra got Ultra
+  // charged and stayed on Plus.
+  const comp = profile?.comp_tier;
+  return comp && TIERS.indexOf(comp) > TIERS.indexOf(paid) ? comp : paid;
 }
 
 export function entitlementFor(profile: Profile | null, fallbackSubject?: string | null): Entitlement {

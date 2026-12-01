@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AppShell } from "@/components/shell/app-shell";
 import { DemoVideos } from "@/components/spool/demo-videos";
@@ -24,8 +25,12 @@ export async function generateMetadata({ params }: PageProps<"/s/[id]">): Promis
   };
 }
 
+/** Spool ids are UUIDs: anything else is a broken link, answered with a real 404 instead of an empty app shell. */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export default async function SpoolPage({ params }: PageProps<"/s/[id]">) {
   const { id } = await params;
+  if (id !== "demo" && !UUID.test(id)) notFound();
   return (
     <AppShell active="reels" workbench>
       {id === "demo" ? (

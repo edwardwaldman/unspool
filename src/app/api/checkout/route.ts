@@ -2,7 +2,7 @@ import { loadDocument } from "@/lib/access";
 import { tierOf } from "@/lib/credits";
 import { MAX_REELS, siteUrl, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
-import { CURRENCY, DEAL, dealActive, isBilling, isTier, PLANS, TRIAL, topupPack } from "@/lib/plans";
+import { CURRENCY, DEAL, dealActive, isBilling, isTier, PLANS, TIERS, TRIAL, topupPack } from "@/lib/plans";
 import { ensureCustomer, getStripe, priceIdFor, stripeConfigured, TAX_CODE, wrongStripeAccount } from "@/lib/stripe";
 import { getViewer } from "@/lib/viewer";
 
@@ -42,7 +42,8 @@ async function checkout(req: Request) {
   if (!viewer.userId || !viewer.profile) return error(401, "Sign in to continue.", { code: "auth" });
 
   const origin = siteUrl(new URL(req.url).origin);
-  const reel = Math.max(1, Math.min(MAX_REELS, Number(body.reel ?? 2)));
+  const asked = Number(body.reel ?? 2);
+  const reel = Math.max(1, Math.min(MAX_REELS, Number.isFinite(asked) ? Math.round(asked) : 2));
   // Only known pages: never an arbitrary redirect target.
   let returnPath = body.returnTo === "/studio" ? "/studio" : kind === "topup" ? "/profile" : "/studio";
   if (body.documentId) {
@@ -57,8 +58,13 @@ async function checkout(req: Request) {
   const stripe = getStripe();
   const current = tierOf(viewer.profile);
 
-  // Already subscribed: switching tiers happens on the existing subscription, prorated by Stripe.
-  if (kind !== "topup" && current !== "free") {
+  // Already subscribed: switching tiers happens on the existing subscription, prorated by Stripe. A plan the owner
+  // granted (no Stripe subscription) can still buy a higher tier: it goes through a new checkout below (it used to
+  // land silently on /profile).
+  const stripeSub = Boolean(viewer.profile.stripe_subscription_id && viewer.profile.stripe_customer_id);
+  const compOnly = !stripeSub && Boolean(viewer.profile.comp_tier);
+  const higher = TIERS.indexOf(tier) > TIERS.indexOf(current);
+  if (kind !== "topup" && current !== "free" && !(compOnly && kind === "subscription" && higher)) {
     if (kind === "trial" || (current === tier && (viewer.profile.billing_interval ?? "week") === billing) || !viewer.profile.stripe_subscription_id || !viewer.profile.stripe_customer_id) {
       return json({ url: `${origin}/profile` });
     }

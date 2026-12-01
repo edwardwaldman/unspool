@@ -16,7 +16,9 @@ export async function POST(req: Request) {
   if (code.length !== 6) return error(400, "Team codes are 6 digits.");
   // 20 tries a day per account: enough for typos, far too few to guess a code.
   const allowed = await claimUsage({ kind: "team_join", scope: "user", limit: 20, userId: viewer.userId });
-  if (allowed === false) return error(429, "Too many tries today. Ask your manager for the invite link.");
+  // Fails closed: a database hiccup must not lift the guessing limit.
+  if (allowed === null) return error(503, "Joining is briefly unavailable. Try again in a minute.");
+  if (!allowed) return error(429, "Too many tries today. Ask your manager for the invite link.");
   const db = adminClient();
   const { data: team } = await db.from("teams").select("id,name").eq("join_code", code).maybeSingle<{ id: string; name: string }>();
   if (!team) return error(404, "No team has that code. Check it with your manager.");

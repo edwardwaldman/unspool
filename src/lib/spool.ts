@@ -34,6 +34,12 @@ async function settleUploads(docs: DocumentRow[]) {
   for (const d of waiting) {
     const { data: files } = await db.storage.from("documents").list(d.id);
     if (d.file_path && files?.some((f) => `${d.id}/${f.name}` === d.file_path)) {
+      // A queued upload (free account past its free document) waits its turn, as /start would have made it.
+      if (d.queued) {
+        await db.from("documents").update({ status: "queued" }).eq("id", d.id).eq("status", "uploading");
+        Object.assign(d, { status: "queued" });
+        continue;
+      }
       const { data: moved } = await db.from("documents").update({ status: "uploaded" }).eq("id", d.id).eq("status", "uploading").select("id").maybeSingle();
       Object.assign(d, { status: "uploaded" });
       if (moved) await dispatch({ name: "process", documentId: d.id });

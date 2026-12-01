@@ -53,11 +53,23 @@ export async function freeDocumentUsed(userId: string) {
 }
 
 /**
- * A signed-out preview document was just attached to this account: move its upload from the network's
- * anonymous tally to the account, so it counts as the account's one free document.
+ * A signed-out preview document was just attached to this account: move ONE upload from the network's anonymous
+ * tally to the account, so it counts as the account's one free document. Moving every anonymous upload on the
+ * network took other people's previews too (school wifi), and with three on it the new account's first queued
+ * upload was refused ("You've queued today's uploads") straight after "make one free account to keep going".
  */
 export async function attachAnonymousUpload(userId: string, ipHash: string | null) {
   if (!ipHash) return;
+  const db = adminClient();
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-  await adminClient().from("usage_events").update({ user_id: userId }).eq("kind", "upload").is("user_id", null).eq("ip_hash", ipHash).gte("created_at", since);
+  const { data } = await db
+    .from("usage_events")
+    .select("id")
+    .eq("kind", "upload")
+    .is("user_id", null)
+    .eq("ip_hash", ipHash)
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (data?.[0]) await db.from("usage_events").update({ user_id: userId }).eq("id", data[0].id).is("user_id", null);
 }

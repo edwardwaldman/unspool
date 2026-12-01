@@ -42,6 +42,7 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
     ipHash: await clientIpHash(),
     documentId: id,
   });
+  if (allowed === null) return error(503, "Retrying is briefly unavailable. Try again in a minute.");
   if (!allowed) return error(429, "Too many retries for this document today. Try again tomorrow.", { code: "limit" });
 
   if (reprocess) {

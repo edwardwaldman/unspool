@@ -243,12 +243,14 @@ async function fitImage(buf: Buffer, mediaType: "image/png" | "image/jpeg" | "im
     const long = Math.max(meta.width ?? 0, meta.height ?? 0);
     if (buf.length <= MAX_BYTES && long <= 2400) return { data: buf, mediaType };
     for (const [size, quality] of [[2400, 82], [2000, 75], [1600, 70]] as const) {
-      const out = await sharp(buf).rotate().resize({ width: size, height: size, fit: "inside", withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toBuffer();
+      // Transparent areas go white, not black (dark notes exported on a transparent background came out unreadable).
+      const out = await sharp(buf).rotate().resize({ width: size, height: size, fit: "inside", withoutEnlargement: true }).flatten({ background: "#ffffff" }).jpeg({ quality, mozjpeg: true }).toBuffer();
       if (out.length <= MAX_BYTES) return { data: out, mediaType: "image/jpeg" as const };
     }
   } catch (err) {
     console.error("[extract] image resize failed", err);
   }
-  if (buf.length <= 5 * 1024 * 1024) return { data: buf, mediaType };
+  // Resizing failed: send it as it is only if it fits the AI service's 5 MB image limit once base64-encoded.
+  if (buf.length <= 3.75 * 1024 * 1024) return { data: buf, mediaType };
   throw new ExtractionError("We couldn't use this photo. Try a smaller or clearer one.");
 }

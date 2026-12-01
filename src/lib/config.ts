@@ -15,6 +15,8 @@ export type AcceptedExtension = (typeof ACCEPTED_EXTENSIONS)[number];
 
 export const LIMITS = {
   freeUploadsPerDay: Number(process.env.FREE_UPLOADS_PER_DAY ?? 3),
+  /** New free accounts' first documents per network a day (schools and carriers put many students on one address). */
+  freeFirstDocsPerNetwork: Number(process.env.FREE_FIRST_DOCS_PER_NETWORK ?? 6),
   subscriberUploadsPerDay: Number(process.env.SUBSCRIBER_UPLOADS_PER_DAY ?? 40),
   anonymousRetentionDays: 7,
   /** Retries (re-plan or re-generate) one document may trigger per 24 hours. */

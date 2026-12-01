@@ -27,6 +27,9 @@ export async function enforceContentRules(text: string, doc: { id: string; user_
   }
   if (!verdict || verdict.allowed) return;
   console.warn("[moderation] blocked", doc.id, verdict.category);
+  // A blank reply from the check is blocked but isn't a strike: it can be a hiccup, and three strikes pause uploads
+  // for a month.
+  if (verdict.category === "no answer") throw new ContentBlockedError(verdict.category);
   await adminClient()
     .from("usage_events")
     .insert({ kind: "content_blocked", user_id: doc.user_id, ip_hash: doc.ip_hash, document_id: doc.id })
@@ -39,7 +42,9 @@ export async function uploadsPaused(userId: string | null, ipHash: string | null
   if (!userId && !ipHash) return false;
   const since = new Date(Date.now() - STRIKE_DAYS * 24 * 3600e3).toISOString();
   let q = adminClient().from("usage_events").select("id", { count: "exact", head: true }).eq("kind", "content_blocked").gte("created_at", since);
-  q = userId ? q.eq("user_id", userId) : q.eq("ip_hash", ipHash!);
+  // Signed out: only signed-out strikes from this network (a signed-in account's strikes paused every visitor on
+  // the same school wifi).
+  q = userId ? q.eq("user_id", userId) : q.eq("ip_hash", ipHash!).is("user_id", null);
   const { count } = await q;
   return (count ?? 0) >= STRIKE_LIMIT;
 }
