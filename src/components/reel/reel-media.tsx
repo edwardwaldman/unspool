@@ -1,6 +1,7 @@
 "use client";
 
-import { Doodles, Guide } from "./people-2d";
+import { Guide } from "./people-2d";
+import { BackShapes } from "./back-shapes";
 import { AnimatePresence, MotionConfig, motion, useAnimationControls, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -150,10 +151,6 @@ export function ReelMedia({
             "radial-gradient(120% 70% at 50% 42%, color-mix(in srgb, var(--thread) 30%, #20343c) 0%, color-mix(in srgb, var(--thread) 10%, #111b20) 48%, #070b0d 100%)",
         }}
       />
-      {/* Light rays fanning out from behind the graphic, turning slowly while it plays (still on the held first frame). */}
-      <FxBox box={stageBox} guide={guide}>
-        <Rays spinning={live} />
-      </FxBox>
       {/* A fine dot grid drifting under everything: texture, so the dark never reads as an empty screen. */}
       <DotGrid drifting={live} />
       {/* A quick wipe in the reel's colour as each new beat lands, instead of a hard cut */}
@@ -184,11 +181,11 @@ export function ReelMedia({
       ) : (
         <>
       {!diagram && <ParticleField active={active && playing} pulse={pulse} />}
-      {/* Doodles around the edges (new ones each beat): a produced look rather than a lone box on black. */}
-      {/* Not behind people: a doodle beside a figure read as something they were holding or touching. */}
-      {stage && !stage.bare && stage.visual.type !== "people" && <Doodles seedKey={stageKey} />}
-      {/* Energy while it plays: light streaks sweeping the background, and a burst each time a new beat lands. */}
-      {active && playing && !still && <Streaks />}
+      {/* Shapes floating behind the graphic, kicked by every beat and key word (no constant beams: the turning rays and
+          sweeping streaks were the same light on screen the whole time). Faint behind people, so a shape beside a
+          figure never reads as something they're holding. */}
+      {stage && !stage.bare && <BackShapes seed={index} pulse={pulse} hit={hit} live={live} dim={stage.visual.type === "people"} />}
+      {/* A burst each time a new beat lands. */}
       {/* Centred on the graphic itself (with a guide, it sits above the person), not on the whole frame. */}
       <FxBox box={stageBox} guide={guide} z="z-[4]">
         {active && playing && !still && stage && !stage.bare && <BeatBurst key={`burst-${stageKey}`} />}
@@ -296,24 +293,6 @@ function BeatBurst() {
   );
 }
 
-/** Soft diagonal light streaks sweeping across the background on a loop, for motion behind every beat. */
-function Streaks() {
-  return (
-    <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden>
-      {[0, 1, 2].map((i) => (
-        <motion.span
-          key={i}
-          className="absolute -top-1/4 h-[150%] w-[22%] -rotate-[24deg]"
-          style={{ background: "linear-gradient(90deg, transparent, color-mix(in srgb, var(--thread) 12%, transparent), transparent)" }}
-          initial={{ left: "-40%" }}
-          animate={{ left: "130%" }}
-          transition={{ duration: 3.2 + i * 0.9, repeat: Infinity, delay: i * 1.3, ease: "easeInOut" }}
-        />
-      ))}
-    </div>
-  );
-}
-
 /** A small ring and a few sparks from behind the graphic as a key word is said. */
 function KeyHit() {
   return (
@@ -338,22 +317,6 @@ function KeyHit() {
           />
         );
       })}
-    </div>
-  );
-}
-
-/** Soft rays fanning out from behind the graphic (a stage light), slowly turning while the reel plays. */
-function Rays({ spinning }: { spinning: boolean }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
-      <div
-        className={`aspect-square w-[190%] shrink-0 rounded-full ${spinning ? "animate-[spin_48s_linear_infinite]" : ""}`}
-        style={{
-          background: "repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--thread) 13%, transparent) 0deg 7deg, transparent 7deg 22deg)",
-          maskImage: "radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 30%, transparent 62%)",
-          WebkitMaskImage: "radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 30%, transparent 62%)",
-        }}
-      />
     </div>
   );
 }
