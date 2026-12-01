@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, BellRing, X } from "lucide-react";
+import { Bell, MessageCircleMore, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -34,8 +34,9 @@ export function NotifyCard() {
   };
   return (
     <section className="relative flex items-start gap-3 rounded-[20px] border border-line bg-surface p-4" data-testid="notify-card">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-thread/15 text-thread" aria-hidden>
-        <BellRing size={19} strokeWidth={2.2} />
+      {/* Flat: a solid disc in the accent with a dark icon, no tinted glow. */}
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-thread text-[#08110e]" aria-hidden>
+        <MessageCircleMore size={20} strokeWidth={2.2} />
       </span>
       <div className="min-w-0 flex-1 pr-8">
         <div className="text-[15px] font-semibold text-ink">Get a ping when your reels are ready</div>
