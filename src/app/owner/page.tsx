@@ -21,7 +21,7 @@ export default async function OwnerPage() {
   // Signed in as the owner is enough; Face ID is only the way in when signed out (/owner/unlock).
   if (await ownerNeedsUnlock(viewer.realUserId)) redirect("/owner/unlock");
   return (
-    <AppShell active="none">
+    <AppShell active="none" noTopBar>
       <OwnerPanel />
     </AppShell>
   );

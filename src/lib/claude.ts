@@ -559,17 +559,18 @@ export async function checkContent(text: string): Promise<{ allowed: true } | { 
   if (!sample) return { allowed: true };
   const msg = await anthropic().messages.create({
     model: SCRIPT_MODEL,
-    max_tokens: 60,
+    max_tokens: 300,
     system: MODERATION_SYSTEM,
     messages: [{ role: "user", content: `<material>${sample}</material>` }],
   });
   // The model declining to read it at all is itself a sign it breaks the rules.
   if (msg.stop_reason === "refusal") return { allowed: false, category: "refused" };
-  const out = msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-  const json = out.match(/\{[\s\S]*\}/)?.[0];
-  if (!json) throw new Error(`content check: unreadable reply: ${out.slice(0, 120)}`);
-  const parsed = JSON.parse(json) as { allowed?: boolean; category?: string };
-  if (parsed.allowed === false) return { allowed: false, category: String(parsed.category ?? "content rules").slice(0, 80) };
-  if (parsed.allowed === true) return { allowed: true };
+  const out = msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("").trim();
+  // No answer at all came back on a slur typed as a topic: treat it as a refusal, not a crash ("Something went wrong").
+  if (!out) return { allowed: false, category: "no answer" };
+  // Read the verdict even from a reply cut short ({"allowed": true with no closing brace failed a gibberish topic).
+  const verdict = /"allowed"\s*:\s*(true|false)/i.exec(out)?.[1]?.toLowerCase();
+  if (verdict === "true") return { allowed: true };
+  if (verdict === "false") return { allowed: false, category: (/"category"\s*:\s*"([^"]{1,80})/.exec(out)?.[1] ?? "content rules").slice(0, 80) };
   throw new Error(`content check: unexpected reply: ${out.slice(0, 120)}`);
 }

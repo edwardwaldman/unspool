@@ -18,7 +18,7 @@ export default async function VisitPage({ params }: PageProps<"/owner/visit/[id]
   const visit = await visitById(id);
   if (!visit) notFound();
   return (
-    <AppShell active="none">
+    <AppShell active="none" noTopBar>
       <VisitDetail v={visit} />
     </AppShell>
   );

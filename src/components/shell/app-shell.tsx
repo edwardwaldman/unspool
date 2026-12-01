@@ -52,7 +52,10 @@ export function AppShell({
   children,
   feed = false,
   workbench = false,
+  noTopBar = false,
 }: {
+  /** No top bar at all (the owner panel has its own header). */
+  noTopBar?: boolean;
   active: NavKey;
   children: React.ReactNode;
   feed?: boolean;
@@ -107,6 +110,7 @@ export function AppShell({
       )}
 
       {/* Top bar: slides in once you scroll */}
+      {!noTopBar && (
       <header
         className={`fixed inset-x-0 top-0 z-40 h-16 ipad:h-20 items-center gap-8 border-b border-line bg-paper px-5 transition-transform duration-300 lg:px-10 ${
           feed || workbench ? `hidden lg:flex ${workbench ? "ipad:lg:hidden" : ""}` : "flex"
@@ -149,6 +153,7 @@ export function AppShell({
           ) : null}
         </div>
       </header>
+      )}
 
       {/* Content */}
       <main
