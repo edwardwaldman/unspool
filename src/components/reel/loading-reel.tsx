@@ -72,10 +72,8 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
   const pct = elapsed < target ? (elapsed / target) * 90 : Math.min(97, 90 + (elapsed - target) / 12);
   return (
     <div className="mt-3 max-w-[320px]" aria-live="off" data-testid="wait-clock">
-      <div className="h-2 overflow-hidden rounded-full bg-white/12">
-        <div className="h-full rounded-full bg-thread transition-[width] duration-500 ease-out" style={{ width: `${pct.toFixed(1)}%` }} />
-      </div>
-      <div className="mt-1.5 flex items-center gap-2 text-[12.5px] text-white/70">
+      {/* No bar (the owner's call): just how far along it is, with the jobs racing beside it. */}
+      <div className="flex items-center gap-2 text-[12.5px] text-white/70">
         <span className="shrink-0">{pct < 90 ? `${Math.round(pct)}% there` : "Almost there, bigger files take a little longer"}</span>
         <TaskTicker topic={topic} />
       </div>
