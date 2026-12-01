@@ -88,6 +88,16 @@ async function checkout(req: Request) {
     return json({ url: portal.url });
   }
 
+  // A plan whose last renewal failed (past due): fix the card and pay what's owed in the billing portal, rather than
+  // starting a second subscription next to the failing one (both could end up charging).
+  if (kind !== "topup" && viewer.profile.stripe_subscription_id && viewer.profile.stripe_customer_id) {
+    const old = await stripe.subscriptions.retrieve(viewer.profile.stripe_subscription_id).catch(() => null);
+    if (old && (old.status === "past_due" || old.status === "unpaid")) {
+      const portal = await stripe.billingPortal.sessions.create({ customer: viewer.profile.stripe_customer_id, return_url: `${origin}${returnPath}` });
+      return json({ url: portal.url });
+    }
+  }
+
   const customer = await ensureCustomer(viewer.profile, viewer.email);
   const metadata = { kind: kind === "trial" ? "subscription" : kind, tier, user_id: viewer.userId, document_id: body.documentId ?? "" };
 

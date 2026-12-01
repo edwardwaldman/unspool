@@ -317,8 +317,8 @@ export function planSwitchConfiguration(origin: string): Promise<string> {
           proration_behavior: "always_invoice" as const,
           schedule_at_period_end: { conditions: [{ type: "decreasing_item_amount" as const }, { type: "shortening_interval" as const }] },
           trial_update_behavior: "end_trial" as const,
-          // No switching while a payment is owed (a failed renewal): pay that first.
-          restrictions: { on_open_invoices: "block" as const },
+          // (No "restrictions": Stripe rejects that field on this account's API version. Someone with a failed payment
+          // isn't sent here anyway: they're free until it's paid, and checkout sends them to fix their card.)
         },
         subscription_cancel: { enabled: true, mode: "at_period_end" as const, proration_behavior: "none" as const },
         payment_method_update: { enabled: true },
