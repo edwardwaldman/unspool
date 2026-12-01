@@ -75,10 +75,12 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
         return (
           <span
             key={i}
-            className="mx-[0.13em] inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out"
+            // Key words get more room each side: they grow when spoken, and with the usual gap the growth ate the
+            // spaces round them ("Youraveragespeed").
+            className={`${variant === "spotlight" && w.color ? "mx-[0.24em]" : variant === "pop" ? "mx-[0.2em]" : "mx-[0.13em]"} inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out`}
             style={
               variant === "spotlight"
-                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.7, transform: isNow ? (w.color ? "scale(1.14) rotate(-2deg)" : "scale(1.04)") : undefined }
+                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.7, transform: isNow ? (w.color ? "scale(1.09) rotate(-2deg)" : "scale(1.03)") : undefined }
                 : variant === "clean"
                 ? { color: isNow ? "var(--thread)" : w.color ? COLOR_VAR[w.color] : "#fff", opacity: spoken ? 1 : 0.72 }
                 : variant === "karaoke"

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReelDTO, SpoolDTO } from "@/lib/spool-types";
 import { repairVisuals } from "@/lib/schema";
+import { markupWords } from "@/lib/markup";
 import { PlayIcon, VolumeIcon } from "../ui/icons";
 import { reelStyleVars } from "@/lib/reel-style";
 import { reelVars } from "./accent";
@@ -107,6 +108,10 @@ export function ReelView({
   const opening = pb.seg === 0;
   const muted = prefs.muted;
   const hits = useHitCount(script.headline, pb.segments[0]?.text ?? "", opening ? pb.words : [], opening ? fraction : 0);
+  // How many of this beat's key words (the yellow ones) have been said: each one lands a hit on the graphic, so
+  // the picture punches in time with the voice.
+  const keyWords = useMemo(() => markupWords(pb.segment.text).flatMap((w, i) => (w.color ? [i] : [])), [pb.segment.text]);
+  const keyHit = still || isQuiz ? 0 : keyWords.filter((i) => (pb.words[i] ?? 1) <= fraction).length;
   // Under the top chip (the demo layout: chip and wordmark on top, everything else is the scene).
   const below = top + 58;
   const heart = useDoubleTapHeart();
@@ -218,6 +223,7 @@ export function ReelView({
         still={still}
         muted={muted || preview}
         pulse={pb.seg}
+        hit={keyHit}
         videoUrl={pb.videoMode ? reel.videoUrl : undefined}
         videoRef={pb.videoRef}
         stageKey={stageKey}

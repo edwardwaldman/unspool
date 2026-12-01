@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowRight, Check, ChevronUp, X } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { MotionConfigContext, animate, motion, useReducedMotion } from "motion/react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { COLOR_VAR } from "@/lib/markup";
 import type { HighlightColor, Mood, ReelScript, SceneSpec, Visual } from "@/lib/schema";
 import { DIAGRAM_TYPES } from "@/lib/schema";
@@ -33,6 +33,35 @@ function colorOf(c: HighlightColor | undefined) {
 
 // Hyphenated words stay whole ("Oxygen-rich" broke as "Oxygen-" / "rich water" in big type): a non-breaking hyphen.
 const sentence = (t: string) => sentenceCase(t).replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2");
+
+/**
+ * "60 mph", "62%", "$4.2B", "1,200": the number counts up from zero as it lands, the rest of the text stays put.
+ * Years ("1969") and the held first frame (everything still) show the number as it is.
+ */
+function CountUp({ text }: { text: string }) {
+  const m = text.match(/^(\D*?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([^]*)$/);
+  const still = useContext(MotionConfigContext).reducedMotion === "always";
+  const reduce = useReducedMotion();
+  const target = m ? parseFloat((m[2] + (m[3] ?? "")).replace(/,/g, "")) : 0;
+  const year = Boolean(m && !m[3] && !m[2].includes(",") && target >= 1000 && target <= 2100);
+  const counts = Boolean(m) && !year && !still && !reduce && target > 0;
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!counts) return;
+    const c = animate(0, target, { duration: 0.9, ease: [0.2, 0.8, 0.2, 1], onUpdate: setN });
+    return () => c.stop();
+  }, [counts, target]);
+  if (!m || !counts) return <>{text}</>;
+  const decimals = m[3] ? m[3].length - 1 : 0;
+  const body = n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: m[2].includes(",") });
+  return (
+    <>
+      {m[1]}
+      <span className="tabular-nums">{body}</span>
+      {m[4]}
+    </>
+  );
+}
 
 function Tile({ name, size = 28, on = true, delay = 0, box = 56 }: { name: string; size?: number; on?: boolean; delay?: number; box?: number }) {
   return (
@@ -91,6 +120,15 @@ function BigWordVisual({ v }: { v: Extract<Visual, { type: "bigword" }> }) {
         // Shrinks with the frame width (the reel root is a size container) so long words never clip on phones.
         style={{ color: c, fontSize: `min(${long ? 48 : 68}px, ${(135 / Math.max(4, word.length)).toFixed(1)}cqw)`, ...TEXT_SHADOW }}
       >
+        {/* A highlighter stroke swiping in under the word just after it lands. */}
+        <motion.span
+          aria-hidden
+          className="absolute -inset-x-[6%] bottom-[4%] -z-10 h-[40%] -skew-x-12 rounded-[8px]"
+          style={{ background: "color-mix(in srgb, var(--thread) 30%, transparent)", originX: 0 }}
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ delay: 0.35, duration: 0.45, ease }}
+        />
         {word}
       </motion.div>
       {/* No sub, no pill (an empty glass box sat under the word when the normalizer dropped an echoed sub). */}
@@ -172,7 +210,7 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
       style={{ background: i === 1 ? "var(--thread)" : "#1c2622", color: i === 1 ? "#08110e" : "#fff" }}
     >
       <div className="whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ fontSize: Math.max(48, fig) }}>
-        {sentence(s.title)}
+        <CountUp text={sentence(s.title)} />
       </div>
       {s.sub.trim() && <div className="mt-2 text-[18px] font-medium leading-snug [text-wrap:balance]" style={{ opacity: 0.8 }}>{glue(sentence(s.sub))}</div>}
     </motion.div>
@@ -429,7 +467,7 @@ function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
         className="relative whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.04em]"
         style={{ color: c, fontSize: v.value.length <= 4 ? 96 : v.value.length <= 7 ? 76 : v.value.length <= 10 ? 58 : 44, ...TEXT_SHADOW }}
       >
-        {sentence(v.value)}
+        <CountUp text={sentence(v.value)} />
       </motion.div>
       <motion.div
         initial={{ opacity: 0 }}
