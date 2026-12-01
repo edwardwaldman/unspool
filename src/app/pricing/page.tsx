@@ -67,7 +67,7 @@ export default function PricingPage() {
         </div>
       </section>
       <p className="mt-6 text-[13px] text-muted">
-        Prices in USD, billed weekly or yearly (yearly shows its price per week). Monthly figures are approximate (52 weeks ÷ 12). Switch plans anytime in billing; Stripe prorates the change. A reel
+        Prices in USD, billed weekly or yearly (yearly shows its price per week). Monthly figures are approximate (52 weeks ÷ 12). Upgrade anytime: you pay the difference for the rest of your period at once. Downgrades start at the end of the period you&apos;ve paid for. All payments are final, no refunds. A reel
         that fails for good gives its credit back. Payments by Stripe; we never see your card.
       </p>
     </MarketingPage>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "The rules for using Unspool: accounts, your documents, AI-generated reels, share links, Pro features, the free plan, payments, subscriptions, refunds and disputes.",
 };
 
-const EFFECTIVE = "October 25, 2026";
+const EFFECTIVE = "December 1, 2026";
 const CONTACT = "hello@unspool.cc";
 const PRIVACY_CONTACT = "privacy@unspool.cc";
 
@@ -533,7 +533,9 @@ export default function TermsPage() {
               if you delete your account or it is closed for breaking these Terms.
             </li>
             <li>
-              <strong>Free trial.</strong> Each account can have one {TRIAL.days}-day free trial of Plus. A payment card is required. During the
+              <strong>Free trial.</strong> Each person can have one {TRIAL.days}-day free trial of Plus, and each payment card can be used for
+              one free trial only, across all accounts: if a card has already been used for a trial, a new subscription with it starts paid
+              straight away, without a trial. A payment card is required. During the
               trial you get Plus features with up to {TRIAL.maxReels} reels in total. Unless you cancel before the trial ends, it turns into a
               paid Plus subscription at {formatCents(PLANS.plus.priceCents)} per week and your card is charged then (<See id="promotions" />).
             </li>
@@ -549,9 +551,29 @@ export default function TermsPage() {
               date in the billing portal.
             </li>
             <li>
-              <strong>Changing plans.</strong> You can switch between Plus, Pro and Ultra at any time. Stripe prorates the change: you are
-              credited for the unused part of the old plan and charged for the rest of the period on the new one. Your credits for the period
-              change to match the new plan.
+              <strong>Changing plans.</strong> You can switch between Plus, Pro and Ultra, and between weekly and yearly billing, at any time
+              from the plans page; Stripe shows you the exact amount before you confirm.
+              <ul>
+                <li>
+                  <strong>Upgrading</strong> (to a higher plan) takes effect straight away. You pay the difference for the rest of your current
+                  billing period at once: the price of the new plan for the time left, less the part of your current plan you have already paid
+                  for and not used yet. The upgrade only happens once that payment goes through. Your credits for the period change to the new
+                  plan&apos;s straight away.
+                </li>
+                <li>
+                  <strong>Switching from weekly to yearly</strong> starts a new yearly period straight away; the unused part of your current
+                  week is counted towards the first yearly payment.
+                </li>
+                <li>
+                  <strong>Downgrading</strong> (to a lower plan, or from yearly to weekly) takes effect at the end of the billing period you have
+                  already paid for. Until then you keep your current plan and its credits; from then on you are charged the new price. Nothing is
+                  refunded or credited for the change.
+                </li>
+                <li>
+                  Switching during a free trial ends the trial, and the new plan is charged then. You can&apos;t switch while a payment is still
+                  owed (pay it first).
+                </li>
+              </ul>
             </li>
             <li>
               <strong>Cancelling.</strong> You can cancel at any time from your profile: choose &quot;Manage subscription&quot; to open the
@@ -566,9 +588,9 @@ export default function TermsPage() {
               account.
             </li>
             <li>
-              <strong>Failed payments.</strong> If a renewal payment fails, Stripe may retry it, and we may keep your access active for a short
-              time while it does. If payment still can&apos;t be collected, your subscription will end, and you remain responsible for any
-              amount owed.
+              <strong>Failed payments.</strong> If a renewal payment fails, your paid features stop until it is paid. Stripe may retry the
+              payment, and you can update your card in the billing portal; your plan comes back as soon as the payment goes through. If it still
+              can&apos;t be collected, your subscription ends, and you remain responsible for any amount owed.
             </li>
             <li>
               <strong>Price changes.</strong> We may change our prices. If we do, we will tell you in advance by email or in the app, and the new
@@ -577,7 +599,9 @@ export default function TermsPage() {
             </li>
             <li>
               <strong>Errors.</strong> If we make an obvious mistake in a price or a charge, we may correct it, cancel the order or charge the
-              correct amount, after telling you. If we overcharged you because of our error, we will return the difference.
+              correct amount, after telling you. If we charge you more than the price shown because of our own billing error (for example,
+              twice for the same thing), we will correct that charge. This is the only case where money goes back, apart from what the law
+              requires (<See id="refunds" />).
             </li>
           </ul>
           <LegalH3>Payment processing</LegalH3>
@@ -591,8 +615,8 @@ export default function TermsPage() {
 
         <Section id="refunds">
           <p>
-            <strong>All payments are final. We do not give refunds</strong>, in whole or in part, for any reason, unless the law where you live
-            requires us to. This covers every payment on Unspool, including:
+            <strong>No refunds. All payments are final and non-refundable.</strong> We do not give refunds, partial refunds, credits or
+            exchanges, for any reason, unless the law where you live requires us to. This covers every payment on Unspool, including:
           </p>
           <ul>
             <li>
@@ -611,8 +635,9 @@ export default function TermsPage() {
               document. You can see a free reel before paying, and AI output is never guaranteed (<See id="ai-output" />).
             </li>
             <li>
-              <strong>Plan changes, account deletion and account closure.</strong> Downgrading, deleting your account, or having it closed for
-              breaking these Terms doesn&apos;t entitle you to a refund.
+              <strong>Plan changes, account deletion and account closure.</strong> Downgrading (which takes effect at the end of the period
+              you have paid for), deleting your account, or having it closed for breaking these Terms doesn&apos;t entitle you to a refund or a
+              credit.
             </li>
             <li>
               <strong>Changes to the Service.</strong> Changes to features, limits, models, voices, formats or prices, temporary outages, or the
@@ -624,7 +649,8 @@ export default function TermsPage() {
             back that would otherwise apply ends once delivery begins, to the extent the law allows.
           </p>
           <p>
-            The only exception is where a refund is required by law. Nothing in these Terms takes away a right you have under the consumer law
+            The only exceptions are a refund the law requires and correcting our own billing error (see &quot;Errors&quot; in{" "}
+            <See id="paid-plans" />). Nothing in these Terms takes away a right you have under the consumer law
             that applies to you and can&apos;t be waived (for example, certain statutory rights of consumers in the European Union or the United
             Kingdom). If such a right applies, we will honour it to the extent the law requires and no further. To make a claim under such a
             right, email <Mail to={CONTACT} /> from the address on your account with the date of the charge.

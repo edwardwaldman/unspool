@@ -259,7 +259,7 @@ export function UpgradeSheet({ open, onClose, spool, usage, reel }: { open: bool
           {err}
         </p>
       )}
-      <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">Plan changes are prorated by Stripe. Top-up credits never expire.</p>
+      <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">Upgrades charge the difference at once; downgrades start next period. No refunds. Top-up credits never expire.</p>
     </Modal>
   );
 }

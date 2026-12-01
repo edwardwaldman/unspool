@@ -145,10 +145,12 @@ export function tierForPrice(price: Stripe.Price | null | undefined): Exclude<Ti
   return "plus";
 }
 
-/** Mirror a Stripe subscription onto the user's profile: status, tier and current period. */
-export async function syncSubscription(sub: Stripe.Subscription) {
-  const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
-  const active = ["active", "trialing", "past_due"].includes(sub.status);
+/** The profile fields a Stripe subscription maps to (pure: what syncSubscription writes). */
+export function subscriptionProfile(sub: Stripe.Subscription) {
+  // Only a paid (or trialing) subscription is premium. "past_due" (a renewal that failed) used to count too, so a card
+  // that couldn't pay kept every paid feature for as long as Stripe kept retrying (weeks), or for good if retries
+  // never end. Access comes back on its own as soon as the payment goes through (the subscription turns active).
+  const active = ["active", "trialing"].includes(sub.status);
   const tier = tierForPrice(sub.items.data[0]?.price);
   const update: Record<string, unknown> = {
     plan: active ? "sub" : "free",
@@ -160,6 +162,13 @@ export async function syncSubscription(sub: Stripe.Subscription) {
     billing_interval: sub.items.data[0]?.price?.recurring?.interval === "year" ? "year" : "week",
   };
   if (sub.trial_start) update.trial_used = true;
+  return { active, update };
+}
+
+/** Mirror a Stripe subscription onto the user's profile: status, tier and current period. */
+export async function syncSubscription(sub: Stripe.Subscription) {
+  const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
+  const { active, update } = subscriptionProfile(sub);
   const db = adminClient();
   const userId = sub.metadata?.user_id;
   // A late or retried event for an old, ended subscription must not downgrade the account's newer one.
@@ -199,6 +208,7 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
         ? await getStripe().subscriptions.retrieve(session.subscription)
         : session.subscription;
     await syncSubscription(sub);
+    if (sub.status === "trialing" && userId) await oneTrialPerCard(sub, userId);
     await db.from("purchases").upsert(
       { user_id: userId, document_id: documentId, kind, stripe_session_id: session.id, amount: session.amount_total, currency: session.currency },
       { onConflict: "stripe_session_id", ignoreDuplicates: true },
@@ -232,4 +242,100 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
     }
   }
   return { fulfilled: true, kind, documentId };
+}
+
+/**
+ * One free trial per payment card, across accounts. A new account (new email, new Stripe customer) used to get a new
+ * trial with the same card, again and again, including an empty prepaid card that passes Stripe's $0 card check but
+ * can never pay. The card's fingerprint (the same for the same card number, whoever adds it) is recorded with the
+ * first account that trialled with it; a second account trialling with it has its trial ended on the spot, so the first
+ * week is charged now - and if the card can't pay, the subscription isn't paid and the account gets nothing.
+ */
+async function oneTrialPerCard(sub: Stripe.Subscription, userId: string) {
+  const stripe = getStripe();
+  let fingerprint: string | null | undefined = null;
+  try {
+    const ref = sub.default_payment_method;
+    let pm = typeof ref === "string" ? await stripe.paymentMethods.retrieve(ref) : ref;
+    if (!pm) {
+      const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
+      const c = await stripe.customers.retrieve(customerId, { expand: ["invoice_settings.default_payment_method"] });
+      const def = "deleted" in c && c.deleted ? null : c.invoice_settings?.default_payment_method;
+      pm = typeof def === "string" ? await stripe.paymentMethods.retrieve(def) : (def ?? null);
+    }
+    fingerprint = pm?.card?.fingerprint;
+  } catch (err) {
+    console.error("[stripe] trial card check failed", sub.id, err);
+    return;
+  }
+  // Not a card (a wallet or bank method Stripe gives no fingerprint for): nothing to compare.
+  if (!fingerprint) return;
+  const db = adminClient();
+  const { error } = await db.from("trial_cards").insert({ fingerprint, user_id: userId, subscription_id: sub.id });
+  if (!error) return;
+  if (error.code !== "23505") {
+    console.error("[stripe] trial card not saved", error);
+    return;
+  }
+  const { data: first } = await db.from("trial_cards").select("user_id").eq("fingerprint", fingerprint).maybeSingle<{ user_id: string }>();
+  if (!first || first.user_id === userId) return;
+  console.warn("[stripe] second trial on the same card: ending the trial now", sub.id);
+  const ended = await stripe.subscriptions.update(sub.id, { trial_end: "now", proration_behavior: "none" });
+  await syncSubscription(ended);
+}
+
+/**
+ * The billing portal setup used for switching plans (never the account's default one, which only cancels and updates
+ * cards). Upgrades take effect at once and charge the difference for the rest of the period straight away, and the
+ * switch only happens once that payment goes through. Downgrades (a cheaper plan, or yearly to weekly) wait until the
+ * end of the period already paid for. Switching ends a free trial (the new plan is charged then). Nothing is ever
+ * refunded or credited back: cancelling stops renewal at the end of the period.
+ * Made once and found again by its metadata; refreshed when the plans or prices change (PLAN_SWITCH_VERSION).
+ */
+const PLAN_SWITCH = "unspool_plan_switch";
+const PLAN_SWITCH_VERSION = "1";
+let planSwitch: Promise<string> | null = null;
+export function planSwitchConfiguration(origin: string): Promise<string> {
+  planSwitch ??= (async () => {
+    const stripe = getStripe();
+    // Every paid plan, weekly and yearly (missing prices are created, as checkout would).
+    const ids = await Promise.all(PAID_TIERS.flatMap((t) => (["week", "year"] as const).map((b) => priceIdFor(t, b))));
+    const byProduct = new Map<string, string[]>();
+    for (const id of ids) {
+      const price = await stripe.prices.retrieve(id);
+      const product = typeof price.product === "string" ? price.product : price.product.id;
+      byProduct.set(product, [...(byProduct.get(product) ?? []), id]);
+    }
+    const params = {
+      name: "Unspool plan switch",
+      business_profile: { privacy_policy_url: `${origin}/privacy`, terms_of_service_url: `${origin}/terms` },
+      features: {
+        subscription_update: {
+          enabled: true,
+          default_allowed_updates: ["price" as const],
+          products: [...byProduct].map(([product, prices]) => ({ product, prices })),
+          proration_behavior: "always_invoice" as const,
+          schedule_at_period_end: { conditions: [{ type: "decreasing_item_amount" as const }, { type: "shortening_interval" as const }] },
+          trial_update_behavior: "end_trial" as const,
+          // No switching while a payment is owed (a failed renewal): pay that first.
+          restrictions: { on_open_invoices: "block" as const },
+        },
+        subscription_cancel: { enabled: true, mode: "at_period_end" as const, proration_behavior: "none" as const },
+        payment_method_update: { enabled: true },
+        invoice_history: { enabled: true },
+      },
+      metadata: { purpose: PLAN_SWITCH, version: PLAN_SWITCH_VERSION, prices: ids.join(",").slice(0, 490) },
+    };
+    const list = await stripe.billingPortal.configurations.list({ active: true, limit: 100 });
+    const found = list.data.find((c) => c.metadata?.purpose === PLAN_SWITCH);
+    if (found) {
+      if (found.metadata?.version === PLAN_SWITCH_VERSION && found.metadata?.prices === params.metadata.prices) return found.id;
+      return (await stripe.billingPortal.configurations.update(found.id, params)).id;
+    }
+    return (await stripe.billingPortal.configurations.create(params)).id;
+  })().catch((err) => {
+    planSwitch = null;
+    throw err;
+  });
+  return planSwitch;
 }

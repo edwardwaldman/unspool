@@ -3,14 +3,14 @@ import { tierOf } from "@/lib/credits";
 import { MAX_REELS, siteUrl, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { CURRENCY, DEAL, dealActive, isBilling, isTier, PLANS, TIERS, TRIAL, topupPack } from "@/lib/plans";
-import { ensureCustomer, getStripe, priceIdFor, stripeConfigured, TAX_CODE, wrongStripeAccount } from "@/lib/stripe";
+import { ensureCustomer, planSwitchConfiguration, getStripe, priceIdFor, stripeConfigured, TAX_CODE, wrongStripeAccount } from "@/lib/stripe";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
 /**
- * kind "subscription" + tier: subscribe, or switch an existing subscription in the billing portal
- * (Stripe prorates the upgrade/downgrade). kind "trial": the one 1-day Plus trial (card required).
+ * kind "subscription" + tier: subscribe, or switch an existing subscription in the billing portal (upgrades charge the
+ * difference at once, downgrades wait for the end of the paid period; see planSwitchConfiguration). kind "trial": the one 1-day Plus trial (card required).
  * kind "topup": a one-time pack of reel credits that never expire.
  */
 export async function POST(req: Request) {
@@ -70,8 +70,14 @@ async function checkout(req: Request) {
     }
     const sub = await stripe.subscriptions.retrieve(viewer.profile.stripe_subscription_id);
     const item = sub.items.data[0];
+    // A switch already scheduled for the end of the period (an earlier downgrade) is dropped first, so the plan they pick
+    // now is the one that counts and the portal can change the subscription.
+    const scheduled = typeof sub.schedule === "string" ? sub.schedule : sub.schedule?.id;
+    if (scheduled) await stripe.subscriptionSchedules.release(scheduled).catch((err) => console.warn("[checkout] schedule not released", err));
     const portal = await stripe.billingPortal.sessions.create({
       customer: viewer.profile.stripe_customer_id,
+      // Upgrades charge the difference at once, downgrades wait for the end of the paid period, no refunds or credits.
+      configuration: await planSwitchConfiguration(origin),
       return_url: `${origin}${returnPath}`,
       flow_data: {
         type: "subscription_update_confirm",
