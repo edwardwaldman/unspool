@@ -25,13 +25,17 @@ export async function startCheckout(req: CheckoutRequest, documentId?: string, r
   return body.error ?? "Couldn't open checkout.";
 }
 
-/** Ask the server to unlock more reels of a document, then tell open spools to refetch. */
-export async function unlockReels(documentId: string, mode: "free" | "credits") {
+/**
+ * Ask the server to unlock more reels of a document, then tell open spools to refetch. Never throws: a dropped
+ * connection comes back as an error result, so no caller is left on its spinner.
+ */
+export async function unlockReels(documentId: string, mode: "free" | "credits"): Promise<{ status?: string; granted?: number; error?: string }> {
   const res = await fetch(`/api/documents/${documentId}/unlock`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ mode }),
-  });
+  }).catch(() => null);
+  if (!res) return { status: "error", granted: 0, error: "No connection. Check your internet and try again." };
   const body = (await res.json().catch(() => ({}))) as { status?: string; granted?: number; error?: string };
   window.dispatchEvent(new Event("unspool:reload"));
   return res.ok ? body : { status: "error", granted: 0, error: body.error };

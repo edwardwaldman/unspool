@@ -23,13 +23,20 @@ function signature(r: ReelDTO) {
  * video URLs each time; handing the player new URLs every 2 s restarted the reel being watched while the rest
  * of the document was still generating.
  */
+/** When each reel object was first handed to the player. Its signed links expire after a few hours, so a kept object
+ * is swapped for the fresh one after a while (the player keys on content, so swapping doesn't restart anything). */
+const born = new WeakMap<ReelDTO, number>();
+const RESIGN_MS = 45 * 60e3;
+
 function keepStable(prev: SpoolDTO | null, next: SpoolDTO): SpoolDTO {
+  next.reels.forEach((r) => born.set(r, Date.now()));
   if (!prev || prev.id !== next.id) return next;
   const old = new Map(prev.reels.map((r) => [r.id, r]));
   let same = prev.reels.length === next.reels.length;
   const reels = next.reels.map((r, i) => {
     const o = old.get(r.id);
-    const keep = o && signature(o) === signature(r) ? o : r;
+    const fresh = o && Date.now() - (born.get(o) ?? 0) < RESIGN_MS;
+    const keep = o && fresh && signature(o) === signature(r) ? o : r;
     if (keep !== prev.reels[i]) same = false;
     return keep;
   });
@@ -82,6 +89,18 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
   }, [id, nonce]);
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
+  // Back to a tab left open a long time (polling stopped once the reels were made): fetch again for fresh links.
+  const loadedAt = useRef(0);
+  useEffect(() => {
+    if (spool) loadedAt.current = Date.now();
+  }, [spool]);
+  useEffect(() => {
+    const onVis = () => {
+      if (!document.hidden && loadedAt.current && Date.now() - loadedAt.current > RESIGN_MS) reload();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [reload]);
   // Unlocks (free drip, credits) ask every open spool to refetch.
   useEffect(() => {
     window.addEventListener("unspool:reload", reload);

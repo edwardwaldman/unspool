@@ -21,10 +21,21 @@ let holder: object | null = null;
 let gen = 0;
 const line = { gen: 0, src: "", started: false, ended: false, failed: false, duration: 0, seekTo: 0 };
 let unlocked = false;
+let unlocking = false;
+/** We paused it (or are about to swap clips): a "pause" event now is ours, not the phone's. */
+let pausedByUs = false;
+/** Told when something outside the page pauses the line (AirPods, lock screen, a call), so the reel shows paused. */
+let interrupted: (() => void) | null = null;
 
+const GESTURES = ["pointerup", "touchend", "click", "keydown"] as const;
 function onGesture() {
   unlockVoice();
-  for (const t of ["pointerup", "touchend", "click", "keydown"]) window.removeEventListener(t, onGesture, true);
+}
+/** The channel has really played (a tap's play() went through): stop listening for taps. */
+function markUnlocked() {
+  if (unlocked) return;
+  unlocked = true;
+  if (typeof window !== "undefined") for (const t of GESTURES) window.removeEventListener(t, onGesture, true);
 }
 
 function channel(): HTMLAudioElement | null {
@@ -43,6 +54,13 @@ function channel(): HTMLAudioElement | null {
   a.addEventListener("error", () => {
     if (mine() && line.src !== SILENT) line.failed = true;
   });
+  // Paused by something outside the page (AirPods tap or removal, Control Center, a call, the play/pause key): tell
+  // the reel, or it went on "playing" a frozen line. The natural end fires "pause" too: that's not an interruption.
+  a.addEventListener("pause", () => {
+    if (!a.paused || pausedByUs || a.ended || !holder || !mine() || line.src === SILENT) return;
+    if (line.duration > 0 && a.currentTime >= line.duration - 0.15) return;
+    interrupted?.();
+  });
   a.addEventListener("loadedmetadata", () => {
     if (!mine()) return;
     if (Number.isFinite(a.duration) && a.duration > 0) line.duration = a.duration;
@@ -54,7 +72,7 @@ function channel(): HTMLAudioElement | null {
   el = a;
   // The first tap (or key press) anywhere unlocks the channel for every reel after it. pointerdown doesn't count
   // as a tap for media on iOS; pointerup / touchend / click do.
-  for (const t of ["pointerup", "touchend", "click", "keydown"]) window.addEventListener(t, onGesture, true);
+  for (const t of GESTURES) window.addEventListener(t, onGesture, true);
   return a;
 }
 
@@ -66,24 +84,33 @@ export function prepareVoice() {
 /** Call inside a tap: lets the channel (and the phone's own voice) play later without another tap. */
 export function unlockVoice() {
   const a = channel();
-  if (!a || unlocked) return;
-  unlocked = true;
+  if (!a || unlocked || unlocking) return;
   try {
     if ("speechSynthesis" in window) window.speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(" "), { volume: 0 }));
   } catch {}
   // Something is already playing on it: it's allowed to play, leave it alone.
-  if (!a.paused) return;
-  // A real silent clip, played with sound on: never a real line played "muted" (iOS let those be heard).
+  if (!a.paused) return markUnlocked();
+  // A real silent clip, played with sound on: never a real line played "muted" (iOS let those be heard). Only a play
+  // that goes through counts: a swipe's touchend isn't a tap to iOS, and the next real tap must get its turn.
   const g = ++gen;
   holder = null;
   Object.assign(line, { gen: g, src: SILENT, started: false, ended: false, failed: false, duration: 0, seekTo: 0 });
   a.muted = false;
+  pausedByUs = false;
   a.src = SILENT;
+  unlocking = true;
   a.play()
     .then(() => {
-      if (gen === g) a.pause();
+      markUnlocked();
+      if (gen === g) {
+        pausedByUs = true;
+        a.pause();
+      }
     })
-    .catch(() => undefined);
+    .catch(() => undefined)
+    .finally(() => {
+      unlocking = false;
+    });
 }
 
 export type VoiceOpts = { muted: boolean; rate: number };
@@ -92,12 +119,20 @@ export type VoiceOpts = { muted: boolean; rate: number };
  * Start a line from `at` seconds (0 = the top) for reel `who`. Returns the line's id for clock()/carryOn().
  * `refused` gets play()'s rejection (autoplay blocked, unplayable clip) unless a newer line has replaced it.
  */
-export function speak(who: object, url: string, o: VoiceOpts & { at?: number }, refused?: (err: DOMException) => void): number {
+export function speak(
+  who: object,
+  url: string,
+  o: VoiceOpts & { at?: number },
+  refused?: (err: DOMException) => void,
+  onInterrupt?: () => void,
+): number {
   const a = channel();
   if (!a) return 0;
   const src = playable(url);
   const g = ++gen;
   holder = who;
+  interrupted = onInterrupt ?? null;
+  pausedByUs = false;
   const same = a.getAttribute("src") === src && !line.failed;
   Object.assign(line, { gen: g, src, started: same, ended: false, failed: false, duration: same ? line.duration : 0, seekTo: 0 });
   a.muted = o.muted;
@@ -112,9 +147,11 @@ export function speak(who: object, url: string, o: VoiceOpts & { at?: number }, 
   }
   // Loading a new clip resets the rate to the default one, so set it after.
   a.playbackRate = o.rate;
-  a.play().catch((err: DOMException) => {
-    if (gen === g && err?.name !== "AbortError") refused?.(err);
-  });
+  a.play()
+    .then(markUnlocked)
+    .catch((err: DOMException) => {
+      if (gen === g && err?.name !== "AbortError") refused?.(err);
+    });
   return g;
 }
 
@@ -127,10 +164,14 @@ export function carryOn(who: object, g: number, o: VoiceOpts, refused?: (err: DO
   if (!a || !holds(who, g) || line.failed || line.ended) return false;
   a.muted = o.muted;
   a.playbackRate = o.rate;
-  if (a.paused)
-    a.play().catch((err: DOMException) => {
-      if (gen === g && err?.name !== "AbortError") refused?.(err);
-    });
+  if (a.paused) {
+    pausedByUs = false;
+    a.play()
+      .then(markUnlocked)
+      .catch((err: DOMException) => {
+        if (gen === g && err?.name !== "AbortError") refused?.(err);
+      });
+  }
   return true;
 }
 
@@ -143,14 +184,19 @@ export function tune(who: object, g: number, o: VoiceOpts) {
 
 /** Pause reel `who`'s line if it's the one on the channel. */
 export function hush(who: object) {
-  if (el && holder === who && !el.paused) el.pause();
+  if (el && holder === who && !el.paused) {
+    pausedByUs = true;
+    el.pause();
+  }
 }
 
 /** Reel `who` is done with the channel (left the screen, unmounted). */
 export function release(who: object) {
   if (holder !== who) return;
+  pausedByUs = true;
   el?.pause();
   holder = null;
+  interrupted = null;
 }
 
 /**
@@ -159,10 +205,10 @@ export function release(who: object) {
  */
 export function clock(who: object, g: number) {
   const a = el;
-  if (!a || !holds(who, g)) return { live: false, t: 0, ended: false, failed: false, duration: 0 };
+  if (!a || !holds(who, g)) return { live: false, started: false, t: 0, ended: false, failed: false, duration: 0 };
   const t = line.started ? a.currentTime : 0;
   const ended = line.ended || (line.started && (a.ended || (line.duration > 0 && t >= line.duration - 0.02)));
-  return { live: true, t, ended, failed: line.failed, duration: line.duration };
+  return { live: true, started: line.started, t, ended, failed: line.failed, duration: line.duration };
 }
 
 // ---- Clip cache: each clip fetched once into a blob, keyed by its file path (signed URLs change per request).

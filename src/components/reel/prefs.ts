@@ -47,7 +47,9 @@ export function setPrefs(patch: Partial<Prefs>) {
   load();
   state = { ...state, ...patch };
   try {
-    window.localStorage.setItem(KEY, JSON.stringify({ ...state, autoMuted: undefined }));
+    // A mute the browser forced (autoplay with sound blocked) isn't the person's choice: never save it, or every later
+    // visit started muted with no "tap for sound" hint (the hint only shows for an automatic mute).
+    window.localStorage.setItem(KEY, JSON.stringify({ ...state, muted: state.autoMuted ? false : state.muted, autoMuted: undefined, boost: undefined }));
   } catch {
     // ignore
   }

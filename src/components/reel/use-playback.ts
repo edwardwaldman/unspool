@@ -153,6 +153,8 @@ export function usePlayback(opts: {
    * written to `window.__reelMarks` so the recorder can lay the voiceover under the frames.
    */
   record?: boolean;
+  /** The rendered video failed to load or play: the caller falls back to the animated reel. */
+  onVideoError?: () => void;
 }): Playback {
   const { script, active, silent, hold, record } = opts;
   // The spool page polls while later reels are still being made, and every poll hands over a new audio object with
@@ -204,12 +206,18 @@ export function usePlayback(opts: {
   const [me] = useState(() => ({}));
   /** Each segment's clip URL (null: no clip, or it failed - that segment runs on the silent clock). */
   const clips = useRef<(string | null)[]>([]);
-  /** The id of the line this reel last started on the channel. */
+  /** The id of the line this reel last started on the channel, which segment it is, and when it was asked to start. */
   const line = useRef(0);
+  const lineSeg = useRef(-1);
+  const lineAskedAt = useRef(0);
   const activeRef = useRef(active);
   useEffect(() => {
     activeRef.current = active;
   }, [active]);
+  const onVideoErrorRef = useRef(opts.onVideoError);
+  useEffect(() => {
+    onVideoErrorRef.current = opts.onVideoError;
+  }, [opts.onVideoError]);
   const onEndedRef = useRef(opts.onEnded);
   useEffect(() => {
     onEndedRef.current = opts.onEnded;
@@ -249,15 +257,30 @@ export function usePlayback(opts: {
   }));
   const render = useCallback(() => setSnap(snapshot()), [snapshot]);
 
-  // Fetch every clip as soon as the reel is mounted (the feed mounts neighbours too), so each line starts at once.
+  // The engine starts over only when the reel itself changes (a new script). A change to its audio (a poll with
+  // re-signed links, a voice repair landing) used to reset it mid-play without restarting it: a frozen, silent reel.
+  const initialRef = useRef(initialDurations);
   useEffect(() => {
-    engine.current = freshEngine([...initialDurations]);
+    initialRef.current = initialDurations;
+  }, [initialDurations]);
+  useEffect(() => {
+    engine.current = freshEngine([...initialRef.current]);
     prepareVoice();
-    const urls = segments.map((s) => (videoMode || record ? null : (audio?.[s.key]?.url ?? null)));
+    return () => release(me);
+  }, [segments, me]);
+  // Each segment's clip, always from the latest links (the first ones expire after a few hours), fetched ahead as
+  // soon as the reel is mounted (the feed mounts neighbours too) so each line starts at once.
+  const latestAudio = opts.audio;
+  useEffect(() => {
+    const urls = segments.map((s) => (videoMode || record || silent ? null : (latestAudio?.[s.key]?.url ?? null)));
     urls.forEach((u) => u && prefetchClip(u));
     clips.current = urls;
-    return () => release(me);
-  }, [segments, audio, initialDurations, videoMode, record, me]);
+    // Better length estimates for the segments still to come (the one playing keeps its own clock).
+    const e = engine.current;
+    initialDurations.forEach((d, i) => {
+      if (!e.playing || i > e.seg) e.durations[i] = d;
+    });
+  }, [segments, latestAudio, initialDurations, videoMode, record, silent]);
 
   /** A phone refused to start sound without a tap: stop the clock at the start and wait for one. */
   const block = useCallback(() => {
@@ -284,6 +307,15 @@ export function usePlayback(opts: {
     e.playing = false;
     render();
   }, [stopAll, render]);
+
+  /** Something outside the page paused the line (AirPods, lock screen, a call): show the reel paused, a tap carries on. */
+  const interrupt = useCallback(() => {
+    const e = engine.current;
+    if (!e.playing) return;
+    e.playing = false;
+    e.pausedAt = performance.now();
+    render();
+  }, [render]);
 
   /** What to do when the channel refuses to start segment i's line. */
   const refusedFor = useCallback(
@@ -327,12 +359,14 @@ export function usePlayback(opts: {
             setPrefs({ muted: true, autoMuted: true });
             v.muted = true;
             v.play().catch(() => undefined);
-          }
+          } else if (err?.name !== "NotAllowedError" && err?.name !== "AbortError") onVideoErrorRef.current?.();
         });
         return;
       }
       if (url) {
-        line.current = speak(me, url, { muted: p.muted, rate: rateOf(p) }, refusedFor(i));
+        line.current = speak(me, url, { muted: p.muted, rate: rateOf(p) }, refusedFor(i), interrupt);
+        lineSeg.current = i;
+        lineAskedAt.current = performance.now();
         return;
       }
       if (!silent && !record && voiceless && p.deviceVoice && !p.muted && canSpeak()) {
@@ -350,7 +384,7 @@ export function usePlayback(opts: {
         window.speechSynthesis.speak(u);
       }
     },
-    [segments, silent, record, vt, block, yieldSound, voiceless, me, refusedFor],
+    [segments, silent, record, vt, block, yieldSound, voiceless, me, refusedFor, interrupt],
   );
 
   const startSeg = useCallback(
@@ -360,6 +394,7 @@ export function usePlayback(opts: {
       e.seg = i;
       e.t = 0;
       e.speechDone = false;
+      lineSeg.current = -1;
       if (record) recordMark(i, segments[i].key);
       if (e.playing) playClip(i);
       render();
@@ -459,8 +494,18 @@ export function usePlayback(opts: {
       }
       const dur = e.durations[e.seg];
       let done = false;
-      if (clips.current[e.seg]) {
+      // Only once this segment's line has been started (a clip that arrives mid-segment waits for the next one).
+      if (clips.current[e.seg] && lineSeg.current === e.seg) {
         const c = clock(me, line.current);
+        if (c.live && !c.started && !c.failed && now - lineAskedAt.current > 8000) {
+          // Asked to start 8 s ago and still nothing (a load that stalls without an error): carry on without the
+          // voice for this segment rather than sit frozen.
+          hush(me);
+          clips.current[e.seg] = null;
+          e.t = 0;
+          render();
+          return;
+        }
         if (!c.live) {
           // The channel moved on to another reel's line: this reel is paused (a tap carries on from here).
           e.playing = false;
@@ -536,11 +581,20 @@ export function usePlayback(opts: {
   const carryOnLine = useCallback(() => {
     const e = engine.current;
     const url = clips.current[e.seg];
-    if (!url) return;
+    // The line has said its part (the quiz is waiting for an answer, or the segment is about to move on): nothing
+    // to carry on. Restarting it re-read the whole question over the countdown.
+    if (!url || e.quiz.waiting || e.ended) return;
+    if (lineSeg.current === e.seg) {
+      const c = clock(me, line.current);
+      if (c.live && c.ended) return;
+    }
     const o = { muted: silent || getPrefs().muted, rate: rateOf(getPrefs()) };
     if (!silent && !record) claimSound(yieldSound);
-    if (!carryOn(me, line.current, o, refusedFor(e.seg))) line.current = speak(me, url, { ...o, at: e.t }, refusedFor(e.seg));
-  }, [me, silent, record, yieldSound, refusedFor]);
+    lineAskedAt.current = performance.now();
+    if (lineSeg.current === e.seg && carryOn(me, line.current, o, refusedFor(e.seg))) return;
+    line.current = speak(me, url, { ...o, at: e.t }, refusedFor(e.seg), interrupt);
+    lineSeg.current = e.seg;
+  }, [me, silent, record, yieldSound, refusedFor, interrupt]);
 
   const toggle = useCallback(() => {
     const e = engine.current;
@@ -600,6 +654,36 @@ export function usePlayback(opts: {
     // Inside the tap: carry on with the new mute state (restarting the line here if the channel moved on).
     if (clips.current[e.seg]) carryOnLine();
   }, [toggle, vt, carryOnLine]);
+
+  // The tab or app goes to the background: pause where it is, carry on when it's back. Frames stop in a hidden tab,
+  // so the quiz countdown timed out at once on return and lines ended with nothing to start the next one.
+  const hiddenHeld = useRef(false);
+  useEffect(() => {
+    if (!active) return;
+    const onVis = () => {
+      const e = engine.current;
+      if (document.hidden) {
+        if (e.playing && !e.ended) {
+          hiddenHeld.current = true;
+          toggle();
+        }
+      } else if (hiddenHeld.current) {
+        hiddenHeld.current = false;
+        if (!e.playing && !e.ended) toggle();
+      }
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [active, toggle]);
+
+  // A rendered video that can't load (expired link, deleted file, network): fall back to the animated reel.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!vt || !v) return;
+    const onErr = () => onVideoErrorRef.current?.();
+    v.addEventListener("error", onErr);
+    return () => v.removeEventListener("error", onErr);
+  }, [vt, active]);
 
   // A sheet over the reel pauses it in place; closing it carries on from there.
   const held = useRef(false);

@@ -734,7 +734,8 @@ export function Workbench({
                 <ReelSlot
                   item={it}
                   upload={i === 0 ? upload ?? null : null}
-                  active={i === cur && !paywall && !moreOpen && !shareOpen && !onPlayGate}
+                  active={i === cur && !onPlayGate}
+                  held={i === cur && (paywall || moreOpen || shareOpen)}
                   onPlayGate={onPlayGate}
                   trialEligible={Boolean(viewer?.usage?.trialEligible)}
                   onScreen={i === cur}
@@ -744,8 +745,9 @@ export function Workbench({
                   onUnlock={() => setPaywall(true)}
                   onMore={() => setMoreOpen(true)}
                   onShare={() => setShareOpen(true)}
-                  onEnded={() => {
-                    if (i + 1 < items.length) setTimeout(() => select(i + 1, { paywall: true }), 900);
+                  onEnded={() => {}}
+                  onAdvance={() => {
+                    if (i + 1 < items.length) select(i + 1, { paywall: true });
                   }}
                 />
               )}

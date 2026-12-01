@@ -38,14 +38,20 @@ export function ReelSlot({
   onUnlock,
   onMore,
   onEnded,
+  onAdvance,
   onShare,
   onPlayGate,
   trialEligible = false,
   unlockAll,
+  held = false,
 }: {
   item: FeedItem;
   upload: UploadState | null;
   active: boolean;
+  /** A sheet or pop-up is over the reel on screen: it pauses where it is (and carries on when it closes). */
+  held?: boolean;
+  /** The reel ended and stayed ended for a moment: move on to the next one. */
+  onAdvance?: () => void;
   /** The reel on screen, even while a sheet over it pauses it (it keeps its 3D scene). */
   onScreen?: boolean;
   total: number;
@@ -63,14 +69,15 @@ export function ReelSlot({
   trialEligible?: boolean;
 }) {
   const r = item.reel;
-  if (!r || (!r.locked && r.status !== "ready")) {
-    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r?.index ?? 1} failed={r?.status === "failed"} onRetry={onRetry} bottomInset={bottomInset} />;
+  // A ready reel with no script (a broken row) shows as failed with a retry, instead of crashing the whole feed.
+  if (!r || (!r.locked && (r.status !== "ready" || !r.script))) {
+    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r?.index ?? 1} failed={r?.status === "failed" || (r?.status === "ready" && !r.script)} onRetry={onRetry} bottomInset={bottomInset} />;
   }
   if (r.locked) {
     const s = item.spool;
-    return <LockedReel reel={r} total={total} bottomInset={bottomInset} topInset={topInset} onUnlock={onUnlock} gateOpen={onScreen && !active} trialEligible={trialEligible} freeAt={s ? freeAtFor(r.index, s.freeReels, s.nextFreeUnlockAt) : null} />;
+    return <LockedReel reel={r} total={total} bottomInset={bottomInset} topInset={topInset} onUnlock={onUnlock} gateOpen={onScreen && (!active || held)} trialEligible={trialEligible} freeAt={s ? freeAtFor(r.index, s.freeReels, s.nextFreeUnlockAt) : null} />;
   }
-  return <ReelView spool={item.spool!} reel={r} active={active} onScreen={onScreen} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onShare={onShare} overlay={onPlayGate ? <PlayGate onPlay={onPlayGate} /> : undefined} poster={Boolean(onPlayGate)} unlockAll={unlockAll} />;
+  return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={onPlayGate ? <PlayGate onPlay={onPlayGate} /> : undefined} poster={Boolean(onPlayGate)} unlockAll={unlockAll} />;
 }
 
 /** The "more" sheet for a spool's reel (mute, speed, delete the document). */
@@ -142,8 +149,10 @@ export function Feed({
   const [shareOpen, setShareOpen] = useState(false);
   const dismissedPaywall = useRef<Set<string>>(new Set());
   const isDesktop = useIsDesktop();
-  // No floating nav sits over the feed any more; just keep the overlays off the home indicator.
-  const bottomInset = isDesktop ? 0 : 14;
+  // No floating nav sits over the feed any more; just keep the overlays off the home indicator. Added to the phone's
+  // own safe area (home-screen mode, landscape), where the mute button sat inside the swipe-home strip.
+  const safeBottom = useSafeBottom();
+  const bottomInset = isDesktop ? 0 : Math.max(14, safeBottom + 6);
 
   const scrollTo = useCallback((i: number, smooth = true) => {
     const el = scroller.current;
@@ -151,13 +160,21 @@ export function Feed({
     el.scrollTo({ top: i * el.clientHeight, behavior: smooth ? "smooth" : "instant" });
   }, []);
 
-  // Jump to the initial reel (e.g. back from checkout) without animation.
+  // Jump to the initial reel (e.g. back from checkout) without animation. A ?reel= past the reels there are lands
+  // on the last one (it waited for a reel that never came and showed a blank screen).
   const didInit = useRef(false);
   useEffect(() => {
-    if (didInit.current || items.length <= initialIndex) return;
+    if (didInit.current || !items.length) return;
     didInit.current = true;
-    requestAnimationFrame(() => scrollTo(initialIndex, false));
-  }, [initialIndex, items.length, scrollTo]);
+    const i = Math.min(initialIndex, items.length - 1);
+    requestAnimationFrame(() => {
+      if (i !== initialIndex) {
+        setIndex(i);
+        onIndexChange?.(i);
+      }
+      scrollTo(i, false);
+    });
+  }, [initialIndex, items.length, scrollTo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onScroll = () => {
     const el = scroller.current;
@@ -239,7 +256,10 @@ export function Feed({
             <ReelSlot
               item={it}
               upload={i === 0 ? upload ?? null : null}
-              active={isActive && paywallFor === null && !moreOpen && !shareOpen && !onPlayGate}
+              // A sheet over the reel holds it where it is: going inactive reset it, so closing More, Share or the
+              // unlock pop-up started the reel again from the top.
+              active={isActive && !onPlayGate}
+              held={isActive && (paywallFor !== null || moreOpen || shareOpen)}
               onPlayGate={onPlayGate}
               trialEligible={Boolean(viewer?.usage?.trialEligible)}
               onScreen={isActive}
@@ -267,7 +287,11 @@ export function Feed({
                 // even if it was closed earlier (as on desktop). Swiping onto it by hand still shows it only once.
                 const next = items[i + 1]?.reel;
                 if (next?.locked) dismissedPaywall.current.delete(next.id);
-                setTimeout(() => scrollTo(i + 1), 900);
+              }}
+              // The reel waits a moment on its end, then moves on; tapping replay, swiping or opening a sheet in that
+              // moment cancels it (a bare timer used to scroll away anyway).
+              onAdvance={() => {
+                if (i + 1 < items.length) scrollTo(i + 1);
               }}
             />
           );
@@ -409,4 +433,27 @@ function PlayGate({ onPlay }: { onPlay: () => void }) {
       </span>
     </button>
   );
+}
+
+/** The phone's bottom safe area in px (the home indicator strip), kept up to date on rotation. */
+function useSafeBottom() {
+  const [px, setPx] = useState(0);
+  useEffect(() => {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    let raf = 0;
+    const read = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setPx(Math.round(probe.getBoundingClientRect().height)));
+    };
+    read();
+    window.addEventListener("resize", read);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", read);
+      probe.remove();
+    };
+  }, []);
+  return px;
 }

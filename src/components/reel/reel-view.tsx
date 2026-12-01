@@ -54,6 +54,8 @@ export function ReelView({
   total,
   chrome,
   onEnded,
+  onAdvance,
+  held = false,
   onMore,
   onShare,
   preview = false,
@@ -69,6 +71,10 @@ export function ReelView({
   total: number;
   chrome: ReelChrome;
   onEnded?: () => void;
+  /** Called once the reel has sat on its end for a moment (cancelled by a replay, a swipe or a sheet). */
+  onAdvance?: () => void;
+  /** A sheet or pop-up is over the reel: pause where it is, carry on when it closes. */
+  held?: boolean;
   onMore: () => void;
   onShare?: () => void;
   /** Extra layer drawn inside the frame (public share page: watermark, outro card). */
@@ -87,10 +93,25 @@ export function ReelView({
 }) {
   // Old reels get today's visual repairs too (nothing said or timed changes).
   const script = useMemo(() => repairVisuals(reel.script!), [reel.script]);
-  const video = reel.videoUrl && reel.video ? { url: reel.videoUrl, timeline: reel.video } : undefined;
+  // A rendered video that won't play (expired link, deleted file, network) falls back to the animated reel.
+  const [videoBroken, setVideoBroken] = useState(false);
+  const video = !videoBroken && reel.videoUrl && reel.video ? { url: reel.videoUrl, timeline: reel.video } : undefined;
   // The comments button opens the reel as text; the reel pauses while it's open.
   const [summaryOpen, setSummaryOpen] = useState(false);
-  const pb = usePlayback({ script, audio: reel.audio, active, hold: summaryOpen, onEnded, silent: preview, video, record });
+  const pb = usePlayback({ script, audio: reel.audio, active, hold: summaryOpen || held, onEnded, silent: preview, video, record, onVideoError: () => setVideoBroken(true) });
+  // On to the next reel after a moment on the end; replaying, leaving or opening a sheet in that moment cancels it.
+  const advance = useRef(onAdvance);
+  useEffect(() => {
+    advance.current = onAdvance;
+  }, [onAdvance]);
+  useEffect(() => {
+    if (!pb.ended || !active || held || summaryOpen) return;
+    const t = window.setTimeout(() => advance.current?.(), 900);
+    return () => window.clearTimeout(t);
+  }, [pb.ended, active, held, summaryOpen]);
+  // A single tap waits a beat to see if it's a double tap (a like), so a like doesn't pause and resume the reel.
+  const tapTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(tapTimer.current), []);
   const prefs = usePrefs();
   const opening0 = pb.seg === 0;
   // The first frame a new user sees before it plays (the signed-out preview, or a phone waiting on "Tap to play with
@@ -191,10 +212,27 @@ export function ReelView({
           hold.current.fired = false;
           return;
         }
-        heart.onTap(e);
-        pb.toggle();
+        if (heart.onTap(e)) {
+          // The second tap of a like: the first tap's pause hasn't happened yet, so cancel it.
+          window.clearTimeout(tapTimer.current);
+          tapTimer.current = 0;
+          return;
+        }
+        // Waiting on "Tap to play with sound" (or not the reel on screen): start right here, inside the tap, which
+        // phones need to allow sound.
+        if (pb.blocked || !active) {
+          pb.toggle();
+          return;
+        }
+        window.clearTimeout(tapTimer.current);
+        tapTimer.current = window.setTimeout(() => {
+          tapTimer.current = 0;
+          pb.toggle();
+        }, 260);
       }}
       onPointerDown={(e) => {
+        // A hold that ended without a click (the finger drifted into a scroll) mustn't swallow this next tap.
+        hold.current.fired = false;
         // Hold the right side of the reel (not a button) to play at 2x, like TikTok.
         if (preview || !active || (e.target as HTMLElement).closest("button,a,input,textarea")) return;
         const box = e.currentTarget.getBoundingClientRect();
@@ -352,13 +390,16 @@ export function ReelView({
       </button>
       </>)}
 
-      <Sheet open={summaryOpen} onClose={() => setSummaryOpen(false)} label="Reel summary">
-        <ReelSummary script={script} index={reel.index} sensitive={spool.sensitive} />
-      </Sheet>
+      {/* Taps and presses on the sheet stay on the sheet: they bubbled to the reel and played it behind the summary. */}
+      <div className="contents" onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
+        <Sheet open={summaryOpen} onClose={() => setSummaryOpen(false)} label="Reel summary">
+          <ReelSummary script={script} index={reel.index} sensitive={spool.sensitive} />
+        </Sheet>
+      </div>
 
       {/* Share nudge */}
       <AnimatePresence>
-        {nudge === "on" && active && onShare && (
+        {nudge === "on" && active && !held && onShare && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
