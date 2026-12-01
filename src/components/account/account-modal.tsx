@@ -468,7 +468,7 @@ function DangerZone() {
       <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-coral">Danger zone</div>
       <p className="mt-2 text-[13.5px] leading-relaxed text-muted">Permanently delete your account, documents, reels and credits. This cannot be undone.</p>
       {!confirming ? (
-        <button type="button" onClick={() => setConfirming(true)} className="mt-4 w-full rounded-full bg-coral/[0.08] py-3.5 text-[15px] font-medium text-coral transition-colors hover:bg-coral/10">
+        <button type="button" onClick={() => setConfirming(true)} className="mt-4 w-full rounded-full border border-coral py-3.5 text-[15px] font-medium text-coral transition-colors hover:bg-coral hover:text-[#08110e]">
           Delete account
         </button>
       ) : (

@@ -291,7 +291,7 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[15px] font-semibold text-ink">
                         {m.name} {m.you && <span className="font-normal text-muted">(you)</span>}
-                        {m.role === "manager" && <span className="ml-1.5 rounded-full bg-thread/15 px-2 py-[1px] text-[11px] font-semibold text-thread">Manager</span>}
+                        {m.role === "manager" && <span className="ml-1.5 rounded-full bg-thread px-2 py-[1px] text-[11px] font-semibold text-[#08110e]">Manager</span>}
                       </div>
                       <div className="text-[12.5px] text-muted">
                         {watched} of {totalReels} reels watched{answered ? `, ${correct} of ${answered} quizzes right` : ""}

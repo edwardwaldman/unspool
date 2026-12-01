@@ -178,9 +178,10 @@ const ROWS: [ReelStyleKey, string][] = [
   ["theme", "Background"],
 ];
 
-function Swatch({ k, id }: { k: ReelStyleKey; id: string }) {
-  if (k === "accent") return <span className="h-3 w-3 shrink-0 rounded-full border border-white/20" style={{ background: ACCENT_HEX[id as ReelStyle["accent"]] }} aria-hidden />;
-  if (k === "theme") return <span className="h-3 w-3 shrink-0 rounded-full border border-white/20" style={{ background: id === "paper" ? "#ece7da" : "#08110e" }} aria-hidden />;
+function Swatch({ k, id, on = false }: { k: ReelStyleKey; id: string; /** On the selected (solid lime) chip: a dark outline, or a lime swatch vanished into it. */ on?: boolean }) {
+  const edge = on ? "border-[#08110e]/60" : "border-white/20";
+  if (k === "accent") return <span className={`h-3 w-3 shrink-0 rounded-full border ${edge}`} style={{ background: ACCENT_HEX[id as ReelStyle["accent"]] }} aria-hidden />;
+  if (k === "theme") return <span className={`h-3 w-3 shrink-0 rounded-full border ${edge}`} style={{ background: id === "paper" ? "#ece7da" : "#08110e" }} aria-hidden />;
   return null;
 }
 
@@ -235,10 +236,10 @@ export function ReelStylePanel({ initial, canEdit, compact = false, onSaved }: {
                       aria-pressed={on}
                       aria-disabled={!canEdit}
                       onClick={() => (canEdit ? void set(k, id) : (setUpsell(true), setPopup(true)))}
-                      className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-[12.5px] transition-colors ${on ? "border-thread bg-thread/10 text-ink" : "border-line text-muted hover:border-muted hover:text-ink"}`}
+                      className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-[12.5px] transition-colors ${on ? "border-thread bg-thread text-[#08110e]" : "border-line text-muted hover:border-muted hover:text-ink"}`}
                       style={k === "font" ? { fontFamily: FONT_VAR[id as ReelStyle["font"]] } : undefined}
                     >
-                      <Swatch k={k} id={id} />
+                      <Swatch k={k} id={id} on={on} />
                       {name}
                     </button>
                   );

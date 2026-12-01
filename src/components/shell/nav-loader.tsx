@@ -88,7 +88,7 @@ export function NavLoader() {
       {tick > 0 && !on && (
         <motion.div
           key={`tap-${tick}`}
-          className="pointer-events-none fixed left-0 top-0 z-[120] h-[3px] rounded-r-full bg-thread shadow-[0_0_12px_rgba(211,240,90,.7)]"
+          className="pointer-events-none fixed left-0 top-0 z-[120] h-[3px] rounded-r-full bg-thread"
           initial={{ width: "0%", opacity: 1 }}
           animate={{ width: "100%", opacity: [1, 1, 0] }}
           exit={{ opacity: 0, transition: { duration: 0.1 } }}
@@ -112,7 +112,7 @@ export function NavLoader() {
         >
           {/* the bar races most of the way at once, then creeps until the page is in */}
           <motion.div
-            className="absolute left-0 top-0 h-[3px] rounded-r-full bg-thread shadow-[0_0_12px_rgba(211,240,90,.7)]"
+            className="absolute left-0 top-0 h-[3px] rounded-r-full bg-thread"
             initial={{ width: "0%" }}
             animate={{ width: ["0%", "70%", "92%"] }}
             transition={{ duration: 1.6, times: [0, 0.15, 1], ease: "easeOut" }}
