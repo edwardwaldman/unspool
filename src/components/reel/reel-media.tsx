@@ -172,6 +172,9 @@ export function ReelMedia({
       {/* Doodles around the edges (new ones each beat): a produced look rather than a lone box on black. */}
       {/* Not behind people: a doodle beside a figure read as something they were holding or touching. */}
       {stage && !stage.bare && stage.visual.type !== "people" && <Doodles seedKey={stageKey} />}
+      {/* Energy while it plays: light streaks sweeping the background, and a burst each time a new beat lands. */}
+      {active && playing && !still && <Streaks />}
+      {active && playing && !still && stage && !stage.bare && <BeatBurst key={`burst-${stageKey}`} />}
       {/* Behind the quiz card the last flat graphic fades out (its list or card peeked out above the question). */}
       <div className={`absolute inset-x-0 z-[5] flex items-center justify-center transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`} style={stageBox}>
         {/* One visual at a time: the old one leaves quickly, then the new one comes in (cross-fading them stacked two
@@ -182,8 +185,9 @@ export function ReelMedia({
             className="flex h-full w-full items-center justify-center"
             // Room under the visual for the guide, so the person never stands on the word, the number or its label.
             style={guide ? { paddingBottom: GUIDE_ROOM } : undefined}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            // Each new picture lands with a punch: a touch too big, then snapping to size.
+            initial={{ opacity: 0, y: 20, scale: 1.07 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, transition: { duration: 0.12 } }}
             transition={{ duration: 0.3 }}
           >
@@ -202,4 +206,52 @@ export function ReelMedia({
 
 function ReelVideo({ src, videoRef, muted }: { src: string; videoRef: React.RefObject<HTMLVideoElement | null>; muted: boolean }) {
   return <video ref={videoRef} src={src} className="absolute inset-0 h-full w-full object-cover" playsInline muted={muted} preload="auto" />;
+}
+
+/** A ring blasting out from the centre and a spray of sparks in the reel's colour, once, as a beat lands. */
+function BeatBurst() {
+  const sparks = Array.from({ length: 12 }, (_, i) => i);
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[4] flex items-center justify-center overflow-hidden" aria-hidden>
+      <motion.span
+        className="absolute h-40 w-40 rounded-full border-[6px]"
+        style={{ borderColor: "var(--thread)" }}
+        initial={{ scale: 0.2, opacity: 0.9 }}
+        animate={{ scale: 3.2, opacity: 0 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+      />
+      {sparks.map((i) => {
+        const a = (i / sparks.length) * Math.PI * 2;
+        const d = 150 + (i % 3) * 40;
+        return (
+          <motion.span
+            key={i}
+            className="absolute rounded-full"
+            style={{ width: i % 2 ? 6 : 10, height: i % 2 ? 6 : 10, background: i % 3 === 0 ? "#fff" : "var(--thread)" }}
+            initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+            animate={{ x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: 0, scale: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.15, 0.7, 0.3, 1] }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+/** Soft diagonal light streaks sweeping across the background on a loop, for motion behind every beat. */
+function Streaks() {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden" aria-hidden>
+      {[0, 1, 2].map((i) => (
+        <motion.span
+          key={i}
+          className="absolute -top-1/4 h-[150%] w-[22%] -rotate-[24deg]"
+          style={{ background: "linear-gradient(90deg, transparent, color-mix(in srgb, var(--thread) 12%, transparent), transparent)" }}
+          initial={{ left: "-40%" }}
+          animate={{ left: "130%" }}
+          transition={{ duration: 3.2 + i * 0.9, repeat: Infinity, delay: i * 1.3, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
+  );
 }

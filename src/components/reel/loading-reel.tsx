@@ -75,8 +75,38 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
       <div className="h-2 overflow-hidden rounded-full bg-white/12">
         <div className="h-full rounded-full bg-thread transition-[width] duration-500 ease-out" style={{ width: `${pct.toFixed(1)}%` }} />
       </div>
-      <p className="mt-1.5 text-[12.5px] text-white/70">{pct < 90 ? `${Math.round(pct)}% there` : "Almost there, bigger files take a little longer"}</p>
+      <div className="mt-1.5 flex items-center gap-2 text-[12.5px] text-white/70">
+        <span className="shrink-0">{pct < 90 ? `${Math.round(pct)}% there` : "Almost there, bigger files take a little longer"}</span>
+        <TaskTicker topic={topic} />
+      </div>
     </div>
+  );
+}
+
+const TICKS_DOC = ["Reading pages", "Finding key terms", "Checking dates", "Matching definitions", "Ranking ideas", "Writing hooks", "Timing captions", "Picking visuals", "Building the quiz", "Recording voice"];
+const TICKS_TOPIC = ["Searching sources", "Reading pages", "Checking facts", "Cross-checking", "Ranking ideas", "Writing hooks", "Timing captions", "Picking visuals", "Building the quiz", "Recording voice"];
+
+/**
+ * Beside the main bar: one small job after another racing from 0 to 100% in about a second, so it feels like a lot is
+ * happening (the main bar moves slowly on purpose).
+ */
+function TaskTicker({ topic }: { topic: boolean }) {
+  const list = topic ? TICKS_TOPIC : TICKS_DOC;
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setT((n) => n + 1), 60);
+    return () => clearInterval(id);
+  }, []);
+  const per = 22; // ticks per job (about 1.3 s)
+  const job = Math.floor(t / per) % list.length;
+  const k = (t % per) / (per - 4);
+  const pct = Math.min(100, Math.round(100 * (1 - Math.pow(1 - Math.min(1, k), 2))));
+  return (
+    <span className="flex min-w-0 items-center gap-1.5 text-white/55" aria-hidden data-testid="task-ticker">
+      <span className="h-1 w-1 shrink-0 rounded-full bg-thread/70" />
+      <span className="truncate">{list[job]}</span>
+      <span className={`shrink-0 font-mono tabular-nums ${pct === 100 ? "text-thread" : "text-white/80"}`}>{pct}%</span>
+    </span>
   );
 }
 
