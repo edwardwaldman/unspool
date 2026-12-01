@@ -152,7 +152,7 @@ em.font-display {
 
 /* The reel's dot grid drifting one cell diagonally, on a loop. */
 @keyframes reel-grid {
-  to { background-position: 24px 24px; }
+  to { transform: translate3d(24px, 24px, 0); }
 }
 /* A key term popping in */
 @keyframes term-in {

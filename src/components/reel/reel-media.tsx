@@ -358,19 +358,23 @@ function Rays({ spinning }: { spinning: boolean }) {
   );
 }
 
-/** A faint dot grid drifting diagonally, fading out towards the edges. */
+/** A faint dot grid drifting diagonally, fading out towards the edges. Moved with a transform (the compositor's
+ * job), not by animating the background, which repainted the whole frame every frame on phones. */
 function DotGrid({ drifting }: { drifting: boolean }) {
   return (
     <div
-      className={`pointer-events-none absolute inset-0 z-[1] ${drifting ? "animate-[reel-grid_14s_linear_infinite]" : ""}`}
+      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
       aria-hidden
       style={{
-        backgroundImage: "radial-gradient(rgba(255,255,255,.11) 1.1px, transparent 1.7px)",
-        backgroundSize: "24px 24px",
         maskImage: "radial-gradient(120% 80% at 50% 45%, #000 20%, transparent 85%)",
         WebkitMaskImage: "radial-gradient(120% 80% at 50% 45%, #000 20%, transparent 85%)",
       }}
-    />
+    >
+      <div
+        className={`absolute -left-6 -top-6 bottom-0 right-0 ${drifting ? "animate-[reel-grid_14s_linear_infinite]" : ""}`}
+        style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.11) 1.1px, transparent 1.7px)", backgroundSize: "24px 24px" }}
+      />
+    </div>
   );
 }
 
