@@ -98,7 +98,13 @@ export function ReelView({
   const video = !videoBroken && reel.videoUrl && reel.video ? { url: reel.videoUrl, timeline: reel.video } : undefined;
   // The comments button opens the reel as text; the reel pauses while it's open.
   const [summaryOpen, setSummaryOpen] = useState(false);
-  const pb = usePlayback({ script, audio: reel.audio, active, hold: summaryOpen || held, onEnded, silent: preview, video, record, onVideoError: () => setVideoBroken(true) });
+  // Where this reel was when the phone closed the tab (or the page reloaded): it picks up from that beat.
+  const [resumeSeg] = useState(() => (preview || record ? undefined : readResume(reel.id)));
+  const pb = usePlayback({ script, audio: reel.audio, active, hold: summaryOpen || held, onEnded, silent: preview, video, record, onVideoError: () => setVideoBroken(true), resumeSeg });
+  useEffect(() => {
+    if (!active || preview || record) return;
+    writeResume(pb.ended || pb.seg === 0 ? null : { id: reel.id, seg: pb.seg });
+  }, [active, preview, record, pb.seg, pb.ended, reel.id]);
   // On to the next reel after a moment on the end; replaying, leaving or opening a sheet in that moment cancels it.
   const advance = useRef(onAdvance);
   useEffect(() => {
@@ -523,4 +529,22 @@ function ReelSummary({ script, index, sensitive }: { script: ReelDTO["script"] &
 function sentence(t: string) {
   const s = t.toLowerCase();
   return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const RESUME_KEY = "unspool:reel-resume";
+/** The beat the reel on screen was on, kept for an hour in this tab (a reload, or the phone closing the tab). */
+function readResume(id: string): number | undefined {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const r = JSON.parse(sessionStorage.getItem(RESUME_KEY) ?? "null") as { id: string; seg: number; at: number } | null;
+    return r && r.id === id && Date.now() - r.at < 3600e3 ? r.seg : undefined;
+  } catch {
+    return undefined;
+  }
+}
+function writeResume(r: { id: string; seg: number } | null) {
+  try {
+    if (r) sessionStorage.setItem(RESUME_KEY, JSON.stringify({ ...r, at: Date.now() }));
+    else sessionStorage.removeItem(RESUME_KEY);
+  } catch {}
 }

@@ -11,6 +11,7 @@ import { AuthModal } from "../auth/auth-modal";
 import { openAuth } from "../auth/auth-store";
 import { useSessionUser } from "../auth/use-session";
 import { Toaster } from "../ui/toast";
+import { StaleGuard } from "./stale-guard";
 import { FILE_ACCEPT, ResumeStashedUpload, useUploader } from "../upload/use-uploader";
 
 const TOP_LINKS: [string, string, string][] = [
@@ -187,6 +188,7 @@ export function AppShell({
       <AuthModal />
       <AccountModal />
       <ResumeStashedUpload />
+      <StaleGuard />
       <Toaster />
     </div>
   );

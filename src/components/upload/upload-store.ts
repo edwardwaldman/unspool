@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { ACCEPTED_EXTENSIONS, MAX_FILE_BYTES, extensionOf } from "@/lib/config";
 import { PROMPT_MAX_CHARS, isPastedDocument, promptTitle, tidyPrompt } from "@/lib/prompt-text";
 import { supabaseBrowser } from "../auth/supabase-browser";
+import { dropUpload, stashUpload, takeUpload } from "./file-stash";
 
 // Uploads live in a module-level store so they keep going while we navigate straight into the feed.
 
@@ -99,26 +100,48 @@ export async function startUpload(file: File, onCreated: (documentId: string) =>
   }
 
   const id = body.documentId;
-  uploads.set(id, { phase: "uploading", fileName: file.name });
-  emit();
   // A queued upload (free account past its free document) has no feed to open yet: it finishes uploading here and
   // the uploader sends them to the Studio, where it waits its turn.
   if (!body.queued) onCreated(id);
+  const job: Job = { id, file, path: body.path, token: body.token, tries: 0 };
+  jobs.set(id, job);
+  // Kept in the browser's storage until it has started, so it can carry on if the phone closes the tab mid-upload.
+  void stashUpload(id, file, body.path, body.token);
+  const result = await sendFile(job);
+  return result.error ? result : body.queued ? { queued: true } : {};
+}
 
+/** An upload in flight: what's needed to send the file again (a retry, or coming back to the app). */
+type Job = { id: string; file: File; path: string; token: string; tries: number; uploaded?: boolean };
+const jobs = new Map<string, Job>();
+
+/** Send the file to its signed slot and start unspooling it. Safe to run again after a failure. */
+async function sendFile(job: Job): Promise<{ error?: string }> {
+  const { id, file } = job;
+  job.tries++;
+  uploads.set(id, { phase: "uploading", fileName: file.name });
+  emit();
   // Any throw here (the client chunk failing to load, a dropped connection) must surface as an error the
   // person can retry, never leave the feed sitting on "Uploading your file" forever.
   let error: unknown = null;
-  try {
-    const supabase = await supabaseBrowser();
-    ({ error } = await supabase.storage
-      .from("documents")
-      .uploadToSignedUrl(body.path, body.token, file, { contentType: MIME[extensionOf(file.name)] ?? file.type }));
-  } catch (err) {
-    error = err ?? new Error("upload failed");
+  // Already sent on an earlier try (only the start failed): don't send it again.
+  if (!job.uploaded) {
+    try {
+      const supabase = await supabaseBrowser();
+      ({ error } = await supabase.storage.from("documents").uploadToSignedUrl(job.path, job.token, file, { contentType: MIME[extensionOf(file.name)] ?? file.type }));
+    } catch (err) {
+      error = err ?? new Error("upload failed");
+    }
+    // The file got there on an earlier try whose answer was lost: it's there, carry on.
+    if (error && /already exists|duplicate|409/i.test(String((error as { message?: string })?.message ?? error))) error = null;
+    if (!error) job.uploaded = true;
   }
   if (error) {
-    uploads.set(id, { phase: "error", fileName: file.name, error: "Upload failed. Check your connection and try again." });
+    // Too big for storage is not a connection problem: say so (and don't retry it).
+    const tooBig = /exceeded|too large|payload|413/i.test(String((error as { message?: string })?.message ?? error));
+    uploads.set(id, { phase: "error", fileName: file.name, error: tooBig ? "That file is too big. Try a smaller one (under 50 MB)." : "Upload failed. Check your connection and try again." });
     emit();
+    if (!tooBig) retryWhenBack(job);
     return { error: "Upload failed." };
   }
   uploads.set(id, { phase: "starting", fileName: file.name });
@@ -127,11 +150,60 @@ export async function startUpload(file: File, onCreated: (documentId: string) =>
   if (!start?.ok) {
     uploads.set(id, { phase: "error", fileName: file.name, error: "Couldn't start unspooling. Tap retry." });
     emit();
+    retryWhenBack(job);
     return { error: "start failed" };
   }
   uploads.set(id, { phase: "done", fileName: file.name });
+  jobs.delete(id);
+  void dropUpload(id);
   emit();
-  return body.queued ? { queued: true } : {};
+  return {};
+}
+
+/**
+ * The upload failed while they were away (switched apps to copy something, locked the phone) or offline: try again
+ * by itself as soon as the page is back on screen and online, a couple of times, instead of leaving it failed.
+ */
+function retryWhenBack(job: Job) {
+  if (job.tries > 3 || typeof window === "undefined") return;
+  const away = document.hidden || !navigator.onLine;
+  const go = () => {
+    if (document.hidden || !navigator.onLine) return;
+    document.removeEventListener("visibilitychange", go);
+    window.removeEventListener("online", go);
+    if (jobs.get(job.id) === job && uploads.get(job.id)?.phase === "error") void sendFile(job);
+  };
+  if (away) {
+    document.addEventListener("visibilitychange", go);
+    window.addEventListener("online", go);
+  } else if (job.tries < 2) {
+    // A blip while on screen: one quiet retry after a moment.
+    window.setTimeout(go, 2500);
+  }
+}
+
+/** The retry button on a failed upload: send the file again if we still have it. False if it isn't here any more. */
+export function retryUpload(documentId: string): boolean {
+  const job = jobs.get(documentId);
+  if (!job) return false;
+  job.tries = 0;
+  void sendFile(job);
+  return true;
+}
+
+/**
+ * The page was reloaded (the phone closed the tab mid-upload, or they refreshed): if this document's file is still
+ * in the browser's storage, carry on uploading it. True when it picked the upload back up.
+ */
+export async function resumeUpload(documentId: string): Promise<boolean> {
+  if (jobs.has(documentId)) return true;
+  const saved = await takeUpload(documentId);
+  if (!saved) return false;
+  const job: Job = { id: documentId, file: saved.file, path: saved.path, token: saved.token, tries: 0 };
+  jobs.set(documentId, job);
+  void stashUpload(documentId, saved.file, saved.path, saved.token);
+  void sendFile(job);
+  return true;
 }
 
 // A typed topic travels as a small text "file" named <topic>.prompt, so it can wait through sign-up

@@ -155,6 +155,8 @@ export function usePlayback(opts: {
   record?: boolean;
   /** The rendered video failed to load or play: the caller falls back to the animated reel. */
   onVideoError?: () => void;
+  /** Start the first time it plays at this segment (the page was reloaded part-way through the reel). */
+  resumeSeg?: number;
 }): Playback {
   const { script, active, silent, hold, record } = opts;
   // The spool page polls while later reels are still being made, and every poll hands over a new audio object with
@@ -448,7 +450,9 @@ export function usePlayback(opts: {
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       const e = engine.current;
-      const dt = e.last ? Math.min(0.1, (now - e.last) / 1000) : 0;
+      // Up to half a second a frame: Low Power Mode throttles frames, and a 0.1 s cap made the silent clock (and the
+      // captions on it) run slow. A hidden tab pauses the reel, so there's no big jump to guard against any more.
+      const dt = e.last ? Math.min(0.5, (now - e.last) / 1000) : 0;
       e.last = now;
       if (!e.playing || e.ended) return;
       if (e.quiz.waiting) {
@@ -540,13 +544,22 @@ export function usePlayback(opts: {
     return () => cancelAnimationFrame(raf);
   }, [active, finishSeg, initialDurations, render, segments, startSeg, vt, record, script.quiz.answer, me]);
 
-  // Start from the top whenever the reel snaps into view; stop when it leaves.
+  // Start from the top whenever the reel snaps into view (the first time after a reload, where it was); stop when it
+  // leaves.
+  const resumeRef = useRef(opts.resumeSeg);
   useEffect(() => {
     const e = engine.current;
+    let forget = 0;
     if (active) {
-      Object.assign(e, freshEngine(e.durations), { playing: true });
+      let from = resumeRef.current ?? 0;
+      // Forgotten once it has really started (not straight away: an effect that runs twice must start there too).
+      forget = window.setTimeout(() => (resumeRef.current = undefined), 1500);
+      // Never into the answer's explanation without the question: back to the quiz question.
+      if (segments[from]?.kind === "explain") from = Math.max(0, segments.findIndex((s) => s.kind === "quiz"));
+      if (!(from > 0 && from < segments.length) || record || silent) from = 0;
+      Object.assign(e, freshEngine(e.durations), { playing: true, seg: from });
       if (record) recordMark(0, segments[0].key);
-      playClip(0);
+      playClip(from);
     } else {
       stopAll();
       release(me);
@@ -556,11 +569,12 @@ export function usePlayback(opts: {
     const raf = requestAnimationFrame(render);
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(forget);
       stopAll();
       release(me);
       releaseSound(yieldSound);
     };
-  }, [active, playClip, render, stopAll, record, segments, yieldSound, me]);
+  }, [active, playClip, render, stopAll, record, segments, yieldSound, me, silent]);
 
   // Live mute / speed changes.
   useEffect(() => {
@@ -604,7 +618,10 @@ export function usePlayback(opts: {
       e.blocked = false;
       e.playing = true;
       if (getPrefs().autoMuted) setPrefs({ muted: false, autoMuted: false });
-      playClip(e.seg);
+      // Part-way through a line (the phone refused to carry on after a screen lock or a call): pick it up where it
+      // was, not from the top of the line.
+      if (e.t > 0.3 && clips.current[e.seg] && !vt) carryOnLine();
+      else playClip(e.seg);
       render();
       return;
     }
@@ -676,14 +693,27 @@ export function usePlayback(opts: {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, [active, toggle]);
 
-  // A rendered video that can't load (expired link, deleted file, network): fall back to the animated reel.
+  // A rendered video that can't load (expired link, deleted file, network): fall back to the animated reel. Paused by
+  // something outside the page (headphones pulled out, the lock screen, a call): show the reel paused, not frozen.
   useEffect(() => {
     const v = videoRef.current;
     if (!vt || !v) return;
     const onErr = () => onVideoErrorRef.current?.();
+    const onPause = () => {
+      const e = engine.current;
+      if (!e.playing || e.ended || e.quiz.waiting || v.ended || document.hidden) return;
+      // Our own pauses happen with the engine already stopped; one while it's playing came from outside.
+      window.setTimeout(() => {
+        if (v.paused && engine.current.playing && !engine.current.quiz.waiting) interrupt();
+      }, 120);
+    };
     v.addEventListener("error", onErr);
-    return () => v.removeEventListener("error", onErr);
-  }, [vt, active]);
+    v.addEventListener("pause", onPause);
+    return () => {
+      v.removeEventListener("error", onErr);
+      v.removeEventListener("pause", onPause);
+    };
+  }, [vt, active, interrupt]);
 
   // A sheet over the reel pauses it in place; closing it carries on from there.
   const held = useRef(false);

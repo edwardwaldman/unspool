@@ -68,3 +68,50 @@ export async function takeStashedFile(): Promise<File | null> {
 /** Query flag on the OAuth return URL (`/?resume=1`) so the page knows to resume the parked upload. */
 export const RESUME_PARAM = "resume";
 export const RESUME_VALUE = "1";
+
+// ---- Uploads in flight, one per document: kept until the upload has started, so it can carry on after the phone
+// closes the tab mid-upload (iOS does that to a backgrounded tab). Same store, keyed "upload:<documentId>".
+
+type StashedUpload = Stashed & { path: string; token: string };
+/** Signed upload slots last two hours; older ones can't be resumed. */
+const UPLOAD_MAX_AGE_MS = 110 * 60 * 1000;
+
+export async function stashUpload(documentId: string, file: File, path: string, token: string) {
+  if (!canStashFiles()) return;
+  try {
+    const value: StashedUpload = { bytes: await file.arrayBuffer(), name: file.name, type: file.type, lastModified: file.lastModified, at: Date.now(), path, token };
+    await run("readwrite", (s) => s.put(value, `upload:${documentId}`));
+  } catch {
+    // Storage full or blocked (private mode): the upload just can't be resumed after a reload.
+  }
+}
+
+export async function takeUpload(documentId: string): Promise<{ file: File; path: string; token: string } | null> {
+  if (!canStashFiles()) return null;
+  try {
+    const value = (await run("readonly", (s) => s.get(`upload:${documentId}`))) as StashedUpload | undefined;
+    if (!value?.bytes) return null;
+    if (Date.now() - value.at > UPLOAD_MAX_AGE_MS) {
+      await dropUpload(documentId);
+      return null;
+    }
+    return { file: new File([value.bytes], value.name, { type: value.type, lastModified: value.lastModified }), path: value.path, token: value.token };
+  } catch {
+    return null;
+  }
+}
+
+export async function dropUpload(documentId: string) {
+  if (!canStashFiles()) return;
+  try {
+    await run("readwrite", (s) => s.delete(`upload:${documentId}`));
+  } catch {}
+}
+
+/** Throw away the parked sign-in file without using it (the visitor closed the sign-up, or it was used in place). */
+export async function dropStashedFile() {
+  if (!canStashFiles()) return;
+  try {
+    await run("readwrite", (s) => s.delete(KEY));
+  } catch {}
+}

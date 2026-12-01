@@ -43,6 +43,15 @@ function start() {
     .catch(() => set(false));
 }
 
+/** Ask again who's signed in (back on a tab left open for days: the login may have ended meanwhile). */
+export function recheckSession() {
+  if (!started || !supabaseConfigured) return;
+  supabaseBrowser()
+    .then((supabase) => supabase.auth.getUser())
+    .then(({ data }: { data: { user: { id: string; email?: string } | null } }) => set(data.user ? { id: data.user.id, email: data.user.email ?? null } : false))
+    .catch(() => undefined);
+}
+
 /** Mark the session as signed in right away (e.g. after a password sign-in), before the listener fires. */
 export function markSignedIn(user: SessionUser) {
   set(user);

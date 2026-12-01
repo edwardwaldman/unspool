@@ -106,7 +106,12 @@ export function DemoVideos() {
           // Autoplay with sound blocked: fall back to muted.
           v.muted = true;
           setMuted(true);
-          void v.play().catch(() => {});
+          // Refused even muted (iPhone Low Power Mode blocks all autoplay): show it paused, with its play button,
+          // instead of a frozen first frame.
+          void v.play().catch(() => {
+            setMuted(false);
+            setPaused(true);
+          });
         });
       } else v.pause();
     });

@@ -11,7 +11,7 @@ import { checkoutFromIntent, startCheckout } from "../billing/checkout";
 import { openAuth } from "../auth/auth-store";
 import { toast } from "../ui/toast";
 import { useLayout } from "../ui/use-media";
-import { endLaunch, useUpload, type UploadState } from "../upload/upload-store";
+import { endLaunch, resumeUpload, retryUpload, useUpload, type UploadState } from "../upload/upload-store";
 import { useSpool } from "./use-spool";
 import { Workbench } from "./workbench";
 
@@ -59,6 +59,14 @@ export function SpoolFeed({ id }: { id: string }) {
   // The real loading screen is up: the instant "Unspooling" card hands over to it.
   useEffect(() => endLaunch(), []);
   const { spool, viewer, error, reload } = useSpool(id, { keepPolling: uploading });
+  // Opened (or reopened after the phone closed the tab) while its file never finished uploading: carry on uploading
+  // it from the copy kept in the browser, instead of sitting on "Uploading" until it fails.
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (resumed.current || !spool || spool.status !== "uploading" || upload) return;
+    resumed.current = true;
+    void resumeUpload(id);
+  }, [spool, upload, id]);
   const initialReel = Math.max(1, Math.min(MAX_REELS, Number(params.get("reel") ?? 1))) - 1;
 
   // Back from sign-in with an intended purchase → straight to Stripe Checkout.
@@ -131,6 +139,9 @@ export function SpoolFeed({ id }: { id: string }) {
         window.history.replaceState(window.history.state, "", url);
       }}
       onRetry={async () => {
+        // The file never got there: send it again (we still have it), rather than asking the server to retry a
+        // document it has no file for.
+        if (upload?.phase === "error" && (retryUpload(id) || (await resumeUpload(id)))) return;
         await fetch(`/api/documents/${id}/retry`, { method: "POST" });
         reload();
       }}

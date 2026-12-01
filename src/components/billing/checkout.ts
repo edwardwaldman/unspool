@@ -18,6 +18,9 @@ export async function startCheckout(req: CheckoutRequest, documentId?: string, r
   });
   const body = (await res.json().catch(() => ({}))) as { url?: string; error?: string; code?: string };
   if (res.ok && body.url) {
+    // Coming back from Stripe with the back button (a call came in, they changed their mind) restores this page from
+    // the browser's cache with its button still on "Opening...": load it fresh instead.
+    window.addEventListener("pageshow", (e) => e.persisted && window.location.reload(), { once: true });
     window.location.href = body.url;
     return null;
   }

@@ -9,6 +9,7 @@ import { Sheet } from "../ui/sheet";
 import { toast } from "../ui/toast";
 import { DOWNLOADS_ON, DownloadReelButton } from "./download-button";
 import { setPrefs, usePrefs } from "./prefs";
+import { useDraft } from "../ui/use-draft";
 
 export function MoreSheet({
   open,
@@ -149,7 +150,7 @@ const IDEAS = ["Use simpler words", "Add a real-world example", "Make it funnier
 
 /** Ask for a change to one reel; it's rewritten from the document and swaps in when ready. */
 function EditReel({ reelId, onCancel, onDone }: { reelId: string; onCancel: () => void; onDone: () => void }) {
-  const [text, setText] = useState("");
+  const [text, setText, clearText] = useDraft(`edit-${reelId}`);
   const [busy, setBusy] = useState(false);
   const submit = async () => {
     if (text.trim().length < 3 || busy) return;
@@ -158,6 +159,7 @@ function EditReel({ reelId, onCancel, onDone }: { reelId: string; onCancel: () =
     const body = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) return toast(body.error ?? "Couldn't edit this reel. Try again.");
+    clearText();
     toast("Rewriting this reel. It’ll be back in about a minute.");
     window.dispatchEvent(new Event("unspool:reload"));
     onDone();

@@ -10,6 +10,7 @@ import { PROMPT_MAX_CHARS, isPastedDocument } from "@/lib/prompt-text";
 import { promptFile, usePendingUpload } from "../upload/upload-store";
 import { FILE_ACCEPT, useUploader } from "../upload/use-uploader";
 import { docToReels } from "./doc-to-reels";
+import { useDraft } from "../ui/use-draft";
 
 // The animation is laid out for a 720px-wide video frame; we show the band where it happens.
 const FRAME_W = 720;
@@ -147,7 +148,13 @@ function useTypewriter(words: string[], on: boolean) {
 
 /** "or type a prompt": a topic instead of a file. Unspool researches it and makes the reels. */
 export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider = true }: { className?: string; topics?: string[]; /** The "or type a topic" rule above the box. */ divider?: boolean }) {
-  const [text, setText] = useState("");
+  const [text, setText, clearText] = useDraft("go-topic");
+  // Sent: the box starts empty next time (the upload itself survives a closed tab on its own).
+  const send = () => {
+    if (!ready) return;
+    void upload(promptFile(text));
+    clearText();
+  };
   const upload = useUploader();
   const pending = usePendingUpload();
   const ready = text.trim().length >= 3 && !pending;
@@ -163,7 +170,7 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
       className={`w-full ${className}`}
       onSubmit={(e) => {
         e.preventDefault();
-        if (ready) void upload(promptFile(text));
+        send();
       }}
     >
       {divider && (
@@ -191,7 +198,7 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
-              if (ready) void upload(promptFile(text));
+              send();
             }
           }}
           rows={multi ? 4 : 1}

@@ -10,11 +10,12 @@ import { supabaseBrowser } from "./supabase-browser";
 import { track } from "../analytics/track";
 import { fileLabel } from "../reel/accent";
 import { toast } from "../ui/toast";
-import { RESUME_PARAM, RESUME_VALUE, stashFile } from "../upload/file-stash";
+import { RESUME_PARAM, RESUME_VALUE, dropStashedFile, stashFile } from "../upload/file-stash";
 import { WELCOME_FLAG } from "../studio/welcome-tour";
 import { displayName, holdFile, isPromptFile, useHeldFile } from "../upload/upload-store";
-import { closeAuth, setAuthMode, useAuthModal } from "./auth-store";
+import { closeAuth, openAuth, setAuthMode, useAuthModal } from "./auth-store";
 import { markSignedIn } from "./use-session";
+import { useDraft } from "../ui/use-draft";
 
 const CODE_LENGTH = 6;
 const RESEND_COOLDOWN_S = 30;
@@ -186,6 +187,27 @@ function friendly(e: AuthErr) {
 }
 
 /**
+ * The "enter the code from your email" step, kept for half an hour. Going to Mail to copy the code is exactly when an
+ * iPhone closes a backgrounded tab; coming back used to land on the start of sign-up with the picked file gone.
+ */
+const PENDING_CODE = "unspool:pending-code";
+type PendingCode = { email: string; mode: "signup" | "login"; next: string | null; reason: string | null; at: number; resendAt: number };
+function savePendingCode(p: PendingCode | null) {
+  try {
+    if (p) sessionStorage.setItem(PENDING_CODE, JSON.stringify(p));
+    else sessionStorage.removeItem(PENDING_CODE);
+  } catch {}
+}
+function readPendingCode(): PendingCode | null {
+  try {
+    const p = JSON.parse(sessionStorage.getItem(PENDING_CODE) ?? "null") as PendingCode | null;
+    return p && Date.now() - p.at < 30 * 60e3 ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Sign up / log in popup. Sign-up is email + password, confirmed with a 6-digit code from the email,
  * so a visitor who picked a file never leaves the page. Google stays available (the picked file is
  * parked in IndexedDB across the redirect).
@@ -194,7 +216,7 @@ export function AuthModal() {
   const { open, mode, next, onDone, reason } = useAuthModal();
   const file = useHeldFile();
   const [step, setStep] = useState<"form" | "code">("form");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useDraft("auth-email");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [updates, setUpdates] = useState(true);
@@ -219,6 +241,25 @@ export function AuthModal() {
     }, 1000);
     return () => clearInterval(t);
   }, [step, resendAt]);
+
+  // Back on the page after the phone closed it mid sign-up: reopen on the code step (the file comes back from the
+  // browser's storage once they're in, see ResumeStashedUpload).
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    const p = readPendingCode();
+    if (!p || open) return;
+    const t = window.setTimeout(() => {
+      openAuth(p.mode, { next: p.next ?? undefined, reason: p.reason ?? undefined });
+      setCodeEmail(p.email);
+      setCode(emptyCode());
+      setNow(Date.now());
+      setResendAt(p.resendAt);
+      setStep("code");
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [open]);
 
   if (!open) return null;
   const signup = mode === "signup";
@@ -254,6 +295,7 @@ export function AuthModal() {
   const switchMode = (m: "signup" | "login") => {
     clearErr();
     setStep("form");
+    savePendingCode(null);
     setAuthMode(m);
   };
   const toCode = (to: string) => {
@@ -263,11 +305,16 @@ export function AuthModal() {
     setNow(t);
     setResendAt(t + RESEND_COOLDOWN_S * 1000);
     setStep("code");
+    savePendingCode({ email: to, mode, next, reason, at: t, resendAt: t + RESEND_COOLDOWN_S * 1000 });
+    // The picked file goes into the browser's storage too, so it survives the tab being closed while they're in Mail.
+    if (file) void stashFile(file);
   };
   const dismiss = () => {
     if (signup) track("signup_closed");
     closeAuth();
     holdFile(null);
+    savePendingCode(null);
+    void dropStashedFile();
     setStep("form");
     setCode(emptyCode());
     clearErr();
@@ -276,6 +323,11 @@ export function AuthModal() {
   /** A session exists: attach this browser's anonymous spools, close, and continue what the visitor was doing. */
   const finish = (user: { id: string; email?: string | null }, created: boolean) => {
     markSignedIn({ id: user.id, email: user.email ?? null });
+    savePendingCode(null);
+    // The file is still here in memory and is about to be uploaded in place: drop the stored copy, or it would be
+    // uploaded a second time on the next page load. (After a reload there's no file in memory, and the stored copy
+    // is what gets uploaded.)
+    if (file) void dropStashedFile();
     track(created ? "signup_done" : "login");
     setPassword("");
     setConfirm("");

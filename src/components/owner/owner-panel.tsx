@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FILE_ACCEPT } from "../upload/use-uploader";
 import { startUpload } from "../upload/upload-store";
 import { toast } from "../ui/toast";
+import { useDraft } from "../ui/use-draft";
 
 type Ip = { ip: string; country: string | null };
 type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[] };
@@ -1054,8 +1055,8 @@ function TrialOutcomes() {
 function Broadcast() {
   const [aud, setAud] = useState<{ everyone: number; updates: number; configured: boolean } | null>(null);
   const [who, setWho] = useState<"updates" | "everyone">("updates");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
+  const [subject, setSubject] = useDraft("owner-email-subject");
+  const [message, setMessage] = useDraft("owner-email-message");
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const n = aud ? aud[who] : 0;
@@ -1110,6 +1111,11 @@ function Broadcast() {
                 if (!b) return;
                 toast(b.failed ? `Sent to ${b.sent}, ${b.failed} failed` : `Sent to ${b.sent} people`);
                 setConfirm("");
+                // Sent: the saved draft goes (it's kept only so a closed tab doesn't lose it mid-writing).
+                if (b.sent > 0) {
+                  setSubject("");
+                  setMessage("");
+                }
               }}
               className="flex-1 border border-coral px-4 py-2 text-[14px] text-coral disabled:opacity-40"
             >

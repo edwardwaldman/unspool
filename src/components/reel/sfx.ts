@@ -9,7 +9,7 @@ let ctx: AudioContext | null = null;
 // be created outside one, e.g. when a reel starts on its own after the first tap).
 if (typeof window !== "undefined")
   for (const t of ["pointerup", "touchend", "click", "keydown"])
-    window.addEventListener(t, () => void (ctx?.state === "suspended" && ctx.resume().catch(() => undefined)), true);
+    window.addEventListener(t, () => void (ctx && ctx.state !== "running" && ctx.state !== "closed" && ctx.resume().catch(() => undefined)), true);
 
 function audio() {
   if (typeof window === "undefined") return null;
@@ -20,7 +20,8 @@ function audio() {
     ctx = new AC();
   }
   // Phones start it suspended until a tap; the reel's own tap-to-play unlocks it.
-  if (ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+  // "interrupted" is iOS after an alarm, a call or Siri: it needs resuming too.
+  if (ctx.state !== "running" && ctx.state !== "closed") void ctx.resume().catch(() => undefined);
   return ctx.state === "running" ? ctx : null;
 }
 

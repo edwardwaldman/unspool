@@ -19,7 +19,7 @@ let ctx: AudioContext | null = null;
 // be created outside one, e.g. when a reel starts on its own after the first tap).
 if (typeof window !== "undefined")
   for (const t of ["pointerup", "touchend", "click", "keydown"])
-    window.addEventListener(t, () => void (ctx?.state === "suspended" && ctx.resume().catch(() => undefined)), true);
+    window.addEventListener(t, () => void (ctx && ctx.state !== "running" && ctx.state !== "closed" && ctx.resume().catch(() => undefined)), true);
 const buffers = new Map<string, Promise<AudioBuffer | null>>();
 type Playing = { src: string; node: AudioBufferSourceNode; gain: GainNode };
 let current: Playing | null = null;
@@ -74,7 +74,8 @@ async function update() {
     }
     return;
   }
-  if (ctx.state === "suspended") await ctx.resume().catch(() => undefined);
+  // "interrupted" is iOS after an alarm, a call or Siri: it needs resuming too.
+  if (ctx.state !== "running") await ctx.resume().catch(() => undefined);
   if (current && current.src !== want) {
     fadeOut(current);
     current = null;

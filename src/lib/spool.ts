@@ -6,6 +6,7 @@ import { healIfStuck } from "./pipeline";
 import { styleForViewer } from "./studio";
 import type { ReelDTO, SpoolDTO } from "./spool-types";
 import { adminClient } from "./supabase/admin";
+import { refundUnreadableUpload } from "./usage";
 import { VIDEO_BUCKET } from "./video/types";
 import type { Viewer } from "./viewer";
 
@@ -45,8 +46,11 @@ async function settleUploads(docs: DocumentRow[]) {
       if (moved) await dispatch({ name: "process", documentId: d.id });
     } else if (Date.now() - Date.parse(d.created_at) > STALE_UPLOAD_MS) {
       const error = "The upload didn't finish. Please upload the file again.";
-      await db.from("documents").update({ status: "failed", error }).eq("id", d.id).eq("status", "uploading");
+      const { data: failed } = await db.from("documents").update({ status: "failed", error }).eq("id", d.id).eq("status", "uploading").select("id").maybeSingle();
       Object.assign(d, { status: "failed", error });
+      // Nothing was made from it (the battery died or the tab closed mid-upload): give back the upload it used, so a
+      // free account doesn't lose its one document to a dropped connection.
+      if (failed && d.user_id) await refundUnreadableUpload(d.user_id).catch(() => undefined);
     }
   }
 }
