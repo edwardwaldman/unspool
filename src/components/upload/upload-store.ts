@@ -52,7 +52,7 @@ export function validateFile(file: File): string | null {
   if (!(ACCEPTED_EXTENSIONS as readonly string[]).includes(extensionOf(file.name))) {
     return "That file type isn't supported yet. Try PDF, DOCX, PPTX, TXT, MD or a photo of your notes.";
   }
-  if (file.size > MAX_FILE_BYTES) return "That file is over 25 MB. Try a smaller one (or the chapter you need).";
+  if (file.size > MAX_FILE_BYTES) return "That file is over 50 MB. Try a smaller one (or the chapter you need).";
   if (file.size === 0) return "That file is empty.";
   return null;
 }

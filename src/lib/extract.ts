@@ -196,8 +196,9 @@ export async function extractDocument(
   } else if (ext === "txt" || ext === "md") {
     text = buf.toString("utf8");
   } else if (IMAGE_TYPES[ext]) {
-    if (buf.length > 5 * 1024 * 1024) throw new ExtractionError("Images must be under 5 MB.");
-    text = await transcribeWithClaude({ kind: "image", mediaType: IMAGE_TYPES[ext], data: buf.toString("base64") });
+    // Phone photos are often 6-15 MB, over what the reader takes (about 5 MB): shrink them instead of refusing.
+    const img = await fitImage(buf, IMAGE_TYPES[ext]);
+    text = await transcribeWithClaude({ kind: "image", mediaType: img.mediaType, data: img.data.toString("base64") });
     // An unreadable photo: the reader says so (UNREADABLE), or it slipped and wrote about the photo instead of its
     // contents ("the photo is too blurry"), which once got made into reels titled "Your Photo Needs a Retake".
     const t = text.trim();
@@ -228,4 +229,26 @@ export async function extractDocument(
     truncated: truncated || capped.truncated,
     method,
   };
+}
+
+/**
+ * A photo the reader can take: under ~3.5 MB (base64 adds a third, the limit is 5 MB) and at most 2400 px on its long
+ * side, which keeps text sharp. Bigger ones are turned upright, resized and saved as JPEG; small ones go as they are.
+ */
+async function fitImage(buf: Buffer, mediaType: "image/png" | "image/jpeg" | "image/webp") {
+  const MAX_BYTES = 3.5 * 1024 * 1024;
+  try {
+    const sharp = (await import("sharp")).default;
+    const meta = await sharp(buf).metadata();
+    const long = Math.max(meta.width ?? 0, meta.height ?? 0);
+    if (buf.length <= MAX_BYTES && long <= 2400) return { data: buf, mediaType };
+    for (const [size, quality] of [[2400, 82], [2000, 75], [1600, 70]] as const) {
+      const out = await sharp(buf).rotate().resize({ width: size, height: size, fit: "inside", withoutEnlargement: true }).jpeg({ quality, mozjpeg: true }).toBuffer();
+      if (out.length <= MAX_BYTES) return { data: out, mediaType: "image/jpeg" as const };
+    }
+  } catch (err) {
+    console.error("[extract] image resize failed", err);
+  }
+  if (buf.length <= 5 * 1024 * 1024) return { data: buf, mediaType };
+  throw new ExtractionError("We couldn't use this photo. Try a smaller or clearer one.");
 }

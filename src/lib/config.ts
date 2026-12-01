@@ -5,7 +5,7 @@ export const MIN_REELS = 3;
 export const MAX_REELS = 15;
 export const FREE_REELS = 1;
 
-export const MAX_FILE_BYTES = 25 * 1024 * 1024;
+export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 export const MAX_WORDS = 40_000;
 /** The largest page limit of any tier (per-tier limits live in src/lib/plans.ts). */
 export const MAX_PAGES = 300;
