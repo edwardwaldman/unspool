@@ -15,6 +15,11 @@ const FADE = 0.8;
 export const trackFor = (index: number) => TRACKS[(((index - 1) % TRACKS.length) + TRACKS.length) % TRACKS.length];
 
 let ctx: AudioContext | null = null;
+// Phones start an audio context suspended and only let a tap wake it: wake it on every tap while it's asleep (it can
+// be created outside one, e.g. when a reel starts on its own after the first tap).
+if (typeof window !== "undefined")
+  for (const t of ["pointerup", "touchend", "click", "keydown"])
+    window.addEventListener(t, () => void (ctx?.state === "suspended" && ctx.resume().catch(() => undefined)), true);
 const buffers = new Map<string, Promise<AudioBuffer | null>>();
 type Playing = { src: string; node: AudioBufferSourceNode; gain: GainNode };
 let current: Playing | null = null;

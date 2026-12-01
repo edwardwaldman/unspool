@@ -19,7 +19,7 @@ function tone(freq: number, seconds = 2.5) {
   return `data:audio/wav;base64,${btoa(bin)}`;
 }
 
-export function LabPlayer({ script, gate = false, multi = false }: { script: ReelScript; gate?: boolean; /** Three reels with tone "voices", to test that only one plays. */ multi?: boolean }) {
+export function LabPlayer({ script, gate = false, multi = false, net = false }: { script: ReelScript; gate?: boolean; /** Three reels with tone "voices", to test that only one plays. */ multi?: boolean; /** Multi with signed-looking network URLs (re-signed every rebuild), served by the test's own route. */ net?: boolean }) {
   // ?multi=1 re-creates the reels every 2 s, like the spool page's polling while later reels are still being made.
   const [tick, setTick] = useState(0);
   useEffect(() => {
@@ -32,7 +32,12 @@ export function LabPlayer({ script, gate = false, multi = false }: { script: Ree
     const keys = [...script.beats.map((_, i) => `b${i}`), "quiz_q", "quiz_a", "outro"];
     const reels = [1, 2, 3].map((n) => ({
       id: `lab-${n}`, index: n, title: script.title, hook: "", status: "ready" as const, locked: false, script: { ...script, index: n },
-      audio: Object.fromEntries(keys.map((k, j) => [k, { url: tone(220 * n + j * 10), duration: 2.5, words: [] }])),
+      audio: Object.fromEntries(
+        keys.map((k, j) => [
+          k,
+          { url: net ? `https://lab.supabase.co/storage/v1/object/sign/audio/${n}-${j}.wav?token=${tick}` : tone(220 * n + j * 10), duration: 2.5, words: [] },
+        ]),
+      ),
     }));
     const sp = { ...SAMPLE_SPOOL, id: "lab", demo: false, title: script.title, totalReels: 3, freeReels: 3, reels };
     return (

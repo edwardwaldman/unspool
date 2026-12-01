@@ -5,6 +5,11 @@ import { playbackSession } from "./audio-session";
 // bright chime for a right answer, a low thud for a wrong one. Quiet on purpose; they follow the reel's mute.
 
 let ctx: AudioContext | null = null;
+// Phones start an audio context suspended and only let a tap wake it: wake it on every tap while it's asleep (it can
+// be created outside one, e.g. when a reel starts on its own after the first tap).
+if (typeof window !== "undefined")
+  for (const t of ["pointerup", "touchend", "click", "keydown"])
+    window.addEventListener(t, () => void (ctx?.state === "suspended" && ctx.resume().catch(() => undefined)), true);
 
 function audio() {
   if (typeof window === "undefined") return null;

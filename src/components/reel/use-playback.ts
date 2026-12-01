@@ -6,8 +6,21 @@ import type { ReelScript } from "@/lib/schema";
 import type { SegmentAudioDTO } from "@/lib/spool-types";
 import type { VideoTimeline } from "@/lib/video/types";
 import { estimateDuration, estimateWordFractions } from "@/lib/timing";
-import { claimSound, releaseSound, returnAudio, takeAudio, unlockAudio } from "./audio-pool";
 import { playbackSession } from "./audio-session";
+import {
+  carryOn,
+  claimSound,
+  clipKey,
+  clock,
+  hush,
+  prefetchClip,
+  prepareVoice,
+  release,
+  releaseSound,
+  speak,
+  tune,
+  unlockVoice,
+} from "./voice";
 import { getPrefs, rateOf, setPrefs, usePrefs } from "./prefs";
 
 export const QUIZ_WAIT_MS = 7000;
@@ -145,14 +158,19 @@ export function usePlayback(opts: {
   // The spool page polls while later reels are still being made, and every poll hands over a new audio object with
   // the same clips. Keep the previous one while its clips are unchanged, so the reel doesn't drop and reload every
   // clip mid-play every few seconds (that tore playback apart and let voices overlap).
-  const audioSig = silent || !opts.audio ? "" : JSON.stringify(Object.entries(opts.audio).map(([k, v]) => [k, v.url ?? ""]).sort());
+  // Signed URLs carry a fresh token on every poll, so compare the files they point at, not the full URLs.
+  const audioSig = silent || !opts.audio ? "" : JSON.stringify(Object.entries(opts.audio).map(([k, v]) => [k, v.url ? clipKey(v.url) : ""]).sort());
   // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the clips themselves, not the object's identity
   const audio = useMemo(() => (silent ? undefined : opts.audio), [audioSig, silent]);
   // The phone's own voice only for a reel that has no voiceover at all, never for one clip that's missing or still
   // arriving (it started reading over the real voice on a brand-new reel whose clips landed a moment later).
   const voiceless = !audio || Object.values(audio).every((a) => !a?.url);
   const prefs = usePrefs();
-  const segments = useMemo(() => buildSegments(script), [script]);
+  // Keyed on the script's content: a refetch that hands over an equal script as a new object must not restart the
+  // reel (every poll did, while the rest of the document was still being made).
+  const scriptSig = useMemo(() => JSON.stringify(script), [script]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the script's content, not the object's identity
+  const segments = useMemo(() => buildSegments(script), [scriptSig]);
   const timeline = opts.video?.timeline;
   // Per-segment [start, duration] in the video, or null when there's no usable video timeline.
   const vt = useMemo(() => {
@@ -182,13 +200,12 @@ export function usePlayback(opts: {
   );
 
   const engine = useRef<Engine>(freshEngine(initialDurations));
-  const audios = useRef<(HTMLAudioElement | null)[]>([]);
-  /**
-   * The one clip this reel means to be heard right now. Any other clip of this reel that ends up playing with sound
-   * is paused on the spot: unlocking audio on the first tap starts every preloaded clip muted, and unmuting at that
-   * moment let every reel's voice through at once ("all the voices played").
-   */
-  const voiced = useRef<HTMLAudioElement | null>(null);
+  /** This reel, as the voice channel knows it (the page has one voice channel, shared by every reel). */
+  const [me] = useState(() => ({}));
+  /** Each segment's clip URL (null: no clip, or it failed - that segment runs on the silent clock). */
+  const clips = useRef<(string | null)[]>([]);
+  /** The id of the line this reel last started on the channel. */
+  const line = useRef(0);
   const activeRef = useRef(active);
   useEffect(() => {
     activeRef.current = active;
@@ -232,42 +249,15 @@ export function usePlayback(opts: {
   }));
   const render = useCallback(() => setSnap(snapshot()), [snapshot]);
 
-  // Preload every clip as soon as the reel is mounted (the feed mounts neighbours too).
+  // Fetch every clip as soon as the reel is mounted (the feed mounts neighbours too), so each line starts at once.
   useEffect(() => {
     engine.current = freshEngine([...initialDurations]);
-    // Listeners come off when the reel lets its (pooled, reused) elements go.
-    const off = new AbortController();
-    const els = segments.map((s, i) => {
-      const url = videoMode || record ? undefined : audio?.[s.key]?.url;
-      if (!url) return null;
-      // Borrowed from the page-wide pool the first tap unlocked, so this reel can play with sound on its own.
-      const el = takeAudio();
-      el.preload = "auto";
-      el.src = url;
-      const stray = () => {
-        if (!el.muted && !el.paused && (el !== voiced.current || !activeRef.current)) el.pause();
-      };
-      el.addEventListener("playing", stray, { signal: off.signal });
-      el.addEventListener("volumechange", stray, { signal: off.signal });
-      el.addEventListener("loadedmetadata", () => {
-        if (Number.isFinite(el.duration) && el.duration > 0) engine.current.durations[i] = el.duration;
-      }, { signal: off.signal });
-      // A clip that can't load (expired signed URL, deleted file, network): drop it, and the segment plays on
-      // the silent clock instead of sitting at 0:00 forever waiting for audio that never comes.
-      el.addEventListener("error", () => {
-        if (audios.current === els) {
-          els[i] = null;
-          if (engine.current.seg === i) engine.current.t = 0;
-        }
-      }, { signal: off.signal });
-      return el;
-    });
-    audios.current = els;
-    return () => {
-      off.abort();
-      els.forEach((el) => el && returnAudio(el));
-    };
-  }, [segments, audio, initialDurations, videoMode, record]);
+    prepareVoice();
+    const urls = segments.map((s) => (videoMode || record ? null : (audio?.[s.key]?.url ?? null)));
+    urls.forEach((u) => u && prefetchClip(u));
+    clips.current = urls;
+    return () => release(me);
+  }, [segments, audio, initialDurations, videoMode, record, me]);
 
   /** A phone refused to start sound without a tap: stop the clock at the start and wait for one. */
   const block = useCallback(() => {
@@ -278,37 +268,13 @@ export function usePlayback(opts: {
     render();
   }, [render]);
 
-  /**
-   * Inside a tap: start every clip once, muted, and stop it again. iOS only lets a media element play without a
-   * gesture after it has played inside one, and each segment is its own element, so without this every later
-   * line was blocked again.
-   */
-  const unlocked = useRef<(HTMLAudioElement | null)[] | null>(null);
-  const unlock = useCallback(() => {
-    const els = audios.current;
-    if (unlocked.current === els) return;
-    unlocked.current = els;
-    els.forEach((el, i) => {
-      if (!el || i === engine.current.seg) return;
-      el.muted = true;
-      el.play()
-        .then(() => {
-          if (engine.current.seg !== i) {
-            el.pause();
-            el.currentTime = 0;
-          }
-        })
-        .catch(() => undefined);
-    });
-  }, []);
-
   const stopAll = useCallback(() => {
-    audios.current.forEach((el) => el && !el.paused && el.pause());
+    hush(me);
     const v = videoRef.current;
     if (v && !v.paused) v.pause();
     if (engine.current.speaking && canSpeak()) window.speechSynthesis.cancel();
     engine.current.speaking = false;
-  }, []);
+  }, [me]);
 
   // Another reel started speaking: pause this one (shows as paused; a tap carries on).
   const yieldSound = useCallback(() => {
@@ -319,10 +285,29 @@ export function usePlayback(opts: {
     render();
   }, [stopAll, render]);
 
+  /** What to do when the channel refuses to start segment i's line. */
+  const refusedFor = useCallback(
+    (i: number) => (err: DOMException) => {
+      // Phones: don't fall back to muted (iOS blocks that too, and the reel froze, then played muted on the first
+      // tap); wait for a tap, which starts it with sound.
+      if (err?.name === "NotAllowedError" && touchDevice()) return block();
+      if (err?.name === "NotAllowedError") {
+        // Autoplay with sound blocked: keep playing muted, show the unmute hint.
+        setPrefs({ muted: true, autoMuted: true });
+        // Refused even muted (some browsers): wait for a tap, like a phone does, instead of freezing at 0:00.
+        carryOn(me, line.current, { muted: true, rate: rateOf(getPrefs()) }, (again) => again?.name === "NotAllowedError" && block());
+      } else if (err?.name === "NotSupportedError" && engine.current.seg === i) {
+        // Unplayable clip: this segment runs on the silent clock.
+        clips.current[i] = null;
+      }
+    },
+    [block, me],
+  );
+
   const playClip = useCallback(
     (i: number) => {
       const e = engine.current;
-      const el = audios.current[i];
+      const url = clips.current[i];
       const p = getPrefs();
       // Only one reel talks at a time (silent loops and recordings don't count).
       if (!silent && !record) {
@@ -346,25 +331,8 @@ export function usePlayback(opts: {
         });
         return;
       }
-      if (el) {
-        voiced.current = el;
-        el.currentTime = 0;
-        el.muted = p.muted;
-        el.playbackRate = rateOf(p);
-        el.play().catch((err: DOMException) => {
-          // Phones: don't fall back to muted (iOS blocks that too, and the reel froze, then played muted on the
-          // first tap); wait for a tap, which starts it with sound.
-          if (err?.name === "NotAllowedError" && touchDevice()) return block();
-          if (err?.name === "NotAllowedError") {
-            // Autoplay with sound blocked: keep playing muted, show the unmute hint.
-            setPrefs({ muted: true, autoMuted: true });
-            el.muted = true;
-            el.play().catch(() => undefined);
-          } else if (err?.name === "NotSupportedError" && audios.current[i] === el) {
-            // Unplayable clip: fall back to the silent clock for this segment.
-            audios.current[i] = null;
-          }
-        });
+      if (url) {
+        line.current = speak(me, url, { muted: p.muted, rate: rateOf(p) }, refusedFor(i));
         return;
       }
       if (!silent && !record && voiceless && p.deviceVoice && !p.muted && canSpeak()) {
@@ -382,7 +350,7 @@ export function usePlayback(opts: {
         window.speechSynthesis.speak(u);
       }
     },
-    [segments, silent, record, vt, block, yieldSound, voiceless],
+    [segments, silent, record, vt, block, yieldSound, voiceless, me, refusedFor],
   );
 
   const startSeg = useCallback(
@@ -489,12 +457,27 @@ export function usePlayback(opts: {
         } else render();
         return;
       }
-      const el = audios.current[e.seg];
       const dur = e.durations[e.seg];
       let done = false;
-      if (el) {
-        e.t = el.currentTime;
-        done = el.ended || (el.duration > 0 && e.t >= el.duration - 0.02);
+      if (clips.current[e.seg]) {
+        const c = clock(me, line.current);
+        if (!c.live) {
+          // The channel moved on to another reel's line: this reel is paused (a tap carries on from here).
+          e.playing = false;
+          render();
+          return;
+        }
+        if (c.failed) {
+          // The clip couldn't load (expired link, deleted file, network): this segment runs on the silent clock
+          // instead of sitting at 0:00 forever.
+          clips.current[e.seg] = null;
+          e.t = 0;
+          render();
+          return;
+        }
+        e.t = c.t;
+        if (c.duration > 0) e.durations[e.seg] = c.duration;
+        done = c.ended;
       } else {
         e.t = Math.min(e.t + dt * rateOf(getPrefs()), e.speaking ? dur * 0.985 : dur);
         const overtime = e.t >= dur * 0.985 && e.speaking && !e.speechDone;
@@ -510,7 +493,7 @@ export function usePlayback(opts: {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [active, finishSeg, initialDurations, render, segments, startSeg, vt, record, script.quiz.answer]);
+  }, [active, finishSeg, initialDurations, render, segments, startSeg, vt, record, script.quiz.answer, me]);
 
   // Start from the top whenever the reel snaps into view; stop when it leaves.
   useEffect(() => {
@@ -521,6 +504,7 @@ export function usePlayback(opts: {
       playClip(0);
     } else {
       stopAll();
+      release(me);
       releaseSound(yieldSound);
       Object.assign(e, freshEngine(e.durations));
     }
@@ -528,31 +512,39 @@ export function usePlayback(opts: {
     return () => {
       cancelAnimationFrame(raf);
       stopAll();
+      release(me);
       releaseSound(yieldSound);
     };
-  }, [active, playClip, render, stopAll, record, segments, yieldSound]);
+  }, [active, playClip, render, stopAll, record, segments, yieldSound, me]);
 
   // Live mute / speed changes.
   useEffect(() => {
     const e = engine.current;
-    const el = audios.current[e.seg];
     const v = videoRef.current;
     if (vt && v) {
       v.muted = silent || prefs.muted;
       v.playbackRate = rateOf(prefs);
-    } else if (el && activeRef.current) {
-      el.muted = prefs.muted;
-      el.playbackRate = rateOf(prefs);
+    } else if (clips.current[e.seg] && activeRef.current) {
+      tune(me, line.current, { muted: prefs.muted, rate: rateOf(prefs) });
     } else if (prefs.muted && e.speaking && canSpeak()) {
       window.speechSynthesis.cancel();
       e.speechDone = true;
     }
-  }, [prefs.muted, prefs.speed, prefs.boost, silent, vt]);
+  }, [prefs.muted, prefs.speed, prefs.boost, silent, vt, me]);
+
+  /** Carry on with the current segment's line from where the reel is (restarting it there if the channel moved on). */
+  const carryOnLine = useCallback(() => {
+    const e = engine.current;
+    const url = clips.current[e.seg];
+    if (!url) return;
+    const o = { muted: silent || getPrefs().muted, rate: rateOf(getPrefs()) };
+    if (!silent && !record) claimSound(yieldSound);
+    if (!carryOn(me, line.current, o, refusedFor(e.seg))) line.current = speak(me, url, { ...o, at: e.t }, refusedFor(e.seg));
+  }, [me, silent, record, yieldSound, refusedFor]);
 
   const toggle = useCallback(() => {
     const e = engine.current;
-    unlockAudio();
-    unlock();
+    unlockVoice();
     if (e.blocked) {
       // The first tap on a phone: start with sound, right here inside the gesture.
       e.blocked = false;
@@ -583,42 +575,31 @@ export function usePlayback(opts: {
       render();
       return;
     }
-    const el = audios.current[e.seg];
     if (e.playing) {
-      if (el) {
-        voiced.current = el;
-        el.muted = getPrefs().muted;
-        el.play().catch(() => undefined);
-      }
+      if (clips.current[e.seg]) carryOnLine();
       else if (e.speaking && canSpeak()) window.speechSynthesis.resume();
     } else {
-      if (el) el.pause();
+      if (clips.current[e.seg]) hush(me);
       else if (e.speaking && canSpeak()) window.speechSynthesis.pause();
     }
     render();
-  }, [playClip, render, vt, unlock]);
+  }, [playClip, render, vt, me, carryOnLine]);
 
   /** From a tap (unmute): unlock the clips and carry on from where the current one is, with the new mute state. */
   const resume = useCallback(() => {
     const e = engine.current;
-    unlockAudio();
-    unlock();
+    unlockVoice();
     if (e.blocked) return toggle();
     if (!e.playing || e.ended || e.quiz.waiting) return;
-    const muted = silent || getPrefs().muted;
     const v = vt ? videoRef.current : null;
     if (v) {
       // The live-mute effect sets the video's muted flag; here we only need the gesture to start it.
       if (v.paused) v.play().catch(() => undefined);
       return;
     }
-    const el = audios.current[e.seg];
-    if (el) {
-      voiced.current = el;
-      el.muted = muted;
-      if (el.paused) el.play().catch(() => undefined);
-    }
-  }, [unlock, toggle, vt, silent]);
+    // Inside the tap: carry on with the new mute state (restarting the line here if the channel moved on).
+    if (clips.current[e.seg]) carryOnLine();
+  }, [toggle, vt, carryOnLine]);
 
   // A sheet over the reel pauses it in place; closing it carries on from there.
   const held = useRef(false);
