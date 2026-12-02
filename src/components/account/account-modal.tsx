@@ -454,6 +454,10 @@ function DangerZone() {
     const res = await fetch("/api/account", { method: "DELETE" }).catch(() => null);
     if (res?.ok) {
       await (await supabaseBrowser()).auth.signOut().catch(() => undefined);
+      // Typed drafts kept in this tab (the sign-in email, edit requests, a half-written topic) go with the account.
+      try {
+        for (const k of Object.keys(sessionStorage)) if (k.startsWith("unspool:")) sessionStorage.removeItem(k);
+      } catch {}
       // A full load, not a client push: every cached bit of the deleted account goes with it.
       window.location.replace("/");
       return;
