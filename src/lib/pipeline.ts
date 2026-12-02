@@ -26,6 +26,8 @@ function cleanText(t: string) {
 }
 
 const STALE_MS = 6 * 60 * 1000;
+/** How many times one document may be read and planned (first try, retries and self-healing all count). */
+const MAX_PROCESS_ATTEMPTS = 3;
 /** The per-reel job route's maxDuration is 300s; finish (and save) the reel well inside it. */
 const REEL_BUDGET_MS = 285_000;
 
@@ -108,7 +110,7 @@ async function promptSource(request: string, maxWords: number) {
   if (!isPastedDocument(text)) return researchedNotes(text);
   const words = text.split(/\s+/).filter(Boolean);
   const kept = words.length > maxWords ? words.slice(0, maxWords).join(" ") : text;
-  return { text: kept, pageCount: null, wordCount: Math.min(words.length, maxWords), truncated: words.length > maxWords, method: "text" as const };
+  return { text: kept, pageCount: null, wordCount: Math.min(words.length, maxWords), truncated: words.length > maxWords, method: "text" as const, researched: false };
 }
 
 async function researchedNotes(request: string) {
@@ -124,7 +126,7 @@ async function researchedNotes(request: string) {
     throw new ExtractionError("That's not specific enough to study. Try naming the topic, class or chapter, like \u201cPhotosynthesis, AP Bio\u201d.");
   }
   const text = `Topic requested: ${request.trim()}\n\n${notes}`;
-  return { text, pageCount: null, wordCount: text.split(/\s+/).filter(Boolean).length, truncated: false, method: "text" as const };
+  return { text, pageCount: null, wordCount: text.split(/\s+/).filter(Boolean).length, truncated: false, method: "text" as const, researched: true };
 }
 
 export async function processDocument(documentId: string) {
@@ -135,9 +137,18 @@ export async function processDocument(documentId: string) {
     .update({ status: "extracting", error: null })
     .eq("id", documentId)
     .in("status", ["uploaded", "failed"])
-    .select("id,user_id,ip_hash,file_name,file_path,unlocked,test_mode")
-    .maybeSingle<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "file_path" | "unlocked" | "test_mode">>();
-  if (!doc) return; // already being processed
+    .eq("no_retry", false)
+    .select("id,user_id,ip_hash,file_name,file_path,unlocked,test_mode,process_attempts")
+    .maybeSingle<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "file_path" | "unlocked" | "test_mode" | "process_attempts">>();
+  if (!doc) return; // already being processed (or can't be: see no_retry)
+  // Every start reads the file again (OCR, research and planning are paid per run). A document that keeps dying
+  // part way (the job timing out on a huge scan, say) used to be reset and re-run by the self-healer forever.
+  const runs = (doc.process_attempts ?? 0) + 1;
+  if (runs > MAX_PROCESS_ATTEMPTS) {
+    await db.from("documents").update({ status: "failed", error: "This one took too long to make. Try a shorter document.", no_retry: true }).eq("id", documentId);
+    return;
+  }
+  await db.from("documents").update({ process_attempts: runs }).eq("id", documentId);
 
   try {
     // The owner's tier sets the page limit, and is frozen onto the document at plan time.
@@ -161,6 +172,9 @@ export async function processDocument(documentId: string) {
           maxWords: maxWordsFor(ent.tier),
         });
     if (typed === null) await enforceContentRules(extracted.text, doc);
+    // A researched topic: the notes came from the web, not from the user, and go to the writer and the voice, so they
+    // are checked too (without a strike: the user only typed the topic, which passed above).
+    else if ("researched" in extracted && extracted.researched) await enforceContentRules(extracted.text, doc, { strike: false });
 
     // Postgres refuses text with NUL characters or broken surrogate pairs (PDFs are full of them). The save failed
     // silently, planning carried on, and every reel then failed with "document text missing".
@@ -229,9 +243,12 @@ export async function processDocument(documentId: string) {
     else if (first) await generateReel(first.id);
   } catch (err) {
     console.error("[pipeline] processDocument failed", documentId, err);
-    await db.from("documents").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err) }).eq("id", documentId);
+    // An unreadable file or one that broke the content rules fails the same way every time: retrying it would only
+    // pay for the same OCR and moderation again, so it's marked as done for good.
+    const final = err instanceof ExtractionError;
+    await db.from("documents").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err), ...(final ? { no_retry: true } : {}) }).eq("id", documentId);
     // The file couldn't be read, so nothing was made: don't let it count as the free document.
-    if (err instanceof ExtractionError && !(err instanceof ContentBlockedError) && doc.user_id) await refundUnreadableUpload(doc.user_id).catch(() => {});
+    if (final && !(err instanceof ContentBlockedError) && doc.user_id) await refundUnreadableUpload(documentId, doc.user_id).catch(() => {});
     // A server-side failure (not an unreadable file): tell the owner if uploads are now failing in a row.
     if (!(err instanceof ExtractionError) && !doc.test_mode) await alertOnFailureStreak(documentId).catch((e) => console.error("[pipeline] failure alert failed", e));
   }
@@ -291,14 +308,23 @@ export async function generateReel(reelId: string) {
   if (!gate || (!gate.unlocked && reel.index > (gate.credit_reels ?? 0))) return;
 
   // Optimistic claim: only one worker wins.
+  const runStart = new Date().toISOString();
   const { data: claimed } = await db
     .from("reels")
-    .update({ status: "generating", started_at: new Date().toISOString(), attempts: reel.attempts + 1, error: null })
+    .update({ status: "generating", started_at: runStart, attempts: reel.attempts + 1, error: null })
     .eq("id", reelId)
     .eq("updated_at", reel.updated_at)
     .select("id")
     .maybeSingle();
   if (!claimed) return;
+  /**
+   * Still this run's reel? Stop (or a newer run) changes it, and the next paid step (the voice, the video) is skipped
+   * instead of spent on a reel nobody will save: stop used to only drop the final save.
+   */
+  const stillOurs = async () => {
+    const { data } = await db.from("reels").select("status,started_at").eq("id", reelId).maybeSingle<{ status: string; started_at: string | null }>();
+    return data?.status === "generating" && Boolean(data.started_at) && Date.parse(data.started_at!) === Date.parse(runStart);
+  };
 
   try {
     const { data: doc } = await db
@@ -327,6 +353,7 @@ export async function generateReel(reelId: string) {
 
     // Then the rest of the reels that are paid for (none on free: the drip generates on demand).
     if (reel.index === 1 && !edit) await queueRemainingReels(reel.document_id);
+    if (!(await stillOurs())) return;
 
     const segments = buildSegments(script);
     const clips = new Map<string, Buffer>();
@@ -351,7 +378,7 @@ export async function generateReel(reelId: string) {
     // No voice at all (the voice service is down): no video either, it would be silent for good. The clips get
     // added later by repairVoiceless, and the animated player uses them.
     const voiced = clips.size > 0;
-    if (videoRenderEnabled() && voiced) {
+    if (videoRenderEnabled() && voiced && (await stillOurs())) {
       try {
         // Free tier: burn in a small watermark (frozen on the document at plan time from the owner's tier).
         const watermark = doc.watermark && !doc.unlocked;
@@ -445,6 +472,11 @@ export async function healIfStuck(doc: DocumentRow, reels: Pick<ReelRow, "id" | 
     return;
   }
   if ((doc.status === "extracting" || doc.status === "planning") && age > STALE_MS) {
+    // Out of runs: settle it as failed instead of reading the file yet again (processDocument also refuses).
+    if ((doc.process_attempts ?? 0) >= MAX_PROCESS_ATTEMPTS) {
+      await adminClient().from("documents").update({ status: "failed", error: "This one took too long to make. Try a shorter document.", no_retry: true }).eq("id", doc.id).eq("status", doc.status);
+      return;
+    }
     await adminClient().from("documents").update({ status: "uploaded" }).eq("id", doc.id).eq("status", doc.status);
     await dispatch({ name: "process", documentId: doc.id });
     return;

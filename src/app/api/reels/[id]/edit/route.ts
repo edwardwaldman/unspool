@@ -2,14 +2,19 @@ import { supabaseConfigured } from "@/lib/config";
 import { entitlementFor } from "@/lib/credits";
 import { error, json, notConfigured } from "@/lib/http";
 import { dispatch } from "@/lib/jobs";
+import { ContentBlockedError, enforceContentRules } from "@/lib/moderation";
 import { loadReelWithDoc, ownerCanPlay } from "@/lib/shares";
 import { canEditReels } from "@/lib/studio";
 import { adminClient } from "@/lib/supabase/admin";
+import { claimRate } from "@/lib/rate";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
 const MAX_LEN = 300;
+/** Edits a day per account. A failed edit gives its credit back, so without this one account could keep the writer
+ * and the voice busy all day on edits built to fail, for free. */
+const EDITS_PER_DAY = 40;
 
 /** Owner-only, Pro and Ultra: rewrite one reel the way they ask. Body: { request: string }. Costs one credit (this period's allowance, then top-ups), refunded if the edit fails. */
 export async function POST(req: Request, ctx: RouteContext<"/api/reels/[id]/edit">) {
@@ -26,6 +31,18 @@ export async function POST(req: Request, ctx: RouteContext<"/api/reels/[id]/edit
   if (request.length < 3) return error(400, "Say what you'd like changed");
   if (request.length > MAX_LEN) return error(400, `Keep it under ${MAX_LEN} characters`);
   if (!(await ownerCanPlay(doc, reel, viewer))) return error(403, "Only reels you can play can be edited");
+
+  // Counted before anything runs, and never given back (unlike the credit).
+  const allowed = viewer.ownerUnlimited ? true : await claimRate(`edit:${viewer.userId}`, EDITS_PER_DAY, 86400);
+  if (allowed === null) return error(503, "Editing is briefly unavailable. Try again in a minute.");
+  if (!allowed) return error(429, "That's a lot of edits for one day. Try again tomorrow.", { code: "limit" });
+  // The request goes to the writer and then the voice: it gets the same content check as an upload.
+  try {
+    await enforceContentRules(request, { id: doc.id, user_id: viewer.userId, ip_hash: null });
+  } catch (e) {
+    if (e instanceof ContentBlockedError) return error(400, "That change goes against Unspool's content rules.", { code: "content_rules" });
+    return error(503, "Editing is briefly unavailable. Try again in a minute.");
+  }
 
   const db = adminClient();
   // Claim the reel only if it's still ready (no double edits).

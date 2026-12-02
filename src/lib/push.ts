@@ -29,16 +29,43 @@ export async function pushPublicKey() {
 
 export type PushSub = { endpoint: string; keys: { p256dh: string; auth: string } };
 
+/** The browsers' own push services. Anything else isn't a real subscription. */
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^android\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^(?:[a-z0-9-]+\.)*push\.apple\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
+const B64URL = /^[A-Za-z0-9_-]+={0,2}$/;
+
+/**
+ * A browser push subscription: an https URL on a real push service (with no port or login in it) and keys of the
+ * right shape. It used to take any https URL, so the server could be pointed at any host on the internet (one
+ * request per subscription, every time a notification went out) and made to wait on a slow one.
+ */
 export function isPushSub(v: unknown): v is PushSub {
   const s = v as PushSub;
-  return Boolean(s && typeof s.endpoint === "string" && s.endpoint.startsWith("https://") && s.endpoint.length < 1000 && typeof s.keys?.p256dh === "string" && typeof s.keys?.auth === "string");
+  if (!s || typeof s.endpoint !== "string" || s.endpoint.length > 1000) return false;
+  if (typeof s.keys?.p256dh !== "string" || typeof s.keys?.auth !== "string") return false;
+  if (s.keys.p256dh.length < 80 || s.keys.p256dh.length > 100 || !B64URL.test(s.keys.p256dh)) return false;
+  if (s.keys.auth.length < 16 || s.keys.auth.length > 32 || !B64URL.test(s.keys.auth)) return false;
+  let url: URL;
+  try {
+    url = new URL(s.endpoint);
+  } catch {
+    return false;
+  }
+  return url.protocol === "https:" && !url.port && !url.username && !url.password && PUSH_HOSTS.some((h) => h.test(url.hostname));
 }
 
+/** Devices one account can have notifications on. More than this: the oldest is dropped. */
+const MAX_DEVICES = 10;
+
 export async function saveSubscription(userId: string, sub: PushSub) {
-  const { error } = await adminClient()
+  const db = adminClient();
+  const { error } = await db
     .from("push_subscriptions")
     .upsert({ user_id: userId, endpoint: sub.endpoint, p256dh: sub.keys.p256dh, auth: sub.keys.auth }, { onConflict: "endpoint" });
-  return error;
+  if (error) return error;
+  const { data: all } = await db.from("push_subscriptions").select("id").eq("user_id", userId).order("created_at", { ascending: false });
+  const extra = (all ?? []).slice(MAX_DEVICES).map((r) => r.id as string);
+  if (extra.length) await db.from("push_subscriptions").delete().in("id", extra);
+  return null;
 }
 
 export async function removeSubscription(userId: string, endpoint: string) {
@@ -47,11 +74,13 @@ export async function removeSubscription(userId: string, endpoint: string) {
 
 export type PushMessage = { title: string; body: string; /** Path on the site to open, e.g. /s/<id> */ url: string; tag?: string };
 
-/** Send to every device the account turned notifications on for. Returns how many got it. */
-export async function sendPush(userId: string, msg: PushMessage): Promise<number> {
+/** Send to every device the account turned notifications on for (or only `endpoint`). Returns how many got it. */
+export async function sendPush(userId: string, msg: PushMessage, only?: { endpoint: string }): Promise<number> {
   try {
     const db = adminClient();
-    const { data: subs } = await db.from("push_subscriptions").select("id,endpoint,p256dh,auth").eq("user_id", userId);
+    let q = db.from("push_subscriptions").select("id,endpoint,p256dh,auth").eq("user_id", userId);
+    if (only) q = q.eq("endpoint", only.endpoint);
+    const { data: subs } = await q.limit(MAX_DEVICES);
     if (!subs?.length) return 0;
     const k = await keys();
     const payload = JSON.stringify({ ...msg, url: new URL(msg.url, siteUrl()).toString() });
@@ -62,6 +91,8 @@ export async function sendPush(userId: string, msg: PushMessage): Promise<number
           vapidDetails: { subject: "mailto:hello@unspool.cc", publicKey: k.public_key, privateKey: k.private_key },
           TTL: 60 * 60 * 12,
           urgency: "normal",
+          // A push service that hangs can't hold the cron job or the reel pipeline.
+          timeout: 8000,
         });
         sent++;
         await db.from("push_subscriptions").update({ last_sent_at: new Date().toISOString() }).eq("id", s.id);

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
-/** "Have a team code?": type the 6-digit code from your manager to join (signs you in first if needed). */
+/** "Have a team code?": type the 10-character code from your manager to join (signs you in first if needed). */
 export function TeamCode() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -13,7 +13,7 @@ export function TeamCode() {
   const input = useRef<HTMLInputElement>(null);
 
   const join = async () => {
-    if (code.length !== 6) return setErr("Codes are 6 digits.");
+    if (code.length !== 10) return setErr("Codes are 10 letters and numbers.");
     setBusy(true);
     setErr(null);
     const res = await fetch("/api/teams/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) }).catch(() => null);
@@ -41,15 +41,16 @@ export function TeamCode() {
         <input
           ref={input}
           value={code}
-          onChange={(e) => (setCode(e.target.value.replace(/\D/g, "").slice(0, 6)), setErr(null))}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          pattern="[0-9]*"
-          placeholder="6-digit code"
+          onChange={(e) => (setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10)), setErr(null))}
+          autoCapitalize="characters"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="Team code"
           aria-label="Team code"
-          className="field min-w-0 flex-1 rounded-full border border-line bg-surface px-5 py-3 text-center font-mono text-[20px] tracking-[0.3em] text-ink placeholder:font-sans placeholder:text-[15px] placeholder:tracking-normal placeholder:text-muted"
+          className="field min-w-0 flex-1 rounded-full border border-line bg-surface px-4 py-3 text-center font-mono text-[17px] tracking-[0.12em] text-ink placeholder:font-sans placeholder:text-[15px] placeholder:tracking-normal placeholder:text-muted"
         />
-        <button type="submit" disabled={busy || code.length !== 6} className="shrink-0 rounded-full bg-thread px-5 text-[15px] font-semibold text-paper disabled:opacity-50" data-testid="team-code-join">
+        <button type="submit" disabled={busy || code.length !== 10} className="shrink-0 rounded-full bg-thread px-5 text-[15px] font-semibold text-paper disabled:opacity-50" data-testid="team-code-join">
           {busy ? "Joining..." : "Join"}
         </button>
       </div>

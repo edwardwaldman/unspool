@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronLeft, Copy, Plus, Share2, X } from "lucide-react";
+import { Check, ChevronLeft, Copy, Plus, RefreshCw, Share2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -13,7 +13,7 @@ type Detail = {
   team: { id: string; name: string; role: "manager" | "member"; joinCode: string | null; memberCount: number };
   spools: { id: string; name: string; reels: number; total: number }[];
   mine: Record<string, Stat>;
-  members: { id: string; name: string; role: string; you: boolean; progress: Record<string, Stat> }[];
+  members: { id: string; name: string; email?: string; role: string; you: boolean; progress: Record<string, Stat> }[];
   mySpools: { id: string; name: string }[];
 };
 
@@ -178,12 +178,22 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
     reload();
   };
   const removeMember = async (userId: string | null) => {
-    if (!window.confirm(userId ? "Remove this person from the team?" : "Leave this team?")) return;
+    if (!window.confirm(userId ? "Remove this person from the team? The invite link changes too, so they can't rejoin with the old one." : "Leave this team?")) return;
     const { ok, data } = await api(`/api/teams/${team.id}/members`, { method: "DELETE", body: JSON.stringify(userId ? { userId } : {}) });
     if (!ok) return toast(data.error ?? "Couldn't do that.", 4000);
-    if (userId) reload();
-    else onLeft();
+    if (userId) {
+      toast("Removed. The team has a new invite link.");
+      reload();
+    } else onLeft();
   };
+  const newCode = async () => {
+    if (!window.confirm("Make a new invite link? The current link and code stop working.")) return;
+    const { ok, data } = await api(`/api/teams/${team.id}`, { method: "PATCH", body: JSON.stringify({ action: "new_code" }) });
+    if (!ok) return toast(data.error ?? "Couldn't do that.", 4000);
+    toast("New invite link ready");
+    reload();
+  };
+  const shownCode = team.joinCode && team.joinCode.length === 10 ? `${team.joinCode.slice(0, 5)}-${team.joinCode.slice(5)}` : team.joinCode;
   const totalReels = spools.reduce((n, s) => n + s.reels, 0);
 
   return (
@@ -200,7 +210,7 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
         <section className={card} data-testid="invite">
           <div className={label}>Invite your team</div>
           <p className="mt-1.5 text-[13px] text-muted">Share the link, or have people type the code at unspool.cc/teams.</p>
-          <div className="mt-3 text-center font-mono text-[34px] font-bold tracking-[0.25em] text-ink" data-testid="team-join-code">{team.joinCode}</div>
+          <div className="mt-3 text-center font-mono text-[28px] font-bold tracking-[0.12em] text-ink" data-testid="team-join-code">{shownCode}</div>
           <div className="mt-2 truncate rounded-[12px] bg-paper px-3.5 py-2.5 font-mono text-[13px] text-muted">{invite}</div>
           <div className="mt-2.5 flex gap-2">
             <button type="button" onClick={share} className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-full bg-thread text-[14.5px] font-semibold text-paper">
@@ -210,6 +220,9 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
               {copied ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <Copy size={16} strokeWidth={2.2} aria-hidden />} {copied ? "Copied" : "Copy"}
             </button>
           </div>
+          <button type="button" onClick={newCode} className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 text-[13px] font-semibold text-muted hover:text-ink" data-testid="new-code">
+            <RefreshCw size={14} strokeWidth={2.2} aria-hidden /> Make a new link (stops the old one)
+          </button>
         </section>
       )}
 
@@ -293,6 +306,7 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
                         {m.name} {m.you && <span className="font-normal text-muted">(you)</span>}
                         {m.role === "manager" && <span className="ml-1.5 rounded-full bg-thread px-2 py-[1px] text-[11px] font-semibold text-[#08110e]">Manager</span>}
                       </div>
+                      {m.email && m.email !== m.name && <div className="truncate text-[12px] text-muted">{m.email}</div>}
                       <div className="text-[12.5px] text-muted">
                         {watched} of {totalReels} reels watched{answered ? `, ${correct} of ${answered} quizzes right` : ""}
                       </div>

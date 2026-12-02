@@ -17,7 +17,12 @@ export const STRIKE_LIMIT = 3;
  * Check what's about to be made into reels against the content rules, before it reaches research, the writer or
  * the voice service. Blocked: logged as a strike and thrown as a ContentBlockedError.
  */
-export async function enforceContentRules(text: string, doc: { id: string; user_id: string | null; ip_hash: string | null }) {
+export async function enforceContentRules(
+  text: string,
+  doc: { id: string; user_id: string | null; ip_hash: string | null },
+  /** strike: false for text the user didn't write (web research notes): blocked, but never held against them. */
+  opts: { strike?: boolean } = {},
+) {
   let verdict: Awaited<ReturnType<typeof checkContent>> | null = null;
   for (let i = 0; i < 3 && !verdict; i++) {
     verdict = await checkContent(text).catch((e) => {
@@ -29,7 +34,7 @@ export async function enforceContentRules(text: string, doc: { id: string; user_
   console.warn("[moderation] blocked", doc.id, verdict.category);
   // A blank reply from the check is blocked but isn't a strike: it can be a hiccup, and three strikes pause uploads
   // for a month.
-  if (verdict.category === "no answer") throw new ContentBlockedError(verdict.category);
+  if (verdict.category === "no answer" || opts.strike === false) throw new ContentBlockedError(verdict.category);
   await adminClient()
     .from("usage_events")
     .insert({ kind: "content_blocked", user_id: doc.user_id, ip_hash: doc.ip_hash, document_id: doc.id })
@@ -45,6 +50,8 @@ export async function uploadsPaused(userId: string | null, ipHash: string | null
   // Signed out: only signed-out strikes from this network (a signed-in account's strikes paused every visitor on
   // the same school wifi).
   q = userId ? q.eq("user_id", userId) : q.eq("ip_hash", ipHash!).is("user_id", null);
-  const { count } = await q;
+  const { count, error } = await q;
+  // Fails closed: a failed count used to read as zero strikes, switching the pause off whenever the database struggled.
+  if (error) return true;
   return (count ?? 0) >= STRIKE_LIMIT;
 }

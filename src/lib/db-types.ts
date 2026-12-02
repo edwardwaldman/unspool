@@ -35,6 +35,10 @@ export type DocumentRow = {
   test_mode?: boolean;
   /** Waiting in the free upload queue (src/lib/queue.ts). */
   queued?: boolean;
+  /** Failed in a way retrying can't fix (unreadable file, content rules, upload never arrived): /retry refuses it. */
+  no_retry?: boolean;
+  /** Times processing (read + plan) has started: capped, so a document that keeps dying can't be re-read forever. */
+  process_attempts?: number;
   extracted_text: string | null;
   created_at: string;
   updated_at: string;
@@ -64,4 +68,4 @@ export type ReelRow = {
 
 /** Columns safe to load for listing (excludes the large extracted_text). */
 export const DOCUMENT_COLUMNS =
-  "id,user_id,anon_token,ip_hash,file_name,file_path,file_type,file_size,page_count,word_count,truncated,title,reel_count,doc_type,sensitive,status,error,unlocked,credit_reels,free_unlocked_at,priority,long_reels,watermark,test_mode,queued,created_at,updated_at";
+  "id,user_id,anon_token,ip_hash,file_name,file_path,file_type,file_size,page_count,word_count,truncated,title,reel_count,doc_type,sensitive,status,error,unlocked,credit_reels,free_unlocked_at,priority,long_reels,watermark,test_mode,queued,no_retry,process_attempts,created_at,updated_at";

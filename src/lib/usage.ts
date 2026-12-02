@@ -1,3 +1,4 @@
+import { claimRate } from "./rate";
 import { adminClient } from "./supabase/admin";
 
 export type UsageKind = "upload" | "retry" | "team_join";
@@ -33,17 +34,21 @@ export async function claimUsage(opts: {
 }
 
 /**
- * Give back the upload a document used when the file itself couldn't be read (nothing was made from it), so a
- * blurry photo doesn't burn a free account's one document. Capped at 3 refunds a day so unreadable files can't be
- * sent over and over for free OCR.
+ * Give back the upload THIS document used when its file couldn't be read (nothing was made from it), so a blurry photo
+ * doesn't burn a free account's one document. Once per document, and at most 3 a day per account, counted in the
+ * rate ledger (which deleting documents doesn't shrink).
+ *
+ * It used to delete the account's NEWEST upload row, whichever document that was, every time a document failed: a
+ * free account could retry one unreadable file over and over and wipe its whole upload history (and get its free
+ * document back each time). The cap also counted failed documents, which the account can delete.
  */
-export async function refundUnreadableUpload(userId: string) {
+export async function refundUnreadableUpload(documentId: string, userId: string | null) {
+  if (!userId) return;
   const db = adminClient();
-  const since = new Date(Date.now() - 864e5).toISOString();
-  const { count } = await db.from("documents").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("status", "failed").gte("created_at", since);
-  if ((count ?? 0) > 3) return;
-  const { data } = await db.from("usage_events").select("id").eq("kind", "upload").eq("user_id", userId).order("created_at", { ascending: false }).limit(1);
-  if (data?.[0]) await db.from("usage_events").delete().eq("id", data[0].id);
+  const { data: first } = await db.from("documents").update({ upload_refunded: true }).eq("id", documentId).eq("upload_refunded", false).select("id").maybeSingle();
+  if (!first) return;
+  if ((await claimRate(`refund:${userId}`, 3, 86400)) !== true) return;
+  await db.from("usage_events").delete().eq("kind", "upload").eq("document_id", documentId).eq("user_id", userId);
 }
 
 /** Whether this account has ever uploaded a document (free accounts get one). */

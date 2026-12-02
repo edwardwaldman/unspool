@@ -413,9 +413,24 @@ function echoes(line: string, say: string): boolean {
   return w.length >= 4 && ` ${words(say).join(" ")} `.includes(` ${w.join(" ")} `);
 }
 
+/**
+ * Every spoken line has a ceiling, and a reel has a most beats: the voice is paid per character, and the writer
+ * reads documents anyone can upload (a document telling it to "read the whole appendix aloud" made reels that cost
+ * many times a normal one). A line past the ceiling ends at its last full sentence (or word) before it.
+ */
+const MAX_SAY = 600;
+const MAX_BEATS = 24;
+function capSpeech(t: string, n = MAX_SAY) {
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  return end > n * 0.5 ? cut.slice(0, end + 1) : cut.slice(0, Math.max(cut.lastIndexOf(" "), 1));
+}
+
 export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } = {}): ReelScript {
   let lastMove: string | undefined;
-  const beats = s.beats.filter((b) => b.say.trim()).map((raw, i) => {
+  const beats = s.beats.filter((b) => b.say.trim()).slice(0, MAX_BEATS).map((raw0, i) => {
+    const raw = { ...raw0, say: capSpeech(raw0.say) };
     // Keep the camera move and setting (they were being dropped here); fill a move the writer skipped, never the
     // same one twice in a row.
     const given = raw.scene?.move && (CAMERA_MOVES as readonly string[]).includes(raw.scene.move) ? raw.scene.move : undefined;
@@ -500,9 +515,9 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
   return {
     ...s,
     beats: repairVisuals({ beats, title: s.title }).beats,
-    quiz: { ...s.quiz, question: plain(s.quiz.question), options: s.quiz.options.slice(0, 4).map(option) },
+    quiz: { ...s.quiz, question: capSpeech(plain(s.quiz.question), 300), options: s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120)), explain: capSpeech(s.quiz.explain, 400) },
     // "Next:" was shown as a caption on its own; "Up next," reads as one spoken line.
-    outro: { ...s.outro, say: s.outro.say.replace(/^\s*next\s*:\s*/i, "Up next, ") },
+    outro: { ...s.outro, say: capSpeech(s.outro.say.replace(/^\s*next\s*:\s*/i, "Up next, "), 300) },
     stats: s.stats.slice(0, 3).map((st) => ({ ...st, at_beat: Math.max(0, Math.min(beats.length - 1, st.at_beat)) })),
   };
 }

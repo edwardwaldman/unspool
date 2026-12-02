@@ -69,21 +69,24 @@ function decodeXml(s: string) {
     .replace(/&amp;/g, "&");
 }
 
-async function extractPptx(buf: Buffer) {
+async function extractPptx(buf: Buffer, maxSlides: number) {
   const JSZip = (await import("jszip")).default;
   const zip = await JSZip.loadAsync(buf);
   const slideFiles = Object.keys(zip.files)
     .filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f))
     .sort((a, b) => Number(/(\d+)\.xml$/.exec(a)![1]) - Number(/(\d+)\.xml$/.exec(b)![1]));
   const slides: string[] = [];
-  for (const [i, f] of slideFiles.entries()) {
+  // Only the slides this plan reads (like PDF pages), and a linear scan: the old lazy `<a:t>([\s\S]*?)<\/a:t>` went
+  // quadratic on a slide full of unclosed <a:t> tags, so one small file could hold the job for minutes.
+  for (const [i, f] of slideFiles.slice(0, maxSlides).entries()) {
     const xml = await zip.files[f].async("string");
-    const paragraphs = xml.split(/<\/a:p>/).map((p) =>
-      [...p.matchAll(/<a:t>([\s\S]*?)<\/a:t>/g)].map((m) => decodeXml(m[1])).join(""),
+    if (xml.length > 8 * 1024 * 1024) throw new ExtractionError("One of these slides is too large to read. Try exporting it again.");
+    const paragraphs = xml.split("</a:p>").map((p) =>
+      [...p.matchAll(/<a:t(?:\s[^>]*)?>([^<]*)<\/a:t>/g)].map((m) => decodeXml(m[1])).join(""),
     );
     slides.push(`[Slide ${i + 1}]\n${paragraphs.filter((p) => p.trim()).join("\n")}`);
   }
-  return { text: slides.join("\n\n"), pageCount: slideFiles.length };
+  return { text: slides.join("\n\n"), pageCount: slideFiles.length, truncated: slideFiles.length > maxSlides };
 }
 
 function capWords(text: string, maxWords: number) {
@@ -177,10 +180,19 @@ export async function extractDocument(
     // Scanned PDFs have little or no text layer.
     const expected = Math.max(40, Math.min(pdf.pageCount, maxPages) * 25);
     if (pdf.plainWords < expected) {
-      if (buf.length > 30 * 1024 * 1024 || pdf.pageCount > 100) {
-        if (pdf.plainWords < 40) throw new ExtractionError("This PDF looks scanned and is too large to OCR. Try a smaller file.");
+      // The reader is paid per page it reads and per word it writes, and it reads the WHOLE file: a scan is only sent
+      // when every page is one this plan reads (it used to send up to 100 pages on any plan, the free one too).
+      const ocrPages = Math.min(maxPages, 100);
+      if (buf.length > 30 * 1024 * 1024 || pdf.pageCount > ocrPages) {
+        if (pdf.plainWords < 40) {
+          throw new ExtractionError(
+            pdf.pageCount > ocrPages
+              ? `This PDF looks scanned (photos of pages), and scans can be up to ${ocrPages} pages on your plan. Try a PDF of just the pages you need.`
+              : "This PDF looks scanned and is too large to read. Try a smaller file.",
+          );
+        }
       } else {
-        const ocr = await transcribeWithClaude({ kind: "pdf", data: buf.toString("base64") });
+        const ocr = await transcribeWithClaude({ kind: "pdf", data: buf.toString("base64"), pages: pdf.pageCount });
         if (countWords(ocr) > pdf.plainWords) {
           text = ocr;
           method = "ocr";
@@ -190,9 +202,10 @@ export async function extractDocument(
   } else if (ext === "docx") {
     text = await extractDocx(buf);
   } else if (ext === "pptx") {
-    const pptx = await extractPptx(buf);
+    const pptx = await extractPptx(buf, maxPages);
     text = pptx.text;
     pageCount = pptx.pageCount;
+    truncated = pptx.truncated;
   } else if (ext === "txt" || ext === "md") {
     text = buf.toString("utf8");
   } else if (IMAGE_TYPES[ext]) {

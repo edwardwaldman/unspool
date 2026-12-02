@@ -16,19 +16,26 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
   if (!doc) return error(404, "Not found");
   const db = adminClient();
 
-  const { data } = await db.from("reels").select("id,index,status,attempts").eq("document_id", id);
-  const reels = (data ?? []) as { id: string; index: number; status: string; attempts: number }[];
-  // Re-plan only a document that failed before it had a plan.
+  const { data } = await db.from("reels").select("id,index,status,attempts,started_at,error").eq("document_id", id);
+  const reels = (data ?? []) as { id: string; index: number; status: string; attempts: number; started_at: string | null; error: string | null }[];
+  // Re-plan only a document that failed before it had a plan, and only for a failure retrying can fix: an unreadable
+  // file, a content-rules block or an upload that never arrived (its upload was given back) fails the same way again.
   const reprocess = doc.status === "failed" && reels.length === 0;
+  if (reprocess && doc.no_retry) return error(409, "This file can't be made into reels. Try uploading a different file.", { code: "retry_limit" });
   // Re-queue reels the viewer can play (reel 1 plus any dripped free reels, or all when unlocked), and
   // only while they have generation attempts left, so a reel that keeps failing can't be retried forever.
   const { playable } = freeReelLimit(doc, viewer, { reelRows: reels.length });
   const failed = reels.filter((r) => r.status === "failed" && r.index <= playable);
+  // A reel stopped a moment ago may still be finishing the step it was on (the job checks for a stop between steps):
+  // starting it again straight away would pay for that step twice, so stop/retry/stop/retry can't multiply the cost.
+  const busy = (r: { started_at: string | null; error: string | null }) =>
+    Boolean(r.error?.startsWith("Stopped")) && Boolean(r.started_at) && Date.now() - Date.parse(r.started_at!) < 2 * 60e3;
   const toRun = [
-    ...failed.filter((r) => r.attempts < LIMITS.maxReelAttempts),
+    ...failed.filter((r) => r.attempts < LIMITS.maxReelAttempts && !busy(r)),
     ...reels.filter((r) => r.status === "pending" && r.index <= playable),
   ];
   if (!reprocess && !toRun.length) {
+    if (failed.some(busy)) return error(429, "That reel is still finishing up. Try again in a few minutes.", { code: "slow_down" });
     if (failed.length) return error(429, "This reel couldn't be made. Try uploading the document again.", { code: "retry_limit" });
     return json({ ok: true });
   }

@@ -41,6 +41,7 @@ export async function POST(req: Request) {
   const viewer = await getViewer();
   const ipHash = await clientIpHash();
   const db = adminClient();
+  const docId = crypto.randomUUID();
   // Burst limit: starting reel after reel in a few minutes (going in and out of the loading screen, spamming
   // random topics) is stopped for a little while. Each start runs research and the writer, so it costs money.
   // The owner's account and the networks the owner uses are never limited, so testing stays free of it.
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
     // (/api/auth/claim, /auth/callback). Anything more needs the account.
     if (!viewer.anonToken) return error(401, SIGN_UP, { code: "auth" });
     // The owner testing signed out (a network they've used as owner) is never stopped by the preview limits.
-    if ((await appSettings()).ownerNetworks.includes(ipHash ?? "")) return createDocument(db, viewer, ipHash, prompt, pasted, fileName, size, body);
+    if ((await appSettings()).ownerNetworks.includes(ipHash ?? "")) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
     // A few a day per browser, not one ever: someone who closed the sign-up card and wants to try another topic
     // got sent straight back to sign-up, which felt broken.
     const { count } = await db
@@ -74,10 +75,10 @@ export async function POST(req: Request) {
     if ((count ?? 0) >= ANON_PREVIEWS_PER_BROWSER) return error(401, USED, { code: "auth" });
     // A few per network a day, not one: schools and phone carriers put many students behind one address, and with
     // a limit of 1 everyone after the first went straight to the sign-up wall without seeing their reel.
-    const ok = await claimUsage({ kind: "upload", scope: "user_or_ip", limit: ANON_PREVIEWS_PER_NETWORK, userId: null, ipHash });
+    const ok = await claimUsage({ kind: "upload", scope: "user_or_ip", limit: ANON_PREVIEWS_PER_NETWORK, userId: null, ipHash, documentId: docId });
     if (ok === null) return error(503, "Uploads are briefly unavailable. Try again in a minute.");
     if (!ok) return error(401, USED, { code: "auth" });
-    return createDocument(db, viewer, ipHash, prompt, pasted, fileName, size, body);
+    return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
   }
 
   // Free accounts get one document, ever (counted from the upload ledger, so deleting it doesn't give it back),
@@ -95,13 +96,13 @@ export async function POST(req: Request) {
       // (src/lib/queue.ts). Still capped per day, so the queue can't be filled with junk.
       // Per account only, and without the network: it isn't a free first document, so it mustn't count against the
       // next new account on the same wifi.
-      const queuedOk = await claimUsage({ kind: "upload", scope: "user", limit: LIMITS.freeUploadsPerDay, userId: viewer.userId, ipHash: null });
+      const queuedOk = await claimUsage({ kind: "upload", scope: "user", limit: LIMITS.freeUploadsPerDay, userId: viewer.userId, ipHash: null, documentId: docId });
       if (queuedOk === null) return error(503, "Uploads are briefly unavailable. Try again in a minute.");
       if (!queuedOk) return error(429, "You've queued today's uploads. Upgrade, or try again tomorrow.", { code: "limit" });
       // A free reel is available now and nothing is waiting or being made: start it straight away (it opens its reels)
       // instead of saying it's queued and dropping them in the Studio.
-      if (await canStartNow(viewer)) return createDocument(db, viewer, ipHash, prompt, pasted, fileName, size, body);
-      return createDocument(db, viewer, ipHash, prompt, pasted, fileName, size, body, true);
+      if (await canStartNow(viewer)) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
+      return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body, true);
     }
     oneFree = false;
     paidByTopup = true;
@@ -121,6 +122,7 @@ export async function POST(req: Request) {
     // Paid and per-account uploads are recorded without the network, so a subscriber's uploads never use up the
     // free documents of other people on the same wifi (a Pro sibling's three uploads blocked the free one's first).
     ipHash: scope === "user" ? null : ipHash,
+    documentId: docId,
   });
   if (allowed === null) return error(503, "Uploads are briefly unavailable. Try again in a minute.");
   if (!allowed) {
@@ -133,13 +135,15 @@ export async function POST(req: Request) {
     );
   }
 
-  return createDocument(db, viewer, ipHash, prompt, pasted, fileName, size, body);
+  return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
 }
 
 /** Insert the document and either store the typed prompt and start, or hand back a signed upload URL for the file. */
 async function createDocument(
   db: ReturnType<typeof adminClient>,
   viewer: Awaited<ReturnType<typeof getViewer>>,
+  /** Chosen before the upload is claimed, so the ledger row names its document (refunds give back exactly that one). */
+  docId: string,
   ipHash: string | null,
   prompt: string | null,
   pasted: boolean,
@@ -153,6 +157,7 @@ async function createDocument(
   const { data: doc, error: insErr } = await db
     .from("documents")
     .insert({
+      id: docId,
       user_id: viewer.userId,
       anon_token: viewer.userId ? null : viewer.anonToken,
       ip_hash: ipHash,

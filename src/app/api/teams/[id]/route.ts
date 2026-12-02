@@ -1,7 +1,7 @@
 import { supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { adminClient } from "@/lib/supabase/admin";
-import { maskEmail, roleIn } from "@/lib/teams";
+import { cleanName, maskEmail, roleIn, rotateJoinCode } from "@/lib/teams";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -53,15 +53,18 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/teams/[id]">) {
       }),
     );
 
-  let members: { id: string; name: string; role: string; you: boolean; progress: ReturnType<typeof statsFor> }[] = [];
+  let members: { id: string; name: string; email: string; role: string; you: boolean; progress: ReturnType<typeof statsFor> }[] = [];
   let mySpools: { id: string; name: string }[] = [];
   if (manager) {
     members = await Promise.all(
       (memberRows ?? []).map(async (m) => {
         const { data: u } = await db.auth.admin.getUserById(m.user_id as string);
-        const meta = (u?.user?.user_metadata ?? {}) as { display_name?: string; full_name?: string; name?: string };
-        const first = (meta.display_name ?? meta.full_name ?? meta.name ?? "").trim();
-        return { id: m.user_id as string, name: first || maskEmail(u?.user?.email), role: m.role as string, you: m.user_id === viewer.userId, progress: statsFor(m.user_id as string) };
+        // Names come from user_metadata, which members can set to anything (another member's name, direction-flipping
+        // characters, 100k characters): cleaned, and always shown next to the masked email so two people can't look alike.
+        const meta = (u?.user?.user_metadata ?? {}) as { display_name?: unknown; full_name?: unknown; name?: unknown };
+        const first = cleanName(meta.display_name) || cleanName(meta.full_name) || cleanName(meta.name);
+        const email = maskEmail(u?.user?.email);
+        return { id: m.user_id as string, name: first || email, email, role: m.role as string, you: m.user_id === viewer.userId, progress: statsFor(m.user_id as string) };
       }),
     );
     const { data: own } = await db.from("documents").select("id,title,file_name").eq("user_id", viewer.userId).eq("status", "ready").order("created_at", { ascending: false }).limit(50);
@@ -75,4 +78,19 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/teams/[id]">) {
     members,
     mySpools,
   });
+}
+
+/** Managers: `{ action: "new_code" }` gives the team a fresh invite code and link (the old ones stop working). */
+export async function PATCH(req: Request, ctx: RouteContext<"/api/teams/[id]">) {
+  if (!supabaseConfigured) return notConfigured();
+  const { id } = await ctx.params;
+  const viewer = await getViewer();
+  if (!viewer.userId) return error(401, "Sign in first.", { code: "auth" });
+  const role = await roleIn(id, viewer.userId);
+  if (!role) return error(404, "Not found");
+  if (role !== "manager") return error(403, "Only managers can change the invite link.");
+  const body = (await req.json().catch(() => null)) as { action?: unknown } | null;
+  if (body?.action !== "new_code") return error(400, "Unknown change.");
+  if (!(await rotateJoinCode(id))) return error(500, "Couldn't make a new link. Try again.");
+  return json({ ok: true });
 }

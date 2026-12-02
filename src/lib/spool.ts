@@ -46,11 +46,13 @@ async function settleUploads(docs: DocumentRow[]) {
       if (moved) await dispatch({ name: "process", documentId: d.id });
     } else if (Date.now() - Date.parse(d.created_at) > STALE_UPLOAD_MS) {
       const error = "The upload didn't finish. Please upload the file again.";
-      const { data: failed } = await db.from("documents").update({ status: "failed", error }).eq("id", d.id).eq("status", "uploading").select("id").maybeSingle();
+      // no_retry: the upload slot is given back below, so a file sent later through the old signed URL must not be
+      // processed through /retry for free (it was: retry re-ran a document whose upload had been refunded).
+      const { data: failed } = await db.from("documents").update({ status: "failed", error, no_retry: true }).eq("id", d.id).eq("status", "uploading").select("id").maybeSingle();
       Object.assign(d, { status: "failed", error });
       // Nothing was made from it (the battery died or the tab closed mid-upload): give back the upload it used, so a
       // free account doesn't lose its one document to a dropped connection.
-      if (failed && d.user_id) await refundUnreadableUpload(d.user_id).catch(() => undefined);
+      if (failed && d.user_id) await refundUnreadableUpload(d.id, d.user_id).catch(() => undefined);
     }
   }
 }

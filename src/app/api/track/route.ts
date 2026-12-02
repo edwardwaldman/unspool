@@ -1,7 +1,8 @@
 import { cookies, headers } from "next/headers";
 import { supabaseConfigured } from "@/lib/config";
+import { claimRate } from "@/lib/rate";
 import { adminClient } from "@/lib/supabase/admin";
-import { getViewer } from "@/lib/viewer";
+import { clientIpHash, getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +44,9 @@ export async function POST(req: Request) {
       return detail ? { t, name: e.name, detail } : { t, name: e.name };
     });
   if (!events.length) return noContent();
+  // Anyone can post here without an account: a network gets 240 batches an hour (a busy school's worth of real
+  // visitors), so a script can't fill the visit log (and the owner panel that loads it) with fake rows.
+  if ((await claimRate(`track:${await clientIpHash()}`, 240, 3600)) !== true) return noContent();
 
   // Everyone is logged, the owner included (as on MyFullRides), so the panel shows your own trail and IP too.
   const viewer = await getViewer();
