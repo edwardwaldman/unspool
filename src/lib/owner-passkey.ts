@@ -1,7 +1,9 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
+import { claimRate } from "./rate";
 import { adminClient } from "./supabase/admin";
+import { createClient } from "./supabase/server";
 
 // Face ID (a WebAuthn passkey) for the owner panel. The owner registers a passkey while signed in; after that a
 // signed-in owner goes straight into the panel; when signed out, /owner/unlock signs the owner in with Face ID alone.
@@ -60,12 +62,17 @@ export async function setChallenge(kind: "reg" | "auth", challenge: string) {
   return true;
 }
 
-/** The pending challenge of this kind, consumed (one use). */
+/**
+ * The pending challenge of this kind, consumed (one use). One use is also recorded on the server: deleting the cookie
+ * only stops this browser, so a copied cookie and signed response could otherwise be replayed until it expired.
+ */
 export async function takeChallenge(kind: "reg" | "auth"): Promise<string | null> {
   const jar = await cookies();
   const v = open<{ kind: string; c: string; exp: number }>(jar.get(CHALLENGE_COOKIE)?.value);
   jar.delete(CHALLENGE_COOKIE);
-  return v && v.kind === kind ? v.c : null;
+  if (!v || v.kind !== kind) return null;
+  if ((await claimRate(`pkchal:${v.c}`, 1, CHALLENGE_TTL_S + 60)) !== true) return null;
+  return v.c;
 }
 
 export async function setUnlocked(userId: string) {
@@ -95,4 +102,62 @@ export async function listPasskeys(): Promise<OwnerPasskey[]> {
  */
 export async function ownerNeedsUnlock(userId: string | null) {
   return !userId;
+}
+
+/** When this session last really signed in (password, code, Google or Face ID), in seconds; 0 if unknown. */
+async function lastSignIn(): Promise<number> {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const amr = (data?.claims as { amr?: { timestamp?: number }[] } | undefined)?.amr ?? [];
+  return Math.max(0, ...amr.map((a) => Number(a.timestamp) || 0));
+}
+
+/**
+ * Step-up for owner actions that change things (open access, plans, deleting accounts, broadcasts, adding a Face ID
+ * device): a Face ID unlock on this browser, or a sign-in in the last 15 minutes (12 hours before any passkey exists,
+ * so the owner can't be locked out). The session must also still be live in Supabase Auth (a signed-out or revoked
+ * token passes getClaims until it expires). Being signed in at all used to be enough for everything, so a stolen or
+ * left-open owner session was full control.
+ */
+export async function ownerStepUp(userId: string): Promise<boolean> {
+  const supabase = await createClient();
+  const { data: live, error } = await supabase.auth.getUser();
+  if (error || live.user?.id !== userId) return false;
+  if (await isUnlocked(userId)) return true;
+  const keys = await listPasskeys().catch(() => []);
+  const window = keys.length ? 15 * 60 : 12 * 60 * 60;
+  return Date.now() / 1000 - (await lastSignIn()) < window;
+}
+
+export const STEP_UP_MESSAGE = "Confirm it's you first: unlock with Face ID at /owner/unlock, or log out and back in.";
+
+/** Record an owner action (who, what, on what) in public.owner_audit. Never throws. */
+export async function ownerAudit(ownerId: string | null, action: string, target?: string | null, detail?: Record<string, unknown>) {
+  try {
+    const h = await headers();
+    const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
+    const ipHash = ip ? createHmac("sha256", key() ?? "unspool").update(ip).digest("hex").slice(0, 32) : null;
+    const { error } = await adminClient().from("owner_audit").insert({ owner_id: ownerId, action, target: target ?? null, detail: detail ?? null, ip_hash: ipHash });
+    if (error) console.error("[owner-audit] not saved", error);
+  } catch (e) {
+    console.error("[owner-audit] failed", e);
+  }
+}
+
+const DEVICE_COOKIE = "unspool_owner_device";
+const DEVICE_TTL_S = 30 * 24 * 60 * 60;
+
+/**
+ * Mark this browser as the owner's (set when the owner opens the panel). Test accounts and signed-out tests made in it
+ * skip the per-network free limits. This replaces trusting the owner's whole network, which lifted every limit for
+ * anyone else on the same wifi or carrier address, and was refreshed by every owner page view.
+ */
+export async function markOwnerDevice(userId: string) {
+  const token = sign({ dev: userId, exp: Math.floor(Date.now() / 1000) + DEVICE_TTL_S });
+  if (token) (await cookies()).set(DEVICE_COOKIE, token, { ...cookieOpts(DEVICE_TTL_S), sameSite: "lax" as const });
+}
+
+/** This browser was marked by the owner in the last 30 days. */
+export async function isOwnerDevice() {
+  return Boolean(open<{ dev: string; exp: number }>((await cookies()).get(DEVICE_COOKIE)?.value));
 }

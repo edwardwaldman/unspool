@@ -2,7 +2,7 @@ import { generateAuthenticationOptions, verifyAuthenticationResponse } from "@si
 import type { AuthenticationResponseJSON } from "@simplewebauthn/server";
 import { error, json } from "@/lib/http";
 import { isOwnerEmail } from "@/lib/owner";
-import { listPasskeys, relyingParty, setChallenge, setUnlocked, takeChallenge } from "@/lib/owner-passkey";
+import { listPasskeys, ownerAudit, relyingParty, setChallenge, setUnlocked, takeChallenge } from "@/lib/owner-passkey";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -51,5 +51,6 @@ export async function POST(req: Request) {
   const { data: session, error: otpErr } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" });
   if (otpErr || !session.user || !isOwnerEmail(session.user.email)) return error(500, "Couldn't sign you in.");
   await setUnlocked(session.user.id);
+  await ownerAudit(session.user.id, "passkey_unlock");
   return json({ ok: true });
 }

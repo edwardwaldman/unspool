@@ -1,6 +1,7 @@
 import { uploadsPaused } from "@/lib/moderation";
 import { ACCEPTED_EXTENSIONS, LIMITS, MAX_FILE_BYTES, extensionOf, isAccepted, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
+import { isOwnerDevice } from "@/lib/owner-passkey";
 import { appSettings } from "@/lib/settings";
 import { adminClient } from "@/lib/supabase/admin";
 import { entitlementFor, topupBalance } from "@/lib/credits";
@@ -46,7 +47,9 @@ export async function POST(req: Request) {
   // Burst limit: starting reel after reel in a few minutes (going in and out of the loading screen, spamming
   // random topics) is stopped for a little while. Each start runs research and the writer, so it costs money.
   // The owner's account and the networks the owner uses are never limited, so testing stays free of it.
-  const trusted = viewer.isOwner || viewer.ownerUnlimited || (await appSettings()).ownerNetworks.includes(ipHash ?? "");
+  // The owner's own browser (marked when they open the owner panel) is trusted for testing; their network isn't.
+  const ownerDevice = await isOwnerDevice();
+  const trusted = viewer.isOwner || viewer.ownerUnlimited || ownerDevice;
   if (!trusted) {
     const wait = await burstWait(viewer.userId, ipHash);
     if (wait) return error(429, `You're starting reels too fast. Try again in ${wait}.`, { code: "slow_down" });
@@ -62,7 +65,7 @@ export async function POST(req: Request) {
     // (/api/auth/claim, /auth/callback). Anything more needs the account.
     if (!viewer.anonToken) return error(401, SIGN_UP, { code: "auth" });
     // The owner testing signed out (a network they've used as owner) is never stopped by the preview limits.
-    if ((await appSettings()).ownerNetworks.includes(ipHash ?? "")) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
+    if (ownerDevice) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
     // A few a day per browser, not one ever: someone who closed the sign-up card and wants to try another topic
     // got sent straight back to sign-up, which felt broken.
     const { count } = await db
@@ -87,8 +90,8 @@ export async function POST(req: Request) {
   const owner = viewer.ownerUnlimited;
   const settings = await appSettings();
   let oneFree = !owner && !viewer.subscribed && !settings.openAccess;
-  // A network the owner uses is trusted for testing: fresh accounts on it are limited per account only.
-  const ownerNetwork = settings.ownerNetworks.includes(ipHash);
+  // The owner's own browser is trusted for testing: fresh accounts made in it are limited per account only.
+  const ownerNetwork = ownerDevice;
   // Bought credits are what they bought: a free account with top-up credits left can keep unspooling.
   let paidByTopup = false;
   if (oneFree && (await freeDocumentUsed(viewer.userId))) {

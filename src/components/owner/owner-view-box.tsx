@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isOwnerEmail } from "@/lib/owner";
+import { useLooksLikeOwner } from "@/lib/owner-client";
 import { useSessionUser } from "../auth/use-session";
 import { toast } from "../ui/toast";
 
@@ -22,7 +22,7 @@ const HIDDEN_KEY = "unspool_owner_box_hidden";
  */
 export function OwnerViewBox() {
   const user = useSessionUser();
-  const maybeOwner = Boolean(user && isOwnerEmail(user.email));
+  const maybeOwner = useLooksLikeOwner(user ? user.email : null);
   const [view, setView] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
   const [busy, setBusy] = useState(false);

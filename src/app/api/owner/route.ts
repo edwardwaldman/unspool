@@ -3,11 +3,11 @@ import { compose, emailConfigured, sendBatch, sendEmail, validEmail } from "@/li
 import { sendAlertText, textAlertsConfigured } from "@/lib/alert-text";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerEmail } from "@/lib/owner";
-import { deleteDocument } from "@/lib/spool";
 import { appSettings, setOpenAccess } from "@/lib/settings";
-import { getStripe, stripeAccount, stripeConfigured, wrongStripeAccount } from "@/lib/stripe";
+import { stripeAccount, wrongStripeAccount } from "@/lib/stripe";
 import { adminClient } from "@/lib/supabase/admin";
-import { ownerNeedsUnlock } from "@/lib/owner-passkey";
+import { STEP_UP_MESSAGE, markOwnerDevice, ownerAudit, ownerNeedsUnlock, ownerStepUp } from "@/lib/owner-passkey";
+import { deleteAccount } from "@/lib/account-delete";
 import { getViewer } from "@/lib/viewer";
 import { lookupVisits, visitAnalytics } from "@/lib/visits";
 
@@ -64,7 +64,13 @@ async function accountEmails() {
   for (let page = 1; page <= 50; page++) {
     const { data } = await db.auth.admin.listUsers({ page, perPage: 1000 });
     const users = data?.users ?? [];
-    for (const u of users) if (u.email && validEmail(u.email)) out.push({ email: u.email, updates: u.user_metadata?.marketing_opt_in === true });
+    // Confirmed addresses only, and not banned accounts: anyone can sign up with someone else's address (and tick
+    // "updates" for it), and unconfirmed sign-ups used to get every broadcast.
+    for (const u of users) {
+      if (!u.email || !validEmail(u.email) || !u.email_confirmed_at) continue;
+      if (u.banned_until && Date.parse(u.banned_until) > Date.now()) continue;
+      out.push({ email: u.email, updates: u.user_metadata?.marketing_opt_in === true });
+    }
     if (users.length < 1000) break;
   }
   return out;
@@ -79,6 +85,8 @@ export async function GET(req: Request) {
   if (!viewer) return error(404, "Not found");
   const lock = await locked(viewer.realUserId!);
   if (lock) return lock;
+  // This browser is the owner's: test accounts and signed-out tests made in it skip the per-network free limits.
+  await markOwnerDevice(viewer.realUserId!);
   const db = adminClient();
   const lookup = new URL(req.url).searchParams.get("lookup");
   if (lookup !== null) {
@@ -186,6 +194,16 @@ export async function POST(req: Request) {
   if (lock) return lock;
   const body = (await req.json().catch(() => ({}))) as Body;
   const db = adminClient();
+  // Anything that changes the site or someone's account needs a fresh confirmation, and is logged.
+  const CHANGES = ["open_access", "broadcast", "plan", "delete"];
+  if (CHANGES.includes(body.action ?? "")) {
+    if (!(await ownerStepUp(me.realUserId!))) return error(403, STEP_UP_MESSAGE, { code: "step_up" });
+    await ownerAudit(me.realUserId, body.action!, body.userId ?? null, {
+      ...(body.action === "open_access" ? { on: body.on } : {}),
+      ...(body.action === "plan" ? { tier: body.tier } : {}),
+      ...(body.action === "broadcast" ? { audience: body.audience, subject: body.subject?.slice(0, 200) } : {}),
+    });
+  }
 
   if (body.action === "open_access") {
     if (typeof body.on !== "boolean") return error(400, "Say on or off");
@@ -271,21 +289,10 @@ export async function POST(req: Request) {
 
   if (body.action === "delete") {
     if (body.userId === me.realUserId) return error(400, "The owner account can't be deleted from here");
-    const { data: profile } = await db.from("profiles").select("stripe_subscription_id,subscription_status").eq("id", body.userId).maybeSingle();
-    if (profile?.stripe_subscription_id && stripeConfigured() && profile.subscription_status !== "canceled") {
-      try {
-        await getStripe().subscriptions.cancel(profile.stripe_subscription_id);
-      } catch (err) {
-        if ((err as { code?: string }).code !== "resource_missing") return error(502, "Couldn't cancel their subscription, so the account wasn't deleted");
-      }
-    }
-    const { data: docs } = await db.from("documents").select("id,file_path").eq("user_id", body.userId);
-    for (const doc of docs ?? []) await deleteDocument(doc);
-    // Unlink rather than delete: the hashed-IP rows must keep counting toward the 24h per-IP upload cap, or
-    // delete-and-re-sign-up would hand out unlimited free documents. The nightly cleanup drops them after 3 days.
-    await db.from("usage_events").update({ user_id: null, document_id: null }).eq("user_id", body.userId);
-    const { error: delErr } = await db.auth.admin.deleteUser(body.userId);
-    if (delErr) return error(500, "Couldn't delete the account");
+    // The same full deletion as the account's own "Delete account" (visit log scrub, account_deleted flag included).
+    const { data: target } = await db.auth.admin.getUserById(body.userId);
+    const done = await deleteAccount(body.userId, target?.user?.email ?? null);
+    if (!done.ok) return error(done.status, done.message);
     return json({ ok: true });
   }
 

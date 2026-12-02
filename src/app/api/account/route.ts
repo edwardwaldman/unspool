@@ -2,9 +2,7 @@ import { supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { tierOf } from "@/lib/credits";
 import { PLANS } from "@/lib/plans";
-import { deleteDocument } from "@/lib/spool";
-import { getStripe, stripeConfigured } from "@/lib/stripe";
-import { adminClient } from "@/lib/supabase/admin";
+import { deleteAccount } from "@/lib/account-delete";
 import { createClient } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/viewer";
 
@@ -54,42 +52,8 @@ export async function DELETE(req: Request) {
   if (Date.now() / 1000 - Math.max(0, ...amr) > 24 * 3600) {
     return error(401, "For your safety, log out and log back in, then delete your account.", { code: "reauth" });
   }
-  const db = adminClient();
-
-  // The stored profile, not viewer.profile: an owner test view masks the real subscription, which must still be cancelled.
-  const { data: stored } = await db.from("profiles").select("stripe_subscription_id,subscription_status").eq("id", viewer.userId).maybeSingle();
-  const subId = stored?.stripe_subscription_id as string | null | undefined;
-  if (subId && stripeConfigured() && stored?.subscription_status !== "canceled") {
-    try {
-      await getStripe().subscriptions.cancel(subId);
-    } catch (err) {
-      // Already gone in Stripe is fine; anything else would leave a live subscription billing a deleted account.
-      if ((err as { code?: string }).code !== "resource_missing") {
-        console.error("[account] couldn't cancel subscription", err);
-        return error(502, "Couldn't cancel your subscription, so your account wasn't deleted. Try again or contact us.");
-      }
-    }
-  }
-
-  const { data: docs } = await db.from("documents").select("id,file_path").eq("user_id", viewer.userId);
-  for (const doc of docs ?? []) await deleteDocument(doc);
-
-  // Unlink rather than delete: the hashed-IP rows must keep counting toward the 24h per-IP upload cap (and the
-  // per-network first-document cap, through account_deleted), or delete-and-re-sign-up would hand out unlimited free
-  // documents. The nightly cleanup drops them after 3 days.
-  await db.from("usage_events").update({ user_id: null, document_id: null, account_deleted: true }).eq("user_id", viewer.userId);
-  // The visit log keeps the account's email and IP address otherwise (it has no link to the account to cascade from):
-  // strip both, keeping only the anonymous visit for the totals.
-  await db.from("visits").update({ user_id: null, email: null, ip: null }).eq("user_id", viewer.userId);
-  const email = viewer.realEmail ?? viewer.email;
-  if (email) {
-    await db.from("visits").update({ user_id: null, email: null, ip: null }).eq("email", email);
-    if (email !== email.toLowerCase()) await db.from("visits").update({ user_id: null, email: null, ip: null }).eq("email", email.toLowerCase());
-  }
-  // Profiles and any remaining rows cascade from auth.users.
-  const { error: delErr } = await db.auth.admin.deleteUser(viewer.userId);
-  if (delErr) return error(500, "Couldn't delete your account. Try again or contact us.");
-
+  const done = await deleteAccount(viewer.userId, viewer.realEmail ?? viewer.email);
+  if (!done.ok) return error(done.status, done.message);
   await supabase.auth.signOut().catch(() => undefined);
   return json({ ok: true });
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { isOwnerEmail } from "@/lib/owner";
+import { useLooksLikeOwner } from "@/lib/owner-client";
 import { Wordmark } from "../ui/icons";
 import { FreeBanner } from "./free-banner";
 import { AccountModal } from "../account/account-modal";
@@ -65,6 +65,7 @@ export function AppShell({
 }) {
   const picker = useFilePicker();
   const user = useSessionUser();
+  const isOwner = useLooksLikeOwner(user ? user.email : null);
   const [dragging, setDragging] = useState(false);
   // The top bar stays out of the way until the visitor scrolls (or tries to).
   const [barShown, setBarShownState] = useState(false);
@@ -130,7 +131,7 @@ export function AppShell({
         <div className="ml-auto flex items-center gap-2 md:ml-6">
           {user ? (
             <>
-              {isOwnerEmail(user.email) && (
+              {isOwner && (
                 <Link href="/owner" className="px-3 py-2 text-[14px] ipad:text-[17px] text-thread hover:text-ink">
                   Owner panel
                 </Link>

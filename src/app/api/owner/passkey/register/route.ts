@@ -1,24 +1,31 @@
 import { generateRegistrationOptions, verifyRegistrationResponse } from "@simplewebauthn/server";
 import type { RegistrationResponseJSON } from "@simplewebauthn/server";
 import { error, json } from "@/lib/http";
-import { listPasskeys, relyingParty, setChallenge, setUnlocked, takeChallenge } from "@/lib/owner-passkey";
+import { sendAlertText } from "@/lib/alert-text";
+import { compose, emailConfigured, sendEmail } from "@/lib/email";
+import { ownerEmails } from "@/lib/owner";
+import { STEP_UP_MESSAGE, listPasskeys, ownerAudit, ownerStepUp, relyingParty, setChallenge, setUnlocked, takeChallenge } from "@/lib/owner-passkey";
 import { adminClient } from "@/lib/supabase/admin";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
-/** Only the verified, signed-in owner (being signed in is what lets you into the panel, so it can add a device too). */
+/**
+ * Only the verified, signed-in owner, freshly confirmed (Face ID, or a sign-in in the last few minutes once a passkey
+ * exists): a passkey is a permanent password-free way in, so an open or stolen session must not be able to add one.
+ */
 async function owner() {
   const viewer = await getViewer();
   if (!viewer.isOwner || !viewer.realUserId || !viewer.realEmail) return null;
   const keys = await listPasskeys();
-  return { viewer, keys };
+  return { viewer, keys, fresh: await ownerStepUp(viewer.realUserId) };
 }
 
 /** GET: options to set up Face ID on this device. POST: verify and save it. */
 export async function GET() {
   const o = await owner().catch(() => null);
   if (!o) return error(404, "Not found");
+  if (!o.fresh) return error(403, STEP_UP_MESSAGE, { code: "step_up" });
   const { rpID } = await relyingParty();
   const options = await generateRegistrationOptions({
     rpName: "Unspool owner panel",
@@ -36,6 +43,7 @@ export async function GET() {
 export async function POST(req: Request) {
   const o = await owner().catch(() => null);
   if (!o) return error(404, "Not found");
+  if (!o.fresh) return error(403, STEP_UP_MESSAGE, { code: "step_up" });
   const expectedChallenge = await takeChallenge("reg");
   if (!expectedChallenge) return error(400, "That took too long. Try again.");
   const body = (await req.json().catch(() => null)) as { response?: RegistrationResponseJSON; device?: string } | null;
@@ -49,5 +57,11 @@ export async function POST(req: Request) {
     .insert({ id: c.id, email: o.viewer.realEmail!.toLowerCase(), public_key: Buffer.from(c.publicKey).toString("base64url"), counter: c.counter, transports: c.transports ?? [], device: (body.device ?? "").slice(0, 80) || null });
   if (e) return error(500, "Couldn't save it.");
   await setUnlocked(o.viewer.realUserId!);
+  const device = (body.device ?? "").slice(0, 80) || "a new device";
+  await ownerAudit(o.viewer.realUserId, "passkey_added", c.id.slice(0, 24), { device });
+  // Tell the owner on every channel: a device they didn't add is a break-in they must know about straight away.
+  const note = `Face ID for the Unspool owner panel was just added on ${device}. If this wasn't you, delete the passkey row from owner_passkeys in Supabase and sign out everywhere.`;
+  if (emailConfigured()) for (const addr of ownerEmails()) await sendEmail({ to: addr, ...compose("Unspool: a Face ID device was added to the owner panel", note, "Automatic security alert from Unspool.") }).catch(() => undefined);
+  await sendAlertText("Unspool: owner Face ID added", note.slice(0, 300)).catch(() => undefined);
   return json({ ok: true });
 }

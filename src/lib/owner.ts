@@ -1,5 +1,7 @@
+import "server-only";
+
 // The owner account(s): an owner panel and unlimited use for testing. OWNER_EMAILS (comma-separated)
-// overrides the default. Server checks are authoritative; the client copy only decides whether to show a link.
+// overrides the default. Server only: the browser gets a hash (lib/owner-client.ts), never the address.
 export const DEFAULT_OWNER_EMAILS = ["edwardwaldman@proton.me"];
 
 export function ownerEmails(): string[] {
