@@ -1,3 +1,4 @@
+import { envLimit } from "./config";
 // Every pricing tier in one place. Prices can be overridden with env vars (cents); Stripe price ids
 // with STRIPE_PRICE_PLUS / STRIPE_PRICE_PRO / STRIPE_PRICE_ULTRA, and the yearly ones with
 // STRIPE_PRICE_<TIER>_YEARLY / PRICE_<TIER>_YEARLY_CENTS (else prices are created on demand).
@@ -81,10 +82,10 @@ export const PLANS: Record<Tier, PlanDef> = {
 export const FREE_FIRST_REELS = 1;
 // 5 minutes (was 30): the early free users watched reel 1, hit a 30-minute wait and left. The daily cap below still
 // limits how many free reels anyone gets, so this only lets people reach the cap (and the upgrade prompt) while they're still here.
-export const FREE_REEL_INTERVAL_MIN = Number(process.env.FREE_REEL_INTERVAL_MIN ?? 5);
+export const FREE_REEL_INTERVAL_MIN = envLimit("FREE_REEL_INTERVAL_MIN", 5, 1440);
 // 3 a day (was 5): engaged free users watched the whole day's free reels without ever seeing the trial offer; the
 // cap is where the upgrade sheet appears, so a lower cap shows the 1-day free trial sooner. Env override still works.
-export const FREE_REELS_PER_DAY = Number(process.env.FREE_REELS_PER_DAY ?? 3);
+export const FREE_REELS_PER_DAY = envLimit("FREE_REELS_PER_DAY", 3, 100);
 
 /**
  * One-time top-up packs, any tier. Credits never expire. The smallest pack is the full rate; bigger packs

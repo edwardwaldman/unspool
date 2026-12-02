@@ -6,6 +6,7 @@ import { healIfStuck } from "./pipeline";
 import { styleForViewer } from "./studio";
 import type { ReelDTO, SpoolDTO } from "./spool-types";
 import { adminClient } from "./supabase/admin";
+import { removeDownloads } from "./reel-download";
 import { refundUnreadableUpload } from "./usage";
 import { VIDEO_BUCKET } from "./video/types";
 import type { Viewer } from "./viewer";
@@ -156,6 +157,9 @@ export async function listDocuments(viewer: Viewer, limit = 50): Promise<Documen
 
 export async function deleteDocument(doc: Pick<DocumentRow, "id" | "file_path">) {
   const db = adminClient();
+  // Recorded MP4 downloads live at videos/downloads/<reel>.mp4, outside the document's folder: they were left behind.
+  const { data: reelRows } = await db.from("reels").select("id").eq("document_id", doc.id);
+  await removeDownloads((reelRows ?? []).map((r) => r.id as string));
   const { data: audio } = await db.storage.from("audio").list(doc.id, { limit: 100 });
   // Audio is stored as {docId}/{reelIndex}/{segment}.mp3
   const audioPaths: string[] = [];

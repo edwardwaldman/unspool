@@ -1,4 +1,5 @@
 import { siteUrl } from "./config";
+import { claimRate } from "./rate";
 import { recordToken } from "./record-token";
 import { loadReelWithDoc } from "./shares";
 import type { ReelDTO, SpoolDTO } from "./spool-types";
@@ -36,9 +37,11 @@ export async function loadReelForRecording(reelId: string): Promise<{ spool: Spo
   const dto: ReelDTO = { id: reel.id, index: reel.index, title: reel.title, hook: reel.hook, status: "ready", locked: false, script: reel.script_json!, audio };
   const spool: SpoolDTO = {
     id: `record-${reel.id}`,
-    fileName: doc.file_name,
+    // The video is made to be posted: never the raw file name, and no title at all for a document the planner marked
+    // sensitive (a contract, medical or legal file). It used to burn the title or file name into every frame.
+    fileName: "",
     fileType: doc.file_type ?? "",
-    title: doc.title ?? null,
+    title: doc.sensitive ? "" : (doc.title ?? ""),
     docType: doc.doc_type,
     sensitive: doc.sensitive,
     status: "ready",
@@ -83,18 +86,29 @@ export async function downloadState(reelId: string): Promise<DownloadState> {
 }
 
 /** Queue a recording (or return the one in progress / done). */
-export async function requestDownload(reelId: string, origin?: string): Promise<DownloadState> {
+export async function requestDownload(reelId: string, userId: string, origin?: string): Promise<DownloadState> {
   const now = await downloadState(reelId);
   if (now.status === "ready" || now.status === "rendering") return now;
   if (!recorderConfigured()) return { status: "failed", error: "Video downloads aren't switched on yet." };
-  const token = recordToken(reelId, 60 * 60);
-  if (!token) return { status: "failed", error: "Video downloads aren't switched on yet." };
+  // The recorder does one job at a time: one account can't keep it busy for everyone else.
+  if ((await claimRate(`download:${userId}`, 10, 86400)) !== true) return { status: "failed", error: "That's a lot of downloads for one day. Try again tomorrow." };
+  const token = recordToken(reelId, 60 * 60, "record");
+  const doneToken = recordToken(reelId, 60 * 60, "done");
+  if (!token || !doneToken) return { status: "failed", error: "Video downloads aren't switched on yet." };
   const db = adminClient();
   const path = pathFor(reelId);
   const { data: up, error: upErr } = await db.storage.from(VIDEO_BUCKET).createSignedUploadUrl(path, { upsert: true });
   if (upErr || !up?.signedUrl) return { status: "failed", error: "Couldn't prepare the video upload." };
   const site = siteUrl(origin);
-  await db.from("reels").update({ download_status: "rendering", download_error: null, download_path: null, download_requested_at: new Date().toISOString() }).eq("id", reelId);
+  // Claim it atomically: two taps (or two tabs) used to both pass the "already rendering?" check and start two jobs.
+  const { data: claimed } = await db
+    .from("reels")
+    .update({ download_status: "rendering", download_error: null, download_path: null, download_requested_at: new Date().toISOString() })
+    .eq("id", reelId)
+    .or(`download_status.is.null,download_status.neq.rendering,download_requested_at.lt.${new Date(Date.now() - STALE_MS).toISOString()}`)
+    .select("id")
+    .maybeSingle();
+  if (!claimed) return { status: "rendering" };
   try {
     const res = await fetch(process.env.RECORDER_URL!, {
       method: "POST",
@@ -102,7 +116,7 @@ export async function requestDownload(reelId: string, origin?: string): Promise<
       body: JSON.stringify({
         url: `${site}/record/${reelId}?token=${encodeURIComponent(token)}`,
         upload: up.signedUrl,
-        done: `${site}/api/reels/${reelId}/download/done?token=${encodeURIComponent(token)}`,
+        done: `${site}/api/reels/${reelId}/download/done?token=${encodeURIComponent(doneToken)}`,
         music: `${site}/music/bed.mp3`,
       }),
       signal: AbortSignal.timeout(15_000),
@@ -122,4 +136,17 @@ export async function finishDownload(reelId: string, ok: boolean, message?: stri
     .from("reels")
     .update(ok ? { download_status: "ready", download_path: pathFor(reelId), download_error: null } : { download_status: "failed", download_error: (message ?? "Recording failed").slice(0, 300) })
     .eq("id", reelId);
+}
+
+/** The reel changed (edited or re-voiced): its recorded MP4 shows the old version, so it goes. */
+export async function dropDownload(reelId: string) {
+  const db = adminClient();
+  await db.storage.from(VIDEO_BUCKET).remove([pathFor(reelId)]).catch(() => undefined);
+  await db.from("reels").update({ download_status: null, download_path: null, download_error: null }).eq("id", reelId);
+}
+
+/** Every recorded MP4 for these reels (a document being deleted). */
+export async function removeDownloads(reelIds: string[]) {
+  if (!reelIds.length) return;
+  await adminClient().storage.from(VIDEO_BUCKET).remove(reelIds.map(pathFor)).catch(() => undefined);
 }

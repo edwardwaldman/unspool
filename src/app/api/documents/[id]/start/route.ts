@@ -1,5 +1,5 @@
 import { loadDocument } from "@/lib/access";
-import { supabaseConfigured } from "@/lib/config";
+import { MAX_FILE_BYTES, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { dispatch } from "@/lib/jobs";
 import { adminClient } from "@/lib/supabase/admin";
@@ -18,7 +18,16 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
 
   const db = adminClient();
   const folder = await db.storage.from("documents").list(id);
-  if (!folder.data?.some((f) => `${id}/${f.name}` === doc.file_path)) return error(400, "Upload not found. Try again.");
+  const stored = folder.data?.find((f) => `${id}/${f.name}` === doc.file_path);
+  if (!stored) return error(400, "Upload not found. Try again.");
+  // The signed upload slot doesn't know the size that was declared: check what actually arrived.
+  const size = Number((stored.metadata as { size?: number } | null)?.size ?? 0);
+  if (size > MAX_FILE_BYTES) {
+    await db.storage.from("documents").remove([doc.file_path!]);
+    await db.from("documents").update({ status: "failed", error: "Files must be under 50 MB.", no_retry: true }).eq("id", id);
+    return error(400, "Files must be under 50 MB.");
+  }
+  if (size) await db.from("documents").update({ file_size: size }).eq("id", id);
 
   // A queued upload (free account past its free document) waits its turn instead of starting (src/lib/queue.ts).
   if (doc.queued) {

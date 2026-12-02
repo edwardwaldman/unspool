@@ -1,4 +1,5 @@
 import { MAX_PAGES, MAX_WORDS, extensionOf } from "./config";
+import type { JSZipObject } from "jszip";
 import { transcribeWithClaude } from "./claude";
 
 export type Extracted = {
@@ -107,7 +108,8 @@ function capWords(text: string, maxWords: number) {
   return { text: text.slice(0, end), words: maxWords, truncated: true };
 }
 
-const MAX_UNZIPPED_BYTES = 200 * 1024 * 1024;
+/** What an Office file may hold once unpacked. Real documents are a few MB of XML; mammoth builds a full DOM of it. */
+const MAX_UNZIPPED_BYTES = 60 * 1024 * 1024;
 const MAX_ZIP_ENTRIES = 5000;
 
 const startsWith = (buf: Buffer, bytes: number[], offset = 0) => bytes.every((b, i) => buf[offset + i] === b);
@@ -146,14 +148,42 @@ async function assertSafeZip(buf: Buffer) {
   }
   let entries = 0;
   let total = 0;
+  const files: JSZipObject[] = [];
   zip.forEach((_, file) => {
     entries++;
+    if (!file.dir) files.push(file);
     // JSZip keeps the central directory's declared size on the (internal) _data field.
     total += (file as unknown as { _data?: { uncompressedSize?: number } })._data?.uncompressedSize ?? 0;
   });
-  if (entries > MAX_ZIP_ENTRIES || total > MAX_UNZIPPED_BYTES) {
-    throw new ExtractionError("This file is too large to unpack. Try a smaller file.");
+  const tooBig = () => new ExtractionError("This file is too large to unpack. Try a smaller file.");
+  if (entries > MAX_ZIP_ENTRIES || total > MAX_UNZIPPED_BYTES) throw tooBig();
+  // The declared sizes are written by whoever made the file and can lie (a 1 KB entry that inflates to gigabytes):
+  // inflate for real, a chunk at a time, and stop at the budget, before any parser loads it whole.
+  let inflated = 0;
+  for (const file of files) {
+    await new Promise<void>((resolve, reject) => {
+      const stream = file.nodeStream("nodebuffer");
+      stream
+        .on("data", (chunk: Buffer) => {
+          inflated += chunk.length;
+          if (inflated > MAX_UNZIPPED_BYTES) {
+            stream.pause();
+            reject(tooBig());
+          }
+        })
+        .on("error", () => reject(new ExtractionError("We couldn't open this file. Try exporting it again.")))
+        .on("end", () => resolve());
+    });
   }
+}
+
+/** Give up on a parser that runs too long (a crafted PDF can make it spin): the job fails cleanly instead of timing out. */
+function withinTime<T>(work: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new ExtractionError(message)), ms);
+  });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
 }
 
 /** Pull readable text out of an uploaded file. Falls back to OCR (via Claude vision) for scans and images. */
@@ -173,7 +203,7 @@ export async function extractDocument(
   if (ext === "docx" || ext === "pptx") await assertSafeZip(buf);
 
   if (ext === "pdf") {
-    const pdf = await extractPdf(buf, maxPages);
+    const pdf = await withinTime(extractPdf(buf, maxPages), 90_000, "This PDF took too long to read. Try exporting it again, or a smaller file.");
     pageCount = pdf.pageCount;
     truncated = pdf.pagesTruncated;
     text = pdf.text;
@@ -200,14 +230,16 @@ export async function extractDocument(
       }
     }
   } else if (ext === "docx") {
-    text = await extractDocx(buf);
+    text = await withinTime(extractDocx(buf), 90_000, "This document took too long to read. Try exporting it again.");
   } else if (ext === "pptx") {
     const pptx = await extractPptx(buf, maxPages);
     text = pptx.text;
     pageCount = pptx.pageCount;
     truncated = pptx.truncated;
   } else if (ext === "txt" || ext === "md") {
-    text = buf.toString("utf8");
+    // Only as much as the word limit can use (a 50 MB text file used to be decoded and run through every regex whole).
+    const room = Math.min(buf.length, (limits.maxWords ?? MAX_WORDS) * 20);
+    text = buf.subarray(0, room).toString("utf8");
   } else if (IMAGE_TYPES[ext]) {
     // Phone photos are often 6-15 MB, over what the reader takes (about 5 MB): shrink them instead of refusing.
     const img = await fitImage(buf, IMAGE_TYPES[ext]);
@@ -251,7 +283,10 @@ export async function extractDocument(
 async function fitImage(buf: Buffer, mediaType: "image/png" | "image/jpeg" | "image/webp") {
   const MAX_BYTES = 3.5 * 1024 * 1024;
   try {
-    const sharp = (await import("sharp")).default;
+    const sharpLib = (await import("sharp")).default;
+    // A photo is at most a few tens of megapixels: a tiny file declaring a huge canvas is refused before it's decoded
+    // (sharp's own default allows 268 MP, decoded up to three times here).
+    const sharp = (input: Buffer) => sharpLib(input, { limitInputPixels: 60_000_000 });
     const meta = await sharp(buf).metadata();
     const long = Math.max(meta.width ?? 0, meta.height ?? 0);
     if (buf.length <= MAX_BYTES && long <= 2400) return { data: buf, mediaType };

@@ -29,7 +29,11 @@ export async function alertOnFailureStreak(documentId: string) {
   while (streak < recent.length && recent[streak].status === "failed") streak++;
   if (!ALERT_AT.has(streak)) return;
 
-  const reason = classifyFailure(String(recent[0].error_detail ?? ""));
+  // Only an error from an AI provider (saved as "<Name> <HTTP status>: ...") can say "key rejected" or "out of
+  // credits": a parser's error can quote the uploaded file, so a document reading "invalid x-api-key" used to tell
+  // the owner to throw away a working key.
+  const detail = String(recent[0].error_detail ?? "");
+  const reason = /^[A-Za-z]+ \d{3}: /.test(detail) ? classifyFailure(detail) : "other";
   const what =
     reason === "bad_key"
       ? "The AI key is being rejected (invalid x-api-key). Make a new key, set it as ANTHROPIC_API_KEY in Vercel (Production) and redeploy.\n\nAPI keys: https://console.anthropic.com/settings/keys"

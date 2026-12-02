@@ -4,6 +4,7 @@ import { error, json, notConfigured } from "@/lib/http";
 import { appSettings } from "@/lib/settings";
 import { adminClient } from "@/lib/supabase/admin";
 import { entitlementFor, topupBalance } from "@/lib/credits";
+import { claimRate } from "@/lib/rate";
 import { claimUsage, freeDocumentUsed } from "@/lib/usage";
 import { canStartNow } from "@/lib/queue";
 import { refineTopicTitle } from "@/lib/claude";
@@ -47,7 +48,7 @@ export async function POST(req: Request) {
   // The owner's account and the networks the owner uses are never limited, so testing stays free of it.
   const trusted = viewer.isOwner || viewer.ownerUnlimited || (await appSettings()).ownerNetworks.includes(ipHash ?? "");
   if (!trusted) {
-    const wait = await burstWait(db, viewer.userId, ipHash);
+    const wait = await burstWait(viewer.userId, ipHash);
     if (wait) return error(429, `You're starting reels too fast. Try again in ${wait}.`, { code: "slow_down" });
   }
   // Repeated uploads that broke the content rules: uploads stop for this account (signed out: this network).
@@ -206,16 +207,20 @@ const BURSTS: [number, number][] = [
   [12, 60],
 ];
 
-/** How long to wait ("a few minutes", "an hour") when this account or network is over a burst limit, else null. */
-async function burstWait(db: ReturnType<typeof adminClient>, userId: string | null, ipHash: string | null) {
+/**
+ * How long to wait ("a few minutes", "an hour") when this account or network is over a burst limit, else null.
+ * Counted in the rate ledger, atomically: it used to count document rows, so deleting documents reset it, and parallel
+ * requests all read the same count before any of them was saved.
+ */
+async function burstWait(userId: string | null, ipHash: string | null) {
+  // Signed in: this account's own starts only (a classroom starting reels together on one wifi blocked everyone,
+  // paying students too). Signed out: the network's.
+  const who = userId ? `u:${userId}` : ipHash ? `n:${ipHash}` : null;
+  if (!who) return null;
   for (const [max, minutes] of BURSTS) {
-    const since = new Date(Date.now() - minutes * 60e3).toISOString();
-    const count = async (col: "user_id" | "ip_hash", val: string) =>
-      (await db.from("documents").select("id", { count: "exact", head: true }).eq(col, val).gt("created_at", since)).count ?? 0;
-    // Signed in: this account's own starts only (a classroom starting reels together on one wifi blocked everyone,
-    // paying students too). Signed out: the network's.
-    const used = userId ? await count("user_id", userId) : ipHash ? await count("ip_hash", ipHash) : 0;
-    if (used >= max) return minutes >= 60 ? "an hour" : "a few minutes";
+    const ok = await claimRate(`burst${minutes}:${who}`, max, minutes * 60);
+    // A failed check counts as "wait": it must not switch the limit off.
+    if (ok !== true) return minutes >= 60 ? "an hour" : "a few minutes";
   }
   return null;
 }

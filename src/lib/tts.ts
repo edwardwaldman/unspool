@@ -37,6 +37,8 @@ async function openaiSpeech(text: string): Promise<TtsResult> {
       speed: Number(process.env.OPENAI_TTS_SPEED ?? 1.05),
       response_format: "mp3",
     }),
+    // A hung voice call can't hold the reel job (or a repair run) until the platform kills it mid-way.
+    signal: AbortSignal.timeout(60_000),
   });
   if (!res.ok) throw new Error(`OpenAI TTS failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
   const audio = Buffer.from(await res.arrayBuffer());
@@ -134,6 +136,7 @@ async function elevenlabsSpeech(text: string): Promise<TtsResult> {
       model_id: process.env.ELEVENLABS_MODEL ?? "eleven_multilingual_v2",
       voice_settings: { stability: 0.4, similarity_boost: 0.8, style: 0.45, use_speaker_boost: true },
     }),
+    signal: AbortSignal.timeout(60_000),
   });
   if (!res.ok) throw new Error(`ElevenLabs TTS failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
   const body = (await res.json()) as { audio_base64: string; alignment?: Alignment; normalized_alignment?: Alignment };
@@ -173,7 +176,13 @@ export async function synthesize(text: string): Promise<TtsResult | null> {
     if (p === "openai" && !process.env.OPENAI_API_KEY) continue;
     if (p === "elevenlabs" && !process.env.ELEVENLABS_API_KEY) continue;
     try {
-      return p === "elevenlabs" ? await elevenlabsSpeech(text) : await openaiSpeech(text);
+      const speak = () => (p === "elevenlabs" ? elevenlabsSpeech(text) : openaiSpeech(text));
+      // Busy (429) or a blip (5xx): one more try after a pause before moving on, so a burst doesn't save reels silent.
+      return await speak().catch(async (err: Error) => {
+        if (!/\((429|5\d\d)\)/.test(err.message ?? "")) throw err;
+        await new Promise((r) => setTimeout(r, 1500));
+        return speak();
+      });
     } catch (err) {
       lastTtsError = `${p}: ${(err as Error).message?.slice(0, 300) ?? ""}`;
       console.error(`[tts] ${p} failed, trying the next voice`, (err as Error).message?.slice(0, 300));

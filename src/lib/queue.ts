@@ -1,6 +1,7 @@
 import { entitlementFor, tierOf } from "./credits";
 import { dispatch } from "./jobs";
 import { FREE_REELS_PER_DAY } from "./plans";
+import { claimRate } from "./rate";
 import { adminClient } from "./supabase/admin";
 import { nextEasternMidnight } from "./eastern";
 import type { Viewer } from "./viewer";
@@ -11,16 +12,19 @@ import type { Viewer } from "./viewer";
 // turn comes, the Studio shows it under "Ready to make" with a Ready button, and it is only made once the owner taps it
 // (so reels are made while they're there to watch, not in the background). One document at a time for free accounts.
 
-// A document still being set up (before its first reel exists): free accounts get one of these at a time.
-const MAKING = ["uploaded", "extracting", "planning"];
+// A document still being set up (before its first reel exists): free accounts get one of these at a time. "uploading"
+// counts too: three uploads created before any file arrived used to each be told "start now" and then all ran at once.
+const MAKING = ["uploading", "uploaded", "extracting", "planning"];
 // One that hasn't moved in 30 minutes is stuck, not being made: it never holds up the queue.
 const stuckBefore = () => new Date(Date.now() - 30 * 60e3).toISOString();
 
 /** When this account may make its next free reel: null means now. Free reels reset at 12:00 AM Eastern. */
 export async function nextFreeReelAt(viewer: Viewer): Promise<string | null> {
   const subject = entitlementFor(viewer.profile, viewer.userId ? `u:${viewer.userId}` : null).subject;
-  const { data } = await adminClient().rpc("free_reels_used", { p_subject: subject });
-  const used = typeof data === "number" ? data : 0;
+  const { data, error } = await adminClient().rpc("free_reels_used", { p_subject: subject });
+  // A failed count is "not now", never "none used" (that turned the daily limit off whenever the database struggled).
+  if (error || typeof data !== "number") return nextEasternMidnight();
+  const used = data;
   return used < FREE_REELS_PER_DAY ? null : nextEasternMidnight();
 }
 
@@ -30,13 +34,13 @@ async function mayStart(viewer: Viewer): Promise<{ ok: boolean; nextAt: string |
   if (tierOf(viewer.profile) !== "free") return { ok: true, nextAt: null };
   const nextAt = await nextFreeReelAt(viewer);
   if (nextAt) return { ok: false, nextAt };
-  const { count } = await adminClient()
+  const { count, error } = await adminClient()
     .from("documents")
     .select("id", { count: "exact", head: true })
     .eq("user_id", viewer.userId!)
     .in("status", MAKING)
     .gt("updated_at", stuckBefore());
-  return { ok: !count, nextAt: null };
+  return { ok: !error && !count, nextAt: null };
 }
 
 /**
@@ -75,9 +79,11 @@ export async function canStartNow(viewer: Viewer): Promise<boolean> {
   if (!viewer.userId) return false;
   if (await nextFreeReelAt(viewer)) return false;
   const db = adminClient();
-  const [{ count: waiting }, { count: making }] = await Promise.all([
+  const [{ count: waiting, error: e1 }, { count: making, error: e2 }] = await Promise.all([
     db.from("documents").select("id", { count: "exact", head: true }).eq("user_id", viewer.userId).eq("status", "queued"),
     db.from("documents").select("id", { count: "exact", head: true }).eq("user_id", viewer.userId).in("status", MAKING).gt("updated_at", stuckBefore()),
   ]);
-  return !waiting && !making;
+  if (e1 || e2 || waiting || making) return false;
+  // Two uploads at the same moment both read "nothing being made": only the first in 20 seconds starts, the other queues.
+  return (await claimRate(`freestart:${viewer.userId}`, 1, 20)) === true;
 }

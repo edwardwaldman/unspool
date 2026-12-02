@@ -7,6 +7,7 @@ import { loadReelWithDoc, ownerCanPlay } from "@/lib/shares";
 import { canEditReels } from "@/lib/studio";
 import { adminClient } from "@/lib/supabase/admin";
 import { claimRate } from "@/lib/rate";
+import { dropDownload } from "@/lib/reel-download";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -68,6 +69,8 @@ export async function POST(req: Request, ctx: RouteContext<"/api/reels/[id]/edit
     return error(402, "You're out of credits. Top up to keep editing.");
   }
   await db.from("reel_edits").insert({ reel_id: reel.id, user_id: viewer.userId, request });
+  // Its old recording would keep showing what the edit removed.
+  await dropDownload(reel.id);
   await dispatch({ name: "reel", reelId: reel.id });
   return json({ ok: true }, { status: 202 });
 }

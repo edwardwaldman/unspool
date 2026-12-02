@@ -13,16 +13,27 @@ export const MAX_PAGES = 300;
 export const ACCEPTED_EXTENSIONS = ["pdf", "docx", "pptx", "txt", "md", "png", "jpg", "jpeg", "webp"] as const;
 export type AcceptedExtension = (typeof ACCEPTED_EXTENSIONS)[number];
 
+/**
+ * A whole-number limit from the environment, or the default when it's missing or isn't a sensible number. A bare
+ * Number() turned a typo into NaN, and `used >= NaN` is always false: the limit silently switched off.
+ */
+export function envLimit(name: string, fallback: number, max = 1_000_000) {
+  const raw = typeof process !== "undefined" ? process.env[name]?.trim() : undefined;
+  if (!raw || !/^\d+$/.test(raw)) return fallback;
+  const v = Number(raw);
+  return Number.isSafeInteger(v) && v <= max ? v : fallback;
+}
+
 export const LIMITS = {
-  freeUploadsPerDay: Number(process.env.FREE_UPLOADS_PER_DAY ?? 3),
+  freeUploadsPerDay: envLimit("FREE_UPLOADS_PER_DAY", 3, 1000),
   /** New free accounts' first documents per network a day (schools and carriers put many students on one address). */
-  freeFirstDocsPerNetwork: Number(process.env.FREE_FIRST_DOCS_PER_NETWORK ?? 6),
-  subscriberUploadsPerDay: Number(process.env.SUBSCRIBER_UPLOADS_PER_DAY ?? 40),
+  freeFirstDocsPerNetwork: envLimit("FREE_FIRST_DOCS_PER_NETWORK", 6, 1000),
+  subscriberUploadsPerDay: envLimit("SUBSCRIBER_UPLOADS_PER_DAY", 40, 10_000),
   anonymousRetentionDays: 7,
   /** Retries (re-plan or re-generate) one document may trigger per 24 hours. */
-  retriesPerDocumentPerDay: Number(process.env.RETRIES_PER_DOCUMENT_PER_DAY ?? 10),
+  retriesPerDocumentPerDay: envLimit("RETRIES_PER_DOCUMENT_PER_DAY", 10, 1000),
   /** A reel that has failed this many generation attempts is not re-queued by a retry. */
-  maxReelAttempts: Number(process.env.MAX_REEL_ATTEMPTS ?? 5),
+  maxReelAttempts: Math.max(1, envLimit("MAX_REEL_ATTEMPTS", 5, 20)),
 };
 
 // Reels are generated only once paid for (credits or the free drip); see src/lib/plans.ts.

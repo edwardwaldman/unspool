@@ -287,7 +287,7 @@ export async function renderReelVideo(input: {
       preset: "veryfast",
       fade: 0.35,
       ...(input.watermark ? { watermark: "unspool.cc" } : {}),
-      ...(process.env.MUSIC_URL ? { music: { source: { url: process.env.MUSIC_URL }, volume: Number(process.env.MUSIC_VOLUME ?? 0.08) } } : {}),
+      ...(process.env.MUSIC_URL ? { music: { source: { url: process.env.MUSIC_URL }, volume: musicVolume() } } : {}),
     };
 
     // 3. Render, leaving time to upload and save before the function's limit.
@@ -306,4 +306,10 @@ export async function renderReelVideo(input: {
   } finally {
     await rm(/*turbopackIgnore: true*/ work, { recursive: true, force: true }).catch(() => undefined);
   }
+}
+
+/** Music level, always a plain number between 0 and 1 (it ends up inside the renderer's ffmpeg filter). */
+function musicVolume() {
+  const v = Number(process.env.MUSIC_VOLUME ?? 0.08);
+  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.08;
 }

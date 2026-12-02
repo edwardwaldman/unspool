@@ -3,8 +3,8 @@
 import { Download, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** Off until the recorder service is deployed (worker/README.md); then flip to true to show the button. */
-export const DOWNLOADS_ON = false;
+/** Off until the recorder service is deployed (worker/README.md): one switch in lib/features.ts, the API reads it too. */
+export { DOWNLOADS_ON } from "@/lib/features";
 
 type State = { status: "none" | "rendering" | "ready" | "failed"; url?: string; error?: string };
 

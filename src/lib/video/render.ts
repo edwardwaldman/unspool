@@ -164,7 +164,9 @@ export function buildGraph(
   let audioOut = "voice";
   if (files.music) {
     args.push("-stream_loop", "-1", "-i", files.music);
-    const vol = job.music?.volume ?? 0.08;
+    // Goes straight into the ffmpeg filter graph: only ever a plain number in [0, 1] (text there could add filters).
+    const rawVol = Number(job.music?.volume ?? 0.08);
+    const vol = Number.isFinite(rawVol) ? Math.min(1, Math.max(0, rawVol)) : 0.08;
     const fadeAt = Math.max(0, total - 1.5);
     graph.push(
       `[${input}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=0:${n3(total)},asetpts=PTS-STARTPTS,volume=${vol},afade=t=in:d=0.8,afade=t=out:st=${n3(fadeAt)}:d=1.5[music]`,
