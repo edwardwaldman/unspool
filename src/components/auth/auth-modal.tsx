@@ -5,12 +5,13 @@ import Link from "next/link";
 import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { supabaseConfigured, NEXT_COOKIE } from "@/lib/config";
+import { markLinkRequested } from "@/lib/link-pending";
 import type { AuthError, AuthOtpResponse, AuthResponse, AuthTokenResponsePassword, OAuthResponse } from "@supabase/supabase-js";
 import { supabaseBrowser } from "./supabase-browser";
 import { track } from "../analytics/track";
 import { fileLabel } from "../reel/accent";
 import { toast } from "../ui/toast";
-import { RESUME_PARAM, RESUME_VALUE, dropStashedFile, stashFile } from "../upload/file-stash";
+import { RESUME_PARAM, dropStashedFile, stashFile } from "../upload/file-stash";
 import { WELCOME_FLAG } from "../studio/welcome-tour";
 import { displayName, holdFile, isPromptFile, useHeldFile } from "../upload/upload-store";
 import { closeAuth, openAuth, setAuthMode, useAuthModal } from "./auth-store";
@@ -269,6 +270,7 @@ export function AuthModal() {
     // Also remember it in a cookie: if Supabase doesn't allow this exact return URL it falls back to the homepage
     // without ?next=, and /auth/callback then reads the cookie so people still land back where they were.
     document.cookie = `${NEXT_COOKIE}=${encodeURIComponent(dest)}; Max-Age=900; Path=/; SameSite=Lax; Secure`;
+    markLinkRequested();
     return `${window.location.origin}/auth/callback?next=${encodeURIComponent(dest)}`;
   };
 
@@ -347,11 +349,12 @@ export function AuthModal() {
     let to: string | undefined;
     if (file) {
       // The redirect drops in-memory state: park the file in IndexedDB and resume it on /?resume=1.
-      if (!(await stashFile(file))) {
+      const code = await stashFile(file);
+      if (!code) {
         setBusy(false);
         return setErr("Couldn't keep your file through Google sign-in. Use email instead.");
       }
-      to = `/?${RESUME_PARAM}=${RESUME_VALUE}`;
+      to = `/?${RESUME_PARAM}=${code}`;
     }
     try {
       const { error } = await withTimeout<OAuthResponse>((await supabaseBrowser()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback(to) } }));
@@ -392,8 +395,10 @@ export function AuthModal() {
     );
     setBusy(false);
     if (error) return fail(error);
-    // With "Confirm email" on, an already-registered address comes back with no identities and no error.
-    if (data.user && data.user.identities?.length === 0) return fail({ message: "already registered" });
+    // With "Confirm email" on, an already-registered address comes back with no identities and no error. It goes to the
+    // same "check your email" step as a new address (the code step says to log in if they already have an account):
+    // saying "this email already has an account" told anyone who typed an address whether it was signed up.
+    if (data.user && data.user.identities?.length === 0) return toCode(addr);
     if (data.session && data.user) return finish(data.user, true);
     toCode(addr);
   };
@@ -530,6 +535,7 @@ export function AuthModal() {
             <p className="mt-1.5 text-center text-[14px] text-muted">
               We sent a 6-digit code to <span className="text-ink">{codeEmail}</span>
             </p>
+            {signup && <p className="mt-1 text-center text-[12.5px] text-muted">No code? If this email already has an account, log in instead.</p>}
             <form
               onSubmit={(e) => {
                 e.preventDefault();

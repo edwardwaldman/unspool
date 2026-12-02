@@ -37,10 +37,23 @@ export async function GET() {
 }
 
 /** Permanently delete the signed-in account: cancel any subscription, remove files, then the auth user. */
-export async function DELETE() {
+export async function DELETE(req: Request) {
   if (!supabaseConfigured) return notConfigured();
   const viewer = await getViewer();
   if (!viewer.userId) return error(401, "Not signed in", { code: "auth" });
+  // The "type DELETE" step lived only in the browser: any script running as the user could delete the account.
+  const body = (await req.json().catch(() => null)) as { confirm?: unknown } | null;
+  if (body?.confirm !== "DELETE") return error(400, "Type DELETE to confirm.");
+  // A session Supabase still accepts (a signed-out or revoked one keeps a valid-looking token until it expires), and
+  // a sign-in from the last day: a session left open on a shared computer can't delete the account.
+  const supabase = await createClient();
+  const { data: live, error: liveErr } = await supabase.auth.getUser();
+  if (liveErr || live.user?.id !== viewer.userId) return error(401, "Sign in again to delete your account.", { code: "reauth" });
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const amr = ((claimsData?.claims as { amr?: { timestamp?: number }[] } | undefined)?.amr ?? []).map((a) => Number(a.timestamp) || 0);
+  if (Date.now() / 1000 - Math.max(0, ...amr) > 24 * 3600) {
+    return error(401, "For your safety, log out and log back in, then delete your account.", { code: "reauth" });
+  }
   const db = adminClient();
 
   // The stored profile, not viewer.profile: an owner test view masks the real subscription, which must still be cancelled.
@@ -77,7 +90,6 @@ export async function DELETE() {
   const { error: delErr } = await db.auth.admin.deleteUser(viewer.userId);
   if (delErr) return error(500, "Couldn't delete your account. Try again or contact us.");
 
-  const supabase = await createClient();
   await supabase.auth.signOut().catch(() => undefined);
   return json({ ok: true });
 }

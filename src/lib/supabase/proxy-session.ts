@@ -12,6 +12,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   let response = NextResponse.next({ request });
+  const cacheHeaders: Record<string, string> = {};
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
@@ -19,10 +20,15 @@ export async function updateSession(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(cookiesToSet) {
+        setAll(cookiesToSet, headers) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           response = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+          // Secure in production (the library leaves it to us, so session cookies could go over plain http on a
+          // downgraded link), and the no-store headers it hands over: a response that sets a session must never be
+          // cached by a CDN and replayed to someone else. Both were dropped here.
+          const secure = process.env.NODE_ENV === "production";
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, { ...options, ...(secure ? { secure: true } : {}) }));
+          Object.entries(headers ?? {}).forEach(([k, v]) => (cacheHeaders[k] = v));
         },
       },
     });
@@ -30,14 +36,18 @@ export async function updateSession(request: NextRequest) {
     await supabase.auth.getClaims();
   }
 
+  Object.entries(cacheHeaders).forEach(([k, v]) => response.headers.set(k, v));
   if (newAnon) {
+    // 30 days, not a year: signed-out uploads are deleted after 7, and the cookie is replaced at sign-in and sign-out,
+    // so the next person on a shared browser doesn't inherit someone else's anonymous uploads.
     response.cookies.set(ANON_COOKIE, anon, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
-      maxAge: 60 * 60 * 24 * 365,
+      maxAge: 60 * 60 * 24 * 30,
     });
+    response.headers.set("Cache-Control", "private, no-cache, no-store, must-revalidate, max-age=0");
   }
   // Arrived from a share link's call to action (?ref=share&s=<slug>): remember it (first touch only).
   const s = request.nextUrl.searchParams.get("s");

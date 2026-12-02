@@ -1,5 +1,7 @@
 "use client";
 
+import { signOutHere } from "../auth/leave-device";
+import { markLinkRequested } from "@/lib/link-pending";
 import Link from "next/link";
 import type { AuthError, AuthTokenResponsePassword, UserResponse } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
@@ -28,7 +30,10 @@ export type AccountInfo = {
 const UNREACHABLE = "Couldn't reach the server, try again.";
 const fieldLabel = "font-mono text-[11px] uppercase tracking-[0.14em] text-muted";
 const helper = "mt-2.5 text-[13px] leading-relaxed text-muted";
-const callback = (next: string) => `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+const callback = (next: string) => {
+  markLinkRequested();
+  return `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+};
 
 /** The Manage account popup. Mounted once in AppShell; open it with openAccount(). */
 export function AccountModal() {
@@ -451,13 +456,10 @@ function DangerZone() {
   const remove = async () => {
     setBusy(true);
     setErr(null);
-    const res = await fetch("/api/account", { method: "DELETE" }).catch(() => null);
+    const res = await fetch("/api/account", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: typed.trim().toUpperCase() }) }).catch(() => null);
     if (res?.ok) {
-      await (await supabaseBrowser()).auth.signOut().catch(() => undefined);
-      // Typed drafts kept in this tab (the sign-in email, edit requests, a half-written topic) go with the account.
-      try {
-        for (const k of Object.keys(sessionStorage)) if (k.startsWith("unspool:")) sessionStorage.removeItem(k);
-      } catch {}
+      // Notifications, parked files and upload tokens, and typed drafts kept in this tab go with the account.
+      await signOutHere();
       // A full load, not a client push: every cached bit of the deleted account goes with it.
       window.location.replace("/");
       return;

@@ -18,6 +18,8 @@ export async function POST() {
   if (anon) {
     const { data } = await adminClient().from("documents").update({ user_id: viewer.userId, anon_token: null }).is("user_id", null).eq("anon_token", anon).select("id");
     if (data?.length) await attachAnonymousUpload(viewer.userId, await clientIpHash());
+    // The anonymous identity is used up: the next one (after sign-out, or someone else on this browser) starts fresh.
+    jar.delete(ANON_COOKIE);
   }
   // Came in through someone's share link: record it once (first touch), for attribution later.
   const ref = jar.get(REF_COOKIE)?.value;

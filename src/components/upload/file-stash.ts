@@ -8,7 +8,7 @@ const STORE = "pending-upload";
 const KEY = "file";
 const MAX_AGE_MS = 30 * 60 * 1000;
 
-type Stashed = { bytes: ArrayBuffer; name: string; type: string; lastModified: number; at: number };
+type Stashed = { bytes: ArrayBuffer; name: string; type: string; lastModified: number; at: number; nonce?: string };
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -39,34 +39,68 @@ function run<T>(mode: IDBTransactionMode, fn: (store: IDBObjectStore) => IDBRequ
 
 export const canStashFiles = () => typeof window !== "undefined" && "indexedDB" in window;
 
-/** Park a file across a full-page redirect. Resolves false if the browser won't store it. */
-export async function stashFile(file: File): Promise<boolean> {
-  if (!canStashFiles()) return false;
+/**
+ * Park a file across a full-page redirect. Resolves to a one-time code for the return URL (?resume=<code>), or null if
+ * the browser won't store it. Only a return carrying that code picks the file up without asking.
+ */
+export async function stashFile(file: File): Promise<string | null> {
+  if (!canStashFiles()) return null;
   try {
-    const value: Stashed = { bytes: await file.arrayBuffer(), name: file.name, type: file.type, lastModified: file.lastModified, at: Date.now() };
+    const nonce = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+    const value: Stashed = { bytes: await file.arrayBuffer(), name: file.name, type: file.type, lastModified: file.lastModified, at: Date.now(), nonce };
     await run("readwrite", (s) => s.put(value, KEY));
-    return true;
+    return nonce;
   } catch {
-    return false;
+    return null;
   }
 }
 
-/** Take the parked file back out (removing it). Null if there is none or it's stale. */
-export async function takeStashedFile(): Promise<File | null> {
+/**
+ * Take the parked file back out (removing it). Null if there is none or it's stale. `sure` is true when the return
+ * URL carried this file's code (the same sign-in that parked it); otherwise the caller must ask before uploading it,
+ * since it may have been parked by someone else on this browser.
+ */
+export async function takeStashedFile(code?: string | null): Promise<{ file: File; sure: boolean } | null> {
   if (!canStashFiles()) return null;
   try {
     const value = (await run("readonly", (s) => s.get(KEY))) as Stashed | undefined;
     if (!value) return null;
     await run("readwrite", (s) => s.delete(KEY));
     if (!value.bytes || Date.now() - value.at > MAX_AGE_MS) return null;
-    return new File([value.bytes], value.name, { type: value.type, lastModified: value.lastModified });
+    const file = new File([value.bytes], value.name, { type: value.type, lastModified: value.lastModified });
+    return { file, sure: Boolean(code && value.nonce && code === value.nonce) };
   } catch {
     return null;
   }
 }
 
+/**
+ * Everything this browser parked: the sign-in file and any uploads in flight (with their signed upload tokens). Called
+ * at sign-out and account deletion, so the next person on the device gets none of it.
+ */
+export async function clearStash() {
+  if (!canStashFiles()) return;
+  try {
+    await run("readwrite", (s) => s.clear());
+  } catch {}
+}
+
+/** Drop parked entries past their use-by time (they were kept until that same document happened to be resumed). */
+export async function sweepStash() {
+  if (!canStashFiles()) return;
+  try {
+    const keys = (await run("readonly", (s) => s.getAllKeys())) as IDBValidKey[];
+    for (const k of keys) {
+      const v = (await run("readonly", (s) => s.get(k))) as Stashed | undefined;
+      const max = String(k).startsWith("upload:") ? UPLOAD_MAX_AGE_MS : MAX_AGE_MS;
+      if (!v?.at || Date.now() - v.at > max) await run("readwrite", (s) => s.delete(k));
+    }
+  } catch {}
+}
+
 /** Query flag on the OAuth return URL (`/?resume=1`) so the page knows to resume the parked upload. */
 export const RESUME_PARAM = "resume";
+/** Old return links (?resume=1) carry no code: their file is offered, not uploaded straight away. */
 export const RESUME_VALUE = "1";
 
 // ---- Uploads in flight, one per document: kept until the upload has started, so it can carry on after the phone

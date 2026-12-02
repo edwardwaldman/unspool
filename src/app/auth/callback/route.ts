@@ -4,14 +4,23 @@ import { clientIpHash } from "@/lib/viewer";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { ANON_COOKIE, NEXT_COOKIE, safeNextPath } from "@/lib/config";
+import { LINK_PENDING_COOKIE } from "@/lib/link-pending";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
+const OTP_TYPES: EmailOtpType[] = ["signup", "invite", "magiclink", "recovery", "email_change", "email"];
+
 /**
  * OAuth / email-link landing: create the session, then attach this browser's anonymous spools to the account.
  * Handles PKCE (`code`) and email templates that link with `token_hash` + `type` (confirm signup, recovery, magic link).
+ *
+ * A `token_hash` link signs in whoever holds it, so a page anywhere could send a visitor through the attacker's own
+ * link: they'd be logged into the attacker's account (and their anonymous uploads moved into it). It's only used
+ * straight away in the browser that asked for an email (the unspool_link cookie); anywhere else the person first sees
+ * /auth/confirm and presses Continue, which POSTs back here from this site. PKCE codes are tied to the browser that
+ * started the sign-in already.
  */
 export async function GET(req: Request) {
   const url = new URL(req.url);
@@ -22,21 +31,46 @@ export async function GET(req: Request) {
   // ?next= is lost when Supabase falls back to the homepage (see proxy.ts), so the cookie set before sign-in backs it up.
   const saved = jar.get(NEXT_COOKIE)?.value;
   const next = safeNextPath(url.searchParams.get("next") ?? (saved ? decodeURIComponent(saved) : null));
-  const fail = (reason: string) =>
-    NextResponse.redirect(new URL(`/login?error=${reason}&next=${encodeURIComponent(next)}`, url.origin));
+  if (url.searchParams.get("error")) return fail(url, "auth", next);
+  if (!code && !(tokenHash && type)) return fail(url, "missing_code", next);
 
-  if (url.searchParams.get("error")) return fail("auth");
-  if (!code && !(tokenHash && type)) return fail("missing_code");
+  if (!code && !jar.get(LINK_PENDING_COOKIE)) {
+    const confirm = new URL("/auth/confirm", url.origin);
+    confirm.searchParams.set("token_hash", tokenHash!);
+    confirm.searchParams.set("type", type!);
+    confirm.searchParams.set("next", next);
+    return NextResponse.redirect(confirm);
+  }
+  return signIn(url, { code, tokenHash, type }, next, true);
+}
 
+/** /auth/confirm's Continue button: the link opened in a browser that didn't ask for it, and the person chose to go on. */
+export async function POST(req: Request) {
+  const url = new URL(req.url);
+  const form = await req.formData().catch(() => null);
+  const tokenHash = String(form?.get("token_hash") ?? "");
+  const type = String(form?.get("type") ?? "") as EmailOtpType;
+  const next = safeNextPath(String(form?.get("next") ?? "") || null);
+  if (!tokenHash || !OTP_TYPES.includes(type)) return fail(url, "missing_code", next);
+  // No anonymous uploads move over on this path: this browser didn't start the sign-in.
+  return signIn(url, { code: null, tokenHash, type }, next, false);
+}
+
+function fail(url: URL, reason: string, next: string) {
+  return NextResponse.redirect(new URL(`/login?error=${reason}&next=${encodeURIComponent(next)}`, url.origin), 303);
+}
+
+async function signIn(url: URL, p: { code: string | null; tokenHash: string | null; type: EmailOtpType | null }, next: string, claimAnon: boolean) {
+  const jar = await cookies();
   const supabase = await createClient();
-  const { data, error } = code
-    ? await supabase.auth.exchangeCodeForSession(code)
-    : await supabase.auth.verifyOtp({ token_hash: tokenHash!, type: type! });
-  if (error || !data.user) return fail("auth");
+  const { data, error } = p.code
+    ? await supabase.auth.exchangeCodeForSession(p.code)
+    : await supabase.auth.verifyOtp({ token_hash: p.tokenHash!, type: p.type! });
+  if (error || !data.user) return fail(url, "auth", next);
 
   const anon = jar.get(ANON_COOKIE)?.value;
   const userId = data.user.id;
-  if (anon) {
+  if (anon && claimAnon) {
     await adminClient()
       .from("documents")
       .update({ user_id: userId, anon_token: null })
@@ -47,7 +81,10 @@ export async function GET(req: Request) {
         if (claimed?.length) await attachAnonymousUpload(userId, await clientIpHash());
       });
   }
-  const res = NextResponse.redirect(new URL(next, url.origin));
+  const res = NextResponse.redirect(new URL(next, url.origin), 303);
   res.cookies.delete(NEXT_COOKIE);
+  res.cookies.delete(LINK_PENDING_COOKIE);
+  // A fresh anonymous identity from here on: the old one belonged to this browser before it signed in.
+  if (claimAnon) res.cookies.delete(ANON_COOKIE);
   return res;
 }

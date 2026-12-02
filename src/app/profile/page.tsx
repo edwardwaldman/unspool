@@ -1,3 +1,4 @@
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -86,11 +87,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
                 Your Studio
               </Link>
               <ManageAccountButton />
-              <form action="/auth/signout" method="post">
-                <button type="submit" className="btn-secondary w-full py-3.5 text-[15px]">
-                  Sign out
-                </button>
-              </form>
+              <SignOutButton className="btn-secondary w-full py-3.5 text-[15px]" />
             </div>
           </div>
         )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { signOutHere } from "../auth/leave-device";
 import { X } from "lucide-react";
 
 import Link from "next/link";
@@ -8,7 +9,6 @@ import { openAccount } from "../account/account-store";
 import { SOCIALS } from "../shell/social-links";
 import { track } from "../analytics/track";
 import { NotifyToggle } from "../push/notify-ui";
-import { supabaseBrowser } from "../auth/supabase-browser";
 import { getPrefs, setPrefs, usePrefs } from "../reel/prefs";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -32,7 +32,7 @@ export function AccountMenu({ email, name, onReelStyle }: { email?: string | nul
   );
   const logOut = async () => {
     setLeaving(true);
-    await (await supabaseBrowser()).auth.signOut().catch(() => undefined);
+    await signOutHere();
     // A full load, so nothing from the account stays on screen.
     window.location.replace("/");
   };

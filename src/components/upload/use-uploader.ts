@@ -6,7 +6,7 @@ import { track } from "../analytics/track";
 import { openAuth } from "../auth/auth-store";
 import { useSessionUser } from "../auth/use-session";
 import { toast } from "../ui/toast";
-import { RESUME_PARAM, takeStashedFile } from "./file-stash";
+import { sweepStash, RESUME_PARAM, takeStashedFile } from "./file-stash";
 import { beginLaunch, endLaunch, holdFile, isPromptFile, startPrompt, startUpload, validateFile } from "./upload-store";
 
 /**
@@ -93,8 +93,13 @@ export function ResumeStashedUpload() {
       url.searchParams.delete(RESUME_PARAM);
       window.history.replaceState(window.history.state, "", url);
     }
-    void takeStashedFile().then((file) => {
-      if (file) void upload(file);
+    const code = url.searchParams.get(RESUME_PARAM);
+    void sweepStash();
+    void takeStashedFile(code).then((got) => {
+      if (!got) return;
+      // Only the sign-in that parked it uploads it straight away. Any other way back (a later sign-in on this
+      // browser, maybe by someone else) asks first: it used to go into whichever account signed in next.
+      if (got.sure || window.confirm(`Upload "${got.file.name}" to this account? It was picked before signing in.`)) void upload(got.file);
     });
   }, [user, upload]);
   return null;

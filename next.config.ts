@@ -4,22 +4,25 @@ import type { NextConfig } from "next";
 // 'unsafe-inline'); everything the browser fetches or plays comes from here or Supabase (API, realtime,
 // signed audio/video URLs). Stripe Checkout, the billing portal and Google sign-in are full-page
 // navigations, which CSP doesn't restrict. No framing, plugins, <base> hijacking or off-site form posts.
-const SUPABASE = (() => {
+// Only this project's Supabase host: "*.supabase.co" let a script injected into a page send data to (or load media
+// from) any Supabase project, including one an attacker made. The wildcard is only the fallback with no URL set.
+const SUPABASE_HOST = (() => {
   try {
-    const host = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").host;
-    return host && !host.endsWith(".supabase.co") ? ` https://${host} wss://${host}` : "";
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").host;
   } catch {
     return "";
   }
 })();
+const SUPABASE_HTTP = SUPABASE_HOST ? `https://${SUPABASE_HOST}` : "https://*.supabase.co";
+const SUPABASE_WS = SUPABASE_HOST ? `wss://${SUPABASE_HOST}` : "wss://*.supabase.co";
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://*.supabase.co${SUPABASE}`,
-  `media-src 'self' data: blob: https://*.supabase.co${SUPABASE}`,
+  `img-src 'self' data: blob: ${SUPABASE_HTTP}`,
+  `media-src 'self' data: blob: ${SUPABASE_HTTP}`,
   "font-src 'self' data:",
-  `connect-src 'self' https://*.supabase.co wss://*.supabase.co${SUPABASE}`,
+  `connect-src 'self' ${SUPABASE_HTTP} ${SUPABASE_WS}`,
   "worker-src 'self' blob:",
   "frame-src 'none'",
   "frame-ancestors 'none'",
@@ -55,7 +58,8 @@ const nextConfig: NextConfig = {
           // No framing (clickjacking on delete-account / checkout), no <base> or plugin injection.
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Content-Security-Policy", value: CSP },
-          { key: "Strict-Transport-Security", value: "max-age=63072000" },
+          // Subdomains too, so a network attacker can't plant cookies through a plain-http subdomain.
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
         ],
       },

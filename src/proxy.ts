@@ -10,7 +10,10 @@ export async function proxy(request: NextRequest) {
     if (origin) {
       let sameHost = false;
       try {
-        sameHost = new URL(origin).host === (request.headers.get("x-forwarded-host") ?? request.headers.get("host"));
+        const o = new URL(origin);
+        const proto = (request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(/:$/, "")).split(",")[0].trim();
+        // Scheme too: http://www.unspool.cc (a downgraded or injected page) is not this site.
+        sameHost = o.host === (request.headers.get("x-forwarded-host") ?? request.headers.get("host")) && o.protocol === `${proto}:`;
       } catch {
         // "null" (sandboxed frames, file://) and junk are never same-origin
       }
