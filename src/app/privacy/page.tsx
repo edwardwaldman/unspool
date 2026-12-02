@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "What Unspool collects, why, which providers process it, what share links make public, how long we keep it, and how to exercise your privacy rights, including Do Not Sell or Share.",
 };
 
-const EFFECTIVE = "October 25, 2026";
+const EFFECTIVE = "December 2, 2026";
 const PRIVACY = "privacy@unspool.cc";
 const CONTACT = "hello@unspool.cc";
 const ANON_DAYS = LIMITS.anonymousRetentionDays;
@@ -436,12 +436,13 @@ export default function PrivacyPage() {
               ["Share Link records and view counts", "Until you delete the reel's document or your account; a revoked link's record is kept so the link stays dead"],
               ["Uploads never attached to an account", `Uploads made without an account that were never unlocked are deleted automatically by a daily clean-up once they are more than ${ANON_DAYS} days old`],
               ["Hashed IP stored with a document", "Deleted with the document"],
-              ["Visit log (IP address, approximate country, device and browser, pages and actions)", "Deleted automatically by the daily clean-up after 90 days"],
-              ["Usage log (account ID, hashed IP, document reference, time of each upload or retry)", "Deleted automatically by the daily clean-up after 3 days. The one exception: a record that your account has uploaded (account ID and time only, with the hashed IP and document reference removed after 3 days) is kept while your account exists so the one-free-document limit works, and is deleted when you delete your account"],
+              ["Visit log (IP address, approximate country, device and browser, pages and actions)", "Deleted automatically by the daily clean-up after 90 days. When you delete your account, your email, account ID and IP address are removed from your visits straight away"],
+              ["Usage log (account ID, hashed IP, document reference, time of each upload or retry)", "Deleted automatically by the daily clean-up after 3 days. The one exception: a record that your account has uploaded (account ID and time only, with the hashed IP and document reference removed after 3 days) is kept while your account exists so the one-free-document limit works. When you delete your account, your account ID is removed from it straight away and the rest is deleted by the daily clean-up within 3 days, so deleting and re-creating an account can't reset the free limits"],
               ["Credit ledger", "While your account exists, so your balance and limits are correct"],
               ["Referral (which Share Link brought you)", "While your account exists"],
               ["Purchase records", "Kept for accounting and tax, typically for up to 7 years. When you delete your account, they are kept without the link to your account"],
               ["Stripe records", "Stripe keeps payment and customer records in line with its own legal and regulatory obligations"],
+              ["Card fingerprint used for a free trial (a code Stripe gives for a card number; not the number, and it can't be used to pay)", "Kept so each card gets one free trial; when you delete your account it is kept without the link to your account"],
               ["Server and request logs", "Kept by our hosting providers for limited periods under their retention settings"],
               ["Emails with us", "As long as needed to deal with your request, and then for a reasonable period in case you follow up"],
               ["Data held by AI providers", `Only for the limited periods their API terms allow, as described in section ${sec("ai-processing")}`],
@@ -455,7 +456,8 @@ export default function PrivacyPage() {
           <p>
             You can delete your account at any time from your profile. When you do, we cancel any active subscription immediately, delete every
             document along with its original file, extracted text, scripts, voiceover audio, videos and Share Links, and then delete your login
-            and profile. This can&apos;t be undone. Purchase records are kept without the link to your account, as described above. Deleted data
+            and profile, and remove your email, account ID and IP address from the visit log. This can&apos;t be undone. Purchase records and a free
+            trial&apos;s card fingerprint are kept without the link to your account, as described above. Deleted data
             may remain for a short time in our providers&apos; backups and logs until they are overwritten in their normal cycle.
           </p>
         </Section>
