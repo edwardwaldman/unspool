@@ -1,6 +1,6 @@
 import type Stripe from "stripe";
 import { error } from "@/lib/http";
-import { fulfillCheckout, getStripe, syncSubscription } from "@/lib/stripe";
+import { fulfillCheckout, getStripe, revokePayment, syncSubscription } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +28,16 @@ export async function POST(req: Request) {
       // Events can arrive out of order or be retried late: mirror Stripe's current state, not the payload's.
       await syncSubscription(await getStripe().subscriptions.retrieve(event.data.object.id));
       break;
+    // Money taken back (a refund from the dashboard, or a chargeback): what it paid for stops.
+    case "charge.refunded":
+      await revokePayment(event.data.object, "refund");
+      break;
+    case "charge.dispute.created": {
+      const d = event.data.object;
+      const charge = typeof d.charge === "string" ? await getStripe().charges.retrieve(d.charge) : d.charge;
+      await revokePayment(charge, "dispute");
+      break;
+    }
   }
   return Response.json({ received: true });
 }

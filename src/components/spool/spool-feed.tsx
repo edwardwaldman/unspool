@@ -7,7 +7,6 @@ import { MAX_REELS } from "@/lib/config";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import type { SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { Feed, type FeedItem } from "../reel/feed";
-import { checkoutFromIntent, startCheckout } from "../billing/checkout";
 import { openAuth } from "../auth/auth-store";
 import { toast } from "../ui/toast";
 import { useLayout } from "../ui/use-media";
@@ -69,16 +68,8 @@ export function SpoolFeed({ id }: { id: string }) {
   }, [spool, upload, id]);
   const initialReel = Math.max(1, Math.min(MAX_REELS, Number(params.get("reel") ?? 1))) - 1;
 
-  // Back from sign-in with an intended purchase → straight to Stripe Checkout.
-  const checkoutIntent = params.get("checkout");
-  const startedCheckout = useRef(false);
-  useEffect(() => {
-    if (!checkoutIntent || !viewer?.signedIn || !spool || startedCheckout.current) return;
-    startedCheckout.current = true;
-    const req = checkoutFromIntent(checkoutIntent);
-    if (spool.unlocked || !req) return;
-    startCheckout(req, id, initialReel + 1).then((err) => err && toast(err, 4000));
-  }, [checkoutIntent, viewer?.signedIn, spool, id, initialReel]);
+  // (A ?checkout=<plan> link used to start a purchase here on page load, with no click. Nothing links to it any more,
+  // and a page that spends money must never start from a URL alone, so it's gone.)
 
   // Back from Stripe → confirm payment, refresh, and keep playing from the same reel.
   const sessionId = params.get("checkout_session");

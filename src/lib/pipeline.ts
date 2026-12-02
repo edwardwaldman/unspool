@@ -329,10 +329,17 @@ export async function generateReel(reelId: string) {
   try {
     const { data: doc } = await db
       .from("documents")
-      .select("id,user_id,file_name,extracted_text,doc_type,sensitive,unlocked,title,long_reels,watermark")
+      .select("id,user_id,ip_hash,file_name,extracted_text,doc_type,sensitive,unlocked,title,long_reels,watermark")
       .eq("id", reel.document_id)
-      .single<Pick<DocumentRow, "id" | "user_id" | "file_name" | "extracted_text" | "doc_type" | "sensitive" | "unlocked" | "title" | "long_reels" | "watermark">>();
+      .single<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "extracted_text" | "doc_type" | "sensitive" | "unlocked" | "title" | "long_reels" | "watermark">>();
     if (!doc?.extracted_text) throw new Error("document text missing");
+    // The paid look (long reels, no watermark) is decided by the plan the account has NOW, not the one it had when the
+    // document was planned: reels dripped after a trial or a lapsed week used to keep the paid settings for good.
+    const nowPlan = PLANS[(await ownerEntitlement(doc)).tier];
+    if (!doc.unlocked) {
+      doc.long_reels = doc.long_reels && nowPlan.longReels;
+      doc.watermark = doc.watermark || nowPlan.watermark;
+    }
 
     const { data: siblings } = await db
       .from("reels")

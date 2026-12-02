@@ -2,7 +2,7 @@ import "server-only";
 import Stripe from "stripe";
 import { entitlementFor, unlockWithCredits } from "./credits";
 import { DOCUMENT_COLUMNS, type DocumentRow } from "./db-types";
-import { BILLING_INTERVAL, CURRENCY, isTier, PAID_TIERS, PLANS, priceFor, TOPUP, type Billing, type Tier } from "./plans";
+import { BILLING_INTERVAL, CURRENCY, isTier, PAID_TIERS, PLANS, priceFor, TIERS, TOPUP, type Billing, type Tier } from "./plans";
 import { adminClient } from "./supabase/admin";
 import { withStoredView, type Profile } from "./viewer";
 
@@ -165,20 +165,99 @@ export function subscriptionProfile(sub: Stripe.Subscription) {
   return { active, update };
 }
 
+type SyncedProfile = { stripe_subscription_id: string | null; tier: string | null; plan: string | null; subscription_status: string | null; current_period_start: string | null; billing_interval: string | null; allowance_override: number | null; allowance_period: string | null };
+
+/**
+ * A weekly plan upgraded part way through its week: Stripe charges only the difference for the days left, so the new
+ * allowance is the old one plus the extra reels pro rata for those days (it used to be the higher plan's whole week
+ * straight away: upgrade with a day left, use the full Ultra week, switch back down). Null keeps the plan's normal
+ * allowance (a new period, a downgrade, a yearly plan, a trial).
+ */
+function upgradeAllowance(before: SyncedProfile | null, after: Record<string, unknown>, sub: Stripe.Subscription): { override: number | null; period: string | null } {
+  const start = (after.current_period_start as string | null) ?? null;
+  const end = (after.current_period_end as string | null) ?? null;
+  const newTier = after.tier as Tier;
+  const samePeriod = Boolean(before?.current_period_start && start && Date.parse(before.current_period_start) === Date.parse(start));
+  // Still this period's earlier override (several upgrades in one week stack on it).
+  const carried = samePeriod && before?.allowance_override != null && before.allowance_period && Date.parse(before.allowance_period) === Date.parse(start!) ? before.allowance_override : null;
+  const wasPaid = before?.plan === "sub" && before?.subscription_status === "active" && before.tier && before.tier !== "free";
+  const weekly = after.billing_interval === "week";
+  if (!samePeriod || !weekly || sub.status !== "active" || !wasPaid || !start || !end) return { override: null, period: null };
+  const oldTier = before!.tier as Tier;
+  if (TIERS.indexOf(newTier) <= TIERS.indexOf(oldTier)) return { override: carried, period: carried == null ? null : start };
+  const oldAllowance = carried ?? PLANS[oldTier].credits;
+  const left = Math.min(1, Math.max(0, (Date.parse(end) - Date.now()) / (Date.parse(end) - Date.parse(start))));
+  return { override: Math.round(oldAllowance + (PLANS[newTier].credits - oldAllowance) * left), period: start };
+}
+
 /** Mirror a Stripe subscription onto the user's profile: status, tier and current period. */
 export async function syncSubscription(sub: Stripe.Subscription) {
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
   const { active, update } = subscriptionProfile(sub);
   const db = adminClient();
   const userId = sub.metadata?.user_id;
+  const q = db.from("profiles").select("stripe_subscription_id,tier,plan,subscription_status,current_period_start,billing_interval,allowance_override,allowance_period");
+  const { data: cur } = await (userId ? q.eq("id", userId) : q.eq("stripe_customer_id", customerId)).maybeSingle<SyncedProfile>();
   // A late or retried event for an old, ended subscription must not downgrade the account's newer one.
-  if (!active) {
-    const q = db.from("profiles").select("stripe_subscription_id");
-    const { data: cur } = await (userId ? q.eq("id", userId) : q.eq("stripe_customer_id", customerId)).maybeSingle<{ stripe_subscription_id: string | null }>();
-    if (cur?.stripe_subscription_id && cur.stripe_subscription_id !== sub.id) return;
-  }
+  if (!active && cur?.stripe_subscription_id && cur.stripe_subscription_id !== sub.id) return;
+  // A second trial on one account (several trial checkouts opened before any finished) is charged now instead.
+  if (sub.status === "trialing" && userId && (await guardTrial(sub, userId))) return;
+  const sameSub = !cur?.stripe_subscription_id || cur.stripe_subscription_id === sub.id;
+  const { override, period } = sameSub ? upgradeAllowance(cur, update, sub) : { override: null, period: null };
+  Object.assign(update, { allowance_override: override, allowance_period: period });
   if (userId) await db.from("profiles").update({ ...update, stripe_customer_id: customerId }).eq("id", userId);
   else await db.from("profiles").update(update).eq("stripe_customer_id", customerId);
+}
+
+/**
+ * The trial rules, checked whenever a trialing subscription is synced (webhook or checkout return, whichever comes
+ * first): one trial per account and one per card. A trial that breaks either is ended on the spot, so the first week
+ * is charged now (and gets nothing if the card can't pay). True when it ended the trial (the caller stops: the change
+ * comes back as its own update). It used to run only at checkout return, fail open when the card couldn't be looked up,
+ * and let any non-card method through.
+ */
+async function guardTrial(sub: Stripe.Subscription, userId: string): Promise<boolean> {
+  const db = adminClient();
+  const end = async (why: string) => {
+    console.warn(`[stripe] ending trial now (${why})`, sub.id);
+    await getStripe().subscriptions.update(sub.id, { trial_end: "now", proration_behavior: "none" });
+    return true;
+  };
+  const { error: acctErr } = await db.from("trial_users").insert({ user_id: userId, subscription_id: sub.id });
+  if (acctErr) {
+    if (acctErr.code !== "23505") return end("trial check failed");
+    const { data: first } = await db.from("trial_users").select("subscription_id").eq("user_id", userId).maybeSingle<{ subscription_id: string }>();
+    if (!first || first.subscription_id !== sub.id) return end("second trial on this account");
+  }
+  const card = await cardFingerprint(sub);
+  if (card === undefined) return end("couldn't check the card");
+  if (!card) return end("trial needs a card");
+  const { error } = await db.from("trial_cards").insert({ fingerprint: card, user_id: userId, subscription_id: sub.id });
+  if (!error) return false;
+  if (error.code !== "23505") return end("card check failed");
+  const { data: first } = await db.from("trial_cards").select("user_id").eq("fingerprint", card).maybeSingle<{ user_id: string }>();
+  return !first || first.user_id !== userId ? end("second trial on this card") : false;
+}
+
+/** The subscription's card fingerprint; null when it isn't a card, undefined when it couldn't be looked up. */
+async function cardFingerprint(sub: Stripe.Subscription, tries = 2): Promise<string | null | undefined> {
+  const stripe = getStripe();
+  try {
+    const ref = sub.default_payment_method;
+    let pm = typeof ref === "string" ? await stripe.paymentMethods.retrieve(ref) : ref;
+    if (!pm) {
+      const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
+      const c = await stripe.customers.retrieve(customerId, { expand: ["invoice_settings.default_payment_method"] });
+      const def = "deleted" in c && c.deleted ? null : c.invoice_settings?.default_payment_method;
+      pm = typeof def === "string" ? await stripe.paymentMethods.retrieve(def) : (def ?? null);
+    }
+    return pm?.card?.fingerprint ?? null;
+  } catch (err) {
+    // One more try before failing closed: a blip at Stripe mustn't end someone's honest trial.
+    if (tries > 1) return cardFingerprint(sub, tries - 1);
+    console.error("[stripe] trial card check failed", sub.id, err);
+    return undefined;
+  }
 }
 
 /** The ledger a top-up lands in: the account's, or the owner's active test view's (so a test purchase shows up there). */
@@ -208,7 +287,6 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
         ? await getStripe().subscriptions.retrieve(session.subscription)
         : session.subscription;
     await syncSubscription(sub);
-    if (sub.status === "trialing" && userId) await oneTrialPerCard(sub, userId);
     await db.from("purchases").upsert(
       { user_id: userId, document_id: documentId, kind, stripe_session_id: session.id, amount: session.amount_total, currency: session.currency },
       { onConflict: "stripe_session_id", ignoreDuplicates: true },
@@ -242,46 +320,6 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
     }
   }
   return { fulfilled: true, kind, documentId };
-}
-
-/**
- * One free trial per payment card, across accounts. A new account (new email, new Stripe customer) used to get a new
- * trial with the same card, again and again, including an empty prepaid card that passes Stripe's $0 card check but
- * can never pay. The card's fingerprint (the same for the same card number, whoever adds it) is recorded with the
- * first account that trialled with it; a second account trialling with it has its trial ended on the spot, so the first
- * week is charged now - and if the card can't pay, the subscription isn't paid and the account gets nothing.
- */
-async function oneTrialPerCard(sub: Stripe.Subscription, userId: string) {
-  const stripe = getStripe();
-  let fingerprint: string | null | undefined = null;
-  try {
-    const ref = sub.default_payment_method;
-    let pm = typeof ref === "string" ? await stripe.paymentMethods.retrieve(ref) : ref;
-    if (!pm) {
-      const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
-      const c = await stripe.customers.retrieve(customerId, { expand: ["invoice_settings.default_payment_method"] });
-      const def = "deleted" in c && c.deleted ? null : c.invoice_settings?.default_payment_method;
-      pm = typeof def === "string" ? await stripe.paymentMethods.retrieve(def) : (def ?? null);
-    }
-    fingerprint = pm?.card?.fingerprint;
-  } catch (err) {
-    console.error("[stripe] trial card check failed", sub.id, err);
-    return;
-  }
-  // Not a card (a wallet or bank method Stripe gives no fingerprint for): nothing to compare.
-  if (!fingerprint) return;
-  const db = adminClient();
-  const { error } = await db.from("trial_cards").insert({ fingerprint, user_id: userId, subscription_id: sub.id });
-  if (!error) return;
-  if (error.code !== "23505") {
-    console.error("[stripe] trial card not saved", error);
-    return;
-  }
-  const { data: first } = await db.from("trial_cards").select("user_id").eq("fingerprint", fingerprint).maybeSingle<{ user_id: string }>();
-  if (!first || first.user_id === userId) return;
-  console.warn("[stripe] second trial on the same card: ending the trial now", sub.id);
-  const ended = await stripe.subscriptions.update(sub.id, { trial_end: "now", proration_behavior: "none" });
-  await syncSubscription(ended);
 }
 
 /**
@@ -338,4 +376,90 @@ export function planSwitchConfiguration(origin: string): Promise<string> {
     throw err;
   });
   return planSwitch;
+}
+
+/**
+ * A payment was refunded or disputed: what it paid for stops. A subscription payment cancels the subscription at once
+ * (the account goes back to free through the usual sync); a top-up takes its credits back off the balance. Refunds and
+ * chargebacks used to leave access and credits in place, so pay, use, then dispute was free.
+ */
+export async function revokePayment(charge: Stripe.Charge, why: "refund" | "dispute") {
+  const stripe = getStripe();
+  const db = adminClient();
+  const pi = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+  // A top-up: its Checkout Session (mode payment) names the pack.
+  if (pi) {
+    const sessions = await stripe.checkout.sessions.list({ payment_intent: pi, limit: 1 }).catch(() => null);
+    const session = sessions?.data[0];
+    if (session?.metadata?.kind === "topup") {
+      const userId = session.metadata.user_id ?? session.client_reference_id;
+      const credits = Number(session.metadata.credits) || 0;
+      // A partial refund takes back that share of the pack (rounded up), a dispute the whole pack.
+      const share = why === "dispute" || !charge.amount ? 1 : Math.min(1, (charge.amount_refunded ?? 0) / charge.amount);
+      const back = Math.ceil(credits * share);
+      if (userId && back > 0) {
+        const { error } = await db
+          .from("credit_events")
+          .insert({ subject: await topupSubject(userId), kind: "topup", topup_delta: -back, stripe_session_id: `${session.id}:${why}` });
+        if (error && error.code !== "23505") console.error("[stripe] couldn't take back top-up credits", error);
+      }
+      return;
+    }
+  }
+  // A subscription payment: end the subscription now.
+  const invoiceId = (charge as unknown as { invoice?: string | { id: string } | null }).invoice;
+  const invId = typeof invoiceId === "string" ? invoiceId : invoiceId?.id;
+  let subId: string | null = null;
+  if (invId) {
+    const inv = await stripe.invoices.retrieve(invId).catch(() => null);
+    const raw = (inv as unknown as { subscription?: string | { id: string } | null; parent?: { subscription_details?: { subscription?: string | { id: string } } } } | null) ?? null;
+    const ref = raw?.subscription ?? raw?.parent?.subscription_details?.subscription ?? null;
+    subId = typeof ref === "string" ? ref : ref?.id ?? null;
+  }
+  if (!subId) {
+    const customerId = typeof charge.customer === "string" ? charge.customer : charge.customer?.id;
+    if (!customerId) return;
+    const { data: p } = await db.from("profiles").select("stripe_subscription_id").eq("stripe_customer_id", customerId).maybeSingle<{ stripe_subscription_id: string | null }>();
+    subId = p?.stripe_subscription_id ?? null;
+  }
+  if (!subId) return;
+  const sub = await stripe.subscriptions.retrieve(subId).catch(() => null);
+  if (!sub || sub.status === "canceled") return;
+  console.warn(`[stripe] ${why}: cancelling subscription`, subId);
+  const ended = await stripe.subscriptions.cancel(subId, { prorate: false, invoice_now: false });
+  await syncSubscription(ended);
+}
+
+/**
+ * The portal behind "Manage subscription" / "Billing and receipts": pinned in code (cards, invoices, cancel at the
+ * end of the period; no plan changes, which go through the plan-switch portal with its own rules). It used to open the
+ * dashboard's default setup, which can be changed by anyone with dashboard access and allowed whatever it allowed.
+ */
+const MANAGE = "unspool_manage";
+const MANAGE_VERSION = "1";
+let manage: Promise<string> | null = null;
+export function manageConfiguration(origin: string): Promise<string> {
+  manage ??= (async () => {
+    const stripe = getStripe();
+    const params = {
+      name: "Unspool manage billing",
+      business_profile: { privacy_policy_url: `${origin}/privacy`, terms_of_service_url: `${origin}/terms` },
+      features: {
+        subscription_update: { enabled: false },
+        subscription_cancel: { enabled: true, mode: "at_period_end" as const, proration_behavior: "none" as const },
+        payment_method_update: { enabled: true },
+        invoice_history: { enabled: true },
+        customer_update: { enabled: true, allowed_updates: ["email" as const, "address" as const, "tax_id" as const] },
+      },
+      metadata: { purpose: MANAGE, version: MANAGE_VERSION },
+    };
+    const list = await stripe.billingPortal.configurations.list({ active: true, limit: 100 });
+    const found = list.data.find((c) => c.metadata?.purpose === MANAGE);
+    if (found) return found.metadata?.version === MANAGE_VERSION ? found.id : (await stripe.billingPortal.configurations.update(found.id, params)).id;
+    return (await stripe.billingPortal.configurations.create(params)).id;
+  })().catch((err) => {
+    manage = null;
+    throw err;
+  });
+  return manage;
 }

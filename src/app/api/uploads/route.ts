@@ -116,7 +116,10 @@ export async function POST(req: Request) {
   // document or account doesn't shrink; free accounts are also capped per IP so new accounts don't reset it.
   const perAccount = viewer.subscribed || paidByTopup || ownerNetwork;
   const scope = perAccount ? "user" : oneFree ? "first_user_or_ip" : "user_or_ip";
-  const limit = owner ? 1_000_000 : viewer.subscribed ? LIMITS.subscriberUploadsPerDay : scope === "first_user_or_ip" ? LIMITS.freeFirstDocsPerNetwork : LIMITS.freeUploadsPerDay;
+  // A $0 trial gets a trial-sized day (each upload is a paid read, research and plan, whatever its credits): it used
+  // to get the full 40 a day of a paying plan.
+  const trialing = viewer.subscribed && entitlementFor(viewer.profile).trialing;
+  const limit = owner ? 1_000_000 : viewer.subscribed ? (trialing ? LIMITS.trialUploadsPerDay : LIMITS.subscriberUploadsPerDay) : scope === "first_user_or_ip" ? LIMITS.freeFirstDocsPerNetwork : LIMITS.freeUploadsPerDay;
   const allowed = await claimUsage({
     kind: "upload",
     // first_user_or_ip re-checks "never uploaded" under the same lock, so parallel requests can't each get a free document.

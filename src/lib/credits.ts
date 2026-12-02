@@ -76,8 +76,13 @@ export function entitlementFor(profile: Profile | null, fallbackSubject?: string
     trialing,
     trialEndsAt: trialing ? profile.current_period_end : null,
     subject,
-    // During the 1-day trial the user gets Plus limits, capped so a trial can't be farmed.
-    allowance: trialing ? Math.min(TRIAL.maxReels, PLANS[tier].credits) : PLANS[tier].credits,
+    // During the 1-day trial the user gets Plus limits, capped so a trial can't be farmed. After a mid-week upgrade,
+    // the pro-rata allowance for this period (what was actually paid for), never more than the plan's own.
+    allowance: trialing
+      ? Math.min(TRIAL.maxReels, PLANS[tier].credits)
+      : profile.allowance_override != null && profile.allowance_period && Date.parse(profile.allowance_period) === Date.parse(profile.current_period_start)
+        ? Math.min(profile.allowance_override, PLANS[tier].credits)
+        : PLANS[tier].credits,
     periodStart: new Date(profile.current_period_start).toISOString(),
     resetsAt: profile.current_period_end ?? nextMonthStart().toISOString(),
   };

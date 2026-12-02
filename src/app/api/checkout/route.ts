@@ -2,8 +2,9 @@ import { loadDocument } from "@/lib/access";
 import { tierOf } from "@/lib/credits";
 import { MAX_REELS, siteUrl, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
-import { CURRENCY, DEAL, dealActive, isBilling, isTier, PLANS, TIERS, TRIAL, topupPack } from "@/lib/plans";
+import { CURRENCY, DEAL, dealActive, isBilling, isTier, TIERS, TRIAL, topupPack } from "@/lib/plans";
 import { ensureCustomer, planSwitchConfiguration, getStripe, priceIdFor, stripeConfigured, TAX_CODE, wrongStripeAccount } from "@/lib/stripe";
+import { claimRate } from "@/lib/rate";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -19,27 +20,31 @@ export async function POST(req: Request) {
   } catch (err) {
     // Stripe's own message ("Your account cannot currently make live charges", "No such price", ...) says what to
     // fix; show it instead of a bare 500 the page can only call "Couldn't open checkout".
+    // Stripe's own message stays in the server log (the owner panel's checks show what to fix). It used to be shown to
+    // whoever pressed the button, along with the account's details on a wrong-account error.
     const e = err as { type?: string; code?: string; message?: string };
     console.error("[checkout] failed", e?.type, e?.code, e?.message);
-    const stripeMsg = e?.type?.startsWith("Stripe") && e.message ? e.message : null;
-    return error(502, stripeMsg ? `Checkout error from Stripe: ${stripeMsg}` : "Couldn't open checkout. Try again in a minute.", { code: e?.code ?? "checkout_failed" });
+    return error(502, "Couldn't open checkout. Try again in a minute.", { code: "checkout_failed" });
   }
 }
 
 async function checkout(req: Request) {
   if (!supabaseConfigured) return notConfigured();
-  if (!stripeConfigured()) return error(503, "Payments aren't set up yet (STRIPE_SECRET_KEY).");
+  // Who's asking first: nothing about the payment setup is shown to someone who isn't signed in.
+  const viewer = await getViewer();
+  if (!viewer.userId || !viewer.profile) return error(401, "Sign in to continue.", { code: "auth" });
+  if (!stripeConfigured()) return error(503, "Payments aren't available right now.");
+  // Every call makes Stripe requests (customers, sessions, portal links): a person gets 20 an hour.
+  if ((await claimRate(`checkout:${viewer.userId}`, 20, 3600)) !== true) return error(429, "Too many tries. Try again in a few minutes.");
   const wrong = await wrongStripeAccount();
   if (wrong) {
     console.error("[checkout] refused:", wrong);
-    return error(503, wrong, { code: "wrong_stripe_account" });
+    return error(503, "Payments aren't available right now. Try again later.", { code: "payments_unavailable" });
   }
-  const body = (await req.json().catch(() => ({}))) as { kind?: string; tier?: string; documentId?: string; reel?: number; billing?: string; pack?: string; returnTo?: string };
+  const body = (await req.json().catch(() => ({}))) as { kind?: string; tier?: string; documentId?: string; reel?: number; billing?: string; pack?: string; returnTo?: string; releaseSchedule?: boolean };
   const kind = body.kind === "topup" ? "topup" : body.kind === "trial" ? "trial" : "subscription";
   const tier = kind === "trial" ? TRIAL.tier : isTier(body.tier) && body.tier !== "free" ? body.tier : "plus";
   const billing = kind === "subscription" && isBilling(body.billing) ? body.billing : "week";
-  const viewer = await getViewer();
-  if (!viewer.userId || !viewer.profile) return error(401, "Sign in to continue.", { code: "auth" });
 
   const origin = siteUrl(new URL(req.url).origin);
   const asked = Number(body.reel ?? 2);
@@ -73,6 +78,11 @@ async function checkout(req: Request) {
     // A switch already scheduled for the end of the period (an earlier downgrade) is dropped first, so the plan they pick
     // now is the one that counts and the portal can change the subscription.
     const scheduled = typeof sub.schedule === "string" ? sub.schedule : sub.schedule?.id;
+    // Only once they've said yes: releasing it as soon as the switch page opened cancelled a booked downgrade even if
+    // they then closed the page, so they renewed at the price they had opted out of.
+    if (scheduled && body.releaseSchedule !== true) {
+      return error(409, "You have a plan change booked for the end of this period. Switching now cancels it. Continue?", { code: "scheduled_change" });
+    }
     if (scheduled) await stripe.subscriptionSchedules.release(scheduled).catch((err) => console.warn("[checkout] schedule not released", err));
     const portal = await stripe.billingPortal.sessions.create({
       customer: viewer.profile.stripe_customer_id,
@@ -131,6 +141,12 @@ async function checkout(req: Request) {
     if (viewer.profile.trial_used || viewer.profile.stripe_subscription_id || earlier.data.length) {
       return error(409, "You've already used your free trial. Upgrade to keep going.", { code: "trial_used" });
     }
+  }
+  // Only one open checkout per customer: older ones are closed first. Several trial checkouts opened before any was
+  // finished each turned into its own trial (the webhook's one-trial-per-account check catches any that slip by).
+  {
+    const open = await stripe.checkout.sessions.list({ customer, status: "open", limit: 10 }).catch(() => null);
+    for (const old of open?.data ?? []) if (old.mode === "subscription") await stripe.checkout.sessions.expire(old.id).catch(() => undefined);
   }
 
   const deal = dealActive();

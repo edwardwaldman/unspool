@@ -29,6 +29,8 @@ export const LIMITS = {
   /** New free accounts' first documents per network a day (schools and carriers put many students on one address). */
   freeFirstDocsPerNetwork: envLimit("FREE_FIRST_DOCS_PER_NETWORK", 6, 1000),
   subscriberUploadsPerDay: envLimit("SUBSCRIBER_UPLOADS_PER_DAY", 40, 10_000),
+  /** Uploads a day during the free trial. */
+  trialUploadsPerDay: envLimit("TRIAL_UPLOADS_PER_DAY", 8, 1000),
   anonymousRetentionDays: 7,
   /** Retries (re-plan or re-generate) one document may trigger per 24 hours. */
   retriesPerDocumentPerDay: envLimit("RETRIES_PER_DOCUMENT_PER_DAY", 10, 1000),

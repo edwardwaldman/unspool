@@ -9,14 +9,19 @@ export type CheckoutRequest =
   | { kind: "topup"; pack?: TopupPack["id"]; returnTo?: "/studio" };
 
 /** Open Stripe Checkout (or the billing portal for a plan switch). Returns an error message, or null after redirecting. */
-export async function startCheckout(req: CheckoutRequest, documentId?: string, reel?: number): Promise<string | null> {
-  track("checkout_clicked", req.kind === "subscription" ? `${req.tier} ${req.billing ?? "week"}` : req.kind);
+export async function startCheckout(req: CheckoutRequest, documentId?: string, reel?: number, releaseSchedule = false): Promise<string | null> {
+  if (!releaseSchedule) track("checkout_clicked", req.kind === "subscription" ? `${req.tier} ${req.billing ?? "week"}` : req.kind);
   const res = await fetch("/api/checkout", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...req, documentId, reel }),
-  });
+    body: JSON.stringify({ ...req, documentId, reel, releaseSchedule }),
+  }).catch(() => null);
+  if (!res) return "No connection. Check your internet and try again.";
   const body = (await res.json().catch(() => ({}))) as { url?: string; error?: string; code?: string };
+  // A plan change already booked for the end of the period: switching now cancels it, so ask first.
+  if (body.code === "scheduled_change" && !releaseSchedule) {
+    return window.confirm(body.error ?? "You have a plan change booked. Switching now cancels it. Continue?") ? startCheckout(req, documentId, reel, true) : null;
+  }
   if (res.ok && body.url) {
     // Coming back from Stripe with the back button (a call came in, they changed their mind) restores this page from
     // the browser's cache with its button still on "Opening...": load it fresh instead.
@@ -42,15 +47,4 @@ export async function unlockReels(documentId: string, mode: "free" | "credits"):
   const body = (await res.json().catch(() => ({}))) as { status?: string; granted?: number; error?: string };
   window.dispatchEvent(new Event("unspool:reload"));
   return res.ok ? body : { status: "error", granted: 0, error: body.error };
-}
-
-/** Intent carried through sign-in in ?checkout=. */
-export function checkoutFromIntent(intent: string | null): CheckoutRequest | null {
-  if (intent === "trial") return { kind: "trial" };
-  if (intent === "topup") return { kind: "topup" };
-  if (intent === "plus" || intent === "pro" || intent === "ultra") return { kind: "subscription", tier: intent };
-  const yearly = /^(plus|pro|ultra)_year$/.exec(intent ?? "")?.[1];
-  if (yearly === "plus" || yearly === "pro" || yearly === "ultra") return { kind: "subscription", tier: yearly, billing: "year" };
-  if (intent === "sub") return { kind: "subscription", tier: "plus" };
-  return null;
 }

@@ -26,6 +26,9 @@ export type Profile = {
   teams_enabled?: boolean;
   /** The owner's stored test view (see /api/owner/view), for background jobs that have no cookie. */
   owner_view?: TestTier | null;
+  /** This period's allowance after a mid-week upgrade (pro rata, see lib/stripe.ts upgradeAllowance), for allowance_period. */
+  allowance_override?: number | null;
+  allowance_period?: string | null;
   /** Pro/Ultra reel look (see lib/reel-style.ts); raw JSON, parse before use. */
   reel_style?: unknown;
   /** Set (never stored) when the owner's profile is standing in for a real user of this tier. */
