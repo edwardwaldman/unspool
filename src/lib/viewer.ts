@@ -1,6 +1,8 @@
 import { networkOf } from "./network";
 import { isOwnerEmail } from "./owner";
 import { cookies, headers } from "next/headers";
+import { after } from "next/server";
+import { claimRate } from "./rate";
 import { readAnonToken } from "./anon-token";
 import { ANON_COOKIE, supabaseConfigured } from "./config";
 import { adminClient } from "./supabase/admin";
@@ -90,6 +92,31 @@ export function isSubscribed(profile: Profile | null) {
   return true;
 }
 
+/**
+ * A subscription whose period ended over 15 minutes ago without an update from Stripe means a webhook was missed:
+ * the account would sit on its old trial or period (trial limits and no weekly reset after converting, or Plus
+ * kept after a cancellation). Re-read it from Stripe after this response, at most once every 10 minutes per account.
+ */
+function healStaleSubscription(p: Profile) {
+  if (p.plan !== "sub" || !p.stripe_subscription_id || !p.current_period_end) return;
+  if (Date.parse(p.current_period_end) > Date.now() - 15 * 60_000) return;
+  const subId = p.stripe_subscription_id;
+  try {
+    after(async () => {
+      if ((await claimRate(`subheal:${p.id}`, 1, 600)) !== true) return;
+      try {
+        // Imported here: stripe.ts imports this module.
+        const { getStripe, syncSubscription } = await import("./stripe");
+        await syncSubscription(await getStripe().subscriptions.retrieve(subId));
+      } catch (err) {
+        console.error("[viewer] subscription heal failed", subId, err);
+      }
+    });
+  } catch {
+    // Outside a request (build or static render): nothing to schedule.
+  }
+}
+
 /** Who is making this request: a signed-in user, an anonymous visitor, or both (pre-claim). */
 export async function getViewer(): Promise<Viewer> {
   // The cookie is client-controlled: only accept the UUID the proxy issues, never arbitrary text that
@@ -118,6 +145,7 @@ export async function getViewer(): Promise<Viewer> {
     if (createErr?.code === "23503") return out;
     profile = created;
   }
+  if (profile) healStaleSubscription(profile);
   // The owner bypass hangs off the email, so never trust it from the token or the profile alone: confirm with
   // Supabase Auth that this account's current, confirmed email really is the owner's (an unconfirmed sign-up,
   // a pending email change or a stale profile row must not unlock the owner panel or unlimited use).

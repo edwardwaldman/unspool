@@ -5,6 +5,7 @@ import { STRIKE_DAYS } from "@/lib/moderation";
 import { deleteDocument } from "@/lib/spool";
 import { adminClient } from "@/lib/supabase/admin";
 import { repairVoiceless } from "@/lib/voice-repair";
+import { reconcileStaleSubscriptions } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -48,6 +49,8 @@ export async function GET(req: Request) {
   // Files left behind by a document deleted while its reels were still being made (a voice clip written just after
   // the delete listed the folder): any audio or video folder whose document is gone, and that's over an hour old.
   await sweepOrphanFiles().catch((err) => console.error("[cleanup] orphan sweep failed", err));
+  // Subscriptions Stripe never told us about (a missed webhook): re-read them so plans and the owner panel are right.
+  await reconcileStaleSubscriptions().catch((err) => console.error("[cleanup] subscription reconcile failed", err));
   // Reels saved without a voiceover (voice service was down): add it now if the service works again.
   await repairVoiceless(12, 150_000).catch((err) => console.error("[cleanup] voice repair failed", err));
   return json({ deleted });

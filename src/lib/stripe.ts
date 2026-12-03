@@ -191,6 +191,31 @@ function upgradeAllowance(before: SyncedProfile | null, after: Record<string, un
   return { override: Math.round(oldAllowance + (PLANS[newTier].credits - oldAllowance) * left), period: start };
 }
 
+/**
+ * Subscriptions whose paid (or trial) period ended a while ago with no update from Stripe: a webhook was missed (the
+ * Dec 3 trial that converted while the endpoint still pointed at a redirecting address sat on "trial" for hours).
+ * Re-read each from Stripe and sync it. Run daily by the cleanup cron; getViewer heals one account on its next visit.
+ */
+export async function reconcileStaleSubscriptions(limit = 100): Promise<number> {
+  const { data } = await adminClient()
+    .from("profiles")
+    .select("stripe_subscription_id")
+    .eq("plan", "sub")
+    .not("stripe_subscription_id", "is", null)
+    .lt("current_period_end", new Date(Date.now() - 15 * 60_000).toISOString())
+    .limit(limit);
+  let fixed = 0;
+  for (const row of data ?? []) {
+    try {
+      await syncSubscription(await getStripe().subscriptions.retrieve(row.stripe_subscription_id as string));
+      fixed++;
+    } catch (err) {
+      console.error("[stripe] reconcile failed", row.stripe_subscription_id, err);
+    }
+  }
+  return fixed;
+}
+
 /** Mirror a Stripe subscription onto the user's profile: status, tier and current period. */
 export async function syncSubscription(sub: Stripe.Subscription) {
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
