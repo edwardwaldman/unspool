@@ -36,7 +36,8 @@ export async function POST(req: Request) {
     if (!fileName || !isAccepted(fileName)) {
       return error(400, `Unsupported file. Try ${ACCEPTED_EXTENSIONS.join(", ").toUpperCase()}.`);
     }
-    if (!size || size > MAX_FILE_BYTES) return error(400, "Files must be under 50 MB.");
+    // A whole, positive number of bytes (a negative or fractional "size" used to pass this check).
+    if (!Number.isSafeInteger(size) || size <= 0 || size > MAX_FILE_BYTES) return error(400, "Files must be under 50 MB.");
   }
   if (!fileName) return error(400, "Type a topic to study.");
 
