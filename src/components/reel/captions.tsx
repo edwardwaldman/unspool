@@ -12,6 +12,12 @@ import type { ReelStyle } from "@/lib/reel-style";
  */
 /** The default (spotlight) look, as in hand-made study reels: bold white, every marked key word yellow. */
 const KEY_YELLOW = "#ffd84d";
+/**
+ * How much a key word grows while it's said. A flat 9% on a long word grew it past its own margin and into the word
+ * before ("Yourspeedometer" on the hook's caption): it grows about 0.55 em per letter times the scale, half each side,
+ * and its margin only covers ~0.11 em of that, so long words grow less (short ones keep the full pop).
+ */
+const keyScale = (word: string) => 1 + Math.min(0.09, 0.39 / Math.max(1, word.replace(/[^\p{L}\p{N}]/gu, "").length));
 /** Words a caption chunk should never end on. */
 const WEAK = new Set(["a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "is", "are", "was", "were", "be", "as", "that", "your", "its", "it's", "their", "this", "these", "into", "than", "so", "if", "when", "while", "not", "no"]);
 
@@ -80,7 +86,7 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
             className={`${variant === "spotlight" && w.color ? "mx-[0.24em]" : variant === "pop" ? "mx-[0.2em]" : "mx-[0.13em]"} inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out`}
             style={
               variant === "spotlight"
-                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.7, transform: isNow ? (w.color ? "scale(1.09) rotate(-2deg)" : "scale(1.03)") : undefined }
+                ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.7, transform: isNow ? (w.color ? `scale(${keyScale(w.text).toFixed(3)}) rotate(-2deg)` : "scale(1.03)") : undefined }
                 : variant === "clean"
                 ? { color: isNow ? "var(--thread)" : w.color ? COLOR_VAR[w.color] : "#fff", opacity: spoken ? 1 : 0.72 }
                 : variant === "karaoke"
