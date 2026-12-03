@@ -113,7 +113,7 @@ export default function PrivacyPage() {
           <LegalH3>If you are in the EEA, the UK or Switzerland</LegalH3>
           <p>We are based in the United States and have no office in Europe. If you are in the European Economic Area, the United Kingdom or Switzerland, contact us by email at <Mail to={CONTACT} /> about anything in this policy, including to exercise your rights. You can also complain to the data protection supervisory authority in the country where you live or work, or where you think a problem happened (<See id="eea-uk" />).</p>
           <LegalH3>When we act on someone else’s behalf</LegalH3>
-          <p>When you upload a document that contains other people’s personal information, you decide what goes into it and why, and we process that information only to make your reels. For Unspool for Teams, the organization that runs a Team decides which training documents to share and uses the progress information it sees for its own purposes; questions about how an organization uses that information should go to the organization, and we will help it answer them.</p>
+          <p>When you upload a document that contains other people’s personal information, you decide what goes into it and why, and we process that information only to make your reels. For Unspool for Teams, the organization that runs a Team decides which training documents to share and uses the progress information it sees for its own purposes; questions about how an organization uses that information should go to the organization, and we will help it answer them. For that information, we act as the organization’s processor under our <Link href="/dpa">Data Processing Addendum</Link>.</p>
           <LegalH3>What this policy covers</LegalH3>
           <p>This policy covers the Service and our communications with you, including our website, the app, share pages, emails and notifications. It doesn’t cover third-party websites or services that we link to or that you use alongside Unspool (such as Google, Stripe’s own pages, or a social network where you post a Share Link), which have their own policies.</p>
         </Section>
@@ -361,7 +361,7 @@ export default function PrivacyPage() {
             <li><strong>What Members see.</strong> The Team’s name, the number of members, the training list (with each document’s title, not its file name, page count or upload date) and their own progress.</li>
             <li><strong>Before you join.</strong> The invite page names the Team and asks you to confirm before anything is shared with its Managers.</li>
             <li><strong>Leaving.</strong> You can leave a Team at any time, and Managers can remove you. Your progress records stay linked to the training reels until the reels, the document or your account is deleted.</li>
-            <li><strong>The organization’s role.</strong> The organization running a Team decides what training to share and how it uses the progress it sees, and it is responsible for telling you about that and having a lawful basis for it. Ask the organization if you have questions about how it uses your progress; we will help it answer them.</li>
+            <li><strong>The organization’s role.</strong> The organization running a Team decides what training to share and how it uses the progress it sees, and it is responsible for telling you about that and having a lawful basis for it. Ask the organization if you have questions about how it uses your progress; we will help it answer them. We handle Team progress for the organization under our <Link href="/dpa">Data Processing Addendum</Link>.</li>
           </ul>
         </Section>
 
@@ -464,7 +464,7 @@ export default function PrivacyPage() {
           <LegalH3>Account emails</LegalH3>
           <p>Our sign-in provider sends sign-up codes and links, password-reset emails and email-change confirmations. These are needed to run your account and you can’t opt out of them while you have an account.</p>
           <LegalH3>Service emails</LegalH3>
-          <p>We may email you when the first reel of a document is ready, and about important matters such as changes to our Terms or this policy, security issues, or problems with your account or payment. Payment receipts and billing emails come from Stripe.</p>
+          <p>We may email you when the first reel of a document is ready, and about important matters such as changes to our Terms or this policy, security issues, or problems with your account or payment. If you start a free trial, we email you to confirm it and send a reminder a few hours before it ends; to schedule that reminder, our email provider holds the message (your address, the trial’s end time and price) until it is sent, and we keep its ID so we can cancel it if you cancel the trial. Payment receipts and billing emails come from Stripe.</p>
           <LegalH3>Product updates and announcements</LegalH3>
           <p>At sign-up you can tick a box to receive occasional product updates. It is unticked unless you tick it. Every update and announcement we send includes a link that unsubscribes you in one click, and mail apps that support it show an unsubscribe button too. Once you unsubscribe, we keep your address on a do-not-email list so we don’t email you updates again. Announcements go only to confirmed email addresses.</p>
           <LegalH3>Push notifications</LegalH3>

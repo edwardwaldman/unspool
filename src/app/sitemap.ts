@@ -18,5 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOPICS.map((t) => ({ url: `${SITE}/learn/${t.slug}`, lastModified: content, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${SITE}/terms`, lastModified: at, changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE}/privacy`, lastModified: at, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${SITE}/dpa`, lastModified: at, changeFrequency: "yearly", priority: 0.1 },
   ];
 }

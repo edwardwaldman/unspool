@@ -6,6 +6,8 @@ import { cookies } from "next/headers";
 import { readAnonToken } from "@/lib/anon-token";
 import { ANON_COOKIE, NEXT_COOKIE, safeNextPath } from "@/lib/config";
 import { LINK_PENDING_COOKIE } from "@/lib/link-pending";
+import { TERMS_COOKIE, TERMS_VERSION } from "@/lib/legal";
+import { recordTermsAcceptance } from "@/lib/terms-record";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -71,6 +73,12 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
 
   const anon = await readAnonToken(jar.get(ANON_COOKIE)?.value);
   const userId = data.user.id;
+  // A Google sign-up agreed through the notice beside "Continue with Google" (the cookie it set), not our form: record it
+  // for an account created just now. Existing accounts still get the updated-terms prompt, with its own checkbox.
+  const createdMs = Date.parse(data.user.created_at ?? "");
+  if (p.code && jar.get(TERMS_COOKIE)?.value === TERMS_VERSION && Date.now() - createdMs < 30 * 60_000) {
+    await recordTermsAcceptance(userId, "signup-google").catch((err) => console.error("[auth] recording terms failed", err));
+  }
   if (anon && claimAnon) {
     await adminClient()
       .from("documents")
@@ -85,6 +93,7 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
   const res = NextResponse.redirect(new URL(next, url.origin), 303);
   res.cookies.delete(NEXT_COOKIE);
   res.cookies.delete(LINK_PENDING_COOKIE);
+  res.cookies.delete(TERMS_COOKIE);
   // A fresh anonymous identity from here on: the old one belonged to this browser before it signed in.
   if (claimAnon) res.cookies.delete(ANON_COOKIE);
   return res;

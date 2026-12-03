@@ -68,7 +68,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
               {usage?.trialEligible && (
                 <div>
                   <BillingButton mode="trial" label="Start 1-day free trial of Plus" />
-                  <p className="mt-2 text-center text-[12.5px] text-muted">Card required. Then {formatCents(PLANS.plus.priceCents)}/week unless you cancel.</p>
+                  <p className="mt-2 text-center text-[12.5px] text-muted">Card required. Then {formatCents(PLANS.plus.priceCents)}/week unless you cancel. We&apos;ll email you before you&apos;re charged.</p>
                 </div>
               )}
               {up && (

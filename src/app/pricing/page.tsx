@@ -59,7 +59,7 @@ export default function PricingPage() {
           <div className="label">Try Plus free</div>
           <p className="mt-3 text-[14px] text-ink/85">
             {TRIAL.days}-day free trial of Plus, one per account (up to {TRIAL.maxReels} reels during the trial). Card required; it becomes Plus at{" "}
-            {formatCents(PLANS.plus.priceCents)}/week unless you cancel before it ends.
+            {formatCents(PLANS.plus.priceCents)}/week unless you cancel before it ends. We&apos;ll email you a reminder a few hours before you&apos;re charged.
           </p>
           <div className="mt-5">
             <BillingButton mode="trial" label="Start 1-day free trial" />

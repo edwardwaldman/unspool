@@ -43,6 +43,35 @@ const payload = (m: Mail) => ({
 /** One email. Returns an error message, or null when Resend accepted it. */
 export const sendEmail = (m: Mail) => resend("/emails", payload(m));
 
+/**
+ * One email, now or at a later time (Resend's scheduled sending), returning Resend's id for it so a scheduled one can
+ * be cancelled. Never throws: { error } when Resend refused it or couldn't be reached.
+ */
+export async function sendTracked(m: Mail, at?: Date): Promise<{ id: string } | { error: string }> {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${process.env.RESEND_API_KEY!.trim()}`, "content-type": "application/json" },
+      body: JSON.stringify({ ...payload(m), ...(at ? { scheduled_at: at.toISOString() } : {}) }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    const out = (await res.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
+    return res.ok && out.id ? { id: out.id } : { error: out.message ?? out.name ?? `Resend said ${res.status}` };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+/** Cancel a scheduled email. Returns an error message, or null when it was cancelled. Never throws. */
+export async function cancelScheduled(id: string): Promise<string | null> {
+  if (!/^[\w-]{1,100}$/.test(id)) return "bad email id";
+  try {
+    return await resend(`/emails/${id}/cancel`, {});
+  } catch (err) {
+    return err instanceof Error ? err.message : String(err);
+  }
+}
+
 /** Many emails, each addressed to one person, at most 100 per request. Returns how many were accepted and any errors. */
 export async function sendBatch(mails: Mail[]) {
   let sent = 0;

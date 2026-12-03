@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { startCheckout } from "../billing/checkout";
 import { SeeAllPlans } from "../billing/plan-picker";
+import { TrialTerms } from "../billing/trial-terms";
 import { toast } from "../ui/toast";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { useCredits } from "./credit-bar";
@@ -65,6 +66,7 @@ export function SkipPopup({ left, onClose, justQueued = false }: { left: number;
         >
           {busy ? "Loading..." : "Skip the wait"}
         </button>
+        {usage?.trialEligible && <TrialTerms className="mt-2 text-center text-[12.5px] text-muted" />}
         <SeeAllPlans returnTo="/studio" />
         <button type="button" onClick={onClose} className="w-full py-2 text-[13.5px] text-muted hover:text-ink" data-testid="skip-keep">
           {justQueued ? "Got it, I'll wait" : "Keep waiting"}
@@ -184,6 +186,7 @@ export function QueueTimer({ nextAt, queued }: { nextAt: string | null; queued: 
         >
           {busy ? "Loading..." : "Skip the wait"}
         </button>
+        {usage?.trialEligible && <TrialTerms className="mt-2 text-center text-[12px] text-muted" />}
       </div>
     );
   }

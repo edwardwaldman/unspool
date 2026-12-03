@@ -1,0 +1,134 @@
+import "server-only";
+import type Stripe from "stripe";
+import { cancelScheduled, compose, emailConfigured, sendTracked } from "./email";
+import { adminClient } from "./supabase/admin";
+
+// The free-trial emails. When a trial starts we send a confirmation (what happens when it ends, the price, how to
+// cancel) and schedule a reminder with Resend for a few hours before the first charge; if the trial is cancelled or
+// ends early, the scheduled reminder is cancelled. These are notices about the subscription the person just started,
+// so they go out even to addresses that unsubscribed from announcements.
+//
+// Runs from syncSubscription, which several events reach at once (checkout return, subscription.created, .updated):
+// each email is claimed in the database first, so it goes out once.
+
+const REMIND_BEFORE_MS = 3 * 60 * 60 * 1000;
+const SITE = "https://www.unspool.cc";
+const FOOTER = "You're getting this because you started a free trial at unspool.cc. It's a notice about your subscription, not marketing.";
+// reminder_email_id values that aren't a Resend id.
+const NOT_AN_ID = new Set(["pending", "cancelled", "none"]);
+
+const when = (ms: number) =>
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(new Date(ms));
+
+/** "$4.99 per week" from the subscription's own price, so the email says what Stripe will actually charge. */
+function priceLine(sub: Stripe.Subscription): string {
+  const price = sub.items.data[0]?.price;
+  const cents = price?.unit_amount;
+  if (!price || cents == null) return "the price shown at checkout";
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: (price.currency || "usd").toUpperCase() }).format(cents / 100);
+  const rec = price.recurring;
+  const per = !rec ? "" : rec.interval_count > 1 ? ` every ${rec.interval_count} ${rec.interval}s` : ` per ${rec.interval}`;
+  const discounted = Array.isArray(sub.discounts) && sub.discounts.length > 0;
+  return `${money}${per} plus any tax${discounted ? " (less the discount applied at checkout)" : ""}`;
+}
+
+function renewsEvery(sub: Stripe.Subscription): string {
+  const rec = sub.items.data[0]?.price?.recurring;
+  if (!rec) return "each billing period";
+  return rec.interval_count > 1 ? `every ${rec.interval_count} ${rec.interval}s` : `every ${rec.interval}`;
+}
+
+function confirmation(sub: Stripe.Subscription, endMs: number) {
+  const hours = Math.max(1, Math.round((endMs - Date.now()) / 3_600_000));
+  const message = [
+    "Your free trial of Unspool Plus has started.",
+    `It ends on ${when(endMs)} (in about ${hours} hour${hours === 1 ? "" : "s"}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
+    "We'll email you again about 3 hours before your trial ends.",
+    `To cancel, go to ${SITE}/profile and tap Manage subscription. If you cancel before the trial ends, you won't be charged anything.`,
+    "Questions? Just reply to this email or write to hello@unspool.cc.",
+  ].join("\n\n");
+  return compose("Your Unspool Plus trial has started", message, FOOTER);
+}
+
+function reminder(sub: Stripe.Subscription, endMs: number) {
+  const message = [
+    `Your free trial of Unspool Plus ends in about 3 hours, on ${when(endMs)}.`,
+    `If you don't cancel before then, we'll charge ${priceLine(sub)} to the card you gave us, and your Plus subscription renews ${renewsEvery(sub)} until you cancel.`,
+    `To cancel, go to ${SITE}/profile and tap Manage subscription. Cancel before the trial ends and you won't be charged anything. If you'd like to keep Plus, you don't need to do anything.`,
+    "Questions? Just reply to this email or write to hello@unspool.cc.",
+  ].join("\n\n");
+  return compose("Your Unspool trial ends in about 3 hours", message, FOOTER);
+}
+
+async function emailOf(userId: string): Promise<string | null> {
+  const { data } = await adminClient().auth.admin.getUserById(userId);
+  return data?.user?.email ?? null;
+}
+
+/** Send or cancel the trial emails for this subscription's current state. Never throws. */
+export async function trialNotices(sub: Stripe.Subscription, userId: string): Promise<void> {
+  try {
+    if (!emailConfigured()) return;
+    const endMs = (sub.trial_end ?? 0) * 1000;
+    const live = sub.status === "trialing" && !sub.cancel_at_period_end && !sub.cancel_at && endMs > Date.now();
+    if (!live) return await cancelReminder(sub.id, endMs - REMIND_BEFORE_MS);
+    const db = adminClient();
+    let to: string | null | undefined;
+    const address = async () => (to === undefined ? (to = await emailOf(userId)) : to);
+
+    // The confirmation, once.
+    const { data: claimed } = await db
+      .from("trial_users")
+      .update({ confirmation_sent_at: new Date().toISOString() })
+      .eq("subscription_id", sub.id)
+      .is("confirmation_sent_at", null)
+      .select("user_id")
+      .maybeSingle();
+    if (claimed && (await address())) {
+      const sent = await sendTracked({ to: to!, ...confirmation(sub, endMs) });
+      if ("error" in sent) {
+        console.error("[trial] confirmation email failed", sub.id, sent.error);
+        await db.from("trial_users").update({ confirmation_sent_at: null }).eq("subscription_id", sub.id);
+      }
+    }
+
+    // The reminder, scheduled once (again if the trial was cancelled and then resumed).
+    const remindAt = endMs - REMIND_BEFORE_MS;
+    if (remindAt < Date.now() + 5 * 60_000) return; // too close to the end: the confirmation already says when it ends
+    const { data: slot } = await db
+      .from("trial_users")
+      .update({ reminder_email_id: "pending" })
+      .eq("subscription_id", sub.id)
+      .or("reminder_email_id.is.null,reminder_email_id.eq.cancelled")
+      .select("user_id")
+      .maybeSingle();
+    if (!slot) return;
+    if (!(await address())) {
+      await db.from("trial_users").update({ reminder_email_id: "none" }).eq("subscription_id", sub.id);
+      return;
+    }
+    const scheduled = await sendTracked({ to: to!, ...reminder(sub, endMs) }, new Date(remindAt));
+    if ("error" in scheduled) console.error("[trial] scheduling the reminder failed", sub.id, scheduled.error);
+    // On failure the slot is released, so the next event for this subscription tries again.
+    await db
+      .from("trial_users")
+      .update({ reminder_email_id: "id" in scheduled ? scheduled.id : null })
+      .eq("subscription_id", sub.id)
+      .eq("reminder_email_id", "pending");
+  } catch (err) {
+    console.error("[trial] notices failed", sub.id, err);
+  }
+}
+
+/** The trial was cancelled or ended early: call off the reminder if it hasn't gone out yet. */
+async function cancelReminder(subscriptionId: string, remindAt: number) {
+  if (remindAt <= Date.now()) return; // already sent (or going out now)
+  const db = adminClient();
+  const { data } = await db.from("trial_users").select("reminder_email_id").eq("subscription_id", subscriptionId).maybeSingle<{ reminder_email_id: string | null }>();
+  const id = data?.reminder_email_id;
+  if (!id || NOT_AN_ID.has(id)) return;
+  const { data: took } = await db.from("trial_users").update({ reminder_email_id: "cancelled" }).eq("subscription_id", subscriptionId).eq("reminder_email_id", id).select("user_id").maybeSingle();
+  if (!took) return;
+  const err = await cancelScheduled(id);
+  if (err) console.error("[trial] cancelling the reminder failed", subscriptionId, err);
+}

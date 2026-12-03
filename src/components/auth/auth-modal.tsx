@@ -5,7 +5,7 @@ import Link from "next/link";
 import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { supabaseConfigured, NEXT_COOKIE } from "@/lib/config";
-import { TERMS_VERSION } from "@/lib/legal";
+import { TERMS_COOKIE, TERMS_VERSION } from "@/lib/legal";
 import { markLinkRequested } from "@/lib/link-pending";
 import type { AuthError, AuthOtpResponse, AuthResponse, AuthTokenResponsePassword, OAuthResponse } from "@supabase/supabase-js";
 import { supabaseBrowser } from "./supabase-browser";
@@ -358,6 +358,8 @@ export function AuthModal() {
       }
       to = `/?${RESUME_PARAM}=${code}`;
     }
+    // The notice beside the Google button says continuing means agreeing; the callback records it for a new account.
+    document.cookie = `${TERMS_COOKIE}=${TERMS_VERSION}; Max-Age=1800; Path=/; SameSite=Lax; Secure`;
     try {
       const { error } = await withTimeout<OAuthResponse>((await supabaseBrowser()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback(to) } }));
       if (error) {
@@ -581,6 +583,11 @@ export function AuthModal() {
             <button type="button" onClick={google} disabled={busy} className="btn-secondary mt-5 min-h-[56px] w-full gap-3 py-3.5 text-[17px] font-semibold">
               <GoogleG size={22} /> Continue with Google
             </button>
+            <p className="mt-2 text-center text-[12px] leading-snug text-muted">
+              By continuing with Google, you agree to our{" "}
+              <Link href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms of Service</Link>, including the arbitration agreement and class action waiver, and our{" "}
+              <Link href="/privacy" target="_blank" className="text-ink underline underline-offset-2">Privacy Policy</Link>.
+            </p>
             <div className="label my-3.5 flex items-center gap-3 !text-[10px]">
               <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or with email <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
             </div>
@@ -649,9 +656,9 @@ export function AuthModal() {
                 {busy ? "One moment" : signup ? "Create account" : "Log in"}
               </button>
               {signup && (
-                <p className="text-center text-[12px] text-muted">
-                  By continuing you agree to the{" "}
-                  <Link href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms</Link> and{" "}
+                <p className="text-center text-[12px] leading-snug text-muted">
+                  By creating an account, you agree to our{" "}
+                  <Link href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms of Service</Link>, including the arbitration agreement and class action waiver, and our{" "}
                   <Link href="/privacy" target="_blank" className="text-ink underline underline-offset-2">Privacy Policy</Link>.
                 </p>
               )}

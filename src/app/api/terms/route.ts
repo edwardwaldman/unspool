@@ -1,21 +1,12 @@
-import { headers } from "next/headers";
 import { supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { TERMS_VERSION } from "@/lib/legal";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import { clientIpHash, getViewer } from "@/lib/viewer";
+import { recordTermsAcceptance as record } from "@/lib/terms-record";
+import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
-
-/** Record that this account agreed to the current terms, with when, how and from where (the evidence if it's ever disputed). */
-async function record(userId: string, method: "prompt" | "signup") {
-  const db = adminClient();
-  const ua = (await headers()).get("user-agent")?.slice(0, 300) ?? null;
-  const at = new Date().toISOString();
-  await db.from("terms_acceptances").insert({ user_id: userId, version: TERMS_VERSION, method, ip_hash: await clientIpHash(), user_agent: ua, accepted_at: at });
-  await db.from("profiles").update({ terms_version: TERMS_VERSION, terms_accepted_at: at }).eq("id", userId);
-}
 
 /** Does this signed-in account still need to agree to the current Terms and Privacy Policy? */
 export async function GET() {

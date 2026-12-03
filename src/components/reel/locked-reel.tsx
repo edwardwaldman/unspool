@@ -3,6 +3,7 @@
 import type { ReelDTO } from "@/lib/spool-types";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { LockIcon } from "../ui/icons";
+import { TrialTerms } from "../billing/trial-terms";
 import { reelVars } from "./accent";
 import { sentenceCase } from "./text";
 
@@ -73,7 +74,7 @@ export function LockedReel({
         >
           {trialEligible ? "Unlock the rest of your reels" : "Unlock all reels"}
         </button>
-        {trialEligible && <p className="mt-2 text-[13px] text-white/70">1-day trial. Cancel anytime.</p>}
+        {trialEligible && <TrialTerms className="mt-2 max-w-[300px] text-center text-[13px] text-white/70" />}
       </div>
     </div>
   );

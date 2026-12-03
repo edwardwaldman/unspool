@@ -11,6 +11,7 @@ import { LockIcon } from "../ui/icons";
 import { toast } from "../ui/toast";
 import { track } from "../analytics/track";
 import { startCheckout } from "../billing/checkout";
+import { TrialTerms } from "../billing/trial-terms";
 import { useCredits } from "./credit-bar";
 
 /** Crown + lime pill: marks a paid feature ("PRO" for reel editing, "PLUS" for reel style). */
@@ -161,6 +162,7 @@ export function StyleUpsell({ open, onClose }: { open: boolean; onClose: () => v
         <button type="button" onClick={upgrade} disabled={busy} className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60" data-testid="style-upsell-cta">
           <Crown size={17} strokeWidth={2.2} aria-hidden /> {busy ? "Loading..." : "Upgrade to Plus"}
         </button>
+        {usage?.trialEligible && <TrialTerms className="mt-2 text-[12.5px] text-muted" />}
         <button type="button" onClick={onClose} className="mt-1 w-full py-2.5 text-[13.5px] text-muted hover:text-ink">
           Not now
         </button>

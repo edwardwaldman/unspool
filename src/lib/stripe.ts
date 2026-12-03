@@ -4,6 +4,7 @@ import { entitlementFor, unlockWithCredits } from "./credits";
 import { DOCUMENT_COLUMNS, type DocumentRow } from "./db-types";
 import { BILLING_INTERVAL, CURRENCY, isTier, PAID_TIERS, PLANS, priceFor, TIERS, TOPUP, type Billing, type Tier } from "./plans";
 import { adminClient } from "./supabase/admin";
+import { trialNotices } from "./trial-notice";
 import { withStoredView, type Profile } from "./viewer";
 
 let stripe: Stripe | null = null;
@@ -199,7 +200,10 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   const q = db.from("profiles").select("stripe_subscription_id,tier,plan,subscription_status,current_period_start,billing_interval,allowance_override,allowance_period");
   const { data: cur } = await (userId ? q.eq("id", userId) : q.eq("stripe_customer_id", customerId)).maybeSingle<SyncedProfile>();
   // A late or retried event for an old, ended subscription must not downgrade the account's newer one.
-  if (!active && cur?.stripe_subscription_id && cur.stripe_subscription_id !== sub.id) return;
+  if (!active && cur?.stripe_subscription_id && cur.stripe_subscription_id !== sub.id) {
+    if (userId) await trialNotices(sub, userId); // still call off its trial reminder, if one is waiting
+    return;
+  }
   // A second trial on one account (several trial checkouts opened before any finished) is charged now instead.
   if (sub.status === "trialing" && userId && (await guardTrial(sub, userId))) return;
   const sameSub = !cur?.stripe_subscription_id || cur.stripe_subscription_id === sub.id;
@@ -207,6 +211,8 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   Object.assign(update, { allowance_override: override, allowance_period: period });
   if (userId) await db.from("profiles").update({ ...update, stripe_customer_id: customerId }).eq("id", userId);
   else await db.from("profiles").update(update).eq("stripe_customer_id", customerId);
+  // The trial emails: a confirmation and a reminder before the first charge, or calling the reminder off.
+  if (userId && (sub.trial_end || sub.status === "trialing")) await trialNotices(sub, userId);
 }
 
 /**
