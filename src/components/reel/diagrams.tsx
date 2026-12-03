@@ -17,16 +17,17 @@ const RED = "#ff3b4e";
 const ORANGE = "#ff9b2f";
 const CURVE: Record<string, string> = { cyan: "#25d8ff", pink: "#ff5fb0", yellow: YELLOW, green: "#4dff9a" };
 
-/** Per-beat background: hot pink for hooks, deep navy with teal/magenta glows by default, red-orange for warnings, green for wins. */
-// Moods tint a dark stage rather than flooding it: a glow of colour behind the subject, the edges staying deep, so
-// captions stay readable and the reel's own colours (a swatch, a scene) are what stands out.
+/**
+ * Per-beat background, one flat colour each (the brand is flat: no gradients, no glows). The radial glows these used
+ * to be turned a lime reel's whole frame into an olive smear and every payoff into a green haze. Each mood is still
+ * its own colour: the hook a dark shade of the reel's accent, calm near-black with a hint of it, a warning deep red,
+ * the payoff deep green. Dark enough that white captions and the reel's own colours stay what stands out.
+ */
 export const MOOD_BG: Record<Mood, string> = {
-  // The hook glows in the reel's own colour, brighter than calm (a fixed magenta clashed with every green reel).
-  hot: "radial-gradient(80% 55% at 50% 40%, color-mix(in srgb, var(--thread) 42%, transparent) 0%, color-mix(in srgb, var(--thread) 16%, transparent) 45%, transparent 80%), linear-gradient(#0a0f0d, #060908)",
-  // Tinted with the reel's own accent (each part of a series has its own colour), not a fixed magenta glow.
-  calm: "radial-gradient(60% 40% at 22% 30%, color-mix(in srgb, var(--thread) 26%, transparent) 0%, transparent 70%), radial-gradient(60% 40% at 80% 72%, color-mix(in srgb, var(--thread) 14%, transparent) 0%, transparent 70%), linear-gradient(#05080a, #070b0c)",
-  warn: "radial-gradient(80% 55% at 50% 40%, rgba(255,106,61,.5) 0%, rgba(160,40,24,.28) 45%, transparent 80%), linear-gradient(#130807, #0b0505)",
-  win: "radial-gradient(80% 55% at 50% 40%, rgba(63,220,138,.45) 0%, rgba(20,110,70,.25) 45%, transparent 80%), linear-gradient(#06110b, #040a07)",
+  hot: "color-mix(in srgb, var(--thread) 20%, #080c0b)",
+  calm: "color-mix(in srgb, var(--thread) 6%, #080c0b)",
+  warn: "#2a0f0b",
+  win: "#0a2416",
 };
 
 const bold = "font-hook font-extrabold tracking-[-0.01em]";
@@ -155,7 +156,7 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
             )}
             {/* curves, drawing in */}
             {paths.map((c, i) => (
-              <path key={`c${i}`} d={c.d} pathLength={1} fill="none" stroke={c.color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={draw > 0.01 ? 1 : 0} style={{ filter: `drop-shadow(0 0 3px ${c.color})` }} />
+              <path key={`c${i}`} d={c.d} pathLength={1} fill="none" stroke={c.color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={draw > 0.01 ? 1 : 0} />
             ))}
             {/* points */}
             {v.points.filter((pt) => inside(pt.x, pt.y)).map((pt, i) => (

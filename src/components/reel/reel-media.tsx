@@ -142,32 +142,29 @@ export function ReelMedia({
     <MotionConfig reducedMotion={still ? "always" : "user"}>
     <>
       <div ref={probe} aria-hidden className="hidden" />
-      {/* A deep, lit backdrop (as in the ads): the reel's accent glowing behind the graphic, falling off to near-black. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 70% at 50% 42%, color-mix(in srgb, var(--thread) 30%, #20343c) 0%, color-mix(in srgb, var(--thread) 10%, #111b20) 48%, #070b0d 100%)",
-        }}
-      />
+      {/* A flat, deep backdrop with a hint of the reel's accent (the brand is flat: it used to be the accent glowing
+          behind the graphic). The beat's mood colour sits over it. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "color-mix(in srgb, var(--thread) 6%, #080c0b)" }} />
       {/* A fine dot grid drifting under everything: texture, so the dark never reads as an empty screen. */}
       <DotGrid drifting={live} />
-      {/* A quick wipe in the reel's colour as each new beat lands, instead of a hard cut */}
+      {/* A quick wipe in the reel's colour as each new beat lands, instead of a hard cut: a flat slanted band (it was a
+          gradient smear). */}
       <AnimatePresence>
         {active && !reduce && (
           <motion.div
             key={`wipe-${stageKey}`}
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 z-[7] w-[60%]"
-            style={{ background: "linear-gradient(90deg, transparent, color-mix(in srgb, var(--thread) 22%, transparent), transparent)" }}
-            initial={{ left: "-60%" }}
-            animate={{ left: "110%" }}
-            transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
+            className="pointer-events-none absolute -inset-y-10 z-[7] w-[34%] -skew-x-12"
+            style={{ background: "color-mix(in srgb, var(--thread) 16%, transparent)" }}
+            // Slanted, its ends reach ~100px past its middle: it starts and stops well off screen, or a corner of it
+            // stayed parked in the frame.
+            initial={{ left: "-90%" }}
+            animate={{ left: "150%" }}
+            transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
           />
         )}
       </AnimatePresence>
-      {/* The beat's mood (hot pink hook, calm navy, warning red, win green) cross-fades over the accent backdrop. */}
+      {/* The beat's mood (a flat colour: accent-dark hook, near-black calm, deep red warning, deep green payoff) cross-fades over the backdrop. */}
       <AnimatePresence>
         {mood && (
           <motion.div key={mood} aria-hidden className="pointer-events-none absolute inset-0" style={{ background: MOOD_BG[mood] }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} />
@@ -234,20 +231,12 @@ function ReelVideo({ src, videoRef, muted }: { src: string; videoRef: React.RefO
   return <video ref={videoRef} src={src} className="absolute inset-0 h-full w-full object-cover" playsInline muted={muted} preload="auto" />;
 }
 
-/** A ring blasting out from the centre and a spray of sparks in the reel's colour, once, as a beat lands. */
+/** A ring blasting out from the centre, speed lines and a spray of sparks in the reel's colour, once, as a beat lands (flat: no flash of glow). */
 function BeatBurst() {
   const sparks = Array.from({ length: 12 }, (_, i) => i);
   const lines = Array.from({ length: 16 }, (_, i) => i);
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
-      {/* A flash of the reel's colour from the middle as the beat lands. */}
-      <motion.span
-        className="absolute inset-0"
-        style={{ background: "radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--thread) 34%, transparent), transparent 62%)" }}
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 0 }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
-      />
       {/* Speed lines shooting out from the centre, comic-book style. */}
       {/* Each line's direction is set on a still wrapper, so it flies out along its own angle (on the line itself
           the slide happened before the turn, and every line went right). */}
@@ -255,7 +244,7 @@ function BeatBurst() {
         <span key={`l${i}`} className="absolute left-1/2 top-1/2 h-0 w-0" style={{ transform: `rotate(${(i / lines.length) * 360 + 6}deg)` }}>
           <motion.span
             className="absolute left-0 top-[-1.5px] h-[3px] w-[90px] origin-left rounded-full"
-            style={{ background: "linear-gradient(90deg, transparent, color-mix(in srgb, var(--thread) 80%, #fff))" }}
+            style={{ background: "color-mix(in srgb, var(--thread) 80%, #fff)" }}
             initial={{ x: 40, opacity: 0, scaleX: 0.3 }}
             animate={{ x: [40, 150 + (i % 4) * 30], opacity: [0, 0.9, 0], scaleX: [0.3, 1.2, 0.6] }}
             transition={{ duration: 0.5, ease: "easeOut", delay: (i % 3) * 0.03 }}

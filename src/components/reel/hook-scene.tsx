@@ -311,7 +311,6 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
     >
       {/* A solid disc in the reel's colour with the subject's icon in dark ink, three dots circling it, and a person
           waving beside it: the opener used to be a thin icon in a dashed circle, generic and mostly empty. */}
-      <span className="absolute -inset-8 rounded-full" style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${color} 28%, transparent), transparent)` }} />
       <motion.span
         className="absolute inset-2 rounded-full"
         style={{ background: color, boxShadow: `0 18px 40px rgba(0,0,0,.4), 0 0 0 10px color-mix(in srgb, ${color} 18%, transparent)` }}

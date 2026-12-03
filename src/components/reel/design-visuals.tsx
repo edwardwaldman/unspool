@@ -99,7 +99,7 @@ export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "com
     const side = good ? v.good : v.bad;
     const col = good ? "#3fd27e" : "#ff5a52";
     return (
-      <div className="w-full p-[5cqw]" style={{ background: "rgba(10,14,12,.82)", border: `3px solid ${col}`, borderRadius: 24, boxShadow: good && !reduce ? `0 0 40px ${col}55` : "0 14px 34px rgba(0,0,0,.4)" }}>
+      <div className="w-full p-[5cqw]" style={{ background: "rgba(10,14,12,.82)", border: `3px solid ${col}`, borderRadius: 24, boxShadow: "0 14px 34px rgba(0,0,0,.4)" }}>
         <div className="flex items-center gap-[3cqw]">
           <span className="flex shrink-0 items-center justify-center rounded-full font-display text-[#0b0f0d]" style={{ width: "10cqw", height: "10cqw", background: col, fontSize: "min(26px, 6.5cqw)" }}>
             {good ? "✓" : "✗"}

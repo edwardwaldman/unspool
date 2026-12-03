@@ -103,7 +103,7 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
                 initial={false}
                 animate={on ? { opacity: 1, scale: reduce ? 1 : [1, 1.08, 1] } : { opacity: 0, scale: 1 }}
                 transition={on ? { opacity: { duration: 0.3 }, scale: { duration: 1.6, repeat: Infinity, ease: "easeInOut" } } : { duration: 0.2 }}
-                style={{ transformOrigin: `${o.x}px ${o.y}px`, filter: "drop-shadow(0 0 6px var(--thread))" }}
+                style={{ transformOrigin: `${o.x}px ${o.y}px` }}
               >
                 {o.draw(ACCENT)}
               </motion.g>
@@ -187,7 +187,7 @@ export function CycleVisual({ v, progress }: { v: Cycle; progress: number }) {
           // The dot runs round the oval: a circle orbit squashed to the oval's shape.
           <g transform={`translate(${CX} ${CY}) scale(1 ${RY / RX})`}>
             <motion.g animate={{ rotate: 360 }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>
-              <circle cx={0} cy={-RX} r="5" fill={ACCENT} style={{ filter: "drop-shadow(0 0 6px var(--thread))" }} />
+              <circle cx={0} cy={-RX} r="5" fill={ACCENT} />
             </motion.g>
           </g>
         )}

@@ -124,8 +124,8 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
     <div className="flex w-full flex-col items-center px-[4cqw]" data-testid="people">
       {v.title && <div className="mb-[3cqw] text-center font-hook text-[7cqw] font-extrabold leading-tight tracking-[-0.01em] text-white">{sentenceCase(v.title)}</div>}
       <div className="relative flex w-full items-end justify-center gap-[4cqw]">
-        {/* a soft floor under them, so they stand somewhere instead of floating in the dark */}
-        <span aria-hidden className="pointer-events-none absolute bottom-[7cqw] left-1/2 h-[14cqw] w-[92cqw] -translate-x-1/2 rounded-[50%]" style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--thread) 22%, transparent), transparent)" }} />
+        {/* a flat floor under them, so they stand somewhere instead of floating in the dark */}
+        <span aria-hidden className="pointer-events-none absolute bottom-[7cqw] left-1/2 h-[9cqw] w-[84cqw] -translate-x-1/2 rounded-[50%]" style={{ background: "color-mix(in srgb, var(--thread) 12%, transparent)" }} />
         {v.people.map((p, k) => {
           const shown = progress >= (k / Math.max(1, n)) * 0.5;
           const talking = p.says && progress >= 0.12 + (k * 0.6) / n;

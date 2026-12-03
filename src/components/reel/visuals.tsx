@@ -566,7 +566,7 @@ export function QuizCard({
         animate={wrong && !reduce ? { opacity: 1, y: 0, scale: 1, rotate: 0, x: [0, -10, 9, -6, 4, 0] } : { opacity: 1, y: 0, scale: 1, rotate: 0 }}
         transition={wrong ? { duration: 0.45 } : { type: "spring", stiffness: 260, damping: 20 }}
         className="relative w-full overflow-visible rounded-[24px] border bg-[#0a100e]/[0.92] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-md"
-        style={{ borderColor: right ? "var(--sage)" : wrong ? "var(--coral)" : "rgba(255,255,255,.16)", boxShadow: right ? "0 0 40px color-mix(in srgb, var(--sage) 45%, transparent)" : wrong ? "0 0 40px color-mix(in srgb, var(--coral) 40%, transparent)" : "0 18px 50px rgba(0,0,0,.45)" }}
+        style={{ borderColor: right ? "var(--sage)" : wrong ? "var(--coral)" : "rgba(255,255,255,.16)", boxShadow: right ? "0 0 0 2px var(--sage), 0 18px 50px rgba(0,0,0,.45)" : wrong ? "0 0 0 2px var(--coral), 0 18px 50px rgba(0,0,0,.45)" : "0 18px 50px rgba(0,0,0,.45)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Confetti on a right answer */}
