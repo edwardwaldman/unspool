@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { TERMS_CHANGES, TERMS_EFFECTIVE, TERMS_VERSION } from "@/lib/legal";
+import { TERMS_CHANGES, TERMS_EFFECTIVE, TERMS_PROMPT_LIVE, TERMS_VERSION } from "@/lib/legal";
 import { useSessionUser } from "../auth/use-session";
 import { signOutHere } from "../auth/leave-device";
 
@@ -17,7 +17,7 @@ export function TermsUpdate() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
-    if (!user) return;
+    if (!user || !TERMS_PROMPT_LIVE) return;
     let live = true;
     fetch("/api/terms", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))

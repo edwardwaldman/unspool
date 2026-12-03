@@ -1,6 +1,8 @@
 // The current Terms of Service / Privacy Policy version. Bump it (to the new effective date) whenever either changes
 // materially: every signed-in account that agreed to an older version is asked to agree again before carrying on.
 export const TERMS_VERSION = "2026-12-03";
+/** Off until the new Terms and Privacy pages for TERMS_VERSION are live, so nobody is asked to agree to old text. */
+export const TERMS_PROMPT_LIVE = false;
 export const TERMS_EFFECTIVE = "December 3, 2026";
 
 /** What changed, in plain words, for the "We've updated our Terms" prompt. */
