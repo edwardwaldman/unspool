@@ -63,16 +63,35 @@ function Hair({ style, color }: { style: number; color: string }) {
   }
 }
 
+/** Upper arm and forearm length on the 100 x 160 figure. */
+const ARM = 17;
+
+/**
+ * The pointing arm aimed `deg` degrees above the horizontal (to the right): nearly straight, the elbow a touch lower
+ * than the line to the hand, so it reads as pointing at something up there rather than waving.
+ */
+function aimedArm(deg: number): [number, number, number, number] {
+  const a = (deg * Math.PI) / 180, b = ((deg - 12) * Math.PI) / 180;
+  const ex = 64 + ARM * Math.cos(b), ey = 70 - ARM * Math.sin(b);
+  return [ex, ey, ex + ARM * Math.cos(a), ey - ARM * Math.sin(a)];
+}
+
 /** One person. `who` picks their look (skin, hair, shirt) and keeps it the same wherever they appear. */
-export function Person2D({ who, pose = "idle", face = "happy", size = 120, bob = true }: { who: string; pose?: Pose; face?: Face; size?: number; bob?: boolean }) {
+export function Person2D({ who, pose = "idle", face = "happy", size = 120, bob = true, aim }: { who: string; pose?: Pose; face?: Face; size?: number; bob?: boolean; /** Pointing: the angle (degrees above the horizontal, to the right) to point at; level when unset. */ aim?: number }) {
   const reduce = useReducedMotion();
   const n = seed(who || "person");
   // Unsigned shifts: a signed one went negative for big seeds and picked no colour at all (a black shirt).
   const skin = SKIN[n % SKIN.length], shirt = SHIRT[(n >>> 3) % SHIRT.length], hair = HAIR[(n >>> 6) % HAIR.length];
-  const [l, r] = ARMS[pose];
-  const arm = (sx: number, [ex, ey, hx, hy]: [number, number, number, number], key: string) => (
+  const pointing = pose === "point";
+  const l = ARMS[pose][0], r = pointing && aim !== undefined ? aimedArm(aim) : ARMS[pose][1];
+  // A pointing hand has a finger out along the forearm (a round fist at the end of a level arm read as a wave).
+  const fa = Math.atan2(r[1] - r[3], r[2] - r[0]);
+  // The eyes look where the hand points.
+  const look = pointing ? { x: 1.1 * Math.cos(fa), y: -1.1 * Math.sin(fa) } : { x: 0, y: 0 };
+  const arm = (sx: number, [ex, ey, hx, hy]: [number, number, number, number], key: string, finger = false) => (
     <g key={key}>
       <path d={`M${sx} 70L${ex} ${ey}L${hx} ${hy}`} fill="none" stroke={shirt} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      {finger && <path d={`M${hx} ${hy}l${(8 * Math.cos(fa)).toFixed(2)} ${(-8 * Math.sin(fa)).toFixed(2)}`} stroke={skin} strokeWidth="3.6" strokeLinecap="round" />}
       <circle cx={hx} cy={hy} r="5" fill={skin} />
     </g>
   );
@@ -99,14 +118,14 @@ export function Person2D({ who, pose = "idle", face = "happy", size = 120, bob =
           {arm(64, r, "r")}
         </motion.g>
       ) : (
-        arm(64, r, "r")
+        arm(64, r, "r", pointing)
       )}
       {/* neck and head */}
       <rect x="45" y="50" width="10" height="10" rx="3" fill={skin} />
       <circle cx="50" cy="36" r="19" fill={skin} />
       <Hair style={n >>> 9} color={hair} />
-      <circle cx="43" cy="36" r="2.4" fill="#1d1410" />
-      <circle cx="57" cy="36" r="2.4" fill="#1d1410" />
+      <circle cx={43 + look.x} cy={36 + look.y} r="2.4" fill="#1d1410" />
+      <circle cx={57 + look.x} cy={36 + look.y} r="2.4" fill="#1d1410" />
       {face === "worried" && <path d="M38 29l8 2M62 29l-8 2" stroke="#1d1410" strokeWidth="2" strokeLinecap="round" />}
       <Mouth face={face} />
     </motion.svg>
@@ -162,22 +181,39 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
 }
 
 /** The guide who stands beside a simple visual and reacts to the beat (waves at the hook, worries at a warning). */
-export function Guide({ mood, who = "unspool-guide", still = false }: { mood?: Mood; /** Picks the person, so each reel has its own guide. */ who?: string; /** The held first frame: standing still. */ still?: boolean }) {
+export function Guide({ mood, who = "unspool-guide", still = false, size = GUIDE_SIZE, aim }: {
+  mood?: Mood;
+  /** Picks the person, so each reel has its own guide. */
+  who?: string;
+  /** The held first frame: standing still. */
+  still?: boolean;
+  /** How tall the guide stands (px): smaller on a short stage, so the picture above keeps its room. */
+  size?: number;
+  /** The angle up to the picture from the guide's shoulder: a calm beat's guide points at it (pointing level, the
+   * hand pointed at the empty space beside the picture, which sits above the guide). */
+  aim?: number;
+}) {
   const pose: Pose = mood === "hot" ? "wave" : mood === "warn" ? "worried" : mood === "win" ? "cheer" : "point";
   const face: Face = mood === "warn" ? "worried" : mood === "hot" ? "surprised" : "happy";
   return (
-    // In the strip ReelMedia keeps free under the visual (GUIDE_ROOM), standing on the bottom of the stage.
+    // In the strip ReelMedia keeps free under the visual (the guide room), standing on the bottom of the stage.
     <motion.div
-      className="pointer-events-none absolute bottom-0 left-[2cqw] z-[6]"
+      className="pointer-events-none absolute bottom-0 z-[6]"
+      style={{ left: GUIDE_LEFT }}
       initial={still ? false : { opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 }}
       aria-hidden
+      data-testid="guide"
     >
-      <Person2D who={who} pose={pose} face={face} size={GUIDE_SIZE} bob={!still} />
+      <Person2D who={who} pose={pose} face={face} size={size} bob={!still} aim={aim} />
     </motion.div>
   );
 }
 
-/** How tall the guide stands (px). */
+/** How tall the guide stands at most (px). */
 export const GUIDE_SIZE = 164;
+/** How far in from the stage's left edge the guide stands (px). */
+export const GUIDE_LEFT = 8;
+/** Where the guide's pointing shoulder is, from its feet's bottom-left corner (px), for a guide `size` tall. */
+export const guideShoulder = (size: number) => ({ x: GUIDE_LEFT + (64 * size) / 160, up: size - (70 * size) / 160 });

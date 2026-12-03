@@ -38,8 +38,22 @@ export type ReelChrome = {
 const GUTTER = 76;
 /** Room each side of the stage: clear of the side buttons on the right, and the same on the left so it stays centred. */
 const STAGE_SIDE = 44;
-/** Where the stage ends: above the captions (which sit at bottom + 178 and are at most two lines). Nothing in the scene can reach them. */
+/**
+ * How far up from the bottom inset the captions' last line sits. On a tall phone 178 px, clear of the account row
+ * as in TikTok; on a short one (an iPhone SE, 667 px) just above the account row, 84 px: the ~100 px of empty space
+ * between them came out of the picture, which was shrunk to 55-88% to fit. In between it slides (667 to 812 px).
+ */
+const CAP_LIFT = "clamp(84px, 64.8cqh - 348px, 178px)";
+/** Captions before they're measured: two lines. */
+const CAP_FALLBACK = 84;
+/** The gap between the bottom of the stage and the top of the captions. */
+const CAP_GAP = 14;
+/** Where the stage ends when the captions sit in the middle of the frame (a Pro reel style): a fixed line. */
 const RAIL_TOP = 280;
+/** The side buttons, from the bottom inset to their top (they sit at bottom + 96 and stand ~270 px). */
+const RAIL_SPAN = 96 + 272;
+/** Where the account row's top is, from the bottom inset (it sits at bottom + 16 and is ~57 px tall). */
+const BLOCK_TOP = 82;
 
 /**
  * One playable reel, laid out like an Instagram Reel: the headline (opening beat) or live stats at the
@@ -144,6 +158,14 @@ export function ReelView({
   const keyHit = still || isQuiz ? 0 : keyWords.filter((i) => (pb.words[i] ?? 1) <= fraction).length;
   // Under the top chip (the demo layout: chip and wordmark on top, everything else is the scene).
   const below = top + 58;
+  // The tallest caption this beat will show (measured), so the stage ends above it: with a fixed line, a four-line
+  // caption ran up over the bottom of the picture and the guide's legs.
+  const [capH, setCapH] = useState(0);
+  const midCaptions = spool.style?.position === "middle";
+  const capBottom = `calc(${bottom}px + ${CAP_LIFT})`;
+  const stageBottom = midCaptions ? bottom + RAIL_TOP : `calc(${bottom}px + ${CAP_LIFT} + ${capH || CAP_FALLBACK}px + ${CAP_GAP}px)`;
+  // The summary opened from the account row grows up over the captions: they step aside while it's open.
+  const [blockOpen, setBlockOpen] = useState(false);
   const heart = useDoubleTapHeart();
   // "Know someone studying this?" once per visit, once the quiz is answered (or the reel ends): two-thirds of the way
   // in, it covered the payoff, the one screen people screenshot.
@@ -277,7 +299,10 @@ export function ReelView({
         stageKey={stageKey}
         // Equal room on both sides, so the picture sits in the middle of the screen (it was centred in the space left of the
         // side buttons, which put everything to the left).
-        stageBox={{ top: below, bottom: bottom + RAIL_TOP, right: preview ? 0 : STAGE_SIDE, left: preview ? 0 : STAGE_SIDE }}
+        stageBox={{ top: below, bottom: stageBottom, right: preview ? 0 : STAGE_SIDE, left: preview ? 0 : STAGE_SIDE }}
+        // The background shapes keep to the sides, outside the stage (and the picture's push-in past it): the left
+        // band runs down to the account row, the right one stops above the side buttons.
+        bands={{ top: below, width: preview ? 0 : STAGE_SIDE - 14, leftBottom: bottom + (record ? 16 : BLOCK_TOP), rightBottom: bottom + (record ? 16 : RAIL_SPAN + 8) }}
         stage={
           (active || pb.seg > 0 || still) && !isQuiz
             ? { visual: pb.segment.visual, script, progress: fraction, last: reel.index === total, teaser, pulse: hits, scene: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.scene : undefined, mood: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.mood : undefined, say: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.say : undefined }
@@ -370,8 +395,8 @@ export function ReelView({
 
       {/* Burned-in captions, lower third (already in the frames when playing a rendered video) */}
       {!isQuiz && !pb.burnedCaptions && (
-        <div className="absolute left-14 right-14 z-10" style={look?.position === "middle" ? { top: "50%", transform: "translateY(-50%)" } : { bottom: bottom + 178 }}>
-          <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} lit={still} />
+        <div className={`absolute left-14 right-14 z-10 transition-opacity duration-200 ${blockOpen ? "opacity-0" : ""}`} style={midCaptions ? { top: "50%", transform: "translateY(-50%)" } : { bottom: capBottom }}>
+          <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} lit={still} onHeight={setCapH} />
         </div>
       )}
 
@@ -386,7 +411,7 @@ export function ReelView({
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
       {/* Hidden during the quiz, which takes the bottom of the frame. */}
       <div className={`absolute inset-x-0 z-20 origin-bottom-left px-3.5 pr-16 transition-opacity duration-300 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 16 }}>
-        <CaptionBlock title={script.title} hook={script.headline} docName={spool.title ?? spool.fileName} summary={script.summary} sensitive={spool.sensitive} />
+        <CaptionBlock title={script.title} hook={script.headline} docName={spool.title ?? spool.fileName} summary={script.summary} sensitive={spool.sensitive} onOpenChange={setBlockOpen} />
       </div>
       <button
         type="button"

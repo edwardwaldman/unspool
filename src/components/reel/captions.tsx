@@ -1,7 +1,7 @@
 "use client";
 
 import { COLOR_VAR, markupWords } from "@/lib/markup";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import type { ReelStyle } from "@/lib/reel-style";
 
 /**
@@ -21,7 +21,16 @@ const keyScale = (word: string) => 1 + Math.min(0.09, 0.39 / Math.max(1, word.re
 /** Words a caption chunk should never end on. */
 const WEAK = new Set(["a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "is", "are", "was", "were", "be", "as", "that", "your", "its", "it's", "their", "this", "these", "into", "than", "so", "if", "when", "while", "not", "no"]);
 
-export function Captions({ text, words, fraction, variant = "spotlight", lit = false }: { text: string; words: number[]; fraction: number; variant?: ReelStyle["captions"]; /** The held first frame: the whole phrase lit, none of it dimmed as "still to come". */ lit?: boolean }) {
+export function Captions({ text, words, fraction, variant = "spotlight", lit = false, onHeight }: {
+  text: string;
+  words: number[];
+  fraction: number;
+  variant?: ReelStyle["captions"];
+  /** The held first frame: the whole phrase lit, none of it dimmed as "still to come". */
+  lit?: boolean;
+  /** Told how tall the beat's tallest phrase stands (px), so the picture above can end clear of every one of them. */
+  onHeight?: (px: number) => void;
+}) {
   const list = useMemo(() => markupWords(text), [text]);
   // Whole phrases, not fragments: a sentence is one caption when it fits (up to ~9 words), else it's cut in two (or
   // more) balanced halves at the best place: a comma near the middle, never after a little joining word, never
@@ -67,10 +76,42 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   const longest = useMemo(() => Math.max(0, ...chunks.map((c) => c.reduce((n, k) => n + list[k].text.length + 1, 0))), [chunks, list]);
   const tier = longest > 46 ? 2 : longest > 32 ? 1 : 0;
   const SIZES = variant === "spotlight" ? ["min(32px, 7.8cqw, 4.2cqh)", "min(29px, 7.1cqw, 3.9cqh)", "min(26px, 6.4cqw, 3.5cqh)"] : ["min(30px, 7.2cqw, 3.9cqh)", "min(27px, 6.6cqw, 3.6cqh)", "min(25px, 6.1cqw, 3.3cqh)"];
+  const pClass = `text-center font-hook leading-[1.3] tracking-[-0.015em] text-white [text-wrap:balance] ${variant === "clean" ? "font-bold" : "font-extrabold"}`;
+  const gap = (w: { color?: unknown }) => (variant === "spotlight" && w.color ? "mx-[0.24em]" : variant === "pop" ? "mx-[0.2em]" : "mx-[0.13em]");
+
+  // Every phrase of the beat laid out unseen at the same width and size, to find the tallest (one line or four).
+  const ghost = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ghost.current;
+    if (!el || !onHeight) return;
+    const measure = () => {
+      const h = Math.max(0, ...[...el.children].map((c) => (c as HTMLElement).offsetHeight));
+      if (h > 0) onHeight(Math.ceil(h));
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [chunks, tier, variant, onHeight]);
 
   return (
+    <>
+    {onHeight && (
+      <div ref={ghost} aria-hidden className="pointer-events-none invisible absolute inset-x-0 bottom-0">
+        {chunks.map((c, k) => (
+          <p key={k} className={pClass} style={{ fontSize: SIZES[tier] }}>
+            {c.map((i) => (
+              <span key={i} className={`${gap(list[i])} inline-block`}>
+                {list[i].text}
+              </span>
+            ))}
+          </p>
+        ))}
+      </div>
+    )}
     <p
-      className={`text-center font-hook leading-[1.3] tracking-[-0.015em] text-white [text-wrap:balance] ${variant === "clean" ? "font-bold" : "font-extrabold"}`}
+      className={pClass}
       style={{ textShadow: variant === "clean" ? "0 1px 3px rgba(0,0,0,.7)" : variant === "spotlight" ? "0 0 2px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.75)" : "0 2px 0 rgba(0,0,0,.6)", fontSize: SIZES[tier] }}
       aria-live="off"
     >
@@ -83,7 +124,7 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
             key={i}
             // Key words get more room each side: they grow when spoken, and with the usual gap the growth ate the
             // spaces round them ("Youraveragespeed").
-            className={`${variant === "spotlight" && w.color ? "mx-[0.24em]" : variant === "pop" ? "mx-[0.2em]" : "mx-[0.13em]"} inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out`}
+            className={`${gap(w)} inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out`}
             style={
               variant === "spotlight"
                 ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.7, transform: isNow ? (w.color ? `scale(${keyScale(w.text).toFixed(3)}) rotate(-2deg)` : "scale(1.03)") : undefined }
@@ -101,5 +142,6 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
         );
       })}
     </p>
+    </>
   );
 }

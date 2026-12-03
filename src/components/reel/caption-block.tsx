@@ -22,7 +22,7 @@ function hashtags(doc: string) {
  * Bottom-left block, exactly as in the demo reels: the unspool account with a Follow button, a caption (the
  * reel's hook and hashtags; tap to read the summary), and the "Original audio" line.
  */
-export function CaptionBlock({ title, docName, summary, sensitive }: { title: string; /** Kept for callers; no longer shown (the hook is already the first line said). */ hook?: string; docName: string; summary: string; sensitive?: boolean }) {
+export function CaptionBlock({ title, docName, summary, sensitive, onOpenChange }: { title: string; /** Kept for callers; no longer shown (the hook is already the first line said). */ hook?: string; docName: string; summary: string; sensitive?: boolean; /** The summary was opened or closed (it grows up over the captions). */ onOpenChange?: (open: boolean) => void }) {
   const [open, setOpen] = useState(false);
   const [following, setFollowing] = useState(false);
   return (
@@ -52,7 +52,8 @@ export function CaptionBlock({ title, docName, summary, sensitive }: { title: st
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          setOpen((o) => !o);
+          setOpen(!open);
+          onOpenChange?.(!open);
         }}
         // line-clamp needs its own display (-webkit-box): with "block" beside it the clamp never applied and the line
         // ran onto a second row.

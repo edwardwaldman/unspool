@@ -120,10 +120,11 @@ export function KineticHeadline({ headline, beatText, words, fraction }: { headl
 }
 
 /** A tag stamped onto the frame: drops in large and tilted, lands with a hard stop. */
-function Sticker({ text, color, delay }: { text: string; color: string; delay: number }) {
+function Sticker({ text, color, delay, ref }: { text: string; color: string; delay: number; ref?: React.Ref<HTMLDivElement> }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
+      ref={ref}
       initial={reduce ? false : { opacity: 0, scale: 1.4, y: 6 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 700, damping: 30, mass: 0.8, delay }}
@@ -347,43 +348,61 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
   );
 }
 
-/** Scale for the scene so it fills the space it has (between the headline and the rail), within limits. */
+/** The gap between the sticker and the scene (px). */
+const GAP = 36;
+
+/**
+ * Scale for the scene so it fills the space it has, within limits: the stage's height less the sticker (measured: a
+ * two-line tag is twice as tall) and the gap, over the scene's height including the person standing below the disc.
+ * It used to allow for a one-line sticker and no person, then drew the scene 25% bigger still, so on every phone the
+ * opener ran past the stage: the sticker up under the reel's name, the person's legs down behind the captions.
+ */
 function useFit(natural: number) {
   const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const tagRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1.25);
   useEffect(() => {
     const el = ref.current?.parentElement;
     if (!el) return;
-    const ro = new ResizeObserver(() => {
+    const fit = () => {
       const { height, width } = el.getBoundingClientRect();
-      setScale(Math.max(0.35, Math.min(1.3, (height - 84) / natural, (width - 40) / 240)));
-    });
+      const room = height - (tagRef.current?.offsetHeight ?? 60) - GAP - 8;
+      setScale(Math.max(0.35, Math.min(1.625, room / natural, (1.25 * (width - 40)) / 240)));
+    };
+    const ro = new ResizeObserver(fit);
     ro.observe(el);
+    if (tagRef.current) ro.observe(tagRef.current);
     return () => ro.disconnect();
   }, [natural]);
-  return [ref, scale] as const;
+  return [ref, tagRef, scale] as const;
 }
+
+/** How far the hook's person stands below the disc's box (px, unscaled): their feet are part of the scene's height. */
+const PERSON_BELOW = 62;
 
 /** The opening beat's graphic: the tag stamped above, the animated scene below. */
 export function HookScene({ icon, tag, color, pulse, progress }: { icon: string; tag: string; color: string; pulse: number; progress: number }) {
   const reduce = useReducedMotion();
   const soup = icon === "soup" || icon === "cooking-pot";
   const natural = soup ? 196 : 160;
-  const [ref, scale] = useFit(natural);
+  const tall = natural + (soup ? 0 : PERSON_BELOW);
+  const [ref, tagRef, scale] = useFit(tall);
   return (
     <motion.div
       ref={ref}
       // A clear gap between the sticker and the disc's glow ring (they touched).
-      className="flex flex-col items-center gap-9"
+      className="flex flex-col items-center"
+      style={{ gap: GAP }}
       initial={false}
       // A small jolt when the sticker lands.
       animate={reduce ? undefined : { y: [0, 0, 5, -2, 0] }}
       transition={{ duration: 0.34, times: [0, 0.01, 0.35, 0.7, 1], delay: 0.33 }}
     >
-      <Sticker text={tag} color={color} delay={0.2} />
-      {/* 25% bigger than it used to be: the opener's picture should fill the frame, not sit small under the tag */}
-      <div className="relative flex justify-center" style={{ height: natural * scale * 1.25, width: 240 * scale * 1.25 }}>
-        <div className="absolute left-1/2 top-0 origin-top" style={{ transform: `translateX(-50%) scale(${scale * 1.25})` }}>
+      <Sticker ref={tagRef} text={tag} color={color} delay={0.2} />
+      {/* As big as the stage allows (up to 1.6x): the opener's picture should fill the frame, not sit small under the
+          tag. Its box includes the person's feet, so the whole scene is centred and fits. */}
+      <div className="relative flex justify-center" style={{ height: tall * scale, width: 240 * scale }}>
+        <div className="absolute left-1/2 top-0 origin-top" style={{ transform: `translateX(-50%) scale(${scale})` }}>
           {soup ? <SoupStage pulse={pulse} salt={progress > 0.8} /> : <IconScene icon={icon} color={color} pulse={pulse} />}
         </div>
       </div>

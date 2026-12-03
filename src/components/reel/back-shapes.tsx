@@ -6,6 +6,10 @@ import { useEffect, useMemo } from "react";
 // Flat shapes floating behind the reel's graphic: each drifts on its own slow loop and turns, every new beat kicks
 // them all (a pop and a spin), and every key word said nudges a few. They replace the turning light rays and the
 // sweeping streaks, which sat on the screen the whole time as the same beams.
+//
+// They live only in the two outer bands either side of the stage, never over the middle of the frame: spread over
+// the whole frame they drifted across the picture (a triangle over the hook's disc, dots over the outro's chevrons)
+// and the captions. Each band clips what it holds, so not even a beat's pop or a long drift can carry one inwards.
 
 const SHAPES: ((stroke: number) => React.ReactNode)[] = [
   (w) => <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth={w} />,
@@ -38,29 +42,53 @@ function rng(seed: number) {
   };
 }
 
-type Spec = { x: number; y: number; size: number; shape: number; white: boolean; dx: number; dy: number; period: number; spin: number; delay: number };
+/**
+ * Where the shapes may go: two bands down the sides of the frame, outside the stage (and outside the picture's slow
+ * push-in, which grows it a little past the stage). `top` and the bottoms are CSS lengths from the frame's edges:
+ * the left band runs down beside the captions to the account row, the right one stops above the side buttons.
+ */
+export type ShapeBands = { top: number | string; width: number; leftBottom: number | string; rightBottom: number | string };
 
-export function BackShapes({ seed, pulse, hit, live, dim }: { seed: number; pulse: number; hit: number; live: boolean; dim: boolean }) {
+type Spec = { side: "left" | "right"; y: number; edge: number; size: number; shape: number; white: boolean; dx: number; dy: number; period: number; spin: number; delay: number };
+
+/** Shapes in each band: the left one is the taller (it runs down past the captions). */
+const PER_BAND = { left: 5, right: 4 } as const;
+/** A beat's pop: kept small enough that a shape never reaches the band's inner edge. */
+const POP = 1.35;
+
+export function BackShapes({ seed, pulse, hit, live, dim, bands }: { seed: number; pulse: number; hit: number; live: boolean; dim: boolean; bands: ShapeBands }) {
   const specs = useMemo<Spec[]>(() => {
     const r = rng(seed + 7);
-    // Spread over a 3 x 3 grid of the frame with jitter, so they never bunch up in one corner.
-    return Array.from({ length: 9 }, (_, i) => ({
-      x: (i % 3) * 33 + 4 + r() * 22,
-      y: Math.floor(i / 3) * 30 + 6 + r() * 20,
-      size: 18 + Math.round(r() * 30),
-      shape: Math.floor(r() * SHAPES.length),
-      white: r() < 0.3,
-      dx: 18 + r() * 30,
-      dy: 14 + r() * 26,
-      period: 9 + r() * 9,
-      spin: (r() < 0.5 ? -1 : 1) * (14 + r() * 16),
-      delay: -r() * 10,
-    }));
+    // Spread down each band in even slots with jitter, so they never bunch up at one end.
+    return (["left", "right"] as const).flatMap((side) =>
+      Array.from({ length: PER_BAND[side] }, (_, i) => {
+        const n = PER_BAND[side];
+        const size = 14 + Math.round(r() * 10);
+        return {
+          side,
+          y: ((i + 0.5) / n) * 100 + (r() - 0.5) * (40 / n),
+          // From the screen's edge to the shape's centre: some bleed off the edge, as if drifting in from outside.
+          edge: 2 + r() * 7,
+          size,
+          shape: Math.floor(r() * SHAPES.length),
+          white: r() < 0.3,
+          // Along the band they wander freely; across it only a few pixels, so they stay in it.
+          dx: 1.5 + r() * 1.5,
+          dy: 8 + r() * 16,
+          period: 9 + r() * 9,
+          spin: (r() < 0.5 ? -1 : 1) * (14 + r() * 16),
+          delay: -r() * 10,
+        };
+      }),
+    );
   }, [seed]);
+  if (bands.width < 16) return null;
   return (
-    <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden transition-opacity duration-500" style={{ opacity: dim ? 0.4 : 1 }} aria-hidden>
-      {specs.map((s, i) => (
-        <Shape key={i} s={s} i={i} pulse={pulse} hit={hit} live={live} />
+    <div className="pointer-events-none absolute inset-0 z-[2] transition-opacity duration-500" style={{ opacity: dim ? 0.4 : 1 }} aria-hidden>
+      {(["left", "right"] as const).map((side) => (
+        <div key={side} className="absolute overflow-hidden" style={{ [side]: 0, width: bands.width, top: bands.top, bottom: side === "left" ? bands.leftBottom : bands.rightBottom }} data-shape-band={side}>
+          {specs.map((s, i) => (s.side === side ? <Shape key={i} s={s} i={i} pulse={pulse} hit={hit} live={live} /> : null))}
+        </div>
       ))}
     </div>
   );
@@ -71,24 +99,26 @@ function Shape({ s, i, pulse, hit, live }: { s: Spec; i: number; pulse: number; 
   // A new beat: every shape pops and spins a little, one after another.
   useEffect(() => {
     if (!live) return;
-    void kick.start({ scale: [1, 1.45, 1], rotate: [0, s.spin > 0 ? 50 : -50, 0], transition: { duration: 0.6, delay: (i % 5) * 0.04, ease: [0.2, 0.9, 0.2, 1] } });
+    void kick.start({ scale: [1, POP, 1], rotate: [0, s.spin > 0 ? 50 : -50, 0], transition: { duration: 0.6, delay: (i % 5) * 0.04, ease: [0.2, 0.9, 0.2, 1] } });
   }, [pulse]); // eslint-disable-line react-hooks/exhaustive-deps
   // A key word: a few of them bounce.
   useEffect(() => {
     if (!live || hit === 0 || (i + hit) % 3 !== 0) return;
-    void kick.start({ scale: [1, 1.25, 1], transition: { duration: 0.35, ease: "easeOut" } });
+    void kick.start({ scale: [1, 1.2, 1], transition: { duration: 0.35, ease: "easeOut" } });
   }, [hit]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Drift across the band points inwards and back out from where it rests, mirrored on the right.
+  const inward = s.side === "left" ? 1 : -1;
   return (
     <motion.div
       className="absolute"
-      style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.size, height: s.size, color: s.white ? "rgba(255,255,255,0.9)" : "var(--thread)" }}
+      style={{ [s.side]: s.edge - s.size / 2, top: `calc(${s.y.toFixed(1)}% - ${s.size / 2}px)`, width: s.size, height: s.size, color: s.white ? "rgba(255,255,255,0.9)" : "var(--thread)" }}
       initial={false}
       // Each one wanders its own slow loop and keeps turning (still on the held first frame and with reduced motion).
-      animate={live ? { x: [0, s.dx, -s.dx * 0.6, 0], y: [0, -s.dy, s.dy * 0.7, 0], rotate: [0, s.spin * 6] } : { x: 0, y: 0, rotate: 0 }}
+      animate={live ? { x: [0, s.dx * inward, -s.dx * inward * 0.6, 0], y: [0, -s.dy, s.dy * 0.7, 0], rotate: [0, s.spin * 6] } : { x: 0, y: 0, rotate: 0 }}
       transition={live ? { x: { duration: s.period, repeat: Infinity, ease: "easeInOut", delay: s.delay }, y: { duration: s.period * 1.3, repeat: Infinity, ease: "easeInOut", delay: s.delay }, rotate: { duration: s.period * 1.6, repeat: Infinity, ease: "linear" } } : { duration: 0.6 }}
     >
-      <motion.svg viewBox="0 0 24 24" className="h-full w-full" style={{ opacity: s.white ? 0.14 : 0.24 }} animate={kick}>
-        {SHAPES[s.shape](2.6)}
+      <motion.svg viewBox="0 0 24 24" className="h-full w-full" style={{ opacity: s.white ? 0.16 : 0.28 }} animate={kick}>
+        {SHAPES[s.shape](3)}
       </motion.svg>
     </motion.div>
   );

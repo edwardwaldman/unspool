@@ -1,10 +1,10 @@
 "use client";
 
-import { Guide } from "./people-2d";
-import { BackShapes } from "./back-shapes";
+import { GUIDE_SIZE, Guide, guideShoulder } from "./people-2d";
+import { BackShapes, type ShapeBands } from "./back-shapes";
 import { AnimatePresence, MotionConfig, motion, useAnimationControls, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DIAGRAM_TYPES, cleanObjects, type HighlightColor } from "@/lib/schema";
 import { MOOD_BG } from "./diagrams";
 import { ParticleField } from "./particle-field";
@@ -58,8 +58,21 @@ function useSceneColors() {
 const ALLOW_3D = process.env.NEXT_PUBLIC_REEL_3D === "1";
 /** Visuals with room beside them for the guide (the wide ones, lists and diagrams fill the frame). */
 const GUIDE_TYPES = new Set<string>(["bigword", "stat", "equation", "emoji"]);
-/** The strip kept free at the bottom of the stage for the guide (the person is GUIDE_SIZE tall). */
-const GUIDE_ROOM = "min(168px, 34%)";
+
+/**
+ * The guide for a stage this big: its height (a third of the stage, so on a short phone it gives the picture room
+ * instead of standing in it: at its full 164 px it reached up into the number's label), the strip kept free for it
+ * under the picture (as tall as the guide, so the two never meet), and the angle up from its shoulder to the middle
+ * of the picture, which is where a calm beat's guide points.
+ */
+function guideFit(stage: { w: number; h: number } | null) {
+  if (!stage) return { size: GUIDE_SIZE, room: GUIDE_SIZE + 4, aim: 50 };
+  const size = Math.round(Math.min(GUIDE_SIZE, Math.max(104, stage.h * 0.34)));
+  const room = size + 4;
+  const sh = guideShoulder(size);
+  const aim = (Math.atan2(stage.h - sh.up - (stage.h - room) / 2, stage.w / 2 - sh.x) * 180) / Math.PI;
+  return { size, room, aim: Math.round(Math.min(72, Math.max(25, aim))) };
+}
 
 export function ReelMedia({
   index,
@@ -73,6 +86,7 @@ export function ReelMedia({
   stageKey,
   stage,
   stageBox,
+  bands,
   videoUrl,
   videoRef,
 }: {
@@ -92,11 +106,28 @@ export function ReelMedia({
   stage: StageProps | null;
   /** Where the motion graphic sits inside the frame. */
   stageBox: React.CSSProperties;
+  /** The bands down the sides, outside the stage, where the background shapes drift. */
+  bands: ShapeBands;
   videoUrl?: string;
   videoRef?: React.RefObject<HTMLVideoElement | null>;
 }) {
   const reduce = useReducedMotion();
   const [probe, sceneColors] = useSceneColors();
+  // The stage's size, for the guide (how big it stands and where it points).
+  const [stageEl, setStageEl] = useState<HTMLDivElement | null>(null);
+  const [stageSize, setStageSize] = useState<{ w: number; h: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!stageEl) return;
+    const measure = () => {
+      const w = stageEl.clientWidth, h = stageEl.clientHeight;
+      setStageSize((s) => (w > 0 && h > 0 && (s?.w !== w || s?.h !== h) ? { w, h } : s));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(stageEl);
+    return () => ro.disconnect();
+  }, [stageEl]);
+  const gfit = guideFit(stageSize);
   // The GPU dropped the scene's context (driver reset, too many contexts, backgrounded tab): rebuild it once, then
   // fall back to the flat graphics if it drops again.
   const [lost, setLost] = useState(0);
@@ -181,15 +212,15 @@ export function ReelMedia({
       {/* Shapes floating behind the graphic, kicked by every beat and key word (no constant beams: the turning rays and
           sweeping streaks were the same light on screen the whole time). Faint behind people, so a shape beside a
           figure never reads as something they're holding. */}
-      {stage && !stage.bare && <BackShapes seed={index} pulse={pulse} hit={hit} live={live} dim={stage.visual.type === "people"} />}
+      {stage && !stage.bare && <BackShapes seed={index} pulse={pulse} hit={hit} live={live} dim={stage.visual.type === "people"} bands={bands} />}
       {/* A burst each time a new beat lands. */}
       {/* Centred on the graphic itself (with a guide, it sits above the person), not on the whole frame. */}
-      <FxBox box={stageBox} guide={guide} z="z-[4]">
+      <FxBox box={stageBox} room={guide ? gfit.room : 0} z="z-[4]">
         {active && playing && !still && stage && !stage.bare && <BeatBurst key={`burst-${stageKey}`} />}
         {live && stage && !stage.bare && hit > 0 && <KeyHit key={`hit-${stageKey}-${hit}`} />}
       </FxBox>
       {/* Behind the quiz card the last flat graphic fades out (its list or card peeked out above the question). */}
-      <div className={`absolute inset-x-0 z-[5] flex items-center justify-center transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`} style={stageBox}>
+      <div ref={setStageEl} className={`absolute inset-x-0 z-[5] flex items-center justify-center transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`} style={stageBox}>
         {/* One visual at a time: the old one leaves quickly, then the new one comes in (cross-fading them stacked two
             half-transparent graphics on top of each other for a moment, a grey mush mid-cut). */}
         <AnimatePresence mode="wait" initial={false}>
@@ -197,7 +228,7 @@ export function ReelMedia({
             key={stageKey}
             className="flex h-full w-full items-center justify-center"
             // Room under the visual for the guide, so the person never stands on the word, the number or its label.
-            style={guide ? { paddingBottom: GUIDE_ROOM } : undefined}
+            style={guide ? { paddingBottom: gfit.room } : undefined}
             // Each new picture slams in: too big and tilted, springing to size with a little overshoot.
             initial={{ opacity: 0, y: 28, scale: 1.12, rotate: index % 2 ? 1.6 : -1.6 }}
             animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
@@ -218,7 +249,7 @@ export function ReelMedia({
           </motion.div>
         </AnimatePresence>
         {/* A person beside the simpler visuals, reacting to the beat: a reel with people in it, not only boxes. */}
-        {guide && <Guide mood={mood} who={`guide-${index}`} still={still} />}
+        {guide && <Guide mood={mood} who={`guide-${index}`} still={still} size={gfit.size} aim={gfit.aim} />}
       </div>
         </>
       )}
@@ -334,11 +365,11 @@ function DotGrid({ drifting }: { drifting: boolean }) {
  * A full-width layer whose middle is the graphic's middle: the stage's band of the frame (less the guide's strip
  * when there is one). Effects inside spill over the whole frame but radiate from the picture.
  */
-function FxBox({ box, guide, z = "z-[1]", children }: { box: React.CSSProperties; guide: boolean; z?: string; children: React.ReactNode }) {
+function FxBox({ box, room, z = "z-[1]", children }: { box: React.CSSProperties; /** The guide's strip under the picture (px), if there is one. */ room: number; z?: string; children: React.ReactNode }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${z}`} aria-hidden>
       <div className="absolute inset-x-0" style={{ top: box.top, bottom: box.bottom }}>
-        <div className="relative h-full w-full" style={guide ? { paddingBottom: GUIDE_ROOM } : undefined}>
+        <div className="relative h-full w-full" style={room ? { paddingBottom: room } : undefined}>
           <div className="relative h-full w-full">{children}</div>
         </div>
       </div>
