@@ -48,6 +48,16 @@ export function LegalSection({ item, n, children }: { item: TocItem; n: number; 
   );
 }
 
+/** A plain-English "In short" box at the top of a section. It summarises; the section's full text is what applies. */
+export function LegalSummary({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="my-4 rounded-[14px] border border-line bg-surface px-4 py-3 text-[14.5px] leading-[1.6] text-ink/85">
+      <strong className="mr-1.5 text-ink">In short:</strong>
+      {children}
+    </div>
+  );
+}
+
 export function LegalH3({ children }: { children: React.ReactNode }) {
   return <h3 className="mt-6 mb-2 text-[16px] font-semibold text-ink">{children}</h3>;
 }

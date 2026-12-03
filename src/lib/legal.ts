@@ -8,7 +8,7 @@ export const TERMS_EFFECTIVE = "December 3, 2026";
 /** What changed, in plain words, for the "We've updated our Terms" prompt. */
 export const TERMS_CHANGES = [
   "Subscriptions: how renewals, plan changes and cancellations work, and that payments aren't refunded.",
-  "Disputes: most disagreements go to individual arbitration instead of court or class actions, unless you opt out within 30 days.",
+  "Disputes: if you live in the US, most disagreements go to individual arbitration instead of court or class actions, unless you opt out within 30 days.",
   "AI reels can contain mistakes: check anything important before relying on it.",
   "Privacy: exactly what we collect, why, who processes it, how long we keep it and how to delete it.",
 ];
