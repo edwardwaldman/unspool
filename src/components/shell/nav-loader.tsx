@@ -17,6 +17,10 @@ export function NavLoader() {
   const tickTimer = useRef(0);
   const started = useRef(0);
   const from = useRef(path);
+  // The page currently on screen. A jump to a #section (or a back/forward between two of them) fires popstate too,
+  // without changing page: comparing against this keeps the loader from starting and then waiting for a page that
+  // never comes.
+  const shown = useRef(path);
   const timers = useRef<number[]>([]);
 
   const clear = () => (timers.current.forEach((t) => window.clearTimeout(t)), (timers.current = []));
@@ -27,7 +31,7 @@ export function NavLoader() {
   };
   const begin = () => {
     started.current = Date.now();
-    from.current = window.location.pathname;
+    from.current = shown.current;
     clear();
     setOn(true);
     timers.current.push(window.setTimeout(() => setOn(false), MAX_MS)); // never stuck
@@ -60,7 +64,9 @@ export function NavLoader() {
       if (url.pathname === window.location.pathname) return;
       begin();
     };
-    const onPop = () => begin();
+    const onPop = () => {
+      if (window.location.pathname !== shown.current) begin();
+    };
     // Capture phase: Next.js links cancel the click (to route themselves) before it would bubble up here.
     document.addEventListener("click", onClick, true);
     window.addEventListener("popstate", onPop);
@@ -76,6 +82,7 @@ export function NavLoader() {
 
   // The new page is in: let the loader go (after the minimum).
   useEffect(() => {
+    shown.current = path;
     if (on && path !== from.current) {
       const t = window.setTimeout(finish, 0);
       return () => window.clearTimeout(t);
