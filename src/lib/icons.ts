@@ -12,6 +12,13 @@ export const ICON_NAMES = [
   "sun", "droplet", "flame", "zap", "users", "user", "user-check", "house", "heart-pulse", "stethoscope", "pill",
   "soup", "cooking-pot", "utensils", "chef", "mail", "message", "megaphone", "newspaper", "camera", "music",
   "palette", "car", "plane", "hammer", "wrench", "arrows", "infinity", "undo",
+  // Things a reel is often about that had no icon (a trout reel opened on a water drop, there being no fish): animals,
+  // plants, the body, weather, space, transport, history.
+  "fish", "bird", "bug", "paw", "tree", "flower", "wheat", "apple", "egg", "shell",
+  "bone", "hand", "baby", "footprints", "ear", "smile", "frown", "bed", "syringe", "virus", "bandage", "activity",
+  "thermometer", "cloud", "rain", "storm", "snowflake", "wind", "moon", "earth", "rocket", "telescope", "orbit",
+  "magnet", "test-tube", "battery", "plug", "recycle", "gem",
+  "ship", "anchor", "train", "bike", "tractor", "castle", "crown", "swords", "pickaxe", "smartphone", "dumbbell", "coffee", "pencil",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

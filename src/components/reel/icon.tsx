@@ -7,7 +7,11 @@ import {
   Newspaper, Package, Palette, Percent, PiggyBank, Pill, Plane, Puzzle, Quote, Receipt, Repeat, Ruler, Scale, School,
   ScrollText, Search, Shield, ShieldAlert, ShieldCheck, ShoppingCart, Shuffle, Sigma, Signature, Soup, Split, Sprout, Star,
   Stethoscope, Store, Sun, Target, Timer, TrendingDown, TrendingUp, TriangleAlert, Trophy, Truck, Undo2, User, UserCheck,
-  Users, Utensils, Vote, Wallet, Waves, Wrench, Zap, ArrowRightLeft, BadgeDollarSign, type LucideIcon,
+  Users, Utensils, Vote, Wallet, Waves, Wrench, Zap, ArrowRightLeft, BadgeDollarSign, Fish, Bird, Bug, PawPrint, TreePine,
+  Flower2, Wheat, Apple, Egg, Shell, Bone, Hand, Baby, Footprints, Ear, Smile, Frown, Bed, Syringe, Virus, Bandage, Activity,
+  Thermometer, Cloud, CloudRain, CloudLightning, Snowflake, Wind, Moon, Earth, Rocket, Telescope, Orbit, Magnet, TestTube,
+  Battery, Plug, Recycle, Gem, Ship, Anchor, TrainFront, Bike, Tractor, Castle, Crown, Swords, Pickaxe, Smartphone, Dumbbell,
+  Coffee, Pencil, type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/lib/icons";
 
@@ -30,6 +34,13 @@ const MAP: Record<IconName, LucideIcon> = {
   pill: Pill, soup: Soup, "cooking-pot": CookingPot, utensils: Utensils, chef: ChefHat, mail: Mail,
   message: MessageSquare, megaphone: Megaphone, newspaper: Newspaper, camera: Camera, music: Music, palette: Palette,
   car: Car, plane: Plane, hammer: Hammer, wrench: Wrench, arrows: ArrowRightLeft, infinity: InfinityIcon, undo: Undo2,
+  fish: Fish, bird: Bird, bug: Bug, paw: PawPrint, tree: TreePine, flower: Flower2, wheat: Wheat, apple: Apple, egg: Egg,
+  shell: Shell, bone: Bone, hand: Hand, baby: Baby, footprints: Footprints, ear: Ear, smile: Smile, frown: Frown, bed: Bed,
+  syringe: Syringe, virus: Virus, bandage: Bandage, activity: Activity, thermometer: Thermometer, cloud: Cloud, rain: CloudRain,
+  storm: CloudLightning, snowflake: Snowflake, wind: Wind, moon: Moon, earth: Earth, rocket: Rocket, telescope: Telescope,
+  orbit: Orbit, magnet: Magnet, "test-tube": TestTube, battery: Battery, plug: Plug, recycle: Recycle, gem: Gem, ship: Ship,
+  anchor: Anchor, train: TrainFront, bike: Bike, tractor: Tractor, castle: Castle, crown: Crown, swords: Swords,
+  pickaxe: Pickaxe, smartphone: Smartphone, dumbbell: Dumbbell, coffee: Coffee, pencil: Pencil,
 };
 
 /** A Lucide icon by its script name; unknown names fall back to a neutral mark. */
