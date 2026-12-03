@@ -5,6 +5,7 @@ import Link from "next/link";
 import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { supabaseConfigured, NEXT_COOKIE } from "@/lib/config";
+import { TERMS_VERSION } from "@/lib/legal";
 import { markLinkRequested } from "@/lib/link-pending";
 import type { AuthError, AuthOtpResponse, AuthResponse, AuthTokenResponsePassword, OAuthResponse } from "@supabase/supabase-js";
 import { supabaseBrowser } from "./supabase-browser";
@@ -391,7 +392,7 @@ export function AuthModal() {
       (await supabaseBrowser()).auth.signUp({
         email: addr,
         password,
-        options: { emailRedirectTo: callback(), data: { marketing_opt_in: updates, accepted_terms_at: new Date().toISOString() } },
+        options: { emailRedirectTo: callback(), data: { marketing_opt_in: updates, accepted_terms_at: new Date().toISOString(), terms_version: TERMS_VERSION } },
       }),
     );
     setBusy(false);
