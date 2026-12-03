@@ -6,7 +6,7 @@ export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY?.trim())
 const from = () => process.env.EMAIL_FROM?.trim() || "Unspool <hello@unspool.cc>";
 export const validEmail = (s: string) => s.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(s);
 
-export type Mail = { to: string; subject: string; text: string; html: string };
+export type Mail = { to: string; subject: string; text: string; html: string; /** One-click unsubscribe link for this recipient. */ unsubscribe?: string };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -36,7 +36,8 @@ const payload = (m: Mail) => ({
   subject: m.subject,
   text: m.text,
   html: m.html,
-  headers: { "List-Unsubscribe": "<mailto:hello@unspool.cc?subject=unsubscribe>" },
+  // A real link (the old mailto went to an address with no inbox), with one-click support for mail apps.
+  headers: m.unsubscribe ? { "List-Unsubscribe": `<${m.unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {},
 });
 
 /** One email. Returns an error message, or null when Resend accepted it. */

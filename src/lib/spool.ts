@@ -11,7 +11,11 @@ import { refundUnreadableUpload } from "./usage";
 import { VIDEO_BUCKET } from "./video/types";
 import type { Viewer } from "./viewer";
 
-const SIGNED_URL_TTL = 60 * 60 * 6;
+/**
+ * How long signed audio/video links work. The app refreshes reels it keeps after 45 minutes (use-spool), so an hour is
+ * enough; six hours kept media playable long after access ended (a lapsed plan, a removed team member, a deletion).
+ */
+const SIGNED_URL_TTL = 60 * 60;
 
 type ReelLite = Pick<
   ReelRow,

@@ -1,6 +1,8 @@
 import type { DocumentRow } from "./db-types";
 import { FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TIERS, TOPUP, TRIAL, type Tier } from "./plans";
 import type { UsageDTO } from "./spool-types";
+import { LIMITS } from "./config";
+import { claimRate } from "./rate";
 import { adminClient } from "./supabase/admin";
 import { isSubscribed, ownerUnlimited, withStoredView, type Profile } from "./viewer";
 
@@ -142,7 +144,16 @@ export async function usageFor(ent: Entitlement, profile: Profile | null): Promi
  * Pay for a freshly planned document: paid tiers reserve one credit per planned reel (as many as they
  * have); free accounts spend top-ups they bought, else get reel 1 from the daily free allowance. Returns how many reels are funded.
  */
-export async function fundPlannedDocument(documentId: string, ent: Entitlement, planned: number): Promise<number> {
+/**
+ * Free reels a day across every account on one network. The daily free allowance is per account, so making accounts
+ * multiplied it; this caps the network (generously: a school or a carrier puts many real students on one address).
+ */
+async function networkAllowsFreeReel(ipHash: string | null | undefined) {
+  if (!ipHash) return true;
+  return (await claimRate(`freereel:${ipHash}`, LIMITS.freeReelsPerNetwork, 86400)) === true;
+}
+
+export async function fundPlannedDocument(documentId: string, ent: Entitlement, planned: number, ipHash?: string | null): Promise<number> {
   const db = adminClient();
   if (ent.tier === "free") {
     // A free account that bought a top-up spends it here (every reel it covers), before the free drip.
@@ -157,6 +168,7 @@ export async function fundPlannedDocument(documentId: string, ent: Entitlement, 
       if (paidErr) console.error("[credits] claim_credits (top-up) failed", paidErr);
       if (typeof paid === "number" && paid > 0) return paid;
     }
+    if (!(await networkAllowsFreeReel(ipHash))) return 0;
     const { data, error } = await db.rpc("claim_free_reel", {
       p_subject: ent.subject,
       p_document_id: documentId,
@@ -181,7 +193,9 @@ export async function fundPlannedDocument(documentId: string, ent: Entitlement, 
 export type UnlockResult = { status: "ok" | "wait" | "cap" | "done" | "none" | "error"; granted: number };
 
 /** Unlock the next free reel of a document (FREE_REEL_INTERVAL_MIN timer, daily cap). Generates it on demand. */
-export async function unlockFreeReel(doc: DocumentRow, ent: Entitlement): Promise<UnlockResult> {
+export async function unlockFreeReel(doc: DocumentRow, ent: Entitlement, ipHash?: string | null): Promise<UnlockResult> {
+  // null: no network limit (the owner testing); not given: the network the document was uploaded from.
+  if (!(await networkAllowsFreeReel(ipHash === undefined ? doc.ip_hash : ipHash))) return { status: "cap", granted: 0 };
   const { data, error } = await adminClient().rpc("claim_free_reel", {
     p_subject: ent.subject,
     p_document_id: doc.id,

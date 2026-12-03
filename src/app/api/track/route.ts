@@ -67,7 +67,8 @@ export async function POST(req: Request) {
     p_ip: ip?.slice(0, 64) ?? null,
     p_country: str(h.get("x-vercel-ip-country"), 8),
     p_user_agent: str(h.get("user-agent"), 300),
-    p_referrer: str(body.referrer, 300),
+    // Origin only, whatever the browser sends (old tabs still send full URLs).
+    p_referrer: originOf(body.referrer),
     p_landing: str(body.landing, 200),
     p_events: events,
     p_duration_ms: Math.round(Math.min(DAY_MS, Math.max(0, Number(body.duration) || 0))),
@@ -75,4 +76,14 @@ export async function POST(req: Request) {
   });
   if (error) console.error("[track] track_visit failed", error);
   return noContent();
+}
+
+function originOf(v: unknown): string | null {
+  if (typeof v !== "string" || !v) return null;
+  try {
+    const o = new URL(v).origin;
+    return o === "null" ? null : o.slice(0, 300);
+  } catch {
+    return null;
+  }
 }

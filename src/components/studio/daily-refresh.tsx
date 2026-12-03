@@ -39,8 +39,9 @@ export function DailyRefresh({ q }: { q: DailyRefreshQ }) {
   useEffect(() => {
     if (shown.current || picked !== null) return;
     shown.current = true;
-    track("refresh_shown", q.docName);
-  }, [picked, q.docName]);
+    // No document name in the visit log: it's private, and the log outlives the document (and is kept 90 days).
+    track("refresh_shown");
+  }, [picked]);
 
   const answer = (i: number) => {
     if (picked !== null) return;

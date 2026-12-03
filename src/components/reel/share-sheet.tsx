@@ -122,7 +122,7 @@ function TargetGlyph({ id }: { id: string }) {
   return null;
 }
 
-type State = { phase: "idle" | "loading" | "ready" | "error"; url?: string; error?: string; showTitle: boolean };
+type State = { phase: "idle" | "none" | "loading" | "ready" | "error"; url?: string; slug?: string; error?: string; showTitle: boolean };
 
 /**
  * Share the current reel. Only the document's owner can make a link, and only for a reel they can play;
@@ -144,7 +144,8 @@ export function ShareSheet({
   /** On a public share page: pass the page's own link along. */
   publicUrl?: boolean;
 }) {
-  const [st, setSt] = useState<State>({ phase: "idle", showTitle: true });
+  // The document title is off until the owner turns it on (titles name contracts, patients, cases...).
+  const [st, setSt] = useState<State>({ phase: "idle", showTitle: false });
   // Owner panel: who opens the share sheet (in the app, or on a shared reel's public page).
   useEffect(() => {
     if (open) track("share_opened", publicUrl ? "public page" : "app");
@@ -164,7 +165,7 @@ export function ShareSheet({
         });
         const b = (await res.json().catch(() => ({}))) as { share?: { slug: string; showTitle: boolean }; error?: string };
         if (!res.ok || !b.share) return setSt((s) => ({ ...s, phase: "error", error: b.error ?? "Couldn't make a link" }));
-        setSt({ phase: "ready", url: `${window.location.origin}/r/${b.share.slug}`, showTitle: b.share.showTitle });
+        setSt({ phase: "ready", url: `${window.location.origin}/r/${b.share.slug}`, slug: b.share.slug, showTitle: b.share.showTitle });
       } catch {
         setSt((s) => ({ ...s, phase: "error", error: "Couldn't make a link" }));
       }
@@ -172,16 +173,34 @@ export function ShareSheet({
     [reel.id],
   );
 
+  // Opening the sheet only looks for a link that already exists: a public link is made when the owner asks for one
+  // (it used to be created the moment the sheet opened, title showing).
+  const load = useCallback(async () => {
+    setSt((s) => ({ ...s, phase: "loading" }));
+    const res = await fetch(`/api/reels/${reel.id}/share`).catch(() => null);
+    const b = res ? ((await res.json().catch(() => ({}))) as { shares?: { slug: string; showTitle: boolean }[] }) : {};
+    const live = b.shares?.[0];
+    setSt(live ? { phase: "ready", url: `${window.location.origin}/r/${live.slug}`, slug: live.slug, showTitle: live.showTitle } : { phase: "none", showTitle: false });
+  }, [reel.id]);
+
+  /** Turn the link off (phones and iPads had no way to: the list of links was only in the desktop workbench). */
+  const turnOff = async () => {
+    if (!st.slug || !window.confirm("Turn off this link? Anyone who has it won't be able to watch the reel any more.")) return;
+    const res = await fetch(`/api/reels/${reel.id}/share?slug=${encodeURIComponent(st.slug)}`, { method: "DELETE" }).catch(() => null);
+    if (res?.ok) setSt({ phase: "none", showTitle: false });
+    else setSt((s) => ({ ...s, phase: "error", error: "Couldn't turn the link off. Try again." }));
+  };
+
   useEffect(() => {
     if (!open) return;
     const id = requestAnimationFrame(() => {
       if (passOn) setSt({ phase: "ready", url: `${window.location.origin}${window.location.pathname}`, showTitle: true });
       else if (demo) setSt({ phase: "ready", url: `${window.location.origin}/r/demo`, showTitle: true });
-      else if (viewer?.signedIn && !reel.locked) void request();
-      else setSt({ phase: "idle", showTitle: true });
+      else if (viewer?.signedIn && !reel.locked) void load();
+      else setSt({ phase: "idle", showTitle: false });
     });
     return () => cancelAnimationFrame(id);
-  }, [open, demo, passOn, viewer?.signedIn, reel.id, reel.locked, request]);
+  }, [open, demo, passOn, viewer?.signedIn, reel.id, reel.locked, load]);
 
   return (
     <Sheet open={open} onClose={onClose} label="Share this reel">
@@ -202,7 +221,18 @@ export function ShareSheet({
               </button>
             </div>
           ) : st.phase === "ready" && st.url ? (
-            <ShareActions url={st.url} text={text} />
+            <>
+              <ShareActions url={st.url} text={text} />
+              {st.slug && (
+                <button type="button" onClick={turnOff} className="mt-2.5 text-[13px] font-semibold text-muted underline underline-offset-4 hover:text-coral" data-testid="share-off">
+                  Turn off this link
+                </button>
+              )}
+            </>
+          ) : st.phase === "none" ? (
+            <button type="button" onClick={() => request(st.showTitle)} className="btn-primary w-full py-2.5 text-[14px]" data-testid="share-create">
+              Create a link
+            </button>
           ) : st.phase === "error" ? (
             <div>
               <p className="text-[14px] text-coral">{st.error}</p>
@@ -231,7 +261,7 @@ export function ShareSheet({
                 type="checkbox"
                 checked={st.showTitle}
                 disabled={st.phase === "loading"}
-                onChange={(e) => request(e.target.checked)}
+                onChange={(e) => (st.phase === "ready" ? request(e.target.checked) : setSt((s) => ({ ...s, showTitle: e.target.checked })))}
                 className="h-4 w-4 accent-[var(--thread)]"
               />
               Show document title

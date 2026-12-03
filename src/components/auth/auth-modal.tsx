@@ -220,7 +220,8 @@ export function AuthModal() {
   const [email, setEmail] = useDraft("auth-email");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [updates, setUpdates] = useState(true);
+  // Unticked until they tick it: a pre-ticked box isn't consent (GDPR/PECR), and the privacy policy says opt-in.
+  const [updates, setUpdates] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [offerLogin, setOfferLogin] = useState(false);

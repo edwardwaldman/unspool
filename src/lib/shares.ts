@@ -25,7 +25,8 @@ export const DEMO_SHARE = "demo";
 export const SHARE_SLUG = /^[A-Za-z0-9_-]{8,16}$/;
 /** New share links per user per 24h. */
 export const SHARE_DAILY_LIMIT = 60;
-const PUBLIC_URL_TTL = 60 * 60;
+/** Signed media links on a public page: long enough to watch, short so a revoked link's media stops soon after. */
+const PUBLIC_URL_TTL = 20 * 60;
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 export function newSlug(len = 10) {
@@ -125,7 +126,8 @@ export async function loadPublicShare(slug: string, opts: { signMedia?: boolean 
     fileType: "",
     title,
     docType: doc.doc_type,
-    sensitive: doc.sensitive,
+    // Not whether the planner flagged the document as sensitive: that says something about it on its own.
+    sensitive: false,
     status: "ready",
     error: null,
     unlocked: true,

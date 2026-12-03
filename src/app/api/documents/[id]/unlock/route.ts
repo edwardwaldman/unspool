@@ -2,7 +2,7 @@ import { loadDocument } from "@/lib/access";
 import { entitlementFor, unlockFreeReel, unlockWithCredits, usageFor } from "@/lib/credits";
 import { supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
-import { getViewer } from "@/lib/viewer";
+import { clientIpHash, getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +22,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/documents/[id]/
   const body = (await req.json().catch(() => ({}))) as { mode?: string };
   const ent = entitlementFor(viewer.profile);
 
-  const result = body.mode === "credits" || ent.tier !== "free" ? await unlockWithCredits(doc, ent) : await unlockFreeReel(doc, ent);
+  const result = body.mode === "credits" || ent.tier !== "free" ? await unlockWithCredits(doc, ent) : await unlockFreeReel(doc, ent, viewer.ownerUnlimited ? null : await clientIpHash());
   const usage = await usageFor(ent, viewer.profile).catch(() => null);
   if (result.status === "error") return error(503, "Couldn't unlock right now. Try again in a minute.");
   return json({ ...result, usage });

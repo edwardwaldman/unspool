@@ -42,7 +42,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/teams/[id]">) {
     const d = (docs ?? []).find((x) => x.id === docId);
     if (!d) return [];
     const ready = (reels ?? []).filter((r) => r.document_id === docId && r.status === "ready").length;
-    return [{ id: d.id, name: (d.title ?? d.file_name).trim(), reels: ready, total: d.reel_count ?? ready }];
+    // Members see the planner's title, never the manager's raw file name.
+    return [{ id: d.id, name: (d.title ?? (manager ? d.file_name : "Training")).trim(), reels: ready, total: d.reel_count ?? ready }];
   });
   const statsFor = (userId: string) =>
     Object.fromEntries(

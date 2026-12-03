@@ -29,6 +29,10 @@ export const LIMITS = {
   /** New free accounts' first documents per network a day (schools and carriers put many students on one address). */
   freeFirstDocsPerNetwork: envLimit("FREE_FIRST_DOCS_PER_NETWORK", 6, 1000),
   subscriberUploadsPerDay: envLimit("SUBSCRIBER_UPLOADS_PER_DAY", 40, 10_000),
+  /** Free reels a day across all accounts on one network (signed-out previews and free accounts together). */
+  freeReelsPerNetwork: envLimit("FREE_REELS_PER_NETWORK", 30, 100_000),
+  /** Queued free uploads a day across all accounts on one network. */
+  freeQueuedPerNetwork: envLimit("FREE_QUEUED_PER_NETWORK", 30, 100_000),
   /** Uploads a day during the free trial. */
   trialUploadsPerDay: envLimit("TRIAL_UPLOADS_PER_DAY", 8, 1000),
   anonymousRetentionDays: 7,

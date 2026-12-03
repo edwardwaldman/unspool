@@ -92,7 +92,10 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
         setViewer(body.viewer);
         if (!settled(body.spool) || keep.current) schedule(settled(body.spool) ? 2000 : 1200);
         // Free drip: refetch when the next free reel can be unlocked, so the countdown flips to "ready".
-        else if (body.spool.nextFreeUnlockAt && Date.parse(body.spool.nextFreeUnlockAt) > Date.now()) schedule(Math.min(2 ** 31 - 1, Math.max(1000, Date.parse(body.spool.nextFreeUnlockAt) - Date.now() + 1500)));
+        else if (body.spool.nextFreeUnlockAt && Date.parse(body.spool.nextFreeUnlockAt) > Date.now()) schedule(Math.min(40 * 60e3, Math.max(1000, Date.parse(body.spool.nextFreeUnlockAt) - Date.now() + 1500)));
+        // Everything made: still re-fetch every 40 minutes while it's open, so media links (signed for an hour) are
+        // renewed before they run out mid-session.
+        else schedule(40 * 60e3);
       } catch {
         schedule(4000);
       }

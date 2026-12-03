@@ -19,7 +19,8 @@ export async function leaveDevice() {
   } catch {}
   await clearStash();
   try {
-    for (const k of Object.keys(sessionStorage)) if (k.startsWith("unspool:")) sessionStorage.removeItem(k);
+    // The tab's visit id too: the next person's visit starts fresh instead of carrying on this account's.
+    for (const k of Object.keys(sessionStorage)) if (k.startsWith("unspool:") || k === "unspool_visit") sessionStorage.removeItem(k);
   } catch {}
 }
 

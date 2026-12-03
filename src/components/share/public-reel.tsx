@@ -24,6 +24,10 @@ function Promo({ slug, compact = false }: { slug: string; compact?: boolean }) {
         {CTA}
       </Link>
       <p className="mt-2.5 text-center text-[12.5px] text-muted">No card needed. Your files stay private.</p>
+      {/* Anyone can publish a reel here: a way to flag one (the owner can turn any link off from the owner panel). */}
+      <a href={`mailto:hello@unspool.cc?subject=${encodeURIComponent(`Report reel ${slug}`)}`} className="mt-2 block text-center text-[12px] text-muted underline underline-offset-4 hover:text-ink">
+        Report this reel
+      </a>
     </div>
   );
 }

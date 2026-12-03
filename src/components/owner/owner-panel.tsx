@@ -887,6 +887,26 @@ function OpenAccess({ on, onChange }: { on: boolean; onChange: () => void }) {
       >
         {on ? "Put the walls back up" : "Take the walls down"}
       </button>
+      <div className="mt-5 border-t border-line pt-4">
+        <div className="text-[14px] font-semibold text-ink">Take down a share link</div>
+        <p className="mt-1 text-[13px] text-muted">For a reported reel: paste its link (unspool.cc/r/...). It stops working straight away.</p>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={async () => {
+            const link = window.prompt("Paste the share link to take down");
+            if (!link?.trim()) return;
+            setBusy(true);
+            const b = (await post({ action: "revoke_share", slug: link.trim() })) as { revoked?: number } | null;
+            setBusy(false);
+            if (b) toast(b.revoked ? "Link taken down" : "That link was already off (or doesn't exist)");
+          }}
+          className="mt-2 border border-coral px-4 py-2 text-[14px] text-coral"
+          data-testid="revoke-share"
+        >
+          Take down a link
+        </button>
+      </div>
     </section>
   );
 }

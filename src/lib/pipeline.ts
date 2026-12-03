@@ -227,7 +227,7 @@ export async function processDocument(documentId: string) {
     // Pay for it: one credit per planned reel on paid tiers (as many as are left), reel 1 on free.
     // Reels past what was paid for stay locked and are never generated until unlocked.
     // Owner test mode: reel 1 only (no credits spent); "Make next reel" in the owner panel funds one more at a time.
-    const funded = doc.test_mode ? 1 : doc.unlocked ? plan.reels.length : await fundPlannedDocument(documentId, ent, plan.reels.length);
+    const funded = doc.test_mode ? 1 : doc.unlocked ? plan.reels.length : await fundPlannedDocument(documentId, ent, plan.reels.length, doc.ip_hash);
     if (doc.test_mode) await db.from("documents").update({ credit_reels: 1, unlocked: false }).eq("id", documentId);
     if (doc.unlocked) await db.from("documents").update({ credit_reels: funded }).eq("id", documentId);
     if (funded === 0) {

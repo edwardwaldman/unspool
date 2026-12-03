@@ -84,7 +84,7 @@ function current(): Visit | null {
   } catch {
     // Private mode or blocked storage: a visit per page load is fine.
   }
-  visit = { id: crypto.randomUUID(), start: Date.now(), landing: landingPath(), referrer: document.referrer.slice(0, 300) };
+  visit = { id: crypto.randomUUID(), start: Date.now(), landing: landingPath(), referrer: referrerOrigin() };
   try {
     sessionStorage.setItem(KEY, JSON.stringify(visit));
   } catch {}
@@ -109,4 +109,16 @@ export function flush() {
   const sent = navigator.sendBeacon?.("/api/track", new Blob([body], { type: "application/json" }));
   if (!sent) void fetch("/api/track", { method: "POST", body, keepalive: true, headers: { "content-type": "application/json" } }).catch(() => undefined);
   if (queue.length) flush();
+}
+
+/**
+ * Where the visit came from, as an origin only ("https://www.google.com"): a full referrer URL can carry another
+ * site's private path and query string (a search, a reset link, a session id), which the visit log kept for 90 days.
+ */
+function referrerOrigin() {
+  try {
+    return document.referrer ? new URL(document.referrer).origin.slice(0, 300) : "";
+  } catch {
+    return "";
+  }
 }

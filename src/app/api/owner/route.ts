@@ -8,6 +8,7 @@ import { stripeAccount, wrongStripeAccount } from "@/lib/stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { STEP_UP_MESSAGE, markOwnerDevice, ownerAudit, ownerNeedsUnlock, ownerStepUp } from "@/lib/owner-passkey";
 import { deleteAccount } from "@/lib/account-delete";
+import { unsubscribedSet, unsubscribeUrl } from "@/lib/unsubscribe";
 import { getViewer } from "@/lib/viewer";
 import { lookupVisits, visitAnalytics } from "@/lib/visits";
 
@@ -76,7 +77,7 @@ async function accountEmails() {
   return out;
 }
 
-const ACCOUNT_FOOTER = "You're getting this because you have an Unspool account. To stop these emails, reply with \"unsubscribe\" or write to hello@unspool.cc.";
+const ACCOUNT_FOOTER = "You're getting this because you have an Unspool account. Unsubscribe:";
 
 /** The panel's data, or with ?lookup=<ip or email, or part of one> the IP ↔ email lookup. */
 export async function GET(req: Request) {
@@ -179,7 +180,7 @@ export async function GET(req: Request) {
   });
 }
 
-type Body = { action?: string; userId?: string; tier?: string; on?: boolean; to?: string; subject?: string; message?: string; audience?: string; confirm?: string };
+type Body = { action?: string; userId?: string; tier?: string; on?: boolean; to?: string; subject?: string; message?: string; audience?: string; confirm?: string; slug?: string };
 
 /**
  * { action: "plan", userId, tier } · { action: "delete", userId } · { action: "open_access", on } ·
@@ -195,13 +196,14 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Body;
   const db = adminClient();
   // Anything that changes the site or someone's account needs a fresh confirmation, and is logged.
-  const CHANGES = ["open_access", "broadcast", "plan", "delete"];
+  const CHANGES = ["open_access", "broadcast", "plan", "delete", "revoke_share"];
   if (CHANGES.includes(body.action ?? "")) {
     if (!(await ownerStepUp(me.realUserId!))) return error(403, STEP_UP_MESSAGE, { code: "step_up" });
     await ownerAudit(me.realUserId, body.action!, body.userId ?? null, {
       ...(body.action === "open_access" ? { on: body.on } : {}),
       ...(body.action === "plan" ? { tier: body.tier } : {}),
       ...(body.action === "broadcast" ? { audience: body.audience, subject: body.subject?.slice(0, 200) } : {}),
+      ...(body.action === "revoke_share" ? { slug: body.slug?.slice(0, 200) } : {}),
     });
   }
 
@@ -269,12 +271,27 @@ export async function POST(req: Request) {
     if (!subject || !message) return error(400, "Write a subject and a message");
     if (body.audience !== "updates" && body.audience !== "everyone") return error(400, "Pick an audience");
     const list = (await accountEmails()).filter((a) => body.audience === "everyone" || a.updates);
-    const to = [...new Set(list.map((a) => a.email.toLowerCase()))];
+    const off = await unsubscribedSet();
+    const to = [...new Set(list.map((a) => a.email.toLowerCase()))].filter((t) => !off.has(t));
     if (!to.length) return error(400, "Nobody to send to");
-    const mail = compose(subject, message, ACCOUNT_FOOTER);
-    const { sent, errors } = await sendBatch(to.map((t) => ({ to: t, ...mail })));
+    // Each message carries its own working unsubscribe link (footer and one-click header).
+    const { sent, errors } = await sendBatch(
+      to.map((t) => {
+        const link = unsubscribeUrl(t);
+        return { to: t, ...compose(subject, message, `${ACCOUNT_FOOTER} ${link}`), unsubscribe: link };
+      }),
+    );
     if (!sent) return error(502, `Nothing was sent: ${errors[0] ?? "unknown error"}`);
     return json({ ok: true, sent, failed: to.length - sent, errors: errors.slice(0, 3) });
+  }
+
+  // Take a public share link down (a reported scam or abuse page): it 404s at once, its media within minutes.
+  if (body.action === "revoke_share") {
+    const slug = (body.slug ?? "").trim().replace(/^.*\/r\//, "").replace(/[/?#].*$/, "");
+    if (!/^[A-Za-z0-9_-]{8,16}$/.test(slug)) return error(400, "Paste the link or its code");
+    const { data, error: e } = await db.from("reel_shares").update({ revoked_at: new Date().toISOString() }).eq("id", slug).is("revoked_at", null).select("id");
+    if (e) return error(500, "Couldn't take it down");
+    return json({ ok: true, revoked: data?.length ?? 0 });
   }
 
   if (!body.userId || !/^[0-9a-f-]{36}$/i.test(body.userId)) return error(400, "Pick an account");

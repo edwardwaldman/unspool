@@ -78,4 +78,17 @@ async function sweepOrphanFiles() {
       if (paths.length) await db.storage.from(bucket).remove(paths);
     }
   }
+  // Uploaded originals ({docId}/source.ext, one level): a file sent through a signed upload link after its document
+  // was deleted landed here and was never removed (uploads were only swept from the audio and video buckets).
+  const { data: folders } = await db.storage.from("documents").list("", { limit: 1000 });
+  const ids = (folders ?? []).map((f) => f.name).filter((n) => /^[0-9a-f-]{36}$/i.test(n));
+  if (!ids.length) return;
+  const { data: docs } = await db.from("documents").select("id").in("id", ids);
+  const alive = new Set((docs ?? []).map((d) => d.id as string));
+  for (const id of ids) {
+    if (alive.has(id)) continue;
+    const { data: files } = await db.storage.from("documents").list(id, { limit: 100 });
+    const paths = (files ?? []).filter((f) => !(f.created_at && Date.parse(f.created_at) > hourAgo)).map((f) => `${id}/${f.name}`);
+    if (paths.length) await db.storage.from("documents").remove(paths);
+  }
 }

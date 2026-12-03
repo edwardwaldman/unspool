@@ -53,7 +53,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/reels/[id]/shar
     .limit(1)
     .maybeSingle<ShareRow>();
   if (existing) {
-    if (showTitle !== undefined && showTitle !== existing.show_title) {
+    if (showTitle !== undefined && showTitle !== existing.show_title && !(showTitle && a.doc.sensitive)) {
       await db.from("reel_shares").update({ show_title: showTitle }).eq("id", existing.id);
       existing.show_title = showTitle;
     }
@@ -66,7 +66,8 @@ export async function POST(req: Request, ctx: RouteContext<"/api/reels/[id]/shar
   if ((count ?? 0) >= SHARE_DAILY_LIMIT) return error(429, "That's a lot of links today. Try again tomorrow.");
 
   for (let attempt = 0; attempt < 3; attempt++) {
-    const row = { id: newSlug(), reel_id: a.reel.id, document_id: a.doc.id, user_id: userId, show_title: showTitle ?? true };
+    // The title is off unless asked for, and never for a document the planner marked sensitive.
+    const row = { id: newSlug(), reel_id: a.reel.id, document_id: a.doc.id, user_id: userId, show_title: a.doc.sensitive ? false : (showTitle ?? false) };
     const { data, error: insErr } = await db.from("reel_shares").insert(row).select("*").single<ShareRow>();
     if (data) return json({ share: toSummary(data) }, { status: 201 });
     if (insErr?.code !== "23505") break; // only retry slug collisions
