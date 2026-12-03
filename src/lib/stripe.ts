@@ -262,7 +262,10 @@ async function guardTrial(sub: Stripe.Subscription, userId: string): Promise<boo
   }
   const card = await cardFingerprint(sub);
   if (card === undefined) return end("couldn't check the card");
-  if (!card) return end("trial needs a card");
+  // Nothing to fingerprint (no Cash App buyer ID yet, or another method): the trial runs, and one per account still
+  // holds. Checkout offers Cash App Pay as well as cards, and ending those trials on the spot charged people the
+  // moment they started a "free" trial.
+  if (!card) return false;
   const { error } = await db.from("trial_cards").insert({ fingerprint: card, user_id: userId, subscription_id: sub.id });
   if (!error) return false;
   if (error.code !== "23505") return end("card check failed");
@@ -270,7 +273,10 @@ async function guardTrial(sub: Stripe.Subscription, userId: string): Promise<boo
   return !first || first.user_id !== userId ? end("second trial on this card") : false;
 }
 
-/** The subscription's card fingerprint; null when it isn't a card, undefined when it couldn't be looked up. */
+/**
+ * What identifies the payer across accounts: the card's fingerprint, or Cash App's buyer ID for Cash App Pay (kept in
+ * the same one-trial table, prefixed). Null when there's neither, undefined when it couldn't be looked up.
+ */
 async function cardFingerprint(sub: Stripe.Subscription, tries = 2): Promise<string | null | undefined> {
   const stripe = getStripe();
   try {
@@ -282,7 +288,8 @@ async function cardFingerprint(sub: Stripe.Subscription, tries = 2): Promise<str
       const def = "deleted" in c && c.deleted ? null : c.invoice_settings?.default_payment_method;
       pm = typeof def === "string" ? await stripe.paymentMethods.retrieve(def) : (def ?? null);
     }
-    return pm?.card?.fingerprint ?? null;
+    if (pm?.card?.fingerprint) return pm.card.fingerprint;
+    return pm?.cashapp?.buyer_id ? `cashapp:${pm.cashapp.buyer_id}` : null;
   } catch (err) {
     // One more try before failing closed: a blip at Stripe mustn't end someone's honest trial.
     if (tries > 1) return cardFingerprint(sub, tries - 1);
