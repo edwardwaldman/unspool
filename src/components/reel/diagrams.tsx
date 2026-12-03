@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { compileExpr } from "@/lib/expr";
 import type { GraphVisual, Mood, Visual } from "@/lib/schema";
 import { CompareVisual, SpecimenVisual, SwatchVisual, TypesetVisual } from "./design-visuals";
@@ -253,10 +253,31 @@ export function EquationHeader({ v, progress }: { v: Extract<Visual, { type: "eq
   const sides = eq > 0 && eq < v.expr.length - 1 ? [v.expr.slice(0, eq).trim(), v.expr.slice(eq + 1).trim()] : [v.expr];
   const eqLength = sides.some((x) => fraction(x)) ? sides.reduce((n, x) => n + partLength(x), 0) + 2 * (sides.length - 1) : longest(eqLines(v.expr));
   const show = (at: number) => ({ initial: false as const, animate: progress >= at ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }, transition: { duration: 0.35 } });
+  // The size from the character count is only a first guess: maths is mostly narrow glyphs (f, (, ), ′), so
+  // "f′(c) = f(b) − f(a) over b − a" came out at 31 px using half the width, the beat's key picture small beside empty
+  // space. Measured once drawn (and when the frame or the fonts change), it's resized to fill the width.
+  const wrap = useRef<HTMLDivElement>(null);
+  const eqBox = useRef<HTMLDivElement>(null);
+  const [fitPx, setFitPx] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const box = wrap.current, el = eqBox.current;
+    if (!box || !el) return;
+    const measure = () => {
+      const pad = parseFloat(getComputedStyle(box).paddingLeft) * 2;
+      const room = box.clientWidth - pad, w = el.offsetWidth, now = parseFloat(getComputedStyle(el).fontSize);
+      if (room > 0 && w > 0 && now > 0) setFitPx(Math.round(Math.max(16, Math.min(54, (now * room * 0.92) / w)) * 2) / 2);
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [v.expr]);
   return (
-    <div className="flex w-full flex-col items-center px-4 text-center" data-testid="equation">
+    <div ref={wrap} className="flex w-full flex-col items-center px-4 text-center" data-testid="equation">
       {v.label && <motion.div {...show(0)} className={`rounded-full px-3.5 py-1 text-[15px] uppercase tracking-[0.06em] ${bold}`} style={{ color: PINK, background: "color-mix(in srgb, #ff4f9a 16%, transparent)" }}>{v.label}</motion.div>}
       <motion.div
+        ref={eqBox}
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
@@ -264,7 +285,7 @@ export function EquationHeader({ v, progress }: { v: Extract<Visual, { type: "eq
         // line ("f′(c) =" beside "f(b) − f(a)" over "b − a"), else a long expression breaks at its "=" into two lines,
         // each sized to fit on one line, so it all stays big.
         className={`mt-3 flex flex-col items-center leading-[1.15] ${bold}`}
-        style={{ color: "#2fd6ff", fontSize: `min(48px, ${(84 / Math.max(6, eqLength * 0.56)).toFixed(2)}cqw)`, textShadow: "0 0 18px rgba(47,214,255,.35)" }}
+        style={{ color: "#2fd6ff", fontSize: fitPx ? `${fitPx}px` : `min(48px, ${(84 / Math.max(6, eqLength * 0.56)).toFixed(2)}cqw)` }}
       >
         {sides.some((x) => fraction(x)) ? (
           <span className="flex items-center gap-[0.25em]">
