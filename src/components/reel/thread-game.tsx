@@ -201,6 +201,8 @@ export function ThreadGame({
   };
   // Paused from outside (leaving full screen mid-round): never keep playing in a layout you didn't choose.
   useEffect(() => {
+    // An outside event (the exit button) drives this: syncing it into state is the point.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (pauseSignal) setMode((m) => (m === "play" ? "paused" : m));
   }, [pauseSignal]);
   // P, Escape or Space pause and resume; switching apps or tabs pauses by itself.
