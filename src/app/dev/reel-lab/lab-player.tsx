@@ -19,7 +19,7 @@ function tone(freq: number, seconds = 2.5) {
   return `data:audio/wav;base64,${btoa(bin)}`;
 }
 
-export function LabPlayer({ script, gate = false, multi = false, net = false }: { script: ReelScript; gate?: boolean; /** Three reels with tone "voices", to test that only one plays. */ multi?: boolean; /** Multi with signed-looking network URLs (re-signed every rebuild), served by the test's own route. */ net?: boolean }) {
+export function LabPlayer({ script, gate = false, multi = false, net = false, siblings = [] }: { script: ReelScript; gate?: boolean; /** Three reels with tone "voices", to test that only one plays. */ multi?: boolean; /** Multi with signed-looking network URLs (re-signed every rebuild), served by the test's own route. */ net?: boolean; /** The document's other reels (title and hook only), as the real spool sends them: the outro teases the next one. */ siblings?: { index: number; title: string; hook: string }[] }) {
   // ?multi=1 re-creates the reels every 2 s, like the spool page's polling while later reels are still being made.
   const [tick, setTick] = useState(0);
   useEffect(() => {
@@ -46,7 +46,8 @@ export function LabPlayer({ script, gate = false, multi = false, net = false }: 
       </div>
     );
   }
-  const spool = { ...SAMPLE_SPOOL, id: "lab", demo: false, title: script.title, totalReels: 1, freeReels: 1, reels: [{ id: "lab-1", index: script.index, title: script.title, hook: "", status: "ready" as const, locked: false, script }] };
+  const others = siblings.filter((r) => r.index !== script.index).map((r) => ({ id: `lab-s${r.index}`, index: r.index, title: r.title, hook: r.hook, status: "pending" as const, locked: true }));
+  const spool = { ...SAMPLE_SPOOL, id: "lab", demo: false, title: script.title, totalReels: Math.max(1, script.index, ...others.map((r) => r.index)), freeReels: 1, reels: [{ id: "lab-1", index: script.index, title: script.title, hook: "", status: "ready" as const, locked: false, script }, ...others] };
   return (
     <div style={{ height: "100dvh" }}>
       <Feed items={[{ key: "lab-1", spool, reel: spool.reels[0] }]} viewer={null} tab="doc" onPlayGate={gate ? () => alert("sign up") : undefined} />

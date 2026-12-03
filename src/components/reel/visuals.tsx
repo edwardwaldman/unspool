@@ -666,21 +666,52 @@ export function QuizCard({
   );
 }
 
-function OutroVisual({ outro, last }: { outro: ReelScript["outro"]; last: boolean }) {
+/** Content words of a line, for telling whether two lines say the same thing. */
+const contentWords = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, " ").split(/\s+/).filter((w) => w.length > 3);
+
+/**
+ * The next reel's planned hook as a teaser under its title ("Up next / The redd and spawning" gave no reason to swipe:
+ * the outro mostly reads the next title out). The hook is the planner's one-line preview of that reel, written from
+ * the document. Hidden when the outro's voice already says it, or it is only the title again.
+ */
+export function outroTeaser(hook: string | undefined, outro: ReelScript["outro"]): string | null {
+  const t = (hook ?? "").replace(/[*#^~]+/g, "").replace(/\s+/g, " ").trim();
+  const w = contentWords(t);
+  if (w.length < 3) return null;
+  const said = new Set([...contentWords(outro.say), ...contentWords(outro.next_title)]);
+  return w.filter((x) => said.has(x)).length / w.length >= 0.6 ? null : t;
+}
+
+function OutroVisual({ outro, last, teaser }: { outro: ReelScript["outro"]; last: boolean; teaser?: string | null }) {
   return (
-    <div className="relative flex flex-col items-center px-6 text-center">
+    // Room at the top for the share nudge, which sits over the top of the stage while the outro plays (it hid "Up next").
+    <div className="relative flex flex-col items-center px-6 pt-16 text-center">
       <span className="rounded-full bg-white/[0.12] px-3.5 py-1 font-hook text-[15px] font-extrabold text-white">{last ? "End of document" : "Up next"}</span>
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15, duration: 0.55, ease }}
-        className="relative mt-4 max-w-[320px] font-hook text-[46px] font-extrabold leading-[1.02] tracking-[-0.03em] text-thread [text-wrap:balance]"
+        // A size smaller with a teaser under it, so the card stays clear of the share nudge above it.
+        className={`relative mt-4 max-w-[320px] font-hook ${teaser && !last ? "text-[40px]" : "text-[46px]"} font-extrabold leading-[1.02] tracking-[-0.03em] text-thread [text-wrap:balance]`}
         style={TEXT_SHADOW}
       >
         {sentence(outro.next_title)}
       </motion.div>
+      {!last && teaser && (
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.45, ease }}
+          // The whole line (three lines cut "by two million ballots" off the 1936 poll); the clamp only stops a runaway.
+          className="relative mt-4 line-clamp-5 max-w-[300px] font-hook text-[19px] font-bold leading-[1.22] text-white [text-wrap:balance]"
+          style={TEXT_SHADOW}
+          data-testid="outro-teaser"
+        >
+          {teaser}
+        </motion.p>
+      )}
       {!last && (
-        <div className="relative mt-10 flex flex-col items-center text-white">
+        <div className={`relative ${teaser ? "mt-6" : "mt-10"} flex flex-col items-center text-white`}>
           {[0, 1].map((i) => (
             <motion.div
               key={i}
@@ -691,7 +722,8 @@ function OutroVisual({ outro, last }: { outro: ReelScript["outro"]; last: boolea
               <ChevronUp size={28} strokeWidth={2} />
             </motion.div>
           ))}
-          <div className="mt-2 text-[15px] font-semibold text-white/80">Swipe for the next reel</div>
+          {/* With a teaser the chevrons are enough (the voice says "Keep scrolling"), and the card stays big on short phones. */}
+          {!teaser && <div className="mt-2 text-[15px] font-semibold text-white/80">Swipe for the next reel</div>}
         </div>
       )}
     </div>
@@ -713,6 +745,8 @@ export type StageProps = {
   bare?: boolean;
   /** The beat's spoken line: a list lights each item as the voice says it. */
   say?: string;
+  /** The outro: the next reel's planned hook, shown under its title (see outroTeaser). */
+  teaser?: string | null;
 };
 
 /** One beat's motion graphic, centred and as large as the space allows, popping in and floating gently (as in the ads). The quiz is an interactive overlay (QuizCard), not part of the stage. */
@@ -766,7 +800,7 @@ export function VisualStage(props: StageProps) {
   );
 }
 
-function StageInner({ visual, script, progress, last, pulse = 0, say }: StageProps) {
+function StageInner({ visual, script, progress, last, pulse = 0, say, teaser }: StageProps) {
   switch (visual.type) {
     case "hook":
       return <HookVisual v={visual} pulse={pulse} progress={progress} />;
@@ -798,6 +832,6 @@ function StageInner({ visual, script, progress, last, pulse = 0, say }: StagePro
     case "quiz":
       return null;
     case "outro":
-      return <OutroVisual outro={script.outro} last={last} />;
+      return <OutroVisual outro={script.outro} last={last} teaser={teaser} />;
   }
 }

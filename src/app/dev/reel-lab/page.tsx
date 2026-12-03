@@ -12,11 +12,14 @@ export default async function ReelLab({ searchParams }: PageProps<"/dev/reel-lab
   const { file, raw, sample, gate, multi, net } = await searchParams;
   // ?sample=N plays the built-in sample reel N (no file needed); ?gate=1 shows it as a signed-out preview (play gate).
   const sampled = sample ? SAMPLE_SPOOL.reels.find((r) => r.index === Number(sample))?.script : undefined;
-  if (sampled) return <LabPlayer script={sampled} gate={gate === "1"} />;
+  if (sampled) return <LabPlayer script={sampled} gate={gate === "1"} siblings={SAMPLE_SPOOL.reels} />;
   const root = path.resolve("scripts/reel-lab/out");
   const target = path.resolve(root, String(file ?? ""));
   if (!file || !target.startsWith(root + path.sep) || !fs.existsSync(target)) notFound();
   const stored = JSON.parse(fs.readFileSync(target, "utf8")) as ReelScript;
+  // gen.ts saves the plan beside the reels: its titles and hooks stand in for the document's other reels.
+  const planFile = path.join(path.dirname(target), "plan.json");
+  const siblings = fs.existsSync(planFile) ? ((JSON.parse(fs.readFileSync(planFile, "utf8")) as { reels?: { index: number; title: string; hook: string }[] }).reels ?? []) : [];
   // ?raw=1 plays the script as stored; by default it goes through today's normalizer, like a freshly written reel.
-  return <LabPlayer script={raw ? stored : normalizeReelScript(stored, { maxBeats: 9 })} gate={gate === "1"} multi={multi === "1" || net === "1"} net={net === "1"} />;
+  return <LabPlayer script={raw ? stored : normalizeReelScript(stored, { maxBeats: 9 })} gate={gate === "1"} multi={multi === "1" || net === "1"} net={net === "1"} siblings={siblings} />;
 }
