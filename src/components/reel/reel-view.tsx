@@ -159,6 +159,7 @@ export function ReelView({
     });
     return () => cancelAnimationFrame(id);
   }, [nudgeable, nudge]);
+  const nudgeShown = nudge === "on" && active && !held && Boolean(onShare);
   const toggleMute = () => {
     setPrefs({ muted: !getPrefs().muted, autoMuted: false });
     // Inside the tap: unlock the clips on phones and carry on where it is (never restart the reel).
@@ -353,7 +354,9 @@ export function ReelView({
       {/* Under the top chip (z-10), which stays readable: the dim covered it too and the reel lost its name mid-quiz. */}
       {isQuiz && <div aria-hidden className="pointer-events-none absolute inset-0 z-[9] bg-black/40" />}
       {isQuiz && (
-        <div className="absolute left-3 z-20 flex items-center" style={{ right: GUTTER, top: below + 4, bottom: bottom + 20 }}>
+        // The share nudge drops in over the top of this area once the quiz is answered: the card moves down out of its
+        // way (on a short phone it covered the sticker and the verdict).
+        <div className="absolute left-3 z-20 flex items-center" style={{ right: GUTTER, top: below + (nudgeShown ? 70 : 4), bottom: bottom + 20 }}>
           <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} onAnswer={(i) => {
             pb.answer(i);
             // Teams progress: the server checks who's signed in and whether the answer is right
@@ -405,7 +408,7 @@ export function ReelView({
 
       {/* Share nudge */}
       <AnimatePresence>
-        {nudge === "on" && active && !held && onShare && (
+        {nudgeShown && onShare && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}

@@ -584,12 +584,15 @@ export function QuizCard({
             ))}
           </div>
         )}
-        <div className="flex items-center justify-between">
+        {/* The sticker and the verdict never squash each other: "⏰ Time's up" at 22 px beside the sticker didn't fit a
+            phone-width card, and both broke onto two lines on top of each other. Each stays on one line, and on a narrow
+            card the verdict drops under the sticker. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <motion.span
             initial={{ scale: 0, rotate: -20 }}
             animate={{ scale: 1, rotate: -4 }}
             transition={{ type: "spring", stiffness: 420, damping: 14, delay: 0.1 }}
-            className="inline-block rounded-full bg-thread px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-paper"
+            className="inline-block shrink-0 whitespace-nowrap rounded-full bg-thread px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-paper"
           >
             ⚡ Quick check
           </motion.span>
@@ -607,7 +610,7 @@ export function QuizCard({
               <span className="relative text-[14px] font-black tabular-nums" style={{ color: urgent ? "var(--coral)" : "#fff" }}>{secs}</span>
             </motion.span>
           ) : state.revealed ? (
-            <motion.span initial={{ opacity: 0, scale: 0.4, rotate: 8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 12 }} className="text-[22px] font-black leading-none" style={{ color: verdictColor, textShadow: "0 2px 12px rgba(0,0,0,.5)" }}>
+            <motion.span initial={{ opacity: 0, scale: 0.4, rotate: 8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 12 }} className="whitespace-nowrap text-[18px] font-black leading-none" style={{ color: verdictColor }}>
               {verdict}
             </motion.span>
           ) : null}
@@ -653,7 +656,7 @@ export function QuizCard({
           })}
         </div>
         {state.revealed && (
-          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mt-3.5 text-[15.5px] leading-snug text-white/85">
+          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mt-3.5 text-[15.5px] leading-snug text-white/85 [text-wrap:pretty]">
             {right && <span className="mr-1.5 font-black text-sage">+1 🧠</span>}
             <MarkedText text={quiz.explain} />
           </motion.p>
