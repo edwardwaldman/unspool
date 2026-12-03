@@ -42,8 +42,11 @@ the file automatically once they're back and signed in.
 2. **Supabase → Authentication → Sign In / Providers → Google**: enable it and paste the client ID
    and client secret from step 1.
 3. **Supabase → Authentication → URL Configuration**:
-   - Site URL: `https://unspool.cc`
-   - Redirect URLs: `https://unspool.cc/**` and `https://*.vercel.app/**` (preview deployments)
+   - Site URL: `https://www.unspool.cc`
+   - Redirect URLs: `https://www.unspool.cc/**` and `https://unspool.cc/**` only.
+   - **Never** add `https://*.vercel.app/**`: anyone can deploy a site on vercel.app, and Supabase would then send
+     sign-in codes and magic links to it, letting that site take over accounts. To test sign-in on a preview, add that
+     one preview's exact URL for the test and remove it afterwards.
 
 ## Confirm signup
 

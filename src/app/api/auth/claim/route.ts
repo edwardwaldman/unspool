@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { readAnonToken } from "@/lib/anon-token";
 import { ANON_COOKIE, REF_COOKIE, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { SHARE_SLUG } from "@/lib/shares";
@@ -14,7 +15,7 @@ export async function POST() {
   const viewer = await getViewer();
   if (!viewer.userId) return error(401, "Not signed in");
   const jar = await cookies();
-  const anon = jar.get(ANON_COOKIE)?.value;
+  const anon = await readAnonToken(jar.get(ANON_COOKIE)?.value);
   if (anon) {
     const { data } = await adminClient().from("documents").update({ user_id: viewer.userId, anon_token: null }).is("user_id", null).eq("anon_token", anon).select("id");
     if (data?.length) await attachAnonymousUpload(viewer.userId, await clientIpHash());

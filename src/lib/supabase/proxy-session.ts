@@ -1,13 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { newAnonToken, readAnonToken } from "../anon-token";
 import { ANON_COOKIE, REF_COOKIE } from "../config";
 
 /** Refresh the Supabase auth session and make sure every visitor has an anonymous session token. */
 export async function updateSession(request: NextRequest) {
+  // Only a cookie this server signed counts (an unsigned or forged one is replaced).
   let anon = request.cookies.get(ANON_COOKIE)?.value;
-  const newAnon = !anon;
-  if (!anon) {
-    anon = crypto.randomUUID();
+  const newAnon = !(await readAnonToken(anon));
+  if (newAnon) {
+    anon = (await newAnonToken()).value;
     request.cookies.set(ANON_COOKIE, anon);
   }
 
@@ -40,7 +42,7 @@ export async function updateSession(request: NextRequest) {
   if (newAnon) {
     // 30 days, not a year: signed-out uploads are deleted after 7, and the cookie is replaced at sign-in and sign-out,
     // so the next person on a shared browser doesn't inherit someone else's anonymous uploads.
-    response.cookies.set(ANON_COOKIE, anon, {
+    response.cookies.set(ANON_COOKIE, anon!, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",

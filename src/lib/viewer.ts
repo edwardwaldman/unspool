@@ -1,6 +1,7 @@
 import { networkOf } from "./network";
 import { isOwnerEmail } from "./owner";
 import { cookies, headers } from "next/headers";
+import { readAnonToken } from "./anon-token";
 import { ANON_COOKIE, supabaseConfigured } from "./config";
 import { adminClient } from "./supabase/admin";
 import { createClient } from "./supabase/server";
@@ -93,8 +94,7 @@ export function isSubscribed(profile: Profile | null) {
 export async function getViewer(): Promise<Viewer> {
   // The cookie is client-controlled: only accept the UUID the proxy issues, never arbitrary text that
   // could end up inside a PostgREST filter.
-  const rawAnon = (await cookies()).get(ANON_COOKIE)?.value;
-  const anonToken = rawAnon && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawAnon) ? rawAnon : null;
+  const anonToken = await readAnonToken((await cookies()).get(ANON_COOKIE)?.value);
   const out: Viewer = { userId: null, email: null, profile: null, anonToken, subscribed: false, isOwner: false, realUserId: null, realEmail: null, ownerUnlimited: false, ownerView: null };
   if (!supabaseConfigured) return out;
 

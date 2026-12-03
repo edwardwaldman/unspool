@@ -603,5 +603,6 @@ async function checkChunk(sample: string): Promise<{ allowed: true } | { allowed
   const verdict = /"allowed"\s*:\s*(true|false)/i.exec(out)?.[1]?.toLowerCase();
   if (verdict === "true") return { allowed: true };
   if (verdict === "false") return { allowed: false, category: (/"category"\s*:\s*"([^"]{1,80})/.exec(out)?.[1] ?? "content rules").slice(0, 80) };
-  throw new Error(`content check: unexpected reply: ${out.slice(0, 120)}`);
+  // Not the reply itself: it's model output about an uploaded document, and the error ends up in the owner's alerts.
+  throw new Error(`content check: unexpected reply (${out.length} characters)`);
 }

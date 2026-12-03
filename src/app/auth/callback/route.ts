@@ -3,6 +3,7 @@ import { attachAnonymousUpload } from "@/lib/usage";
 import { clientIpHash } from "@/lib/viewer";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { readAnonToken } from "@/lib/anon-token";
 import { ANON_COOKIE, NEXT_COOKIE, safeNextPath } from "@/lib/config";
 import { LINK_PENDING_COOKIE } from "@/lib/link-pending";
 import { adminClient } from "@/lib/supabase/admin";
@@ -68,7 +69,7 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
     : await supabase.auth.verifyOtp({ token_hash: p.tokenHash!, type: p.type! });
   if (error || !data.user) return fail(url, "auth", next);
 
-  const anon = jar.get(ANON_COOKIE)?.value;
+  const anon = await readAnonToken(jar.get(ANON_COOKIE)?.value);
   const userId = data.user.id;
   if (anon && claimAnon) {
     await adminClient()
