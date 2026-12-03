@@ -47,7 +47,9 @@ export function LaunchCard() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.25 } }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/55 px-6 backdrop-blur-[3px]"
+          // A solid backdrop: the app moves to the reels page behind the card part way through, and through the old
+          // see-through one you watched the page underneath change while it was still loading.
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-paper px-6"
           role="status"
           aria-live="polite"
           data-testid="launch-card"
