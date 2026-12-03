@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { BillingButton } from "@/components/shell/billing-button";
-import { approxMonthly, formatCents, FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, yearlySavingsPct, type Billing, type Tier } from "@/lib/plans";
+import { approxMonthly, formatCents, FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, maxWordsFor, PLANS, yearlySavingsPct, type Billing, type Tier } from "@/lib/plans";
 
 // The plan table, with a Yearly / Weekly switch. Yearly is the default and shows the discounted price per week;
 // switching to Weekly shows the full weekly price.
@@ -15,6 +15,7 @@ const no = "—";
 const ROWS: [string, (t: Tier) => string][] = [
   ["Reels", (t) => (t === "free" ? `1 document: reel 1, then 1 every ${FREE_REEL_INTERVAL_MIN} min (up to ${FREE_REELS_PER_DAY}/day)` : `${PLANS[t].credits.toLocaleString("en-US")} reel credits a week`)],
   ["Pages per document", (t) => `Up to ${PLANS[t].maxPages}`],
+  ["Words read per document", (t) => `Up to ${maxWordsFor(t).toLocaleString("en-US")}`],
   ["Every reel of a doc at once", (t) => (t === "free" ? no : yes)],
   ["Watermark on videos", (t) => (PLANS[t].watermark ? "Yes" : "None")],
   ["Share links", () => yes],
