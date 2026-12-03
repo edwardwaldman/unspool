@@ -66,8 +66,8 @@ export const PLANS: Record<Tier, PlanDef> = {
   ultra: {
     tier: "ultra",
     name: "Ultra",
-    priceCents: cents("PRICE_ULTRA_CENTS", 2299),
-    yearlyCents: cents("PRICE_ULTRA_YEARLY_CENTS", 94999),
+    priceCents: cents("PRICE_ULTRA_CENTS", 2999),
+    yearlyCents: cents("PRICE_ULTRA_YEARLY_CENTS", 149999),
     credits: 750,
     maxPages: 300,
     watermark: false,
