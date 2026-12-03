@@ -85,7 +85,10 @@ export function ThreadGame({
   rules,
   autoStart = true,
   onMode,
+  pauseSignal = 0,
 }: {
+  /** Bump to pause the round from outside (the Game page's exit-full-screen button). */
+  pauseSignal?: number;
   /** Told whenever a round starts, pauses or ends (the Game page hides its full-screen buttons mid-round). */
   onMode?: (mode: "idle" | "play" | "paused" | "over") => void;
   /** The loading screen starts by itself; the Game page waits for its Start button. */
@@ -196,6 +199,10 @@ export function ThreadGame({
     s.current.last = 0;
     setMode((m) => (m === "paused" ? "play" : m));
   };
+  // Paused from outside (leaving full screen mid-round): never keep playing in a layout you didn't choose.
+  useEffect(() => {
+    if (pauseSignal) setMode((m) => (m === "play" ? "paused" : m));
+  }, [pauseSignal]);
   // P, Escape or Space pause and resume; switching apps or tabs pauses by itself.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -477,7 +484,7 @@ export function ThreadGame({
         </button>
       )}
       {/* score */}
-      <div className="absolute left-3 top-2.5 font-mono text-[13px] text-white/80">
+      <div className="pointer-events-none absolute left-3 top-2.5 z-10 font-mono text-[13px] text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,.9)]">
         <span className="font-bold text-thread">{score}</span> {score === 1 ? "pt" : "pts"}{view.invincible && !rules ? <span className="ml-2 rounded-full bg-[#72c7ff]/20 px-1.5 text-[11px] font-semibold text-[#72c7ff]">invincible</span> : null}{best ? <span className="ml-2 text-white/45">best {Math.max(best, score)}</span> : null}
       </div>
       {(mode === "play" || mode === "paused") && (

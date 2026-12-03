@@ -39,14 +39,34 @@ export function GamePage() {
   const [gameMode, setGameMode] = useState<"idle" | "play" | "paused" | "over">("idle");
   const playingRef = useRef(false);
   const [vh, setVh] = useState(800);
+  // Full screen: the game's height is whatever is left above the bottom margin (measured, since that margin includes
+  // the phone's safe area, which only CSS knows).
+  const [fitH, setFitH] = useState(0);
+  const [pauseSignal, setPauseSignal] = useState(0);
+  const slot = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!big || !slot.current) return;
+    const el = slot.current;
+    const ro = new ResizeObserver(() => setFitH(el.clientHeight - parseFloat(getComputedStyle(el).paddingBottom || "0")));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [big]);
+  /** Leave full screen; a round in progress is paused first, so nothing is lost. */
+  const exitBig = () => {
+    if (playingRef.current) setPauseSignal((n) => n + 1);
+    setBig(false);
+  };
   useEffect(() => {
     const fit = () => setVh(window.innerHeight);
     fit();
     window.addEventListener("resize", fit);
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement | null)?.closest?.("input,textarea")) return;
-      // F goes into full screen any time, but only comes out of it while no round is running (pause first).
-      if (e.key === "f" || e.key === "F") setBig((b) => (b && playingRef.current ? b : !b));
+      // F goes in and out of full screen any time; a round in progress pauses when the layout changes.
+      if (e.key === "f" || e.key === "F") {
+        if (playingRef.current) setPauseSignal((n) => n + 1);
+        setBig((b) => !b);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => (window.removeEventListener("resize", fit), window.removeEventListener("keydown", onKey));
@@ -160,27 +180,35 @@ export function GamePage() {
           <span className="text-muted">{mode === "daily" ? "Fixed rules, your settings are paused" : "Using your settings"}</span>
         </div>
         {/* The same game element in both layouts, so going full screen never restarts the round */}
-        <div className={big ? "fixed inset-0 z-[70] flex flex-col bg-paper" : ""} data-testid={big ? "game-fullscreen" : undefined}>
+        {/* touch-none + overscroll-none: in full screen a drag anywhere moves the game, never the page behind it. */}
+        <div className={big ? "fixed inset-0 z-[70] flex touch-none flex-col overscroll-none bg-paper" : ""} data-testid={big ? "game-fullscreen" : undefined}>
           {big && (
-            // Mid-round the bar has no buttons, so a stray click can't knock you out; pause to get them back.
-            <div className={`flex h-14 shrink-0 items-center gap-2 px-4 ${gameMode === "play" ? "pointer-events-none" : ""}`}>
+            // Mid-round only the exit button stays: it pauses the round and leaves full screen (phones have no P key).
+            <div className="flex h-14 shrink-0 items-center gap-2 px-4" style={{ paddingTop: "env(safe-area-inset-top)" }}>
               <span className="text-[16px] font-semibold text-ink">{mode === "daily" ? "Today's challenge" : "Free play"}</span>
               {gameMode === "play" ? (
-                <span className="ml-auto text-[12.5px] text-muted">Pause (P) to exit full screen</span>
+                <button type="button" onClick={exitBig} aria-label="Exit full screen" className="ml-auto flex h-10 items-center gap-1.5 rounded-full bg-surface px-3.5 text-[13.5px] font-semibold text-ink" data-testid="game-exit-fullscreen-playing">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                  Exit
+                </button>
               ) : (
                 <>
                   <button type="button" onClick={() => setSettingsOpen(true)} aria-label="Game settings" className="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink">
                     <Settings size={20} strokeWidth={2} aria-hidden />
                   </button>
-                  <button type="button" onClick={() => setBig(false)} className="rounded-full bg-surface px-4 py-2 text-[14px] font-semibold text-ink hover:opacity-90" data-testid="game-exit-fullscreen">
+                  <button type="button" onClick={exitBig} className="rounded-full bg-surface px-4 py-2 text-[14px] font-semibold text-ink hover:opacity-90" data-testid="game-exit-fullscreen">
                     Exit full screen
                   </button>
                 </>
               )}
             </div>
           )}
-          <div className={big ? "mx-auto w-full max-w-[1000px] flex-1 px-3 pb-3" : ""}>
-            <ThreadGame key={mode} autoStart={false} onMode={setGameMode} height={big ? Math.max(320, vh - 56 - 12) : 420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className={big ? "" : "mt-2"} />
+          {/* Full screen keeps the bottom of the game well above the phone's home bar: the spool rides along the game's
+              bottom edge, and sliding it right at the screen's edge swiped the whole app away instead. */}
+          <div ref={slot} className={big ? "mx-auto min-h-0 w-full max-w-[1000px] flex-1 px-3" : ""} style={big ? { paddingBottom: "calc(env(safe-area-inset-bottom) + 36px)" } : undefined}>
+            <ThreadGame key={mode} autoStart={false} onMode={setGameMode} pauseSignal={pauseSignal} height={big ? Math.max(320, fitH || vh - 56 - 70) : 420} onOver={onOver} rules={mode === "daily" ? daily.rules : undefined} className={big ? "" : "mt-2"} />
           </div>
         </div>
         {!big && (
