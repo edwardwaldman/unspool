@@ -230,6 +230,49 @@ export type ReelScript = Omit<z.infer<typeof ReelScriptSchema>, "beats"> & { bea
 export type HighlightColor = z.infer<typeof ColorSchema>;
 export type Stat = z.infer<typeof StatSchema>;
 
+// ---- Quiz giveaways ----------------------------------------------------------------------------------------------
+// From the audit of stored reels: options written as "term, its explanation" ("Noncompetitive, it binds elsewhere",
+// "Kurzzeitstress, a short burst") hand the answer over, because the explanation restates the question's clue.
+
+/** The part after a separator that reads as a gloss: a definition or reason, not part of the answer itself. */
+const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+)$/i;
+
+/** Each option's answer part, when the options carry glosses ("Noncompetitive, it binds elsewhere" -> "Noncompetitive"). */
+export function quizHeads(options: string[]): { heads: string[]; glossed: boolean } {
+  const parts = options.map((o) => GLOSS.exec(o.trim()));
+  const glossed = parts.some(Boolean);
+  if (!glossed) return { heads: options, glossed: false };
+  const heads = options.map((o, i) => (parts[i]?.[1] ?? o).replace(/[\s,;:\u2014\u2013-]+$/, "").trim());
+  // Stripping must leave distinct, non-empty answers, or it isn't safe to do in place.
+  const ok = heads.every(Boolean) && new Set(heads.map((h) => h.toLowerCase())).size === heads.length;
+  return ok ? { heads, glossed: true } : { heads: options, glossed: false };
+}
+
+const STOP = new Set("about above after again also among because been before being below between both but by can could did does doing done down during each either every from have having here into its itself just like made make many more most much must near never next none not only other over same should since some such than that their them then there these they this those through under until upon very want was were what when where which while who whom whose why will with within without would your yours".split(" "));
+/** Content-word stems, for spotting an option that just repeats the question's wording. */
+function stems(t: string) {
+  return new Set(
+    t
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 4 && !STOP.has(w))
+      .map((w) => w.replace(/(ing|ed|es|s|ly)$/, "")),
+  );
+}
+
+/**
+ * The right option shares more of the question's words than any wrong one: a viewer can pick it by matching words,
+ * without having watched the reel (the problem the gloss stripping can't fix in place).
+ */
+export function quizEchoesQuestion(question: string, options: string[], answer: number): boolean {
+  const q = stems(question);
+  const overlap = options.map((o) => [...stems(o)].filter((w) => q.has(w)).length);
+  const right = overlap[answer] ?? 0;
+  const wrongMax = Math.max(0, ...overlap.filter((_, i) => i !== answer));
+  return right > 0 && right > wrongMax;
+}
+
 /** Post-validation sanity rules that JSON schema can't express. Returns a list of problems. */
 /**
  * Problems worth rewriting the whole script for (each rewrite costs the user 20-40 s of waiting). Anything that
@@ -246,8 +289,13 @@ export function reelScriptProblems(s: ReelScript): string[] {
   const opts = s.quiz.options.map((o) => o.trim());
   const lens = opts.map((o) => o.length);
   if (opts.length >= 2 && Math.max(...lens) > 30 && Math.max(...lens) > Math.min(...lens) * 2.2) problems.push("quiz options must be about the same length and form, so none stands out");
-  const reasons = opts.filter((o) => /\b(because|since|so that)\b/i.test(o)).length;
-  if (reasons > 0 && reasons < opts.length) problems.push("quiz: give every option the same form (no reasoning tacked onto only some options)");
+  // Glosses are stripped in place (normalizeReelScript); what's left must still not give itself away.
+  const { heads } = quizHeads(opts);
+  const reasons = heads.filter((o) => /\b(because|since|so that)\b/i.test(o)).length;
+  if (reasons > 0 && reasons < heads.length) problems.push("quiz: give every option the same form (no reasoning tacked onto only some options)");
+  if (quizEchoesQuestion(s.quiz.question, heads, s.quiz.answer)) {
+    problems.push("quiz: the right option repeats words from the question, so it can be picked without the reel. Describe the case in the question in different words from the answer, and make each option just the answer (a term, number or short phrase)");
+  }
   return problems;
 }
 
@@ -515,7 +563,9 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
   return {
     ...s,
     beats: repairVisuals({ beats, title: s.title }).beats,
-    quiz: { ...s.quiz, question: capSpeech(plain(s.quiz.question), 300), options: s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120)), explain: capSpeech(s.quiz.explain, 400) },
+    // Options are the answers only: a "term, explanation" option has its explanation dropped (it repeated the
+    // question's clue, so the quiz answered itself).
+    quiz: { ...s.quiz, question: capSpeech(plain(s.quiz.question), 300), options: quizHeads(s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120))).heads, explain: capSpeech(s.quiz.explain, 400) },
     // "Next:" was shown as a caption on its own; "Up next," reads as one spoken line.
     outro: { ...s.outro, say: capSpeech(s.outro.say.replace(/^\s*next\s*:\s*/i, "Up next, "), 300) },
     stats: s.stats.slice(0, 3).map((st) => ({ ...st, at_beat: Math.max(0, Math.min(beats.length - 1, st.at_beat)) })),
