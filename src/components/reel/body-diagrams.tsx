@@ -51,11 +51,15 @@ const bone = (d: string, f: string) => <path d={d} stroke={f} strokeWidth="3.4" 
  */
 const SPOTS: Partial<Record<Anatomy["parts"][number]["organ"], { test: RegExp; spot: Spot }[]>> = {
   bones: [
-    { test: /skull|cran|head|jaw|face|facial|teeth|tooth|socket/i, spot: { x: 100, y: 20, draw: (f) => bone(SKULL, f) } },
-    { test: /rib|chest|sternum|breastbone/i, spot: { x: 100, y: 112, draw: (f) => bone(RIBS, f) } },
-    { test: /spine|spinal|vertebra|backbone|\bback\b|cord/i, spot: { x: 100, y: 150, draw: (f) => bone(SPINE, f) } },
-    { test: /\barms?\b|hand|wrist|elbow|humerus|radius|ulna|finger/i, spot: { x: 63, y: 130, draw: (f) => bone(ARM_BONES, f) } },
-    { test: /\blegs?\b|thigh|femur|tibia|fibula|knee|shin|ankle|foot|feet|hip|pelvi/i, spot: { x: 88, y: 270, draw: (f) => bone(LEG_BONES, f) } },
+    { test: /skull|crani|\bhead\b|forehead|jaw|\bface\b|facial|teeth|tooth|eye sockets?|cheekbone/i, spot: { x: 100, y: 20, draw: (f) => bone(SKULL, f) } },
+    { test: /\bribs?\b|rib ?cage|chest|sternum|breastbone/i, spot: { x: 100, y: 112, draw: (f) => bone(RIBS, f) } },
+    { test: /spine|spinal|vertebra|backbone|\bback\b|\bcord\b/i, spot: { x: 100, y: 150, draw: (f) => bone(SPINE, f) } },
+    { test: /\barms?\b|\bhands?\b|wrist|elbow|humerus|radius|ulna|finger|collarbone|clavicle/i, spot: { x: 63, y: 130, draw: (f) => bone(ARM_BONES, f) } },
+    { test: /\blegs?\b|thigh|femur|tibia|fibula|knee|shin|ankle|\bfoot\b|\bfeet\b|\bhips?\b|pelvi|\btoes?\b/i, spot: { x: 88, y: 270, draw: (f) => bone(LEG_BONES, f) } },
+  ],
+  // The spinal cord (and its wrappings) is the cord down the back, not every nerve out to the hands and feet.
+  nerves: [
+    { test: /spinal|\bcord\b|mening|\bdura\b|arachnoid|\bpia\b|ligament/i, spot: { x: 100, y: 150, draw: (f) => <path d="M100 62v148" stroke={f} strokeWidth="4" strokeLinecap="round" fill="none" /> } },
   ],
   muscles: [
     { test: /quad|thigh|\blegs?\b|calf|calves|hamstring|glute|shin/i, spot: { x: 88, y: 248, draw: (f) => <g fill={f}><ellipse cx="88" cy="248" rx="8" ry="24" /><ellipse cx="112" cy="248" rx="8" ry="24" /></g> } },
@@ -272,8 +276,9 @@ export function CycleVisual({ v, progress }: { v: Cycle; progress: number }) {
             transition={{ type: "spring", stiffness: 300, damping: 22 }}
           >
             <span className="font-hook font-extrabold leading-[1.1]" style={{ fontSize: `${titleSize.toFixed(2)}cqw` }}>{sentenceCase(st.title)}</span>
-            {/* at 3.7 cqw a step's line under its name came out ~11 px on a phone, too small to read in passing */}
-            {st.sub && <span className="mt-[0.5cqw] text-[4.3cqw] font-semibold leading-tight opacity-85 [text-wrap:balance]">{st.sub}</span>}
+            {/* at 3.7 cqw a step's line under its name came out ~11 px on a phone, too small to read in passing (six
+                steps stay a touch smaller, so the pills round the loop keep clear of each other) */}
+            {st.sub && <span className={`mt-[0.5cqw] font-semibold leading-tight opacity-85 [text-wrap:balance] ${n >= 6 ? "text-[3.9cqw]" : "text-[4.3cqw]"}`}>{st.sub}</span>}
           </motion.div>
         );
       })}
