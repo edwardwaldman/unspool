@@ -41,7 +41,7 @@ function renewsEvery(sub: Stripe.Subscription): string {
 function confirmation(sub: Stripe.Subscription, endMs: number) {
   const hours = Math.max(1, Math.round((endMs - Date.now()) / 3_600_000));
   const message = [
-    "Your free trial of Unspool Plus has started.",
+    "Thanks for trying Unspool! Your free trial of Unspool Plus has started.",
     `It ends on ${when(endMs)} (in about ${hours} hour${hours === 1 ? "" : "s"}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
     "We'll email you again about 3 hours before your trial ends.",
     `To cancel, go to ${SITE}/profile and tap Manage subscription. If you cancel before the trial ends, you won't be charged anything.`,

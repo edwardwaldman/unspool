@@ -4,6 +4,7 @@ import { entitlementFor, unlockWithCredits } from "./credits";
 import { DOCUMENT_COLUMNS, type DocumentRow } from "./db-types";
 import { BILLING_INTERVAL, CURRENCY, isTier, PAID_TIERS, PLANS, priceFor, TIERS, TOPUP, type Billing, type Tier } from "./plans";
 import { adminClient } from "./supabase/admin";
+import { thankForInvoice, thankForTopup } from "./thank-you";
 import { trialNotices } from "./trial-notice";
 import { withStoredView, type Profile } from "./viewer";
 
@@ -329,6 +330,15 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
       { user_id: userId, document_id: documentId, kind, stripe_session_id: session.id, amount: session.amount_total, currency: session.currency },
       { onConflict: "stripe_session_id", ignoreDuplicates: true },
     );
+    // Paid at checkout (no trial): the thank-you, from the subscription's first invoice. invoice.paid sends it too; it
+    // goes once. A trial's $0 invoice is skipped: its thank-you comes with the first charge.
+    const invoiceId = typeof session.invoice === "string" ? session.invoice : session.invoice?.id;
+    if (invoiceId && (session.amount_total ?? 0) > 0) {
+      await getStripe()
+        .invoices.retrieve(invoiceId)
+        .then((inv) => invoicePaid(inv))
+        .catch((err) => console.error("[stripe] thank-you from checkout failed", session.id, err));
+    }
   }
 
   if (kind === "topup" && userId) {
@@ -342,6 +352,7 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
       { user_id: userId, document_id: documentId, kind, stripe_session_id: session.id, amount: session.amount_total, currency: session.currency },
       { onConflict: "stripe_session_id", ignoreDuplicates: true },
     );
+    await thankForTopup(userId, session.id, credits);
   }
 
   // Back on a document: spend what's now available on its locked reels.
@@ -358,6 +369,31 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
     }
   }
   return { fulfilled: true, kind, documentId };
+}
+
+/**
+ * A subscription invoice was paid: send the thank-you if this payment earns one (the subscription's first charge, or a
+ * charged plan change; never a renewal). Throws when the email failed to send, so Stripe retries the event.
+ */
+export async function invoicePaid(inv: Stripe.Invoice) {
+  if (!(inv.amount_paid > 0)) return;
+  const ref = inv.parent?.subscription_details?.subscription;
+  const subId = typeof ref === "string" ? ref : ref?.id;
+  if (!subId || !["subscription_create", "subscription_cycle", "subscription_update"].includes(inv.billing_reason ?? "")) return;
+  const stripe = getStripe();
+  const sub = await stripe.subscriptions.retrieve(subId);
+  let userId = sub.metadata?.user_id || null;
+  if (!userId) {
+    const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
+    const { data } = await adminClient().from("profiles").select("id").eq("stripe_customer_id", customerId).maybeSingle<{ id: string }>();
+    userId = data?.id ?? null;
+  }
+  if (!userId) return;
+  // First payment: no earlier invoice on this subscription took money (a trial's $0 invoice doesn't count).
+  const paid = await stripe.invoices.list({ subscription: subId, status: "paid", limit: 20 });
+  const earlier = paid.has_more || paid.data.some((i) => i.id !== inv.id && i.amount_paid > 0 && i.created <= inv.created);
+  const result = await thankForInvoice(inv, sub, tierForPrice(sub.items.data[0]?.price), userId, !earlier);
+  if (result === "failed") throw new Error(`thank-you email for ${inv.id} failed`);
 }
 
 /**

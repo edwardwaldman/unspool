@@ -1,6 +1,6 @@
 import type Stripe from "stripe";
 import { error } from "@/lib/http";
-import { fulfillCheckout, getStripe, revokePayment, syncSubscription } from "@/lib/stripe";
+import { fulfillCheckout, getStripe, invoicePaid, revokePayment, syncSubscription } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +27,10 @@ export async function POST(req: Request) {
     case "customer.subscription.deleted":
       // Events can arrive out of order or be retried late: mirror Stripe's current state, not the payload's.
       await syncSubscription(await getStripe().subscriptions.retrieve(event.data.object.id));
+      break;
+    // A subscription payment went through: the thank-you email, if it's the first charge or a charged plan change.
+    case "invoice.paid":
+      await invoicePaid(event.data.object);
       break;
     // Money taken back (a refund from the dashboard, or a chargeback): what it paid for stops.
     case "charge.refunded":

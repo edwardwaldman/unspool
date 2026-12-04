@@ -577,7 +577,7 @@ export default function TermsPage() {
             <li>Deleting the app or a bookmark from your phone, not using the Service, signing out or deleting a document does not cancel a subscription.</li>
           </ul>
           <LegalH3>Receipts and reminders</LegalH3>
-          <p>Stripe emails a receipt for each payment, and you can see your next renewal date, your payment history and your invoices in the billing portal at any time. Where the Law requires it, we will remind you before a yearly plan renews, and we will tell you about any change to the price or terms of your subscription before it applies to you (<See id="taxes" />, <See id="changes" />).</p>
+          <p>Stripe emails a receipt for each payment. After a new subscription, an upgrade or a top-up, we also send a thank-you email saying what you now have; it isn’t a receipt. You can see your next renewal date, your payment history and your invoices in the billing portal at any time. Where the Law requires it, we will remind you before a yearly plan renews, and we will tell you about any change to the price or terms of your subscription before it applies to you (<See id="taxes" />, <See id="changes" />).</p>
           <LegalH3>Price changes</LegalH3>
           <p>We may change the price of a plan. If we do, we will tell you in advance by email or in the app, and the new price will apply from your next Billing Period that starts after the notice (and after any notice period the Law requires). If you don’t want to pay the new price, you can cancel before it takes effect; if you don’t cancel, you agree to pay the new price.</p>
         </Section>
