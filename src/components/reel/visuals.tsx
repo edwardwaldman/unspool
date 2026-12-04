@@ -536,7 +536,10 @@ function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease }}
         className={`relative whitespace-nowrap font-hook font-extrabold tracking-[-0.04em] ${lines ? "leading-[0.98]" : "leading-none"}`}
-        style={{ color: c, fontSize: lines ? Math.min(76, Math.floor(290 / Math.max(wordEm(lines[0]), wordEm(lines[1])))) : Math.max(lengthSize >= 58 ? 40 : 34, oneLine), ...TEXT_SHADOW }}
+        // One line keeps its size by length unless it truly won't fit: the letter-width estimate runs about a fifth wide
+        // for figures (and this face is set tighter still), so capping at it alone shrank ordinary stats that fitted
+        // ("250 kph" from 76 to 69 px). Never bigger than the size by length.
+        style={{ color: c, fontSize: lines ? Math.min(76, Math.floor(290 / Math.max(wordEm(lines[0]), wordEm(lines[1])))) : Math.max(lengthSize >= 58 ? 40 : 34, Math.min(lengthSize, Math.floor(290 / (wordEm(value) * 0.88)))), ...TEXT_SHADOW }}
       >
         {lines ? (
           // Counts up only when the whole figure would: a long date split as "2 February" / "1850" counted its day up
