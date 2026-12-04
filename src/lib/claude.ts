@@ -386,6 +386,27 @@ export function placeQuizAnswer(s: ReelScript, random: () => number = Math.rando
   return { ...s, quiz: { ...s.quiz, options: moved, answer: target } };
 }
 
+const bare = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/**
+ * Two slips the writer still makes now and then, repaired in place: the explanation highlights a different name for
+ * the answer than the option the viewer tapped (it opens with the right option's own words instead), and a
+ * non-English reel's outro keeps the prompt's English "Up next:" / "Keep scrolling." around a line in its own language.
+ */
+export function tidyQuizAndOutro(s: ReelScript, language?: string): ReelScript {
+  let out = s;
+  const right = s.quiz.options[s.quiz.answer]?.trim().replace(/[.!?]+$/, "");
+  const lead = /^\s*\*([^*]+)\*/.exec(s.quiz.explain);
+  if (right && lead && bare(lead[1]) && !bare(right).includes(bare(lead[1])) && !bare(lead[1]).includes(bare(right))) {
+    out = { ...out, quiz: { ...out.quiz, explain: s.quiz.explain.replace(lead[0], `*${right}.*`) } };
+  }
+  if (language && !/^english$/i.test(language.trim()) && s.outro) {
+    const say = s.outro.say.replace(/^\s*up next\s*[:,.\-–—]\s*/i, "").replace(/\s*keep scrolling[.!]*\s*$/i, "").trim();
+    if (say && say !== s.outro.say.trim()) out = { ...out, outro: { ...out.outro, say: say.charAt(0).toLocaleUpperCase() + say.slice(1) } };
+  }
+  return out;
+}
+
 /** The owner's change request, with the current version for reference. */
 function editBrief(edit: { request: string; previous: ReelScript | null }) {
   const prev = edit.previous ? JSON.stringify({ headline: edit.previous.headline, beats: edit.previous.beats }).slice(0, 6000) : "";
@@ -441,7 +462,7 @@ Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edi
     maxTokens: 16000,
     validate: reelScriptProblems,
   });
-  const out = placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : input.quick ? 7 : 9 }));
+  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : input.quick ? 7 : 9 })), language);
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
