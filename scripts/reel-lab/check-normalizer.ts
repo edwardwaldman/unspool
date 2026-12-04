@@ -300,6 +300,7 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const opts = (o: string[]) => normalizeReelScript(script({ quiz: { question: "Which?", options: o, answer: 0, explain: "" } })).quiz.options;
   assert.deepEqual(opts(["Birds, including the owl", "Fish", "Frogs"]), ["Birds, including the owl", "Fish", "Frogs"]);
   assert.deepEqual(opts(["Open, during the day", "Shut", "Half open"]), ["Open, during the day", "Shut", "Half open"]);
+  assert.deepEqual(opts(["Rain, following the wind", "Snow", "Hail"]), ["Rain", "Snow", "Hail"]);
 }
 // Four facts joined by arrows are still facts on a fresh reel: a list, never numbered steps.
 {
@@ -307,12 +308,14 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const b = normalizeReelScript(script({ beats: [...script().beats, beat("The day it flew.", { type: "icons", arrow: true, items })] })).beats[3];
   assert.equal(b.visual.type, "list");
 }
-// A fresh chain that happens to be exactly 40 characters keeps its last term (only stored reels were cut there).
+// A fresh chain that happens to be exactly 40 characters keeps its last term when the line says it; a stored chain
+// cut there (re-normalized in the lab) still loses the fragment its line never says.
 {
   const expr = "Torch + Kettles + Water + Snacks + Ropes";
   assert.equal(expr.length, 40);
-  const b = normalizeReelScript(script({ beats: [...script().beats, beat("Pack it.", { type: "equation", label: "KIT", expr, note: "", ask: "" })] })).beats[3];
-  assert.deepEqual(labels(b), ["Torch", "Kettles", "Water", "Snacks", "Ropes"]);
+  const chain = (say: string, e: string) => labels(normalizeReelScript(script({ beats: [...script().beats, beat(say, { type: "equation", label: "KIT", expr: e, note: "", ask: "" })] })).beats[3]);
+  assert.deepEqual(chain("Pack a torch, kettles, water, snacks and ropes.", expr), ["Torch", "Kettles", "Water", "Snacks", "Ropes"]);
+  assert.deepEqual(chain("Pack everything you need.", "Paddles + Goggles + Whistle + Map + Kett"), ["Paddles", "Goggles", "Whistle", "Map"]);
 }
 // Rows of symbols are not blank rows.
 {

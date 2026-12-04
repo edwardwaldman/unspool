@@ -239,7 +239,7 @@ export type Stat = z.infer<typeof StatSchema>;
  * led by an -ing verb and its object ("Gravity, pulling the kite down") is one too; a list of
  * -ing words ("Swimming, cycling and running") is not.
  */
-const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+|(?!(?:during|including|excluding|according|regarding|concerning|following|considering|pending|barring)\b)[a-z]+ing\s+(?:the|a|an|its|their|his|her|to|from|into|through|across|with|by|on|in|out|up|down|away)\b.+)$/i;
+const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+|(?!(?:during|including|excluding|according|regarding|concerning)\b)[a-z]+ing\s+(?:the|a|an|its|their|his|her|to|from|into|through|across|with|by|on|in|out|up|down|away)\b.+)$/i;
 
 /** Each option's answer part, when the options carry glosses ("Lift, it pushes the kite up" -> "Lift"). */
 export function quizHeads(options: string[]): { heads: string[]; glossed: boolean } {
@@ -419,12 +419,15 @@ function unquote(x: string): string {
  * ran off both edges of the phone, and the writer's cut at 40 characters left half a word at the end ("+ Pad"). They
  * become a list (one row per term, lit as the voice names it), keeping at most 5; a term the old cut chopped goes.
  */
-export function chainList(v: Extract<Visual, { type: "equation" }>, stored = true): Extract<Visual, { type: "list" }> | null {
+export function chainList(v: Extract<Visual, { type: "equation" }>, say?: string): Extract<Visual, { type: "list" }> | null {
   if (/[=→←<>≤≥≠]/.test(v.expr)) return null;
   let terms = v.expr.split(/\s+\+\s+/).map((t) => t.trim());
   if (terms.length < 3 || !terms.every((t) => /^\p{L}[\p{L}'’ -]{0,24}$/u.test(t))) return null;
-  // Only a stored reel was cut at 40: a fresh chain that happens to be 40 long keeps its last term.
-  if (stored && v.expr.length === 40 && terms.length > 3) terms = terms.slice(0, -1);
+  // Stored reels were cut at 40, so their last term there is a fragment. Given the beat's line (fresh scripts, or a
+  // stored one re-normalized in the lab), a last term the line says as a whole word is real and stays.
+  const last = (terms[terms.length - 1] ?? "").toLowerCase();
+  const said = say !== undefined && ` ${plain(say).toLowerCase().replace(/[^\p{L}'’ -]+/gu, " ")} `.includes(` ${last} `);
+  if (v.expr.length === 40 && terms.length > 3 && !said) terms = terms.slice(0, -1);
   return { type: "list", title: v.label, items: terms.slice(0, 5).map((label) => ({ icon: "check" as const, label, color: "" })) };
 }
 
@@ -912,7 +915,7 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     if (v.type === "emoji") return { ...b, visual: { ...v, emoji: graphemes(v.emoji.trim() || "💡").slice(0, 4).join(""), title: clip(v.title, 40), caption: clip(v.caption, 40) } };
     if (v.type === "equation") {
       // A chain of words becomes a list before the 40-character cap can chop its last term.
-      const chain = chainList({ ...v, label: clip(v.label, 24) }, false);
+      const chain = chainList({ ...v, label: clip(v.label, 24) }, b.say);
       if (chain) return { ...b, visual: chain };
       return { ...b, visual: { ...v, label: clip(v.label, 24), expr: v.expr.slice(0, 40), note: clip(v.note, 80), ask: clip(v.ask, 40) } };
     }
