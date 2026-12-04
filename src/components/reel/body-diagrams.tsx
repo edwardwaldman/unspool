@@ -117,8 +117,10 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
     return side;
   });
   const blocks = v.parts.map((p) => {
-    const label = wrap(p.label.toUpperCase(), 10);
-    const note = p.note ? wrap(p.note, 15) : [];
+    // Short lines (8 capitals, 13 letters) keep most labels and notes at full size; only a single long word is
+    // made smaller to fit.
+    const label = wrap(p.label.toUpperCase(), 8);
+    const note = p.note ? wrap(p.note, 13) : [];
     const ls = fitSize(label, LABEL, CAPS_EM), ns = fitSize(note, NOTE, LOWER_EM);
     const ll = (LABEL_LINE * ls) / LABEL, nl = (NOTE_LINE * ns) / NOTE;
     return { label, note, ls, ns, ll, nl, h: label.length * ll + (note.length ? 4 + note.length * nl : 0) };
