@@ -115,11 +115,13 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   const tier = longest > 46 ? 2 : longest > 32 ? 1 : 0;
   // A word never broke inside a caption (each is its own box), so one longer than the caption is wide ran out past
   // both sides, under the side buttons and off the screen (an 18-letter term at full size). The size also fits the
-  // beat's longest word on one line (~0.56 em a letter in this face, measured, in the caption's width: the frame less
-  // 56 px each side, with room for the key-word pop), but never below 18 px for the whole beat: a word longer still
-  // breaks onto the next line instead of shrinking every caption to a whisper.
+  // beat's longest word on one line (0.6 em a letter: wide letters like w and m run past the ~0.53 average in this
+  // face, plus 0.8 em for the word's side margins and the key-word pop, in the caption's width: the frame less 56 px
+  // each side). Even a few px over and a hyphenated compound like "steam-driven" snaps at its hyphen into two lines.
+  // Never below 18 px for the whole beat: a word longer still breaks onto the next line instead of shrinking every
+  // caption to a whisper.
   const longWord = useMemo(() => Math.max(0, ...list.map((w) => [...w.text].length)), [list]);
-  const fit = longWord > 12 ? `, max(18px, calc((100cqw - 112px) / ${(longWord * 0.56 + 0.5).toFixed(2)}))` : "";
+  const fit = longWord > 12 ? `, max(18px, calc((100cqw - 112px) / ${(longWord * 0.6 + 0.8).toFixed(2)}))` : "";
   const SIZES = (variant === "spotlight" ? ["min(32px, 7.8cqw, 4.2cqh", "min(29px, 7.1cqw, 3.9cqh", "min(26px, 6.4cqw, 3.5cqh"] : ["min(30px, 7.2cqw, 3.9cqh", "min(27px, 6.6cqw, 3.6cqh", "min(25px, 6.1cqw, 3.3cqh"]).map((s) => `${s}${fit})`);
   const pClass = `text-center font-hook leading-[1.3] tracking-[-0.015em] text-white [text-wrap:balance] ${variant === "clean" ? "font-bold" : "font-extrabold"}`;
   // A key term of two or more words ("heat shield") is one term: inside it the usual gap, so it never reads as two
