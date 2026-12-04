@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 1024 1024">
+<title>Unspool</title>
+<rect width="1024" height="1024" fill="#0f1d18"/>
+<rect x="212" y="237" width="325" height="62.5" fill="#e9f0e4"/>
+<rect x="212" y="724.5" width="325" height="62.5" fill="#e9f0e4"/>
+<rect x="262" y="299.5" width="225" height="425" fill="#d3f05a"/>
+<rect x="262" y="399.5" width="225" height="25" fill="#0f1d18"/>
+<rect x="262" y="499.5" width="225" height="25" fill="#0f1d18"/>
+<rect x="262" y="599.5" width="225" height="25" fill="#0f1d18"/>
+<path d="M487 349.5 H687 V412" fill="none" stroke="#d3f05a" stroke-width="37.5"/>
+<rect x="587" y="412" width="225" height="375" fill="#e9f0e4"/>
+<path d="M662 512 L762 599.5 L662 687 Z" fill="#0f1d18"/>
+</svg>
