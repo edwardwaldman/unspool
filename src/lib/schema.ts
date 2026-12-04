@@ -234,8 +234,12 @@ export type Stat = z.infer<typeof StatSchema>;
 // From the audit of stored reels: options written as "term, its explanation" ("Noncompetitive, it binds elsewhere",
 // "Kurzzeitstress, a short burst") hand the answer over, because the explanation restates the question's clue.
 
-/** The part after a separator that reads as a gloss: a definition or reason, not part of the answer itself. */
-const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+)$/i;
+/**
+ * The part after a separator that reads as a gloss: a definition or reason, not part of the answer itself. A clause
+ * led by an -ing verb and its object ("Gravity, pulling the kite down") is one too; a list of
+ * -ing words ("Swimming, cycling and running") is not.
+ */
+const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+|[a-z]+ing\s+(?:the|a|an|its|their|his|her|to|from|into|through|across|with|by|on|in|out|up|down|away)\b.+)$/i;
 
 /** Each option's answer part, when the options carry glosses ("Noncompetitive, it binds elsewhere" -> "Noncompetitive"). */
 export function quizHeads(options: string[]): { heads: string[]; glossed: boolean } {

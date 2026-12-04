@@ -268,6 +268,12 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const odd = { type: "flow", steps: [{ icon: "check", sub: "no title" }, { icon: "check", title: "B", sub: "" }] } as unknown as Beat["visual"];
   assert.doesNotThrow(() => repairVisuals({ beats: [beat("A, then B.", odd), beat("x", { type: "compare", bad: { title: "X" }, good: { title: "Y", points: [] } } as unknown as Beat["visual"])] }));
 }
+// Reasoning tacked onto an option with an -ing clause goes (fresh reels); a list of -ing words stays.
+{
+  const opts = (o: string[]) => normalizeReelScript(script({ quiz: { question: "What lifts a kite?", options: o, answer: 0, explain: "*Wind.* It pushes up." } })).quiz.options;
+  assert.deepEqual(opts(["Wind", "Gravity, pulling the kite down", "The tail"]), ["Wind", "Gravity", "The tail"]);
+  assert.deepEqual(opts(["Swimming, cycling and running", "Rest", "Sleep"]), ["Swimming, cycling and running", "Rest", "Sleep"]);
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());
