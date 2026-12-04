@@ -14,14 +14,13 @@ function hashtags(doc: string) {
   // Only words that carry the topic ("Enzymes and their blockers" made "#enzymestheir", "Stress is your body's
   // reaction" made "#stressis"). Letters with accents are letters: dropping everything outside a-z broke words in
   // non-English titles ("Ľadovce" made "#adovce"). Two-letter words are joining words in most languages ("na", "la",
-  // "de", "en": "Mesto na rieke" made "#mestona"), unless written in capitals (AP, AI, EU) in a name that is not all
-  // capitals: reel titles are stored in capitals, and "MESTO NA RIEKE" still made "#mestona".
-  const shouting = !/\p{Ll}/u.test(doc);
-  const words = doc
-    .replace(/\.[a-z0-9]{2,5}$/i, "")
+  // "de", "en": "Mesto na rieke" made "#mestona"), unless written in capitals (AP, AI, EU). A name in all capitals is
+  // cased first the way it reads under the account, which keeps the known acronyms in capitals: "MESTO NA RIEKE"
+  // still made "#mestona", and dropping every two-letter word there made "AI TOOLS FOR KIDS" "#toolskids".
+  const words = sentenceCase(doc.replace(/\.[a-z0-9]{2,5}$/i, ""))
     .replace(/['’]s\b/gi, "")
     .split(/[^\p{L}\p{N}]+/u)
-    .filter((w) => [...w].length > 2 || (!shouting && w.length === 2 && /^\p{Lu}+$/u.test(w)))
+    .filter((w) => [...w].length > 2 || (w.length === 2 && /^\p{Lu}+$/u.test(w)))
     .map((w) => w.toLowerCase())
     .filter((w) => !STOP.test(w));
   const tag = [...words.slice(0, 2).join("")].slice(0, 20).join("");
