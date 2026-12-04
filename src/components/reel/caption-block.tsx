@@ -76,8 +76,8 @@ export function CaptionBlock({ title, docName, summary, sensitive, onOpenChange 
         ) : (
           <>
             {/* The reel's name (the hook is already the first thing said and shown; repeating it here on every
-                screen read as filler). Tap for the summary. */}
-            <span className="font-semibold">{sentenceCase(title)}</span> <span className="text-white/70">· tap for the summary</span> {hashtags(docName)}
+                screen read as filler). Tap for the summary. A comma, not a middle dot (none anywhere in the app). */}
+            <span className="font-semibold">{sentenceCase(title)}</span><span className="text-white/70">, tap for the summary</span> {hashtags(docName)}
           </>
         )}
       </button>

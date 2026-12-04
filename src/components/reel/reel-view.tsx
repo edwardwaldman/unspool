@@ -22,6 +22,7 @@ import { BeatPop, useDoubleTapHeart } from "./gimmicks";
 import { QuizCard, outroTeaser } from "./visuals";
 import { Sheet } from "../ui/sheet";
 import { MarkedText } from "../ui/marked-text";
+import { sentenceCase } from "./text";
 import { chime, thud, whoosh } from "./sfx";
 import { track } from "../analytics/track";
 
@@ -526,13 +527,14 @@ function ChipLabel({ doc, index }: { doc: string; index: number }) {
   );
 }
 
-/** The reel as text: its summary, the points it makes in order, and its quick-check question. */
+/** The reel as text: its summary, the points it makes in order, and its quick-check question. Its title is cased like
+ * the reel's name under the account (lower-casing every letter read "Dna", "Ai" and "egypt"). */
 function ReelSummary({ script, index, sensitive }: { script: ReelDTO["script"] & object; index: number; sensitive?: boolean }) {
   const points = script.beats.slice(1).map((b) => plainText(b.say)).filter(Boolean);
   return (
     <div className="max-h-[70dvh] overflow-y-auto" data-testid="reel-summary" onClick={(e) => e.stopPropagation()}>
       <div className="label">Reel {index} summary</div>
-      <h2 className="mt-1.5 font-display text-[22px] leading-[1.12] text-ink">{sentence(script.title)}</h2>
+      <h2 className="mt-1.5 font-display text-[22px] leading-[1.12] text-ink">{sentenceCase(script.title)}</h2>
       <p className="mt-3 text-[15.5px] leading-[1.5] text-ink/90">
         <MarkedText text={script.summary} />
       </p>
@@ -559,10 +561,6 @@ function ReelSummary({ script, index, sensitive }: { script: ReelDTO["script"] &
   );
 }
 
-function sentence(t: string) {
-  const s = t.toLowerCase();
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
 
 const RESUME_KEY = "unspool:reel-resume";
 /** The beat the reel on screen was on, kept for an hour in this tab (a reload, or the phone closing the tab). */

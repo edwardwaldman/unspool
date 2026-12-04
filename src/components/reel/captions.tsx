@@ -1,6 +1,6 @@
 "use client";
 
-import { COLOR_VAR, markupWords } from "@/lib/markup";
+import { COLOR_VAR, markupWords, type Word } from "@/lib/markup";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { ReelStyle } from "@/lib/reel-style";
 
@@ -29,6 +29,70 @@ const WEAK = new Set([
   "los", "las", "del", "con", "por", "para", "que", "una", "sus", "les", "des", "une", "der", "die", "das", "und", "den", "dem", "ein", "eine", "het", "een", "van", "voor", "met", "pri", "pre", "pod", "nad", "aby", "ako", "ale",
 ]);
 
+/**
+ * The beat's words cut into caption phrases (indexes into `list`).
+ * Whole phrases, not fragments: a sentence is one caption when it fits (up to ~9 words), else it's cut in two (or
+ * more) balanced halves at the best place: a comma near the middle, never after a little joining word, never
+ * leaving a scrap of under 3 words ("to pressure." on its own read as half a thought).
+ */
+/** A word that leans on the next one: a phrase, or a line, should never end on it. */
+function leans(raw: string) {
+  const w = raw.toLowerCase().replace(/[^\p{L}']/gu, "");
+  // A bare number leans on what follows it ("costs 25 / dollars" left the number without its unit).
+  if (WEAK.has(w) || /^\p{N}+(?:[.,]\p{N}+)*$/u.test(raw)) return true;
+  return !/[,;:—]["”')]*$/.test(raw) && w.length > 0 && [...w].length <= 2 && !/^\p{Lu}{2}$/u.test(raw.replace(/[^\p{L}]/gu, ""));
+}
+
+/**
+ * The phrase's words in unbreakable groups: a word that leans on the next is held to it, so a line never ends on
+ * "a" or "the" ("When you buy a / bond", "is a / bank" on a phone). Short pairs only, so a group always fits a line.
+ */
+export function lineGroups(list: Word[], ids: number[]): number[][] {
+  const out: number[][] = [];
+  ids.forEach((i, k) => {
+    const prev = out[out.length - 1];
+    const held = k > 0 && leans(list[ids[k - 1]].text) && prev.reduce((n, j) => n + list[j].text.length + 1, 0) + list[i].text.length <= 14;
+    if (held) prev.push(i);
+    else out.push([i]);
+  });
+  return out;
+}
+
+export function captionChunks(list: Word[]): number[][] {
+  const weak = (k: number) => leans(list[k].text);
+  // Never between two words of one key term ("heat | shield" split a marked term across two captions).
+  const inTerm = (k: number) => Boolean(list[k].color) && list[k + 1]?.color === list[k].color;
+  const len = (ids: number[]) => ids.reduce((n, k) => n + list[k].text.length + 1, 0);
+  const fits = (ids: number[]) => ids.length <= 11 && len(ids) <= 60;
+  const cut = (ids: number[]): number[][] => {
+    if (fits(ids) || ids.length < 6) return [ids];
+    let best = -1, score = Infinity;
+    for (let j = 3; j <= ids.length - 3; j++) {
+      const last = ids[j - 1];
+      if (weak(last) || inTerm(last)) continue;
+      const balance = Math.abs(len(ids.slice(0, j)) - len(ids.slice(j)));
+      const s = balance - (/[,;:—]$/.test(list[last].text) ? 60 : 0);
+      if (s < score) {
+        score = s;
+        best = j;
+      }
+    }
+    if (best < 0) best = Math.ceil(ids.length / 2);
+    return [...cut(ids.slice(0, best)), ...cut(ids.slice(best))];
+  };
+  const out: number[][] = [];
+  let sentence: number[] = [];
+  list.forEach((w, i) => {
+    sentence.push(i);
+    if (/[.!?]["”')]*$/.test(w.text)) {
+      out.push(...cut(sentence));
+      sentence = [];
+    }
+  });
+  if (sentence.length) out.push(...cut(sentence));
+  return out;
+}
+
 export function Captions({ text, words, fraction, variant = "spotlight", lit = false, onHeight }: {
   text: string;
   words: number[];
@@ -40,48 +104,7 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   onHeight?: (px: number) => void;
 }) {
   const list = useMemo(() => markupWords(text), [text]);
-  // Whole phrases, not fragments: a sentence is one caption when it fits (up to ~9 words), else it's cut in two (or
-  // more) balanced halves at the best place: a comma near the middle, never after a little joining word, never
-  // leaving a scrap of under 3 words ("to pressure." on its own read as half a thought).
-  const chunks = useMemo(() => {
-    const weak = (k: number) => {
-      const raw = list[k].text;
-      const w = raw.toLowerCase().replace(/[^\p{L}']/gu, "");
-      if (WEAK.has(w)) return true;
-      return !/[,;:—]["”')]*$/.test(raw) && w.length > 0 && [...w].length <= 2 && !/^\p{Lu}{2}$/u.test(raw.replace(/[^\p{L}]/gu, ""));
-    };
-    // Never between two words of one key term ("heat | shield" split a marked term across two captions).
-    const inTerm = (k: number) => Boolean(list[k].color) && list[k + 1]?.color === list[k].color;
-    const len = (ids: number[]) => ids.reduce((n, k) => n + list[k].text.length + 1, 0);
-    const fits = (ids: number[]) => ids.length <= 11 && len(ids) <= 60;
-    const cut = (ids: number[]): number[][] => {
-      if (fits(ids) || ids.length < 6) return [ids];
-      let best = -1, score = Infinity;
-      for (let j = 3; j <= ids.length - 3; j++) {
-        const last = ids[j - 1];
-        if (weak(last) || inTerm(last)) continue;
-        const balance = Math.abs(len(ids.slice(0, j)) - len(ids.slice(j)));
-        const s = balance - (/[,;:—]$/.test(list[last].text) ? 60 : 0);
-        if (s < score) {
-          score = s;
-          best = j;
-        }
-      }
-      if (best < 0) best = Math.ceil(ids.length / 2);
-      return [...cut(ids.slice(0, best)), ...cut(ids.slice(best))];
-    };
-    const out: number[][] = [];
-    let sentence: number[] = [];
-    list.forEach((w, i) => {
-      sentence.push(i);
-      if (/[.!?]["”')]*$/.test(w.text)) {
-        out.push(...cut(sentence));
-        sentence = [];
-      }
-    });
-    if (sentence.length) out.push(...cut(sentence));
-    return out;
-  }, [list]);
+  const chunks = useMemo(() => captionChunks(list), [list]);
 
   let current = 0;
   for (let i = 0; i < Math.min(words.length, list.length); i++) if (words[i] <= fraction) current = i;
@@ -93,10 +116,10 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   // A word never broke inside a caption (each is its own box), so one longer than the caption is wide ran out past
   // both sides, under the side buttons and off the screen (an 18-letter term at full size). The size also fits the
   // beat's longest word on one line (~0.56 em a letter in this face, measured, in the caption's width: the frame less
-  // 56 px each side, with room for the key-word pop), but never below 20 px for the whole beat: a word longer still
+  // 56 px each side, with room for the key-word pop), but never below 18 px for the whole beat: a word longer still
   // breaks onto the next line instead of shrinking every caption to a whisper.
   const longWord = useMemo(() => Math.max(0, ...list.map((w) => [...w.text].length)), [list]);
-  const fit = longWord > 12 ? `, max(20px, calc((100cqw - 112px) / ${(longWord * 0.56 + 0.5).toFixed(2)}))` : "";
+  const fit = longWord > 12 ? `, max(18px, calc((100cqw - 112px) / ${(longWord * 0.56 + 0.5).toFixed(2)}))` : "";
   const SIZES = (variant === "spotlight" ? ["min(32px, 7.8cqw, 4.2cqh", "min(29px, 7.1cqw, 3.9cqh", "min(26px, 6.4cqw, 3.5cqh"] : ["min(30px, 7.2cqw, 3.9cqh", "min(27px, 6.6cqw, 3.6cqh", "min(25px, 6.1cqw, 3.3cqh"]).map((s) => `${s}${fit})`);
   const pClass = `text-center font-hook leading-[1.3] tracking-[-0.015em] text-white [text-wrap:balance] ${variant === "clean" ? "font-bold" : "font-extrabold"}`;
   // A key term of two or more words ("heat shield") is one term: inside it the usual gap, so it never reads as two
@@ -130,9 +153,13 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
       <div ref={ghost} aria-hidden className="pointer-events-none invisible absolute inset-x-0 bottom-0">
         {chunks.map((c, k) => (
           <p key={k} className={pClass} style={{ fontSize: SIZES[tier] }}>
-            {c.map((i) => (
-              <span key={i} className={`${gap(i)} inline-block max-w-full [overflow-wrap:anywhere]`}>
-                {list[i].text}
+            {lineGroups(list, c).map((g) => (
+              <span key={g[0]} className={g.length > 1 ? "whitespace-nowrap" : undefined}>
+                {g.map((i) => (
+                  <span key={i} className={`${gap(i)} inline-block max-w-full [overflow-wrap:anywhere]`}>
+                    {list[i].text}
+                  </span>
+                ))}
               </span>
             ))}
           </p>
@@ -144,7 +171,9 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
       style={{ textShadow: variant === "clean" ? "0 1px 3px rgba(0,0,0,.7)" : variant === "spotlight" ? "0 0 2px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.75)" : "0 2px 0 rgba(0,0,0,.6)", fontSize: SIZES[tier] }}
       aria-live="off"
     >
-      {chunk.map((i) => {
+      {lineGroups(list, chunk).map((g) => (
+        <span key={g[0]} className={g.length > 1 ? "whitespace-nowrap" : undefined}>
+      {g.map((i) => {
         const w = list[i];
         const spoken = lit || i <= current;
         const isNow = !lit && i === current;
@@ -170,6 +199,8 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
           </span>
         );
       })}
+        </span>
+      ))}
     </p>
     </>
   );
