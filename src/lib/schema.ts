@@ -344,8 +344,10 @@ const EXAM_CLAIM = /\b(guaranteed|(?<!likely )on the (exam|test|final)|will be (
 // Letters spelled out for the voice ("Simple random (S R S)") read as an acronym on screen ("(SRS)"): three or more
 // spaced capitals, or two or more in brackets.
 const spelled = (x: string) => x.replace(/\(([A-Z](?: [A-Z])+)\)/g, (_, l: string) => `(${l.replace(/ /g, "")})`).replace(/\b[A-Z](?: [A-Z]){2,}\b/g, (l) => l.replace(/ /g, ""));
+// Zero-width marks vanish and any run of whitespace (a lone newline, a non-breaking space that kept a long label from
+// wrapping) becomes one plain space.
 function unmark<V>(v: V): V {
-  if (typeof v === "string") return spelled(v.replace(/#([^#\s][^#]*?)#/g, "$1").replace(/[*~^]+/g, "").replace(/\s{2,}/g, " ").trim()) as V;
+  if (typeof v === "string") return spelled(v.replace(/#([^#\s][^#]*?)#/g, "$1").replace(/[*~^]+/g, "").replace(/[​-‍⁠﻿]/g, "").replace(/\s+/g, " ").trim()) as V;
   if (Array.isArray(v)) return v.map(unmark) as V;
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "hex" || k === "color" ? x : unmark(x)])) as V;
   return v;
@@ -353,6 +355,121 @@ function unmark<V>(v: V): V {
 
 /** "BRAND" → "Brand" for a colour's name on its chip (mixed case is kept). */
 const sentenceTitle = (x: string) => (x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x).trim();
+
+/** A real hex colour in the form the player draws ("#0af" and "0AF" are "#00aaff"), or "" when it isn't one. */
+export function hexColor(x: string): string {
+  const m = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec((x ?? "").trim());
+  if (!m) return "";
+  return `#${(m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1]).toLowerCase()}`;
+}
+
+/** Letters and digits only, for telling whether two on-screen lines say the same thing. */
+const same = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+// A label is a phrase, not a sentence: one closing full stop ("Rights violated.") goes, unless it ends an
+// abbreviation ("etc.", "U.S.") or the label holds more than one sentence.
+const ABBR = /(?:\b(?:etc|inc|ltd|co|vs|approx|dr|mr|mrs|ms|st|no|jr|sr|min|max|fig|ca)|\b\p{L})\.$/iu;
+const unstop = (x: string) => (/[^.]\.$/.test(x) && !/[.!?]\s/.test(x) && !ABBR.test(x) ? x.slice(0, -1).trimEnd() : x);
+
+/**
+ * Siblings start the same way: a row in lower case beside rows that open with a capital ("Oxygen", "lipids") looked
+ * like a typo, since the player keeps lower case as written. Brand-style words ("iPhone") keep their case.
+ */
+function sameStart(xs: string[]): string[] {
+  // Most rows must open with a capital: one capital among lower-case rows is a name ("Britain", "I'm"), not a style.
+  const up = xs.filter((x) => /^\p{Lu}/u.test(x)).length;
+  const low = xs.filter((x) => /^\p{Ll}/u.test(x) && !/^\p{Ll}+\p{Lu}/u.test(x));
+  if (up < 2 || up <= low.length || !low.length) return xs;
+  return xs.map((x) => (low.includes(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x));
+}
+
+/** Rows with no text, or the same text twice, go (a blank row, a cheat sheet listing one thing twice). */
+function distinct<T>(xs: T[], text: (x: T) => string, min: number): T[] {
+  const seen = new Set<string>();
+  const out = xs.filter((x) => {
+    const k = same(text(x));
+    if (!k || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  return out.length >= min ? out : xs;
+}
+
+// A "key: value" row ("LAUNCH: 2026") is a fact, not a step, so a row of them never gets arrows between them
+// (unless the keys are the steps themselves: "STEP 1: MIX").
+const FACT_ROW = /^(?!(?:step|stage|phase|part|day|week|month|year|round|level)\b)[^:\d]{2,24}:\s*\S/i;
+// Speech bubbles wrapped in quote marks showed the marks inside the bubble.
+const QUOTED = /^\s*["“”„«»‘’']([\s\S]+)["“”„«»‘’']\s*$/;
+
+/**
+ * Words added up ("Need + Function + Form + Usability") are a chain of terms, not maths: drawn as an equation they
+ * ran off both edges of the phone, and the writer's cut at 40 characters left half a word at the end ("+ Per"). They
+ * become a list (one row per term, lit as the voice names it), keeping at most 5; a term the old cut chopped goes.
+ */
+export function chainList(v: Extract<Visual, { type: "equation" }>): Extract<Visual, { type: "list" }> | null {
+  if (/[=→←<>≤≥≠]/.test(v.expr)) return null;
+  let terms = v.expr.split(/\s+\+\s+/).map((t) => t.trim());
+  if (terms.length < 3 || !terms.every((t) => /^\p{L}[\p{L}'’ -]{0,24}$/u.test(t))) return null;
+  if (v.expr.length === 40 && terms.length > 3) terms = terms.slice(0, -1);
+  return { type: "list", title: v.label, items: terms.slice(0, 5).map((label) => ({ icon: "check" as const, label, color: "" })) };
+}
+
+/** Per-visual tidying that needs no line: safe on any stored reel, and running it twice changes nothing more. */
+function tidyVisual(v: Visual): Visual {
+  switch (v.type) {
+    case "list":
+    case "icons": {
+      const kept = distinct(v.items, (it) => it.label, v.type === "list" ? 2 : 1);
+      const labels = sameStart(kept.map((it) => unstop(it.label)));
+      const items = kept.map((it, i) => ({ ...it, label: labels[i], color: it.color ? hexColor(it.color) : "" }));
+      const arrow = v.type === "icons" && v.arrow && !items.some((it) => FACT_ROW.test(it.label));
+      return v.type === "list" ? { ...v, title: unstop(v.title), items } : { ...v, items, arrow };
+    }
+    case "flow": {
+      const kept = distinct(v.steps, (st) => st.title, 2);
+      const titles = sameStart(kept.map((st) => unstop(st.title)));
+      const subs = sameStart(kept.map((st) => st.sub));
+      return { ...v, steps: kept.map((st, i) => ({ ...st, title: titles[i], sub: subs[i] })) };
+    }
+    case "cycle": {
+      const kept = distinct(v.steps, (st) => st.title, 3);
+      const titles = sameStart(kept.map((st) => unstop(st.title)));
+      return { ...v, steps: kept.map((st, i) => ({ ...st, title: titles[i] })) };
+    }
+    case "split":
+      return { ...v, left: { ...v.left, title: unstop(v.left.title) }, right: { ...v.right, title: unstop(v.right.title) } };
+    case "compare": {
+      const side = (s: { title: string; points: string[] }) => ({ title: unstop(s.title), points: distinct(s.points, (p) => p, 1) });
+      const [bad, good] = [side(v.bad), side(v.good)];
+      const points = sameStart([...bad.points, ...good.points]);
+      return { ...v, bad: { ...bad, points: points.slice(0, bad.points.length) }, good: { ...good, points: points.slice(bad.points.length) } };
+    }
+    case "specimen":
+      // A label that only repeats the sample ("SAY IT" over "say it") said nothing: the sample's meaning, which was
+      // the note under it, takes the label's place.
+      return v.note.trim() && same(v.label) === same(v.text) ? { ...v, label: v.note, note: "" } : v;
+    case "people":
+      return { ...v, people: v.people.map((pp) => ({ ...pp, label: unstop(pp.label), says: QUOTED.exec(pp.says)?.[1]?.trim() ?? pp.says })) };
+    case "anatomy": {
+      const labels = sameStart(v.parts.map((p) => unstop(p.label)));
+      return { ...v, parts: v.parts.map((p, i) => ({ ...p, label: labels[i] })) };
+    }
+    case "stat":
+      // A "stat" with no figure in it ("UNLIMITED") is a word: drawn as a number it stayed on one line, too wide for the
+      // phone. It shows as a big word with the label under it.
+      return /\p{N}/u.test(v.value) ? { ...v, label: unstop(v.label) } : { type: "bigword", word: v.value, sub: v.label, color: v.color };
+    case "equation":
+      return chainList(v) ?? v;
+    case "swatch":
+      return { ...v, colors: v.colors.map((c) => ({ ...c, hex: hexColor(c.hex) || c.hex })) };
+    case "hook":
+      return { ...v, tag: unstop(v.tag) };
+    case "bigword":
+      return { ...v, word: unstop(v.word) };
+    default:
+      return v;
+  }
+}
 
 // Words a line puts between a list item and what it says about it ("Ribosomes? They build proteins", "sage for
 // buttons, and coral ..."): dropped from either end of the item's answer.
@@ -422,7 +539,7 @@ function repairBeat<B extends Beat>(beat: B): B {
   }
   // Two colours as a split ("BRAND #d3f05a" vs "ACCENT #0f1d18") were two icon cards, or in 3D a gold coin labelled
   // "BRAND D3F05A": the colours never showed. They are a two-colour swatch, drawn flat with the real colours.
-  const hexOf = (x: string) => /^\s*#?([0-9a-f]{6})\s*$/i.exec(x)?.[1]?.toLowerCase();
+  const hexOf = (x: string) => hexColor(x).slice(1) || undefined;
   if (v.type === "split" && hexOf(v.left.sub) && hexOf(v.right.sub)) {
     const colors = [v.left, v.right].map((side) => ({ hex: `#${hexOf(side.sub)}`, name: sentenceTitle(side.title), note: "" }));
     return { ...b, scene: b.scene ? { ...b.scene, objects: [] } : b.scene, visual: { type: "swatch", title: "", colors, focus: -1 } };
@@ -439,11 +556,13 @@ function repairBeat<B extends Beat>(beat: B): B {
   return b;
 }
 
-export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: string; quiz?: ReelScript["quiz"] }>(s: T): T {
+export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: string; quiz?: ReelScript["quiz"]; outro?: ReelScript["outro"] }>(s: T): T {
   // From the audit of every stored reel: voice marks leaked into 8 on-screen graphics ("#NOT ALL#") and into quiz
   // options ("~The limit of g of x is 6.~"). Visual-only, so it is safe on stored reels too. Options are read, not
   // heard: a stored "22 percent" shows as "22%" (that ran only for new reels).
-  s = { ...s, beats: s.beats.map((b) => (b.visual.type === "equation" || b.visual.type === "graph" ? b : { ...b, visual: unmark(b.visual) })), ...(s.quiz ? { quiz: { ...s.quiz, question: plain(s.quiz.question), options: s.quiz.options.map(option) } } : {}) };
+  s = { ...s, beats: s.beats.map((b) => ({ ...b, visual: tidyVisual(b.visual.type === "equation" || b.visual.type === "graph" ? b.visual : unmark(b.visual)) })), ...(s.quiz ? { quiz: { ...s.quiz, question: plain(s.quiz.question), options: s.quiz.options.map(option) } } : {}) };
+  // The next reel's title is read on the outro card, never heard: no voice marks on it.
+  if (s.outro) s = { ...s, outro: { ...s.outro, next_title: unmark(s.outro.next_title) } };
   const hook = s.beats[0]?.visual;
   // A hook tag that promises the exam ("GUARANTEED QUESTION" on a biology reel whose notes say nothing of the kind)
   // is a claim the reel can't back, and a generic one ("BIG NUMBER") says nothing; the reel's own title is always true
@@ -554,7 +673,7 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     const word = (w: string, sub = "") => ({ ...b, visual: { type: "bigword" as const, word: clip(w, 24) || "KEY IDEA", sub: clip(sub, 60), color: "primary" as const } });
     if (v.type === "list" || v.type === "icons") {
       // Colour items: keep a valid hex only.
-      const items = v.items.map((it) => ({ ...it, color: /^#?[0-9a-f]{6}$/i.test((it.color ?? "").trim()) ? `#${(it.color ?? "").trim().replace(/^#/, "").toLowerCase()}` : "" }));
+      const items = v.items.map((it) => ({ ...it, color: hexColor(it.color ?? "") }));
       Object.assign(v, { items });
     }
     if (v.type === "flow") return v.steps.length < 2 ? word(v.steps[0]?.title ?? "", v.steps[0]?.sub) : { ...b, visual: { ...v, steps: v.steps.slice(0, 4) } };
@@ -564,9 +683,9 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     if (v.type === "graph") return { ...b, visual: normalizeGraph(v) };
     if (v.type === "swatch") {
       const colors = v.colors
-        .map((c) => ({ ...c, hex: (/^#?([0-9a-f]{6})$/i.exec(c.hex.trim())?.[1] ?? "").toLowerCase(), name: clip(c.name, 18), note: clip(c.note, 32) }))
+        // Short hex ("#fff") is a real colour too: it was dropped, and white vanished from a palette.
+        .map((c) => ({ ...c, hex: hexColor(c.hex), name: clip(c.name, 18), note: clip(c.note, 32) }))
         .filter((c) => c.hex)
-        .map((c) => ({ ...c, hex: `#${c.hex}` }))
         .slice(0, 9);
       // No usable colours: a big word instead of an empty stage.
       if (!colors.length) return { ...b, visual: { type: "bigword" as const, word: clip(v.title, 24) || "COLOUR", sub: "", color: "primary" as const } };
@@ -594,7 +713,12 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
       return steps.length >= 3 ? { ...b, visual: { ...v, title: clip(v.title, 28), steps } } : { ...b, visual: { type: "flow" as const, steps: steps.map((st) => ({ ...st, icon: "repeat" as const })) } };
     }
     if (v.type === "emoji") return { ...b, visual: { ...v, emoji: [...(v.emoji.trim() || "💡")].slice(0, 4).join(""), title: clip(v.title, 40), caption: clip(v.caption, 40) } };
-    if (v.type === "equation") return { ...b, visual: { ...v, label: clip(v.label, 24), expr: v.expr.slice(0, 40), note: clip(v.note, 80), ask: clip(v.ask, 40) } };
+    if (v.type === "equation") {
+      // A chain of words becomes a list before the 40-character cap can chop its last term.
+      const chain = chainList({ ...v, label: clip(v.label, 24) });
+      if (chain) return { ...b, visual: chain };
+      return { ...b, visual: { ...v, label: clip(v.label, 24), expr: v.expr.slice(0, 40), note: clip(v.note, 80), ask: clip(v.ask, 40) } };
+    }
     return b;
   });
   // Short reels stay short: past the cap, keep the opening beats and the payoff (the last beat).
@@ -611,7 +735,7 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     // question's clue, so the quiz answered itself).
     quiz: { ...s.quiz, question: capSpeech(plain(s.quiz.question), 300), options: quizHeads(s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120))).heads, explain: capSpeech(s.quiz.explain, 400) },
     // "Next:" was shown as a caption on its own; "Up next," reads as one spoken line.
-    outro: { ...s.outro, say: capSpeech(s.outro.say.replace(/^\s*next\s*:\s*/i, "Up next, "), 300) },
+    outro: { ...s.outro, next_title: unmark(s.outro.next_title), say: capSpeech(s.outro.say.replace(/^\s*next\s*:\s*/i, "Up next, "), 300) },
     stats: s.stats.slice(0, 3).map((st) => ({ ...st, at_beat: Math.max(0, Math.min(beats.length - 1, st.at_beat)) })),
   };
 }

@@ -1,11 +1,30 @@
 // Reel lab: tiny checks for the normalizer's in-place repairs, each with a minimal input that used to come out wrong.
 //   npx tsx scripts/reel-lab/check-normalizer.ts
 import assert from "node:assert/strict";
-import { repairVisuals, type Beat } from "../../src/lib/schema";
+import { normalizeReelScript, repairVisuals, type Beat, type ReelScript } from "../../src/lib/schema";
 
 const beat = (say: string, visual: Beat["visual"]): Beat => ({ say, visual });
 const list = (title: string, labels: string[]): Beat["visual"] => ({ type: "list", title, items: labels.map((label) => ({ icon: "check", label, color: "" })) });
-const labels = (b: Beat) => (b.visual.type === "list" ? b.visual.items.map((it) => it.label) : []);
+const labels = (b: Beat) => (b.visual.type === "list" || b.visual.type === "icons" ? b.visual.items.map((it) => it.label) : []);
+/** One beat through the stored-reel repair (what the player runs on reels people already have). */
+const fix = (say: string, visual: Beat["visual"]) => repairVisuals({ beats: [beat(say, visual)] }).beats[0];
+/** A whole made-up script through the writer's normalizer (fresh reels only). */
+const script = (over: Partial<ReelScript> = {}): ReelScript => ({
+  index: 1,
+  title: "HOW KITES FLY",
+  headline: "",
+  summary: "",
+  stats: [],
+  beats: [
+    beat("Kites fly because the wind pushes up on them and the string holds them in place.", { type: "hook", icon: "wind", tag: "WHY KITES FLY", color: "primary" }),
+    beat("The wind is the engine of the kite, and you are the anchor at the other end.", { type: "bigword", word: "WIND", sub: "", color: "primary" }),
+    beat("A longer tail keeps the kite steady when the gusts get strong.", { type: "bigword", word: "TAIL", sub: "", color: "primary" }),
+  ],
+  quiz: { question: "What holds a kite in place?", options: ["The tail", "The string", "The wind"], answer: 1, explain: "*The string.* It anchors the kite." },
+  outro: { next_title: "BUILD YOUR OWN KITE", say: "Up next: the cheapest kite you can build. Keep scrolling." },
+  ...over,
+});
+const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
 
 // A cheat-sheet list whose line answers each item: every row gets its answer.
 {
@@ -34,6 +53,85 @@ const labels = (b: Beat) => (b.visual.type === "list" ? b.visual.items.map((it) 
 {
   const once = repairVisuals({ beats: [beat("Mitochondria? They make energy. Ribosomes? Build proteins.", list("", ["Mitochondria", "Ribosomes"]))] });
   assert.deepEqual(repairVisuals(once), once);
+}
+
+// Words added up are a list of terms, not maths; a term chopped by the old 40-character cut goes.
+{
+  const stored = fix("Pack the bag: map, torch, water, snacks, rope.", { type: "equation", label: "PACK LIST", expr: "Map + Torch + Water + Snacks + Rope + Hat", note: "", ask: "" });
+  assert.equal(stored.visual.type, "list");
+  assert.deepEqual(labels(stored), ["Map", "Torch", "Water", "Snacks", "Rope"]);
+  const cut = fix("Pack the bag.", { type: "equation", label: "", expr: "Compass + Blanket + Lantern + Mat + Knif", note: "", ask: "" });
+  assert.equal(cut.visual.type === "equation" ? "" : labels(cut).join(","), "Compass,Blanket,Lantern,Mat");
+  const fresh = normalizeReelScript(script({ beats: [...script().beats, beat("Pack it all.", { type: "equation", label: "KIT", expr: "Compass + Blanket + Lantern + Matches + Knife + Rope", note: "", ask: "" })] })).beats[3];
+  assert.deepEqual(labels(fresh), ["Compass", "Blanket", "Lantern", "Matches", "Knife"]);
+  // Real maths stays an equation.
+  assert.equal(fix("Add them.", { type: "equation", label: "", expr: "Water + Heat → Steam", note: "", ask: "" }).visual.type, "equation");
+  assert.equal(fix("Add them.", { type: "equation", label: "", expr: "a + b + c = 180°", note: "", ask: "" }).visual.type, "equation");
+}
+// A specimen label that only repeats its sample: the sample's meaning takes the label's place.
+{
+  const b = fix("Hola means hello.", { type: "specimen", label: "HOLA", text: "hola", style: "sans", note: "hello" });
+  assert.deepEqual(b.visual.type === "specimen" && [b.visual.label, b.visual.note], ["hello", ""]);
+  const keep = fix("Hola means hello.", { type: "specimen", label: "SAY HI", text: "hola", style: "sans", note: "hello" });
+  assert.deepEqual(keep.visual.type === "specimen" && [keep.visual.label, keep.visual.note], ["SAY HI", "hello"]);
+}
+// Facts in a row ("LAUNCH: 2030") get no arrows between them; real steps keep theirs.
+{
+  const facts = fix("It launches in 2030 and flies 9,000 km.", { type: "icons", arrow: true, items: [{ icon: "calendar", label: "LAUNCH: 2030", color: "" }, { icon: "globe", label: "9,000 KM", color: "" }] });
+  assert.equal(facts.visual.type === "icons" && facts.visual.arrow, false);
+  const steps = fix("Mix, bake, then cool.", { type: "icons", arrow: true, items: [{ icon: "check", label: "STEP 1: MIX", color: "" }, { icon: "check", label: "STEP 2: BAKE", color: "" }] });
+  assert.equal(steps.visual.type === "icons" && steps.visual.arrow, true);
+}
+// Blank rows and the same row twice go (as long as enough rows are left to be a list).
+{
+  assert.deepEqual(labels(fix("Bring a hat and a coat.", list("PACK", ["Hat", "Coat", "hat", " "]))), ["Hat", "Coat"]);
+  const flow = fix("Plan, then build.", { type: "flow", steps: [{ icon: "check", title: "PLAN", sub: "" }, { icon: "check", title: "PLAN", sub: "" }, { icon: "check", title: "BUILD", sub: "" }] });
+  assert.deepEqual(flow.visual.type === "flow" && flow.visual.steps.map((s) => s.title), ["PLAN", "BUILD"]);
+}
+// Labels are phrases: one closing full stop goes ("Hat." → "Hat"), abbreviations and sentences keep theirs.
+{
+  assert.deepEqual(labels(fix("Bring a hat and a coat.", list("PACK.", ["Hat.", "Coat", "Gloves etc."]))), ["Hat", "Coat", "Gloves etc."]);
+  const b = fix("It rains.", { type: "split", mode: "vs", left: { icon: "sun", title: "DRY.", sub: "" }, right: { icon: "cloud", title: "WET", sub: "" } });
+  assert.equal(b.visual.type === "split" && b.visual.left.title, "DRY");
+}
+// Sibling rows open the same way: a lower-case row among capitalised ones gets its capital; one name among
+// lower-case rows changes nothing.
+{
+  assert.deepEqual(labels(fix("Hats, coats and gloves.", list("PACK", ["Hats", "Coats", "gloves"]))), ["Hats", "Coats", "Gloves"]);
+  assert.deepEqual(labels(fix("x", list("PACK", ["Paris trip", "a coat", "a hat"]))), ["Paris trip", "a coat", "a hat"]);
+  assert.deepEqual(labels(fix("x", list("PACK", ["Hats", "Coats", "iPhone"]))), ["Hats", "Coats", "iPhone"]);
+}
+// A stat with no figure in it is a big word.
+{
+  const b = fix("Entry is free for everyone.", { type: "stat", value: "FREE ENTRY FOR ALL", label: "EVERY VISITOR", color: "primary" });
+  assert.deepEqual(b.visual, { type: "bigword", word: "FREE ENTRY FOR ALL", sub: "EVERY VISITOR", color: "primary" });
+  assert.equal(fix("It costs $5.", { type: "stat", value: "$5", label: "A TICKET", color: "primary" }).visual.type, "stat");
+}
+// Short hex colours are real colours: kept on a swatch and on a list chip.
+{
+  const s = normalizeReelScript(script({ beats: [...script().beats, beat("White and teal.", { type: "swatch", title: "", colors: [{ hex: "#fff", name: "White", note: "" }, { hex: "0AF", name: "Teal", note: "" }], focus: -1 })] }));
+  const sw = s.beats[3].visual;
+  assert.deepEqual(sw.type === "swatch" && sw.colors.map((c) => c.hex), ["#ffffff", "#00aaff"]);
+  const chip = fix("White.", { type: "list", title: "", items: [{ icon: "check", label: "White", color: "#FFF" }, { icon: "check", label: "Black", color: "#000000" }] });
+  assert.deepEqual(chip.visual.type === "list" && chip.visual.items.map((it) => it.color), ["#ffffff", "#000000"]);
+}
+// Speech bubbles never show the quote marks around them.
+{
+  const b = fix("She asked the time.", { type: "people", title: "", people: [{ label: "SAM", pose: "think", face: "neutral", says: "“What time is it?”" }] });
+  assert.equal(b.visual.type === "people" && b.visual.people[0].says, "What time is it?");
+}
+// The next reel's title on the outro card never shows voice marks.
+{
+  const out = repairVisuals({ beats: [], outro: { next_title: "THE *REAL* COST", say: "Up next." } });
+  assert.equal(out.outro?.next_title, "THE REAL COST");
+}
+// Odd whitespace: a non-breaking space, a newline or a zero-width mark inside a label is one plain space.
+{
+  assert.deepEqual(labels(fix("x", list("PACK", ["Warm wool hat", "Rain\ncoat", "Gl​oves"]))), ["Warm wool hat", "Rain coat", "Gloves"]);
+}
+// Every repair is idempotent on a whole script.
+{
+  twice(normalizeReelScript, script());
 }
 
 console.log("normalizer checks passed");
