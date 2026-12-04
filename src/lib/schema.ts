@@ -391,7 +391,8 @@ function sameStart(xs: string[]): string[] {
 function distinct<T>(xs: T[], text: (x: T) => string, min: number): T[] {
   const seen = new Set<string>();
   const out = xs.filter((x) => {
-    const k = same(text(x));
+    // Rows of symbols only ("+", "−") are told apart by the symbols; only an empty row is blank.
+    const k = same(text(x)) || text(x).trim();
     if (!k || seen.has(k)) return false;
     seen.add(k);
     return true;
@@ -418,11 +419,12 @@ function unquote(x: string): string {
  * ran off both edges of the phone, and the writer's cut at 40 characters left half a word at the end ("+ Pad"). They
  * become a list (one row per term, lit as the voice names it), keeping at most 5; a term the old cut chopped goes.
  */
-export function chainList(v: Extract<Visual, { type: "equation" }>): Extract<Visual, { type: "list" }> | null {
+export function chainList(v: Extract<Visual, { type: "equation" }>, stored = true): Extract<Visual, { type: "list" }> | null {
   if (/[=→←<>≤≥≠]/.test(v.expr)) return null;
   let terms = v.expr.split(/\s+\+\s+/).map((t) => t.trim());
   if (terms.length < 3 || !terms.every((t) => /^\p{L}[\p{L}'’ -]{0,24}$/u.test(t))) return null;
-  if (v.expr.length === 40 && terms.length > 3) terms = terms.slice(0, -1);
+  // Only a stored reel was cut at 40: a fresh chain that happens to be 40 long keeps its last term.
+  if (stored && v.expr.length === 40 && terms.length > 3) terms = terms.slice(0, -1);
   return { type: "list", title: v.label, items: terms.slice(0, 5).map((label) => ({ icon: "check" as const, label, color: "" })) };
 }
 
@@ -633,7 +635,7 @@ function sheetAnswers<B extends Beat>(beats: B[], from: Beat[]): B[] {
 }
 
 // Words that make a line a sequence (an order, a cause, a change) rather than a description.
-const SEQ_CUE = /\b(?:then|first|second|third|next|after|afterwards|before|finally|last|until|so|leads?|becomes?|turns?|into|order|steps?|stages?|starts?|ends?)\b|→|->/i;
+const SEQ_CUE = /\b(?:then|first|second|third|next|after|afterwards|before|finally|last|until|so|leads?|becomes?|turns?|into|order|steps?|stages?|phases?|cycles?|process(?:es)?|sequence|starts?|ends?)\b|→|->/i;
 const DESCRIBES = /\b(?:is|are|it['’]s|they['’]re|has|have)\b/i;
 /**
  * Facts drawn as steps: a flow whose steps are all named in one sentence that describes a thing ("It's a wooden frame
@@ -910,7 +912,7 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     if (v.type === "emoji") return { ...b, visual: { ...v, emoji: graphemes(v.emoji.trim() || "💡").slice(0, 4).join(""), title: clip(v.title, 40), caption: clip(v.caption, 40) } };
     if (v.type === "equation") {
       // A chain of words becomes a list before the 40-character cap can chop its last term.
-      const chain = chainList({ ...v, label: clip(v.label, 24) });
+      const chain = chainList({ ...v, label: clip(v.label, 24) }, false);
       if (chain) return { ...b, visual: chain };
       return { ...b, visual: { ...v, label: clip(v.label, 24), expr: v.expr.slice(0, 40), note: clip(v.note, 80), ask: clip(v.ask, 40) } };
     }

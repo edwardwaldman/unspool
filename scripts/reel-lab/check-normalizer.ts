@@ -307,5 +307,23 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const b = normalizeReelScript(script({ beats: [...script().beats, beat("The day it flew.", { type: "icons", arrow: true, items })] })).beats[3];
   assert.equal(b.visual.type, "list");
 }
+// A fresh chain that happens to be exactly 40 characters keeps its last term (only stored reels were cut there).
+{
+  const expr = "Torch + Kettles + Water + Snacks + Ropes";
+  assert.equal(expr.length, 40);
+  const b = normalizeReelScript(script({ beats: [...script().beats, beat("Pack it.", { type: "equation", label: "KIT", expr, note: "", ask: "" })] })).beats[3];
+  assert.deepEqual(labels(b), ["Torch", "Kettles", "Water", "Snacks", "Ropes"]);
+}
+// Rows of symbols are not blank rows.
+{
+  const b = fix("Plus and minus.", list("SIGNS", ["+", "−", "Plus", "Minus"]));
+  assert.deepEqual(labels(b), ["+", "−", "Plus", "Minus"]);
+}
+// A sentence that names phases or a cycle is a sequence: its flow keeps its steps.
+{
+  const steps = ["Bud", "Bloom", "Seed"].map((title) => ({ icon: "check" as const, title, sub: "" }));
+  const b = fix("The flower has three phases: bud, bloom and seed.", { type: "flow", steps });
+  assert.equal(b.visual.type, "flow");
+}
 
 console.log("normalizer checks passed");
