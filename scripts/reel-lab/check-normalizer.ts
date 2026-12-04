@@ -253,6 +253,16 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const three = normalizeReelScript(script({ beats: [...script().beats, beat("x", { type: "icons", arrow: false, items: items(3) })] })).beats[3].visual;
   assert.equal(three.type, "icons");
 }
+// Facts drawn as steps: a flow naming three facts about one thing in one describing sentence becomes a list; real
+// sequences (an order word, or no describing verb) keep their flow.
+{
+  const steps = (t: string[]): Beat["visual"] => ({ type: "flow", steps: t.map((title, i) => ({ icon: "check" as const, title, sub: i === 0 ? "light and strong" : "" })) });
+  const facts = fix("A kite is a frame. It's light paper on a frame with a tail, and it's cheap.", steps(["PAPER", "TAIL", "CHEAP"]));
+  assert.deepEqual(labels(facts), ["PAPER · Light and strong", "TAIL", "CHEAP"]);
+  assert.equal(fix("It's paper, then a tail, then string.", steps(["PAPER", "TAIL", "STRING"])).visual.type, "flow");
+  assert.equal(fix("Fold the paper, tie the tail and add the string.", steps(["FOLD", "TIE", "STRING"])).visual.type, "flow");
+  assert.equal(fix("It's paper. The tail is long. The string is strong.", steps(["PAPER", "TAIL", "STRING"])).visual.type, "flow");
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());

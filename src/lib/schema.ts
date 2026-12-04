@@ -604,6 +604,27 @@ function sheetAnswers<B extends Beat>(beats: B[], from: Beat[]): B[] {
   });
 }
 
+// Words that make a line a sequence (an order, a cause, a change) rather than a description.
+const SEQ_CUE = /\b(?:then|first|second|third|next|after|afterwards|before|finally|last|until|so|leads?|becomes?|turns?|into|order|steps?|stages?|starts?|ends?)\b|→|->/i;
+const DESCRIBES = /\b(?:is|are|it['’]s|they['’]re|has|have)\b/i;
+/**
+ * Facts drawn as steps: a flow whose steps are all named in one sentence that describes a thing ("It's a bilayer with
+ * proteins in it, and it's selectively permeable") showed "STEP 1, STEP 2, STEP 3" over three facts about one thing
+ * (from a biology reel). It becomes a list (each row the fact's name with its subtitle), lit as the voice names them.
+ * A sentence with any sign of order or change ("then", "until", "turns into") keeps its flow.
+ */
+function factsFlow(v: Extract<Visual, { type: "flow" }>, say: string): Extract<Visual, { type: "list" }> | null {
+  if (v.steps.length < 2) return null;
+  const stem = (w: string) => w.slice(0, Math.max(3, w.length - 2));
+  const names = (title: string, sent: string[]) => {
+    const ws = words(title).filter((w) => !LIST_SKIP.has(w));
+    return ws.length > 0 && ws.every((w) => sent.some((x) => x.startsWith(stem(w))));
+  };
+  const sentence = plain(say).split(/(?<=[.!?])\s+/).find((st) => v.steps.every((step) => names(step.title, words(st))));
+  if (!sentence || SEQ_CUE.test(sentence) || !DESCRIBES.test(sentence)) return null;
+  return { type: "list", title: "", items: v.steps.map((st) => ({ icon: st.icon, label: st.sub.trim() ? `${st.title.trim()} · ${st.sub.trim().charAt(0).toUpperCase()}${st.sub.trim().slice(1)}` : st.title, color: "" })) };
+}
+
 /** Per-beat visual repairs that read the beat's own line (safe on stored reels: nothing said or timed changes). */
 function repairBeat<B extends Beat>(beat: B): B {
   let b = beat;
@@ -626,6 +647,10 @@ function repairBeat<B extends Beat>(beat: B): B {
     if (changed) b = { ...b, scene: { ...b.scene, objects } };
   }
   const v = b.visual;
+  if (v.type === "flow") {
+    const facts = factsFlow(v, b.say);
+    if (facts) return { ...b, visual: facts };
+  }
   if (v.type === "list") {
     const filled = listJobs(v, b.say);
     if (filled) return { ...b, visual: filled };
