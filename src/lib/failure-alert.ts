@@ -1,5 +1,5 @@
 import "server-only";
-import { classifyFailure } from "./ai-status";
+import { classifyFailure, rejectedInput } from "./ai-status";
 import { siteUrl } from "./config";
 import { sendAlertText, textAlertsConfigured } from "./alert-text";
 import { emailConfigured, letter, sendEmail } from "./email";
@@ -9,7 +9,8 @@ import { adminClient } from "./supabase/admin";
 // Email (and text, when set up: see alert-text.ts) the owner when uploads start failing in a row, so a broken key costs minutes, not days (on Nov 23-25 the
 // Anthropic key was rejected for ~35 hours and 18 people's uploads failed before anyone noticed).
 // No state to store: it fires when the newest finished upload makes the failure streak exactly 2, and again at 10
-// if it's still broken. A success resets the streak. Test-mode (owner) uploads and unreadable files don't count.
+// if it's still broken. A success resets the streak. Test-mode (owner) uploads and uploads turned down for the person's
+// own input (a topic too vague to research, a file that couldn't be read) neither add to it nor reset it.
 
 const ALERT_AT = new Set([2, 10]);
 
@@ -19,11 +20,11 @@ export async function alertOnFailureStreak(documentId: string) {
   const db = adminClient();
   const { data } = await db
     .from("documents")
-    .select("id,status,error_detail,test_mode,updated_at")
+    .select("id,status,error,error_detail,test_mode,updated_at")
     .in("status", ["ready", "failed"])
     .order("updated_at", { ascending: false })
     .limit(15);
-  const recent = (data ?? []).filter((d) => !d.test_mode);
+  const recent = (data ?? []).filter((d) => !d.test_mode && !rejectedInput(d.error, d.error_detail));
   if (recent[0]?.id !== documentId) return; // only the newest finished upload decides, so the alert goes once
   let streak = 0;
   while (streak < recent.length && recent[streak].status === "failed") streak++;

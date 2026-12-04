@@ -20,9 +20,14 @@ export type AiService = {
 };
 export type AiStatus = {
   services: AiService[];
-  /** Uploads that failed in the last 24 hours, and what the most recent failure said (classified, never the raw key). */
+  /**
+   * Uploads that failed on our side in the last 24 hours (test uploads and turned-down input left out), and what the
+   * most recent one said: classified, plus the first line of the saved cause, which is stored with keys masked.
+   */
   failed24h: number;
   lastFailure: { at: string; reason: "bad_key" | "no_credit" | "other"; message: string } | null;
+  /** Uploads turned down for the person's own input in the last 24 hours (see rejectedInput): not counted in failed24h. */
+  rejected24h: number;
   checkedAt: string;
 };
 
@@ -106,15 +111,36 @@ async function checkOpenAI(): Promise<AiService | null> {
   }
 }
 
+/**
+ * A failure the person's own input caused (a typed topic too vague to research, a file that can't be read): the
+ * pipeline saves those with error_detail "Error: <the message they were shown>". Not a fault in Unspool: they were told
+ * what to do instead, and the upload's credit was refunded.
+ */
+export const rejectedInput = (error: string | null, detail: string | null) => Boolean(error && detail === `Error: ${error}`);
+
+/** Real failures in the last 24 hours (owner test uploads and turned-down input aside), and the newest one's cause. */
 async function recentFailures() {
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-  const db = adminClient();
-  const { count } = await db.from("documents").select("id", { count: "exact", head: true }).eq("status", "failed").gte("created_at", since);
-  const { data } = await db.from("documents").select("created_at, error_detail").eq("status", "failed").not("error_detail", "is", null).order("created_at", { ascending: false }).limit(1);
-  const last = data?.[0];
-  const reason = last ? classifyFailure(String(last.error_detail)) : "other";
-  const message = reason === "bad_key" ? "The AI key was rejected (invalid x-api-key)." : reason === "no_credit" ? "The AI account is out of credits." : "Something else went wrong while making reels.";
-  return { failed24h: count ?? 0, lastFailure: last ? { at: String(last.created_at), reason, message } : null };
+  const { data } = await adminClient()
+    .from("documents")
+    .select("created_at, error, error_detail")
+    .eq("status", "failed")
+    .not("test_mode", "is", true)
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(500);
+  const rows = (data ?? []) as { created_at: string; error: string | null; error_detail: string | null }[];
+  const faults = rows.filter((r) => !rejectedInput(r.error, r.error_detail));
+  const last = faults[0];
+  let lastFailure: AiStatus["lastFailure"] = null;
+  if (last) {
+    const raw = String(last.error_detail ?? last.error ?? "no error saved");
+    const reason = classifyFailure(raw);
+    const said = raw.split("\n")[0].replace(/^Error: /, "").slice(0, 200);
+    const message = reason === "bad_key" ? "The AI key was rejected (invalid x-api-key)." : reason === "no_credit" ? "The AI account is out of credits." : `Something else went wrong while making reels: ${said}`;
+    lastFailure = { at: last.created_at, reason, message };
+  }
+  return { failed24h: faults.length, rejected24h: rows.length - faults.length, lastFailure };
 }
 
 export async function aiStatus(): Promise<AiStatus> {

@@ -1333,7 +1333,7 @@ function PremiumCard({ data }: { data: Data }) {
 }
 
 type AiService = { id: string; name: string; role: string; state: "ok" | "bad_key" | "no_credit" | "error" | "off"; detail: string; quota?: { used: number; limit: number; unit: string; resetsAt: string | null }; links: { label: string; href: string }[] };
-type AiStatus = { services: AiService[]; failed24h: number; lastFailure: { at: string; reason: string; message: string } | null; checkedAt: string };
+type AiStatus = { services: AiService[]; failed24h: number; rejected24h?: number; lastFailure: { at: string; reason: string; message: string } | null; checkedAt: string };
 
 /** The AI services that make reels: does each key work, what's left (where the provider reports it), and direct links to top up. */
 function AiCard() {
@@ -1375,6 +1375,12 @@ function AiCard() {
             </p>
           ) : (
             s.failed24h > 0 && <p className="mt-3 text-[13.5px] text-thread">{s.failed24h} upload{s.failed24h === 1 ? "" : "s"} failed in the last 24 hours. Last: {s.lastFailure?.message}</p>
+          )}
+          {/* Not faults: the person was told what to do instead (name a clearer topic, send a readable file) and got the credit back. */}
+          {(s.rejected24h ?? 0) > 0 && (
+            <p className="mt-2 text-[13px] text-muted" data-testid="ai-rejected">
+              {s.rejected24h} upload{s.rejected24h === 1 ? " was" : "s were"} turned down in the last 24 hours (a typed topic too vague to research, or a file that couldn&apos;t be read). They were told what to do instead and got the credit back.
+            </p>
           )}
           <ul className="mt-3 space-y-3">
             {s.services.map((x) => (
