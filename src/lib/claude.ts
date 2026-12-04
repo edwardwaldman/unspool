@@ -55,7 +55,7 @@ House style for everything you write:
 - Teach the content itself, like a tutor talking to a friend: never mention where it comes from ("the document says", "the slides call it", "your notes say", "the lecture's example", "in your textbook", "this document lists"), not in the voice, not on screen, not in the quiz or its explanation. The viewer is watching a reel, not reading along, so "The notes call it the main cause" becomes "The main cause is…". Naming a term in another language is fine by its language, never its source ("German calls this Dauerstress", not "your reading calls it…").
 - Across all the reels, cover every important detail: definitions, numbers, dates, rules, exceptions, deadlines, amounts, obligations.
 - Adapt to the document type:
-  - study material → test tips, common traps (a real mix-up between two things it teaches, never a made-up one: "mix these up and you lose points"), memory hacks, likely exam questions.
+  - study material → test tips, common traps (a real mix-up between two things it teaches, never one the reel's own wording set up: "mix these up and you lose points"), memory hacks, likely exam questions.
   - work / policy / contract → what the reader must do, deadlines, money, risks, and "watch out for" clauses. Use "Quick check" framing rather than "test".
 - The voiceover is read by text-to-speech. Spell out acronyms that TTS would mispronounce (write "S R S", not "SRS", in spoken lines). Write numbers the way they should be spoken when ambiguous.
 
@@ -404,7 +404,8 @@ export function tidyQuizAndOutro(s: ReelScript, language?: string): ReelScript {
   }
   if (language && !/english/i.test(language) && s.outro) {
     const say = s.outro.say.replace(/^\s*up next\s*[:,.\-–—]\s*/i, "").replace(/\s*keep scrolling[.!]*\s*$/i, "").trim();
-    if (say && say !== s.outro.say.trim()) out = { ...out, outro: { ...out.outro, say: say.charAt(0).toLocaleUpperCase() + say.slice(1) } };
+    // The first letter, not the first character: a Spanish line opens "¿por qué…?".
+    if (say && say !== s.outro.say.trim()) out = { ...out, outro: { ...out.outro, say: say.replace(/\p{L}/u, (c) => c.toLocaleUpperCase()) } };
   }
   return out;
 }
