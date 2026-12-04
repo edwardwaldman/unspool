@@ -39,7 +39,7 @@ const sentence = (t: string) => sentenceCase(t).replace(/(\p{L})-(\p{L})/gu, "$1
  * Years ("1969") and the held first frame (everything still) show the number as it is.
  */
 function CountUp({ text }: { text: string }) {
-  // Dates, ranges and ratios ("1 Sept 1939", "10–20%") show as they are: only a lone figure counts (see countable).
+  // Dates, ranges and ratios ("2 Feb 1850", "10–20%") show as they are: only a lone figure counts (see countable).
   const fig = countable(text);
   const still = useContext(MotionConfigContext).reducedMotion === "always";
   const reduce = useReducedMotion();
@@ -402,7 +402,7 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
   // Two rows get bigger type and taller cards (they sat at 28px with half the stage empty below them).
   const room = 262 - 32 - (v.items.length <= 2 ? 64 : 56) - 16;
   const wordSize = fitWord(v.items.map((it) => sentence(it.label)), room, v.items.length <= 2 ? 34 : 28);
-  // A little formula or figure stays on one line ("f(x) = 7", "40,000 km"), sized so the whole of it fits; a label with
+  // A little formula or figure stays on one line ("f(x) = 7", "25,000 km"), sized so the whole of it fits; a label with
   // words around its number ("Opened: 2019") wraps like any other (kept whole, it ran past the row and shrank the
   // whole visual to fit).
   const whole = (l: string) => l.length <= 16 && (/[=→<>^√()]/.test(l) || (/[0-9]/.test(l) && l.replace(/[^\p{L}]/gu, "").length <= 4));
@@ -539,9 +539,11 @@ function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
         style={{ color: c, fontSize: lines ? Math.min(76, Math.floor(290 / Math.max(wordEm(lines[0]), wordEm(lines[1])))) : Math.max(lengthSize >= 58 ? 40 : 34, oneLine), ...TEXT_SHADOW }}
       >
         {lines ? (
+          // Counts up only when the whole figure would: a long date split as "2 February" / "1850" counted its day up
+          // from zero on the first line, the very flash countable() keeps off one-line dates and ranges.
           lines.map((l, i) => (
             <span key={i} className="block">
-              <CountUp text={l} />
+              {countable(value) ? <CountUp text={l} /> : l}
             </span>
           ))
         ) : (

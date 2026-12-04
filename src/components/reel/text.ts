@@ -13,16 +13,16 @@ const CASED: Record<string, string> = { YOY: "YoY", QOQ: "QoQ", MOM: "MoM", PH: 
 const MATH_WORDS = new Set(["LIM", "SIN", "COS", "TAN", "LOG", "LN", "EXP", "MAX", "MIN", "SQRT"]);
 /** After a number these are suffixes ("2ND", "1990S"), not codes. */
 const NUMBER_SUFFIX = new Set(["ST", "ND", "RD", "TH", "S"]);
-/** Month and weekday names are proper nouns in English ("1 SEPT 1939" read "1 sept 1939"). "MARCH" and "MAY" are
- * also everyday words, so they only count next to a number ("1 MARCH", "MAY 1945"). */
+/** Month and weekday names are proper nouns in English ("2 FEB 1850" read "2 feb 1850"). "MARCH" and "MAY" are
+ * also everyday words, so they only count next to a number ("1 MARCH", "MAY 1850"). */
 const CALENDAR = new Set([
   "JANUARY", "FEBRUARY", "APRIL", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER", "JAN", "FEB",
   "JUN", "JUL", "AUG", "SEP", "SEPT", "OCT", "NOV", "DEC", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY",
   "SATURDAY", "SUNDAY",
 ]);
 const CALENDAR_NEAR_NUMBER = new Set(["MARCH", "MAY"]);
-/** Countries, continents, peoples and languages keep their capital in English ("STALINIST ROMANIA" read "Stalinist
- * romania", "SPEAK DUTCH" read "Speak dutch"). Words that are also everyday words ("turkey", "polish", "china") are left out. */
+/** Countries, continents, peoples and languages keep their capital in English ("RURAL NORWAY" read "Rural
+ * norway", "SPEAK ITALIAN" read "Speak italian"). Words that are also everyday words ("turkey", "polish", "china") are left out. */
 const PROPER = new Set([
   "FRANCE", "BRITAIN", "ENGLAND", "SCOTLAND", "WALES", "RUSSIA", "GERMANY", "ITALY", "JAPAN", "CANADA", "MEXICO", "BRAZIL", "ARGENTINA",
   "SPAIN", "PORTUGAL", "NETHERLANDS", "HOLLAND", "BELGIUM", "SWITZERLAND", "AUSTRIA", "HUNGARY", "POLAND", "GREECE", "SERBIA",
@@ -68,7 +68,7 @@ export function sentenceCase(input: string): string {
   const start = s.search(/[\p{L}\p{N}]/u);
   const cased = s.replace(/\p{L}[\p{L}\p{M}'’]*/gu, (w, at: number) => {
     const up = w.toUpperCase();
-    // A possessive is still the name ("POLAND'S PLAN" → "Poland's plan").
+    // A possessive is still the name ("NORWAY'S COAST" → "Norway's coast").
     const name = up.replace(/['’]S$/, "");
     const before = s[at - 1] ?? "", after = s[at + w.length] ?? "";
     const cap = (x: string) => (at === start ? x.charAt(0).toUpperCase() + x.slice(1) : x);
@@ -179,7 +179,7 @@ export function cueTimes(say: string | undefined, labels: string[]): number[] {
 }
 
 /**
- * Rough advance widths (in em) of the reel's bold display face, by letter: "Photovoltaic" is far narrower than twelve
+ * Rough advance widths (in em) of the reel's bold display face, by letter: "Lighthouses" is far narrower than eleven
  * capital Ms. Accented letters measure as their base letter.
  */
 function charEm(ch: string): number {
@@ -203,7 +203,7 @@ export function wordEm(word: string): number {
 /**
  * The largest font size (up to max) at which the longest word of the text still fits in width px (bold display face).
  * Measured letter by letter: counting every letter as a wide one shrank a whole list to 15 px for one long word
- * ("Manufacturing"-length words) while it had room to spare.
+ * ("Counterbalancing"-length words) while it had room to spare.
  */
 export function fitWord(texts: string[], width: number, max: number): number {
   // Measured as the player shows it (sentence case): capitals are wider than the lower case they become.
@@ -214,7 +214,7 @@ export function fitWord(texts: string[], width: number, max: number): number {
 /**
  * A figure that counts up as it lands ("60 mph", "62%", "$4.2B", "1,200", "1,5 V"): the text before and after the
  * number, the number and its decimals. Null when the text should show as it is: a year ("1969"), or more than one
- * number (a date, a range or a ratio: "1 Sept 1939" counted "0 Sept 1939" up to "1 Sept 1939", "10–20%" read
+ * number (a date, a range or a ratio: "2 Feb 1850" counted "0 Feb 1850" up to "2 Feb 1850", "10–20%" read
  * "3–20%" on its way up).
  */
 export function countable(text: string): { pre: string; value: number; decimals: number; post: string; grouped: boolean; comma: boolean } | null {
