@@ -167,7 +167,7 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
 {
   const out = repairVisuals({
     beats: [
-      beat("Mañana viajamos a Perú con los demás.", { type: "hook", icon: "plane", tag: "VIAJE A PERÚ", color: "primary" }),
+      beat("Mañana viajamos a Perú con mis primos.", { type: "hook", icon: "plane", tag: "VIAJE A PERÚ", color: "primary" }),
       beat("We flew from Lisbon to Oslo in May, and the trip took a day.", list("THE TRIP", ["LEFT LISBON", "LANDED IN OSLO", "ONE DAY"])),
       beat("The ATP count rose.", { type: "bigword", word: "MORE ATP NOW", sub: "", color: "primary" }),
     ],
@@ -178,7 +178,7 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   assert.equal(out.beats[2].visual.type === "bigword" && out.beats[2].visual.word, "MORE ATP NOW");
   assert.equal(out.outro?.next_title, "LA CIUDAD PERDIDA");
   // A specimen's sample keeps its capitals even when it names a place.
-  const sample = repairVisuals({ beats: [beat("Mañana viajamos a Perú con los demás.", { type: "specimen", label: "TITULAR", text: "VIAJE A PERÚ", style: "display", note: "" })] }).beats[0];
+  const sample = repairVisuals({ beats: [beat("Mañana viajamos a Perú con mis primos.", { type: "specimen", label: "TITULAR", text: "VIAJE A PERÚ", style: "display", note: "" })] }).beats[0];
   assert.equal(sample.visual.type === "specimen" && sample.visual.text, "VIAJE A PERÚ");
   twice((x: typeof out) => repairVisuals(x), out);
 }

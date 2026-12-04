@@ -231,8 +231,8 @@ export type HighlightColor = z.infer<typeof ColorSchema>;
 export type Stat = z.infer<typeof StatSchema>;
 
 // ---- Quiz giveaways ----------------------------------------------------------------------------------------------
-// From the audit of stored reels: options written as "term, its explanation" ("Noncompetitive, it binds elsewhere",
-// "Kurzzeitstress, a short burst") hand the answer over, because the explanation restates the question's clue.
+// From the audit of stored reels: options written as "term, its explanation" ("Lift, it pushes the kite up",
+// "Drag, a backward pull") hand the answer over, because the explanation restates the question's clue.
 
 /**
  * The part after a separator that reads as a gloss: a definition or reason, not part of the answer itself. A clause
@@ -241,7 +241,7 @@ export type Stat = z.infer<typeof StatSchema>;
  */
 const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+|[a-z]+ing\s+(?:the|a|an|its|their|his|her|to|from|into|through|across|with|by|on|in|out|up|down|away)\b.+)$/i;
 
-/** Each option's answer part, when the options carry glosses ("Noncompetitive, it binds elsewhere" -> "Noncompetitive"). */
+/** Each option's answer part, when the options carry glosses ("Lift, it pushes the kite up" -> "Lift"). */
 export function quizHeads(options: string[]): { heads: string[]; glossed: boolean } {
   const parts = options.map((o) => GLOSS.exec(o.trim()));
   const glossed = parts.some(Boolean);
@@ -406,7 +406,7 @@ const FACT_ROW = /^(?!(?:step|stage|phase|part|day|week|month|year|round|level)\
 const QUOTED = /^\s*["“”„«»‘’']([\s\S]+)["“”„«»‘’']\s*$/;
 
 /**
- * Words added up ("Need + Function + Form + Usability") are a chain of terms, not maths: drawn as an equation they
+ * Words added up ("Compass + Blanket + Lantern + Mat") are a chain of terms, not maths: drawn as an equation they
  * ran off both edges of the phone, and the writer's cut at 40 characters left half a word at the end ("+ Per"). They
  * become a list (one row per term, lit as the voice names it), keeping at most 5; a term the old cut chopped goes.
  */
@@ -421,11 +421,11 @@ export function chainList(v: Extract<Visual, { type: "equation" }>): Extract<Vis
 /**
  * ALL-CAPS labels are sentence-cased by the player, which reads only A to Z and knows no names: accented capitals
  * broke words apart ("GLUKÓZA" showed as "GlukÓza", "LOS DEMÁS" as "Los demÁS" in Slovak and Spanish reels), and
- * names lost their capital ("STALINIST ROMANIA" showed as "Stalinist romania"). Such labels are sentence-cased here
+ * names lost their capital ("SUMMIT IN OSLO" showed as "Summit in oslo"). Such labels are sentence-cased here
  * instead, from how the reel's own lines write each word (a name keeps its capital, an acronym stays in capitals);
  * the player leaves mixed case alone. Every other label is left for the player, so nothing else changes.
  */
-// English writes a date's month with a capital ("1 SEPT 1939" showed as "1 sept 1939"): a month name or abbreviation
+// English writes a date's month with a capital ("1 MAR 1990" showed as "1 mar 1990"): a month name or abbreviation
 // next to a figure keeps it, in English reels only (Slovak and Spanish write months in lower case).
 const MONTH = /^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)$/i;
 function caser(lines: string[], english = false): (x: string) => string {
