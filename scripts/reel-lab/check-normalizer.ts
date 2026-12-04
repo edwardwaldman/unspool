@@ -163,6 +163,22 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   // An option that happens to start with a letter word is left alone.
   assert.deepEqual(normalizeReelScript(script({ quiz: { ...script().quiz, options: ["A kite", "The string", "The wind"] } })).quiz.options, ["A kite", "The string", "The wind"]);
 }
+// ALL-CAPS labels the player can't case (accented capitals, names) are cased from the reel's own lines; others stay.
+{
+  const out = repairVisuals({
+    beats: [
+      beat("Mañana viajamos a Perú con los demás.", { type: "hook", icon: "plane", tag: "VIAJE A PERÚ", color: "primary" }),
+      beat("We flew from Lisbon to Oslo in May, and the trip took a day.", list("THE TRIP", ["LEFT LISBON", "LANDED IN OSLO", "ONE DAY"])),
+      beat("The ATP count rose.", { type: "bigword", word: "MORE ATP NOW", sub: "", color: "primary" }),
+    ],
+    outro: { next_title: "LA CIUDAD PERDIDA", say: "x" },
+  });
+  assert.equal(out.beats[0].visual.type === "hook" && out.beats[0].visual.tag, "Viaje a Perú");
+  assert.deepEqual(labels(out.beats[1]), ["Left Lisbon", "Landed in Oslo", "ONE DAY"]);
+  assert.equal(out.beats[2].visual.type === "bigword" && out.beats[2].visual.word, "MORE ATP NOW");
+  assert.equal(out.outro?.next_title, "LA CIUDAD PERDIDA");
+  twice((x: typeof out) => repairVisuals(x), out);
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());

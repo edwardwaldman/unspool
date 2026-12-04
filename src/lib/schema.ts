@@ -414,6 +414,54 @@ export function chainList(v: Extract<Visual, { type: "equation" }>): Extract<Vis
   return { type: "list", title: v.label, items: terms.slice(0, 5).map((label) => ({ icon: "check" as const, label, color: "" })) };
 }
 
+/**
+ * ALL-CAPS labels are sentence-cased by the player, which reads only A to Z and knows no names: accented capitals
+ * broke words apart ("GLUKÓZA" showed as "GlukÓza", "LOS DEMÁS" as "Los demÁS" in Slovak and Spanish reels), and
+ * names lost their capital ("STALINIST ROMANIA" showed as "Stalinist romania"). Such labels are sentence-cased here
+ * instead, from how the reel's own lines write each word (a name keeps its capital, an acronym stays in capitals);
+ * the player leaves mixed case alone. Every other label is left for the player, so nothing else changes.
+ */
+function caser(lines: string[]): (x: string) => string {
+  const named = new Set<string>(), lower = new Set<string>(), acro = new Set<string>();
+  for (const line of lines) {
+    for (const m of plain(line).matchAll(/[\p{L}][\p{L}'’]*/gu)) {
+      const w = m[0], at = m.index;
+      const initial = /(?:^|[.!?:;"“«¿¡(\u2014\u2013-]\s*)$/u.test(line.length ? plain(line).slice(0, at) : "");
+      if (w.length >= 2 && w === w.toUpperCase() && w !== w.toLowerCase()) acro.add(w);
+      else if (/^\p{Ll}/u.test(w)) lower.add(w.toLowerCase());
+      else if (!initial && /^\p{Lu}\p{Ll}/u.test(w)) named.add(w.toLowerCase());
+    }
+  }
+  for (const w of lower) named.delete(w);
+  return (x: string) => {
+    const letters = x.match(/\p{L}/gu) ?? [];
+    if (letters.length < 2 || letters.filter((c) => /\p{Lu}/u.test(c)).length / letters.length < 0.6) return x;
+    // Maths, codes and figures glued to letters stay with the player, which knows them.
+    if (/[=≠≤≥<>^√∞(]|\p{N}\p{L}|\p{L}\p{N}/u.test(x)) return x;
+    const ws = [...x.matchAll(/[\p{L}][\p{L}'’]*/gu)];
+    const accented = /[^\x00-\x7F]/.test(ws.map((m) => m[0]).join(""));
+    const name = ws.slice(1).some((m) => named.has(m[0].toLowerCase()));
+    if (!accented && !name) return x;
+    let first = true;
+    return x.replace(/[\p{L}][\p{L}'’]*/gu, (w) => {
+      const lw = w.toLowerCase();
+      let out = acro.has(w) || (w.length === 1 && w !== "A") ? w : named.has(lw) ? lw.charAt(0).toUpperCase() + lw.slice(1) : lw;
+      if (first) out = out.charAt(0).toUpperCase() + out.slice(1);
+      first = false;
+      return out;
+    });
+  };
+}
+
+/** Text fields of a visual that are words on screen (not ids, colours, maths or speech). */
+const NOT_TEXT = new Set(["type", "icon", "color", "hex", "mode", "style", "pose", "face", "motion", "organ", "expr", "emoji", "says"]);
+function caseLabels<V>(v: V, fix: (x: string) => string): V {
+  if (typeof v === "string") return fix(v) as V;
+  if (Array.isArray(v)) return v.map((x) => caseLabels(x, fix)) as V;
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, NOT_TEXT.has(k) ? x : caseLabels(x, fix)])) as V;
+  return v;
+}
+
 /** Per-visual tidying that needs no line: safe on any stored reel, and running it twice changes nothing more. */
 function tidyVisual(v: Visual): Visual {
   switch (v.type) {
@@ -571,6 +619,9 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
     s = { ...s, beats: [{ ...s.beats[0], visual: { ...hook, tag: s.title } }, ...s.beats.slice(1)] };
   }
   s = { ...s, beats: s.beats.map(repairBeat) };
+  const cased = caser(s.beats.map((b) => b.say));
+  s = { ...s, beats: s.beats.map((b) => (b.visual.type === "graph" ? b : { ...b, visual: caseLabels(b.visual, cased) })) };
+  if (s.outro) s = { ...s, outro: { ...s.outro, next_title: cased(s.outro.next_title) } };
   const palette = new Map<string, string>();
   const key = (x: string) => x.toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9 ]+/g, "").trim();
   for (const b of s.beats) {
