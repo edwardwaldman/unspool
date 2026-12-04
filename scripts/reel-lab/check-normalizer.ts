@@ -240,6 +240,16 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   assert.equal(em("👨‍👩‍👧‍👦"), "👨‍👩‍👧‍👦");
   assert.equal(em("🌿🌱🌳🌲🍀"), "🌿🌱🌳🌲");
 }
+// Icons with four or five items keep them all: a list, or a flow when arrows join up to four.
+{
+  const items = (n: number) => ["Map", "Torch", "Water", "Rope", "Hat"].slice(0, n).map((label) => ({ icon: "check" as const, label, color: "" }));
+  const s = normalizeReelScript(script({ beats: [...script().beats, beat("Map, torch, water, rope and a hat.", { type: "icons", arrow: false, items: items(5) }), beat("Map, then torch, then water, then rope.", { type: "icons", arrow: true, items: items(4) })] }));
+  assert.deepEqual(labels(s.beats[3]), ["Map", "Torch", "Water", "Rope", "Hat"]);
+  const flow = s.beats[4].visual;
+  assert.deepEqual(flow.type === "flow" && flow.steps.map((st) => st.title), ["Map", "Torch", "Water", "Rope"]);
+  const three = normalizeReelScript(script({ beats: [...script().beats, beat("x", { type: "icons", arrow: false, items: items(3) })] })).beats[3].visual;
+  assert.equal(three.type, "icons");
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());

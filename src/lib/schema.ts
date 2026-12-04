@@ -808,7 +808,14 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     }
     if (v.type === "flow") return v.steps.length < 2 ? word(v.steps[0]?.title ?? "", v.steps[0]?.sub) : { ...b, visual: { ...v, steps: v.steps.slice(0, 4) } };
     if (v.type === "list") return v.items.length < 2 ? word(v.title, v.items[0]?.label) : { ...b, visual: { ...v, items: v.items.slice(0, 5) } };
-    if (v.type === "icons") return v.items.length < 1 ? word("") : { ...b, visual: { ...v, items: v.items.slice(0, 3) } };
+    if (v.type === "icons") {
+      if (v.items.length < 1) return word("");
+      // Icons hold three: a fourth and fifth item vanished while the voice still named them. Four or five become a
+      // list (or, joined by arrows, a flow of up to four steps), which holds them all.
+      if (v.items.length > 3 && v.arrow && v.items.length <= 4) return { ...b, visual: { type: "flow" as const, steps: v.items.map((it) => ({ icon: it.icon, title: it.label, sub: "" })) } };
+      if (v.items.length > 3) return { ...b, visual: { type: "list" as const, title: "", items: v.items.slice(0, 5) } };
+      return { ...b, visual: { ...v, items: v.items.slice(0, 3) } };
+    }
     // A ratio written as a percentage (35 for 35%) was clamped to 0.9: nine in ten people lit for a third.
     if (v.type === "crowd") return { ...b, visual: { ...v, ratio: Math.min(0.9, Math.max(0.02, v.ratio > 1 && v.ratio <= 100 ? v.ratio / 100 : v.ratio)) } };
     if (v.type === "graph") return { ...b, visual: normalizeGraph(v) };
