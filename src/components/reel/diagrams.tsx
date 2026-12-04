@@ -7,6 +7,7 @@ import type { GraphVisual, Mood, Visual } from "@/lib/schema";
 import { CompareVisual, SpecimenVisual, SwatchVisual, TypesetVisual } from "./design-visuals";
 import { AnatomyVisual, CycleVisual } from "./body-diagrams";
 import { PeopleVisual } from "./people-2d";
+import { sentenceCase } from "./text";
 
 // Full-frame "explainer" visuals (as in hand-made study reels): plotted graphs on a dark grid panel,
 // a big equation header, and a big emoji prop. Drawn flat over the whole stage, never in the 3D scene.
@@ -200,8 +201,51 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
 /** An expression as one line, or two split after its first "=" when it's long. */
 function eqLines(expr: string) {
   const at = expr.indexOf("=");
-  if (expr.length <= 16 || at < 1 || at > expr.length - 3) return [expr];
-  return [`${expr.slice(0, at + 1).trim()}`, expr.slice(at + 1).trim()];
+  if (expr.length <= 16) return [expr];
+  const lines = at < 1 || at > expr.length - 3 ? [expr] : [`${expr.slice(0, at + 1).trim()}`, expr.slice(at + 1).trim()];
+  // A long line with no "=" to break at ("Need + Function + Form + Usability", a sum of five words) stayed on one line,
+  // so even at the smallest size it ran off both sides of the screen: it breaks before its "+", "−", "×" or "→" too,
+  // into the fewest lines (up to three) that keep it big.
+  return lines.flatMap((l) => (l.length > EQ_LINE ? balance(terms(l)) : [l]));
+}
+/** The longest line (in characters) an equation keeps before it breaks at an operator. */
+const EQ_LINE = 18;
+/** "a + b − (c + d)" → ["a", "+ b", "− (c + d)"]: cut before each spaced operator outside brackets. */
+function terms(line: string) {
+  const out: string[] = [];
+  let depth = 0, from = 0;
+  for (let i = 1; i < line.length - 1; i++) {
+    const c = line[i];
+    if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) depth--;
+    else if (depth === 0 && line[i - 1] === " " && line[i + 1] === " " && "+−-–×÷→⇒·<>≤≥≈".includes(c)) {
+      out.push(line.slice(from, i).trim());
+      from = i;
+    }
+  }
+  out.push(line.slice(from).trim());
+  return out.filter(Boolean);
+}
+/** Joins terms into the fewest lines (at most three) whose longest is short enough, as evenly as it can. */
+function balance(parts: string[]): string[] {
+  const join = (a: number, b: number) => parts.slice(a, b).join(" ");
+  let best: string[] = [parts.join(" ")];
+  for (let lines = 2; lines <= Math.min(3, parts.length); lines++) {
+    let pick: string[] | null = null;
+    // Every way to cut the terms into `lines` runs (there are only a handful of terms).
+    const cuts = (start: number, left: number, acc: string[]) => {
+      if (left === 1) {
+        const all = [...acc, join(start, parts.length)];
+        if (!pick || longest(all) < longest(pick)) pick = all;
+        return;
+      }
+      for (let end = start + 1; end <= parts.length - left + 1; end++) cuts(end, left - 1, [...acc, join(start, end)]);
+    };
+    cuts(0, lines, []);
+    if (pick && longest(pick) < longest(best)) best = pick;
+    if (longest(best) <= EQ_LINE) break;
+  }
+  return best;
 }
 const longest = (lines: string[]) => Math.max(...lines.map((l) => l.length));
 
@@ -323,7 +367,9 @@ export function EmojiProp({ v, progress }: { v: Extract<Visual, { type: "emoji" 
   const reduce = useReducedMotion();
   return (
     <div className="flex w-full flex-col items-center px-4 text-center" data-testid="emoji">
-      {v.title && <div className={`leading-none text-white ${bold}`} style={{ fontSize: "min(46px, 11cqw)", textShadow: "0 3px 10px rgba(0,0,0,.25)" }}>{v.title}</div>}
+      {/* In sentence case like every other title ("A BAT TO THE FACE" shouted in capitals at 46 px), with balanced lines
+          (never one word left alone on the last line). */}
+      {v.title && <div className={`leading-none text-white [text-wrap:balance] ${bold}`} style={{ fontSize: "min(46px, 11cqw)", textShadow: "0 3px 10px rgba(0,0,0,.25)" }}>{sentenceCase(v.title)}</div>}
       <motion.div initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 14 }} className="relative mt-8">
         <motion.div animate={reduce ? undefined : MOTION[v.motion] ?? MOTION.pulse} className="leading-none" style={{ fontSize: "min(150px, 40cqw)", filter: "drop-shadow(0 10px 18px rgba(0,0,0,.35))" }}>
           {v.emoji}
@@ -341,7 +387,7 @@ export function EmojiProp({ v, progress }: { v: Extract<Visual, { type: "emoji" 
       </motion.div>
       {v.caption && (
         <motion.div initial={false} animate={progress >= 0.35 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className={`mt-8 text-[26px] ${bold}`} style={{ color: YELLOW }}>
-          {v.caption}
+          {sentenceCase(v.caption)}
         </motion.div>
       )}
     </div>
