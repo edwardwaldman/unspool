@@ -580,7 +580,7 @@ function DesktopStudio({ docs, style, canEdit, plan, queue, refresh }: StudioPro
           )}
           {queue && (
             <div className="relative mt-3 w-full max-w-[360px] text-left">
-              <QueueTimer nextAt={queue.nextAt} queued={queue.queued} />
+              <QueueTimer nextAt={queue.nextAt} queued={queue.queued} onReady={picker.open} pending={picker.pending} />
             </div>
           )}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[104px] border-t border-line bg-paper/85" />
@@ -632,7 +632,7 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
         {/* The next free reel, above the + */}
         {queue && (
           <div className="mt-4">
-            <QueueTimer nextAt={queue.nextAt} queued={queue.queued} />
+            <QueueTimer nextAt={queue.nextAt} queued={queue.queued} onReady={picker.open} pending={picker.pending} />
           </div>
         )}
         {/* The big + in the middle: upload a file or photo */}
