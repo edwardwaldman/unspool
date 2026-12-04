@@ -227,6 +227,7 @@ export async function planSpool(fileName: string, text: string): Promise<Plan> {
   const prompt = `Plan the reels for this document.
 
 Rules:
+- "language" (decide it first): the language most of the document's text is written in, in English, e.g. "Slovak", "Spanish", "English". If the document asks for another language (a line like "make it in Slovak"), that language instead. Write every "title", "hook" and the top-level "title" in this language, never in English unless it is "English": these instructions being in English doesn't count.
 - Decide how many reels this document needs: roughly one reel per distinct key idea, between ${MIN_REELS} and ${MAX_REELS}. A short memo or one-pager is about 3–5 reels, a typical chapter or set of notes about 6–10, a long report or contract about 12–15. Never pad with filler reels to reach a number, and never cram two big ideas into one reel.
 - Reels are numbered index 1..N in the document's logical order. Together they must cover the WHOLE document (not just highlights), with no overlap between reels.
 - "title": 2–5 words, ALL CAPS, names the concept (e.g. "POPULATION vs SAMPLE", "THE DEPOSIT CLAUSE"). It must read as a natural name a person would say, never words lifted out of a sentence ("THE PROMPT BOX", not "THE OR TYPE PROMPT BOX").
@@ -395,7 +396,13 @@ export async function writeReelScript(input: {
   const reel = plan.reels[index - 1];
   const outline = plan.reels.map((r) => `${r.index}. ${r.title} — ${r.section}`).join("\n");
   const next = plan.reels[index];
-  const prompt = `Document type: ${plan.doc_type}${plan.sensitive ? " (sensitive: stick to what the document literally says)" : ""}.
+  const language = plan.language?.trim();
+  const inLanguage = language
+    ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
+    : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
+  const prompt = `${inLanguage}
+
+Document type: ${plan.doc_type}${plan.sensitive ? " (sensitive: stick to what the document literally says)" : ""}.
 
 The full plan (for context and to avoid overlap):
 ${outline}
@@ -409,7 +416,7 @@ ${index === 1 ? FIRST_REEL : ""}
 ${input.long ? SCRIPT_GUIDE.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : input.quick ? SCRIPT_GUIDE.replace("~30–45 seconds", "~25–35 seconds (keep it SHORT)").replace("5–8 BODY beats", "4–6 BODY beats, each ONE short punchy sentence,") : SCRIPT_GUIDE}
 
 ${FLAT_ONLY ? `\n${FLAT_RULES}\n` : ""}
-Set "index" to ${index} and "title" to "${reel.title}".${input.edit ? editBrief(input.edit) : ""}`;
+Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
 
   const script = await structured({
     schema: ReelScriptSchema,

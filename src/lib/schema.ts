@@ -605,6 +605,8 @@ export function normalizeGraph(v: GraphVisual): GraphVisual {
 // ---------------------------------------------------------------------------
 
 export const PlanSchema = z.object({
+  // First, so the model names the language before it writes any title or hook in it.
+  language: z.string(),
   title: z.string(),
   doc_type: z.enum(["study", "work", "other"]),
   sensitive: z.boolean(),

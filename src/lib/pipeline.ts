@@ -216,6 +216,7 @@ export async function processDocument(documentId: string) {
         title: plan.title,
         doc_type: plan.doc_type,
         sensitive: plan.sensitive,
+        language: plan.language?.trim().slice(0, 40) || null,
         reel_count: plan.reels.length,
         priority: plan_.priority,
         long_reels: plan_.longReels,
@@ -329,9 +330,9 @@ export async function generateReel(reelId: string) {
   try {
     const { data: doc } = await db
       .from("documents")
-      .select("id,user_id,ip_hash,file_name,extracted_text,doc_type,sensitive,unlocked,title,long_reels,watermark")
+      .select("id,user_id,ip_hash,file_name,extracted_text,doc_type,sensitive,language,unlocked,title,long_reels,watermark")
       .eq("id", reel.document_id)
-      .single<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "extracted_text" | "doc_type" | "sensitive" | "unlocked" | "title" | "long_reels" | "watermark">>();
+      .single<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "extracted_text" | "doc_type" | "sensitive" | "language" | "unlocked" | "title" | "long_reels" | "watermark">>();
     if (!doc?.extracted_text) throw new Error("document text missing");
     // The paid look (long reels, no watermark) is decided by the plan the account has NOW, not the one it had when the
     // document was planned: reels dripped after a trial or a lapsed week used to keep the paid settings for good.
@@ -347,6 +348,7 @@ export async function generateReel(reelId: string) {
       .eq("document_id", reel.document_id)
       .order("index");
     const plan: Plan = {
+      language: doc.language ?? "",
       title: doc.title ?? doc.file_name,
       doc_type: doc.doc_type ?? "other",
       sensitive: doc.sensitive,

@@ -21,6 +21,8 @@ export type DocumentRow = {
   reel_count: number | null;
   doc_type: "study" | "work" | "other" | null;
   sensitive: boolean;
+  /** Main language of the document (or the one it asks for), named by the planner. Null if planned before it existed. */
+  language?: string | null;
   status: DocumentStatus;
   error: string | null;
   unlocked: boolean;
