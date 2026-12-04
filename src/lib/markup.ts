@@ -47,7 +47,9 @@ export function parseMarkup(raw: string): Token[] {
     const color = MARKS[ch];
     if (color && opensAt(input, i)) {
       let end = input.indexOf(ch, i + 1);
-      while (end > i + 1 && /\s/.test(input[end - 1])) end = input.indexOf(ch, end + 1);
+      // A sign that starts the next word instead of ending this one ("the #1 trap and a #real# mark") means this one
+      // was never a mark: it stays as written, and the next one gets its own chance to open.
+      while (end > i + 1 && /\s/.test(input[end - 1])) end = opensAt(input, end) ? -1 : input.indexOf(ch, end + 1);
       if (end > i + 1) {
         if (buf) out.push({ text: buf, color: null });
         buf = "";
