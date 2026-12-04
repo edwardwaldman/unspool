@@ -225,7 +225,8 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
   // Two figures stack, one above the other, in the same two solid blocks as a split of words (the "before" muted, the
   // "after" in the reel's colour), with the badge in the flow between them: centred on the stack it sat across the
   // edges of both cards. The figures are the picture (a clock and a calendar beside "22%" and "62%" were filler).
-  const fig = fitWord([sentence(v.left.title), sentence(v.right.title)], 262 - 40, 76);
+  // A figure never wraps, so it is measured whole: sized by its longest word, "1.5 billion" ran past its block.
+  const fig = Math.max(15, Math.min(76, Math.floor((262 - 40) / Math.max(1.2, wordEm(sentence(v.left.title)), wordEm(sentence(v.right.title))))));
   const side = (s: typeof v.left, i: number) => (
     <motion.div
       key={i}
@@ -235,7 +236,9 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
       className="flex w-full min-w-0 flex-col items-center justify-center rounded-[26px] px-5 py-5 text-center"
       style={{ background: i === 1 ? "var(--thread)" : "#1c2622", color: i === 1 ? "#08110e" : "#fff" }}
     >
-      <div className="whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ fontSize: Math.max(48, fig) }}>
+      {/* As big as the wider figure fits its block: a floor of 48 px pushed a long figure ("$1,000,000") past the edges of
+          its coloured block. */}
+      <div className="whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ fontSize: fig }}>
         <CountUp text={sentence(s.title)} />
       </div>
       {s.sub.trim() && <div className="mt-2 text-[18px] font-medium leading-snug [text-wrap:balance]" style={{ opacity: 0.8 }}>{glue(sentence(s.sub))}</div>}
