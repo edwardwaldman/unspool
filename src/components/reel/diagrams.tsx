@@ -206,7 +206,7 @@ function eqLines(expr: string) {
   const at = expr.indexOf("=");
   if (expr.length <= 16) return [expr];
   const lines = at < 1 || at > expr.length - 3 ? [expr] : [`${expr.slice(0, at + 1).trim()}`, expr.slice(at + 1).trim()];
-  // A long line with no "=" to break at ("Need + Function + Form + Usability", a sum of five words) stayed on one line,
+  // A long line with no "=" to break at ("Cost + Speed + Scope + Quality", a sum of words) stayed on one line,
   // so even at the smallest size it ran off both sides of the screen: it breaks before its "+", "−", "×" or "→" too,
   // into the fewest lines (up to three) that keep it big.
   return lines.flatMap((l) => (l.length > EQ_LINE ? balance(terms(l)) : [l]));
@@ -370,7 +370,7 @@ export function EmojiProp({ v, progress }: { v: Extract<Visual, { type: "emoji" 
   const reduce = useReducedMotion();
   return (
     <div className="flex w-full flex-col items-center px-4 text-center" data-testid="emoji">
-      {/* In sentence case like every other title ("A BAT TO THE FACE" shouted in capitals at 46 px), with balanced lines
+      {/* In sentence case like every other title (a hook written in capitals shouted at 46 px), with balanced lines
           (never one word left alone on the last line). */}
       {v.title && <div className={`leading-none text-white [text-wrap:balance] ${bold}`} style={{ fontSize: "min(46px, 11cqw)", textShadow: "0 3px 10px rgba(0,0,0,.25)" }}>{sentenceCase(v.title)}</div>}
       <motion.div initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 14 }} className="relative mt-8">

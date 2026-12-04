@@ -45,8 +45,8 @@ const LEG_BONES = "M88 222v96M112 222v96";
 type Spot = { x: number; y: number; draw: (fill: string) => React.ReactNode };
 const bone = (d: string, f: string) => <path d={d} stroke={f} strokeWidth="3.4" strokeLinecap="round" fill="none" />;
 /**
- * Organs that run through the whole body light all of it, so "SKULL" lit the spine, arms and legs and pointed at the
- * chest, and "QUADRICEPS" pointed at an arm. When the label or its note names one place, only that place lights up
+ * Organs that run through the whole body light all of it, so a skull label lit the spine, arms and legs and pointed at
+ * the chest, and "QUADRICEPS" pointed at an arm. When the label or its note names one place, only that place lights up
  * and the line points at it.
  */
 const SPOTS: Partial<Record<Anatomy["parts"][number]["organ"], { test: RegExp; spot: Spot }[]>> = {
@@ -55,21 +55,26 @@ const SPOTS: Partial<Record<Anatomy["parts"][number]["organ"], { test: RegExp; s
     { test: /\bribs?\b|rib ?cage|chest|sternum|breastbone/i, spot: { x: 100, y: 112, draw: (f) => bone(RIBS, f) } },
     { test: /spine|spinal|vertebra|backbone|\bback\b|\bcord\b/i, spot: { x: 100, y: 150, draw: (f) => bone(SPINE, f) } },
     { test: /\barms?\b|\bhands?\b|wrist|elbow|humerus|radius|ulna|finger|collarbone|clavicle/i, spot: { x: 63, y: 130, draw: (f) => bone(ARM_BONES, f) } },
-    { test: /\blegs?\b|thigh|femur|tibia|fibula|knee|shin|ankle|\bfoot\b|\bfeet\b|\bhips?\b|pelvi|\btoes?\b/i, spot: { x: 88, y: 270, draw: (f) => bone(LEG_BONES, f) } },
+    { test: /\blegs?\b|thigh|femur|tibia|fibula|knee|\bshins?\b|ankle|\bfoot\b|\bfeet\b|\bhips?\b|pelvi|\btoes?\b/i, spot: { x: 88, y: 270, draw: (f) => bone(LEG_BONES, f) } },
   ],
   // The spinal cord (and its wrappings) is the cord down the back, not every nerve out to the hands and feet.
   nerves: [
     { test: /spinal|\bcord\b|mening|\bdura\b|arachnoid|\bpia\b|ligament/i, spot: { x: 100, y: 150, draw: (f) => <path d="M100 62v148" stroke={f} strokeWidth="4" strokeLinecap="round" fill="none" /> } },
   ],
   muscles: [
-    { test: /quad|thigh|\blegs?\b|calf|calves|hamstring|glute|shin/i, spot: { x: 88, y: 248, draw: (f) => <g fill={f}><ellipse cx="88" cy="248" rx="8" ry="24" /><ellipse cx="112" cy="248" rx="8" ry="24" /></g> } },
+    { test: /\bquad|thigh|\blegs?\b|\bcalf\b|calves|hamstring|glute|\bshins?\b/i, spot: { x: 88, y: 248, draw: (f) => <g fill={f}><ellipse cx="88" cy="248" rx="8" ry="24" /><ellipse cx="112" cy="248" rx="8" ry="24" /></g> } },
     { test: /bicep|tricep|\barms?\b|shoulder|forearm/i, spot: { x: 66, y: 118, draw: (f) => <g fill={f}><ellipse cx="66" cy="118" rx="6" ry="16" /><ellipse cx="134" cy="118" rx="6" ry="16" /></g> } },
   ],
 };
-/** Where a part sits and how it's drawn: the place its label names, else the whole organ. */
+/**
+ * Where a part sits and how it's drawn: the place its label names, else the place its note names, else the whole
+ * organ. The label comes first: a spine label whose note says what the spine joins to the skull lit the skull alone,
+ * its line pointing at the head.
+ */
 function spotOf(p: Anatomy["parts"][number]): Spot {
-  const words = `${p.label} ${p.note}`;
-  return SPOTS[p.organ]?.find((s) => s.test.test(words))?.spot ?? ORGAN[p.organ];
+  const spots = SPOTS[p.organ];
+  const named = (words: string | undefined) => (words ? spots?.find((s) => s.test.test(words))?.spot : undefined);
+  return named(p.label) ?? named(p.note) ?? ORGAN[p.organ];
 }
 /** Lit parts are drawn big ones first, so a small organ lit after a big one (the heart after the lungs, the eyes after
  * the brain) stays on top instead of disappearing under it. */
