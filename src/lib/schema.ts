@@ -239,7 +239,7 @@ export type Stat = z.infer<typeof StatSchema>;
  * led by an -ing verb and its object ("Gravity, pulling the kite down") is one too; a list of
  * -ing words ("Swimming, cycling and running") is not.
  */
-const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+|[a-z]+ing\s+(?:the|a|an|its|their|his|her|to|from|into|through|across|with|by|on|in|out|up|down|away)\b.+)$/i;
+const GLOSS = /^([^,:;\u2014\u2013()]{1,40}?)\s*(?:,|:|;|\s[\u2014\u2013-]\s|\()\s*((?:it|its|they|their|this|that|which|who|when|where|the|a|an|because|since|so|as|meaning|means|used|gets|got|binds|blocks|makes|causes|helps|happens|is|are|was|were)\b.+|(?!(?:during|including|excluding|according|regarding|concerning|following|considering|pending|barring)\b)[a-z]+ing\s+(?:the|a|an|its|their|his|her|to|from|into|through|across|with|by|on|in|out|up|down|away)\b.+)$/i;
 
 /** Each option's answer part, when the options carry glosses ("Lift, it pushes the kite up" -> "Lift"). */
 export function quizHeads(options: string[]): { heads: string[]; glossed: boolean } {
@@ -402,8 +402,16 @@ function distinct<T>(xs: T[], text: (x: T) => string, min: number): T[] {
 // A "key: value" row ("LAUNCH: 2026") is a fact, not a step, so a row of them never gets arrows between them
 // (unless the keys are the steps themselves: "STEP 1: MIX").
 const FACT_ROW = /^(?!(?:step|stage|phase|part|day|week|month|year|round|level)\b)[^:\d]{2,24}:\s*\S/i;
-// Speech bubbles wrapped in quote marks showed the marks inside the bubble.
-const QUOTED = /^\s*["“”„«»‘’']([\s\S]+)["“”„«»‘’']\s*$/;
+// Speech bubbles wrapped in quote marks showed the marks inside the bubble. Only one pair around the whole text
+// goes: a bubble that quotes words inside it ("Ciao" means "hi") keeps every mark, or it showed Ciao" means "hi.
+const QUOTE_PAIRS = new Set(['""', "“”", "„“", "„”", "«»", "»«", "‘’", "''", "””"]);
+function unquote(x: string): string {
+  const t = x.trim();
+  if (t.length < 3 || !QUOTE_PAIRS.has(t[0] + t[t.length - 1])) return x;
+  const inner = t.slice(1, -1);
+  if (/["“”„«»]/.test(inner) || (/[‘']/.test(t[0]) && /[‘']/.test(inner))) return x;
+  return inner.trim() || x;
+}
 
 /**
  * Words added up ("Torch + Kettle + Ladder + Whistle") are a chain of terms, not maths: drawn as an equation they
@@ -454,7 +462,10 @@ function caser(lines: string[], english = false): (x: string) => string {
     const start = x.search(/[\p{L}\p{N}]/u);
     return x.replace(/[\p{L}][\p{L}'’]*/gu, (w, at: number) => {
       const lw = w.toLowerCase();
-      const out = acro.has(w) || (w.length === 1 && w !== "A") ? w : named.has(lw) || month(w, at) ? lw.charAt(0).toUpperCase() + lw.slice(1) : lw;
+      // A one-letter word keeps its capital only when the lines never write it small: Slovak "v" and Spanish "y"
+      // showed as "V" and "Y" mid-label; English "I" stays.
+      const single = w.length === 1 && ((english && w === "I") || (w !== "A" && !lower.has(lw)));
+      const out = acro.has(w) || single ? w : named.has(lw) || month(w, at) ? lw.charAt(0).toUpperCase() + lw.slice(1) : lw;
       return at === start ? out.charAt(0).toUpperCase() + out.slice(1) : out;
     });
   };
@@ -521,7 +532,7 @@ function tidyVisualUnsafe(v: Visual): Visual {
       // the note under it, takes the label's place.
       return v.note.trim() && same(v.label) === same(v.text) ? { ...v, label: v.note, note: "" } : v;
     case "people":
-      return { ...v, people: v.people.map((pp) => ({ ...pp, label: unstop(pp.label), says: QUOTED.exec(pp.says)?.[1]?.trim() ?? pp.says })) };
+      return { ...v, people: v.people.map((pp) => ({ ...pp, label: unstop(pp.label), says: unquote(pp.says) })) };
     case "anatomy": {
       const labels = sameStart(v.parts.map((p) => unstop(p.label)));
       return { ...v, parts: v.parts.map((p, i) => ({ ...p, label: labels[i], note: echo(p.note, p.label) })) };
@@ -856,7 +867,7 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
       if (v.items.length < 1) return word("");
       // Icons hold three: a fourth and fifth item vanished while the voice still named them. Four or five become a
       // list (or, joined by arrows, a flow of up to four steps), which holds them all.
-      if (v.items.length > 3 && v.arrow && v.items.length <= 4) return { ...b, visual: { type: "flow" as const, steps: v.items.map((it) => ({ icon: it.icon, title: it.label, sub: "" })) } };
+      if (v.items.length > 3 && v.arrow && v.items.length <= 4 && !v.items.some((it) => FACT_ROW.test(it.label))) return { ...b, visual: { type: "flow" as const, steps: v.items.map((it) => ({ icon: it.icon, title: it.label, sub: "" })) } };
       if (v.items.length > 3) return { ...b, visual: { type: "list" as const, title: "", items: v.items.slice(0, 5) } };
       return { ...b, visual: { ...v, items: v.items.slice(0, 3) } };
     }

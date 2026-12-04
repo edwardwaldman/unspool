@@ -278,5 +278,34 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
 {
   twice(normalizeReelScript, script());
 }
+// A bubble that quotes words inside it keeps every mark (only one pair around the whole text goes).
+{
+  const b = fix("They meet.", { type: "people", title: "", people: [{ label: "TOURIST", pose: "think", face: "neutral", says: '"Ciao" means "hi"' }] });
+  assert.equal(b.visual.type === "people" && b.visual.people[0].says, '"Ciao" means "hi"');
+  const c = fix("She sighs.", { type: "people", title: "", people: [{ label: "SAM", pose: "think", face: "neutral", says: "‘It’s late’" }] });
+  assert.equal(c.visual.type === "people" && c.visual.people[0].says, "It’s late");
+}
+// One-letter words in an accented label follow the lines: Slovak "v" and Spanish "y" go small, English "I" stays.
+{
+  const word = (say: string, w: string) => {
+    const v = repairVisuals({ beats: [beat(say, { type: "bigword", word: w, sub: "", color: "primary" })] }).beats[0].visual;
+    return v.type === "bigword" ? v.word : "";
+  };
+  assert.equal(word("Kométa letí v noci a svieti nad lesom.", "KOMÉTA V NOCI"), "Kométa v noci");
+  assert.equal(word("Juan y Ana cantan una canción en la plaza.", "CANCIÓN Y PLAZA"), "Canción y plaza");
+  assert.equal(word("I think the café in Lisbon is the best one in town.", "WHAT I ORDER IN LISBON"), "What I order in Lisbon");
+}
+// Prepositions ending in -ing ("including", "during") are part of the answer, not a gloss to cut.
+{
+  const opts = (o: string[]) => normalizeReelScript(script({ quiz: { question: "Which?", options: o, answer: 0, explain: "" } })).quiz.options;
+  assert.deepEqual(opts(["Birds, including the owl", "Fish", "Frogs"]), ["Birds, including the owl", "Fish", "Frogs"]);
+  assert.deepEqual(opts(["Open, during the day", "Shut", "Half open"]), ["Open, during the day", "Shut", "Half open"]);
+}
+// Four facts joined by arrows are still facts on a fresh reel: a list, never numbered steps.
+{
+  const items = ["DATE: 1802", "PLACE: HILL", "WIND: WEST", "HEIGHT: 40 M"].map((label) => ({ icon: "check" as const, label, color: "" }));
+  const b = normalizeReelScript(script({ beats: [...script().beats, beat("The day it flew.", { type: "icons", arrow: true, items })] })).beats[3];
+  assert.equal(b.visual.type, "list");
+}
 
 console.log("normalizer checks passed");
