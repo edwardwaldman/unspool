@@ -170,9 +170,9 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
   const size = n === 1 ? 330 : n === 2 ? 270 : 200;
   // A bubble with nothing in it is never drawn, and when nobody speaks no row is kept for bubbles (an empty band
   // above the heads pushed everyone down and shrank them).
-  const says = v.people.map((p) => p.says.trim());
+  const says = v.people.map((p) => (p.says ?? "").trim());
   const speaks = says.some(Boolean);
-  const labels = v.people.map((p) => p.label.trim());
+  const labels = v.people.map((p) => (p.label ?? "").trim());
   const row = { bubble: 1, person: speaks ? 2 : 1, label: speaks ? 3 : 2 };
   const shown = (k: number) => progress >= (k / Math.max(1, n)) * 0.5;
   const enter = (on: boolean) => ({
