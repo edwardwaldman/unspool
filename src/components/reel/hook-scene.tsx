@@ -17,7 +17,10 @@ import { sentenceCase } from "./text";
 // Flat shapes and solid colors only; every animation is a transform or opacity change.
 
 const INK = "#08110e";
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
+// Letters in any script: an a-z-only key turned every Greek or Cyrillic word into "" (one shared key, so every
+// headline word took the last marked beat word's colour and a hit) and made accented words collide ("čo" and "o"
+// both became "o").
+const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
 
 /** The headline's words, which of them get an accent hit, and when (as a fraction of the opening beat). */
 function useHits(headline: string, beatText: string, words: number[]) {
@@ -30,7 +33,10 @@ function useHits(headline: string, beatText: string, words: number[]) {
       if (k && !beatIndex.has(k)) beatIndex.set(k, i);
     });
     const beatColor = new Map<string, HighlightColor>();
-    beat.forEach((w) => w.color && beatColor.set(norm(w.text), w.color));
+    beat.forEach((w) => {
+      const k = norm(w.text);
+      if (k && w.color) beatColor.set(k, w.color);
+    });
     return head.map((w) => {
       const k = norm(w.text);
       const color = w.color ?? beatColor.get(k);
