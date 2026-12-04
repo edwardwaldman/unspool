@@ -192,7 +192,8 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
             const talking = Boolean(says[k]) && progress >= 0.12 + (k * 0.6) / n;
             // Three to a row leaves each bubble a third of the width: one word a line, six lines tall. A bubble whose
             // neighbours say nothing runs wider, out over their heads (toward the middle at either end), its tail
-            // still under it over the speaker.
+            // still under it over the speaker. It is never narrower than its own column: a short line ("Me?") at an
+            // end hugged the outer edge, off to the side of the speaker, with its tail poking out past its corner.
             const wide = n === 3 && !says[k - 1] && !says[k + 1];
             const end = wide && k === 0 ? "start" : wide && k === 2 ? "end" : "center";
             return (
@@ -202,7 +203,7 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
                     initial={{ opacity: 0, scale: 0.6, y: 8 }}
                     animate={talking ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.6, y: 8 }}
                     transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                    className={`relative mb-[2.4cqw] shrink-0 rounded-[4cqw] bg-white px-[3cqw] py-[2.2cqw] text-center font-bold leading-[1.15] text-[#111] shadow-[0_8px_20px_rgba(0,0,0,.35)] [overflow-wrap:break-word] [text-wrap:balance] ${n === 1 ? "min-w-[24cqw] max-w-[72cqw] text-[6.2cqw]" : n === 2 ? "min-w-[24cqw] max-w-full text-[5.2cqw]" : wide ? "w-max max-w-[44cqw] text-[4.4cqw]" : "max-w-full text-[4.4cqw]"}`}
+                    className={`relative mb-[2.4cqw] shrink-0 rounded-[4cqw] bg-white px-[3cqw] py-[2.2cqw] text-center font-bold leading-[1.15] text-[#111] shadow-[0_8px_20px_rgba(0,0,0,.35)] [overflow-wrap:break-word] [text-wrap:balance] ${n === 1 ? "min-w-[24cqw] max-w-[72cqw] text-[6.2cqw]" : n === 2 ? "min-w-[24cqw] max-w-full text-[5.2cqw]" : wide ? "w-max min-w-full max-w-[44cqw] text-[4.4cqw]" : "max-w-full text-[4.4cqw]"}`}
                     style={{ transformOrigin: end === "start" ? "13.7cqw 100%" : end === "end" ? "calc(100% - 13.7cqw) 100%" : "50% 100%" }}
                   >
                     {says[k]}
