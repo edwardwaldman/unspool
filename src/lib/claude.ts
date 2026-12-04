@@ -400,7 +400,7 @@ export function tidyQuizAndOutro(s: ReelScript, language?: string): ReelScript {
   if (right && lead && bare(lead[1]) && !bare(right).includes(bare(lead[1])) && !bare(lead[1]).includes(bare(right))) {
     out = { ...out, quiz: { ...out.quiz, explain: s.quiz.explain.replace(lead[0], `*${right}.*`) } };
   }
-  if (language && !/^english$/i.test(language.trim()) && s.outro) {
+  if (language && !/english/i.test(language) && s.outro) {
     const say = s.outro.say.replace(/^\s*up next\s*[:,.\-–—]\s*/i, "").replace(/\s*keep scrolling[.!]*\s*$/i, "").trim();
     if (say && say !== s.outro.say.trim()) out = { ...out, outro: { ...out.outro, say: say.charAt(0).toLocaleUpperCase() + say.slice(1) } };
   }
