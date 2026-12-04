@@ -78,21 +78,16 @@ export function CrowdCanvas({ ratio, progress }: { ratio: number; progress: numb
         const wave = Math.max(0, 1 - diff / 0.55);
         const lit = d.picked && d.jitter / Math.max(ratio, 0.001) <= reveal * 1.0001;
         // The whole group must read at a glance: at 1.2px and 16% opacity the population was a near-black frame
-        // until the sample lit up.
-        const size = 1.7 + wave * 0.9 + (lit ? 0.8 : 0);
-        ctx.globalAlpha = lit ? 0.95 : 0.42 + wave * 0.4;
-        ctx.fillStyle = lit || wave > 0.5 ? accent : base;
-        if (lit) {
-          ctx.shadowColor = accent;
-          ctx.shadowBlur = 10;
-        } else {
-          ctx.shadowBlur = 0;
-        }
+        // until the sample lit up. The accent colour means "in the share" and nothing else, so the picture shows the
+        // share the number says: a glow on every lit dot and the sweeping wave painted in the accent too made a third
+        // of the crowd look like most of it. Flat dots like the rest of the reel; the wave only brightens.
+        const size = 1.7 + wave * 0.6 + (lit ? 0.4 : 0);
+        ctx.globalAlpha = lit ? 1 : 0.42 + wave * 0.45;
+        ctx.fillStyle = lit ? accent : base;
         ctx.beginPath();
         ctx.arc(d.x, d.y, size, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
     };
     raf = requestAnimationFrame(draw);

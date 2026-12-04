@@ -2,13 +2,23 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { Visual } from "@/lib/schema";
-import { sentenceCase, splitDots } from "./text";
+import { sentenceCase, splitDots, wordEm } from "./text";
 
 // Flat, full-frame visuals for design, language and other abstract topics, where a 3D object would only be a
 // stand-in: real colour swatches, a before/after comparison, and a type or quote specimen. Each animates in on
 // its own (dealt, slammed, typed) so the beat moves even with nothing else on screen.
 
 const SPRING = { type: "spring" as const, stiffness: 320, damping: 20 };
+
+/**
+ * A font size that never lets the longest word of a text run past `room` (in cqw of the reel's width): a long single
+ * word ("Arbeidsongeschiktheid"-length compounds, long colour names) used to spill out of its card at the fixed size.
+ * `wide` scales the estimate for faces wider than the display face (serif, script, mono).
+ */
+function fitCqw(text: string, maxPx: number, maxCqw: number, room: number, wide = 1) {
+  const longest = Math.max(1, ...text.split(/\s+/).map((w) => wordEm(w) * wide));
+  return `min(${maxPx}px, ${maxCqw}cqw, ${(room / longest).toFixed(1)}cqw)`;
+}
 
 /** Readable text on a colour: dark on light swatches, white on dark ones. */
 function ink(hex: string) {
@@ -30,9 +40,10 @@ export function SwatchVisual({ v }: { v: Extract<Visual, { type: "swatch" }> }) 
       {v.title && (
         <motion.div initial={reduce ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} className="mb-[5cqw] text-center font-display leading-[1.05] text-white" style={{ fontSize: "min(34px, 8.5cqw)", textShadow: "0 3px 12px rgba(0,0,0,.35)" }}>
           {/* "9 COLORS · 1 MAIN ACCENT" breaks at the dot, one idea per line, not as "9 COLORS · 1 MAIN / ACCENT". */}
+          {/* Sentence case like every other heading in the reel (it alone stayed in the script's capitals). */}
           {splitDots(v.title).map((part, i) => (
             <span key={i} className="block">
-              {part}
+              {sentenceCase(part)}
             </span>
           ))}
         </motion.div>
@@ -48,7 +59,7 @@ export function SwatchVisual({ v }: { v: Extract<Visual, { type: "swatch" }> }) 
             style={{ aspectRatio: "1 / 0.78", background: hero.hex, boxShadow: "0 24px 60px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.14)", borderRadius: 18 }}
           >
             <div className="absolute inset-x-[6cqw] bottom-[6cqw]" style={{ color: ink(hero.hex) }}>
-              <motion.div initial={reduce ? false : { y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35, ...SPRING }} className="font-display leading-none" style={{ fontSize: "min(54px, 13cqw)" }}>
+              <motion.div initial={reduce ? false : { y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35, ...SPRING }} className="font-display leading-none break-words" style={{ fontSize: fitCqw(hero.name, 54, 13, 74) }}>
                 {hero.name}
               </motion.div>
               <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 0.85 }} transition={{ delay: 0.55 }} className="mt-[2cqw] font-mono" style={{ fontSize: "min(20px, 5cqw)" }}>
@@ -77,7 +88,9 @@ export function SwatchVisual({ v }: { v: Extract<Visual, { type: "swatch" }> }) 
           {v.colors.map((c, i) => (
             <motion.div key={i} {...deal(i)} className="relative overflow-hidden" style={{ background: c.hex, borderRadius: 12, aspectRatio: v.colors.length <= 2 ? "1.8 / 1" : v.colors.length === 3 ? "3.2 / 1" : "1 / 1.05", boxShadow: "0 10px 26px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.14)" }}>
               <div className="absolute inset-x-[3cqw] bottom-[2.5cqw]" style={{ color: ink(c.hex) }}>
-                <div className="font-display leading-none" style={{ fontSize: v.colors.length <= 2 ? "min(40px, 10cqw)" : v.colors.length === 3 ? "min(30px, 7.5cqw)" : v.colors.length === 4 ? "min(26px, 6.6cqw)" : "min(19px, 4.8cqw)" }}>
+                {/* Each name fits its own chip: a long one ("Ultramarine"-length) in a small chip of a six-colour grid ran
+                    past the chip's edge and was cut off. */}
+                <div className="font-display leading-none break-words" style={{ fontSize: v.colors.length <= 2 ? fitCqw(c.name, 40, 10, 80) : v.colors.length === 3 ? fitCqw(c.name, 30, 7.5, 80) : v.colors.length === 4 ? fitCqw(c.name, 26, 6.6, 36) : fitCqw(c.name, 19, 4.8, 22) }}>
                   {c.name}
                 </div>
                 <div className="mt-[1cqw] font-mono opacity-80" style={{ fontSize: v.colors.length <= 2 ? "min(18px, 4.5cqw)" : v.colors.length === 3 ? "min(15px, 3.8cqw)" : v.colors.length === 4 ? "min(14px, 3.6cqw)" : "min(12px, 3.1cqw)" }}>
@@ -104,7 +117,7 @@ export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "com
           <span className="flex shrink-0 items-center justify-center rounded-full font-display text-[#0b0f0d]" style={{ width: "10cqw", height: "10cqw", background: col, fontSize: "min(26px, 6.5cqw)" }}>
             {good ? "✓" : "✗"}
           </span>
-          <span className="font-display leading-[1.05] [text-wrap:balance]" style={{ color: col, fontSize: side.title.length > 14 ? "min(28px, 7cqw)" : "min(34px, 8.5cqw)" }}>
+          <span className="min-w-0 break-words font-display leading-[1.05] [text-wrap:balance]" style={{ color: col, fontSize: fitCqw(sentenceCase(side.title), side.title.length > 14 ? 28 : 34, side.title.length > 14 ? 7 : 8.5, 66) }}>
             {sentenceCase(side.title)}
           </span>
         </div>
@@ -115,7 +128,7 @@ export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "com
               <span className="mt-[0.15em] shrink-0 font-display" style={{ color: col, fontSize: "0.9em" }} aria-hidden>
                 {good ? "✓" : "✗"}
               </span>
-              <span>{p}</span>
+              <span className="min-w-0 break-words">{p}</span>
             </li>
           ))}
         </ul>
@@ -152,7 +165,7 @@ export function SpecimenVisual({ v, progress }: { v: Extract<Visual, { type: "sp
       <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={SPRING} className="max-w-full rounded-full text-balance text-center font-hook font-extrabold uppercase leading-tight tracking-[0.08em]" style={{ background: "var(--thread)", color: "#0b0f0d", padding: "0.4em 1em", fontSize: "min(17px, 4.4cqw)" }}>
         {v.label}
       </motion.span>
-      <div className="mt-[6cqw] leading-[1.05] text-white" style={{ fontFamily: FAMILY[v.style], fontSize: v.text.length > 24 ? "min(40px, 10cqw)" : "min(60px, 15cqw)", fontWeight: v.style === "display" ? 800 : 600, textShadow: "0 4px 18px rgba(0,0,0,.4)" }}>
+      <div className="mt-[6cqw] max-w-full break-words leading-[1.05] text-white" style={{ fontFamily: FAMILY[v.style], fontSize: fitCqw(v.text, v.text.length > 24 ? 40 : 60, v.text.length > 24 ? 10 : 15, 84, v.style === "mono" ? 1.15 : v.style === "display" ? 1 : 1.1), fontWeight: v.style === "display" ? 800 : 600, textShadow: "0 4px 18px rgba(0,0,0,.4)" }}>
         {[...v.text].map((ch, i) => (
           <motion.span key={i} initial={reduce ? false : { opacity: 0.18 }} animate={{ opacity: 1 }} transition={{ delay: i * per, duration: 0.12 }}>
             {ch}
@@ -162,7 +175,7 @@ export function SpecimenVisual({ v, progress }: { v: Extract<Visual, { type: "sp
       </div>
       {v.note && (
         <motion.div initial={false} animate={progress > 0.5 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className="mt-[5cqw] font-hook font-bold text-white/80" style={{ fontSize: "min(22px, 5.6cqw)" }}>
-          {v.note}
+          {sentenceCase(v.note)}
         </motion.div>
       )}
     </div>
@@ -176,7 +189,7 @@ export function TypesetVisual({ v }: { v: Extract<Visual, { type: "typeset" }> }
     <div className="flex w-full flex-col items-stretch gap-[3.5cqw] px-[2cqw]" data-testid="typeset">
       {v.title && (
         <div className="mb-[1cqw] text-center font-display leading-[1.05] text-white" style={{ fontSize: "min(32px, 8cqw)" }}>
-          {v.title}
+          {sentenceCase(v.title)}
         </div>
       )}
       {v.items.map((it, i) => (
@@ -196,7 +209,7 @@ export function TypesetVisual({ v }: { v: Extract<Visual, { type: "typeset" }> }
               {it.name}
             </span>
             <span className="mt-[1cqw] block font-hook font-bold text-white/75" style={{ fontSize: "min(19px, 4.9cqw)" }}>
-              {it.role}
+              {sentenceCase(it.role)}
             </span>
           </span>
         </motion.div>
