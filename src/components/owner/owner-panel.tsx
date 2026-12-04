@@ -8,7 +8,8 @@ import { toast } from "../ui/toast";
 import { useDraft } from "../ui/use-draft";
 
 type Ip = { ip: string; country: string | null };
-type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[] };
+type CameFrom = { channel: string; via: string[]; landing: string | null; firstSeen: string | null };
+type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[]; cameFrom?: CameFrom };
 type TrailEvent = { t: number; name: string; detail?: string };
 type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; events: TrailEvent[] };
 type StartCounts = { file: number; photo: number; topic: number; paste: number };
@@ -372,6 +373,7 @@ export function OwnerPanel() {
 
       <OpenAccess on={data.openAccess} onChange={() => void load()} />
       <IpEmailLookup />
+      <WhereTheyCameFrom accounts={data.accounts} />
       {data.starts && <HowTheyStart starts={data.starts} />}
       <WhatPeopleDid data={data.visits} build={data.build} />
       <BeforeTheySignedUp data={data.beforeSignup} />
@@ -395,6 +397,12 @@ export function OwnerPanel() {
                 {a.provider === "google" ? "Google" : "Email"}, Joined {new Date(a.joined).toLocaleDateString()}, Last in {ago(a.lastIn)}, {a.documents} docs
               </div>
               <div className="mt-1 text-[12.5px] text-muted">Subscription: {a.owner ? "Owner (unlimited)" : a.subscription ?? "None"}</div>
+              {a.cameFrom && (
+                <div className="mt-1 text-[12.5px] text-muted" data-testid="account-came-from">
+                  Came from: <span className="text-ink/85">{a.cameFrom.channel}</span>
+                  {cameFromDetail(a.cameFrom) && <span>, {cameFromDetail(a.cameFrom)}</span>}
+                </div>
+              )}
               {a.ips.length > 0 && (
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted">
                   IPs
@@ -488,6 +496,90 @@ export function OwnerPanel() {
       <Broadcast />
       <HowIpsAndEmailsAreUsed />
     </div>
+  );
+}
+
+/** The evidence behind an account's source: the tag or site, the app, the first page and when. */
+function cameFromDetail(c: CameFrom) {
+  const parts = [...c.via];
+  if (c.landing) parts.push(`landed on ${c.landing}`);
+  if (c.firstSeen) parts.push(`first seen ${new Date(c.firstSeen).toLocaleDateString(undefined, { day: "numeric", month: "short" })}`);
+  return parts.join(", ");
+}
+
+const SOURCE_RANGES = [
+  ["d7", "7 days", 7],
+  ["d30", "30 days", 30],
+  ["all", "All", 0],
+] as const;
+
+/** Where sign-ups came from: accounts grouped by the first visit of the browser they signed up in (your own left out). */
+function WhereTheyCameFrom({ accounts }: { accounts: Account[] }) {
+  const [range, setRange] = useState<(typeof SOURCE_RANGES)[number][0]>("all");
+  // When this card first rendered: the ranges count back from then.
+  const [loadedAt] = useState(() => Date.now());
+  const days = SOURCE_RANGES.find(([k]) => k === range)![2];
+  const since = days ? loadedAt - days * 864e5 : 0;
+  const list = accounts.filter((a) => !a.owner && Date.parse(a.joined) >= since);
+  const groups = new Map<string, Account[]>();
+  for (const a of list) {
+    const ch = a.cameFrom?.channel ?? "Not known";
+    groups.set(ch, [...(groups.get(ch) ?? []), a]);
+  }
+  // Known sources first, biggest first; "Direct" and "Not known" last.
+  const rank = (ch: string) => (ch === "Not known" ? 2 : ch === "Direct" ? 1 : 0);
+  const rows = [...groups].sort((x, y) => rank(x[0]) - rank(y[0]) || y[1].length - x[1].length || x[0].localeCompare(y[0]));
+  const top = Math.max(1, ...rows.map(([, g]) => g.length));
+  const pct = (n: number) => (list.length ? Math.round((n / list.length) * 100) : 0);
+  return (
+    <section className="mt-8" data-testid="where-they-came-from">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <h2 className="font-display text-[20px]">Where sign-ups came from</h2>
+        <div className="flex shrink-0 gap-1 rounded-full bg-surface p-1 text-[12px]">
+          {SOURCE_RANGES.map(([k, label]) => (
+            <button key={k} type="button" role="tab" aria-selected={range === k} onClick={() => setRange(k)} className={`whitespace-nowrap rounded-full px-3 py-1 ${range === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-1 text-[12.5px] text-muted">
+        {list.length} {list.length === 1 ? "account" : "accounts"}, yours left out. Each is counted by the first visit of the browser it signed up in: a
+        link&apos;s utm_source tag, else the site that sent it, else the app it was opened in. Tap a source to see its accounts.
+      </p>
+      <div className="mt-3 rounded-[18px] bg-surface p-4">
+        {!rows.length && <p className="text-[13.5px] text-muted">No sign-ups in this range.</p>}
+        <ul className="space-y-2">
+          {rows.map(([ch, g]) => (
+            <li key={ch}>
+              <details>
+                <summary className="flex cursor-pointer list-none items-center gap-3 text-[13.5px]">
+                  <span className="w-[38%] min-w-0 truncate text-ink">{ch}</span>
+                  <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                    <span className={`block h-full rounded-full ${ch === "Not known" || ch === "Direct" ? "bg-muted/60" : "bg-thread"}`} style={{ width: `${(g.length / top) * 100}%` }} />
+                  </span>
+                  <span className="w-[72px] shrink-0 text-right font-mono text-[12.5px] text-ink">
+                    {g.length} <span className="text-muted">({pct(g.length)}%)</span>
+                  </span>
+                </summary>
+                <ul className="mt-1.5 space-y-1 border-l border-line pl-3">
+                  {g.map((a) => (
+                    <li key={a.id} className="text-[12px] text-muted">
+                      <span className="font-mono text-ink/85">{a.email}</span>, joined {new Date(a.joined).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
+                      {a.cameFrom && cameFromDetail(a.cameFrom) && <span className="block">{cameFromDetail(a.cameFrom)}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ))}
+        </ul>
+        {groups.has("Not known") && (
+          <p className="mt-3 text-[12px] text-muted">Not known: signed up before the visit log started (19 Oct), or in a browser we have no earlier visit from.</p>
+        )}
+        {groups.has("Direct") && <p className="mt-1 text-[12px] text-muted">Direct: no tag, no referring site and no known app (typed the address, a bookmark, or an app that hides where links come from).</p>}
+      </div>
+    </section>
   );
 }
 

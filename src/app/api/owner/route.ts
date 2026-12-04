@@ -11,6 +11,7 @@ import { deleteAccount } from "@/lib/account-delete";
 import { unsubscribedSet, unsubscribeUrl } from "@/lib/unsubscribe";
 import { getViewer } from "@/lib/viewer";
 import { lookupVisits, visitAnalytics } from "@/lib/visits";
+import { cameFrom } from "@/lib/signup-source";
 
 export const dynamic = "force-dynamic";
 
@@ -97,7 +98,7 @@ export async function GET(req: Request) {
 
   const { data: list } = await db.auth.admin.listUsers({ page: 1, perPage: 500 });
   const users = list?.users ?? [];
-  const { data: profiles } = await db.from("profiles").select("id,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,updated_at");
+  const { data: profiles } = await db.from("profiles").select("id,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,updated_at,referred_by_share,signup_referrer,signup_landing,signup_app,signup_first_seen");
   const byId = new Map((profiles ?? []).map((p) => [p.id, p]));
   const { data: docs } = await db
     .from("documents")
@@ -131,6 +132,13 @@ export async function GET(req: Request) {
         subscription: paying ? `${p?.tier ?? "plus"}, ${p?.billing_interval === "year" ? "yearly" : "weekly"}, ${p?.subscription_status}` : null,
         documents: perUser.get(u.id) ?? 0,
         ips: analytics.ipsByUser[u.id] ?? [],
+        cameFrom: cameFrom({
+          referrer: (p?.signup_referrer as string | null) ?? null,
+          landing: (p?.signup_landing as string | null) ?? null,
+          app: (p?.signup_app as string | null) ?? null,
+          firstSeen: (p?.signup_first_seen as string | null) ?? null,
+          sharedRef: (p?.referred_by_share as string | null) ?? null,
+        }),
       };
     })
     .sort((a, b) => Number(b.owner) - Number(a.owner) || b.joined.localeCompare(a.joined));
