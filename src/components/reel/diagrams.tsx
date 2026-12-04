@@ -54,7 +54,10 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 
 // Close to square (it was 360 x 250, a letterbox strip across the top third of a tall stage), with room for ticks
 // big enough to read on a phone.
-const W = 340, H = 300, PAD = { l: 30, r: 14, t: 14, b: 26 };
+const W = 340, H = 300, PAD = { l: 34, r: 14, t: 14, b: 28 };
+// The panel is drawn about 0.95 px a unit on a phone: ticks at 10.5 came out ~10 px and the labels on points and lines
+// ~11 px, too small to read while the curve draws; they're 13 and 14.5 (about 12 and 14 px).
+const TICK = 13, MARK = 14.5;
 
 /** Sample a curve densely into SVG path data, breaking at NaN, off-panel blowups, jumps and asymptotes. */
 function curvePath(pieces: { f: (x: number) => number; from: number; to: number }[], xr: number[], yr: number[], breaks: number[]) {
@@ -131,14 +134,14 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
           {/* axes */}
           <line x1={PAD.l} x2={W - PAD.r} y1={ay} y2={ay} stroke="rgba(255,255,255,.55)" strokeWidth={1.2} />
           <line x1={ax} x2={ax} y1={PAD.t} y2={H - PAD.b} stroke="rgba(255,255,255,.55)" strokeWidth={1.2} />
-          {xt.filter((t) => t !== 0).map((t) => <text key={`tx${t}`} x={sx(t)} y={Math.min(ay + 14, H - 5)} fontSize={10.5} fontWeight={600} fill="rgba(255,255,255,.7)" textAnchor="middle">{fmt(t)}</text>)}
-          {yt.filter((t) => t !== 0).map((t) => <text key={`ty${t}`} x={ax - 5} y={sy(t) + 3.5} fontSize={10.5} fontWeight={600} fill="rgba(255,255,255,.7)" textAnchor="end">{fmt(t)}</text>)}
+          {xt.filter((t) => t !== 0).map((t) => <text key={`tx${t}`} x={sx(t)} y={Math.min(ay + 16, H - 4)} fontSize={TICK} fontWeight={600} fill="rgba(255,255,255,.75)" textAnchor="middle">{fmt(t)}</text>)}
+          {yt.filter((t) => t !== 0).map((t) => <text key={`ty${t}`} x={ax - 5} y={sy(t) + 4.5} fontSize={TICK} fontWeight={600} fill="rgba(255,255,255,.75)" textAnchor="end">{fmt(t)}</text>)}
           <g clipPath={`url(#${clip})`}>
             {/* bounds (dashed orange) */}
             {v.bounds.map((b, i) => (
               <g key={`b${i}`}>
                 <line x1={PAD.l} x2={W - PAD.r} y1={sy(b.y)} y2={sy(b.y)} stroke={ORANGE} strokeWidth={1.4} strokeDasharray="5 4" opacity={draw > 0.2 ? 1 : 0} style={{ transition: "opacity .4s" }} />
-                {b.label && <text x={W - PAD.r - 4} y={sy(b.y) - 5} fontSize={12} fontWeight={800} fill={ORANGE} textAnchor="end">{b.label}</text>}
+                {b.label && <text x={W - PAD.r - 4} y={sy(b.y) - 6} fontSize={MARK} fontWeight={800} fill={ORANGE} textAnchor="end">{b.label}</text>}
               </g>
             ))}
             {/* asymptotes */}
@@ -146,12 +149,12 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
               a.axis === "x" ? (
                 <g key={`a${i}`}>
                   <line x1={sx(a.at)} x2={sx(a.at)} y1={PAD.t} y2={H - PAD.b} stroke="rgba(255,255,255,.35)" strokeWidth={1} strokeDasharray="3 4" />
-                  {a.label && <text x={sx(a.at) + 5} y={PAD.t + 13} fontSize={12} fontWeight={800} fill={RED}>{a.label}</text>}
+                  {a.label && <text x={sx(a.at) + 5} y={PAD.t + 15} fontSize={MARK} fontWeight={800} fill={RED}>{a.label}</text>}
                 </g>
               ) : (
                 <g key={`a${i}`}>
                   <line y1={sy(a.at)} y2={sy(a.at)} x1={PAD.l} x2={W - PAD.r} stroke="rgba(255,255,255,.35)" strokeWidth={1} strokeDasharray="3 4" />
-                  {a.label && <text x={PAD.l + 5} y={sy(a.at) - 5} fontSize={12} fontWeight={800} fill={RED}>{a.label}</text>}
+                  {a.label && <text x={PAD.l + 5} y={sy(a.at) - 6} fontSize={MARK} fontWeight={800} fill={RED}>{a.label}</text>}
                 </g>
               ),
             )}
@@ -163,7 +166,7 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
             {v.points.filter((pt) => inside(pt.x, pt.y)).map((pt, i) => (
               <g key={`p${i}`} opacity={draw >= 0.95 ? 1 : 0} style={{ transition: "opacity .3s" }}>
                 <circle cx={sx(pt.x)} cy={sy(pt.y)} r={4.2} fill={pt.open ? "#1b1a3a" : CURVE[v.curves[0]?.color ?? "cyan"] ?? CURVE.cyan} stroke={CURVE[v.curves[0]?.color ?? "cyan"] ?? CURVE.cyan} strokeWidth={1.6} />
-                {pt.label && <text x={sx(pt.x) + 7} y={sy(pt.y) - 7} fontSize={12} fontWeight={800} fill="#fff">{pt.label}</text>}
+                {pt.label && <text x={sx(pt.x) + 7} y={sy(pt.y) - 8} fontSize={MARK} fontWeight={800} fill="#fff">{pt.label}</text>}
               </g>
             ))}
             {/* highlight: a red circle popping on the key point */}
