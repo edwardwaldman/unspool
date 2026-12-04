@@ -4,6 +4,7 @@ import { Bookmark, Heart, MessageCircle, MoreHorizontal, Send } from "lucide-rea
 import { useEffect, useState } from "react";
 import { toast } from "../ui/toast";
 import { loadSaved, toggleSaved } from "./prefs";
+import { sentenceCase } from "./text";
 
 function RailButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -53,7 +54,8 @@ export function ActionRail({
 
   const share = async () => {
     const url = window.location.origin;
-    const text = `Unspool turned my doc into reels. This one: ${title}`;
+    // The reel's name as it reads under the account ("This one: HOW VOLCANOES WORK" shouted in the friend's chat).
+    const text = `Unspool turned my doc into reels. This one: ${sentenceCase(title)}`;
     try {
       if (navigator.share) await navigator.share({ title: "Unspool", text, url });
       else {

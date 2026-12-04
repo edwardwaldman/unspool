@@ -262,6 +262,13 @@ function ReelVideo({ src, videoRef, muted }: { src: string; videoRef: React.RefO
   return <video ref={videoRef} src={src} className="absolute inset-0 h-full w-full object-cover" playsInline muted={muted} preload="auto" />;
 }
 
+/**
+ * When the burst starts (s): as the new picture lands. The old picture takes 0.12 s to leave and the new one fades in
+ * after it, so a burst at the cut itself peaked over an empty stage (a ring and speed lines where the picture should
+ * be, then the picture appearing under it); now it rings out from behind the picture as it arrives.
+ */
+const BURST_AT = 0.18;
+
 /** A ring blasting out from the centre, speed lines and a spray of sparks in the reel's colour, once, as a beat lands (flat: no flash of glow). */
 function BeatBurst() {
   const sparks = Array.from({ length: 12 }, (_, i) => i);
@@ -278,22 +285,22 @@ function BeatBurst() {
             style={{ background: "color-mix(in srgb, var(--thread) 80%, #fff)" }}
             initial={{ x: 40, opacity: 0, scaleX: 0.3 }}
             animate={{ x: [40, 150 + (i % 4) * 30], opacity: [0, 0.9, 0], scaleX: [0.3, 1.2, 0.6] }}
-            transition={{ duration: 0.5, ease: "easeOut", delay: (i % 3) * 0.03 }}
+            transition={{ duration: 0.5, ease: "easeOut", delay: BURST_AT + (i % 3) * 0.03 }}
           />
         </span>
       ))}
       <motion.span
         className="absolute h-40 w-40 rounded-full border-[6px]"
         style={{ borderColor: "var(--thread)" }}
-        initial={{ scale: 0.2, opacity: 0.9 }}
-        animate={{ scale: 3.2, opacity: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
+        initial={{ scale: 0.2, opacity: 0 }}
+        animate={{ scale: [0.2, 3.2], opacity: [0.9, 0] }}
+        transition={{ duration: 0.7, ease: "easeOut", delay: BURST_AT }}
       />
       <motion.span
         className="absolute h-40 w-40 rounded-full border-2 border-white/70"
         initial={{ scale: 0.2, opacity: 0 }}
         animate={{ scale: [0.2, 2.4], opacity: [0.8, 0] }}
-        transition={{ duration: 0.8, ease: "easeOut", delay: 0.12 }}
+        transition={{ duration: 0.8, ease: "easeOut", delay: BURST_AT + 0.12 }}
       />
       {sparks.map((i) => {
         const a = (i / sparks.length) * Math.PI * 2;
@@ -303,9 +310,9 @@ function BeatBurst() {
             key={i}
             className="absolute rounded-full"
             style={{ width: i % 2 ? 6 : 10, height: i % 2 ? 6 : 10, background: i % 3 === 0 ? "#fff" : "var(--thread)" }}
-            initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-            animate={{ x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: 0, scale: 0.4 }}
-            transition={{ duration: 0.65, ease: [0.15, 0.7, 0.3, 1] }}
+            initial={{ x: 0, y: 0, opacity: 0, scale: 1 }}
+            animate={{ x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: [1, 0], scale: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.15, 0.7, 0.3, 1], delay: BURST_AT }}
           />
         );
       })}
