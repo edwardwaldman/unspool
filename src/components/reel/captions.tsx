@@ -45,7 +45,7 @@ function leans(raw: string) {
 
 /**
  * The phrase's words in unbreakable groups: a word that leans on the next is held to it, so a line never ends on
- * "a" or "the" ("When you buy a / bond", "is a / bank" on a phone). Short pairs only, so a group always fits a line.
+ * "a" or "the" ("When you order a / pizza", "is a / recipe" on a phone). Short pairs only, so a group always fits a line.
  */
 export function lineGroups(list: Word[], ids: number[]): number[][] {
   const out: number[][] = [];
