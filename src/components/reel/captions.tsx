@@ -51,8 +51,12 @@ export function lineGroups(list: Word[], ids: number[]): number[][] {
   const out: number[][] = [];
   ids.forEach((i, k) => {
     const prev = out[out.length - 1];
-    const held = k > 0 && leans(list[ids[k - 1]].text) && prev.reduce((n, j) => n + list[j].text.length + 1, 0) + list[i].text.length <= 14;
-    if (held) prev.push(i);
+    const leaning = k > 0 && leans(list[ids[k - 1]].text);
+    const tail = leaning ? prev[prev.length - 1] : -1;
+    if (leaning && prev.reduce((n, j) => n + list[j].text.length + 1, 0) + list[i].text.length <= 14) prev.push(i);
+    // A chain of leaning words too long to hold whole ("in 1999 the" + "old"): the last one moves down with the word
+    // it leans on, or the line could still end on "the".
+    else if (leaning && prev.length > 1 && list[tail].text.length + 1 + list[i].text.length <= 14) out.push([prev.pop()!, i]);
     else out.push([i]);
   });
   return out;

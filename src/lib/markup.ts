@@ -11,14 +11,15 @@ const MARKS: Record<string, HighlightColor> = { "*": "primary", "#": "warn", "^"
 /**
  * Markdown emphasis the writer sometimes slips in instead of the marks above: **bold** (and __bold__) read as the
  * primary mark, _italic_ as plain text. Left alone, "**word**" put an asterisk on screen each side of the word and
- * "_word_" showed its underscores. snake_case and lone underscores are left as they are.
+ * "_word_" showed its underscores. snake_case, lone underscores and a blank to fill in ("the ___ of a cell", which
+ * read "the _ of a cell") are left as they are.
  */
 function fromMarkdown(input: string): string {
   if (!/[*_]{2}|_/.test(input)) return input;
   return input
     .replace(/\*\*(\S(?:[^*]*?\S)?)\*\*/g, "*$1*")
-    .replace(/(^|[^\p{L}\p{N}_])__(\S(?:[^_]*?\S)?)__(?![\p{L}\p{N}_])/gu, "$1$2")
-    .replace(/(^|[^\p{L}\p{N}_])_(\S(?:[^_\n]*?\S)?)_(?![\p{L}\p{N}_])/gu, "$1$2");
+    .replace(/(^|[^\p{L}\p{N}_])__([^\s_](?:[^_]*?[^\s_])?)__(?![\p{L}\p{N}_])/gu, "$1$2")
+    .replace(/(^|[^\p{L}\p{N}_])_([^\s_](?:[^_\n]*?[^\s_])?)_(?![\p{L}\p{N}_])/gu, "$1$2");
 }
 
 /**
