@@ -469,8 +469,21 @@ function caseLabels<V>(v: V, fix: (x: string) => string): V {
 /** A subtitle that only repeats its title ("HEAT" over "heat") is the same words twice on screen: it goes. */
 const echo = (sub: string, title: string) => (sub.trim() && same(sub) === same(title) ? "" : sub);
 
+/**
+ * The player runs these repairs on every stored reel, so a reel with an unexpected shape (a field an old writer left
+ * out) is shown as it is rather than breaking playback.
+ */
+function safely<T>(f: () => T, fallback: T): T {
+  try {
+    return f();
+  } catch {
+    return fallback;
+  }
+}
+const tidyVisual = (v: Visual): Visual => safely(() => tidyVisualUnsafe(v), v);
+
 /** Per-visual tidying that needs no line: safe on any stored reel, and running it twice changes nothing more. */
-function tidyVisual(v: Visual): Visual {
+function tidyVisualUnsafe(v: Visual): Visual {
   switch (v.type) {
     case "list":
     case "icons": {
@@ -648,7 +661,7 @@ function repairBeat<B extends Beat>(beat: B): B {
   }
   const v = b.visual;
   if (v.type === "flow") {
-    const facts = factsFlow(v, b.say);
+    const facts = safely(() => factsFlow(v, b.say), null);
     if (facts) return { ...b, visual: facts };
   }
   if (v.type === "list") {
@@ -689,10 +702,11 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
   if (hook?.type === "hook" && s.title && (EXAM_CLAIM.test(hook.tag) || GENERIC_TAG.test(hook.tag) || !hook.tag.trim())) {
     s = { ...s, beats: [{ ...s.beats[0], visual: { ...hook, tag: s.title } }, ...s.beats.slice(1)] };
   }
-  s = { ...s, beats: sheetAnswers(s.beats.map(repairBeat), written) };
-  const cased = caser(s.beats.map((b) => b.say), looksEnglish(s));
-  s = { ...s, beats: s.beats.map((b) => (b.visual.type === "graph" ? b : { ...b, visual: caseLabels(b.visual, cased) })) };
-  if (s.outro) s = { ...s, outro: { ...s.outro, next_title: cased(s.outro.next_title) } };
+  const repaired = s.beats.map(repairBeat);
+  s = { ...s, beats: safely(() => sheetAnswers(repaired, written), repaired) };
+  const cased = safely(() => caser(s.beats.map((b) => b.say), looksEnglish(s)), (x: string) => x);
+  s = { ...s, beats: s.beats.map((b) => (b.visual.type === "graph" ? b : { ...b, visual: safely(() => caseLabels(b.visual, cased), b.visual) })) };
+  if (s.outro) s = { ...s, outro: { ...s.outro, next_title: safely(() => cased(s.outro!.next_title), s.outro.next_title) } };
   const palette = new Map<string, string>();
   const key = (x: string) => x.toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9 ]+/g, "").trim();
   for (const b of s.beats) {

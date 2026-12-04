@@ -263,6 +263,11 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   assert.equal(fix("Fold the paper, tie the tail and add the string.", steps(["FOLD", "TIE", "STRING"])).visual.type, "flow");
   assert.equal(fix("It's paper. The tail is long. The string is strong.", steps(["PAPER", "TAIL", "STRING"])).visual.type, "flow");
 }
+// A stored reel with a field an old writer left out is shown as it is, never a crash in the player.
+{
+  const odd = { type: "flow", steps: [{ icon: "check", sub: "no title" }, { icon: "check", title: "B", sub: "" }] } as unknown as Beat["visual"];
+  assert.doesNotThrow(() => repairVisuals({ beats: [beat("A, then B.", odd), beat("x", { type: "compare", bad: { title: "X" }, good: { title: "Y", points: [] } } as unknown as Beat["visual"])] }));
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());
