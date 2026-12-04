@@ -2,7 +2,7 @@ import "server-only";
 import { classifyFailure } from "./ai-status";
 import { siteUrl } from "./config";
 import { sendAlertText, textAlertsConfigured } from "./alert-text";
-import { compose, emailConfigured, sendEmail } from "./email";
+import { emailConfigured, letter, sendEmail } from "./email";
 import { ownerEmails } from "./owner";
 import { adminClient } from "./supabase/admin";
 
@@ -41,11 +41,16 @@ export async function alertOnFailureStreak(documentId: string) {
         ? "The AI account is out of credits. Add credits, then press Check again in the owner panel.\n\nBilling: https://console.anthropic.com/settings/billing"
         : "Something else is failing while making reels. The owner panel's AI services card shows which service and why.";
   const panel = `${siteUrl()}/owner`;
-  const mail = compose(
-    `⚠️ Unspool: the last ${streak} uploads failed`,
-    `The last ${streak} uploads on Unspool failed in a row, so new users are getting no reels right now.\n\n${what}\n\nOwner panel: ${panel}`,
-    "Automatic alert from Unspool. Sent when 2 uploads in a row fail, and again at 10.",
-  );
+  const mail = letter({
+    subject: `⚠️ Unspool: the last ${streak} uploads failed`,
+    tone: "alert",
+    hero: "alert",
+    heroAlt: "Unspool needs a look",
+    headline: `The last ${streak} uploads failed`,
+    body: [`The last ${streak} uploads on Unspool failed in a row, so new users are getting no reels right now.`, ...what.split("\n\n")],
+    button: { label: "Open the owner panel", url: panel },
+    footer: "Automatic alert from Unspool. Sent when 2 uploads in a row fail, and again at 10.",
+  });
   for (const addr of to) {
     const err = await sendEmail({ to: addr, ...mail });
     if (err) console.error("[failure-alert] send failed", err);

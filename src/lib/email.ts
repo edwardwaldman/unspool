@@ -1,24 +1,13 @@
 import "server-only";
-// Owner-sent email through Resend's REST API (test sends and broadcasts). Account emails (sign-up codes,
-// password resets) are sent by Supabase Auth, not from here.
+import type { Mail } from "./email-layout";
+// Email through Resend's REST API, all in one layout (letter()). Account emails (sign-up codes, password resets) are
+// sent by Supabase Auth from the templates in docs/supabase-email-templates.md, which share the look.
+
+export { compose, letter, type Hero, type Letter, type Mail } from "./email-layout";
 
 export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY?.trim());
 const from = () => process.env.EMAIL_FROM?.trim() || "Unspool <hello@unspool.cc>";
 export const validEmail = (s: string) => s.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(s);
-
-export type Mail = { to: string; subject: string; text: string; html: string; /** One-click unsubscribe link for this recipient. */ unsubscribe?: string };
-
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-/** Plain text and simple HTML for one message, with the footer every broadcast carries. */
-export function compose(subject: string, message: string, footer: string): Omit<Mail, "to"> {
-  const paras = message.trim().split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
-  return {
-    subject,
-    text: `${message.trim()}\n\n--\n${footer}`,
-    html: `<div style="font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1a1a1a;max-width:560px">${paras}<p style="margin:24px 0 0;font-size:12px;color:#777">${esc(footer)}</p></div>`,
-  };
-}
 
 async function resend(path: string, body: unknown) {
   const res = await fetch(`https://api.resend.com${path}`, {

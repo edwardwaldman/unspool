@@ -1,6 +1,6 @@
 import "server-only";
 import { siteUrl } from "./config";
-import { compose, emailConfigured, sendEmail } from "./email";
+import { emailConfigured, letter, sendEmail } from "./email";
 import { sendPush } from "./push";
 import { adminClient } from "./supabase/admin";
 
@@ -20,12 +20,17 @@ export async function notifyFirstReelReady(documentId: string) {
   const to = u?.user?.email;
   if (!to) return;
   const url = `${siteUrl()}/s/${doc.id}`;
-  const name = doc.title?.trim() ? `“${doc.title.trim()}”` : "your upload";
-  const mail = compose(
-    "Your reels are ready 🎬",
-    `Your first reel of ${name} is ready to watch.\n\nOpen it here: ${url}\n\nWatch it, then try the quiz at the end to see what stuck.`,
-    "You're getting this because you made reels on Unspool. Reply \"stop\" and we won't email you again.",
-  );
+  const name = doc.title?.trim() ? `“${doc.title.trim().slice(0, 120)}”` : "your upload";
+  const mail = letter({
+    subject: "Your reels are ready 🎬",
+    hero: "ready",
+    heroAlt: "Your reels are ready",
+    headline: "Your first reel is ready",
+    body: [`Your first reel of ${name} is ready to watch.`],
+    button: { label: "Watch it now", url },
+    after: ["Watch it, then try the quiz at the end to see what stuck."],
+    footer: "You're getting this because you made reels on Unspool. Reply \"stop\" and we won't email you again.",
+  });
   const err = await sendEmail({ to, ...mail });
   if (err) console.error("[ready-email] send failed", documentId, err);
 }

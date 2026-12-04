@@ -1,5 +1,5 @@
 import { sendAlertText, textAlertsConfigured } from "@/lib/alert-text";
-import { emailConfigured, sendEmail, validEmail } from "@/lib/email";
+import { emailConfigured, letter, sendEmail, validEmail } from "@/lib/email";
 import { error, json } from "@/lib/http";
 import { ownerEmails } from "@/lib/owner";
 import { claimRate } from "@/lib/rate";
@@ -33,14 +33,23 @@ export async function POST(req: Request) {
   if (!mine || !all) return error(429, "Too many requests. Please try again in an hour, or email us.");
 
   const to = (process.env.DEMO_REQUEST_TO?.trim() ? [process.env.DEMO_REQUEST_TO.trim()] : ownerEmails()).filter(validEmail);
-  const text = `New enterprise demo request\n\nName: ${name}\nWork email: ${email}\nCompany: ${company}\nTeam size: ${teamSize}\n\nWhat they'd turn into reels:\n${notes || "(not given)"}\n\nReply to ${email} to book the demo.`;
-  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-  const html = `<div style="font:15px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1a1a1a">${esc(text).replace(/\n/g, "<br>")}</div>`;
+  const mail = letter({
+    subject: `Demo request: ${line(company, 80)} (${teamSize})`,
+    hero: "lead",
+    heroAlt: "New demo request",
+    headline: `${line(company, 80)} wants a demo`,
+    body: ["A new enterprise demo request came in from the Teams page."],
+    list: [`Name: ${name}`, `Work email: ${email}`, `Company: ${company}`, `Team size: ${teamSize}`],
+    after: [`What they'd turn into reels:\n${notes || "(not given)"}`, `Reply to ${email} to book the demo.`],
+    // Only a plain address goes into a mailto: link (a "?" in it could add a subject or a copy).
+    ...(/^[\w.+-]+@[\w.-]+$/.test(email) ? { button: { label: `Reply to ${line(name, 40)}`, url: `mailto:${email}` } } : {}),
+    footer: "Sent by the Request a demo form on unspool.cc/teams.",
+  });
   // Both channels, independently: the request succeeds if either one got through.
   let emailed = false;
   if (emailConfigured() && to.length) {
     for (const addr of to) {
-      const err = await sendEmail({ to: addr, subject: `Demo request: ${line(company, 80)} (${teamSize})`, text, html });
+      const err = await sendEmail({ to: addr, ...mail });
       if (err) console.error("[demo-request] email failed", err); else emailed = true;
     }
   }

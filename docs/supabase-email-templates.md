@@ -14,7 +14,7 @@ only a link.
      if it was changed to 8, codes won't fit.
    - **Email OTP expiration:** 3600 seconds (default) is fine. The popup's "Resend code" has a 30 s
      cooldown, matching Supabase's per-address resend limit.
-2. **Authentication → Email Templates → Confirm signup**: paste the subject and HTML below and save.
+2. **Authentication → Email Templates**: paste the four templates below (see "The templates").
 3. **Authentication → Emails → SMTP Settings**: enable custom SMTP with Resend (Supabase's built-in
    sender is rate-limited to a few emails an hour and is not meant for production):
 
@@ -48,52 +48,26 @@ the file automatically once they're back and signed in.
      sign-in codes and magic links to it, letting that site take over accounts. To test sign-in on a preview, add that
      one preview's exact URL for the test and remove it afterwards.
 
-## Confirm signup
+## The templates
 
-**Subject**
+All four account emails share the layout of every other Unspool email (logo, animated banner, headline, button), built
+from `src/lib/email-layout.ts` by `npx tsx scripts/auth-email-templates.mts` into `brand/email/`. After changing the
+layout or the wording, run the script again and paste the new HTML.
 
-```
-Your Unspool code: {{ .Token }}
-```
+In **Authentication → Email Templates**, open each template, set the subject, paste the whole file as the body
+(Source / HTML view) and save:
 
-**Body (HTML)**
+| Template             | Subject                                   | Body                               |
+| -------------------- | ----------------------------------------- | ---------------------------------- |
+| Confirm signup       | `Your Unspool code: {{ .Token }}`         | `brand/email/confirm-signup.html`  |
+| Magic link           | `Your Unspool sign-in link`               | `brand/email/magic-link.html`      |
+| Reset password       | `Reset your Unspool password`             | `brand/email/reset-password.html`  |
+| Change email address | `Confirm your new Unspool email address`  | `brand/email/change-email.html`    |
 
-```html
-<!doctype html>
-<html lang="en">
-  <body style="margin:0;padding:0;background:#0f1d18;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0f1d18;">
-      <tr>
-        <td align="center" style="padding:40px 16px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;background:#152820;border:1px solid #24402f;border-top:2px solid #d3f05a;">
-            <tr>
-              <td style="padding:32px 32px 8px;font-family:Helvetica,Arial,sans-serif;color:#e9f0e4;">
-                <div style="font-size:22px;font-weight:800;letter-spacing:-0.02em;">unspool</div>
-                <h1 style="margin:24px 0 8px;font-size:22px;line-height:1.2;font-weight:700;color:#e9f0e4;">Your sign-up code</h1>
-                <p style="margin:0;font-size:15px;line-height:1.5;color:#8ea595;">
-                  Enter this code in the Unspool window to confirm your email and start unspooling your document.
-                </p>
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="padding:24px 32px;">
-                <div style="display:inline-block;padding:16px 24px;border:1px solid #d3f05a;font-family:'Courier New',Courier,monospace;font-size:34px;font-weight:700;letter-spacing:10px;color:#d3f05a;">{{ .Token }}</div>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:0 32px 32px;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#8ea595;">
-                The code expires in 1 hour. If you didn't try to sign up for Unspool with {{ .Email }}, you can ignore this email.
-              </td>
-            </tr>
-          </table>
-          <p style="margin:16px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#8ea595;">Unspool · unspool.cc</p>
-        </td>
-      </tr>
-    </table>
-  </body>
-</html>
-```
+`{{ .Token }}` is the 6-digit code and `{{ .Email }}` the address it was sent to. Don't add `{{ .ConfirmationURL }}`
+to the sign-up email: opening a link confirms the account in a new tab, away from the popup that's holding the
+visitor's file. The other three link with `{{ .ConfirmationURL }}`, Supabase's default, which lands on
+`/auth/callback`.
 
-`{{ .Token }}` is the 6-digit code and `{{ .Email }}` the address it was sent to. Don't add
-`{{ .ConfirmationURL }}`: opening a link confirms the account in a new tab, away from the popup
-that's holding the visitor's file.
+The banners load from `https://www.unspool.cc/email/*.gif` (`public/email/`, drawn by `scripts/email-heroes/`), so they
+show once that's deployed. Mail apps that don't play GIFs show the first frame, which is a finished picture.

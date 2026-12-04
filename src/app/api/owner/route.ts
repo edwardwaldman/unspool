@@ -78,7 +78,7 @@ async function accountEmails() {
   return out;
 }
 
-const ACCOUNT_FOOTER = "You're getting this because you have an Unspool account. Unsubscribe:";
+const ACCOUNT_FOOTER = "You're getting this because you have an Unspool account.";
 
 /** The panel's data, or with ?lookup=<ip or email, or part of one> the IP ↔ email lookup. */
 export async function GET(req: Request) {
@@ -225,7 +225,7 @@ export async function POST(req: Request) {
     const to = body.to?.trim() ?? "";
     if (!validEmail(to)) return error(400, "That doesn't look like an email address");
     if (!emailConfigured()) return error(503, "RESEND_API_KEY isn't set, so no email can be sent");
-    const err = await sendEmail({ to, ...compose("Unspool test email", "This is a test email from the Unspool owner panel. If you can read it, sending works.", "Sent from the Unspool owner panel.") });
+    const err = await sendEmail({ to, ...compose("Unspool test email", "This is a test email from the Unspool owner panel. If you can read it, sending works.", "Sent from the Unspool owner panel.", { headline: "Sending works" }) });
     if (err) return error(502, `Resend refused it: ${err}`);
     return json({ ok: true });
   }
@@ -286,7 +286,7 @@ export async function POST(req: Request) {
     const { sent, errors } = await sendBatch(
       to.map((t) => {
         const link = unsubscribeUrl(t);
-        return { to: t, ...compose(subject, message, `${ACCOUNT_FOOTER} ${link}`), unsubscribe: link };
+        return { to: t, ...compose(subject, message, ACCOUNT_FOOTER, { unsubscribe: link }) };
       }),
     );
     if (!sent) return error(502, `Nothing was sent: ${errors[0] ?? "unknown error"}`);

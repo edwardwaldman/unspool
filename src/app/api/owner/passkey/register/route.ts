@@ -2,7 +2,7 @@ import { generateRegistrationOptions, verifyRegistrationResponse } from "@simple
 import type { RegistrationResponseJSON } from "@simplewebauthn/server";
 import { error, json } from "@/lib/http";
 import { sendAlertText } from "@/lib/alert-text";
-import { compose, emailConfigured, sendEmail } from "@/lib/email";
+import { emailConfigured, letter, sendEmail } from "@/lib/email";
 import { ownerEmails } from "@/lib/owner";
 import { STEP_UP_MESSAGE, listPasskeys, ownerAudit, ownerStepUp, relyingParty, setChallenge, setUnlocked, takeChallenge } from "@/lib/owner-passkey";
 import { adminClient } from "@/lib/supabase/admin";
@@ -61,7 +61,17 @@ export async function POST(req: Request) {
   await ownerAudit(o.viewer.realUserId, "passkey_added", c.id.slice(0, 24), { device });
   // Tell the owner on every channel: a device they didn't add is a break-in they must know about straight away.
   const note = `Face ID for the Unspool owner panel was just added on ${device}. If this wasn't you, delete the passkey row from owner_passkeys in Supabase and sign out everywhere.`;
-  if (emailConfigured()) for (const addr of ownerEmails()) await sendEmail({ to: addr, ...compose("Unspool: a Face ID device was added to the owner panel", note, "Automatic security alert from Unspool.") }).catch(() => undefined);
+  const mail = letter({
+    subject: "Unspool: a Face ID device was added to the owner panel",
+    tone: "alert",
+    hero: "security",
+    heroAlt: "New Face ID device added",
+    headline: "A Face ID device was added",
+    body: [`Face ID for the Unspool owner panel was just added on ${device}.`],
+    after: ["If this wasn't you, delete the passkey row from owner_passkeys in Supabase and sign out everywhere."],
+    footer: "Automatic security alert from Unspool.",
+  });
+  if (emailConfigured()) for (const addr of ownerEmails()) await sendEmail({ to: addr, ...mail }).catch(() => undefined);
   await sendAlertText("Unspool: owner Face ID added", note.slice(0, 300)).catch(() => undefined);
   return json({ ok: true });
 }

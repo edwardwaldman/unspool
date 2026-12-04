@@ -1,6 +1,6 @@
 import "server-only";
 import type Stripe from "stripe";
-import { compose, emailConfigured, sendTracked } from "./email";
+import { emailConfigured, letter, sendTracked } from "./email";
 import { PLANS, type Tier } from "./plans";
 import { adminClient } from "./supabase/admin";
 
@@ -20,59 +20,75 @@ export type ThankYouResult = "sent" | "skipped" | "failed";
 
 type Kind = "subscription" | "change" | "topup";
 
-/** What a plan includes, in one sentence, from the plan itself (so it can't drift from the pricing page). */
-function perks(tier: Exclude<Tier, "free">, yearly: boolean): string {
+/** What a plan includes, item by item, from the plan itself (so it can't drift from the pricing page). */
+function perks(tier: Exclude<Tier, "free">): string[] {
   const p = PLANS[tier];
-  const parts = [
+  return [
     `${p.credits} reel credits every week`,
-    `documents up to ${p.maxPages} pages`,
-    ...(p.longReels ? ["longer reels"] : []),
-    ...(p.priority ? ["priority in the queue"] : []),
-    ...(p.earlyAccess ? ["early access to new features"] : []),
-    "no watermark",
+    `Documents up to ${p.maxPages} pages`,
+    ...(p.longReels ? ["Longer reels"] : []),
+    ...(p.priority ? ["Priority in the queue"] : []),
+    ...(p.earlyAccess ? ["Early access to new features"] : []),
+    "No watermark",
   ];
-  const resets = yearly ? "Your credits reset every 7 days from the day you subscribed." : "Your credits reset at the start of each billing week.";
-  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}. ${resets}`;
 }
+const resets = (yearly: boolean) => (yearly ? "Your credits reset every 7 days from the day you subscribed." : "Your credits reset at the start of each billing week.");
 
 const planName = (tier: Exclude<Tier, "free">, yearly: boolean) => `Unspool ${PLANS[tier].name}${yearly ? " (yearly)" : ""}`;
 const footer = (what: string) => `You're getting this because you paid for ${what} at unspool.cc. It's about your purchase, not marketing.`;
 const MANAGE = `To see your plan, invoices and receipts, or to cancel, go to ${SITE}/profile and tap Manage subscription.`;
+const MAKE = { label: "Turn your next notes into reels", url: SITE };
 
 export function subscriptionThanks(tier: Exclude<Tier, "free">, yearly: boolean, afterTrial: boolean) {
   const name = planName(tier, yearly);
-  const message = [
-    afterTrial
-      ? `Thank you for staying with ${name} after your free trial. Your first payment went through, and your subscription is active.`
-      : `Thank you for subscribing to ${name}. Your payment went through, and your subscription is active.`,
-    `Here's what you have now: ${perks(tier, yearly)}`,
-    `Turn your next notes into reels at ${SITE}`,
-    MANAGE,
-    REPLY,
-  ].join("\n\n");
-  return compose(`Thank you for subscribing to Unspool ${PLANS[tier].name}`, message, footer(name));
+  return letter({
+    subject: `Thank you for subscribing to Unspool ${PLANS[tier].name}`,
+    hero: tier,
+    heroAlt: `Thank you! You're on Unspool ${PLANS[tier].name}`,
+    headline: afterTrial ? `Thanks for staying with ${PLANS[tier].name}` : `Welcome to Unspool ${PLANS[tier].name}`,
+    body: [
+      afterTrial
+        ? `Thank you for staying with ${name} after your free trial. Your first payment went through, and your subscription is active.`
+        : `Thank you for subscribing to ${name}. Your payment went through, and your subscription is active.`,
+      "Here's what you have now:",
+    ],
+    list: perks(tier),
+    button: MAKE,
+    after: [resets(yearly), MANAGE, REPLY],
+    footer: footer(name),
+  });
 }
 
 export function changeThanks(tier: Exclude<Tier, "free">, yearly: boolean) {
   const name = planName(tier, yearly);
-  const message = [
-    `Thank you for upgrading. You're now on ${name}, and the change is already active.`,
-    `Here's what you have now: ${perks(tier, yearly)}${yearly ? "" : " This week you get the extra credits for the days left in it, and the full amount from your next billing week."}`,
-    `Turn your next notes into reels at ${SITE}`,
-    MANAGE,
-    REPLY,
-  ].join("\n\n");
-  return compose(`Thank you for upgrading to Unspool ${PLANS[tier].name}`, message, footer(name));
+  return letter({
+    subject: `Thank you for upgrading to Unspool ${PLANS[tier].name}`,
+    hero: tier,
+    heroAlt: `Thank you! You're on Unspool ${PLANS[tier].name}`,
+    headline: `You're on ${PLANS[tier].name} now`,
+    body: [`Thank you for upgrading. You're now on ${name}, and the change is already active.`, "Here's what you have now:"],
+    list: perks(tier),
+    button: MAKE,
+    after: [
+      `${resets(yearly)}${yearly ? "" : " This week you get the extra credits for the days left in it, and the full amount from your next billing week."}`,
+      MANAGE,
+      REPLY,
+    ],
+    footer: footer(name),
+  });
 }
 
 export function topupThanks(credits: number) {
-  const message = [
-    `Thank you for buying ${credits} reel credits. They're in your account now.`,
-    "Top-up credits never expire: Unspool uses them whenever you don't have weekly credits left.",
-    `Turn your next notes into reels at ${SITE}`,
-    REPLY,
-  ].join("\n\n");
-  return compose(`Thank you for your Unspool top-up`, message, footer(`${credits} reel credits`));
+  return letter({
+    subject: "Thank you for your Unspool top-up",
+    hero: "credits",
+    heroAlt: "Credits added",
+    headline: `${credits} reel credits added`,
+    body: [`Thank you for buying ${credits} reel credits. They're in your account now.`, "Top-up credits never expire: Unspool uses them whenever you don't have weekly credits left."],
+    button: MAKE,
+    after: [REPLY],
+    footer: footer(`${credits} reel credits`),
+  });
 }
 
 async function emailOf(userId: string): Promise<string | null> {
@@ -81,7 +97,7 @@ async function emailOf(userId: string): Promise<string | null> {
 }
 
 /** Claim the key, send, and give the claim back if the send fails. Never throws. */
-async function sendOnce(key: string, kind: Kind, userId: string, mail: ReturnType<typeof compose>): Promise<ThankYouResult> {
+async function sendOnce(key: string, kind: Kind, userId: string, mail: ReturnType<typeof letter>): Promise<ThankYouResult> {
   try {
     if (!emailConfigured()) return "skipped";
     const db = adminClient();

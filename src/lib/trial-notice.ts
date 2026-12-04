@@ -1,6 +1,6 @@
 import "server-only";
 import type Stripe from "stripe";
-import { cancelScheduled, compose, emailConfigured, sendTracked } from "./email";
+import { cancelScheduled, emailConfigured, letter, sendTracked } from "./email";
 import { adminClient } from "./supabase/admin";
 
 // The free-trial emails. When a trial starts we send a confirmation (what happens when it ends, the price, how to
@@ -38,26 +38,40 @@ function renewsEvery(sub: Stripe.Subscription): string {
   return rec.interval_count > 1 ? `every ${rec.interval_count} ${rec.interval}s` : `every ${rec.interval}`;
 }
 
-function confirmation(sub: Stripe.Subscription, endMs: number) {
+export function confirmation(sub: Stripe.Subscription, endMs: number) {
   const hours = Math.max(1, Math.round((endMs - Date.now()) / 3_600_000));
-  const message = [
-    "Thanks for trying Unspool! Your free trial of Unspool Plus has started.",
-    `It ends on ${when(endMs)} (in about ${hours} hour${hours === 1 ? "" : "s"}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
-    "We'll email you again about 3 hours before your trial ends.",
-    `To cancel, go to ${SITE}/profile and tap Manage subscription. If you cancel before the trial ends, you won't be charged anything.`,
-    "Questions? Just reply to this email or write to hello@unspool.cc.",
-  ].join("\n\n");
-  return compose("Your Unspool Plus trial has started", message, FOOTER);
+  return letter({
+    subject: "Your Unspool Plus trial has started",
+    hero: "trial",
+    heroAlt: "Your free trial has started",
+    headline: "Your free trial has started",
+    body: [
+      "Thanks for trying Unspool! Your free trial of Unspool Plus has started.",
+      `It ends on ${when(endMs)} (in about ${hours} hour${hours === 1 ? "" : "s"}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
+      "We'll email you again about 3 hours before your trial ends.",
+    ],
+    button: { label: "Make a reel with Plus", url: SITE },
+    after: [`To cancel, go to ${SITE}/profile and tap Manage subscription. If you cancel before the trial ends, you won't be charged anything.`, "Questions? Just reply to this email or write to hello@unspool.cc."],
+    footer: FOOTER,
+  });
 }
 
-function reminder(sub: Stripe.Subscription, endMs: number) {
-  const message = [
-    `Your free trial of Unspool Plus ends in about 3 hours, on ${when(endMs)}.`,
-    `If you don't cancel before then, we'll charge ${priceLine(sub)} to the card you gave us, and your Plus subscription renews ${renewsEvery(sub)} until you cancel.`,
-    `To cancel, go to ${SITE}/profile and tap Manage subscription. Cancel before the trial ends and you won't be charged anything. If you'd like to keep Plus, you don't need to do anything.`,
-    "Questions? Just reply to this email or write to hello@unspool.cc.",
-  ].join("\n\n");
-  return compose("Your Unspool trial ends in about 3 hours", message, FOOTER);
+export function reminder(sub: Stripe.Subscription, endMs: number) {
+  // The banner says "3 hours" (public/email/reminder.gif): redraw it if REMIND_BEFORE_MS changes.
+  return letter({
+    subject: "Your Unspool trial ends in about 3 hours",
+    hero: "reminder",
+    heroAlt: "3 hours left on your trial",
+    headline: "Your trial ends in about 3 hours",
+    body: [
+      `Your free trial of Unspool Plus ends in about 3 hours, on ${when(endMs)}.`,
+      `If you don't cancel before then, we'll charge ${priceLine(sub)} to the card you gave us, and your Plus subscription renews ${renewsEvery(sub)} until you cancel.`,
+      "If you'd like to keep Plus, you don't need to do anything.",
+    ],
+    button: { label: "Keep or cancel your trial", url: `${SITE}/profile` },
+    after: [`To cancel, go to ${SITE}/profile and tap Manage subscription. Cancel before the trial ends and you won't be charged anything.`, "Questions? Just reply to this email or write to hello@unspool.cc."],
+    footer: FOOTER,
+  });
 }
 
 async function emailOf(userId: string): Promise<string | null> {

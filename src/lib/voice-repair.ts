@@ -2,7 +2,7 @@ import "server-only";
 import type { ReelRow } from "./db-types";
 import { sendAlertText, textAlertsConfigured } from "./alert-text";
 import { siteUrl } from "./config";
-import { compose, emailConfigured, sendEmail } from "./email";
+import { emailConfigured, letter, sendEmail } from "./email";
 import { ownerEmails } from "./owner";
 import type { AudioMap, ReelScript } from "./schema";
 import { buildSegments } from "./segments";
@@ -37,11 +37,17 @@ export async function alertIfVoiceDown(reelId: string) {
   const fix = credits
     ? "The voice account is out of credits. Add credits (OpenAI billing: https://platform.openai.com/settings/organization/billing) or set ELEVENLABS_API_KEY in Vercel to use ElevenLabs instead."
     : "The voice service is failing. Check OPENAI_API_KEY / ELEVENLABS_API_KEY in Vercel.";
-  const mail = compose(
-    "⚠️ Unspool: reels are being made without a voiceover",
-    `New reels are coming out silent.\n\n${fix}\n\nLast error: ${lastTtsError || "unknown"}\n\nOnce it works again, silent reels get their voiceover added automatically by the daily cleanup run (${siteUrl()}).`,
-    "Automatic alert from Unspool.",
-  );
+  const mail = letter({
+    subject: "⚠️ Unspool: reels are being made without a voiceover",
+    tone: "alert",
+    hero: "alert",
+    heroAlt: "Unspool needs a look",
+    headline: "New reels are coming out silent",
+    body: [fix, `Last error: ${lastTtsError || "unknown"}`],
+    button: { label: "Open the owner panel", url: `${siteUrl()}/owner` },
+    after: ["Once it works again, silent reels get their voiceover added automatically by the daily cleanup run."],
+    footer: "Automatic alert from Unspool.",
+  });
   for (const addr of to) await sendEmail({ to: addr, ...mail }).catch(() => undefined);
   await sendAlertText("Unspool: reels have no voice", credits ? "Voice account out of credits. Top up OpenAI or add ELEVENLABS_API_KEY." : "Voice service failing. Check the keys in Vercel.").catch(() => undefined);
 }
