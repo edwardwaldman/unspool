@@ -1,7 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { attachAnonymousUpload } from "@/lib/usage";
 import { clientIpHash } from "@/lib/viewer";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { readAnonToken } from "@/lib/anon-token";
 import { ANON_COOKIE, NEXT_COOKIE, safeNextPath } from "@/lib/config";
@@ -10,6 +10,7 @@ import { TERMS_COOKIE, TERMS_VERSION } from "@/lib/legal";
 import { recordTermsAcceptance } from "@/lib/terms-record";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { sendWelcome } from "@/lib/welcome-email";
 
 export const dynamic = "force-dynamic";
 
@@ -79,6 +80,8 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
   if (p.code && jar.get(TERMS_COOKIE)?.value === TERMS_VERSION && Date.now() - createdMs < 30 * 60_000) {
     await recordTermsAcceptance(userId, "signup-google").catch((err) => console.error("[auth] recording terms failed", err));
   }
+  // Google and email-link sign-ups don't pass through the sign-up window's claim step: welcome a new account here.
+  after(() => sendWelcome(userId).catch((err) => console.error("[auth] welcome email failed", err)));
   if (anon && claimAnon) {
     await adminClient()
       .from("documents")

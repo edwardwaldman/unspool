@@ -25,6 +25,22 @@ const smooth = (x) => x * x * (3 - 2 * x);
 function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let r = Math.imul(seed ^ (seed >>> 15), 1 | seed); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 const measure = (() => { const c = document.createElement("canvas").getContext("2d"); return (text, font) => { c.font = font; return c.measureText(text).width; }; })();
 
+/**
+ * Text whose drawn glyphs sit exactly on (cx, cy), for a number in a ring or a word in a badge. A baseline and
+ * text-anchor="middle" centre the advance box instead, which leaves Unbounded's wide glyphs (and the "%") off-centre.
+ */
+const centered = (() => {
+  const c = document.createElement("canvas").getContext("2d");
+  return (text, cx, cy, size, weight, fill, spacing = 0) => {
+    c.font = `${weight} ${size}px Unbounded`;
+    c.letterSpacing = `${spacing}px`;
+    const m = c.measureText(text);
+    const x = cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+    const y = cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    return `<text x="${x}" y="${y}" font-family="${H}" font-weight="${weight}" font-size="${size}" fill="${fill}" letter-spacing="${spacing}">${text}</text>`;
+  };
+})();
+
 /** Two lines of headline, the second (or a word in it) in the accent color. */
 function headline(x, y, a, b, size = 38, color = C.lime, lead = 1.22) {
   return `<text x="${x}" y="${y}" font-family="${H}" font-weight="700" font-size="${size}" fill="${C.ink}" letter-spacing="-0.5">${a}</text>
@@ -67,7 +83,7 @@ function reelCard(x, y, w, h, kind, t, tint = C.surf) {
     const a = -Math.PI / 2 + TAU * frac, large = frac > 0.5 ? 1 : 0;
     body += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${C.line}" stroke-width="${w * 0.07}"/>
              <path d="M ${cx} ${cy - r} A ${r} ${r} 0 ${large} 1 ${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}" fill="none" stroke="${C.coral}" stroke-width="${w * 0.07}"/>
-             <text x="${cx}" y="${cy + w * 0.06}" text-anchor="middle" font-family="${H}" font-weight="700" font-size="${w * 0.115}" fill="${C.ink}">${Math.round(frac * 100)}%</text>
+             ${centered(`${Math.round(frac * 100)}%`, cx, cy, w * 0.115, 700, C.ink)}
              <rect x="${x + w * 0.14}" y="${y + h * 0.17}" width="${w * 0.24}" height="${h * 0.075}" fill="${C.coral}"/>
              <rect x="${x + w * 0.42}" y="${y + h * 0.19}" width="${w * 0.42}" height="${h * 0.035}" fill="${C.ink}"/>
              <rect x="${x + w * 0.26}" y="${y + h * 0.28}" width="${w * 0.48}" height="${h * 0.035}" fill="${C.ink}"/>`;
@@ -253,7 +269,7 @@ const SCENES = {
           <path d="M ${x} ${y} L ${x + w / 2} ${y + h * 0.58} L ${x + w} ${y}" fill="none" stroke="${C.bg}" stroke-width="7"/>`;
     const pop = pulse(t, 0.15, 0.15), sc = 1 + 0.35 * pop + 0.04 * wave(t, 2);
     s += `<g transform="translate(${x + w} ${y}) scale(${sc})"><circle r="26" fill="${C.lime}"/>
-          <text y="10" text-anchor="middle" font-family="${H}" font-weight="700" font-size="26" fill="${C.bg}">1</text></g>`;
+          ${centered("1", 0, 0, 26, 700, C.bg)}</g>`;
     for (let i = 0; i < 4; i++) {
       const p = (t + i / 4) % 1, a = -Math.PI / 4 + (i - 1.5) * 0.45;
       const d = 34 + p * 40;
@@ -321,7 +337,7 @@ function tier(t, name, color) {
   const text = name.toUpperCase(), size = 58, tw = measure(text, `700 ${size}px Unbounded`);
   const bw = tw + 76, bh = 96, sc = 1 + 0.035 * wave(t, 1);
   s += `<g transform="translate(300 166) scale(${sc})"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" fill="${color}"/>
-        <text y="${size * 0.36}" text-anchor="middle" font-family="${H}" font-weight="700" font-size="${size}" fill="${C.bg}" letter-spacing="1">${text}</text></g>`;
+        ${centered(text, 0, 0, size, 700, C.bg, 1)}</g>`;
   s += label(300, 252, `You're on Unspool ${name}`, C.ink, 19, "middle").replace("<text ", `<text stroke="${C.bg}" stroke-width="8" paint-order="stroke" stroke-linejoin="round" `);
   return s;
 }

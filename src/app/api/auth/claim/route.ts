@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import { readAnonToken } from "@/lib/anon-token";
 import { ANON_COOKIE, REF_COOKIE, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
@@ -6,10 +7,11 @@ import { SHARE_SLUG } from "@/lib/shares";
 import { adminClient } from "@/lib/supabase/admin";
 import { attachAnonymousUpload } from "@/lib/usage";
 import { clientIpHash, getViewer } from "@/lib/viewer";
+import { sendWelcome } from "@/lib/welcome-email";
 
 export const dynamic = "force-dynamic";
 
-/** After a password sign-in/sign-up, attach this browser's anonymous spools to the account. */
+/** After a password sign-in/sign-up, attach this browser's anonymous spools to the account (and welcome a new one). */
 export async function POST() {
   if (!supabaseConfigured) return notConfigured();
   const viewer = await getViewer();
@@ -27,5 +29,8 @@ export async function POST() {
   if (ref && SHARE_SLUG.test(ref)) {
     await adminClient().from("profiles").update({ referred_by_share: ref }).eq("id", viewer.userId).is("referred_by_share", null);
   }
+  // A brand-new account gets the welcome email (once; older accounts never do), after the response so sign-in isn't slowed.
+  const userId = viewer.userId;
+  after(() => sendWelcome(userId).catch((err) => console.error("[claim] welcome email failed", err)));
   return json({ ok: true });
 }
