@@ -81,6 +81,12 @@ export function letter(l: Letter): Omit<Mail, "to"> {
   const para = (p: string, size = 16, color = C.text) =>
     `<p class="${delay()}" style="margin:0 0 14px;font-family:${UI};font-size:${size}px;line-height:1.6;color:${color}">${linked(p)}</p>`;
 
+  // Built in reading order, so each part rises in after the one above it.
+  const body = l.body.map((p) => para(p)).join("\n");
+  const code = l.code
+    ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 20px"><tr><td bgcolor="${accent}" style="background:${accent};padding:18px 8px;text-align:center;font-family:Menlo,Consolas,'Courier New',monospace;font-size:36px;font-weight:800;letter-spacing:10px;color:${C.bg}">${esc(l.code)}</td></tr></table>`
+    : "";
+
   const list = l.list?.length
     ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:4px 0 18px">${l.list
         .map(
@@ -90,9 +96,7 @@ export function letter(l: Letter): Omit<Mail, "to"> {
         .join("")}</table>`
     : "";
 
-  const code = l.code
-    ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 20px"><tr><td bgcolor="${accent}" style="background:${accent};padding:18px 8px;text-align:center;font-family:Menlo,Consolas,'Courier New',monospace;font-size:36px;font-weight:800;letter-spacing:10px;color:${C.bg}">${esc(l.code)}</td></tr></table>`
-    : "";
+  const after = (l.after ?? []).map((p) => para(p, 14, C.muted)).join("\n");
 
   // A "bulletproof" button: a real table cell with a background, so it still looks like a button in Outlook.
   const button = l.button
@@ -120,9 +124,9 @@ export function letter(l: Letter): Omit<Mail, "to"> {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${hero}
 <tr><td class="u-pad" style="padding:30px 32px 12px">
 <h1 class="u-r u-h1" style="margin:0 0 16px;font-family:${HEAD};font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-0.3px;color:${C.ink}">${esc(l.headline)}</h1>
-${l.body.map((p) => para(p)).join("\n")}
+${body}
 ${code}${list}${button}
-${(l.after ?? []).map((p) => para(p, 14, C.muted)).join("\n")}
+${after}
 </td></tr></table></td></tr>
 <tr><td style="padding:20px 6px 8px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center">${linked(l.footer)}${unsub}</td></tr>
 <tr><td style="padding:0 6px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center"><a href="${ASSETS}" style="color:${C.muted};text-decoration:none">Unspool &middot; turn any document into reels</a></td></tr>
