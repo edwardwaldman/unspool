@@ -60,13 +60,16 @@ export function sentenceCase(input: string): string {
   const upper = letters.replace(/[^\p{Lu}]/gu, "").length;
   if (upper / letters.length < 0.6) return s;
   const math = /\b[A-Za-z]\(|[=≠≤≥<>^√∞]|\b[A-Z] OF [A-Z]\b/.test(s);
-  const words = s.toUpperCase().match(/\p{L}[\p{L}\p{M}']*/gu) ?? [];
+  // A word runs through straight and curly apostrophes ("DON’T" split at the curly one and read "Don’T").
+  const words = s.toUpperCase().match(/\p{L}[\p{L}\p{M}'’]*/gu) ?? [];
   // Not English: accented letters, or a function word only other languages use.
   const foreign = /[À-ÖØ-öø-ɏ]/u.test(s) || words.some((w) => FOREIGN_WORDS.has(w));
   // Only a word that opens the text gets a capital ("7.2 HRS" → "7.2 hrs", not "7.2 Hrs").
   const start = s.search(/[\p{L}\p{N}]/u);
-  const cased = s.replace(/\p{L}[\p{L}\p{M}']*/gu, (w, at: number) => {
+  const cased = s.replace(/\p{L}[\p{L}\p{M}'’]*/gu, (w, at: number) => {
     const up = w.toUpperCase();
+    // A possessive is still the name ("POLAND'S PLAN" → "Poland's plan").
+    const name = up.replace(/['’]S$/, "");
     const before = s[at - 1] ?? "", after = s[at + w.length] ?? "";
     const cap = (x: string) => (at === start ? x.charAt(0).toUpperCase() + x.slice(1) : x);
     // Glued to a digit: a code or unit ("Q3", "FY26", "$46.7B", "H2O"), unless it's an ordinal or a decade ("2nd", "1990s").
@@ -76,7 +79,7 @@ export function sentenceCase(input: string): string {
     // Roman numerals stay numerals ("WORLD WAR II", "HENRY VIII"), not "ii" or "viii".
     if (w.length > 1 && /^X{0,3}(?:IX|IV|V?I{0,3})$/.test(up)) return up;
     if (foreign && w.length === 1 && SMALL_WORDS.has(up)) return cap(w.toLowerCase());
-    if (!foreign && (PROPER.has(up) || CALENDAR.has(up) || (CALENDAR_NEAR_NUMBER.has(up) && (/\d\s*$/.test(s.slice(0, at)) || /^\s*\d/.test(s.slice(at + w.length))))))
+    if (!foreign && (PROPER.has(name) || CALENDAR.has(name) || (CALENDAR_NEAR_NUMBER.has(up) && (/\d\s*$/.test(s.slice(0, at)) || /^\s*\d/.test(s.slice(at + w.length))))))
       return up.charAt(0) + up.slice(1).toLowerCase();
     const out = CASED[up] ?? (ACRONYMS.has(up) || (w.length === 1 && up !== "A") ? up : w.toLowerCase());
     return cap(out);
