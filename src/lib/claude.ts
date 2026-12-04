@@ -284,7 +284,7 @@ Writing for the screen:
 - Never read a list of more than 3 items aloud. Show the list (list, swatch, icons) and say the point ("Nine colours, each with one job.").
 - Never speak codes, hex values, URLs, IDs or long numbers. Say what they mean ("a deep green-black") and put the exact value in the visual (a swatch shows #0f1d18).
 - On-screen words must make sense on their own: no bare numbers ("1") or shorthand ("8 SUPPORT"). Write "ONLY 1 SHOUTS", "8 BACK-UP COLOURS".
-- One idea per beat, one or two short sentences, each teaching something: none that only comments on the last ("That's the big idea.", "Keep that in mind."). Every beat must change what's on screen.
+- One idea per beat, one or two short sentences, each teaching something: none that only comments on the last ("That's the big idea.", "Keep that in mind."), and no stock lead-in before the point ("Here's the trick:", "Remember:"). Every beat must change what's on screen.
 - The visual SHOWS the thing; the voice EXPLAINS it. Don't make the visual just repeat the spoken words (if the line says "Unbounded is for headlines", show the font, not the word "Unbounded" again).
 - On-screen labels and tags: 3 words at most.
 - quiz: one multiple-choice question (3 options, at most 4) that checks the key idea. The question is one short line; each option is plain text of at most 8 words (no *, ~ or other marks), so it can be read in a second. Every wrong option is a plausible mistake someone could really make, never a joke or a throwaway ("Nothing at all", "The boring thing"). All options have the same form and about the same length, in the same language, so none stands out: no reasoning tacked onto some options only ("Dauerstress, because the test is stressful" next to bare names is a giveaway), and a wrong option is never obviously absurd once you've heard the reel. Each option is the answer ONLY (a term, a number, a short phrase): never a term followed by its definition, reason or gloss, on any option ("Noncompetitive, it binds elsewhere" answers itself when the question says the drug binds away from the active site). The question describes the case in its own words; it never uses the same words as the right option. Prefer the mistake a real student makes: the term that sounds right, the step in the wrong order, the number from the wrong case; "answer" is the 0-based index of the correct option; "explain" starts with the right option's own words in *highlight* then one short sentence why, e.g. "*Parameter.* It describes the whole population." The question must need the reel: it applies what the reel taught to a new case or asks for a detail the reel gave (its example, its number, its rule), so someone who skipped the reel cannot get it from common sense or from the question's own wording. Never quiz the hook's fact or a word of the title (the title stays on screen above the quiz), and no option the hook already ruled out. It asks about the idea, never about the source ("What does the document call…", "According to the notes…" are memory tests of a page the viewer never saw). The right option must not be the longest, or the only one that repeats words of the question. For work docs, frame as a practical "what would you do" check.
@@ -371,6 +371,21 @@ const FIRST_REEL = `THIS IS REEL 1: the viewer's free first reel, their first im
 - Vary the camera every beat or two ("close", "low", "front", "top").
 `;
 
+/**
+ * The writer puts the right answer second nearly every time (B in 12 of 16 stored reels), so always tapping B passed
+ * most quick checks. Move it to a random slot among the options the player shows (the first four).
+ */
+export function placeQuizAnswer(s: ReelScript, random: () => number = Math.random): ReelScript {
+  const { options, answer } = s.quiz;
+  const n = Math.min(4, options.length);
+  if (n < 2 || answer < 0 || answer >= n) return s;
+  const target = Math.min(n - 1, Math.floor(random() * n));
+  if (target === answer) return s;
+  const moved = [...options];
+  [moved[answer], moved[target]] = [moved[target], moved[answer]];
+  return { ...s, quiz: { ...s.quiz, options: moved, answer: target } };
+}
+
 /** The owner's change request, with the current version for reference. */
 function editBrief(edit: { request: string; previous: ReelScript | null }) {
   const prev = edit.previous ? JSON.stringify({ headline: edit.previous.headline, beats: edit.previous.beats }).slice(0, 6000) : "";
@@ -426,7 +441,7 @@ Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edi
     maxTokens: 16000,
     validate: reelScriptProblems,
   });
-  const out = normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : input.quick ? 7 : 9 });
+  const out = placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : input.quick ? 7 : 9 }));
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
