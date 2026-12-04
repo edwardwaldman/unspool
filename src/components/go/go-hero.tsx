@@ -288,15 +288,15 @@ function SeeHowItWorks() {
   return (
     <motion.button type="button" aria-label="See how it works" onClick={scrollDown} className="shrink-0"
       initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3, type: "spring", stiffness: 320, damping: 16 }} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.94 }}>
-      <span className="relative flex h-[124px] w-[124px] items-center justify-center lg:h-[144px] lg:w-[144px]">
+      <span className="relative flex h-[124px] w-[124px] items-center justify-center lg:[@media(min-height:860px)]:h-[144px] lg:[@media(min-height:860px)]:w-[144px]">
         <motion.svg viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
           <defs><path id="go-cue-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs>
           <text className="fill-ink font-mono uppercase" style={{ fontSize: 9.6 }}>
             <textPath href="#go-cue-ring" textLength="236" lengthAdjust="spacing">see how it works ✦ see how it works ✦</textPath>
           </text>
         </motion.svg>
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-thread text-paper lg:h-20 lg:w-20">
-          <motion.svg width="26" height="26" viewBox="0 0 24 24" className="lg:h-8 lg:w-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" animate={{ y: [-3, 4, -3] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}>
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-thread text-paper lg:[@media(min-height:860px)]:h-20 lg:[@media(min-height:860px)]:w-20">
+          <motion.svg width="26" height="26" viewBox="0 0 24 24" className="lg:[@media(min-height:860px)]:h-8 lg:[@media(min-height:860px)]:w-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" animate={{ y: [-3, 4, -3] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}>
             <path d="M12 4v15M5 12l7 7 7-7" />
           </motion.svg>
         </span>
@@ -341,11 +341,10 @@ function usePullDownBar() {
 export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; children?: ReactNode }) {
   const brand = copy.brand ?? <Wordmark size={24} />;
   const swiped = useRef(0);
-  // /teams keeps its bar from the start (with a way back to the main site); /go shows it once you scroll
+  // /teams keeps its bar from the start, at every size (with a way back to the main site on phones), and has no other
+  // header: a second one in the hero showed under the bar on iPads and laptops. /go shows the bar once you scroll.
   const scrolled = usePullDownBar();
   const barShown = scrolled || Boolean(copy.demoHero);
-  // desktops already have their own header at the top, so there the bar still waits for a scroll
-  const deskHide = copy.demoHero && !scrolled ? "lg:-translate-y-full" : "";
   const ctaButton = (extra = "") =>
     copy.cta && (
       <Link href={copy.cta.href} className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-[13.5px] sm:px-5 sm:py-2.5 sm:text-[15px] font-semibold text-paper transition-opacity hover:opacity-90 ${extra}`}>
@@ -364,7 +363,7 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
     <div className={copy.demoHero ? "bg-paper text-ink" : "flex min-h-[100dvh] flex-col items-center bg-paper px-4 pb-24 pt-3 text-ink lg:px-0 lg:pb-16 lg:pt-0"}>
       {/* the pull-down bar: comes down when you scroll back up, like the main site's */}
       <div
-        className={`fixed inset-x-0 top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-paper px-4 transition-transform duration-300 sm:px-5 lg:h-20 lg:px-10 ${barShown ? "translate-y-0" : "-translate-y-full"} ${deskHide}`}
+        className={`fixed inset-x-0 top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-paper px-4 transition-transform duration-300 sm:px-5 lg:h-20 lg:px-10 ${barShown ? "translate-y-0" : "-translate-y-full"}`}
         aria-hidden={!barShown}
       >
         {copy.demoHero && (
@@ -375,27 +374,31 @@ export function GoHero({ copy = STUDENT_COPY, children }: { copy?: GoCopy; child
         <Link href="/" aria-label="unspool home" tabIndex={barShown ? 0 : -1} className="inline-block min-w-0 shrink origin-left transition-opacity hover:opacity-80 max-[440px]:[zoom:0.84] max-[359px]:[zoom:0.68] lg:scale-[1.3]">{brand}</Link>
         {ctaButton("ml-auto")}
       </div>
-      {/* Phones too: the hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page */}
-      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[100px] [@media(min-height:620px)]:justify-center [@media(min-height:620px)]:pb-[47px] [@media(min-height:620px)]:pt-[64px] [@media(min-height:620px)]:sticky [@media(min-height:620px)]:top-0 [@media(min-height:620px)]:h-[100svh] [@media(min-height:620px)]:overflow-hidden lg:sticky lg:top-0 lg:min-h-[100dvh] lg:justify-start lg:px-0 lg:pb-16 lg:pt-0" : "contents"}>
-      <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
-        <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
-        {ctaButton("ml-auto")}
-      </header>
-      <div className="flex w-full max-w-[460px] flex-col items-center lg:mt-8 lg:max-w-[880px] lg:px-10">
+      {/* The hero fills the screen, so the card and its Pull up tab start at the bottom edge, not mid-page. It's pinned
+          (the card slides up over it) only where everything in it fits the window: on desktops and iPads the headline and
+          the animation shrink with the window's height, and a window too short even for that scrolls normally. */}
+      <div className={copy.demoHero ? "relative z-0 flex min-h-[100svh] flex-col items-center justify-start px-4 pb-14 pt-[100px] max-lg:[@media(min-height:620px)]:justify-center max-lg:[@media(min-height:620px)]:pb-[47px] max-lg:[@media(min-height:620px)]:pt-[64px] max-lg:[@media(min-height:620px)]:sticky max-lg:[@media(min-height:620px)]:top-0 max-lg:[@media(min-height:620px)]:h-[100svh] max-lg:[@media(min-height:620px)]:overflow-hidden lg:min-h-[100dvh] lg:justify-center-safe lg:px-0 lg:pb-8 lg:pt-[96px] lg:[@media(min-height:600px)]:sticky lg:[@media(min-height:600px)]:top-0 lg:[@media(min-height:600px)]:h-[100svh] lg:[@media(min-height:600px)]:overflow-hidden" : "contents"}>
+      {!copy.demoHero && (
+        <header className="hidden h-20 w-full items-center self-stretch px-10 lg:flex">
+          <Link href="/" aria-label="unspool home" className="inline-block origin-left scale-[1.3] transition-opacity hover:opacity-80">{brand}</Link>
+          {ctaButton("ml-auto")}
+        </header>
+      )}
+      <div className={`flex w-full max-w-[460px] flex-col items-center lg:max-w-[880px] lg:px-10 ${copy.demoHero ? "" : "lg:mt-8"}`}>
         {!copy.demoHero && <Link href="/" aria-label="unspool home" className="lg:hidden">{brand}</Link>}
-        <h1 className={`mt-3 text-center font-headline text-[30px] ${copy.demoHero ? "max-lg:[@media(min-height:800px)]:text-[34px]" : ""} font-bold leading-[1.05] tracking-[-0.02em] lg:mt-0 lg:text-[62px] lg:leading-[1.02]`}>
+        <h1 className={`mt-3 text-center font-headline text-[30px] ${copy.demoHero ? "max-lg:[@media(min-height:800px)]:text-[34px]" : ""} font-bold leading-[1.05] tracking-[-0.02em] lg:mt-0 ${copy.demoHero ? "lg:max-w-[13em] lg:text-[clamp(40px,6.8svh,62px)]" : "lg:text-[62px]"} lg:leading-[1.02]`}>
           {copy.headline}
         </h1>
-        <p className={`mt-2 text-center text-[14.5px] ${copy.demoHero ? "max-lg:[@media(min-height:800px)]:mt-[calc(12px+(100svh-800px)*0.05)] max-lg:[@media(min-height:800px)]:text-[15.5px]" : ""} leading-[1.4] text-muted lg:mt-5 lg:max-w-[620px] lg:text-[19px] lg:leading-[1.45]`}>
+        <p className={`mt-2 text-center text-[14.5px] ${copy.demoHero ? "max-lg:[@media(min-height:800px)]:mt-[calc(12px+(100svh-800px)*0.05)] max-lg:[@media(min-height:800px)]:text-[15.5px]" : ""} leading-[1.4] text-muted ${copy.demoHero ? "lg:mt-[clamp(10px,2svh,20px)] lg:max-w-[33em] lg:text-[clamp(16px,2.3svh,19px)]" : "lg:mt-5 lg:max-w-[620px] lg:text-[19px]"} lg:leading-[1.45]`}>
           {copy.subline}
         </p>
         {/* Phones: kept small so the + and the topic box fit above in-app browser toolbars (TikTok, Instagram) */}
-        <div className={`mt-1 w-full lg:mt-8 lg:max-w-[560px] ${copy.demoHero ? "max-w-[340px] [@media(min-height:740px)]:max-w-[380px] max-lg:[@media(min-height:800px)]:mt-[calc(20px+(100svh-800px)*0.2)] max-lg:[@media(min-height:800px)]:max-w-[410px]" : "max-w-[300px]"}`}>
+        <div className={`mt-1 w-full ${copy.demoHero ? "max-w-[340px] max-lg:[@media(min-height:740px)]:max-w-[380px] max-lg:[@media(min-height:800px)]:mt-[calc(20px+(100svh-800px)*0.2)] max-lg:[@media(min-height:800px)]:max-w-[410px] lg:mt-[clamp(8px,2.5svh,32px)] lg:max-w-[min(560px,max(240px,calc((100svh-520px)*1.8)))]" : "max-w-[300px] lg:mt-8 lg:max-w-[560px]"}`}>
           <AdAnimation docTitle={copy.docTitle} reels={copy.reels} />
         </div>
         {copy.demoHero && copy.cta ? (
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 max-lg:[@media(min-height:800px)]:mt-[calc(40px+(100svh-800px)*0.3)] lg:mt-8">
-            <Link href={copy.cta.href} className="flex items-center justify-center whitespace-nowrap rounded-full bg-thread px-12 py-5 text-[19px] max-lg:[@media(min-height:880px)]:py-6 max-lg:[@media(min-height:880px)]:text-[21px] font-semibold text-paper transition-opacity hover:opacity-90 lg:px-20 lg:py-7 lg:text-[22px]">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 max-lg:[@media(min-height:800px)]:mt-[calc(40px+(100svh-800px)*0.3)] lg:mt-[clamp(12px,3svh,32px)]">
+            <Link href={copy.cta.href} className="flex items-center justify-center whitespace-nowrap rounded-full bg-thread px-12 py-5 text-[19px] max-lg:[@media(min-height:880px)]:py-6 max-lg:[@media(min-height:880px)]:text-[21px] font-semibold text-paper transition-opacity hover:opacity-90 lg:px-20 lg:text-[22px] lg:[@media(min-height:860px)]:py-7">
               {copy.cta.label}
             </Link>
             <div className="hidden sm:block"><SeeHowItWorks /></div>
