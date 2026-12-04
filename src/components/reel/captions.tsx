@@ -18,8 +18,16 @@ const KEY_YELLOW = "#ffd84d";
  * and its margin only covers ~0.11 em of that, so long words grow less (short ones keep the full pop).
  */
 const keyScale = (word: string) => 1 + Math.min(0.09, 0.39 / Math.max(1, word.replace(/[^\p{L}\p{N}]/gu, "").length));
-/** Words a caption chunk should never end on. */
-const WEAK = new Set(["a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "is", "are", "was", "were", "be", "as", "that", "your", "its", "it's", "their", "this", "these", "into", "than", "so", "if", "when", "while", "not", "no"]);
+/**
+ * Words a caption chunk should never end on: little joining words, and helpers that lean on the next word ("the
+ * robot can / jump", "kids who will / win"). A few of the commonest from the other languages reels are made in
+ * too; any other word of one or two letters counts as one ("na", "de", "la", "en", "v"), unless it's in capitals.
+ */
+const WEAK = new Set([
+  "a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "is", "are", "was", "were", "be", "as", "that", "your", "its", "it's", "their", "this", "these", "into", "than", "so", "if", "when", "while", "not", "no",
+  "can", "could", "will", "would", "should", "must", "may", "might", "has", "have", "had", "do", "does", "did", "been", "they", "we", "you", "our", "my", "his", "her", "those", "who", "which", "very",
+  "los", "las", "del", "con", "por", "para", "que", "una", "sus", "les", "des", "une", "der", "die", "das", "und", "den", "dem", "ein", "eine", "het", "een", "van", "voor", "met", "pri", "pre", "pod", "nad", "aby", "ako", "ale",
+]);
 
 export function Captions({ text, words, fraction, variant = "spotlight", lit = false, onHeight }: {
   text: string;
@@ -36,7 +44,14 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   // more) balanced halves at the best place: a comma near the middle, never after a little joining word, never
   // leaving a scrap of under 3 words ("to pressure." on its own read as half a thought).
   const chunks = useMemo(() => {
-    const weak = (k: number) => WEAK.has(list[k].text.toLowerCase().replace(/[^a-z']/g, ""));
+    const weak = (k: number) => {
+      const raw = list[k].text;
+      const w = raw.toLowerCase().replace(/[^\p{L}']/gu, "");
+      if (WEAK.has(w)) return true;
+      return !/[,;:—]["”')]*$/.test(raw) && w.length > 0 && [...w].length <= 2 && !/^\p{Lu}{2}$/u.test(raw.replace(/[^\p{L}]/gu, ""));
+    };
+    // Never between two words of one key term ("heat | shield" split a marked term across two captions).
+    const inTerm = (k: number) => Boolean(list[k].color) && list[k + 1]?.color === list[k].color;
     const len = (ids: number[]) => ids.reduce((n, k) => n + list[k].text.length + 1, 0);
     const fits = (ids: number[]) => ids.length <= 11 && len(ids) <= 60;
     const cut = (ids: number[]): number[][] => {
@@ -44,7 +59,7 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
       let best = -1, score = Infinity;
       for (let j = 3; j <= ids.length - 3; j++) {
         const last = ids[j - 1];
-        if (weak(last)) continue;
+        if (weak(last) || inTerm(last)) continue;
         const balance = Math.abs(len(ids.slice(0, j)) - len(ids.slice(j)));
         const s = balance - (/[,;:—]$/.test(list[last].text) ? 60 : 0);
         if (s < score) {
@@ -75,9 +90,23 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   // sentence), stepping down for long phrases so they stay at two or three lines.
   const longest = useMemo(() => Math.max(0, ...chunks.map((c) => c.reduce((n, k) => n + list[k].text.length + 1, 0))), [chunks, list]);
   const tier = longest > 46 ? 2 : longest > 32 ? 1 : 0;
-  const SIZES = variant === "spotlight" ? ["min(32px, 7.8cqw, 4.2cqh)", "min(29px, 7.1cqw, 3.9cqh)", "min(26px, 6.4cqw, 3.5cqh)"] : ["min(30px, 7.2cqw, 3.9cqh)", "min(27px, 6.6cqw, 3.6cqh)", "min(25px, 6.1cqw, 3.3cqh)"];
+  // A word never broke inside a caption (each is its own box), so one longer than the caption is wide ran out past
+  // both sides, under the side buttons and off the screen (an 18-letter term at full size). The size also fits the
+  // beat's longest word on one line (~0.56 em a letter in this face, measured, in the caption's width: the frame less
+  // 56 px each side, with room for the key-word pop), but never below 20 px for the whole beat: a word longer still
+  // breaks onto the next line instead of shrinking every caption to a whisper.
+  const longWord = useMemo(() => Math.max(0, ...list.map((w) => [...w.text].length)), [list]);
+  const fit = longWord > 12 ? `, max(20px, calc((100cqw - 112px) / ${(longWord * 0.56 + 0.5).toFixed(2)}))` : "";
+  const SIZES = (variant === "spotlight" ? ["min(32px, 7.8cqw, 4.2cqh", "min(29px, 7.1cqw, 3.9cqh", "min(26px, 6.4cqw, 3.5cqh"] : ["min(30px, 7.2cqw, 3.9cqh", "min(27px, 6.6cqw, 3.6cqh", "min(25px, 6.1cqw, 3.3cqh"]).map((s) => `${s}${fit})`);
   const pClass = `text-center font-hook leading-[1.3] tracking-[-0.015em] text-white [text-wrap:balance] ${variant === "clean" ? "font-bold" : "font-extrabold"}`;
-  const gap = (w: { color?: unknown }) => (variant === "spotlight" && w.color ? "mx-[0.24em]" : variant === "pop" ? "mx-[0.2em]" : "mx-[0.13em]");
+  // A key term of two or more words ("heat shield") is one term: inside it the usual gap, so it never reads as two
+  // words with a double space between them; the extra room for the pop stays on its outer sides.
+  const gap = (i: number) => {
+    if (variant === "pop") return "mx-[0.2em]";
+    const c = list[i].color;
+    if (variant !== "spotlight" || !c) return "mx-[0.13em]";
+    return `${list[i - 1]?.color === c ? "ml-[0.13em]" : "ml-[0.24em]"} ${list[i + 1]?.color === c ? "mr-[0.13em]" : "mr-[0.24em]"}`;
+  };
 
   // Every phrase of the beat laid out unseen at the same width and size, to find the tallest (one line or four).
   const ghost = useRef<HTMLDivElement>(null);
@@ -102,7 +131,7 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
         {chunks.map((c, k) => (
           <p key={k} className={pClass} style={{ fontSize: SIZES[tier] }}>
             {c.map((i) => (
-              <span key={i} className={`${gap(list[i])} inline-block`}>
+              <span key={i} className={`${gap(i)} inline-block max-w-full [overflow-wrap:anywhere]`}>
                 {list[i].text}
               </span>
             ))}
@@ -124,7 +153,7 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
             key={i}
             // Key words get more room each side: they grow when spoken, and with the usual gap the growth ate the
             // spaces round them ("Youraveragespeed").
-            className={`${gap(w)} inline-block origin-bottom transition-[transform,opacity] duration-200 ease-out`}
+            className={`${gap(i)} inline-block max-w-full origin-bottom transition-[transform,opacity] duration-200 ease-out [overflow-wrap:anywhere]`}
             style={
               variant === "spotlight"
                 ? { color: w.color ? KEY_YELLOW : "#fff", opacity: spoken ? 1 : 0.7, transform: isNow ? (w.color ? `scale(${keyScale(w.text).toFixed(3)}) rotate(-2deg)` : "scale(1.03)") : undefined }

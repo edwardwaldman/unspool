@@ -185,7 +185,7 @@ export function ReelMedia({
           <motion.div
             key={`wipe-${stageKey}`}
             aria-hidden
-            className="pointer-events-none absolute -inset-y-10 z-[7] w-[34%] -skew-x-12"
+            className="pointer-events-none absolute -inset-y-10 z-[3] w-[34%] -skew-x-12"
             style={{ background: "color-mix(in srgb, var(--thread) 16%, transparent)" }}
             // Slanted, its ends reach ~100px past its middle: it starts and stops well off screen, or a corner of it
             // stayed parked in the frame.

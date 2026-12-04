@@ -12,10 +12,18 @@ const STOP = /^(the|and|for|of|to|a|an|in|on|at|by|with|from|into|is|are|was|be|
 /** "#apstats #studytok": a tag from the document's name, plus the study tag. */
 function hashtags(doc: string) {
   // Only words that carry the topic ("Enzymes and their blockers" made "#enzymestheir", "Stress is your body's
-  // reaction" made "#stressis").
-  const words = doc.replace(/\.[a-z0-9]{2,5}$/i, "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.test(w));
-  const tag = words.slice(0, 2).join("");
-  return [tag && `#${tag.slice(0, 20)}`, "#studytok"].filter(Boolean).join(" ");
+  // reaction" made "#stressis"). Letters with accents are letters: dropping everything outside a-z broke words in
+  // non-English titles ("Ľadovce" made "#adovce"). Two-letter words are joining words in most languages ("na", "la",
+  // "de", "en": "Mesto na rieke" made "#mestona"), unless written in capitals (AP, AI, EU).
+  const words = doc
+    .replace(/\.[a-z0-9]{2,5}$/i, "")
+    .replace(/['’]s\b/gi, "")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => [...w].length > 2 || (w.length === 2 && /^\p{Lu}+$/u.test(w)))
+    .map((w) => w.toLowerCase())
+    .filter((w) => !STOP.test(w));
+  const tag = [...words.slice(0, 2).join("")].slice(0, 20).join("");
+  return [tag && `#${tag}`, "#studytok"].filter(Boolean).join(" ");
 }
 
 /**

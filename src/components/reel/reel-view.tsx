@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReelDTO, SpoolDTO } from "@/lib/spool-types";
 import { repairVisuals } from "@/lib/schema";
-import { markupWords } from "@/lib/markup";
+import { markupWords, stripMarkup } from "@/lib/markup";
 import { PlayIcon, VolumeIcon } from "../ui/icons";
 import { reelStyleVars } from "@/lib/reel-style";
 import { reelVars } from "./accent";
@@ -509,7 +509,9 @@ export function ReelView({
   );
 }
 
-const plainText = (t: string) => t.replace(/[*#^~]/g, "");
+/** The summary sheet's text without the voice marks. Deleting every * # ^ ~ also took the ones that belong to the
+ * words ("the #1 cause" read "the 1 cause", "~5 km" lost its "about"); the markup parser keeps those. */
+const plainText = (t: string) => stripMarkup(t);
 
 /** "AP STATS  PART 4": the document's name (cut short to fit) and, always visible, which part this reel is. */
 function ChipLabel({ doc, index }: { doc: string; index: number }) {

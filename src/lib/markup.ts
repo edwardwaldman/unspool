@@ -8,16 +8,45 @@ export type Token = { text: string; color: HighlightColor | null };
 
 const MARKS: Record<string, HighlightColor> = { "*": "primary", "#": "warn", "^": "yellow", "~": "cyan" };
 
-/** Split marked-up text into colored runs. Unclosed markers are treated as plain text. */
-export function parseMarkup(input: string): Token[] {
+/**
+ * Markdown emphasis the writer sometimes slips in instead of the marks above: **bold** (and __bold__) read as the
+ * primary mark, _italic_ as plain text. Left alone, "**word**" put an asterisk on screen each side of the word and
+ * "_word_" showed its underscores. snake_case and lone underscores are left as they are.
+ */
+function fromMarkdown(input: string): string {
+  if (!/[*_]{2}|_/.test(input)) return input;
+  return input
+    .replace(/\*\*(\S(?:[^*]*?\S)?)\*\*/g, "*$1*")
+    .replace(/(^|[^\p{L}\p{N}_])__(\S(?:[^_]*?\S)?)__(?![\p{L}\p{N}_])/gu, "$1$2")
+    .replace(/(^|[^\p{L}\p{N}_])_(\S(?:[^_\n]*?\S)?)_(?![\p{L}\p{N}_])/gu, "$1$2");
+}
+
+/**
+ * Where a mark can open: right before a word (never before a space: "5 * 3"), and a ^ or ~ never inside a word or
+ * number ("x^2 + y^2" coloured "2 + y" and ate both carets; "5~10" is a range).
+ */
+function opensAt(s: string, i: number) {
+  const next = s[i + 1];
+  if (!next || /\s/.test(next)) return false;
+  return !((s[i] === "^" || s[i] === "~") && i > 0 && /[\p{L}\p{N}]/u.test(s[i - 1]));
+}
+
+/**
+ * Split marked-up text into colored runs. Unclosed markers are treated as plain text. A mark only closes at the end
+ * of a word (never after a space), so "~5 km to ~10 km" or "the #1 and #2 causes" stay as written instead of
+ * colouring everything between the two signs and dropping them.
+ */
+export function parseMarkup(raw: string): Token[] {
+  const input = fromMarkdown(raw);
   const out: Token[] = [];
   let buf = "";
   let i = 0;
   while (i < input.length) {
     const ch = input[i];
     const color = MARKS[ch];
-    if (color) {
-      const end = input.indexOf(ch, i + 1);
+    if (color && opensAt(input, i)) {
+      let end = input.indexOf(ch, i + 1);
+      while (end > i + 1 && /\s/.test(input[end - 1])) end = input.indexOf(ch, end + 1);
       if (end > i + 1) {
         if (buf) out.push({ text: buf, color: null });
         buf = "";
