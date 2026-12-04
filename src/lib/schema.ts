@@ -521,7 +521,8 @@ function tidyVisual(v: Visual): Visual {
 
 // Words a line puts between a list item and what it says about it ("Ribosomes? They build proteins", "sage for
 // buttons, and coral ..."): dropped from either end of the item's answer.
-const LEAD = /^(?:[\s,.;:?!—–-]+|(?:and|or|but|then|so|while|whereas)\b|(?:they|it|these|those|this|that)(?:['’](?:re|s)|\s+are|\s+is)?\b)+/i;
+// "X means Y" / "X is Y": the verb is not part of the answer ("Means the delay" was a row's job).
+const LEAD = /^(?:[\s,.;:?!—–-]+|(?:and|or|but|then|so|while|whereas|means|meaning|stands for|is|are)\b|(?:they|it|these|those|this|that)(?:['’](?:re|s)|\s+are|\s+is)?\b)+/i;
 const TRAIL = /(?:[\s,.;:?!—–-]+|\b(?:and|or|but|then|the|a|an|plus)\b)+$/i;
 const LIST_SKIP = new Set(["the", "a", "an", "of", "and", "to", "in", "on", "for", "by", "or"]);
 
@@ -557,6 +558,39 @@ function listJobs(v: Extract<Visual, { type: "list" }>, say: string): Extract<Vi
   const fits = (j: string, label: string) => !/[:·•|]/.test(j) && j.length >= 3 && j.length <= 32 && j.split(/\s+/).length <= 6 && /\p{L}{3}/u.test(j) && !echoes(j, label) && j.toLowerCase() !== label.toLowerCase();
   if (!jobs.every((j, i) => fits(j, v.items[i].label))) return null;
   return { ...v, items: v.items.map((it, i) => ({ ...it, label: `${it.label.trim()} · ${jobs[i]}` })) };
+}
+
+/**
+ * A cheat sheet whose own line only names its rows ("Screenshot this: five phrases ...") showed the names alone,
+ * though the reel had already given each one's meaning on an earlier beat (a phrase's card, a step's subtitle, a
+ * line saying "X means Y"). Each row takes that answer from the reel itself, all rows or none, under the same length
+ * rules as listJobs. `from` is the reel as written (before any other repair), where those answers are read.
+ */
+function sheetAnswers<B extends Beat>(beats: B[], from: Beat[]): B[] {
+  const known = new Map<string, string>();
+  const put = (name: string, job: string) => {
+    const k = same(name), j = plain(job).replace(/[\s,.;:!?]+$/, "");
+    if (k && j && !known.has(k)) known.set(k, j);
+  };
+  for (const b of from) {
+    const v = b.visual;
+    if (v.type === "flow" || v.type === "cycle") for (const st of v.steps) put(st.title, st.sub);
+    else if (v.type === "split") for (const side of [v.left, v.right]) put(side.title, side.sub);
+    else if (v.type === "specimen") put(v.text, v.note);
+    else if (v.type === "anatomy") for (const p of v.parts) put(p.label, p.note);
+    else if (v.type === "typeset") for (const it of v.items) put(it.name, it.role);
+    else if (v.type === "swatch") for (const c of v.colors) put(c.name, c.note);
+    for (const m of plain(b.say).matchAll(/([\p{L}][\p{L}'’ -]{0,30}?)\s+(?:means|stands for)\s+([^.!?;]+)/gu)) put(m[1], m[2]);
+  }
+  if (!known.size) return beats;
+  const fits = (j: string, label: string) => !/[:·•|]/.test(j) && j.length >= 3 && j.length <= 32 && j.split(/\s+/).length <= 6 && /\p{L}{3}/u.test(j) && same(j) !== same(label) && !echoes(j, label);
+  return beats.map((b) => {
+    const v = b.visual;
+    if (v.type !== "list" || v.items.length < 2 || v.items.some((it) => /[·•|]/.test(it.label) || /^[^:]{1,18}:\s/.test(it.label))) return b;
+    const jobs = v.items.map((it) => known.get(same(it.label)) ?? "");
+    if (!jobs.every((j, i) => fits(j, v.items[i].label))) return b;
+    return { ...b, visual: { ...v, items: v.items.map((it, i) => ({ ...it, label: `${it.label.trim()} · ${jobs[i].charAt(0).toUpperCase()}${jobs[i].slice(1)}` })) } };
+  });
 }
 
 /** Per-beat visual repairs that read the beat's own line (safe on stored reels: nothing said or timed changes). */
@@ -608,7 +642,8 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
   // From the audit of every stored reel: voice marks leaked into 8 on-screen graphics ("#NOT ALL#") and into quiz
   // options ("~The limit of g of x is 6.~"). Visual-only, so it is safe on stored reels too. Options are read, not
   // heard: a stored "22 percent" shows as "22%" (that ran only for new reels).
-  s = { ...s, beats: s.beats.map((b) => ({ ...b, visual: tidyVisual(b.visual.type === "equation" || b.visual.type === "graph" ? b.visual : unmark(b.visual)) })), ...(s.quiz ? { quiz: { ...s.quiz, question: plain(s.quiz.question), options: s.quiz.options.map(option) } } : {}) };
+  const written = s.beats.map((b) => (b.visual.type === "equation" || b.visual.type === "graph" ? b : { ...b, visual: unmark(b.visual) }));
+  s = { ...s, beats: written.map((b) => ({ ...b, visual: tidyVisual(b.visual) })), ...(s.quiz ? { quiz: { ...s.quiz, question: plain(s.quiz.question), options: s.quiz.options.map(option) } } : {}) };
   // The next reel's title is read on the outro card, never heard: no voice marks on it.
   if (s.outro) s = { ...s, outro: { ...s.outro, next_title: unmark(s.outro.next_title) } };
   const hook = s.beats[0]?.visual;
@@ -618,7 +653,7 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
   if (hook?.type === "hook" && s.title && (EXAM_CLAIM.test(hook.tag) || GENERIC_TAG.test(hook.tag) || !hook.tag.trim())) {
     s = { ...s, beats: [{ ...s.beats[0], visual: { ...hook, tag: s.title } }, ...s.beats.slice(1)] };
   }
-  s = { ...s, beats: s.beats.map(repairBeat) };
+  s = { ...s, beats: sheetAnswers(s.beats.map(repairBeat), written) };
   const cased = caser(s.beats.map((b) => b.say));
   s = { ...s, beats: s.beats.map((b) => (b.visual.type === "graph" ? b : { ...b, visual: caseLabels(b.visual, cased) })) };
   if (s.outro) s = { ...s, outro: { ...s.outro, next_title: cased(s.outro.next_title) } };

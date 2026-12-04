@@ -179,6 +179,24 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   assert.equal(out.outro?.next_title, "LA CIUDAD PERDIDA");
   twice((x: typeof out) => repairVisuals(x), out);
 }
+// "X means Y" in a list's own line: the row's answer is "Y", not "Means Y".
+{
+  assert.deepEqual(labels(fix("Hola means hello. Adiós means goodbye.", list("WORDS", ["Hola", "Adiós"]))), ["Hola · Hello", "Adiós · Goodbye"]);
+}
+// A cheat sheet whose line only names its rows takes each row's answer from earlier beats; all rows or none.
+{
+  const reel = (third: string) =>
+    repairVisuals({
+      beats: [
+        beat("Say hola to greet.", { type: "specimen", label: "GREETING", text: "hola", style: "sans", note: "hello" }),
+        beat("Then thank them.", { type: "flow", steps: [{ icon: "check", title: "GRACIAS", sub: "thank you" }, { icon: "check", title: "DE NADA", sub: "you're welcome" }] }),
+        beat("Adiós means goodbye.", { type: "bigword", word: "ADIÓS", sub: "", color: "primary" }),
+        beat("Screenshot these three words.", list("CHEAT SHEET", ["hola", "gracias", third])),
+      ],
+    }).beats[3];
+  assert.deepEqual(labels(reel("adiós")), ["hola · Hello", "gracias · Thank you", "adiós · Goodbye"]);
+  assert.deepEqual(labels(reel("perro")), ["hola", "gracias", "perro"]);
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());
