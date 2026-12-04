@@ -344,10 +344,10 @@ const EXAM_CLAIM = /\b(guaranteed|(?<!likely )on the (exam|test|final)|will be (
 // Letters spelled out for the voice ("Simple random (S R S)") read as an acronym on screen ("(SRS)"): three or more
 // spaced capitals, or two or more in brackets.
 const spelled = (x: string) => x.replace(/\(([A-Z](?: [A-Z])+)\)/g, (_, l: string) => `(${l.replace(/ /g, "")})`).replace(/\b[A-Z](?: [A-Z]){2,}\b/g, (l) => l.replace(/ /g, ""));
-// Zero-width marks vanish and any run of whitespace (a lone newline, a non-breaking space that kept a long label from
-// wrapping) becomes one plain space.
+// Zero-width spaces vanish (never the joiner that holds an emoji family or a script's letters together) and any run
+// of whitespace (a lone newline, a non-breaking space that kept a long label from wrapping) becomes one plain space.
 function unmark<V>(v: V): V {
-  if (typeof v === "string") return spelled(v.replace(/#([^#\s][^#]*?)#/g, "$1").replace(/[*~^]+/g, "").replace(/[​-‍⁠﻿]/g, "").replace(/\s+/g, " ").trim()) as V;
+  if (typeof v === "string") return spelled(v.replace(/#([^#\s][^#]*?)#/g, "$1").replace(/[*~^]+/g, "").replace(/[\u200b\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim()) as V;
   if (Array.isArray(v)) return v.map(unmark) as V;
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "hex" || k === "color" ? x : unmark(x)])) as V;
   return v;
@@ -519,6 +519,8 @@ function tidyVisual(v: Visual): Visual {
     case "hook":
       return { ...v, tag: unstop(v.tag) };
     case "bigword":
+      // The old fallback for an untitled one-item list: filler over the one real thing, which takes its place.
+      if (same(v.word) === "keyidea" && v.sub.trim() && v.sub.trim().length <= 24 && !v.sub.trim().startsWith("…")) return { ...v, word: unstop(v.sub.trim()), sub: "" };
       return { ...v, word: unstop(v.word), sub: echo(v.sub, v.word) };
     case "emoji":
       return { ...v, title: unstop(v.title), caption: echo(unstop(v.caption), v.title) };
@@ -651,7 +653,7 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
   // options ("~The limit of g of x is 6.~"). Visual-only, so it is safe on stored reels too. Options are read, not
   // heard: a stored "22 percent" shows as "22%" (that ran only for new reels).
   const written = s.beats.map((b) => (b.visual.type === "equation" || b.visual.type === "graph" ? b : { ...b, visual: unmark(b.visual) }));
-  s = { ...s, beats: written.map((b) => ({ ...b, visual: tidyVisual(b.visual) })), ...(s.quiz ? { quiz: { ...s.quiz, question: plain(s.quiz.question), options: s.quiz.options.map(option) } } : {}) };
+  s = { ...s, beats: written.map((b) => ({ ...b, visual: tidyVisual(b.visual) })), ...(s.quiz ? { quiz: { ...s.quiz, question: plain(s.quiz.question), options: optionStops(s.quiz.options.map(option)) } } : {}) };
   // The next reel's title is read on the outro card, never heard: no voice marks on it.
   if (s.outro) s = { ...s, outro: { ...s.outro, next_title: unmark(s.outro.next_title) } };
   const hook = s.beats[0]?.visual;
@@ -693,6 +695,13 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
 const plain = (x: string) => x.replace(/[*~^#_]+/g, "").replace(/\s+/g, " ").trim();
 /** Quiz options are read, not heard: "22 percent" (written for the voice) shows as "22%". */
 const option = (x: string) => plain(x).replace(/(\d)\s*percent\b/gi, "$1%");
+/** Options in one form: when only some end with a full stop ("Eight months." beside "One year"), none do. */
+const optionStops = (xs: string[]) => (xs.some((o) => /[^.]\.$/.test(o)) && !xs.every((o) => /[^.]\.$/.test(o)) ? xs.map(unstop) : xs);
+/** Whole characters as people see them (an emoji with its skin tone or a family is one). */
+function graphemes(x: string): string[] {
+  const Seg = (Intl as { Segmenter?: new (l?: string, o?: { granularity: "grapheme" }) => { segment(t: string): Iterable<{ segment: string }> } }).Segmenter;
+  return Seg ? [...new Seg(undefined, { granularity: "grapheme" }).segment(x)].map((g) => g.segment) : [...x];
+}
 
 /**
  * Shortens on-screen text to at most n characters at a word boundary ("INSTRUMENT SANS: BODY AN" was a label cut
@@ -786,7 +795,12 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     const b = { ...named, scene: named.scene ? { ...named.scene, objects: cleanObjects(named.scene.objects) } : undefined };
     const v = b.visual;
     // Too few items to be a flow or list: one big word instead (fixed here rather than rewriting the script).
-    const word = (w: string, sub = "") => ({ ...b, visual: { type: "bigword" as const, word: clip(w, 24) || "KEY IDEA", sub: clip(sub, 60), color: "primary" as const } });
+    // With nothing better, the big word is the one item there is (an untitled one-item list showed "KEY IDEA" over
+    // its item), else the reel's title: never filler.
+    const word = (w: string, sub = "") => {
+      const big = clip(w, 24) || (sub.trim().length <= 24 ? sub.trim() : "") || clip(s.title, 24) || "KEY IDEA";
+      return { ...b, visual: { type: "bigword" as const, word: big, sub: same(big) === same(sub) ? "" : clip(sub, 60), color: "primary" as const } };
+    };
     if (v.type === "list" || v.type === "icons") {
       // Colour items: keep a valid hex only.
       const items = v.items.map((it) => ({ ...it, color: hexColor(it.color ?? "") }));
@@ -794,7 +808,7 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     }
     if (v.type === "flow") return v.steps.length < 2 ? word(v.steps[0]?.title ?? "", v.steps[0]?.sub) : { ...b, visual: { ...v, steps: v.steps.slice(0, 4) } };
     if (v.type === "list") return v.items.length < 2 ? word(v.title, v.items[0]?.label) : { ...b, visual: { ...v, items: v.items.slice(0, 5) } };
-    if (v.type === "icons") return v.items.length < 1 ? word("KEY IDEA") : { ...b, visual: { ...v, items: v.items.slice(0, 3) } };
+    if (v.type === "icons") return v.items.length < 1 ? word("") : { ...b, visual: { ...v, items: v.items.slice(0, 3) } };
     // A ratio written as a percentage (35 for 35%) was clamped to 0.9: nine in ten people lit for a third.
     if (v.type === "crowd") return { ...b, visual: { ...v, ratio: Math.min(0.9, Math.max(0.02, v.ratio > 1 && v.ratio <= 100 ? v.ratio / 100 : v.ratio)) } };
     if (v.type === "graph") return { ...b, visual: normalizeGraph(v) };
@@ -829,7 +843,9 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
       const steps = v.steps.slice(0, 6).map((st) => ({ title: clip(st.title, 20), sub: clip(st.sub, 32) }));
       return steps.length >= 3 ? { ...b, visual: { ...v, title: clip(v.title, 28), steps } } : { ...b, visual: { type: "flow" as const, steps: steps.map((st) => ({ ...st, icon: "repeat" as const })) } };
     }
-    if (v.type === "emoji") return { ...b, visual: { ...v, emoji: [...(v.emoji.trim() || "💡")].slice(0, 4).join(""), title: clip(v.title, 40), caption: clip(v.caption, 40) } };
+    // Cut by whole emoji, not code points: a family or a flag is several code points, and cutting inside one drew
+    // a different emoji (a family cut to a couple).
+    if (v.type === "emoji") return { ...b, visual: { ...v, emoji: graphemes(v.emoji.trim() || "💡").slice(0, 4).join(""), title: clip(v.title, 40), caption: clip(v.caption, 40) } };
     if (v.type === "equation") {
       // A chain of words becomes a list before the 40-character cap can chop its last term.
       const chain = chainList({ ...v, label: clip(v.label, 24) });
@@ -851,7 +867,7 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
   let options = s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120));
   const letter = (o: string) => (OPTION_LETTER.exec(o)?.slice(1).find(Boolean) ?? "").toLowerCase();
   if (options.length >= 2 && options.every((o, i) => letter(o) === "abcd"[i])) options = options.map((o) => o.replace(OPTION_LETTER, ""));
-  options = quizHeads(options).heads;
+  options = optionStops(quizHeads(options).heads);
   // The player already says "Quick check:" before the question; a question that starts with it said it twice.
   const asked = plain(s.quiz.question);
   const question = capSpeech(/^quick check\b/i.test(asked) ? asked.replace(/^quick check\s*[:,.!-]?\s*/i, "").replace(/\p{L}/u, (c) => c.toUpperCase()) : asked, 300);

@@ -216,6 +216,30 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const may = repairVisuals({ beats: [beat("You may want to check the bridge before you cross it today.", { type: "bigword", word: "YOU MAY", sub: "", color: "primary" })] }).beats[0];
   assert.equal(may.visual.type === "bigword" && may.visual.word, "YOU MAY");
 }
+// No "KEY IDEA" filler: an untitled one-item list shows its item, an empty icons beat the reel's title, and a stored
+// "KEY IDEA" over a short item shows the item.
+{
+  const s = normalizeReelScript(script({ beats: [...script().beats, beat("Lift is what keeps it up.", list("", ["Lift"])), beat("x", { type: "icons", arrow: false, items: [] })] }));
+  assert.deepEqual(s.beats[3].visual, { type: "bigword", word: "Lift", sub: "", color: "primary" });
+  assert.equal(s.beats[4].visual.type === "bigword" && s.beats[4].visual.word, "HOW KITES FLY");
+  const stored = fix("Lift keeps it up.", { type: "bigword", word: "KEY IDEA", sub: "Lift", color: "primary" });
+  assert.equal(stored.visual.type === "bigword" && stored.visual.word, "Lift");
+}
+// Quiz options share one form: a full stop on only some of them goes from all; all with one are left alone.
+{
+  const opts = (o: string[]) => repairVisuals({ beats: [], quiz: { question: "How long?", options: o, answer: 0, explain: "" } }).quiz?.options;
+  assert.deepEqual(opts(["Eight months.", "Eight weeks", "One year"]), ["Eight months", "Eight weeks", "One year"]);
+  assert.deepEqual(opts(["It rises.", "It falls.", "It stays."]), ["It rises.", "It falls.", "It stays."]);
+}
+// An emoji is cut whole: a family stays a family, and at most four emoji are kept.
+{
+  const em = (e: string) => {
+    const v = normalizeReelScript(script({ beats: [...script().beats, beat("x", { type: "emoji", emoji: e, title: "", caption: "", motion: "pulse" })] })).beats[3].visual;
+    return v.type === "emoji" ? v.emoji : "";
+  };
+  assert.equal(em("👨‍👩‍👧‍👦"), "👨‍👩‍👧‍👦");
+  assert.equal(em("🌿🌱🌳🌲🍀"), "🌿🌱🌳🌲");
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());
