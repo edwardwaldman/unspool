@@ -11,7 +11,7 @@ import { MarkedText } from "../ui/marked-text";
 import { CrowdCanvas } from "./crowd-canvas";
 import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
-import { cueTimes, fitWord, flagOf, glue, isNumber, namesAny, sentenceCase, splitDots } from "./text";
+import { countable, cueTimes, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords } from "./text";
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
@@ -39,26 +39,26 @@ const sentence = (t: string) => sentenceCase(t).replace(/(\p{L})-(\p{L})/gu, "$1
  * Years ("1969") and the held first frame (everything still) show the number as it is.
  */
 function CountUp({ text }: { text: string }) {
-  const m = text.match(/^(\D*?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([^]*)$/);
+  // Dates, ranges and ratios ("1 Sept 1939", "10–20%") show as they are: only a lone figure counts (see countable).
+  const fig = countable(text);
   const still = useContext(MotionConfigContext).reducedMotion === "always";
   const reduce = useReducedMotion();
-  const target = m ? parseFloat((m[2] + (m[3] ?? "")).replace(/,/g, "")) : 0;
-  const year = Boolean(m && !m[3] && !m[2].includes(",") && target >= 1000 && target <= 2100);
-  const counts = Boolean(m) && !year && !still && !reduce && target > 0;
+  const target = fig?.value ?? 0;
+  const counts = Boolean(fig) && !still && !reduce;
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!counts) return;
     const c = animate(0, target, { duration: 0.9, ease: [0.2, 0.8, 0.2, 1], onUpdate: setN });
     return () => c.stop();
   }, [counts, target]);
-  if (!m || !counts) return <>{text}</>;
-  const decimals = m[3] ? m[3].length - 1 : 0;
-  const body = n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: m[2].includes(",") });
+  if (!fig || !counts) return <>{text}</>;
+  const body = n.toLocaleString("en-US", { minimumFractionDigits: fig.decimals, maximumFractionDigits: fig.decimals, useGrouping: fig.grouped });
   return (
     <>
-      {m[1]}
-      <span className="tabular-nums">{body}</span>
-      {m[4]}
+      {fig.pre}
+      {/* A decimal comma ("1,5 V") stays a comma on its way up. */}
+      <span className="tabular-nums">{fig.comma ? body.replace(".", ",") : body}</span>
+      {fig.post}
     </>
   );
 }
@@ -120,16 +120,22 @@ function BigWordVisual({ v }: { v: Extract<Visual, { type: "bigword" }> }) {
         // Shrinks with the frame width (the reel root is a size container) so long words never clip on phones.
         style={{ color: c, fontSize: `min(${long ? 48 : 68}px, ${(135 / Math.max(4, word.length)).toFixed(1)}cqw)`, ...TEXT_SHADOW }}
       >
-        {/* A highlighter stroke swiping in under the word just after it lands. */}
+        {/* A highlighter stroke swiping in under the word just after it lands, under each line of it: one bar behind
+            the whole block ran the width of the stage behind a word set on two lines, poking out beside the short one. */}
         <motion.span
-          aria-hidden
-          className="absolute -inset-x-[6%] bottom-[4%] -z-10 h-[40%] -skew-x-12 rounded-[8px]"
-          style={{ background: "color-mix(in srgb, var(--thread) 30%, transparent)", originX: 0 }}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
+          className="px-[0.05em]"
+          style={{
+            backgroundImage: "linear-gradient(transparent 58%, color-mix(in srgb, var(--thread) 30%, transparent) 58%, color-mix(in srgb, var(--thread) 30%, transparent) 94%, transparent 94%)",
+            backgroundRepeat: "no-repeat",
+            boxDecorationBreak: "clone",
+            WebkitBoxDecorationBreak: "clone",
+          }}
+          initial={{ backgroundSize: "0% 100%" }}
+          animate={{ backgroundSize: "100% 100%" }}
           transition={{ delay: 0.35, duration: 0.45, ease }}
-        />
-        {word}
+        >
+          {word}
+        </motion.span>
       </motion.div>
       {/* No sub, no pill (an empty glass box sat under the word when the normalizer dropped an echoed sub). */}
       {subs.length > 0 && (
@@ -184,7 +190,7 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
   );
   if (!figures) {
     // A smaller icon disc leaves the titles more of the row (a long one, "Dauerstress", shrank both to ~20px).
-    const title = fitWord([v.left.title, v.right.title], 262 - 32 - 52 - 14, 34);
+    const title = fitWord([sentence(v.left.title), sentence(v.right.title)], 262 - 32 - 52 - 14, 34);
     // Two solid colour blocks, not two bordered cards: the "before" (or first side) muted, the "after" (or second
     // side) in the reel's colour with dark type, so the change reads at a glance.
     const row = (s: typeof v.left, i: number) => (
@@ -219,7 +225,7 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
   // Two figures stack, one above the other, in the same two solid blocks as a split of words (the "before" muted, the
   // "after" in the reel's colour), with the badge in the flow between them: centred on the stack it sat across the
   // edges of both cards. The figures are the picture (a clock and a calendar beside "22%" and "62%" were filler).
-  const fig = fitWord([v.left.title, v.right.title], 262 - 40, 76);
+  const fig = fitWord([sentence(v.left.title), sentence(v.right.title)], 262 - 40, 76);
   const side = (s: typeof v.left, i: number) => (
     <motion.div
       key={i}
@@ -244,13 +250,14 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
   );
 }
 
-function FlowVisual({ v, progress, say }: { v: Extract<Visual, { type: "flow" }>; progress: number; say?: string }) {
+function FlowVisual({ v, progress, say, words }: { v: Extract<Visual, { type: "flow" }>; progress: number; say?: string; words: PlayerWords }) {
   const n = v.steps.length;
   // A step lights as the voice reaches it (by its title in the line), not on a fixed clock.
   const cues = cueTimes(say, v.steps.map((s) => s.title));
   const shown = Math.max(1, cues.filter((t) => progress >= t - 0.02).length);
   const big = n <= 3;
-  const title = fitWord(v.steps.map((s) => s.title), 262 - 24 - (big ? 56 : 46) - 16, big ? 30 : 23);
+  // Measured as shown (sentence case): sizes come from letter widths, and capitals are wider.
+  const title = fitWord(v.steps.map((s) => sentence(s.title)), 262 - 24 - (big ? 56 : 46) - 16, big ? 30 : 23);
   // A timeline, not a stack of cards: numbered dots on a line that fills in as the steps are reached.
   return (
     <div className="relative flex w-full flex-col items-stretch px-2" data-testid="flow">
@@ -281,7 +288,7 @@ function FlowVisual({ v, progress, say }: { v: Extract<Visual, { type: "flow" }>
               transition={{ duration: 0.45, ease, delay: i * 0.05 }}
               className={`min-w-0 flex-1 ${big ? "py-4" : "py-2.5"}`}
             >
-              <div className="text-[13px] font-bold uppercase tracking-[0.1em]" style={{ color: on ? "var(--thread)" : "rgba(255,255,255,.5)" }}>Step {i + 1}</div>
+              <div className="text-[13px] font-bold uppercase tracking-[0.1em]" style={{ color: on ? "var(--thread)" : "rgba(255,255,255,.5)" }}>{words.step} {i + 1}</div>
               <div className="font-hook font-extrabold leading-[1.05] tracking-[-0.02em] text-white" style={{ fontSize: title }}>{sentence(s.title)}</div>
               {sub && <div className={`mt-1 leading-snug text-white/80 ${big ? "text-[18px]" : "text-[15px]"}`}>{glue(sentence(sub))}</div>}
             </motion.div>
@@ -294,7 +301,8 @@ function FlowVisual({ v, progress, say }: { v: Extract<Visual, { type: "flow" }>
 
 /** True when a subtitle only repeats its title or another line ("Shape changes" / "Also changes shape"). */
 function echoes(a: string, b: string) {
-  const words = (x: string) => new Set(x.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !["the", "and", "also", "with", "for", "its"].includes(w)));
+  // Any language's letters: accented words used to split at the accent into scraps ("energía" as "energ").
+  const words = (x: string) => new Set(x.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter((w) => w.length > 2 && !["the", "and", "also", "with", "for", "its"].includes(w)));
   const A = words(a), B = words(b);
   if (!A.size || !B.size) return false;
   let same = 0;
@@ -344,7 +352,7 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
   const said = follows ? cues.filter((t) => progress >= t - 0.02).length : n;
   const box = n <= 3 ? 60 : n === 4 ? 52 : 46;
   // Big, but a long word ("Stratified", "Assassination") never runs past its card: the row's text room decides.
-  const size = fitWord(v.items.map((it) => splitDots(it.label)[0] ?? it.label), 262 - (n <= 3 ? 32 : 28) - box - 16, n <= 3 ? 30 : n === 4 ? 25 : 22);
+  const size = fitWord(v.items.map((it) => sentence(splitDots(it.label)[0] ?? it.label)), 262 - (n <= 3 ? 32 : 28) - box - 16, n <= 3 ? 30 : n === 4 ? 25 : 22);
   // One panel with a coloured header and divided rows (a cheat sheet), not a stack of separate cards.
   return (
     <div className="w-full px-1" data-testid="list">
@@ -389,7 +397,16 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
   // Words, not colour chips: one item per row, big, with the arrow pointing down. Side by side, each label got
   // 130px ("f of x near" / "7" broken over two lines at 18px) in a row a third of the stage tall.
   // Two rows get bigger type and taller cards (they sat at 28px with half the stage empty below them).
-  const wordSize = fitWord(v.items.map((it) => it.label), 262 - 32 - (v.items.length <= 2 ? 64 : 56) - 16, v.items.length <= 2 ? 34 : 28);
+  const room = 262 - 32 - (v.items.length <= 2 ? 64 : 56) - 16;
+  const wordSize = fitWord(v.items.map((it) => sentence(it.label)), room, v.items.length <= 2 ? 34 : 28);
+  // A little formula or figure stays on one line ("f(x) = 7", "40,000 km"), sized so the whole of it fits; a label with
+  // words around its number ("Opened: 2019") wraps like any other (kept whole, it ran past the row and shrank the
+  // whole visual to fit).
+  const whole = (l: string) => l.length <= 16 && (/[=→<>^√()]/.test(l) || (/[0-9]/.test(l) && l.replace(/[^\p{L}]/gu, "").length <= 4));
+  // One long word ("Interconnectedness"-length, common in Slovak, Dutch or German) beside the badge shrank every label
+  // to 15 px next to a big empty disc: then each label goes under its badge, centred, with the whole width to itself.
+  const stacked = wordSize < 22;
+  const stackSize = fitWord(v.items.map((it) => sentence(it.label)), 262 - 16, v.items.length <= 2 ? 34 : 28);
   // Big round badges with the words beside them and a dotted line between: no cards (lists and steps have those).
   if (!v.items.some((it) => it.color))
     return (
@@ -398,7 +415,7 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
           const last = hot(i);
           const disc = v.items.length <= 2 ? 84 : 70;
           return (
-            <div key={i} className="flex flex-col items-stretch">
+            <div key={i} className={`flex flex-col ${stacked ? "items-center" : "items-stretch"}`}>
               {/* A chain gets an arrow pointing on to the next item (a dotted line alone had no direction); equals just
                   get a gap (a line between them read as a sequence they aren't). */}
               {i > 0 &&
@@ -410,7 +427,7 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
                 ) : (
                   <div className="h-4" />
                 ))}
-              <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.45, duration: 0.45, ease }} className="flex items-center gap-4">
+              <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.45, duration: 0.45, ease }} className={stacked ? "flex flex-col items-center gap-2 text-center" : "flex items-center gap-4"}>
                 <motion.span
                   initial={{ scale: 0.5 }}
                   animate={{ scale: 1 }}
@@ -421,7 +438,7 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
                   {last && <Ping />}
                   {dupIcons(v.items) ? <span className="font-hook font-extrabold" style={{ fontSize: Math.round(disc * 0.4) }}>{i + 1}</span> : <ReelIcon name={it.icon} size={Math.round(disc * 0.46)} strokeWidth={2} />}
                 </motion.span>
-                <span className={`min-w-0 font-hook font-extrabold leading-[1.08] tracking-[-0.02em] ${it.label.length <= 16 && /[=()0-9→<>^√]/.test(it.label) ? "whitespace-nowrap" : ""}`} style={{ color: last ? "var(--thread)" : "#fff", fontSize: wordSize }}>
+                <span className={`min-w-0 font-hook font-extrabold leading-[1.08] tracking-[-0.02em] ${whole(it.label) ? "whitespace-nowrap" : ""}`} style={{ color: last ? "var(--thread)" : "#fff", fontSize: stacked ? stackSize : whole(it.label) ? Math.max(15, Math.min(wordSize, Math.floor(room / wordEm(sentence(it.label))))) : wordSize }}>
                   {sentence(it.label)}
                 </span>
               </motion.div>
@@ -468,43 +485,75 @@ function CrowdVisual({ v, progress }: { v: Extract<Visual, { type: "crowd" }>; p
       <div className="relative aspect-[1.25] max-h-[calc(100%-40px)] w-[94%]">
         <CrowdCanvas ratio={v.ratio} progress={progress} />
       </div>
-      <div className="mt-2 flex items-center gap-2">
-        <span className="flex items-center gap-2 px-1 py-1 text-[12.5px] font-medium text-white/85">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/50" />
+      {/* The key, big enough to read on a phone (it sat at 12.5 px under the crowd), the share as a figure. */}
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-2">
+        <span className="flex items-center gap-2 text-[17px] font-semibold leading-tight text-white/85">
+          <span className="h-3.5 w-3.5 shrink-0 rounded-full bg-white/50" />
           {sentence(v.total_label)}
         </span>
-        <span className="flex items-center gap-2 px-1 py-1 text-[12.5px] font-semibold text-thread">
-          <span className="h-2.5 w-2.5 rounded-full bg-thread" />
-          {sentence(v.highlight_label)}, {pct}%
+        <span className="flex items-center gap-2 text-[17px] font-bold leading-tight text-thread">
+          <span className="h-3.5 w-3.5 shrink-0 rounded-full bg-thread" />
+          {sentence(v.highlight_label)}
+          <span className="font-hook text-[24px] font-extrabold tabular-nums">{pct}%</span>
         </span>
       </div>
     </div>
   );
 }
 
+/** A figure split over two lines where the longer line is shortest ("300 million" / "tonnes"), or null for one word. */
+function twoLines(text: string): [string, string] | null {
+  const words = text.trim().split(/\s+/);
+  let best: [string, string] | null = null;
+  let widest = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" "), b = words.slice(i).join(" ");
+    const w = Math.max(wordEm(a), wordEm(b));
+    if (w < widest) [widest, best] = [w, [a, b]];
+  }
+  return best;
+}
+
 function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
   const c = colorOf(v.color);
+  const value = sentence(v.value);
+  // The reel's display face on one line, sized by its length ("60 mph" in the code font broke as "60" / "mph" and
+  // looked like a terminal, not the rest of the reel). A figure with a long unit ("300 million tonnes") can't fit one
+  // line at a size worth reading: on one line it was far wider than the frame, so the whole card, label too, shrank to
+  // about half size to fit. It sets on two lines instead, the number over its unit, as big as the longer line fits.
+  const lengthSize = v.value.length <= 4 ? 96 : v.value.length <= 7 ? 76 : v.value.length <= 10 ? 58 : 44;
+  const oneLine = Math.min(lengthSize, Math.floor(290 / wordEm(value)));
+  const lines = oneLine < 34 ? twoLines(value) : null;
   return (
     <div className="relative flex flex-col items-center text-center">
       <motion.div
         initial={{ opacity: 0, y: 12, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease }}
-        // The reel's display face on one line, sized by its length ("60 mph" in the code font broke as "60" / "mph"
-        // and looked like a terminal, not the rest of the reel).
-        className="relative whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.04em]"
-        style={{ color: c, fontSize: v.value.length <= 4 ? 96 : v.value.length <= 7 ? 76 : v.value.length <= 10 ? 58 : 44, ...TEXT_SHADOW }}
+        className={`relative whitespace-nowrap font-hook font-extrabold tracking-[-0.04em] ${lines ? "leading-[0.98]" : "leading-none"}`}
+        style={{ color: c, fontSize: lines ? Math.min(76, Math.floor(290 / Math.max(wordEm(lines[0]), wordEm(lines[1])))) : Math.max(lengthSize >= 58 ? 40 : 34, oneLine), ...TEXT_SHADOW }}
       >
-        <CountUp text={sentence(v.value)} />
+        {lines ? (
+          lines.map((l, i) => (
+            <span key={i} className="block">
+              <CountUp text={l} />
+            </span>
+          ))
+        ) : (
+          <CountUp text={value} />
+        )}
       </motion.div>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className={`relative mt-5 max-w-[300px] px-4 py-2 text-[19px] font-semibold leading-snug text-white [text-wrap:balance] ${glass}`}
-      >
-        {glue(sentence(v.label))}
-      </motion.div>
+      {/* No label, no pill (an empty glass box sat under the figure). */}
+      {v.label.trim() && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className={`relative mt-5 max-w-[300px] px-4 py-2 text-[19px] font-semibold leading-snug text-white [text-wrap:balance] ${glass}`}
+        >
+          {glue(sentence(v.label))}
+        </motion.div>
+      )}
     </div>
   );
 }
@@ -557,9 +606,13 @@ export function QuizCard({
   onAnswer: (i: number) => void;
 }) {
   const reduce = useReducedMotion();
+  // The card speaks the reel's language (a Slovak reel's quiz said "Quick check" and "Not quite"): the language the
+  // stage found for this reel, else a guess from the quiz's own words.
+  const lang = QUIZ_LANG.get(quiz.question) ?? reelLang(undefined, [quiz.question, ...quiz.options, quiz.explain]);
+  const t = playerWords(lang);
   const right = state.revealed && state.selected === quiz.answer;
   const wrong = state.revealed && state.selected !== null && state.selected !== quiz.answer;
-  const verdict = state.selected === null ? "⏰ Time's up" : right ? "🎉 Correct!" : "😬 Not quite";
+  const verdict = state.selected === null ? `⏰ ${t.timeUp}` : right ? `🎉 ${t.correct}` : `😬 ${t.notQuite}`;
   const verdictColor = state.selected === null ? "rgba(255,255,255,.8)" : right ? "var(--sage)" : "var(--coral)";
   const secs = Math.ceil((waitLeft * QUIZ_WAIT_MS) / 1000);
   const urgent = state.waiting && secs <= 3;
@@ -599,14 +652,16 @@ export function QuizCard({
             transition={{ type: "spring", stiffness: 420, damping: 14, delay: 0.1 }}
             className="inline-block shrink-0 whitespace-nowrap rounded-full bg-thread px-3 py-1 text-[12px] font-black uppercase tracking-[0.08em] text-paper"
           >
-            ⚡ Quick check
+            ⚡ {t.quick}
+            {/* The reel lab's recorder finds the quiz by its English name: kept in the page, never shown or read out. */}
+            {lang !== "en" && <span hidden>Quick check</span>}
           </motion.span>
           {state.waiting ? (
             <motion.span
               className="relative flex h-10 w-10 items-center justify-center"
               animate={urgent && !reduce ? { scale: [1, 1.18, 1] } : { scale: 1 }}
               transition={urgent ? { duration: 0.5, repeat: Infinity } : undefined}
-              aria-label="Time left to answer"
+              aria-label={t.timeLeft}
             >
               <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
                 <circle cx="18" cy="18" r={R} fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="3.5" />
@@ -687,20 +742,23 @@ export function outroTeaser(hook: string | undefined, outro: ReelScript["outro"]
   return w.filter((x) => said.has(x)).length / w.length >= 0.6 ? null : t;
 }
 
-function OutroVisual({ outro, last, teaser }: { outro: ReelScript["outro"]; last: boolean; teaser?: string | null }) {
+function OutroVisual({ outro, last, teaser, words }: { outro: ReelScript["outro"]; last: boolean; teaser?: string | null; words: PlayerWords }) {
+  const title = sentence(outro.next_title);
+  // Big, but one long word ("Electroencephalography"-length) never runs past the card: the longest word decides.
+  const size = fitWord([title], 300, teaser && !last ? 40 : 46);
   return (
     // Room at the top for the share nudge, which sits over the top of the stage while the outro plays (it hid "Up next").
     <div className="relative flex flex-col items-center px-6 pt-16 text-center">
-      <span className="rounded-full bg-white/[0.12] px-3.5 py-1 font-hook text-[15px] font-extrabold text-white">{last ? "End of document" : "Up next"}</span>
+      <span className="rounded-full bg-white/[0.12] px-3.5 py-1 font-hook text-[15px] font-extrabold text-white">{last ? words.end : words.upNext}</span>
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15, duration: 0.55, ease }}
         // A size smaller with a teaser under it, so the card stays clear of the share nudge above it.
-        className={`relative mt-4 max-w-[320px] font-hook ${teaser && !last ? "text-[40px]" : "text-[46px]"} font-extrabold leading-[1.02] tracking-[-0.03em] text-thread [text-wrap:balance]`}
-        style={TEXT_SHADOW}
+        className="relative mt-4 max-w-[320px] font-hook font-extrabold leading-[1.02] tracking-[-0.03em] text-thread [text-wrap:balance]"
+        style={{ ...TEXT_SHADOW, fontSize: size }}
       >
-        {sentence(outro.next_title)}
+        {title}
       </motion.div>
       {!last && teaser && (
         <motion.p
@@ -728,7 +786,7 @@ function OutroVisual({ outro, last, teaser }: { outro: ReelScript["outro"]; last
             </motion.div>
           ))}
           {/* With a teaser the chevrons are enough (the voice says "Keep scrolling"), and the card stays big on short phones. */}
-          {!teaser && <div className="mt-2 text-[15px] font-semibold text-white/80">Swipe for the next reel</div>}
+          {!teaser && <div className="mt-2 text-[15px] font-semibold text-white/80">{words.swipe}</div>}
         </div>
       )}
     </div>
@@ -805,7 +863,25 @@ export function VisualStage(props: StageProps) {
   );
 }
 
+/** The reel's language, found once per script: from its language field, else from the lines it says. */
+const QUIZ_LANG = new Map<string, PlayerLang>();
+const SCRIPT_LANG = new WeakMap<ReelScript, PlayerLang>();
+function scriptLang(script: ReelScript): PlayerLang {
+  const known = SCRIPT_LANG.get(script);
+  if (known) return known;
+  const field = (script as { language?: unknown }).language;
+  const lang = reelLang(typeof field === "string" ? field : undefined, [...script.beats.map((b) => b.say ?? ""), script.outro?.say ?? "", script.quiz?.question ?? "", ...(script.quiz?.options ?? [])]);
+  SCRIPT_LANG.set(script, lang);
+  // The quiz card only gets the quiz: it finds the reel's language here by its question.
+  if (script.quiz?.question) {
+    QUIZ_LANG.set(script.quiz.question, lang);
+    if (QUIZ_LANG.size > 64) QUIZ_LANG.delete(QUIZ_LANG.keys().next().value as string);
+  }
+  return lang;
+}
+
 function StageInner({ visual, script, progress, last, pulse = 0, say, teaser }: StageProps) {
+  const words = playerWords(scriptLang(script));
   switch (visual.type) {
     case "hook":
       return <HookVisual v={visual} pulse={pulse} progress={progress} />;
@@ -814,7 +890,7 @@ function StageInner({ visual, script, progress, last, pulse = 0, say, teaser }: 
     case "split":
       return <SplitVisual v={visual} />;
     case "flow":
-      return <FlowVisual v={visual} progress={progress} say={say} />;
+      return <FlowVisual v={visual} progress={progress} say={say} words={words} />;
     case "list":
       return <ListVisual v={visual} progress={progress} say={say} />;
     case "icons":
@@ -837,6 +913,6 @@ function StageInner({ visual, script, progress, last, pulse = 0, say, teaser }: 
     case "quiz":
       return null;
     case "outro":
-      return <OutroVisual outro={script.outro} last={last} teaser={teaser} />;
+      return <OutroVisual outro={script.outro} last={last} teaser={teaser} words={words} />;
   }
 }
