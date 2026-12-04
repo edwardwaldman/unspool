@@ -638,6 +638,28 @@ function capSpeech(t: string, n = MAX_SAY) {
   return end > n * 0.5 ? cut.slice(0, end + 1) : cut.slice(0, Math.max(cut.lastIndexOf(" "), 1));
 }
 
+const OPTION_LETTER = /^\s*(?:\(([a-d])\)|([a-d])[).:]|([a-d])\s+[-–—])\s*/i;
+
+// Roughly whether a reel is in English: English lines are full of these little words, other languages' lines rarely.
+const EN_WORDS = new Set("the and is are of to in it you your that this with for on what how why they was be can not".split(" "));
+export function looksEnglish(s: Pick<ReelScript, "beats">): boolean {
+  const w = s.beats.map((b) => plain(b.say)).join(" ").toLowerCase().match(/\p{L}+/gu) ?? [];
+  return w.length < 12 || w.filter((x) => EN_WORDS.has(x)).length / w.length >= 0.12;
+}
+
+/**
+ * The outro line in the reel's language. "Next:" was shown as a caption on its own, so in English it reads "Up next,".
+ * A Spanish or Slovak reel whose outro opened with "Up next:" (or closed with "Keep scrolling.") switched to English
+ * for its last line: the English lead-in and closer go, and the line starts with a capital.
+ */
+function outroLine(say: string, english: boolean): string {
+  if (english) return say.replace(/^\s*next\s*:\s*/i, "Up next, ");
+  const lead = /^\s*(?:up\s+)?next\s*[:,–—-]\s*/i;
+  let out = say.replace(/\s*\bkeep scrolling[.!]*\s*$/i, "").trim();
+  if (lead.test(out)) out = out.replace(lead, "").replace(/\p{L}/u, (c) => c.toUpperCase());
+  return out || say;
+}
+
 export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } = {}): ReelScript {
   let lastMove: string | undefined;
   const beats = s.beats.filter((b) => b.say.trim()).slice(0, MAX_BEATS).map((raw0, i) => {
@@ -679,7 +701,8 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     if (v.type === "flow") return v.steps.length < 2 ? word(v.steps[0]?.title ?? "", v.steps[0]?.sub) : { ...b, visual: { ...v, steps: v.steps.slice(0, 4) } };
     if (v.type === "list") return v.items.length < 2 ? word(v.title, v.items[0]?.label) : { ...b, visual: { ...v, items: v.items.slice(0, 5) } };
     if (v.type === "icons") return v.items.length < 1 ? word("KEY IDEA") : { ...b, visual: { ...v, items: v.items.slice(0, 3) } };
-    if (v.type === "crowd") return { ...b, visual: { ...v, ratio: Math.min(0.9, Math.max(0.02, v.ratio)) } };
+    // A ratio written as a percentage (35 for 35%) was clamped to 0.9: nine in ten people lit for a third.
+    if (v.type === "crowd") return { ...b, visual: { ...v, ratio: Math.min(0.9, Math.max(0.02, v.ratio > 1 && v.ratio <= 100 ? v.ratio / 100 : v.ratio)) } };
     if (v.type === "graph") return { ...b, visual: normalizeGraph(v) };
     if (v.type === "swatch") {
       const colors = v.colors
@@ -728,14 +751,28 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     const m = beats[i].mood, prev = beats[i - 1].mood;
     if (m && m !== "calm" && prev && prev !== "calm") beats[i] = { ...beats[i], mood: "calm" };
   }
+  // Options are the answers only: a "term, explanation" option has its explanation dropped (it repeated the
+  // question's clue, so the quiz answered itself). Letters the writer put in front ("A) 1965") were read out after
+  // the player's own ("A, A) 1965") and shown beside its badge: they go when every option has its own in order.
+  let options = s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120));
+  const letter = (o: string) => (OPTION_LETTER.exec(o)?.slice(1).find(Boolean) ?? "").toLowerCase();
+  if (options.length >= 2 && options.every((o, i) => letter(o) === "abcd"[i])) options = options.map((o) => o.replace(OPTION_LETTER, ""));
+  options = quizHeads(options).heads;
+  // The player already says "Quick check:" before the question; a question that starts with it said it twice.
+  const asked = plain(s.quiz.question);
+  const question = capSpeech(/^quick check\b/i.test(asked) ? asked.replace(/^quick check\s*[:,.!-]?\s*/i, "").replace(/\p{L}/u, (c) => c.toUpperCase()) : asked, 300);
+  // The explanation opens with the answer, so a viewer who picked wrong hears and sees the right one first.
+  const right = options[s.quiz.answer] ?? "";
+  let explain = capSpeech(s.quiz.explain, 400);
+  const lead = same(plain(explain).split(/(?<=[.!?])\s/)[0] ?? "");
+  const core = same(right.replace(/^(?:a|an|the)\s+/i, ""));
+  const opens = lead.includes(core) || (lead.length >= 3 && core.includes(lead));
+  if (right && same(right) && right.split(/\s+/).length <= 5 && right.length <= 40 && !opens) explain = capSpeech(`*${right}.* ${explain.trim()}`, 400);
   return {
     ...s,
     beats: repairVisuals({ beats, title: s.title }).beats,
-    // Options are the answers only: a "term, explanation" option has its explanation dropped (it repeated the
-    // question's clue, so the quiz answered itself).
-    quiz: { ...s.quiz, question: capSpeech(plain(s.quiz.question), 300), options: quizHeads(s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120))).heads, explain: capSpeech(s.quiz.explain, 400) },
-    // "Next:" was shown as a caption on its own; "Up next," reads as one spoken line.
-    outro: { ...s.outro, next_title: unmark(s.outro.next_title), say: capSpeech(s.outro.say.replace(/^\s*next\s*:\s*/i, "Up next, "), 300) },
+    quiz: { ...s.quiz, question, options, explain },
+    outro: { ...s.outro, next_title: unmark(s.outro.next_title), say: capSpeech(outroLine(s.outro.say, looksEnglish(s)), 300) },
     stats: s.stats.slice(0, 3).map((st) => ({ ...st, at_beat: Math.max(0, Math.min(beats.length - 1, st.at_beat)) })),
   };
 }

@@ -82,6 +82,21 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const steps = fix("Mix, bake, then cool.", { type: "icons", arrow: true, items: [{ icon: "check", label: "STEP 1: MIX", color: "" }, { icon: "check", label: "STEP 2: BAKE", color: "" }] });
   assert.equal(steps.visual.type === "icons" && steps.visual.arrow, true);
 }
+// A non-English reel's outro loses its English lead-in and closer (fresh reels only); English reels keep theirs.
+{
+  const es = script({
+    beats: [
+      beat("Las cometas vuelan porque el viento las empuja hacia arriba y la cuerda las sujeta.", { type: "hook", icon: "wind", tag: "COMETAS", color: "primary" }),
+      beat("El viento es el motor de la cometa y tú eres el ancla al otro lado.", { type: "bigword", word: "VIENTO", sub: "", color: "primary" }),
+      beat("Una cola más larga mantiene la cometa estable cuando sopla fuerte.", { type: "bigword", word: "COLA", sub: "", color: "primary" }),
+    ],
+    outro: { next_title: "TU PROPIA COMETA", say: "Up next: la cometa más barata que puedes hacer. Keep scrolling." },
+  });
+  assert.equal(normalizeReelScript(es).outro.say, "La cometa más barata que puedes hacer.");
+  assert.equal(normalizeReelScript(script()).outro.say, "Up next: the cheapest kite you can build. Keep scrolling.");
+  assert.equal(normalizeReelScript(script({ outro: { next_title: "X", say: "Next: kites. Keep scrolling." } })).outro.say, "Up next, kites. Keep scrolling.");
+  twice(normalizeReelScript, es);
+}
 // Blank rows and the same row twice go (as long as enough rows are left to be a list).
 {
   assert.deepEqual(labels(fix("Bring a hat and a coat.", list("PACK", ["Hat", "Coat", "hat", " "]))), ["Hat", "Coat"]);
@@ -128,6 +143,25 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
 // Odd whitespace: a non-breaking space, a newline or a zero-width mark inside a label is one plain space.
 {
   assert.deepEqual(labels(fix("x", list("PACK", ["Warm wool hat", "Rain\ncoat", "Gl​oves"]))), ["Warm wool hat", "Rain coat", "Gloves"]);
+}
+// A crowd ratio written as a percentage (35) is 35%, not the 90% it was clamped to.
+{
+  const s = normalizeReelScript(script({ beats: [...script().beats, beat("A third of fliers lose a kite.", { type: "crowd", total_label: "FLIERS", highlight_label: "LOSE ONE", ratio: 35 })] }));
+  const v = s.beats[3].visual;
+  assert.equal(v.type === "crowd" && v.ratio, 0.35);
+}
+// Quiz (fresh reels): the writer's own letters go, "Quick check:" isn't said twice, and the explanation opens with
+// the answer.
+{
+  const q = normalizeReelScript(script({ quiz: { question: "Quick check: what holds a kite in place?", options: ["A) The tail", "B) The string", "C) The wind"], answer: 1, explain: "It anchors the kite to you." } })).quiz;
+  assert.deepEqual(q.options, ["The tail", "The string", "The wind"]);
+  assert.equal(q.question, "What holds a kite in place?");
+  assert.equal(q.explain, "*The string.* It anchors the kite to you.");
+  // Already opening with the answer (with or without its article): unchanged.
+  assert.equal(normalizeReelScript(script()).quiz.explain, "*The string.* It anchors the kite.");
+  assert.equal(normalizeReelScript(script({ quiz: { ...script().quiz, explain: "*String.* It anchors the kite." } })).quiz.explain, "*String.* It anchors the kite.");
+  // An option that happens to start with a letter word is left alone.
+  assert.deepEqual(normalizeReelScript(script({ quiz: { ...script().quiz, options: ["A kite", "The string", "The wind"] } })).quiz.options, ["A kite", "The string", "The wind"]);
 }
 // Every repair is idempotent on a whole script.
 {
