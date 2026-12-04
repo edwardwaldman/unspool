@@ -232,7 +232,7 @@ Rules:
 - Decide how many reels this document needs: roughly one reel per distinct key idea, between ${MIN_REELS} and ${MAX_REELS}. A short memo or one-pager is about 3–5 reels, a typical chapter or set of notes about 6–10, a long report or contract about 12–15. Never pad with filler reels to reach a number, and never cram two big ideas into one reel. Every reel teaches at least two specific things: a one-line definition or overview never gets its own reel (it opens the reel of the idea it introduces).
 - Reels are numbered index 1..N in the document's logical order. Together they must cover the WHOLE document (not just highlights), with no overlap between reels.
 - "title": 2–5 words, at most about 24 characters (longer is cut off on screen), ALL CAPS, names the concept (e.g. "POPULATION vs SAMPLE", "THE DEPOSIT CLAUSE"). It must read as a natural name a person would say, never words lifted out of a sentence ("THE PROMPT BOX", not "THE OR TYPE PROMPT BOX").
-- "hook": one scroll-stopping spoken sentence (max ~16 words) that opens that reel. It is shown as a free preview, so make each one irresistible and specific to the content: the surprise, stake or question only this reel answers, never a classification read out ("Rocks come in three kinds.") or a question for any topic ("Do you know what it's made of?").
+- "hook": one scroll-stopping spoken sentence (max ~16 words) that opens that reel. It is shown as a free preview, so make each one irresistible and specific to the content: the surprise, stake or question only this reel answers, never a classification read out ("Rocks come in three kinds.") or a question for any topic ("Ever wondered how it works?").
 - "section": a precise note of which part of the document this reel covers (headings, page numbers, key terms), so a writer can find it. Not shown to users.
 - "title" at the top level: a short friendly name for the whole document (max 6 words).
 - "doc_type": "study" for learning material, "work" for workplace/policy/contract/financial/legal documents, otherwise "other".
@@ -398,7 +398,9 @@ export function tidyQuizAndOutro(s: ReelScript, language?: string): ReelScript {
   const right = s.quiz.options[s.quiz.answer]?.trim().replace(/[.!?]+$/, "");
   const lead = /^\s*\*([^*]+)\*/.exec(s.quiz.explain);
   if (right && lead && bare(lead[1]) && !bare(right).includes(bare(lead[1])) && !bare(lead[1]).includes(bare(right))) {
-    out = { ...out, quiz: { ...out.quiz, explain: s.quiz.explain.replace(lead[0], `*${right}.*`) } };
+    // Spliced, not replace(): an option holding "$&" or "$'" would be read as a pattern and garble the line. A stop
+    // right after the old highlight ("*Mars*. It…") goes, as the new one ends in its own.
+    out = { ...out, quiz: { ...out.quiz, explain: `*${right}.*${s.quiz.explain.slice(lead[0].length).replace(/^\./, "")}` } };
   }
   if (language && !/english/i.test(language) && s.outro) {
     const say = s.outro.say.replace(/^\s*up next\s*[:,.\-–—]\s*/i, "").replace(/\s*keep scrolling[.!]*\s*$/i, "").trim();
