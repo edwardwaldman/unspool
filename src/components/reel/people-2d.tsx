@@ -190,18 +190,27 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
         {speaks &&
           v.people.map((_, k) => {
             const talking = Boolean(says[k]) && progress >= 0.12 + (k * 0.6) / n;
+            // Three to a row leaves each bubble a third of the width: one word a line, six lines tall. A bubble whose
+            // neighbours say nothing runs wider, out over their heads (toward the middle at either end), its tail
+            // still under it over the speaker.
+            const wide = n === 3 && !says[k - 1] && !says[k + 1];
+            const end = wide && k === 0 ? "start" : wide && k === 2 ? "end" : "center";
             return (
-              <div key={`s${k}`} className="flex min-w-0 justify-center" style={{ gridRow: row.bubble, gridColumn: k + 1 }}>
+              <div key={`s${k}`} className={`flex min-w-0 ${end === "start" ? "justify-start" : end === "end" ? "justify-end" : "justify-center"}`} style={{ gridRow: row.bubble, gridColumn: k + 1 }}>
                 {says[k] && (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.6, y: 8 }}
                     animate={talking ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.6, y: 8 }}
                     transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                    className={`relative mb-[2.4cqw] rounded-[4cqw] bg-white px-[3cqw] py-[2.2cqw] text-center font-bold leading-[1.15] text-[#111] shadow-[0_8px_20px_rgba(0,0,0,.35)] [overflow-wrap:break-word] [text-wrap:balance] ${n === 1 ? "min-w-[24cqw] max-w-[72cqw] text-[6.2cqw]" : n === 2 ? "min-w-[24cqw] max-w-full text-[5.2cqw]" : "max-w-full text-[4.4cqw]"}`}
-                    style={{ transformOrigin: "50% 100%" }}
+                    className={`relative mb-[2.4cqw] shrink-0 rounded-[4cqw] bg-white px-[3cqw] py-[2.2cqw] text-center font-bold leading-[1.15] text-[#111] shadow-[0_8px_20px_rgba(0,0,0,.35)] [overflow-wrap:break-word] [text-wrap:balance] ${n === 1 ? "min-w-[24cqw] max-w-[72cqw] text-[6.2cqw]" : n === 2 ? "min-w-[24cqw] max-w-full text-[5.2cqw]" : wide ? "w-max max-w-[44cqw] text-[4.4cqw]" : "max-w-full text-[4.4cqw]"}`}
+                    style={{ transformOrigin: end === "start" ? "13.7cqw 100%" : end === "end" ? "calc(100% - 13.7cqw) 100%" : "50% 100%" }}
                   >
                     {says[k]}
-                    <span className="absolute -bottom-[1.6cqw] left-1/2 h-[3.4cqw] w-[3.4cqw] -translate-x-1/2 rotate-45 rounded-[0.8cqw] bg-white" />
+                    {/* the tail sits over the speaker: half a column (13.7 cqw) in from the bubble's outer edge */}
+                    <span
+                      className="absolute -bottom-[1.6cqw] h-[3.4cqw] w-[3.4cqw] -translate-x-1/2 rotate-45 rounded-[0.8cqw] bg-white"
+                      style={{ left: end === "start" ? "13.7cqw" : end === "end" ? "calc(100% - 13.7cqw)" : "50%" }}
+                    />
                   </motion.div>
                 )}
               </div>
@@ -215,7 +224,9 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
         />
         {v.people.map((p, k) => (
           <motion.div key={`p${k}`} {...enter(shown(k))} className="flex min-w-0 justify-center" style={{ gridRow: row.person, gridColumn: k + 1 }}>
-            <Person2D who={p.label || `p${k}`} pose={p.pose} face={p.face} size={size} fit flip={n > 1 && k === n - 1 && p.pose === "point"} />
+            {/* A lone person pointing has no one to point at (they pointed level, off at the empty right edge): they raise
+                a finger instead, making their point. */}
+            <Person2D who={p.label || `p${k}`} pose={p.pose} face={p.face} size={size} fit flip={n > 1 && k === n - 1 && p.pose === "point"} aim={n === 1 && p.pose === "point" ? 60 : undefined} />
           </motion.div>
         ))}
         {labels.some(Boolean) &&
