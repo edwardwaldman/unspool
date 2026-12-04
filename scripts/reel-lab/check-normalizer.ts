@@ -22,12 +22,12 @@ const labels = (b: Beat) => (b.visual.type === "list" ? b.visual.items.map((it) 
   const [a, c, d] = repairVisuals({
     beats: [
       beat("You need a pen, paper and a calculator for the exam.", list("BRING", ["Pen", "Paper", "Calculator"])),
-      beat("France, Britain and Russia.", list("THE ALLIES", ["France", "Britain", "Russia"])),
+      beat("Apples, pears and plums.", list("THE FRUIT", ["Apples", "Pears", "Plums"])),
       beat("Sage is the background colour.", list("COLOURS", ["Sage · background", "Coral · warnings"])),
     ],
   }).beats;
   assert.deepEqual(labels(a), ["Pen", "Paper", "Calculator"]);
-  assert.deepEqual(labels(c), ["France", "Britain", "Russia"]);
+  assert.deepEqual(labels(c), ["Apples", "Pears", "Plums"]);
   assert.deepEqual(labels(d), ["Sage · background", "Coral · warnings"]);
 }
 // Running the repair twice changes nothing more (the player repairs reels the writer already normalized).
