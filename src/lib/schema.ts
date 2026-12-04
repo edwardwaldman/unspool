@@ -354,6 +354,46 @@ function unmark<V>(v: V): V {
 /** "BRAND" → "Brand" for a colour's name on its chip (mixed case is kept). */
 const sentenceTitle = (x: string) => (x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x).trim();
 
+// Words a line puts between a list item and what it says about it ("Ribosomes? They build proteins", "sage for
+// buttons, and coral ..."): dropped from either end of the item's answer.
+const LEAD = /^(?:[\s,.;:?!—–-]+|(?:and|or|but|then|so|while|whereas)\b|(?:they|it|these|those|this|that)(?:['’](?:re|s)|\s+are|\s+is)?\b)+/i;
+const TRAIL = /(?:[\s,.;:?!—–-]+|\b(?:and|or|but|then|the|a|an|plus)\b)+$/i;
+const LIST_SKIP = new Set(["the", "a", "an", "of", "and", "to", "in", "on", "for", "by", "or"]);
+
+/**
+ * A list whose line gives every item its answer ("Mitochondria? They make energy. Ribosomes? Build proteins. The
+ * nucleus? Stores DNA.") showed the names alone (from a biology reel's cheat sheet): the screen people screenshot
+ * said nothing once the caption had gone. Each row gets its answer from the line ("Ribosomes · Build proteins",
+ * which the list draws as a name with its job under it), all rows or none, and only when each answer is short.
+ * Labels that already carry a job are left alone.
+ */
+function listJobs(v: Extract<Visual, { type: "list" }>, say: string): Extract<Visual, { type: "list" }> | null {
+  if (v.items.length < 2 || v.items.some((it) => /[·•|]/.test(it.label) || /^[^:]{1,18}:\s/.test(it.label))) return null;
+  const line = plain(say);
+  const tokens = [...line.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’%$-]*/gu)].map((m) => ({ w: m[0].toLowerCase(), at: m.index, end: m.index + m[0].length })).filter((t) => !LIST_SKIP.has(t.w));
+  // Where each label is said (its words in a row, a few letters of ending allowed: "ribosome" / "ribosomes").
+  let from = 0;
+  const spans: { at: number; end: number }[] = [];
+  for (const it of v.items) {
+    const key = it.label.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'’%$-]*/gu)?.filter((w) => !LIST_SKIP.has(w)) ?? [];
+    if (!key.length) return null;
+    const i = tokens.findIndex((_, j) => j >= from && key.every((w, k) => (tokens[j + k]?.w ?? "").startsWith(w.slice(0, Math.max(3, w.length - 2)))));
+    if (i < 0) return null;
+    spans.push({ at: tokens[i].at, end: tokens[i + key.length - 1].end });
+    from = i + key.length;
+  }
+  const jobs = spans.map((s, i) => {
+    const seg = line.slice(s.end, spans[i + 1]?.at ?? line.length);
+    // The answer is the first clause after the name ("? Build proteins. Then the" → "Build proteins").
+    const first = seg.replace(LEAD, "").split(/[.!?;]/)[0] ?? "";
+    const job = first.replace(TRAIL, "").trim();
+    return job.charAt(0).toUpperCase() + job.slice(1);
+  });
+  const fits = (j: string, label: string) => !/[:·•|]/.test(j) && j.length >= 3 && j.length <= 32 && j.split(/\s+/).length <= 6 && /\p{L}{3}/u.test(j) && !echoes(j, label) && j.toLowerCase() !== label.toLowerCase();
+  if (!jobs.every((j, i) => fits(j, v.items[i].label))) return null;
+  return { ...v, items: v.items.map((it, i) => ({ ...it, label: `${it.label.trim()} · ${jobs[i]}` })) };
+}
+
 /** Per-beat visual repairs that read the beat's own line (safe on stored reels: nothing said or timed changes). */
 function repairBeat<B extends Beat>(beat: B): B {
   let b = beat;
@@ -376,6 +416,10 @@ function repairBeat<B extends Beat>(beat: B): B {
     if (changed) b = { ...b, scene: { ...b.scene, objects } };
   }
   const v = b.visual;
+  if (v.type === "list") {
+    const filled = listJobs(v, b.say);
+    if (filled) return { ...b, visual: filled };
+  }
   // Two colours as a split ("BRAND #d3f05a" vs "ACCENT #0f1d18") were two icon cards, or in 3D a gold coin labelled
   // "BRAND D3F05A": the colours never showed. They are a two-colour swatch, drawn flat with the real colours.
   const hexOf = (x: string) => /^\s*#?([0-9a-f]{6})\s*$/i.exec(x)?.[1]?.toLowerCase();
