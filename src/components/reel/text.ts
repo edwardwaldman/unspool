@@ -81,18 +81,33 @@ export function flagOf(label: string): string {
 const plainWords = (x: string) => x.toLowerCase().replace(/[*~^#_]+/g, "").replace(/[^\p{L}\p{N}\s-]+/gu, " ").split(/[\s-]+/).filter(Boolean);
 const SKIP = new Set(["the", "a", "an", "of", "and", "to", "in", "on", "for", "by"]);
 /**
- * When in the line (0..1, by word position) each item is first said: "France, Britain and Russia" lights France,
- * then Britain, then Russia as the voice gets to them. An item the line never names is spaced evenly between the
- * named ones (or over the first 60% of the line when none is named), so it still lands while the beat plays.
+ * Where in the line (0..1) each label is first said, or -1 when the line never names it. Small words are skipped on
+ * both sides, so a label with "and" or "of" in it ("Pros and cons") is still found in the line.
  */
-export function cueTimes(say: string | undefined, labels: string[]): number[] {
-  const line = plainWords(say ?? "");
-  const found = labels.map((label) => {
+function saidAt(say: string | undefined, labels: string[]): number[] {
+  const line = plainWords(say ?? "").filter((w) => !SKIP.has(w));
+  return labels.map((label) => {
     const key = plainWords(splitDots(label)[0] ?? label).filter((w) => !SKIP.has(w));
     if (!key.length || !line.length) return -1;
     const at = line.findIndex((_, i) => key.every((w, k) => (line[i + k] ?? "").startsWith(w.slice(0, Math.max(3, w.length - 2)))));
     return at < 0 ? -1 : at / line.length;
   });
+}
+/**
+ * True when the line names at least one of the labels. A list whose line never reads its rows out (a finance reel's
+ * cheat sheet, voiced as one general sentence) has nothing to follow: lighting its rows one by one on a clock pointed
+ * at a row while the voice said something else.
+ */
+export function namesAny(say: string | undefined, labels: string[]): boolean {
+  return saidAt(say, labels).some((t) => t >= 0);
+}
+/**
+ * When in the line (0..1, by word position) each item is first said: "France, Britain and Russia" lights France,
+ * then Britain, then Russia as the voice gets to them. An item the line never names is spaced evenly between the
+ * named ones (or over the first 60% of the line when none is named), so it still lands while the beat plays.
+ */
+export function cueTimes(say: string | undefined, labels: string[]): number[] {
+  const found = saidAt(say, labels);
   if (!found.some((t) => t >= 0)) return labels.map((_, i) => (0.6 * i) / Math.max(1, labels.length - 1));
   return found.map((t, i) => {
     if (t >= 0) return t;

@@ -11,7 +11,7 @@ import { MarkedText } from "../ui/marked-text";
 import { CrowdCanvas } from "./crowd-canvas";
 import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
-import { cueTimes, fitWord, flagOf, glue, isNumber, sentenceCase, splitDots } from "./text";
+import { cueTimes, fitWord, flagOf, glue, isNumber, namesAny, sentenceCase, splitDots } from "./text";
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
@@ -337,8 +337,11 @@ function ItemTile({ icon, label, color, box, lit, num }: { icon: string; label: 
  */
 function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>; progress: number; say?: string }) {
   const n = v.items.length;
-  const cues = cueTimes(say, v.items.map((it) => it.label));
-  const said = cues.filter((t) => progress >= t - 0.02).length;
+  const labels = v.items.map((it) => it.label);
+  // A line that names none of the rows has nothing to follow: every row is lit at once, none singled out.
+  const follows = namesAny(say, labels);
+  const cues = cueTimes(say, labels);
+  const said = follows ? cues.filter((t) => progress >= t - 0.02).length : n;
   const box = n <= 3 ? 60 : n === 4 ? 52 : 46;
   // Big, but a long word ("Stratified", "Assassination") never runs past its card: the row's text room decides.
   const size = fitWord(v.items.map((it) => splitDots(it.label)[0] ?? it.label), 262 - (n <= 3 ? 32 : 28) - box - 16, n <= 3 ? 30 : n === 4 ? 25 : 22);
@@ -353,7 +356,7 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
           </div>
         )}
         {v.items.map((it, i) => {
-          const now = i === said - 1;
+          const now = follows && i === said - 1;
           return (
             <motion.div
               key={i}
@@ -378,9 +381,11 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
   const many = v.items.length > 2;
   // A chain (arrow) ends on its result, which stays lit. Items side by side ("school, bullying, money") are equals: each
   // lights as the voice says it, instead of the last one glowing as if it were the answer.
-  const cues = cueTimes(say, v.items.map((it) => it.label));
+  const labels = v.items.map((it) => it.label);
+  const cues = cueTimes(say, labels);
   const said = Math.max(1, cues.filter((t) => progress >= t - 0.02).length);
-  const hot = (i: number) => (v.arrow ? i === v.items.length - 1 : i === said - 1);
+  // Equals the line never names: none singled out (the clock lit one while the voice talked about something else).
+  const hot = (i: number) => (v.arrow ? i === v.items.length - 1 : namesAny(say, labels) && i === said - 1);
   // Words, not colour chips: one item per row, big, with the arrow pointing down. Side by side, each label got
   // 130px ("f of x near" / "7" broken over two lines at 18px) in a row a third of the stage tall.
   // Two rows get bigger type and taller cards (they sat at 28px with half the stage empty below them).
