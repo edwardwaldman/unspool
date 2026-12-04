@@ -460,7 +460,9 @@ function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" 
             {it.color ? (
               <motion.span initial={{ scale: 0.4, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 300, damping: 18, delay: i * 0.45 }} className="block rounded-[16px]" style={{ width: many ? 84 : 104, height: many ? 84 : 104, background: it.color, boxShadow: "0 12px 28px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.14)" }} />
             ) : (
-              <Tile name={it.icon} size={many ? 34 : 44} box={many ? 76 : 96} on={i === v.items.length - 1} delay={i * 0.45} />
+              // Same rule as the badge rows: a chain's result stays lit, equals light as the voice names them (the last
+              // tile glowed as if it were the answer in a row of equals).
+              <Tile name={it.icon} size={many ? 34 : 44} box={many ? 76 : 96} on={hot(i)} delay={i * 0.45} />
             )}
             <motion.div
               initial={{ opacity: 0 }}
