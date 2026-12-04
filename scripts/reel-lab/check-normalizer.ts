@@ -177,6 +177,9 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   assert.deepEqual(labels(out.beats[1]), ["Left Lisbon", "Landed in Oslo", "ONE DAY"]);
   assert.equal(out.beats[2].visual.type === "bigword" && out.beats[2].visual.word, "MORE ATP NOW");
   assert.equal(out.outro?.next_title, "LA CIUDAD PERDIDA");
+  // A specimen's sample keeps its capitals even when it names a place.
+  const sample = repairVisuals({ beats: [beat("Mañana viajamos a Perú con los demás.", { type: "specimen", label: "TITULAR", text: "VIAJE A PERÚ", style: "display", note: "" })] }).beats[0];
+  assert.equal(sample.visual.type === "specimen" && sample.visual.text, "VIAJE A PERÚ");
   twice((x: typeof out) => repairVisuals(x), out);
 }
 // "X means Y" in a list's own line: the row's answer is "Y", not "Means Y".

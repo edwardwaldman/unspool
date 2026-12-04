@@ -457,7 +457,8 @@ function caser(lines: string[], english = false): (x: string) => string {
 }
 
 /** Text fields of a visual that are words on screen (not ids, colours, maths or speech). */
-const NOT_TEXT = new Set(["type", "icon", "color", "hex", "mode", "style", "pose", "face", "motion", "organ", "expr", "emoji", "says"]);
+// A specimen's sample is drawn exactly as written (a font sample in capitals stays in capitals).
+const NOT_TEXT = new Set(["type", "icon", "color", "hex", "mode", "style", "pose", "face", "motion", "organ", "expr", "emoji", "says", "text"]);
 function caseLabels<V>(v: V, fix: (x: string) => string): V {
   if (typeof v === "string") return fix(v) as V;
   if (Array.isArray(v)) return v.map((x) => caseLabels(x, fix)) as V;
