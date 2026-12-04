@@ -197,6 +197,25 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   assert.deepEqual(labels(reel("adiós")), ["hola · Hello", "gracias · Thank you", "adiós · Goodbye"]);
   assert.deepEqual(labels(reel("perro")), ["hola", "gracias", "perro"]);
 }
+// A subtitle that only repeats its title goes (big word, step, split side, anatomy note, emoji caption).
+{
+  const big = fix("Heat it up.", { type: "bigword", word: "HEAT", sub: "heat", color: "primary" });
+  assert.equal(big.visual.type === "bigword" && big.visual.sub, "");
+  const flow = fix("Heat, then cool.", { type: "flow", steps: [{ icon: "sun", title: "HEAT", sub: "Heat" }, { icon: "snowflake", title: "COOL", sub: "let it rest" }] });
+  assert.deepEqual(flow.visual.type === "flow" && flow.visual.steps.map((st) => st.sub), ["", "let it rest"]);
+  const emoji = fix("x", { type: "emoji", emoji: "🔥", title: "Too hot.", caption: "too hot", motion: "pulse" });
+  assert.deepEqual(emoji.visual.type === "emoji" && [emoji.visual.title, emoji.visual.caption], ["Too hot", ""]);
+}
+// An English date keeps its month's capital ("1 MAR 1990" is "1 Mar 1990", not "1 mar 1990"); other words and other
+// languages are left to the player.
+{
+  const en = repairVisuals({ beats: [beat("The bridge opened on the first of March, 1990, after years of work.", { type: "stat", value: "1 MAR 1990", label: "BRIDGE OPENS", color: "primary" })] }).beats[0];
+  assert.equal(en.visual.type === "stat" && en.visual.value, "1 Mar 1990");
+  const es = repairVisuals({ beats: [beat("El puente se abrió en marzo de mil novecientos noventa, después de muchos años de trabajo duro.", { type: "stat", value: "1 MAR 1990", label: "EL PUENTE", color: "primary" })] }).beats[0];
+  assert.equal(es.visual.type === "stat" && es.visual.value, "1 MAR 1990");
+  const may = repairVisuals({ beats: [beat("You may want to check the bridge before you cross it today.", { type: "bigword", word: "YOU MAY", sub: "", color: "primary" })] }).beats[0];
+  assert.equal(may.visual.type === "bigword" && may.visual.word, "YOU MAY");
+}
 // Every repair is idempotent on a whole script.
 {
   twice(normalizeReelScript, script());

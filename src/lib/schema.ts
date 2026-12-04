@@ -421,7 +421,10 @@ export function chainList(v: Extract<Visual, { type: "equation" }>): Extract<Vis
  * instead, from how the reel's own lines write each word (a name keeps its capital, an acronym stays in capitals);
  * the player leaves mixed case alone. Every other label is left for the player, so nothing else changes.
  */
-function caser(lines: string[]): (x: string) => string {
+// English writes a date's month with a capital ("1 SEPT 1939" showed as "1 sept 1939"): a month name or abbreviation
+// next to a figure keeps it, in English reels only (Slovak and Spanish write months in lower case).
+const MONTH = /^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)$/i;
+function caser(lines: string[], english = false): (x: string) => string {
   const named = new Set<string>(), lower = new Set<string>(), acro = new Set<string>();
   for (const line of lines) {
     for (const m of plain(line).matchAll(/[\p{L}][\p{L}'’]*/gu)) {
@@ -439,16 +442,16 @@ function caser(lines: string[]): (x: string) => string {
     // Maths, codes and figures glued to letters stay with the player, which knows them.
     if (/[=≠≤≥<>^√∞(]|\p{N}\p{L}|\p{L}\p{N}/u.test(x)) return x;
     const ws = [...x.matchAll(/[\p{L}][\p{L}'’]*/gu)];
+    const month = (w: string, at: number) => english && MONTH.test(w) && (/\p{N}[\s.,]*$/u.test(x.slice(0, at)) || /^[\s.,]*\p{N}/u.test(x.slice(at + w.length)));
     const accented = /[^\x00-\x7F]/.test(ws.map((m) => m[0]).join(""));
-    const name = ws.slice(1).some((m) => named.has(m[0].toLowerCase()));
+    const name = ws.some((m, i) => (i > 0 && named.has(m[0].toLowerCase())) || month(m[0], m.index));
     if (!accented && !name) return x;
-    let first = true;
-    return x.replace(/[\p{L}][\p{L}'’]*/gu, (w) => {
+    // Like the player, only a word that opens the label gets a capital for being first ("2 áreas", not "2 Áreas").
+    const start = x.search(/[\p{L}\p{N}]/u);
+    return x.replace(/[\p{L}][\p{L}'’]*/gu, (w, at: number) => {
       const lw = w.toLowerCase();
-      let out = acro.has(w) || (w.length === 1 && w !== "A") ? w : named.has(lw) ? lw.charAt(0).toUpperCase() + lw.slice(1) : lw;
-      if (first) out = out.charAt(0).toUpperCase() + out.slice(1);
-      first = false;
-      return out;
+      const out = acro.has(w) || (w.length === 1 && w !== "A") ? w : named.has(lw) || month(w, at) ? lw.charAt(0).toUpperCase() + lw.slice(1) : lw;
+      return at === start ? out.charAt(0).toUpperCase() + out.slice(1) : out;
     });
   };
 }
@@ -461,6 +464,9 @@ function caseLabels<V>(v: V, fix: (x: string) => string): V {
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, NOT_TEXT.has(k) ? x : caseLabels(x, fix)])) as V;
   return v;
 }
+
+/** A subtitle that only repeats its title ("HEAT" over "heat") is the same words twice on screen: it goes. */
+const echo = (sub: string, title: string) => (sub.trim() && same(sub) === same(title) ? "" : sub);
 
 /** Per-visual tidying that needs no line: safe on any stored reel, and running it twice changes nothing more. */
 function tidyVisual(v: Visual): Visual {
@@ -476,16 +482,16 @@ function tidyVisual(v: Visual): Visual {
     case "flow": {
       const kept = distinct(v.steps, (st) => st.title, 2);
       const titles = sameStart(kept.map((st) => unstop(st.title)));
-      const subs = sameStart(kept.map((st) => st.sub));
+      const subs = sameStart(kept.map((st) => echo(st.sub, st.title)));
       return { ...v, steps: kept.map((st, i) => ({ ...st, title: titles[i], sub: subs[i] })) };
     }
     case "cycle": {
       const kept = distinct(v.steps, (st) => st.title, 3);
       const titles = sameStart(kept.map((st) => unstop(st.title)));
-      return { ...v, steps: kept.map((st, i) => ({ ...st, title: titles[i] })) };
+      return { ...v, steps: kept.map((st, i) => ({ ...st, title: titles[i], sub: echo(st.sub, st.title) })) };
     }
     case "split":
-      return { ...v, left: { ...v.left, title: unstop(v.left.title) }, right: { ...v.right, title: unstop(v.right.title) } };
+      return { ...v, left: { ...v.left, title: unstop(v.left.title), sub: echo(v.left.sub, v.left.title) }, right: { ...v.right, title: unstop(v.right.title), sub: echo(v.right.sub, v.right.title) } };
     case "compare": {
       const side = (s: { title: string; points: string[] }) => ({ title: unstop(s.title), points: distinct(s.points, (p) => p, 1) });
       const [bad, good] = [side(v.bad), side(v.good)];
@@ -500,7 +506,7 @@ function tidyVisual(v: Visual): Visual {
       return { ...v, people: v.people.map((pp) => ({ ...pp, label: unstop(pp.label), says: QUOTED.exec(pp.says)?.[1]?.trim() ?? pp.says })) };
     case "anatomy": {
       const labels = sameStart(v.parts.map((p) => unstop(p.label)));
-      return { ...v, parts: v.parts.map((p, i) => ({ ...p, label: labels[i] })) };
+      return { ...v, parts: v.parts.map((p, i) => ({ ...p, label: labels[i], note: echo(p.note, p.label) })) };
     }
     case "stat":
       // A "stat" with no figure in it ("UNLIMITED") is a word: drawn as a number it stayed on one line, too wide for the
@@ -513,7 +519,9 @@ function tidyVisual(v: Visual): Visual {
     case "hook":
       return { ...v, tag: unstop(v.tag) };
     case "bigword":
-      return { ...v, word: unstop(v.word) };
+      return { ...v, word: unstop(v.word), sub: echo(v.sub, v.word) };
+    case "emoji":
+      return { ...v, title: unstop(v.title), caption: echo(unstop(v.caption), v.title) };
     default:
       return v;
   }
@@ -654,7 +662,7 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
     s = { ...s, beats: [{ ...s.beats[0], visual: { ...hook, tag: s.title } }, ...s.beats.slice(1)] };
   }
   s = { ...s, beats: sheetAnswers(s.beats.map(repairBeat), written) };
-  const cased = caser(s.beats.map((b) => b.say));
+  const cased = caser(s.beats.map((b) => b.say), looksEnglish(s));
   s = { ...s, beats: s.beats.map((b) => (b.visual.type === "graph" ? b : { ...b, visual: caseLabels(b.visual, cased) })) };
   if (s.outro) s = { ...s, outro: { ...s.outro, next_title: cased(s.outro.next_title) } };
   const palette = new Map<string, string>();
