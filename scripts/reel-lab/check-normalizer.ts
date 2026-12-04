@@ -60,10 +60,10 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
   const stored = fix("Pack the bag: map, torch, water, snacks, rope.", { type: "equation", label: "PACK LIST", expr: "Map + Torch + Water + Snacks + Rope + Hat", note: "", ask: "" });
   assert.equal(stored.visual.type, "list");
   assert.deepEqual(labels(stored), ["Map", "Torch", "Water", "Snacks", "Rope"]);
-  const cut = fix("Pack the bag.", { type: "equation", label: "", expr: "Compass + Blanket + Lantern + Mat + Knif", note: "", ask: "" });
-  assert.equal(cut.visual.type === "equation" ? "" : labels(cut).join(","), "Compass,Blanket,Lantern,Mat");
-  const fresh = normalizeReelScript(script({ beats: [...script().beats, beat("Pack it all.", { type: "equation", label: "KIT", expr: "Compass + Blanket + Lantern + Matches + Knife + Rope", note: "", ask: "" })] })).beats[3];
-  assert.deepEqual(labels(fresh), ["Compass", "Blanket", "Lantern", "Matches", "Knife"]);
+  const cut = fix("Pack the bag.", { type: "equation", label: "", expr: "Paddles + Goggles + Whistle + Map + Kett", note: "", ask: "" });
+  assert.equal(cut.visual.type === "equation" ? "" : labels(cut).join(","), "Paddles,Goggles,Whistle,Map");
+  const fresh = normalizeReelScript(script({ beats: [...script().beats, beat("Pack it all.", { type: "equation", label: "KIT", expr: "Paddles + Goggles + Whistle + Matches + Knife + Rope", note: "", ask: "" })] })).beats[3];
+  assert.deepEqual(labels(fresh), ["Paddles", "Goggles", "Whistle", "Matches", "Knife"]);
   // Real maths stays an equation.
   assert.equal(fix("Add them.", { type: "equation", label: "", expr: "Water + Heat → Steam", note: "", ask: "" }).visual.type, "equation");
   assert.equal(fix("Add them.", { type: "equation", label: "", expr: "a + b + c = 180°", note: "", ask: "" }).visual.type, "equation");
@@ -231,7 +231,7 @@ const twice = <T>(f: (x: T) => T, x: T) => assert.deepEqual(f(f(x)), f(x));
 // Quiz options share one form: a full stop on only some of them goes from all; all with one are left alone.
 {
   const opts = (o: string[]) => repairVisuals({ beats: [], quiz: { question: "How long?", options: o, answer: 0, explain: "" } }).quiz?.options;
-  assert.deepEqual(opts(["Eight months.", "Eight weeks", "One year"]), ["Eight months", "Eight weeks", "One year"]);
+  assert.deepEqual(opts(["Three days.", "Two weeks", "Six days"]), ["Three days", "Two weeks", "Six days"]);
   assert.deepEqual(opts(["It rises.", "It falls.", "It stays."]), ["It rises.", "It falls.", "It stays."]);
 }
 // An emoji is cut whole: a family stays a family, and at most four emoji are kept.

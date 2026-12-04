@@ -370,17 +370,17 @@ export function hexColor(x: string): string {
 /** Letters and digits only, for telling whether two on-screen lines say the same thing. */
 const same = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
-// A label is a phrase, not a sentence: one closing full stop ("Rights violated.") goes, unless it ends an
+// A label is a phrase, not a sentence: one closing full stop ("Wings folded.") goes, unless it ends an
 // abbreviation ("etc.", "U.S.") or the label holds more than one sentence.
 const ABBR = /(?:\b(?:etc|inc|ltd|co|vs|approx|dr|mr|mrs|ms|st|no|jr|sr|min|max|fig|ca)|\b\p{L})\.$/iu;
 const unstop = (x: string) => (/[^.]\.$/.test(x) && !/[.!?]\s/.test(x) && !ABBR.test(x) ? x.slice(0, -1).trimEnd() : x);
 
 /**
- * Siblings start the same way: a row in lower case beside rows that open with a capital ("Oxygen", "lipids") looked
+ * Siblings start the same way: a row in lower case beside rows that open with a capital ("Violin", "cello") looked
  * like a typo, since the player keeps lower case as written. Brand-style words ("iPhone") keep their case.
  */
 function sameStart(xs: string[]): string[] {
-  // Most rows must open with a capital: one capital among lower-case rows is a name ("Britain", "I'm"), not a style.
+  // Most rows must open with a capital: one capital among lower-case rows is a name ("Lisbon", "I'm"), not a style.
   const up = xs.filter((x) => /^\p{Lu}/u.test(x)).length;
   const low = xs.filter((x) => /^\p{Ll}/u.test(x) && !/^\p{Ll}+\p{Lu}/u.test(x));
   if (up < 2 || up <= low.length || !low.length) return xs;
@@ -406,8 +406,8 @@ const FACT_ROW = /^(?!(?:step|stage|phase|part|day|week|month|year|round|level)\
 const QUOTED = /^\s*["“”„«»‘’']([\s\S]+)["“”„«»‘’']\s*$/;
 
 /**
- * Words added up ("Compass + Blanket + Lantern + Mat") are a chain of terms, not maths: drawn as an equation they
- * ran off both edges of the phone, and the writer's cut at 40 characters left half a word at the end ("+ Per"). They
+ * Words added up ("Torch + Kettle + Ladder + Whistle") are a chain of terms, not maths: drawn as an equation they
+ * ran off both edges of the phone, and the writer's cut at 40 characters left half a word at the end ("+ Pad"). They
  * become a list (one row per term, lit as the voice names it), keeping at most 5; a term the old cut chopped goes.
  */
 export function chainList(v: Extract<Visual, { type: "equation" }>): Extract<Visual, { type: "list" }> | null {
@@ -420,7 +420,7 @@ export function chainList(v: Extract<Visual, { type: "equation" }>): Extract<Vis
 
 /**
  * ALL-CAPS labels are sentence-cased by the player, which reads only A to Z and knows no names: accented capitals
- * broke words apart ("GLUKÓZA" showed as "GlukÓza", "LOS DEMÁS" as "Los demÁS" in Slovak and Spanish reels), and
+ * broke words apart ("KOMÉTA" showed as "KomÉta", "LA CANCIÓN" as "La canciÓn" in Slovak and Spanish reels), and
  * names lost their capital ("SUMMIT IN OSLO" showed as "Summit in oslo"). Such labels are sentence-cased here
  * instead, from how the reel's own lines write each word (a name keeps its capital, an acronym stays in capitals);
  * the player leaves mixed case alone. Every other label is left for the player, so nothing else changes.
@@ -549,7 +549,7 @@ function tidyVisualUnsafe(v: Visual): Visual {
 
 // Words a line puts between a list item and what it says about it ("Ribosomes? They build proteins", "sage for
 // buttons, and coral ..."): dropped from either end of the item's answer.
-// "X means Y" / "X is Y": the verb is not part of the answer ("Means the delay" was a row's job).
+// "X means Y" / "X is Y": the verb is not part of the answer ("Means a late fee" was a row's job).
 const LEAD = /^(?:[\s,.;:?!—–-]+|(?:and|or|but|then|so|while|whereas|means|meaning|stands for|is|are)\b|(?:they|it|these|those|this|that)(?:['’](?:re|s)|\s+are|\s+is)?\b)+/i;
 const TRAIL = /(?:[\s,.;:?!—–-]+|\b(?:and|or|but|then|the|a|an|plus)\b)+$/i;
 const LIST_SKIP = new Set(["the", "a", "an", "of", "and", "to", "in", "on", "for", "by", "or"]);
@@ -589,7 +589,7 @@ function listJobs(v: Extract<Visual, { type: "list" }>, say: string): Extract<Vi
 }
 
 /**
- * A cheat sheet whose own line only names its rows ("Screenshot this: five phrases ...") showed the names alone,
+ * A cheat sheet whose own line only names its rows ("Save this: four words ...") showed the names alone,
  * though the reel had already given each one's meaning on an earlier beat (a phrase's card, a step's subtitle, a
  * line saying "X means Y"). Each row takes that answer from the reel itself, all rows or none, under the same length
  * rules as listJobs. `from` is the reel as written (before any other repair), where those answers are read.
@@ -625,8 +625,8 @@ function sheetAnswers<B extends Beat>(beats: B[], from: Beat[]): B[] {
 const SEQ_CUE = /\b(?:then|first|second|third|next|after|afterwards|before|finally|last|until|so|leads?|becomes?|turns?|into|order|steps?|stages?|starts?|ends?)\b|→|->/i;
 const DESCRIBES = /\b(?:is|are|it['’]s|they['’]re|has|have)\b/i;
 /**
- * Facts drawn as steps: a flow whose steps are all named in one sentence that describes a thing ("It's a bilayer with
- * proteins in it, and it's selectively permeable") showed "STEP 1, STEP 2, STEP 3" over three facts about one thing
+ * Facts drawn as steps: a flow whose steps are all named in one sentence that describes a thing ("It's a wooden frame
+ * with a paper skin, and it's light") showed "STEP 1, STEP 2, STEP 3" over three facts about one thing
  * (from a biology reel). It becomes a list (each row the fact's name with its subtitle), lit as the voice names them.
  * A sentence with any sign of order or change ("then", "until", "turns into") keeps its flow.
  */
@@ -739,7 +739,7 @@ export function repairVisuals<T extends Pick<ReelScript, "beats"> & { title?: st
 const plain = (x: string) => x.replace(/[*~^#_]+/g, "").replace(/\s+/g, " ").trim();
 /** Quiz options are read, not heard: "22 percent" (written for the voice) shows as "22%". */
 const option = (x: string) => plain(x).replace(/(\d)\s*percent\b/gi, "$1%");
-/** Options in one form: when only some end with a full stop ("Eight months." beside "One year"), none do. */
+/** Options in one form: when only some end with a full stop ("Three days." beside "Two weeks"), none do. */
 const optionStops = (xs: string[]) => (xs.some((o) => /[^.]\.$/.test(o)) && !xs.every((o) => /[^.]\.$/.test(o)) ? xs.map(unstop) : xs);
 /** Whole characters as people see them (an emoji with its skin tone or a family is one). */
 function graphemes(x: string): string[] {
@@ -913,8 +913,8 @@ export function normalizeReelScript(s: ReelScript, opts: { maxBeats?: number } =
     if (m && m !== "calm" && prev && prev !== "calm") beats[i] = { ...beats[i], mood: "calm" };
   }
   // Options are the answers only: a "term, explanation" option has its explanation dropped (it repeated the
-  // question's clue, so the quiz answered itself). Letters the writer put in front ("A) 1965") were read out after
-  // the player's own ("A, A) 1965") and shown beside its badge: they go when every option has its own in order.
+  // question's clue, so the quiz answered itself). Letters the writer put in front ("A) 1802") were read out after
+  // the player's own ("A, A) 1802") and shown beside its badge: they go when every option has its own in order.
   let options = s.quiz.options.slice(0, 4).map((o) => capSpeech(option(o), 120));
   const letter = (o: string) => (OPTION_LETTER.exec(o)?.slice(1).find(Boolean) ?? "").toLowerCase();
   if (options.length >= 2 && options.every((o, i) => letter(o) === "abcd"[i])) options = options.map((o) => o.replace(OPTION_LETTER, ""));
