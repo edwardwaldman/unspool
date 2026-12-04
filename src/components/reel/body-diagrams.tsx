@@ -16,8 +16,10 @@ const LINE = "rgba(255,255,255,0.45)";
 
 /** Where each organ sits on the 200 x 330 body, and how it's drawn. */
 const ORGAN: Record<Anatomy["parts"][number]["organ"], { x: number; y: number; draw: (fill: string) => React.ReactNode }> = {
-  brain: { x: 100, y: 34, draw: (f) => <path d="M82 38c-4-14 6-24 18-24s22 10 18 24c-2 6-8 9-18 9s-16-3-18-9z" fill={f} /> },
-  eyes: { x: 100, y: 46, draw: (f) => <g fill={f}><ellipse cx="92" cy="46" rx="4" ry="2.6" /><ellipse cx="108" cy="46" rx="4" ry="2.6" /></g> },
+  // The brain keeps to the top of the head and the eyes sit below it: the brain drawn down to eye level covered the
+  // eyes, so once both were lit (a skull, the eye sockets, then the brain) the eyes vanished into one blob.
+  brain: { x: 100, y: 28, draw: (f) => <path d="M80 34c-3-12 7-20 20-20s23 8 20 20c-2 5-9 7-20 7s-18-2-20-7z" fill={f} /> },
+  eyes: { x: 100, y: 50, draw: (f) => <g fill={f}><circle cx="90" cy="50" r="5.5" /><circle cx="110" cy="50" r="5.5" /></g> },
   throat: { x: 100, y: 72, draw: (f) => <rect x="95" y="64" width="10" height="18" rx="4" fill={f} /> },
   heart: { x: 107, y: 112, draw: (f) => <path d="M107 124c-12-8-16-14-16-19 0-5 4-8 8-8 3 0 6 2 8 5 2-3 5-5 8-5 4 0 8 3 8 8 0 5-4 11-16 19z" fill={f} /> },
   lungs: { x: 100, y: 108, draw: (f) => <g fill={f}><path d="M93 92c-10 2-18 14-18 30 0 8 4 12 10 12s9-3 9-10V92z" /><path d="M107 92c10 2 18 14 18 30 0 8-4 12-10 12s-9-3-9-10V92z" /></g> },
@@ -27,11 +29,47 @@ const ORGAN: Record<Anatomy["parts"][number]["organ"], { x: number; y: number; d
   adrenals: { x: 100, y: 163, draw: (f) => <g fill={f}><path d="M80 166l6-9 6 9z" /><path d="M108 166l6-9 6 9z" /></g> },
   intestines: { x: 100, y: 200, draw: (f) => <path d="M80 190h40v8H86v8h34v8H80v-8h0v0z" fill="none" stroke={f} strokeWidth="5" strokeLinejoin="round" /> },
   muscles: { x: 74, y: 120, draw: (f) => <g fill={f}><ellipse cx="66" cy="118" rx="6" ry="16" /><ellipse cx="134" cy="118" rx="6" ry="16" /><ellipse cx="88" cy="248" rx="8" ry="24" /><ellipse cx="112" cy="248" rx="8" ry="24" /></g> },
-  bones: { x: 100, y: 150, draw: (f) => <g stroke={f} strokeWidth="3" strokeLinecap="round" fill="none"><path d="M100 82v128" /><path d="M66 100l-6 60M134 100l6 60M88 222v96M112 222v96" /></g> },
+  bones: { x: 100, y: 150, draw: (f) => <g stroke={f} strokeWidth="3" strokeLinecap="round" fill="none"><path d={SKULL} /><path d={SPINE} /><path d={RIBS} /><path d={ARM_BONES} /><path d={LEG_BONES} /></g> },
   skin: { x: 140, y: 90, draw: (f) => <path d={BODY} fill="none" stroke={f} strokeWidth="3" /> },
   blood: { x: 118, y: 200, draw: (f) => <g stroke={f} strokeWidth="2.4" fill="none" strokeLinecap="round"><path d="M107 112c0 30-4 60-10 100v100M107 112c4 30 8 60 10 100v100M100 100c-14 10-28 20-34 60M114 100c14 10 26 20 32 60" /></g> },
   nerves: { x: 100, y: 120, draw: (f) => <g stroke={f} strokeWidth="2" fill="none" strokeLinecap="round"><path d="M100 50v160" /><path d="M100 100l-30 20M100 100l30 20M100 140l-24 14M100 140l24 14M100 200l-14 60M100 200l14 60" /></g> },
 };
+
+// The skeleton's pieces, so a label that names one of them lights that piece alone.
+const SKULL = "M80 46c-5-20 6-32 20-32s25 12 20 32M84 54c4 7 10 10 16 10s12-3 16-10";
+const SPINE = "M100 70v140";
+const RIBS = "M98 96c-10 0-16 5-18 12M102 96c10 0 16 5 18 12M98 108c-9 0-14 4-16 10M102 108c9 0 14 4 16 10M98 120c-8 0-12 3-14 8M102 120c8 0 12 3 14 8";
+const ARM_BONES = "M66 100l-6 60M134 100l6 60";
+const LEG_BONES = "M88 222v96M112 222v96";
+
+type Spot = { x: number; y: number; draw: (fill: string) => React.ReactNode };
+const bone = (d: string, f: string) => <path d={d} stroke={f} strokeWidth="3.4" strokeLinecap="round" fill="none" />;
+/**
+ * Organs that run through the whole body light all of it, so "SKULL" lit the spine, arms and legs and pointed at the
+ * chest, and "QUADRICEPS" pointed at an arm. When the label or its note names one place, only that place lights up
+ * and the line points at it.
+ */
+const SPOTS: Partial<Record<Anatomy["parts"][number]["organ"], { test: RegExp; spot: Spot }[]>> = {
+  bones: [
+    { test: /skull|cran|head|jaw|face|facial|teeth|tooth|socket/i, spot: { x: 100, y: 20, draw: (f) => bone(SKULL, f) } },
+    { test: /rib|chest|sternum|breastbone/i, spot: { x: 100, y: 112, draw: (f) => bone(RIBS, f) } },
+    { test: /spine|spinal|vertebra|backbone|\bback\b|cord/i, spot: { x: 100, y: 150, draw: (f) => bone(SPINE, f) } },
+    { test: /\barms?\b|hand|wrist|elbow|humerus|radius|ulna|finger/i, spot: { x: 63, y: 130, draw: (f) => bone(ARM_BONES, f) } },
+    { test: /\blegs?\b|thigh|femur|tibia|fibula|knee|shin|ankle|foot|feet|hip|pelvi/i, spot: { x: 88, y: 270, draw: (f) => bone(LEG_BONES, f) } },
+  ],
+  muscles: [
+    { test: /quad|thigh|\blegs?\b|calf|calves|hamstring|glute|shin/i, spot: { x: 88, y: 248, draw: (f) => <g fill={f}><ellipse cx="88" cy="248" rx="8" ry="24" /><ellipse cx="112" cy="248" rx="8" ry="24" /></g> } },
+    { test: /bicep|tricep|\barms?\b|shoulder|forearm/i, spot: { x: 66, y: 118, draw: (f) => <g fill={f}><ellipse cx="66" cy="118" rx="6" ry="16" /><ellipse cx="134" cy="118" rx="6" ry="16" /></g> } },
+  ],
+};
+/** Where a part sits and how it's drawn: the place its label names, else the whole organ. */
+function spotOf(p: Anatomy["parts"][number]): Spot {
+  const words = `${p.label} ${p.note}`;
+  return SPOTS[p.organ]?.find((s) => s.test.test(words))?.spot ?? ORGAN[p.organ];
+}
+/** Lit parts are drawn big ones first, so a small organ lit after a big one (the heart after the lungs, the eyes after
+ * the brain) stays on top instead of disappearing under it. */
+const LAYER = ["skin", "muscles", "bones", "blood", "nerves", "lungs", "intestines", "liver", "stomach", "kidneys", "adrenals", "heart", "throat", "brain", "eyes"];
 
 /** The body outline (front view), on a 200 x 330 grid. */
 const BODY =
@@ -50,6 +88,12 @@ function wrap(text: string, max: number) {
 
 // The notes are read on a phone at ~86% of these sizes: at 13.5 they came out ~11px, too small to read in a reel.
 const LABEL = 18, NOTE = 15, LABEL_LINE = 19.5, NOTE_LINE = 17;
+/** How wide a label column is (from the edge to where the leader line starts), and how wide the bold face's capitals
+ * and lower case letters run (per character, in ems): measured on a phone, "QUADRICEPS" at 18 was 128 wide. */
+const COLUMN = 114, CAPS_EM = 0.72, LOWER_EM = 0.56;
+/** The biggest size, up to `base`, at which every line fits the column: a long word ("QUADRICEPS", "HEART RATE") at
+ * the full size ran across the body's arm and into the leader line. */
+const fitSize = (lines: string[], base: number, em: number) => Math.min(base, ...lines.map((l) => COLUMN / (Math.max(1, l.length) * em)));
 
 /** A body with the parts involved lighting up one after another, each with a label and what it does. */
 export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number }) {
@@ -59,17 +103,27 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
   // Labels sit in a column either side of the body, wrapped to fit it ("ADRENAL GLANDS" on one line ran across the
   // torso), and stack top to bottom by the height they really take, so two on one side never overlap ("LUNGS" and
   // "HEART" landed on the same line).
-  const sides = v.parts.map((p, k) => (ORGAN[p.organ].x < 100 ? "l" : ORGAN[p.organ].x > 100 ? "r" : k % 2 ? "r" : "l"));
+  const spots = v.parts.map(spotOf);
+  // A part in the middle of the body goes to the side with fewer labels so far ("HEART" and then "LUNGS" both went
+  // right, stacked down past the body, with the left side empty).
+  const count = { l: 0, r: 0 };
+  const sides = spots.map((o, k) => {
+    const side: "l" | "r" = o.x < 100 ? "l" : o.x > 100 ? "r" : count.l === count.r ? (k % 2 ? "r" : "l") : count.l < count.r ? "l" : "r";
+    count[side]++;
+    return side;
+  });
   const blocks = v.parts.map((p) => {
     const label = wrap(p.label.toUpperCase(), 10);
     const note = p.note ? wrap(p.note, 15) : [];
-    return { label, note, h: label.length * LABEL_LINE + (note.length ? 4 + note.length * NOTE_LINE : 0) };
+    const ls = fitSize(label, LABEL, CAPS_EM), ns = fitSize(note, NOTE, LOWER_EM);
+    const ll = (LABEL_LINE * ls) / LABEL, nl = (NOTE_LINE * ns) / NOTE;
+    return { label, note, ls, ns, ll, nl, h: label.length * ll + (note.length ? 4 + note.length * nl : 0) };
   });
   const tops: number[] = new Array(n).fill(0);
   for (const side of ["l", "r"] as const) {
     let floor = 16;
     v.parts
-      .map((p, k) => ({ k, want: ORGAN[p.organ].y - 9 }))
+      .map((_, k) => ({ k, want: spots[k].y - 9 }))
       .filter(({ k }) => sides[k] === side)
       .sort((a, b) => a.want - b.want)
       .forEach(({ k, want }) => {
@@ -78,49 +132,59 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
       });
   }
   const bottom = Math.max(324, ...tops.map((t, k) => t + blocks[k].h + 8));
+  const order = v.parts.map((_, k) => k).sort((a, b) => LAYER.indexOf(v.parts[a].organ) - LAYER.indexOf(v.parts[b].organ));
   return (
     <div className="flex w-full flex-col items-center px-[2cqw]" data-testid="anatomy">
       {v.title && <div className="mb-[2cqw] text-center font-hook text-[7cqw] font-extrabold leading-tight tracking-[-0.01em] text-white">{sentenceCase(v.title)}</div>}
       <svg viewBox={`-78 6 356 ${bottom - 6}`} className="w-full" style={{ fontFamily: "var(--font-hook, inherit)" }} aria-hidden>
         <path d={BODY} fill="rgba(255,255,255,0.13)" stroke={LINE} strokeWidth="2.4" />
         {/* every part involved, faint until its turn */}
-        {v.parts.map((p, k) => (
+        {v.parts.map((_, k) => (
           <g key={`f${k}`} opacity={lit(k) ? 0 : 1}>
-            {ORGAN[p.organ].draw(FAINT)}
+            {spots[k].draw(FAINT)}
           </g>
         ))}
+        {/* the parts themselves, big ones underneath; a thin dark edge keeps two lit parts that touch apart */}
+        {order.map((k) => {
+          const o = spots[k];
+          return (
+            <motion.g
+              key={`o${k}`}
+              initial={false}
+              animate={lit(k) ? { opacity: 1, scale: reduce ? 1 : [1, 1.08, 1] } : { opacity: 0, scale: 1 }}
+              transition={lit(k) ? { opacity: { duration: 0.3 }, scale: { duration: 1.6, repeat: Infinity, ease: "easeInOut" } } : { duration: 0.2 }}
+              style={{ transformOrigin: `${o.x}px ${o.y}px` }}
+              stroke="#0b1210"
+              strokeWidth="1.4"
+            >
+              {o.draw(ACCENT)}
+            </motion.g>
+          );
+        })}
         {v.parts.map((p, k) => {
-          const o = ORGAN[p.organ];
+          const o = spots[k];
           const on = lit(k);
           const left = sides[k] === "l";
           const lx = left ? -74 : 274;
           const top = tops[k];
-          const lineY = top + LABEL_LINE / 2;
+          const lineY = top + blocks[k].ll / 2;
           const b = blocks[k];
           return (
             <g key={k}>
-              <motion.g
-                initial={false}
-                animate={on ? { opacity: 1, scale: reduce ? 1 : [1, 1.08, 1] } : { opacity: 0, scale: 1 }}
-                transition={on ? { opacity: { duration: 0.3 }, scale: { duration: 1.6, repeat: Infinity, ease: "easeInOut" } } : { duration: 0.2 }}
-                style={{ transformOrigin: `${o.x}px ${o.y}px` }}
-              >
-                {o.draw(ACCENT)}
-              </motion.g>
               <motion.g initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: 0.35, delay: on ? 0.15 : 0 }}>
                 <polyline points={`${o.x},${o.y} ${left ? Math.min(o.x - 14, 56) : Math.max(o.x + 14, 144)},${lineY} ${left ? 42 : 158},${lineY}`} fill="none" stroke={ACCENT} strokeWidth="1.8" strokeLinejoin="round" />
                 <circle cx={o.x} cy={o.y} r="3.2" fill={ACCENT} />
-                <text textAnchor={left ? "start" : "end"} fill="#fff" fontSize={LABEL} fontWeight="800" letterSpacing="0.2">
+                <text textAnchor={left ? "start" : "end"} fill="#fff" fontSize={b.ls.toFixed(1)} fontWeight="800" letterSpacing="0.2">
                   {b.label.map((l, i) => (
-                    <tspan key={i} x={lx} y={top + 14 + i * LABEL_LINE}>
+                    <tspan key={i} x={lx} y={top + (14 * b.ls) / LABEL + i * b.ll}>
                       {l}
                     </tspan>
                   ))}
                 </text>
                 {b.note.length > 0 && (
-                  <text textAnchor={left ? "start" : "end"} fill="rgba(255,255,255,0.8)" fontSize={NOTE} fontWeight="600">
+                  <text textAnchor={left ? "start" : "end"} fill="rgba(255,255,255,0.8)" fontSize={b.ns.toFixed(1)} fontWeight="600">
                     {b.note.map((l, i) => (
-                      <tspan key={i} x={lx} y={top + b.label.length * LABEL_LINE + 4 + 12 + i * NOTE_LINE}>
+                      <tspan key={i} x={lx} y={top + b.label.length * b.ll + 4 + (12 * b.ns) / NOTE + i * b.nl}>
                         {l}
                       </tspan>
                     ))}
@@ -208,7 +272,8 @@ export function CycleVisual({ v, progress }: { v: Cycle; progress: number }) {
             transition={{ type: "spring", stiffness: 300, damping: 22 }}
           >
             <span className="font-hook font-extrabold leading-[1.1]" style={{ fontSize: `${titleSize.toFixed(2)}cqw` }}>{sentenceCase(st.title)}</span>
-            {st.sub && <span className="mt-[0.5cqw] text-[3.7cqw] font-semibold leading-tight opacity-80 [text-wrap:balance]">{st.sub}</span>}
+            {/* at 3.7 cqw a step's line under its name came out ~11 px on a phone, too small to read in passing */}
+            {st.sub && <span className="mt-[0.5cqw] text-[4.3cqw] font-semibold leading-tight opacity-85 [text-wrap:balance]">{st.sub}</span>}
           </motion.div>
         );
       })}
