@@ -149,10 +149,14 @@ export function ProcessDemo({ progress }: { progress: MotionValue<number> }) {
   const lg = useMedia("(min-width: 1024px)");
   const md = useMedia("(min-width: 640px)");
   const narrow = !md;
-  const vw = useViewportWidth();
+  const { vw, vh, bar } = useViewport();
   const w = narrow ? 360 : W;
   const h = narrow ? 600 : H;
-  const k = lg ? 1.05 : md ? 0.7 : Math.min(1, (vw - 32) / w);
+  // Fit the height as well as the width. Phones: the window sits under the top bar and has to end above Safari's
+  // bottom bar (it was ~600px tall in ~640px of room, so the top bar covered its top). Desktop: it's centred on the
+  // whole screen, so it keeps clear of a top bar's height at each end.
+  const room = vh - (lg ? 2 * bar : bar) - 32;
+  const k = Math.max(0.5, Math.min(lg ? 1.05 : md ? 0.7 : Math.min(1, (vw - 32) / w), room / h));
 
   return (
     <div className="mx-auto" style={{ width: w * k }} aria-hidden>
@@ -168,13 +172,14 @@ export function ProcessDemo({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-function useViewportWidth() {
-  const [vw, setVw] = useState(390);
+/** The visible viewport (it shrinks and grows with Safari's toolbars) and the top bar's height (taller on iPads). */
+function useViewport() {
+  const [v, setV] = useState({ vw: 390, vh: 844, bar: 64 });
   useEffect(() => {
-    const on = () => setVw(window.innerWidth);
+    const on = () => setV({ vw: window.innerWidth, vh: window.innerHeight, bar: document.documentElement.hasAttribute("data-ipad") ? 80 : 64 });
     on();
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
-  return vw;
+  return v;
 }
