@@ -99,6 +99,7 @@ const EVENT_LABELS: Record<string, string> = {
   signup_done: "Account created",
   login_shown: "Login shown",
   login: "Logged in",
+  auth_social: "Tapped Continue with",
   checkout_clicked: "Checkout",
   demo_gate: "Demo gate",
   watch_demo: "Watched demo",

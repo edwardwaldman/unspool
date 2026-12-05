@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import type { SpoolDTO } from "@/lib/spool-types";
 import { useLaunching, type UploadState } from "../upload/upload-store";
 import { searchesFor, subjectOf } from "../upload/launch-card";
@@ -58,7 +58,7 @@ const MOST_READY_BY_S = { doc: 75, topic: 115 };
  * How far along the first reel is, as a bar (not a countdown): fills towards ~90% over the usual time for this kind
  * of upload, then creeps on slowly, and only completes when the reel is actually ready (the feed swaps it in).
  */
-function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
+function WaitClock({ since, topic, pool, jobs }: { since?: string; topic: boolean; pool: TickerPool; jobs: string[] }) {
   // Starts empty and fills on the first tick, so the server and browser render the same thing.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -75,34 +75,92 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
       {/* No bar (the owner's call): just how far along it is, with the jobs racing beside it. */}
       <div className="flex items-center gap-2 text-[12.5px] text-white/70">
         <span className="shrink-0">{pct < 90 ? `${Math.round(pct)}% there` : "Almost there, bigger files take a little longer"}</span>
-        <TaskTicker topic={topic} />
+        {/* Restarts when the real stage changes, so the jobs always match what's actually happening. */}
+        <TaskTicker key={`${topic}-${pool}`} jobs={jobs} />
       </div>
     </div>
   );
 }
 
-const TICKS_DOC = ["Reading pages", "Finding key terms", "Checking dates", "Matching definitions", "Ranking ideas", "Writing hooks", "Timing captions", "Picking visuals", "Building the quiz", "Recording voice"];
-const TICKS_TOPIC = ["Searching sources", "Reading pages", "Checking facts", "Cross-checking", "Ranking ideas", "Writing hooks", "Timing captions", "Picking visuals", "Building the quiz", "Recording voice"];
+type TickerPool = "research" | "read" | "plan" | "write";
+
+// The small jobs racing to 100% beside the main number, one pool per real stage. Each pool is long enough that, at
+// about 1.4 s a job, nothing comes round again during a normal wait (the old list of ten looped every 13 s). Labels
+// stay short so they fit beside "47% there" on a phone without being cut off.
+const TICKS: Record<TickerPool, string[]> = {
+  research: [
+    "Planning the searches", "Searching the web", "Opening top results", "Reading a .edu page", "Checking who wrote it", "Skipping ads and spam",
+    "Reading a .org page", "Checking the dates", "Reading a textbook page", "Skipping thin pages", "Reading a study guide", "Finding definitions",
+    "Reading course notes", "Finding key terms", "Pulling out numbers", "Comparing two sources", "Finding examples", "Cross-checking facts",
+    "Settling a disagreement", "Checking it's current", "Noting key dates", "Finding the basics", "Finding the big ideas", "Finding common mistakes",
+    "Spotting myths", "Finding exam questions", "Finding the harder bits", "Dropping duplicates", "Summing up each source", "Saving the best sources",
+    "Searching once more", "Filling in the gaps", "Ordering what to learn", "Double-checking facts",
+  ],
+  read: [
+    "Opening the file", "Checking the format", "Finding the pages", "Reading the title", "Finding headings", "Splitting sections",
+    "Removing page numbers", "Reading the intro", "Finding key terms", "Marking bold words", "Underlining definitions", "Spotting dates",
+    "Pulling out numbers", "Reading tables", "Reading figure labels", "Reading captions", "Noting formulas", "Checking units",
+    "Spotting names", "Finding examples", "Reading lists", "Reading footnotes", "Finding the main idea", "Spotting cause and effect",
+    "Finding comparisons", "Noting exceptions", "Spotting steps in order", "Finding vocab words", "Expanding acronyms", "Linking terms to meanings",
+    "Noting what's repeated", "Spotting likely test bits", "Reading the summary", "Cleaning up the text", "Counting the words", "Double-checking terms",
+  ],
+  plan: [
+    "Listing every idea", "Ranking ideas", "Grouping related ideas", "Merging duplicates", "Cutting filler", "Finding the hardest idea",
+    "Putting basics first", "Ordering the lessons", "One idea per reel", "Sizing each reel", "Choosing reel 1", "Linking reels together",
+    "Checking nothing's missed", "Picking examples", "Matching examples to ideas", "Spotting test questions", "Planning the quizzes", "Planning recaps",
+    "Naming each reel", "Choosing visuals", "Picking 2D or 3D", "Planning diagrams", "Picking colors", "Setting the pace",
+    "Balancing reel lengths", "Checking the order", "Checking coverage", "Locking the plan",
+  ],
+  write: [
+    "Writing the hook", "Writing line 1", "Writing line 2", "Writing line 3", "Writing the payoff", "Trimming extra words",
+    "Making it punchier", "Checking facts", "Checking every number", "Checking definitions", "Simplifying jargon", "Adding an example",
+    "Adding a comparison", "Adding a memory trick", "Writing the recap", "Writing the quiz question", "Writing wrong answers", "Checking the answer",
+    "Shuffling the choices", "Writing the explanation", "Timing captions", "Splitting caption phrases", "Highlighting key words", "Picking visuals",
+    "Drawing the diagram", "Labelling the diagram", "Placing the arrows", "Picking icons", "Choosing colors", "Setting the layout",
+    "Sizing the text", "Centering the frame", "Choosing a voice", "Recording the voice", "Checking pronunciation", "Adding pauses",
+    "Matching voice to captions", "Syncing the visuals", "Adding motion", "Smoothing transitions", "Setting the beat", "Building the end card",
+    "Checking the length", "Checking it reads well", "Proofreading", "Checking for repeats", "Final fact check", "Saving the reel",
+  ],
+};
+
+/** This stage's jobs, with the real page count and reel count woven in where they're known. */
+function tickerJobs(pool: TickerPool, pages: number | null, reels: number) {
+  const base = TICKS[pool];
+  const extra =
+    pool === "read" && pages && pages > 1
+      ? Array.from({ length: Math.min(pages, 40) }, (_, i) => `Reading page ${i + 1} of ${pages}`)
+      : pool === "plan" && reels > 1
+        ? Array.from({ length: Math.min(reels, 20) }, (_, i) => `Outlining reel ${i + 1}`)
+        : [];
+  if (!extra.length) return base;
+  // One of the specific ones after every two general ones, in order, so it reads like real progress.
+  const out: string[] = [];
+  base.forEach((job, i) => {
+    out.push(job);
+    if (i % 2 === 1 && extra.length) out.push(extra.shift()!);
+  });
+  return [...out, ...extra];
+}
 
 /**
- * Beside the main bar: one small job after another racing from 0 to 100% in about a second, so it feels like a lot is
- * happening (the main bar moves slowly on purpose).
+ * Beside the main number: one small job after another racing from 0 to 100% (each takes 0.8 to 2 s, so the rhythm
+ * isn't mechanical), so it feels like a lot is happening (the main number moves slowly on purpose).
  */
-function TaskTicker({ topic }: { topic: boolean }) {
-  const list = topic ? TICKS_TOPIC : TICKS_DOC;
-  const [t, setT] = useState(0);
+/** Ticks for job i: 14 to 34 (at 60 ms), the last 4 held at 100%. */
+const jobTicks = (i: number) => 14 + ((i * 7919 + 13) % 21);
+
+function TaskTicker({ jobs }: { jobs: string[] }) {
+  const [s, setS] = useState({ job: 0, tick: 0 });
   useEffect(() => {
-    const id = setInterval(() => setT((n) => n + 1), 60);
+    const id = setInterval(() => setS((p) => (p.tick + 1 >= jobTicks(p.job) ? { job: p.job + 1, tick: 0 } : { job: p.job, tick: p.tick + 1 })), 60);
     return () => clearInterval(id);
   }, []);
-  const per = 22; // ticks per job (about 1.3 s)
-  const job = Math.floor(t / per) % list.length;
-  const k = (t % per) / (per - 4);
+  const k = s.tick / (jobTicks(s.job) - 4);
   const pct = Math.min(100, Math.round(100 * (1 - Math.pow(1 - Math.min(1, k), 2))));
   return (
     <span className="flex min-w-0 items-center gap-1.5 text-white/55" aria-hidden data-testid="task-ticker">
       <span className="h-1 w-1 shrink-0 rounded-full bg-thread/70" />
-      <span className="truncate">{list[job]}</span>
+      <span className="truncate">{jobs[s.job % jobs.length]}</span>
       <span className={`shrink-0 font-mono tabular-nums ${pct === 100 ? "text-thread" : "text-white/80"}`}>{pct}%</span>
     </span>
   );
@@ -136,6 +194,10 @@ export function LoadingReel({
   const stage = stageIndex(spool, upload);
   const ready = reels.filter((r) => r.status === "ready").length;
   const line = stageLine(spool, upload);
+  const topic = spool?.fileType === "prompt";
+  const pool: TickerPool = stage >= 3 ? "write" : stage === 2 ? "plan" : topic ? "research" : "read";
+  const totalReels = spool?.totalReels || reels.length;
+  const jobs = useMemo(() => tickerJobs(pool, spool?.pageCount ?? null, totalReels), [pool, spool?.pageCount, totalReels]);
   // How long people watch the loading screen (owner panel): shown, then how long and how far it got when it goes.
   const seen = useRef({ at: 0, stage: 0 });
   useEffect(() => {
@@ -161,7 +223,7 @@ export function LoadingReel({
         <p className="mt-2 text-[14.5px] text-muted">
           {`${stage < 3 ? (spool?.fileType === "prompt" ? "Usually a minute or two: it researches the topic first. " : "Usually about a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
         </p>
-        <WaitClock since={spool?.createdAt} topic={spool?.fileType === "prompt"} />
+        <WaitClock since={spool?.createdAt} topic={topic} pool={pool} jobs={jobs} />
         {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
         {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
       </div>
@@ -333,24 +395,48 @@ function workLines(name: string, topic: boolean) {
       "Reading a .edu source",
       "Reading a .org source",
       "Checking who published each source",
+      ...follow.slice(3).map((q) => `Searching "${q}"`),
+      "Skipping pages that are mostly ads",
       "Making sure nothing is out of date",
+      "Reading a textbook chapter on it",
       "Cross-checking facts between sources",
+      "Settling where two sources disagree",
+      "Collecting the definitions",
+      "Pulling out the key numbers and dates",
+      "Finding the mistakes people usually make",
+      "Finding questions that come up in exams",
       "Pulling out the key ideas",
+      "Putting the basics before the harder parts",
       "Grouping them into short lessons",
+      "Picking an example for each lesson",
+      "Planning a quiz question for each reel",
       "Writing a hook for each reel",
+      "Timing the captions to the voice",
+      "Drawing the diagrams",
     ];
   }
   const subj = subjectOf(name);
   return [
     subj ? `Reading ${subj}` : "Reading every page",
+    "Finding the headings and sections",
     subj ? `Marking key terms in ${subj}` : "Marking key terms",
     "Underlining definitions",
     "Checking definitions against textbooks",
     "Pulling out dates and numbers",
+    "Reading the tables and figure labels",
+    "Noting formulas and units",
     subj ? `Finding examples in ${subj}` : "Finding worked examples",
+    "Spotting what the document repeats",
     "Spotting likely test questions",
+    "Cutting out filler and repeats",
+    "Ranking the ideas by importance",
+    "Putting the basics before the harder parts",
     "Grouping ideas into short lessons",
+    "Picking an example for each lesson",
+    "Planning a quiz question for each reel",
     "Writing a hook for each reel",
+    "Timing the captions to the voice",
+    "Drawing the diagrams",
   ];
 }
 

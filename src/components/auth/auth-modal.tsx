@@ -5,10 +5,11 @@ import Link from "next/link";
 import { animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { supabaseConfigured, NEXT_COOKIE } from "@/lib/config";
-import { TERMS_COOKIE, TERMS_VERSION } from "@/lib/legal";
+import { TERMS_VERSION } from "@/lib/legal";
 import { markLinkRequested } from "@/lib/link-pending";
 import type { AuthError, AuthOtpResponse, AuthResponse, AuthTokenResponsePassword, OAuthResponse } from "@supabase/supabase-js";
 import { supabaseBrowser } from "./supabase-browser";
+import { PROVIDER_NAME, SocialButtons, startSocialSignIn, type SocialProvider } from "./social-sign-in";
 import { track } from "../analytics/track";
 import { fileLabel } from "../reel/accent";
 import { toast } from "../ui/toast";
@@ -41,17 +42,6 @@ function withTimeout<T>(p: PromiseLike<T>): Promise<T> {
       },
     );
   });
-}
-
-function GoogleG({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
-      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
-      <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
-    </svg>
-  );
 }
 
 function PasswordField({
@@ -345,7 +335,7 @@ export function AuthModal() {
     else void claim.then(() => window.location.reload());
   };
 
-  const google = async () => {
+  const social = async (provider: SocialProvider) => {
     clearErr();
     setBusy(true);
     let to: string | undefined;
@@ -354,14 +344,13 @@ export function AuthModal() {
       const code = await stashFile(file);
       if (!code) {
         setBusy(false);
-        return setErr("Couldn't keep your file through Google sign-in. Use email instead.");
+        return setErr(`Couldn't keep your file through ${PROVIDER_NAME[provider]} sign-in. Use email instead.`);
       }
       to = `/?${RESUME_PARAM}=${code}`;
     }
-    // The notice beside the Google button says continuing means agreeing; the callback records it for a new account.
-    document.cookie = `${TERMS_COOKIE}=${TERMS_VERSION}; Max-Age=1800; Path=/; SameSite=Lax; Secure`;
+    track("auth_social", PROVIDER_NAME[provider]);
     try {
-      const { error } = await withTimeout<OAuthResponse>((await supabaseBrowser()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback(to) } }));
+      const { error } = await withTimeout<OAuthResponse>(startSocialSignIn(provider, callback(to)));
       if (error) {
         fail(error);
         setBusy(false);
@@ -579,15 +568,8 @@ export function AuthModal() {
               </button>
             </p>
 
-            {/* The quickest way in, so the biggest button */}
-            <button type="button" onClick={google} disabled={busy} className="btn-secondary mt-5 min-h-[56px] w-full gap-3 py-3.5 text-[17px] font-semibold">
-              <GoogleG size={22} /> Continue with Google
-            </button>
-            <p className="mt-2 text-center text-[12px] leading-snug text-muted">
-              By continuing with Google, you agree to our{" "}
-              <Link href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms of Service</Link>, including the arbitration agreement and class action waiver, and our{" "}
-              <Link href="/privacy" target="_blank" className="text-ink underline underline-offset-2">Privacy Policy</Link>.
-            </p>
+            {/* The quickest ways in, so the biggest buttons (Apple appears once it's switched on in Supabase) */}
+            <SocialButtons className="mt-5" onPick={social} disabled={busy} />
             <div className="label my-3.5 flex items-center gap-3 !text-[10px]">
               <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or with email <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
             </div>

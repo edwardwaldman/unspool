@@ -74,11 +74,12 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
 
   const anon = await readAnonToken(jar.get(ANON_COOKIE)?.value);
   const userId = data.user.id;
-  // A Google sign-up agreed through the notice beside "Continue with Google" (the cookie it set), not our form: record it
-  // for an account created just now. An email sign-up agreed on our form: record that from its account metadata.
+  // An Apple or Google sign-up agreed through the notice under those buttons (the cookie they set), not our form: record
+  // it for an account created just now. An email sign-up agreed on our form: record that from its account metadata.
   const createdMs = Date.parse(data.user.created_at ?? "");
   if (p.code && jar.get(TERMS_COOKIE)?.value === TERMS_VERSION && Date.now() - createdMs < 30 * 60_000) {
-    await recordTermsAcceptance(userId, "signup-google").catch((err) => console.error("[auth] recording terms failed", err));
+    const method = data.user.app_metadata?.provider === "apple" ? "signup-apple" : "signup-google";
+    await recordTermsAcceptance(userId, method).catch((err) => console.error("[auth] recording terms failed", err));
   } else {
     await recordSignupTerms(data.user).catch((err) => console.error("[auth] recording terms failed", err));
   }

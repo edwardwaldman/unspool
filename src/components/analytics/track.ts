@@ -35,6 +35,7 @@ export type TrackName =
   | "signup_done"
   | "login_shown"
   | "login"
+  | "auth_social"
   | "checkout_clicked"
   | "checkout_cancelled"
   | "paywall_shown"

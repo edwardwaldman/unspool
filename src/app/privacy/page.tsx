@@ -124,6 +124,7 @@ export default function PrivacyPage() {
           <ul>
             <li><strong>Email and password.</strong> Your email address and a password, which our authentication provider, Supabase, stores in hashed form; we never see it in plain text. We also keep whether and when your email address was confirmed, when you last signed in, and an internal account ID.</li>
             <li><strong>Google sign-in.</strong> If you sign in with Google, Google shares your email address and basic profile details (such as your name and profile picture) with our authentication provider, and those are kept with your login. We use the name only where described in this policy (for example, Team Managers may see it).</li>
+            <li><strong>Apple sign-in.</strong> If you sign in with Apple, Apple shares an email address with our authentication provider: either your real one or, if you choose Hide My Email, a private relay address that forwards our emails to you. Apple may also share your name the first time you sign in, if you allow it. Both are kept with your login and used in the same way as a Google profile.</li>
             <li><strong>Display name.</strong> If you set a display name in Manage account, we keep it with your login.</li>
             <li><strong>Profile.</strong> A copy of your email address, your plan, and the settings described below, stored in our database.</li>
           </ul>
@@ -192,10 +193,10 @@ export default function PrivacyPage() {
           <p>A preview document is stored with your browser’s anonymous ID and a hashed version of your network address, and the upload is counted in our usage log against that network. If you sign up or sign in in the same browser, the preview moves into your account and one upload is moved from the network’s tally to your account. Previews never attached to an account are deleted after {ANON_DAYS} days.</p>
           <LegalH3>Signing up with email</LegalH3>
           <p>You give us your email address and a password. Supabase stores the password in hashed form and emails you a six-digit code (through our email provider, Resend). We store, with your login, when you agreed to the Terms and Privacy Policy, which version, and whether you ticked the optional product-updates box. While you go to your inbox, the tab remembers that you are on the code step (for up to half an hour) and the email address you typed, in session storage on your device. When you enter the code, you are signed in with secure session cookies, any previews in this browser move into your account, the anonymous cookie is replaced with a fresh one, and a referral (if any) is recorded. Your agreement to our terms is recorded as described in <See id="what-we-collect" />.</p>
-          <LegalH3>Signing up or in with Google</LegalH3>
-          <p>Google sign-in sends you to Google and back. If you had already picked a file, we park it in your browser’s storage (IndexedDB) during the trip, for up to 30 minutes, so the upload can continue when you return, and a short-lived cookie remembers which page to bring you back to. Google shares your email address and basic profile (name and picture) with Supabase, which creates or signs in your account.</p>
+          <LegalH3>Signing up or in with Apple or Google</LegalH3>
+          <p>Apple and Google sign-in send you to Apple or Google and back. If you had already picked a file, we park it in your browser’s storage (IndexedDB) during the trip, for up to 30 minutes, so the upload can continue when you return, and short-lived cookies remember which page to bring you back to and that you saw the notice that continuing means agreeing to our Terms and this policy (for up to 30 minutes). Google shares your email address and basic profile (name and picture) with Supabase, which creates or signs in your account; Apple shares your email address (or a private relay address) and, if you allow it, your name. For a new account, we record when you agreed, which version, and that you signed up with Apple or Google.</p>
           <LegalH3>Password resets, email changes and sign-in links</LegalH3>
-          <p>When you start a sign-up, a Google sign-in, a password reset or an email change, your browser sets a cookie saying it asked for a sign-in link (for up to 24 hours), and another remembering the page to return to (for 15 minutes). When the link is opened in that browser, you are signed in straight away; if it is opened anywhere else, we show a confirmation page first, so nobody can be signed into an account without knowing it. An email change is confirmed through a link sent by email.</p>
+          <p>When you start a sign-up, an Apple or Google sign-in, a password reset or an email change, your browser sets a cookie saying it asked for a sign-in link (for up to 24 hours), and another remembering the page to return to (for 15 minutes). When the link is opened in that browser, you are signed in straight away; if it is opened anywhere else, we show a confirmation page first, so nobody can be signed into an account without knowing it. An email change is confirmed through a link sent by email.</p>
           <LegalH3>Signing out</LegalH3>
           <p>Signing out removes this device’s notification subscription from your account, deletes any file parked in the browser and text drafts saved in the tab, ends your session, and replaces the anonymous cookie, so the next person using the browser starts fresh. Player settings, saved reels, streaks and game scores stay in the browser until you clear them.</p>
           <LegalH3>Uploading a file</LegalH3>
@@ -239,13 +240,14 @@ export default function PrivacyPage() {
         </Section>
 
         <Section id="sources">
-          <LegalSummary>Most information comes from you or your device. The rest comes from Stripe, Google (if you use it), our AI providers and, occasionally, other users.</LegalSummary>
+          <LegalSummary>Most information comes from you or your device. The rest comes from Stripe, Apple or Google (if you sign in with them), our AI providers and, occasionally, other users.</LegalSummary>
           <ul>
             <li><strong>You</strong>, when you create an account, upload documents, type topics, write edit requests, share reels, join or run a Team, pay, request a demo or contact us;</li>
             <li><strong>Your device and browser</strong>, automatically, when you visit or use the Service (<See id="what-we-collect" />);</li>
             <li><strong>Our hosting provider</strong>, which tells us your approximate country based on your IP address;</li>
             <li><strong>Stripe</strong>, about your payments, subscription, trial and card fingerprint;</li>
             <li><strong>Google</strong>, if you choose to sign in with Google;</li>
+            <li><strong>Apple</strong>, if you choose to sign in with Apple;</li>
             <li><strong>Other users</strong>, only in the sense that a document someone else uploads may mention you, that a Team Manager may invite you or add training you watch, or that you may arrive through someone’s Share Link; and</li>
             <li><strong>Our AI providers</strong>, which return the content-check results, transcriptions, research notes, scripts, audio, caption timings and images generated from your content.</li>
           </ul>
@@ -278,7 +280,7 @@ export default function PrivacyPage() {
           <LegalTable
             head={["Activity", "Information", "Purpose", "Legal basis (GDPR)", "How long"]}
             rows={[
-              ["Accounts and sign-in", "Email, hashed password, Google profile (if used), display name, sign-in times and IP in sign-in logs, session cookies", "Create and secure your account", "Contract", "Until you delete your account; sign-in logs per our provider’s settings"],
+              ["Accounts and sign-in", "Email, hashed password, Google or Apple profile (if used), display name, sign-in times and IP in sign-in logs, session cookies", "Create and secure your account", "Contract", "Until you delete your account; sign-in logs per our provider’s settings"],
               ["Recording agreement to our terms", "Version, time, method, hashed network address, browser user-agent; product-updates choice", "Evidence of agreement; honoring your email choice", "Legal obligation and legitimate interests (evidence); consent (product updates)", "Until you delete your account"],
               ["Signed-out previews", "Document, anonymous ID, hashed network address", "Let you try Unspool before signing up", "Legitimate interests", `${ANON_DAYS} days unless attached to an account`],
               ["Making reels", "Documents, topics, pasted text, extracted text, research notes, scripts, audio, images, videos, edit requests, reel style", "Provide the Service you asked for", "Contract (and explicit consent for any special-category data you choose to upload)", "Until you delete the document or your account"],
@@ -395,6 +397,7 @@ export default function PrivacyPage() {
               ["Stripe", "Takes payments, runs subscriptions, trials and the billing portal, screens for fraud", "Your email, name and billing details you give Stripe, payment card or other payment method (entered on Stripe’s pages, never ours), purchase history, IP address and device information Stripe collects for fraud prevention", "United States, with processing in other countries where Stripe operates"],
               ["Resend", "Sends our emails and receives email sent to our addresses", "Your email address and the content of the email (for example a “your reels are ready” message, an announcement, or your message to us)", "United States"],
               ["Google (only if you sign in with Google)", "Confirms your identity", "That you are signing in to Unspool; Google then shares with us your name, email address and profile picture link", "Google’s locations"],
+              ["Apple (only if you sign in with Apple)", "Confirms your identity; forwards our emails if you use Hide My Email", "That you are signing in to Unspool; Apple then shares with us your email address (or a private relay address) and, if you allow it, your name; emails we send to a relay address pass through Apple", "Apple’s locations"],
               ["Twilio and ntfy (alerts to the operator only)", "Send the operator short alerts (for example when uploads fail, or a new demo request with the requester’s name, work email and company)", "Alert text; for demo requests, the contact details you entered", "United States"],
             ]}
           />
@@ -629,7 +632,7 @@ export default function PrivacyPage() {
           <LegalTable
             head={["Category", "Examples", "Source", "Business purpose", "Disclosed to", "Kept for"]}
             rows={[
-              ["Identifiers", "Name, email address, account ID, IP address, anonymous and visitor IDs", "You; your device; Google if you use Google sign-in", "Accounts, providing the Service, security, abuse prevention", "Hosting, database, email and payment providers", "See section " + sec("retention")],
+              ["Identifiers", "Name, email address, account ID, IP address, anonymous and visitor IDs", "You; your device; Apple or Google if you sign in with them", "Accounts, providing the Service, security, abuse prevention", "Hosting, database, email and payment providers", "See section " + sec("retention")],
               ["Customer records", "Name, email, billing details", "You; Stripe", "Payments, support, legal obligations", "Stripe; database provider", "See section " + sec("retention")],
               ["Commercial information", "Plan, subscription status, purchases, credits, trial use", "You; Stripe", "Providing paid plans, preventing abuse, accounting", "Stripe; database provider", "See section " + sec("retention")],
               ["Internet or other electronic network activity", "Pages and actions in the visit log, browser user-agent, referrer origin, usage of features", "Your device", "Security, abuse prevention, improving the product", "Hosting and database providers", "90 days"],

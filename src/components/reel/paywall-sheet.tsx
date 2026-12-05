@@ -5,6 +5,7 @@ import { supabaseBrowser } from "../auth/supabase-browser";
 import type { SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { track } from "../analytics/track";
 import { openAuth } from "../auth/auth-store";
+import { PROVIDER_NAME, SocialButtons, startSocialSignIn, type SocialProvider } from "../auth/social-sign-in";
 import { BigUpload } from "../landing/info-slide";
 import { Sheet } from "../ui/sheet";
 
@@ -22,7 +23,7 @@ export function PaywallSheet({
   viewer: ViewerDTO | null;
   reel: number;
 }) {
-  const [busy, setBusy] = useState<"email" | "google" | null>(null);
+  const [busy, setBusy] = useState<"email" | "social" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
@@ -32,10 +33,11 @@ export function PaywallSheet({
   const nextPath = () => `/s/${spool.id}?reel=${reel}`;
   const callback = () => `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath())}`;
 
-  const google = async () => {
+  const social = async (provider: SocialProvider) => {
     if (!wanted) return;
-    setBusy("google");
-    const { error } = await (await supabaseBrowser()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback() } });
+    setBusy("social");
+    track("auth_social", PROVIDER_NAME[provider]);
+    const { error } = await startSocialSignIn(provider, callback()).catch(() => ({ error: { message: "Couldn't reach sign-in. Check your connection and try again." } }));
     if (error) {
       setErr(error.message);
       setBusy(null);
@@ -95,9 +97,7 @@ export function PaywallSheet({
             </div>
           ) : (
             <>
-              <button type="button" onClick={google} disabled={busy !== null} className="btn-primary mt-6 w-full py-3.5 text-[15px]">
-                Continue with Google
-              </button>
+              <SocialButtons className="mt-6" onPick={social} disabled={busy !== null} />
               <div className="label my-4 flex items-center gap-3">
                 <div className="h-px flex-1 bg-line" /> or <div className="h-px flex-1 bg-line" />
               </div>

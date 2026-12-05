@@ -5,7 +5,7 @@ import { adminClient } from "./supabase/admin";
 import { clientIpHash } from "./viewer";
 
 /** How an account agreed: the sign-up form, or Google sign-up (the notice by its button). */
-export type TermsMethod = "signup" | "signup-google";
+export type TermsMethod = "signup" | "signup-google" | "signup-apple";
 
 /** Record that this account agreed to the current terms, with when, how and from where (the evidence if it's ever disputed). */
 export async function recordTermsAcceptance(userId: string, method: TermsMethod) {
