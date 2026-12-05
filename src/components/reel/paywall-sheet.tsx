@@ -5,6 +5,7 @@ import { supabaseBrowser } from "../auth/supabase-browser";
 import type { SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { track } from "../analytics/track";
 import { openAuth } from "../auth/auth-store";
+import { emailRefusal, refusedByDatabase } from "../auth/email-check";
 import { PROVIDER_NAME, SocialButtons, startSocialSignIn, type SocialProvider } from "../auth/social-sign-in";
 import { BigUpload } from "../landing/info-slide";
 import { Sheet } from "../ui/sheet";
@@ -48,12 +49,18 @@ export function PaywallSheet({
     e.preventDefault();
     if (!wanted || !email.trim()) return;
     setBusy("email");
+    // An email link makes the account if there isn't one: temporary inboxes are refused first, with a clear reason.
+    const refusal = await emailRefusal(email.trim());
+    if (refusal) {
+      setBusy(null);
+      return setErr(refusal);
+    }
     const { error } = await (await supabaseBrowser()).auth.signInWithOtp({
       email: email.trim(),
       options: { emailRedirectTo: callback() },
     });
     setBusy(null);
-    if (error) setErr(error.message);
+    if (error) setErr(refusedByDatabase(error.message) ?? error.message);
     else setSent(true);
   };
 

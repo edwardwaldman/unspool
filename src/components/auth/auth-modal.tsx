@@ -17,6 +17,7 @@ import { RESUME_PARAM, dropStashedFile, stashFile } from "../upload/file-stash";
 import { WELCOME_FLAG } from "../studio/welcome-tour";
 import { displayName, holdFile, isPromptFile, useHeldFile } from "../upload/upload-store";
 import { closeAuth, openAuth, setAuthMode, useAuthModal } from "./auth-store";
+import { emailRefusal, refusedByDatabase } from "./email-check";
 import { markSignedIn } from "./use-session";
 import { useDraft } from "../ui/use-draft";
 
@@ -174,6 +175,8 @@ function friendly(e: AuthErr) {
   if (e.code === "weak_password" || /password should/i.test(m)) return `Pick a stronger password: at least ${MIN_PASSWORD} characters.`;
   if (e.code === "email_address_invalid" || /unable to validate email|invalid format/i.test(m)) return "That email doesn't look right.";
   if (/signups? not allowed/i.test(m)) return "Sign-ups are paused right now. Try again later.";
+  const refused = refusedByDatabase(m);
+  if (refused) return refused;
   if (/failed to fetch|network|timeout/i.test(m)) return UNREACHABLE;
   return m;
 }
@@ -379,6 +382,12 @@ export function AuthModal() {
   };
 
   const doSignup = async (addr: string) => {
+    // Temporary inboxes can't make an account (the database refuses them too): say so before trying.
+    const refusal = await emailRefusal(addr);
+    if (refusal) {
+      setBusy(false);
+      return setErr(refusal);
+    }
     const { data, error } = await withTimeout<AuthResponse>(
       (await supabaseBrowser()).auth.signUp({
         email: addr,
