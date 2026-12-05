@@ -12,6 +12,7 @@ import { refineTopicTitle } from "@/lib/claude";
 import { clientIpHash, getViewer } from "@/lib/viewer";
 import { dispatch } from "@/lib/jobs";
 import { PROMPT_FILE } from "@/lib/pipeline";
+import { topicKey } from "@/lib/topic-reuse";
 import { PROMPT_MAX_CHARS, isPastedDocument, promptTitle, tidyPrompt } from "@/lib/prompt-text";
 
 const ANON_PREVIEWS_PER_BROWSER = 3;
@@ -166,6 +167,8 @@ async function createDocument(
   queued = false,
 ) {
   const ext = prompt !== null ? "txt" : extensionOf(fileName);
+  // A typed topic gets a cleaned-up title straight away ("ap boo" → "AP Biology"); pasted notes are named later.
+  const topicTitle = prompt !== null && !pasted ? await refineTopicTitle(prompt).catch(() => null) : null;
   const { data: doc, error: insErr } = await db
     .from("documents")
     .insert({
@@ -175,8 +178,7 @@ async function createDocument(
       ip_hash: ipHash,
       file_name: fileName,
       file_type: prompt !== null ? (pasted ? "paste" : "prompt") : ext,
-      // A typed topic gets a cleaned-up title straight away ("ap boo" → "AP Biology"); pasted notes are named later.
-      ...(prompt !== null && !pasted ? { title: await refineTopicTitle(prompt).catch(() => null) } : {}),
+      ...(prompt !== null && !pasted ? { title: topicTitle } : {}),
       file_size: size,
       status: prompt !== null ? (queued ? "queued" : "uploaded") : "uploading",
       queued,
@@ -196,6 +198,12 @@ async function createDocument(
       return error(500, "Couldn't start. Try again.");
     }
     await db.from("documents").update({ file_path: path }).eq("id", doc.id);
+    // What was typed, as lookup keys: the same topic typed again reuses these reels (src/lib/topic-reuse.ts). Saved on
+    // its own so a failure here can never stop the upload.
+    if (!pasted) {
+      const { error: keyErr } = await db.from("documents").update({ prompt_key: topicKey(prompt), topic_key: topicKey(topicTitle) }).eq("id", doc.id);
+      if (keyErr) console.error("[uploads] saving the topic keys failed", keyErr.message);
+    }
     if (queued) return json({ documentId: doc.id, queued: true });
     await dispatch({ name: "process", documentId: doc.id });
     return json({ documentId: doc.id, started: true });

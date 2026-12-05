@@ -464,7 +464,10 @@ export function ThreadGame({
         move(e.clientX);
       }}
       onClick={(e) => e.stopPropagation()}
-      className={`relative ${className} ${mode === "play" ? "touch-none" : "touch-pan-y"} select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25 outline-none`}
+      // The loading screen's game (autoStart) never scrolls the feed under it: between rounds (game over, "Next
+      // round…") it allowed swipes, so sliding the spool slid the whole feed onto the locked next reel and back.
+      // The Game page keeps scrolling outside a round.
+      className={`relative ${className} ${mode === "play" || autoStart ? "touch-none" : "touch-pan-y"} select-none overflow-hidden rounded-[18px] border border-white/10 bg-black/25 outline-none`}
       style={{ height: H }}
       data-testid="thread-game"
     >

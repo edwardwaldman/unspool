@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReelDTO, SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { MAX_REELS } from "@/lib/config";
@@ -134,7 +133,6 @@ export function Feed({
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(initialIndex);
-  const router = useRouter();
   // "Are you sure?" before leaving for the Studio while this document is still being unspooled.
   const [leaving, setLeaving] = useState<string | false>(false); // where they were heading
   const cur = items[index];
@@ -319,6 +317,9 @@ export function Feed({
               <span className="h-3.5 w-px bg-white/30" />
               <Link
                 href="/feed"
+                // While reels are being made this opens "Are you sure?" instead of leaving: no page-change spinner
+                // (it started on the tap and sat over the pop-up for 8 seconds, since no page change ever came).
+                data-no-loader={working && tab !== "all" ? "" : undefined}
                 onClick={(e) => {
                   if (!working || tab === "all") return;
                   e.preventDefault();
@@ -335,10 +336,12 @@ export function Feed({
         <Link
           href="/"
           aria-label="Back to Studio"
+          data-no-loader={working ? "" : undefined}
           onClick={(e) => {
             if (!working) return;
             e.preventDefault();
-            setLeaving("/");
+            // Straight to the Studio when signed in ("/" only redirects there, one more wait).
+            setLeaving(viewer?.signedIn ? "/studio" : "/");
           }}
           className="pointer-events-auto absolute left-4 top-3 text-white lg:hidden"
           data-testid="feed-home"
@@ -359,9 +362,10 @@ export function Feed({
               <button type="button" onClick={() => setLeaving(false)} className="min-h-[46px] rounded-full bg-thread text-[15px] font-semibold text-paper">
                 Stay
               </button>
-              <button type="button" onClick={() => router.push(leaving || "/")} className="min-h-[46px] rounded-full border border-line text-[15px] font-semibold text-ink">
+              {/* A link, so the usual page-change loader shows while the Studio opens; the pop-up closes at once. */}
+              <Link href={leaving || "/"} onClick={() => setLeaving(false)} className="flex min-h-[46px] items-center justify-center rounded-full border border-line text-[15px] font-semibold text-ink" data-testid="leave-go">
                 Leave
-              </button>
+              </Link>
             </div>
           </div>
         </div>

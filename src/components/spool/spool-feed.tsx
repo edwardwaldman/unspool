@@ -14,9 +14,14 @@ import { endLaunch, resumeUpload, retryUpload, useUpload, type UploadState } fro
 import { useSpool } from "./use-spool";
 import { Workbench } from "./workbench";
 
+/**
+ * One feed slot per reel, keyed by its place (reel 1, reel 2...). The loading slot before the plan exists is reel 1's
+ * slot too: keyed differently, the loading screen (and the game someone was playing on it) was thrown away and rebuilt
+ * the moment the plan arrived, and the reels after it appeared in the same instant, so a swipe landed on locked reel 2.
+ */
 function itemsFor(spool: SpoolDTO | null): FeedItem[] {
-  if (!spool || spool.reels.length === 0) return [{ key: "loading", spool, reel: null }];
-  return spool.reels.map((r) => ({ key: r.id, spool, reel: r }));
+  if (!spool || spool.reels.length === 0) return [{ key: "reel-1", spool, reel: null }];
+  return spool.reels.map((r) => ({ key: `reel-${r.index}`, spool, reel: r }));
 }
 
 type ViewProps = {

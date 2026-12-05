@@ -17,6 +17,7 @@ import { refundUnreadableUpload } from "./usage";
 import { notifyFirstReelReady } from "./ready-email";
 import { alertOnFailureStreak } from "./failure-alert";
 import { alertIfVoiceDown } from "./voice-repair";
+import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
 
 /** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
 function cleanText(t: string) {
@@ -165,6 +166,16 @@ export async function processDocument(documentId: string) {
     // Nothing that breaks them goes on to research, the writer or the voice service.
     const typed = fromPrompt ? await file.text() : null;
     if (typed !== null) await enforceContentRules(typed, doc);
+    // The same topic typed before: hand over the reels already made for it instead of researching and writing again.
+    if (typed !== null && !isPastedDocument(tidyPrompt(typed))) {
+      const reused = await reuseEarlierTopic(documentId, doc, ent, plan_, typed).catch((err) => {
+        // Past the point of copying (the reels are saved, maybe paid for): fail like any other run, never start over.
+        if ((err as { committed?: boolean })?.committed) throw err;
+        console.error("[pipeline] reusing an earlier topic failed, making it fresh", documentId, err);
+        return false;
+      });
+      if (reused) return;
+    }
     const extracted = typed !== null
       ? await promptSource(typed, maxWordsFor(ent.tier))
       : await extractDocument(Buffer.from(await file.arrayBuffer()), doc.file_name, {
@@ -209,32 +220,8 @@ export async function processDocument(documentId: string) {
       .select("id,index");
     if (insErr || !reels) throw insErr ?? new Error("failed to save plan");
 
-    await db
-      .from("documents")
-      .update({
-        status: "scripting",
-        title: plan.title,
-        doc_type: plan.doc_type,
-        sensitive: plan.sensitive,
-        language: plan.language?.trim().slice(0, 40) || null,
-        reel_count: plan.reels.length,
-        priority: plan_.priority,
-        long_reels: plan_.longReels,
-        // The trial gets Plus limits, so no watermark either.
-        watermark: plan_.watermark && !doc.unlocked,
-      })
-      .eq("id", documentId);
-
-    // Pay for it: one credit per planned reel on paid tiers (as many as are left), reel 1 on free.
-    // Reels past what was paid for stay locked and are never generated until unlocked.
-    // Owner test mode: reel 1 only (no credits spent); "Make next reel" in the owner panel funds one more at a time.
-    const funded = doc.test_mode ? 1 : doc.unlocked ? plan.reels.length : await fundPlannedDocument(documentId, ent, plan.reels.length, doc.ip_hash);
-    if (doc.test_mode) await db.from("documents").update({ credit_reels: 1, unlocked: false }).eq("id", documentId);
-    if (doc.unlocked) await db.from("documents").update({ credit_reels: funded }).eq("id", documentId);
-    if (funded === 0) {
-      await db.from("documents").update({ status: "ready" }).eq("id", documentId);
-      return;
-    }
+    const funded = await savePlanAndFund(documentId, doc, ent, plan_, { ...plan, count: plan.reels.length });
+    if (funded === 0) return;
 
     // Reel 1 first, right here in this job (no second invocation to spin up: the first reel is what the user is
     // waiting on); it queues the rest once its script is written (so they reuse the warm prompt cache).
@@ -253,6 +240,116 @@ export async function processDocument(documentId: string) {
     // A server-side failure (not an unreadable file): tell the owner if uploads are now failing in a row.
     if (!(err instanceof ExtractionError) && !doc.test_mode) await alertOnFailureStreak(documentId).catch((e) => console.error("[pipeline] failure alert failed", e));
   }
+}
+
+type PlanTier = (typeof PLANS)[keyof typeof PLANS];
+type FundableDoc = Pick<DocumentRow, "unlocked" | "test_mode" | "ip_hash">;
+
+/**
+ * Save the plan's details on the document, then pay for its reels: one credit per planned reel on paid tiers (as many
+ * as are left), reel 1 on free. Reels past what was paid for stay locked and are never generated until unlocked.
+ * Owner test mode: reel 1 only (no credits spent); "Make next reel" in the owner panel funds one more at a time.
+ * Returns how many reels are funded; with none, the document is settled as ready.
+ */
+async function savePlanAndFund(documentId: string, doc: FundableDoc, ent: Awaited<ReturnType<typeof ownerEntitlement>>, plan_: PlanTier, plan: Pick<Plan, "title" | "doc_type" | "sensitive" | "language"> & { count: number }) {
+  const db = adminClient();
+  await db
+    .from("documents")
+    .update({
+      status: "scripting",
+      title: plan.title,
+      doc_type: plan.doc_type,
+      sensitive: plan.sensitive,
+      language: plan.language?.trim().slice(0, 40) || null,
+      reel_count: plan.count,
+      priority: plan_.priority,
+      long_reels: plan_.longReels,
+      // The trial gets Plus limits, so no watermark either.
+      watermark: plan_.watermark && !doc.unlocked,
+    })
+    .eq("id", documentId);
+  const funded = doc.test_mode ? 1 : doc.unlocked ? plan.count : await fundPlannedDocument(documentId, ent, plan.count, doc.ip_hash);
+  if (doc.test_mode) await db.from("documents").update({ credit_reels: 1, unlocked: false }).eq("id", documentId);
+  if (doc.unlocked) await db.from("documents").update({ credit_reels: funded }).eq("id", documentId);
+  if (funded === 0) await db.from("documents").update({ status: "ready" }).eq("id", documentId);
+  return funded;
+}
+
+/**
+ * A typed topic someone made before (src/lib/topic-reuse.ts): copy its plan and finished reels (scripts, voice clips,
+ * video) into this document, then pay for it exactly as if it had just been planned. Reels that didn't come over (not
+ * finished there, edited, or a clip that wouldn't copy) are made fresh from the same research notes when paid for.
+ * False (nothing changed) when there's nothing to reuse, so the topic is researched and written as usual.
+ */
+async function reuseEarlierTopic(documentId: string, doc: FundableDoc, ent: Awaited<ReturnType<typeof ownerEntitlement>>, plan_: PlanTier, typed: string) {
+  const db = adminClient();
+  const { data: keys, error: keyErr } = await db.from("documents").select("prompt_key,topic_key").eq("id", documentId).maybeSingle<{ prompt_key: string | null; topic_key: string | null }>();
+  if (keyErr || !keys) return false;
+  const source = await findReusableTopic(documentId, { prompt: keys.prompt_key ?? topicKey(typed), topic: keys.topic_key }, { long: plan_.longReels, watermark: plan_.watermark && !doc.unlocked });
+  if (!source) return false;
+  const copied = await mapLimit(source.reels, 3, async (r) => ({ r, files: reusable(r) ? await copyReelFiles(r, documentId).catch(() => null) : null }));
+  // Reel 1 is the one being waited on: if it can't come over, make the whole topic fresh.
+  if (!copied.find((c) => c.r.index === 1)?.files) return false;
+
+  // The research notes, headed with this person's own words (the writer reads them for any reel still to make).
+  const text = source.text.replace(/^Topic requested: .*$/m, () => `Topic requested: ${tidyPrompt(typed)}`);
+  const { error: textErr } = await db
+    .from("documents")
+    .update({ status: "planning", extracted_text: cleanText(text), word_count: source.word_count, page_count: null, truncated: false, reused_from: source.root })
+    .eq("id", documentId);
+  if (textErr) return false;
+  const { error: insErr } = await db.from("reels").upsert(
+    copied.map(({ r, files }) => ({
+      document_id: documentId,
+      index: r.index,
+      title: r.title,
+      hook: r.hook,
+      section: r.section,
+      ...(files
+        ? { status: "ready" as const, script_json: r.script_json, audio_paths: files.audio, video_path: files.videoPath, video_meta: files.videoPath ? r.video_meta : null }
+        : { status: "pending" as const }),
+    })),
+    { onConflict: "document_id,index" },
+  );
+  if (insErr) return false;
+  console.log("[pipeline] reused an earlier topic's reels", documentId, "from", source.id, `${copied.filter((c) => c.files).length}/${copied.length}`);
+
+  try {
+    const title = source.title?.trim() || tidyPrompt(typed).slice(0, 80);
+    const funded = await savePlanAndFund(documentId, doc, ent, plan_, { title, doc_type: source.doc_type ?? "study", sensitive: source.sensitive, language: source.language ?? "", count: copied.length });
+    if (funded === 0) return true;
+    // Paid-for reels that didn't come over get made now; with none to make, the document settles as ready.
+    await queueRemainingReels(documentId, { includeFirst: true });
+  } catch (err) {
+    throw Object.assign(err instanceof Error ? err : new Error(String(err)), { committed: true });
+  }
+  await notifyFirstReelReady(documentId).catch((e) => console.error("[pipeline] ready email failed", documentId, e));
+  return true;
+}
+
+/**
+ * Fill this (claimed, generating) reel from its topic family, when another member already made it: copy its script and
+ * files and save it as ready. False when it isn't part of a family, no member has it yet, or the copy didn't work.
+ */
+async function copyFamilyReel(reel: ReelRow, doc: Pick<DocumentRow, "id" | "long_reels" | "watermark">) {
+  const db = adminClient();
+  // On its own (an older database without the column must still make reels).
+  const { data: fam, error } = await db.from("documents").select("reused_from").eq("id", doc.id).maybeSingle<{ reused_from: string | null }>();
+  if (error) return false;
+  // A family's first document has no reused_from, but others may point at it: it can take their reels too.
+  const root = fam?.reused_from ?? doc.id;
+  const kin = await familyReel({ id: doc.id, root }, reel.index, { long: doc.long_reels, watermark: doc.watermark });
+  if (!kin) return false;
+  const files = await copyReelFiles(kin, doc.id).catch(() => null);
+  if (!files) return false;
+  const { data: saved } = await db
+    .from("reels")
+    .update({ status: "ready", script_json: kin.script_json, audio_paths: files.audio, video_path: files.videoPath, video_meta: files.videoPath ? kin.video_meta : null, error: null, error_detail: null })
+    .eq("id", reel.id)
+    .eq("status", "generating")
+    .select("id")
+    .maybeSingle();
+  return Boolean(saved);
 }
 
 // ---------------------------------------------------------------------------
@@ -276,6 +373,7 @@ export async function queueRemainingReels(documentId: string, opts: { includeFir
   const rows = (reels ?? []) as Pick<ReelRow, "id" | "index" | "status" | "started_at" | "attempts">[];
   // The priority queue: standard documents keep a few reels in flight and the rest wait their turn.
   let slots = doc?.priority ? Infinity : STANDARD_IN_FLIGHT - rows.filter((r) => r.status === "generating" && !isStale(r)).length;
+  let sent = 0;
   for (const r of rows) {
     if (slots <= 0) break;
     if (r.index === 1 && !opts.includeFirst) continue;
@@ -283,8 +381,12 @@ export async function queueRemainingReels(documentId: string, opts: { includeFir
     if (r.status === "pending" || (!opts.pendingOnly && (r.status === "failed" || isStale(r)))) {
       await dispatch({ name: "reel", reelId: r.id });
       slots--;
+      sent++;
     }
   }
+  // Nothing to make (the newly paid reels were already made, as with a reused topic): settle it now rather than
+  // leaving it "making your reels" until the next poll heals it.
+  if (!sent) await settleDocument(documentId);
 }
 
 export async function generateReel(reelId: string) {
@@ -340,6 +442,14 @@ export async function generateReel(reelId: string) {
     if (!doc.unlocked) {
       doc.long_reels = doc.long_reels && nowPlan.longReels;
       doc.watermark = doc.watermark || nowPlan.watermark;
+    }
+
+    // A typed topic that shares its plan with others (src/lib/topic-reuse.ts): if one of them already made this reel,
+    // copy it instead of writing it again, so everyone who typed the topic gets the same reel.
+    if (!edit && (await copyFamilyReel(reel, doc))) {
+      if (reel.index === 1) await notifyFirstReelReady(reel.document_id).catch((e) => console.error("[pipeline] ready email failed", reelId, e));
+      if (!(await settleDocument(reel.document_id))) await queueRemainingReels(reel.document_id, { pendingOnly: true });
+      return;
     }
 
     const { data: siblings } = await db
