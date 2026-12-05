@@ -191,18 +191,20 @@ export function QueueTimer({ nextAt, queued, onReady, pending = false }: { nextA
       </div>
     );
   }
-  // Ready: the whole row is a lime button that starts the upload the free reel is waiting for.
+  // Ready: the row stays an outlined box and only "Ready now" is a lime button, which starts the upload the free reel is waiting for.
   return (
-    <button
-      type="button"
-      onClick={onReady}
-      disabled={pending}
-      aria-label="Next free reel ready now: upload a document"
-      className="flex min-h-[48px] w-full items-center justify-between rounded-[16px] bg-thread px-4 py-3 text-left text-paper transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
-      data-testid="queue-timer"
-    >
-      <span className="text-[12.5px] font-semibold">Next free reel</span>
-      <span className="font-mono text-[15px] font-bold">{pending ? "Opening..." : "Ready now"}</span>
-    </button>
+    <div className="flex items-center justify-between gap-3 rounded-[16px] border border-line py-2.5 pl-4 pr-2.5" data-testid="queue-timer">
+      <div className="text-[12.5px] font-semibold text-muted">Next free reel</div>
+      <button
+        type="button"
+        onClick={onReady}
+        disabled={pending}
+        aria-label="Next free reel ready now: upload a document"
+        className="min-h-[40px] shrink-0 rounded-full bg-thread px-5 text-[14px] font-semibold text-paper transition-[opacity,transform] hover:opacity-90 active:scale-[0.97] disabled:opacity-60"
+        data-testid="timer-ready"
+      >
+        {pending ? "Opening..." : "Ready now"}
+      </button>
+    </div>
   );
 }
