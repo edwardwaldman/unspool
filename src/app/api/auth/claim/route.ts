@@ -5,6 +5,8 @@ import { ANON_COOKIE, REF_COOKIE, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { SHARE_SLUG } from "@/lib/shares";
 import { adminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { recordSignupTerms } from "@/lib/terms-record";
 import { attachAnonymousUpload } from "@/lib/usage";
 import { clientIpHash, getViewer } from "@/lib/viewer";
 import { sendWelcome } from "@/lib/welcome-email";
@@ -29,6 +31,9 @@ export async function POST() {
   if (ref && SHARE_SLUG.test(ref)) {
     await adminClient().from("profiles").update({ referred_by_share: ref }).eq("id", viewer.userId).is("referred_by_share", null);
   }
+  // A new email sign-up ticked "I agree" on the form: keep the record of it (when, how, from where).
+  const { data: auth } = await (await createClient()).auth.getUser();
+  if (auth.user?.id === viewer.userId) await recordSignupTerms(auth.user).catch((err) => console.error("[claim] recording terms failed", err));
   // A brand-new account gets the welcome email (once; older accounts never do), after the response so sign-in isn't slowed.
   const userId = viewer.userId;
   after(() => sendWelcome(userId).catch((err) => console.error("[claim] welcome email failed", err)));

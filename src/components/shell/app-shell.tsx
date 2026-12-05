@@ -6,7 +6,6 @@ import { useLooksLikeOwner } from "@/lib/owner-client";
 import { Wordmark } from "../ui/icons";
 import { FreeBanner } from "./free-banner";
 import { AccountModal } from "../account/account-modal";
-import { TermsUpdate } from "../legal/terms-update";
 import { openAccount } from "../account/account-store";
 import { AuthModal } from "../auth/auth-modal";
 import { openAuth } from "../auth/auth-store";
@@ -189,7 +188,6 @@ export function AppShell({
       )}
       <AuthModal />
       <AccountModal />
-      <TermsUpdate />
       <ResumeStashedUpload />
       <StaleGuard />
       <Toaster />

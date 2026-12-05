@@ -7,7 +7,7 @@ import { readAnonToken } from "@/lib/anon-token";
 import { ANON_COOKIE, NEXT_COOKIE, safeNextPath } from "@/lib/config";
 import { LINK_PENDING_COOKIE } from "@/lib/link-pending";
 import { TERMS_COOKIE, TERMS_VERSION } from "@/lib/legal";
-import { recordTermsAcceptance } from "@/lib/terms-record";
+import { recordSignupTerms, recordTermsAcceptance } from "@/lib/terms-record";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { sendWelcome } from "@/lib/welcome-email";
@@ -75,10 +75,12 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
   const anon = await readAnonToken(jar.get(ANON_COOKIE)?.value);
   const userId = data.user.id;
   // A Google sign-up agreed through the notice beside "Continue with Google" (the cookie it set), not our form: record it
-  // for an account created just now. Existing accounts still get the updated-terms prompt, with its own checkbox.
+  // for an account created just now. An email sign-up agreed on our form: record that from its account metadata.
   const createdMs = Date.parse(data.user.created_at ?? "");
   if (p.code && jar.get(TERMS_COOKIE)?.value === TERMS_VERSION && Date.now() - createdMs < 30 * 60_000) {
     await recordTermsAcceptance(userId, "signup-google").catch((err) => console.error("[auth] recording terms failed", err));
+  } else {
+    await recordSignupTerms(data.user).catch((err) => console.error("[auth] recording terms failed", err));
   }
   // Google and email-link sign-ups don't pass through the sign-up window's claim step: welcome a new account here.
   after(() => sendWelcome(userId).catch((err) => console.error("[auth] welcome email failed", err)));
