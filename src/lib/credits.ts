@@ -172,7 +172,11 @@ export async function fundPlannedDocument(documentId: string, ent: Entitlement, 
     const { data, error } = await db.rpc("claim_free_reel", {
       p_subject: ent.subject,
       p_document_id: documentId,
-      p_daily_limit: FREE_REELS_PER_DAY,
+      // Signed out (no owner, so the subject is the network): reel 1 is the preview the upload was let in for, and the
+      // upload already limits those (a few per browser and per network a day). Held to an account's 3 free reels a day
+      // as well, the 4th visitor on a shared wifi sat through the whole loading screen and then got a locked reel 1 and
+      // the sign-up card. The per-network cap above still bounds it.
+      p_daily_limit: ent.subject.startsWith("ip:") ? LIMITS.freeReelsPerNetwork : FREE_REELS_PER_DAY,
       p_interval_min: FREE_REEL_INTERVAL_MIN,
       p_first: true,
     });
