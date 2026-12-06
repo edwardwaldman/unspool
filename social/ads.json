@@ -169,7 +169,15 @@
    "format_why": "history story explained fast",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/derby-magnet"
+   "voice_why": "voiceover script in brand/ads/derby-magnet",
+   "topic_tags": [
+    "soapboxderby",
+    "cheating",
+    "history",
+    "funfacts",
+    "storytime"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "dont-wanna-read",
@@ -322,7 +330,15 @@
    "format_why": "a chart everyone has seen, explained in 15 s",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/hypergamy"
+   "voice_why": "voiceover script in brand/ads/hypergamy",
+   "topic_tags": [
+    "hypergamy",
+    "hypergamytok",
+    "realatable",
+    "foryoupage",
+    "fyp"
+   ],
+   "topic_tags_why": "the owner's own tags on their hypergamy post (2,713 views, our best)"
   },
   {
    "id": "i-am-studying",
@@ -356,7 +372,15 @@
    "format_why": "curiosity question; Unspool is the tool that explains it (appears at ~3 s)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/learn-anything"
+   "voice_why": "voiceover script in brand/ads/learn-anything",
+   "topic_tags": [
+    "aviation",
+    "planes",
+    "physics",
+    "howitworks",
+    "science"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "life-of-a-textbook",
@@ -594,7 +618,15 @@
    "format_why": "business story explained fast",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/rise-and-fall"
+   "voice_why": "voiceover script in brand/ads/rise-and-fall",
+   "topic_tags": [
+    "blockbuster",
+    "netflix",
+    "business",
+    "history",
+    "funfacts"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "same-textbook",
@@ -764,7 +796,15 @@
    "format_why": "curiosity question; Unspool is the tool that explains it (appears at ~3 s)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/stock-market"
+   "voice_why": "voiceover script in brand/ads/stock-market",
+   "topic_tags": [
+    "stockmarket",
+    "investing",
+    "stocks",
+    "finance",
+    "money"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "textbook-to-reels",
@@ -799,7 +839,15 @@
    "series": "the-essay",
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-essay-part-2",
-   "poll": "A: drop it · B: explain every page. comment A or B"
+   "poll": "A: drop it · B: explain every page. comment A or B",
+   "topic_tags": [
+    "fakefriends",
+    "betrayal",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "the-essay-part-2-angry",
@@ -817,7 +865,15 @@
    "series": "the-essay",
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-essay-part-2",
-   "poll": "A: drop it · B: explain every page. comment A or B"
+   "poll": "A: drop it · B: explain every page. comment A or B",
+   "topic_tags": [
+    "fakefriends",
+    "betrayal",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "the-essay-part-2-long",
@@ -835,7 +891,15 @@
    "series": "the-essay",
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-essay-part-2",
-   "poll": "A: stand up · B: stay in your seat. comment A or B"
+   "poll": "A: stand up · B: stay in your seat. comment A or B",
+   "topic_tags": [
+    "fakefriends",
+    "betrayal",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "the-essay-part-3b",
@@ -853,7 +917,15 @@
    "series": "the-essay",
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-essay-part-3b",
-   "poll": "A: report him · B: post the proof. comment A or B"
+   "poll": "A: report him · B: post the proof. comment A or B",
+   "topic_tags": [
+    "fakefriends",
+    "betrayal",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "the-text-part-1",
@@ -871,7 +943,15 @@
    "series": "the-text",
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-text-part-1",
-   "poll": "A: hear them out · B: walk past them. comment A or B"
+   "poll": "A: hear them out · B: walk past them. comment A or B",
+   "topic_tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
   },
   {
    "id": "the-text-part-2",
@@ -889,7 +969,15 @@
    "series": "the-text",
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-text-part-2",
-   "poll": "A: hear them out · B: walk past them. comment A or B"
+   "poll": "A: hear them out · B: walk past them. comment A or B",
+   "topic_tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
   },
   {
    "id": "the-text-part-2-long",
@@ -907,7 +995,15 @@
    "series": "the-text",
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-text-part-2",
-   "poll": "A: hear them out · B: walk past them. comment A or B"
+   "poll": "A: hear them out · B: walk past them. comment A or B",
+   "topic_tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
   },
   {
    "id": "the-text-part-2-slap",
@@ -926,7 +1022,15 @@
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/the-text-part-2",
    "poll": "A: give Jake the notes · B: walk away. comment A or B",
-   "caption_fix": "2026-12-06: the caption showed Part 1 options; the video ends on give Jake the notes / walk away"
+   "caption_fix": "2026-12-06: the caption showed Part 1 options; the video ends on give Jake the notes / walk away",
+   "topic_tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
   },
   {
    "id": "tutor",
@@ -977,7 +1081,15 @@
    "format_why": "science facts",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/uranus"
+   "voice_why": "voiceover script in brand/ads/uranus",
+   "topic_tags": [
+    "uranus",
+    "spacetok",
+    "astronomy",
+    "science",
+    "funfacts"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "what-if-every-scroll",
@@ -1133,7 +1245,15 @@
    "voice_why": "ElevenLabs voiceover in brand/ads/the-text-part-3",
    "poll": "A: hear her out · B: leave her on read. comment A or B",
    "trend_ad": true,
-   "trend_ad_note": "new trend ad, batch 1: held by the planner until the owner approves it (social/trend-ads.json)"
+   "trend_ad_note": "new trend ad, batch 1: held by the planner until the owner approves it (social/trend-ads.json)",
+   "topic_tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
   },
   {
    "id": "teen-sleep-clock",
@@ -1152,7 +1272,15 @@
    "voice": "narrated",
    "voice_why": "voiceover in brand/ads/teen-sleep-clock (local Kokoro voice)",
    "trend_ad": true,
-   "trend_ad_note": "new trend ad, batch 1: held by the planner until the owner approves it (social/trend-ads.json)"
+   "trend_ad_note": "new trend ad, batch 1: held by the planner until the owner approves it (social/trend-ads.json)",
+   "topic_tags": [
+    "sleep",
+    "insomnia",
+    "cantsleep",
+    "teenagers",
+    "sleepschedule"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   },
   {
    "id": "future-girl-recall",
@@ -1173,7 +1301,15 @@
    "experiment_ad": true,
    "experiment_note": "the owner asked for an experiment ad with this 3D character (2026-12-06); compare it with our other explainers (hypergamy, teen-sleep-clock)",
    "credit": "3D character: Futuristic Techwear Anime Girl by FERUL (CGTrader, royalty-free licence confirmed by the owner); the model is not in the repo",
-   "elevenlabs_characters": 430
+   "elevenlabs_characters": 430,
+   "topic_tags": [
+    "studytips",
+    "studyhacks",
+    "memory",
+    "3danimation",
+    "animegirl"
+   ],
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",

@@ -117,5 +117,8 @@
   }
  ],
  "elevenlabs_characters_total": 435,
- "first_batch_approved_at": "2026-12-06T10:15:43.408Z"
+ "first_batch_approved_at": "2026-12-06T10:15:43.408Z",
+ "all_ads_approved": true,
+ "all_ads_approved_at": "2026-12-06T14:44:09.636Z",
+ "all_ads_approved_note": "The owner (2026-12-06): \"I approve all ads\". Every new ad, trend ads included, posts once it passes the checklist; no approval email is needed. Voiceless ads stay out (owner rule)."
 }

@@ -11,6 +11,7 @@
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
 //                          descriptions with the post's code (/go?utm_source=youtube-<code>)
 //   cancel --id ID --why W cancel one of our scheduled posts (kept in the log as "deleted")
+//   retag [--dry] [--platforms a,b]   re-create scheduled posts whose ad now has topic_tags, with those tags
 //   collect                analytics at 6 h, 24 h, 48 h and 7 days per post, scores, breakouts, winners
 //   snapshot               follower/view totals per platform (every run; the last one per day is kept by date)
 //   backfill               analytics for every post on each account (hand posts too), matched to an ad
@@ -64,10 +65,11 @@ const BENEFIT_HOOK = "study it in reels, not pages 📚";
 const LINK_PLATFORMS = new Set(["youtube", "facebook", "linkedin", "twitter"]);
 const goLink = (platform, ayrshareId) => `${SITE}/go?utm_source=${platform}${ayrshareId ? "-" + ayrshareId.slice(0, 8).toLowerCase() : ""}`;
 // The first comment: a series part asks for the next part's vote (owner, 2026-12-06), everything else points to the site.
+// The poll comment carries no link (the owner, 2026-12-06: a link in brackets read like a bot, and YouTube took the ")"
+// into the URL so it broke); the caption or description already has the link.
 function firstComment(platform, ad) {
-  const link = LINK_PLATFORMS.has(platform) ? goLink(platform) : "unspool.cc";
-  if (ad?.series && ad.poll) return `${ad.poll} 👇 the most-voted path is the next part. (${link})`;
-  return LINK_PLATFORMS.has(platform) ? `try it free: ${link} 📚` : "try it free at unspool.cc 📚";
+  if (ad?.series && ad.poll) return `${String(ad.poll).replace(/\.?\s*comment A or B\.?$/i, "")} 👇 most votes picks the next part`;
+  return LINK_PLATFORMS.has(platform) ? `try it free: ${goLink(platform)} 📚` : "try it free at unspool.cc 📚";
 }
 
 // ---------- args ----------
@@ -208,8 +210,17 @@ function bankTags(bank, source) {
   if (!p || !Array.isArray(p.tags)) return [];
   return p.tags.filter((t) => t.use_in_posts !== false).map((t) => t.tag.replace(/^#/, "").toLowerCase());
 }
-function pickTags(bank, platform, cfg, setting) {
+// Topic tags (the owner, 2026-12-06): an ad whose content isn't studying (a story, a non-study explainer) carries
+// `topic_tags` in social/ads.json, tags that match what the video is about (The Text: #relationship #cheating
+// #loyalty #school #girl, the owner's own set). Those go on every platform in place of the study bank tags, and
+// tag_set/tag_count tests skip those posts. Study-content ads keep the bank's study tags.
+function topicTags(ad) {
+  return Array.isArray(ad?.topic_tags) ? ad.topic_tags.map((t) => String(t).replace(/^#/, "").toLowerCase()).filter(Boolean) : [];
+}
+function pickTags(bank, platform, cfg, setting, ad) {
   const source = cfg.platforms[platform].tag_source;
+  const topic = topicTags(ad);
+  if (topic.length) return { tags: topic, source: "topic" };
   let pool = bankTags(bank, source);
   if (!pool.length && platform === "twitter") pool = bankTags(bank, "instagram");
   const n = Number(setting.tag_count);
@@ -660,7 +671,7 @@ const VOICELESS = new Set(["none", "demo_only"]);
 // New trend ads (social/trend-ads.json) only post once approved: the first batch needs the owner's "approve"; after a
 // batch has been approved (first_batch_approved), later ads that pass the checklist may post (owner, 2026-12-06).
 function trendAdOk(tj, t) {
-  return Boolean(t.checklist_ok && t.status !== "retired" && (t.approved || (tj.first_batch_approved && t.batch !== 1)));
+  return Boolean(t.checklist_ok && t.status !== "retired" && (t.approved || tj.all_ads_approved || (tj.first_batch_approved && t.batch !== 1)));
 }
 async function cmdPlan(log, bank, allAds, ranking) {
   const tj = readJson(TREND_ADS, { ads: [] });
@@ -724,7 +735,9 @@ async function cmdPlan(log, bank, allAds, ranking) {
         variable = "video";
         variant = `${vr.change_type}:${vr.id}`;
       } else if (isExp) {
-        const e = pickExperiment(log, platform, rand, usedToday);
+        // an ad with topic tags can't test a tag setting: skip tag_set/tag_count for it
+        const skipTags = topicTags(ad).length ? new Set([...usedToday, ...["tag_set", "tag_count"].flatMap((v) => [...(variableValues(log, platform, v) || []), ...(cfg.platforms[platform].queued_experiments || []).filter((q) => q.variable === v).map((q) => q.value)].map((val) => `${v}=${val}`))]) : usedToday;
+        const e = pickExperiment(log, platform, rand, skipTags);
         if (e) {
           variable = e.v;
           variant = e.val;
@@ -742,7 +755,7 @@ async function cmdPlan(log, bank, allAds, ranking) {
       setting.slot = slot;
       slotsUsed.add(setting.slot);
       const when = zonedToUtc(date, setting.slot);
-      const { tags, source } = pickTags(bank, platform, cfg, setting);
+      const { tags, source } = pickTags(bank, platform, cfg, setting, ad);
       if (!tags.length) {
         results.push({ platform, skipped: `no bank tags for ${source}` });
         continue;
@@ -771,7 +784,7 @@ async function cmdPlan(log, bank, allAds, ranking) {
       };
       if (platform !== "twitter") body.firstComment = { comment: firstComment(platform, ad) };
       if (platform === "youtube") {
-        const ytTags = [...new Set([...tags, ...youtubeKeywords(bank)])];
+        const ytTags = [...new Set(source === "topic" ? tags : [...tags, ...youtubeKeywords(bank)])]; // study keywords only on study ads
         while (ytTags.join(",").length > 450) ytTags.pop(); // YouTube allows 500 characters of tags
         body.youTubeOptions = { title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: ytTags };
       }
@@ -1704,6 +1717,56 @@ async function cmdCancel(log) {
   console.log(`cancelled ${p.platform} ${p.video} (${p.scheduled_for}): ${p.deleted_why}`);
 }
 
+// Re-create our scheduled posts whose ad now carries topic tags (Ayrshare can't edit TikTok or Instagram text): the same
+// video goes out at the same time with the topic tags and today's first comment; only once the new post is accepted is
+// the old one cancelled (if that fails, the new one is removed again, so nothing posts twice).
+//   node scripts/social/autoposter.mjs retag [--dry] [--platforms a,b]
+async function cmdRetag(log, ads) {
+  const only = args.platforms ? String(args.platforms).split(",") : null;
+  const out = [];
+  for (const p of [...log.posts]) {
+    if (p.status !== "scheduled" || !p.ayrshare_id || new Date(p.scheduled_for).getTime() < Date.now() + 20 * 60000) continue;
+    if (only && !only.includes(p.platform)) continue;
+    const ad = ads.find((a) => a.id === p.video);
+    const tags = topicTags(ad);
+    if (!tags.length || tags.join(" ") === (p.tags || []).join(" ")) continue;
+    const oldLine = (p.tags || []).map((t) => "#" + t).join(" ");
+    if (!oldLine || !String(p.caption).endsWith(oldLine)) {
+      out.push({ platform: p.platform, video: p.video, skipped: "caption doesn't end in its tags" });
+      continue;
+    }
+    const caption = p.caption.slice(0, -oldLine.length) + tags.map((t) => "#" + t).join(" ");
+    const body = { post: caption, platforms: [p.platform], mediaUrls: [p.video_url], scheduleDate: p.scheduled_for, idempotencyKey: `unspool-retag-${p.ayrshare_id}`, notes: `autoposter retag ${p.variant_id || p.video}` };
+    if (p.platform !== "twitter") body.firstComment = { comment: firstComment(p.platform, ad) };
+    if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags };
+    if (p.platform === "instagram") body.instagramOptions = { shareReelsFeed: true };
+    if (p.platform === "facebook") body.faceBookOptions = { reels: true, title: p.title };
+    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public" };
+    if (args.dry) {
+      out.push({ dry: true, platform: p.platform, video: p.video, at: p.scheduled_for, caption, first_comment: body.firstComment?.comment });
+      continue;
+    }
+    const r = await api("POST", "/post", body, [p.platform]);
+    if (!r.id || !(r.status === "scheduled" || r.status === "success")) {
+      out.push({ platform: p.platform, video: p.video, error: r.errors || r.message || r, kept: p.ayrshare_id });
+      continue;
+    }
+    const d = await api("DELETE", "/post", { id: p.ayrshare_id }, [p.platform]);
+    if (!(d.status === "success" || /deleted/i.test(JSON.stringify(d)))) {
+      await api("DELETE", "/post", { id: r.id }, [p.platform]);
+      out.push({ platform: p.platform, video: p.video, error: `couldn't cancel the old post: ${JSON.stringify(d).slice(0, 200)}`, kept: p.ayrshare_id });
+      continue;
+    }
+    log.posts.push({ ...p, caption, tags, tag_source: "topic", ayrshare_id: r.id, status: "scheduled", created_at: nowIso(), retag_of: p.ayrshare_id });
+    Object.assign(p, { status: "deleted", deleted_at: nowIso(), deleted_why: `re-created with topic tags as ${r.id}` });
+    for (const q of log.config.queued_ads || []) for (const [pl, id] of Object.entries(q.done || {})) if (id === p.ayrshare_id) q.done[pl] = r.id;
+    out.push({ platform: p.platform, video: p.video, at: p.scheduled_for, old: p.ayrshare_id, new: r.id, tags: tags.join(" ") });
+  }
+  const done = out.filter((o) => o.new);
+  if (done.length) (log.decisions ||= []).push({ at: nowIso(), kind: "tags", decision: `re-created ${done.length} scheduled posts with topic tags`, why: "their ads now carry topic_tags (social/ads.json)" });
+  console.log(JSON.stringify(out, null, 1));
+}
+
 // ---------- main ----------
 async function main() {
   const log = readJson(LOG, defaultLog());
@@ -1748,6 +1811,7 @@ async function main() {
     case "plan": run.result = await cmdPlan(log, bank, ads, readJson(RANKING, null)); break;
     case "sync": await cmdSync(log); break;
     case "cancel": await cmdCancel(log); break;
+    case "retag": await cmdRetag(log, ads); if (args.dry) return; break;
     case "collect": await cmdCollect(log); break;
     case "snapshot": await cmdSnapshot(log); break;
     case "comments": await cmdComments(log, ads); return; // read-only
@@ -1780,7 +1844,7 @@ async function main() {
       break;
     }
     default:
-      console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 26).join("\n"));
+      console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 27).join("\n"));
       return;
   }
   if (cmd !== "plan" || !args.dry) {

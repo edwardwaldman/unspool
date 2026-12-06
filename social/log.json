@@ -18,11 +18,13 @@
   "platforms": {
    "tiktok": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 5,
     "default_slots": [
      "07:00",
+     "12:30",
      "16:00",
-     "21:00"
+     "19:00",
+     "21:30"
     ],
     "tag_source": "tiktok",
     "queued_experiments": [
@@ -33,44 +35,47 @@
       "why": "owner asked to test #studymotivation on TikTok (2026-12-06); 5 organic 50K+ TikToks from 3 creators carry it"
      }
     ],
-    "max_per_day": 5,
-    "target_per_day": 3
+    "max_per_day": 6,
+    "target_per_day": 5
    },
    "instagram": {
     "enabled": true,
-    "per_day": 2,
+    "per_day": 3,
     "default_slots": [
      "07:30",
+     "12:30",
      "19:30"
     ],
     "tag_source": "instagram",
-    "max_per_day": 3,
-    "target_per_day": 2,
+    "max_per_day": 4,
+    "target_per_day": 3,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
     "link_checked_at": "2026-12-06T09:18:46.588Z"
    },
    "youtube": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 4,
     "default_slots": [
      "06:30",
+     "12:00",
      "15:30",
      "19:30"
     ],
     "tag_source": "youtube",
-    "max_per_day": 4,
-    "target_per_day": 3
+    "max_per_day": 5,
+    "target_per_day": 4
    },
    "facebook": {
     "enabled": true,
-    "per_day": 2,
+    "per_day": 3,
     "default_slots": [
+     "12:30",
      "16:30",
      "22:30"
     ],
     "tag_source": "instagram",
-    "max_per_day": 3,
-    "target_per_day": 2
+    "max_per_day": 4,
+    "target_per_day": 3
    },
    "twitter": {
     "enabled": false,
@@ -172,7 +177,7 @@
     "why": "the owner's 3D-character experiment ad: post it on every platform as soon as there is room",
     "added_at": "2026-12-06T10:53:08.721Z",
     "done": {
-     "tiktok": "rJ5EoRnVVtICzicCNpvt"
+     "tiktok": "7edw6ipsSEgO8rihpBMf"
     }
    }
   ]
@@ -823,9 +828,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "ZzcIpBSZdMdoEJVGJhk7",
-   "created_at": "2026-12-06T09:44:44.503Z"
+   "created_at": "2026-12-06T09:44:44.503Z",
+   "deleted_at": "2026-12-06T14:49:40.792Z",
+   "deleted_why": "re-created with topic tags as GHVWfEzo3pZRa3Clfyus"
   },
   {
    "plan_date": "2026-12-06",
@@ -862,9 +869,11 @@
    "series": "the-essay",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "2rT8jeDnJc9R9MXVVm3Q",
-   "created_at": "2026-12-06T09:44:45.216Z"
+   "created_at": "2026-12-06T09:44:45.216Z",
+   "deleted_at": "2026-12-06T14:46:57.640Z",
+   "deleted_why": "held: the owner said the voice was choppy (word-by-word edit); re-voicing with one clean ElevenLabs take"
   },
   {
    "plan_date": "2026-12-06",
@@ -942,9 +951,11 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "rX36hdUJqhPIoYwSnVbB",
-   "created_at": "2026-12-06T10:25:03.880Z"
+   "created_at": "2026-12-06T10:25:03.880Z",
+   "deleted_at": "2026-12-06T14:49:41.685Z",
+   "deleted_why": "re-created with topic tags as kgM52P8E8pm2U3JVORmM"
   },
   {
    "plan_date": "2026-12-06",
@@ -981,9 +992,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "vQufowA9QrFPVVdpAQM1",
-   "created_at": "2026-12-06T10:25:05.272Z"
+   "created_at": "2026-12-06T10:25:05.272Z",
+   "deleted_at": "2026-12-06T14:46:57.358Z",
+   "deleted_why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
   },
   {
    "plan_date": "2026-12-06",
@@ -1059,9 +1072,11 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "uHQh6gHcyEc78yFHig0x",
-   "created_at": "2026-12-06T10:25:07.919Z"
+   "created_at": "2026-12-06T10:25:07.919Z",
+   "deleted_at": "2026-12-06T14:49:42.374Z",
+   "deleted_why": "re-created with topic tags as wlrrJL4C6MGthTxos8WK"
   },
   {
    "plan_date": "2026-12-06",
@@ -1098,9 +1113,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "rGB6Qi4ITEupVtE6ZmML",
-   "created_at": "2026-12-06T10:25:10.417Z"
+   "created_at": "2026-12-06T10:25:10.417Z",
+   "deleted_at": "2026-12-06T14:46:56.732Z",
+   "deleted_why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
   },
   {
    "plan_date": "2026-12-06",
@@ -1137,9 +1154,11 @@
    "series": "the-text",
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "LyA2ThDRQYhvGzShWNyE",
-   "created_at": "2026-12-06T10:25:11.120Z"
+   "created_at": "2026-12-06T10:25:11.120Z",
+   "deleted_at": "2026-12-06T14:49:43.111Z",
+   "deleted_why": "re-created with topic tags as tXkhHoHQwAPcL9442pGY"
   },
   {
    "plan_date": "2026-12-06",
@@ -1176,9 +1195,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "tbnvNsp7A7ScxkP2djVy",
-   "created_at": "2026-12-06T10:25:12.415Z"
+   "created_at": "2026-12-06T10:25:12.415Z",
+   "deleted_at": "2026-12-06T14:46:57.015Z",
+   "deleted_why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
   },
   {
    "plan_date": "2026-12-06",
@@ -1215,9 +1236,11 @@
    "series": "the-text",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "mdm5Jb08PYIrlBZsRMPX",
-   "created_at": "2026-12-06T10:25:14.123Z"
+   "created_at": "2026-12-06T10:25:14.123Z",
+   "deleted_at": "2026-12-06T14:49:43.655Z",
+   "deleted_why": "re-created with topic tags as kgkGQ0rvndqRP2dybbAI"
   },
   {
    "plan_date": "2026-12-06",
@@ -1293,9 +1316,257 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "rJ5EoRnVVtICzicCNpvt",
-   "created_at": "2026-12-06T10:53:10.213Z"
+   "created_at": "2026-12-06T10:53:10.213Z",
+   "deleted_at": "2026-12-06T14:49:44.617Z",
+   "deleted_why": "re-created with topic tags as 7edw6ipsSEgO8rihpBMf"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "23:30",
+   "scheduled_for": "2026-12-07T04:30:00Z",
+   "video": "hypergamy",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-hypergamy.mp4",
+   "caption": "hypergamy explained in 15 seconds 📊 what do you think?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#hypergamy #hypergamytok #realatable #foryoupage #fyp",
+   "title": "Hypergamy, Explained",
+   "tags": [
+    "hypergamy",
+    "hypergamytok",
+    "realatable",
+    "foryoupage",
+    "fyp"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:30"
+   },
+   "variable_tested": "slot",
+   "variant": "23:30",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "tested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "GHVWfEzo3pZRa3Clfyus",
+   "created_at": "2026-12-06T14:49:40.791Z",
+   "retag_of": "ZzcIpBSZdMdoEJVGJhk7"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-06T21:00:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇 turn your notes into study reels at unspool.cc #relationship #cheating #loyalty #school #girl",
+   "title": null,
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "kgM52P8E8pm2U3JVORmM",
+   "created_at": "2026-12-06T14:49:41.685Z",
+   "retag_of": "rX36hdUJqhPIoYwSnVbB"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-07T00:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #relationship #cheating #loyalty #school #girl",
+   "title": null,
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "wlrrJL4C6MGthTxos8WK",
+   "created_at": "2026-12-06T14:49:42.374Z",
+   "retag_of": "uHQh6gHcyEc78yFHig0x"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-07T00:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#relationship #cheating #loyalty #school #girl",
+   "title": "The Text · Part 3: you walked away. Then she texted.",
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "tXkhHoHQwAPcL9442pGY",
+   "created_at": "2026-12-06T14:49:43.111Z",
+   "retag_of": "LyA2ThDRQYhvGzShWNyE"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-07T03:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#relationship #cheating #loyalty #school #girl",
+   "title": "most of you said walk away 😳 so I did.",
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "kgkGQ0rvndqRP2dybbAI",
+   "created_at": "2026-12-06T14:49:43.655Z",
+   "retag_of": "mdm5Jb08PYIrlBZsRMPX"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-06T17:30:00Z",
+   "video": "future-girl-recall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9085032f6ee8fcdbac33c735682ee3330bf424bd/brand/social/unspool-ad-future-girl-recall.mp4",
+   "caption": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) · 3D character by FERUL (CGTrader) turn your notes into study reels at unspool.cc #studytips #studyhacks #memory #3danimation #animegirl",
+   "title": null,
+   "tags": [
+    "studytips",
+    "studyhacks",
+    "memory",
+    "3danimation",
+    "animegirl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's 3D-character experiment ad: post it on every platform as soon as there is room",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "7edw6ipsSEgO8rihpBMf",
+   "created_at": "2026-12-06T14:49:44.617Z",
+   "retag_of": "rJ5EoRnVVtICzicCNpvt"
   }
  ],
  "comments": {
@@ -1579,6 +1850,105 @@
     "action": "ignored",
     "reason": "empty comment (sticker or GIF only), nothing to answer",
     "at": "2026-12-06T09:52:22.602Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "Ugwo3pSRi_4mTsvQd3h4AaABAg",
+    "action": "replied",
+    "reply": "B gang 📸 part 4 soon",
+    "at": "2026-12-06T14:48:06.641Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgwLStw_7X5tw4TJnQp4AaABAg",
+    "action": "replied",
+    "reply": "say less 👀 the receipts are ready",
+    "at": "2026-12-06T14:48:07.463Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17943690495408412",
+    "action": "replied",
+    "reply": "Ha, doing both is a bold move 😄 We can only pick one path for Part 4 though, so which comes first: A (report him) or B (post the proof)? Most-voted path becomes the next part.",
+    "note": "sent by the 14:38Z comment run, whose push failed; recorded here so it isn't answered twice",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18140792536732011",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18022803926976064",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18093968873267020",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18448511083183849",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18120506375164855",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18144588817639865",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18025688330954491",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18084852938741788",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18133577474489565",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18351435724286890",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17983315373915565",
+    "action": "ignored",
+    "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
+    "at": "2026-12-06T14:40:06Z"
    }
   ]
  },
@@ -1911,6 +2281,34 @@
   {
    "at": "2026-12-06T10:53:08.830Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-06T14:46:56.175Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T14:46:56.855Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T14:46:57.139Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T14:46:57.485Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T14:48:05.938Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T14:48:06.754Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T14:49:39.569Z",
+   "command": "retag"
   }
  ],
  "manual_matches": {
@@ -3091,6 +3489,60 @@
    "kind": "ad",
    "decision": "future-girl-recall added (experiment ad, 3D character by FERUL) and queued on TikTok, YouTube, Instagram and Facebook",
    "why": "the owner supplied the character and asked for an experiment ad; it passed the brand/ads/README.md checks"
+  },
+  {
+   "at": "2026-12-06T14:44:09.636Z",
+   "kind": "tags",
+   "decision": "topic tags: story ads and non-study explainers post with tags that match the video (topic_tags in social/ads.json) on every platform; The Text and hypergamy use the owner's own sets",
+   "why": "the owner pointed out their #relationship #cheating tags; their topic-tagged posts beat our study-tagged ones (Part 2 slap 680 views and 7 comments vs 321/323; hypergamy 2,713)"
+  },
+  {
+   "at": "2026-12-06T14:44:09.636Z",
+   "kind": "approval",
+   "decision": "all ads approved: new ads post once they pass the checklist, no approval email",
+   "why": "the owner: \"I approve all ads\""
+  },
+  {
+   "at": "2026-12-06T14:44:09.636Z",
+   "kind": "volume",
+   "decision": "per day: TikTok 3 → 5, YouTube 3 → 4, Instagram 2 → 3, Facebook 2 → 3 (max 6/5/4/4)",
+   "why": "the owner: \"you can be more aggressive with posting\""
+  },
+  {
+   "at": "2026-12-06T14:46:56.732Z",
+   "kind": "post",
+   "decision": "cancelled instagram teen-sleep-clock at 2026-12-06T17:30:00Z",
+   "why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
+  },
+  {
+   "at": "2026-12-06T14:46:57.015Z",
+   "kind": "post",
+   "decision": "cancelled youtube teen-sleep-clock at 2026-12-06T20:30:00Z",
+   "why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
+  },
+  {
+   "at": "2026-12-06T14:46:57.358Z",
+   "kind": "post",
+   "decision": "cancelled tiktok teen-sleep-clock at 2026-12-07T02:00:00Z",
+   "why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
+  },
+  {
+   "at": "2026-12-06T14:46:57.640Z",
+   "kind": "post",
+   "decision": "cancelled facebook the-essay-part-3b at 2026-12-06T21:30:00Z",
+   "why": "held: the owner said the voice was choppy (word-by-word edit); re-voicing with one clean ElevenLabs take"
+  },
+  {
+   "at": "2026-12-06T14:48:34.278Z",
+   "kind": "comments",
+   "decision": "replaced the two YouTube vote replies on The Essay Part 3b (\"Counting that as a vote for B...\", \"B it is, vote noted!...\") with short human ones, and re-posted the poll comment without its broken link",
+   "why": "the owner: \"these aren't right\"; the replies read like a bot and the link in the poll comment had swallowed the closing bracket"
+  },
+  {
+   "at": "2026-12-06T14:49:44.617Z",
+   "kind": "tags",
+   "decision": "re-created 6 scheduled posts with topic tags",
+   "why": "their ads now carry topic_tags (social/ads.json)"
   }
  ]
 }
