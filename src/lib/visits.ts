@@ -272,7 +272,9 @@ export async function visitById(id: string) {
 function startSplit(visits: VisitRow[]) {
   const counts = { file: 0, photo: 0, topic: 0, paste: 0 };
   const week = { file: 0, photo: 0, topic: 0, paste: 0 };
+  const day = { file: 0, photo: 0, topic: 0, paste: 0 };
   const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
+  const dayAgo = new Date(Date.now() - 864e5).toISOString();
   for (const v of visits) {
     for (const e of v.events) {
       if (e.name !== "upload_started") continue;
@@ -280,9 +282,10 @@ function startSplit(visits: VisitRow[]) {
       const kind = d === "prompt" ? "topic" : d === "paste" ? "paste" : /^(jpe?g|png|webp|heic|gif)$/.test(d) ? "photo" : "file";
       counts[kind] += 1;
       if (v.started_at >= weekAgo) week[kind] += 1;
+      if (v.started_at >= dayAgo) day[kind] += 1;
     }
   }
-  return { last90: counts, last7: week };
+  return { last90: counts, last7: week, last1: day };
 }
 
 export type DeviceCounts = { people: number; kinds: [string, number][]; systems: [string, number][]; browsers: [string, number][] };

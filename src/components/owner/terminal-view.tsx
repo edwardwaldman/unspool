@@ -72,8 +72,28 @@ function Bars({ rows }: { rows: [string, number][] }) {
   );
 }
 
+type Range = 1 | 7 | 30;
+const RANGES: Range[] = [1, 7, 30];
+
 export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: () => void; onRefresh: () => Promise<void> | void }) {
   const [now, setNow] = useState(() => Date.now());
+  // The time window every panel uses: 1 day (by hour), 7 or 30 days (by day). Remembered in this browser.
+  const [range, setRangeState] = useState<Range>(() => {
+    try {
+      const r = Number(window.localStorage.getItem("unspool_terminal_range"));
+      return r === 1 || r === 7 || r === 30 ? r : 1;
+    } catch {
+      return 1;
+    }
+  });
+  const setRange = (r: Range) => {
+    setRangeState(r);
+    try {
+      window.localStorage.setItem("unspool_terminal_range", String(r));
+    } catch {
+      // storage blocked: not remembered
+    }
+  };
   const [refreshedAt, setRefreshedAt] = useState(() => Date.now());
   useEffect(() => {
     const tick = window.setInterval(() => setNow(Date.now()), 1000);
@@ -87,7 +107,13 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
     return () => window.clearInterval(t);
   }, [onRefresh]);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onExit();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onExit();
+      // 1, 7 and 3 switch the window (1 day, 7 days, 30 days)
+      else if (e.key === "1") setRangeState(1);
+      else if (e.key === "7") setRangeState(7);
+      else if (e.key === "3") setRangeState(30);
+    };
     window.addEventListener("keydown", onKey);
     const html = document.documentElement;
     const before = html.style.overflow;
@@ -101,30 +127,37 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
   const today = dayOf(new Date(now).toISOString());
   const others: Account[] = data.accounts.filter((a) => !a.owner);
   const signupsToday = others.filter((a) => a.joined && dayOf(a.joined) === today).length;
-  const weekAgo = now - 7 * 864e5;
-  const signups7 = others.filter((a) => a.joined && Date.parse(a.joined) >= weekAgo).length;
   const daily = data.daily ?? [];
   const visitorsToday = daily.find((d) => d.day === today)?.visitors ?? 0;
   const last30 = Array.from({ length: 30 }, (_, i) => dayOf(new Date(now - (29 - i) * 864e5).toISOString()));
   const byDay = new Map(daily.map((d) => [d.day, d.visitors]));
   const signupByDay = new Map<string, number>();
   for (const a of others) if (a.joined) signupByDay.set(dayOf(a.joined), (signupByDay.get(dayOf(a.joined)) ?? 0) + 1);
-  const visitors7 = last30.slice(-7).reduce((t, d) => t + (byDay.get(d) ?? 0), 0);
   const hourKeys = Array.from({ length: 24 }, (_, i) => new Date(Math.floor((now - (23 - i) * 3600e3) / 3600e3) * 3600e3).toISOString());
   const byHour = new Map((data.hourly ?? []).map((h) => [h.hour, h.visitors]));
   const hourVals = hourKeys.map((k) => byHour.get(k) ?? 0);
   const signupHourVals = hourKeys.map((k) => others.filter((a) => a.joined && Date.parse(a.joined) >= Date.parse(k) && Date.parse(a.joined) < Date.parse(k) + 3600e3).length);
 
+  const cutoff = now - range * 864e5;
+  const inRange = (iso: string) => Date.parse(iso) >= cutoff;
+  const label = range === 1 ? "24h" : `${range}d`;
+  const visitorsRange = range === 1 ? hourVals.reduce((a, b) => a + b, 0) : last30.slice(-range).reduce((t, d) => t + (byDay.get(d) ?? 0), 0);
+  const signupsRange = others.filter((a) => a.joined && inRange(a.joined)).length;
+  const trafficV = range === 1 ? hourVals : last30.slice(-range).map((d) => byDay.get(d) ?? 0);
+  const trafficS = range === 1 ? signupHourVals : last30.slice(-range).map((d) => signupByDay.get(d) ?? 0);
+  const trafficFrom = range === 1 ? hhmm(hourKeys[0]) : last30[30 - range].slice(5);
   const ext = data.visits.external;
-  const recent: Visit[] = ext?.recent ?? [];
-  const arrivals: Arrival[] = data.arrivals ?? [];
-  const newestSignups = [...others].filter((a) => a.joined).sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 13);
+  const recent: Visit[] = (ext?.recent ?? []).filter((v) => inRange(v.at));
+  const arrivals: Arrival[] = (data.arrivals ?? []).filter((a) => inRange(a.at));
+  const newestSignups = [...others].filter((a) => a.joined && inRange(a.joined)).sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 13);
   const videos: VideoRow[] = (data.social?.videos ?? []).filter((v) => v.source === "autoposter");
   const upcoming = videos.filter((v) => v.status === "upcoming" || v.status === "scheduled").sort((a, b) => a.at.localeCompare(b.at));
-  const posted = videos.filter((v) => v.status === "posted");
+  const posted = videos.filter((v) => v.status === "posted" && inRange(v.at));
   const failedPosts = videos.filter((v) => !["posted", "upcoming", "scheduled"].includes(v.status));
-  const dev: DeviceCounts | undefined = data.devices?.last7;
-  const starts = data.starts?.last7;
+  // Devices and upload starts come in 1, 7 and 90 day buckets: the 30 day view shows the 90 day one (labelled so).
+  const dev: DeviceCounts | undefined = range === 1 ? data.devices?.last1 ?? data.devices?.last7 : range === 7 ? data.devices?.last7 : data.devices?.last90;
+  const starts = range === 1 ? data.starts?.last1 ?? data.starts?.last7 : range === 7 ? data.starts?.last7 : data.starts?.last90;
+  const bucket = range === 30 ? "90d" : label;
   const docs: Doc[] = data.documents.slice(0, 9);
   const failedDocs = data.documents.filter((d) => d.status === "failed").length;
   const clockLocal = new Date(now).toLocaleTimeString(undefined, { hour12: false });
@@ -141,6 +174,20 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           owner@unspool<span className="text-[#c8ffd4]">:~$</span> dashboard --live
         </span>
         <span className="text-[#3d8a52]">build {data.build.slice(0, 7)}</span>
+        <span className="flex items-center gap-1" role="tablist" aria-label="Time window">
+          {RANGES.map((r) => (
+            <button
+              key={r}
+              type="button"
+              role="tab"
+              aria-selected={range === r}
+              onClick={() => setRange(r)}
+              className={`border px-1.5 py-0.5 ${range === r ? "border-[#5fd27a] bg-[#5fd27a] font-bold text-[#030604]" : "border-[#1d3b25] text-[#6fae80] hover:text-[#c8ffd4]"}`}
+            >
+              {r === 1 ? "1d" : `${r}d`}
+            </button>
+          ))}
+        </span>
         <span className="ml-auto text-[#3d8a52]">{date}</span>
         <span className="text-[18px] font-bold tabular-nums text-[#c8ffd4]" data-testid="terminal-clock">
           {clockLocal}
@@ -162,39 +209,28 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           <Kv k="comped" v={data.stats.comped} />
           <Kv k="documents" v={data.stats.documents} />
           <Kv k="ready reels" v={data.stats.readyReels} />
-          <Kv k="visitors today" v={visitorsToday} />
-          <Kv k="sign-ups today" v={signupsToday} tone="text-[#e9ff70]" />
-          <Kv k="visitors 7d" v={visitors7} />
-          <Kv k="sign-ups 7d" v={signups7} />
+          <Kv k={`visitors ${label}`} v={visitorsRange} />
+          <Kv k={`sign-ups ${label}`} v={signupsRange} tone="text-[#e9ff70]" />
+          <Kv k="visitors today (ET)" v={visitorsToday} />
+          <Kv k="sign-ups today (ET)" v={signupsToday} />
           <Kv k="checkout 90d" v={`${ext?.stats.pressedCheckout ?? 0} (${ext?.stats.pressedPct ?? 0}% of offer)`} />
         </Box>
 
-        <Box title="Traffic" right="green = visitors · blue = sign-ups" className="col-span-2">
-          <div className="text-[#6fae80]">last 24h, by hour</div>
-          <Spark values={hourVals} color="#5fd27a" />
-          <div className="mt-0.5" />
-          <Spark values={signupHourVals} color="#7ad7ff" h={16} />
-          <div className="mb-1 flex justify-between text-[10px] text-[#3d8a52]">
-            <span>{hhmm(hourKeys[0])}</span>
+        <Box title={`Traffic ${label}`} right="green = visitors · blue = sign-ups" className="col-span-2">
+          <div className="text-[#6fae80]">{range === 1 ? "last 24 hours, by hour" : `last ${range} days, by day (Eastern)`}</div>
+          <Spark values={trafficV} color="#5fd27a" h={78} />
+          <div className="mt-1" />
+          <Spark values={trafficS} color="#7ad7ff" h={34} />
+          <div className="mt-0.5 flex justify-between text-[10px] text-[#3d8a52]">
+            <span>{trafficFrom}</span>
             <span>
-              {hourVals.reduce((a, b) => a + b, 0)} visitors · {signupHourVals.reduce((a, b) => a + b, 0)} sign-ups
+              {trafficV.reduce((a, b) => a + b, 0)} visitors · {trafficS.reduce((a, b) => a + b, 0)} sign-ups · peak {Math.max(0, ...trafficV)}/{range === 1 ? "h" : "day"}
             </span>
             <span>now</span>
           </div>
-          <div className="text-[#6fae80]">last 30 days</div>
-          <Spark values={last30.map((d) => byDay.get(d) ?? 0)} color="#5fd27a" />
-          <div className="mt-0.5" />
-          <Spark values={last30.map((d) => signupByDay.get(d) ?? 0)} color="#7ad7ff" h={16} />
-          <div className="flex justify-between text-[10px] text-[#3d8a52]">
-            <span>{last30[0].slice(5)}</span>
-            <span>
-              {last30.reduce((t, d) => t + (byDay.get(d) ?? 0), 0)} visitors · {last30.reduce((t, d) => t + (signupByDay.get(d) ?? 0), 0)} sign-ups
-            </span>
-            <span>{today.slice(5)}</span>
-          </div>
         </Box>
 
-        <Box title="Newest sign-ups" right="where from">
+        <Box title={`Sign-ups ${label}`} right="where from">
           {newestSignups.map((a) => (
             <div key={a.id} className="flex gap-2 whitespace-nowrap">
               <span className="text-[#3d8a52]">{mdhm(a.joined)}</span>
@@ -202,10 +238,10 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
               <span className="truncate text-[#6fae80]">{mask(a.email)}</span>
             </div>
           ))}
-          {!newestSignups.length && <div className="text-[#3d8a52]">none yet</div>}
+          {!newestSignups.length && <div className="text-[#3d8a52]">none in this window</div>}
         </Box>
 
-        <Box title="Live visits" right={`${recent.length} recent`} className="col-span-2">
+        <Box title={`Visits ${label}`} right={`${recent.length} of the newest 80`} className="col-span-2">
           {recent.slice(0, 13).map((v) => {
             const last = v.events.filter((e) => !["open", "close", "idle", "page"].includes(e.name)).slice(-3).map((e) => e.name.replace(/_/g, " ")).join(" › ");
             return (
@@ -221,7 +257,7 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           })}
         </Box>
 
-        <Box title="Arrivals" right="channel">
+        <Box title={`Arrivals ${label}`} right="channel">
           {arrivals.slice(0, 13).map((a, i) => (
             <div key={i} className="flex gap-2 whitespace-nowrap">
               <span className="text-[#3d8a52]">{hhmm(a.at)}</span>
@@ -231,7 +267,7 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           ))}
         </Box>
 
-        <Box title="Where they stop" right={`${data.beforeSignup.visits} · med ${stay(data.beforeSignup.medianStay)}`}>
+        <Box title="Where they stop 90d" right={`${data.beforeSignup.visits} · med ${stay(data.beforeSignup.medianStay)}`}>
           <Kv k="left at once" v={data.beforeSignup.leftAtOnce} />
           {data.beforeSignup.stops.map((s) => (
             <Kv key={s.key} k={s.label.length > 30 ? `${s.label.slice(0, 29)}…` : s.label} v={s.count} />
@@ -242,7 +278,12 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           {(data.social?.platforms ?? []).map((p) => (
             <Kv key={p.platform} k={`${NAME[p.platform] ?? p.platform} ${p.posts}p`} v={`${p.visits} visits · ${p.signups} su`} />
           ))}
-          <div className="mt-1 text-[#6fae80]">next up</div>
+          <div className="mt-1 flex justify-between text-[#6fae80]">
+            <span>next up</span>
+            <a href="/owner/schedule" className="text-[#7ad7ff] hover:underline">
+              schedule ↗
+            </a>
+          </div>
           {upcoming.slice(0, 4).map((v, i) => (
             <div key={i} className="flex gap-2 whitespace-nowrap">
               <span className="text-[#3d8a52]">{mdhm(v.at)}</span>
@@ -261,13 +302,13 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           ))}
         </Box>
 
-        <Box title="Devices 7d" right={`${dev?.people ?? 0} people`}>
+        <Box title={`Devices ${bucket}`} right={`${dev?.people ?? 0} people`}>
           {dev && <Bars rows={dev.kinds} />}
           <div className="mt-1" />
           {dev && <Bars rows={dev.browsers.slice(0, 3)} />}
         </Box>
 
-        <Box title="Uploads" right={`${failedDocs ? `${failedDocs} failed · ` : ""}starts 7d`}>
+        <Box title={`Uploads ${bucket}`} right={`${failedDocs ? `${failedDocs} failed · ` : ""}how they start`}>
           {starts && (
             <Bars
               rows={[

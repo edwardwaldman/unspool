@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { TerminalView } from "./terminal-view";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -46,7 +47,7 @@ export type Data = {
   visits: Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number }; recent: Visit[] }>;
   addresses: Address[];
   beforeSignup: BeforeSignup;
-  starts?: { last90: StartCounts; last7: StartCounts };
+  starts?: { last90: StartCounts; last7: StartCounts; last1?: StartCounts };
   devices?: { last90: DeviceCounts; last7: DeviceCounts; last1?: DeviceCounts };
   social?: SocialData;
   daily?: { day: string; visitors: number }[];
@@ -352,6 +353,9 @@ export function OwnerPanel() {
       <div className="flex items-baseline justify-between gap-2">
         <h1 className="font-display text-[34px] leading-none">Owner</h1>
         <div className="flex gap-2">
+          <Link href="/owner/schedule" className="btn-secondary px-4 py-2 text-[14px]" data-testid="schedule-link">
+            Ad schedule
+          </Link>
           <button type="button" onClick={() => setTerminalMode(true)} className="btn-secondary hidden px-4 py-2 font-mono text-[14px] lg:inline-flex" data-testid="terminal-toggle">
             &gt;_ Terminal
           </button>
@@ -769,7 +773,12 @@ function VideosTable({ videos }: { videos: VideoRow[] }) {
   const sum = (k: keyof VideoMetrics) => posted.reduce((t, v) => t + (v.metrics?.[k] ?? 0), 0);
   return (
     <section className="mt-8" data-testid="videos-table">
-      <h2 className="font-display text-[20px]">Videos and their stats</h2>
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-[20px]">Videos and their stats</h2>
+        <Link href="/owner/schedule" className="text-[13px] text-thread hover:underline">
+          Full ad schedule →
+        </Link>
+      </div>
       <p className="mt-1 text-[12.5px] leading-snug text-muted">
         Every video the autoposter has scheduled or posted, newest first, with its latest numbers (from the 6 h, 24 h, 48 h or 7 day check). Score is against that account&apos;s
         own average at the same check (1.0 = average). TikTok and YouTube can take a day or two to update, so early zeros are marked. Visits are from the card below.
