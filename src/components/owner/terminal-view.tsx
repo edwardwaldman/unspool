@@ -1,0 +1,304 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Account, Arrival, Data, DeviceCounts, Doc, VideoRow, Visit } from "./owner-panel";
+
+// The owner panel as one screen on a desktop: every section packed into a terminal-style grid, no page scroll, a live
+// clock, and a refresh every minute. Opened from the panel's "Terminal" button; Esc or "exit" goes back.
+
+const NAME: Record<string, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube", facebook: "Facebook", linkedin: "LinkedIn", twitter: "X" };
+const mask = (e: string) => e.replace(/^(.{1,2})[^@]*(@.*)$/, "$1***$2");
+const pad = (s: string | number, n: number) => String(s).padStart(n, " ");
+const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+const hhmm = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false });
+const mdhm = (iso: string) => `${new Date(iso).toLocaleDateString(undefined, { month: "2-digit", day: "2-digit" })} ${hhmm(iso)}`;
+const stay = (ms: number) => (ms < 60_000 ? `${Math.round(ms / 1000)}s` : `${Math.round(ms / 60_000)}m`);
+
+/** A full-width row of thin bars for a series (the tallest fills the height). */
+function Spark({ values, color, h = 30 }: { values: number[]; color: string; h?: number }) {
+  const max = Math.max(1, ...values);
+  const n = values.length;
+  return (
+    <svg viewBox={`0 0 ${n * 10} ${h}`} preserveAspectRatio="none" className="block w-full" style={{ height: h }} aria-hidden>
+      <line x1={0} x2={n * 10} y1={h - 0.5} y2={h - 0.5} stroke="#1d3b25" strokeWidth={1} />
+      {values.map((v, i) => {
+        const bh = v > 0 ? Math.max(1.5, (v / max) * (h - 2)) : 0;
+        return <rect key={i} x={i * 10 + 1.5} y={h - bh} width={7} height={bh} fill={color} />;
+      })}
+    </svg>
+  );
+}
+
+function Box({ title, right, className = "", children }: { title: string; right?: string; className?: string; children: React.ReactNode }) {
+  return (
+    <section className={`flex min-h-0 min-w-0 flex-col overflow-hidden border border-[#1d3b25] bg-[#060b08] ${className}`}>
+      <div className="flex shrink-0 items-center justify-between border-b border-[#1d3b25] bg-[#0b1710] px-2 py-0.5 text-[10.5px] uppercase tracking-[0.12em] text-[#5fd27a]">
+        <span>[ {title} ]</span>
+        {right && <span className="normal-case tracking-normal text-[#3d8a52]">{right}</span>}
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden px-2 py-1 text-[11.5px] leading-[1.45]">{children}</div>
+    </section>
+  );
+}
+
+/** "label ......... value" */
+function Kv({ k, v, tone = "" }: { k: string; v: string | number; tone?: string }) {
+  return (
+    <div className="flex gap-1 whitespace-nowrap">
+      <span className="text-[#6fae80]">{k}</span>
+      <span className="min-w-0 flex-1 overflow-hidden text-[#1f4a2b]">{"·".repeat(60)}</span>
+      <span className={tone || "text-[#c8ffd4]"}>{v}</span>
+    </div>
+  );
+}
+
+function Bars({ rows }: { rows: [string, number][] }) {
+  const total = rows.reduce((t, [, n]) => t + n, 0) || 1;
+  return (
+    <>
+      {rows.slice(0, 5).map(([label, n]) => {
+        const w = Math.round((n / total) * 14);
+        return (
+          <div key={label} className="flex gap-1.5 whitespace-nowrap">
+            <span className="w-[86px] truncate text-[#6fae80]">{label}</span>
+            <span className="text-[#5fd27a]">{"█".repeat(w)}</span>
+            <span className="text-[#1f4a2b]">{"░".repeat(14 - w)}</span>
+            <span className="text-[#c8ffd4]">{pad(n, 4)}</span>
+            <span className="text-[#3d8a52]">{pad(Math.round((n / total) * 100), 3)}%</span>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: () => void; onRefresh: () => Promise<void> | void }) {
+  const [now, setNow] = useState(() => Date.now());
+  const [refreshedAt, setRefreshedAt] = useState(() => Date.now());
+  useEffect(() => {
+    const tick = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(tick);
+  }, []);
+  // Fresh numbers every minute while it's open.
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      void Promise.resolve(onRefresh()).then(() => setRefreshedAt(Date.now()));
+    }, 60_000);
+    return () => window.clearInterval(t);
+  }, [onRefresh]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onExit();
+    window.addEventListener("keydown", onKey);
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      html.style.overflow = before;
+    };
+  }, [onExit]);
+
+  const today = dayOf(new Date(now).toISOString());
+  const others: Account[] = data.accounts.filter((a) => !a.owner);
+  const signupsToday = others.filter((a) => a.joined && dayOf(a.joined) === today).length;
+  const weekAgo = now - 7 * 864e5;
+  const signups7 = others.filter((a) => a.joined && Date.parse(a.joined) >= weekAgo).length;
+  const daily = data.daily ?? [];
+  const visitorsToday = daily.find((d) => d.day === today)?.visitors ?? 0;
+  const last30 = Array.from({ length: 30 }, (_, i) => dayOf(new Date(now - (29 - i) * 864e5).toISOString()));
+  const byDay = new Map(daily.map((d) => [d.day, d.visitors]));
+  const signupByDay = new Map<string, number>();
+  for (const a of others) if (a.joined) signupByDay.set(dayOf(a.joined), (signupByDay.get(dayOf(a.joined)) ?? 0) + 1);
+  const visitors7 = last30.slice(-7).reduce((t, d) => t + (byDay.get(d) ?? 0), 0);
+  const hourKeys = Array.from({ length: 24 }, (_, i) => new Date(Math.floor((now - (23 - i) * 3600e3) / 3600e3) * 3600e3).toISOString());
+  const byHour = new Map((data.hourly ?? []).map((h) => [h.hour, h.visitors]));
+  const hourVals = hourKeys.map((k) => byHour.get(k) ?? 0);
+  const signupHourVals = hourKeys.map((k) => others.filter((a) => a.joined && Date.parse(a.joined) >= Date.parse(k) && Date.parse(a.joined) < Date.parse(k) + 3600e3).length);
+
+  const ext = data.visits.external;
+  const recent: Visit[] = ext?.recent ?? [];
+  const arrivals: Arrival[] = data.arrivals ?? [];
+  const newestSignups = [...others].filter((a) => a.joined).sort((a, b) => b.joined.localeCompare(a.joined)).slice(0, 13);
+  const videos: VideoRow[] = (data.social?.videos ?? []).filter((v) => v.source === "autoposter");
+  const upcoming = videos.filter((v) => v.status === "upcoming" || v.status === "scheduled").sort((a, b) => a.at.localeCompare(b.at));
+  const posted = videos.filter((v) => v.status === "posted");
+  const failedPosts = videos.filter((v) => !["posted", "upcoming", "scheduled"].includes(v.status));
+  const dev: DeviceCounts | undefined = data.devices?.last7;
+  const starts = data.starts?.last7;
+  const docs: Doc[] = data.documents.slice(0, 9);
+  const failedDocs = data.documents.filter((d) => d.status === "failed").length;
+  const clockLocal = new Date(now).toLocaleTimeString(undefined, { hour12: false });
+  const clockEt = new Date(now).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour12: false });
+  const date = new Date(now).toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+  const ago = Math.round((now - refreshedAt) / 1000);
+  const channelTone = (c: string) => (c === "Direct" ? "text-[#6fae80]" : /chatgpt|perplexity|claude|gemini|copilot/i.test(c) ? "text-[#7ad7ff]" : c === "Not known" ? "text-[#3d8a52]" : "text-[#e9ff70]");
+
+  return (
+    <div className="fixed inset-0 z-[90] flex flex-col bg-[#030604] p-2 font-mono text-[#9effb0] selection:bg-[#1d3b25]" data-testid="owner-terminal" role="dialog" aria-label="Owner dashboard">
+      {/* Top bar: prompt, clock, refresh, exit */}
+      <div className="mb-2 flex shrink-0 items-center gap-4 border border-[#1d3b25] bg-[#0b1710] px-3 py-1.5 text-[12px]">
+        <span className="text-[#5fd27a]">
+          owner@unspool<span className="text-[#c8ffd4]">:~$</span> dashboard --live
+        </span>
+        <span className="text-[#3d8a52]">build {data.build.slice(0, 7)}</span>
+        <span className="ml-auto text-[#3d8a52]">{date}</span>
+        <span className="text-[18px] font-bold tabular-nums text-[#c8ffd4]" data-testid="terminal-clock">
+          {clockLocal}
+        </span>
+        <span className="tabular-nums text-[#6fae80]">ET {clockEt}</span>
+        <button type="button" onClick={() => void Promise.resolve(onRefresh()).then(() => setRefreshedAt(Date.now()))} className="text-[#6fae80] hover:text-[#c8ffd4]">
+          refresh ({ago}s ago)
+        </button>
+        <button type="button" onClick={onExit} className="border border-[#1d3b25] px-2 py-0.5 text-[#c8ffd4] hover:border-[#5fd27a]">
+          exit [esc]
+        </button>
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-4 grid-rows-3 gap-2">
+        <Box title="Status">
+          <Kv k="accounts" v={data.stats.accounts} />
+          <Kv k="paying" v={data.stats.paying} tone="text-[#e9ff70]" />
+          <Kv k="trialing" v={data.stats.trialing} />
+          <Kv k="comped" v={data.stats.comped} />
+          <Kv k="documents" v={data.stats.documents} />
+          <Kv k="ready reels" v={data.stats.readyReels} />
+          <Kv k="visitors today" v={visitorsToday} />
+          <Kv k="sign-ups today" v={signupsToday} tone="text-[#e9ff70]" />
+          <Kv k="visitors 7d" v={visitors7} />
+          <Kv k="sign-ups 7d" v={signups7} />
+          <Kv k="checkout 90d" v={`${ext?.stats.pressedCheckout ?? 0} (${ext?.stats.pressedPct ?? 0}% of offer)`} />
+        </Box>
+
+        <Box title="Traffic" right="green = visitors · blue = sign-ups" className="col-span-2">
+          <div className="text-[#6fae80]">last 24h, by hour</div>
+          <Spark values={hourVals} color="#5fd27a" />
+          <div className="mt-0.5" />
+          <Spark values={signupHourVals} color="#7ad7ff" h={16} />
+          <div className="mb-1 flex justify-between text-[10px] text-[#3d8a52]">
+            <span>{hhmm(hourKeys[0])}</span>
+            <span>
+              {hourVals.reduce((a, b) => a + b, 0)} visitors · {signupHourVals.reduce((a, b) => a + b, 0)} sign-ups
+            </span>
+            <span>now</span>
+          </div>
+          <div className="text-[#6fae80]">last 30 days</div>
+          <Spark values={last30.map((d) => byDay.get(d) ?? 0)} color="#5fd27a" />
+          <div className="mt-0.5" />
+          <Spark values={last30.map((d) => signupByDay.get(d) ?? 0)} color="#7ad7ff" h={16} />
+          <div className="flex justify-between text-[10px] text-[#3d8a52]">
+            <span>{last30[0].slice(5)}</span>
+            <span>
+              {last30.reduce((t, d) => t + (byDay.get(d) ?? 0), 0)} visitors · {last30.reduce((t, d) => t + (signupByDay.get(d) ?? 0), 0)} sign-ups
+            </span>
+            <span>{today.slice(5)}</span>
+          </div>
+        </Box>
+
+        <Box title="Newest sign-ups" right="where from">
+          {newestSignups.map((a) => (
+            <div key={a.id} className="flex gap-2 whitespace-nowrap">
+              <span className="text-[#3d8a52]">{mdhm(a.joined)}</span>
+              <span className={`w-[92px] truncate ${channelTone(a.cameFrom?.channel ?? "Not known")}`}>{a.cameFrom?.channel ?? "Not known"}</span>
+              <span className="truncate text-[#6fae80]">{mask(a.email)}</span>
+            </div>
+          ))}
+          {!newestSignups.length && <div className="text-[#3d8a52]">none yet</div>}
+        </Box>
+
+        <Box title="Live visits" right={`${recent.length} recent`} className="col-span-2">
+          {recent.slice(0, 13).map((v) => {
+            const last = v.events.filter((e) => !["open", "close", "idle", "page"].includes(e.name)).slice(-3).map((e) => e.name.replace(/_/g, " ")).join(" › ");
+            return (
+              <div key={v.id} className="flex gap-2 whitespace-nowrap">
+                <span className="text-[#3d8a52]">{mdhm(v.at)}</span>
+                <span className="w-[22px] text-[#6fae80]">{v.country ?? "··"}</span>
+                <span className="w-[122px] truncate text-[#6fae80]">{v.device ?? "?"}</span>
+                <span className="w-[34px] text-right text-[#c8ffd4]">{stay(v.duration)}</span>
+                <span className="w-[16px] text-[#e9ff70]">{v.signedUp ? "S" : v.checkout ? "$" : v.returning ? "R" : ""}</span>
+                <span className="truncate text-[#9effb0]">{last || "looked"}</span>
+              </div>
+            );
+          })}
+        </Box>
+
+        <Box title="Arrivals" right="channel">
+          {arrivals.slice(0, 13).map((a, i) => (
+            <div key={i} className="flex gap-2 whitespace-nowrap">
+              <span className="text-[#3d8a52]">{hhmm(a.at)}</span>
+              <span className={`w-[96px] truncate ${channelTone(a.channel)}`}>{a.channel}</span>
+              <span className="truncate text-[#6fae80]">{a.landing ?? ""}</span>
+            </div>
+          ))}
+        </Box>
+
+        <Box title="Where they stop" right={`${data.beforeSignup.visits} · med ${stay(data.beforeSignup.medianStay)}`}>
+          <Kv k="left at once" v={data.beforeSignup.leftAtOnce} />
+          {data.beforeSignup.stops.map((s) => (
+            <Kv key={s.key} k={s.label.length > 30 ? `${s.label.slice(0, 29)}…` : s.label} v={s.count} />
+          ))}
+        </Box>
+
+        <Box title="Social" right={`${posted.length} posted · ${upcoming.length} queued${failedPosts.length ? ` · ${failedPosts.length} failed` : ""}`}>
+          {(data.social?.platforms ?? []).map((p) => (
+            <Kv key={p.platform} k={`${NAME[p.platform] ?? p.platform} ${p.posts}p`} v={`${p.visits} visits · ${p.signups} su`} />
+          ))}
+          <div className="mt-1 text-[#6fae80]">next up</div>
+          {upcoming.slice(0, 4).map((v, i) => (
+            <div key={i} className="flex gap-2 whitespace-nowrap">
+              <span className="text-[#3d8a52]">{mdhm(v.at)}</span>
+              <span className="w-[62px] truncate text-[#6fae80]">{NAME[v.platform] ?? v.platform}</span>
+              <span className="truncate">{v.video}</span>
+            </div>
+          ))}
+          {posted.slice(0, 3).map((v, i) => (
+            <div key={`p${i}`} className="flex gap-2 whitespace-nowrap">
+              <span className="text-[#3d8a52]">{mdhm(v.at)}</span>
+              <span className="w-[62px] truncate text-[#6fae80]">{NAME[v.platform] ?? v.platform}</span>
+              <span className="min-w-0 flex-1 truncate">{v.video}</span>
+              <span className="text-[#c8ffd4]">{v.metrics?.views ?? "–"}v</span>
+              <span className={v.score === null ? "text-[#3d8a52]" : v.score >= 1.5 ? "text-[#e9ff70]" : v.score < 0.6 ? "text-[#ff7a6a]" : "text-[#c8ffd4]"}>{v.score === null ? "" : `${v.score.toFixed(1)}x`}</span>
+            </div>
+          ))}
+        </Box>
+
+        <Box title="Devices 7d" right={`${dev?.people ?? 0} people`}>
+          {dev && <Bars rows={dev.kinds} />}
+          <div className="mt-1" />
+          {dev && <Bars rows={dev.browsers.slice(0, 3)} />}
+        </Box>
+
+        <Box title="Uploads" right={`${failedDocs ? `${failedDocs} failed · ` : ""}starts 7d`}>
+          {starts && (
+            <Bars
+              rows={[
+                ["files", starts.file],
+                ["photos", starts.photo],
+                ["topics", starts.topic],
+                ["pasted", starts.paste],
+              ]}
+            />
+          )}
+          <div className="mt-1 text-[#6fae80]">latest documents</div>
+          {docs.slice(0, 5).map((d) => (
+            <div key={d.id} className="flex gap-2 whitespace-nowrap">
+              <span className="text-[#3d8a52]">{hhmm(d.at)}</span>
+              <span className={`w-[52px] ${d.status === "failed" ? "text-[#ff7a6a]" : d.status === "ready" ? "text-[#5fd27a]" : "text-[#e9ff70]"}`}>{d.status}</span>
+              <span className="text-[#c8ffd4]">{pad(`${d.ready}/${d.total ?? "?"}`, 5)}</span>
+              <span className="truncate text-[#6fae80]">{d.file}</span>
+            </div>
+          ))}
+        </Box>
+
+        <Box title="System">
+          {data.deployment.map((d) => (
+            <div key={d.name} className="flex gap-2 whitespace-nowrap">
+              <span className={d.on ? "text-[#5fd27a]" : "text-[#ff7a6a]"}>{d.on ? "[ ok ]" : "[FAIL]"}</span>
+              <span className="truncate text-[#9effb0]">{d.name}</span>
+            </div>
+          ))}
+          <Kv k="open access" v={data.openAccess ? "ON" : "off"} tone={data.openAccess ? "text-[#e9ff70]" : "text-[#6fae80]"} />
+        </Box>
+      </div>
+    </div>
+  );
+}

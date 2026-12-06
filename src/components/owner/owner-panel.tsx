@@ -1,5 +1,6 @@
 "use client";
 
+import { TerminalView } from "./terminal-view";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FILE_ACCEPT } from "../upload/use-uploader";
@@ -9,12 +10,12 @@ import { useDraft } from "../ui/use-draft";
 
 type Ip = { ip: string; country: string | null };
 type CameFrom = { channel: string; via: string[]; landing: string | null; firstSeen: string | null };
-type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[]; cameFrom?: CameFrom };
+export type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[]; cameFrom?: CameFrom };
 type TrailEvent = { t: number; name: string; detail?: string };
-type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; ua?: string | null; events: TrailEvent[] };
-type StartCounts = { file: number; photo: number; topic: number; paste: number };
-type Address = { ip: string; country: string | null; emails: string[]; lastSeen: string; visits: number; shared: boolean };
-type BeforeSignup = {
+export type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; ua?: string | null; events: TrailEvent[] };
+export type StartCounts = { file: number; photo: number; topic: number; paste: number };
+export type Address = { ip: string; country: string | null; emails: string[]; lastSeen: string; visits: number; shared: boolean };
+export type BeforeSignup = {
   visits: number;
   medianStay: number;
   leftAtOnce: number;
@@ -23,7 +24,7 @@ type BeforeSignup = {
   stops: { key: string; label: string; count: number; leads: { trail: string; n: number }[] }[];
 };
 type DocReel = { id: string; index: number; title: string; status: string; error: string | null; attempts: number; at: string };
-type Doc = { id: string; file: string; email: string; status: string; error: string | null; ready: number; total: number | null; at: string; reels: DocReel[] };
+export type Doc = { id: string; file: string; email: string; status: string; error: string | null; ready: number; total: number | null; at: string; reels: DocReel[] };
 type Lookup = {
   q: string;
   ipToEmails: { ip: string; country: string | null; emails: string[] }[];
@@ -34,7 +35,7 @@ type Outcomes = {
   groups: { key: string; count: number; accounts: { email: string; tier: string | null; interval: string | null; trialUsed: boolean; comp: string | null }[] }[];
   checkout: { pressed: number; trialing: number; paying: number };
 };
-type Data = {
+export type Data = {
   build: string;
   openAccess: boolean;
   stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
@@ -299,6 +300,24 @@ export function OwnerPanel() {
   const [err, setErr] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
+  // Desktop only: the whole panel on one screen as a terminal-style dashboard (remembered in this browser).
+  const [terminal, setTerminal] = useState(false);
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (window.localStorage.getItem("unspool_owner_terminal") === "1" && window.matchMedia("(min-width: 1024px)").matches) setTerminal(true);
+    } catch {
+      // storage blocked: start in the normal panel
+    }
+  }, []);
+  const setTerminalMode = useCallback((on: boolean) => {
+    setTerminal(on);
+    try {
+      window.localStorage.setItem("unspool_owner_terminal", on ? "1" : "0");
+    } catch {
+      // storage blocked: it just won't be remembered
+    }
+  }, []);
 
   const load = useCallback(async () => {
     const res = await fetch("/api/owner", { cache: "no-store" });
@@ -326,14 +345,20 @@ export function OwnerPanel() {
   if (!data) return <p className="p-10 text-muted">Loading the owner panel…</p>;
   const sharedIps = new Set(data.addresses.filter((r) => r.shared).map((r) => r.ip));
   const shown = data.accounts.filter((a) => a.email.toLowerCase().includes(filter.trim().toLowerCase()));
+  if (terminal) return <TerminalView data={data} onExit={() => setTerminalMode(false)} onRefresh={load} />;
 
   return (
     <div className="mx-auto w-full max-w-[760px] space-y-5 px-5 py-10">
-      <div className="flex items-baseline justify-between">
+      <div className="flex items-baseline justify-between gap-2">
         <h1 className="font-display text-[34px] leading-none">Owner</h1>
-        <button type="button" onClick={() => void load()} className="btn-secondary px-4 py-2 text-[14px]">
-          Refresh
-        </button>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => setTerminalMode(true)} className="btn-secondary hidden px-4 py-2 font-mono text-[14px] lg:inline-flex" data-testid="terminal-toggle">
+            &gt;_ Terminal
+          </button>
+          <button type="button" onClick={() => void load()} className="btn-secondary px-4 py-2 text-[14px]">
+            Refresh
+          </button>
+        </div>
       </div>
 
       <PremiumCard data={data} />
@@ -652,7 +677,7 @@ function HowTheyStart({ starts }: { starts: { last90: StartCounts; last7: StartC
   );
 }
 
-type DeviceCounts = { people: number; kinds: [string, number][]; systems: [string, number][]; browsers: [string, number][] };
+export type DeviceCounts = { people: number; kinds: [string, number][]; systems: [string, number][]; browsers: [string, number][] };
 
 /** Phones vs computers, which system and which browser (in-app browsers like TikTok's named), once per visitor. */
 function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: DeviceCounts; last1?: DeviceCounts } }) {
@@ -702,9 +727,9 @@ function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: Devi
   );
 }
 
-type SocialPost = { platform: string; video: string; at: string; experiment: string | null; exact: number; likely: number; first2h: number; signups: number; checkouts: number; expected: number };
+export type SocialPost = { platform: string; video: string; at: string; experiment: string | null; exact: number; likely: number; first2h: number; signups: number; checkouts: number; expected: number };
 type VideoMetrics = { views?: number; likes?: number; comments?: number; shares?: number; saves?: number; follows?: number; avg_watch_s?: number };
-type VideoRow = {
+export type VideoRow = {
   source: "autoposter" | "by hand";
   platform: string;
   video: string;
@@ -721,7 +746,7 @@ type VideoRow = {
   visits: number | null;
   signups: number | null;
 };
-type SocialData = {
+export type SocialData = {
   error: string | null;
   videos?: VideoRow[];
   posts: SocialPost[];
@@ -1082,7 +1107,7 @@ function VisitorsChart({ daily, hourly, accounts, posts }: { daily: { day: strin
   );
 }
 
-type Arrival = { at: string; channel: string; detail: string | null; landing: string | null; signedUp?: boolean; device?: string | null; email?: string };
+export type Arrival = { at: string; channel: string; detail: string | null; landing: string | null; signedUp?: boolean; device?: string | null; email?: string };
 
 /** The newest sign-ups and visitors, each with where they came from (Direct, ChatGPT, TikTok, Google...). */
 function NewestArrivals({ accounts, visits }: { accounts: Account[]; visits: Arrival[] }) {
