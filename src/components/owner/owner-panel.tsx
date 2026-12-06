@@ -11,7 +11,7 @@ type Ip = { ip: string; country: string | null };
 type CameFrom = { channel: string; via: string[]; landing: string | null; firstSeen: string | null };
 type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[]; cameFrom?: CameFrom };
 type TrailEvent = { t: number; name: string; detail?: string };
-type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; events: TrailEvent[] };
+type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; ua?: string | null; events: TrailEvent[] };
 type StartCounts = { file: number; photo: number; topic: number; paste: number };
 type Address = { ip: string; country: string | null; emails: string[]; lastSeen: string; visits: number; shared: boolean };
 type BeforeSignup = {
@@ -46,6 +46,7 @@ type Data = {
   addresses: Address[];
   beforeSignup: BeforeSignup;
   starts?: { last90: StartCounts; last7: StartCounts };
+  devices?: { last90: DeviceCounts; last7: DeviceCounts };
 };
 
 const ago = (iso: string | null) => {
@@ -198,7 +199,7 @@ export function VisitDetail({ v }: { v: Visit }) {
           <CopyVisitLink id={v.id} />
         </span>
       </div>
-      {v.device && <div className="mt-1 truncate font-mono text-[11px] text-muted">{v.device}</div>}
+      {v.device && <div className="mt-1 truncate font-mono text-[11px] text-muted" title={v.ua ?? undefined}>{v.device}</div>}
       {v.referrer && <div className="mt-1 truncate font-mono text-[11px] text-muted">from {v.referrer}</div>}
       <ol className="mt-4 space-y-1 rounded-[18px] bg-surface p-4 font-mono text-[13px]">
         {v.events.map((e, i) => (
@@ -376,6 +377,7 @@ export function OwnerPanel() {
       <IpEmailLookup />
       <WhereTheyCameFrom accounts={data.accounts} />
       {data.starts && <HowTheyStart starts={data.starts} />}
+      {data.devices && <WhatTheyUse devices={data.devices} />}
       <WhatPeopleDid data={data.visits} build={data.build} />
       <BeforeTheySignedUp data={data.beforeSignup} />
       <AccountsByAddress rows={data.addresses} />
@@ -636,6 +638,56 @@ function HowTheyStart({ starts }: { starts: { last90: StartCounts; last7: StartC
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+type DeviceCounts = { people: number; kinds: [string, number][]; systems: [string, number][]; browsers: [string, number][] };
+
+/** Phones vs computers, which system and which browser (in-app browsers like TikTok's named), once per visitor. */
+function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: DeviceCounts } }) {
+  const [range, setRange] = useState<"last7" | "last90">("last90");
+  const c = devices[range];
+  const pct = (n: number) => (c.people ? Math.round((n / c.people) * 100) : 0);
+  const colors = ["bg-thread", "bg-[#72c7ff]", "bg-[#ffd166]", "bg-[#e599f7]", "bg-sage", "bg-coral", "bg-white/40", "bg-white/20"];
+  const group = (title: string, rows: [string, number][]) => (
+    <div className="rounded-[18px] bg-surface p-4">
+      <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{title}</div>
+      <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-white/10">
+        {rows.map(([label, n], i) => (n ? <span key={label} className={colors[i % colors.length]} style={{ width: `${pct(n)}%` }} title={`${label}: ${n}`} /> : null))}
+      </div>
+      <ul className="mt-3 space-y-1.5 text-[13px]">
+        {rows.map(([label, n], i) => (
+          <li key={label} className="flex items-center gap-2">
+            <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${colors[i % colors.length]}`} />
+            <span className="min-w-0 flex-1 truncate text-muted">{label}</span>
+            <span className="font-mono text-ink">
+              {n} <span className="text-muted">({pct(n)}%)</span>
+            </span>
+          </li>
+        ))}
+        {!rows.length && <li className="text-muted">No visits yet.</li>}
+      </ul>
+    </div>
+  );
+  return (
+    <section className="mt-8" data-testid="what-they-use">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-display text-[20px]">What people use</h2>
+        <div className="flex gap-1 rounded-full bg-surface p-1 text-[12px]">
+          {(["last7", "last90"] as const).map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={range === k} onClick={() => setRange(k)} className={`rounded-full px-3 py-1 ${range === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
+              {k === "last7" ? "7 days" : "90 days"}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-1 text-[12.5px] text-muted">Each visitor counted once, on the device of their latest visit. Your own visits and bots left out. {c.people} people.</p>
+      <div className="mt-3 grid gap-3 md:grid-cols-3">
+        {group("Device", c.kinds)}
+        {group("System", c.systems)}
+        {group("Browser", c.browsers)}
       </div>
     </section>
   );

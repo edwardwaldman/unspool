@@ -1,3 +1,4 @@
+import { parseDevice } from "./device";
 import { isOwnerEmail } from "./owner";
 import { adminClient } from "./supabase/admin";
 
@@ -164,7 +165,8 @@ export async function visitAnalytics() {
         duration: v.duration_ms,
         at: v.started_at,
         referrer: v.referrer,
-        device: v.user_agent,
+        device: v.user_agent ? parseDevice(v.user_agent).label : null,
+        ua: v.user_agent,
         events: v.events,
       })),
         }];
@@ -172,6 +174,7 @@ export async function visitAnalytics() {
     ) as Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number }; recent: unknown[] }>,
     addresses,
     starts: startSplit(visits.filter((v) => !isMine(v))),
+    devices: deviceSplit(visits.filter((v) => !isMine(v))),
     beforeSignup: {
       visits: anon.length,
       medianStay: median(stayed),
@@ -275,4 +278,34 @@ function startSplit(visits: VisitRow[]) {
     }
   }
   return { last90: counts, last7: week };
+}
+
+export type DeviceCounts = { people: number; kinds: [string, number][]; systems: [string, number][]; browsers: [string, number][] };
+
+/**
+ * What people use, counted once per visitor (browser cookie), not per visit: phone, tablet or computer, the system and
+ * the browser (in-app browsers like TikTok's and Instagram's named as such). Bots and link previews are left out.
+ */
+function deviceSplit(visits: VisitRow[]) {
+  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
+  const count = (vs: VisitRow[]): DeviceCounts => {
+    const latest = new Map<string, VisitRow>();
+    for (const v of vs) if (!latest.has(v.visitor_id)) latest.set(v.visitor_id, v);
+    const kinds = new Map<string, number>();
+    const systems = new Map<string, number>();
+    const browsers = new Map<string, number>();
+    let people = 0;
+    for (const v of latest.values()) {
+      const d = parseDevice(v.user_agent);
+      if (d.kind === "Bot") continue;
+      people += 1;
+      kinds.set(d.kind, (kinds.get(d.kind) ?? 0) + 1);
+      systems.set(d.os, (systems.get(d.os) ?? 0) + 1);
+      browsers.set(d.browser, (browsers.get(d.browser) ?? 0) + 1);
+    }
+    const top = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    return { people, kinds: top(kinds), systems: top(systems), browsers: top(browsers) };
+  };
+  // Visits come newest first, so the first visit seen per visitor is their latest device.
+  return { last90: count(visits), last7: count(visits.filter((v) => v.started_at >= weekAgo)) };
 }

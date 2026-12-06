@@ -59,7 +59,7 @@ export function StylePreview({ style, className = "", still = false }: { style: 
   const paper = style.theme === "paper";
   return (
     <div
-      className={`relative aspect-[9/16] overflow-hidden border border-line [container-type:size] ${className}`}
+      className={`relative aspect-[9/16] overflow-hidden rounded-[14px] border border-line [container-type:size] ${className}`}
       style={{ ...reelVars(1), ...reelStyleVars(style), ...(paper ? { filter: "invert(1) hue-rotate(180deg)" } : {}) }}
       aria-label="Reel style preview"
       role="img"
@@ -67,7 +67,7 @@ export function StylePreview({ style, className = "", still = false }: { style: 
       <div className="absolute inset-x-[8cqw] top-[5cqh] font-hook text-[8.6cqw] font-extrabold leading-[1.1] tracking-[-0.02em] text-white">
         Why your cells <span className="px-[2px] text-[#08110e]" style={{ background: "var(--thread)" }}>never</span> run out
       </div>
-      <div className="absolute left-[8cqw] right-[8cqw] top-[31%] h-[15%] border border-white/10" style={{ background: "color-mix(in srgb, var(--thread) 14%, transparent)" }} aria-hidden>
+      <div className="absolute left-[8cqw] right-[8cqw] top-[31%] h-[15%] rounded-[6px] border border-white/10" style={{ background: "color-mix(in srgb, var(--thread) 14%, transparent)" }} aria-hidden>
         <div className="absolute bottom-2 left-2 h-[40%] w-[14%]" style={{ background: "var(--thread)" }} />
         <div className="absolute bottom-2 left-[22%] h-[65%] w-[14%] bg-white/70" />
         <div className="absolute bottom-2 left-[42%] h-[85%] w-[14%]" style={{ background: "var(--thread)" }} />
@@ -208,7 +208,7 @@ export function ReelStylePanel({ initial, canEdit, compact = false, onSaved }: {
       <p className="mt-1.5 text-[12.5px] leading-snug text-muted">Change how every reel looks: captions, font, colour and layout.</p>
 
       {!canEdit && (
-        <div className={`mt-4 border p-4 transition-colors ${upsell ? "border-thread bg-thread/[0.06]" : "border-line bg-surface"}`} data-testid="style-upsell">
+        <div className={`mt-4 rounded-[18px] border p-4 transition-colors ${upsell ? "border-thread bg-thread/[0.06]" : "border-line bg-surface"}`} data-testid="style-upsell">
           <div className="flex items-center gap-2 text-[14px] font-semibold text-ink">
             <LockIcon size={15} /> Comes with Plus
           </div>
@@ -238,7 +238,7 @@ export function ReelStylePanel({ initial, canEdit, compact = false, onSaved }: {
                       aria-pressed={on}
                       aria-disabled={!canEdit}
                       onClick={() => (canEdit ? void set(k, id) : (setUpsell(true), setPopup(true)))}
-                      className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-[12.5px] transition-colors ${on ? "border-thread bg-thread text-[#08110e]" : "border-line text-muted hover:border-muted hover:text-ink"}`}
+                      className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] transition-colors ${on ? "border-thread bg-thread text-[#08110e]" : "border-line text-muted hover:border-muted hover:text-ink"}`}
                       style={k === "font" ? { fontFamily: FONT_VAR[id as ReelStyle["font"]] } : undefined}
                     >
                       <Swatch k={k} id={id} on={on} />

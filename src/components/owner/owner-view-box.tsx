@@ -52,7 +52,7 @@ export function OwnerViewBox() {
   };
   if (hidden) {
     return (
-      <button type="button" onClick={() => hide(false)} className="fixed bottom-3 left-3 z-[80] border border-line bg-[#0b0f0d] px-2.5 py-1 font-mono text-[10.5px] text-[#ff9f43]">
+      <button type="button" onClick={() => hide(false)} className="fixed bottom-3 left-3 z-[80] rounded-full border border-line bg-[#0b0f0d] px-3 py-1 font-mono text-[10.5px] text-[#ff9f43]">
         TEST
       </button>
     );
@@ -76,7 +76,7 @@ export function OwnerViewBox() {
   };
 
   return (
-    <div className="fixed bottom-3 left-3 z-[80] w-[236px] border border-white/10 bg-[#0b0f0d]/95 p-3 text-[#e9efe9] shadow-2xl backdrop-blur">
+    <div className="fixed bottom-3 left-3 z-[80] w-[236px] rounded-[16px] border border-white/10 bg-[#0b0f0d]/95 p-3 text-[#e9efe9] shadow-2xl backdrop-blur">
       <div className="flex items-center justify-between">
         <span className="font-mono text-[10.5px] tracking-wider text-[#ff9f43]">TEST: OWNER VIEW</span>
         <button type="button" onClick={() => hide(true)} className="text-[11.5px] text-white/50 hover:text-white">
@@ -90,7 +90,7 @@ export function OwnerViewBox() {
             type="button"
             disabled={busy}
             onClick={() => v !== view && void pick(v)}
-            className={`border px-1 py-1.5 text-[11.5px] ${v === view ? "border-[#ff9f43] text-[#ff9f43]" : "border-white/15 hover:border-white/50"}`}
+            className={`rounded-full border px-1 py-1.5 text-[11.5px] ${v === view ? "border-[#ff9f43] text-[#ff9f43]" : "border-white/15 hover:border-white/50"}`}
           >
             {label}
           </button>

@@ -72,7 +72,7 @@ export type StudioProps = {
 function LibraryStats({ docs, plan }: { docs: StudioDoc[]; plan: string }) {
   const reels = docs.reduce((n, d) => n + d.readyCount, 0);
   return (
-    <div className="grid grid-cols-3 border-y border-line" data-testid="studio-stats" data-tour="studio-stats">
+    <div className="grid grid-cols-3 overflow-hidden rounded-[16px] border border-line bg-surface" data-testid="studio-stats" data-tour="studio-stats">
       {[
         [docs.length, docs.length === 1 ? "Doc" : "Docs"],
         [reels, "Reels"],
@@ -99,7 +99,7 @@ function ReelStrip({ doc }: { doc: StudioDoc }) {
           <li key={r.index} className="shrink-0">
             <Link
               href={`/s/${doc.id}?reel=${r.index}`}
-              className={`relative block h-[112px] w-[63px] overflow-hidden border transition-transform hover:-translate-y-0.5 ipad:h-[150px] ipad:w-[84px] ${ready ? "border-white/[0.1]" : "border-line opacity-60"}`}
+              className={`relative block h-[112px] w-[63px] overflow-hidden rounded-[10px] border transition-transform hover:-translate-y-0.5 ipad:h-[150px] ipad:w-[84px] ${ready ? "border-white/[0.1]" : "border-line opacity-60"}`}
               style={{ background: reelTint(tone, 22) }}
               title={r.title}
             >
@@ -124,7 +124,7 @@ function DocItem({ doc, open, onToggle, size = "md" }: { doc: StudioDoc; open: b
   return (
     <li>
       <div className="flex items-center">
-        <Link href={`/s/${doc.id}`} className={`flex min-w-0 flex-1 items-center gap-3 ${size === "sm" ? "py-2.5" : "p-2"} text-left transition-colors hover:bg-white/[0.03]`}>
+        <Link href={`/s/${doc.id}`} className={`flex min-w-0 flex-1 items-center gap-3 rounded-[14px] ${size === "sm" ? "py-2.5" : "p-2"} text-left transition-colors hover:bg-white/[0.03]`}>
           <DocThumb doc={doc} size={size} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[13.5px] font-semibold text-ink ipad:text-[16px]">{doc.name}</span>
@@ -521,7 +521,7 @@ function DocThumb({ doc, size = "md" }: { doc: StudioDoc; size?: "sm" | "md" }) 
   return (
     <span
       aria-hidden
-      className={`relative block shrink-0 overflow-hidden border border-white/[0.08] ${size === "sm" ? "h-[56px] w-[32px]" : "h-[78px] w-[44px]"}`}
+      className={`relative block shrink-0 overflow-hidden rounded-[8px] border border-white/[0.08] ${size === "sm" ? "h-[56px] w-[32px]" : "h-[78px] w-[44px]"}`}
       style={{ background: reelTint(tone, 22) }}
     >
       <span className={`absolute inset-x-[4px] top-[6px] line-clamp-5 font-hook font-extrabold leading-[1.25] text-white ${size === "sm" ? "text-[5px]" : "text-[6.5px]"}`}>
@@ -565,7 +565,7 @@ function DesktopStudio({ docs, style, canEdit, plan, queue, refresh }: StudioPro
       {/* Center: an empty reel frame with the "+" */}
       <div className="flex min-w-0 flex-1 items-center justify-center overflow-hidden px-6 py-6">
         <div
-          className="relative flex aspect-[9/16] h-[calc(100dvh-112px)] max-h-[920px] min-h-[520px] shrink-0 flex-col items-center justify-center overflow-hidden border border-line bg-black px-6 text-center"
+          className="relative flex aspect-[9/16] h-[calc(100dvh-112px)] max-h-[920px] min-h-[520px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-[24px] border border-line bg-black px-6 text-center"
           data-testid="studio-frame"
         >
           <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "color-mix(in srgb, var(--thread) 5%, transparent)" }} />
@@ -585,7 +585,7 @@ function DesktopStudio({ docs, style, canEdit, plan, queue, refresh }: StudioPro
           )}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[104px] border-t border-line bg-paper/85" />
           <div className="absolute bottom-[34px] left-4 flex items-center gap-2 text-[12.5px] text-muted">
-            <span className="flex h-7 w-7 items-center justify-center bg-thread font-wordmark text-[13px] font-bold text-[#08110e]" aria-hidden>
+            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-thread font-wordmark text-[13px] font-bold text-[#08110e]" aria-hidden>
               u
             </span>
             Your next reel
