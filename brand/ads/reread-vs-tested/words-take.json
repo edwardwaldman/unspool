@@ -1,0 +1,498 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 458,
+ "made_at": "2026-12-06T16:04:26+00:00",
+ "text": "Same passage. Two groups. A week later, one remembered way more. In two thousand six, researchers had students learn a short passage. Group one read it four times. Group two read it once, then tested themselves three times. A week later, the rereaders remembered forty percent. The testers? Sixty-one. Pulling it out of your head is what makes it stick. Unspool turns any document into reels, and every reel ends with a quiz. Try it free, at unspool dot c c.",
+ "words": [
+  {
+   "text": "Same",
+   "start": 0.0,
+   "end": 0.28,
+   "type": "word"
+  },
+  {
+   "text": "passage.",
+   "start": 0.32,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 1.12,
+   "end": 1.387,
+   "type": "word"
+  },
+  {
+   "text": "groups.",
+   "start": 1.44,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 2.4,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "week",
+   "start": 2.6,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "later,",
+   "start": 2.92,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 3.44,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "remembered",
+   "start": 3.68,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "way",
+   "start": 4.32,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "more.",
+   "start": 4.64,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "In",
+   "start": 5.44,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 5.64,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 5.76,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "six,",
+   "start": 6.24,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "researchers",
+   "start": 7.0,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "had",
+   "start": 7.44,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "students",
+   "start": 7.6,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "learn",
+   "start": 8.08,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 8.32,
+   "end": 8.36,
+   "type": "word"
+  },
+  {
+   "text": "short",
+   "start": 8.4,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "passage.",
+   "start": 8.72,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "Group",
+   "start": 9.68,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 10.0,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "read",
+   "start": 10.4,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 10.64,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 10.8,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "times.",
+   "start": 11.04,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "Group",
+   "start": 11.84,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 12.16,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "read",
+   "start": 12.56,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 12.76,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "once,",
+   "start": 12.96,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "then",
+   "start": 13.52,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "tested",
+   "start": 13.68,
+   "end": 14.0,
+   "type": "word"
+  },
+  {
+   "text": "themselves",
+   "start": 14.04,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "three",
+   "start": 14.64,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "times.",
+   "start": 14.88,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 15.84,
+   "end": 15.88,
+   "type": "word"
+  },
+  {
+   "text": "week",
+   "start": 15.92,
+   "end": 16.08,
+   "type": "word"
+  },
+  {
+   "text": "later,",
+   "start": 16.16,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 16.76,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "rereaders",
+   "start": 16.88,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "remembered",
+   "start": 17.52,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "forty",
+   "start": 18.08,
+   "end": 18.36,
+   "type": "word"
+  },
+  {
+   "text": "percent.",
+   "start": 18.4,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 19.28,
+   "end": 19.32,
+   "type": "word"
+  },
+  {
+   "text": "testers?",
+   "start": 19.36,
+   "end": 20.0,
+   "type": "word"
+  },
+  {
+   "text": "Sixty-one.",
+   "start": 20.32,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "Pulling",
+   "start": 21.6,
+   "end": 21.84,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 21.92,
+   "end": 22.0,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 22.08,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 22.24,
+   "end": 22.32,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 22.4,
+   "end": 22.48,
+   "type": "word"
+  },
+  {
+   "text": "head",
+   "start": 22.56,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 22.96,
+   "end": 23.04,
+   "type": "word"
+  },
+  {
+   "text": "what",
+   "start": 23.12,
+   "end": 23.2,
+   "type": "word"
+  },
+  {
+   "text": "makes",
+   "start": 23.28,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 23.6,
+   "end": 23.68,
+   "type": "word"
+  },
+  {
+   "text": "stick.",
+   "start": 23.76,
+   "end": 24.4,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 24.64,
+   "end": 25.2,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 25.28,
+   "end": 25.68,
+   "type": "word"
+  },
+  {
+   "text": "any",
+   "start": 25.76,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "document",
+   "start": 25.92,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 26.52,
+   "end": 26.64,
+   "type": "word"
+  },
+  {
+   "text": "reels,",
+   "start": 26.72,
+   "end": 27.28,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 27.36,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 27.52,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 27.84,
+   "end": 28.08,
+   "type": "word"
+  },
+  {
+   "text": "ends",
+   "start": 28.24,
+   "end": 28.4,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 28.48,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 28.613,
+   "end": 28.667,
+   "type": "word"
+  },
+  {
+   "text": "quiz.",
+   "start": 28.72,
+   "end": 29.12,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 29.44,
+   "end": 29.6,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 29.68,
+   "end": 29.76,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 29.88,
+   "end": 30.24,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 30.32,
+   "end": 30.4,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 30.48,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 31.12,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 31.28,
+   "end": 31.52,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 31.64,
+   "end": 32.0,
+   "type": "word"
+  }
+ ]
+}

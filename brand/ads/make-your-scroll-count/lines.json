@@ -1,6 +1,5 @@
 {
- "voice": "am_fenrir",
- "speed": 1.16,
+ "voice": "ElevenLabs James - Conversational, Energetic, Punchy (QhpsGjDKZmM9qRYdMhBD), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
  "lead": 0.3,
  "tail": 0,
  "gap": 0.24,
@@ -72,5 +71,8 @@
    "",
    1.2
   ]
- ]
+ ],
+ "kokoro_voice_was": "am_fenrir",
+ "engine": "files",
+ "files_tempo": 1.12
 }

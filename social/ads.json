@@ -485,7 +485,7 @@
    "file": "brand/social/unspool-ad-make-your-scroll-count.mp4",
    "family": "make-your-scroll-count",
    "title": "Make Your Scroll Count",
-   "duration_s": 24.078,
+   "duration_s": 28.301,
    "size": "720x1280",
    "caption_short_form": "you remember TikToks. so make them count 📲",
    "caption_instagram": "you can quote a reel you saw once, so why not make your scroll count? 📲 turn your notes into reels at unspool.cc (link in bio)",
@@ -495,9 +495,11 @@
    "format_why": "You can quote a TikTok you saw ONCE!",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/make-your-scroll-count",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/make-your-scroll-count (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (James - Conversational, Energetic, Punchy, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 405,
+   "revoiced_at": "2026-12-06T16:14:35.386Z"
   },
   {
    "id": "never-read-again",
@@ -561,7 +563,7 @@
    "file": "brand/social/unspool-ad-paste-homework.mp4",
    "family": "paste-homework",
    "title": "The Laziest Way to Actually Understand Your Homework",
-   "duration_s": 23.353,
+   "duration_s": 22.467,
    "size": "720x1280",
    "caption_short_form": "the laziest way to actually understand your homework 😴",
    "caption_instagram": "the laziest way to actually understand your homework: paste it, get short reels 😴 turn your notes into reels at unspool.cc (link in bio)",
@@ -571,9 +573,11 @@
    "format_why": "paste homework, get reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/paste-homework",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/paste-homework (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 352,
+   "revoiced_at": "2026-12-06T16:14:35.147Z"
   },
   {
    "id": "pause-challenge",
@@ -673,7 +677,7 @@
    "file": "brand/social/unspool-ad-reread-vs-tested.mp4",
    "family": "reread-vs-tested",
    "title": "Reread 4 Times vs. Tested 3 Times",
-   "duration_s": 29.607,
+   "duration_s": 29.695,
    "size": "720x1280",
    "caption_short_form": "reread 4 times vs tested 3 times. guess who won 👀",
    "caption_instagram": "rereading vs testing yourself: a week later, the tested group remembered way more 👀 turn your notes into reels at unspool.cc (link in bio)",
@@ -683,9 +687,11 @@
    "format_why": "one experiment explained (2006)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/reread-vs-tested",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/reread-vs-tested (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 458,
+   "revoiced_at": "2026-12-06T16:14:35.200Z"
   },
   {
    "id": "rise-and-fall",
@@ -846,7 +852,7 @@
    "file": "brand/social/unspool-ad-stats-not-the-problem.mp4",
    "family": "stats-not-the-problem",
    "title": "6 Hours vs 1 Hour",
-   "duration_s": 61.818,
+   "duration_s": 57.957,
    "size": "720x1280",
    "caption_short_form": "6 hours vs 1 hour. same test 👀 which one are you?",
    "caption_instagram": "6 hours of studying vs 1 hour, same test score 👀 it's how you study, not how long. turn your notes into reels at unspool.cc (link in bio)",
@@ -856,9 +862,11 @@
    "format_why": "two students compared, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/stats-not-the-problem",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/stats-not-the-problem (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 987,
+   "revoiced_at": "2026-12-06T16:14:35.245Z"
   },
   {
    "id": "still-blanked",
@@ -1178,7 +1186,7 @@
    "file": "brand/social/unspool-ad-type-a-topic.mp4",
    "family": "type-a-topic",
    "title": "Test Tomorrow. Zero Notes. Here’s What I Did.",
-   "duration_s": 23.211,
+   "duration_s": 21.638,
    "size": "720x1280",
    "caption_short_form": "test tomorrow. zero notes. here's what I did 😮‍💨",
    "caption_instagram": "test tomorrow and zero notes? type the topic, get study reels and a quiz 😮‍💨 turn your notes into reels at unspool.cc (link in bio)",
@@ -1188,9 +1196,11 @@
    "format_why": "type a topic, get reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/type-a-topic",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/type-a-topic (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 342,
+   "revoiced_at": "2026-12-06T16:14:35.290Z"
   },
   {
    "id": "uranus",
@@ -1224,7 +1234,7 @@
    "file": "brand/social/unspool-ad-what-if-every-scroll.mp4",
    "family": "what-if-every-scroll",
    "title": "What If Every Scroll Stole Double the Time?",
-   "duration_s": 26.012,
+   "duration_s": 31.842,
    "size": "720x1280",
    "caption_short_form": "what if every scroll stole double the time? ⏳",
    "caption_instagram": "what if every scroll stole double the time? ⏳ make some of it study time. turn your notes into reels at unspool.cc (link in bio)",
@@ -1234,9 +1244,11 @@
    "format_why": "scroll-time concept, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/what-if-every-scroll",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/what-if-every-scroll (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (James - Conversational, Energetic, Punchy, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 416,
+   "revoiced_at": "2026-12-06T16:14:35.338Z"
   },
   {
    "id": "what-would-you-do",

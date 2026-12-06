@@ -1,0 +1,426 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 342,
+ "made_at": "2026-12-06T16:06:08+00:00",
+ "text": "Test tomorrow. Zero notes. Here's what I did. I typed the topic into Unspool. Cells and D N A, for AP Bio. It searched the web, and wrote the notes for me. Then turned them into short reels. A voiceover, captions, and a quiz in every one. So I studied like I was scrolling. Type in your next test, at unspool dot c c. Your first reel is free.",
+ "words": [
+  {
+   "text": "Test",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "tomorrow.",
+   "start": 0.4,
+   "end": 1.0,
+   "type": "word"
+  },
+  {
+   "text": "Zero",
+   "start": 1.2,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "notes.",
+   "start": 1.6,
+   "end": 2.2,
+   "type": "word"
+  },
+  {
+   "text": "Here's",
+   "start": 2.4,
+   "end": 2.6,
+   "type": "word"
+  },
+  {
+   "text": "what",
+   "start": 2.64,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 2.76,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "did.",
+   "start": 2.88,
+   "end": 3.32,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 3.52,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "typed",
+   "start": 3.72,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 3.92,
+   "end": 3.96,
+   "type": "word"
+  },
+  {
+   "text": "topic",
+   "start": 4.0,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 4.4,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "Unspool.",
+   "start": 4.76,
+   "end": 5.4,
+   "type": "word"
+  },
+  {
+   "text": "Cells",
+   "start": 5.6,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 6.08,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "D",
+   "start": 6.24,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "N",
+   "start": 6.4,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "A,",
+   "start": 6.56,
+   "end": 6.84,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 6.96,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "AP",
+   "start": 7.12,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "Bio.",
+   "start": 7.44,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 8.16,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "searched",
+   "start": 8.32,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 8.68,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "web,",
+   "start": 8.88,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 9.24,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "wrote",
+   "start": 9.32,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 9.56,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 9.72,
+   "end": 9.84,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 9.92,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "me.",
+   "start": 10.08,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 10.56,
+   "end": 10.8,
+   "type": "word"
+  },
+  {
+   "text": "turned",
+   "start": 10.96,
+   "end": 11.12,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 11.2,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 11.4,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "short",
+   "start": 11.6,
+   "end": 11.84,
+   "type": "word"
+  },
+  {
+   "text": "reels.",
+   "start": 11.92,
+   "end": 12.44,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 12.56,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "voiceover,",
+   "start": 12.72,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "captions,",
+   "start": 13.68,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 14.2,
+   "end": 14.24,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 14.28,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 14.4,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 14.76,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 14.88,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 15.2,
+   "end": 15.68,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 15.76,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 15.92,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "studied",
+   "start": 16.12,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "like",
+   "start": 16.48,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 16.68,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "was",
+   "start": 16.84,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "scrolling.",
+   "start": 17.16,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "Type",
+   "start": 17.92,
+   "end": 18.08,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 18.16,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 18.32,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "next",
+   "start": 18.48,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "test,",
+   "start": 18.72,
+   "end": 19.12,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 19.2,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 19.36,
+   "end": 19.76,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 19.84,
+   "end": 19.92,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 20.08,
+   "end": 20.16,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 20.24,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 20.88,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "first",
+   "start": 21.08,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 21.28,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 21.6,
+   "end": 21.68,
+   "type": "word"
+  },
+  {
+   "text": "free.",
+   "start": 21.76,
+   "end": 22.32,
+   "type": "word"
+  }
+ ]
+}

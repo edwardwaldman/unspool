@@ -265,9 +265,9 @@
      "text": "I reread it 3 times. Then the test started...",
      "based_on": "story hook; the ad's first line: reread three times, still blank",
      "style": "story",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "still-blanked--hook-reread-then-test",
+     "variant": "still-blanked--hook-reread-then-test-2",
      "replaces": "still-blanked--hook-reread-then-test"
     },
     {
@@ -275,9 +275,9 @@
      "text": "Why rereading tricks your brain",
      "based_on": "curiosity; the ad explains recognition feels like knowing it",
      "style": "curiosity",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "still-blanked--hook-brain-lies",
+     "variant": "still-blanked--hook-brain-lies-2",
      "replaces": "still-blanked--hook-brain-lies"
     },
     {
@@ -285,9 +285,9 @@
      "text": "It feels like you know it. You don't. Here's why.",
      "based_on": "curiosity; 'That's recognition. It feels like knowing it.'",
      "style": "curiosity",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "still-blanked--hook-feels-like-knowing",
+     "variant": "still-blanked--hook-feels-like-knowing-2",
      "replaces": "still-blanked--hook-feels-like-knowing"
     }
    ]
@@ -301,9 +301,9 @@
      "text": "My notes were perfect. My memory wasn't.",
      "based_on": "story hook; the ad's first line: perfect notes, remember none of it",
      "style": "story",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "perfect-notes--hook-notes-perfect-score-not",
+     "variant": "perfect-notes--hook-notes-perfect-score-not-2",
      "replaces": "perfect-notes--hook-notes-perfect-score-not"
     },
     {
@@ -311,9 +311,9 @@
      "text": "Why perfect notes don't stick",
      "based_on": "curiosity; the ad explains copying never makes your brain use the words",
      "style": "curiosity",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "perfect-notes--hook-why-dont-stick",
+     "variant": "perfect-notes--hook-why-dont-stick-2",
      "replaces": "perfect-notes--hook-why-dont-stick"
     },
     {
@@ -321,9 +321,9 @@
      "text": "Page. Pen. Page. Your brain? Skipped.",
      "based_on": "curiosity; 'the words go from the page, to your pen, to the page. Your brain copied them. It never had to use them.'",
      "style": "curiosity",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "perfect-notes--hook-page-pen-page",
+     "variant": "perfect-notes--hook-page-pen-page-2",
      "replaces": "perfect-notes--hook-page-pen-page"
     }
    ]

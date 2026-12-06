@@ -1,10 +1,53 @@
-{"voice": "am_michael", "speed": 1.15, "lead": 0.3, "tail": 0, "gap": 0.08, "lines": [
- ["hook", "Test tomorrow. Zero notes. Here's what I did.", 0.3],
- ["type", "I typed the topic into Unspool. Cells and D N A, for AP Bio.", 0.2, "I typed the topic into Unspool. Cells and DNA, for AP Bio."],
- ["search", "It searched the web, and wrote the notes for me.", 0.12],
- ["reels", "Then turned them into short reels.", 0.5],
- ["quiz", "A voiceover, captions, and a quiz in every one.", 0.12],
- ["scroll", "So I studied like I was scrolling.", 0.15],
- ["cta", "Type in your next test, at unspool dot c c. Your first reel is free.", 0.15, "Type in your next test at unspool.cc. Your first reel is free."],
- ["end", "", 1.4]
-]}
+{
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
+ "lead": 0.3,
+ "tail": 0,
+ "gap": 0.08,
+ "lines": [
+  [
+   "hook",
+   "Test tomorrow. Zero notes. Here's what I did.",
+   0.3
+  ],
+  [
+   "type",
+   "I typed the topic into Unspool. Cells and D N A, for AP Bio.",
+   0.2,
+   "I typed the topic into Unspool. Cells and DNA, for AP Bio."
+  ],
+  [
+   "search",
+   "It searched the web, and wrote the notes for me.",
+   0.12
+  ],
+  [
+   "reels",
+   "Then turned them into short reels.",
+   0.5
+  ],
+  [
+   "quiz",
+   "A voiceover, captions, and a quiz in every one.",
+   0.12
+  ],
+  [
+   "scroll",
+   "So I studied like I was scrolling.",
+   0.15
+  ],
+  [
+   "cta",
+   "Type in your next test, at unspool dot c c. Your first reel is free.",
+   0.15,
+   "Type in your next test at unspool.cc. Your first reel is free."
+  ],
+  [
+   "end",
+   "",
+   1.4
+  ]
+ ],
+ "kokoro_voice_was": "am_michael",
+ "engine": "files",
+ "files_tempo": 1.12
+}

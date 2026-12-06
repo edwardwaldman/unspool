@@ -2160,6 +2160,318 @@
     "full_decode": true,
     "ok": true
    }
+  },
+  {
+   "id": "still-blanked--hook-reread-then-test-2",
+   "parent": "still-blanked",
+   "parent_file": "brand/social/unspool-ad-still-blanked.mp4",
+   "parent_sha256": "1fc982f87df0bd8d94be8ddbf185b61ab7f9c219a791512d76749564bb401d21",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:04:40.833Z",
+   "status": "ready",
+   "hook_text": "I reread it 3 times. Then the test started...",
+   "hook_id": "reread-then-test",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"I reread it 3 times. Then the test started...\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 532,
+    "font_px": 44,
+    "lines": [
+     "I reread it 3 times. Then",
+     "the test started..."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/still-blanked--hook-reread-then-test-2.mp4",
+   "duration_s": 30.023,
+   "size_bytes": 2991844,
+   "sha256": "bfb196d5a3246f4ed76c4c736a714f8b4a99d1c421fb7cd8f959435c04c1101d",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/vVzQEk2C2R6L7yBAfBV9X.mp4",
+   "ayrshare_media_id": "vVzQEk2C2R6L7yBAfBV9X",
+   "uploaded_at": "2026-12-06T16:04:59.996Z",
+   "expires_at": "2027-03-04T16:04:59.996Z",
+   "verified": {
+    "at": "2026-12-06T16:05:00.547Z",
+    "http": 200,
+    "bytes": 2991844,
+    "same_bytes": true,
+    "duration_s": 30.023,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "still-blanked--hook-brain-lies-2",
+   "parent": "still-blanked",
+   "parent_file": "brand/social/unspool-ad-still-blanked.mp4",
+   "parent_sha256": "1fc982f87df0bd8d94be8ddbf185b61ab7f9c219a791512d76749564bb401d21",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:05:01.521Z",
+   "status": "ready",
+   "hook_text": "Why rereading tricks your brain",
+   "hook_id": "brain-lies",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Why rereading tricks your brain\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 482,
+    "font_px": 44,
+    "lines": [
+     "Why rereading tricks",
+     "your brain"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/still-blanked--hook-brain-lies-2.mp4",
+   "duration_s": 30.023,
+   "size_bytes": 2985065,
+   "sha256": "1262d92f8b11d566a6511b2a65ca96a8fb891ac6ea43bc4cce5b03a1526708e9",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/eiNVs20Dbl71IbhYD5rHa.mp4",
+   "ayrshare_media_id": "eiNVs20Dbl71IbhYD5rHa",
+   "uploaded_at": "2026-12-06T16:05:17.179Z",
+   "expires_at": "2027-03-04T16:05:17.179Z",
+   "verified": {
+    "at": "2026-12-06T16:05:17.535Z",
+    "http": 200,
+    "bytes": 2985065,
+    "same_bytes": true,
+    "duration_s": 30.023,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "still-blanked--hook-feels-like-knowing-2",
+   "parent": "still-blanked",
+   "parent_file": "brand/social/unspool-ad-still-blanked.mp4",
+   "parent_sha256": "1fc982f87df0bd8d94be8ddbf185b61ab7f9c219a791512d76749564bb401d21",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:05:19.000Z",
+   "status": "ready",
+   "hook_text": "It feels like you know it. You don't. Here's why.",
+   "hook_id": "feels-like-knowing",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"It feels like you know it. You don't. Here's why.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 522,
+    "font_px": 44,
+    "lines": [
+     "It feels like you know it.",
+     "You don't. Here's why."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/still-blanked--hook-feels-like-knowing-2.mp4",
+   "duration_s": 30.023,
+   "size_bytes": 2998120,
+   "sha256": "07cb35d24df954c360d463e27789ec43cbcf72ae7e6f4347d933ea6dbfdaca95",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/LM_x65MqdvPbBQCYVhmpj.mp4",
+   "ayrshare_media_id": "LM_x65MqdvPbBQCYVhmpj",
+   "uploaded_at": "2026-12-06T16:05:38.417Z",
+   "expires_at": "2027-03-04T16:05:38.417Z",
+   "verified": {
+    "at": "2026-12-06T16:05:38.775Z",
+    "http": 200,
+    "bytes": 2998120,
+    "same_bytes": true,
+    "duration_s": 30.023,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "perfect-notes--hook-notes-perfect-score-not-2",
+   "parent": "perfect-notes",
+   "parent_file": "brand/social/unspool-ad-perfect-notes.mp4",
+   "parent_sha256": "d3c8959a7cfc62c4c9b4744b23111a61c57badf5f2ed7c2c5dd4579fc61f8c70",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:05:40.250Z",
+   "status": "ready",
+   "hook_text": "My notes were perfect. My memory wasn't.",
+   "hook_id": "notes-perfect-score-not",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"My notes were perfect. My memory wasn't.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 523,
+    "font_px": 44,
+    "lines": [
+     "My notes were perfect.",
+     "My memory wasn't."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/perfect-notes--hook-notes-perfect-score-not-2.mp4",
+   "duration_s": 23.916,
+   "size_bytes": 2668906,
+   "sha256": "aed6808bc93cdb7bc525a83d26e0c01fe50bc5fe56f61e7c615c4568a2064a0b",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/mEyfUs1yjlEHUvuQT0oRp.mp4",
+   "ayrshare_media_id": "mEyfUs1yjlEHUvuQT0oRp",
+   "uploaded_at": "2026-12-06T16:05:57.446Z",
+   "expires_at": "2027-03-04T16:05:57.446Z",
+   "verified": {
+    "at": "2026-12-06T16:05:57.814Z",
+    "http": 200,
+    "bytes": 2668906,
+    "same_bytes": true,
+    "duration_s": 23.916,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "perfect-notes--hook-why-dont-stick-2",
+   "parent": "perfect-notes",
+   "parent_file": "brand/social/unspool-ad-perfect-notes.mp4",
+   "parent_sha256": "d3c8959a7cfc62c4c9b4744b23111a61c57badf5f2ed7c2c5dd4579fc61f8c70",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:05:59.305Z",
+   "status": "ready",
+   "hook_text": "Why perfect notes don't stick",
+   "hook_id": "why-dont-stick",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Why perfect notes don't stick\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 550,
+    "font_px": 44,
+    "lines": [
+     "Why perfect notes don't",
+     "stick"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/perfect-notes--hook-why-dont-stick-2.mp4",
+   "duration_s": 23.916,
+   "size_bytes": 2663740,
+   "sha256": "a83f26534a0e2dd2366f45016676598c321a017ee79ce1dc15f5bc0cb20513e0",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/QNycxJr4UwRlZlOROzNZ1.mp4",
+   "ayrshare_media_id": "QNycxJr4UwRlZlOROzNZ1",
+   "uploaded_at": "2026-12-06T16:06:13.805Z",
+   "expires_at": "2027-03-04T16:06:13.805Z",
+   "verified": {
+    "at": "2026-12-06T16:06:14.330Z",
+    "http": 200,
+    "bytes": 2663740,
+    "same_bytes": true,
+    "duration_s": 23.916,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "perfect-notes--hook-page-pen-page-2",
+   "parent": "perfect-notes",
+   "parent_file": "brand/social/unspool-ad-perfect-notes.mp4",
+   "parent_sha256": "d3c8959a7cfc62c4c9b4744b23111a61c57badf5f2ed7c2c5dd4579fc61f8c70",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:06:15.465Z",
+   "status": "ready",
+   "hook_text": "Page. Pen. Page. Your brain? Skipped.",
+   "hook_id": "page-pen-page",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Page. Pen. Page. Your brain? Skipped.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 494,
+    "font_px": 44,
+    "lines": [
+     "Page. Pen. Page. Your",
+     "brain? Skipped."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/perfect-notes--hook-page-pen-page-2.mp4",
+   "duration_s": 23.916,
+   "size_bytes": 2665639,
+   "sha256": "610589dc4673911441a8d5552344e48d9670ca6c65f0d5dc936b765e731d0ef8",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/fp8RGpKiWBMzZ-cPRhniB.mp4",
+   "ayrshare_media_id": "fp8RGpKiWBMzZ-cPRhniB",
+   "uploaded_at": "2026-12-06T16:06:32.103Z",
+   "expires_at": "2027-03-04T16:06:32.103Z",
+   "verified": {
+    "at": "2026-12-06T16:06:32.535Z",
+    "http": 200,
+    "bytes": 2665639,
+    "same_bytes": true,
+    "duration_s": 23.916,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
   }
  ]
 }
