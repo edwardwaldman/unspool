@@ -1,0 +1,492 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 423,
+ "made_at": "2026-12-06T15:18:22+00:00",
+ "text": "How does the stock market actually work? Everyone acts like they know. So I typed it into Unspool. It looked it up, and wrote the explanation. Then turned it into short reels. One idea each. What a stock is. Why prices move. What an index is. And a quiz, so it actually sticks. Black holes. Taxes. Why the sky is blue. Type any question, and scroll. Scroll something that makes you smarter. Try it free, at unspool dot c c.",
+ "words": [
+  {
+   "text": "How",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "does",
+   "start": 0.32,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "stock",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "market",
+   "start": 0.96,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 1.44,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "work?",
+   "start": 2.0,
+   "end": 2.6,
+   "type": "word"
+  },
+  {
+   "text": "Everyone",
+   "start": 2.8,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "acts",
+   "start": 3.2,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "like",
+   "start": 3.52,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 3.68,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "know.",
+   "start": 3.84,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 4.56,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 4.96,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "typed",
+   "start": 5.12,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 5.4,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 5.56,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "Unspool.",
+   "start": 5.8,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 6.64,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "looked",
+   "start": 6.8,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 7.0,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "up,",
+   "start": 7.12,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 7.48,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "wrote",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.84,
+   "end": 7.88,
+   "type": "word"
+  },
+  {
+   "text": "explanation.",
+   "start": 7.92,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 8.96,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "turned",
+   "start": 9.36,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 9.6,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 9.8,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "short",
+   "start": 10.0,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "reels.",
+   "start": 10.32,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "One",
+   "start": 11.04,
+   "end": 11.12,
+   "type": "word"
+  },
+  {
+   "text": "idea",
+   "start": 11.2,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "each.",
+   "start": 11.6,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "What",
+   "start": 12.32,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 12.48,
+   "end": 12.52,
+   "type": "word"
+  },
+  {
+   "text": "stock",
+   "start": 12.56,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "is.",
+   "start": 12.88,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "Why",
+   "start": 13.44,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "prices",
+   "start": 13.68,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "move.",
+   "start": 14.16,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "What",
+   "start": 14.76,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 14.88,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "index",
+   "start": 15.04,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "is.",
+   "start": 15.52,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 16.08,
+   "end": 16.16,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 16.2,
+   "end": 16.24,
+   "type": "word"
+  },
+  {
+   "text": "quiz,",
+   "start": 16.32,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "so",
+   "start": 16.88,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 17.04,
+   "end": 17.12,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 17.32,
+   "end": 17.52,
+   "type": "word"
+  },
+  {
+   "text": "sticks.",
+   "start": 17.6,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "Black",
+   "start": 18.4,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "holes.",
+   "start": 18.72,
+   "end": 19.32,
+   "type": "word"
+  },
+  {
+   "text": "Taxes.",
+   "start": 19.44,
+   "end": 20.2,
+   "type": "word"
+  },
+  {
+   "text": "Why",
+   "start": 20.32,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 20.56,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "sky",
+   "start": 20.8,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 21.04,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "blue.",
+   "start": 21.2,
+   "end": 21.68,
+   "type": "word"
+  },
+  {
+   "text": "Type",
+   "start": 21.84,
+   "end": 22.08,
+   "type": "word"
+  },
+  {
+   "text": "any",
+   "start": 22.16,
+   "end": 22.32,
+   "type": "word"
+  },
+  {
+   "text": "question,",
+   "start": 22.4,
+   "end": 22.96,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 23.0,
+   "end": 23.04,
+   "type": "word"
+  },
+  {
+   "text": "scroll.",
+   "start": 23.12,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "Scroll",
+   "start": 23.92,
+   "end": 24.24,
+   "type": "word"
+  },
+  {
+   "text": "something",
+   "start": 24.44,
+   "end": 24.64,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 24.72,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "makes",
+   "start": 24.88,
+   "end": 25.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 25.16,
+   "end": 25.2,
+   "type": "word"
+  },
+  {
+   "text": "smarter.",
+   "start": 25.28,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 26.08,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 26.32,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 26.48,
+   "end": 26.88,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 26.96,
+   "end": 27.04,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 27.12,
+   "end": 27.6,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 27.68,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 27.92,
+   "end": 28.08,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 28.2,
+   "end": 28.56,
+   "type": "word"
+  }
+ ]
+}

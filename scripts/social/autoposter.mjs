@@ -34,6 +34,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { execSync, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 // Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY=1 (Node >= 22.21): re-run self with it.
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && process.env.NODE_USE_ENV_PROXY !== "1") {
@@ -365,12 +366,24 @@ function lastPostOfAd(log, platform, adId) {
   const all = [...ours, ...manual].sort();
   return all.length ? all[all.length - 1] : null;
 }
+// A variant is a copy of its parent's file with one change. When the parent is rebuilt (e.g. re-voiced with ElevenLabs),
+// variants cut from the old file are stale: they would bring the old voice back. Only variants whose parent_sha256
+// matches the parent file as it is now are used.
+const shaCache = new Map();
+function fileSha(rel) {
+  if (!shaCache.has(rel)) {
+    const f = path.join(ROOT, rel);
+    shaCache.set(rel, existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : null);
+  }
+  return shaCache.get(rel);
+}
+const variantCurrent = (v) => v.same_file || !v.parent_sha256 || !v.parent_file || fileSha(v.parent_file) === v.parent_sha256;
 function usableVariants(log, platform, variants, adId) {
   const cfg = log.config;
   const last = lastPostOfAd(log, platform, adId);
   const rested = (v) => !last || daysAgo(last) >= (v.same_file ? cfg.repost_cooldown_days : cfg.top_variant_after_days || 10);
   return (variants || []).filter((v) =>
-    v.parent === adId && rested(v) && ["ready", "winner"].includes(v.status) && v.verified?.ok && (v.media_url || v.same_file) &&
+    v.parent === adId && rested(v) && ["ready", "winner"].includes(v.status) && v.verified?.ok && (v.media_url || v.same_file) && variantCurrent(v) &&
     (!v.expires_at || new Date(v.expires_at).getTime() > Date.now() + 3 * 86400000) &&
     !log.posts.some((p) => p.platform === platform && p.variant_id === v.id && !DEAD.has(p.status) && daysAgo(p.scheduled_for) < cfg.repost_cooldown_days),
   ).sort((a, b) => Number(b.status === "winner") - Number(a.status === "winner") || (a.posts_count || 0) - (b.posts_count || 0));

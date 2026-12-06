@@ -76,6 +76,9 @@ trend ads, each platform's day is a lineup (`config.planner_mix.lineup`; the own
 With `lineup` off, the planner falls back to random draws: about 60% top third, 25% untested, 15% experiments. Rules:
 
 - Only ads with a voiceover are posted (`voice: narrated`); the owner found voiceless ads don't work.
+- Only ElevenLabs voices are posted (`voice_engine` in `ads.json`; the owner, 2026-12-06: "make sure to use eleven
+  labs"). An ad still voiced with Kokoro is held until it is re-voiced (`brand/ads/tools/take.py` + `build.py`), and
+  so are variants cut from an older copy of their ad's file (`parent_sha256` no longer matches).
 - No file runs twice on a platform within 14 days. A top ad may come back after 10 days as a new variant.
 - A bottom-third ad retires after 3 weak posts (under 0.7x), but only once a story or curiosity hook variant of it has
   been tested (owner, 2026-12-06).

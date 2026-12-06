@@ -352,7 +352,7 @@
    "file": "brand/social/unspool-ad-hypergamy.mp4",
    "family": "hypergamy",
    "title": "Hypergamy, Explained",
-   "duration_s": 24.113,
+   "duration_s": 24.172,
    "size": "720x1280",
    "caption_short_form": "hypergamy explained in 15 seconds 📊 what do you think?",
    "caption_instagram": "hypergamy, explained: what the chart actually shows 📊 turn your notes into reels at unspool.cc (link in bio)",
@@ -362,7 +362,7 @@
    "format_why": "a chart everyone has seen, explained in 15 s",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/hypergamy",
+   "voice_why": "ElevenLabs voiceover in brand/ads/hypergamy (voice-take.mp3; was Kokoro, which the owner found choppy)",
    "topic_tags": [
     "hypergamy",
     "hypergamytok",
@@ -371,8 +371,10 @@
     "fyp"
    ],
    "topic_tags_why": "the owner's own tags on their hypergamy post (2,713 views, our best)",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 378,
+   "revoiced_at": "2026-12-06T15:21:35.015Z"
   },
   {
    "id": "i-am-studying",
@@ -856,7 +858,7 @@
    "file": "brand/social/unspool-ad-stock-market.mp4",
    "family": "stock-market",
    "title": "How Does the Stock Market ACTUALLY Work?",
-   "duration_s": 28.107,
+   "duration_s": 28.02,
    "size": "720x1280",
    "caption_short_form": "how the stock market ACTUALLY works 📈",
    "caption_instagram": "how does the stock market actually work? explained in under a minute 📈 turn your notes into reels at unspool.cc (link in bio)",
@@ -866,7 +868,7 @@
    "format_why": "curiosity question; Unspool is the tool that explains it (appears at ~3 s)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/stock-market",
+   "voice_why": "ElevenLabs voiceover in brand/ads/stock-market (voice-take.mp3; was Kokoro, which the owner found choppy)",
    "topic_tags": [
     "stockmarket",
     "investing",
@@ -875,8 +877,10 @@
     "money"
    ],
    "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 423,
+   "revoiced_at": "2026-12-06T15:21:35.073Z"
   },
   {
    "id": "textbook-to-reels",

@@ -35,7 +35,8 @@ frame by frame (`index.html`), the voiceover script (`lines.json` or `tts.py`) a
    edits: cut between sentences inside silence, shorten long pauses between sentences, and speed the whole take up
    with rubberband (`files_tempo` or `retime.py`, 1.15x at most). Not allowed: dropping or moving words inside a
    sentence, closing the gaps between words, Kokoro. If ElevenLabs isn't available, don't make the ad: say so.
-   To fit a new take to a finished page, use `tools/retime.py` (see `the-text-part-3`).
+   To fit a new take to a finished page, use `tools/retime.py` (see `the-text-part-3`). To re-voice a scripted ad
+   (`lines.json`), use `tools/take.py` then `tools/build.py` (below).
 6. **Every ad has a person in it.** Use Maya, the recurring student (`shared/maya-*.png` cut-outs, or the 3D toy in
    `life-of-a-textbook/world.js`), or another real character, never only phones, cards and text.
 7. **Open on a real hook, not a list.** A question, a confession or a story line ("Test tomorrow. Zero notes. Here's
@@ -79,6 +80,23 @@ Everything needed is in `brand/ads/tools/`:
 5. Frames: `node brand/ads/tools/render.mjs <ad> 4` → `<ad>/frames/`.
 6. Video: `bash brand/ads/tools/encode.sh <ad> <name>` → `brand/social/unspool-ad-<name>.mp4` (safe zone) and the
    full-frame copy.
+
+**Re-voicing a scripted ad with ElevenLabs** (every Kokoro ad was redone this way on 2026-12-06):
+
+```bash
+PY=brand/ads/tools/.venv/bin/python
+$PY brand/ads/tools/take.py brand/ads/<ad> --voice <voice id> --voice-name "<name>"   # one take per speaker
+$PY brand/ads/tools/build.py brand/ads/<ad> <name>    # page + assets, vo.py, the ad's mixer, -14 LUFS, render, encode
+```
+
+`take.py` reads the whole script once per speaker (a dialogue's second voice: `--speaker af_bella=<id>:<name>`),
+keeps the take and its word times in the ad folder (`voice-take.mp3`, `words-take.json`), cuts it only in the silence
+before each line and shortens long pauses between sentences, and switches `lines.json` to `"engine": "files"`
+(`files_tempo` 1.12, at most 1.15). It never makes a second take of the same ad unless given `--force`. Voices used:
+Teke (narrator, `QlCjkPJUp6HlitA0KpSD`) for the explainers, Jessica (`cgSgspJ2msm6clMCkdW9`) for the bright female
+reads, Liam (`TX3LPaxmHKxFdv7VOQHJ`) and James (`QhpsGjDKZmM9qRYdMhBD`) for the energetic male reads, Charlie
+(`IKne3meq5aSn9XLyUdCD`) for the rants. After a rebuild, the ad's old variants are stale (the autoposter checks
+`parent_sha256`): rebuild its hooks with `node scripts/social/variants.mjs build --ad <ad>`.
 
 **ElevenLabs:** add your API key to the cloud environment as a network secret for `api.elevenlabs.io` (header
 `xi-api-key`), or locally as `ELEVENLABS_API_KEY`. Pick voice ids in the ElevenLabs Voice Library.
