@@ -35,7 +35,7 @@ Select `visitor_id` only to group visits by the same person (back-to-back visits
 For every visit, write the trail as a short timeline in seconds: where they landed and from where (utm_source,
 referrer, in-app browser from the user agent), each page, and each event. Event names come from
 `src/components/analytics/track.ts` and the components that call `track(...)`: `upload_started/done`,
-`loading_shown/left`, `game_start/over`, `reel_viewed`, `signup_shown/closed`, `auth_social`, `paywall_shown/closed`
+`loading_shown/left` (`loading_left` also fires when the loading screen turns into the reel; from Dec 7 2026 a `loading_done` right next to it means the reel arrived, while `loading_left` alone means they gave up waiting), `game_start/over`, `reel_viewed` (from Dec 7 2026 only counted once a reel can actually play), `signup_shown/closed`, `auth_social`, `paywall_shown/closed`
 (detail = why: `signin:N`, `wait:N`, `free:N`), `unlock_bar_shown`, `share_prompt_shown`, `checkout_clicked`,
 `checkout_cancelled`, `push_enabled`, `idle`, `close`.
 

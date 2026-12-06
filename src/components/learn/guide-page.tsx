@@ -49,7 +49,7 @@ export function GuidePage({ slug }: { slug: string }) {
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
         </div>
-        <Link href="/" className="btn-primary mt-6 inline-block px-5 py-3 text-[15px]">Try it free</Link>
+        <Link href="/?start=1" className="btn-primary mt-6 inline-block px-5 py-3 text-[15px]">Try it free</Link>
 
         <h2 className="mt-14 font-display text-[30px]">How it works</h2>
         <ol className="mt-5 grid gap-3">

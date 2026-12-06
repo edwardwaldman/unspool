@@ -111,6 +111,7 @@ const EVENT_LABELS: Record<string, string> = {
   reel_viewed: "Reel",
   loading_shown: "Loading screen",
   loading_left: "Left loading",
+  loading_done: "Reel arrived",
   game_start: "Game started",
   game_over: "Game over",
   share_opened: "Share opened",

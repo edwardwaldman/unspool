@@ -149,6 +149,26 @@ export function Feed({
   const [moreOpen, setMoreOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const dismissedPaywall = useRef<Set<string>>(new Set());
+  // The paywall slides up on its own once per document per tab (swiping through locked reels 2, 3, 4... showed it
+  // again for every one, up to six times a minute, which read as nagging). After that a locked reel shows its own
+  // unlock card, and tapping it still opens the paywall. Kept for the tab (sessionStorage) so a reload doesn't reset it.
+  const autoPaywalled = useRef<Set<string>>(new Set());
+  const paywalledBefore = (spoolId: string) => {
+    if (autoPaywalled.current.has(spoolId)) return true;
+    try {
+      return window.sessionStorage.getItem(`unspool_paywalled_${spoolId}`) === "1";
+    } catch {
+      return false;
+    }
+  };
+  const markPaywalled = (spoolId: string) => {
+    autoPaywalled.current.add(spoolId);
+    try {
+      window.sessionStorage.setItem(`unspool_paywalled_${spoolId}`, "1");
+    } catch {
+      // storage blocked: the in-memory set still covers this page
+    }
+  };
   const isDesktop = useIsDesktop();
   // No floating nav sits over the feed any more; just keep the overlays off the home indicator. Added to the phone's
   // own safe area (home-screen mode, landscape), where the mute button sat inside the swipe-home strip.
@@ -242,7 +262,22 @@ export function Feed({
 
   // Swiping onto a locked reel slides up the paywall (once per reel, unless tapped again).
   const active = items[index];
-  const viewedId = active?.reel && !active.reel.locked ? active.reel.id : null;
+  // Only a reel that's actually playable counts as viewed: the loading screen has the same reel id, so counting it there
+  // meant the reel turning ready in place was never logged as viewed.
+  const viewedId = active?.reel && !active.reel.locked && active.reel.status === "ready" && active.reel.script ? active.reel.id : null;
+  // The loading screen turning into the reel ("loading_left" fires then too): logged so the visit log can tell a reel
+  // that arrived from someone who gave up waiting.
+  const wasLoading = useRef<string | null>(null);
+  const activeStatus = active?.reel && !active.reel.locked ? `${active.reel.id}:${active.reel.status === "ready" ? "ready" : "loading"}` : null;
+  useEffect(() => {
+    if (!activeStatus) return;
+    const [id, state] = activeStatus.split(":");
+    if (state === "loading") wasLoading.current = id;
+    else if (wasLoading.current === id) {
+      wasLoading.current = null;
+      track("loading_done", active?.reel?.index);
+    }
+  }, [activeStatus]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (viewedId) {
       track("reel_viewed", active?.reel?.index);
@@ -254,13 +289,17 @@ export function Feed({
   }, [viewedId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const r = active?.reel;
-    if (r?.locked && !dismissedPaywall.current.has(r.id)) {
-      const t = setTimeout(() => setPaywallFor(index), 350);
+    const sid = active?.spool?.id ?? "";
+    if (r?.locked && !dismissedPaywall.current.has(r.id) && !paywalledBefore(sid)) {
+      const t = setTimeout(() => {
+        markPaywalled(sid);
+        setPaywallFor(index);
+      }, 350);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => setPaywallFor(null), 0);
     return () => clearTimeout(t);
-  }, [active?.reel, index]);
+  }, [active?.reel, index]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const total = (s: SpoolDTO | null) => s?.reels.length || s?.totalReels || MAX_REELS;
   // The first locked reel of the document on screen, for the unlock bar (free accounts only).

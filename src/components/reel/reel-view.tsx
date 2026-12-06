@@ -578,13 +578,18 @@ export function ReelView({
             initial={{ opacity: 0, scale: 1.25 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+            className={`pointer-events-none absolute inset-0 z-30 flex items-center justify-center ${pb.blocked ? "bg-black/40" : ""}`}
           >
+            {/* Waiting for the first tap (a phone, a shared link): the frame dims and the play button is big and solid, so
+                it reads as the one thing to do, not a label floating over the picture. */}
             <div className="flex flex-col items-center gap-3">
-              <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-black/30 pl-1.5 text-white/90 backdrop-blur-[2px]" data-testid="paused">
+              <div
+                className={`flex items-center justify-center rounded-full pl-1.5 ${pb.blocked ? "h-[92px] w-[92px] bg-white text-[#08110e] shadow-[0_10px_30px_rgba(0,0,0,.45)]" : "h-[76px] w-[76px] bg-black/30 text-white/90 backdrop-blur-[2px]"}`}
+                data-testid="paused"
+              >
                 <PlayIcon size={36} />
               </div>
-              {pb.blocked && <span className="rounded-full bg-black/60 px-3.5 py-1.5 text-[14px] font-semibold text-white">{pb.voiceless && !pb.deviceVoice ? "Tap to play" : "Tap to play with sound"}</span>}
+              {pb.blocked && <span className="rounded-full bg-black/70 px-4 py-2 text-[15px] font-semibold text-white">{pb.voiceless && !pb.deviceVoice ? "Tap to play" : "Tap to play with sound"}</span>}
             </div>
           </motion.div>
         )}

@@ -45,6 +45,7 @@ export type TrackName =
   | "reel_viewed"
   | "loading_shown"
   | "loading_left"
+  | "loading_done"
   | "game_start"
   | "game_over"
   | "share_opened"
