@@ -105,7 +105,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 1,
+     "organic_creator_count": 1,
+     "organic_views": 53900,
+     "organic_support": false
     },
     {
      "tag": "studytips",
@@ -194,7 +198,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "study",
@@ -251,7 +259,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "studying",
@@ -308,7 +320,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "biology",
@@ -350,7 +366,11 @@
       }
      ],
      "use_in_posts": false,
-     "not_used_because": "subject-specific: only fits a biology video, none of the current ads"
+     "not_used_because": "subject-specific: only fits a biology video, none of the current ads",
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "midterms",
@@ -392,7 +412,11 @@
       }
      ],
      "use_in_posts": false,
-     "not_used_because": "seasonal: midterms are over; finals season now (revisit in spring)"
+     "not_used_because": "seasonal: midterms are over; finals season now (revisit in spring)",
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "alevel",
@@ -435,7 +459,11 @@
      ],
      "flag": "only 2 distinct creators",
      "use_in_posts": false,
-     "not_used_because": "UK exam level; our audience is US high school/AP and college"
+     "not_used_because": "UK exam level; our audience is US high school/AP and college",
+     "organic_video_count": 1,
+     "organic_creator_count": 1,
+     "organic_views": 53900,
+     "organic_support": false
     },
     {
      "tag": "gcse",
@@ -478,7 +506,11 @@
      ],
      "flag": "only 2 distinct creators",
      "use_in_posts": false,
-     "not_used_because": "UK exam; not our audience"
+     "not_used_because": "UK exam; not our audience",
+     "organic_video_count": 1,
+     "organic_creator_count": 1,
+     "organic_views": 53900,
+     "organic_support": false
     },
     {
      "tag": "school",
@@ -512,7 +544,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "student",
@@ -546,7 +582,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "examprep",
@@ -580,7 +620,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "studleyai",
@@ -615,7 +659,11 @@
      ],
      "flag": "only 2 distinct creators",
      "use_in_posts": false,
-     "not_used_because": "another company's brand tag (Studley AI); never tag a competitor"
+     "not_used_because": "another company's brand tag (Studley AI); never tag a competitor",
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "collegetips",
@@ -649,7 +697,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     }
    ],
    "excluded_generic": [
@@ -817,7 +869,12 @@
     }
    ],
    "status": "ok",
-   "notes": "24 videos / 16 creators. 6 videos come from trackers that label the platform as TikTok (darkugc, gethandler, tokranks); 18 come from Monroe brand libraries where TikTok is INFERRED (numeric share count) - flagged per video in platform_basis. Only 2 videos have a real TikTok URL (darkugc gives creator+id); Monroe/Handler/tokranks give no video id, so url is null. Direct tiktok.com fetches via Exa timed out. Most of the sample is creator posts for study apps (Studley, Solvely, Gauth, Turbo, Gizmo), i.e. likely sponsored UGC; 4 videos are German/Spanish. Threshold: >=50K views; tag kept if on >=3 videos from >=2 distinct creators (flag added when only 2)."
+   "notes": "24 videos / 16 creators. 6 videos come from trackers that label the platform as TikTok (darkugc, gethandler, tokranks); 18 come from Monroe brand libraries where TikTok is INFERRED (numeric share count) - flagged per video in platform_basis. Only 2 videos have a real TikTok URL (darkugc gives creator+id); Monroe/Handler/tokranks give no video id, so url is null. Direct tiktok.com fetches via Exa timed out. Most of the sample is creator posts for study apps (Studley, Solvely, Gauth, Turbo, Gizmo), i.e. likely sponsored UGC; 4 videos are German/Spanish. Threshold: >=50K views; tag kept if on >=3 videos from >=2 distinct creators (flag added when only 2).",
+   "organic_videos": 1,
+   "sponsored_or_ad_excluded": 23,
+   "organic_videos_with_url": 0,
+   "organic_tags_not_in_bank": [],
+   "posting_note": "Only 1 of 24 sources is organic, so no TikTok tag has organic support yet. The posting tags are kept (they are among the biggest study tags on TikTok by Ayrshare tag volume, see social/tag-research/) until an organic sample of 30+ videos replaces them."
   },
   "youtube": {
    "videos_checked": 70,
@@ -1006,7 +1063,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 22,
+     "organic_creator_count": 4,
+     "organic_views": 7737118,
+     "organic_support": true
     },
     {
      "tag": "study",
@@ -1183,7 +1244,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 21,
+     "organic_creator_count": 4,
+     "organic_views": 6105313,
+     "organic_support": true
     },
     {
      "tag": "shorts",
@@ -1329,7 +1394,11 @@
       }
      ],
      "use_in_posts": false,
-     "not_used_because": "Ayrshare already adds #shorts to every Short"
+     "not_used_because": "Ayrshare already adds #shorts to every Short",
+     "organic_video_count": 17,
+     "organic_creator_count": 4,
+     "organic_views": 6391808,
+     "organic_support": true
     },
     {
      "tag": "studymotivation",
@@ -1475,7 +1544,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 17,
+     "organic_creator_count": 2,
+     "organic_views": 2415812,
+     "organic_support": true
     },
     {
      "tag": "students",
@@ -1573,7 +1646,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 11,
+     "organic_creator_count": 2,
+     "organic_views": 5100748,
+     "organic_support": true
     },
     {
      "tag": "exam",
@@ -1670,7 +1747,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 11,
+     "organic_creator_count": 4,
+     "organic_views": 1300406,
+     "organic_support": true
     },
     {
      "tag": "relatable",
@@ -1719,7 +1800,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 5,
+     "organic_creator_count": 3,
+     "organic_views": 1192199,
+     "organic_support": true
     },
     {
      "tag": "studentlife",
@@ -1761,7 +1846,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 4,
+     "organic_creator_count": 2,
+     "organic_views": 613154,
+     "organic_support": true
     },
     {
      "tag": "studywithme",
@@ -1804,7 +1893,11 @@
      ],
      "flag": "only 2 distinct creators",
      "use_in_posts": false,
-     "not_used_because": "labels a \"study with me\" format our ads are not"
+     "not_used_because": "labels a \"study with me\" format our ads are not",
+     "organic_video_count": 4,
+     "organic_creator_count": 2,
+     "organic_views": 270654,
+     "organic_support": true
     },
     {
      "tag": "school",
@@ -1838,7 +1931,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 3,
+     "organic_creator_count": 2,
+     "organic_views": 349718,
+     "organic_support": true
     }
    ],
    "excluded_generic": [
@@ -2144,7 +2241,12 @@
     }
    ],
    "status": "partial",
-   "notes": "Video data from vidIQ channel upload lists (exact UTC date, lifetime views as of Dec 4-6, titles with hashtags) and viralshooter per-video pages. YouTube watch pages fetched through Exa return title + transcript only (no date, views or description), so they were not used for numbers. Only 5 videos have a URL with id; the rest have url null. Sample is 11 channels and skews to Indian exam/motivation channels (Motivation QuoteShala alone = 20 videos, study ML@ = 17, Aishwarya = 7) because those dominate Shorts search; English US study channels found with in-window hashtagged Shorts were Mia Yilin, Breanna Quan, Studywithemmane, Lofi Girl, teddy. Hashtags are title hashtags (description hashtags were only readable for 1 video). Threshold: >=10K views; tag kept if on >=3 videos from >=2 distinct channels (flag added when only 2); tags that reach 3 videos from a single channel are listed separately, not kept."
+   "notes": "Video data from vidIQ channel upload lists (exact UTC date, lifetime views as of Dec 4-6, titles with hashtags) and viralshooter per-video pages. YouTube watch pages fetched through Exa return title + transcript only (no date, views or description), so they were not used for numbers. Only 5 videos have a URL with id; the rest have url null. Sample is 11 channels and skews to Indian exam/motivation channels (Motivation QuoteShala alone = 20 videos, study ML@ = 17, Aishwarya = 7) because those dominate Shorts search; English US study channels found with in-window hashtagged Shorts were Mia Yilin, Breanna Quan, Studywithemmane, Lofi Girl, teddy. Hashtags are title hashtags (description hashtags were only readable for 1 video). Threshold: >=10K views; tag kept if on >=3 videos from >=2 distinct channels (flag added when only 2); tags that reach 3 videos from a single channel are listed separately, not kept.",
+   "organic_videos": 70,
+   "sponsored_or_ad_excluded": 0,
+   "organic_videos_with_url": 5,
+   "organic_tags_not_in_bank": [],
+   "posting_note": "70 organic sources from vidIQ channel lists (65 without a video URL; vidIQ does not publish ids). Replaced by the YouTube Data API run (tag-research.mjs youtube --write) once a key is set."
   },
   "instagram": {
    "videos_checked": 9,
@@ -2205,7 +2307,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "study",
@@ -2254,7 +2360,11 @@
        "checked": "2026-12-06"
       }
      ],
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "college",
@@ -2280,7 +2390,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     },
     {
      "tag": "collegehacks",
@@ -2306,7 +2420,11 @@
       }
      ],
      "flag": "only 2 distinct creators",
-     "use_in_posts": true
+     "use_in_posts": true,
+     "organic_video_count": 0,
+     "organic_creator_count": 0,
+     "organic_views": 0,
+     "organic_support": false
     }
    ],
    "excluded_generic": [],
@@ -2444,7 +2562,12 @@
     }
    ],
    "status": "partial",
-   "notes": "Only 9 qualifying Reels from 8 creators, all via darkugc (labels platform Instagram, gives shortcode, views, date, caption). instagram.com fetch via Exa returned SOURCE_NOT_AVAILABLE; picmany.com (IG viewer) returned 503 or only pre-window data. 16 more probable-Instagram posts from Monroe are listed under unassigned_platform_not_counted because Monroe does not label platform. One darkugc reel (ig-DgEnpnlNxc_, 51,439 views) was skipped because its caption is truncated before any hashtags. Because the sample is small, threshold lowered to >=2 videos from >=2 distinct creators. Threshold: >=50K views."
+   "notes": "Only 9 qualifying Reels from 8 creators, all via darkugc (labels platform Instagram, gives shortcode, views, date, caption). instagram.com fetch via Exa returned SOURCE_NOT_AVAILABLE; picmany.com (IG viewer) returned 503 or only pre-window data. 16 more probable-Instagram posts from Monroe are listed under unassigned_platform_not_counted because Monroe does not label platform. One darkugc reel (ig-DgEnpnlNxc_, 51,439 views) was skipped because its caption is truncated before any hashtags. Because the sample is small, threshold lowered to >=2 videos from >=2 distinct creators. Threshold: >=50K views.",
+   "organic_videos": 0,
+   "sponsored_or_ad_excluded": 9,
+   "organic_videos_with_url": 0,
+   "organic_tags_not_in_bank": [],
+   "posting_note": "All 9 sources are brand UGC, so no Instagram tag has organic support. Kept until Instagram hashtag search through Ayrshare works (error 380 now; likely needs Instagram relinked through Facebook Login)."
   }
  },
  "videos": [
@@ -2464,7 +2587,9 @@
     "student"
    ],
    "checked": "2026-12-06",
-   "platform_basis": "tracker labels it TikTok"
+   "platform_basis": "tracker labels it TikTok",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "tiktok",
@@ -2482,7 +2607,9 @@
     "uni"
    ],
    "checked": "2026-12-06",
-   "platform_basis": "tracker labels it TikTok"
+   "platform_basis": "tracker labels it TikTok",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "tiktok",
@@ -2501,7 +2628,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it TikTok",
-   "url_note": "tracker gives creator but no video id"
+   "url_note": "tracker gives creator but no video id",
+   "organic": false,
+   "organic_basis": "gethandler.ai files it as an app ad (turbo-learn-tiktok-talking-head)"
   },
   {
    "platform": "tiktok",
@@ -2518,7 +2647,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it TikTok",
-   "url_note": "tracker gives creator but no video id"
+   "url_note": "tracker gives creator but no video id",
+   "organic": false,
+   "organic_basis": "gethandler.ai files it as an app ad (ai-study-tools-tiktok-app-demo-d5e79e)"
   },
   {
    "platform": "tiktok",
@@ -2537,7 +2668,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it TikTok",
-   "url_note": "tracker gives neither creator nor video id"
+   "url_note": "tracker gives neither creator nor video id",
+   "organic": false,
+   "organic_basis": "gethandler.ai files it as an app ad (nclex-exam-prep-tiktok-app-demo)"
   },
   {
    "platform": "tiktok",
@@ -2556,7 +2689,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "TikTok-only tracker",
-   "url_note": "no video id on page; date is the page's 'Latest video: 2026-11-22' and this is the first (latest) video listed"
+   "url_note": "no video id on page; date is the page's 'Latest video: 2026-11-22' and this is the first (latest) video listed",
+   "organic": true,
+   "organic_basis": "creator page on tokranks.com: no brand collection, no ad or promo wording"
   },
   {
    "platform": "tiktok",
@@ -2575,7 +2710,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the studley-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2594,7 +2731,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the studley-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2613,7 +2752,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the studley-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2632,7 +2773,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the studley-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2651,7 +2794,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the studley-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2670,7 +2815,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the studley-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2689,7 +2836,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the studley-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2708,7 +2857,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the solvely creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2727,7 +2878,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the solvely creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2746,7 +2899,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the solvely creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2765,7 +2920,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the solvely creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2784,7 +2941,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the solvely creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2801,7 +2960,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the solvely creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2820,7 +2981,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the solvely creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2836,7 +2999,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the gauth creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2855,7 +3020,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the turbo-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2874,7 +3041,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the turbo-ai creator library (brand UGC)"
   },
   {
    "platform": "tiktok",
@@ -2893,7 +3062,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
-   "url_note": "Monroe gives creator but no video id"
+   "url_note": "Monroe gives creator but no video id",
+   "organic": false,
+   "organic_basis": "monroe.app files it in the turbo-ai creator library (brand UGC)"
   },
   {
    "platform": "youtube",
@@ -2910,7 +3081,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Day in My Life as a College Student + Content Creator!",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -2929,7 +3102,9 @@
    ],
    "checked": "2026-12-06",
    "title": "If You Never Try, You'll Never Know",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -2945,7 +3120,9 @@
    ],
    "checked": "2026-12-06",
    "title": "This Is Your Sign to Romanticize Studying With Your Friends",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -2962,7 +3139,9 @@
    ],
    "checked": "2026-12-06",
    "title": "What I Spend in a Day as a College Student (Realistic Edition)",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -2980,7 +3159,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Saturday Night in My Life as a College Student",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -2998,7 +3179,9 @@
    ],
    "checked": "2026-12-06",
    "title": "what's meant for you will find you at the right time",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3017,7 +3200,9 @@
    ],
    "checked": "2026-12-06",
    "title": "POV: You've found your people",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3034,7 +3219,9 @@
    ],
    "checked": "2026-12-06",
    "title": "6:30am morning routine before school",
-   "url_note": "vidIQ channel list gives title/date/views but no video id"
+   "url_note": "vidIQ channel list gives title/date/views but no video id",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3051,7 +3238,9 @@
    ],
    "checked": "2026-12-06",
    "title": "How To Complete Syllabus in Last 2 Months",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3068,7 +3257,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Sardiyon Mein Padhai Kaise Karein?",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3085,7 +3276,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Abhi Tak Aapne Kuchh Bhi Nahi Padha",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3102,7 +3295,9 @@
    ],
    "checked": "2026-12-06",
    "title": "5 Mins Bhi Nahi Padh Paate? Solution?",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3119,7 +3314,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Launching TopperMode App",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3136,7 +3333,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Diwali Ke Bad Padhai Ka Man Nahi Kar Raha",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3153,7 +3352,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Organise Your Study Table on Diwali",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3170,7 +3371,9 @@
    ],
    "checked": "2026-12-06",
    "title": "3 Dark Secrets of School Watercooler",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3186,7 +3389,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 Biggest Villains of Student Life",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3203,7 +3408,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 Websites To Le*k Pre Board Paper",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3218,7 +3425,9 @@
    ],
    "checked": "2026-12-06",
    "title": "5 Levels of Unlucky Students",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3234,7 +3443,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 BIMARI Only Backbenchers Have",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3251,7 +3462,9 @@
    ],
    "checked": "2026-12-06",
    "title": "3 Jooth Every Principal Tells",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3268,7 +3481,9 @@
    ],
    "checked": "2026-12-06",
    "title": "1 Japanese Study Technique Score 100/100",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3285,7 +3500,9 @@
    ],
    "checked": "2026-12-06",
    "title": "3 Drinks More Dangerous Than Bisleri",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3302,7 +3519,9 @@
    ],
    "checked": "2026-12-06",
    "title": "2 Best Places To Study",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3319,7 +3538,9 @@
    ],
    "checked": "2026-12-06",
    "title": "1 Dark Trick Be Topper in 3 Months",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3336,7 +3557,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 Winter Snacks To Boost Memory",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3353,7 +3576,9 @@
    ],
    "checked": "2026-12-06",
    "title": "1 Best GTA 6 Study Time Table",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3371,7 +3596,9 @@
    ],
    "checked": "2026-12-06",
    "title": "3 Focus Rules of MS Dhoni",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3388,7 +3615,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Day vs Night Study Which is Better?",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3405,7 +3634,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 Habits Destroys Students CHANAKYA",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3420,7 +3651,9 @@
    ],
    "checked": "2026-12-06",
    "title": "5 Tables Where Toppers Never Sit",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3437,7 +3670,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 Winter Habits To Kill Laziness",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3453,7 +3688,9 @@
    ],
    "checked": "2026-12-06",
    "title": "3 Secret Study Habits of Shree Ram",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3470,7 +3707,9 @@
    ],
    "checked": "2026-12-06",
    "title": "1 Student Earned 10 Lakh For Sleeping!",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3487,7 +3726,9 @@
    ],
    "checked": "2026-12-06",
    "title": "3 Steps Finish Diwali Homework in 1 Day",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3504,7 +3745,9 @@
    ],
    "checked": "2026-12-06",
    "title": "ouch??",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3521,7 +3764,9 @@
    ],
    "checked": "2026-12-06",
    "title": "peak hibernation season",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3538,7 +3783,9 @@
    ],
    "checked": "2026-12-06",
    "title": "good luck with the exam, cya",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3555,7 +3802,9 @@
    ],
    "checked": "2026-12-06",
    "title": "how many hours i studied in a week as a pharmacy student",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3571,7 +3820,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Cozy Rainy Day Finals Study Session Lock In With Me!",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3586,7 +3837,9 @@
    ],
    "checked": "2026-12-06",
    "title": "5:00 AM Finals Week Study Routine (Day 5/30)",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3600,7 +3853,9 @@
     "shorts"
    ],
    "checked": "2026-12-06",
-   "title": "5:00 AM Finals Week Grind (Day 4/30)"
+   "title": "5:00 AM Finals Week Grind (Day 4/30)",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3615,7 +3870,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Day 2/30 Studying at 5:00 AM Until Sunrise",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3630,7 +3887,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Day 1/30 Studying at 5:00 AM for Final Exams",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3645,7 +3904,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3660,7 +3921,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3675,7 +3938,9 @@
     "exammotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3690,7 +3955,9 @@
     "kdramashorts"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3705,7 +3972,9 @@
     "comeback"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3720,7 +3989,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3735,7 +4006,9 @@
     "studytips"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3750,7 +4023,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3765,7 +4040,9 @@
     "exam"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3780,7 +4057,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3795,7 +4074,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3810,7 +4091,9 @@
     "comeback"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3826,7 +4109,9 @@
     "obssesed"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3841,7 +4126,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3856,7 +4143,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3871,7 +4160,9 @@
     "kdramastudymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3886,7 +4177,9 @@
     "studymotivation"
    ],
    "checked": "2026-12-06",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3906,7 +4199,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 Topper Tricks to Score 95% Marks in Exams!",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3924,7 +4219,9 @@
    ],
    "checked": "2026-12-06",
    "title": "4 Types of Students Every Class Has",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3943,7 +4240,9 @@
    ],
    "checked": "2026-12-06",
    "title": "This Study Technique Was Hidden From Students!",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3962,7 +4261,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Toppers Know Something You Don't! Part 3",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3980,7 +4281,9 @@
     "lockin"
    ],
    "checked": "2026-12-06",
-   "title": "Definitely finished all my assignments"
+   "title": "Definitely finished all my assignments",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -3999,7 +4302,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Letting the wheel decide our fates",
-   "url_note": "no video id on channel list"
+   "url_note": "no video id on channel list",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -4018,7 +4323,9 @@
     "lockin"
    ],
    "checked": "2026-12-06",
-   "title": "Part three of my study challenge"
+   "title": "Part three of my study challenge",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -4032,7 +4339,9 @@
     "memes"
    ],
    "checked": "2026-12-06",
-   "title": "People who wait till last minute to study: #memes"
+   "title": "People who wait till last minute to study: #memes",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "youtube",
@@ -4060,7 +4369,9 @@
    ],
    "checked": "2026-12-06",
    "title": "Exam week final boss lineup",
-   "tag_source": "description"
+   "tag_source": "description",
+   "organic": true,
+   "organic_basis": "regular creator channel; title and tags carry no ad or promo wording (YouTube's paid-promotion flag not checked: needs the YouTube Data API)"
   },
   {
    "platform": "instagram",
@@ -4079,7 +4390,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4098,7 +4411,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4117,7 +4432,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4136,7 +4453,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4153,7 +4472,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4171,7 +4492,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4190,7 +4513,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4209,7 +4534,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   },
   {
    "platform": "instagram",
@@ -4228,7 +4555,9 @@
    ],
    "checked": "2026-12-06",
    "platform_basis": "tracker labels it Instagram",
-   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
+   "organic": false,
+   "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
   }
  ],
  "unassigned_platform_not_counted": [
@@ -4526,5 +4855,6 @@
   }
  ],
  "posting_rules": "The autoposter only adds tags from this file with use_in_posts=true. Facebook uses the instagram list and X uses the tiktok list (no Facebook or X data was collected). Refresh weekly: re-run the research and replace this file; never add a tag by hand without sources.",
- "refresh_due": "2026-12-13"
+ "refresh_due": "2026-12-13",
+ "organic_check": "2026-12-06: every source video now carries organic (true/false) and organic_basis. Sponsored or ad posts (brand UGC libraries on monroe.app and darkugc.com, app-ad outliers on gethandler.ai, paid-partnership or promo-code wording, YouTube paid-promotion flag) are left out of the organic_* counts on each tag. organic_support = 3+ organic videos from 2+ creators."
 }
