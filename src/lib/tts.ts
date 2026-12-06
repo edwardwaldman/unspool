@@ -357,7 +357,8 @@ export async function synthesizeReel(lines: string[], opts: { language?: string 
     });
   };
   const openaiLines = async () => {
-    await mapLimit(missing(), 8, async (i) => {
+    // A reel is about 9 to 12 lines: all of them at once, not in two rounds.
+    await mapLimit(missing(), 12, async (i) => {
       out[i] = await once("openai", () => openaiSpeech(lines[i]));
     });
   };
