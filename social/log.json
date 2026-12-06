@@ -2590,6 +2590,12 @@
    "kind": "trend-ads",
    "decision": "batch 1 emailed to the owner for approval: the-text-part-3, teen-sleep-clock",
    "why": "owner rule: the first batch of new trend ads is emailed and posts only after the owner replies approve"
+  },
+  {
+   "at": "2026-12-06T10:15:43.408Z",
+   "kind": "trend-ads",
+   "decision": "batch 1 approved by the owner: the-text-part-3, teen-sleep-clock; first_batch_approved set, so later trend ads that pass the checklist may post on their own",
+   "why": "the owner replied \"i approve both ads\" in the Claude session"
   }
  ]
 }
