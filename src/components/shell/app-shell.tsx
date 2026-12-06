@@ -173,7 +173,9 @@ export function AppShell({
             <div className="h-full w-full lg:border lg:border-line">{children}</div>
           </div>
         ) : (
-          <div className="w-full">{children}</div>
+          // min-w-0: a flex item may otherwise grow to its content's natural width, and iPhone Safari counts a truncated
+          // line's full length there, so a long ad hook made the owner's schedule page scroll sideways.
+          <div className="w-full min-w-0">{children}</div>
         )}
       </main>
 

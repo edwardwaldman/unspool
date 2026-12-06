@@ -24,9 +24,13 @@ function dayTitle(key: string, today: string, tomorrow: string, yesterday: strin
 function Row({ v }: { v: VideoRow }) {
   const tone = v.status === "posted" ? "text-sage" : v.status === "upcoming" || v.status === "scheduled" ? "text-muted" : "text-coral";
   return (
-    <li className="grid grid-cols-[72px_86px_minmax(0,1fr)_auto] items-start gap-3 border-t border-line py-2.5 text-[13.5px]">
-      <span className="font-mono text-[12.5px] text-ink">{time(v.at)}</span>
-      <span className="text-ink">{NAME[v.platform] ?? v.platform}</span>
+    // Phones: the platform sits under the time, so the video's name gets the room (four columns pushed the page sideways).
+    <li className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-start gap-3 border-t border-line py-2.5 text-[13.5px] sm:grid-cols-[72px_86px_minmax(0,1fr)_auto]">
+      <span className="font-mono text-[12.5px] text-ink">
+        {time(v.at)}
+        <span className="block font-sans text-[12px] text-muted sm:hidden">{NAME[v.platform] ?? v.platform}</span>
+      </span>
+      <span className="hidden text-ink sm:block">{NAME[v.platform] ?? v.platform}</span>
       <span className="min-w-0">
         {v.url ? (
           <a href={v.url} target="_blank" rel="noreferrer" className="font-medium text-ink underline-offset-2 hover:underline">
@@ -40,7 +44,7 @@ function Row({ v }: { v: VideoRow }) {
           <span className="block text-[11.5px] text-muted">{[v.format, v.experiment ? `test: ${v.experiment}` : null].filter(Boolean).join(" · ")}</span>
         )}
       </span>
-      <span className="text-right">
+      <span className="min-w-0 text-right">
         <span className={`block text-[12.5px] ${tone}`}>{v.status}</span>
         {v.status === "posted" && (
           <span className="block font-mono text-[11.5px] text-muted">
@@ -81,7 +85,7 @@ export default async function SchedulePage() {
 
   return (
     <AppShell active="none" noTopBar>
-      <div className="mx-auto w-full max-w-[860px] px-5 py-10">
+      <div className="mx-auto w-full min-w-0 max-w-[860px] overflow-x-clip px-5 py-10">
         <Link href="/owner" className="text-[13px] text-muted hover:text-ink">
           ← Owner panel
         </Link>
@@ -90,7 +94,7 @@ export default async function SchedulePage() {
           Every ad the autoposter has queued or posted, by day, in Eastern time. Read live from its log, so new plans show up here without a deploy. The autoposter plans each day&apos;s
           posts in its morning run, so only the next day or so is ever queued.
         </p>
-        {error && <p className="mt-3 text-[13px] text-coral">{error}</p>}
+        {error && <p className="mt-3 break-words text-[13px] text-coral">{error}</p>}
         <div className="mt-4 flex flex-wrap gap-2 text-[12.5px]">
           <span className="rounded-full border border-line px-3 py-1 text-ink">{upcoming.length} queued</span>
           {[...perPlatform].map(([p, n]) => (
@@ -130,7 +134,8 @@ export default async function SchedulePage() {
             </ul>
           </section>
         ))}
-        <p className="mt-10 font-mono text-[11px] text-muted">source: {logUrl}</p>
+        {/* The log's URL is one long unbreakable word: let it wrap anywhere instead of widening the page. */}
+        <p className="mt-10 break-all font-mono text-[11px] text-muted">source: {logUrl}</p>
       </div>
     </AppShell>
   );
