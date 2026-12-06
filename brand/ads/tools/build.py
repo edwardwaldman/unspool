@@ -21,41 +21,62 @@ run = lambda *a, **k: subprocess.run(list(a), check=True, **k)
 
 # 1. the page: the ad folder's own page files (a web/ subfolder if it has one), then whatever they reference
 src = os.path.join(AD, "web") if os.path.exists(os.path.join(AD, "web", "index.html")) else AD
-for f in os.listdir(src):
-    p = os.path.join(src, f)
-    if os.path.isfile(p) and not re.search(r"\.(py|md|mp3|wav)$|^lines\.json$|^words-take\.json$|^retime\.json$|^tl\.json$", f): shutil.copy(p, os.path.join(B, "web", f))
-tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
+W = os.path.join(B, "web")
+skip = re.compile(r"\.(py|md|mp3|wav)$|^lines\.json$|^words-take.*\.json$|^retime\.json$|^tl\.json$")
+if src != AD:  # a web/ folder holds only the page: take all of it
+    shutil.copytree(src, W, dirs_exist_ok=True, ignore=lambda d, fs: [f for f in fs if f == "tl.json"])
+else:
+    for f in os.listdir(src):
+        if os.path.isfile(os.path.join(src, f)) and not skip.search(f): shutil.copy(os.path.join(src, f), os.path.join(W, f))
+tracked = [t for t in subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n") if t]
 pref = ["brand/ads/shared/", "brand/fonts/", "brand/logo/", "brand/ads/characters/"]
-def find(name):
-    hits = [t for t in tracked if os.path.basename(t) == name]
-    hits.sort(key=lambda t: next((i for i, p in enumerate(pref) if t.startswith(p)), 9))
+rank = lambda t: next((i for i, p in enumerate(pref) if t.startswith(p)), 9)
+def find(rel):  # a path relative to the page -> a file in the repo (or three.js from node_modules, revision 186 like the ads)
+    hits = sorted((t for t in tracked if t == rel or t.endswith("/" + rel)), key=rank)
+    if hits: return os.path.join(ROOT, hits[0])
+    if rel.startswith("three/"):
+        b = os.path.basename(rel)
+        for c in [os.path.join(ROOT, "node_modules/three/build", b)] + glob.glob(os.path.join(ROOT, "node_modules/three/examples/jsm/**", b), recursive=True):
+            if os.path.exists(c): return c
+    hits = sorted((t for t in tracked if os.path.basename(t) == os.path.basename(rel)), key=rank)
     return os.path.join(ROOT, hits[0]) if hits else None
+REF = re.compile(r"""(?:src|href)=["']([^"'#?]+)["']|url\(["']?([^"')]+)["']?\)|from\s+["'](\.{1,2}/[^"']+)["']|fetch\(["']([^"']+)["']|import\(["'](\.{1,2}/[^"']+)["']\)|["']((?:\.{1,2}/)?[\w./-]+\.(?:png|jpg|jpeg|svg|ttf|woff2?|glb|vrm|js|webp))["']""")
 seen = set()
 while True:
     added = False
-    for f in os.listdir(os.path.join(B, "web")):
-        if not re.search(r"\.(html|js|css)$", f): continue
-        txt = open(os.path.join(B, "web", f), errors="ignore").read()
-        refs = re.findall(r"""(?:src|href)=["']([^"'#?]+)["']|url\(["']?([^"')]+)["']?\)|from\s+["']\./([^"']+)["']|fetch\(["']([^"']+)["']|import\(["']\./([^"']+)["']\)|["']([\w./-]+\.(?:png|jpg|jpeg|svg|ttf|woff2?|glb|vrm|js|webp))["']""", txt)
-        for g in refs:
-            r = next((x for x in g if x), "")
-            r = r.lstrip("./")
-            if not r or r.startswith(("http", "data:", "//")) or "/" in r or r in seen or r == "tl.json": continue
-            seen.add(r)
-            if "${" in r:  # a name built in code (maya-${n}.png): copy every match from the first folder that has one
-                rx = re.compile("^" + ".*".join(re.escape(x) for x in re.split(r"\$\{[^}]*\}", r)) + "$")
-                hits = sorted((t for t in tracked if rx.match(os.path.basename(t))), key=lambda t: next((i for i, p in enumerate(pref) if t.startswith(p)), 9))
-                if not hits: print("  (no match, skipped)", r); continue
-                top = os.path.dirname(hits[0])
-                for t in hits:
-                    if os.path.dirname(t) == top and not os.path.exists(os.path.join(B, "web", os.path.basename(t))):
-                        shutil.copy(os.path.join(ROOT, t), os.path.join(B, "web", os.path.basename(t))); added = True
-                continue
-            if not os.path.exists(os.path.join(B, "web", r)):
-                hit = find(r)
-                if hit: shutil.copy(hit, os.path.join(B, "web", r)); added = True
-                else: print("  (not found, skipped)", r)
+    for dp, _, fs in os.walk(W):
+        for f in fs:
+            if not re.search(r"\.(html|js|css)$", f): continue
+            here = os.path.relpath(dp, W)
+            vendor = here.split(os.sep)[0] == "three"  # three.js itself: only its own relative imports
+            for g in REF.findall(open(os.path.join(dp, f), errors="ignore").read()):
+                if vendor and not (g[2] or g[4]): continue
+                r = next((x for x in g if x), "")
+                if not r or r.startswith(("http", "data:", "//", "blob:")): continue
+                rel = os.path.normpath(os.path.join(here, r))
+                if rel.startswith("..") or rel in seen or os.path.basename(rel) == "tl.json" or rel.count(os.sep) > 3: continue
+                seen.add(rel)
+                if "${" in rel:  # a name built in code (maya-${n}.png): copy every match from the first folder that has one
+                    rx = re.compile("^" + ".*".join(re.escape(x) for x in re.split(r"\$\{[^}]*\}", os.path.basename(rel))) + "$")
+                    hits = sorted((t for t in tracked if rx.match(os.path.basename(t))), key=rank)
+                    if not hits: print("  (no match, skipped)", rel); continue
+                    top = os.path.dirname(hits[0]); dst = os.path.join(W, os.path.dirname(rel)); os.makedirs(dst, exist_ok=True)
+                    for t in hits:
+                        if os.path.dirname(t) == top and not os.path.exists(os.path.join(dst, os.path.basename(t))):
+                            shutil.copy(os.path.join(ROOT, t), dst); added = True
+                    continue
+                if os.path.exists(os.path.join(W, rel)): continue
+                hit = find(rel)
+                if hit:
+                    os.makedirs(os.path.dirname(os.path.join(W, rel)), exist_ok=True); shutil.copy(hit, os.path.join(W, rel)); added = True
+                else: print("  (not found, skipped)", rel)
     if not added: break
+
+# files the page needs that were never committed can stand in for each other: lines.json "build_aliases" {"missing": "use"}
+for k, v in json.load(open(os.path.join(AD, "lines.json"))).get("build_aliases", {}).items():
+    if not os.path.exists(os.path.join(W, k)):
+        hit = os.path.join(W, v) if os.path.exists(os.path.join(W, v)) else find(v)
+        if hit: shutil.copy(hit, os.path.join(W, k)); print("  alias", k, "<-", v)
 
 # 2. voice: one clip per line from the take, then vo.py lays them out (engine "files")
 shutil.copy(os.path.join(AD, "lines.json"), B)

@@ -577,7 +577,7 @@
    "file": "brand/social/unspool-ad-pdf-to-reels.mp4",
    "family": "pdf-to-reels",
    "title": "PDF → Reels",
-   "duration_s": 14.848,
+   "duration_s": 17.531,
    "size": "720x1280",
    "caption_short_form": "412 pages → reels 📚",
    "caption_instagram": "a 412-page textbook turned into short study reels 📚 turn your notes into reels at unspool.cc (link in bio)",
@@ -587,9 +587,11 @@
    "format_why": "412-page textbook dropped in, becomes reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/pdf-to-reels",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/pdf-to-reels (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Jessica - Playful, Bright, Warm, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 173,
+   "revoiced_at": "2026-12-06T15:34:09.258Z"
   },
   {
    "id": "penguin",
@@ -668,7 +670,7 @@
    "file": "brand/social/unspool-ad-rise-and-fall.mp4",
    "family": "rise-and-fall",
    "title": "The Rise and Fall of Blockbuster",
-   "duration_s": 29.46,
+   "duration_s": 28.642,
    "size": "720x1280",
    "caption_short_form": "Blockbuster could've bought Netflix for $50M 💀",
    "caption_instagram": "Blockbuster could have bought Netflix for $50 million. it said no 💀 turn your notes into reels at unspool.cc (link in bio)",
@@ -678,7 +680,7 @@
    "format_why": "business story explained fast",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/rise-and-fall",
+   "voice_why": "ElevenLabs voiceover in brand/ads/rise-and-fall (voice-take.mp3; was Kokoro, which the owner found choppy)",
    "topic_tags": [
     "blockbuster",
     "netflix",
@@ -687,8 +689,10 @@
     "funfacts"
    ],
    "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 463,
+   "revoiced_at": "2026-12-06T15:34:09.304Z"
   },
   {
    "id": "same-textbook",

@@ -1,52 +1,62 @@
 {
-"voice": "af_heart",
-"speed": 1.08,
-"lead": 0.25,
-"tail": 0,
-"gap": 0.2,
-"lines": [
-[
-"drop",
-"This is a four hundred and twelve page textbook.",
-0.25,
-"This is a 412-page textbook."
-],
-[
-"upload",
-"Drop it in.",
-0.2
-],
-[
-"unspool",
-"Unspool.",
-0.9
-],
-[
-"reels",
-"Every chapter becomes a reel.",
-1.0
-],
-[
-"features",
-"Narrated. Captioned. Quizzed.",
-0.35
-],
-[
-"swipe",
-"Just swipe. Get an A-plus.",
-0.35,
-"Just swipe. Get an A+."
-],
-[
-"cta",
-"unspool dot c c.",
-0.2,
-"unspool.cc"
-],
-[
-"end",
-"",
-1.5
-]
-]
+ "voice": "ElevenLabs Jessica - Playful, Bright, Warm (cgSgspJ2msm6clMCkdW9), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
+ "lead": 0.25,
+ "tail": 0,
+ "gap": 0.2,
+ "lines": [
+  [
+   "drop",
+   "This is a four hundred and twelve page textbook.",
+   0.25,
+   "This is a 412-page textbook."
+  ],
+  [
+   "upload",
+   "Drop it in.",
+   0.2
+  ],
+  [
+   "unspool",
+   "Unspool.",
+   0.9
+  ],
+  [
+   "reels",
+   "Every chapter becomes a reel.",
+   1.0
+  ],
+  [
+   "features",
+   "Narrated. Captioned. Quizzed.",
+   0.35
+  ],
+  [
+   "swipe",
+   "Just swipe. Get an A-plus.",
+   0.35,
+   "Just swipe. Get an A+."
+  ],
+  [
+   "cta",
+   "unspool dot c c.",
+   0.2,
+   "unspool.cc"
+  ],
+  [
+   "end",
+   "",
+   1.5
+  ]
+ ],
+ "kokoro_voice_was": "af_heart",
+ "engine": "files",
+ "files_tempo": 1.12,
+ "build_aliases": {
+  "ribo.jpg": "resp.jpg",
+  "leaf.jpg": "r1.jpg",
+  "quiz.jpg": "mito.jpg",
+  "r2.jpg": "dna.jpg",
+  "r3.jpg": "resp.jpg"
+ },
+ "build_aliases_why": "the swipe montage's other reel stills were never committed; the shared biology stills stand in (0.5 s each)"
 }

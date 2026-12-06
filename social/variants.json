@@ -8,7 +8,7 @@
    "parent_sha256": "16b2b953bf5220c02b7b8cbea249ab1f30f15f1116f8f9d0a8038e725afebf1d",
    "change_type": "hook",
    "made_at": "2026-12-06T09:22:52.991Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Is this dating chart actually true?",
    "hook_id": "chart-true",
    "hook_seconds": 2.5,
@@ -53,7 +53,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "question"
+   "hook_style": "question",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "hypergamy--cold-open-10s",
@@ -62,7 +63,7 @@
    "parent_sha256": "16b2b953bf5220c02b7b8cbea249ab1f30f15f1116f8f9d0a8038e725afebf1d",
    "change_type": "cold_open",
    "made_at": "2026-12-06T09:23:33.456Z",
-   "status": "ready",
+   "status": "stale_voice",
    "cold_open": {
     "at": 10,
     "len": 3
@@ -96,7 +97,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "hypergamy--first-frame-8-2s",
@@ -105,7 +107,7 @@
    "parent_sha256": "16b2b953bf5220c02b7b8cbea249ab1f30f15f1116f8f9d0a8038e725afebf1d",
    "change_type": "first_frame",
    "made_at": "2026-12-06T09:23:50.002Z",
-   "status": "ready",
+   "status": "stale_voice",
    "first_frame": {
     "at": 8.2,
     "hold": 0.5
@@ -140,7 +142,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "hypergamy--hook-pov-meaning",
@@ -149,7 +152,7 @@
    "parent_sha256": "16b2b953bf5220c02b7b8cbea249ab1f30f15f1116f8f9d0a8038e725afebf1d",
    "change_type": "hook",
    "made_at": "2026-12-06T09:26:56.874Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "POV: you finally learn what hypergamy means",
    "hook_id": "pov-meaning",
    "hook_seconds": 2.5,
@@ -194,7 +197,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "pov"
+   "hook_style": "pov",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "hypergamy--hook-fifteen-seconds",
@@ -203,7 +207,7 @@
    "parent_sha256": "16b2b953bf5220c02b7b8cbea249ab1f30f15f1116f8f9d0a8038e725afebf1d",
    "change_type": "hook",
    "made_at": "2026-12-06T09:27:15.236Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Hypergamy, explained in 15 seconds",
    "hook_id": "fifteen-seconds",
    "hook_seconds": 2.5,
@@ -248,7 +252,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "curiosity"
+   "hook_style": "curiosity",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "hypergamy--hook-arguing",
@@ -257,7 +262,7 @@
    "parent_sha256": "16b2b953bf5220c02b7b8cbea249ab1f30f15f1116f8f9d0a8038e725afebf1d",
    "change_type": "hook",
    "made_at": "2026-12-06T09:27:30.344Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "The chart everyone's arguing about, explained",
    "hook_id": "arguing",
    "hook_seconds": 2.5,
@@ -303,7 +308,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "curiosity"
+   "hook_style": "curiosity",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "the-text-part-2-slap--hook-you-voted",
@@ -528,7 +534,7 @@
    "parent_sha256": "ca93bb7adf348a584f239006eb75350303d73445dc36a0bcf681e1b334101843",
    "change_type": "hook",
    "made_at": "2026-12-06T09:32:13.850Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "POV: your 412-page textbook, as reels",
    "hook_id": "pov-412",
    "hook_seconds": 2,
@@ -573,7 +579,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "pov"
+   "hook_style": "pov",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "pdf-to-reels--hook-havent-opened",
@@ -582,7 +589,7 @@
    "parent_sha256": "ca93bb7adf348a584f239006eb75350303d73445dc36a0bcf681e1b334101843",
    "change_type": "hook",
    "made_at": "2026-12-06T09:32:35.603Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Haven't opened the 412-page textbook yet?",
    "hook_id": "havent-opened",
    "hook_seconds": 2,
@@ -627,7 +634,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "question"
+   "hook_style": "question",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "pdf-to-reels--hook-what-412-looks-like",
@@ -636,7 +644,7 @@
    "parent_sha256": "ca93bb7adf348a584f239006eb75350303d73445dc36a0bcf681e1b334101843",
    "change_type": "hook",
    "made_at": "2026-12-06T09:32:53.394Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "This is what 412 pages looks like as reels",
    "hook_id": "what-412-looks-like",
    "hook_seconds": 2,
@@ -681,7 +689,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "curiosity"
+   "hook_style": "curiosity",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "pdf-to-reels--hook-study-hack",
@@ -690,7 +699,7 @@
    "parent_sha256": "ca93bb7adf348a584f239006eb75350303d73445dc36a0bcf681e1b334101843",
    "change_type": "hook",
    "made_at": "2026-12-06T09:33:14.708Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Study hack: turn the whole textbook into reels",
    "hook_id": "study-hack",
    "hook_seconds": 2,
@@ -736,7 +745,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "study_hack"
+   "hook_style": "study_hack",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "why-everyone-does-better--hook-three-times",
@@ -1638,6 +1648,507 @@
     "bytes": 3092193,
     "same_bytes": true,
     "duration_s": 25.813,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "hypergamy--hook-chart-true-2",
+   "parent": "hypergamy",
+   "parent_file": "brand/social/unspool-ad-hypergamy.mp4",
+   "parent_sha256": "8e4a7d22508324e9fba024e642fd33a792b16e01c1704299bb5be21ba2157b27",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:28:53.874Z",
+   "status": "ready",
+   "hook_text": "Is this dating chart actually true?",
+   "hook_id": "chart-true",
+   "hook_style": "question",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Is this dating chart actually true?\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 433,
+    "font_px": 44,
+    "lines": [
+     "Is this dating chart",
+     "actually true?"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/hypergamy--hook-chart-true-2.mp4",
+   "duration_s": 24.195,
+   "size_bytes": 2118731,
+   "sha256": "551c1d19aa18e6c1985c11609eeeb9bef6cb4af21ab2fb1b4fe4c3a8f3f8b026",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/sJ65ig-huwQjTKUWqgwqM.mp4",
+   "ayrshare_media_id": "sJ65ig-huwQjTKUWqgwqM",
+   "uploaded_at": "2026-12-06T15:29:08.170Z",
+   "expires_at": "2027-03-04T15:29:08.170Z",
+   "verified": {
+    "at": "2026-12-06T15:29:08.614Z",
+    "http": 200,
+    "bytes": 2118731,
+    "same_bytes": true,
+    "duration_s": 24.195,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "hypergamy--hook-pov-meaning-2",
+   "parent": "hypergamy",
+   "parent_file": "brand/social/unspool-ad-hypergamy.mp4",
+   "parent_sha256": "8e4a7d22508324e9fba024e642fd33a792b16e01c1704299bb5be21ba2157b27",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:29:09.326Z",
+   "status": "ready",
+   "hook_text": "POV: you finally learn what hypergamy means",
+   "hook_id": "pov-meaning",
+   "hook_style": "pov",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"POV: you finally learn what hypergamy means\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 546,
+    "font_px": 44,
+    "lines": [
+     "POV: you finally learn",
+     "what hypergamy means"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/hypergamy--hook-pov-meaning-2.mp4",
+   "duration_s": 24.195,
+   "size_bytes": 2125788,
+   "sha256": "6c08e42cd37218c6293e127e9deaa4bb230604a4cbd46b07c18951780a255d0c",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/1puQAx3pe5Cw2DvXn_V_t.mp4",
+   "ayrshare_media_id": "1puQAx3pe5Cw2DvXn_V_t",
+   "uploaded_at": "2026-12-06T15:29:24.035Z",
+   "expires_at": "2027-03-04T15:29:24.035Z",
+   "verified": {
+    "at": "2026-12-06T15:29:24.374Z",
+    "http": 200,
+    "bytes": 2125788,
+    "same_bytes": true,
+    "duration_s": 24.195,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "hypergamy--hook-fifteen-seconds-2",
+   "parent": "hypergamy",
+   "parent_file": "brand/social/unspool-ad-hypergamy.mp4",
+   "parent_sha256": "8e4a7d22508324e9fba024e642fd33a792b16e01c1704299bb5be21ba2157b27",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:29:25.051Z",
+   "status": "ready",
+   "hook_text": "Hypergamy, explained in 15 seconds",
+   "hook_id": "fifteen-seconds",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Hypergamy, explained in 15 seconds\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 559,
+    "font_px": 44,
+    "lines": [
+     "Hypergamy, explained in",
+     "15 seconds"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/hypergamy--hook-fifteen-seconds-2.mp4",
+   "duration_s": 24.195,
+   "size_bytes": 2122136,
+   "sha256": "a55079e70675122bcf452bd202b3b8475263ac7e830f29facdb5372644a70d96",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/FaLWMadNKR0PAVRtOQzUv.mp4",
+   "ayrshare_media_id": "FaLWMadNKR0PAVRtOQzUv",
+   "uploaded_at": "2026-12-06T15:29:39.017Z",
+   "expires_at": "2027-03-04T15:29:39.017Z",
+   "verified": {
+    "at": "2026-12-06T15:29:39.453Z",
+    "http": 200,
+    "bytes": 2122136,
+    "same_bytes": true,
+    "duration_s": 24.195,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "hypergamy--hook-arguing-2",
+   "parent": "hypergamy",
+   "parent_file": "brand/social/unspool-ad-hypergamy.mp4",
+   "parent_sha256": "8e4a7d22508324e9fba024e642fd33a792b16e01c1704299bb5be21ba2157b27",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:29:40.119Z",
+   "status": "ready",
+   "hook_text": "The chart everyone's arguing about, explained",
+   "hook_id": "arguing",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"The chart everyone's arguing about, explained\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 366,
+    "card_width_px": 479,
+    "font_px": 44,
+    "lines": [
+     "The chart everyone's",
+     "arguing about,",
+     "explained"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/hypergamy--hook-arguing-2.mp4",
+   "duration_s": 24.195,
+   "size_bytes": 2111118,
+   "sha256": "0100424e635a54a8ce29c5eeb6685d6d67603260fe1bf3223de20825c43aa6e5",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/gMdoiHyYVCNdFI9eAXR_M.mp4",
+   "ayrshare_media_id": "gMdoiHyYVCNdFI9eAXR_M",
+   "uploaded_at": "2026-12-06T15:29:53.313Z",
+   "expires_at": "2027-03-04T15:29:53.313Z",
+   "verified": {
+    "at": "2026-12-06T15:29:53.662Z",
+    "http": 200,
+    "bytes": 2111118,
+    "same_bytes": true,
+    "duration_s": 24.195,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "pdf-to-reels--hook-pov-412-2",
+   "parent": "pdf-to-reels",
+   "parent_file": "brand/social/unspool-ad-pdf-to-reels.mp4",
+   "parent_sha256": "c935ba0f3042d87a7b8bc108ba216bab7c6f49131efe8a82b48fe5d168601436",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:29:54.489Z",
+   "status": "ready",
+   "hook_text": "POV: your 412-page textbook, as reels",
+   "hook_id": "pov-412",
+   "hook_style": "pov",
+   "hook_seconds": 2,
+   "change": "on-screen hook \"POV: your 412-page textbook, as reels\" for the first 2s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 456,
+    "font_px": 44,
+    "lines": [
+     "POV: your 412-page",
+     "textbook, as reels"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/pdf-to-reels--hook-pov-412-2.mp4",
+   "duration_s": 17.531,
+   "size_bytes": 4135343,
+   "sha256": "a81b03157d58f6758665c1e42ea012d0c3fee932d3510d94ff44cab44095fc2a",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/ZIUGLDjmmpfX1nU4IZKLZ.mp4",
+   "ayrshare_media_id": "ZIUGLDjmmpfX1nU4IZKLZ",
+   "uploaded_at": "2026-12-06T15:30:15.827Z",
+   "expires_at": "2027-03-04T15:30:15.827Z",
+   "verified": {
+    "at": "2026-12-06T15:30:16.504Z",
+    "http": 200,
+    "bytes": 4135343,
+    "same_bytes": true,
+    "duration_s": 17.531,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "pdf-to-reels--hook-havent-opened-2",
+   "parent": "pdf-to-reels",
+   "parent_file": "brand/social/unspool-ad-pdf-to-reels.mp4",
+   "parent_sha256": "c935ba0f3042d87a7b8bc108ba216bab7c6f49131efe8a82b48fe5d168601436",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:30:17.571Z",
+   "status": "ready",
+   "hook_text": "Haven't opened the 412-page textbook yet?",
+   "hook_id": "havent-opened",
+   "hook_style": "question",
+   "hook_seconds": 2,
+   "change": "on-screen hook \"Haven't opened the 412-page textbook yet?\" for the first 2s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 538,
+    "font_px": 44,
+    "lines": [
+     "Haven't opened the",
+     "412-page textbook yet?"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/pdf-to-reels--hook-havent-opened-2.mp4",
+   "duration_s": 17.531,
+   "size_bytes": 4132047,
+   "sha256": "3bcdf6088aeaf59e9ffe139c42f400dfc52e9c7e2b4805e36a1ed6b621c54979",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/XHgQ-sS1q_xT5qdjnUBsU.mp4",
+   "ayrshare_media_id": "XHgQ-sS1q_xT5qdjnUBsU",
+   "uploaded_at": "2026-12-06T15:30:35.934Z",
+   "expires_at": "2027-03-04T15:30:35.934Z",
+   "verified": {
+    "at": "2026-12-06T15:30:36.250Z",
+    "http": 200,
+    "bytes": 4132047,
+    "same_bytes": true,
+    "duration_s": 17.531,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "pdf-to-reels--hook-what-412-looks-like-2",
+   "parent": "pdf-to-reels",
+   "parent_file": "brand/social/unspool-ad-pdf-to-reels.mp4",
+   "parent_sha256": "c935ba0f3042d87a7b8bc108ba216bab7c6f49131efe8a82b48fe5d168601436",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:30:37.211Z",
+   "status": "ready",
+   "hook_text": "This is what 412 pages looks like as reels",
+   "hook_id": "what-412-looks-like",
+   "hook_style": "curiosity",
+   "hook_seconds": 2,
+   "change": "on-screen hook \"This is what 412 pages looks like as reels\" for the first 2s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 504,
+    "font_px": 44,
+    "lines": [
+     "This is what 412 pages",
+     "looks like as reels"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/pdf-to-reels--hook-what-412-looks-like-2.mp4",
+   "duration_s": 17.531,
+   "size_bytes": 4137519,
+   "sha256": "aa791bddaac38d0ea9d181b9c76df851ef15691d3256b04425bcd710281fef5f",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/v_pey68Z5JlSFndWHe0cb.mp4",
+   "ayrshare_media_id": "v_pey68Z5JlSFndWHe0cb",
+   "uploaded_at": "2026-12-06T15:30:58.167Z",
+   "expires_at": "2027-03-04T15:30:58.167Z",
+   "verified": {
+    "at": "2026-12-06T15:30:58.715Z",
+    "http": 200,
+    "bytes": 4137519,
+    "same_bytes": true,
+    "duration_s": 17.531,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "pdf-to-reels--hook-study-hack-2",
+   "parent": "pdf-to-reels",
+   "parent_file": "brand/social/unspool-ad-pdf-to-reels.mp4",
+   "parent_sha256": "c935ba0f3042d87a7b8bc108ba216bab7c6f49131efe8a82b48fe5d168601436",
+   "change_type": "hook",
+   "made_at": "2026-12-06T15:30:59.796Z",
+   "status": "ready",
+   "hook_text": "Study hack: turn the whole textbook into reels",
+   "hook_id": "study-hack",
+   "hook_style": "study_hack",
+   "hook_seconds": 2,
+   "change": "on-screen hook \"Study hack: turn the whole textbook into reels\" for the first 2s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 366,
+    "card_width_px": 469,
+    "font_px": 44,
+    "lines": [
+     "Study hack: turn the",
+     "whole textbook into",
+     "reels"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/pdf-to-reels--hook-study-hack-2.mp4",
+   "duration_s": 17.531,
+   "size_bytes": 4125824,
+   "sha256": "0bd87a9784e95aa67c54f2033d5665cdec0e33f9ce48958268c3574c1f4ea14c",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/gZCfZKZwkP0C6VrDh4P7i.mp4",
+   "ayrshare_media_id": "gZCfZKZwkP0C6VrDh4P7i",
+   "uploaded_at": "2026-12-06T15:31:26.623Z",
+   "expires_at": "2027-03-04T15:31:26.623Z",
+   "verified": {
+    "at": "2026-12-06T15:31:27.014Z",
+    "http": 200,
+    "bytes": 4125824,
+    "same_bytes": true,
+    "duration_s": 17.531,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "hypergamy--cold-open-10s-2",
+   "parent": "hypergamy",
+   "parent_file": "brand/social/unspool-ad-hypergamy.mp4",
+   "parent_sha256": "8e4a7d22508324e9fba024e642fd33a792b16e01c1704299bb5be21ba2157b27",
+   "change_type": "cold_open",
+   "made_at": "2026-12-06T15:31:28.239Z",
+   "status": "ready",
+   "cold_open": {
+    "at": 10,
+    "len": 3
+   },
+   "change": "opens on 10-13s of the ad, then cuts back to the start",
+   "file_local": "/tmp/unspool-variants/hypergamy--cold-open-10s-2.mp4",
+   "duration_s": 27.195,
+   "size_bytes": 2303630,
+   "sha256": "fb1dfddcd82a787453d34ba01224de8532b25b7c7f216003709343626476d28f",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/-XHpuGOl2JgqH5yb0XAUw.mp4",
+   "ayrshare_media_id": "-XHpuGOl2JgqH5yb0XAUw",
+   "uploaded_at": "2026-12-06T15:31:44.586Z",
+   "expires_at": "2027-03-04T15:31:44.586Z",
+   "verified": {
+    "at": "2026-12-06T15:31:44.923Z",
+    "http": 200,
+    "bytes": 2303630,
+    "same_bytes": true,
+    "duration_s": 27.195,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "hypergamy--first-frame-8-2s-2",
+   "parent": "hypergamy",
+   "parent_file": "brand/social/unspool-ad-hypergamy.mp4",
+   "parent_sha256": "8e4a7d22508324e9fba024e642fd33a792b16e01c1704299bb5be21ba2157b27",
+   "change_type": "first_frame",
+   "made_at": "2026-12-06T15:31:45.946Z",
+   "status": "ready",
+   "first_frame": {
+    "at": 8.2,
+    "hold": 0.5
+   },
+   "cover_offset_ms": 0,
+   "change": "first frame and cover = the frame at 8.2s, held 0.5s",
+   "file_local": "/tmp/unspool-variants/hypergamy--first-frame-8-2s-2.mp4",
+   "duration_s": 24.728,
+   "size_bytes": 2142414,
+   "sha256": "4920f8305c837a7001352ad93ff8879102ca9ec508ab612127608e07a61f96b4",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/7L6G9FyhStJRdmbNF1Pye.mp4",
+   "ayrshare_media_id": "7L6G9FyhStJRdmbNF1Pye",
+   "uploaded_at": "2026-12-06T15:32:01.236Z",
+   "expires_at": "2027-03-04T15:32:01.236Z",
+   "verified": {
+    "at": "2026-12-06T15:32:01.761Z",
+    "http": 200,
+    "bytes": 2142414,
+    "same_bytes": true,
+    "duration_s": 24.728,
     "size": "720x1280",
     "audio": "aac",
     "full_decode": true,

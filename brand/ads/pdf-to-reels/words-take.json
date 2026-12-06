@@ -1,0 +1,192 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica - Playful, Bright, Warm",
+ "model": "eleven_v4",
+ "characters": 173,
+ "made_at": "2026-12-06T15:20:07+00:00",
+ "text": "This is a four hundred and twelve page textbook. Drop it in. Unspool. Every chapter becomes a reel. Narrated. Captioned. Quizzed. Just swipe. Get an A-plus. unspool dot c c.",
+ "words": [
+  {
+   "text": "This",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 0.4,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 0.56,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 0.8,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.16,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "twelve",
+   "start": 1.36,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "page",
+   "start": 1.76,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "textbook.",
+   "start": 2.08,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "Drop",
+   "start": 3.16,
+   "end": 3.28,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 3.32,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "in.",
+   "start": 3.44,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "Unspool.",
+   "start": 4.16,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 5.32,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "chapter",
+   "start": 5.52,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "becomes",
+   "start": 6.08,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.48,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "reel.",
+   "start": 6.64,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "Narrated.",
+   "start": 7.68,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "Captioned.",
+   "start": 8.32,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "Quizzed.",
+   "start": 9.28,
+   "end": 10.08,
+   "type": "word"
+  },
+  {
+   "text": "Just",
+   "start": 10.2,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "swipe.",
+   "start": 10.4,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "Get",
+   "start": 11.12,
+   "end": 11.2,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 11.28,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "A-plus.",
+   "start": 11.44,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 12.52,
+   "end": 13.04,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 13.12,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 13.44,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 13.68,
+   "end": 14.24,
+   "type": "word"
+  }
+ ]
+}

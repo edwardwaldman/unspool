@@ -51,9 +51,10 @@
      "text": "Is this dating chart actually true?",
      "based_on": "question hook (our analytics) + curiosity; answered by the data line and 'off the apps, it's debated'",
      "status": "testing",
-     "variant": "hypergamy--hook-chart-true",
+     "variant": "hypergamy--hook-chart-true-2",
      "seconds": 2.5,
-     "style": "question"
+     "style": "question",
+     "replaces": "hypergamy--hook-chart-true"
     },
     {
      "id": "pov-meaning",
@@ -61,8 +62,9 @@
      "based_on": "POV trend; the ad defines the word in its second line",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "hypergamy--hook-pov-meaning",
-     "style": "pov"
+     "variant": "hypergamy--hook-pov-meaning-2",
+     "style": "pov",
+     "replaces": "hypergamy--hook-pov-meaning"
     },
     {
      "id": "fifteen-seconds",
@@ -70,8 +72,9 @@
      "based_on": "our winning curiosity hook, made concrete; the ad says 'you just learned that in fifteen seconds'",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "hypergamy--hook-fifteen-seconds",
-     "style": "curiosity"
+     "variant": "hypergamy--hook-fifteen-seconds-2",
+     "style": "curiosity",
+     "replaces": "hypergamy--hook-fifteen-seconds"
     },
     {
      "id": "arguing",
@@ -79,8 +82,9 @@
      "based_on": "curiosity about something everyone has seen (our top hook); the ad explains it and says it's debated",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "hypergamy--hook-arguing",
-     "style": "curiosity"
+     "variant": "hypergamy--hook-arguing-2",
+     "style": "curiosity",
+     "replaces": "hypergamy--hook-arguing"
     }
    ]
   },
@@ -134,8 +138,9 @@
      "based_on": "POV trend + our big-number hook",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-pov-412",
-     "style": "pov"
+     "variant": "pdf-to-reels--hook-pov-412-2",
+     "style": "pov",
+     "replaces": "pdf-to-reels--hook-pov-412"
     },
     {
      "id": "havent-opened",
@@ -143,8 +148,9 @@
      "based_on": "night-before-the-exam trend (the relatable moment, without claiming a deadline); the ad shows that textbook turning into reels",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-havent-opened",
-     "style": "question"
+     "variant": "pdf-to-reels--hook-havent-opened-2",
+     "style": "question",
+     "replaces": "pdf-to-reels--hook-havent-opened"
     },
     {
      "id": "what-412-looks-like",
@@ -152,8 +158,9 @@
      "based_on": "our big-number hook",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-what-412-looks-like",
-     "style": "curiosity"
+     "variant": "pdf-to-reels--hook-what-412-looks-like-2",
+     "style": "curiosity",
+     "replaces": "pdf-to-reels--hook-what-412-looks-like"
     },
     {
      "id": "study-hack",
@@ -161,8 +168,9 @@
      "based_on": "study-hack trend; the ad shows exactly that",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-study-hack",
-     "style": "study_hack"
+     "variant": "pdf-to-reels--hook-study-hack-2",
+     "style": "study_hack",
+     "replaces": "pdf-to-reels--hook-study-hack"
     }
    ]
   },

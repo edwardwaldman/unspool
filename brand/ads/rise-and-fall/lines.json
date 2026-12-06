@@ -1,69 +1,71 @@
 {
-"voice": "am_michael",
-"speed": 1.12,
-"lead": 0.1,
-"tail": 0,
-"gap": 0.12,
-"lines": [
-[
-"no",
-"Blockbuster could have bought Netflix for fifty million dollars. It said no.",
-0.25,
-"Blockbuster could have bought Netflix for $50 million. It said no."
-],
-[
-"worth",
-"Today, Netflix is worth hundreds of billions.",
-0.3
-],
-[
-"grid",
-"Back in 2004, Blockbuster had over nine thousand stores.",
-0.15,
-"Back in 2004, Blockbuster had over 9,000 stores."
-],
-[
-"stream",
-"Netflix mailed DVDs, then went all in on streaming.",
-0.15
-],
-[
-"bankrupt",
-"In 2010, Blockbuster went bankrupt.",
-0.25
-],
-[
-"one",
-"Today, just one store is left.",
-0.3
-],
-[
-"learned",
-"You just learned that in twenty seconds.",
-0.15,
-"You just learned that in 20 seconds."
-],
-[
-"reels",
-"Turn any document into reels, with Unspool.",
-0.15,
-"Turn any document into reels with Unspool."
-],
-[
-"scroll",
-"You just scroll, and learn.",
-0.15
-],
-[
-"cta",
-"Try it free, at unspool dot c c.",
-0.1,
-"Try it free at unspool.cc"
-],
-[
-"end",
-"",
-0.6
-]
-]
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
+ "lead": 0.1,
+ "tail": 0,
+ "gap": 0.12,
+ "lines": [
+  [
+   "no",
+   "Blockbuster could have bought Netflix for fifty million dollars. It said no.",
+   0.25,
+   "Blockbuster could have bought Netflix for $50 million. It said no."
+  ],
+  [
+   "worth",
+   "Today, Netflix is worth hundreds of billions.",
+   0.3
+  ],
+  [
+   "grid",
+   "Back in 2004, Blockbuster had over nine thousand stores.",
+   0.15,
+   "Back in 2004, Blockbuster had over 9,000 stores."
+  ],
+  [
+   "stream",
+   "Netflix mailed DVDs, then went all in on streaming.",
+   0.15
+  ],
+  [
+   "bankrupt",
+   "In 2010, Blockbuster went bankrupt.",
+   0.25
+  ],
+  [
+   "one",
+   "Today, just one store is left.",
+   0.3
+  ],
+  [
+   "learned",
+   "You just learned that in twenty seconds.",
+   0.15,
+   "You just learned that in 20 seconds."
+  ],
+  [
+   "reels",
+   "Turn any document into reels, with Unspool.",
+   0.15,
+   "Turn any document into reels with Unspool."
+  ],
+  [
+   "scroll",
+   "You just scroll, and learn.",
+   0.15
+  ],
+  [
+   "cta",
+   "Try it free, at unspool dot c c.",
+   0.1,
+   "Try it free at unspool.cc"
+  ],
+  [
+   "end",
+   "",
+   0.6
+  ]
+ ],
+ "kokoro_voice_was": "am_michael",
+ "engine": "files",
+ "files_tempo": 1.12
 }

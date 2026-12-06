@@ -1387,10 +1387,12 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "GHVWfEzo3pZRa3Clfyus",
    "created_at": "2026-12-06T14:49:40.791Z",
-   "retag_of": "ZzcIpBSZdMdoEJVGJhk7"
+   "retag_of": "ZzcIpBSZdMdoEJVGJhk7",
+   "deleted_at": "2026-12-06T15:21:58.248Z",
+   "deleted_why": "re-created with the new file as VP0jtx0r9LGEjGGficgV"
   },
   {
    "plan_date": "2026-12-06",
@@ -2131,6 +2133,48 @@
    "status": "scheduled",
    "ayrshare_id": "oyzreL0YCHk1CmU263TJ",
    "created_at": "2026-12-06T15:11:45.163Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "23:30",
+   "scheduled_for": "2026-12-07T04:30:00Z",
+   "video": "hypergamy",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c505e6c1dc9b8877dcb7b075216b04f822fe7829/brand/social/unspool-ad-hypergamy.mp4",
+   "caption": "hypergamy explained in 15 seconds 📊 what do you think?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#hypergamy #hypergamytok #realatable #foryoupage #fyp",
+   "title": "Hypergamy, Explained",
+   "tags": [
+    "hypergamy",
+    "hypergamytok",
+    "realatable",
+    "foryoupage",
+    "fyp"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:30"
+   },
+   "variable_tested": "slot",
+   "variant": "23:30",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "tested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "VP0jtx0r9LGEjGGficgV",
+   "created_at": "2026-12-06T15:21:58.248Z",
+   "retag_of": "ZzcIpBSZdMdoEJVGJhk7",
+   "refile_of": "GHVWfEzo3pZRa3Clfyus"
   }
  ],
  "comments": {
@@ -2881,6 +2925,10 @@
   {
    "at": "2026-12-06T15:11:36.840Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-06T15:21:57.306Z",
+   "command": "refile"
   }
  ],
  "manual_matches": {
@@ -4133,6 +4181,12 @@
    "kind": "volume",
    "decision": "today planned with --extra 1: the re-voiced teen-sleep-clock (TikTok 19:00, Instagram 15:30, YouTube 15:30) and The Essay Part 3b (Facebook 16:30) alongside future-girl-recall",
    "why": "the owner asked for more posts and approved all ads; the held posts were re-voiced"
+  },
+  {
+   "at": "2026-12-06T15:21:58.249Z",
+   "kind": "post",
+   "decision": "re-created 1 scheduled hypergamy posts with the new file",
+   "why": "re-voiced with ElevenLabs (the owner: make sure to use eleven labs)"
   }
  ]
 }
