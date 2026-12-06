@@ -469,46 +469,46 @@ function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioPro
     <div className="h-full w-full overflow-y-auto bg-paper" data-testid="studio" data-layout="desktop">
       <QueuedNotice nextAt={queue?.nextAt ?? null} name={nextQueuedName(docs)} />
       {picker.el}
-      <div className="mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 px-8 py-8 xl:gap-14">
-        {/* Left: hello, credits, the next free reel, and the big + */}
-        <section className="min-w-0">
-          <Greeting name={name} />
+      {/* Middle: hello, credits, the next free reel, and the big + (centred, like the phone) */}
+      <section className="mx-auto w-full max-w-[640px] px-8 pt-8">
+        <Greeting name={name} />
+        <div className="mt-4">
+          <CreditBar size="lg" />
+        </div>
+        {queue && (
           <div className="mt-4">
-            <CreditBar size="lg" />
+            <QueueTimer nextAt={queue.nextAt} queued={queue.queued} onReady={picker.open} pending={picker.pending} />
           </div>
-          {queue && (
-            <div className="mt-4">
-              <QueueTimer nextAt={queue.nextAt} queued={queue.queued} onReady={picker.open} pending={picker.pending} />
-            </div>
-          )}
-          <div className="mt-5 rounded-[28px] border border-line bg-surface px-8 pb-8 pt-10" data-testid="studio-frame">
-            {/* Room around the + so its pulse ring never reaches the title */}
-            <div className="flex flex-col items-center pb-6 text-center">
-              <PlusButton onClick={picker.open} pending={picker.pending} size="lg" />
-              <div className="mt-8 font-display text-[24px] leading-tight text-ink">{picker.pending ? "Starting upload" : "Upload a document"}</div>
-              <p className="mt-1 text-[13.5px] text-muted">{TYPES_HINT}. Or drop a file anywhere here.</p>
-            </div>
-            <PromptBox divider={false} className="" />
-            <div className="mt-5 flex justify-center">
-              <button
-                type="button"
-                onClick={openStyle}
-                className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[13px] text-ink transition-colors hover:border-thread"
-                data-testid="style-chip"
-                data-tour="studio-style"
-              >
-                <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" className="shrink-0 text-thread" fill="currentColor">
-                  <path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12C6.6 11.1 11.1 6.6 12 0Z" />
-                </svg>
-                Reel style
-                {!canEdit && <span className="rounded-[4px] bg-thread px-1.5 py-[1px] text-[10px] font-bold text-paper">PLUS</span>}
-              </button>
-            </div>
+        )}
+        <div className="mt-5 rounded-[28px] border border-line bg-surface px-8 pb-8 pt-10" data-testid="studio-frame">
+          {/* Room around the + so its pulse ring never reaches the title */}
+          <div className="flex flex-col items-center pb-6 text-center">
+            <PlusButton onClick={picker.open} pending={picker.pending} size="lg" />
+            <div className="mt-8 font-display text-[24px] leading-tight text-ink">{picker.pending ? "Starting upload" : "Upload a document"}</div>
+            <p className="mt-1 text-[13.5px] text-muted">{TYPES_HINT}. Or drop a file anywhere here.</p>
           </div>
-        </section>
+          <PromptBox divider={false} className="" />
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={openStyle}
+              className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[13px] text-ink transition-colors hover:border-thread"
+              data-testid="style-chip"
+              data-tour="studio-style"
+            >
+              <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" className="shrink-0 text-thread" fill="currentColor">
+                <path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12C6.6 11.1 11.1 6.6 12 0Z" />
+              </svg>
+              Reel style
+              {!canEdit && <span className="rounded-[4px] bg-thread px-1.5 py-[1px] text-[10px] font-bold text-paper">PLUS</span>}
+            </button>
+          </div>
+        </div>
+      </section>
 
-        {/* Right: still being made, today's question, notifications, and the spools */}
-        <section className="min-w-0 pt-1">
+      {/* Under it, side by side: what's being made, today's question and notifications | the spools */}
+      <div className="mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 px-8 pb-10 pt-8 xl:gap-14">
+        <section className="min-w-0">
           {active.length > 0 && <ActiveList docs={active} nextAt={queue?.nextAt ?? null} ready={Boolean(queue?.ready)} flush />}
           {refresh && (
             <div className="pb-5 empty:hidden">
@@ -518,6 +518,8 @@ function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioPro
           <div className="pb-5 empty:hidden">
             <NotifyCard />
           </div>
+        </section>
+        <section className="min-w-0">
           {done.length > 0 ? (
             <div className="pb-6">
               <button
