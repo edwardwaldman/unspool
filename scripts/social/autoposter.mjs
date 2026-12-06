@@ -698,6 +698,7 @@ async function cmdPlan(log, bank, allAds, ranking) {
   const date = args.date || tzParts(new Date()).date;
   const only = args.platforms ? String(args.platforms).split(",") : null;
   if (!bank || !bank.platforms) throw new Error("social/tag-bank.json is missing: build the tag bank first (no made-up tags).");
+  if (!args.dry) { const gd = []; spamGuard(log, gd); log.decisions = [...(log.decisions || []), ...gd].slice(-500); }
   const results = [];
   for (const [platform, pc] of Object.entries(cfg.platforms)) {
     if (only && !only.includes(platform)) continue;
@@ -712,7 +713,9 @@ async function cmdPlan(log, bank, allAds, ranking) {
     const extra = Number(args.extra || 0);
     // `--over-max` (only on the owner's request, e.g. an owner upload to go out next): N more than already planned,
     // even past max_per_day (our own cap; Ayrshare allows TikTok 15, YouTube 10, Instagram 50 a day)
-    const cap = breakoutsOnly ? pc.per_day + 1 : args["over-max"] ? already.length + extra : Math.min(pc.per_day + extra, pc.max_per_day || pc.per_day + extra);
+    let cap = breakoutsOnly ? pc.per_day + 1 : args["over-max"] ? already.length + extra : Math.min(pc.per_day + extra, pc.max_per_day || pc.per_day + extra);
+    // the spam guard is on (posts stopped being seen): nothing over safe_per_day, not even breakouts; only an owner --over-max
+    if (guardOn(pc) && !args["over-max"]) cap = Math.min(cap, pc.safe_per_day || pc.per_day);
     const need = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
     if (need <= 0) {
       results.push({ platform, skipped: "already planned for " + date });
@@ -1194,10 +1197,56 @@ function throttleCheck(log) {
   }
   return out;
 }
+// Spam guard (the owner, 2026-12-06: "be more aggressive with posting but don't do it too much that we risk getting
+// shadow banned for spam"). Posting above a platform's safe_per_day only holds while the posts keep getting seen. It
+// trips when 2 of the last 3 posts read 0 views at the 6 h checkpoint (held back or under review), or the last 3 posts
+// at 24 h all sit at a fifth or less of the account's usual views. A trip drops the platform to safe_per_day at once,
+// blocks step-ups and extra posts for 72 h, and flags it for the owner. Accounts that usually get under 50 views a post
+// (the Facebook Page so far) can't show a drop, so the guard waits until they do. Only posts made after the last trip
+// count towards the next one, so one bad patch trips it once.
+const GUARD_HOURS = 72;
+const guardOn = (pc) => Boolean(pc.spam_guard_until && new Date(pc.spam_guard_until).getTime() > Date.now());
+function spamGuard(log, decisions = []) {
+  const out = {};
+  const med = (a) => { if (!a.length) return null; const x = [...a].sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
+  for (const [pl, pc] of Object.entries(log.config.platforms)) {
+    if (!pc.enabled || !pc.safe_per_day) continue;
+    const views = (p, cp) => p.checkpoints?.[cp]?.metrics?.views;
+    const since = pc.spam_guard_at ? new Date(pc.spam_guard_at).getTime() : 0;
+    const mine = log.posts.filter((p) => p.platform === pl && p.status === "posted" && p.posted_at && new Date(p.posted_at).getTime() > since)
+      .sort((a, b) => String(b.posted_at).localeCompare(String(a.posted_at)));
+    const at6 = mine.filter((p) => typeof views(p, "6h") === "number").slice(0, 3);
+    const at24 = mine.filter((p) => typeof views(p, "24h") === "number").slice(0, 3);
+    const usual = med([...(log.history_posts || []).filter((h) => h.platform === pl).map((h) => h.metrics?.views), ...log.posts.filter((p) => p.platform === pl).map((p) => p.stats48h?.views)].filter((v) => typeof v === "number"));
+    const zero6 = at6.filter((p) => views(p, "6h") === 0).length;
+    const low24 = at24.length === 3 && at24.every((p) => views(p, "24h") <= usual / 5);
+    const watching = usual !== null && usual >= 50;
+    const trip = watching && (zero6 >= 2 || low24);
+    out[pl] = { usual_views: usual, watching, zero_at_6h: zero6, last3_at_24h: at24.map((p) => views(p, "24h")), tripped: trip, on_until: guardOn(pc) ? pc.spam_guard_until : null };
+    if (!trip) continue;
+    const was = pc.per_day;
+    pc.per_day = Math.min(pc.per_day, pc.safe_per_day);
+    pc.spam_guard_at = nowIso();
+    pc.spam_guard_until = new Date(Date.now() + GUARD_HOURS * 3600000).toISOString();
+    out[pl].on_until = pc.spam_guard_until;
+    decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `spam guard: ${pl} ${was === pc.per_day ? "held at" : `cut from ${was} to`} ${pc.per_day} a day for ${GUARD_HOURS} h`,
+      why: zero6 >= 2 ? `${zero6} of the last 3 posts had 0 views at 6 h (looks held back)` : `the last 3 posts had ${at24.map((p) => views(p, "24h")).join(", ")} views at 24 h, a fifth or less of the usual ${usual}`, needs_owner: true });
+  }
+  return out;
+}
+const spamLine = (log, pl, g) => {
+  const pc = log.config.platforms[pl] || {};
+  if (guardOn(pc)) return `; SPAM GUARD ON until ${pc.spam_guard_until}: held at ${pc.per_day} a day`;
+  if (!g) return "";
+  return g.watching ? `; spam guard watching (usual ${g.usual_views} views; ${g.zero_at_6h} of the last 3 at 0 views after 6 h; last 3 at 24 h: ${g.last3_at_24h.join(", ") || "n/a"})` : `; spam guard waiting (usual views ${g.usual_views ?? "n/a"}, under 50)`;
+};
 function adjustVolume(log, decisions) {
   const t = throttleCheck(log);
+  const g = spamGuard(log, decisions);
   for (const [pl, x] of Object.entries(t)) {
     const pc = log.config.platforms[pl];
+    x.spam_guard = g[pl] || null;
+    if (guardOn(pc)) continue; // the guard has it: no step up or down until it ends
     if (x.throttled && pc.per_day > 1) {
       pc.per_day -= 1;
       decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `${pl} stepped back to ${pc.per_day} a day`, why: x.rejected_3d >= 2 ? `${x.rejected_3d} posts rejected in 3 days` : `median views per post fell to ${x.views_ratio}x the week before while volume rose`, needs_owner: true });
@@ -1335,7 +1384,10 @@ async function cmdCollect(log) {
     }
   }
   const changes = updateWinners(log);
-  console.log(JSON.stringify({ checkpoints: out, breakouts: flagged, winner_changes: changes }, null, 1));
+  const gd = [];
+  const guard = spamGuard(log, gd);
+  log.decisions = [...(log.decisions || []), ...gd].slice(-500);
+  console.log(JSON.stringify({ checkpoints: out, breakouts: flagged, winner_changes: changes, spam_guard: guard, spam_guard_tripped: gd.map((d) => `${d.decision} (${d.why})`) }, null, 1));
 }
 
 function updateWinners(log) {
@@ -1627,7 +1679,7 @@ function extraSections(log, ads, since) {
     tags.push(`${pl}: champion ${log.champions[pl]?.tag_set}/${log.champions[pl]?.tag_count} tags; ${Object.entries(by).map(([k, a]) => { const sc = a.filter((x) => typeof x === "number"); return `${k}: ${a.length} posted, ${sc.length ? `avg ${(sc.reduce((x, y) => x + y, 0) / sc.length).toFixed(2)}` : "not scored yet"}`; }).join("; ")}`);
   }
   const breakouts = (log.breakouts || []).filter((b) => new Date(b.at) >= since).map((b) => `${b.platform} · ${b.variant_id || b.ad} · ${b.score}x at ${b.checkpoint} · pushed to ${b.pushed.length ? b.pushed.join(", ") : "nowhere yet"} ${b.url || ""}`);
-  const thr = rk?.throttle ? Object.entries(rk.throttle).map(([pl, x]) => `${pl}: ${x.throttled ? "THROTTLING SIGNS" : "no signs"} (median views/post ${x.median_views_last7 ?? "n/a"} vs ${x.median_views_prev7 ?? "n/a"} the week before over ${x.scored_last7}/${x.scored_prev7} scored posts; ${x.rejected_3d} rejected in 3 days)`) : ["Not checked yet (runs with rank)."];
+  const thr = rk?.throttle ? Object.entries(rk.throttle).map(([pl, x]) => `${pl}: ${x.throttled ? "THROTTLING SIGNS" : "no signs"} (median views/post ${x.median_views_last7 ?? "n/a"} vs ${x.median_views_prev7 ?? "n/a"} the week before over ${x.scored_last7}/${x.scored_prev7} scored posts; ${x.rejected_3d} rejected in 3 days)${spamLine(log, pl, x.spam_guard)}`) : ["Not checked yet (runs with rank)."];
   const rw = Object.entries(runway(log, ads)).map(([pl, x]) => `${pl}${x.enabled ? "" : " (off)"}: ${x.fresh_ads} ads never shown there + ${x.fresh_variants} variants = ${x.days_of_fresh} days at ${x.per_day}/day; library ${x.usable_ads} ads vs ${x.needed_for_14_day_rule} needed for the 14-day rule (${x.covers_14_day_rule ? "covered" : "NOT covered"})`);
   const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
   const tjAll = readJson(TREND_ADS, { ads: [] });

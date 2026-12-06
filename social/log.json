@@ -36,46 +36,56 @@
      }
     ],
     "max_per_day": 6,
-    "target_per_day": 5
+    "target_per_day": 5,
+    "safe_per_day": 3
    },
    "instagram": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 4,
     "default_slots": [
      "07:30",
      "12:30",
-     "19:30"
+     "16:30",
+     "19:30",
+     "21:30"
     ],
     "tag_source": "instagram",
-    "max_per_day": 4,
-    "target_per_day": 3,
+    "max_per_day": 5,
+    "target_per_day": 4,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-06T09:18:46.588Z"
+    "link_checked_at": "2026-12-06T09:18:46.588Z",
+    "safe_per_day": 2
    },
    "youtube": {
     "enabled": true,
-    "per_day": 4,
+    "per_day": 5,
     "default_slots": [
      "06:30",
+     "09:30",
      "12:00",
      "15:30",
-     "19:30"
+     "19:30",
+     "21:30"
     ],
     "tag_source": "youtube",
-    "max_per_day": 5,
-    "target_per_day": 4
+    "max_per_day": 6,
+    "target_per_day": 5,
+    "safe_per_day": 3
    },
    "facebook": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 4,
     "default_slots": [
+     "09:00",
      "12:30",
      "16:30",
+     "19:30",
      "22:30"
     ],
     "tag_source": "instagram",
-    "max_per_day": 4,
-    "target_per_day": 3
+    "max_per_day": 5,
+    "target_per_day": 4,
+    "safe_per_day": 2
    },
    "twitter": {
     "enabled": false,
@@ -147,7 +157,7 @@
    "48h",
    "7d"
   ],
-  "volume_note": "Owner targets 2026-12-06: TikTok 3, YouTube 3, Instagram 2, Facebook 2, LinkedIn 1 once linked. rank steps a platform back by 1 when views per post fall below half the previous 7 days or 2+ posts are rejected in 3 days, and up by 1 (to max_per_day) only when the last 7 days score 1.2x+ with no throttling. Every change is logged in decisions.",
+  "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
     "ad": "every-students-problem",
@@ -251,6 +261,20 @@
    "description": "cta"
   },
   "facebook": {
+   "hook": "caption",
+   "length": "standard",
+   "tag_count": 4,
+   "tag_set": "top",
+   "description": "cta"
+  },
+  "twitter": {
+   "hook": "caption",
+   "length": "short",
+   "tag_count": 2,
+   "tag_set": "top",
+   "description": "cta"
+  },
+  "linkedin": {
    "hook": "caption",
    "length": "standard",
    "tag_count": 4,
@@ -760,7 +784,36 @@
    "created_at": "2026-12-06T09:44:42.461Z",
    "posted_at": "2026-12-06T12:00:00Z",
    "social_id": "7716159808205769997",
-   "url": "https://www.tiktok.com/@unspoolccads/video/7716159808205769997"
+   "url": "https://www.tiktok.com/@unspoolccads/video/7716159808205769997",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-06T22:23:36.340Z",
+     "age_h": 10.4,
+     "metrics": {
+      "views": 57,
+      "watch": 0.1549,
+      "avg_watch_s": 9.27,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 21.502
+     },
+     "score": 0.695,
+     "ratios": {
+      "views": 0.09,
+      "watch": 2.7,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0.28,
+      "follows": 0
+     },
+     "baseline": "account history: 25 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -804,7 +857,31 @@
    "social_id": "Id26_ADuIGQ",
    "url": "https://youtu.be/Id26_ADuIGQ",
    "link_tries": 1,
-   "link_tagged_at": "2026-12-06T16:24:57.473Z"
+   "link_tagged_at": "2026-12-06T16:24:57.473Z",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-06T22:23:41.713Z",
+     "age_h": 10.9,
+     "metrics": {
+      "views": 1187,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 9,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.628,
+     "ratios": {
+      "views": 1.17,
+      "watch": 0,
+      "comments": 1.5,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 2 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -1092,7 +1169,33 @@
    "created_at": "2026-12-06T10:25:07.040Z",
    "posted_at": "2026-12-06T12:30:00Z",
    "social_id": "18132401059882319",
-   "url": "https://www.instagram.com/reel/Dgm3BHNlsSH/"
+   "url": "https://www.instagram.com/reel/Dgm3BHNlsSH/",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-06T22:23:42.809Z",
+     "age_h": 9.9,
+     "metrics": {
+      "views": 1754,
+      "watch": 11.895,
+      "avg_watch_s": 11.895,
+      "likes": 9,
+      "comments": 14,
+      "shares": 0,
+      "saves": 1,
+      "reach": 1295
+     },
+     "score": 2.501,
+     "ratios": {
+      "views": 4.07,
+      "watch": 1.5,
+      "likes": 1.59,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0.71
+     },
+     "baseline": "account history: 15 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -1339,7 +1442,27 @@
    "created_at": "2026-12-06T10:25:14.872Z",
    "posted_at": "2026-12-06T11:30:00Z",
    "social_id": "1614686044029905",
-   "url": "https://www.facebook.com/reel/1614686044029905"
+   "url": "https://www.facebook.com/reel/1614686044029905",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-06T22:23:44.134Z",
+     "age_h": 10.9,
+     "metrics": {
+      "views": 28,
+      "watch": 16.286666666666665,
+      "avg_watch_s": 16.286666666666665,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 18
+     },
+     "score": 5,
+     "ratios": {
+      "views": 5
+     },
+     "baseline": "account history: 3 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -1639,7 +1762,8 @@
    "retag_of": "rJ5EoRnVVtICzicCNpvt",
    "posted_at": "2026-12-06T17:30:00Z",
    "social_id": "7716244815389805838",
-   "url": "https://www.tiktok.com/@unspoolccads/video/7716244815389805838"
+   "url": "https://www.tiktok.com/@unspoolccads/video/7716244815389805838",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-06",
@@ -1969,7 +2093,8 @@
    "created_at": "2026-12-06T15:11:41.852Z",
    "posted_at": "2026-12-06T17:30:00Z",
    "social_id": "17958066630316952",
-   "url": "https://www.instagram.com/reel/DgnZa2-IFvj/"
+   "url": "https://www.instagram.com/reel/DgnZa2-IFvj/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-06",
@@ -2054,7 +2179,8 @@
    "social_id": "Ft1meoiRC60",
    "url": "https://youtu.be/Ft1meoiRC60",
    "link_tries": 1,
-   "link_tagged_at": "2026-12-06T19:15:07.034Z"
+   "link_tagged_at": "2026-12-06T19:15:07.034Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-06",
@@ -2137,7 +2263,8 @@
    "created_at": "2026-12-06T15:11:44.263Z",
    "posted_at": "2026-12-06T17:30:00Z",
    "social_id": "1800463925415899",
-   "url": "https://www.facebook.com/reel/1800463925415899"
+   "url": "https://www.facebook.com/reel/1800463925415899",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-06",
@@ -2261,7 +2388,8 @@
    "created_at": "2026-12-06T18:49:40.493Z",
    "posted_at": "2026-12-06T19:10:00Z",
    "social_id": "7716270338341866766",
-   "url": "https://www.tiktok.com/@unspoolccads/video/7716270338341866766"
+   "url": "https://www.tiktok.com/@unspoolccads/video/7716270338341866766",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-06",
@@ -2303,7 +2431,8 @@
    "created_at": "2026-12-06T18:49:41.341Z",
    "posted_at": "2026-12-06T19:10:00Z",
    "social_id": "17920419477509867",
-   "url": "https://www.instagram.com/reel/Dgnkw4TJSzq/"
+   "url": "https://www.instagram.com/reel/Dgnkw4TJSzq/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-06",
@@ -2347,7 +2476,8 @@
    "social_id": "PiN1HGGonzE",
    "url": "https://youtu.be/PiN1HGGonzE",
    "link_tries": 1,
-   "link_tagged_at": "2026-12-06T19:15:08.399Z"
+   "link_tagged_at": "2026-12-06T19:15:08.399Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-06",
@@ -2389,7 +2519,8 @@
    "created_at": "2026-12-06T18:50:53.084Z",
    "posted_at": "2026-12-06T19:10:00Z",
    "social_id": "1738257241050616",
-   "url": "https://www.facebook.com/reel/1738257241050616"
+   "url": "https://www.facebook.com/reel/1738257241050616",
+   "checkpoints": {}
   }
  ],
  "comments": {
@@ -3156,6 +3287,10 @@
   {
    "at": "2026-12-06T19:15:03.782Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-06T22:23:34.822Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
@@ -4426,6 +4561,38 @@
    "kind": "ad",
    "decision": "every-students-problem (the owner's live-action skit) added and queued as the next post on TikTok, YouTube, Instagram and Facebook, 14:10 ET today (plan --extra 1 --over-max --at 14:10 --gap 75)",
    "why": "the owner: \"Add this video as next video uploaded to every platform\""
+  },
+  {
+   "at": "2026-12-06T22:22:57.064Z",
+   "kind": "volume",
+   "decision": "more posts a day: YouTube 4 -> 5 (max 6), Instagram 3 -> 4 (max 5), Facebook 3 -> 4 (max 5); TikTok held at 5 (max 6); new spam guard drops a platform to TikTok 3 / YouTube 3 / Instagram 2 / Facebook 2 for 72 h when posts stop being seen",
+   "why": "the owner: \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". YouTube's spam policy has no upload count, only repetitive content; Instagram has no set number; TikTok is already above its reported 1-4 a day guidance and has 12 days of fresh content at 5 a day. Every platform still covers the 14-day no-repeat rule at the new counts."
+  }
+ ],
+ "breakouts": [
+  {
+   "at": "2026-12-06T22:23:42.809Z",
+   "ad": "the-essay-part-3b",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "KRR5LgTyokcFjDBjsjeC",
+   "url": "https://www.instagram.com/reel/Dgm3BHNlsSH/",
+   "checkpoint": "6h",
+   "score": 2.501,
+   "views_ratio": 4.07,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-06T22:23:44.134Z",
+   "ad": "teen-sleep-clock",
+   "variant_id": null,
+   "platform": "facebook",
+   "post_id": "WaVQ6aggdAmZyS4hxeAF",
+   "url": "https://www.facebook.com/reel/1614686044029905",
+   "checkpoint": "6h",
+   "score": 5,
+   "views_ratio": 5,
+   "pushed": []
   }
  ]
 }

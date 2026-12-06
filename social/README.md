@@ -49,12 +49,24 @@ comments that word: those comments carry `keyword_ask` and always get a reply, a
 
 ## Volume and timing
 
-Per day (the owner asked for more on 2026-12-06): TikTok 5, YouTube Shorts 4, Instagram Reels 3, Facebook Reels 3
-(max 6/5/4/4), LinkedIn 1 once linked (`config.platforms`), at least 90 minutes apart, in early morning (06:30-07:30 ET),
-midday (12:00-12:30), after school (15:30-16:30), evening (19:00-22:30) and late night (23:30). Slot experiments test the other slots. Ayrshare's limits are far above this
-(Instagram 50 posts a day, TikTok 15, YouTube 10 recommended; 300 API calls per 5 minutes). `rank` steps a platform back
-a post a day when its median 48 h views fall by half week on week or posts get rejected (and flags it for the owner),
-and steps it up when 6+ scored posts average 1.2x or better.
+Per day (the owner, 2026-12-06: "be more aggressive with posting but don't do it too much that we risk getting shadow
+banned for spam"): TikTok 5, YouTube Shorts 5, Instagram Reels 4, Facebook Reels 4 (max 6/6/5/5), LinkedIn 1 once
+linked (`config.platforms`), at least 90 minutes apart, in early morning (06:30-07:30 ET), mid-morning (09:00-09:30),
+midday (12:00-12:30), after school (15:30-16:30), evening (19:00-22:30) and late night (23:30). Slot experiments test
+the other slots. TikTok stays at 5: that is already above the 1-4 a day TikTok's creator guidance is reported to
+suggest, and TikTok has the least fresh content. YouTube's spam policy sets no upload count, only no repetitive
+content, and Instagram sets no number. Ayrshare's limits are far above this (Instagram 50 posts a day, TikTok 15,
+YouTube 10 recommended; 300 API calls per 5 minutes). `rank` steps a platform back a post a day when its median 48 h
+views fall by half week on week or posts get rejected (and flags it for the owner), and steps it up (to `max_per_day`)
+when 6+ scored posts average 1.2x or better.
+
+What keeps the volume from reading as spam: never the same file on a platform within 14 days, a variant only 10+
+days after its original, no format twice a day on a platform, posts 90+ minutes apart, real tags only, and the
+**spam guard** (`collect` every 3 hours, `plan`, `rank`). It trips when 2 of the last 3 posts on a platform have 0
+views after 6 h (held back or under review), or the last 3 all have a fifth or less of the account's usual views after
+24 h. A trip drops that platform to `safe_per_day` (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h, with no
+step-ups, breakout pushes or `--extra` posts until it ends (only an owner `--over-max`), and flags it for the owner.
+An account that usually gets under 50 views a post (the Facebook Page so far) can't show a drop, so the guard waits.
 
 ## Which ad gets posted
 
