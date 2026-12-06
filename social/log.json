@@ -159,7 +159,12 @@
     ],
     "why": "the owner's own video: post it next on every platform (owner, 2026-12-06)",
     "added_at": "2026-12-06T18:48:08.628Z",
-    "done": {}
+    "done": {
+     "tiktok": "FYHe3UzfvZgju48Lbosw",
+     "instagram": "DHnhVeMP0slkPKQDSubb",
+     "youtube": "7br0YcSr1eUOgg1vyxXJ",
+     "facebook": "Q4O4HrhW4IDkIgvxIDYd"
+    }
    },
    {
     "ad": "the-essay-part-3b",
@@ -2201,6 +2206,162 @@
    "created_at": "2026-12-06T15:21:58.248Z",
    "retag_of": "ZzcIpBSZdMdoEJVGJhk7",
    "refile_of": "GHVWfEzo3pZRa3Clfyus"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "14:10",
+   "scheduled_for": "2026-12-06T19:10:00Z",
+   "video": "every-students-problem",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bc425ca35bbbf2863790f009d66b164a03813155/brand/social/unspool-ad-every-students-problem.mp4",
+   "caption": "every student's problem 📚😩 the fix: snap a page, get study reels. comment REELS if you want it 🔥 turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:10"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: post it next on every platform (owner, 2026-12-06)",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "FYHe3UzfvZgju48Lbosw",
+   "created_at": "2026-12-06T18:49:40.493Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "14:10",
+   "scheduled_for": "2026-12-06T19:10:00Z",
+   "video": "every-students-problem",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bc425ca35bbbf2863790f009d66b164a03813155/brand/social/unspool-ad-every-students-problem.mp4",
+   "caption": "every student's problem 📚😩 the fix: snap a page, get study reels. comment REELS if you want it 🔥 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:10"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: post it next on every platform (owner, 2026-12-06)",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "DHnhVeMP0slkPKQDSubb",
+   "created_at": "2026-12-06T18:49:41.341Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "14:10",
+   "scheduled_for": "2026-12-06T19:10:00Z",
+   "video": "every-students-problem",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bc425ca35bbbf2863790f009d66b164a03813155/brand/social/unspool-ad-every-students-problem.mp4",
+   "caption": "every student's problem 📚😩 the fix: snap a page, get study reels. comment REELS if you want it 🔥\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "Every Student's Problem (and the Fix)",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:10"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: post it next on every platform (owner, 2026-12-06)",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "7br0YcSr1eUOgg1vyxXJ",
+   "created_at": "2026-12-06T18:50:52.019Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "14:10",
+   "scheduled_for": "2026-12-06T19:10:00Z",
+   "video": "every-students-problem",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bc425ca35bbbf2863790f009d66b164a03813155/brand/social/unspool-ad-every-students-problem.mp4",
+   "caption": "every student's problem 📚😩 the fix: snap a page, get study reels. comment REELS if you want it 🔥\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "every student's problem 📚😩 the fix: snap a page, get study reels.",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:10"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: post it next on every platform (owner, 2026-12-06)",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "Q4O4HrhW4IDkIgvxIDYd",
+   "created_at": "2026-12-06T18:50:53.084Z"
   }
  ],
  "comments": {
@@ -2959,6 +3120,10 @@
   {
    "at": "2026-12-06T16:24:55.953Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-06T18:49:38.998Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -4227,7 +4392,7 @@
   {
    "at": "2026-12-06T18:48:08.628Z",
    "kind": "ad",
-   "decision": "every-students-problem (the owner's live-action skit) added and queued as the next post on TikTok, YouTube, Instagram and Facebook, 14:00 ET today",
+   "decision": "every-students-problem (the owner's live-action skit) added and queued as the next post on TikTok, YouTube, Instagram and Facebook, 14:10 ET today (plan --extra 1 --over-max --at 14:10 --gap 75)",
    "why": "the owner: \"Add this video as next video uploaded to every platform\""
   }
  ]

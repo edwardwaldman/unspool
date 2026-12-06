@@ -154,6 +154,7 @@ accounts linked through a Facebook Page.
 - `plan --platforms <p> --extra N` lets a platform go N posts over its daily count (never past `max_per_day`), e.g. when the
   owner wants approved ads out the same day. `--at HH:MM` (ET) puts the first post planned on each platform at exactly
   that time (still 90 minutes from that platform's other posts), e.g. an owner upload queued to go out next.
+  `--over-max` (owner requests only) adds the N posts even when a platform is already at `max_per_day`.
 - Ads made with outside 3D assets carry a `credit` in `ads.json` and in their captions; the asset files themselves never go
   into this public repo (e.g. future-girl-recall: character by FERUL on CGTrader, royalty free).
 - The weekly report goes through Resend (key added by the proxy for api.resend.com). The recipient address is passed

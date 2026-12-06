@@ -5,7 +5,7 @@
 //   node scripts/social/autoposter.mjs <command> [--flags]
 //
 //   status                 linked accounts, how Instagram is linked, tag-bank age, what's scheduled
-//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM]
+//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM] [--over-max] [--gap M]
 //                          pick today's videos (originals and variants) and schedule them (default: today,
 //                          America/New_York); --breakouts only pushes breakout ads to the platforms they're not on
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
@@ -710,7 +710,9 @@ async function cmdPlan(log, bank, allAds, ranking) {
     // a breakout push may go one over the day's count; `--extra N` (owner asks for more posts that day, e.g. approved
     // ads to go out today) may go N over, never past the platform's max_per_day
     const extra = Number(args.extra || 0);
-    const cap = breakoutsOnly ? pc.per_day + 1 : Math.min(pc.per_day + extra, pc.max_per_day || pc.per_day + extra);
+    // `--over-max` (only on the owner's request, e.g. an owner upload to go out next): N more than already planned,
+    // even past max_per_day (our own cap; Ayrshare allows TikTok 15, YouTube 10, Instagram 50 a day)
+    const cap = breakoutsOnly ? pc.per_day + 1 : args["over-max"] ? already.length + extra : Math.min(pc.per_day + extra, pc.max_per_day || pc.per_day + extra);
     const need = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
     if (need <= 0) {
       results.push({ platform, skipped: "already planned for " + date });
@@ -765,9 +767,11 @@ async function cmdPlan(log, bank, allAds, ranking) {
       // keep posts on one platform at least min_gap_minutes apart, and only in slots still ahead today
       // `--at HH:MM` (owner: post this next): the first post planned on each platform goes at exactly that time
       const at = i === 0 && args.at ? String(args.at) : null;
-      const slot = pickSlot(cfg, date, at || setting.slot, pc.default_slots, slotsUsed);
+      // `--gap M` (owner requests only) lowers the minimum gap between posts for this run
+      const gapCfg = args.gap ? { ...cfg, min_gap_minutes: Number(args.gap) } : cfg;
+      const slot = pickSlot(gapCfg, date, at || setting.slot, pc.default_slots, slotsUsed);
       if (at && slot !== at) {
-        results.push({ platform, video: ad.id, skipped: `--at ${at} is past or within ${cfg.min_gap_minutes || 90} minutes of another post on ${date}` });
+        results.push({ platform, video: ad.id, skipped: `--at ${at} is under 15 minutes away or within ${gapCfg.min_gap_minutes || 90} minutes of another post on ${date}` });
         continue;
       }
       if (!slot) {
