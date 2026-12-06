@@ -1633,10 +1633,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "7edw6ipsSEgO8rihpBMf",
    "created_at": "2026-12-06T14:49:44.617Z",
-   "retag_of": "rJ5EoRnVVtICzicCNpvt"
+   "retag_of": "rJ5EoRnVVtICzicCNpvt",
+   "posted_at": "2026-12-06T17:30:00Z",
+   "social_id": "7716244815389805838",
+   "url": "https://www.tiktok.com/@@unspoolccads/video/7716244815389805838"
   },
   {
    "plan_date": "2026-12-06",
@@ -1961,9 +1964,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "8tpBh4GmAFpZ1vGC7Tlj",
-   "created_at": "2026-12-06T15:11:41.852Z"
+   "created_at": "2026-12-06T15:11:41.852Z",
+   "posted_at": "2026-12-06T17:30:00Z",
+   "social_id": "17958066630316952",
+   "url": "https://www.instagram.com/reel/DgnZa2-IFvj/"
   },
   {
    "plan_date": "2026-12-06",
@@ -2014,7 +2020,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9085032f6ee8fcdbac33c735682ee3330bf424bd/brand/social/unspool-ad-future-girl-recall.mp4",
-   "caption": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) · 3D character by FERUL (CGTrader)\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #studyhacks #memory #3danimation #animegirl",
+   "caption": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) · 3D character by FERUL (CGTrader)\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-loqrh67x\n\n#studytips #studyhacks #memory #3danimation #animegirl",
    "title": "Why Rereading Your Notes Doesn't Stick",
    "tags": [
     "studytips",
@@ -2039,11 +2045,16 @@
    "bucket_pool": "the owner's 3D-character experiment ad: post it on every platform as soon as there is room",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-loqrh67x",
+   "link": "https://unspool.cc/go?utm_source=youtube-loqrh67x",
+   "status": "posted",
    "ayrshare_id": "LoqrH67xyikx8rT5p8m8",
-   "created_at": "2026-12-06T15:11:42.981Z"
+   "created_at": "2026-12-06T15:11:42.981Z",
+   "posted_at": "2026-12-06T17:00:00Z",
+   "social_id": "Ft1meoiRC60",
+   "url": "https://youtu.be/Ft1meoiRC60",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-06T19:15:07.034Z"
   },
   {
    "plan_date": "2026-12-06",
@@ -2121,9 +2132,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "TMphxmIJ3UjQEsuTGH2j",
-   "created_at": "2026-12-06T15:11:44.263Z"
+   "created_at": "2026-12-06T15:11:44.263Z",
+   "posted_at": "2026-12-06T17:30:00Z",
+   "social_id": "1800463925415899",
+   "url": "https://www.facebook.com/reel/1800463925415899"
   },
   {
    "plan_date": "2026-12-06",
@@ -2242,9 +2256,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "FYHe3UzfvZgju48Lbosw",
-   "created_at": "2026-12-06T18:49:40.493Z"
+   "created_at": "2026-12-06T18:49:40.493Z",
+   "posted_at": "2026-12-06T19:10:00Z",
+   "social_id": "7716270338341866766",
+   "url": "https://www.tiktok.com/@@unspoolccads/video/7716270338341866766"
   },
   {
    "plan_date": "2026-12-06",
@@ -2281,9 +2298,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "DHnhVeMP0slkPKQDSubb",
-   "created_at": "2026-12-06T18:49:41.341Z"
+   "created_at": "2026-12-06T18:49:41.341Z",
+   "posted_at": "2026-12-06T19:10:00Z",
+   "social_id": "17920419477509867",
+   "url": "https://www.instagram.com/reel/Dgnkw4TJSzq/"
   },
   {
    "plan_date": "2026-12-06",
@@ -2294,7 +2314,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bc425ca35bbbf2863790f009d66b164a03813155/brand/social/unspool-ad-every-students-problem.mp4",
-   "caption": "every student's problem 📚😩 the fix: snap a page, get study reels. comment REELS if you want it 🔥\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "caption": "every student's problem 📚😩 the fix: snap a page, get study reels. comment REELS if you want it 🔥\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-7br0ycsr\n\n#studytips #study #studymotivation #studentlife",
    "title": "Every Student's Problem (and the Fix)",
    "tags": [
     "studytips",
@@ -2318,11 +2338,16 @@
    "bucket_pool": "the owner's own video: post it next on every platform (owner, 2026-12-06)",
    "format": "product-demo",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-7br0ycsr",
+   "link": "https://unspool.cc/go?utm_source=youtube-7br0ycsr",
+   "status": "posted",
    "ayrshare_id": "7br0YcSr1eUOgg1vyxXJ",
-   "created_at": "2026-12-06T18:50:52.019Z"
+   "created_at": "2026-12-06T18:50:52.019Z",
+   "posted_at": "2026-12-06T19:10:00Z",
+   "social_id": "PiN1HGGonzE",
+   "url": "https://youtu.be/PiN1HGGonzE",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-06T19:15:08.399Z"
   },
   {
    "plan_date": "2026-12-06",
@@ -2359,9 +2384,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "Q4O4HrhW4IDkIgvxIDYd",
-   "created_at": "2026-12-06T18:50:53.084Z"
+   "created_at": "2026-12-06T18:50:53.084Z",
+   "posted_at": "2026-12-06T19:10:00Z",
+   "social_id": "1738257241050616",
+   "url": "https://www.facebook.com/reel/1738257241050616"
   }
  ],
  "comments": {
@@ -3124,6 +3152,10 @@
   {
    "at": "2026-12-06T18:49:38.998Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-06T19:15:03.782Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
