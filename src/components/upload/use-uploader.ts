@@ -15,13 +15,19 @@ import { beginLaunch, endLaunch, holdFile, isPromptFile, startPrompt, startUploa
  * them to sign up (SpoolFeed). If the server won't allow a preview, the file is held in memory while the
  * sign-up popup opens, and it starts uploading the moment they're in.
  */
+/** What became of an upload: its feed opened, it joined the queue, the sign-up card opened, or it failed (said in a toast). */
+export type UploadOutcome = "started" | "queued" | "signup" | "error" | "invalid";
+
 export function useUploader() {
   const router = useRouter();
   return useCallback(
     async (file: File) => {
       const typed = isPromptFile(file);
       const invalid = typed ? null : validateFile(file);
-      if (invalid) return toast(invalid, 4000);
+      if (invalid) {
+        toast(invalid, 4000);
+        return "invalid" as UploadOutcome;
+      }
 
       const gate = (reason?: string) => {
         holdFile(file);
@@ -33,7 +39,7 @@ export function useUploader() {
           },
         });
       };
-      const run = async () => {
+      const run = async (): Promise<UploadOutcome> => {
         track("upload_started", file.name.split(".").pop());
         // The instant card in the middle of the screen; the feed ends it when it mounts (the real loading screen).
         const photo = /\.(png|jpe?g|webp|heic)$/i.test(file.name);
@@ -59,22 +65,33 @@ export function useUploader() {
           track("upload_queued");
           router.push("/?queued=1");
           router.refresh();
-        } else if (result.code === "auth") gate(result.error && result.error !== "Create a free account to unspool your document." ? result.error : undefined);
-        else if (result.error && (result.code === "limit" || result.code === "free_used")) {
+          return "queued";
+        }
+        if (result.code === "auth") {
+          gate(result.error && result.error !== "Create a free account to unspool your document." ? result.error : undefined);
+          return "signup";
+        }
+        if (result.error && (result.code === "limit" || result.code === "free_used")) {
           toast(result.error, 4500);
           router.push("/pricing");
-        } else if (result.error === "Upload failed." || result.error === "start failed") {
+          return "error";
+        }
+        if (result.error === "Upload failed." || result.error === "start failed") {
           // The feed shows these with a retry button; with no feed open (a queued upload) say it here, or nothing
           // at all was shown and the upload just vanished.
           if (!feedOpened) toast(result.error === "Upload failed." ? "Upload failed. Check your connection and try again." : "Couldn't start unspooling. Try again.", 4500);
-        } else if (result.error) {
-          toast(result.error, 4000);
+          return feedOpened ? "started" : "error";
         }
+        if (result.error) {
+          toast(result.error, 4000);
+          return "error";
+        }
+        return "started";
       };
 
       // Signed out too: the first document is made without an account, so they see its first reel before
       // signing up (the server says "auth" when a preview isn't allowed, and then the sign-up gate opens first).
-      await run();
+      return run();
     },
     [router],
   );

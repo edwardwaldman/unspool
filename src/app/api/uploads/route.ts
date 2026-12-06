@@ -170,13 +170,15 @@ async function createDocument(
   queued = false,
 ) {
   const ext = prompt !== null ? "txt" : extensionOf(fileName);
-  // A typed topic gets a cleaned-up title straight away ("ap boo" → "AP Biology"); pasted notes are named later.
-  const topicTitle =
+  // A typed topic gets a cleaned-up title straight away ("ap boo" → "AP Biology"); pasted notes are named later. Asked
+  // for now and awaited after the prompt is stored (it used to hold up everything else, about a second, while the
+  // visitor watched a greyed-out box); it's still saved, with its reuse key, before the document starts.
+  const titled: Promise<string | null> =
     prompt !== null && !pasted
-      ? await pipelineFlags()
+      ? pipelineFlags()
           .then((f) => refineTopicTitle(prompt, f.content_check_low_effort ? { lowEffort: f.content_check_low_effort } : {}))
           .catch(() => null)
-      : null;
+      : Promise.resolve(null);
   const { data: doc, error: insErr } = await db
     .from("documents")
     .insert({
@@ -186,7 +188,6 @@ async function createDocument(
       ip_hash: ipHash,
       file_name: fileName,
       file_type: prompt !== null ? (pasted ? "paste" : "prompt") : ext,
-      ...(prompt !== null && !pasted ? { title: topicTitle } : {}),
       file_size: size,
       status: prompt !== null ? (queued ? "queued" : "uploaded") : "uploading",
       queued,
@@ -205,7 +206,8 @@ async function createDocument(
       await db.from("documents").delete().eq("id", doc.id);
       return error(500, "Couldn't start. Try again.");
     }
-    await db.from("documents").update({ file_path: path }).eq("id", doc.id);
+    const topicTitle = await titled;
+    await db.from("documents").update({ file_path: path, ...(!pasted ? { title: topicTitle } : {}) }).eq("id", doc.id);
     // What was typed, as lookup keys: the same topic typed again reuses these reels (src/lib/topic-reuse.ts). Saved on
     // its own so a failure here can never stop the upload.
     if (!pasted) {

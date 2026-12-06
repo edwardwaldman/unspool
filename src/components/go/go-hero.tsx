@@ -152,16 +152,35 @@ let startClaimed = false;
 
 export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider = true }: { className?: string; topics?: string[]; /** The "or type a topic" rule above the box. */ divider?: boolean }) {
   const [text, setText, clearText] = useDraft("go-topic");
-  // Sent: the box starts empty next time (the upload itself survives a closed tab on its own).
+  // What was just sent, shown (read-only, at the same height) until the "Unspooling" card takes over: the box used to
+  // empty the moment it was sent and sit there greyed out for a second or two with nothing happening.
+  const [sending, setSending] = useState<string | null>(null);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+  // Sent: the box starts empty next time (the upload itself survives a closed tab on its own). If it didn't start (an
+  // error, or the sign-up card), the text comes back to edit or send again.
   const send = () => {
     if (!ready) return;
-    void upload(promptFile(text));
+    const sent = text;
+    setSending(sent);
     clearText();
+    void upload(promptFile(sent)).then((outcome) => {
+      if (!alive.current) return;
+      setSending(null);
+      if (outcome !== "started" && outcome !== "queued") setText(sent);
+    });
   };
   const upload = useUploader();
   const pending = usePendingUpload();
-  const ready = text.trim().length >= 3 && !pending;
-  const multi = text.includes("\n") || text.length > 60;
+  const busy = sending !== null || Boolean(pending);
+  const shown = sending ?? text;
+  const ready = text.trim().length >= 3 && !busy;
+  const multi = shown.includes("\n") || shown.length > 60;
   const pasted = isPastedDocument(text);
   const [focused, setFocused] = useState(false);
   // Memoised: a new array each render restarted the typewriter on every keystroke (it stuck on the first word).
@@ -196,7 +215,7 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
       <div className={`flex min-w-0 flex-1 items-end gap-2 border border-line bg-surface py-1.5 pl-5 pr-1.5 focus-within:border-thread ${multi ? "rounded-[22px]" : "rounded-full"}`}>
         <div className="relative flex min-w-0 flex-1 self-center">
         {/* While empty and not focused, an example topic types itself out behind the box (the real placeholder stays for screen readers). */}
-        {!text && !focused && (
+        {!shown && !focused && (
           // Bounded on both sides and clipped, so a long example never runs under the arrow button.
           <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center overflow-hidden pr-1 text-[16px] leading-snug text-muted/70">
             <span className="min-w-0 truncate">e.g. {example}</span>
@@ -206,7 +225,9 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
         {/* A textarea, not an input: an input flattens a pasted study guide's line breaks into one run-on line. */}
         <textarea
           ref={box}
-          value={text}
+          value={shown}
+          readOnly={sending !== null}
+          aria-busy={sending !== null}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -239,12 +260,20 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
         <button
           type="submit"
           disabled={!ready}
-          aria-label="Make reels from this topic"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-thread text-paper transition-opacity disabled:opacity-35"
+          aria-label={sending !== null ? "Starting your reels" : "Make reels from this topic"}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-thread text-paper transition-opacity ${sending !== null ? "" : "disabled:opacity-35"}`}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-            <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          {sending !== null ? (
+            // Sending: a spinning ring in place of the arrow, at full strength so it reads as "working", not "off".
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden className="animate-spin">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" />
+              <path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+          ) : (
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
+              <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
         </button>
       </div>
         {/* Snap a page, beside the box: opens the camera on phones (a photo picker elsewhere), then makes reels from the photo */}
