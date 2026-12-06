@@ -381,6 +381,7 @@ export function OwnerPanel() {
       {data.starts && <HowTheyStart starts={data.starts} />}
       {data.daily && <VisitorsChart daily={data.daily} accounts={data.accounts} posts={data.social?.posts ?? []} />}
       {data.devices && <WhatTheyUse devices={data.devices} />}
+      {data.social?.videos && <VideosTable videos={data.social.videos} />}
       {data.social && <FromThePosts data={data.social} />}
       <WhatPeopleDid data={data.visits} build={data.build} />
       <BeforeTheySignedUp data={data.beforeSignup} />
@@ -698,12 +699,135 @@ function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: Devi
 }
 
 type SocialPost = { platform: string; video: string; at: string; experiment: string | null; exact: number; likely: number; first2h: number; signups: number; checkouts: number; expected: number };
+type VideoMetrics = { views?: number; likes?: number; comments?: number; shares?: number; saves?: number; follows?: number; avg_watch_s?: number };
+type VideoRow = {
+  source: "autoposter" | "by hand";
+  platform: string;
+  video: string;
+  hook: string | null;
+  format: string | null;
+  experiment: string | null;
+  status: string;
+  at: string;
+  url: string | null;
+  checkpoint: string | null;
+  lag: boolean;
+  metrics: VideoMetrics | null;
+  score: number | null;
+  visits: number | null;
+  signups: number | null;
+};
 type SocialData = {
   error: string | null;
+  videos?: VideoRow[];
   posts: SocialPost[];
   platforms: { platform: string; posts: number; visits: number; attributed: number; signups: number; perQuietDay: number | null; how: Record<string, number> }[];
 };
 const PLATFORM_NAME: Record<string, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube", facebook: "Facebook", linkedin: "LinkedIn", twitter: "X" };
+
+/** Every video the autoposter scheduled or posted (and the earlier hand posts): when it went out and how it did. */
+function VideosTable({ videos }: { videos: VideoRow[] }) {
+  const [platform, setPlatform] = useState<string>("all");
+  const [hand, setHand] = useState(false);
+  const [all, setAll] = useState(false);
+  const platforms = [...new Set(videos.map((v) => v.platform))];
+  const list = videos.filter((v) => (platform === "all" || v.platform === platform) && (hand || v.source === "autoposter"));
+  const shown = all ? list : list.slice(0, 25);
+  const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const n = (x: number | undefined) => (typeof x === "number" ? x.toLocaleString("en-US") : "–");
+  const statusTone = (s: string) => (s === "posted" ? "text-sage" : s === "upcoming" || s === "scheduled" ? "text-muted" : "text-coral");
+  const posted = list.filter((v) => v.status === "posted");
+  const sum = (k: keyof VideoMetrics) => posted.reduce((t, v) => t + (v.metrics?.[k] ?? 0), 0);
+  return (
+    <section className="mt-8" data-testid="videos-table">
+      <h2 className="font-display text-[20px]">Videos and their stats</h2>
+      <p className="mt-1 text-[12.5px] leading-snug text-muted">
+        Every video the autoposter has scheduled or posted, newest first, with its latest numbers (from the 6 h, 24 h, 48 h or 7 day check). Score is against that account&apos;s
+        own average at the same check (1.0 = average). TikTok and YouTube can take a day or two to update, so early zeros are marked. Visits are from the card below.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-[12.5px]">
+        <div className="flex gap-1 rounded-full bg-surface p-1">
+          {["all", ...platforms].map((p) => (
+            <button key={p} type="button" aria-pressed={platform === p} onClick={() => setPlatform(p)} className={`rounded-full px-3 py-1 ${platform === p ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
+              {p === "all" ? "All" : PLATFORM_NAME[p] ?? p}
+            </button>
+          ))}
+        </div>
+        <label className="ml-1 flex items-center gap-1.5 text-muted">
+          <input type="checkbox" checked={hand} onChange={(e) => setHand(e.target.checked)} /> Include earlier hand posts
+        </label>
+        <span className="ml-auto font-mono text-muted">
+          {posted.length} posted · {n(sum("views"))} views · {n(sum("likes"))} likes · {n(sum("comments"))} comments
+        </span>
+      </div>
+      <div className="mt-3 overflow-x-auto rounded-[18px] bg-surface p-2">
+        <table className="w-full min-w-[900px] text-left text-[13px]">
+          <thead className="text-[11.5px] uppercase tracking-[0.08em] text-muted">
+            <tr>
+              <th className="px-2 py-1.5 font-medium">When</th>
+              <th className="px-2 py-1.5 font-medium">Where</th>
+              <th className="px-2 py-1.5 font-medium">Video</th>
+              <th className="px-2 py-1.5 font-medium">Status</th>
+              <th className="px-2 py-1.5 text-right font-medium">Views</th>
+              <th className="px-2 py-1.5 text-right font-medium">Likes</th>
+              <th className="px-2 py-1.5 text-right font-medium">Comm.</th>
+              <th className="px-2 py-1.5 text-right font-medium">Shares</th>
+              <th className="px-2 py-1.5 text-right font-medium">Saves</th>
+              <th className="px-2 py-1.5 text-right font-medium">Avg watch</th>
+              <th className="px-2 py-1.5 text-right font-medium">Score</th>
+              <th className="px-2 py-1.5 text-right font-medium">Visits</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((v, i) => (
+              <tr key={i} className="border-t border-line align-top">
+                <td className="whitespace-nowrap px-2 py-1.5 font-mono text-[12px] text-muted">{when(v.at)}</td>
+                <td className="px-2 py-1.5">{PLATFORM_NAME[v.platform] ?? v.platform}</td>
+                <td className="max-w-[260px] px-2 py-1.5">
+                  {v.url ? (
+                    <a href={v.url} target="_blank" rel="noreferrer" className="text-ink underline-offset-2 hover:underline">
+                      {v.video}
+                    </a>
+                  ) : (
+                    <span className="text-ink">{v.video}</span>
+                  )}
+                  {v.hook && <div className="truncate text-[11.5px] text-muted" title={v.hook}>{v.hook}</div>}
+                  <div className="text-[11px] text-muted">
+                    {v.source === "by hand" ? "by hand" : [v.format, v.experiment ? `test: ${v.experiment}` : null].filter(Boolean).join(" · ")}
+                  </div>
+                </td>
+                <td className={`px-2 py-1.5 text-[12px] ${statusTone(v.status)}`}>
+                  {v.status}
+                  {v.checkpoint && <div className="text-[11px] text-muted">{v.checkpoint === "lifetime" ? "lifetime" : `at ${v.checkpoint}`}{v.lag ? " · may lag" : ""}</div>}
+                </td>
+                <td className="px-2 py-1.5 text-right font-mono">{n(v.metrics?.views)}</td>
+                <td className="px-2 py-1.5 text-right font-mono">{n(v.metrics?.likes)}</td>
+                <td className="px-2 py-1.5 text-right font-mono">{n(v.metrics?.comments)}</td>
+                <td className="px-2 py-1.5 text-right font-mono">{n(v.metrics?.shares)}</td>
+                <td className="px-2 py-1.5 text-right font-mono">{n(v.metrics?.saves)}</td>
+                <td className="px-2 py-1.5 text-right font-mono">{typeof v.metrics?.avg_watch_s === "number" ? `${v.metrics.avg_watch_s.toFixed(1)}s` : "–"}</td>
+                <td className={`px-2 py-1.5 text-right font-mono ${v.score === null ? "text-muted" : v.score >= 1.5 ? "text-sage" : v.score < 0.6 ? "text-coral" : "text-ink"}`}>{v.score === null ? "–" : `${v.score.toFixed(2)}x`}</td>
+                <td className="px-2 py-1.5 text-right font-mono">{v.visits ?? "–"}</td>
+              </tr>
+            ))}
+            {!shown.length && (
+              <tr>
+                <td colSpan={12} className="px-2 py-3 text-muted">
+                  No videos yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        {list.length > 25 && (
+          <button type="button" onClick={() => setAll((x) => !x)} className="mt-1 px-2 py-1.5 text-[12.5px] text-thread">
+            {all ? "Show fewer" : `Show all ${list.length}`}
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
 
 /** Visitors from the social apps, put on the autoposter post that most likely sent them (by its release time). */
 function FromThePosts({ data }: { data: SocialData }) {

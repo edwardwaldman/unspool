@@ -9,7 +9,27 @@ import { parseDevice } from "./device";
 
 export type SocialPlatform = "tiktok" | "instagram" | "youtube" | "facebook" | "linkedin" | "twitter";
 type Visit = { started_at: string; referrer: string | null; landing: string | null; user_agent: string | null; signed_up: boolean; checkout: boolean };
-type LogPost = { platform: string; video: string; status: string; scheduled_for?: string; posted_at?: string; ayrshare_id?: string; caption?: string; is_experiment?: boolean; variable_tested?: string };
+type Metrics = { views?: number; likes?: number; comments?: number; shares?: number; saves?: number; follows?: number; avg_watch_s?: number; watch?: number; reach?: number };
+type Checkpoint = { at?: string; metrics?: Metrics; score?: number | null; missed?: boolean; lag_suspected?: boolean };
+type LogPost = {
+  platform: string;
+  video: string;
+  status: string;
+  scheduled_for?: string;
+  posted_at?: string;
+  ayrshare_id?: string;
+  caption?: string;
+  title?: string;
+  hook_text?: string;
+  url?: string;
+  is_experiment?: boolean;
+  variable_tested?: string;
+  format?: string;
+  checkpoints?: Record<string, Checkpoint>;
+  stats48h?: Metrics;
+  score?: number;
+};
+type HistoryPost = { platform: string; url?: string; created?: string; caption?: string; ad?: string; metrics?: Metrics };
 
 /** Where the autoposter's log is read from: the branch its scheduled runs push to. */
 const LOG_URL = process.env.SOCIAL_LOG_URL || "https://raw.githubusercontent.com/edwardwaldman/unspool/claude/modest-ptolemy-wumgm8/social/log.json";
@@ -21,14 +41,14 @@ const PLATFORMS: SocialPlatform[] = ["tiktok", "instagram", "youtube", "facebook
 /** A post's short code for tagged links: the first 8 characters of its Ayrshare id, lower-cased. */
 export const postCode = (ayrshareId: string) => ayrshareId.slice(0, 8).toLowerCase();
 
-async function readPosts(): Promise<{ posts: LogPost[]; error: string | null }> {
+async function readPosts(): Promise<{ posts: LogPost[]; history: HistoryPost[]; error: string | null }> {
   try {
     const res = await fetch(LOG_URL, { cache: "no-store", signal: AbortSignal.timeout(6000) });
-    if (!res.ok) return { posts: [], error: `The autoposter log couldn't be read (${res.status}).` };
-    const log = (await res.json()) as { posts?: LogPost[] };
-    return { posts: Array.isArray(log.posts) ? log.posts : [], error: null };
+    if (!res.ok) return { posts: [], history: [], error: `The autoposter log couldn't be read (${res.status}).` };
+    const log = (await res.json()) as { posts?: LogPost[]; history_posts?: HistoryPost[] };
+    return { posts: Array.isArray(log.posts) ? log.posts : [], history: Array.isArray(log.history_posts) ? log.history_posts : [], error: null };
   } catch {
-    return { posts: [], error: "The autoposter log couldn't be read." };
+    return { posts: [], history: [], error: "The autoposter log couldn't be read." };
   }
 }
 
@@ -56,6 +76,27 @@ export function visitPlatform(v: Pick<Visit, "referrer" | "landing" | "user_agen
   return null;
 }
 
+export type VideoRow = {
+  source: "autoposter" | "by hand";
+  platform: string;
+  video: string;
+  hook: string | null;
+  format: string | null;
+  experiment: string | null;
+  /** upcoming, scheduled, posted, error... */
+  status: string;
+  at: string;
+  url: string | null;
+  /** Which analytics check the numbers are from (6h, 24h, 48h, 7d), or "lifetime" for hand posts. */
+  checkpoint: string | null;
+  lag: boolean;
+  metrics: Metrics | null;
+  /** Against the account's own average at that check (1 = average). */
+  score: number | null;
+  visits: number | null;
+  signups: number | null;
+};
+
 export type PostRow = {
   platform: string;
   video: string;
@@ -71,7 +112,7 @@ export type PostRow = {
 };
 
 export async function socialAttribution(visits: Visit[]) {
-  const { posts: raw, error } = await readPosts();
+  const { posts: raw, history, error } = await readPosts();
   const now = Date.now();
   const since = now - 30 * 24 * HOUR;
   const posts = raw
@@ -139,9 +180,60 @@ export async function socialAttribution(visits: Visit[]) {
     r.expected = t && t.quietHours ? Math.round((t.quietVisits / t.quietHours) * 24 * 10) / 10 : 0;
   }
 
+  // Every video: the autoposter's posts (upcoming, posted or failed; deleted ones left out) and the earlier hand posts,
+  // newest first, each with its latest analytics checkpoint and the visits put on it above.
+  const ORDER = ["7d", "48h", "24h", "6h"];
+  const videos: VideoRow[] = [
+    ...raw
+      .filter((p) => !/delet|cancel/i.test(p.status))
+      .map((p) => {
+        const at = p.posted_at ?? p.scheduled_for ?? "";
+        const name = ORDER.find((k) => p.checkpoints?.[k]?.metrics);
+        const cp = name ? p.checkpoints![name] : null;
+        const row = [...rows.entries()].find(([k]) => k.ayrshare_id && k.ayrshare_id === p.ayrshare_id && k.platform === p.platform)?.[1];
+        return {
+          source: "autoposter" as const,
+          platform: p.platform,
+          video: p.video,
+          hook: p.hook_text || p.title || null,
+          format: p.format ?? null,
+          experiment: p.is_experiment ? p.variable_tested ?? "experiment" : null,
+          status: Date.parse(at) > now && /schedul|pending/i.test(p.status) ? "upcoming" : p.status,
+          at,
+          url: p.url ?? null,
+          checkpoint: name ?? null,
+          lag: Boolean(cp?.lag_suspected),
+          metrics: cp?.metrics ?? p.stats48h ?? null,
+          score: typeof cp?.score === "number" ? cp.score : typeof p.score === "number" ? p.score : null,
+          visits: row ? row.exact + row.likely : null,
+          signups: row ? row.signups : null,
+        };
+      }),
+    ...history.map((h) => ({
+      source: "by hand" as const,
+      platform: h.platform,
+      video: h.ad ?? "(not matched to an ad)",
+      hook: h.caption ? h.caption.slice(0, 80) : null,
+      format: null,
+      experiment: null,
+      status: "posted",
+      at: h.created ?? "",
+      url: h.url ?? null,
+      checkpoint: "lifetime",
+      lag: false,
+      metrics: h.metrics ?? null,
+      score: null,
+      visits: null,
+      signups: null,
+    })),
+  ]
+    .filter((v) => v.at)
+    .sort((a, b) => b.at.localeCompare(a.at));
+
   return {
     error,
     logUrl: LOG_URL,
+    videos,
     posts: [...rows.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 120),
     platforms: PLATFORMS.map((p) => {
       const t = tot(p);
