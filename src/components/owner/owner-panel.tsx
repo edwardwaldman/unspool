@@ -777,7 +777,7 @@ function VideosTable({ videos }: { videos: VideoRow[] }) {
   const shown = all ? list : list.slice(0, 25);
   const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   const n = (x: number | undefined) => (typeof x === "number" ? x.toLocaleString("en-US") : "–");
-  const statusTone = (s: string) => (s === "posted" ? "text-sage" : s === "upcoming" || s === "scheduled" ? "text-muted" : "text-coral");
+  const statusTone = (s: string) => (s === "posted" ? "text-sage" : s === "upcoming" || s === "scheduled" || s === "due" ? "text-muted" : "text-coral");
   const posted = list.filter((v) => v.status === "posted");
   const sum = (k: keyof VideoMetrics) => posted.reduce((t, v) => t + (v.metrics?.[k] ?? 0), 0);
   return (

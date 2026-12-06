@@ -41,14 +41,26 @@ const PLATFORMS: SocialPlatform[] = ["tiktok", "instagram", "youtube", "facebook
 /** A post's short code for tagged links: the first 8 characters of its Ayrshare id, lower-cased. */
 export const postCode = (ayrshareId: string) => ayrshareId.slice(0, 8).toLowerCase();
 
-async function readPosts(): Promise<{ posts: LogPost[]; history: HistoryPost[]; error: string | null }> {
+type LogRead = { posts: LogPost[]; history: HistoryPost[]; error: string | null; updatedAt: string | null; checkedAt: string | null };
+
+async function readPosts(): Promise<LogRead> {
+  const none = { posts: [], history: [], updatedAt: null, checkedAt: null };
   try {
     const res = await fetch(LOG_URL, { cache: "no-store", signal: AbortSignal.timeout(6000) });
-    if (!res.ok) return { posts: [], history: [], error: `The autoposter log couldn't be read (${res.status}).` };
-    const log = (await res.json()) as { posts?: LogPost[]; history_posts?: HistoryPost[] };
-    return { posts: Array.isArray(log.posts) ? log.posts : [], history: Array.isArray(log.history_posts) ? log.history_posts : [], error: null };
+    if (!res.ok) return { ...none, error: `The autoposter log couldn't be read (${res.status}).` };
+    const log = (await res.json()) as { posts?: LogPost[]; history_posts?: HistoryPost[]; runs?: { at?: string; command?: string }[] };
+    // When the autoposter last wrote the log, and when it last asked Ayrshare which posts went out (its `sync`).
+    const runs = (Array.isArray(log.runs) ? log.runs : []).filter((r) => typeof r?.at === "string" && Number.isFinite(Date.parse(r.at)));
+    const latest = (list: typeof runs) => list.reduce<string | null>((m, r) => (!m || r.at! > m ? r.at! : m), null);
+    return {
+      posts: Array.isArray(log.posts) ? log.posts : [],
+      history: Array.isArray(log.history_posts) ? log.history_posts : [],
+      error: null,
+      updatedAt: latest(runs),
+      checkedAt: latest(runs.filter((r) => r.command === "sync")),
+    };
   } catch {
-    return { posts: [], history: [], error: "The autoposter log couldn't be read." };
+    return { ...none, error: "The autoposter log couldn't be read." };
   }
 }
 
@@ -83,7 +95,7 @@ export type VideoRow = {
   hook: string | null;
   format: string | null;
   experiment: string | null;
-  /** upcoming, scheduled, posted, error... */
+  /** upcoming (time still ahead), due (time passed, the log hasn't confirmed it went out yet), posted, error... */
   status: string;
   at: string;
   url: string | null;
@@ -112,7 +124,7 @@ export type PostRow = {
 };
 
 export async function socialAttribution(visits: Visit[]) {
-  const { posts: raw, history, error } = await readPosts();
+  const { posts: raw, history, error, updatedAt, checkedAt } = await readPosts();
   const now = Date.now();
   const since = now - 30 * 24 * HOUR;
   const posts = raw
@@ -198,7 +210,9 @@ export async function socialAttribution(visits: Visit[]) {
           hook: p.hook_text || p.title || null,
           format: p.format ?? null,
           experiment: p.is_experiment ? p.variable_tested ?? "experiment" : null,
-          status: Date.parse(at) > now && /schedul|pending/i.test(p.status) ? "upcoming" : p.status,
+          // Ayrshare posts at the scheduled time, but the log only learns it went out (and its link) at the autoposter's next
+          // sync, every few hours: a time already passed is "due", never "upcoming".
+          status: /schedul|pending/i.test(p.status) ? (Date.parse(at) > now ? "upcoming" : "due") : p.status,
           at,
           url: p.url ?? null,
           checkpoint: name ?? null,
@@ -233,6 +247,8 @@ export async function socialAttribution(visits: Visit[]) {
   return {
     error,
     logUrl: LOG_URL,
+    updatedAt,
+    checkedAt,
     videos,
     posts: [...rows.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 120),
     platforms: PLATFORMS.map((p) => {

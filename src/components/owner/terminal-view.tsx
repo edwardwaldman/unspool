@@ -153,7 +153,7 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
   const videos: VideoRow[] = (data.social?.videos ?? []).filter((v) => v.source === "autoposter");
   const upcoming = videos.filter((v) => v.status === "upcoming" || v.status === "scheduled").sort((a, b) => a.at.localeCompare(b.at));
   const posted = videos.filter((v) => v.status === "posted" && inRange(v.at));
-  const failedPosts = videos.filter((v) => !["posted", "upcoming", "scheduled"].includes(v.status));
+  const failedPosts = videos.filter((v) => !["posted", "upcoming", "scheduled", "due"].includes(v.status));
   // Devices and upload starts come in 1, 7 and 90 day buckets: the 30 day view shows the 90 day one (labelled so).
   const dev: DeviceCounts | undefined = range === 1 ? data.devices?.last1 ?? data.devices?.last7 : range === 7 ? data.devices?.last7 : data.devices?.last90;
   const starts = range === 1 ? data.starts?.last1 ?? data.starts?.last7 : range === 7 ? data.starts?.last7 : data.starts?.last90;
