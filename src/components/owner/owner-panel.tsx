@@ -48,6 +48,7 @@ type Data = {
   starts?: { last90: StartCounts; last7: StartCounts };
   devices?: { last90: DeviceCounts; last7: DeviceCounts };
   social?: SocialData;
+  daily?: { day: string; visitors: number }[];
 };
 
 const ago = (iso: string | null) => {
@@ -378,6 +379,7 @@ export function OwnerPanel() {
       <IpEmailLookup />
       <WhereTheyCameFrom accounts={data.accounts} />
       {data.starts && <HowTheyStart starts={data.starts} />}
+      {data.daily && <VisitorsChart daily={data.daily} accounts={data.accounts} posts={data.social?.posts ?? []} />}
       {data.devices && <WhatTheyUse devices={data.devices} />}
       {data.social && <FromThePosts data={data.social} />}
       <WhatPeopleDid data={data.visits} build={data.build} />
@@ -778,6 +780,120 @@ function FromThePosts({ data }: { data: SocialData }) {
           )}
         </div>
       )}
+    </section>
+  );
+}
+
+const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+
+/** A bar with a rounded top and a square foot on the baseline. */
+const barPath = (x: number, y: number, w: number, h: number) => {
+  if (h <= 0) return "";
+  const r = Math.min(3, w / 2, h);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+};
+
+/** Visitors and sign-ups per day (Eastern), two charts on one time axis, with the days the autoposter posted marked. */
+function VisitorsChart({ daily, accounts, posts }: { daily: { day: string; visitors: number }[]; accounts: Account[]; posts: SocialPost[] }) {
+  const [range, setRange] = useState<30 | 90>(30);
+  const [hover, setHover] = useState<number | null>(null);
+  // "Now", fixed when the panel opens (the panel reloads its data to move on).
+  const [now] = useState(() => Date.now());
+  const days: string[] = [];
+  for (let i = range - 1; i >= 0; i--) days.push(dayOf(new Date(now - i * 864e5).toISOString()));
+  const visitors = new Map(daily.map((d) => [d.day, d.visitors]));
+  const signups = new Map<string, number>();
+  for (const a of accounts) if (!a.owner && a.joined) signups.set(dayOf(a.joined), (signups.get(dayOf(a.joined)) ?? 0) + 1);
+  const posted = new Map<string, string[]>();
+  for (const p of posts) posted.set(dayOf(p.at), [...(posted.get(dayOf(p.at)) ?? []), PLATFORM_NAME[p.platform] ?? p.platform]);
+  const rows = days.map((d) => ({ day: d, visitors: visitors.get(d) ?? 0, signups: signups.get(d) ?? 0, posts: posted.get(d) ?? [] }));
+  const totV = rows.reduce((n, r) => n + r.visitors, 0);
+  const totS = rows.reduce((n, r) => n + r.signups, 0);
+  const W = 720, PADL = 34, PADR = 8, H1 = 120, H2 = 70, GAP = 26, TOP = 8;
+  const plotW = W - PADL - PADR;
+  const step = plotW / rows.length;
+  const bw = Math.max(2, step - 2);
+  const nice = (m: number) => (m <= 4 ? 4 : m <= 10 ? 10 : Math.ceil(m / 5) * 5);
+  const maxV = nice(Math.max(...rows.map((r) => r.visitors), 1));
+  const maxS = nice(Math.max(...rows.map((r) => r.signups), 1));
+  const y2 = TOP + H1 + GAP;
+  const total = y2 + H2 + 34;
+  const label = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const tickEvery = range === 30 ? 7 : 14;
+  const h = hover !== null ? rows[hover] : null;
+  return (
+    <section className="mt-8" data-testid="visitors-chart">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-display text-[20px]">Visitors and sign-ups</h2>
+        <div className="flex gap-1 rounded-full bg-surface p-1 text-[12px]">
+          {([30, 90] as const).map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={range === k} onClick={() => setRange(k)} className={`rounded-full px-3 py-1 ${range === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
+              {k} days
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-1 text-[12.5px] text-muted">
+        Per day, Eastern time. Visitors: each browser once a day, your own visits and bots left out. Sign-ups: new accounts, yours left out. Ticks under the axis mark days the
+        autoposter posted. {totV} visitors and {totS} sign-ups in {range} days.
+      </p>
+      <div className="relative mt-3 rounded-[18px] bg-surface p-3">
+        <svg viewBox={`0 0 ${W} ${total}`} className="block w-full" role="img" aria-label={`Visitors and sign-ups per day for the last ${range} days`} onMouseLeave={() => setHover(null)}>
+          {[0, 0.5, 1].map((f) => (
+            <g key={`v${f}`}>
+              <line x1={PADL} x2={W - PADR} y1={TOP + H1 - f * H1} y2={TOP + H1 - f * H1} stroke="currentColor" className="text-white/10" strokeWidth={1} />
+              <text x={PADL - 6} y={TOP + H1 - f * H1 + 3.5} textAnchor="end" className="fill-[var(--muted)] font-mono text-[10px]">{Math.round(maxV * f)}</text>
+            </g>
+          ))}
+          {[0, 1].map((f) => (
+            <g key={`s${f}`}>
+              <line x1={PADL} x2={W - PADR} y1={y2 + H2 - f * H2} y2={y2 + H2 - f * H2} stroke="currentColor" className="text-white/10" strokeWidth={1} />
+              <text x={PADL - 6} y={y2 + H2 - f * H2 + 3.5} textAnchor="end" className="fill-[var(--muted)] font-mono text-[10px]">{Math.round(maxS * f)}</text>
+            </g>
+          ))}
+          <text x={PADL} y={TOP + 2} className="fill-[var(--muted)] text-[10.5px]" dominantBaseline="hanging" dx={4}>Visitors</text>
+          <text x={PADL} y={y2 + 2} className="fill-[var(--muted)] text-[10.5px]" dominantBaseline="hanging" dx={4}>Sign-ups</text>
+          {rows.map((r, i) => {
+            const x = PADL + i * step + (step - bw) / 2;
+            const hv = (r.visitors / maxV) * H1;
+            const hs = (r.signups / maxS) * H2;
+            const dim = hover !== null && hover !== i;
+            return (
+              <g key={r.day} opacity={dim ? 0.45 : 1}>
+                <path d={barPath(x, TOP + H1 - hv, bw, hv)} fill="var(--thread)" />
+                <path d={barPath(x, y2 + H2 - hs, bw, hs)} fill="var(--sage)" />
+                {r.posts.length > 0 && <rect x={x} y={y2 + H2 + 5} width={bw} height={3} rx={1.5} fill="var(--ink)" opacity={0.7} />}
+                {i % tickEvery === (rows.length - 1) % tickEvery && (
+                  <text x={x + bw / 2} y={y2 + H2 + 22} textAnchor="middle" className="fill-[var(--muted)] text-[10px]">{label(r.day)}</text>
+                )}
+                <rect x={PADL + i * step} y={0} width={step} height={y2 + H2 + 10} fill="transparent" onMouseEnter={() => setHover(i)} onTouchStart={() => setHover(i)} />
+              </g>
+            );
+          })}
+        </svg>
+        {h && hover !== null && (
+          <div
+            className="pointer-events-none absolute top-2 z-10 min-w-[150px] rounded-[12px] border border-line bg-paper px-3 py-2 text-[12px] shadow-[0_8px_24px_rgba(0,0,0,.4)]"
+            style={{ left: `clamp(8px, calc(${((PADL + (hover + 0.5) * step) / W) * 100}% - 75px), calc(100% - 170px))` }}
+          >
+            <div className="font-semibold text-ink">{label(h.day)}</div>
+            <div className="mt-1 flex items-center gap-2 text-muted"><span className="h-2 w-2 rounded-full bg-thread" />Visitors <span className="ml-auto font-mono text-ink">{h.visitors}</span></div>
+            <div className="flex items-center gap-2 text-muted"><span className="h-2 w-2 rounded-full bg-sage" />Sign-ups <span className="ml-auto font-mono text-ink">{h.signups}</span></div>
+            {h.posts.length > 0 && <div className="mt-1 text-muted">Posted: {h.posts.join(", ")}</div>}
+          </div>
+        )}
+      </div>
+      <details className="mt-2 text-[12.5px] text-muted">
+        <summary className="cursor-pointer">Show as a table</summary>
+        <table className="mt-2 w-full max-w-[420px] text-left">
+          <thead><tr><th className="py-1 font-medium">Day</th><th className="py-1 text-right font-medium">Visitors</th><th className="py-1 text-right font-medium">Sign-ups</th><th className="py-1 pl-3 font-medium">Posted</th></tr></thead>
+          <tbody>
+            {[...rows].reverse().map((r) => (
+              <tr key={r.day} className="border-t border-line"><td className="py-1">{label(r.day)}</td><td className="py-1 text-right font-mono text-ink">{r.visitors}</td><td className="py-1 text-right font-mono text-ink">{r.signups}</td><td className="py-1 pl-3">{r.posts.length ? r.posts.length : ""}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </section>
   );
 }

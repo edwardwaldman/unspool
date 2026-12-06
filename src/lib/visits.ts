@@ -177,6 +177,7 @@ export async function visitAnalytics() {
     starts: startSplit(visits.filter((v) => !isMine(v))),
     devices: deviceSplit(visits.filter((v) => !isMine(v))),
     social: await socialAttribution(visits.filter((v) => !isMine(v))),
+    daily: await dailyVisitors(since, ownerVisitors, ownerIps),
     beforeSignup: {
       visits: anon.length,
       medianStay: median(stayed),
@@ -310,4 +311,36 @@ function deviceSplit(visits: VisitRow[]) {
   };
   // Visits come newest first, so the first visit seen per visitor is their latest device.
   return { last90: count(visits), last7: count(visits.filter((v) => v.started_at >= weekAgo)) };
+}
+
+/** "2026-12-06", the calendar day in Eastern time (when the free reels reset). */
+const easternDay = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+
+/**
+ * Visitors per day (Eastern), for the owner panel's chart: each browser once a day, your own visits and bots left out.
+ * Its own light query (no event trails), so the chart covers every visit of the last 90 days, not just the newest 2,000.
+ */
+async function dailyVisitors(since: string, ownerVisitors: Set<string>, ownerIps: Set<string>) {
+  const rows: { visitor_id: string; email: string | null; ip: string | null; user_agent: string | null; started_at: string }[] = [];
+  for (let from = 0; from < 50_000; from += 1000) {
+    const { data } = await adminClient()
+      .from("visits")
+      .select("visitor_id,email,ip,user_agent,started_at")
+      .gte("started_at", since)
+      .order("started_at", { ascending: true })
+      .range(from, from + 999);
+    if (!data?.length) break;
+    rows.push(...(data as typeof rows));
+    if (data.length < 1000) break;
+  }
+  const days = new Map<string, Set<string>>();
+  for (const v of rows) {
+    if (isOwnerEmail(v.email) || ownerVisitors.has(v.visitor_id) || (v.ip && ownerIps.has(v.ip))) continue;
+    if (parseDevice(v.user_agent).kind === "Bot") continue;
+    const d = easternDay(v.started_at);
+    const set = days.get(d) ?? new Set<string>();
+    set.add(v.visitor_id);
+    days.set(d, set);
+  }
+  return [...days].map(([day, set]) => ({ day, visitors: set.size })).sort((a, b) => a.day.localeCompare(b.day));
 }

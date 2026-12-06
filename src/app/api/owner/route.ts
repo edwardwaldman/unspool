@@ -175,6 +175,7 @@ export async function GET(req: Request) {
     starts: analytics.starts,
     devices: analytics.devices,
     social: analytics.social,
+    daily: analytics.daily,
     documents: (docs ?? []).map((d) => {
       const mine = (reelRows ?? []).filter((r) => r.document_id === d.id);
       return {
