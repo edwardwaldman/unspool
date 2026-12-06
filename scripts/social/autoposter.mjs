@@ -5,7 +5,7 @@
 //   node scripts/social/autoposter.mjs <command> [--flags]
 //
 //   status                 linked accounts, how Instagram is linked, tag-bank age, what's scheduled
-//   plan [--date D] [--dry] [--platforms a,b] [--breakouts]
+//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N]
 //                          pick today's videos (originals and variants) and schedule them (default: today,
 //                          America/New_York); --breakouts only pushes breakout ads to the platforms they're not on
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
@@ -679,8 +679,10 @@ async function cmdPlan(log, bank, allAds, ranking) {
     }
     const already = log.posts.filter((p) => p.platform === platform && p.plan_date === date && !DEAD.has(p.status));
     const breakoutsOnly = Boolean(args.breakouts);
-    // a breakout push may go one over the day's count; nothing else may
-    const cap = breakoutsOnly ? pc.per_day + 1 : pc.per_day;
+    // a breakout push may go one over the day's count; `--extra N` (owner asks for more posts that day, e.g. approved
+    // ads to go out today) may go N over, never past the platform's max_per_day
+    const extra = Number(args.extra || 0);
+    const cap = breakoutsOnly ? pc.per_day + 1 : Math.min(pc.per_day + extra, pc.max_per_day || pc.per_day + extra);
     const need = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
     if (need <= 0) {
       results.push({ platform, skipped: "already planned for " + date });

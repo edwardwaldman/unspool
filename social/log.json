@@ -157,7 +157,8 @@
     "done": {
      "tiktok": "gJHwHZNdHRAhgnMz8zr5",
      "youtube": "OqHhC01R94OQmTcjVaqS",
-     "facebook": "2rT8jeDnJc9R9MXVVm3Q"
+     "facebook": "2rT8jeDnJc9R9MXVVm3Q",
+     "instagram": "KRR5LgTyokcFjDBjsjeC"
     }
    }
   ]
@@ -450,9 +451,11 @@
    "variable_tested": "none",
    "variant": null,
    "is_experiment": false,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "pR4d14n2DmxIa1rOgIcW",
-   "created_at": "2026-12-06T07:44:57.171Z"
+   "created_at": "2026-12-06T07:44:57.171Z",
+   "deleted_at": "2026-12-06T10:24:51.961Z",
+   "deleted_why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
   },
   {
    "plan_date": "2026-12-06",
@@ -481,9 +484,11 @@
    "variable_tested": "none",
    "variant": null,
    "is_experiment": false,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "DtBfmqHc5gsGuAD3n9Fl",
-   "created_at": "2026-12-06T07:44:58.390Z"
+   "created_at": "2026-12-06T07:44:58.390Z",
+   "deleted_at": "2026-12-06T10:24:52.405Z",
+   "deleted_why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
   },
   {
    "plan_date": "2026-12-06",
@@ -512,9 +517,11 @@
    "variable_tested": "none",
    "variant": null,
    "is_experiment": false,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "87pbjPWIg3DXQNtY3740",
-   "created_at": "2026-12-06T07:44:59.352Z"
+   "created_at": "2026-12-06T07:44:59.352Z",
+   "deleted_at": "2026-12-06T10:24:52.843Z",
+   "deleted_why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
   },
   {
    "plan_date": "2026-12-06",
@@ -543,9 +550,11 @@
    "variable_tested": "none",
    "variant": null,
    "is_experiment": false,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "QZm5QPiIu90XMdNuDSzD",
-   "created_at": "2026-12-06T07:45:00.354Z"
+   "created_at": "2026-12-06T07:45:00.354Z",
+   "deleted_at": "2026-12-06T10:24:53.228Z",
+   "deleted_why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
   },
   {
    "plan_date": "2026-12-06",
@@ -759,9 +768,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "hi2qlr8aMLIgFrB66Thx",
-   "created_at": "2026-12-06T09:44:43.549Z"
+   "created_at": "2026-12-06T09:44:43.549Z",
+   "deleted_at": "2026-12-06T10:24:53.666Z",
+   "deleted_why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
   },
   {
    "plan_date": "2026-12-06",
@@ -876,9 +887,362 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "ZYInUg3v0IIxyt0CmxTx",
-   "created_at": "2026-12-06T09:44:45.917Z"
+   "created_at": "2026-12-06T09:44:45.917Z",
+   "deleted_at": "2026-12-06T10:24:53.948Z",
+   "deleted_why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-06T21:00:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇 turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "rX36hdUJqhPIoYwSnVbB",
+   "created_at": "2026-12-06T10:25:03.880Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-07T02:00:00Z",
+   "video": "teen-sleep-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2f8bf99354e226248f464102303c1345c149dea9/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "caption": "why you can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics) turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "vQufowA9QrFPVVdpAQM1",
+   "created_at": "2026-12-06T10:25:05.272Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "07:30",
+   "scheduled_for": "2026-12-06T12:30:00Z",
+   "video": "the-essay-part-3b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-the-essay-part-3b.mp4",
+   "caption": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "The Essay Part 3 (path B, the most-voted path on Part 2), never posted; the owner asked to continue the series",
+   "format": "story-series",
+   "series": "the-essay",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "KRR5LgTyokcFjDBjsjeC",
+   "created_at": "2026-12-06T10:25:07.040Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-07T00:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "uHQh6gHcyEc78yFHig0x",
+   "created_at": "2026-12-06T10:25:07.919Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-06T17:30:00Z",
+   "video": "teen-sleep-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2f8bf99354e226248f464102303c1345c149dea9/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "caption": "why teens can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics, 2014) turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "rGB6Qi4ITEupVtE6ZmML",
+   "created_at": "2026-12-06T10:25:10.417Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-07T00:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "The Text · Part 3: you walked away. Then she texted.",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "LyA2ThDRQYhvGzShWNyE",
+   "created_at": "2026-12-06T10:25:11.120Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-06T20:30:00Z",
+   "video": "teen-sleep-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2f8bf99354e226248f464102303c1345c149dea9/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "caption": "why you can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics)\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "Why Teens Can't Fall Asleep Before 11",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "tbnvNsp7A7ScxkP2djVy",
+   "created_at": "2026-12-06T10:25:12.415Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-07T03:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "most of you said walk away 😳 so I did.",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "mdm5Jb08PYIrlBZsRMPX",
+   "created_at": "2026-12-06T10:25:14.123Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-06T11:30:00Z",
+   "video": "teen-sleep-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2f8bf99354e226248f464102303c1345c149dea9/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "caption": "why teens can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics, 2014)\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "why you can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Ped",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "WaVQ6aggdAmZyS4hxeAF",
+   "created_at": "2026-12-06T10:25:14.872Z"
   }
  ],
  "comments": {
@@ -1458,6 +1822,38 @@
   {
    "at": "2026-12-06T10:12:19.078Z",
    "command": "approval-email"
+  },
+  {
+   "at": "2026-12-06T10:24:51.379Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T10:24:52.103Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T10:24:52.569Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T10:24:53.019Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T10:24:53.439Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T10:24:53.800Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T10:25:01.328Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-06T10:25:05.378Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -2596,6 +2992,42 @@
    "kind": "trend-ads",
    "decision": "batch 1 approved by the owner: the-text-part-3, teen-sleep-clock; first_batch_approved set, so later trend ads that pass the checklist may post on their own",
    "why": "the owner replied \"i approve both ads\" in the Claude session"
+  },
+  {
+   "at": "2026-12-06T10:24:51.961Z",
+   "kind": "post",
+   "decision": "cancelled tiktok spool-skit at 2026-12-06T21:00:00Z",
+   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
+  },
+  {
+   "at": "2026-12-06T10:24:52.405Z",
+   "kind": "post",
+   "decision": "cancelled tiktok type-a-topic at 2026-12-07T01:30:00Z",
+   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
+  },
+  {
+   "at": "2026-12-06T10:24:52.843Z",
+   "kind": "post",
+   "decision": "cancelled instagram snap-a-page at 2026-12-06T17:30:00Z",
+   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
+  },
+  {
+   "at": "2026-12-06T10:24:53.228Z",
+   "kind": "post",
+   "decision": "cancelled instagram all-nighter at 2026-12-06T23:30:00Z",
+   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
+  },
+  {
+   "at": "2026-12-06T10:24:53.666Z",
+   "kind": "post",
+   "decision": "cancelled youtube uranus at 2026-12-06T20:30:00Z",
+   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
+  },
+  {
+   "at": "2026-12-06T10:24:53.948Z",
+   "kind": "post",
+   "decision": "cancelled facebook hypergamy at 2026-12-07T02:00:00Z",
+   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
   }
  ]
 }
