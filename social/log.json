@@ -59,7 +59,14 @@
   "family_cooldown_days": 7,
   "score_after_hours": 48,
   "experiment_share_after_explore": 0.25,
-  "explore_until_scored": 10
+  "explore_until_scored": 10,
+  "planner_mix": {
+   "enabled": false,
+   "top": 0.6,
+   "untested": 0.25,
+   "experiment": 0.15,
+   "note": "Off until the owner approves. When on: ~60% top-third ads, ~25% untested ads, ~15% experiments (one variable changed), still no repeat on a platform within 30 days. Ranking comes from social/ad-ranking.json (rank command)."
+  }
  },
  "champions": {
   "tiktok": {
@@ -1007,6 +1014,1054 @@
   {
    "at": "2026-12-06T07:46:40.535Z",
    "command": "report"
+  },
+  {
+   "at": "2026-12-06T08:12:12.067Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-06T08:15:06.156Z",
+   "command": "backfill"
+  },
+  {
+   "at": "2026-12-06T08:15:50.222Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-06T08:16:11.861Z",
+   "command": "backfill"
+  },
+  {
+   "at": "2026-12-06T08:16:31.476Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-06T08:17:07.832Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-06T08:17:22.859Z",
+   "command": "report"
   }
- ]
+ ],
+ "manual_matches": {
+  "youtube:7xYEcmKqyyI": {
+   "ad": "the-text-part-2-slap",
+   "why": "description opens \"Most of you said slap him\", which is the slap cut's voiceover"
+  },
+  "instagram:18060908630564729": {
+   "ad": "first-day-at-unspool",
+   "why": "\"his finger slipped and turned her whole textbook into reels\" is the First Day at Unspool Support story (captions.md)"
+  },
+  "instagram:17923218642525006": {
+   "ad": "first-day-at-unspool",
+   "why": "\"his finger slipped and turned her whole textbook into reels\" is the First Day at Unspool Support story (captions.md)"
+  }
+ },
+ "history_posts": [
+  {
+   "platform": "tiktok",
+   "social_id": "7712899891512528158",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7712899891512528158?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-27T17:11:02Z",
+   "caption": "#relationship #cheating #loyalty #school #girl",
+   "ad": "the-text-part-2-slap",
+   "match": "video length",
+   "confidence": "high",
+   "metrics": {
+    "views": 680,
+    "watch": 0.1609,
+    "avg_watch_s": 24.5,
+    "likes": 20,
+    "comments": 7,
+    "shares": 0,
+    "saves": 7,
+    "follows": 0,
+    "reach": 584,
+    "duration_s": 62.927
+   },
+   "fetched_at": "2026-12-06T08:16:12.502Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7712399346037296415",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7712399346037296415?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-26T08:49:12Z",
+   "caption": "#study #student #college #highschool #school",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 474,
+    "watch": 0.0366,
+    "avg_watch_s": 4.01,
+    "likes": 13,
+    "comments": 2,
+    "shares": 9,
+    "saves": 3,
+    "follows": 0,
+    "reach": 409,
+    "duration_s": 20.003
+   },
+   "fetched_at": "2026-12-06T08:16:12.685Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7711500825218108702",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7711500825218108702?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-23T22:41:59Z",
+   "caption": "#student #college #highschool #learnontiktok #study",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 189,
+    "watch": 0.1273,
+    "avg_watch_s": 3.4,
+    "likes": 7,
+    "comments": 0,
+    "shares": 0,
+    "saves": 2,
+    "follows": 0,
+    "reach": 179,
+    "duration_s": 8.576
+   },
+   "fetched_at": "2026-12-06T08:16:12.803Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7711487837450882335",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7711487837450882335?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-23T21:51:33Z",
+   "caption": "you hate reading? #student #study #college #highschool #learnontiktok",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 403,
+    "watch": 0.1892,
+    "avg_watch_s": 3.75,
+    "likes": 21,
+    "comments": 1,
+    "shares": 0,
+    "saves": 8,
+    "follows": 0,
+    "reach": 390,
+    "duration_s": 8.576
+   },
+   "fetched_at": "2026-12-06T08:16:13.018Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7711429070860471583",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7711429070860471583?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-23T18:03:43Z",
+   "caption": "Oh you don’t want to read it ? 😈 #study #student #highschool #learnontiktok #college",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 372,
+    "watch": 0.1864,
+    "avg_watch_s": 4.19,
+    "likes": 19,
+    "comments": 2,
+    "shares": 0,
+    "saves": 5,
+    "follows": 0,
+    "reach": 349,
+    "duration_s": 8.576
+   },
+   "fetched_at": "2026-12-06T08:16:13.192Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7711413350034345247",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7711413350034345247?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-23T17:02:30Z",
+   "caption": "what would you do if your homeboy woke up as a girl?? 👀 tell me in the comments #storytime #studytok #learnontiktok #highschool #college",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 477,
+    "watch": 0.0515,
+    "avg_watch_s": 13.48,
+    "likes": 19,
+    "comments": 2,
+    "shares": 10,
+    "saves": 3,
+    "follows": 0,
+    "reach": 443,
+    "duration_s": 49.11
+   },
+   "fetched_at": "2026-12-06T08:16:14.359Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7711101862585453855",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7711101862585453855?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-22T20:53:50Z",
+   "caption": "#student #study #highschool #college #school ",
+   "ad": "the-text-part-2",
+   "match": "video length",
+   "confidence": "high",
+   "metrics": {
+    "views": 321,
+    "watch": 0.0312,
+    "avg_watch_s": 4.63,
+    "likes": 8,
+    "comments": 1,
+    "shares": 5,
+    "saves": 0,
+    "follows": 0,
+    "reach": 281,
+    "duration_s": 27.265
+   },
+   "fetched_at": "2026-12-06T08:16:14.550Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7711092279875849503",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7711092279875849503?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-22T20:16:35Z",
+   "caption": "#student #college #highschool #learnontiktok #study",
+   "ad": "the-text-part-2",
+   "match": "video length",
+   "confidence": "high",
+   "metrics": {
+    "views": 323,
+    "watch": 0.09,
+    "avg_watch_s": 6.72,
+    "likes": 8,
+    "comments": 1,
+    "shares": 7,
+    "saves": 5,
+    "follows": 0,
+    "reach": 305,
+    "duration_s": 27.265
+   },
+   "fetched_at": "2026-12-06T08:16:14.727Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7710893174335524127",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7710893174335524127?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-22T17:00:00Z",
+   "caption": "ohhhhhhhhhh my godddddddddddddd #storytime #learnontiktok #highschool #studytok #edutok",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 44,
+    "watch": 0.0462,
+    "avg_watch_s": 10.11,
+    "likes": 1,
+    "comments": 0,
+    "shares": 2,
+    "saves": 0,
+    "follows": 0,
+    "reach": 44,
+    "duration_s": 92.886
+   },
+   "fetched_at": "2026-12-06T08:16:14.893Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7709000762600312078",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7709000762600312078?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-17T19:30:00Z",
+   "caption": "WHY DO YOU SUCK AT TESTS #student #college #highschool #school #study",
+   "ad": "why-do-you-suck-at-tests",
+   "match": "length+caption",
+   "confidence": "high",
+   "metrics": {
+    "views": 354,
+    "watch": 0.1034,
+    "avg_watch_s": 5.15,
+    "likes": 21,
+    "comments": 0,
+    "shares": 0,
+    "saves": 6,
+    "follows": 1,
+    "reach": 296,
+    "duration_s": 15.105
+   },
+   "fetched_at": "2026-12-06T08:16:15.091Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7708969608165756191",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7708969608165756191?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-17T02:59:27Z",
+   "caption": "#student #college #highschool  #school #study",
+   "ad": "why-do-you-suck-at-tests",
+   "match": "video length",
+   "confidence": "high",
+   "metrics": {
+    "views": 307,
+    "watch": 0.055,
+    "avg_watch_s": 3.19,
+    "likes": 11,
+    "comments": 0,
+    "shares": 1,
+    "saves": 1,
+    "follows": 0,
+    "reach": 293,
+    "duration_s": 15.105
+   },
+   "fetched_at": "2026-12-06T08:16:15.226Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7708682109140897054",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7708682109140897054?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-16T08:24:33Z",
+   "caption": "#student #college #highschool #school #study",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 634,
+    "watch": 0.0588,
+    "avg_watch_s": 4.61,
+    "likes": 57,
+    "comments": 1,
+    "shares": 0,
+    "saves": 8,
+    "follows": 5,
+    "reach": 583,
+    "duration_s": 14.08
+   },
+   "fetched_at": "2026-12-06T08:16:15.930Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7707823487485758751",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7707823487485758751?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-14T00:51:58Z",
+   "caption": "WHY DO YOU SUCK AT TESTS #school #college #study #student #studytok",
+   "ad": null,
+   "match": "older cut",
+   "confidence": "none",
+   "match_note": "caption matches why-do-you-suck-at-tests but the video is 33.92s, not 15.1s (an earlier version)",
+   "metrics": {
+    "views": 413,
+    "watch": 0.0226,
+    "avg_watch_s": 6.67,
+    "likes": 29,
+    "comments": 2,
+    "shares": 1,
+    "saves": 7,
+    "follows": 1,
+    "reach": 368,
+    "duration_s": 33.92
+   },
+   "fetched_at": "2026-12-06T08:16:17.877Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7707390128716516638",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7707390128716516638?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-12T20:50:12Z",
+   "caption": "WHY DO YOU SUCK AT TESTS?? #school #college #study #student #studytok",
+   "ad": null,
+   "match": "conflict",
+   "confidence": "none",
+   "match_note": "length says highlighted, caption says why-do-you-suck-at-tests",
+   "metrics": {
+    "views": 1012,
+    "watch": 0.0268,
+    "avg_watch_s": 6.26,
+    "likes": 30,
+    "comments": 0,
+    "shares": 17,
+    "saves": 7,
+    "follows": 1,
+    "reach": 593,
+    "duration_s": 29.099
+   },
+   "fetched_at": "2026-12-06T08:16:18.226Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7706047526805228831",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7706047526805228831?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-09T06:00:33Z",
+   "caption": "WHY DO YOU SUCK AT TESTS #school #college #study #student #studytok",
+   "ad": null,
+   "match": "conflict",
+   "confidence": "none",
+   "match_note": "length says highlighted, caption says why-do-you-suck-at-tests",
+   "metrics": {
+    "views": 944,
+    "watch": 0.0418,
+    "avg_watch_s": 8.24,
+    "likes": 78,
+    "comments": 2,
+    "shares": 2,
+    "saves": 15,
+    "follows": 4,
+    "reach": 817,
+    "duration_s": 29.099
+   },
+   "fetched_at": "2026-12-06T08:16:18.380Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7706030575773175071",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7706030575773175071?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-09T04:54:39Z",
+   "caption": "WHY DO YOU SUCK AT TESTS? #school #student #college #study #studytok",
+   "ad": null,
+   "match": "older cut",
+   "confidence": "none",
+   "match_note": "caption matches why-do-you-suck-at-tests but the video is 33.323s, not 15.1s (an earlier version)",
+   "metrics": {
+    "views": 118,
+    "watch": 0.0222,
+    "avg_watch_s": 8.73,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 3,
+    "follows": 0,
+    "reach": 103,
+    "duration_s": 33.323
+   },
+   "fetched_at": "2026-12-06T08:16:18.579Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7705619632559869214",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7705619632559869214?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-08T02:19:51Z",
+   "caption": "WHY DOES EVERYONE DO BETTER THAN YOU IN CLASS? #school #college #student #study #xyzbca",
+   "ad": "why-everyone-does-better",
+   "match": "caption",
+   "confidence": "medium",
+   "metrics": {
+    "views": 1430,
+    "watch": 0.0112,
+    "avg_watch_s": 5.38,
+    "likes": 41,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1,
+    "follows": 0,
+    "reach": 840,
+    "duration_s": 24.534
+   },
+   "fetched_at": "2026-12-06T08:16:18.749Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7705567878786911518",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7705567878786911518?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-07T22:59:03Z",
+   "caption": "#student #study #studytok #xyzbca #college",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 1086,
+    "watch": 0.0064,
+    "avg_watch_s": 3.03,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 631,
+    "duration_s": 24.107
+   },
+   "fetched_at": "2026-12-06T08:16:18.975Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7705555250039590174",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7705555250039590174?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-07T22:10:03Z",
+   "caption": "#study #studytok #student #xyzbca #fyp",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 96,
+    "watch": 0.0278,
+    "avg_watch_s": 4.87,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1,
+    "follows": 0,
+    "reach": 94,
+    "duration_s": 24.107
+   },
+   "fetched_at": "2026-12-06T08:16:19.249Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7705540742327946527",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7705540742327946527?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-11-07T21:13:49Z",
+   "caption": "#studytok #student #study #xyzbca #studywithme ",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 284,
+    "watch": 0.0439,
+    "avg_watch_s": 7.25,
+    "likes": 18,
+    "comments": 0,
+    "shares": 0,
+    "saves": 3,
+    "follows": 1,
+    "reach": 248,
+    "duration_s": 24.107
+   },
+   "fetched_at": "2026-12-06T08:16:22.585Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7702422946387660062",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7702422946387660062?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-10-30T11:35:22Z",
+   "caption": "#study #studytok #student #xyzbca #fyp",
+   "ad": "perfect-notes",
+   "match": "video length",
+   "confidence": "high",
+   "metrics": {
+    "views": 161,
+    "watch": 0.0111,
+    "avg_watch_s": 3.98,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 145,
+    "duration_s": 24.705
+   },
+   "fetched_at": "2026-12-06T08:16:22.790Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7702075783665208606",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7702075783665208606?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-10-29T13:07:52Z",
+   "caption": "#study #studytok #student #xyzbca #fyp",
+   "ad": "still-blanked",
+   "match": "video length",
+   "confidence": "high",
+   "metrics": {
+    "views": 1093,
+    "watch": 0.0045,
+    "avg_watch_s": 2.19,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 589,
+    "duration_s": 31.186
+   },
+   "fetched_at": "2026-12-06T08:16:23.646Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7701905577093369118",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7701905577093369118?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-10-29T02:07:28Z",
+   "caption": "#study #studytok #student #xyzbca #fyp",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 412,
+    "watch": 0.0265,
+    "avg_watch_s": 2.27,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 232,
+    "duration_s": 12.075
+   },
+   "fetched_at": "2026-12-06T08:16:24.163Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7701491428291104014",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7701491428291104014?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-10-27T23:20:30Z",
+   "caption": "#hypergamy #hypergamytok #realatable #foryoupage #fyp",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 2713,
+    "watch": 0.0364,
+    "avg_watch_s": 8.54,
+    "likes": 56,
+    "comments": 3,
+    "shares": 12,
+    "saves": 3,
+    "follows": 0,
+    "reach": 2310,
+    "duration_s": 24.15
+   },
+   "fetched_at": "2026-12-06T08:16:24.374Z"
+  },
+  {
+   "platform": "tiktok",
+   "social_id": "7701461043561696526",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7701461043561696526?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+   "created": "2026-10-27T21:22:24Z",
+   "caption": "#study #studytok #student #xyzbca #fyp",
+   "ad": "pdf-to-reels",
+   "match": "video length",
+   "confidence": "high",
+   "metrics": {
+    "views": 1692,
+    "watch": 0.0166,
+    "avg_watch_s": 2.18,
+    "likes": 20,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "follows": 1,
+    "reach": 1365,
+    "duration_s": 14.867
+   },
+   "fetched_at": "2026-12-06T08:16:24.630Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "17902211190395832",
+   "url": "https://www.instagram.com/reel/DgQOLJGicQR/",
+   "created": "2026-11-27T17:31:37Z",
+   "caption": "What do you do? #relationship #howitworks #couplehumor #relationshipgoals #couples",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 245,
+    "watch": 18.924,
+    "avg_watch_s": 18.924,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reach": 201
+   },
+   "fetched_at": "2026-12-06T08:16:24.923Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18354259909264117",
+   "url": "https://www.instagram.com/reel/DgNzu4fiXZd/",
+   "created": "2026-11-26T19:02:30Z",
+   "caption": "He thought the meter was at 100%.\nOne buzz on the rooftop and it hit zero. The only one who walked away with respect? The friend who made th",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 1801,
+    "watch": 12.523,
+    "avg_watch_s": 12.523,
+    "likes": 15,
+    "comments": 4,
+    "shares": 0,
+    "saves": 1,
+    "reach": 1258
+   },
+   "fetched_at": "2026-12-06T08:16:25.554Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "17932832649430056",
+   "url": "https://www.instagram.com/reel/DgNnCN1Mf-B/",
+   "created": "2026-11-26T17:10:03Z",
+   "caption": "POV: you clip through the floor and just... keep going e\nwait for day 1,000\n#whatif #funnymemes #earth #science #reels",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 147,
+    "watch": 4.802,
+    "avg_watch_s": 4.802,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 2,
+    "reach": 125
+   },
+   "fetched_at": "2026-12-06T08:16:25.681Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18468552946137078",
+   "url": "https://www.instagram.com/reel/DgGdSPsit9m/",
+   "created": "2026-11-23T22:30:58Z",
+   "caption": "What If Your Homeboy Turned Into an Anime Girl?\nImagine your homeboy waking up one morning and discovering he’s turned into a cute anime gir",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 1469,
+    "watch": 8.201,
+    "avg_watch_s": 8.201,
+    "likes": 18,
+    "comments": 2,
+    "shares": 34,
+    "saves": 2,
+    "reach": 1261
+   },
+   "fetched_at": "2026-12-06T08:16:26.066Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18123524419950228",
+   "url": "https://www.instagram.com/reel/DgF_f18Cb2Z/",
+   "created": "2026-11-23T18:10:50Z",
+   "caption": "#study #motivation #school #highschool #college",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 150,
+    "watch": 4.313,
+    "avg_watch_s": 4.313,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1,
+    "reach": 122
+   },
+   "fetched_at": "2026-12-06T08:16:26.284Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18112715360263574",
+   "url": "https://www.instagram.com/reel/DgF6AtvCp0P/",
+   "created": "2026-11-23T17:23:54Z",
+   "caption": "What If Your Homeboy Turned Into an Anime Girl?\nImagine your homeboy waking up one morning and discovering he’s turned into a cute anime gir",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 1464,
+    "watch": 15.287,
+    "avg_watch_s": 15.287,
+    "likes": 37,
+    "comments": 5,
+    "shares": 42,
+    "saves": 7,
+    "reach": 1236
+   },
+   "fetched_at": "2026-12-06T08:16:26.795Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18060908630564729",
+   "url": "https://www.instagram.com/reel/DgDri7MiF88/",
+   "created": "2026-11-22T20:37:52Z",
+   "caption": "his finger slipped and turned her whole textbook into reels 💀 “one reel only” she said… what would you turn into reels? turn your notes int",
+   "ad": "first-day-at-unspool",
+   "match": "manual",
+   "confidence": "high",
+   "match_note": "\"his finger slipped and turned her whole textbook into reels\" is the First Day at Unspool Support story (captions.md)",
+   "metrics": {
+    "views": 218,
+    "watch": 7.316,
+    "avg_watch_s": 7.316,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1,
+    "reach": 194
+   },
+   "fetched_at": "2026-12-06T08:16:26.922Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "17923218642525006",
+   "url": "https://www.instagram.com/reel/DgCRC9lCBJM/",
+   "created": "2026-11-22T07:27:12Z",
+   "caption": "his finger slipped and turned her whole textbook into reels 💀 what would you turn into reels? turn your notes into reels at unspool.cc (lin",
+   "ad": "first-day-at-unspool",
+   "match": "manual",
+   "confidence": "high",
+   "match_note": "\"his finger slipped and turned her whole textbook into reels\" is the First Day at Unspool Support story (captions.md)",
+   "metrics": {
+    "views": 148,
+    "watch": 8.979,
+    "avg_watch_s": 8.979,
+    "likes": 1,
+    "comments": 0,
+    "shares": 4,
+    "saves": 0,
+    "reach": 128
+   },
+   "fetched_at": "2026-12-06T08:16:27.507Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "17918539416473000",
+   "url": "https://www.instagram.com/reel/Dfs_k6Ciwnd/",
+   "created": "2026-11-14T01:10:34Z",
+   "caption": "(midterm week, university exam season, exam anxiety, student struggles, academic burnout, exam preparation, university student life, relatab",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 130,
+    "watch": 6.811,
+    "avg_watch_s": 6.811,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 2,
+    "reach": 115
+   },
+   "fetched_at": "2026-12-06T08:16:27.655Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "17877778347587670",
+   "url": "https://www.instagram.com/reel/DfsGU0Ristj/",
+   "created": "2026-11-13T16:51:17Z",
+   "caption": "WHY DO YOU SUCK AT TESTS? #study #college #highschool #student #class",
+   "ad": "why-do-you-suck-at-tests",
+   "match": "caption",
+   "confidence": "medium",
+   "metrics": {
+    "views": 126,
+    "watch": 6.594,
+    "avg_watch_s": 6.594,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1,
+    "reach": 112
+   },
+   "fetched_at": "2026-12-06T08:16:27.830Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18196871458398304",
+   "url": "https://www.instagram.com/reel/DfAlNJFCxuK/",
+   "created": "2026-10-27T19:13:26Z",
+   "caption": "#study #studygram #student #studyapp #university",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 118,
+    "watch": 6.187,
+    "avg_watch_s": 6.187,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reach": 97
+   },
+   "fetched_at": "2026-12-06T08:16:28.169Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "17998769463068628",
+   "url": "https://www.instagram.com/reel/DfAg3SBCXne/",
+   "created": "2026-10-27T18:35:41Z",
+   "caption": "#xyzbca #studygram #business #money #netflix",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 110,
+    "watch": 5.388,
+    "avg_watch_s": 5.388,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reach": 104
+   },
+   "fetched_at": "2026-12-06T08:16:28.376Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18591109456070361",
+   "url": "https://www.instagram.com/reel/DfAGUNois1C/",
+   "created": "2026-10-27T14:43:33Z",
+   "caption": "#studygram #studyhacks #studytips #university\n#collegelife",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 65,
+    "watch": 3.455,
+    "avg_watch_s": 3.455,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "reach": 49
+   },
+   "fetched_at": "2026-12-06T08:16:28.527Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18430109476145524",
+   "url": "https://www.instagram.com/reel/De8g94Dxm9E/",
+   "created": "2026-10-26T05:19:35Z",
+   "caption": "#student #study #studystudystudy #focus #school",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 129,
+    "watch": 4.441,
+    "avg_watch_s": 4.441,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1,
+    "reach": 114
+   },
+   "fetched_at": "2026-12-06T08:16:28.859Z"
+  },
+  {
+   "platform": "instagram",
+   "social_id": "18631291315043344",
+   "url": "https://www.instagram.com/reel/De8clVfurK0/",
+   "created": "2026-10-26T04:41:30Z",
+   "caption": "Try unspool today!\n#study #student #ai #studyapp",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 140,
+    "watch": 6.075,
+    "avg_watch_s": 6.075,
+    "likes": 3,
+    "comments": 0,
+    "shares": 0,
+    "saves": 3,
+    "reach": 120
+   },
+   "fetched_at": "2026-12-06T08:16:29.016Z"
+  },
+  {
+   "platform": "youtube",
+   "social_id": "7xYEcmKqyyI",
+   "url": "https://www.youtube.com/watch?v=7xYEcmKqyyI",
+   "created": "2026-11-27T20:15:35Z",
+   "caption": "She posted a story with MY notes 😡 The Text Part 2 #shorts",
+   "ad": "the-text-part-2-slap",
+   "match": "manual",
+   "confidence": "high",
+   "match_note": "description opens \"Most of you said slap him\", which is the slap cut's voiceover",
+   "metrics": {
+    "views": 1084,
+    "watch": 56.97,
+    "avg_watch_s": 35,
+    "likes": 9,
+    "comments": 12,
+    "shares": 0,
+    "saves": 3,
+    "follows": 1
+   },
+   "fetched_at": "2026-12-06T08:16:30.385Z"
+  },
+  {
+   "platform": "youtube",
+   "social_id": "OWP3zSViVVk",
+   "url": "https://www.youtube.com/watch?v=OWP3zSViVVk",
+   "created": "2026-10-29T20:35:32Z",
+   "caption": "Turn any document into shorts! #shorts",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 938,
+    "watch": 56.50999999999999,
+    "avg_watch_s": 8,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "saves": 2,
+    "follows": 0
+   },
+   "fetched_at": "2026-12-06T08:16:30.518Z"
+  },
+  {
+   "platform": "facebook",
+   "social_id": "1443413345525736_4220100684951002",
+   "url": "https://www.facebook.com/1443413345525736/posts/4220100684951002",
+   "created": "2026-11-28T21:51:11Z",
+   "caption": "",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 4,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "reach": 2
+   },
+   "fetched_at": "2026-12-06T08:16:30.973Z"
+  },
+  {
+   "platform": "facebook",
+   "social_id": "1443413345525736_1470290275192950",
+   "url": "https://www.facebook.com/1443413345525736/posts/1470290275192950",
+   "created": "2026-11-28T21:24:05Z",
+   "caption": "",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 3,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "reach": 1
+   },
+   "fetched_at": "2026-12-06T08:16:31.191Z"
+  },
+  {
+   "platform": "facebook",
+   "social_id": "1443413345525736_122101680315562978",
+   "url": "https://www.facebook.com/1443413345525736/posts/122101680315562978",
+   "created": "2026-11-28T21:22:06Z",
+   "caption": "",
+   "ad": null,
+   "match": "none",
+   "confidence": "none",
+   "metrics": {
+    "views": 2,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "reach": 1
+   },
+   "fetched_at": "2026-12-06T08:16:31.401Z"
+  }
+ ],
+ "ranking_summary": {
+  "at": "2026-12-06T08:17:07.833Z",
+  "tested": 8,
+  "untested": 54,
+  "top": [
+   "the-text-part-2-slap",
+   "pdf-to-reels",
+   "why-everyone-does-better"
+  ],
+  "retired": []
+ }
 }

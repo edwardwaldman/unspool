@@ -10,6 +10,8 @@
 //   sync                   update scheduled posts with their live status, ids and URLs
 //   collect                pull analytics for posts >= 48 h old, score them, update winners
 //   snapshot               save today's follower/view totals per platform (for the weekly report)
+//   backfill               analytics for every post on each account (hand posts too), matched to an ad
+//   rank                   rank every usable ad against each account's average -> social/ad-ranking.json
 //   comments [--days N]    list new comments on our posts that still need an answer (JSON)
 //   reply --platform P --comment-id C --text T [--video-id V] [--post-id ID]
 //   ignore --platform P --comment-id C --reason R
@@ -35,6 +37,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const LOG = path.join(ROOT, "social/log.json");
 const BANK = process.env.AUTOPOSTER_BANK || path.join(ROOT, "social/tag-bank.json"); // override only for dry-run tests
 const ADS = path.join(ROOT, "social/ads.json");
+const RANKING = path.join(ROOT, "social/ad-ranking.json");
 const API = "https://api.ayrshare.com/api";
 const TZ = "America/New_York";
 const REPO_RAW = "https://raw.githubusercontent.com/edwardwaldman/unspool";
@@ -291,6 +294,42 @@ function chooseVideos(log, ads, platform, n, rand, taken) {
   return out;
 }
 
+// Planner mix (config.planner_mix): ~60% top-third ads, ~25% untested ads, ~15% experiments. Top ads that haven't
+// run on this platform yet go first, so a winner on one platform gets tried on the others.
+function chooseMix(log, ads, platform, n, rand, taken, ranking) {
+  const cfg = log.config;
+  const mixCfg = cfg.planner_mix;
+  const info = Object.fromEntries((ranking?.tested || []).map((r) => [r.ad, r]));
+  const onPlatform = (id) => log.posts.some((p) => p.platform === platform && p.video === id) || (log.history_posts || []).some((h) => h.platform === platform && h.ad === id);
+  const available = (a) => a.eligible && !taken.has(a.id) && info[a.id]?.tier !== "retired" &&
+    !postedRecently(log, platform, a.id, cfg.repost_cooldown_days) && !familyRecently(log, platform, a.family, ads, cfg.family_cooldown_days);
+  const byScore = (x, y) => (info[y.id]?.score ?? 0) - (info[x.id]?.score ?? 0) + (rand() - 0.5) * 0.02;
+  const pools = {
+    top: () => ads.filter((a) => available(a) && info[a.id]?.tier === "top").sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || byScore(x, y)),
+    untested: () => ads.filter((a) => available(a) && !info[a.id]).sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || rand() - 0.5),
+    tested: () => ads.filter((a) => available(a) && info[a.id]).sort(byScore),
+  };
+  const out = [];
+  const fams = new Set();
+  for (let i = 0; i < n; i++) {
+    const r = rand();
+    const bucket = r < mixCfg.top ? "top" : r < mixCfg.top + mixCfg.untested ? "untested" : "experiment";
+    // experiments run on already-tested ads where possible, so the changed variable is the only big difference
+    const order = bucket === "top" ? ["top", "tested", "untested"] : bucket === "untested" ? ["untested", "tested"] : ["tested", "untested"];
+    let pick = null;
+    let from = null;
+    for (const pool of order) {
+      pick = pools[pool]().find((a) => !fams.has(a.family) && !out.some((o) => o.ad.id === a.id));
+      if (pick) { from = pool; break; }
+    }
+    if (!pick) break;
+    fams.add(pick.family);
+    taken.add(pick.id);
+    out.push({ ad: pick, bucket, pool: from });
+  }
+  return out;
+}
+
 function champion(log, platform) {
   if (!log.champions[platform]) {
     log.champions[platform] = { ...CHAMPION_DEFAULT, ...(CHAMPION_OVERRIDES[platform] || {}) };
@@ -338,7 +377,7 @@ async function cmdStatus(log, bank) {
   return { xOk: !xs, xs };
 }
 
-async function cmdPlan(log, bank, ads) {
+async function cmdPlan(log, bank, ads, ranking) {
   const cfg = log.config;
   const date = args.date || tzParts(new Date()).date;
   const only = args.platforms ? String(args.platforms).split(",") : null;
@@ -358,7 +397,11 @@ async function cmdPlan(log, bank, ads) {
     }
     const rand = rng(`${date}:${platform}`);
     const taken = new Set(already.map((p) => p.video));
-    const videos = chooseVideos(log, ads, platform, need, rand, taken);
+    const useMix = cfg.planner_mix?.enabled;
+    const picks = useMix
+      ? chooseMix(log, ads, platform, need, rand, taken, ranking)
+      : chooseVideos(log, ads, platform, need, rand, taken).map((ad) => ({ ad, bucket: null, pool: null }));
+    const videos = picks.map((x) => x.ad);
     const champ = champion(log, platform);
     const scored = log.posts.filter((p) => p.platform === platform && typeof p.score === "number").length;
     const exploring = scored < cfg.explore_until_scored;
@@ -370,7 +413,7 @@ async function cmdPlan(log, bank, ads) {
       const idx = already.length + i;
       const totalSoFar = priorCount + i;
       // explore phase: every other post is an experiment; afterwards ~1 in 4
-      const isExp = exploring ? totalSoFar % 2 === 1 : rand() < cfg.experiment_share_after_explore;
+      const isExp = useMix ? picks[i].bucket === "experiment" : exploring ? totalSoFar % 2 === 1 : rand() < cfg.experiment_share_after_explore;
       const setting = { ...champ, slot: pc.default_slots[idx % pc.default_slots.length] };
       let variable = "none";
       let variant = null;
@@ -433,6 +476,8 @@ async function cmdPlan(log, bank, ads) {
         variable_tested: variable,
         variant,
         is_experiment: variable !== "none",
+        bucket: picks[i].bucket,
+        bucket_pool: picks[i].pool,
         status: "planned",
       };
       if (args.dry) {
@@ -465,41 +510,52 @@ function flattenNumbers(o, out = {}, prefix = "") {
   }
   return out;
 }
-const METRIC_KEYS = {
-  views: ["videoViews", "views", "viewCount", "viewsCount", "playCount", "mediaView", "plays", "impressionCount", "impressions"],
-  watch: ["averageTimeWatched", "averageViewDuration", "igReelsAvgWatchTime", "averageViewPercentage", "fullVideoWatchedRate", "videoViewTime", "estimatedMinutesWatched"],
-  likes: ["likeCount", "likes", "favoriteCount", "reactionsCount"],
-  comments: ["commentsCount", "commentCount", "comments", "replyCount"],
-  shares: ["shareCount", "sharesCount", "shares", "retweetCount", "repostCount"],
-  saves: ["saved", "saves", "saveCount", "favorites", "bookmarkCount"],
-  follows: ["newFollowers", "follows", "subscribersGained", "followerCount_delta"],
-};
-function metricsFrom(flat) {
-  const m = {};
-  for (const [name, keys] of Object.entries(METRIC_KEYS)) {
-    for (const k of keys) {
-      const hit = Object.keys(flat).find((f) => f === k || f.endsWith("." + k));
-      if (hit !== undefined && typeof flat[hit] === "number") {
-        m[name] = flat[hit];
-        m[name + "_key"] = k;
-        break;
-      }
-    }
+// Per-platform metric names, taken from real Ayrshare responses (checked 2026-12-06). "watch" is per platform:
+// TikTok = share of views that watched to the end, YouTube = average % viewed, Instagram = average seconds watched,
+// Facebook = average seconds per video view. So "watch" is only ever compared within one platform.
+const NUM = (v) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+function metricsFor(platform, a) {
+  if (!a || typeof a !== "object") return {};
+  let m;
+  if (platform === "tiktok") {
+    m = { views: NUM(a.videoViews), watch: NUM(a.fullVideoWatchedRate), avg_watch_s: NUM(a.averageTimeWatched), likes: NUM(a.likeCount), comments: NUM(a.commentsCount), shares: NUM(a.shareCount), saves: NUM(a.favorites), follows: NUM(a.newFollowers), reach: NUM(a.reach), duration_s: NUM(a.videoDuration) };
+  } else if (platform === "instagram") {
+    const ms = NUM(a.igReelsAvgWatchTimeCount);
+    m = { views: NUM(a.viewsCount), watch: ms !== undefined ? ms / 1000 : undefined, avg_watch_s: ms !== undefined ? ms / 1000 : undefined, likes: NUM(a.likeCount), comments: NUM(a.commentsCount), shares: NUM(a.sharesCount), saves: NUM(a.savedCount), reach: NUM(a.reachCount) };
+  } else if (platform === "youtube") {
+    m = { views: NUM(a.views), watch: NUM(a.averageViewPercentage), avg_watch_s: NUM(a.averageViewDuration), likes: NUM(a.likes), comments: NUM(a.comments), shares: NUM(a.shares), saves: NUM(a.videosAddedToPlaylists), follows: NUM(a.subscribersGained) };
+  } else if (platform === "facebook") {
+    const vv = NUM(a.videoViews);
+    const vt = NUM(a.videoViewTime);
+    const avg = vv && vt !== undefined ? vt / vv / 1000 : undefined;
+    m = { views: NUM(a.mediaView), watch: avg, avg_watch_s: avg, likes: NUM(a.likeCount), comments: NUM(a.commentsCount), shares: NUM(a.sharesCount), reach: NUM(a.totalMediaViewUnique) };
+  } else {
+    // X: names as Ayrshare documents them for X; checked again once X has credits
+    const f = flattenNumbers(a);
+    const pick = (...ks) => { for (const k of ks) { const hit = Object.keys(f).find((x) => x === k || x.endsWith("." + k)); if (hit) return f[hit]; } return undefined; };
+    m = { views: pick("impressionCount", "impressions", "viewCount"), likes: pick("likeCount", "favoriteCount"), comments: pick("replyCount"), shares: pick("retweetCount", "repostCount"), saves: pick("bookmarkCount") };
   }
-  return m;
+  return Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined));
 }
+// What each platform gives through Ayrshare (from the 2026-12-06 audit; see social/README.md).
+const MEASURED = {
+  tiktok: { views: "yes", watch: "yes (completion rate + avg seconds + retention curve)", likes: "yes", comments: "yes", shares: "yes", saves: "yes (favorites)", follows: "yes (new followers per video)", follower_history: "daily series, but recent days often read 0 (TikTok lag)" },
+  instagram: { views: "yes", watch: "avg seconds only (no completion rate)", likes: "yes", comments: "yes", shares: "yes", saves: "yes", follows: "no (Instagram gives no follows per post)", follower_history: "no (current count only; Meta needs 100+ followers for daily follower counts)" },
+  youtube: { views: "yes", watch: "yes (avg % viewed + avg seconds)", likes: "yes", comments: "yes", shares: "yes", saves: "proxy: added to playlists", follows: "yes (subscribers gained)", follower_history: "daily subscribers gained/lost (about 3 days behind)" },
+  facebook: { views: "yes (media views)", watch: "only video view time / video views, which reads 0 on Reels so far", likes: "yes (reactions)", comments: "yes", shares: "yes", saves: "no", follows: "no per post", follower_history: "daily page follows" },
+  twitter: { views: "not checked yet (no X credits)", watch: "no", likes: "not checked yet", comments: "not checked yet", shares: "not checked yet", saves: "not checked yet", follows: "no", follower_history: "not checked yet" },
+};
 const WEIGHTS = { views: 0.3, watch: 0.2, likes: 0.1, comments: 0.1, shares: 0.1, saves: 0.1, follows: 0.1 };
 
+// Baseline = the account's own average. Until we have 5 scored autoposter posts on a platform it uses every
+// earlier post on that account (lifetime numbers, from `backfill`), after that only our 48 h numbers.
 async function baselineFor(log, platform) {
   const ours = log.posts.filter((p) => p.platform === platform && p.stats48h);
   if (ours.length >= 5) {
     return { source: `our last ${Math.min(ours.length, 30)} scored posts (48 h stats)`, avg: averageMetrics(ours.slice(-30).map((p) => p.stats48h)) };
   }
-  const h = await api("GET", `/history/${platform}?limit=50`, null, [platform]);
-  const posts = (h.posts || []).filter((p) => daysAgo(p.created) < 90);
-  const ms = posts.map((p) => metricsFrom(flattenNumbers(p)));
-  const all = [...ms, ...ours.map((p) => p.stats48h)];
-  return { source: `account history: ${posts.length} posts from the last 90 days (lifetime counts) + ${ours.length} scored`, avg: averageMetrics(all) };
+  const hist = (log.history_posts || []).filter((h) => h.platform === platform && h.metrics);
+  return { source: `account history: ${hist.length} earlier posts (lifetime numbers) + ${ours.length} scored`, avg: averageMetrics([...hist.map((h) => h.metrics), ...ours.map((p) => p.stats48h)]) };
 }
 function averageMetrics(list) {
   const avg = {};
@@ -521,6 +577,117 @@ function scoreAgainst(m, avg) {
     den += w;
   }
   return den ? { score: Number((num / den).toFixed(3)), ratios: parts } : { score: null, ratios: parts };
+}
+
+// ---------- backfill: every earlier post on every account, with per-post analytics, matched to an ad ----------
+const words = (t) => new Set(String(t || "").toLowerCase().replace(/#\w+/g, " ").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter((w) => w.length > 2));
+function similarity(a, b) {
+  const A = words(a);
+  const B = words(b);
+  if (!A.size || !B.size) return 0;
+  let n = 0;
+  for (const w of A) if (B.has(w)) n++;
+  return n >= 4 ? n / Math.min(A.size, B.size) : 0; // need 4+ shared words, so generic study words don't match
+}
+function matchAd(platform, post, metrics, ads, overrides) {
+  const key = `${platform}:${post.id}`;
+  if (overrides[key]) return { ad: overrides[key].ad, method: "manual", confidence: "high", note: overrides[key].why };
+  const text = [post.title, post.post, post.caption, post.description].filter(Boolean).join(" ");
+  let cap = null;
+  const sims = ads.map((a) => ({ id: a.id, s: Math.max(similarity(text, a.caption_short_form), similarity(text, a.caption_instagram), similarity(text, a.title)) })).sort((x, y) => y.s - x.s);
+  if (sims[0] && sims[0].s >= 0.6 && sims[0].s - (sims[1]?.s || 0) >= 0.15) cap = sims[0].id;
+  let dur = null;
+  if (typeof metrics.duration_s === "number") {
+    const d = ads.map((a) => ({ id: a.id, d: Math.abs(a.duration_s - metrics.duration_s) })).sort((x, y) => x.d - y.d);
+    if (d[0].d <= 0.1 && (d[1]?.d ?? 99) >= 0.15) dur = d[0].id;
+  }
+  if (dur && cap && dur !== cap) return { ad: null, method: "conflict", confidence: "none", note: `length says ${dur}, caption says ${cap}` };
+  if (cap && !dur && typeof metrics.duration_s === "number") {
+    const capAd = ads.find((a) => a.id === cap);
+    if (capAd && Math.abs(capAd.duration_s - metrics.duration_s) > 0.5)
+      return { ad: null, method: "older cut", confidence: "none", note: `caption matches ${cap} but the video is ${metrics.duration_s}s, not ${capAd.duration_s}s (an earlier version)` };
+  }
+  if (dur && cap) return { ad: dur, method: "length+caption", confidence: "high" };
+  if (dur) return { ad: dur, method: "video length", confidence: "high" };
+  if (cap) return { ad: cap, method: "caption", confidence: "medium" };
+  return { ad: null, method: "none", confidence: "none" };
+}
+async function cmdBackfill(log, ads) {
+  const overrides = log.manual_matches || {};
+  const ours = new Set(log.posts.map((p) => p.social_id).filter(Boolean));
+  const out = [];
+  const keep = [];
+  for (const platform of ["tiktok", "instagram", "youtube", "facebook", "twitter"]) {
+    if (!log.config.platforms[platform].enabled) continue;
+    const h = await api("GET", `/history/${platform}?limit=100`, null, [platform]);
+    for (const post of h.posts || []) {
+      if (ours.has(post.id)) continue;
+      const r = await api("POST", "/analytics/post", { id: post.id, platforms: [platform], searchPlatformId: true }, [platform]);
+      const node = r[platform];
+      const a = node?.analytics || (platform === "tiktok" ? post : null);
+      const metrics = metricsFor(platform, a);
+      const match = matchAd(platform, post, metrics, ads, overrides);
+      keep.push({
+        platform, social_id: post.id, url: post.postUrl || node?.postUrl || null, created: post.created || post.publishedAt,
+        caption: String(post.title || post.post || post.caption || "").slice(0, 140), ad: match.ad, match: match.method, confidence: match.confidence,
+        match_note: match.note, metrics, fetched_at: nowIso(),
+      });
+    }
+    out.push({ platform, posts: keep.filter((k) => k.platform === platform).length, matched: keep.filter((k) => k.platform === platform && k.ad).length });
+  }
+  log.history_posts = keep;
+  console.log(JSON.stringify(out, null, 1));
+}
+
+// ---------- rank every usable ad against each account's own average ----------
+function computeRanking(log, ads) {
+  const platforms = Object.keys(log.config.platforms);
+  const base = {};
+  for (const pl of platforms) {
+    const hist = (log.history_posts || []).filter((h) => h.platform === pl && h.metrics);
+    const ours = log.posts.filter((p) => p.platform === pl && p.stats48h);
+    base[pl] = averageMetrics([...hist.map((h) => h.metrics), ...ours.map((p) => p.stats48h)]);
+  }
+  const rows = [];
+  for (const h of log.history_posts || []) if (h.ad && h.metrics) rows.push({ ad: h.ad, platform: h.platform, metrics: h.metrics, url: h.url, source: "by hand" });
+  for (const p of log.posts) if (p.stats48h) rows.push({ ad: p.video, platform: p.platform, metrics: p.stats48h, url: p.url, source: "autoposter (48 h)" });
+  const byAd = {};
+  for (const r of rows) {
+    const s = scoreAgainst(r.metrics, base[r.platform]);
+    if (s.score === null) continue;
+    (byAd[r.ad] ||= []).push({ ...r, score: s.score, ratios: s.ratios });
+  }
+  const ranked = ads.filter((a) => a.eligible).map((a) => {
+    const posts = byAd[a.id] || [];
+    if (!posts.length) return { ad: a.id, title: a.title, status: "untested", n: 0, platforms: [] };
+    const score = posts.reduce((x, y) => x + y.score, 0) / posts.length;
+    const sumOf = (k) => posts.reduce((x, y) => x + (y.metrics[k] || 0), 0);
+    return {
+      ad: a.id, title: a.title, status: "tested", score: Number(score.toFixed(3)), n: posts.length,
+      platforms: [...new Set(posts.map((x) => x.platform))],
+      best_platform: posts.slice().sort((x, y) => y.score - x.score)[0].platform,
+      views: sumOf("views"), likes: sumOf("likes"), comments: sumOf("comments"), shares: sumOf("shares"), saves: sumOf("saves"), follows: sumOf("follows"),
+      posts: posts.map((x) => ({ platform: x.platform, score: x.score, ratios: x.ratios, url: x.url, source: x.source })),
+    };
+  });
+  const tested = ranked.filter((r) => r.status === "tested").sort((x, y) => y.score - x.score);
+  const third = Math.ceil(tested.length / 3);
+  tested.forEach((r, i) => {
+    r.rank = i + 1;
+    r.tier = i < third ? "top" : i >= tested.length - third ? "bottom" : "middle";
+    // retire only on real evidence: 2+ posts on 2+ platforms, every one under 0.6x that account's average
+    if (r.n >= 2 && r.platforms.length >= 2 && r.posts.every((x) => x.score < 0.6)) r.tier = "retired";
+  });
+  return { generated_at: nowIso(), baseline: "each account's own average across all its posts", baselines: base, tested, untested: ranked.filter((r) => r.status === "untested").map((r) => r.ad) };
+}
+function cmdRank(log, ads) {
+  const rk = computeRanking(log, ads);
+  writeJson(RANKING, rk);
+  log.ranking_summary = { at: rk.generated_at, tested: rk.tested.length, untested: rk.untested.length, top: rk.tested.filter((r) => r.tier === "top").map((r) => r.ad), retired: rk.tested.filter((r) => r.tier === "retired").map((r) => r.ad) };
+  const line = (r) => `${String(r.rank).padStart(2)}. ${r.ad.padEnd(28)} score ${r.score.toFixed(2)} | ${r.n} post(s) on ${r.platforms.join("+")} | views ${r.views}, likes ${r.likes}, comments ${r.comments}, shares ${r.shares}, saves ${r.saves}, follows ${r.follows} | ${r.tier}`;
+  console.log(`Tested ads: ${rk.tested.length}  Untested: ${rk.untested.length}`);
+  console.log(rk.tested.map(line).join("\n"));
+  return rk;
 }
 
 async function cmdSync(log) {
@@ -557,13 +724,11 @@ async function cmdCollect(log) {
       out.push({ platform: p.platform, video: p.video, error: p.analytics_error });
       continue;
     }
-    const flat = flattenNumbers(node.analytics || node);
-    const m = metricsFrom(flat);
+    const m = metricsFor(p.platform, node.analytics || node);
     baselines[p.platform] = baselines[p.platform] || (await baselineFor(log, p.platform));
     const b = baselines[p.platform];
     const s = scoreAgainst(m, b.avg);
-    p.stats48h = Object.fromEntries(Object.entries(m).filter(([k]) => !k.endsWith("_key")));
-    p.stats_keys = Object.fromEntries(Object.entries(m).filter(([k]) => k.endsWith("_key")));
+    p.stats48h = m;
     p.stats_age_hours = Number(hoursAgo(p.posted_at).toFixed(1));
     p.not_measured = Object.keys(WEIGHTS).filter((k) => typeof m[k] !== "number");
     p.score = s.score;
@@ -761,9 +926,18 @@ function cmdReport(log) {
   for (const [pl, c] of Object.entries(log.config.platforms)) if (!c.enabled) needs.push(`${pl} is off: ${c.disabled_reason || "disabled"}`);
   for (const p of failed) needs.push(`Failed post ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`);
   const bankAge = readJson(BANK, {}).checked_on;
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const rk = readJson(RANKING, null);
+  const rline = (r) => `${r.rank}. ${r.ad}: score ${r.score.toFixed(2)} (${r.n} post${r.n > 1 ? "s" : ""} on ${r.platforms.join("+")}; views ${r.views}, likes ${r.likes}, comments ${r.comments}, shares ${r.shares}, saves ${r.saves}, follows ${r.follows})`;
+  // with fewer than 20 tested ads, split them in half so no ad shows in both lists
+  const half = rk ? Math.min(10, Math.ceil(rk.tested.length / 2)) : 0;
+  const rankTop = rk ? rk.tested.slice(0, half).map(rline) : [];
+  const rankBottom = rk ? rk.tested.slice(Math.max(half, rk.tested.length - 10)).reverse().map(rline) : [];
+  const retired = rk ? rk.tested.filter((r) => r.tier === "retired").map((r) => r.ad) : [];
+  const metricNames = ["views", "watch", "likes", "comments", "shares", "saves", "follows", "follower_history"];
+  const measuredTable = `<table border="1" cellpadding="5" style="border-collapse:collapse;font-size:12px"><tr><th>Metric</th>${Object.keys(MEASURED).map((p) => `<th>${p}</th>`).join("")}</tr>${metricNames.map((m) => `<tr><td>${m}</td>${Object.keys(MEASURED).map((p) => `<td>${esc(MEASURED[p][m])}</td>`).join("")}</tr>`).join("")}</table>`;
   const posted = week.map((p) => `${p.scheduled_for.slice(0, 16).replace("T", " ")} UTC · ${p.platform} · ${p.video} · ${p.status}${p.url ? " · " + p.url : ""}`);
 
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const list = (a) => (a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p>None.</p>");
   const html = `<div style="font-family:system-ui,sans-serif;max-width:720px">
 <h2>Unspool social: week to ${tzParts(end).date}</h2>
@@ -772,6 +946,11 @@ function cmdReport(log) {
 ${rows.map((r) => `<tr><td>${r.platform}</td><td>${esc(r.posts)}</td><td>${esc(r.views48h)}</td><td>${esc(r.engagement)}</td><td>${esc(r.followers)}</td></tr>`).join("")}</table>
 <p style="font-size:12px;color:#666">Engagement = (likes + comments + shares + saves) / views at 48 h, only where the platform reports them. Scores compare each post to that account's own average (1.0 = average).</p>
 <h3>Top 3</h3>${list(top)}<h3>Bottom 3</h3>${list(bottom)}
+<h3>Ad ranking (vs each account's own average; 1.0 = average)</h3>
+<p>${rk ? `${rk.tested.length} ads tested, ${rk.untested.length} untested (no data yet, not guessed). Ranked ${esc(String(rk.generated_at).slice(0, 10))}.` : "No ranking yet."}</p>
+<h4>Top 10</h4>${list(rankTop)}<h4>Bottom 10</h4>${list(rankBottom)}
+<p>Retired: ${retired.length ? esc(retired.join(", ")) : "none (an ad is retired only after 2+ posts on 2+ platforms all score under 0.6)"}</p>
+<h3>Measured vs not measured (through Ayrshare)</h3>${measuredTable}
 <h3>Testing next</h3>${list(next)}
 <h3>Needs you</h3>${list(needs)}
 <h3>Posted this week</h3>${list(posted)}
@@ -822,11 +1001,13 @@ async function main() {
       }
       break;
     }
-    case "plan": run.result = await cmdPlan(log, bank, ads); break;
+    case "plan": run.result = await cmdPlan(log, bank, ads, readJson(RANKING, null)); break;
     case "sync": await cmdSync(log); break;
     case "collect": await cmdCollect(log); break;
     case "snapshot": await cmdSnapshot(log); break;
     case "comments": await cmdComments(log); return; // read-only
+    case "backfill": await cmdBackfill(log, ads); break;
+    case "rank": cmdRank(log, ads); break;
     case "reply": await cmdReply(log); break;
     case "ignore": cmdMark(log, "ignored"); break;
     case "escalate": cmdMark(log, "escalated"); break;

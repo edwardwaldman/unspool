@@ -1,0 +1,431 @@
+{
+  "source": "ayrshare /hashtags/recommend (TikTok)",
+  "checked_on": "2026-12-06",
+  "note": "Lifetime totals for each hashtag on TikTok. Tag level only: no per-video data, no dates, and no organic/sponsored split.",
+  "rows": [
+    {
+      "tag": "studytok",
+      "status": 200,
+      "post_count": 4915586,
+      "view_count": 103564828894,
+      "related": [
+        {
+          "tag": "studytokaesthetic",
+          "post_count": 50150,
+          "view_count": 1085162963
+        },
+        {
+          "tag": "studytokapp",
+          "post_count": 519,
+          "view_count": 1024786
+        },
+        {
+          "tag": "studytoknursing",
+          "post_count": 293,
+          "view_count": 2125885
+        },
+        {
+          "tag": "studytokpl",
+          "post_count": 1321,
+          "view_count": 20944532
+        },
+        {
+          "tag": "studytokph",
+          "post_count": 5087,
+          "view_count": 85625795
+        }
+      ]
+    },
+    {
+      "tag": "studytips",
+      "status": 200,
+      "post_count": 1365525,
+      "view_count": 27624757449,
+      "related": [
+        {
+          "tag": "studytipsforstudents",
+          "post_count": 15700,
+          "view_count": 297945560
+        },
+        {
+          "tag": "studytipsguru",
+          "post_count": 11864,
+          "view_count": 290231876
+        },
+        {
+          "tag": "studytipsandtricks",
+          "post_count": 3021,
+          "view_count": 58688050
+        },
+        {
+          "tag": "studytipsfornurses",
+          "post_count": 108,
+          "view_count": 580637
+        },
+        {
+          "tag": "studytipss",
+          "post_count": 344,
+          "view_count": 7751284
+        }
+      ]
+    },
+    {
+      "tag": "study",
+      "status": 200,
+      "post_count": 6116063,
+      "view_count": 111921271845,
+      "related": [
+        {
+          "tag": "studywithme",
+          "post_count": 2788362,
+          "view_count": 43667727762
+        },
+        {
+          "tag": "studyabroad",
+          "post_count": 1941573,
+          "view_count": 20989461698
+        },
+        {
+          "tag": "studytips",
+          "post_count": 1365503,
+          "view_count": 27624903422
+        },
+        {
+          "tag": "studying",
+          "post_count": 738031,
+          "view_count": 14771514526
+        },
+        {
+          "tag": "studymotivation",
+          "post_count": 861460,
+          "view_count": 17948615786
+        }
+      ]
+    },
+    {
+      "tag": "studying",
+      "status": 200,
+      "post_count": 738031,
+      "view_count": 14771514651,
+      "related": [
+        {
+          "tag": "studyingtips",
+          "post_count": 34436,
+          "view_count": 640067769
+        },
+        {
+          "tag": "studyingabroad",
+          "post_count": 69688,
+          "view_count": 1132387907
+        },
+        {
+          "tag": "studyingmotivation",
+          "post_count": 14847,
+          "view_count": 383227691
+        },
+        {
+          "tag": "studyingmedicine",
+          "post_count": 3890,
+          "view_count": 58541076
+        },
+        {
+          "tag": "studyinginkorea",
+          "post_count": 1573,
+          "view_count": 117689974
+        }
+      ]
+    },
+    {
+      "tag": "biology",
+      "status": 200,
+      "post_count": 961158,
+      "view_count": 30980363732,
+      "related": [
+        {
+          "tag": "biologymajor",
+          "post_count": 23785,
+          "view_count": 770161979
+        },
+        {
+          "tag": "biologyclass",
+          "post_count": 23127,
+          "view_count": 551552896
+        },
+        {
+          "tag": "biologytok",
+          "post_count": 9191,
+          "view_count": 406325596
+        },
+        {
+          "tag": "biologyteacher",
+          "post_count": 15285,
+          "view_count": 350139933
+        },
+        {
+          "tag": "biologystudent",
+          "post_count": 30332,
+          "view_count": 527745111
+        }
+      ]
+    },
+    {
+      "tag": "midterms",
+      "status": 200,
+      "post_count": 291866,
+      "view_count": 4595211433,
+      "related": [
+        {
+          "tag": "midterms2022",
+          "post_count": 18812,
+          "view_count": 351239417
+        },
+        {
+          "tag": "midtermszn",
+          "post_count": 11153,
+          "view_count": 172031223
+        },
+        {
+          "tag": "midterms_messaging",
+          "post_count": 1683,
+          "view_count": 41629247
+        },
+        {
+          "tag": "midtermseason",
+          "post_count": 4365,
+          "view_count": 49010943
+        },
+        {
+          "tag": "midterms2022💙",
+          "post_count": 808,
+          "view_count": 10376553
+        }
+      ]
+    },
+    {
+      "tag": "alevel",
+      "status": 200,
+      "post_count": 259679,
+      "view_count": 5572489005,
+      "related": [
+        {
+          "tag": "alevels",
+          "post_count": 438715,
+          "view_count": 12319628101
+        },
+        {
+          "tag": "alevels2025",
+          "post_count": 16384,
+          "view_count": 551251647
+        },
+        {
+          "tag": "alevels2024",
+          "post_count": 15017,
+          "view_count": 638110970
+        },
+        {
+          "tag": "alevelbiology",
+          "post_count": 24197,
+          "view_count": 767029254
+        },
+        {
+          "tag": "alevelmaths",
+          "post_count": 33017,
+          "view_count": 754195796
+        }
+      ]
+    },
+    {
+      "tag": "gcse",
+      "status": 200,
+      "post_count": 530440,
+      "view_count": 19657502542,
+      "related": [
+        {
+          "tag": "gcses",
+          "post_count": 169715,
+          "view_count": 7675328114
+        },
+        {
+          "tag": "gcsemaths",
+          "post_count": 93771,
+          "view_count": 2957196985
+        },
+        {
+          "tag": "gcsememes",
+          "post_count": 8959,
+          "view_count": 1550008682
+        },
+        {
+          "tag": "gcsemathsrevision",
+          "post_count": 13154,
+          "view_count": 639235758
+        },
+        {
+          "tag": "gcse2025",
+          "post_count": 15494,
+          "view_count": 557243185
+        }
+      ]
+    },
+    {
+      "tag": "school",
+      "status": 200,
+      "post_count": 25331287,
+      "view_count": 638220455769,
+      "related": [
+        {
+          "tag": "schoollife",
+          "post_count": 4861529,
+          "view_count": 77899562830
+        },
+        {
+          "tag": "schoollunch",
+          "post_count": 325912,
+          "view_count": 13814813185
+        },
+        {
+          "tag": "schoolbus",
+          "post_count": 177183,
+          "view_count": 5681554600
+        },
+        {
+          "tag": "schoolhacks",
+          "post_count": 90267,
+          "view_count": 4419371026
+        },
+        {
+          "tag": "schoolsupplies",
+          "post_count": 880176,
+          "view_count": 8136151642
+        }
+      ]
+    },
+    {
+      "tag": "student",
+      "status": 200,
+      "post_count": 8936989,
+      "view_count": 146740530925,
+      "related": [
+        {
+          "tag": "studentsectionsauce",
+          "post_count": 1103430,
+          "view_count": 9520576037
+        },
+        {
+          "tag": "students",
+          "post_count": 2343340,
+          "view_count": 39536383051
+        },
+        {
+          "tag": "studentlife",
+          "post_count": 3279154,
+          "view_count": 41651785740
+        },
+        {
+          "tag": "studentsbelike",
+          "post_count": 398437,
+          "view_count": 6283029883
+        },
+        {
+          "tag": "studentnurse",
+          "post_count": 570963,
+          "view_count": 9096138752
+        }
+      ]
+    },
+    {
+      "tag": "examprep",
+      "status": 200,
+      "post_count": 92332,
+      "view_count": 656722357,
+      "related": [
+        {
+          "tag": "exampreparation",
+          "post_count": 55262,
+          "view_count": 455903042
+        },
+        {
+          "tag": "exampreperation",
+          "post_count": 396,
+          "view_count": 9192183
+        },
+        {
+          "tag": "exampreparations",
+          "post_count": 692,
+          "view_count": 3583086
+        },
+        {
+          "tag": "examprepconnect",
+          "post_count": 112,
+          "view_count": 344795
+        },
+        {
+          "tag": "examprepmadeeasy",
+          "post_count": 59,
+          "view_count": 198367
+        }
+      ]
+    },
+    {
+      "tag": "studleyai",
+      "status": 200,
+      "post_count": 22866,
+      "view_count": 175094993,
+      "related": [
+        {
+          "tag": "studleyaiapp",
+          "post_count": 99,
+          "view_count": 361551
+        },
+        {
+          "tag": "studleyaipartner",
+          "post_count": 0,
+          "view_count": 877
+        },
+        {
+          "tag": "studleyapp",
+          "post_count": 10,
+          "view_count": 137920
+        },
+        {
+          "tag": "studleyah",
+          "post_count": 0,
+          "view_count": 2251
+        }
+      ]
+    },
+    {
+      "tag": "collegetips",
+      "status": 200,
+      "post_count": 112763,
+      "view_count": 3100384049,
+      "related": [
+        {
+          "tag": "collegetips101",
+          "post_count": 2103,
+          "view_count": 105316251
+        },
+        {
+          "tag": "collegetipsandtricks",
+          "post_count": 905,
+          "view_count": 15663965
+        },
+        {
+          "tag": "collegetipsforgirls",
+          "post_count": 8,
+          "view_count": 81860
+        },
+        {
+          "tag": "collegetipsdaily",
+          "post_count": 9,
+          "view_count": 18005
+        },
+        {
+          "tag": "collegetips改革",
+          "post_count": 1,
+          "view_count": 105
+        }
+      ]
+    }
+  ]
+}
