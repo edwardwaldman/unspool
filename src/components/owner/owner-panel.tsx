@@ -549,6 +549,7 @@ function cameFromDetail(c: CameFrom) {
 }
 
 const SOURCE_RANGES = [
+  ["d1", "1 day", 1],
   ["d7", "7 days", 7],
   ["d30", "30 days", 30],
   ["all", "All", 0],
@@ -567,9 +568,13 @@ function WhereTheyCameFrom({ accounts }: { accounts: Account[] }) {
     const ch = a.cameFrom?.channel ?? "Not known";
     groups.set(ch, [...(groups.get(ch) ?? []), a]);
   }
-  // Known sources first, biggest first; "Direct" and "Not known" last.
-  const rank = (ch: string) => (ch === "Not known" ? 2 : ch === "Direct" ? 1 : 0);
-  const rows = [...groups].sort((x, y) => rank(x[0]) - rank(y[0]) || y[1].length - x[1].length || x[0].localeCompare(y[0]));
+  // Known sources biggest first, then "Direct" second (it's mostly the ads: links opened from apps that hide where they
+  // came from), first if it beats every other source; "Not known" always last.
+  const known = [...groups].filter(([ch]) => ch !== "Direct" && ch !== "Not known").sort((x, y) => y[1].length - x[1].length || x[0].localeCompare(y[0]));
+  const direct = groups.get("Direct");
+  if (direct) known.splice(known.length && known[0][1].length >= direct.length ? 1 : 0, 0, ["Direct", direct]);
+  const unknown = groups.get("Not known");
+  const rows: [string, Account[]][] = unknown ? [...known, ["Not known", unknown]] : known;
   const top = Math.max(1, ...rows.map(([, g]) => g.length));
   const pct = (n: number) => (list.length ? Math.round((n / list.length) * 100) : 0);
   return (
@@ -597,7 +602,7 @@ function WhereTheyCameFrom({ accounts }: { accounts: Account[] }) {
                 <summary className="flex cursor-pointer list-none items-center gap-3 text-[13.5px]">
                   <span className="w-[38%] min-w-0 truncate text-ink">{ch}</span>
                   <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                    <span className={`block h-full rounded-full ${ch === "Not known" || ch === "Direct" ? "bg-muted/60" : "bg-thread"}`} style={{ width: `${(g.length / top) * 100}%` }} />
+                    <span className={`block h-full rounded-full ${ch === "Not known" ? "bg-muted/60" : "bg-thread"}`} style={{ width: `${(g.length / top) * 100}%` }} />
                   </span>
                   <span className="w-[72px] shrink-0 text-right font-mono text-[12.5px] text-ink">
                     {g.length} <span className="text-muted">({pct(g.length)}%)</span>
@@ -618,7 +623,11 @@ function WhereTheyCameFrom({ accounts }: { accounts: Account[] }) {
         {groups.has("Not known") && (
           <p className="mt-3 text-[12px] text-muted">Not known: signed up before the visit log started (19 Oct), or in a browser we have no earlier visit from.</p>
         )}
-        {groups.has("Direct") && <p className="mt-1 text-[12px] text-muted">Direct: no tag, no referring site and no known app (typed the address, a bookmark, or an app that hides where links come from).</p>}
+        {groups.has("Direct") && (
+          <p className="mt-1 text-[12px] text-muted">
+            Direct: no tag, no referring site and no known app. Mostly the ads (links opened from apps that hide where they came from), plus typed addresses and bookmarks.
+          </p>
+        )}
       </div>
     </section>
   );
