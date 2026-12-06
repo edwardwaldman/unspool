@@ -212,6 +212,7 @@ const RULES: [RegExp, string][] = [
   [/^quiz options must be about the same length/, "quiz_lengths"],
   [/^quiz: give every option the same form/, "quiz_reasons"],
   [/^quiz: the right option repeats words/, "quiz_echo"],
+  [/^quiz: every wrong option must be a believable mistake/, "quiz_throwaway"],
   [/^expected \d+.\d+ reels, got/, "plan_reel_count"],
   [/^reel 1 must be titled/, "keep_title_1"],
   [/^reel 2 must be titled/, "keep_title_2"],
@@ -307,6 +308,8 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
   let escalated = false;
   // Refused by the API earlier on this server: straight to the prompted request the refusal would lead to.
   let prompted = schemaRefused(opts.schema, model);
+  // The API refused "thinking off" for this request (a combination not seen live yet): sent again with its default.
+  let thinkingRefused = false;
   let requests = 0;
   for (let attempt = 0; attempt < 3; attempt++) {
     // Last try: a stronger model, which follows the format far more reliably.
@@ -320,7 +323,7 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
       model,
       max_tokens: opts.maxTokens,
       ...fallbackFor(model),
-      ...(opts.noThinking && /haiku/i.test(model) ? { thinking: { type: "disabled" as const } } : {}),
+      ...(opts.noThinking && !thinkingRefused && /haiku/i.test(model) ? { thinking: { type: "disabled" as const } } : {}),
       output_config: prompted ? { effort } : { effort, format: { type: "json_schema", schema: jsonSchema } },
       system: opts.system,
       messages: [
@@ -357,6 +360,13 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
         track.why.push(`schema_rejected:${apiReason(err)}`);
         rememberSchemaRefused(opts.schema, model);
         prompted = true;
+        attempt--;
+        continue;
+      }
+      if (params.thinking && !thinkingRefused && err instanceof Anthropic.BadRequestError && /thinking/i.test(err.message)) {
+        console.warn("[claude] thinking off was refused, sending it with thinking:", err.message);
+        track.why.push(`thinking_rejected:${apiReason(err)}`);
+        thinkingRefused = true;
         attempt--;
         continue;
       }
@@ -433,6 +443,8 @@ export async function planSpool(
     signal?: AbortSignal;
     /** Requests, time and token usage, once the call is over. */
     report?: (r: CallReport) => void;
+    /** Plan without thinking (pipeline flag planner_no_thinking; Haiku-class planner only). */
+    noThinking?: boolean;
   } = {},
 ): Promise<Plan> {
   const { keep, onProgress } = opts;
@@ -456,7 +468,8 @@ Rules:
 - "doc_type": "study" for learning material, "work" for workplace/policy/contract/financial/legal documents, otherwise "other".
 - "sensitive": true if it is a contract, legal, medical, tax or financial document where a reader might take the summary as professional advice.${kept}`;
 
-  // Streamed only when someone is listening: the reel-1 writer starts as soon as reels 1 and 2 are known.
+  // Streamed only when someone is listening: the reel-1 writer starts as soon as reels 1 and 2 are known. With reels
+  // to keep, the plan so far is handed over with them in place, as the finished plan is.
   let request = -1;
   let shown = 0;
   const onText = onProgress
@@ -465,7 +478,7 @@ Rules:
         const plan = partialPlan(snapshot);
         if (!plan || plan.reels.length <= shown) return;
         shown = plan.reels.length;
-        onProgress(plan);
+        onProgress(keep ? withKept(plan, keep) : plan);
       }
     : undefined;
 
@@ -477,6 +490,7 @@ Rules:
     onText,
     signal: opts.signal,
     report: opts.report,
+    ...(opts.noThinking ? { noThinking: true } : {}),
     validate: (p) => {
       const problems = p.reels.length >= MIN_REELS && p.reels.length <= MAX_REELS ? [] : [`expected ${MIN_REELS}–${MAX_REELS} reels, got ${p.reels.length}`];
       if (keep && !sameTitle(p.reels[0]?.title ?? "", keep.first.title)) problems.push(`reel 1 must be titled ${JSON.stringify(keep.first.title)}`);
@@ -488,9 +502,14 @@ Rules:
   if (plan.reels.length < MIN_REELS) throw new Error(`plan has only ${plan.reels.length} reels`);
   const reels = plan.reels.slice(0, MAX_REELS).map((r, i) => ({ ...r, index: i + 1 }));
   if (!keep) return { ...plan, reels };
-  // The kept reels word for word: reel 1 is already written to them.
+  return withKept({ ...plan, reels }, keep);
+}
+
+/** The kept reels word for word (reel 1 is already written to them), and the kept language. */
+function withKept(plan: Plan, keep: KeptReels): Plan {
+  const reels = [...plan.reels];
   reels[0] = { index: 1, title: keep.first.title, hook: keep.first.hook, section: keep.first.section };
-  if (keep.next) reels[1] = { ...reels[1], title: keep.next.title, hook: keep.next.hook };
+  if (keep.next && reels[1]) reels[1] = { ...reels[1], title: keep.next.title, hook: keep.next.hook };
   return { ...plan, language: keep.language, reels };
 }
 
@@ -693,6 +712,46 @@ export function placeQuizAnswer(s: ReelScript, random: () => number = Math.rando
   return { ...s, quiz: { ...s.quiz, options: moved, answer: target } };
 }
 
+/**
+ * Pipeline flag quiz_plausible_distractors: said last, right before the writer starts, because a writer without
+ * thinking sometimes filled the quiz with a joke option despite the guide's quiz rules (1 of 3 live reels).
+ */
+const DISTRACTOR_REMINDER = `Before you write the quiz: each wrong option must be a mistake a student who half-followed this reel would really make (a neighbouring term from this reel or the plan, the number from the wrong case, the steps in the wrong order), as believable as the right option. Never a joke, a pun, something off-topic, "none of the above" or "I don't know".`;
+
+/** Options that are never a real mistake: an option like these gives the quiz away. */
+const THROWAWAY = /^(none of (the|these|those)( above)?( options| answers| choices)?|all of (the|these|those)( above)?( options| answers| choices)?|nothing at all|i (don'?t|do not) know|no idea|who knows)$/;
+
+/** A wrong option that is a throwaway (quiz_plausible_distractors), as a validator problem; empty when none. */
+export function quizThrowaways(s: Pick<ReelScript, "quiz">): string[] {
+  const wrong = s.quiz.options
+    .filter((_, i) => i !== s.quiz.answer)
+    .map((o) =>
+      o
+        .toLowerCase()
+        .replace(/[\u2018\u2019\u02bc]/g, "'")
+        .replace(/^\s*[a-d][).:]\s+/, "")
+        .replace(/[^\p{L}\p{N}' ]+/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+  return wrong.some((o) => THROWAWAY.test(o)) ? ["quiz: every wrong option must be a believable mistake from this topic, never a throwaway like \"none of the above\" or \"I don't know\""] : [];
+}
+
+/**
+ * The writer's validator with quiz_plausible_distractors: a throwaway option sends the reel back once, never more (a
+ * second throwaway is kept rather than failing a reel that is otherwise fine).
+ */
+function sendBackThrowawaysOnce() {
+  let sentBack = false;
+  return (s: Parameters<typeof reelScriptProblems>[0]) => {
+    const problems = reelScriptProblems(s);
+    if (sentBack) return problems;
+    const throwaways = quizThrowaways(s);
+    if (throwaways.length) sentBack = true;
+    return [...problems, ...throwaways];
+  };
+}
+
 const bare = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /**
@@ -756,6 +815,8 @@ export async function writeReelScript(input: {
   lean?: boolean;
   /** Write without thinking (pipeline flag writer_no_thinking; Haiku-class writer only). */
   noThinking?: boolean;
+  /** Pipeline flag quiz_plausible_distractors: a last reminder about wrong options, and throwaway options sent back. */
+  plausibleDistractors?: boolean;
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
 }): Promise<ReelScript> {
@@ -786,13 +847,13 @@ ${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
 ${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : input.quick ? guide.replace("~30–45 seconds", "~25–35 seconds (keep it SHORT)").replace("5–8 BODY beats", "4–6 BODY beats, each ONE short punchy sentence,") : guide}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
 
   const call = {
     system: systemBlocks(input.fileName, input.text),
     prompt,
     maxTokens: 16000,
-    validate: reelScriptProblems,
+    validate: input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems,
     signal: input.signal,
     ...(input.noThinking ? { noThinking: true } : {}),
     ...(input.report ? { report: input.report } : {}),

@@ -35,9 +35,10 @@ export function startReelOne(input: {
   partial: boolean;
   /** Written from the quick research, not from the document's saved text. */
   fromQuickNotes?: boolean;
-  /** writeReelScript's lean writer and no-thinking settings (pipeline flags). */
+  /** writeReelScript's lean writer, no-thinking and quiz settings (pipeline flags). */
   lean?: boolean;
   noThinking?: boolean;
+  plausibleDistractors?: boolean;
   /** The writing call's requests, time and token usage. */
   report?: (r: CallReport) => void;
   /** Voice the script as soon as it's written (pipeline flag prevoice_reel_one). Never started once dropped. */
@@ -59,6 +60,7 @@ export function startReelOne(input: {
     signal: stop.signal,
     ...(input.lean ? { lean: true } : {}),
     ...(input.noThinking ? { noThinking: true } : {}),
+    ...(input.plausibleDistractors ? { plausibleDistractors: true } : {}),
     ...(input.report ? { report: input.report } : {}),
   }).then(
     (script) => ({ script, ms: Date.now() - startedAt }),

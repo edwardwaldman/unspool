@@ -1,7 +1,7 @@
 import { ContentBlockedError, enforceContentRules } from "./moderation";
 import { modelFor, researchTopic, writeReelScript, planSpool, type CallReport, type KeptReels } from "./claude";
 import { LIMITS } from "./config";
-import { fundPlannedDocument, ownerEntitlement, refundReel } from "./credits";
+import { fundPlannedDocument, ownerEntitlement, refundReel, topupBalance } from "./credits";
 import { PLANS, maxWordsFor } from "./plans";
 import type { DocumentRow, ReelRow } from "./db-types";
 import { ExtractionError, extractDocument } from "./extract";
@@ -38,6 +38,8 @@ const REEL_BUDGET_MS = 285_000;
  * this, with that job's own deadline; later, reel 1 gets its own job as before and the head start is dropped.
  */
 const HEAD_START_INLINE_MS = 90_000;
+/** early_reel_one: once reel 1 is paid for, the rest of the plan gets until here, then the reels planned so far stand. */
+const PLAN_CUTOFF_MS = 240_000;
 
 /**
  * How long one step of making reel 1 took, for the runtime logs (Vercel): `[pipeline] timing plan=5321ms doc=…`.
@@ -112,10 +114,12 @@ function prevoiceFor(documentId: string, language: string | null | undefined, fl
   const lang = (language ?? "").trim().slice(0, 40) || null;
   return async (script: ReelScript): Promise<ReelOneVoice | null> => {
     const t0 = Date.now();
-    const lines = buildSegments(script).map((s) => s.speech);
+    const segments = buildSegments(script);
+    const lines = segments.map((s) => s.speech);
     if (!lines.length) return null;
-    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`) });
-    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}`);
+    const split = voiceSplit(segments, flags);
+    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split });
+    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}`);
     return { lines, language: lang, results, ms: Date.now() - t0 };
   };
 }
@@ -125,12 +129,37 @@ function writerFlags(flags: PipelineFlags) {
   return {
     ...(flags.lean_writer === true && !videoRenderEnabled() ? { lean: true } : {}),
     ...(flags.writer_no_thinking === true ? { noThinking: true } : {}),
+    ...(flags.quiz_plausible_distractors === true ? { plausibleDistractors: true } : {}),
   };
 }
 
 /** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
 function writerNote(w: ReturnType<typeof writerFlags>) {
-  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}`;
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}`;
+}
+
+/** The planner settings the pipeline flags ask for (planner_no_thinking). */
+const plannerFlags = (flags: PipelineFlags) => (flags.planner_no_thinking === true ? { noThinking: true } : {});
+const plannerNote = (flags: PipelineFlags) => (flags.planner_no_thinking === true ? "nothink=1" : "");
+
+/**
+ * Pipeline flag voice_split_take: the line reel 1's second voice take starts at. true: the quiz question (the reel's
+ * own new section); "half": the line nearest half the spoken characters. Nothing (one take) with the flag off or a
+ * reel too short to split.
+ */
+function voiceSplit(segments: { kind: string; speech: string }[], flags: PipelineFlags): { split?: number } {
+  const mode = flags.voice_split_take;
+  if ((mode !== true && mode !== "half") || segments.length < 4) return {};
+  if (mode === true) {
+    const quiz = segments.findIndex((s) => s.kind === "quiz");
+    return quiz >= 2 && quiz < segments.length ? { split: quiz } : {};
+  }
+  // Characters before line i (each line plus the blank line the take puts after it).
+  const before = segments.map((_, i) => segments.slice(0, i).reduce((n, s) => n + s.speech.length + 2, 0));
+  const half = (before[segments.length - 1] + segments[segments.length - 1].speech.length) / 2;
+  let best = 1;
+  for (let i = 2; i < segments.length; i++) if (Math.abs(before[i] - half) < Math.abs(before[best] - half)) best = i;
+  return { split: best };
 }
 
 /** The research model a pipeline flag asks for; undefined keeps the default. */
@@ -293,7 +322,7 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
       // Only its first two reels are used: the full notes plan the rest.
       planning.abort();
     };
-    const plan = await planSpool(doc.file_name, text, { onProgress: (p) => begin(p, true), signal: planning.signal, report: callTiming(doc.id, "call_plan_quick") }).catch(() => null);
+    const plan = await planSpool(doc.file_name, text, { onProgress: (p) => begin(p, true), signal: planning.signal, report: plannerNote(flags) ? callTiming(doc.id, "call_plan_quick", { note: plannerNote(flags) }) : callTiming(doc.id, "call_plan_quick"), ...plannerFlags(flags) }).catch(() => null);
     if (plan) begin(plan, false);
   };
   run().catch((err) => {
@@ -314,6 +343,164 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
     },
     state: () => stage,
     startedAt,
+  };
+}
+
+type EarlyReelOne = {
+  /** planSpool's onProgress (the plan so far, its kept reels in place). */
+  onPlan(p: Plan): void;
+  /**
+   * True once reel 1 was paid for while the plan streamed in (or its funding said no), so this run now follows it
+   * through; false when that didn't happen, and the plan is saved and paid for as usual. Waits for a save under way.
+   */
+  committed(): Promise<boolean>;
+  /** The whole plan failed after reel 1 was paid for: the reels planned so far stand as the plan. */
+  planSoFar(err: unknown): Plan;
+  /** For planSpool: stops the plan once reel 1 is paid for and the job's time is running out (planSoFar takes over). */
+  signal: AbortSignal;
+  /** Save the rest of the plan beside reel 1, wait for reel 1, and settle the document. Never throws. */
+  finish(plan: Plan): Promise<void>;
+};
+
+/**
+ * Pipeline flag early_reel_one (a free account's typed topic). Its quick reel 1, and the voice made early for it, are
+ * usually done well before the full plan of a long topic is (a 13-reel plan took 16 s after reel 1 was voiced). As soon
+ * as the plan's title, type, language and first two reels have streamed in and the draft still fits them (draftMismatch,
+ * as generateReel checks it), reels 1 and 2 are saved, reel 1 is paid for and made in this job, and the rest of the plan
+ * joins them when it's done. Same draft, voice, plan and funding as without the flag; only the order changes.
+ *
+ * The document stays "planning" until the whole plan is saved: the client keeps polling for the rest of the reels, the
+ * topic isn't offered for reuse half-planned (topic-reuse.ts only takes "scripting"/"ready"), and reel 1 finishing
+ * doesn't settle it (settleDocument only moves "scripting"). Only when funding doesn't depend on the plan's reel count:
+ * the free reel or owner test mode, never top-up credits (claim_credits is asked for every planned reel).
+ */
+function earlyReelOne(ctx: {
+  documentId: string;
+  doc: Pick<DocumentRow, "file_name" | "ip_hash" | "unlocked" | "test_mode">;
+  ent: Awaited<ReturnType<typeof ownerEntitlement>>;
+  plan_: PlanTier;
+  text: string;
+  /** processDocument's written-ahead reel 1 (handed to generateReel once paid for). */
+  lead: { draft: ReelOneDraft | null };
+  quick: boolean;
+  looseQuick: boolean;
+  planStart: number;
+  /** Past this, reel 1 gets its own job as usual (HEAD_START_INLINE_MS) and nothing is saved early. */
+  inlineUntil: number;
+  deadline: number;
+  /** Once reel 1 is paid for, the plan is stopped here (its reels so far kept), leaving time to save it in this job. */
+  planCutoff: number;
+}): EarlyReelOne {
+  const db = adminClient();
+  const { documentId, doc } = ctx;
+  let attempt: Promise<boolean> | null = null;
+  let funded = 0;
+  let saved: Plan | null = null;
+  let reel: Promise<void> | null = null;
+  let longest: Plan | null = null;
+  let cut = false;
+  // Only ever fires after the commit: a paid reel 1 must never be left in a "planning" document by a job that ran out.
+  const stop = new AbortController();
+  let cutoff: ReturnType<typeof setTimeout> | undefined;
+  const skip = (why: string) => {
+    logTiming(documentId, "early_skip", Date.now() - ctx.planStart, why);
+    return false;
+  };
+  const rows = (reels: Plan["reels"]) => reels.map((r) => ({ document_id: documentId, index: r.index, title: r.title, hook: r.hook, section: r.section, status: "pending" as const }));
+
+  const commit = async (p: Plan): Promise<boolean> => {
+    if (Date.now() > ctx.inlineUntil) return skip("late");
+    const draft = ctx.lead.draft;
+    if (!draft) return skip("no_draft");
+    // Written from the quick notes a few seconds ago, normally; a draft that failed is written again the usual way.
+    const written = await draft.result;
+    if (!("script" in written)) return skip("draft_failed");
+    const unfit = draftMismatch(draft, { fileName: doc.file_name, text: ctx.text, plan: p, quick: ctx.quick }, { looseQuick: ctx.looseQuick });
+    if (unfit.length) return skip(`unfit=${unfit.join("+")}`);
+    if (!doc.test_mode && (ctx.ent.tier !== "free" || doc.unlocked || (await topupBalance(ctx.ent.subject).catch(() => 1)) > 0)) return skip("count_funding");
+    if (ctx.lead.draft !== draft) return skip("dropped");
+    // Reels 1 and 2 (the outro promises reel 2), never overwriting a row already there (a re-run keeps its reel 1).
+    const { error: insErr } = await db.from("reels").upsert(rows(p.reels.slice(0, 2)), { onConflict: "document_id,index", ignoreDuplicates: true });
+    if (insErr) return skip("save_failed");
+    // savePlanAndFund's details, but the status stays "planning" and reel_count waits for the whole plan.
+    const { error: docErr } = await db
+      .from("documents")
+      .update({ title: p.title, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked })
+      .eq("id", documentId);
+    if (docErr) return skip("save_failed");
+    try {
+      funded = doc.test_mode ? 1 : await fundPlannedDocument(documentId, ctx.ent, p.reels.length, doc.ip_hash);
+    } catch (err) {
+      console.error("[pipeline] paying for an early reel 1 failed, waiting for the whole plan", documentId, err);
+      return skip("fund_failed");
+    }
+    // Paid for (or refused): from here on this run follows reel 1 through, whatever the plan does next.
+    saved = p;
+    cutoff = setTimeout(() => stop.abort(), Math.max(0, ctx.planCutoff - Date.now()));
+    if (doc.test_mode) await db.from("documents").update({ credit_reels: 1, unlocked: false }).eq("id", documentId);
+    ctx.lead.draft = null;
+    const { data: first } = funded > 0 ? await db.from("reels").select("id").eq("document_id", documentId).eq("index", 1).maybeSingle<{ id: string }>() : { data: null };
+    if (first) reel = generateReel(first.id, { draft, deadline: ctx.deadline }).catch((err) => console.error("[pipeline] early reel 1 failed", documentId, err));
+    else draft.drop();
+    logTiming(documentId, "early_commit", Date.now() - ctx.planStart, `funded=${funded} reels=${p.reels.length}`);
+    return true;
+  };
+
+  return {
+    onPlan(p) {
+      if (!longest || p.reels.length >= longest.reels.length) longest = p;
+      if (attempt || p.reels.length < 2) return;
+      attempt = commit(p).catch((err) => {
+        console.error("[pipeline] saving reel 1 early failed, waiting for the whole plan", documentId, err);
+        return false;
+      });
+    },
+    committed: () => attempt ?? Promise.resolve(false),
+    signal: stop.signal,
+    planSoFar(err) {
+      clearTimeout(cutoff);
+      console.warn("[pipeline] the plan failed after reel 1 was saved early: keeping the reels planned so far", documentId, errorDetail(err));
+      cut = true;
+      const p = (longest ?? saved) as Plan;
+      logTiming(documentId, "plan_cut_short", Date.now() - ctx.planStart, `reels=${p.reels.length}`);
+      return p;
+    },
+    async finish(plan) {
+      clearTimeout(cutoff);
+      try {
+        // Reel 1 is saved (and maybe being made right now): only the reels after it are written.
+        const stored = await withRetry(async () => {
+          const { error } = await db.from("reels").upsert(rows(plan.reels.filter((r) => r.index > 1)), { onConflict: "document_id,index" });
+          if (error) throw error;
+        }).then(() => true, (err) => {
+          console.error("[pipeline] saving the rest of the plan failed: keeping reels 1 and 2", documentId, err);
+          return false;
+        });
+        const count = stored ? plan.reels.length : Math.min(2, plan.reels.length);
+        if (saved && (saved.doc_type !== plan.doc_type || Boolean(saved.sensitive) !== Boolean(plan.sensitive))) logTiming(documentId, "early_header_changed", Date.now() - ctx.planStart);
+        // Out of "planning" for sure (a document left there would be re-processed by the self-healer).
+        await withRetry(async () => {
+          const { error } = await db
+            .from("documents")
+            .update({
+              title: plan.title,
+              doc_type: plan.doc_type,
+              sensitive: plan.sensitive,
+              reel_count: count,
+              status: funded > 0 ? "scripting" : "ready",
+              // A plan cut short is this document's only: never handed on to someone else who types the topic.
+              ...(cut || !stored ? { prompt_key: null, topic_key: null } : {}),
+            })
+            .eq("id", documentId);
+          if (error) throw error;
+        }).catch((err) => console.error("[pipeline] settling the plan after an early reel 1 failed (the self-healer finishes it)", documentId, err));
+        await reel;
+        // Reel 1's own run couldn't settle the document while it was "planning": done here, as runReel would.
+        if (funded > 0 && !(await settleDocument(documentId))) await queueRemainingReels(documentId, { pendingOnly: true });
+      } catch (err) {
+        console.error("[pipeline] finishing after an early reel 1 failed", documentId, err);
+      }
+    },
   };
 }
 
@@ -427,19 +614,33 @@ export async function processDocument(documentId: string) {
     else if (lead.quick) logTiming(documentId, "quick_missed", Date.now() - lead.quick.startedAt, `state=${lead.quick.state()}`);
     let kept = Boolean(head);
     t0 = Date.now();
-    const report = callTiming(documentId, "call_plan");
+    const report = plannerNote(flags) ? callTiming(documentId, "call_plan", { note: plannerNote(flags) }) : callTiming(documentId, "call_plan");
+    const planner = plannerFlags(flags);
+    // Pipeline flag early_reel_one: the kept reel 1 is saved and paid for once the plan's first two entries are in.
+    const early = head && quickFirst && flags.early_reel_one === true
+      ? earlyReelOne({ documentId, doc, ent, plan_, text, lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS })
+      : null;
     const plan = head
-      ? await withRetry(() => planSpool(doc.file_name, text, { keep: head.keep, report }), 2).catch((err) => {
+      ? await withRetry(() => planSpool(doc.file_name, text, { keep: head.keep, report, ...planner, ...(early ? { onProgress: early.onPlan, signal: early.signal } : {}) }), 2).catch(async (err) => {
+          // Reel 1 is already saved and paid for (early_reel_one): the reels planned so far are kept, never re-planned.
+          if (early && (await early.committed())) return early.planSoFar(err);
           // The plan wouldn't keep that reel 1: plan afresh, and reel 1 is written from the full notes.
           console.warn("[pipeline] the plan couldn't keep the quick reel 1, planning afresh", documentId, errorDetail(err));
           logTiming(documentId, "plan_keep_failed", Date.now() - t0);
           head.draft.drop();
           lead.draft = null;
           kept = false;
-          return withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report }), 2);
+          return withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner }), 2);
         })
-      : await withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report }), 2);
-    logTiming(documentId, "plan", Date.now() - t0, `reels=${plan.reels.length}${kept ? " kept=quick-reel-1" : ""}`);
+      : await withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner }), 2);
+    const planMs = Date.now() - t0;
+    const earlyDone = early ? await early.committed() : false;
+    logTiming(documentId, "plan", planMs, `reels=${plan.reels.length}${kept ? " kept=quick-reel-1" : ""}${earlyDone ? " early=1" : ""}`);
+    // Reel 1 was saved and paid for while the plan streamed in: the rest of the plan joins it, and the document settles.
+    if (early && earlyDone) {
+      await early.finish(plan);
+      return;
+    }
 
     const { data: reels, error: insErr } = await db
       .from("reels")
@@ -863,8 +1064,11 @@ async function runReel(reelId: string, opts: ReelRun) {
     // in this language; otherwise voiced here as usual.
     const pre = used && draft?.voiced ? await draft.voiced : null;
     const preVoiced = pre && pre.language === (doc.language ?? null) && pre.lines.length === lines.length && pre.lines.every((l, i) => l === lines[i]) && pre.results.every(Boolean) ? pre.results : null;
-    // The whole reel's voice in one go (one take where the provider allows it), then each line's clip uploaded.
-    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId) }));
+    // The whole reel's voice in one go (one take where the provider allows it, or two at once: voice_split_take), then
+    // each line's clip uploaded.
+    // Split in two (voice_split_take) only where someone is waiting on it: reel 1. Later reels keep the single take.
+    const split = preVoiced || !firstReel ? {} : voiceSplit(segments, flags);
+    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split }));
     const stamp = edit ? `e${Date.now()}` : `${reel.attempts + 1}`;
     const entries = await mapLimit(segments, 8, async (seg, i) => {
       const tts = voiced[i];
@@ -881,7 +1085,7 @@ async function runReel(reelId: string, opts: ReelRun) {
       return [seg.key, { path, duration: tts.duration, words: tts.words, exact: tts.exact }] as const;
     });
     const audio: AudioMap = Object.fromEntries(entries);
-    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}${preVoiced ? " prevoiced=1" : pre ? " prevoice=unused" : ""}`, { reelId });
+    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}${preVoiced ? " prevoiced=1" : pre ? " prevoice=unused" : ""}${split.split ? ` split=${split.split}` : ""}`, { reelId });
     // Every line voiced. A line missing its clip plays silent (captions only), so a reel short of any line is queued
     // for repair and counts towards the voice alert, not only a reel with no voice at all.
     const complete = segments.length > 0 && clips.size === segments.length;
@@ -1013,6 +1217,18 @@ export async function healIfStuck(doc: DocumentRow, reels: Pick<ReelRow, "id" | 
   const age = Date.now() - new Date(doc.updated_at).getTime();
   if (doc.status === "uploaded" && age > 30_000) {
     await dispatch({ name: "process", documentId: doc.id });
+    return;
+  }
+  if (doc.status === "planning" && age > STALE_MS && (doc.credit_reels ?? 0) > 0 && reels.length) {
+    // Reel 1 was paid for (early_reel_one, or a plan saved by a job that died before its last update): never processed
+    // again (that would re-plan around the reel being watched); the reels already saved stand as the plan.
+    const { data: moved } = await adminClient()
+      .from("documents")
+      .update({ status: "scripting", reel_count: reels.length, prompt_key: null, topic_key: null })
+      .eq("id", doc.id)
+      .eq("status", "planning")
+      .select("id");
+    if (moved?.length && !(await settleDocument(doc.id))) await queueRemainingReels(doc.id, { pendingOnly: true });
     return;
   }
   if ((doc.status === "extracting" || doc.status === "planning") && age > STALE_MS) {

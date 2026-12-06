@@ -64,6 +64,31 @@ export type PipelineFlags = {
    * sensitive differently from the quick plan (it was rewritten from scratch, about 30 s). Default off.
    */
   quick_draft_loose_fit?: boolean;
+  /**
+   * A free typed topic's reel 1, written ahead from the quick research, is saved and paid for as soon as the full
+   * plan's title, type, language and first two reels have streamed in, instead of once the whole plan is (a 13-reel
+   * plan took 16 s, while reel 1 and its voice were already done). Same script, same voice, same plan; the document
+   * stays "planning" (so it keeps polling and isn't reused) until the whole plan is saved. Only when the draft fits
+   * those first entries and its funding doesn't depend on the reel count (not with top-up credits). If the plan fails
+   * after reel 1 was paid for, the reels planned so far are kept (and the topic isn't offered for reuse) instead of
+   * failing a document whose reel 1 is playing. Default off.
+   */
+  early_reel_one?: boolean;
+  /** The planner runs without thinking (Haiku-class planner only): its first reels stream in sooner. Default off. */
+  planner_no_thinking?: boolean;
+  /**
+   * Reel 1's voice (the one being waited on) in two ElevenLabs takes made at the same time instead of one, each given
+   * the other half's text as context (previous_text / next_text): about 6 s instead of 10. true = split just before
+   * the quiz question (a natural new section); "half" = at the line nearest half the characters (a little faster, but
+   * the lines after the seam came out 8-16% slower than in one take). Same voice, settings, seed and characters billed;
+   * a failed half is voiced line by line as before. Later reels keep one take. Default off.
+   */
+  voice_split_take?: boolean | "half";
+  /**
+   * The writer is told, right before it writes, that each wrong quiz option must be a mistake a real student would
+   * make, and a quiz with a throwaway option ("none of the above", "I don't know") is sent back once. Default off.
+   */
+  quiz_plausible_distractors?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

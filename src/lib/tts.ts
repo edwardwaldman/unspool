@@ -345,15 +345,18 @@ export async function synthesize(text: string): Promise<TtsResult | null> {
  * neighbours as context; then OpenAI for any line still missing (until its speech models shut down). With OpenAI as
  * the main voice, as before: line by line, ElevenLabs for any line OpenAI couldn't do.
  */
-export async function synthesizeReel(lines: string[], opts: { language?: string | null; seed?: number } = {}): Promise<(TtsResult | null)[]> {
+export async function synthesizeReel(lines: string[], opts: { language?: string | null; seed?: number; split?: number } = {}): Promise<(TtsResult | null)[]> {
   const out: (TtsResult | null)[] = lines.map(() => null);
   const provider = ttsProvider();
   if (provider === "none" || !lines.length) return out;
   const missing = () => out.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
+  const { split, ...voice } = opts;
+  // Pipeline flag voice_split_take: the line the second take starts at (a line inside the reel, or no split).
+  const at = typeof split === "number" && Number.isInteger(split) && split >= 1 && split < lines.length ? split : 0;
 
   const elevenLines = async () => {
     await mapLimit(missing(), 3, async (i) => {
-      out[i] = await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...opts, previous: lines[i - 1], next: lines[i + 1] }));
+      out[i] = await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1], next: lines[i + 1] }));
     });
   };
   const openaiLines = async () => {
@@ -365,16 +368,28 @@ export async function synthesizeReel(lines: string[], opts: { language?: string 
 
   if (provider === "elevenlabs") {
     let skipEleven = false;
-    try {
-      const take = await elevenlabsTake(lines, opts).catch(async (err: Error) => {
+    const takeOf = (part: string[], o: ElevenOpts) =>
+      elevenlabsTake(part, o).catch(async (err: Error) => {
         if (!retryable(err)) throw err;
         await new Promise((r) => setTimeout(r, 1500));
-        return elevenlabsTake(lines, opts);
+        return elevenlabsTake(part, o);
       });
-      take.forEach((r, i) => (out[i] = r));
+    try {
+      if (at) {
+        // Two takes at once, each reading on from (or into) the other half's text; a half that fails leaves its lines
+        // to the line-by-line fallback below, as a failed whole take does.
+        const [first, second] = [lines.slice(0, at), lines.slice(at)];
+        const halves = await Promise.allSettled([takeOf(first, { ...voice, next: joinLines(second).text }), takeOf(second, { ...voice, previous: joinLines(first).text })]);
+        halves.forEach((h, k) => h.status === "fulfilled" && h.value.forEach((r, i) => (out[(k ? at : 0) + i] = r)));
+        const failed = halves.find((h) => h.status === "rejected");
+        if (failed) throw (failed as PromiseRejectedResult).reason;
+      } else {
+        const take = await takeOf(lines, voice);
+        take.forEach((r, i) => (out[i] = r));
+      }
     } catch (err) {
       lastTtsError = `elevenlabs: ${(err as Error).message?.slice(0, 300) ?? ""}`;
-      console.error("[tts] elevenlabs one-take failed, voicing line by line", (err as Error).message?.slice(0, 300));
+      console.error(`[tts] elevenlabs ${at ? "split take" : "one-take"} failed, voicing line by line`, (err as Error).message?.slice(0, 300));
       skipEleven = accountProblem(err as Error);
     }
     if (missing().length && !skipEleven) await elevenLines();
