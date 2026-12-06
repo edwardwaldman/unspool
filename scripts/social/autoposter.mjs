@@ -22,6 +22,7 @@
 //   escalate --platform P --comment-id C --reason R [--text T]
 //   report [--send --to EMAIL]   weekly report (writes social/reports/<date>.html; --send emails it via Resend)
 //   daily                  short daily summary -> social/daily/<date>.md
+//   approval-email [--batch N] [--send --to EMAIL]   the owner's approval email for a batch of new trend ads
 //
 // Auth: the Ayrshare key (Authorization) is added by the network proxy. X needs two more headers on
 // every X request: they're read from AYRSHARE_X_API_KEY / AYRSHARE_X_API_SECRET when set. Nothing
@@ -1539,6 +1540,47 @@ async function sendReport(rep) {
   return res.ok;
 }
 
+// The approval email for a batch of new trend ads (owner, 2026-12-06: the first batch is emailed before anything
+// posts, with a link to each file, its hook, the trend it's based on and the source videos; it posts only after the
+// owner replies "approve"). Writes social/reports/trend-ads-batch-<n>.html; --send emails it through Resend.
+function approvalEmail(batch) {
+  const tj = readJson(TREND_ADS, { ads: [] });
+  const list = (tj.ads || []).filter((t) => t.batch === batch);
+  if (!list.length) throw new Error(`no trend ads in batch ${batch}`);
+  const missing = list.filter((t) => !t.file_url || !t.hook || !t.checklist_ok).map((t) => t.ad);
+  if (missing.length) throw new Error(`not ready to send (file_url, hook and checklist_ok needed): ${missing.join(", ")}`);
+  const esc = (x) => String(x ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const n = (v) => Number(v).toLocaleString("en-US");
+  const subject = `Unspool: ${list.length} new trend ad${list.length > 1 ? "s" : ""} waiting for your approval`;
+  const blocks = list.map((t, i) => `
+<h2 style="margin:28px 0 6px">${i + 1}. ${esc(t.title || t.ad)}</h2>
+<p style="margin:4px 0"><b>Watch:</b> <a href="${esc(t.file_url)}">${esc(t.file_url)}</a></p>
+<p style="margin:4px 0"><b>Hook:</b> &ldquo;${esc(t.hook)}&rdquo;</p>
+<p style="margin:4px 0"><b>Format:</b> ${esc(t.format)}${t.series ? ` (series: ${esc(t.series)})` : ""}${t.duration_s ? ` &middot; ${esc(t.duration_s)} s` : ""}</p>
+${t.summary ? `<p style="margin:4px 0"><b>What happens:</b> ${esc(t.summary)}</p>` : ""}
+${t.series_basis ? `<p style="margin:4px 0"><b>Why this path:</b> ${esc(t.series_basis)}</p>` : ""}
+${t.poll ? `<p style="margin:4px 0"><b>Ends on the poll:</b> ${esc(t.poll)}</p>` : ""}
+<p style="margin:4px 0"><b>Trend:</b> ${esc(t.trend)}: ${esc(t.trend_why)}</p>
+<p style="margin:4px 0"><b>Source videos</b> (format only; script, voice and visuals are ours):</p>
+<ul style="margin:4px 0 4px 18px;padding:0">${(t.sources || []).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a> &middot; ${esc(s.channel)} &middot; ${n(s.views)} views &middot; ${esc(s.posted)}</li>`).join("")}</ul>
+${t.facts_source ? `<p style="margin:4px 0"><b>Facts from:</b> ${esc(t.facts_source)}</p>` : ""}
+<p style="margin:4px 0"><b>Checklist</b> (brand/ads/README.md): ${esc(t.checklist_note || "passed")}</p>`).join("\n");
+  const html = `<!doctype html><html><body style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#111;line-height:1.45">
+<h1 style="font-size:22px;margin:0 0 8px">New trend ads: batch ${batch}</h1>
+<p>These are the first new ads made from this week's trends. Nothing here has been posted. Reply <b>approve</b> in the Claude session (or write it in the daily run's scheduled-task prompt) and they go into the schedule; after this batch, new trend ads that pass the checklist may post on their own and are listed in the Monday report.</p>
+${blocks}
+<p style="margin-top:28px;color:#555;font-size:13px">Sent by the Unspool social autoposter.</p></body></html>`;
+  const text = [`New trend ads: batch ${batch}. Nothing has been posted. Reply "approve" to schedule them.`, "",
+    ...list.flatMap((t, i) => [`${i + 1}. ${t.title || t.ad}`, `   Watch: ${t.file_url}`, `   Hook: "${t.hook}"`, `   Trend: ${t.trend}: ${t.trend_why}`,
+      ...(t.series_basis ? [`   Why this path: ${t.series_basis}`] : []), ...(t.poll ? [`   Poll: ${t.poll}`] : []),
+      "   Source videos:", ...(t.sources || []).map((s) => `   - ${s.title} (${s.channel}, ${n(s.views)} views, ${s.posted}) ${s.url}`), ""])].join("\n");
+  const dir = path.join(ROOT, "social/reports");
+  mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `trend-ads-batch-${batch}.html`);
+  writeFileSync(file, html);
+  return { subject, html, text, file, list };
+}
+
 // Cancel one of our scheduled posts (Ayrshare DELETE /post) and keep it in the log as "deleted", with the reason.
 //   node scripts/social/autoposter.mjs cancel --id <ayrshare id> --why "<reason>"
 async function cmdCancel(log) {
@@ -1609,6 +1651,20 @@ async function main() {
     case "reply": await cmdReply(log); break;
     case "ignore": cmdMark(log, "ignored"); break;
     case "escalate": cmdMark(log, "escalated"); break;
+    case "approval-email": {
+      const batch = Number(args.batch || 1);
+      const rep = approvalEmail(batch);
+      console.log(rep.text);
+      console.log("written to", path.relative(ROOT, rep.file));
+      if (args.send) {
+        const ok = await sendReport(rep);
+        const tj = readJson(TREND_ADS, { ads: [] });
+        for (const t of tj.ads.filter((x) => x.batch === batch)) if (ok) { t.emailed_at = nowIso(); t.status = "waiting for approval"; }
+        writeJson(TREND_ADS, tj);
+        (log.decisions ||= []).push({ at: nowIso(), kind: "trend-ads", decision: ok ? `batch ${batch} emailed to the owner for approval: ${rep.list.map((t) => t.ad).join(", ")}` : `batch ${batch} approval email failed`, why: "owner rule: the first batch of new trend ads is emailed and posts only after the owner replies approve" });
+      }
+      break;
+    }
     case "report": {
       const rep = cmdReport(log);
       console.log(rep.text);
@@ -1617,7 +1673,7 @@ async function main() {
       break;
     }
     default:
-      console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 22).join("\n"));
+      console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 26).join("\n"));
       return;
   }
   if (cmd !== "plan" || !args.dry) {
