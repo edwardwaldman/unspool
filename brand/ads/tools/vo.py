@@ -5,7 +5,7 @@
 # ElevenLabs is used when the engine says so and api.elevenlabs.io is reachable with a key: either ELEVENLABS_API_KEY,
 # or a network secret on the cloud environment (the proxy adds the key, so a placeholder header is sent).
 # "voice" is then an ElevenLabs voice id; "model" defaults to eleven_v3, which reads tags like [shouting] [whispers].
-# Otherwise it falls back to Kokoro (local, free): voice = am_michael, am_fenrir, af_heart ...
+# Kokoro (local) is off for ads since 2026-12-06 (rule 6 in brand/ads/README.md); ALLOW_KOKORO=1 for unposted drafts only.
 import io, json, os, re, ssl, sys, urllib.request
 import numpy as np, soundfile as sf
 
@@ -56,14 +56,16 @@ def speak(text):
         for ext in ("wav", "mp3"):
             f = os.path.join(D, "vo", f"{shot_now}.{ext}")
             if os.path.exists(f):
-                tempo = cfg.get("files_tempo")  # speed the clips up (or down) without changing pitch, e.g. 1.12
-                raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, *(["-filter:a", f"atempo={tempo}"] if tempo else []), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+                tempo = cfg.get("files_tempo")  # speed the clips up (or down) without changing pitch (rubberband), e.g. 1.12
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, *(["-filter:a", f"rubberband=tempo={tempo}:formant=preserved"] if tempo else []), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
                 return np.frombuffer(raw, dtype="<f4").copy()
         raise SystemExit(f"missing vo/{shot_now}.mp3 for engine 'files'")
     if engine == "elevenlabs":
         try: return eleven(text)
-        except Exception as e:
-            print(f"ElevenLabs unavailable ({e}); falling back to Kokoro", file=sys.stderr); engine = "kokoro"
+        except Exception as e:  # no silent Kokoro fallback any more (brand/ads/README.md rule 6)
+            raise SystemExit(f"ElevenLabs unavailable ({e}). Ads are voiced with ElevenLabs only: add the key, or make the take with the ElevenLabs connector and use engine 'files'.")
+    if os.environ.get("ALLOW_KOKORO") != "1":
+        raise SystemExit("Kokoro is off for ads (the owner, 2026-12-06: it sounded choppy). Use engine 'elevenlabs' or 'files' (brand/ads/README.md rule 6); ALLOW_KOKORO=1 only for drafts nobody posts.")
     return kokoro(re.sub(r"\[[a-z ]+\]\s*", "", text))  # Kokoro can't read [shouting]-style tags
 
 t = cfg.get("lead", 0.3); pcm = [np.zeros(int(SR * t), np.float32)]; out = []

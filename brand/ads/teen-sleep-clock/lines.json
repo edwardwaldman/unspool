@@ -1,6 +1,5 @@
 {
-"voice": "am_michael",
-"speed": 1.25,
+"voice": "ElevenLabs eleven_v4, Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD)",
 "lead": 0.15,
 "tail": 0,
 "gap": 0.1,
@@ -13,7 +12,7 @@
 ],
 [
 "melatonin",
-"Around puberty, your brain releases mela-toenin later at night.",
+"Around puberty, your brain releases melatonin later at night.",
 0.1,
 "Around puberty, your brain releases melatonin later at night."
 ],
@@ -58,5 +57,7 @@
 "",
 1.0
 ]
-]
+],
+"engine": "files",
+"files_tempo": 1.12
 }

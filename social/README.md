@@ -38,14 +38,18 @@ node scripts/social/autoposter.mjs daily      # social/daily/<date>.md
 Every 3 hours the comment check also runs `sync`, `collect` (the 6 h and 24 h checkpoints come due there) and
 `plan --breakouts` (a post at 3x+ its account's average goes to the platforms it hasn't been on within 24 h).
 Answer each comment with `reply`, or mark it with `ignore` or `escalate` (billing, refunds, press, schools or companies,
-safety, legal). On a series part (`series_poll` in the list) the reply asks for the vote: "A or B?". Commit `social/`
-after every run.
+safety, legal). Replies sound like a real person running a teen creator account, not a brand (the owner, 2026-12-06,
+about "Counting that as a vote for B... Whichever of A or B gets the most votes decides Part 4": "these aren't right"):
+2-10 words, casual, react to what they said ("B gang 📸 part 4 soon", "say less 👀", "😭 ok but A or B?"). Never "vote
+noted", "thanks for watching", poll rules or links (unless someone asks where to get the app). On a series part
+(`series_poll`), reply to at most 5 votes per post per run and `ignore` the rest as counted. Commit `social/` after
+every run.
 
 ## Volume and timing
 
-Per day: TikTok 3, YouTube Shorts 3, Instagram Reels 2, Facebook Reels 2, LinkedIn 1 once linked (`config.platforms`),
-at least 90 minutes apart, in early morning (06:30-07:30 ET), midday (12:30), after school (15:30-16:30), evening
-(19:30-22:30) and late night (23:30). Slot experiments test the other slots. Ayrshare's limits are far above this
+Per day (the owner asked for more on 2026-12-06): TikTok 5, YouTube Shorts 4, Instagram Reels 3, Facebook Reels 3
+(max 6/5/4/4), LinkedIn 1 once linked (`config.platforms`), at least 90 minutes apart, in early morning (06:30-07:30 ET),
+midday (12:00-12:30), after school (15:30-16:30), evening (19:00-22:30) and late night (23:30). Slot experiments test the other slots. Ayrshare's limits are far above this
 (Instagram 50 posts a day, TikTok 15, YouTube 10 recommended; 300 API calls per 5 minutes). `rank` steps a platform back
 a post a day when its median 48 h views fall by half week on week or posts get rejected (and flags it for the owner),
 and steps it up when 6+ scored posts average 1.2x or better.
@@ -61,7 +65,7 @@ trend ads, each platform's day is a lineup (`config.planner_mix.lineup`; the own
 | 1 | proven |
 | 2 | proven, experiment |
 | 3 | proven, story, experiment |
-| 4+ | proven, story, experiment, experiment, untested, ... |
+| 4+ | proven, story, experiment, experiment, untested, ... (5 on TikTok) |
 
 - proven: a top-third ad (top ads not yet on the platform first; a new variant of it while the original rests).
 - story: a story-series part or a trend explainer, our two best formats.
@@ -83,7 +87,18 @@ Every ad in `ads.json` has a `format`: `story-series` (a story with Unspool insi
 `series` and the A/B `poll`), `trend-explainer` (teach a topic fast, product last), `relatable-rant`, `product-demo`, or
 `direct-pitch` (study problem, then the pitch). `rank` and the reports show results by format. New ads lean towards
 story-series and trend-explainer, with Unspool as a moment inside the story, never the opening pitch. A series part's
-first comment is its poll ("A: ... · B: ... comment A or B"); Ayrshare can't pin comments, so pin it by hand if wanted.
+first comment is its poll ("A: ... · B: ... 👇 most votes picks the next part"), with no link: a link in brackets read like
+a bot and YouTube swallowed the closing bracket into the URL. Ayrshare can't pin comments, so pin it by hand if wanted.
+
+## Tags
+
+Study-content ads use the tag bank's study tags. Every other ad (story series, non-study explainers) carries `topic_tags`
+in `ads.json`: 5 tags that match what the video is about, used on every platform instead of the bank (the owner,
+2026-12-06: his #relationship #cheating tags beat our study tags on The Text, 680 views and 7 comments vs 321 and 323;
+his hypergamy post with #hypergamy #hypergamytok #realatable #foryoupage #fyp did 2,713). The Text uses his set, hypergamy
+his set; the others were each checked with `tag-research.mjs tiktok-volume`. A series reuses its set; a new non-study ad
+gets its own. Tag-setting tests skip topic-tagged posts. `retag` re-creates scheduled posts after an ad's tags change
+(Ayrshare can't edit TikTok or Instagram text): new post first, then the old one is cancelled.
 
 ## Links
 
@@ -113,8 +128,9 @@ sponsored and app posts left out). A format with 3+ videos from 2+ channels is a
 eye (`trend-sheets.py`) and recorded with `classify --kind animated|live-action`. Only animated trends (motion-graphic
 explainers, kinetic text, 2D/3D cartoon stories, whiteboard, screen recordings) become new ads, copied from an existing
 ad folder in `brand/ads/` and following every rule in `brand/ads/README.md`, at most 3 a week. Live-action trends go
-into the weekly filming ideas. The first batch of new trend ads was emailed to the owner for approval; a trend ad posts
-only once `approved` is true in `trend-ads.json`.
+into the weekly filming ideas. The owner approved all ads on 2026-12-06 (`all_ads_approved` in `trend-ads.json`): a new
+ad posts once it passes the checklist, no approval email. Every voice is ElevenLabs, one take, never rebuilt word by word
+(rule 6 in `brand/ads/README.md`); the key is a network secret for api.elevenlabs.io.
 
 ## Hashtag research
 

@@ -12,6 +12,7 @@
 //                          descriptions with the post's code (/go?utm_source=youtube-<code>)
 //   cancel --id ID --why W cancel one of our scheduled posts (kept in the log as "deleted")
 //   retag [--dry] [--platforms a,b]   re-create scheduled posts whose ad now has topic_tags, with those tags
+//   refile --ad ID [--dry]  re-create scheduled posts of an ad whose video file changed (e.g. re-voiced), with the new file
 //   collect                analytics at 6 h, 24 h, 48 h and 7 days per post, scores, breakouts, winners
 //   snapshot               follower/view totals per platform (every run; the last one per day is kept by date)
 //   backfill               analytics for every post on each account (hand posts too), matched to an ad
@@ -1767,6 +1768,46 @@ async function cmdRetag(log, ads) {
   console.log(JSON.stringify(out, null, 1));
 }
 
+// Re-create our scheduled posts of one ad with its current file (pinned to the last pushed commit that changed it), e.g.
+// after a re-voice. Same caption, tags, time and today's first comment; new post first, then the old one is cancelled.
+//   node scripts/social/autoposter.mjs refile --ad <id> [--dry]
+async function cmdRefile(log, ads) {
+  const ad = ads.find((a) => a.id === args.ad);
+  if (!ad) throw new Error(`no ad ${args.ad}`);
+  const sha = pushedShaFor(ad.file);
+  if (!sha) throw new Error(`${ad.file} is not on the pushed branch`);
+  const mediaUrl = `${REPO_RAW}/${sha}/${ad.file}`;
+  const out = [];
+  for (const p of [...log.posts]) {
+    if (p.video !== ad.id || p.variant_id || p.status !== "scheduled" || !p.ayrshare_id || p.video_url === mediaUrl) continue;
+    if (new Date(p.scheduled_for).getTime() < Date.now() + 20 * 60000) { out.push({ platform: p.platform, at: p.scheduled_for, skipped: "goes out within 20 minutes" }); continue; }
+    const body = { post: p.caption, platforms: [p.platform], mediaUrls: [mediaUrl], scheduleDate: p.scheduled_for, idempotencyKey: `unspool-refile-${p.ayrshare_id}`, notes: `autoposter refile ${ad.id}` };
+    if (p.platform !== "twitter") body.firstComment = { comment: firstComment(p.platform, ad) };
+    if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: p.tag_source === "topic" ? p.tags : [...new Set([...(p.tags || []), ...youtubeKeywords(readJson(BANK, null))])].filter((t, i, l) => l.slice(0, i + 1).join(",").length <= 450) };
+    if (p.platform === "instagram") body.instagramOptions = { shareReelsFeed: true };
+    if (p.platform === "facebook") body.faceBookOptions = { reels: true, title: p.title };
+    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public" };
+    if (args.dry) { out.push({ dry: true, platform: p.platform, at: p.scheduled_for, from: p.video_url, to: mediaUrl }); continue; }
+    const check = await api("POST", "/media/urlExists", { mediaUrl }, [p.platform]);
+    if (check.status !== "success") throw new Error(`media URL not reachable: ${check.message || check.statusText}`);
+    const r = await api("POST", "/post", body, [p.platform]);
+    if (!r.id || !(r.status === "scheduled" || r.status === "success")) { out.push({ platform: p.platform, error: r.errors || r.message || r, kept: p.ayrshare_id }); continue; }
+    const d = await api("DELETE", "/post", { id: p.ayrshare_id }, [p.platform]);
+    if (!(d.status === "success" || /deleted/i.test(JSON.stringify(d)))) {
+      await api("DELETE", "/post", { id: r.id }, [p.platform]);
+      out.push({ platform: p.platform, error: `couldn't cancel the old post: ${JSON.stringify(d).slice(0, 200)}`, kept: p.ayrshare_id });
+      continue;
+    }
+    log.posts.push({ ...p, video_url: mediaUrl, ayrshare_id: r.id, status: "scheduled", created_at: nowIso(), refile_of: p.ayrshare_id });
+    Object.assign(p, { status: "deleted", deleted_at: nowIso(), deleted_why: `re-created with the new file as ${r.id}` });
+    for (const q of log.config.queued_ads || []) for (const [pl, id] of Object.entries(q.done || {})) if (id === p.ayrshare_id) q.done[pl] = r.id;
+    out.push({ platform: p.platform, at: p.scheduled_for, old: p.ayrshare_id, new: r.id });
+  }
+  const done = out.filter((o) => o.new);
+  if (done.length) (log.decisions ||= []).push({ at: nowIso(), kind: "post", decision: `re-created ${done.length} scheduled ${ad.id} posts with the new file`, why: args.why || "the ad's file changed" });
+  console.log(JSON.stringify(out, null, 1));
+}
+
 // ---------- main ----------
 async function main() {
   const log = readJson(LOG, defaultLog());
@@ -1812,6 +1853,7 @@ async function main() {
     case "sync": await cmdSync(log); break;
     case "cancel": await cmdCancel(log); break;
     case "retag": await cmdRetag(log, ads); if (args.dry) return; break;
+    case "refile": await cmdRefile(log, ads); if (args.dry) return; break;
     case "collect": await cmdCollect(log); break;
     case "snapshot": await cmdSnapshot(log); break;
     case "comments": await cmdComments(log, ads); return; // read-only
@@ -1844,7 +1886,7 @@ async function main() {
       break;
     }
     default:
-      console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 27).join("\n"));
+      console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 28).join("\n"));
       return;
   }
   if (cmd !== "plan" || !args.dry) {

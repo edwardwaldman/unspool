@@ -7,6 +7,7 @@ canvas { position: absolute; left: 0; top: 0; }
 #ov { position: absolute; inset: 0; font-family: Arc; }
 </style></head>
 <body><canvas id="gl" width="720" height="1280"></canvas><div id="ov"></div>
+<script src="retime.js"></script>
 <script type="module">
 import * as THREE from "./three/three.module.js";
 const DUR = 23.5; window.DUR = DUR;
@@ -245,7 +246,7 @@ const signTex = canvasTex(640, 400, (g) => { g.fillStyle = "#ffffff"; g.fillRect
 const sign = new THREE.Group(); { box(2.7, 1.7, 0.06, M("#ffffff"), 0, 0, 0, sign); const s = new THREE.Mesh(new THREE.PlaneGeometry(2.62, 1.64), new THREE.MeshBasicMaterial({ map: signTex })); s.position.z = 0.04; sign.add(s); }
 
 // ---------------- shots ----------------
-// times come from wt.json (the edited voice): each cut lands just before the line it shows
+// times are in the first voice cut's timeline (each cut lands just before the line it shows); retime.js maps them to the new voice
 const SH = [["poll", 0], ["locker", 1.55], ["nonotes", 3.85], ["exam", 5.62], ["blank", 7.52], ["blank2", 9.33], ["midnight", 10.05], ["bus", 13.41], ["grades", 14.57], ["jaked", 16.39], ["text", 17.49], ["choice", 20.09], ["end", 22.25]];
 const SNAP = 11.3; // the shutter, on "textbook"
 const classroom = (who = []) => { // the exam room: everyone seated behind a desk, facing the front
@@ -327,7 +328,7 @@ const SC = {
 // ---------------- overlay ----------------
 const C = { red: "#ff5a4a", pink: "#ff7ac8", blue: "#5fb8ff", yellow: "#ffd23f", green: "#3df07a" };
 const b = (txt, col) => `<b style="color:${col}">${txt}</b>`;
-// [start, html]: the voice lines, a few words each, key words coloured (starts from wt.json)
+// [start, html]: the voice lines, a few words each, key words coloured (first-cut timeline, mapped by retime.js)
 const CAPS = [
   [0.083, `MOST OF YOU SAID`], [0.876, b("“WALK AWAY.”", C.red)],
   [1.584, `SO YOU SHUT YOUR ${b("LOCKER,", C.yellow)}`], [2.73, `AND WALK RIGHT ${b("PAST HIM.", C.red)}`],
@@ -393,5 +394,16 @@ window.renderAt = (t) => {
     const k = clamp(lt / 0.2); const box2 = document.createElement("div"); box2.style.cssText = `position:absolute;right:52px;top:120px;width:228px;height:469px;border-radius:30px;background:#000;border:5px solid #2a2a2a;box-shadow:0 16px 40px rgba(0,0,0,.55);overflow:hidden;transform:rotate(4deg) scale(${0.7 + 0.3 * outBack(k)});opacity:${clamp(k * 3)}`;
     const cv = phoneTex.userData.c; cv.style.cssText = "width:100%;height:100%;display:block"; box2.appendChild(cv); ov.appendChild(box2); }
 };
+// Re-voiced 2026-12-06 with one clean ElevenLabs take (brand/ads/tools/retime.py writes retime.js): the scenes above
+// are timed to the old voice, so at time t the page shows what the old timeline had at W(t).
+if (window.RETIME) {
+  const A = window.RETIME.anchors, r0 = window.renderAt;
+  const W = (t) => {
+    if (t <= A[0][0]) return t - A[0][0] + A[0][1];
+    for (let k = 1; k < A.length; k++) if (t <= A[k][0]) return A[k - 1][1] + (t - A[k - 1][0]) * (A[k][1] - A[k - 1][1]) / (A[k][0] - A[k - 1][0]);
+    const z = A[A.length - 1]; return t - z[0] + z[1];
+  };
+  window.renderAt = (t) => r0(W(t)); window.DUR = window.RETIME.dur;
+}
 window.renderAt(0); setTimeout(() => (window.ready = true), 80);
 </script></body></html>

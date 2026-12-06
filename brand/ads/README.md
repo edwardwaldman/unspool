@@ -28,6 +28,14 @@ frame by frame (`index.html`), the voiceover script (`lines.json` or `tts.py`) a
    reel cards, first used in rise-and-fall) rather than a new animation. Copy it and its three reel stills
    (`shared/*.jpg`) next to the ad's `index.html` and call `docToReels(lt)` during the beat.
 5. Every ad ends on unspool.cc, and only states facts that can be checked.
+6. **The voice is ElevenLabs, read in one take, never rebuilt word by word.** (The owner, 2026-12-06: the voice
+   "was choppy" in ads whose take had been cut into single words and glued back with the gaps closed, and in the
+   Kokoro-voiced one.) Generate the whole script once with ElevenLabs (the connector's `creative_generate_speech`, or
+   `"engine": "elevenlabs"` in `lines.json` with a key), one take, and keep every sentence as it was read. Allowed
+   edits: cut between sentences inside silence, shorten long pauses between sentences, and speed the whole take up
+   with rubberband (`files_tempo` or `retime.py`, 1.15x at most). Not allowed: dropping or moving words inside a
+   sentence, closing the gaps between words, Kokoro. If ElevenLabs isn't available, don't make the ad: say so.
+   To fit a new take to a finished page, use `tools/retime.py` (see `the-text-part-3`).
 6. **Every ad has a person in it.** Use Maya, the recurring student (`shared/maya-*.png` cut-outs, or the 3D toy in
    `life-of-a-textbook/world.js`), or another real character, never only phones, cards and text.
 7. **Open on a real hook, not a list.** A question, a confession or a story line ("Test tomorrow. Zero notes. Here's
@@ -64,7 +72,9 @@ Everything needed is in `brand/ads/tools/`:
    draws any moment with `window.renderAt(seconds)`). Copy an existing ad as a start.
 3. Voice: `brand/ads/tools/.venv/bin/python brand/ads/tools/vo.py <ad>` → `voice.wav` + `web/tl.json` (line timings).
    `"engine": "elevenlabs"` with an ElevenLabs voice id uses ElevenLabs (real shouting, acting; `eleven_v3` reads tags
-   like `[shouting]`, `[whispers]`, `[laughs]` in the line); without a key it falls back to Kokoro automatically.
+   like `[shouting]`, `[whispers]`, `[laughs]` in the line). Or generate one take with the ElevenLabs connector, cut it
+   per line between sentences (`teen-sleep-clock/edit.py`) and use `"engine": "files"`. Kokoro is not used for ads any
+   more (rule 6).
 4. Sound: a `mix.py` per ad (music + effects under `voice.wav`) → `mix.wav`.
 5. Frames: `node brand/ads/tools/render.mjs <ad> 4` → `<ad>/frames/`.
 6. Video: `bash brand/ads/tools/encode.sh <ad> <name>` → `brand/social/unspool-ad-<name>.mp4` (safe zone) and the

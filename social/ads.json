@@ -906,7 +906,7 @@
    "file": "brand/social/unspool-ad-the-essay-part-3b.mp4",
    "family": "the-essay-part-3b",
    "title": "The Essay · Part 3: he posted my essay with his name on it",
-   "duration_s": 21.5,
+   "duration_s": 23.426,
    "size": "720x1280",
    "caption_short_form": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇",
    "caption_instagram": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
@@ -916,7 +916,7 @@
    "format_why": "The Essay series, part 3",
    "series": "the-essay",
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/the-essay-part-3b",
+   "voice_why": "ElevenLabs voiceover in brand/ads/the-essay-part-3b: one take, re-voiced 2026-12-06 (no word-by-word edit)",
    "poll": "A: report him · B: post the proof. comment A or B",
    "topic_tags": [
     "fakefriends",
@@ -925,7 +925,9 @@
     "school",
     "storytime"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "revoiced_at": "2026-12-06",
+   "elevenlabs_characters": 392
   },
   {
    "id": "the-text-part-1",
@@ -1232,7 +1234,7 @@
    "file": "brand/social/unspool-ad-the-text-part-3.mp4",
    "family": "the-text-part-3",
    "title": "The Text · Part 3: you walked away. Then she texted.",
-   "duration_s": 23.5,
+   "duration_s": 26.609,
    "size": "720x1280",
    "caption_short_form": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇",
    "caption_instagram": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
@@ -1242,7 +1244,7 @@
    "format_why": "The Text series, part 3 (path B, the most-voted path on Part 2)",
    "series": "the-text",
    "voice": "narrated",
-   "voice_why": "ElevenLabs voiceover in brand/ads/the-text-part-3",
+   "voice_why": "ElevenLabs voiceover in brand/ads/the-text-part-3: one take, re-voiced 2026-12-06 (no word-by-word edit)",
    "poll": "A: hear her out · B: leave her on read. comment A or B",
    "trend_ad": true,
    "trend_ad_note": "new trend ad, batch 1: held by the planner until the owner approves it (social/trend-ads.json)",
@@ -1253,14 +1255,16 @@
     "school",
     "girl"
    ],
-   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)",
+   "revoiced_at": "2026-12-06",
+   "elevenlabs_characters": 435
   },
   {
    "id": "teen-sleep-clock",
    "file": "brand/social/unspool-ad-teen-sleep-clock.mp4",
    "family": "teen-sleep-clock",
    "title": "Why Teens Can't Fall Asleep Before 11",
-   "duration_s": 22.177,
+   "duration_s": 23.264,
    "size": "720x1280",
    "caption_short_form": "why you can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics)",
    "caption_instagram": "why teens can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics, 2014) turn your notes into reels at unspool.cc (link in bio)",
@@ -1270,7 +1274,7 @@
    "format_why": "a topic trending right now (the teen body clock), explained in 15 s, built like hypergamy",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover in brand/ads/teen-sleep-clock (local Kokoro voice)",
+   "voice_why": "ElevenLabs voiceover in brand/ads/teen-sleep-clock: one take, re-voiced 2026-12-06 (was the local Kokoro voice)",
    "trend_ad": true,
    "trend_ad_note": "new trend ad, batch 1: held by the planner until the owner approves it (social/trend-ads.json)",
    "topic_tags": [
@@ -1280,7 +1284,9 @@
     "teenagers",
     "sleepschedule"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "revoiced_at": "2026-12-06",
+   "elevenlabs_characters": 385
   },
   {
    "id": "future-girl-recall",

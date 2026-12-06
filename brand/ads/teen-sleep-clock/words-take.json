@@ -1,0 +1,401 @@
+{
+"source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+"words": [
+{
+"text": "Can't",
+"type": "word",
+"start": 0.0,
+"end": 0.24
+},
+{
+"text": "fall",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "asleep",
+"type": "word",
+"start": 0.56,
+"end": 0.8
+},
+{
+"text": "before",
+"type": "word",
+"start": 0.96,
+"end": 1.12
+},
+{
+"text": "eleven?",
+"type": "word",
+"start": 1.24,
+"end": 1.8
+},
+{
+"text": "It's",
+"type": "word",
+"start": 2.0,
+"end": 2.2
+},
+{
+"text": "not",
+"type": "word",
+"start": 2.24,
+"end": 2.4
+},
+{
+"text": "just",
+"type": "word",
+"start": 2.48,
+"end": 2.64
+},
+{
+"text": "your",
+"type": "word",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "phone.",
+"type": "word",
+"start": 2.88,
+"end": 3.28
+},
+{
+"text": "Around",
+"type": "word",
+"start": 3.52,
+"end": 3.84
+},
+{
+"text": "puberty,",
+"type": "word",
+"start": 3.92,
+"end": 4.56
+},
+{
+"text": "your",
+"type": "word",
+"start": 4.64,
+"end": 4.72
+},
+{
+"text": "brain",
+"type": "word",
+"start": 4.84,
+"end": 4.96
+},
+{
+"text": "releases",
+"type": "word",
+"start": 5.04,
+"end": 5.44
+},
+{
+"text": "melatonin",
+"type": "word",
+"start": 5.52,
+"end": 6.08
+},
+{
+"text": "later",
+"type": "word",
+"start": 6.16,
+"end": 6.48
+},
+{
+"text": "at",
+"type": "word",
+"start": 6.56,
+"end": 6.64
+},
+{
+"text": "night.",
+"type": "word",
+"start": 6.8,
+"end": 7.04
+},
+{
+"text": "Your",
+"type": "word",
+"start": 7.28,
+"end": 7.36
+},
+{
+"text": "body",
+"type": "word",
+"start": 7.44,
+"end": 7.6
+},
+{
+"text": "clock",
+"type": "word",
+"start": 7.68,
+"end": 8.0
+},
+{
+"text": "shifts",
+"type": "word",
+"start": 8.12,
+"end": 8.28
+},
+{
+"text": "up",
+"type": "word",
+"start": 8.32,
+"end": 8.4
+},
+{
+"text": "to",
+"type": "word",
+"start": 8.44,
+"end": 8.48
+},
+{
+"text": "two",
+"type": "word",
+"start": 8.64,
+"end": 8.8
+},
+{
+"text": "hours",
+"type": "word",
+"start": 8.88,
+"end": 9.12
+},
+{
+"text": "later.",
+"type": "word",
+"start": 9.2,
+"end": 9.72
+},
+{
+"text": "But",
+"type": "word",
+"start": 9.84,
+"end": 9.92
+},
+{
+"text": "teens",
+"type": "word",
+"start": 10.0,
+"end": 10.32
+},
+{
+"text": "still",
+"type": "word",
+"start": 10.48,
+"end": 10.64
+},
+{
+"text": "need",
+"type": "word",
+"start": 10.72,
+"end": 10.88
+},
+{
+"text": "about",
+"type": "word",
+"start": 11.04,
+"end": 11.2
+},
+{
+"text": "nine",
+"type": "word",
+"start": 11.28,
+"end": 11.52
+},
+{
+"text": "hours.",
+"type": "word",
+"start": 11.6,
+"end": 12.24
+},
+{
+"text": "So",
+"type": "word",
+"start": 12.36,
+"end": 12.48
+},
+{
+"text": "pediatricians",
+"type": "word",
+"start": 12.64,
+"end": 13.36
+},
+{
+"text": "say",
+"type": "word",
+"start": 13.48,
+"end": 13.6
+},
+{
+"text": "school",
+"type": "word",
+"start": 13.68,
+"end": 14.0
+},
+{
+"text": "shouldn't",
+"type": "word",
+"start": 14.08,
+"end": 14.36
+},
+{
+"text": "start",
+"type": "word",
+"start": 14.4,
+"end": 14.72
+},
+{
+"text": "before",
+"type": "word",
+"start": 14.88,
+"end": 15.04
+},
+{
+"text": "eight",
+"type": "word",
+"start": 15.12,
+"end": 15.2
+},
+{
+"text": "thirty.",
+"type": "word",
+"start": 15.36,
+"end": 16.08
+},
+{
+"text": "You",
+"type": "word",
+"start": 16.16,
+"end": 16.24
+},
+{
+"text": "just",
+"type": "word",
+"start": 16.32,
+"end": 16.4
+},
+{
+"text": "learned",
+"type": "word",
+"start": 16.48,
+"end": 16.68
+},
+{
+"text": "that",
+"type": "word",
+"start": 16.72,
+"end": 16.88
+},
+{
+"text": "in",
+"type": "word",
+"start": 17.0,
+"end": 17.12
+},
+{
+"text": "fifteen",
+"type": "word",
+"start": 17.16,
+"end": 17.52
+},
+{
+"text": "seconds.",
+"type": "word",
+"start": 17.68,
+"end": 18.48
+},
+{
+"text": "Turn",
+"type": "word",
+"start": 18.6,
+"end": 18.72
+},
+{
+"text": "any",
+"type": "word",
+"start": 18.8,
+"end": 19.04
+},
+{
+"text": "page",
+"type": "word",
+"start": 19.12,
+"end": 19.44
+},
+{
+"text": "into",
+"type": "word",
+"start": 19.56,
+"end": 19.68
+},
+{
+"text": "reels,",
+"type": "word",
+"start": 19.76,
+"end": 20.32
+},
+{
+"text": "with",
+"type": "word",
+"start": 20.4,
+"end": 20.48
+},
+{
+"text": "Unspool.",
+"type": "word",
+"start": 20.6,
+"end": 21.36
+},
+{
+"text": "Try",
+"type": "word",
+"start": 21.44,
+"end": 21.52
+},
+{
+"text": "it",
+"type": "word",
+"start": 21.6,
+"end": 21.68
+},
+{
+"text": "free,",
+"type": "word",
+"start": 21.8,
+"end": 22.16
+},
+{
+"text": "at",
+"type": "word",
+"start": 22.24,
+"end": 22.32
+},
+{
+"text": "unspool",
+"type": "word",
+"start": 22.44,
+"end": 22.88
+},
+{
+"text": "dot",
+"type": "word",
+"start": 22.96,
+"end": 23.04
+},
+{
+"text": "c",
+"type": "word",
+"start": 23.2,
+"end": 23.36
+},
+{
+"text": "c.",
+"type": "word",
+"start": 23.48,
+"end": 23.84
+}
+]
+}

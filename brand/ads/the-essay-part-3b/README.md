@@ -17,9 +17,13 @@ the night before, shown as the standard snap-a-page beat), and it ends on an unr
 | 18.75 | hallway, you between Jake and the teacher; A/B cards | Report him, or post the proof? |
 | 20.35 | sign: Made with UNSPOOL.CC | (follow for part 4) |
 
-- Voice: ElevenLabs eleven_v4, "Teke — Documentary Narrator", one take (`voice-take.mp3`). `edit.py` rebuilds it word by
-  word from the transcript (`words-take.json`): drops "in front of the whole class", "and she says" and "after class",
-  closes the gaps, then 1.2x without changing pitch (`vo.wav`, timings in `wt.json`).
+- Voice (re-voiced 2026-12-06): ElevenLabs eleven_v4, "Teke — Documentary Narrator", one take of the final script
+  (`voice-take.mp3`, 392 characters, word times in `words-take.json`). The first cut rebuilt a longer take word by word
+  (dropping phrases and closing the gaps) and the owner said the voice was choppy; the new take is the script as it
+  airs, read once. `brand/ads/tools/retime.py` only shortens pauses between sentences and speeds it up 1.12x with
+  rubberband; the ad grew from 21.5 s to about 23.4 s. The table's times are the old timeline; `retime.json` maps them
+  to the new voice (page: `web/retime.js`; `mix.py`: `R()`). The mix is now loudness-normalised to -14 LUFS.
 - Music: `mix.py` (the Part 2 bed, re-timed; no hits in the first five seconds so the opening stays calm).
 - Teen audience: no violence, nothing sexual, no swearing. No product claims beyond "you made reels on unspool.cc".
-- Render: `node brand/ads/tools/render-fresh.mjs <dir> 6 --gl`, then `bash brand/ads/tools/encode.sh <dir> the-essay-part-3b`.
+- Render: `brand/ads/tools/.venv/bin/python brand/ads/tools/retime.py <dir> <dir> && brand/ads/tools/.venv/bin/python <dir>/mix.py <dir>`,
+  then `node brand/ads/tools/render-fresh.mjs <dir> 4 30 --gl` and `bash brand/ads/tools/encode.sh <dir> the-essay-part-3b`.

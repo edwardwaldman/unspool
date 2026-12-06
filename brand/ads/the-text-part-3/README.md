@@ -24,12 +24,13 @@ notifications ("Mia ❤️", "jake") and the same three chem reels.
 | 20.09 | hallway, Mia waiting by the lockers; A HEAR HER OUT / B LEAVE HER ON READ, COMMENT A OR B | (20.14) Do you hear her out... or leave her on read? |
 | 22.25 | sign: Made with UNSPOOL.CC, FOLLOW FOR PART 4 | (none) |
 
-- Voice: ElevenLabs eleven_v4, "Teke — Documentary Narrator" (`QlCjkPJUp6HlitA0KpSD`), one take of the whole script
-  (`voice-take.mp3`, 435 characters, "unspool dot c c", "an A", "a D"). Word timings (`words-take.json`) come from the
-  take's transcript (eleven_scribe_v1 on the same flow). `edit.py` rebuilds it word by word: closes the gaps inside each
-  phrase, trims the silence the take's timings run on after the last word of a phrase, short pauses between phrases,
-  then 1.2x without changing pitch (`vo.wav`, also kept as `voice-tight.mp3`; timings in `wt.json`, which the captions
-  use). Nothing is cut or re-voiced. "an A" was checked separately on the phones (it is said "ay", not "uh").
+- Voice (re-voiced 2026-12-06): ElevenLabs eleven_v4, "Teke — Documentary Narrator" (`QlCjkPJUp6HlitA0KpSD`), one take
+  of the whole script (`voice-take.mp3`, 435 characters, "unspool dot c c", "an A", "a D"; word times from the take in
+  `words-take.json`). The first cut rebuilt the take word by word and the owner said the voice was choppy, so now every
+  sentence stays as it was read: `brand/ads/tools/retime.py` only shortens the pauses between sentences (to 0.22 s, cut
+  inside silence) and speeds the take up 1.12x with rubberband. The ad grew from 23.5 s to about 26.6 s; the times in the
+  table above are the old timeline, and `retime.json` maps them to the new voice (the page reads `web/retime.js`,
+  `mix.py` moves every effect with `R()`).
 - Music: `mix.py`, the template's bed re-timed (D minor drone, clock tick, heartbeat), plus a locker clank, sub hits on
   "no notes", "the chem final", "blank page", "Jake gets a D", "can we talk?" and the choice, a paper swish when the tests
   land, the shutter click, a bright lift on "unspool dot c c" carried over the bus, a chime on your A, two phone buzzes for
@@ -37,7 +38,7 @@ notifications ("Mia ❤️", "jake") and the same three chem reels.
 - Teen audience: no violence, nothing sexual, no swearing; the betrayal stays a text and a bad grade.
 - Claims: the only product claim is "you turned your textbook into reels on unspool.cc" (snap a page → reels on the phone).
   The A and the D are story, not results anyone is promised.
-- Build: `cd brand/ads/the-text-part-3 && ../tools/.venv/bin/python edit.py 1.2 && ../tools/.venv/bin/python mix.py`, then
+- Build: `D=brand/ads/the-text-part-3; brand/ads/tools/.venv/bin/python brand/ads/tools/retime.py $D $D && brand/ads/tools/.venv/bin/python $D/mix.py $D`, then
   `node brand/ads/tools/render-fresh.mjs brand/ads/the-text-part-3 6 --gl` and
   `bash brand/ads/tools/encode.sh brand/ads/the-text-part-3 the-text-part-3` (→ `brand/social/unspool-ad-the-text-part-3.mp4`
   and the full-frame copy in `brand/social/full-frame/`).
