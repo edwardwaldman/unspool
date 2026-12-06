@@ -1,0 +1,19 @@
+{
+"engine": "files",
+"files_tempo": 1.2,
+"voice": "QlCjkPJUp6HlitA0KpSD",
+"lead": 0.15,
+"tail": 0,
+"gap": 0.1,
+"lines": [
+["hook", "Why rereading your notes doesn't stick.", 0.16],
+["setup", "Students read short passages, then either reread them, or wrote down everything they could remember.", 0.1],
+["five", "Five minutes later, rereading won.", 0.1],
+["week", "But one week later, testing won. Fifty-six percent, to forty-two.", 0.1, "But one week later, testing won. 56% to 42%."],
+["so", "So close your notes, and quiz yourself.", 0.2, "So close your notes and quiz yourself."],
+["learned", "You just learned that in fifteen seconds.", 0.15, "You just learned that in 15 seconds."],
+["reels", "Snap a page, and Unspool turns it into reels that end with a quiz.", 0.9, "Snap a page and Unspool turns it into reels that end with a quiz."],
+["cta", "Try it free, at unspool dot c c.", 0.1, "Try it free at unspool.cc"],
+["end", "", 1.2]
+]
+}
