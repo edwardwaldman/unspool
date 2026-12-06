@@ -1264,7 +1264,7 @@ async function cmdSync(log) {
       // the owner panel matches visits to posts by this time, so take Ayrshare's publish time when it gives one
       p.posted_at = p.posted_at || pi.publishDate || pi.created || h.publishDate || p.scheduled_for;
       p.social_id = pi.id || p.social_id || null;
-      p.url = pi.postUrl || p.url || null;
+      p.url = (pi.postUrl || p.url || "").replace("/@@", "/@") || null; // Ayrshare sends TikTok links as /@@handle
     } else if (h.status === "error") {
       p.status = "error";
       p.error = h.errors || pi;
