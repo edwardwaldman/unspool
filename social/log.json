@@ -105,7 +105,7 @@
    "top": 0.6,
    "untested": 0.25,
    "experiment": 0.15,
-   "note": "On since 2026-12-06 (owner said go): ~60% top-third ads, ~25% untested ads, ~15% experiments (one variable changed); no ad repeats on a platform within 30 days. Ranking comes from social/ad-ranking.json (rank command)."
+   "note": "On since 2026-12-06 (owner said go): ~60% top-third ads, ~25% untested ads, ~15% experiments (one variable changed); the same file never runs twice on a platform within 14 days, a top ad may return after 10 days as a new variant. Ranking comes from social/ad-ranking.json (rank command)."
   },
   "slot_groups": {
    "early_morning": [

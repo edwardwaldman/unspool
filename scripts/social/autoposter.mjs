@@ -552,8 +552,15 @@ async function cmdStatus(log, bank) {
 // The owner, 2026-12-06: voiceless ads don't work. Only ads with a voiceover are planned; ads.json marks each one
 // narrated, demo_only (silent hook, only the demo reel talks) or none. An ad without the field (an owner upload) is allowed.
 const VOICELESS = new Set(["none", "demo_only"]);
+// New trend ads (social/trend-ads.json) only post once approved: the first batch needs the owner's "approve"; after a
+// batch has been approved (first_batch_approved), later ads that pass the checklist may post (owner, 2026-12-06).
+function trendAdOk(tj, t) {
+  return Boolean(t.checklist_ok && t.status !== "retired" && (t.approved || (tj.first_batch_approved && t.batch !== 1)));
+}
 async function cmdPlan(log, bank, allAds, ranking) {
-  const ads = allAds.filter((a) => !VOICELESS.has(a.voice));
+  const tj = readJson(TREND_ADS, { ads: [] });
+  const held = new Set((tj.ads || []).filter((t) => !trendAdOk(tj, t)).map((t) => t.ad));
+  const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !held.has(a.id));
   const cfg = log.config;
   const date = args.date || tzParts(new Date()).date;
   const only = args.platforms ? String(args.platforms).split(",") : null;
@@ -578,7 +585,7 @@ async function cmdPlan(log, bank, allAds, ranking) {
     const taken = new Set(already.map((p) => p.video));
     const useMix = cfg.planner_mix?.enabled || breakoutsOnly;
     const breakouts = (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && !(b.pushed || []).includes(platform));
-    const trendAds = (readJson(TREND_ADS, { ads: [] }).ads || []).filter((t) => t.approved && t.checklist_ok && t.status !== "retired");
+    const trendAds = (tj.ads || []).filter((t) => trendAdOk(tj, t));
     const queued = breakoutsOnly ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && !(q.done || {})[platform]);
     const picks = useMix
       ? chooseMix(log, ads, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued })
@@ -1377,7 +1384,7 @@ function cmdReport(log) {
     needs.push("Instagram is still linked with Instagram Login (Ayrshare code 514 on the music check; hashtag search answers 380), so the Instagram tag bank can't be built from real Reels. Fix: in Ayrshare > Social Accounts, unlink Instagram, open the gear on the Instagram card and turn Instagram Login OFF, then link again and pick the Unspool Facebook Page (the Page must be linked to @unspoolcc in Meta Business Suite).");
   for (const d of (log.decisions || []).filter((x) => x.needs_owner && new Date(x.at) >= start)) needs.push(`${d.decision}: ${d.why}`);
   const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
-  if (ta.some((t) => !t.approved)) needs.push(`New trend ads waiting for your approval: ${ta.filter((t) => !t.approved).map((t) => t.ad).join(", ")} (reply "approve" in the session or in the scheduled task's prompt).`);
+  if (ta.some((t) => !t.approved && t.batch === 1)) needs.push(`New trend ads waiting for your approval: ${ta.filter((t) => !t.approved && t.batch === 1).map((t) => t.ad).join(", ")} (reply "approve" in the session or in the scheduled task's prompt).`);
   for (const p of failed) needs.push(`Failed post ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`);
   const bankAge = readJson(BANK, {}).checked_on;
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -1465,7 +1472,8 @@ function extraSections(log, ads, since) {
   const thr = rk?.throttle ? Object.entries(rk.throttle).map(([pl, x]) => `${pl}: ${x.throttled ? "THROTTLING SIGNS" : "no signs"} (median views/post ${x.median_views_last7 ?? "n/a"} vs ${x.median_views_prev7 ?? "n/a"} the week before over ${x.scored_last7}/${x.scored_prev7} scored posts; ${x.rejected_3d} rejected in 3 days)`) : ["Not checked yet (runs with rank)."];
   const rw = Object.entries(runway(log, ads)).map(([pl, x]) => `${pl}${x.enabled ? "" : " (off)"}: ${x.fresh_ads} ads never shown there + ${x.fresh_variants} variants = ${x.days_of_fresh} days at ${x.per_day}/day; library ${x.usable_ads} ads vs ${x.needed_for_14_day_rule} needed for the 14-day rule (${x.covers_14_day_rule ? "covered" : "NOT covered"})`);
   const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
-  const trendAds = ta.map((t) => `${t.ad} (${t.trend}): ${t.approved ? (log.posts.some((p) => p.video === t.ad && p.status === "posted") ? "posted" : "approved, queued") : "waiting for your approval"} · hook "${t.hook}" · ${t.file_url || t.file}`);
+  const tjAll = readJson(TREND_ADS, { ads: [] });
+  const trendAds = ta.map((t) => `${t.ad} (${t.trend}): ${trendAdOk(tjAll, t) ? (log.posts.some((p) => p.video === t.ad && p.status === "posted") ? "posted" : t.approved ? "approved, queued" : "passed the checklist, queued (batch already approved)") : t.checklist_ok ? "waiting for your approval" : "failed the checklist, held"} · hook "${t.hook}" · ${t.file_url || t.file}`);
   const ideaFiles = existsSync(path.join(ROOT, "social/ideas")) ? readdirSync(path.join(ROOT, "social/ideas")).filter((f) => f.endsWith(".md")).sort() : [];
   const ideasMd = ideaFiles.length ? readFileSync(path.join(ROOT, "social/ideas", ideaFiles[ideaFiles.length - 1]), "utf8") : "";
   const escH = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");

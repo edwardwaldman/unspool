@@ -1,0 +1,55 @@
+{
+ "note": "New ads made from trends (scripts/social/autoposter.mjs reads this). An ad posts only when trendAdOk: checklist_ok and approved (batch 1 needs the owner's \"approve\"); once first_batch_approved is true, later batches that pass the checklist may post. Animated trends only (owner, 2026-12-06); at most 3 new ads a week.",
+ "first_batch_approved": false,
+ "ads": [
+  {
+   "ad": "the-text-part-3",
+   "batch": 1,
+   "status": "rendering",
+   "format": "story-series",
+   "series": "the-text",
+   "trend": "animated_story",
+   "trend_file": "social/trends/2026-12-06-animated.json",
+   "trend_why": "animated school stories (3D/Roblox-style and cartoon, narrated) are the biggest animated format in the last 30 days: 75 organic Shorts from 67 channels at 50K+ views, median 587,492; our own story-series ads score 1.14x our average",
+   "series_basis": "The Text · Part 2 asked A: hear them out or B: walk past them; the votes in its comments were 9 for B and 0 for A, so Part 3 follows path B",
+   "sources": [
+    { "url": "https://www.youtube.com/shorts/fMPE-tuDKLQ", "title": "GTA 6 comes out but you have school tomorrow", "channel": "Mashles", "views": 48823980, "posted": "2026-11-18" },
+    { "url": "https://www.youtube.com/shorts/AH2McObvyys", "title": "Roblox Bacon late for school", "channel": "FURYxEditz0", "views": 17544524, "posted": "2026-11-29" },
+    { "url": "https://www.youtube.com/shorts/6rUdEJIoPjE", "title": "Childhood friend vs Popular girl", "channel": "YourNoobDude", "views": 5362633, "posted": "2026-11-18" },
+    { "url": "https://www.youtube.com/shorts/92exwiGXeUc", "title": "POV: the kind popular girl makes everyone's school day better", "channel": "Art Journal Comics", "views": 5063791, "posted": "2026-11-16" }
+   ],
+   "copied": "the format only (a narrated animated school story); our own characters, script, voice and visuals",
+   "hook": null,
+   "poll": "A: hear her out · B: leave her on read. comment A or B",
+   "file": "brand/social/unspool-ad-the-text-part-3.mp4",
+   "file_url": null,
+   "checklist_ok": false,
+   "approved": false,
+   "elevenlabs_characters": null
+  },
+  {
+   "ad": "teen-sleep-clock",
+   "batch": 1,
+   "status": "rendering",
+   "format": "trend-explainer",
+   "series": null,
+   "trend": "animated_explainer",
+   "trend_file": "social/trends/2026-12-06-animated.json",
+   "trend_why": "animated 'learn it fast' explainers: 66 organic Shorts from 56 channels at 50K+ views in the last 30 days, median 330,297; the teen body clock is one of the topics doing best right now (sources below); our trend-explainer (hypergamy) scores 2.52x our average",
+   "sources": [
+    { "url": "https://www.youtube.com/shorts/bvWks_ubEEo", "title": "The Truth About Lazy Teenagers", "channel": "Brain Related", "views": 7064355, "posted": "2026-11-13" },
+    { "url": "https://www.youtube.com/shorts/CxusmJPLMh4", "title": "Why You Can't Wake Up for School", "channel": "Brain Related", "views": 1345720, "posted": "2026-11-28" },
+    { "url": "https://www.youtube.com/shorts/i9FwFgH116Y", "title": "Your Age Reveals Your Perfect Bedtime!", "channel": "Mind Secrets", "views": 1183178, "posted": "2026-11-17" },
+    { "url": "https://www.youtube.com/shorts/bJ0JV4cog-A", "title": "You're Not Lazy, Your Body Clock Is Late", "channel": "WiseBlox", "views": 351291, "posted": "2026-11-19" }
+   ],
+   "facts_source": "American Academy of Pediatrics policy statement, School Start Times for Adolescents, Pediatrics 2014;134(3):642-649",
+   "copied": "the format only (one question answered fast over motion graphics, narrated); our own script, voice and visuals",
+   "hook": null,
+   "file": "brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "file_url": null,
+   "checklist_ok": false,
+   "approved": false,
+   "elevenlabs_characters": null
+  }
+ ]
+}
