@@ -76,7 +76,18 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
   // Free accounts: reel 1, then one more every hour (the drip). Only playable reels get scripts and audio.
   const limit = freeReelLimit(doc, viewer, { reelRows: rows.length });
   // Owner test mode: only the reels made so far are playable; the rest wait for "Make next reel".
-  const playable = doc.test_mode ? Math.min(limit.playable, doc.credit_reels ?? 1) : limit.playable;
+  // The plan's reels are saved a moment before they're paid for (savePlanAndFund), and in that gap credit_reels is still
+  // empty, so every reel read as locked: the loading screen dropped out and the paywall (the sign-up box when signed
+  // out) slid up over it. Reel 1 is funded for anyone whose document got this far, so it waits as "being made" instead.
+  // A failed funding settles the document as ready, which locks it again; recent documents only, so a job that died
+  // in that gap can't leave reel 1 spinning forever.
+  const funding =
+    doc.credit_reels == null &&
+    !doc.unlocked &&
+    !doc.test_mode &&
+    (doc.status === "planning" || doc.status === "scripting") &&
+    Date.now() - Date.parse(doc.created_at) < 10 * 60_000;
+  const playable = doc.test_mode ? Math.min(limit.playable, doc.credit_reels ?? 1) : funding ? Math.max(limit.playable, 1) : limit.playable;
   const nextFreeAt = limit.nextFreeAt;
 
   if (opts.heal) await healIfStuck(doc, rows, playable);

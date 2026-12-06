@@ -290,7 +290,10 @@ export function Feed({
   useEffect(() => {
     const r = active?.reel;
     const sid = active?.spool?.id ?? "";
-    if (r?.locked && !dismissedPaywall.current.has(r.id) && !paywalledBefore(sid)) {
+    // Never for reel 1 while its document is still being made: a locked reel 1 there is the moment before it's paid
+    // for, not someone swiping onto a reel they haven't unlocked.
+    const stillMaking = r?.index === 1 && active?.spool?.status !== "ready" && active?.spool?.status !== "failed";
+    if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id) && !paywalledBefore(sid)) {
       const t = setTimeout(() => {
         markPaywalled(sid);
         setPaywallFor(index);
