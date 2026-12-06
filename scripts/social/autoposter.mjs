@@ -1409,6 +1409,15 @@ const OWN = ["unspoolcc", "unspoolccads", "@unspoolcc", "unspool", "unspool.cc"]
 // Each comment carries `series_poll` when its post is a part of a story series: the reply then asks for the vote
 // ("A or B?") so people come back for the next part (the owner, 2026-12-06). `taking_off` marks posts flagged as
 // breakouts in the last 24 h: answer those first.
+//
+// An ad that ends on "comment REELS if you want it" (ads.json comment_keyword) promised the app to whoever comments the
+// word, so a comment carrying it gets `keyword_ask`: the word and the link to give (tagged /go link where links work,
+// else unspool.cc). The reply itself is a few casual words around that link, written fresh each time.
+function keywordAsk(ad, platform, text) {
+  const kw = ad?.comment_keyword;
+  if (!kw || !new RegExp(`\\b${kw.replace(/\W/g, "")}\\b`, "i").test(text)) return undefined;
+  return { keyword: kw, link: LINK_PLATFORMS.has(platform) ? goLink(platform) : "unspool.cc" };
+}
 async function cmdComments(log, ads = []) {
   const days = Number(args.days || 14);
   const adById = Object.fromEntries(ads.map((a) => [a.id, a]));
@@ -1442,6 +1451,7 @@ async function cmdComments(log, ads = []) {
           platform: t.platform, comment_id: id, parent_id: parent || null, video_id: c.videoId || null, post: t.post, post_url: t.url, ad: t.video,
           author: c.username || c.userName || c.displayName || c.from?.name || "", text: c.comment || c.text || "", created: c.created, likes: c.likeCount ?? c.likes ?? 0,
           series_poll: adById[t.video]?.series ? adById[t.video].poll || null : null, taking_off: hot.has(t.post) || undefined,
+          keyword_ask: keywordAsk(adById[t.video], t.platform, c.comment || c.text || ""),
         });
       }
       for (const rp of c.replies || []) walk(rp, id);

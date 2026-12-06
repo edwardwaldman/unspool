@@ -42,8 +42,10 @@ safety, legal). Replies sound like a real person running a teen creator account,
 about "Counting that as a vote for B... Whichever of A or B gets the most votes decides Part 4": "these aren't right"):
 2-10 words, casual, react to what they said ("B gang 📸 part 4 soon", "say less 👀", "😭 ok but A or B?"). Never "vote
 noted", "thanks for watching", poll rules or links (unless someone asks where to get the app). On a series part
-(`series_poll`), reply to at most 5 votes per post per run and `ignore` the rest as counted. Commit `social/` after
-every run.
+(`series_poll`), reply to at most 5 votes per post per run and `ignore` the rest as counted. An ad with
+`comment_keyword` in ads.json (Every Student's Problem: "comment REELS if you want it") promised the app to whoever
+comments that word: those comments carry `keyword_ask` and always get a reply, a few fresh casual words ending in its
+`link` ("say less 👉 unspool.cc"; the tagged /go link on YouTube and Facebook). Commit `social/` after every run.
 
 ## Volume and timing
 
