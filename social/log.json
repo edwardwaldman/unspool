@@ -1,0 +1,1012 @@
+{
+ "note": "State for scripts/social/autoposter.mjs. One entry per platform post. Edited by the script; safe to read.",
+ "config": {
+  "timezone": "America/New_York",
+  "slots": [
+   "07:30",
+   "12:30",
+   "16:00",
+   "18:30",
+   "20:30"
+  ],
+  "platforms": {
+   "tiktok": {
+    "enabled": true,
+    "per_day": 2,
+    "default_slots": [
+     "16:00",
+     "20:30"
+    ],
+    "tag_source": "tiktok"
+   },
+   "instagram": {
+    "enabled": true,
+    "per_day": 2,
+    "default_slots": [
+     "12:30",
+     "18:30"
+    ],
+    "tag_source": "instagram"
+   },
+   "youtube": {
+    "enabled": true,
+    "per_day": 2,
+    "default_slots": [
+     "16:00",
+     "20:30"
+    ],
+    "tag_source": "youtube"
+   },
+   "facebook": {
+    "enabled": true,
+    "per_day": 1,
+    "default_slots": [
+     "18:30"
+    ],
+    "tag_source": "instagram"
+   },
+   "twitter": {
+    "enabled": false,
+    "per_day": 1,
+    "default_slots": [
+     "12:30"
+    ],
+    "tag_source": "tiktok",
+    "disabled_reason": "X check failed: 416 Your X Developer account has no API credits. Purchase credits at https://console.x.com (Billing → Credits). Even $5 is enough for hundreds of API calls."
+   }
+  },
+  "repost_cooldown_days": 30,
+  "family_cooldown_days": 7,
+  "score_after_hours": 48,
+  "experiment_share_after_explore": 0.25,
+  "explore_until_scored": 10
+ },
+ "champions": {
+  "tiktok": {
+   "hook": "caption",
+   "length": "standard",
+   "tag_count": 4,
+   "tag_set": "top",
+   "description": "cta"
+  },
+  "instagram": {
+   "hook": "caption",
+   "length": "standard",
+   "tag_count": 4,
+   "tag_set": "top",
+   "description": "cta"
+  },
+  "youtube": {
+   "hook": "title",
+   "length": "standard",
+   "tag_count": 4,
+   "tag_set": "top",
+   "description": "cta"
+  },
+  "facebook": {
+   "hook": "caption",
+   "length": "standard",
+   "tag_count": 4,
+   "tag_set": "top",
+   "description": "cta"
+  }
+ },
+ "dropped": {},
+ "manual_history": {
+  "note": "Ads posted by hand in the last 30 days, matched from each account's post history by caption text and video length (Ayrshare /history/<platform>, checked 2026-12-06). Matching is approximate, so every likely match is excluded on every platform until 30 days after it was posted.",
+  "exclusions": [
+   {
+    "ad": "the-text-part-2-slap",
+    "posted": "2026-11-27T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok video length 62.9 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "the-essay-part-2-angry",
+    "posted": "2026-11-26T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok video length 20.0 s matches several ads (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "the-essay-part-2",
+    "posted": "2026-11-26T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok video length 20.0 s matches several ads (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "what-would-you-do",
+    "posted": "2026-11-26T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok video length 20.0 s matches several ads (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "what-would-you-do",
+    "posted": "2026-11-23T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption (homeboy) and length 49.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "what-would-you-do-hook2",
+    "posted": "2026-11-23T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption (homeboy) and length 49.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "what-would-you-do-hook3",
+    "posted": "2026-11-23T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption (homeboy) and length 49.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "life-of-a-textbook",
+    "posted": "2026-11-23T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption (homeboy) and length 49.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "the-text-part-2",
+    "posted": "2026-11-22T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok video length 27.3 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "why-do-you-suck-at-tests",
+    "posted": "2026-11-17T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 15.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "corporate-training",
+    "posted": "2026-11-17T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 15.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "pdf-to-reels",
+    "posted": "2026-11-17T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 15.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "pov",
+    "posted": "2026-11-14T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 33.9 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "why-do-you-suck-at-tests",
+    "posted": "2026-11-14T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 33.9 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "final-tomorrow",
+    "posted": "2026-11-12T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok length 29.1 s matches several ads (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "good-reel",
+    "posted": "2026-11-12T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok length 29.1 s matches several ads (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "highlighted",
+    "posted": "2026-11-12T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok length 29.1 s matches several ads (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "reread-vs-tested",
+    "posted": "2026-11-12T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok length 29.1 s matches several ads (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "doubles-every-3-seconds",
+    "posted": "2026-11-09T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok length 33.3 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "finals-pov",
+    "posted": "2026-11-09T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok length 33.3 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "why-everyone-does-better",
+    "posted": "2026-11-08T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 24.5 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "hypergamy",
+    "posted": "2026-11-08T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 24.5 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "make-your-scroll-count",
+    "posted": "2026-11-08T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 24.5 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "penguin",
+    "posted": "2026-11-08T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 24.5 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "perfect-notes",
+    "posted": "2026-11-08T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok caption and length 24.5 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "cant-explain",
+    "posted": "2026-11-07T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "TikTok length 24.1 s (posted by hand before the autoposter; applied to every platform to be safe)"
+   },
+   {
+    "ad": "first-day-at-unspool",
+    "posted": "2026-11-22T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "Instagram caption \"his finger slipped...\""
+   },
+   {
+    "ad": "the-text-part-2-long",
+    "posted": "2026-11-27T12:00:00Z",
+    "platforms": [
+     "all"
+    ],
+    "evidence": "Instagram/YouTube \"The Text\" posts on Nov 27 (same family)"
+   }
+  ]
+ },
+ "posts": [
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-06T21:00:00Z",
+   "video": "spool-skit",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c31776327513c67ad44c89b3b687ba77ad233633/brand/social/unspool-ad-spool-skit.mp4",
+   "caption": "8 hours till the final and he hasn't opened the book 😭 turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "status": "scheduled",
+   "ayrshare_id": "pR4d14n2DmxIa1rOgIcW",
+   "created_at": "2026-12-06T07:44:57.171Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "20:30",
+   "scheduled_for": "2026-12-07T01:30:00Z",
+   "video": "type-a-topic",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c31776327513c67ad44c89b3b687ba77ad233633/brand/social/unspool-ad-type-a-topic.mp4",
+   "caption": "test tomorrow. zero notes. here's what I did 😮‍💨 turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "status": "scheduled",
+   "ayrshare_id": "DtBfmqHc5gsGuAD3n9Fl",
+   "created_at": "2026-12-06T07:44:58.390Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-06T17:30:00Z",
+   "video": "snap-a-page",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c31776327513c67ad44c89b3b687ba77ad233633/brand/social/unspool-ad-snap-a-page.mp4",
+   "caption": "snap a photo of any page and get study reels with a quiz 📸 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "status": "scheduled",
+   "ayrshare_id": "87pbjPWIg3DXQNtY3740",
+   "created_at": "2026-12-06T07:44:59.352Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "18:30",
+   "scheduled_for": "2026-12-06T23:30:00Z",
+   "video": "all-nighter",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c31776327513c67ad44c89b3b687ba77ad233633/brand/social/unspool-ad-all-nighter.mp4",
+   "caption": "pulled an all-nighter and still blanked on the test 😵 sleep + quick quizzes beat it. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "status": "scheduled",
+   "ayrshare_id": "QZm5QPiIu90XMdNuDSzD",
+   "created_at": "2026-12-06T07:45:00.354Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-06T21:00:00Z",
+   "video": "dont-wanna-read",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c31776327513c67ad44c89b3b687ba77ad233633/brand/social/unspool-ad-dont-wanna-read.mp4",
+   "caption": "no because why did nobody tell me this sooner 😭 would you rather read or watch it?\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #studymotivation #students",
+   "title": "Oh You Don’t Wanna Read All That??",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "students"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "status": "scheduled",
+   "ayrshare_id": "DY7afSiNgnXDFqYDYR1R",
+   "created_at": "2026-12-06T07:45:01.176Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "20:30",
+   "scheduled_for": "2026-12-07T01:30:00Z",
+   "video": "same-textbook",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c31776327513c67ad44c89b3b687ba77ad233633/brand/social/unspool-ad-same-textbook.mp4",
+   "caption": "same textbook. different night. 👀\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #studymotivation #students",
+   "title": "Same Textbook. Different Night.",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "students"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "status": "scheduled",
+   "ayrshare_id": "lfgjvWkhH7P6nA4sZJCX",
+   "created_at": "2026-12-06T07:45:02.165Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "18:30",
+   "scheduled_for": "2026-12-06T23:30:00Z",
+   "video": "stock-market",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c31776327513c67ad44c89b3b687ba77ad233633/brand/social/unspool-ad-stock-market.mp4",
+   "caption": "how does the stock market actually work? explained in under a minute 📈\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #college #collegehacks",
+   "title": "how the stock market ACTUALLY works 📈",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "status": "scheduled",
+   "ayrshare_id": "GXQzeCXhfhCcZKoBkYKx",
+   "created_at": "2026-12-06T07:45:03.346Z"
+  }
+ ],
+ "comments": {
+  "handled": [
+   {
+    "platform": "tiktok",
+    "comment_id": "7715452672384484110",
+    "action": "replied",
+    "reply": "B gang 🚶 thanks for voting!",
+    "at": "2026-12-06T07:46:08.689Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7715050413925450509",
+    "action": "replied",
+    "reply": "walking away with your head high, respect 🙌",
+    "at": "2026-12-06T07:46:09.249Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7714095816394310430",
+    "action": "replied",
+    "reply": "B it is 😌 thanks for watching!",
+    "at": "2026-12-06T07:46:09.695Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgwL9Waaj5BoHaXyIG14AaABAg",
+    "action": "replied",
+    "reply": "walking away is the move 🚶 thanks for watching!",
+    "at": "2026-12-06T07:46:10.435Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgyVLV3t23j16idlHHR4AaABAg",
+    "action": "replied",
+    "reply": "the calm choice 😌 appreciate you watching",
+    "at": "2026-12-06T07:46:11.317Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "Ugx4hlngG440S7bzj1d4AaABAg",
+    "action": "replied",
+    "reply": "head high, notes in hand 🙌 thanks!",
+    "at": "2026-12-06T07:46:14.287Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgzTFGuvOdEhfQlJoFZ4AaABAg",
+    "action": "replied",
+    "reply": "team walk away 🚶 thanks for voting!",
+    "at": "2026-12-06T07:46:15.140Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "Ugwvid5B5LiL9UO9w-J4AaABAg",
+    "action": "replied",
+    "reply": "respect 🙌 thanks for watching",
+    "at": "2026-12-06T07:46:16.075Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgyIo53B8WqYgtEEGp54AaABAg",
+    "action": "replied",
+    "reply": "hi! 👋 thanks for stopping by. got a test coming up? unspool.cc turns your notes into short study reels",
+    "at": "2026-12-06T07:46:17.031Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17990595360120556",
+    "action": "replied",
+    "reply": "explaining every page with full confidence is the ultimate power move 😤 thanks for watching!",
+    "at": "2026-12-06T07:46:18.551Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7715237840791618318",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:24.994Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7715181879297803021",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.074Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7715042574079935263",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.154Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7714408631604626190",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.239Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7714089706107274014",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.317Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7714068591213691678",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.398Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7713737525088994062",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.485Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7712936139464852238",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.580Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7712907203082715918",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.664Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7712906115083797262",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.756Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7712901326091240222",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.838Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7712901180435923726",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.924Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7713360702128554765",
+    "action": "ignored",
+    "reason": "violent or crude reply to the story video",
+    "at": "2026-12-06T07:46:25.997Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7714935533814825741",
+    "action": "ignored",
+    "reason": "sexual / abusive",
+    "at": "2026-12-06T07:46:26.070Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7711423470785151757",
+    "action": "ignored",
+    "reason": "nothing to answer (tags friends, empty, unclear or a reply to someone else)",
+    "at": "2026-12-06T07:46:26.150Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7713952125189161742",
+    "action": "ignored",
+    "reason": "nothing to answer (tags friends, empty, unclear or a reply to someone else)",
+    "at": "2026-12-06T07:46:26.228Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7712463654957122335",
+    "action": "ignored",
+    "reason": "nothing to answer (tags friends, empty, unclear or a reply to someone else)",
+    "at": "2026-12-06T07:46:26.306Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7711515234447491854",
+    "action": "ignored",
+    "reason": "nothing to answer (tags friends, empty, unclear or a reply to someone else)",
+    "at": "2026-12-06T07:46:26.385Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7711418486883205919",
+    "action": "ignored",
+    "reason": "nothing to answer (tags friends, empty, unclear or a reply to someone else)",
+    "at": "2026-12-06T07:46:26.457Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7711187676674065183",
+    "action": "ignored",
+    "reason": "nothing to answer (tags friends, empty, unclear or a reply to someone else)",
+    "at": "2026-12-06T07:46:26.543Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7711147690662970142",
+    "action": "ignored",
+    "reason": "nothing to answer (tags friends, empty, unclear or a reply to someone else)",
+    "at": "2026-12-06T07:46:26.628Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17911481802667173",
+    "action": "ignored",
+    "reason": "crude",
+    "at": "2026-12-06T07:46:26.725Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17883659133547060",
+    "action": "ignored",
+    "reason": "crude",
+    "at": "2026-12-06T07:46:26.811Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18089564708319069",
+    "action": "ignored",
+    "reason": "empty, emoji-only or nothing to answer",
+    "at": "2026-12-06T07:46:26.914Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18087270293706127",
+    "action": "ignored",
+    "reason": "empty, emoji-only or nothing to answer",
+    "at": "2026-12-06T07:46:27.017Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18119561806821519",
+    "action": "ignored",
+    "reason": "empty, emoji-only or nothing to answer",
+    "at": "2026-12-06T07:46:27.101Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17971300923200026",
+    "action": "ignored",
+    "reason": "empty, emoji-only or nothing to answer",
+    "at": "2026-12-06T07:46:27.180Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18086481452338606",
+    "action": "ignored",
+    "reason": "empty, emoji-only or nothing to answer",
+    "at": "2026-12-06T07:46:27.266Z"
+   }
+  ]
+ },
+ "escalations": [],
+ "snapshots": {
+  "2026-12-06": {
+   "tiktok": {
+    "followers": 13,
+    "total_views": 15538,
+    "total_likes": 488,
+    "posts": 25
+   },
+   "instagram": {
+    "followers": 8,
+    "total_views": null,
+    "total_likes": 85,
+    "posts": 15
+   },
+   "youtube": {
+    "followers": 1,
+    "total_views": 2022,
+    "total_likes": 15,
+    "posts": 2
+   },
+   "facebook": {
+    "followers": 0,
+    "total_views": 9,
+    "total_likes": null,
+    "posts": null
+   }
+  }
+ },
+ "runs": [
+  {
+   "at": "2026-12-06T07:38:33.418Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-06T07:44:56.255Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-06T07:45:19.894Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-06T07:46:07.984Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:08.843Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:09.381Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:09.826Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:10.590Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:11.450Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:14.408Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:15.314Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:16.242Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:17.179Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-06T07:46:24.994Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.073Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.154Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.239Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.317Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.398Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.484Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.580Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.664Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.755Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.837Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.924Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:25.997Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.069Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.150Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.228Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.306Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.385Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.457Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.543Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.628Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.725Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.810Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:26.914Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:27.017Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:27.100Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:27.180Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:27.266Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T07:46:40.535Z",
+   "command": "report"
+  }
+ ]
+}

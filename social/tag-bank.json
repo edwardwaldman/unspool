@@ -1,0 +1,4530 @@
+{
+ "checked_on": "2026-12-06",
+ "window": {
+  "from": "2026-11-06",
+  "to": "2026-12-06"
+ },
+ "method": "Collected study-niche short videos posted 2026-11-06..2026-12-06 from third-party trackers read via Exa web_fetch/search on 2026-12-06: darkugc.com (per-video, labels TikTok/Instagram, gives id, views, date, caption), gethandler.ai outliers and tokranks.com (TikTok), monroe.app brand libraries (Studley AI, Solvely, Gauth, Turbo AI; platform not labelled per row, TikTok inferred from numeric share count), vidIQ channel upload lists and viralshooter.com (YouTube). Views are the number the tracker published (Monroe abbreviates, e.g. 762K -> 762000). Popularity thresholds: TikTok >=50K, Instagram >=50K, YouTube Shorts >=10K. Videos with no hashtags were skipped. Tags lowercased, '#' removed. A tag is kept per platform when it appears on >=3 distinct videos from >=2 distinct creators (Instagram: >=2 videos from >=2 creators because only 9 videos); tags with creator_count 2 carry a flag; tags reaching the video count from one creator only are listed in single_creator_tags_not_kept. fyp/foryou/foryoupage/viral/xyzbca/fypshi variants go to excluded_generic. #shorts/#shortsfeed/#youtubeshorts are format tags and left in the bank. Sorted by video_count desc then total_views desc. creator_count is reported because some creators post many videos. Big caveat: much of the TikTok/IG sample is study-app creator UGC (often sponsored), because that is what these trackers index.",
+ "platforms": {
+  "tiktok": {
+   "videos_checked": 24,
+   "distinct_creators": 16,
+   "tags": [
+    {
+     "tag": "studytok",
+     "video_count": 11,
+     "creator_count": 6,
+     "total_views": 3592200,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "julianas_studytips",
+       "views": 762000,
+       "posted": "2026-11-09",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 619000,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "ioionewborn",
+       "views": 531000,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 393000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 313000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 260000,
+       "posted": "2026-11-29",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 217000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 195000,
+       "posted": "2026-11-25",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 178000,
+       "posted": "2026-11-29",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 70300,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://tokranks.com/creator/study_with_kate",
+       "creator": "study_with_kate",
+       "views": 53900,
+       "posted": "2026-11-22",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "studytips",
+     "video_count": 10,
+     "creator_count": 6,
+     "total_views": 12629300,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/nclex-exam-prep-tiktok-app-demo/",
+       "creator": null,
+       "views": 5900000,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/turbo-learn-tiktok-talking-head/",
+       "creator": "christynasnotes",
+       "views": 3900000,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "julianas_studytips",
+       "views": 762000,
+       "posted": "2026-11-09",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 619000,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 393000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 313000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 260000,
+       "posted": "2026-11-29",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 217000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 195000,
+       "posted": "2026-11-25",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 70300,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "study",
+     "video_count": 6,
+     "creator_count": 5,
+     "total_views": 7678355,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/nclex-exam-prep-tiktok-app-demo/",
+       "creator": null,
+       "views": 5900000,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/ai-study-tools-tiktok-app-demo-d5e79e/",
+       "creator": "studywithannahh",
+       "views": 1200000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.tiktok.com/@christiangizmovinz/video/7708976283685817621",
+       "source_page": "https://darkugc.com/video/tt-7708976283685817621",
+       "creator": "christiangizmovinz",
+       "views": 248801,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "learningwithaly",
+       "views": 180000,
+       "posted": "2026-11-11",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/gauth",
+       "creator": "not_jaevoes",
+       "views": 83400,
+       "posted": "2026-11-19",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.tiktok.com/@christiangizmovinz/video/7707902302107012373",
+       "source_page": "https://darkugc.com/video/tt-7707902302107012373",
+       "creator": "christiangizmovinz",
+       "views": 66154,
+       "posted": "2026-11-14",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "studying",
+     "video_count": 6,
+     "creator_count": 4,
+     "total_views": 5756200,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/turbo-learn-tiktok-talking-head/",
+       "creator": "christynasnotes",
+       "views": 3900000,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "julianas_studytips",
+       "views": 762000,
+       "posted": "2026-11-09",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 619000,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 217000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "naothinks",
+       "views": 195000,
+       "posted": "2026-11-25",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "study_withcamil",
+       "views": 63200,
+       "posted": "2026-11-09",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "biology",
+     "video_count": 4,
+     "creator_count": 3,
+     "total_views": 1937000,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/ai-study-tools-tiktok-app-demo-d5e79e/",
+       "creator": "studywithannahh",
+       "views": 1200000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 393000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 260000,
+       "posted": "2026-11-29",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/solvely",
+       "creator": "kesstudy",
+       "views": 84000,
+       "posted": "2026-11-22",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": false,
+     "not_used_because": "subject-specific: only fits a biology video, none of the current ads"
+    },
+    {
+     "tag": "midterms",
+     "video_count": 4,
+     "creator_count": 3,
+     "total_views": 1497000,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "ioionewborn",
+       "views": 531000,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 393000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 313000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 260000,
+       "posted": "2026-11-29",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": false,
+     "not_used_because": "seasonal: midterms are over; finals season now (revisit in spring)"
+    },
+    {
+     "tag": "alevel",
+     "video_count": 4,
+     "creator_count": 2,
+     "total_views": 464000,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/turbo-ai",
+       "creator": "revisewithmalik",
+       "views": 274000,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/turbo-ai",
+       "creator": "revisewithmalik",
+       "views": 82200,
+       "posted": "2026-11-11",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://tokranks.com/creator/study_with_kate",
+       "creator": "study_with_kate",
+       "views": 53900,
+       "posted": "2026-11-22",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/turbo-ai",
+       "creator": "revisewithmalik",
+       "views": 53900,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": false,
+     "not_used_because": "UK exam level; our audience is US high school/AP and college"
+    },
+    {
+     "tag": "gcse",
+     "video_count": 4,
+     "creator_count": 2,
+     "total_views": 464000,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/turbo-ai",
+       "creator": "revisewithmalik",
+       "views": 274000,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/turbo-ai",
+       "creator": "revisewithmalik",
+       "views": 82200,
+       "posted": "2026-11-11",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://tokranks.com/creator/study_with_kate",
+       "creator": "study_with_kate",
+       "views": 53900,
+       "posted": "2026-11-22",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/turbo-ai",
+       "creator": "revisewithmalik",
+       "views": 53900,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": false,
+     "not_used_because": "UK exam; not our audience"
+    },
+    {
+     "tag": "school",
+     "video_count": 3,
+     "creator_count": 2,
+     "total_views": 4214955,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/turbo-learn-tiktok-talking-head/",
+       "creator": "christynasnotes",
+       "views": 3900000,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.tiktok.com/@christiangizmovinz/video/7708976283685817621",
+       "source_page": "https://darkugc.com/video/tt-7708976283685817621",
+       "creator": "christiangizmovinz",
+       "views": 248801,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.tiktok.com/@christiangizmovinz/video/7707902302107012373",
+       "source_page": "https://darkugc.com/video/tt-7707902302107012373",
+       "creator": "christiangizmovinz",
+       "views": 66154,
+       "posted": "2026-11-14",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    },
+    {
+     "tag": "student",
+     "video_count": 3,
+     "creator_count": 2,
+     "total_views": 1514955,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://gethandler.ai/outliers/ai-study-tools-tiktok-app-demo-d5e79e/",
+       "creator": "studywithannahh",
+       "views": 1200000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.tiktok.com/@christiangizmovinz/video/7708976283685817621",
+       "source_page": "https://darkugc.com/video/tt-7708976283685817621",
+       "creator": "christiangizmovinz",
+       "views": 248801,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.tiktok.com/@christiangizmovinz/video/7707902302107012373",
+       "source_page": "https://darkugc.com/video/tt-7707902302107012373",
+       "creator": "christiangizmovinz",
+       "views": 66154,
+       "posted": "2026-11-14",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    },
+    {
+     "tag": "examprep",
+     "video_count": 3,
+     "creator_count": 2,
+     "total_views": 1022000,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "ioionewborn",
+       "views": 531000,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 313000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 178000,
+       "posted": "2026-11-29",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    },
+    {
+     "tag": "studleyai",
+     "video_count": 3,
+     "creator_count": 2,
+     "total_views": 1022000,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "ioionewborn",
+       "views": 531000,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 313000,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswnicole",
+       "views": 178000,
+       "posted": "2026-11-29",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": false,
+     "not_used_because": "another company's brand tag (Studley AI); never tag a competitor"
+    },
+    {
+     "tag": "collegetips",
+     "video_count": 3,
+     "creator_count": 2,
+     "total_views": 994300,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "ioionewborn",
+       "views": 531000,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 393000,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://monroe.app/library/studley-ai",
+       "creator": "studytipswithj",
+       "views": 70300,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    }
+   ],
+   "excluded_generic": [
+    {
+     "tag": "fyp",
+     "video_count": 5,
+     "creator_count": 2,
+     "total_views": 1345955
+    },
+    {
+     "tag": "foryoupage",
+     "video_count": 3,
+     "creator_count": 1,
+     "total_views": 1031000
+    }
+   ],
+   "single_creator_tags_not_kept": [
+    {
+     "tag": "alevels",
+     "video_count": 3,
+     "creator_count": 1,
+     "total_views": 410100,
+     "creator": "revisewithmalik"
+    },
+    {
+     "tag": "gcses",
+     "video_count": 3,
+     "creator_count": 1,
+     "total_views": 410100,
+     "creator": "revisewithmalik"
+    },
+    {
+     "tag": "year11",
+     "video_count": 3,
+     "creator_count": 1,
+     "total_views": 410100,
+     "creator": "revisewithmalik"
+    }
+   ],
+   "below_threshold": [
+    {
+     "tag": "college",
+     "video_count": 2,
+     "creator_count": 2
+    },
+    {
+     "tag": "lerntipps",
+     "video_count": 2,
+     "creator_count": 2
+    },
+    {
+     "tag": "metododeestudio",
+     "video_count": 2,
+     "creator_count": 2
+    },
+    {
+     "tag": "solvelyai",
+     "video_count": 2,
+     "creator_count": 2
+    },
+    {
+     "tag": "studyhacks",
+     "video_count": 2,
+     "creator_count": 2
+    },
+    {
+     "tag": "uni",
+     "video_count": 2,
+     "creator_count": 2
+    },
+    {
+     "tag": "premed",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "13",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "chisme",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "finalexams",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "gauth",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "gossip",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "gpa",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "husten",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "ki",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "lernen",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "medicalstudent",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "medicine",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "mfl",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "nclexprep",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "nurselife",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "relatable",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "spanish",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studium",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "tipsdeestudio",
+     "video_count": 1,
+     "creator_count": 1
+    }
+   ],
+   "status": "ok",
+   "notes": "24 videos / 16 creators. 6 videos come from trackers that label the platform as TikTok (darkugc, gethandler, tokranks); 18 come from Monroe brand libraries where TikTok is INFERRED (numeric share count) - flagged per video in platform_basis. Only 2 videos have a real TikTok URL (darkugc gives creator+id); Monroe/Handler/tokranks give no video id, so url is null. Direct tiktok.com fetches via Exa timed out. Most of the sample is creator posts for study apps (Studley, Solvely, Gauth, Turbo, Gizmo), i.e. likely sponsored UGC; 4 videos are German/Spanish. Threshold: >=50K views; tag kept if on >=3 videos from >=2 distinct creators (flag added when only 2)."
+  },
+  "youtube": {
+   "videos_checked": 70,
+   "distinct_creators": 11,
+   "tags": [
+    {
+     "tag": "studytips",
+     "video_count": 22,
+     "creator_count": 4,
+     "total_views": 7737118,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 1530971,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 1261700,
+       "posted": "2026-11-27",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 921256,
+       "posted": "2026-11-06",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 879401,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 330441,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 311390,
+       "posted": "2026-11-22",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 293693,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 288125,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 270206,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 228387,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 195994,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 190819,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 177852,
+       "posted": "2026-11-26",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 173939,
+       "posted": "2026-11-12",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 137547,
+       "posted": "2026-11-21",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 122584,
+       "posted": "2026-11-27",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 95555,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 85360,
+       "posted": "2026-12-03",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 65943,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 62063,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 61097,
+       "posted": "2026-11-19",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 52795,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "study",
+     "video_count": 21,
+     "creator_count": 4,
+     "total_views": 6105313,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 1530971,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 879401,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 666648,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 428751,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 401146,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 330441,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 270206,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 194126,
+       "posted": "2026-11-30",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 190843,
+       "posted": "2026-11-25",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 190819,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 177852,
+       "posted": "2026-11-26",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 173939,
+       "posted": "2026-11-12",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 137547,
+       "posted": "2026-11-21",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 124760,
+       "posted": "2026-11-28",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 122584,
+       "posted": "2026-11-27",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 65943,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 62063,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 61097,
+       "posted": "2026-11-19",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 52795,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/obeGFaeXe6I",
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 29662,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 13719,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "shorts",
+     "video_count": 17,
+     "creator_count": 4,
+     "total_views": 6391808,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 1530971,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 1261700,
+       "posted": "2026-11-27",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 921256,
+       "posted": "2026-11-06",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+       "creator": "Studywithemmane (@studywithemmane)",
+       "views": 591066,
+       "posted": "2026-11-12",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/ofCQVJC0JQI",
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+       "creator": "Studywithemmane (@studywithemmane)",
+       "views": 525749,
+       "posted": "2026-11-23",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 311390,
+       "posted": "2026-11-22",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 293693,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 228387,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 164187,
+       "posted": "2026-12-05",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 106233,
+       "posted": "2026-12-02",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 102016,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 95555,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+       "creator": "Studywithemmane (@studywithemmane)",
+       "views": 85928,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 85360,
+       "posted": "2026-12-03",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+       "creator": "Studywithemmane (@studywithemmane)",
+       "views": 48392,
+       "posted": "2026-11-28",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/PegGdFMdCnQ",
+       "source_page": "https://viralshooter.com/v/PegGdFMdCnQ",
+       "creator": "Dankruptsoul",
+       "views": 21288,
+       "posted": "2026-11-14",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+       "creator": "Studywithemmane (@studywithemmane)",
+       "views": 18637,
+       "posted": "2026-12-04",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": false,
+     "not_used_because": "Ayrshare already adds #shorts to every Short"
+    },
+    {
+     "tag": "studymotivation",
+     "video_count": 17,
+     "creator_count": 2,
+     "total_views": 2415812,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 496616,
+       "posted": "2026-11-06",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 307896,
+       "posted": "2026-11-11",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 288125,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 255796,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 165415,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@breannaquan/videos/",
+       "creator": "Breanna Quan (@breannaquan)",
+       "views": 121581,
+       "posted": "2026-11-11",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 117041,
+       "posted": "2026-11-08",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 102907,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 97832,
+       "posted": "2026-11-09",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 90491,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 71913,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 70317,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 68277,
+       "posted": "2026-11-12",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 62783,
+       "posted": "2026-11-19",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 42609,
+       "posted": "2026-11-26",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 41764,
+       "posted": "2026-11-25",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 14449,
+       "posted": "2026-11-27",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    },
+    {
+     "tag": "students",
+     "video_count": 11,
+     "creator_count": 2,
+     "total_views": 5100748,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 1530971,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 1261700,
+       "posted": "2026-11-27",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 921256,
+       "posted": "2026-11-06",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 311390,
+       "posted": "2026-11-22",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 293693,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 228387,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 164187,
+       "posted": "2026-12-05",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 106233,
+       "posted": "2026-12-02",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 102016,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 95555,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+       "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+       "views": 85360,
+       "posted": "2026-12-03",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    },
+    {
+     "tag": "exam",
+     "video_count": 11,
+     "creator_count": 4,
+     "total_views": 1300406,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 270206,
+       "posted": "2026-11-17",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 190843,
+       "posted": "2026-11-25",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 177852,
+       "posted": "2026-11-26",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 164187,
+       "posted": "2026-12-05",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 124760,
+       "posted": "2026-11-28",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 91850,
+       "posted": "2026-12-02",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+       "creator": "study ML@ (@studyml-x4t)",
+       "views": 70317,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 65943,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 62063,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 61097,
+       "posted": "2026-11-19",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/PegGdFMdCnQ",
+       "source_page": "https://viralshooter.com/v/PegGdFMdCnQ",
+       "creator": "Dankruptsoul",
+       "views": 21288,
+       "posted": "2026-11-14",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "relatable",
+     "video_count": 5,
+     "creator_count": 3,
+     "total_views": 1192199,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 428751,
+       "posted": "2026-11-16",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 401146,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 194126,
+       "posted": "2026-11-30",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 146888,
+       "posted": "2026-12-03",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/PegGdFMdCnQ",
+       "source_page": "https://viralshooter.com/v/PegGdFMdCnQ",
+       "creator": "Dankruptsoul",
+       "views": 21288,
+       "posted": "2026-11-14",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "studentlife",
+     "video_count": 4,
+     "creator_count": 2,
+     "total_views": 613154,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+       "creator": "Mia Yilin (@miayilin)",
+       "views": 401146,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/Jh2XFkb2KYc",
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 168627,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/obeGFaeXe6I",
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 29662,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 13719,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    },
+    {
+     "tag": "studywithme",
+     "video_count": 4,
+     "creator_count": 2,
+     "total_views": 270654,
+     "sources": [
+      {
+       "url": "https://www.youtube.com/shorts/Jh2XFkb2KYc",
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 168627,
+       "posted": "2026-11-24",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@lofigirl/videos/",
+       "creator": "Lofi Girl (@lofigirl)",
+       "views": 58646,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/obeGFaeXe6I",
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 29662,
+       "posted": "2026-11-07",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+       "creator": "teddy (@tedvlogz)",
+       "views": 13719,
+       "posted": "2026-11-10",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": false,
+     "not_used_because": "labels a \"study with me\" format our ads are not"
+    },
+    {
+     "tag": "school",
+     "video_count": 3,
+     "creator_count": 2,
+     "total_views": 349718,
+     "sources": [
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+       "creator": "Mindset With Shiva (@mindsetwithshiva)",
+       "views": 164187,
+       "posted": "2026-12-05",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 124760,
+       "posted": "2026-11-28",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": null,
+       "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+       "creator": "Motivation QuoteShala (@motivationquoteshala)",
+       "views": 60771,
+       "posted": "2026-12-04",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    }
+   ],
+   "excluded_generic": [
+    {
+     "tag": "viral",
+     "video_count": 4,
+     "creator_count": 1,
+     "total_views": 1903407
+    }
+   ],
+   "single_creator_tags_not_kept": [
+    {
+     "tag": "kdramastudymotivation",
+     "video_count": 9,
+     "creator_count": 1,
+     "total_views": 914693,
+     "creator": "study ML@ (@studyml-x4t)"
+    },
+    {
+     "tag": "student",
+     "video_count": 8,
+     "creator_count": 1,
+     "total_views": 2345569,
+     "creator": "Motivation QuoteShala (@motivationquoteshala)"
+    },
+    {
+     "tag": "venmopartner",
+     "video_count": 4,
+     "creator_count": 1,
+     "total_views": 1903257,
+     "creator": "Mia Yilin (@miayilin)"
+    },
+    {
+     "tag": "vlog",
+     "video_count": 3,
+     "creator_count": 1,
+     "total_views": 1368809,
+     "creator": "Mia Yilin (@miayilin)"
+    },
+    {
+     "tag": "productivity",
+     "video_count": 3,
+     "creator_count": 1,
+     "total_views": 838834,
+     "creator": "Mia Yilin (@miayilin)"
+    }
+   ],
+   "below_threshold": [
+    {
+     "tag": "backbenchers",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "college",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "comeback",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "examtips",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "finland",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "lockin",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "mindset",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "motivation",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "studychallenge",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "studytube",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "topper",
+     "video_count": 2,
+     "creator_count": 1
+    },
+    {
+     "tag": "cbse",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "challenge",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "class",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "collegelife",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "edit",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "exammotivation",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "examseason",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "finalsweek",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "funny",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "funnymeme",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "geto",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "homework",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "jjk",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "jjkmemes",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "kdrama",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "kdramashorts",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "meme",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "memes",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "msdhoni",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "ninjaluxecafe",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "ninjaluxecafemini",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "ninjapartner",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "obssesed",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "ouch",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "procrastination",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "schoolmemes",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "selfgrowth",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "shortsfeed",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "sleep",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "spinthewheel",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studygram",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studyhard",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studymotivationalvideo",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studytok",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studyvlog",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "sudytips",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "sukuna",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "toji",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "turnyourphone",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "youtubeshorts",
+     "video_count": 1,
+     "creator_count": 1
+    }
+   ],
+   "status": "partial",
+   "notes": "Video data from vidIQ channel upload lists (exact UTC date, lifetime views as of Dec 4-6, titles with hashtags) and viralshooter per-video pages. YouTube watch pages fetched through Exa return title + transcript only (no date, views or description), so they were not used for numbers. Only 5 videos have a URL with id; the rest have url null. Sample is 11 channels and skews to Indian exam/motivation channels (Motivation QuoteShala alone = 20 videos, study ML@ = 17, Aishwarya = 7) because those dominate Shorts search; English US study channels found with in-window hashtagged Shorts were Mia Yilin, Breanna Quan, Studywithemmane, Lofi Girl, teddy. Hashtags are title hashtags (description hashtags were only readable for 1 video). Threshold: >=10K views; tag kept if on >=3 videos from >=2 distinct channels (flag added when only 2); tags that reach 3 videos from a single channel are listed separately, not kept."
+  },
+  "instagram": {
+   "videos_checked": 9,
+   "distinct_creators": 8,
+   "tags": [
+    {
+     "tag": "studytips",
+     "video_count": 6,
+     "creator_count": 5,
+     "total_views": 597569,
+     "sources": [
+      {
+       "url": "https://www.instagram.com/reel/Df5J6vwql42/",
+       "source_page": "https://darkugc.com/video/ig-Df5J6vwql42",
+       "creator": "kaekeepsitreal",
+       "views": 239966,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfpQ7f5IReN/",
+       "source_page": "https://darkugc.com/video/ig-DfpQ7f5IReN",
+       "creator": "learning_core",
+       "views": 127569,
+       "posted": "2026-11-12",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfrJXy2GZx3/",
+       "source_page": "https://darkugc.com/video/ig-DfrJXy2GZx3",
+       "creator": "studyingwkristen",
+       "views": 73631,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/Df_fYiutESR/",
+       "source_page": "https://darkugc.com/video/ig-Df_fYiutESR",
+       "creator": "study.withmarissa",
+       "views": 56105,
+       "posted": "2026-11-21",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/Dfrwx8ZJkF7/",
+       "source_page": "https://darkugc.com/video/ig-Dfrwx8ZJkF7",
+       "creator": "studywith_neva",
+       "views": 50251,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfhixEsoaLH/",
+       "source_page": "https://darkugc.com/video/ig-DfhixEsoaLH",
+       "creator": "learning_core",
+       "views": 50047,
+       "posted": "2026-11-09",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "study",
+     "video_count": 5,
+     "creator_count": 4,
+     "total_views": 1246319,
+     "sources": [
+      {
+       "url": "https://www.instagram.com/reel/DfxzNiBAryd/",
+       "source_page": "https://darkugc.com/video/ig-DfxzNiBAryd",
+       "creator": "studywithmillyont",
+       "views": 953990,
+       "posted": "2026-11-15",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfpQ7f5IReN/",
+       "source_page": "https://darkugc.com/video/ig-DfpQ7f5IReN",
+       "creator": "learning_core",
+       "views": 127569,
+       "posted": "2026-11-12",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfZAXzwhQGA/",
+       "source_page": "https://darkugc.com/video/ig-DfZAXzwhQGA",
+       "creator": "collegewbrady",
+       "views": 64462,
+       "posted": "2026-11-06",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/Dfrwx8ZJkF7/",
+       "source_page": "https://darkugc.com/video/ig-Dfrwx8ZJkF7",
+       "creator": "studywith_neva",
+       "views": 50251,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfhixEsoaLH/",
+       "source_page": "https://darkugc.com/video/ig-DfhixEsoaLH",
+       "creator": "learning_core",
+       "views": 50047,
+       "posted": "2026-11-09",
+       "checked": "2026-12-06"
+      }
+     ],
+     "use_in_posts": true
+    },
+    {
+     "tag": "college",
+     "video_count": 2,
+     "creator_count": 2,
+     "total_views": 304428,
+     "sources": [
+      {
+       "url": "https://www.instagram.com/reel/Df5J6vwql42/",
+       "source_page": "https://darkugc.com/video/ig-Df5J6vwql42",
+       "creator": "kaekeepsitreal",
+       "views": 239966,
+       "posted": "2026-11-18",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfZAXzwhQGA/",
+       "source_page": "https://darkugc.com/video/ig-DfZAXzwhQGA",
+       "creator": "collegewbrady",
+       "views": 64462,
+       "posted": "2026-11-06",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    },
+    {
+     "tag": "collegehacks",
+     "video_count": 2,
+     "creator_count": 2,
+     "total_views": 129736,
+     "sources": [
+      {
+       "url": "https://www.instagram.com/reel/DfrJXy2GZx3/",
+       "source_page": "https://darkugc.com/video/ig-DfrJXy2GZx3",
+       "creator": "studyingwkristen",
+       "views": 73631,
+       "posted": "2026-11-13",
+       "checked": "2026-12-06"
+      },
+      {
+       "url": "https://www.instagram.com/reel/Df_fYiutESR/",
+       "source_page": "https://darkugc.com/video/ig-Df_fYiutESR",
+       "creator": "study.withmarissa",
+       "views": 56105,
+       "posted": "2026-11-21",
+       "checked": "2026-12-06"
+      }
+     ],
+     "flag": "only 2 distinct creators",
+     "use_in_posts": true
+    }
+   ],
+   "excluded_generic": [],
+   "single_creator_tags_not_kept": [
+    {
+     "tag": "astraai",
+     "video_count": 2,
+     "creator_count": 1,
+     "total_views": 177616,
+     "creator": "learning_core"
+    },
+    {
+     "tag": "studytok",
+     "video_count": 2,
+     "creator_count": 1,
+     "total_views": 177616,
+     "creator": "learning_core"
+    }
+   ],
+   "below_threshold": [
+    {
+     "tag": "4502",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "4606",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "academicvalidation",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "aistote",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "aitutor",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "collegeadvice",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "easy",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "examprep",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "freshmanyearofcollege",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "gauth",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "gauthpartner",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "nursingstudent",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "ochem",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "organicchemistry",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "organization",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "premed",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "prepa",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "productivityhacks",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "schooltips",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studygram",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studyhack",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studying",
+     "video_count": 1,
+     "creator_count": 1
+    },
+    {
+     "tag": "studysmart",
+     "video_count": 1,
+     "creator_count": 1
+    }
+   ],
+   "status": "partial",
+   "notes": "Only 9 qualifying Reels from 8 creators, all via darkugc (labels platform Instagram, gives shortcode, views, date, caption). instagram.com fetch via Exa returned SOURCE_NOT_AVAILABLE; picmany.com (IG viewer) returned 503 or only pre-window data. 16 more probable-Instagram posts from Monroe are listed under unassigned_platform_not_counted because Monroe does not label platform. One darkugc reel (ig-DgEnpnlNxc_, 51,439 views) was skipped because its caption is truncated before any hashtags. Because the sample is small, threshold lowered to >=2 videos from >=2 distinct creators. Threshold: >=50K views."
+  }
+ },
+ "videos": [
+  {
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@christiangizmovinz/video/7708976283685817621",
+   "source_page": "https://darkugc.com/video/tt-7708976283685817621",
+   "creator": "christiangizmovinz",
+   "views": 248801,
+   "views_as_published": "248,801",
+   "posted": "2026-11-17",
+   "tags": [
+    "relatable",
+    "school",
+    "fyp",
+    "study",
+    "student"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it TikTok"
+  },
+  {
+   "platform": "tiktok",
+   "url": "https://www.tiktok.com/@christiangizmovinz/video/7707902302107012373",
+   "source_page": "https://darkugc.com/video/tt-7707902302107012373",
+   "creator": "christiangizmovinz",
+   "views": 66154,
+   "views_as_published": "66,154",
+   "posted": "2026-11-14",
+   "tags": [
+    "student",
+    "school",
+    "fyp",
+    "study",
+    "uni"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it TikTok"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://gethandler.ai/outliers/turbo-learn-tiktok-talking-head/",
+   "creator": "christynasnotes",
+   "views": 3900000,
+   "views_as_published": "3.9M",
+   "posted": "2026-11-17",
+   "tags": [
+    "school",
+    "college",
+    "studytips",
+    "gpa",
+    "studying"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it TikTok",
+   "url_note": "tracker gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://gethandler.ai/outliers/ai-study-tools-tiktok-app-demo-d5e79e/",
+   "creator": "studywithannahh",
+   "views": 1200000,
+   "views_as_published": "1.2M",
+   "posted": "2026-11-07",
+   "tags": [
+    "biology",
+    "study",
+    "student"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it TikTok",
+   "url_note": "tracker gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://gethandler.ai/outliers/nclex-exam-prep-tiktok-app-demo/",
+   "creator": null,
+   "views": 5900000,
+   "views_as_published": "5.9M",
+   "posted": "2026-11-17",
+   "tags": [
+    "study",
+    "nurselife",
+    "nclexprep",
+    "13",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it TikTok",
+   "url_note": "tracker gives neither creator nor video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://tokranks.com/creator/study_with_kate",
+   "creator": "study_with_kate",
+   "views": 53900,
+   "views_as_published": "53.9K",
+   "posted": "2026-11-22",
+   "tags": [
+    "spanish",
+    "studytok",
+    "alevel",
+    "gcse",
+    "mfl"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "TikTok-only tracker",
+   "url_note": "no video id on page; date is the page's 'Latest video: 2026-11-22' and this is the first (latest) video listed"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/studley-ai",
+   "creator": "julianas_studytips",
+   "views": 762000,
+   "views_as_published": "762K",
+   "posted": "2026-11-09",
+   "tags": [
+    "studytok",
+    "college",
+    "studying",
+    "studytips",
+    "studyhacks"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/studley-ai",
+   "creator": "ioionewborn",
+   "views": 531000,
+   "views_as_published": "531K",
+   "posted": "2026-11-13",
+   "tags": [
+    "midterms",
+    "studytok",
+    "examprep",
+    "collegetips",
+    "studleyai"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/studley-ai",
+   "creator": "studytipswithj",
+   "views": 393000,
+   "views_as_published": "393K",
+   "posted": "2026-11-23",
+   "tags": [
+    "studytok",
+    "studytips",
+    "collegetips",
+    "biology",
+    "midterms"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/studley-ai",
+   "creator": "studytipswnicole",
+   "views": 313000,
+   "views_as_published": "313K",
+   "posted": "2026-11-07",
+   "tags": [
+    "studytok",
+    "midterms",
+    "examprep",
+    "studytips",
+    "studleyai"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/studley-ai",
+   "creator": "studytipswithj",
+   "views": 260000,
+   "views_as_published": "260K",
+   "posted": "2026-11-29",
+   "tags": [
+    "studytok",
+    "biology",
+    "premed",
+    "studytips",
+    "midterms"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/studley-ai",
+   "creator": "studytipswnicole",
+   "views": 178000,
+   "views_as_published": "178K",
+   "posted": "2026-11-29",
+   "tags": [
+    "studytok",
+    "studyhacks",
+    "finalexams",
+    "examprep",
+    "studleyai"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/studley-ai",
+   "creator": "studytipswithj",
+   "views": 70300,
+   "views_as_published": "70.3K",
+   "posted": "2026-11-07",
+   "tags": [
+    "studytips",
+    "studytok",
+    "collegetips",
+    "medicalstudent",
+    "premed"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/solvely",
+   "creator": "naothinks",
+   "views": 619000,
+   "views_as_published": "619K",
+   "posted": "2026-11-24",
+   "tags": [
+    "studytips",
+    "studytok",
+    "studying",
+    "fyp",
+    "foryoupage"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/solvely",
+   "creator": "lernenmitcelina",
+   "views": 357000,
+   "views_as_published": "357K",
+   "posted": "2026-11-11",
+   "tags": [
+    "lernen",
+    "studium",
+    "lerntipps",
+    "gossip",
+    "uni"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/solvely",
+   "creator": "naothinks",
+   "views": 217000,
+   "views_as_published": "217K",
+   "posted": "2026-11-23",
+   "tags": [
+    "studytips",
+    "studytok",
+    "studying",
+    "fyp",
+    "foryoupage"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/solvely",
+   "creator": "naothinks",
+   "views": 195000,
+   "views_as_published": "195K",
+   "posted": "2026-11-25",
+   "tags": [
+    "studytips",
+    "studytok",
+    "studying",
+    "fyp",
+    "foryoupage"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/solvely",
+   "creator": "learningwithaly",
+   "views": 180000,
+   "views_as_published": "180K",
+   "posted": "2026-11-11",
+   "tags": [
+    "study",
+    "lerntipps",
+    "husten",
+    "ki",
+    "solvelyai"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/solvely",
+   "creator": "kesstudy",
+   "views": 84000,
+   "views_as_published": "84.0K",
+   "posted": "2026-11-22",
+   "tags": [
+    "metododeestudio",
+    "medicine",
+    "biology"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/solvely",
+   "creator": "study_withcamil",
+   "views": 63200,
+   "views_as_published": "63.2K",
+   "posted": "2026-11-09",
+   "tags": [
+    "studying",
+    "solvelyai",
+    "metododeestudio",
+    "tipsdeestudio",
+    "chisme"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/gauth",
+   "creator": "not_jaevoes",
+   "views": 83400,
+   "views_as_published": "83.4K",
+   "posted": "2026-11-19",
+   "tags": [
+    "study",
+    "gauth"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/turbo-ai",
+   "creator": "revisewithmalik",
+   "views": 274000,
+   "views_as_published": "274K",
+   "posted": "2026-11-10",
+   "tags": [
+    "gcse",
+    "gcses",
+    "alevel",
+    "alevels",
+    "year11"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/turbo-ai",
+   "creator": "revisewithmalik",
+   "views": 82200,
+   "views_as_published": "82.2K",
+   "posted": "2026-11-11",
+   "tags": [
+    "gcse",
+    "gcses",
+    "alevel",
+    "alevels",
+    "year11"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "tiktok",
+   "url": null,
+   "source_page": "https://monroe.app/library/turbo-ai",
+   "creator": "revisewithmalik",
+   "views": 53900,
+   "views_as_published": "53.9K",
+   "posted": "2026-11-07",
+   "tags": [
+    "gcse",
+    "gcses",
+    "alevel",
+    "alevels",
+    "year11"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "inferred: Monroe indexes TikTok+Instagram without per-row platform labels; row has a numeric share count (Instagram-style rows show '—')",
+   "url_note": "Monroe gives creator but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 243562,
+   "views_as_published": "243,562",
+   "posted": "2026-12-01",
+   "tags": [
+    "vlog",
+    "productivity",
+    "venmopartner"
+   ],
+   "checked": "2026-12-06",
+   "title": "Day in My Life as a College Student + Content Creator!",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 194126,
+   "views_as_published": "194,126",
+   "posted": "2026-11-30",
+   "tags": [
+    "motivation",
+    "study",
+    "productivity",
+    "relatable",
+    "mindset"
+   ],
+   "checked": "2026-12-06",
+   "title": "If You Never Try, You'll Never Know",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 534448,
+   "views_as_published": "534,448",
+   "posted": "2026-11-28",
+   "tags": [
+    "collegelife",
+    "venmopartner"
+   ],
+   "checked": "2026-12-06",
+   "title": "This Is Your Sign to Romanticize Studying With Your Friends",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 458599,
+   "views_as_published": "458,599",
+   "posted": "2026-11-20",
+   "tags": [
+    "college",
+    "vlog",
+    "venmopartner"
+   ],
+   "checked": "2026-12-06",
+   "title": "What I Spend in a Day as a College Student (Realistic Edition)",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 666648,
+   "views_as_published": "666,648",
+   "posted": "2026-11-17",
+   "tags": [
+    "college",
+    "vlog",
+    "study",
+    "venmopartner"
+   ],
+   "checked": "2026-12-06",
+   "title": "Saturday Night in My Life as a College Student",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 428751,
+   "views_as_published": "428,751",
+   "posted": "2026-11-16",
+   "tags": [
+    "motivation",
+    "study",
+    "relatable",
+    "mindset"
+   ],
+   "checked": "2026-12-06",
+   "title": "what's meant for you will find you at the right time",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 401146,
+   "views_as_published": "401,146",
+   "posted": "2026-11-15",
+   "tags": [
+    "study",
+    "productivity",
+    "selfgrowth",
+    "studentlife",
+    "relatable"
+   ],
+   "checked": "2026-12-06",
+   "title": "POV: You've found your people",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@miayilin/videos/",
+   "creator": "Mia Yilin (@miayilin)",
+   "views": 755964,
+   "views_as_published": "755,964",
+   "posted": "2026-11-06",
+   "tags": [
+    "ninjaluxecafe",
+    "ninjaluxecafemini",
+    "ninjapartner"
+   ],
+   "checked": "2026-12-06",
+   "title": "6:30am morning routine before school",
+   "url_note": "vidIQ channel list gives title/date/views but no video id"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+   "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+   "views": 85360,
+   "views_as_published": "85,360",
+   "posted": "2026-12-03",
+   "tags": [
+    "shorts",
+    "students",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "How To Complete Syllabus in Last 2 Months",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+   "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+   "views": 1261700,
+   "views_as_published": "1,261,700",
+   "posted": "2026-11-27",
+   "tags": [
+    "shorts",
+    "students",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "Sardiyon Mein Padhai Kaise Karein?",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+   "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+   "views": 311390,
+   "views_as_published": "311,390",
+   "posted": "2026-11-22",
+   "tags": [
+    "shorts",
+    "students",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "Abhi Tak Aapne Kuchh Bhi Nahi Padha",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+   "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+   "views": 293693,
+   "views_as_published": "293,693",
+   "posted": "2026-11-18",
+   "tags": [
+    "shorts",
+    "students",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "5 Mins Bhi Nahi Padh Paate? Solution?",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+   "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+   "views": 95555,
+   "views_as_published": "95,555",
+   "posted": "2026-11-16",
+   "tags": [
+    "shorts",
+    "students",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "Launching TopperMode App",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+   "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+   "views": 228387,
+   "views_as_published": "228,387",
+   "posted": "2026-11-15",
+   "tags": [
+    "shorts",
+    "students",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "Diwali Ke Bad Padhai Ka Man Nahi Kar Raha",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@aishwaryanitrourkela/videos/",
+   "creator": "Aishwarya NIT Rourkela (@aishwaryanitrourkela)",
+   "views": 921256,
+   "views_as_published": "921,256",
+   "posted": "2026-11-06",
+   "tags": [
+    "shorts",
+    "students",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "Organise Your Study Table on Diwali",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 60771,
+   "views_as_published": "60,771",
+   "posted": "2026-12-04",
+   "tags": [
+    "student",
+    "school",
+    "backbenchers"
+   ],
+   "checked": "2026-12-06",
+   "title": "3 Dark Secrets of School Watercooler",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 146888,
+   "views_as_published": "146,888",
+   "posted": "2026-12-03",
+   "tags": [
+    "student",
+    "relatable"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 Biggest Villains of Student Life",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 91850,
+   "views_as_published": "91,850",
+   "posted": "2026-12-02",
+   "tags": [
+    "student",
+    "exam",
+    "cbse"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 Websites To Le*k Pre Board Paper",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 242715,
+   "views_as_published": "242,715",
+   "posted": "2026-12-01",
+   "tags": [
+    "student"
+   ],
+   "checked": "2026-12-06",
+   "title": "5 Levels of Unlucky Students",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 733602,
+   "views_as_published": "733,602",
+   "posted": "2026-11-29",
+   "tags": [
+    "student",
+    "backbenchers"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 BIMARI Only Backbenchers Have",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 124760,
+   "views_as_published": "124,760",
+   "posted": "2026-11-28",
+   "tags": [
+    "school",
+    "study",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "title": "3 Jooth Every Principal Tells",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 122584,
+   "views_as_published": "122,584",
+   "posted": "2026-11-27",
+   "tags": [
+    "study",
+    "studytips",
+    "examtips"
+   ],
+   "checked": "2026-12-06",
+   "title": "1 Japanese Study Technique Score 100/100",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 177852,
+   "views_as_published": "177,852",
+   "posted": "2026-11-26",
+   "tags": [
+    "studytips",
+    "study",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "title": "3 Drinks More Dangerous Than Bisleri",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 190843,
+   "views_as_published": "190,843",
+   "posted": "2026-11-25",
+   "tags": [
+    "sudytips",
+    "study",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "title": "2 Best Places To Study",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 62063,
+   "views_as_published": "62,063",
+   "posted": "2026-11-24",
+   "tags": [
+    "studytips",
+    "study",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "title": "1 Dark Trick Be Topper in 3 Months",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 137547,
+   "views_as_published": "137,547",
+   "posted": "2026-11-21",
+   "tags": [
+    "study",
+    "student",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 Winter Snacks To Boost Memory",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 61097,
+   "views_as_published": "61,097",
+   "posted": "2026-11-19",
+   "tags": [
+    "studytips",
+    "study",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "title": "1 Best GTA 6 Study Time Table",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 65943,
+   "views_as_published": "65,943",
+   "posted": "2026-11-18",
+   "tags": [
+    "study",
+    "exam",
+    "studytips",
+    "msdhoni"
+   ],
+   "checked": "2026-12-06",
+   "title": "3 Focus Rules of MS Dhoni",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 270206,
+   "views_as_published": "270,206",
+   "posted": "2026-11-17",
+   "tags": [
+    "studytips",
+    "study",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "title": "Day vs Night Study Which is Better?",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 330441,
+   "views_as_published": "330,441",
+   "posted": "2026-11-16",
+   "tags": [
+    "study",
+    "studytips",
+    "examtips"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 Habits Destroys Students CHANAKYA",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 195994,
+   "views_as_published": "195,994",
+   "posted": "2026-11-15",
+   "tags": [
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "5 Tables Where Toppers Never Sit",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 879401,
+   "views_as_published": "879,401",
+   "posted": "2026-11-13",
+   "tags": [
+    "study",
+    "student",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 Winter Habits To Kill Laziness",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 173939,
+   "views_as_published": "173,939",
+   "posted": "2026-11-12",
+   "tags": [
+    "studytips",
+    "study"
+   ],
+   "checked": "2026-12-06",
+   "title": "3 Secret Study Habits of Shree Ram",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 52795,
+   "views_as_published": "52,795",
+   "posted": "2026-11-10",
+   "tags": [
+    "studytips",
+    "student",
+    "study"
+   ],
+   "checked": "2026-12-06",
+   "title": "1 Student Earned 10 Lakh For Sleeping!",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@motivationquoteshala/videos/",
+   "creator": "Motivation QuoteShala (@motivationquoteshala)",
+   "views": 190819,
+   "views_as_published": "190,819",
+   "posted": "2026-11-07",
+   "tags": [
+    "studytips",
+    "study",
+    "homework"
+   ],
+   "checked": "2026-12-06",
+   "title": "3 Steps Finish Diwali Homework in 1 Day",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@lofigirl/videos/",
+   "creator": "Lofi Girl (@lofigirl)",
+   "views": 64796,
+   "views_as_published": "64,796",
+   "posted": "2026-11-24",
+   "tags": [
+    "ouch",
+    "turnyourphone",
+    "studygram"
+   ],
+   "checked": "2026-12-06",
+   "title": "ouch??",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@lofigirl/videos/",
+   "creator": "Lofi Girl (@lofigirl)",
+   "views": 50123,
+   "views_as_published": "50,123",
+   "posted": "2026-11-16",
+   "tags": [
+    "sleep",
+    "procrastination",
+    "studytube"
+   ],
+   "checked": "2026-12-06",
+   "title": "peak hibernation season",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@lofigirl/videos/",
+   "creator": "Lofi Girl (@lofigirl)",
+   "views": 58646,
+   "views_as_published": "58,646",
+   "posted": "2026-11-10",
+   "tags": [
+    "studytube",
+    "examseason",
+    "studywithme"
+   ],
+   "checked": "2026-12-06",
+   "title": "good luck with the exam, cya",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@breannaquan/videos/",
+   "creator": "Breanna Quan (@breannaquan)",
+   "views": 121581,
+   "views_as_published": "121,581",
+   "posted": "2026-11-11",
+   "tags": [
+    "studyvlog",
+    "studymotivation",
+    "studytok"
+   ],
+   "checked": "2026-12-06",
+   "title": "how many hours i studied in a week as a pharmacy student",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+   "creator": "Studywithemmane (@studywithemmane)",
+   "views": 18637,
+   "views_as_published": "18,637",
+   "posted": "2026-12-04",
+   "tags": [
+    "shorts",
+    "finalsweek"
+   ],
+   "checked": "2026-12-06",
+   "title": "Cozy Rainy Day Finals Study Session Lock In With Me!",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+   "creator": "Studywithemmane (@studywithemmane)",
+   "views": 48392,
+   "views_as_published": "48,392",
+   "posted": "2026-11-28",
+   "tags": [
+    "shorts"
+   ],
+   "checked": "2026-12-06",
+   "title": "5:00 AM Finals Week Study Routine (Day 5/30)",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://www.youtube.com/shorts/ofCQVJC0JQI",
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+   "creator": "Studywithemmane (@studywithemmane)",
+   "views": 525749,
+   "views_as_published": "525,749",
+   "posted": "2026-11-23",
+   "tags": [
+    "shorts"
+   ],
+   "checked": "2026-12-06",
+   "title": "5:00 AM Finals Week Grind (Day 4/30)"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+   "creator": "Studywithemmane (@studywithemmane)",
+   "views": 85928,
+   "views_as_published": "85,928",
+   "posted": "2026-11-13",
+   "tags": [
+    "shorts"
+   ],
+   "checked": "2026-12-06",
+   "title": "Day 2/30 Studying at 5:00 AM Until Sunrise",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studywithemmane/videos/",
+   "creator": "Studywithemmane (@studywithemmane)",
+   "views": 591066,
+   "views_as_published": "591,066",
+   "posted": "2026-11-12",
+   "tags": [
+    "shorts"
+   ],
+   "checked": "2026-12-06",
+   "title": "Day 1/30 Studying at 5:00 AM for Final Exams",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 14449,
+   "views_as_published": "14,449",
+   "posted": "2026-11-27",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 42609,
+   "views_as_published": "42,609",
+   "posted": "2026-11-26",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 41764,
+   "views_as_published": "41,764",
+   "posted": "2026-11-25",
+   "tags": [
+    "studymotivation",
+    "exammotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 102907,
+   "views_as_published": "102,907",
+   "posted": "2026-11-24",
+   "tags": [
+    "studymotivation",
+    "kdramashorts"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 53903,
+   "views_as_published": "53,903",
+   "posted": "2026-11-23",
+   "tags": [
+    "studymotivationalvideo",
+    "comeback"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 62783,
+   "views_as_published": "62,783",
+   "posted": "2026-11-19",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 288125,
+   "views_as_published": "288,125",
+   "posted": "2026-11-17",
+   "tags": [
+    "studymotivation",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 90491,
+   "views_as_published": "90,491",
+   "posted": "2026-11-16",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 70317,
+   "views_as_published": "70,317",
+   "posted": "2026-11-15",
+   "tags": [
+    "studymotivation",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 165415,
+   "views_as_published": "165,415",
+   "posted": "2026-11-13",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 68277,
+   "views_as_published": "68,277",
+   "posted": "2026-11-12",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 307896,
+   "views_as_published": "307,896",
+   "posted": "2026-11-11",
+   "tags": [
+    "studymotivation",
+    "comeback"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 71913,
+   "views_as_published": "71,913",
+   "posted": "2026-11-10",
+   "tags": [
+    "studymotivation",
+    "studyhard",
+    "obssesed"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 97832,
+   "views_as_published": "97,832",
+   "posted": "2026-11-09",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 117041,
+   "views_as_published": "117,041",
+   "posted": "2026-11-08",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 255796,
+   "views_as_published": "255,796",
+   "posted": "2026-11-07",
+   "tags": [
+    "studymotivation",
+    "kdramastudymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@studyml-x4t/videos/",
+   "creator": "study ML@ (@studyml-x4t)",
+   "views": 496616,
+   "views_as_published": "496,616",
+   "posted": "2026-11-06",
+   "tags": [
+    "kdrama",
+    "studymotivation"
+   ],
+   "checked": "2026-12-06",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+   "creator": "Mindset With Shiva (@mindsetwithshiva)",
+   "views": 164187,
+   "views_as_published": "164,187",
+   "posted": "2026-12-05",
+   "tags": [
+    "shorts",
+    "students",
+    "topper",
+    "school",
+    "viral",
+    "exam"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 Topper Tricks to Score 95% Marks in Exams!",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+   "creator": "Mindset With Shiva (@mindsetwithshiva)",
+   "views": 106233,
+   "views_as_published": "106,233",
+   "posted": "2026-12-02",
+   "tags": [
+    "shorts",
+    "students",
+    "class",
+    "viral"
+   ],
+   "checked": "2026-12-06",
+   "title": "4 Types of Students Every Class Has",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+   "creator": "Mindset With Shiva (@mindsetwithshiva)",
+   "views": 1530971,
+   "views_as_published": "1,530,971",
+   "posted": "2026-11-24",
+   "tags": [
+    "shorts",
+    "students",
+    "study",
+    "viral",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "title": "This Study Technique Was Hidden From Students!",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@mindsetwithshiva/videos/",
+   "creator": "Mindset With Shiva (@mindsetwithshiva)",
+   "views": 102016,
+   "views_as_published": "102,016",
+   "posted": "2026-11-17",
+   "tags": [
+    "shorts",
+    "topper",
+    "shortsfeed",
+    "students",
+    "viral"
+   ],
+   "checked": "2026-12-06",
+   "title": "Toppers Know Something You Don't! Part 3",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://www.youtube.com/shorts/Jh2XFkb2KYc",
+   "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+   "creator": "teddy (@tedvlogz)",
+   "views": 168627,
+   "views_as_published": "168,627",
+   "posted": "2026-11-24",
+   "tags": [
+    "studywithme",
+    "studychallenge",
+    "finland",
+    "studentlife",
+    "lockin"
+   ],
+   "checked": "2026-12-06",
+   "title": "Definitely finished all my assignments"
+  },
+  {
+   "platform": "youtube",
+   "url": null,
+   "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+   "creator": "teddy (@tedvlogz)",
+   "views": 13719,
+   "views_as_published": "13,719",
+   "posted": "2026-11-10",
+   "tags": [
+    "studentlife",
+    "spinthewheel",
+    "studychallenge",
+    "studywithme",
+    "study"
+   ],
+   "checked": "2026-12-06",
+   "title": "Letting the wheel decide our fates",
+   "url_note": "no video id on channel list"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://www.youtube.com/shorts/obeGFaeXe6I",
+   "source_page": "https://vidiq.com/youtube-stats/channel/@tedvlogz/videos/",
+   "creator": "teddy (@tedvlogz)",
+   "views": 29662,
+   "views_as_published": "29,662",
+   "posted": "2026-11-07",
+   "tags": [
+    "studywithme",
+    "study",
+    "studentlife",
+    "finland",
+    "challenge",
+    "lockin"
+   ],
+   "checked": "2026-12-06",
+   "title": "Part three of my study challenge"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://www.youtube.com/shorts/rsGODuKP23g",
+   "source_page": "https://viralshooter.com/v/rsGODuKP23g",
+   "creator": "Hazax",
+   "views": 385965,
+   "views_as_published": "385,965 (as of 2026-12-02)",
+   "posted": "2026-11-30",
+   "tags": [
+    "memes"
+   ],
+   "checked": "2026-12-06",
+   "title": "People who wait till last minute to study: #memes"
+  },
+  {
+   "platform": "youtube",
+   "url": "https://www.youtube.com/shorts/PegGdFMdCnQ",
+   "source_page": "https://viralshooter.com/v/PegGdFMdCnQ",
+   "creator": "Dankruptsoul",
+   "views": 21288,
+   "views_as_published": "21,288 (as of 2026-11-17)",
+   "posted": "2026-11-14",
+   "tags": [
+    "meme",
+    "funny",
+    "shorts",
+    "youtubeshorts",
+    "jjk",
+    "funnymeme",
+    "edit",
+    "jjkmemes",
+    "sukuna",
+    "geto",
+    "toji",
+    "exam",
+    "schoolmemes",
+    "relatable"
+   ],
+   "checked": "2026-12-06",
+   "title": "Exam week final boss lineup",
+   "tag_source": "description"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/Df5J6vwql42/",
+   "source_page": "https://darkugc.com/video/ig-Df5J6vwql42",
+   "creator": "kaekeepsitreal",
+   "views": 239966,
+   "views_as_published": "239,966",
+   "posted": "2026-11-18",
+   "tags": [
+    "easy",
+    "studying",
+    "college",
+    "studyhack",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/Df_fYiutESR/",
+   "source_page": "https://darkugc.com/video/ig-Df_fYiutESR",
+   "creator": "study.withmarissa",
+   "views": 56105,
+   "views_as_published": "56,105",
+   "posted": "2026-11-21",
+   "tags": [
+    "nursingstudent",
+    "collegeadvice",
+    "collegehacks",
+    "studytips",
+    "freshmanyearofcollege"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DfxzNiBAryd/",
+   "source_page": "https://darkugc.com/video/ig-DfxzNiBAryd",
+   "creator": "studywithmillyont",
+   "views": 953990,
+   "views_as_published": "953,990",
+   "posted": "2026-11-15",
+   "tags": [
+    "gauthpartner",
+    "examprep",
+    "gauth",
+    "aitutor",
+    "study"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DfpQ7f5IReN/",
+   "source_page": "https://darkugc.com/video/ig-DfpQ7f5IReN",
+   "creator": "learning_core",
+   "views": 127569,
+   "views_as_published": "127,569",
+   "posted": "2026-11-12",
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "astraai",
+    "4606"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DfZAXzwhQGA/",
+   "source_page": "https://darkugc.com/video/ig-DfZAXzwhQGA",
+   "creator": "collegewbrady",
+   "views": 64462,
+   "views_as_published": "64,462",
+   "posted": "2026-11-06",
+   "tags": [
+    "college",
+    "study",
+    "organization"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DfrJXy2GZx3/",
+   "source_page": "https://darkugc.com/video/ig-DfrJXy2GZx3",
+   "creator": "studyingwkristen",
+   "views": 73631,
+   "views_as_published": "73,631",
+   "posted": "2026-11-13",
+   "tags": [
+    "collegehacks",
+    "schooltips",
+    "studytips",
+    "productivityhacks"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DfbhEh9j6uU/",
+   "source_page": "https://darkugc.com/video/ig-DfbhEh9j6uU",
+   "creator": "studyfetchalexus",
+   "views": 55841,
+   "views_as_published": "55,841",
+   "posted": "2026-11-07",
+   "tags": [
+    "studygram",
+    "ochem",
+    "organicchemistry",
+    "premed",
+    "prepa"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/Dfrwx8ZJkF7/",
+   "source_page": "https://darkugc.com/video/ig-Dfrwx8ZJkF7",
+   "creator": "studywith_neva",
+   "views": 50251,
+   "views_as_published": "50,251",
+   "posted": "2026-11-13",
+   "tags": [
+    "study",
+    "aistote",
+    "studysmart",
+    "academicvalidation",
+    "studytips"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  },
+  {
+   "platform": "instagram",
+   "url": "https://www.instagram.com/reel/DfhixEsoaLH/",
+   "source_page": "https://darkugc.com/video/ig-DfhixEsoaLH",
+   "creator": "learning_core",
+   "views": 50047,
+   "views_as_published": "50,047",
+   "posted": "2026-11-09",
+   "tags": [
+    "studytok",
+    "study",
+    "studytips",
+    "astraai",
+    "4502"
+   ],
+   "checked": "2026-12-06",
+   "platform_basis": "tracker labels it Instagram",
+   "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'"
+  }
+ ],
+ "unassigned_platform_not_counted": [
+  {
+   "creator": "veronicab.studies",
+   "views": 314000,
+   "views_as_published": "314K",
+   "posted": "2026-11-20",
+   "tags": [
+    "college",
+    "studygram",
+    "studentlife",
+    "studymotivation",
+    "quizletpartner"
+   ],
+   "source_page": "https://monroe.app/library/quizlet",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "justjosh_learns",
+   "views": 465000,
+   "views_as_published": "465K",
+   "posted": "2026-11-21",
+   "tags": [
+    "quizletpartner",
+    "studytok",
+    "studywithme",
+    "emory"
+   ],
+   "source_page": "https://monroe.app/library/quizlet",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "minhstudies",
+   "views": 904000,
+   "views_as_published": "904K",
+   "posted": "2026-11-08",
+   "tags": [
+    "afterschool",
+    "routine",
+    "procrastinator",
+    "highschool",
+    "quizletpartner"
+   ],
+   "source_page": "https://monroe.app/library/quizlet",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "sofieestudies",
+   "views": 131000,
+   "views_as_published": "131K",
+   "posted": "2026-11-29",
+   "tags": [
+    "reels",
+    "viral",
+    "college",
+    "coconotepartner",
+    "quizletpartner"
+   ],
+   "source_page": "https://monroe.app/library/coconote",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "sofieestudies",
+   "views": 69700,
+   "views_as_published": "69.7K",
+   "posted": "2026-11-08",
+   "tags": [
+    "studygram",
+    "reels",
+    "viral",
+    "coconotepartner",
+    "quizletpartner"
+   ],
+   "source_page": "https://monroe.app/library/coconote",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "sofieestudies",
+   "views": 69600,
+   "views_as_published": "69.6K",
+   "posted": "2026-11-15",
+   "tags": [
+    "reels",
+    "routine",
+    "viral",
+    "college",
+    "quizletpartner"
+   ],
+   "source_page": "https://monroe.app/library/coconote",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "lockedinwithella",
+   "views": 376000,
+   "views_as_published": "376K",
+   "posted": "2026-11-30",
+   "tags": [
+    "solvelyai",
+    "studentlife"
+   ],
+   "source_page": "https://monroe.app/library/solvely",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "kevinbestudying",
+   "views": 372000,
+   "views_as_published": "372K",
+   "posted": "2026-11-07",
+   "tags": [
+    "gauth",
+    "statistics",
+    "studyhacks",
+    "studybuddy"
+   ],
+   "source_page": "https://monroe.app/library/gauth",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "kevinbestudying",
+   "views": 158000,
+   "views_as_published": "158K",
+   "posted": "2026-11-10",
+   "tags": [
+    "gauth",
+    "homeworkhacks",
+    "studytok",
+    "mathtutor"
+   ],
+   "source_page": "https://monroe.app/library/gauth",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "kevinbestudying",
+   "views": 107000,
+   "views_as_published": "107K",
+   "posted": "2026-11-27",
+   "tags": [
+    "gauth",
+    "statistics",
+    "mathtutor",
+    "homework"
+   ],
+   "source_page": "https://monroe.app/library/gauth",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "kevinbestudying",
+   "views": 83500,
+   "views_as_published": "83.5K",
+   "posted": "2026-11-24",
+   "tags": [
+    "gauth",
+    "studyhacks",
+    "studytips",
+    "schoollife"
+   ],
+   "source_page": "https://monroe.app/library/gauth",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "kevinbestudying",
+   "views": 78500,
+   "views_as_published": "78.5K",
+   "posted": "2026-11-09",
+   "tags": [
+    "gauth",
+    "mathtok",
+    "studymotivation",
+    "algebra"
+   ],
+   "source_page": "https://monroe.app/library/gauth",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "kevinbestudying",
+   "views": 61700,
+   "views_as_published": "61.7K",
+   "posted": "2026-11-14",
+   "tags": [
+    "gauth",
+    "studywithme",
+    "studentproblems",
+    "homework"
+   ],
+   "source_page": "https://monroe.app/library/gauth",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "kevinbestudying",
+   "views": 58800,
+   "views_as_published": "58.8K",
+   "posted": "2026-11-08",
+   "tags": [
+    "gauth",
+    "studytips",
+    "students",
+    "finals"
+   ],
+   "source_page": "https://monroe.app/library/gauth",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "studyfetch.ana",
+   "views": 195000,
+   "views_as_published": "195K",
+   "posted": "2026-11-26",
+   "tags": [
+    "studyfetch",
+    "study",
+    "studyhacks"
+   ],
+   "source_page": "https://monroe.app/library/studyfetch",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  },
+  {
+   "creator": "studyfetch.ana",
+   "views": 176000,
+   "views_as_published": "176K",
+   "posted": "2026-11-23",
+   "tags": [
+    "studyfetch",
+    "study",
+    "studyhacks"
+   ],
+   "source_page": "https://monroe.app/library/studyfetch",
+   "checked": "2026-12-06",
+   "reason": "Monroe row with share count '—' (and/or #reels/#studygram tags) - probably Instagram but Monroe does not label platform; not counted"
+  }
+ ],
+ "skipped_examples": [
+  {
+   "source_page": "https://overshot.io/video/7708925682969054478",
+   "creator": "studywithms4.0",
+   "posted": "2026-11-17",
+   "tags": [
+    "studytok",
+    "finals",
+    "exams",
+    "goodgrades",
+    "motivation"
+   ],
+   "reason": "view count for this specific video not clearly stated on page (only a sound-page list)"
+  },
+  {
+   "source_page": "https://overshot.io/video/7710322711502851341",
+   "creator": "studywithms4.0",
+   "posted": "2026-11-20",
+   "tags": [
+    "studytok",
+    "college",
+    "goodgrades",
+    "study",
+    "exams"
+   ],
+   "reason": "view count not clearly attributable to this video"
+  },
+  {
+   "source_page": "https://overshot.io/video/7705129621552975135",
+   "creator": "addisensaunders",
+   "posted": "2026-11-06",
+   "tags": [
+    "studywithme",
+    "study",
+    "studying",
+    "studytips",
+    "studytime"
+   ],
+   "reason": "page shows outlier multiple and usual views but not the video's own view count"
+  },
+  {
+   "source_page": "https://darkugc.com/video/ig-DgEnpnlNxc_",
+   "creator": "study.withmarissa",
+   "posted": "2026-11-23",
+   "reason": "caption truncated before hashtags"
+  },
+  {
+   "source_page": "https://www.veedio.co/trending/youtube-shorts/study-tips",
+   "reason": "only relative publish dates ('7 days ago') and no video ids; not used"
+  }
+ ],
+ "posting_rules": "The autoposter only adds tags from this file with use_in_posts=true. Facebook uses the instagram list and X uses the tiktok list (no Facebook or X data was collected). Refresh weekly: re-run the research and replace this file; never add a tag by hand without sources.",
+ "refresh_due": "2026-12-13"
+}
