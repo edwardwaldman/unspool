@@ -1,0 +1,62 @@
+{
+"voice": "am_michael",
+"speed": 1.25,
+"lead": 0.15,
+"tail": 0,
+"gap": 0.1,
+"lines": [
+[
+"hook",
+"Can't fall asleep before eleven? It's not just your phone.",
+0.12,
+"Can't fall asleep before 11? It's not just your phone."
+],
+[
+"melatonin",
+"Around puberty, your brain releases mela-toenin later at night.",
+0.1,
+"Around puberty, your brain releases melatonin later at night."
+],
+[
+"clock",
+"Your body clock shifts up to two hours later.",
+0.1,
+"Your body clock shifts up to 2 hours later."
+],
+[
+"need",
+"But teens still need about nine hours.",
+0.1,
+"But teens still need about 9 hours."
+],
+[
+"school",
+"So pediatricians say school shouldn't start before eight thirty.",
+0.25,
+"So pediatricians say school shouldn't start before 8:30."
+],
+[
+"learned",
+"You just learned that in fifteen seconds.",
+0.15,
+"You just learned that in 15 seconds."
+],
+[
+"reels",
+"Turn any page into reels, with Unspool.",
+0.65,
+"Turn any page into reels with Unspool."
+],
+[
+"cta",
+"Try it free, at unspool dot c c.",
+0.1,
+"Try it free at unspool.cc"
+],
+[
+"end",
+"",
+1.0
+]
+]
+}
