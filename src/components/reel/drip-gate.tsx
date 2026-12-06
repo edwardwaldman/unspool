@@ -16,6 +16,11 @@ import { track } from "../analytics/track";
 
 const NAME: Record<Tier, string> = { free: "Free", plus: "Plus", pro: "Pro", ultra: "Ultra" };
 
+/** "1 reel", "2 reels", "1,200 reels". */
+const reels = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "reel" : "reels"}`;
+/** The owner's own account has a million credits a week: that reads as "Unlimited", not 1000000. */
+const UNLIMITED = 1_000_000;
+
 function Modal({ label, onClose, children, compact = false }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -99,7 +104,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         setUnlocking(false);
         const { onClose: close, setErr: fail, freePerDay } = latest.current;
         if (r.status === "ok") close();
-        else if (r.status === "cap") fail(`You've used today's ${freePerDay} free reels.`);
+        else if (r.status === "cap") fail(`You've used today's ${freePerDay === 1 ? "free reel" : `${freePerDay} free reels`}.`);
         else if (r.status === "wait") fail("Almost ready. Try again in a few seconds.");
         else fail(r.error ?? "Couldn't unlock this reel.");
       });
@@ -199,20 +204,30 @@ export function UpgradeSheet({ open, onClose, spool, usage, reel }: { open: bool
   const nxt = next ? usage.prices[next] : null;
   const times = cur && nxt ? Math.round(nxt.credits / Math.max(1, usage.allowance || cur.credits)) : null;
   const available = usage.left + usage.topup;
+  const unlimited = usage.allowance >= UNLIMITED;
   const locked = spool?.reels.filter((r) => r.locked).length ?? 0;
+  const canUnlock = available > 0 && Boolean(spool) && locked > 0;
+  const unlockable = Math.min(locked, available);
+  // The headline says where they are: reels still locked here that their credits can open, or (out of credits) how
+  // much they have watched this week. "You've unspooled 0 reels this week" over an Ultra account with credits read wrong.
+  const headline = canUnlock
+    ? locked === 1
+      ? "Unlock the last reel of this document"
+      : `${reels(locked)} left in this document`
+    : usage.used > 0
+      ? `You've unspooled ${reels(usage.used)} this week.${next && times ? ` ${NAME[next]} gives you ${times}× more.` : ""}`
+      : `You're out of credits for this week.${next && times ? ` ${NAME[next]} gives you ${times}× more.` : ""}`;
+  const balance = unlimited ? "Unlimited credits." : available > 0 ? `You have ${available.toLocaleString("en-US")} ${available === 1 ? "credit" : "credits"}.` : `Your credits reset ${shortDate(usage.resetsAt)}.`;
 
   return (
     <Modal label="Out of credits" onClose={onClose}>
       <p className="text-[13px] font-semibold text-thread">{NAME[usage.tier]}{usage.trialing ? " trial" : ""}</p>
       <h2 className="mt-2.5 mr-10 font-display text-[26px] leading-[1.1]" data-testid="upgrade-headline">
-        You&apos;ve unspooled {usage.used} reels this week.
-        {next && times ? ` ${NAME[next]} gives you ${times}× more.` : ""}
+        {headline}
       </h2>
-      <p className="mt-2 text-[14px] leading-snug text-muted">
-        {available > 0
-          ? `You have ${available} credits available.`
-          : `Your credits reset ${shortDate(usage.resetsAt)}.`}
-        {locked > 0 ? ` ${locked} ${locked === 1 ? "reel" : "reels"} of this document are locked.` : ""}
+      <p className="mt-2 text-[14px] leading-snug text-muted" data-testid="upgrade-balance">
+        {balance}
+        {locked > 0 && !canUnlock ? ` ${reels(locked)} of this document ${locked === 1 ? "is" : "are"} locked.` : ""}
       </p>
 
       {next && nxt && cur && (
@@ -223,16 +238,16 @@ export function UpgradeSheet({ open, onClose, spool, usage, reel }: { open: bool
           ].map(([name, p], i) => (
             <div key={i} className={`border-b border-r border-line p-3 ${i === 1 ? "bg-paper" : ""}`}>
               <div className={`text-[12.5px] font-semibold ${i === 1 ? "text-thread" : "text-muted"}`}>{name as string}</div>
-              <div className="mt-1 font-mono text-[20px] font-bold text-ink">{(p as { credits: number }).credits.toLocaleString("en-US")}</div>
+              <div className="mt-1 text-[20px] font-semibold tabular-nums text-ink">{(p as { credits: number }).credits.toLocaleString("en-US")}</div>
               <div className="text-[11.5px] text-muted">reels a week</div>
-              <div className="mt-2 font-mono text-[12.5px]">{formatCents((p as { cents: number }).cents)}/week</div>
+              <div className="mt-2 text-[12.5px] tabular-nums">{formatCents((p as { cents: number }).cents)}/week</div>
               <div className="text-[10.5px] text-muted">{approxMonthly((p as { cents: number }).cents)}</div>
             </div>
           ))}
         </div>
       )}
 
-      {available > 0 && spool && locked > 0 ? (
+      {canUnlock && spool ? (
         <button
           type="button"
           disabled={busy !== null}
@@ -245,16 +260,17 @@ export function UpgradeSheet({ open, onClose, spool, usage, reel }: { open: bool
           }}
           className="btn-primary mt-5 w-full py-3.5 text-[15px]"
         >
-          {busy === "use" ? "Unlocking" : `Unlock ${Math.min(locked, available)} reels with credits`}
+          {busy === "use" ? "Unlocking" : `Unlock ${reels(unlockable)} with credits`}
         </button>
       ) : next ? (
         <button type="button" onClick={() => go("up", { kind: "subscription", tier: next })} disabled={busy !== null} className="btn-primary mt-5 w-full py-3.5 text-[15px]">
           {busy === "up" ? "Opening" : `Upgrade to ${NAME[next]}`}
         </button>
       ) : null}
-      <button type="button" onClick={() => go("topup", { kind: "topup" })} disabled={busy !== null} className="btn-secondary -mt-px w-full justify-between px-4 py-3 text-[14.5px]">
-        <span>{busy === "topup" ? "Loading..." : `Top up ${usage.topupCredits} reels`}</span>
-        <span className="font-mono text-[13px] text-muted">{formatCents(usage.topupCents)} once</span>
+      {/* Its own pill with room above it (the two pills touched). The price in the UI font with even-width figures. */}
+      <button type="button" onClick={() => go("topup", { kind: "topup" })} disabled={busy !== null} className={`btn-secondary ${canUnlock || next ? "mt-3" : "mt-5"} w-full justify-between px-4 py-3 text-[14.5px]`}>
+        <span>{busy === "topup" ? "Loading..." : `Top up ${reels(usage.topupCredits)}`}</span>
+        <span className="text-[13.5px] tabular-nums text-muted">{formatCents(usage.topupCents)} once</span>
       </button>
       {err && (
         <p role="alert" className="mt-2 text-center text-[13px] text-coral">

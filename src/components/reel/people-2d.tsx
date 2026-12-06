@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { Mood, Visual } from "@/lib/schema";
-import { sentenceCase } from "./text";
+import { cueOf, sentenceCase, type WordTiming } from "./text";
 
 // Flat 2D people for the reels: a figure in one of a few poses and expressions, with varied skin tones, hair and
 // clothes, so examples, stories and conversations have real people in them instead of only boxes and icons.
@@ -164,7 +164,7 @@ export function Person2D({ who, pose = "idle", face = "happy", size = 120, bob =
 type People = Extract<Visual, { type: "people" }>;
 
 /** People in the beat: side by side, each with a label under them and an optional speech bubble that pops up in turn. */
-export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
+export function PeopleVisual({ v, progress, timing }: { v: People; progress: number; timing?: WordTiming }) {
   const n = v.people.length;
   // As big as the stage allows (FitHeight shrinks the group if it runs out of height): people are the picture here.
   const size = n === 1 ? 330 : n === 2 ? 270 : 200;
@@ -174,7 +174,8 @@ export function PeopleVisual({ v, progress }: { v: People; progress: number }) {
   const speaks = says.some(Boolean);
   const labels = v.people.map((p) => (p.label ?? "").trim());
   const row = { bubble: 1, person: speaks ? 2 : 1, label: speaks ? 3 : 2 };
-  const shown = (k: number) => progress >= (k / Math.max(1, n)) * 0.5;
+  // Each person steps in as the voice names them (the first is there from the start unless the line names them later).
+  const shown = (k: number) => progress >= cueOf(timing, v.people[k].label, (k / Math.max(1, n)) * 0.5) - 0.01;
   const enter = (on: boolean) => ({
     initial: { opacity: 0, y: 24 },
     animate: on ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
@@ -263,6 +264,8 @@ export function Guide({ mood, who = "unspool-guide", still = false, size = GUIDE
       style={{ left: GUIDE_LEFT }}
       initial={still ? false : { opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
+      // Leaves with the picture beside it (0.12 s) instead of vanishing in one frame while the picture still fades.
+      exit={{ opacity: 0, y: 12, transition: { duration: 0.12 } }}
       transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 }}
       aria-hidden
       data-testid="guide"

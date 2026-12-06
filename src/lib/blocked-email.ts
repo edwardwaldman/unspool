@@ -29,6 +29,9 @@ const NEVER_BLOCK = new Set([
   "passmail.net", "passmail.com", "passinbox.com", "passfwd.com", "mozmail.com",
   "addy.io", "anonaddy.com", "anonaddy.me", "33mail.com",
   "yandex.net", "improvmx.com", "forwardemail.net",
+  // Insurance against a bad list update: the big real inboxes, and Apple's Hide My Email relay (Sign in with Apple).
+  "privaterelay.appleid.com", "icloud.com", "me.com", "mac.com", "gmail.com", "googlemail.com",
+  "outlook.com", "hotmail.com", "live.com", "yahoo.com", "proton.me", "protonmail.com",
 ]);
 
 /**

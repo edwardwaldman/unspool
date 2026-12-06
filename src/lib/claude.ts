@@ -5,6 +5,7 @@ import {
   ORGANS,
   PlanSchema,
   ReelScriptSchema,
+  looksEnglish,
   normalizeReelScript,
   reelScriptProblems,
   type Plan,
@@ -407,6 +408,9 @@ export function tidyQuizAndOutro(s: ReelScript, language?: string): ReelScript {
     // The first letter, not the first character: a Spanish line opens "¿por qué…?".
     if (say && say !== s.outro.say.trim()) out = { ...out, outro: { ...out.outro, say: say.replace(/\p{L}/u, (c) => c.toLocaleUpperCase()) } };
   }
+  // The quiz line is built from the script (segments.ts) with an English "Quick check:" and "or": a Slovak or Spanish
+  // reel switched to English mid-line. Marked here, so reels voiced before this keep the line their clip says.
+  if (language ? !/english/i.test(language) : !looksEnglish(s)) out = { ...out, plain_quiz: true };
   return out;
 }
 

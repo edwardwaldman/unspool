@@ -162,12 +162,53 @@ function saidAt(say: string | undefined, labels: string[]): number[] {
 export function namesAny(say: string | undefined, labels: string[]): boolean {
   return saidAt(say, labels).some((t) => t >= 0);
 }
+/** The line as spoken (the segment's speech) and when each of its words starts (0..1 of the clip), from the player. */
+export type WordTiming = { speech: string; words: number[]; /** The clip's length (s), to turn seconds into fractions. */ duration?: number };
+
 /**
- * When in the line (0..1, by word position) each item is first said: "France, Britain and Russia" lights France,
- * then Britain, then Russia as the voice gets to them. An item the line never names is spaced evenly between the
- * named ones (or over the first 60% of the line when none is named), so it still lands while the beat plays.
+ * When the voice says each label (0..1 of the clip: the start of the word that names it, by the same matching as
+ * saidAt), or -1 when the line never names it, or null when the word times don't match the line.
  */
-export function cueTimes(say: string | undefined, labels: string[]): number[] {
+function saidWhen(timing: WordTiming | undefined, labels: string[]): number[] | null {
+  if (!timing) return null;
+  const tokens = timing.speech.split(/\s+/).filter(Boolean);
+  if (!tokens.length || timing.words.length !== tokens.length) return null;
+  const line: { w: string; at: number }[] = [];
+  tokens.forEach((t, i) => plainWords(t).forEach((w) => !SKIP.has(w) && line.push({ w, at: timing.words[i] })));
+  return labels.map((label) => {
+    const key = plainWords(splitDots(label)[0] ?? label).filter((w) => !SKIP.has(w));
+    if (!key.length || !line.length) return -1;
+    const at = line.findIndex((_, i) => key.every((w, k) => (line[i + k]?.w ?? "").startsWith(w.slice(0, Math.max(3, w.length - 2)))));
+    return at < 0 ? -1 : line[at].at;
+  });
+}
+
+/** When the voice says one label (0..1 of the clip), or `fallback` when the line never names it or has no word times. */
+export function cueOf(timing: WordTiming | undefined, label: string, fallback: number): number {
+  const t = saidWhen(timing, [label])?.[0] ?? -1;
+  return t >= 0 ? t : fallback;
+}
+
+/**
+ * When in the line (0..1 of the clip) each item is first said: "France, Britain and Russia" lights France, then
+ * Britain, then Russia as the voice gets to them. With the player's word times (`timing`) that is the moment the
+ * word starts; without them, a guess from the word's position in the line, which ignored the clip's lead-in, pauses
+ * and long words (rows lit up to 1.8 s late). An item the line never names is spaced between the named ones (or,
+ * when none is named, over the spoken words, or the first 60% of the line), never into the silence after the words.
+ */
+export function cueTimes(say: string | undefined, labels: string[], timing?: WordTiming): number[] {
+  const timed = saidWhen(timing, labels);
+  if (timed && timing) {
+    const first = timing.words[0] ?? 0;
+    const last = timing.words.at(-1) ?? 1;
+    if (!timed.some((t) => t >= 0)) return labels.map((_, i) => first + ((last - first) * i) / Math.max(1, labels.length - 1));
+    return timed.map((t, i) => {
+      if (t >= 0) return t;
+      const prev = timed.slice(0, i).filter((x) => x >= 0).at(-1) ?? first;
+      const next = timed.slice(i + 1).find((x) => x >= 0) ?? last;
+      return (prev + next) / 2;
+    });
+  }
   const found = saidAt(say, labels);
   if (!found.some((t) => t >= 0)) return labels.map((_, i) => (0.6 * i) / Math.max(1, labels.length - 1));
   return found.map((t, i) => {

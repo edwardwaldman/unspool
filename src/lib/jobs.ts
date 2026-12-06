@@ -6,7 +6,7 @@ import { siteUrl } from "./config";
 // Long-running generation work runs in its own function invocation per job, so a document's
 // reels generate in parallel and no single request hits the platform time limit.
 
-export type Job = { name: "process"; documentId: string } | { name: "reel"; reelId: string };
+export type Job = { name: "process"; documentId: string } | { name: "reel"; reelId: string } | { name: "revoice" };
 
 /**
  * Shared secret for the internal job endpoints: JOB_SECRET, else a key derived from the service role key
@@ -41,6 +41,11 @@ function jobBaseUrl() {
 }
 
 async function runInline(job: Job) {
+  if (job.name === "revoice") {
+    const { repairVoiceless } = await import("./voice-repair");
+    await repairVoiceless(20, 240_000);
+    return;
+  }
   const { processDocument, generateReel } = await import("./pipeline");
   if (job.name === "process") await processDocument(job.documentId);
   else await generateReel(job.reelId);

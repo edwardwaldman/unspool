@@ -7,7 +7,9 @@ import { COLOR_VAR, markupWords } from "@/lib/markup";
 import type { HighlightColor } from "@/lib/schema";
 import dynamic from "next/dynamic";
 import { threadHex } from "./accent";
+import { useFitText } from "./fit-text";
 import { ReelIcon } from "./icon";
+import { useLoop, useReelLive } from "./reel-live";
 
 const Soup3D = dynamic(() => import("./soup-3d"), { ssr: false });
 import { sentenceCase } from "./text";
@@ -126,17 +128,22 @@ export function KineticHeadline({ headline, beatText, words, fraction }: { headl
 }
 
 /** A tag stamped onto the frame: drops in large and tilted, lands with a hard stop. */
-function Sticker({ text, color, delay, ref }: { text: string; color: string; delay: number; ref?: React.Ref<HTMLDivElement> }) {
+function Sticker({ text, color, delay, ref }: { text: string; color: string; delay: number; ref?: React.RefObject<HTMLDivElement | null> }) {
   const reduce = useReducedMotion();
+  const own = useRef<HTMLDivElement>(null);
+  const box = ref ?? own;
+  const size = text.length <= 14 ? 34 : text.length <= 24 ? 28 : 22;
+  // One long word ("Incomprehensibilities") ran off the side of a 320 px phone at 28 px: it shrinks until it fits.
+  useFitText(box, size, text);
   return (
     <motion.div
-      ref={ref}
+      ref={box}
       initial={reduce ? false : { opacity: 0, scale: 1.4, y: 6 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: "spring", stiffness: 700, damping: 30, mass: 0.8, delay }}
       // The tag is the first frame's headline: big, not a 16px label (a phone viewer decides in a second).
-      className="relative max-w-[300px] shrink-0 rounded-[18px] px-5 py-2.5 text-center font-hook font-extrabold leading-[1.02] tracking-[-0.02em] shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
-      style={{ background: color, color: INK, fontSize: text.length <= 14 ? 34 : text.length <= 24 ? 28 : 22 }}
+      className="relative max-w-[min(300px,calc(100%-16px))] shrink-0 rounded-[18px] px-5 py-2.5 text-center font-hook font-extrabold leading-[1.02] tracking-[-0.02em] shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+      style={{ background: color, color: INK, fontSize: size }}
     >
       {sentenceCase(text)}
     </motion.div>
@@ -308,6 +315,10 @@ function SoupScene({ pulse, salt }: { pulse: number; salt: boolean }) {
 /** Any other hook icon: pops in, bobs, and kicks on each voiceover hit. */
 function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse: number }) {
   const reduce = useReducedMotion();
+  // The disc's breathing and its circling dots stop where they are while the reel is paused, and carry on from there.
+  const moving = useReelLive() && !reduce;
+  const breathe = useLoop(moving, [1, 1.04, 1], { duration: 2.2, ease: "easeInOut" });
+  const orbit = useLoop(moving, [0, 360], { duration: 9, ease: "linear" });
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, scale: 0.4, rotate: -12 }}
@@ -320,12 +331,10 @@ function IconScene({ icon, color, pulse }: { icon: string; color: string; pulse:
           waving beside it: the opener used to be a thin icon in a dashed circle, generic and mostly empty. */}
       <motion.span
         className="absolute inset-2 rounded-full"
-        style={{ background: color, boxShadow: `0 18px 40px rgba(0,0,0,.4), 0 0 0 10px color-mix(in srgb, ${color} 18%, transparent)` }}
-        animate={reduce ? undefined : { scale: [1, 1.04, 1] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        style={{ background: color, boxShadow: `0 18px 40px rgba(0,0,0,.4), 0 0 0 10px color-mix(in srgb, ${color} 18%, transparent)`, scale: breathe }}
       />
       {!reduce && (
-        <motion.svg className="absolute -inset-5" viewBox="0 0 200 200" animate={{ rotate: 360 }} transition={{ duration: 9, repeat: Infinity, ease: "linear" }} aria-hidden>
+        <motion.svg className="absolute -inset-5" viewBox="0 0 200 200" style={{ rotate: orbit }} aria-hidden>
           {/* Starting on the right, lower right and left: one at the top sat under the sticker like a speech-bubble tail. */}
           <circle cx="194" cy="100" r="6" fill={color} />
           <circle cx="150" cy="182" r="4.5" fill={color} opacity="0.8" />
@@ -396,8 +405,9 @@ export function HookScene({ icon, tag, color, pulse, progress }: { icon: string;
   return (
     <motion.div
       ref={ref}
-      // A clear gap between the sticker and the disc's glow ring (they touched).
-      className="flex flex-col items-center"
+      // A clear gap between the sticker and the disc's glow ring (they touched). As wide as the stage, so the sticker
+      // knows the room it has.
+      className="flex w-full flex-col items-center"
       style={{ gap: GAP }}
       initial={false}
       // A small jolt when the sticker lands.

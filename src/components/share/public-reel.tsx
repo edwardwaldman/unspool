@@ -168,7 +168,10 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
             key={run}
             spool={spool}
             reel={reel}
-            active={!ended && !shareOpen}
+            // The share sheet holds the reel where it is: going inactive reset it behind the sheet, and closing the sheet
+            // started it again from the top (the feed had the same bug).
+            active={!ended}
+            held={shareOpen}
             total={1}
             chrome={{ bottomInset: 0, topInset: 34 }}
             onEnded={() => setEnded(true)}

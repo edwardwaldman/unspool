@@ -2,6 +2,7 @@
 
 import { motion, useAnimationControls } from "motion/react";
 import { useEffect, useMemo } from "react";
+import { useLoop } from "./reel-live";
 
 // Flat shapes floating behind the reel's graphic: each drifts on its own slow loop and turns, every new beat kicks
 // them all (a pop and a spin), and every key word said nudges a few. They replace the turning light rays and the
@@ -56,7 +57,7 @@ const PER_BAND = { left: 5, right: 4 } as const;
 /** A beat's pop: kept small enough that a shape never reaches the band's inner edge. */
 const POP = 1.35;
 
-export function BackShapes({ seed, pulse, hit, live, dim, bands }: { seed: number; pulse: number; hit: number; live: boolean; dim: boolean; bands: ShapeBands }) {
+export function BackShapes({ seed, pulse, hit, live, dim, hidden = false, bands }: { seed: number; pulse: number; hit: number; live: boolean; dim: boolean; /** Faded out (the quiz): kept mounted, so they fade instead of vanishing in one frame and come back where they were. */ hidden?: boolean; bands: ShapeBands }) {
   const specs = useMemo<Spec[]>(() => {
     const r = rng(seed + 7);
     // Spread down each band in even slots with jitter, so they never bunch up at one end.
@@ -77,6 +78,8 @@ export function BackShapes({ seed, pulse, hit, live, dim, bands }: { seed: numbe
           dy: 8 + r() * 16,
           period: 9 + r() * 9,
           spin: (r() < 0.5 ? -1 : 1) * (14 + r() * 16),
+          // Still drawn from the sequence so every reel's shapes keep their places, but no longer used: a loop started
+          // part-way through jumped there in one frame on every resume.
           delay: -r() * 10,
         };
       }),
@@ -84,7 +87,7 @@ export function BackShapes({ seed, pulse, hit, live, dim, bands }: { seed: numbe
   }, [seed]);
   if (bands.width < 16) return null;
   return (
-    <div className="pointer-events-none absolute inset-0 z-[2] transition-opacity duration-500" style={{ opacity: dim ? 0.4 : 1 }} aria-hidden>
+    <div className="pointer-events-none absolute inset-0 z-[2] transition-opacity duration-500" style={{ opacity: hidden ? 0 : dim ? 0.4 : 1, transitionDuration: hidden ? "250ms" : undefined }} aria-hidden>
       {(["left", "right"] as const).map((side) => (
         <div key={side} className="absolute overflow-hidden" style={{ [side]: 0, width: bands.width, top: bands.top, bottom: side === "left" ? bands.leftBottom : bands.rightBottom }} data-shape-band={side}>
           {specs.map((s, i) => (s.side === side ? <Shape key={i} s={s} i={i} pulse={pulse} hit={hit} live={live} /> : null))}
@@ -108,14 +111,16 @@ function Shape({ s, i, pulse, hit, live }: { s: Spec; i: number; pulse: number; 
   }, [hit]); // eslint-disable-line react-hooks/exhaustive-deps
   // Drift across the band points inwards and back out from where it rests, mirrored on the right.
   const inward = s.side === "left" ? 1 : -1;
+  // Each one wanders its own slow loop and keeps turning (still on the held first frame and with reduced motion). A
+  // pause freezes it where it is and a resume carries on from there (it used to glide home on pause, undoing turns of
+  // up to 50 degrees, and jump back into its loop on resume).
+  const x = useLoop(live, [0, s.dx * inward, -s.dx * inward * 0.6, 0], { duration: s.period, ease: "easeInOut" });
+  const y = useLoop(live, [0, -s.dy, s.dy * 0.7, 0], { duration: s.period * 1.3, ease: "easeInOut" });
+  const rotate = useLoop(live, [0, s.spin * 6], { duration: s.period * 1.6, ease: "linear" });
   return (
     <motion.div
       className="absolute"
-      style={{ [s.side]: s.edge - s.size / 2, top: `calc(${s.y.toFixed(1)}% - ${s.size / 2}px)`, width: s.size, height: s.size, color: s.white ? "rgba(255,255,255,0.9)" : "var(--thread)" }}
-      initial={false}
-      // Each one wanders its own slow loop and keeps turning (still on the held first frame and with reduced motion).
-      animate={live ? { x: [0, s.dx * inward, -s.dx * inward * 0.6, 0], y: [0, -s.dy, s.dy * 0.7, 0], rotate: [0, s.spin * 6] } : { x: 0, y: 0, rotate: 0 }}
-      transition={live ? { x: { duration: s.period, repeat: Infinity, ease: "easeInOut", delay: s.delay }, y: { duration: s.period * 1.3, repeat: Infinity, ease: "easeInOut", delay: s.delay }, rotate: { duration: s.period * 1.6, repeat: Infinity, ease: "linear" } } : { duration: 0.6 }}
+      style={{ [s.side]: s.edge - s.size / 2, top: `calc(${s.y.toFixed(1)}% - ${s.size / 2}px)`, width: s.size, height: s.size, color: s.white ? "rgba(255,255,255,0.9)" : "var(--thread)", x, y, rotate }}
     >
       <motion.svg viewBox="0 0 24 24" className="h-full w-full" style={{ opacity: s.white ? 0.16 : 0.28 }} animate={kick}>
         {SHAPES[s.shape](3)}

@@ -11,12 +11,12 @@ import type { AudioMap, Plan } from "./schema";
 import { buildSegments } from "./segments";
 import { adminClient } from "./supabase/admin";
 import { estimateDuration, estimateWordFractions } from "./timing";
-import { synthesize } from "./tts";
+import { seedFor, synthesizeReel } from "./tts";
 import { renderReelVideo, videoRenderEnabled, type ReelVideo } from "./video/reel-video";
 import { refundUnreadableUpload } from "./usage";
 import { notifyFirstReelReady } from "./ready-email";
 import { alertOnFailureStreak } from "./failure-alert";
-import { alertIfVoiceDown } from "./voice-repair";
+import { alertIfVoiceDown, fullyVoiced, kickVoiceRepair } from "./voice-repair";
 import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
 
 /** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
@@ -79,14 +79,14 @@ async function withRetry<T>(fn: () => Promise<T>, tries = 3): Promise<T> {
   }
 }
 
-async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
   let next = 0;
   await Promise.all(
     Array.from({ length: Math.min(limit, items.length) }, async () => {
       while (next < items.length) {
         const i = next++;
-        out[i] = await fn(items[i]);
+        out[i] = await fn(items[i], i);
       }
     }),
   );
@@ -476,12 +476,18 @@ export async function generateReel(reelId: string) {
 
     const segments = buildSegments(script);
     const clips = new Map<string, Buffer>();
-    const entries = await mapLimit(segments, 8, async (seg) => {
-      const tts = await synthesize(seg.speech);
+    // The whole reel's voice in one go (one take where the provider allows it), then each line's clip uploaded.
+    const voiced = await synthesizeReel(
+      segments.map((s) => s.speech),
+      { language: doc.language, seed: seedFor(reelId) },
+    );
+    const stamp = edit ? `e${Date.now()}` : `${reel.attempts + 1}`;
+    const entries = await mapLimit(segments, 8, async (seg, i) => {
+      const tts = voiced[i];
       if (!tts) {
         return [seg.key, { duration: estimateDuration(seg.speech), words: estimateWordFractions(seg.speech) }] as const;
       }
-      const path = `${reel.document_id}/${reel.index}/${seg.key}-${edit ? `e${Date.now()}` : reel.attempts + 1}.mp3`;
+      const path = `${reel.document_id}/${reel.index}/${seg.key}-${stamp}.mp3`;
       // Storage sometimes times out (a 504): retry the upload rather than failing the whole reel.
       await withRetry(async () => {
         const { error } = await db.storage.from("audio").upload(path, tts.audio, { contentType: "audio/mpeg", upsert: true });
@@ -491,13 +497,25 @@ export async function generateReel(reelId: string) {
       return [seg.key, { path, duration: tts.duration, words: tts.words, exact: tts.exact }] as const;
     });
     const audio: AudioMap = Object.fromEntries(entries);
+    // Every line voiced. A line missing its clip plays silent (captions only), so a reel short of any line is queued
+    // for repair and counts towards the voice alert, not only a reel with no voice at all.
+    const complete = segments.length > 0 && clips.size === segments.length;
+    // An edit of a reel that has its full voice is only saved with its full voice: otherwise the old version stays
+    // and the edit's credit comes back (the catch below), instead of swapping a voiced reel for a silent one.
+    if (edit && !complete && fullyVoiced(reel.audio_paths)) {
+      const made = Object.values(audio).map((a) => a.path).filter((p): p is string => Boolean(p));
+      if (made.length) await db.storage.from("audio").remove(made).catch(() => undefined);
+      throw new Error(`voice unavailable for the edit (${segments.length - clips.size} of ${segments.length} lines)`);
+    }
+    // An edit is that person's own version: marked on the script, so it isn't handed on to another person's topic
+    // even when its clips aren't named as an edit's (no clips during an outage, or re-voiced by repair).
+    if (edit) script.edited = true;
 
     // Video (images + ffmpeg). Best effort: any failure keeps the animated player for this reel.
     let video: ReelVideo | null = null;
-    // No voice at all (the voice service is down): no video either, it would be silent for good. The clips get
-    // added later by repairVoiceless, and the animated player uses them.
-    const voiced = clips.size > 0;
-    if (videoRenderEnabled() && voiced && (await stillOurs())) {
+    // Not fully voiced (the voice service is down, or a line failed): no video either, it would keep those lines
+    // silent for good. The clips get added later by repairVoiceless, and the animated player uses them.
+    if (videoRenderEnabled() && complete && (await stillOurs())) {
       try {
         // Free tier: burn in a small watermark (frozen on the document at plan time from the owner's tier).
         const watermark = doc.watermark && !doc.unlocked;
@@ -521,7 +539,9 @@ export async function generateReel(reelId: string) {
       if (error) await db.from("reels").update(ready).eq("id", reelId).eq("status", "generating");
     }
 
-    if (!voiced && segments.length) await alertIfVoiceDown(reelId).catch((err) => console.error("[pipeline] voice alert failed", err));
+    if (!complete && segments.length) await alertIfVoiceDown(reelId).catch((err) => console.error("[pipeline] voice alert failed", err));
+    // The voice works again: reels saved short of their voice during the outage get it now, not at the daily run.
+    else await kickVoiceRepair().catch((err) => console.error("[pipeline] voice repair kick failed", err));
 
     // The first reel of a document just finished (only once: a ready reel is never generated again): email the owner a link.
     if (reel.index === 1 && !edit) {

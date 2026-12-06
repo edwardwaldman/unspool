@@ -226,7 +226,13 @@ export type Beat = Omit<z.infer<typeof BeatSchema>, "image_prompt" | "scene" | "
 export type GraphVisual = Extract<Visual, { type: "graph" }>;
 /** Full-frame diagram visuals: drawn flat over the whole stage, never inside the 3D scene. */
 export const DIAGRAM_TYPES = new Set<string>(["graph", "equation", "emoji", "swatch", "compare", "specimen", "typeset", "anatomy", "cycle", "people"]);
-export type ReelScript = Omit<z.infer<typeof ReelScriptSchema>, "beats"> & { beats: Beat[] };
+export type ReelScript = Omit<z.infer<typeof ReelScriptSchema>, "beats"> & {
+  beats: Beat[];
+  /** Written in a language other than English: the quiz line is read without the English "Quick check:" and "or". */
+  plain_quiz?: boolean;
+  /** Rewritten on its owner's request: that person's version, never handed on to someone else's topic. */
+  edited?: boolean;
+};
 export type HighlightColor = z.infer<typeof ColorSchema>;
 export type Stat = z.infer<typeof StatSchema>;
 

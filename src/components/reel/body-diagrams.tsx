@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { Visual } from "@/lib/schema";
-import { sentenceCase } from "./text";
+import { cueOf, sentenceCase, type WordTiming } from "./text";
 
 // Flat 2D explainer diagrams for how-it-works beats, drawn instead of a 3D figure with props when a diagram shows
 // the mechanism better: a body with the organs involved lighting up in order, and a loop of steps.
@@ -105,10 +105,11 @@ const COLUMN = 114, CAPS_EM = 0.72, LOWER_EM = 0.56;
 const fitSize = (lines: string[], base: number, em: number) => Math.min(base, ...lines.map((l) => COLUMN / (Math.max(1, l.length) * em)));
 
 /** A body with the parts involved lighting up one after another, each with a label and what it does. */
-export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number }) {
+export function AnatomyVisual({ v, progress, timing }: { v: Anatomy; progress: number; timing?: WordTiming }) {
   const reduce = useReducedMotion();
   const n = v.parts.length;
-  const lit = (k: number) => progress >= 0.08 + (k * 0.72) / Math.max(1, n);
+  // Each part lights as the voice names it; one the line never names keeps its place in the order.
+  const lit = (k: number) => progress >= cueOf(timing, v.parts[k].label, 0.08 + (k * 0.72) / Math.max(1, n)) - 0.01;
   // Labels sit in a column either side of the body, wrapped to fit it ("ADRENAL GLANDS" on one line ran across the
   // torso), and stack top to bottom by the height they really take, so two on one side never overlap ("LUNGS" and
   // "HEART" landed on the same line).
@@ -211,7 +212,7 @@ export function AnatomyVisual({ v, progress }: { v: Anatomy; progress: number })
 }
 
 /** Steps around a loop with arrows between them; each lights up in turn and a dot keeps travelling round. */
-export function CycleVisual({ v, progress }: { v: Cycle; progress: number }) {
+export function CycleVisual({ v, progress, timing }: { v: Cycle; progress: number; timing?: WordTiming }) {
   const reduce = useReducedMotion();
   const n = v.steps.length;
   // A tall oval, not a circle: the stage is taller than wide, and on a circle six steps crowded into each other.
@@ -223,7 +224,7 @@ export function CycleVisual({ v, progress }: { v: Cycle; progress: number }) {
     const a = start + (k / n) * Math.PI * 2;
     return { x: CX + Math.cos(a) * RX, y: CY + Math.sin(a) * RY, a };
   };
-  const lit = (k: number) => progress >= 0.06 + (k * 0.7) / n;
+  const lit = (k: number) => progress >= cueOf(timing, v.steps[k].title, 0.06 + (k * 0.7) / n) - 0.01;
   const arc = (k: number) => {
     // From just after step k to just before step k+1, along the oval.
     const gap = n >= 5 ? 0.36 : 0.3;

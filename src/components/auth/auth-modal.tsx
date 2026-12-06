@@ -437,6 +437,15 @@ export function AuthModal() {
     const { data, error } = res;
     setBusy(false);
     if (error) {
+      // Confirming a sign-up whose domain was listed after the code was sent is refused by the database, which reaches
+      // the browser only as a generic error: ask the check for the clear reason.
+      if (/error confirming user|database error/i.test(error.message)) {
+        const refusal = await emailRefusal(codeEmail);
+        if (refusal) {
+          setCode(emptyCode());
+          return setErr(refusal);
+        }
+      }
       fail(error);
       setCode(emptyCode());
       return;

@@ -302,7 +302,7 @@ export async function renderReelVideo(input: {
     const objectPath = `${reel.document_id}/${reel.index}/reel-${reel.attempts + 1}.mp4`;
     const { error } = await db.storage.from(VIDEO_BUCKET).upload(objectPath, mp4, { contentType: "video/mp4", upsert: true });
     if (error) throw error;
-    return { path: objectPath, timeline: plan.timeline };
+    return { path: objectPath, timeline: job.music ? { ...plan.timeline, music: true } : plan.timeline };
   } finally {
     await rm(/*turbopackIgnore: true*/ work, { recursive: true, force: true }).catch(() => undefined);
   }

@@ -110,7 +110,9 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   const list = useMemo(() => markupWords(text), [text]);
   const chunks = useMemo(() => captionChunks(list), [list]);
 
-  let current = 0;
+  // No word is "now" until the voice reaches the first one: word 0 used to light from the moment the line came up,
+  // through the clip's lead-in silence and any wait for it to load (0.3-0.7 s early, seconds on a slow network).
+  let current = -1;
   for (let i = 0; i < Math.min(words.length, list.length); i++) if (words[i] <= fraction) current = i;
   const chunk = chunks.find((c) => c.includes(current)) ?? chunks[0] ?? [];
   // One size for the whole beat, set by its longest phrase (a short phrase after a long one jumped up a size mid-

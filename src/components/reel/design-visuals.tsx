@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { Visual } from "@/lib/schema";
-import { sentenceCase, splitDots, wordEm } from "./text";
+import { cueOf, sentenceCase, splitDots, wordEm, type WordTiming } from "./text";
 
 // Flat, full-frame visuals for design, language and other abstract topics, where a 3D object would only be a
 // stand-in: real colour swatches, a before/after comparison, and a type or quote specimen. Each animates in on
@@ -105,9 +105,10 @@ export function SwatchVisual({ v }: { v: Extract<Visual, { type: "swatch" }> }) 
   );
 }
 
-export function CompareVisual({ v, progress }: { v: Extract<Visual, { type: "compare" }>; progress: number }) {
+export function CompareVisual({ v, progress, timing }: { v: Extract<Visual, { type: "compare" }>; progress: number; timing?: WordTiming }) {
   const reduce = useReducedMotion();
-  const showGood = progress >= 0.42;
+  // The good side comes in as the voice names it.
+  const showGood = progress >= cueOf(timing, v.good.title, 0.42) - 0.01;
   const card = (good: boolean) => {
     const side = good ? v.good : v.bad;
     const col = good ? "#3fd27e" : "#ff5a52";
@@ -155,7 +156,7 @@ const FAMILY: Record<Extract<Visual, { type: "specimen" }>["style"], string> = {
   handwritten: "'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive",
 };
 
-export function SpecimenVisual({ v, progress }: { v: Extract<Visual, { type: "specimen" }>; progress: number }) {
+export function SpecimenVisual({ v, progress, timing }: { v: Extract<Visual, { type: "specimen" }>; progress: number; timing?: WordTiming }) {
   const reduce = useReducedMotion();
   // Readable on the very first frame: every letter is there, faint, and they light up left to right in under half
   // a second (an empty first frame with just a caret looked broken).
@@ -174,7 +175,7 @@ export function SpecimenVisual({ v, progress }: { v: Extract<Visual, { type: "sp
         <span aria-hidden className="ml-[0.05em] inline-block w-[0.06em] translate-y-[0.1em] bg-[var(--thread)]" style={{ height: "0.9em", opacity: Math.floor(progress * 8) % 2 ? 1 : 0.2 }} />
       </div>
       {v.note && (
-        <motion.div initial={false} animate={progress > 0.5 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className="mt-[5cqw] font-hook font-bold text-white/80" style={{ fontSize: "min(22px, 5.6cqw)" }}>
+        <motion.div initial={false} animate={progress >= cueOf(timing, v.note, 0.5) - 0.01 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className="mt-[5cqw] font-hook font-bold text-white/80" style={{ fontSize: "min(22px, 5.6cqw)" }}>
           {sentenceCase(v.note)}
         </motion.div>
       )}

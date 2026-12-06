@@ -36,10 +36,13 @@ export function CaptionBlock({ title, docName, summary, sensitive, onOpenChange 
   const [following, setFollowing] = useState(false);
   return (
     <div className="text-left text-white [text-shadow:0_1px_2px_rgba(0,0,0,.5)]">
-      <div className="flex items-center gap-2.5">
+      {/* The row stays inside the block's width (the mute button sits just right of it): in a narrow frame (a phone on
+          its side shows a ~220 px column) it ran 50 px past it and Follow lay over the mute button. The name gives way
+          first, then goes, so Follow is never cut. */}
+      <div className="flex min-w-0 items-center gap-2.5">
         {/* eslint-disable-next-line @next/next/no-img-element -- the small static app icon */}
         <img src="/apple-touch-icon-180.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-full ring-2 ring-white/90" />
-        <span className="text-[14px] font-semibold">unspool.cc</span>
+        <span className="min-w-0 truncate text-[14px] font-semibold @max-[300px]:hidden">unspool.cc</span>
         {/* Follow opens Unspool's TikTok (a new tab, so the reel stays where it was) */}
         <a
           href={TIKTOK}
@@ -51,7 +54,7 @@ export function CaptionBlock({ title, docName, summary, sensitive, onOpenChange 
             track("follow_tiktok");
           }}
           onPointerDown={(e) => e.stopPropagation()}
-          className="rounded-full border border-white/80 px-3 py-[3px] text-[13px] font-semibold"
+          className="shrink-0 whitespace-nowrap rounded-full border border-white/80 px-3 py-[3px] text-[13px] font-semibold"
           data-no-loader
         >
           {following ? "Following" : "Follow"}

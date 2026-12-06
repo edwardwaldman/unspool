@@ -2,16 +2,18 @@
 
 import { ArrowRight, Check, ChevronUp, X } from "lucide-react";
 import { MotionConfigContext, animate, motion, useReducedMotion } from "motion/react";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { COLOR_VAR } from "@/lib/markup";
 import type { HighlightColor, Mood, ReelScript, SceneSpec, Visual } from "@/lib/schema";
 import { DIAGRAM_TYPES } from "@/lib/schema";
 import { DiagramStage } from "./diagrams";
+import { useFitText } from "./fit-text";
+import { useLoop, useReelLive } from "./reel-live";
 import { MarkedText } from "../ui/marked-text";
 import { CrowdCanvas } from "./crowd-canvas";
 import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
-import { countable, cueTimes, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords } from "./text";
+import { countable, cueOf, cueTimes, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords, type WordTiming } from "./text";
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
@@ -34,32 +36,74 @@ function colorOf(c: HighlightColor | undefined) {
 // Hyphenated words stay whole ("Oxygen-rich" broke as "Oxygen-" / "rich water" in big type): a non-breaking hyphen.
 const sentence = (t: string) => sentenceCase(t).replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2");
 
+/** How long a figure takes to count up (s): it starts this long before the voice says it, so it lands on the word. */
+const COUNT_S = 0.9;
+
 /**
- * "60 mph", "62%", "$4.2B", "1,200": the number counts up from zero as it lands, the rest of the text stays put.
- * Years ("1969") and the held first frame (everything still) show the number as it is.
+ * When a figure starts counting: `COUNT_S` before the voice says it (0..1 of the clip), so the count lands on the
+ * spoken number; null when the line never says it (or there are no word times), and the figure just shows.
  */
-function CountUp({ text }: { text: string }) {
+function countStart(timing: WordTiming | undefined, figure: string): number | null {
+  // The whole figure ("300 million tonnes") or, when the line words its unit differently ("7.2 HRS" read as
+  // "7.2 hours"), the number itself.
+  const num = figure.match(/\S*\d\S*/)?.[0];
+  let cue = cueOf(timing, figure, -1);
+  if (cue < 0 && num && num !== figure) cue = cueOf(timing, num, -1);
+  if (cue < 0) return null;
+  return Math.max(0, cue - (timing?.duration ? COUNT_S / timing.duration : 0));
+}
+
+/** Whether a count due at `start` has begun by `progress` (null stays null: nothing to time it by). */
+const goAt = (start: number | null, progress: number) => (start === null ? null : progress >= start);
+
+/**
+ * "60 mph", "62%", "$4.2B", "1,200": the number counts up from zero, timed to land as the voice says it (`go` turns
+ * true at countStart), the rest of the text stays put. It used to count the moment the picture came up, seconds
+ * before the voice got to the number. Years ("1969"), the held first frame (everything still), reduced motion and a
+ * figure the line never says show the number as it is.
+ */
+function CountUp({ text, go }: { text: string; /** Count now; null: no cue, show the figure as it is. */ go: boolean | null }) {
   // Dates, ranges and ratios ("2 Feb 1850", "10–20%") show as they are: only a lone figure counts (see countable).
   const fig = countable(text);
   const still = useContext(MotionConfigContext).reducedMotion === "always";
   const reduce = useReducedMotion();
   const target = fig?.value ?? 0;
-  const counts = Boolean(fig) && !still && !reduce;
+  const counts = Boolean(fig) && !still && !reduce && go !== null;
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (!counts) return;
-    const c = animate(0, target, { duration: 0.9, ease: [0.2, 0.8, 0.2, 1], onUpdate: setN });
-    return () => c.stop();
-  }, [counts, target]);
+    if (!counts || !go) return;
+    const c = animate(0, target, { duration: COUNT_S, ease: [0.2, 0.8, 0.2, 1], onUpdate: setN });
+    return () => {
+      c.stop();
+      setN(0);
+    };
+  }, [counts, go, target]);
   if (!fig || !counts) return <>{text}</>;
   const body = n.toLocaleString("en-US", { minimumFractionDigits: fig.decimals, maximumFractionDigits: fig.decimals, useGrouping: fig.grouped });
   return (
-    <>
-      {fig.pre}
-      {/* A decimal comma ("1,5 V") stays a comma on its way up. */}
-      <span className="tabular-nums">{fig.comma ? body.replace(".", ",") : body}</span>
-      {fig.post}
-    </>
+    // The finished figure, unseen, holds the width the whole time: counting up from "0" the line grew digit by digit,
+    // so its fit was measured on a short number and the full one ran past the frame (and the label under it shifted).
+    <span className="inline-grid justify-items-center">
+      <span aria-hidden className="invisible [grid-area:1/1]">{text}</span>
+      {/* Dimmed at zero until the voice gets near the number. */}
+      <span className="[grid-area:1/1] transition-opacity duration-200" style={{ opacity: go ? 1 : 0.45 }}>
+        {fig.pre}
+        {/* A decimal comma ("1,5 V") stays a comma on its way up. */}
+        <span className="tabular-nums">{fig.comma ? body.replace(".", ",") : body}</span>
+        {fig.post}
+      </span>
+    </span>
+  );
+}
+
+/** A line of big type that shrinks to fit the width it has (see useFitText); `max` is its size when there is room. */
+function FitSpan({ max, className, style, children, fitKey }: { max: number; className?: string; style?: React.CSSProperties; children: React.ReactNode; fitKey: unknown }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useFitText(ref, max, fitKey);
+  return (
+    <span ref={ref} className={className} style={{ ...style, fontSize: max }}>
+      {children}
+    </span>
   );
 }
 
@@ -99,26 +143,34 @@ function BigWordVisual({ v }: { v: Extract<Visual, { type: "bigword" }> }) {
             // 18px into a two-line scrap squeezed against the edge ("you pull it" / "out").
             className={`flex flex-col gap-1.5 px-5 py-4 ${glass}`}
           >
-            <span className="font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ color: c, fontSize: fitWord(parts, 240, 58) }}>
+            <FitSpan max={fitWord(parts, 240, 58)} fitKey={p} className="block font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ color: c }}>
               {p}
-            </span>
+            </FitSpan>
             <span className="text-[19px] font-semibold leading-snug text-white/85 [text-wrap:balance]">{glue(sentence(subs[i]))}</span>
           </motion.div>
         ))}
       </div>
     );
   }
-  const word = parts.join(" ");
+  return <BigWordLine word={parts.join(" ")} subs={subs} sub={v.sub} c={c} />;
+}
+
+function BigWordLine({ word, subs, sub, c }: { word: string; subs: string[]; sub: string; c: string }) {
   const long = word.length > 10;
+  // Shrinks with the frame width (the reel root is a size container) as a first guess, then to what the longest word
+  // measures, so long words never clip on phones.
+  const size = `min(${long ? 48 : 68}px, ${(135 / Math.max(4, word.length)).toFixed(1)}cqw)`;
+  const ref = useRef<HTMLDivElement>(null);
+  useFitText(ref, size, word);
   return (
     <div className="relative flex flex-col items-center px-6 text-center">
       <motion.div
+        ref={ref}
         initial={{ opacity: 0, y: 16, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease }}
-        className="relative font-hook font-extrabold leading-[0.95] tracking-[-0.035em]"
-        // Shrinks with the frame width (the reel root is a size container) so long words never clip on phones.
-        style={{ color: c, fontSize: `min(${long ? 48 : 68}px, ${(135 / Math.max(4, word.length)).toFixed(1)}cqw)`, ...TEXT_SHADOW }}
+        className="relative w-full font-hook font-extrabold leading-[0.95] tracking-[-0.035em]"
+        style={{ color: c, fontSize: size, ...TEXT_SHADOW }}
       >
         {/* A highlighter stroke swiping in under the word just after it lands, under each line of it: one bar behind
             the whole block ran the width of the stage behind a word set on two lines, poking out beside the short one. */}
@@ -146,7 +198,7 @@ function BigWordVisual({ v }: { v: Extract<Visual, { type: "bigword" }> }) {
           className={`relative mt-5 max-w-[300px] rounded-[18px] px-4 py-2 text-[19px] font-semibold leading-snug text-white [text-wrap:balance] ${glass}`}
         >
           {/* "…bees are honey bees" carries on the big word's sentence, so it stays lower case. */}
-          {glue(v.sub.trim().startsWith("…") ? sentence(subs.join(", ")).replace(/^…(\p{Lu})/u, (_, c: string) => `…${c.toLowerCase()}`) : sentence(subs.join(", ")))}
+          {glue(sub.trim().startsWith("…") ? sentence(subs.join(", ")).replace(/^…(\p{Lu})/u, (_, l: string) => `…${l.toLowerCase()}`) : sentence(subs.join(", ")))}
         </motion.div>
       )}
     </div>
@@ -173,7 +225,7 @@ function Ping({ shape = "rounded-full" }: { shape?: string }) {
   );
 }
 
-function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
+function SplitVisual({ v, progress, timing }: { v: Extract<Visual, { type: "split" }>; progress: number; timing?: WordTiming }) {
   const figures = isNumber(v.left.title) && isNumber(v.right.title);
   // Words always stack as two full-width rows, big: side by side, each card got ~110px beside the action rail, so
   // titles sat at 24px in two small boxes with most of the frame empty above and below them.
@@ -205,10 +257,11 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
         <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full" style={{ background: i === 1 ? "#08110e" : "rgba(255,255,255,0.12)", color: i === 1 ? "var(--thread)" : "#fff" }}>
           <ReelIcon name={s.icon} size={27} strokeWidth={2} />
         </span>
-        <div className="min-w-0">
-          <div className={`font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${i === 0 && v.mode === "to" ? "opacity-80" : ""}`} style={{ fontSize: title }}>
+        {/* Takes the rest of the row, so the title's fit is measured against the room there is, not its own width. */}
+        <div className="min-w-0 flex-1">
+          <FitSpan max={title} fitKey={s.title} className={`block font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${i === 0 && v.mode === "to" ? "opacity-80" : ""}`}>
             {sentence(s.title)}
-          </div>
+          </FitSpan>
           {s.sub.trim() && !echoes(s.sub, s.title) && <div className="mt-1 text-[18px] font-medium leading-snug [text-wrap:balance]" style={{ opacity: 0.8 }}>{glue(sentence(s.sub))}</div>}
         </div>
       </motion.div>
@@ -238,9 +291,9 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
     >
       {/* As big as the wider figure fits its block: a floor of 48 px pushed a long figure ("$1,000,000") past the edges of
           its coloured block. */}
-      <div className="whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.035em]" style={{ fontSize: fig }}>
-        <CountUp text={sentence(s.title)} />
-      </div>
+      <FitSpan max={fig} fitKey={s.title} className="block w-full whitespace-nowrap font-hook font-extrabold leading-none tracking-[-0.035em]">
+        <CountUp text={sentence(s.title)} go={goAt(countStart(timing, s.title), progress)} />
+      </FitSpan>
       {s.sub.trim() && <div className="mt-2 text-[18px] font-medium leading-snug [text-wrap:balance]" style={{ opacity: 0.8 }}>{glue(sentence(s.sub))}</div>}
     </motion.div>
   );
@@ -253,11 +306,12 @@ function SplitVisual({ v }: { v: Extract<Visual, { type: "split" }> }) {
   );
 }
 
-function FlowVisual({ v, progress, say, words }: { v: Extract<Visual, { type: "flow" }>; progress: number; say?: string; words: PlayerWords }) {
+function FlowVisual({ v, progress, say, timing, words }: { v: Extract<Visual, { type: "flow" }>; progress: number; say?: string; timing?: WordTiming; words: PlayerWords }) {
   const n = v.steps.length;
-  // A step lights as the voice reaches it (by its title in the line), not on a fixed clock.
-  const cues = cueTimes(say, v.steps.map((s) => s.title));
-  const shown = Math.max(1, cues.filter((t) => progress >= t - 0.02).length);
+  // A step lights as the voice says its title (by the word's own time), not on a fixed clock. Step 1 waits too: it
+  // was forced on from the first frame, often seconds before the voice got to it.
+  const cues = cueTimes(say, v.steps.map((s) => s.title), timing);
+  const shown = cues.filter((t) => progress >= t - 0.01).length;
   const big = n <= 3;
   // Measured as shown (sentence case): sizes come from letter widths, and capitals are wider.
   const title = fitWord(v.steps.map((s) => sentence(s.title)), 262 - 24 - (big ? 56 : 46) - 16, big ? 30 : 23);
@@ -346,13 +400,13 @@ function ItemTile({ icon, label, color, box, lit, num }: { icon: string; label: 
  * the voice is saying lights up as it is said. (It used to reveal one item at a time on a fixed clock with a "1 of
  * 3" counter: a mostly empty dark box reading "The allies · France" while the caption said "France,".)
  */
-function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>; progress: number; say?: string }) {
+function ListVisual({ v, progress, say, timing }: { v: Extract<Visual, { type: "list" }>; progress: number; say?: string; timing?: WordTiming }) {
   const n = v.items.length;
   const labels = v.items.map((it) => it.label);
   // A line that names none of the rows has nothing to follow: every row is lit at once, none singled out.
   const follows = namesAny(say, labels);
-  const cues = cueTimes(say, labels);
-  const said = follows ? cues.filter((t) => progress >= t - 0.02).length : n;
+  const cues = cueTimes(say, labels, timing);
+  const said = follows ? cues.filter((t) => progress >= t - 0.01).length : n;
   const box = n <= 3 ? 60 : n === 4 ? 52 : 46;
   // Big, but a long word ("Stratified", "Assassination") never runs past its card: the row's text room decides.
   const size = fitWord(v.items.map((it) => sentence(splitDots(it.label)[0] ?? it.label)), 262 - (n <= 3 ? 32 : 28) - box - 16, n <= 3 ? 30 : n === 4 ? 25 : 22);
@@ -388,13 +442,13 @@ function ListVisual({ v, progress, say }: { v: Extract<Visual, { type: "list" }>
   );
 }
 
-function IconsVisual({ v, progress, say }: { v: Extract<Visual, { type: "icons" }>; progress: number; say?: string }) {
+function IconsVisual({ v, progress, say, timing }: { v: Extract<Visual, { type: "icons" }>; progress: number; say?: string; timing?: WordTiming }) {
   const many = v.items.length > 2;
   // A chain (arrow) ends on its result, which stays lit. Items side by side ("school, bullying, money") are equals: each
   // lights as the voice says it, instead of the last one glowing as if it were the answer.
   const labels = v.items.map((it) => it.label);
-  const cues = cueTimes(say, labels);
-  const said = Math.max(1, cues.filter((t) => progress >= t - 0.02).length);
+  const cues = cueTimes(say, labels, timing);
+  const said = cues.filter((t) => progress >= t - 0.01).length;
   // Equals the line never names: none singled out (the clock lit one while the voice talked about something else).
   const hot = (i: number) => (v.arrow ? i === v.items.length - 1 : namesAny(say, labels) && i === said - 1);
   // Words, not colour chips: one item per row, big, with the arrow pointing down. Side by side, each label got
@@ -519,9 +573,10 @@ function twoLines(text: string): [string, string] | null {
   return best;
 }
 
-function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
+function StatVisual({ v, progress, timing }: { v: Extract<Visual, { type: "stat" }>; progress: number; timing?: WordTiming }) {
   const c = colorOf(v.color);
   const value = sentence(v.value);
+  const go = goAt(countStart(timing, v.value), progress);
   // The reel's display face on one line, sized by its length ("60 mph" in the code font broke as "60" / "mph" and
   // looked like a terminal, not the rest of the reel). A figure with a long unit ("300 million tonnes") can't fit one
   // line at a size worth reading: on one line it was far wider than the frame, so the whole card, label too, shrank to
@@ -529,28 +584,33 @@ function StatVisual({ v }: { v: Extract<Visual, { type: "stat" }> }) {
   const lengthSize = v.value.length <= 4 ? 96 : v.value.length <= 7 ? 76 : v.value.length <= 10 ? 58 : 44;
   const oneLine = Math.min(lengthSize, Math.floor(290 / wordEm(value)));
   const lines = oneLine < 34 ? twoLines(value) : null;
+  const size = lines ? Math.min(76, Math.floor(290 / Math.max(wordEm(lines[0]), wordEm(lines[1])))) : Math.max(lengthSize >= 58 ? 40 : 34, Math.min(lengthSize, Math.floor(290 / (wordEm(value) * 0.88))));
+  // The size above is the most it may be; measured once drawn, it shrinks until the figure fits the frame.
+  const ref = useRef<HTMLDivElement>(null);
+  useFitText(ref, size, value);
   return (
     <div className="relative flex flex-col items-center text-center">
       <motion.div
+        ref={ref}
         initial={{ opacity: 0, y: 12, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease }}
-        className={`relative whitespace-nowrap font-hook font-extrabold tracking-[-0.04em] ${lines ? "leading-[0.98]" : "leading-none"}`}
+        className={`relative w-full whitespace-nowrap font-hook font-extrabold tracking-[-0.04em] ${lines ? "leading-[0.98]" : "leading-none"}`}
         // One line keeps its size by length unless it truly won't fit: the letter-width estimate runs about a fifth wide
         // for figures (and this face is set tighter still), so capping at it alone shrank ordinary stats that fitted
         // ("250 kph" from 76 to 69 px). Never bigger than the size by length.
-        style={{ color: c, fontSize: lines ? Math.min(76, Math.floor(290 / Math.max(wordEm(lines[0]), wordEm(lines[1])))) : Math.max(lengthSize >= 58 ? 40 : 34, Math.min(lengthSize, Math.floor(290 / (wordEm(value) * 0.88)))), ...TEXT_SHADOW }}
+        style={{ color: c, fontSize: size, ...TEXT_SHADOW }}
       >
         {lines ? (
           // Counts up only when the whole figure would: a long date split as "2 February" / "1850" counted its day up
           // from zero on the first line, the very flash countable() keeps off one-line dates and ranges.
           lines.map((l, i) => (
             <span key={i} className="block">
-              {countable(value) ? <CountUp text={l} /> : l}
+              {countable(value) ? <CountUp text={l} go={go} /> : l}
             </span>
           ))
         ) : (
-          <CountUp text={value} />
+          <CountUp text={value} go={go} />
         )}
       </motion.div>
       {/* No label, no pill (an empty glass box sat under the figure). */}
@@ -603,17 +663,41 @@ function FitBox({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * When the voice reads each answer out (0..1 of the question's clip): the start of its letter ("A,", "B,", "or C,"),
+ * found from the end of the line so a letter inside the question can't match. Null when they can't all be found.
+ */
+function readTimes(count: number, timing: WordTiming | undefined): number[] | null {
+  if (!timing) return null;
+  const tokens = timing.speech.split(/\s+/).filter(Boolean);
+  if (!tokens.length || tokens.length !== timing.words.length) return null;
+  const at: number[] = [];
+  let before = tokens.length;
+  for (let i = count - 1; i >= 0; i--) {
+    const idx = tokens.lastIndexOf(`${LETTERS[i]},`, before - 1);
+    if (idx < 0) return null;
+    at[i] = timing.words[idx];
+    before = idx;
+  }
+  return at;
+}
+
 /** The quiz, as a game-show card inside the frame: sticker, countdown ring, colour-coded answers, a reaction. */
 export function QuizCard({
   quiz,
   state,
   waitLeft,
   onAnswer,
+  progress,
+  timing,
 }: {
   quiz: ReelScript["quiz"];
   state: QuizState;
   waitLeft: number;
   onAnswer: (i: number) => void;
+  /** How far through the question's clip the voice is (0..1), and its word times: each answer comes in as it's read. */
+  progress?: number;
+  timing?: WordTiming;
 }) {
   const reduce = useReducedMotion();
   // The card speaks the reel's language (a Slovak reel's quiz said "Quick check" and "Not quite"): the language the
@@ -627,6 +711,13 @@ export function QuizCard({
   const secs = Math.ceil((waitLeft * QUIZ_WAIT_MS) / 1000);
   const urgent = state.waiting && secs <= 3;
   const R = 15, C = 2 * Math.PI * R;
+  // The answers come in one by one as the voice reads them out (they all popped in at the start, seconds before the
+  // reading got to them), the one being read marked. Once the reading is over, or the quiz answered, all are there.
+  const reads = readTimes(quiz.options.length, timing);
+  const allShown = !reads || progress === undefined || state.waiting || state.revealed || state.selected !== null;
+  const heard = reads && progress !== undefined ? reads.filter((t) => progress >= t - 0.01).length : quiz.options.length;
+  const optionShown = (i: number) => allShown || i < heard;
+  const reading = allShown ? -1 : heard - 1;
   return (
     <FitBox>
       <motion.div
@@ -666,24 +757,34 @@ export function QuizCard({
             {/* The reel lab's recorder finds the quiz by its English name: kept in the page, never shown or read out. */}
             {lang !== "en" && <span hidden>Quick check</span>}
           </motion.span>
-          {state.waiting ? (
-            <motion.span
-              className="relative flex h-10 w-10 items-center justify-center"
-              animate={urgent && !reduce ? { scale: [1, 1.18, 1] } : { scale: 1 }}
-              transition={urgent ? { duration: 0.5, repeat: Infinity } : undefined}
-              aria-label={t.timeLeft}
-            >
-              <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
-                <circle cx="18" cy="18" r={R} fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="3.5" />
-                <circle cx="18" cy="18" r={R} fill="none" stroke={urgent ? "var(--coral)" : "var(--thread)"} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - waitLeft)} />
-              </svg>
-              <span className="relative text-[14px] font-black tabular-nums" style={{ color: urgent ? "var(--coral)" : "#fff" }}>{secs}</span>
-            </motion.span>
-          ) : state.revealed ? (
-            <motion.span initial={{ opacity: 0, scale: 0.4, rotate: 8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 12 }} className="whitespace-nowrap text-[18px] font-black leading-none" style={{ color: verdictColor }}>
-              {verdict}
-            </motion.span>
-          ) : null}
+          {/* One slot, as big as the countdown ring or the widest verdict, kept from the start: the ring coming in grew
+              the card 14 px and the verdict 42 px more, and the card, centred, jumped each time. */}
+          <span className="grid items-center justify-items-end [&>*]:[grid-area:1/1]">
+            {[`⏰ ${t.timeUp}`, `🎉 ${t.correct}`, `😬 ${t.notQuite}`].map((v) => (
+              <span key={v} aria-hidden className="invisible whitespace-nowrap text-[18px] font-black leading-none">
+                {v}
+              </span>
+            ))}
+            <span aria-hidden className="invisible h-10 w-10" />
+            {state.waiting ? (
+              <motion.span
+                className="relative flex h-10 w-10 items-center justify-center"
+                animate={urgent && !reduce ? { scale: [1, 1.18, 1] } : { scale: 1 }}
+                transition={urgent ? { duration: 0.5, repeat: Infinity } : undefined}
+                aria-label={t.timeLeft}
+              >
+                <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90">
+                  <circle cx="18" cy="18" r={R} fill="none" stroke="rgba(255,255,255,.15)" strokeWidth="3.5" />
+                  <circle cx="18" cy="18" r={R} fill="none" stroke={urgent ? "var(--coral)" : "var(--thread)"} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - waitLeft)} />
+                </svg>
+                <span className="relative text-[14px] font-black tabular-nums" style={{ color: urgent ? "var(--coral)" : "#fff" }}>{secs}</span>
+              </motion.span>
+            ) : state.revealed ? (
+              <motion.span initial={{ opacity: 0, scale: 0.4, rotate: 8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 12 }} className="whitespace-nowrap text-[18px] font-black leading-none" style={{ color: verdictColor }}>
+                {verdict}
+              </motion.span>
+            ) : null}
+          </span>
         </div>
         <div className="mt-3.5 text-[21px] font-bold leading-snug tracking-[-0.01em] text-white [text-wrap:pretty]">
           <MarkedText text={quiz.question} />
@@ -694,6 +795,7 @@ export function QuizCard({
             const chosen = state.selected === i;
             const revealed = state.revealed;
             const tone = revealed && correct ? "var(--sage)" : revealed && chosen ? "var(--coral)" : null;
+            const shown = optionShown(i);
             return (
               <motion.button
                 key={i}
@@ -703,15 +805,18 @@ export function QuizCard({
                   onAnswer(i);
                 }}
                 disabled={revealed}
+                // Its room is kept while it waits to be read, so nothing below moves when it comes in.
+                tabIndex={shown ? undefined : -1}
+                aria-hidden={shown ? undefined : true}
                 initial={{ opacity: 0, x: i % 2 ? 40 : -40, scale: 0.9 }}
-                animate={{ opacity: revealed && !correct && !chosen ? 0.4 : 1, x: 0, scale: revealed && correct ? [1, 1.05, 1] : 1 }}
+                animate={shown ? { opacity: revealed && !correct && !chosen ? 0.4 : 1, x: 0, scale: revealed && correct ? [1, 1.05, 1] : 1 } : { opacity: 0, x: i % 2 ? 40 : -40, scale: 0.9 }}
                 whileTap={{ scale: 0.96 }}
                 // A spring can't run three keyframes (the [1, 1.05, 1] pop threw a page error): the pop is a short tween.
-                transition={{ delay: revealed ? 0 : 0.2 + i * 0.1, type: "spring", stiffness: 300, damping: 22, scale: { duration: 0.35, ease: "easeOut" } }}
-                className="flex items-center gap-3 rounded-[18px] border px-3.5 py-3.5 text-left text-[17px] font-semibold leading-snug text-white transition-colors enabled:hover:bg-white/[0.12]"
+                transition={{ delay: revealed || reads ? 0 : 0.2 + i * 0.1, type: "spring", stiffness: 300, damping: 22, scale: { duration: 0.35, ease: "easeOut" } }}
+                className={`flex items-center gap-3 rounded-[18px] border px-3.5 py-3.5 text-left text-[17px] font-semibold leading-snug text-white transition-colors enabled:hover:bg-white/[0.12] ${shown ? "" : "pointer-events-none"}`}
                 style={{
-                  borderColor: tone ?? "rgba(255,255,255,.16)",
-                  background: tone ? `color-mix(in srgb, ${tone} 22%, transparent)` : "rgba(255,255,255,.04)",
+                  borderColor: tone ?? (i === reading ? "var(--thread)" : "rgba(255,255,255,.16)"),
+                  background: tone ? `color-mix(in srgb, ${tone} 22%, transparent)` : i === reading ? "color-mix(in srgb, var(--thread) 12%, transparent)" : "rgba(255,255,255,.04)",
                 }}
               >
                 <span
@@ -725,12 +830,19 @@ export function QuizCard({
             );
           })}
         </div>
-        {state.revealed && (
-          <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mt-3.5 text-[15.5px] leading-snug text-white/85 [text-wrap:pretty]">
-            {right && <span className="mr-1.5 font-black text-sage">+1 🧠</span>}
-            <MarkedText text={quiz.explain} />
-          </motion.p>
-        )}
+        {/* The explanation's room is kept from the start (both ways it can read, with and without the "+1"), so the
+            reveal changes nothing's size or place; it fades in there. */}
+        <div className="mt-3.5 grid text-[15.5px] leading-snug text-white/85 [text-wrap:pretty] [&>*]:[grid-area:1/1]">
+          {[true, false].map((plus) => {
+            const on = state.revealed && plus === right;
+            return (
+              <motion.p key={String(plus)} aria-hidden={on ? undefined : true} className={on ? "" : "invisible"} initial={false} animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }} transition={{ delay: on ? 0.15 : 0 }}>
+                {plus && <span className="mr-1.5 font-black text-sage">+1 🧠</span>}
+                <MarkedText text={quiz.explain} />
+              </motion.p>
+            );
+          })}
+        </div>
       </motion.div>
     </FitBox>
   );
@@ -756,16 +868,19 @@ function OutroVisual({ outro, last, teaser, words }: { outro: ReelScript["outro"
   const title = sentence(outro.next_title);
   // Big, but one long word ("Electroencephalography"-length) never runs past the card: the longest word decides.
   const size = fitWord([title], 300, teaser && !last ? 40 : 46);
+  const ref = useRef<HTMLDivElement>(null);
+  useFitText(ref, size, title);
   return (
     // Room at the top for the share nudge, which sits over the top of the stage while the outro plays (it hid "Up next").
     <div className="relative flex flex-col items-center px-6 pt-16 text-center">
       <span className="rounded-full bg-white/[0.12] px-3.5 py-1 font-hook text-[15px] font-extrabold text-white">{last ? words.end : words.upNext}</span>
       <motion.div
+        ref={ref}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15, duration: 0.55, ease }}
         // A size smaller with a teaser under it, so the card stays clear of the share nudge above it.
-        className="relative mt-4 max-w-[320px] font-hook font-extrabold leading-[1.02] tracking-[-0.03em] text-thread [text-wrap:balance]"
+        className="relative mt-4 w-full max-w-[320px] font-hook font-extrabold leading-[1.02] tracking-[-0.03em] text-thread [text-wrap:balance]"
         style={{ ...TEXT_SHADOW, fontSize: size }}
       >
         {title}
@@ -818,6 +933,8 @@ export type StageProps = {
   bare?: boolean;
   /** The beat's spoken line: a list lights each item as the voice says it. */
   say?: string;
+  /** The line as spoken with each word's start time (0..1 of the clip), so items light on the word itself. */
+  timing?: WordTiming;
   /** The outro: the next reel's planned hook, shown under its title (see outroTeaser). */
   teaser?: string | null;
 };
@@ -828,7 +945,11 @@ export function VisualStage(props: StageProps) {
   const box = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState(1);
-  useEffect(() => {
+  // The gentle float, frozen in place while the reel is paused.
+  const float = useLoop(useReelLive() && !reduce, [0, -6, 0], { duration: 4, ease: "easeInOut" });
+  // Measured before the first paint (a layout effect), so a new picture fades in at its fitted size: measured a frame
+  // or two later it popped 6-13% bigger or smaller when it was already mostly faded in.
+  useIsoLayoutEffect(() => {
     const b = box.current, c = content.current;
     if (!b || !c) return;
     // Fit the graphic to the space it has, so it fills the frame but never spills onto the captions or title.
@@ -836,7 +957,10 @@ export function VisualStage(props: StageProps) {
     // empty space above and below: lay them out narrower and scale them back up (up to 150%) instead.
     let raf = 0;
     const measure = () => {
-      const W = b.clientWidth - 16, H = b.clientHeight - 16;
+      // A margin each side that also covers the frame's slow push-in and key-word punches (about 10% bigger at most),
+      // which scale the whole stage: at a bare 8 px a graphic filling a full-width stage (a preview) reached the edge.
+      const pad = Math.max(16, Math.round(b.clientWidth * 0.06));
+      const W = b.clientWidth - pad, H = b.clientHeight - 16;
       if (W <= 0 || H <= 0) return;
       // Never narrower than 270px, or labels start breaking mid-phrase and icon rows overflow.
       let k = Math.min(1.5, Math.max(1, W / 270));
@@ -849,9 +973,13 @@ export function VisualStage(props: StageProps) {
       }
       setFit(k);
     };
-    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); });
+    measure();
+    const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); };
+    const ro = new ResizeObserver(later);
     ro.observe(b);
     ro.observe(c);
+    // The display face landing after the first measure changes every line's width without resizing the box.
+    void document.fonts?.ready.then(later);
     return () => { ro.disconnect(); cancelAnimationFrame(raf); };
   }, []);
   const inner = <StageInner {...props} />;
@@ -860,10 +988,10 @@ export function VisualStage(props: StageProps) {
     <div ref={box} className="relative flex h-full w-full items-center justify-center overflow-hidden">
       <motion.div
         className="relative"
-        style={{ filter: "drop-shadow(0 18px 30px rgba(0,0,0,.45))" }}
+        style={{ filter: "drop-shadow(0 18px 30px rgba(0,0,0,.45))", y: float }}
         initial={reduce ? false : { scale: 0.82, opacity: 0 }}
-        animate={reduce ? undefined : { scale: 1, opacity: 1, y: [0, -6, 0] }}
-        transition={{ scale: { type: "spring", stiffness: 260, damping: 18 }, opacity: { duration: 0.25 }, y: { duration: 4, repeat: Infinity, ease: "easeInOut" } }}
+        animate={reduce ? undefined : { scale: 1, opacity: 1 }}
+        transition={{ scale: { type: "spring", stiffness: 260, damping: 18 }, opacity: { duration: 0.25 } }}
       >
         <div ref={content} style={{ transform: `scale(${fit})` }}>
           {inner}
@@ -872,6 +1000,8 @@ export function VisualStage(props: StageProps) {
     </div>
   );
 }
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** The reel's language, found once per script: from its language field, else from the lines it says. */
 const QUIZ_LANG = new Map<string, PlayerLang>();
@@ -890,7 +1020,7 @@ function scriptLang(script: ReelScript): PlayerLang {
   return lang;
 }
 
-function StageInner({ visual, script, progress, last, pulse = 0, say, teaser }: StageProps) {
+function StageInner({ visual, script, progress, last, pulse = 0, say, timing, teaser }: StageProps) {
   const words = playerWords(scriptLang(script));
   switch (visual.type) {
     case "hook":
@@ -898,17 +1028,17 @@ function StageInner({ visual, script, progress, last, pulse = 0, say, teaser }: 
     case "bigword":
       return <BigWordVisual v={visual} />;
     case "split":
-      return <SplitVisual v={visual} />;
+      return <SplitVisual v={visual} progress={progress} timing={timing} />;
     case "flow":
-      return <FlowVisual v={visual} progress={progress} say={say} words={words} />;
+      return <FlowVisual v={visual} progress={progress} say={say} timing={timing} words={words} />;
     case "list":
-      return <ListVisual v={visual} progress={progress} say={say} />;
+      return <ListVisual v={visual} progress={progress} say={say} timing={timing} />;
     case "icons":
-      return <IconsVisual v={visual} progress={progress} say={say} />;
+      return <IconsVisual v={visual} progress={progress} say={say} timing={timing} />;
     case "crowd":
       return <CrowdVisual v={visual} progress={progress} />;
     case "stat":
-      return <StatVisual v={visual} />;
+      return <StatVisual v={visual} progress={progress} timing={timing} />;
     case "graph":
     case "equation":
     case "emoji":
@@ -919,7 +1049,7 @@ function StageInner({ visual, script, progress, last, pulse = 0, say, teaser }: 
     case "anatomy":
     case "cycle":
     case "people":
-      return <DiagramStage visual={visual} progress={progress} />;
+      return <DiagramStage visual={visual} progress={progress} timing={timing} />;
     case "quiz":
       return null;
     case "outro":

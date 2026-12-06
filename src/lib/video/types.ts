@@ -68,4 +68,7 @@ export type VideoTimeline = {
   captions: boolean;
   width: number;
   height: number;
+  /** True when a music bed is mixed into the file (MUSIC_URL): the player then adds none of its own. Videos without
+   * it (the default) get the app's own music and sound effects on top, like the animated reels. */
+  music?: boolean;
 };

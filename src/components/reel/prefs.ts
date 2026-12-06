@@ -13,12 +13,15 @@ export type Prefs = {
   boost: boolean;
   /** The soft background music under reels. */
   music: boolean;
-  /** Read reels that have no generated voiceover with the device's built-in voice. */
+  /** Read reels that have no generated voiceover with the device's built-in voice (off unless the person turns it on:
+   * it read reels in a robotic voice, often in the wrong language). */
   deviceVoice: boolean;
 };
 
 const KEY = "unspool:prefs";
-const DEFAULTS: Prefs = { muted: false, autoMuted: false, speed: 1, boost: false, music: true, deviceVoice: true };
+/** Bumped when a default changes for everyone, including people who saved their prefs under the old one. */
+const VERSION = 2;
+const DEFAULTS: Prefs = { muted: false, autoMuted: false, speed: 1, boost: false, music: true, deviceVoice: false };
 
 let state: Prefs = DEFAULTS;
 let loaded = false;
@@ -29,7 +32,13 @@ function load() {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...DEFAULTS, ...JSON.parse(raw), autoMuted: false, boost: false };
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<Prefs> & { v?: number };
+      // Saved before version 2: the phone voice was on by default and every save carried it, so it wasn't a choice.
+      if ((saved.v ?? 1) < 2) saved.deviceVoice = false;
+      delete saved.v;
+      state = { ...DEFAULTS, ...saved, autoMuted: false, boost: false };
+    }
   } catch {
     // storage unavailable: keep defaults
   }
@@ -49,7 +58,7 @@ export function setPrefs(patch: Partial<Prefs>) {
   try {
     // A mute the browser forced (autoplay with sound blocked) isn't the person's choice: never save it, or every later
     // visit started muted with no "tap for sound" hint (the hint only shows for an automatic mute).
-    window.localStorage.setItem(KEY, JSON.stringify({ ...state, muted: state.autoMuted ? false : state.muted, autoMuted: undefined, boost: undefined }));
+    window.localStorage.setItem(KEY, JSON.stringify({ ...state, muted: state.autoMuted ? false : state.muted, autoMuted: undefined, boost: undefined, v: VERSION }));
   } catch {
     // ignore
   }

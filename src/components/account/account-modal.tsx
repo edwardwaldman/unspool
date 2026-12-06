@@ -11,7 +11,7 @@ import { X } from "lucide-react";
 import { supabaseBrowser } from "../auth/supabase-browser";
 import { openAuth } from "../auth/auth-store";
 import { toast } from "../ui/toast";
-import { emailRefusal, refusedByDatabase } from "../auth/email-check";
+import { checkEmail, refusedByDatabase } from "../auth/email-check";
 import { accountFocus, closeAccount, useAccountModal } from "./account-store";
 import { PasswordInput } from "./password-input";
 import { PASSWORD_HINT, passwordProblem, withTimeout } from "./password-rules";
@@ -247,10 +247,10 @@ function EmailSection({ email }: { email: string }) {
     setBusy(true);
     try {
       // Moving an account onto a temporary inbox is refused like signing up with one (the database refuses it too).
-      const refusal = await emailRefusal(next);
-      if (refusal) {
+      const { refusal, reached } = await checkEmail(next);
+      if (refusal || !reached) {
         setBusy(false);
-        return setErr(refusal);
+        return setErr(refusal ?? "We couldn't check that email right now. Try again in a moment.");
       }
       const { error } = await withTimeout<UserResponse>((await supabaseBrowser()).auth.updateUser({ email: next }, { emailRedirectTo: callback("/") }));
       if (error) setErr(refusedByDatabase(error.message) ?? error.message);

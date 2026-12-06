@@ -7,7 +7,7 @@ import type { GraphVisual, Mood, Visual } from "@/lib/schema";
 import { CompareVisual, SpecimenVisual, SwatchVisual, TypesetVisual } from "./design-visuals";
 import { AnatomyVisual, CycleVisual } from "./body-diagrams";
 import { PeopleVisual } from "./people-2d";
-import { sentenceCase } from "./text";
+import { cueOf, sentenceCase, type WordTiming } from "./text";
 
 // Full-frame "explainer" visuals (as in hand-made study reels): plotted graphs on a dark grid panel,
 // a big equation header, and a big emoji prop. Drawn flat over the whole stage, never in the 3D scene.
@@ -366,7 +366,7 @@ const MOTION = {
   pulse: { scale: [1, 1.12, 1], transition: { duration: 1, repeat: Infinity } },
 };
 
-export function EmojiProp({ v, progress }: { v: Extract<Visual, { type: "emoji" }>; progress: number }) {
+export function EmojiProp({ v, progress, timing }: { v: Extract<Visual, { type: "emoji" }>; progress: number; timing?: WordTiming }) {
   const reduce = useReducedMotion();
   return (
     <div className="flex w-full flex-col items-center px-4 text-center" data-testid="emoji">
@@ -389,7 +389,7 @@ export function EmojiProp({ v, progress }: { v: Extract<Visual, { type: "emoji" 
         )}
       </motion.div>
       {v.caption && (
-        <motion.div initial={false} animate={progress >= 0.35 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className={`mt-8 text-[26px] ${bold}`} style={{ color: YELLOW }}>
+        <motion.div initial={false} animate={progress >= cueOf(timing, v.caption, 0.35) - 0.01 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }} className={`mt-8 text-[26px] ${bold}`} style={{ color: YELLOW }}>
           {sentenceCase(v.caption)}
         </motion.div>
       )}
@@ -429,7 +429,9 @@ function FitHeight({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function DiagramStage({ visual, progress }: { visual: Visual; progress: number }) {
+/** Diagrams light their parts when the voice names them (by the word's own time), and fall back to a set point in the
+ * beat only for a part the line never names: on fixed fractions alone they ran about a second ahead of the voice. */
+export function DiagramStage({ visual, progress, timing }: { visual: Visual; progress: number; timing?: WordTiming }) {
   return (
     <div className="flex h-full w-full items-center justify-center overflow-hidden [container-type:inline-size]">
       <FitHeight>
@@ -438,21 +440,21 @@ export function DiagramStage({ visual, progress }: { visual: Visual; progress: n
       ) : visual.type === "equation" ? (
         <EquationHeader v={visual} progress={progress} />
       ) : visual.type === "emoji" ? (
-        <EmojiProp v={visual} progress={progress} />
+        <EmojiProp v={visual} progress={progress} timing={timing} />
       ) : visual.type === "swatch" ? (
         <SwatchVisual v={visual} />
       ) : visual.type === "compare" ? (
-        <CompareVisual v={visual} progress={progress} />
+        <CompareVisual v={visual} progress={progress} timing={timing} />
       ) : visual.type === "specimen" ? (
-        <SpecimenVisual v={visual} progress={progress} />
+        <SpecimenVisual v={visual} progress={progress} timing={timing} />
       ) : visual.type === "typeset" ? (
         <TypesetVisual v={visual} />
       ) : visual.type === "anatomy" ? (
-        <AnatomyVisual v={visual} progress={progress} />
+        <AnatomyVisual v={visual} progress={progress} timing={timing} />
       ) : visual.type === "cycle" ? (
-        <CycleVisual v={visual} progress={progress} />
+        <CycleVisual v={visual} progress={progress} timing={timing} />
       ) : visual.type === "people" ? (
-        <PeopleVisual v={visual} progress={progress} />
+        <PeopleVisual v={visual} progress={progress} timing={timing} />
       ) : null}
       </FitHeight>
     </div>

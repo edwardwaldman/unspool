@@ -143,7 +143,7 @@ export function AccountMenu({ email, name, onReelStyle }: { email?: string | nul
               className={row}
               onClick={() => {
                 if (!window.confirm("Put sound, music, speed and read-aloud back to their defaults?")) return;
-                setPrefs({ muted: false, autoMuted: false, speed: 1, boost: false, music: true, deviceVoice: true });
+                setPrefs({ muted: false, autoMuted: false, speed: 1, boost: false, music: true, deviceVoice: false });
               }}
             >
               <span>

@@ -6,10 +6,17 @@ import { mutedColor, threadHex } from "./accent";
 /**
  * The reel's backdrop: a slow field of faint dots and hairline connections on ink, a few tinted
  * with the thread accent. `pulse` changes (e.g. per beat) send a soft ripple through it.
+ *
+ * A pause freezes it where it is: the dots are made once and only the drawing loop stops and starts. It used to be
+ * built again on every pause and resume, which cleared the canvas for the whole pause and brought the dots back in
+ * new random places.
  */
 export function ParticleField({ active, pulse }: { active: boolean; pulse: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const pulseRef = useRef({ value: pulse, at: 0 });
+  const activeRef = useRef(active);
+  /** Restarts the drawing loop (set by the setup effect). */
+  const wake = useRef<() => void>(() => {});
 
   useEffect(() => {
     if (pulseRef.current.value !== pulse) pulseRef.current = { value: pulse, at: performance.now() };
@@ -29,29 +36,34 @@ export function ParticleField({ active, pulse }: { active: boolean; pulse: numbe
     type P = { x: number; y: number; vx: number; vy: number; r: number; a: number; hot: boolean };
     let parts: P[] = [];
 
+    // Sized from the layout box, which the reel's punch and push-in scales don't change (the on-screen box does, so
+    // it was rebuilt at 401x861 mid-punch). Only a real change of size rebuilds it; the dots that still fit stay put.
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
+      const nw = canvas.clientWidth, nh = canvas.clientHeight;
+      if (nw === w && nh === h) return;
+      w = nw;
+      h = nh;
       canvas.width = Math.max(1, Math.floor(w * dpr));
       canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round((w * h) / 5200);
-      parts = Array.from({ length: n }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.12,
-        vy: (Math.random() - 0.5) * 0.12 - 0.04,
-        r: Math.random() * 1.3 + 0.35,
-        a: Math.random() * 0.3 + 0.08,
-        hot: Math.random() < 0.08,
-      }));
+      parts = parts.filter((p) => p.x <= w + 5 && p.y <= h + 5).slice(0, n);
+      while (parts.length < n)
+        parts.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.12 - 0.04,
+          r: Math.random() * 1.3 + 0.35,
+          a: Math.random() * 0.3 + 0.08,
+          hot: Math.random() < 0.08,
+        });
+      // Setting the size cleared the canvas: draw the frame again at once, not a blank frame first.
+      draw(performance.now(), false);
     };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
 
-    const draw = (now: number) => {
+    const draw = (now: number, loop = true) => {
+      const active = activeRef.current;
       ctx.clearRect(0, 0, w, h);
       const since = (now - pulseRef.current.at) / 1000;
       const ripple = pulseRef.current.at ? since * Math.max(w, h) * 0.9 : -1;
@@ -81,7 +93,7 @@ export function ParticleField({ active, pulse }: { active: boolean; pulse: numbe
       }
 
       for (const p of parts) {
-        if (active) {
+        if (active && loop) {
           p.x += p.vx;
           p.y += p.vy;
           if (p.x < -5) p.x = w + 5;
@@ -102,13 +114,27 @@ export function ParticleField({ active, pulse }: { active: boolean; pulse: numbe
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-      if (active) raf = requestAnimationFrame(draw);
+      if (!loop) return;
+      // Paused: the last frame stays on the canvas, and the loop waits for wake().
+      raf = active ? requestAnimationFrame((t) => draw(t)) : 0;
     };
-    raf = requestAnimationFrame(draw);
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    wake.current = () => {
+      if (!raf) raf = requestAnimationFrame((t) => draw(t));
+    };
+    raf = requestAnimationFrame((t) => draw(t));
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      wake.current = () => {};
     };
+  }, []);
+
+  useEffect(() => {
+    activeRef.current = active;
+    if (active) wake.current();
   }, [active]);
 
   return <canvas ref={ref} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden />;

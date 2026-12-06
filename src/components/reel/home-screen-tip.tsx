@@ -41,7 +41,8 @@ export function HomeScreenTip() {
     }
   };
   return (
-    <div className="pointer-events-auto absolute inset-x-3 bottom-3 z-40 flex items-start gap-3 rounded-[18px] border border-white/15 bg-[#0b0f0d]/95 p-3.5 text-white shadow-[0_12px_40px_rgba(0,0,0,.5)] backdrop-blur" onClick={(e) => e.stopPropagation()} data-testid="a2hs-tip">
+    // At the top, under the tabs and the reel's name: at the bottom it covered Mute, the account row and the caption.
+    <div className="pointer-events-auto absolute inset-x-3 top-[76px] z-40 flex items-start gap-3 rounded-[18px] border border-white/15 bg-[#0b0f0d]/95 p-3.5 text-white shadow-[0_12px_40px_rgba(0,0,0,.5)] backdrop-blur" onClick={(e) => e.stopPropagation()} data-testid="a2hs-tip">
       <div className="min-w-0 flex-1">
         <div className="text-[14.5px] font-semibold">Watch full screen</div>
         <div className="mt-0.5 text-[13px] leading-snug text-white/75">

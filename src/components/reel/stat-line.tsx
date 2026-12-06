@@ -34,20 +34,21 @@ function CountUp({ to, run }: { to: number; run: boolean }) {
 export function StatLine({ stats, beat }: { stats: Stat[]; beat: number }) {
   if (!stats.length) return null;
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex max-w-full flex-wrap gap-2">
       {stats.map((s, i) => {
         const on = beat >= s.at_beat;
         return (
+          // Never wider than the frame: a long label gives way (cut with an ellipsis), the figure never does.
           <span
             key={i}
-            className="flex items-center gap-2 whitespace-nowrap border px-3 py-1.5 text-[12.5px] transition-colors duration-300"
+            className="flex min-w-0 max-w-full items-center gap-2 whitespace-nowrap border px-3 py-1.5 text-[12.5px] transition-colors duration-300"
             style={{
               borderColor: on ? "var(--thread)" : "rgba(255,255,255,.16)",
               background: "rgba(8,17,14,.78)",
             }}
           >
-            <span className="font-medium text-white/75">{s.label}</span>
-            <span className="font-bold tabular-nums" style={{ color: on ? "var(--thread)" : "rgba(255,255,255,.5)" }}>
+            <span className="min-w-0 truncate font-medium text-white/75">{s.label}</span>
+            <span className="shrink-0 font-bold tabular-nums" style={{ color: on ? "var(--thread)" : "rgba(255,255,255,.5)" }}>
               {s.prefix}
               <CountUp to={s.value} run={on} />
               {s.suffix}

@@ -9,6 +9,7 @@ import type { HighlightColor, Mood, SceneSpec, Visual } from "@/lib/schema";
 import { MoodCtx, STORY_SHOTS, StoryObjects, focusIndex, impact, layoutScene } from "./story-scene";
 import { mat, popEase, rbox, rcyl, tone } from "./toy-kit";
 import { ReelIcon } from "./icon";
+import { useFitText } from "./fit-text";
 import { sentenceCase } from "./text";
 import { SETTING_LOOK, type SettingName } from "./setting-look";
 import { mixHex, readableOn } from "@/lib/contrast";
@@ -864,6 +865,30 @@ function Setting({ name }: { name: SettingName }) {
   );
 }
 
+/**
+ * The beat's key term, big and centred above the scene (as in the ads). One line when it can be, sized from its
+ * length, then measured and shrunk until it sits inside the frame: a size from the letter count alone let a wide word
+ * run past the edge on a narrow phone.
+ */
+function SceneTerm({ term, accent, backing }: { term: string; accent: string; backing: string | null }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const max = `min(38px, ${(142 / Math.max(6, term.length)).toFixed(1)}cqw)`;
+  useFitText(ref, max, term);
+  return (
+    <div className="pointer-events-none absolute inset-x-4 top-2 text-center" data-testid="scene-term">
+      <span
+        ref={ref}
+        className={`relative inline-block max-w-full animate-[term-in_.35s_cubic-bezier(.3,1.5,.5,1)] font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${term.length <= 30 ? "whitespace-nowrap" : ""} ${backing ? "rounded-[8px] px-[0.35em] pb-[0.2em] pt-[0.12em]" : ""}`}
+        style={{ color: accent, fontSize: max, textShadow: backing ? "none" : "0 2px 12px rgba(0,0,0,.5)", ...(backing ? { background: backing, boxShadow: "0 3px 10px rgba(0,0,0,.35)" } : {}) }}
+        data-backing={backing ? "dark" : undefined}
+      >
+        {sentence(term)}
+        <span aria-hidden className="absolute -bottom-[0.12em] left-0 h-[0.12em] w-full origin-left animate-[term-swipe_.6s_cubic-bezier(.2,.9,.2,1)_both] rounded-full" style={{ background: accent, opacity: 0.85 }} />
+      </span>
+    </div>
+  );
+}
+
 export default function Scene3D({ visual, progress, accent, colors, beatKey, scene, mood, onLost, bare, playing = true }: Scene3DProps) {
   const story = Boolean(scene?.objects?.length);
   // Not playing: let the objects land (about 1.8 s), then stop rendering so nothing floats on a paused frame.
@@ -964,19 +989,7 @@ export default function Scene3D({ visual, progress, accent, colors, beatKey, sce
         </PinCtx.Provider>
       </Canvas>
       {/* The beat's key term, big and centred above the scene (as in the ads) */}
-      {term && (
-        <div key={beatKey} className="pointer-events-none absolute inset-x-4 top-2 text-center" data-testid="scene-term">
-          <span
-            className={`relative inline-block animate-[term-in_.35s_cubic-bezier(.3,1.5,.5,1)] font-hook font-extrabold leading-[1.05] tracking-[-0.02em] ${term.length <= 30 ? "whitespace-nowrap" : ""} ${termBacking ? "rounded-[8px] px-[0.35em] pb-[0.2em] pt-[0.12em]" : ""}`}
-            // One line when it can be: sized from its length so it never wraps over the scene below it.
-            style={{ color: accent, fontSize: `min(38px, ${(142 / Math.max(6, term.length)).toFixed(1)}cqw)`, textShadow: termBacking ? "none" : "0 2px 12px rgba(0,0,0,.5)", ...(termBacking ? { background: termBacking, boxShadow: "0 3px 10px rgba(0,0,0,.35)" } : {}) }}
-            data-backing={termBacking ? "dark" : undefined}
-          >
-            {sentence(term)}
-            <span aria-hidden className="absolute -bottom-[0.12em] left-0 h-[0.12em] w-full origin-left animate-[term-swipe_.6s_cubic-bezier(.2,.9,.2,1)_both] rounded-full" style={{ background: accent, opacity: 0.85 }} />
-          </span>
-        </div>
-      )}
+      {term && <SceneTerm key={beatKey} term={term} accent={accent} backing={termBacking} />}
       {/* The pinned label chips */}
       {/* Under the key term, chips fade out instead of colliding with it */}
       <div

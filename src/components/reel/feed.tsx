@@ -43,8 +43,11 @@ export function ReelSlot({
   trialEligible = false,
   unlockAll,
   held = false,
+  visible = false,
 }: {
   item: FeedItem;
+  /** Part of it is on screen (sliding in or out during a swipe): it shows its picture, never an empty frame. */
+  visible?: boolean;
   upload: UploadState | null;
   active: boolean;
   /** A sheet or pop-up is over the reel on screen: it pauses where it is (and carries on when it closes). */
@@ -76,7 +79,7 @@ export function ReelSlot({
     const s = item.spool;
     return <LockedReel reel={r} total={total} bottomInset={bottomInset} topInset={topInset} onUnlock={onUnlock} gateOpen={onScreen && (!active || held)} trialEligible={trialEligible} freeAt={s ? freeAtFor(r.index, s.freeReels, s.nextFreeUnlockAt) : null} />;
   }
-  return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={onPlayGate ? <PlayGate onPlay={onPlayGate} /> : undefined} poster={Boolean(onPlayGate)} unlockAll={unlockAll} />;
+  return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen || visible} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={onPlayGate ? <PlayGate onPlay={onPlayGate} /> : undefined} poster={Boolean(onPlayGate)} unlockAll={unlockAll} />;
 }
 
 /** The "more" sheet for a spool's reel (mute, speed, delete the document). */
@@ -152,6 +155,23 @@ export function Feed({
   const safeBottom = useSafeBottom();
   const bottomInset = isDesktop ? 0 : Math.max(14, safeBottom + 6);
 
+  // The reel that plays runs a frame behind `index`. At a swipe's halfway point the reel being left pauses where it is
+  // first, then the next one starts: going inactive reset the reel being left to its opening (first caption, no
+  // picture) while a third of it was still on screen. It stays paused on its last frame until it is off screen.
+  const [live, setLive] = useState(initialIndex);
+  const [prevLive, setPrevLive] = useState(-1);
+  // Which reels are at least partly on screen, first to last.
+  const [span, setSpan] = useState<[number, number]>([initialIndex, initialIndex]);
+  const spanRef = useRef(span);
+  useEffect(() => {
+    if (live === index) return;
+    const id = requestAnimationFrame(() => {
+      setPrevLive(inSpan(live, spanRef.current) ? live : -1);
+      setLive(index);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [index, live]);
+
   const scrollTo = useCallback((i: number, smooth = true) => {
     const el = scroller.current;
     if (!el) return;
@@ -177,6 +197,15 @@ export function Feed({
   const onScroll = () => {
     const el = scroller.current;
     if (!el) return;
+    const h = el.clientHeight || 1;
+    const lo = Math.max(0, Math.ceil((el.scrollTop - h + 2) / h));
+    const hi = Math.min(items.length - 1, Math.floor((el.scrollTop + h - 2) / h));
+    if (lo !== spanRef.current[0] || hi !== spanRef.current[1]) {
+      spanRef.current = [lo, hi];
+      setSpan([lo, hi]);
+      // The reel left behind has gone off screen: from here on it is just a neighbour (reset, ready to start over).
+      if (prevLive >= 0 && !inSpan(prevLive, spanRef.current)) setPrevLive(-1);
+    }
     const i = Math.round(el.scrollTop / el.clientHeight);
     if (i !== index && i >= 0 && i < items.length) {
       setIndex(i);
@@ -184,10 +213,21 @@ export function Feed({
     }
   };
 
-  // Keyboard navigation.
+  // Keyboard navigation. Not while a sheet or pop-up is open: the feed scrolled under it, and with the summary open
+  // the next reel played behind it.
+  const sheetOpen = paywallFor !== null || moreOpen || shareOpen || Boolean(leaving);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      const t = e.target;
+      if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement || (t instanceof HTMLElement && t.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (sheetOpen || document.querySelector("[aria-modal]")) return;
+      if (e.key === " ") {
+        // Space plays and pauses the reel (the reel itself listens); the browser's own Space paged the feed on to the
+        // next reel. A focused button keeps Space for itself.
+        if (!(t instanceof HTMLElement && t.closest("button,a,[role=button]"))) e.preventDefault();
+        return;
+      }
       if (e.key === "ArrowDown" || e.key === "j") {
         e.preventDefault();
         scrollTo(Math.min(items.length - 1, index + 1));
@@ -198,7 +238,7 @@ export function Feed({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index, items.length, scrollTo]);
+  }, [index, items.length, scrollTo, sheetOpen]);
 
   // Swiping onto a locked reel slides up the paywall (once per reel, unless tapped again).
   const active = items[index];
@@ -248,6 +288,12 @@ export function Feed({
         {items.map((it, i) => {
           const near = Math.abs(i - index) <= 1;
           const isActive = i === index;
+          const visible = inSpan(i, span);
+          // The "Are you sure?" leave pop-up too: the voice kept playing behind it.
+          const sheet = paywallFor !== null || moreOpen || shareOpen || Boolean(leaving);
+          // Playing, or paused on its last frame while it slides out (see `live`). Locked reels have nothing to play.
+          const locked = Boolean(it.reel?.locked);
+          const playing = locked ? isActive : i === live || (i === prevLive && visible);
           const content = !near ? (
             <div className="h-full w-full bg-paper" />
           ) : (
@@ -256,8 +302,9 @@ export function Feed({
               upload={i === 0 ? upload ?? null : null}
               // A sheet over the reel holds it where it is: going inactive reset it, so closing More, Share or the
               // unlock pop-up started the reel again from the top.
-              active={isActive && !onPlayGate}
-              held={isActive && (paywallFor !== null || moreOpen || shareOpen)}
+              active={playing && !onPlayGate}
+              held={(isActive && sheet) || (!locked && (i !== index || i !== live))}
+              visible={visible}
               onPlayGate={onPlayGate}
               trialEligible={Boolean(viewer?.usage?.trialEligible)}
               onScreen={isActive}
@@ -302,8 +349,10 @@ export function Feed({
       </div>
 
       {/* Top tabs: This doc | All spools */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-center pt-3" style={{ textShadow: "0 1px 0 rgba(0,0,0,.55)" }}>
-        <div className="pointer-events-auto flex items-center gap-5 text-[15px] font-semibold">
+      {/* Above the signed-out play gate, which covered Home and the tabs: every tap there opened sign-up. */}
+      <div className={`pointer-events-none absolute inset-x-0 top-0 ${onPlayGate ? "z-[45]" : "z-30"} flex items-center justify-center pt-3`} style={{ textShadow: "0 1px 0 rgba(0,0,0,.55)" }}>
+        {/* A short screen (a phone on its side) makes the frame narrow: smaller tabs, so Home doesn't sit on "This doc". */}
+        <div className="pointer-events-auto flex items-center gap-5 text-[15px] font-semibold [@media(max-height:560px)]:gap-3 [@media(max-height:560px)]:text-[13px]">
           {docHref ? (
             <Link href={docHref} className={tab === "doc" ? "text-white" : "text-white/60"}>
               This doc
@@ -343,12 +392,12 @@ export function Feed({
             // Straight to the Studio when signed in ("/" only redirects there, one more wait).
             setLeaving(viewer?.signedIn ? "/studio" : "/");
           }}
-          className="pointer-events-auto absolute left-4 top-3 text-white lg:hidden"
+          className="pointer-events-auto absolute left-4 top-3 text-white lg:hidden [@media(max-height:560px)]:left-2.5"
           data-testid="feed-home"
         >
           <HomeIcon size={22} />
         </Link>
-        <Link href="/studio" aria-label="Studio" className="pointer-events-auto absolute right-4 top-3 text-white">
+        <Link href="/studio" aria-label="Studio" className="pointer-events-auto absolute right-4 top-3 text-white [@media(max-height:560px)]:right-2.5">
           <FilterIcon size={20} />
         </Link>
       </div>
@@ -438,6 +487,9 @@ function PlayGate({ onPlay }: { onPlay: () => void }) {
     </button>
   );
 }
+
+/** Is reel `i` inside the on-screen span [first, last]? */
+const inSpan = (i: number, sp: readonly [number, number]) => i >= sp[0] && i <= sp[1];
 
 /** The phone's bottom safe area in px (the home indicator strip), kept up to date on rotation. */
 function useSafeBottom() {

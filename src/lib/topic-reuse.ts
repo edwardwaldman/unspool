@@ -30,11 +30,15 @@ export type ReusableTopic = {
   reels: ReusableReel[];
 };
 
-/** A reel edited on request ("make it simpler") is that person's version: it is made fresh instead. */
-const edited = (audio: AudioMap | null) => Object.values(audio ?? {}).some((a) => /-e\d+\.mp3$/.test(a.path ?? ""));
+/** A reel edited on request ("make it simpler") is that person's version: it is made fresh instead. Marked on the
+ * script now; older edits only by their clips' names. */
+const edited = (r: Pick<ReelRow, "script_json" | "audio_paths">) => Boolean(r.script_json?.edited) || Object.values(r.audio_paths ?? {}).some((a) => /-e\d+\.mp3$/.test(a.path ?? ""));
 
-/** A reel that can be handed on as it is: finished, with a script, and not someone's edited version. */
-export const reusable = (r: Pick<ReelRow, "status" | "script_json" | "edit_request" | "audio_paths">) => r.status === "ready" && Boolean(r.script_json) && !r.edit_request && !edited(r.audio_paths);
+/** Every line has its voice clip: a reel saved during a voice outage would hand its silent lines on to the copy. */
+const voiced = (audio: AudioMap | null) => Object.keys(audio ?? {}).length > 0 && Object.values(audio ?? {}).every((a) => Boolean(a?.path));
+
+/** A reel that can be handed on as it is: finished, with a script and its full voice, and not someone's edited version. */
+export const reusable = (r: Pick<ReelRow, "status" | "script_json" | "edit_request" | "audio_paths">) => r.status === "ready" && Boolean(r.script_json) && !r.edit_request && !edited(r) && voiced(r.audio_paths);
 
 /**
  * The best earlier document for the same typed topic, made with the same reel settings (reel length and the free

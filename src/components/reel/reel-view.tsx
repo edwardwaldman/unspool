@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -14,16 +14,17 @@ import { ActionRail } from "./action-rail";
 import { CaptionBlock } from "./caption-block";
 import { Captions } from "./captions";
 import { useHitCount } from "./hook-scene";
-import { setMusic, trackFor } from "./music";
 import { getPrefs, setPrefs, usePrefs } from "./prefs";
 import { ReelMedia } from "./reel-media";
-import { usePlayback } from "./use-playback";
+import { usePlayback, type TapIntent } from "./use-playback";
+import { unlockVoice } from "./voice";
+import { unlockReelAudio } from "./audio-session";
 import { BeatPop, useDoubleTapHeart } from "./gimmicks";
 import { QuizCard, outroTeaser } from "./visuals";
 import { Sheet } from "../ui/sheet";
 import { MarkedText } from "../ui/marked-text";
 import { sentenceCase } from "./text";
-import { chime, thud, whoosh } from "./sfx";
+import { useReelSound } from "./sfx";
 import { track } from "../analytics/track";
 
 export type ReelChrome = {
@@ -133,9 +134,40 @@ export function ReelView({
     const t = window.setTimeout(() => advance.current?.(), 900);
     return () => window.clearTimeout(t);
   }, [pb.ended, active, held, summaryOpen]);
-  // A single tap waits a beat to see if it's a double tap (a like), so a like doesn't pause and resume the reel.
+  // A single tap waits a beat to see if it's a double tap (a like), so a like doesn't pause and resume the reel. What
+  // the tap means (pause, play, replay) is decided when the finger lands, and the delayed action asks for that state
+  // instead of flipping it: a flip that landed after a swipe, a sheet or the reel's end inverted the reel (the reel
+  // that left the screen talked, or it played on under the sheet).
   const tapTimer = useRef(0);
-  useEffect(() => () => window.clearTimeout(tapTimer.current), []);
+  const tapWant = useRef<TapIntent | null>(null);
+  const { setPlaying } = pb;
+  /** Drop the pending tap; `keep`: a sheet opened or the page hid, so its play / pause is remembered for after. */
+  const dropTap = (keep: boolean) => {
+    const want = tapWant.current;
+    window.clearTimeout(tapTimer.current);
+    tapTimer.current = 0;
+    tapWant.current = null;
+    if (keep && want && want !== "replay") setPlaying(want === "play");
+  };
+  const dropTapRef = useRef(dropTap);
+  useEffect(() => {
+    dropTapRef.current = dropTap;
+  });
+  // Cancelled when the reel stops being the one on screen or reaches its end, kept (as the state asked for) when a
+  // sheet opens over it or the page goes to the background.
+  useEffect(() => {
+    dropTapRef.current(active && (held || summaryOpen));
+  }, [active, held, summaryOpen, pb.ended]);
+  useEffect(() => {
+    const onHide = () => document.hidden && dropTapRef.current(true);
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onHide);
+      window.clearTimeout(tapTimer.current);
+    };
+  }, []);
   const prefs = usePrefs();
   const opening0 = pb.seg === 0;
   // The first frame a new user sees before it plays (the signed-out preview, or a phone waiting on "Tap to play with
@@ -143,7 +175,8 @@ export function ReelView({
   const still = (poster || pb.blocked) && opening0 && !pb.playing && pb.elapsed < 0.05;
   const fraction = still ? 0.92 : pb.duration > 0 ? pb.t / pb.duration : 0;
   // The still's caption: the hook's first phrase fully lit ("A chef never eats"), which makes people want the rest.
-  const capFraction = still ? Math.max(0, (pb.words[4] ?? 0.35) - 0.005) : fraction;
+  // While a line's voice hasn't started (loading, the clip's lead-in), no word is "being said" yet.
+  const capFraction = still ? Math.max(0, (pb.words[4] ?? 0.35) - 0.005) : pb.lineWaiting ? -0.01 : fraction;
   const kind = pb.segment.kind;
   const isQuiz = kind === "quiz" || kind === "explain";
   const stageKey = isQuiz ? `q${pb.segment.beatIndex}` : pb.segment.key;
@@ -168,6 +201,9 @@ export function ReelView({
   // The summary opened from the account row grows up over the captions: they step aside while it's open.
   const [blockOpen, setBlockOpen] = useState(false);
   const heart = useDoubleTapHeart();
+  // Liked (per reel): the rail's heart and a double tap on the reel are the same like.
+  const [likedId, setLikedId] = useState<string | null>(null);
+  const liked = likedId === reel.id;
   // "Know someone studying this?" once per visit, once the quiz is answered (or the reel ends): two-thirds of the way
   // in, it covered the payoff, the one screen people screenshot.
   const [nudge, setNudge] = useState<"off" | "on" | "done">("off");
@@ -186,7 +222,24 @@ export function ReelView({
     return () => cancelAnimationFrame(id);
   }, [nudgeable, nudge]);
   const nudgeShown = nudge === "on" && active && !held && Boolean(onShare);
+  // Room above the quiz card for the nudge, kept from the start of the quiz when it is still to come this visit (read
+  // once): made at the reveal, it pushed the card down 33 px the frame after the verdict.
+  const [nudgeDue] = useState(() => {
+    try {
+      return sessionStorage.getItem("unspool:share-nudge") !== "1";
+    } catch {
+      return false;
+    }
+  });
+  const nudgeRoom = nudgeDue && Boolean(onShare) && !preview && !record;
   const toggleMute = () => {
+    if (pb.blocked) {
+      // A phone waiting for its first tap: a tap on the speaker means "sound on", never "start muted" (it read as
+      // muted only because nothing was playing yet).
+      setPrefs({ muted: false, autoMuted: false });
+      pb.toggle();
+      return;
+    }
     setPrefs({ muted: !getPrefs().muted, autoMuted: false });
     // Inside the tap: unlock the clips on phones and carry on where it is (never restart the reel).
     pb.resume();
@@ -206,37 +259,46 @@ export function ReelView({
     if (getPrefs().boost) setPrefs({ boost: false });
   }, []);
 
-  // The soft music bed plays under the reel on screen while it plays with sound (rendered videos carry their own).
-  const wantMusic = active && !preview && !record && pb.playing && !muted && !pb.videoMode && prefs.music !== false;
-  useEffect(() => {
-    setMusic(reel.id, wantMusic, trackFor(reel.index));
-  }, [reel.id, reel.index, wantMusic]);
-  useEffect(() => () => setMusic(reel.id, false), [reel.id]);
+  // The music bed (ducked under the voice) and the sound effects for the reel on screen (sfx.ts).
+  useReelSound(pb, {
+    id: reel.id,
+    index: reel.index,
+    active,
+    mode: preview ? "off" : record ? "record" : "live",
+    muted,
+    music: prefs.music !== false,
+    videoMusic: pb.videoMode && Boolean(reel.video?.music),
+    advancing: Boolean(onAdvance) && reel.index < total && !held && !summaryOpen,
+    hits: keyHit + hits,
+    answer: script.quiz.answer,
+  });
 
-  // Sound effects: a whoosh as each new beat lands, a chime or thud when the quiz is answered.
-  const sfxOn = active && !preview && !record && !muted && !pb.videoMode;
+  // M mutes / unmutes the reel that's playing; Space plays / pauses it.
+  const keys = useRef({ toggle: pb.toggle, held: false });
   useEffect(() => {
-    if (sfxOn && pb.playing && pb.seg > 0) whoosh();
-  }, [pb.seg]); // eslint-disable-line react-hooks/exhaustive-deps
+    keys.current = { toggle: pb.toggle, held: held || summaryOpen };
+  });
   useEffect(() => {
-    if (!sfxOn || !pb.quiz.revealed || pb.quiz.selected === null) return;
-    if (pb.quiz.selected === script.quiz.answer) chime();
-    else thud();
-  }, [pb.quiz.revealed]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // M mutes / unmutes the reel that's playing.
-  useEffect(() => {
-    if (!active || preview) return;
+    if (!active || preview || record) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "m" && e.key !== "M") return;
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== "m" && e.key !== "M" && e.key !== " ") return;
+      // Handled already (two reels are briefly active while one slides out under a swipe).
+      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
       const t = e.target;
       if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || (t instanceof HTMLElement && t.isContentEditable)) return;
+      if (e.key === " ") {
+        // Not the reel sliding out or one under a sheet (an open sheet keeps its keys), and a focused button keeps Space.
+        if (e.repeat || keys.current.held || (t instanceof HTMLElement && t.closest("button,a,[role=button]"))) return;
+        e.preventDefault();
+        keys.current.toggle();
+        return;
+      }
+      e.preventDefault();
       setPrefs({ muted: !getPrefs().muted, autoMuted: false });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, preview]);
+  }, [active, preview, record]);
 
   return (
     <div className="relative h-full w-full touch-manipulation select-none overflow-hidden text-white [container-type:size] [-webkit-touch-callout:none]" style={{ ...reelVars(reel.index), ...reelStyleVars(look), ...(paper ? { filter: "invert(1) hue-rotate(180deg)" } : {}) }} data-reel-theme={paper ? "paper" : undefined} onClick={(e) => {
@@ -246,22 +308,35 @@ export function ReelView({
           return;
         }
         if (heart.onTap(e)) {
+          // A double tap likes the reel (never unlikes it), and the rail's heart fills to match.
+          setLikedId(reel.id);
           // The second tap of a like: the first tap's pause hasn't happened yet, so cancel it.
-          window.clearTimeout(tapTimer.current);
-          tapTimer.current = 0;
+          dropTap(false);
           return;
         }
-        // Waiting on "Tap to play with sound" (or not the reel on screen): start right here, inside the tap, which
-        // phones need to allow sound.
-        if (pb.blocked || !active) {
+        // Not the reel on screen (it's sliding out, or in): only unlock sound inside this tap. Starting it played the
+        // reel that was leaving over the one arriving.
+        if (!active) {
+          unlockVoice();
+          unlockReelAudio();
+          return;
+        }
+        // Waiting on "Tap to play with sound": start right here, inside the tap, which phones need to allow sound.
+        if (pb.blocked) {
           pb.toggle();
           return;
         }
+        // Decided now, applied after the double-tap window (a tap that lands just after the window is a fresh tap
+        // with the same meaning, never a second flip).
+        const want = tapWant.current ?? pb.tapIntent();
         window.clearTimeout(tapTimer.current);
+        tapWant.current = want;
         tapTimer.current = window.setTimeout(() => {
           tapTimer.current = 0;
-          pb.toggle();
-        }, 260);
+          tapWant.current = null;
+          if (want === "replay") pb.replay();
+          else pb.setPlaying(want === "play");
+        }, SINGLE_TAP_MS);
       }}
       onPointerDown={(e) => {
         // A hold that ended without a click (the finger drifted into a scroll) mustn't swallow this next tap.
@@ -273,6 +348,8 @@ export function ReelView({
         window.clearTimeout(hold.current.timer);
         hold.current.timer = window.setTimeout(() => {
           hold.current.fired = true;
+          // A press held for 2x isn't a pause: drop a tap still waiting from just before it.
+          dropTapRef.current(false);
           setPrefs({ boost: true });
         }, 260);
       }}
@@ -305,8 +382,9 @@ export function ReelView({
         // band runs down to the account row, the right one stops above the side buttons.
         bands={{ top: below, width: preview ? 0 : STAGE_SIDE - 14, leftBottom: bottom + (record ? 16 : BLOCK_TOP), rightBottom: bottom + (record ? 16 : RAIL_SPAN + 8) }}
         stage={
-          (active || pb.seg > 0 || still) && !isQuiz
-            ? { visual: pb.segment.visual, script, progress: fraction, last: reel.index === total, teaser, pulse: hits, scene: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.scene : undefined, mood: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.mood : undefined, say: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.say : undefined }
+          // A reel sliding in under a swipe shows its first frame (it slid in as an empty frame and popped in at halfway).
+          (active || onScreen || pb.seg > 0 || still) && !isQuiz
+            ? { visual: pb.segment.visual, script, progress: fraction, last: reel.index === total, teaser, pulse: hits, scene: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.scene : undefined, mood: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.mood : undefined, say: pb.segment.kind === "beat" ? script.beats[pb.segment.beatIndex]?.say : undefined, timing: { speech: pb.segment.speech, words: pb.words, duration: pb.duration } }
             : isQuiz && quizBeat
               ? // The story's last 3D scene keeps playing behind the quiz, and its mood reacts to the answer.
                 { visual: quizBeat.visual, script, progress: 1, last: reel.index === total, pulse: 0, scene: quizBeat.scene, mood: !pb.quiz.revealed ? "calm" : pb.quiz.selected === script.quiz.answer ? "win" : "warn", bare: true }
@@ -341,13 +419,24 @@ export function ReelView({
             {unlockAll && (
               <button
                 type="button"
-                onClick={unlockAll}
+                onClick={(e) => {
+                  // Like every other control on the reel: its tap mustn't also reach the reel (it played the reel on
+                  // under the paywall).
+                  e.stopPropagation();
+                  unlockAll();
+                }}
                 className="pointer-events-auto rounded-full bg-thread px-2.5 py-[3px] font-hook text-[10.5px] font-extrabold text-paper shadow-[0_2px_8px_rgba(0,0,0,.35)]"
                 data-no-press
                 data-testid="unlock-bar"
               >
                 Unlock all
               </button>
+            )}
+            {/* A chosen speed applies to every reel: say so on the reel (it was a hidden setting). */}
+            {prefs.speed !== 1 && (
+              <span className="rounded-full bg-black/70 px-2 py-[3px] font-hook text-[10.5px] font-extrabold tabular-nums text-white" data-testid="speed-pill">
+                {prefs.speed}x
+              </span>
             )}
             <span className="rounded-full bg-thread px-2.5 py-[3px] font-hook text-[10.5px] font-extrabold tabular-nums text-[#08110e] shadow-[0_2px_8px_rgba(0,0,0,.35)]" data-testid="reel-pill">
               {reel.index}/{Math.max(total, reel.index)}
@@ -381,32 +470,43 @@ export function ReelView({
       {/* Quiz: an overlay card inside the frame */}
       {/* The quiz is the moment: the scene dims behind it and the card sits centre stage */}
       {/* Under the top chip (z-10), which stays readable: the dim covered it too and the reel lost its name mid-quiz. */}
-      {isQuiz && <div aria-hidden className="pointer-events-none absolute inset-0 z-[9] bg-black/40" />}
+      {/* The dim, the card and the captions fade in and out (they used to snap on and off in one frame). */}
+      <AnimatePresence initial={false}>
+        {isQuiz && <motion.div key="quiz-dim" aria-hidden className="pointer-events-none absolute inset-0 z-[9] bg-black/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={QUIZ_FADE} />}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
       {isQuiz && (
         // The share nudge drops in over the top of this area once the quiz is answered: the card moves down out of its
         // way (on a short phone it covered the sticker and the verdict).
-        <div className="absolute left-3 z-20 flex items-center" style={{ right: GUTTER, top: below + (nudgeShown ? 70 : 4), bottom: bottom + 20 }}>
-          <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} onAnswer={(i) => {
+        <motion.div key="quiz-card" className="absolute left-3 z-20 flex items-center" style={{ right: GUTTER, top: below + (nudgeRoom ? 70 : 4), bottom: bottom + 20 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, pointerEvents: "none" }} transition={QUIZ_FADE}>
+          <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} progress={kind === "quiz" && !pb.lineWaiting ? fraction : kind === "quiz" ? 0 : undefined} timing={{ speech: pb.segment.speech, words: pb.words }} onAnswer={(i) => {
+            // Inside the tap: wake the sound engine so the verdict's chime / thud plays (it waits for it if needed).
+            if (!preview && !record) unlockReelAudio();
             pb.answer(i);
             // Teams progress: the server checks who's signed in and whether the answer is right
             if (!spool.id.startsWith("share-") && spool.id !== "demo") void fetch("/api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reelId: reel.id, answer: i }), keepalive: true }).catch(() => undefined);
           }} />
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
       {/* Burned-in captions, lower third (already in the frames when playing a rendered video) */}
+      <AnimatePresence initial={false}>
       {!isQuiz && !pb.burnedCaptions && (
-        <div className={`absolute left-14 right-14 z-10 transition-opacity duration-200 ${blockOpen ? "opacity-0" : ""}`} style={midCaptions ? { top: "50%", transform: "translateY(-50%)" } : { bottom: capBottom }}>
-          <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} lit={still} onHeight={setCapH} />
-        </div>
+        <motion.div key="captions" className="pointer-events-none absolute left-14 right-14 z-10" style={midCaptions ? { top: "50%", y: "-50%" } : { bottom: capBottom }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={QUIZ_FADE}>
+          <div className={`pointer-events-auto transition-opacity duration-200 ${blockOpen ? "opacity-0" : ""}`}>
+            <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} lit={still} onHeight={setCapH} />
+          </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
       {/* Right rail, as in the demo: like, summary, share, save, more, and the audio square. It (and the caption block)
           grow only when the reel itself is wide (a full-screen iPad), not on any iPad: in the phone-width column the
           iPad layout shows, 1.6x made them huge. */}
       {!record && (<>
       <div className="absolute right-2 z-20 origin-bottom-right @min-[560px]:right-5 @min-[560px]:scale-[1.6]" style={{ bottom: bottom + 96 }}>
-        <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={pb.replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} />
+        <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={pb.replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} liked={liked} onLike={(on) => setLikedId(on ? reel.id : null)} />
       </div>
 
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
@@ -421,7 +521,8 @@ export function ReelView({
           toggleMute();
         }}
         aria-label={muted ? "Unmute" : "Mute"}
-        className="absolute right-3 z-20 rounded-full bg-black/40 p-2 text-white"
+        // A 44 px hit box round the 34 px button (a near miss paused the reel instead).
+        className="absolute right-3 z-20 rounded-full bg-black/40 p-2 text-white before:absolute before:-inset-[5px] before:content-['']"
         style={{ bottom: bottom + 16 }}
       >
         <VolumeIcon size={18} muted={muted || preview} />
@@ -429,8 +530,10 @@ export function ReelView({
       </>)}
 
       {/* Taps and presses on the sheet stay on the sheet: they bubbled to the reel and played it behind the summary. */}
-      <div className="contents" onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
-        <Sheet open={summaryOpen} onClose={() => setSummaryOpen(false)} label="Reel summary">
+      {/* Its own look: off-white on a dark neutral surface with the reel's accent for labels and numbers (the reel's
+          tinted surface made it olive on olive). The variables reach the sheet through this wrapper. */}
+      <div className="contents" style={SUMMARY_TONE} onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
+        <Sheet open={summaryOpen} onClose={() => setSummaryOpen(false)} label="Reel summary" maxHeight="72dvh">
           <ReelSummary script={script} index={reel.index} sensitive={spool.sensitive} />
         </Sheet>
       </div>
@@ -469,7 +572,8 @@ export function ReelView({
       {/* Paused */}
       <AnimatePresence>
         {/* Only once it has really been paused (or a phone is waiting for a tap): never over the first frame while it starts. */}
-        {!pb.playing && active && !pb.ended && !record && (pb.blocked || pb.elapsed > 0.05) && (
+        {/* Not under a sheet, or on a reel sliding out under a swipe (paused where it was): the icon popped in and out. */}
+        {!pb.playing && active && !held && !pb.ended && !record && (pb.blocked || pb.elapsed > 0.05) && (
           <motion.div
             initial={{ opacity: 0, scale: 1.25 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -480,11 +584,33 @@ export function ReelView({
               <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-black/30 pl-1.5 text-white/90 backdrop-blur-[2px]" data-testid="paused">
                 <PlayIcon size={36} />
               </div>
-              {pb.blocked && <span className="rounded-full bg-black/60 px-3.5 py-1.5 text-[14px] font-semibold text-white">Tap to play with sound</span>}
+              {pb.blocked && <span className="rounded-full bg-black/60 px-3.5 py-1.5 text-[14px] font-semibold text-white">{pb.voiceless && !pb.deviceVoice ? "Tap to play" : "Tap to play with sound"}</span>}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+      {/* The voice is late (loading, or stalled): a small cue, so a reel that shows playing never just sits frozen. */}
+      <AnimatePresence>
+        {pb.buffering && pb.playing && active && !held && !preview && !record && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+            data-testid="buffering"
+          >
+            <span aria-label="Loading" className="h-10 w-10 animate-spin rounded-full border-[3px] border-white/25 border-t-white/90" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {/* No voiceover yet (it's still being made, or it failed and is being redone): the captions run on their own
+          clock and say so calmly, instead of the phone's robotic voice reading it. Not on the public demo or a shared
+          link: the demo has no voiceover by design, and a visitor isn't waiting on a repair. */}
+      {active && !preview && !record && pb.voiceless && !pb.deviceVoice && !isQuiz && spool.id !== "demo" && !spool.id.startsWith("share-") && (
+        <div className="pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1 text-[12px] font-semibold text-white/85" style={{ top: below - 4 }} data-testid="voice-coming">
+          Voice is on its way
+        </div>
+      )}
       {active && !preview && !record && prefs.autoMuted && prefs.muted && (
         <button
           type="button"
@@ -514,6 +640,13 @@ export function ReelView({
  * words ("the #1 cause" read "the 1 cause", "~5 km" lost its "about"); the markup parser keeps those. */
 const plainText = (t: string) => stripMarkup(t);
 
+/** How long a single tap waits before it pauses or plays: past the double-tap (like) window in gimmicks.tsx (300 ms),
+ * so a slightly slow double tap is a like only, never a like and a pause. */
+const SINGLE_TAP_MS = 320;
+
+/** The quiz's dim, card and the captions cross over in this (no one-frame cut at quiz entry and exit). */
+const QUIZ_FADE = { duration: 0.22, ease: "easeOut" } as const;
+
 /** "AP STATS  PART 4": the document's name (cut short to fit) and, always visible, which part this reel is. */
 function ChipLabel({ doc, index }: { doc: string; index: number }) {
   const name = doc.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[+_]+/g, " ").replace(/\s+/g, " ").trim();
@@ -529,32 +662,48 @@ function ChipLabel({ doc, index }: { doc: string; index: number }) {
 
 /** The reel as text: its summary, the points it makes in order, and its quick-check question. Its title is cased like
  * the reel's name under the account (lower-casing every letter read "Dna", "Ai" and "egypt"). */
+/** The summary sheet's surface: a dark neutral (not the reel's tint) with off-white text. */
+const SUMMARY_TONE = { "--surface": "#121514", "--border": "rgba(255,255,255,0.10)", "--ink": "#f3f5f0", "--muted": "rgba(243,245,240,0.62)" } as React.CSSProperties;
+/** Section labels in the reel's own type: the chip's bold caps, in the reel's accent. */
+const SUMMARY_LABEL = "font-hook text-[11.5px] font-extrabold uppercase tracking-[0.12em] text-thread";
+
 function ReelSummary({ script, index, sensitive }: { script: ReelDTO["script"] & object; index: number; sensitive?: boolean }) {
   const points = script.beats.slice(1).map((b) => plainText(b.say)).filter(Boolean);
   return (
-    <div className="max-h-[70dvh] overflow-y-auto" data-testid="reel-summary" onClick={(e) => e.stopPropagation()}>
-      <div className="label">Reel {index} summary</div>
-      <h2 className="mt-1.5 font-display text-[22px] leading-[1.12] text-ink">{sentenceCase(script.title)}</h2>
-      <p className="mt-3 text-[15.5px] leading-[1.5] text-ink/90">
+    <div data-testid="reel-summary" onClick={(e) => e.stopPropagation()}>
+      <div className={SUMMARY_LABEL}>Reel {index} summary</div>
+      <h2 className="mt-2 font-display text-[26px] leading-[1.08] text-ink">{sentenceCase(script.title)}</h2>
+      <p className="mt-3 text-[16px] font-medium leading-[1.5] text-ink/90">
         <MarkedText text={script.summary} />
       </p>
       {points.length > 0 && (
         <>
-          <div className="label mt-5">What it covers</div>
-          <ol className="mt-2 space-y-2.5">
+          <div className={`${SUMMARY_LABEL} mt-6`}>What it covers</div>
+          <ol className="mt-3 space-y-3">
             {points.map((p, i) => (
-              <li key={i} className="flex gap-3 text-[14.5px] leading-[1.45] text-ink/85">
-                <span className="w-5 shrink-0 pt-[1px] font-mono text-[12px] text-muted">{i + 1}</span>
+              <li key={i} className="flex gap-3 text-[15px] font-medium leading-[1.45] text-ink/90">
+                <span className="mt-[-1px] flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-thread/15 font-hook text-[12px] font-extrabold tabular-nums text-thread" aria-hidden>
+                  {i + 1}
+                </span>
                 <span>{p}</span>
               </li>
             ))}
           </ol>
         </>
       )}
-      <div className="mt-5 rounded-[18px] border border-line p-4">
-        <div className="label">Quick check</div>
-        <p className="mt-1.5 text-[15px] font-semibold leading-snug text-ink">{plainText(script.quiz.question)}</p>
-        <p className="mt-2 text-[13.5px] text-muted">Answer: {plainText(script.quiz.options[script.quiz.answer] ?? "")}</p>
+      {/* The quiz as its own card, a step lighter than the sheet, with the answer shown outright. */}
+      <div className="mt-6 rounded-[18px] border border-white/10 bg-[#1c201e] p-4">
+        <div className={SUMMARY_LABEL}>Quick check</div>
+        <p className="mt-2 text-[16px] font-semibold leading-snug text-ink">{plainText(script.quiz.question)}</p>
+        <div className="mt-3 flex items-center gap-2.5 rounded-[12px] bg-thread px-3 py-2.5 text-[15px] font-semibold text-[#08110e]">
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#08110e] text-thread" aria-hidden>
+            <Check size={13} strokeWidth={3} />
+          </span>
+          <span>
+            <span className="sr-only">Answer: </span>
+            {plainText(script.quiz.options[script.quiz.answer] ?? "")}
+          </span>
+        </div>
       </div>
       {sensitive && <p className="mt-4 text-[12px] text-muted">A summary, not legal or financial advice.</p>}
     </div>

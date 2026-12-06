@@ -20,10 +20,11 @@ export type Segment = {
 
 const LETTERS = ["A", "B", "C", "D"];
 
-function joinOptions(options: string[]) {
+/** "A, x; B, y; or C, z?" in English. In other languages the writer's options stand on their own: "A, x; B, y; C, z?". */
+function joinOptions(options: string[], english: boolean) {
   const named = options.map((o, i) => `${LETTERS[i]}, ${stripMarkup(o)}`);
   if (named.length <= 1) return named.join("");
-  return `${named.slice(0, -1).join("; ")}; or ${named[named.length - 1]}?`;
+  return `${named.slice(0, -1).join("; ")}; ${english ? "or " : ""}${named[named.length - 1]}?`;
 }
 
 export function buildSegments(script: ReelScript): Segment[] {
@@ -36,11 +37,15 @@ export function buildSegments(script: ReelScript): Segment[] {
     beatIndex: i,
   }));
   const quizBeat = script.beats.length;
+  // Non-English reels (marked by the writer step) have no English lead-in; older reels keep the line their clip says.
+  const english = !script.plain_quiz;
+  const lead = english ? "Quick check: " : "";
+  const options = joinOptions(script.quiz.options, english);
   segs.push({
     key: "quiz_q",
     kind: "quiz",
-    text: `Quick check: ${script.quiz.question} ${joinOptions(script.quiz.options)}`,
-    speech: `Quick check: ${stripMarkup(script.quiz.question)} ${joinOptions(script.quiz.options)}`,
+    text: `${lead}${script.quiz.question} ${options}`,
+    speech: `${lead}${stripMarkup(script.quiz.question)} ${options}`,
     visual: { type: "quiz" },
     beatIndex: quizBeat,
   });

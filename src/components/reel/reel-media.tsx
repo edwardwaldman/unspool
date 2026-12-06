@@ -2,12 +2,13 @@
 
 import { GUIDE_SIZE, Guide, guideShoulder } from "./people-2d";
 import { BackShapes, type ShapeBands } from "./back-shapes";
-import { AnimatePresence, MotionConfig, motion, useAnimationControls, useReducedMotion } from "motion/react";
+import { AnimatePresence, MotionConfig, animate, motion, useAnimationControls, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
 import dynamic from "next/dynamic";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DIAGRAM_TYPES, cleanObjects, type HighlightColor } from "@/lib/schema";
 import { MOOD_BG } from "./diagrams";
 import { ParticleField } from "./particle-field";
+import { ReelLive } from "./reel-live";
 import { isNumber } from "./text";
 import { VisualStage, type StageProps } from "./visuals";
 
@@ -142,6 +143,15 @@ export function ReelMedia({
   useEffect(() => {
     if (hit > 0 && live) void bump.start({ scale: [1.05, 1], transition: { duration: 0.38, ease: [0.2, 0.9, 0.2, 1] } });
   }, [hit]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The beat's burst and the key word's ring play once each: from the first moment that beat (or that word) is
+  // playing, and they stay mounted through pauses after that. Mounted only while playing, every resume mounted them
+  // afresh and the whole "new beat" explosion went off again mid-beat. Not before it first plays, so a reel waiting
+  // on "Tap to play" doesn't burst under the button.
+  const [burstFor, setBurstFor] = useState<string | null>(null);
+  if (active && playing && !still && burstFor !== stageKey) setBurstFor(stageKey);
+  const hitKey = `${stageKey}-${hit}`;
+  const [hitFor, setHitFor] = useState<string | null>(null);
+  if (live && hit > 0 && hitFor !== hitKey) setHitFor(hitKey);
   if (videoUrl && videoRef) return <ReelVideo src={videoUrl} videoRef={videoRef} muted={muted} />;
   // The playing reel's beats are real 3D scenes (as in the demo reels); off-screen reels and devices without
   // WebGL (or with reduced motion) keep the flat graphics.
@@ -177,15 +187,16 @@ export function ReelMedia({
           behind the graphic). The beat's mood colour sits over it. */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "color-mix(in srgb, var(--thread) 6%, #080c0b)" }} />
       {/* A fine dot grid drifting under everything: texture, so the dark never reads as an empty screen. */}
-      <DotGrid drifting={live} />
+      <DotGrid drifting={live} still={Boolean(still)} />
       {/* A quick wipe in the reel's colour as each new beat lands, instead of a hard cut: a flat slanted band (it was a
           gradient smear). */}
       <AnimatePresence>
-        {active && !reduce && (
+        {active && (
           <motion.div
             key={`wipe-${stageKey}`}
             aria-hidden
-            className="pointer-events-none absolute -inset-y-10 z-[3] w-[34%] -skew-x-12"
+            // Hidden for reduced motion in CSS, not left out: the JS flag is unknown on the server (see DotGrid).
+            className="pointer-events-none absolute -inset-y-10 z-[3] w-[34%] -skew-x-12 motion-reduce:hidden"
             style={{ background: "color-mix(in srgb, var(--thread) 16%, transparent)" }}
             // Slanted, its ends reach ~100px past its middle: it starts and stops well off screen, or a corner of it
             // stayed parked in the frame.
@@ -208,53 +219,90 @@ export function ReelMedia({
         </div>
       ) : (
         <>
-      {!diagram && <ParticleField active={active && playing} pulse={pulse} />}
+      {/* Kept mounted through diagram beats and faded out there, so the dots never blink off and come back reshuffled;
+          frozen while paused or hidden. */}
+      <div className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${diagram ? "opacity-0" : ""}`} aria-hidden>
+        <ParticleField active={active && playing && !diagram} pulse={pulse} />
+      </div>
       {/* Shapes floating behind the graphic, kicked by every beat and key word (no constant beams: the turning rays and
           sweeping streaks were the same light on screen the whole time). Faint behind people, so a shape beside a
-          figure never reads as something they're holding. */}
-      {stage && !stage.bare && <BackShapes seed={index} pulse={pulse} hit={hit} live={live} dim={stage.visual.type === "people"} bands={bands} />}
+          figure never reads as something they're holding. Faded out for the quiz rather than unmounted. */}
+      <BackShapes seed={index} pulse={pulse} hit={hit} live={live && Boolean(stage && !stage.bare)} dim={stage?.visual.type === "people"} hidden={!stage || Boolean(stage.bare)} bands={bands} />
       {/* A burst each time a new beat lands. */}
       {/* Centred on the graphic itself (with a guide, it sits above the person), not on the whole frame. */}
       <FxBox box={stageBox} room={guide ? gfit.room : 0} z="z-[4]">
-        {active && playing && !still && stage && !stage.bare && <BeatBurst key={`burst-${stageKey}`} />}
-        {live && stage && !stage.bare && hit > 0 && <KeyHit key={`hit-${stageKey}-${hit}`} />}
+        {active && !still && burstFor === stageKey && stage && !stage.bare && <BeatBurst key={`burst-${stageKey}`} />}
+        {active && !still && !reduce && hitFor === hitKey && hit > 0 && stage && !stage.bare && <KeyHit key={`hit-${hitKey}`} />}
       </FxBox>
       {/* Behind the quiz card the last flat graphic fades out (its list or card peeked out above the question). */}
-      <div ref={setStageEl} className={`absolute inset-x-0 z-[5] flex items-center justify-center transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`} style={stageBox}>
-        {/* One visual at a time: the old one leaves quickly, then the new one comes in (cross-fading them stacked two
-            half-transparent graphics on top of each other for a moment, a grey mush mid-cut). */}
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={stageKey}
-            className="flex h-full w-full items-center justify-center"
-            // Room under the visual for the guide, so the person never stands on the word, the number or its label.
-            style={guide ? { paddingBottom: gfit.room } : undefined}
-            // Each new picture slams in: too big and tilted, springing to size with a little overshoot.
-            initial={{ opacity: 0, y: 28, scale: 1.12, rotate: index % 2 ? 1.6 : -1.6 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0, y: -14, scale: 0.96, transition: { duration: 0.12 } }}
-            transition={{ type: "spring", stiffness: 420, damping: 24, opacity: { duration: 0.18 } }}
-          >
-            {/* A slow push in across the beat (a camera move, never a dead still), and the key-word punches. */}
+      <div data-testid="reel-stage" className={`pointer-events-none absolute inset-0 z-[5] transition-opacity duration-300 ${stage?.bare ? "opacity-0" : ""}`}>
+        {/* The stage's current box, measured for the guide. */}
+        <div ref={setStageEl} aria-hidden className="invisible absolute inset-x-0" style={stageBox} />
+        <ReelLive.Provider value={live}>
+          {/* One visual at a time: the old one leaves quickly, then the new one comes in (cross-fading them stacked two
+              half-transparent graphics on top of each other for a moment, a grey mush mid-cut). Each picture carries
+              its own box: the box follows the beat's captions, and in the shared box the picture on its way out was
+              re-centred in the next beat's box mid-fade, jumping up or down. */}
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              className="flex h-full w-full items-center justify-center"
-              initial={{ scale: 1 }}
-              animate={{ scale: live ? 1.045 : 1 }}
-              transition={{ duration: live ? 9 : 0.4, ease: "linear" }}
+              key={stageKey}
+              className="pointer-events-auto absolute inset-x-0 flex items-center justify-center"
+              // Room under the visual for the guide, so the person never stands on the word, the number or its label.
+              style={{ ...stageBox, ...(guide ? { paddingBottom: gfit.room } : {}) }}
+              // Each new picture slams in: too big and tilted, springing to size with a little overshoot.
+              initial={{ opacity: 0, y: 28, scale: 1.12, rotate: index % 2 ? 1.6 : -1.6 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, y: -14, scale: 0.96, transition: { duration: 0.12 } }}
+              transition={{ type: "spring", stiffness: 420, damping: 24, opacity: { duration: 0.18 } }}
             >
-              <motion.div className="flex h-full w-full items-center justify-center" animate={bump}>
-                {stage ? <VisualStage {...stage} /> : null}
-              </motion.div>
+              {/* A slow push in across the beat (a camera move, never a dead still), and the key-word punches. */}
+              <PushIn live={live}>
+                <motion.div className="flex h-full w-full items-center justify-center" animate={bump}>
+                  {stage ? <VisualStage {...stage} /> : null}
+                </motion.div>
+              </PushIn>
             </motion.div>
-          </motion.div>
-        </AnimatePresence>
-        {/* A person beside the simpler visuals, reacting to the beat: a reel with people in it, not only boxes. */}
-        {guide && <Guide mood={mood} who={`guide-${index}`} still={still} size={gfit.size} aim={gfit.aim} />}
+          </AnimatePresence>
+        </ReelLive.Provider>
+        {/* A person beside the simpler visuals, reacting to the beat: a reel with people in it, not only boxes. It
+            leaves with the picture instead of vanishing in one frame beside it. */}
+        <div className="absolute inset-x-0 transition-[top,bottom] duration-200" style={stageBox}>
+          <AnimatePresence>{guide && <Guide key="guide" mood={mood} who={`guide-${index}`} still={still} size={gfit.size} aim={gfit.aim} />}</AnimatePresence>
+        </div>
       </div>
         </>
       )}
     </>
     </MotionConfig>
+  );
+}
+
+/**
+ * The slow camera push-in across a beat: 4.5% over 9 s, once per picture. A pause stops it where it is and a resume
+ * carries on (it used to zoom back out to 100% on every pause and start over on resume).
+ */
+function PushIn({ live, children }: { live: boolean; children: React.ReactNode }) {
+  const scale = useMotionValue(1);
+  const ctl = useRef<AnimationPlaybackControls | null>(null);
+  useEffect(() => {
+    if (!live) {
+      ctl.current?.pause();
+      return;
+    }
+    if (ctl.current) ctl.current.play();
+    else ctl.current = animate(scale, 1.045, { duration: 9, ease: "linear" });
+  }, [live, scale]);
+  useEffect(
+    () => () => {
+      ctl.current?.stop();
+      ctl.current = null;
+    },
+    [],
+  );
+  return (
+    <motion.div className="flex h-full w-full items-center justify-center" style={{ scale }}>
+      {children}
+    </motion.div>
   );
 }
 
@@ -349,8 +397,9 @@ function KeyHit() {
 }
 
 /** A faint dot grid drifting diagonally, fading out towards the edges. Moved with a transform (the compositor's
- * job), not by animating the background, which repainted the whole frame every frame on phones. */
-function DotGrid({ drifting }: { drifting: boolean }) {
+ * job), not by animating the background, which repainted the whole frame every frame on phones. A pause freezes the
+ * drift where it is (removing the animation snapped the grid back up to 24 px and started it over). */
+function DotGrid({ drifting, still }: { drifting: boolean; /** Never moves (held first frame, reduced motion). */ still: boolean }) {
   return (
     <div
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
@@ -361,8 +410,10 @@ function DotGrid({ drifting }: { drifting: boolean }) {
       }}
     >
       <div
-        className={`absolute -left-6 -top-6 bottom-0 right-0 ${drifting ? "animate-[reel-grid_14s_linear_infinite]" : ""}`}
-        style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.11) 1.1px, transparent 1.7px)", backgroundSize: "24px 24px" }}
+        // Reduced motion stops it in CSS: the JS flag is unknown while the server renders, and a class that differed
+        // between the server's HTML and the first client render threw the whole reel away and rebuilt it on load.
+        className={`absolute -left-6 -top-6 bottom-0 right-0 ${still ? "" : "animate-[reel-grid_14s_linear_infinite] motion-reduce:animate-none"}`}
+        style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.11) 1.1px, transparent 1.7px)", backgroundSize: "24px 24px", animationPlayState: drifting ? "running" : "paused" }}
       />
     </div>
   );

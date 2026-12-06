@@ -55,8 +55,11 @@ export async function GET(req: Request) {
   await sweepOrphanFiles().catch((err) => console.error("[cleanup] orphan sweep failed", err));
   // Subscriptions Stripe never told us about (a missed webhook): re-read them so plans and the owner panel are right.
   await reconcileStaleSubscriptions().catch((err) => console.error("[cleanup] subscription reconcile failed", err));
-  // Reels saved without a voiceover (voice service was down): add it now if the service works again.
-  await repairVoiceless(12, 150_000).catch((err) => console.error("[cleanup] voice repair failed", err));
+  // Reels saved without all of their voiceover (voice service was down): add it now if the service works again. Its
+  // budget is what's left of this run's 300 s after the steps above (they can take over 120 s), so a reel is never
+  // cut off half-saved when the platform stops the function.
+  const left = began + 285_000 - Date.now();
+  await repairVoiceless(40, left).catch((err) => console.error("[cleanup] voice repair failed", err));
   return json({ deleted, blockedEmails });
 }
 

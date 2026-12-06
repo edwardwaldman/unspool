@@ -45,6 +45,11 @@ const nextConfig: NextConfig = {
   // src/lib/video/render.ts, never imported, so no other route carries it) and the caption font.
   outputFileTracingIncludes: {
     "/api/jobs/reel": ["./node_modules/ffmpeg-static/ffmpeg", "./assets/fonts/**/*"],
+    // Every route that voices reels measures the one-take voiceover with it to cut it cleanly (src/lib/tts.ts): reel 1
+    // is voiced inside the process job, and voice repair runs from its own job and the daily cleanup.
+    "/api/jobs/process": ["./node_modules/ffmpeg-static/ffmpeg"],
+    "/api/jobs/revoice": ["./node_modules/ffmpeg-static/ffmpeg"],
+    "/api/cron/cleanup": ["./node_modules/ffmpeg-static/ffmpeg"],
     "/r/**": ["./brand/fonts/Unbounded-700.ttf", "./brand/fonts/Syne-800.ttf", "./brand/fonts/InstrumentSans-500.ttf"],
   },
   async headers() {

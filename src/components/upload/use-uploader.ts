@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import { track } from "../analytics/track";
 import { openAuth } from "../auth/auth-store";
-import { useSessionUser } from "../auth/use-session";
+import { getSessionUser, useSessionUser } from "../auth/use-session";
 import { toast } from "../ui/toast";
 import { sweepStash, RESUME_PARAM, takeStashedFile } from "./file-stash";
 import { beginLaunch, endLaunch, holdFile, isPromptFile, startPrompt, startUpload, validateFile } from "./upload-store";
@@ -37,11 +37,17 @@ export function useUploader() {
         track("upload_started", file.name.split(".").pop());
         // The instant card in the middle of the screen; the feed ends it when it mounts (the real loading screen).
         const photo = /\.(png|jpe?g|webp|heic)$/i.test(file.name);
-        beginLaunch(typed ? (await file.text()).trim().replace(/\s+/g, " ").slice(0, 60) : file.name, typed ? "topic" : photo ? "photo" : "file");
+        const title = typed ? (await file.text()).trim().replace(/\s+/g, " ").slice(0, 60) : file.name;
+        const launch = () => beginLaunch(title, typed ? "topic" : photo ? "photo" : "file");
+        // Signed out, the server may say no (out of free tries) and ask for an account: the card waits for its yes, so
+        // "Searching the web" never shows before the sign-up card. The send button spins meanwhile.
+        const signedIn = Boolean(getSessionUser());
+        if (signedIn) launch();
         let feedOpened = false;
         const opened = (id: string) => {
           feedOpened = true;
           track("upload_done");
+          if (!signedIn) launch();
           router.push(`/s/${id}`);
         };
         const result = typed ? await startPrompt(await file.text(), opened) : await startUpload(file, opened);
