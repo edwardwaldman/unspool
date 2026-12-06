@@ -738,9 +738,12 @@
    "series": "the-essay",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "gJHwHZNdHRAhgnMz8zr5",
-   "created_at": "2026-12-06T09:44:42.461Z"
+   "created_at": "2026-12-06T09:44:42.461Z",
+   "posted_at": "2026-12-06T12:00:00Z",
+   "social_id": "7716159808205769997",
+   "url": "https://www.tiktok.com/@@unspoolccads/video/7716159808205769997"
   },
   {
    "plan_date": "2026-12-06",
@@ -751,7 +754,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-the-essay-part-3b.mp4",
-   "caption": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "caption": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-oqhhc01r\n\n#studytips #study #studymotivation #studentlife",
    "title": "The Essay · Part 3: he posted my essay with his name on it",
    "tags": [
     "studytips",
@@ -775,11 +778,16 @@
    "bucket_pool": "The Essay Part 3 (path B, the most-voted path on Part 2), never posted; the owner asked to continue the series",
    "format": "story-series",
    "series": "the-essay",
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-oqhhc01r",
+   "link": "https://unspool.cc/go?utm_source=youtube-oqhhc01r",
+   "status": "posted",
    "ayrshare_id": "OqHhC01R94OQmTcjVaqS",
-   "created_at": "2026-12-06T09:44:42.864Z"
+   "created_at": "2026-12-06T09:44:42.864Z",
+   "posted_at": "2026-12-06T11:30:00Z",
+   "social_id": "Id26_ADuIGQ",
+   "url": "https://youtu.be/Id26_ADuIGQ",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-06T16:24:57.473Z"
   },
   {
    "plan_date": "2026-12-06",
@@ -1062,9 +1070,12 @@
    "series": "the-essay",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "KRR5LgTyokcFjDBjsjeC",
-   "created_at": "2026-12-06T10:25:07.040Z"
+   "created_at": "2026-12-06T10:25:07.040Z",
+   "posted_at": "2026-12-06T12:30:00Z",
+   "social_id": "18132401059882319",
+   "url": "https://www.instagram.com/reel/Dgm3BHNlsSH/"
   },
   {
    "plan_date": "2026-12-06",
@@ -1306,9 +1317,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "WaVQ6aggdAmZyS4hxeAF",
-   "created_at": "2026-12-06T10:25:14.872Z"
+   "created_at": "2026-12-06T10:25:14.872Z",
+   "posted_at": "2026-12-06T11:30:00Z",
+   "social_id": "1614686044029905",
+   "url": "https://www.facebook.com/reel/1614686044029905"
   },
   {
    "plan_date": "2026-12-06",
@@ -2929,6 +2943,10 @@
   {
    "at": "2026-12-06T15:21:57.306Z",
    "command": "refile"
+  },
+  {
+   "at": "2026-12-06T16:24:55.953Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
