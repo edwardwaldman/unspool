@@ -5,7 +5,7 @@
 //   node scripts/social/autoposter.mjs <command> [--flags]
 //
 //   status                 linked accounts, how Instagram is linked, tag-bank age, what's scheduled
-//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N]
+//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM]
 //                          pick today's videos (originals and variants) and schedule them (default: today,
 //                          America/New_York); --breakouts only pushes breakout ads to the platforms they're not on
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
@@ -763,7 +763,13 @@ async function cmdPlan(log, bank, allAds, ranking) {
         }
       }
       // keep posts on one platform at least min_gap_minutes apart, and only in slots still ahead today
-      const slot = pickSlot(cfg, date, setting.slot, pc.default_slots, slotsUsed);
+      // `--at HH:MM` (owner: post this next): the first post planned on each platform goes at exactly that time
+      const at = i === 0 && args.at ? String(args.at) : null;
+      const slot = pickSlot(cfg, date, at || setting.slot, pc.default_slots, slotsUsed);
+      if (at && slot !== at) {
+        results.push({ platform, video: ad.id, skipped: `--at ${at} is past or within ${cfg.min_gap_minutes || 90} minutes of another post on ${date}` });
+        continue;
+      }
       if (!slot) {
         results.push({ platform, video: ad.id, skipped: `no free slot left on ${date}` });
         continue;

@@ -150,6 +150,18 @@
   "volume_note": "Owner targets 2026-12-06: TikTok 3, YouTube 3, Instagram 2, Facebook 2, LinkedIn 1 once linked. rank steps a platform back by 1 when views per post fall below half the previous 7 days or 2+ posts are rejected in 3 days, and up by 1 (to max_per_day) only when the last 7 days score 1.2x+ with no throttling. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "every-students-problem",
+    "platforms": [
+     "tiktok",
+     "youtube",
+     "instagram",
+     "facebook"
+    ],
+    "why": "the owner's own video: post it next on every platform (owner, 2026-12-06)",
+    "added_at": "2026-12-06T18:48:08.628Z",
+    "done": {}
+   },
+   {
     "ad": "the-essay-part-3b",
     "platforms": [
      "tiktok",
@@ -4211,6 +4223,12 @@
    "kind": "voice",
    "decision": "28 Kokoro-voiced ads re-voiced with one ElevenLabs take each (brand/ads/tools/take.py + build.py, 12872 characters) and back in the lineup; their old variants are stale_voice and the hook variants of hypergamy, pdf-to-reels, still-blanked, perfect-notes and why-everyone-does-better were rebuilt; still held (no script file yet): choose, finals-pov, good-reel, i-am-studying, mad-scientist, never-read-again, one-click, one-night, seen-it",
    "why": "the owner, 2026-12-06: \"make sure to use eleven labs\""
+  },
+  {
+   "at": "2026-12-06T18:48:08.628Z",
+   "kind": "ad",
+   "decision": "every-students-problem (the owner's live-action skit) added and queued as the next post on TikTok, YouTube, Instagram and Facebook, 14:00 ET today",
+   "why": "the owner: \"Add this video as next video uploaded to every platform\""
   }
  ]
 }
