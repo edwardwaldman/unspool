@@ -1,0 +1,233 @@
+{
+ "note": "On-screen hook options for variants (scripts/social/variants.mjs build makes every option with status \"planned\"). Each hook is burned in for the first 1.5-3 s inside the safe zone and must promise only what the ad pays off (brand/ads/README.md rule 1): `payoff` is the moment in the ad that delivers it. One change per variant: the hook card is the only difference from the parent. `autoposter.mjs rank` promotes winners into `winning`.",
+ "styles": {
+  "from_our_analytics": [
+   {
+    "style": "curiosity about something everyone has seen",
+    "example": "This chart is everywhere. It's called hypergamy.",
+    "evidence": "hypergamy: 2.52x the TikTok account average (social/ad-ranking.json, 2026-12-06)"
+   },
+   {
+    "style": "story continuation / you voted",
+    "example": "you all said slap him",
+    "evidence": "the-text-part-2-slap: 1.49x over 2 posts (TikTok + YouTube)"
+   },
+   {
+    "style": "big concrete number becomes reels",
+    "example": "412 pages -> reels",
+    "evidence": "pdf-to-reels: 1.13x on TikTok"
+   },
+   {
+    "style": "direct question about the viewer",
+    "example": "Why does everyone do better than you in class?",
+    "evidence": "why-everyone-does-better: 1.05x on TikTok"
+   }
+  ],
+  "from_trend_research": [
+   {
+    "style": "POV: <moment>",
+    "evidence": "30 organic Shorts / 26 channels, median 966,731 views (social/trends/2026-12-06.json, key pov)"
+   },
+   {
+    "style": "study hack / secret technique",
+    "evidence": "15 organic Shorts / 12 channels, median 275,689 views (key study_hack)"
+   },
+   {
+    "style": "night before the exam",
+    "evidence": "20 organic Shorts / 16 channels, median 157,929 views (key night_before)"
+   },
+   {
+    "style": "finals-week moment",
+    "evidence": "15 organic Shorts / 8 channels, median 157,102 views (key finals_week)"
+   }
+  ]
+ },
+ "ads": {
+  "hypergamy": {
+   "payoff": "Explains the hypergamy chart: what the word means, what the chart claims, one dating site's data (women rated most men below average), and that it's debated off the apps. Ends 'you just learned that in fifteen seconds', then Unspool.",
+   "options": [
+    {
+     "id": "chart-true",
+     "text": "Is this dating chart actually true?",
+     "based_on": "question hook (our analytics) + curiosity; answered by the data line and 'off the apps, it's debated'",
+     "status": "testing",
+     "variant": "hypergamy--hook-chart-true",
+     "seconds": 2.5
+    },
+    {
+     "id": "pov-meaning",
+     "text": "POV: you finally learn what hypergamy means",
+     "based_on": "POV trend; the ad defines the word in its second line",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "hypergamy--hook-pov-meaning"
+    },
+    {
+     "id": "fifteen-seconds",
+     "text": "Hypergamy, explained in 15 seconds",
+     "based_on": "our winning curiosity hook, made concrete; the ad says 'you just learned that in fifteen seconds'",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "hypergamy--hook-fifteen-seconds"
+    },
+    {
+     "id": "arguing",
+     "text": "The chart everyone's arguing about, explained",
+     "based_on": "curiosity about something everyone has seen (our top hook); the ad explains it and says it's debated",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "hypergamy--hook-arguing"
+    }
+   ]
+  },
+  "the-text-part-2-slap": {
+   "payoff": "Opens on the poll where SLAP HIM won; you raise your hand, the library goes silent and you stop ('He's not worth it'). At midnight you snap your textbook into Unspool. At 2 AM she posts a story with your notes ('Thank God for Jake. He saved my grade.') and he texts asking for your notes again. Ends on the A/B choice.",
+   "options": [
+    {
+     "id": "you-voted",
+     "text": "You voted SLAP HIM. Here's what happened.",
+     "based_on": "story continuation (our analytics: the slap cut is #2)",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2-slap--hook-you-voted"
+    },
+    {
+     "id": "pov-notes",
+     "text": "POV: he borrowed your notes. Then this.",
+     "based_on": "POV trend; the ad shows her story with your notes and his text",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2-slap--hook-pov-notes"
+    },
+    {
+     "id": "saved-her-grade",
+     "text": "He used YOUR notes to save her grade",
+     "based_on": "story hook; her story caption says 'He saved my grade' over your notes",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2-slap--hook-saved-her-grade"
+    },
+    {
+     "id": "give-again",
+     "text": "Would you give him your notes again?",
+     "based_on": "direct question (our analytics); the ad ends on 'Do you give Jake the notes... or walk away?'",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2-slap--hook-give-again"
+    }
+   ]
+  },
+  "pdf-to-reels": {
+   "payoff": "A 412-page textbook is dropped into Unspool and every chapter becomes a narrated, captioned reel with a quiz; you swipe through them. Ends on unspool.cc.",
+   "options": [
+    {
+     "id": "pov-412",
+     "text": "POV: your 412-page textbook, as reels",
+     "based_on": "POV trend + our big-number hook",
+     "status": "testing",
+     "seconds": 2,
+     "variant": "pdf-to-reels--hook-pov-412"
+    },
+    {
+     "id": "havent-opened",
+     "text": "Haven't opened the 412-page textbook yet?",
+     "based_on": "night-before-the-exam trend (the relatable moment, without claiming a deadline); the ad shows that textbook turning into reels",
+     "status": "testing",
+     "seconds": 2,
+     "variant": "pdf-to-reels--hook-havent-opened"
+    },
+    {
+     "id": "what-412-looks-like",
+     "text": "This is what 412 pages looks like as reels",
+     "based_on": "our big-number hook",
+     "status": "testing",
+     "seconds": 2,
+     "variant": "pdf-to-reels--hook-what-412-looks-like"
+    },
+    {
+     "id": "study-hack",
+     "text": "Study hack: turn the whole textbook into reels",
+     "based_on": "study-hack trend; the ad shows exactly that",
+     "status": "testing",
+     "seconds": 2,
+     "variant": "pdf-to-reels--hook-study-hack"
+    }
+   ]
+  },
+  "why-everyone-does-better": {
+   "payoff": "You read the chapter three times and it's gone on the test, but you know every word of a TikTok you saw once. Unspool: snap the chapter and it turns into short TikToks made from your chapter, so you scroll like you already do. Ends 'Now YOU'RE the one doing better!' and unspool.cc.",
+   "options": [
+    {
+     "id": "three-times",
+     "text": "You read the chapter 3 times. Still blanked?",
+     "based_on": "direct question (our analytics); the ad's second and third lines",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "why-everyone-does-better--hook-three-times"
+    },
+    {
+     "id": "tiktoks-not-notes",
+     "text": "You remember every TikTok. Not your notes?",
+     "based_on": "direct question; the ad says you know every word of a TikTok you saw once",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "why-everyone-does-better--hook-tiktoks-not-notes"
+    },
+    {
+     "id": "pov-gone",
+     "text": "POV: you read it 3 times and it's GONE on the test",
+     "based_on": "POV trend; the ad's opening beats",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "why-everyone-does-better--hook-pov-gone"
+    },
+    {
+     "id": "study-hack",
+     "text": "Study hack: turn your chapter into TikToks",
+     "based_on": "study-hack trend; the ad shows the chapter snapped and turned into TikToks",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "why-everyone-does-better--hook-study-hack"
+    }
+   ]
+  },
+  "the-text-part-2": {
+   "payoff": "Opens on the poll where 'walk in and confront them' won. You push open the library door, their hands let go, she says 'It's not what it looks like', Jake (your best friend since second grade) can't look at you, and your chem notes are open on their table the night before the final. You put your textbook into Unspool at midnight. Ends on the A/B choice at your locker.",
+   "options": [
+    {
+     "id": "you-voted",
+     "text": "You voted: walk in. Here's what happened.",
+     "based_on": "story continuation (our analytics)",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2--hook-you-voted"
+    },
+    {
+     "id": "pov-library",
+     "text": "POV: you walk in and they let go of each other's hands",
+     "based_on": "POV trend; the ad's opening shots",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2--hook-pov-library"
+    },
+    {
+     "id": "best-friend-notes",
+     "text": "Your best friend since 2nd grade... with YOUR notes",
+     "based_on": "story hook; the ad shows the flashback and your notes on their table",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2--hook-best-friend-notes"
+    },
+    {
+     "id": "final-tomorrow",
+     "text": "Chem final tomorrow at 8 AM. Then THIS happens.",
+     "based_on": "night-before-the-exam trend; the ad shows CHEM FINAL TOMORROW 8 AM",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "the-text-part-2--hook-final-tomorrow"
+    }
+   ]
+  }
+ },
+ "winning": []
+}

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T08:47:38.724Z",
+ "generated_at": "2026-12-06T09:39:53.148Z",
  "baseline": "each account's own average across all its posts",
  "baselines": {
   "tiktok": {
@@ -34,12 +34,15 @@
    "comments": 0,
    "shares": 0
   },
-  "twitter": {}
+  "twitter": {},
+  "linkedin": {}
  },
  "tested": [
   {
    "ad": "hypergamy",
    "title": "Hypergamy, Explained",
+   "format": "trend-explainer",
+   "series": null,
    "status": "tested",
    "score": 2.522,
    "n": 1,
@@ -76,6 +79,8 @@
   {
    "ad": "the-text-part-2-slap",
    "title": "The Text · Part 2: you all said slap him",
+   "format": "story-series",
+   "series": "the-text",
    "status": "tested",
    "score": 1.486,
    "n": 2,
@@ -127,6 +132,8 @@
   {
    "ad": "pdf-to-reels",
    "title": "PDF → Reels",
+   "format": "product-demo",
+   "series": null,
    "status": "tested",
    "score": 1.13,
    "n": 1,
@@ -163,6 +170,8 @@
   {
    "ad": "why-everyone-does-better",
    "title": "Why Does Everyone Do Better Than You in Class?",
+   "format": "relatable-rant",
+   "series": null,
    "status": "tested",
    "score": 1.046,
    "n": 1,
@@ -199,6 +208,8 @@
   {
    "ad": "the-text-part-2",
    "title": "The Text · Part 2: you walked in",
+   "format": "story-series",
+   "series": "the-text",
    "status": "tested",
    "score": 0.801,
    "n": 2,
@@ -250,6 +261,8 @@
   {
    "ad": "why-do-you-suck-at-tests",
    "title": "Why Do You Suck at Tests?",
+   "format": "relatable-rant",
+   "series": null,
    "status": "tested",
    "score": 0.6,
    "n": 3,
@@ -316,6 +329,8 @@
   {
    "ad": "still-blanked",
    "title": "Reread It 3 Times. Still Blanked.",
+   "format": "direct-pitch",
+   "series": null,
    "status": "tested",
    "score": 0.537,
    "n": 1,
@@ -352,6 +367,8 @@
   {
    "ad": "first-day-at-unspool",
    "title": "First Day at Unspool Support",
+   "format": "direct-pitch",
+   "series": null,
    "status": "tested",
    "score": 0.461,
    "n": 2,
@@ -401,6 +418,8 @@
   {
    "ad": "perfect-notes",
    "title": "Made Perfect Notes. Remember None of It.",
+   "format": "direct-pitch",
+   "series": null,
    "status": "tested",
    "score": 0.14,
    "n": 1,
@@ -489,5 +508,310 @@
   "what-would-you-do-hook3",
   "which-outfit",
   "why-tiktok-sticks"
- ]
+ ],
+ "formats": {
+  "direct-pitch": {
+   "ads": 13,
+   "tested_ads": 3,
+   "posts": 4,
+   "views": 1620,
+   "comments": 0,
+   "saves": 1,
+   "best": {
+    "ad": "still-blanked",
+    "score": 0.537
+   },
+   "worst": {
+    "ad": "perfect-notes",
+    "score": 0.14
+   },
+   "score": 0.4
+  },
+  "story-series": {
+   "ads": 27,
+   "tested_ads": 2,
+   "posts": 4,
+   "views": 2408,
+   "comments": 21,
+   "saves": 15,
+   "best": {
+    "ad": "the-text-part-2-slap",
+    "score": 1.486
+   },
+   "worst": {
+    "ad": "the-text-part-2",
+    "score": 0.801
+   },
+   "score": 1.143
+  },
+  "trend-explainer": {
+   "ads": 8,
+   "tested_ads": 1,
+   "posts": 1,
+   "views": 2713,
+   "comments": 3,
+   "saves": 3,
+   "best": {
+    "ad": "hypergamy",
+    "score": 2.522
+   },
+   "worst": {
+    "ad": "hypergamy",
+    "score": 2.522
+   },
+   "score": 2.522
+  },
+  "product-demo": {
+   "ads": 11,
+   "tested_ads": 1,
+   "posts": 1,
+   "views": 1692,
+   "comments": 0,
+   "saves": 0,
+   "best": {
+    "ad": "pdf-to-reels",
+    "score": 1.13
+   },
+   "worst": {
+    "ad": "pdf-to-reels",
+    "score": 1.13
+   },
+   "score": 1.13
+  },
+  "relatable-rant": {
+   "ads": 3,
+   "tested_ads": 2,
+   "posts": 4,
+   "views": 2217,
+   "comments": 1,
+   "saves": 9,
+   "best": {
+    "ad": "why-everyone-does-better",
+    "score": 1.046
+   },
+   "worst": {
+    "ad": "why-do-you-suck-at-tests",
+    "score": 0.6
+   },
+   "score": 0.712
+  }
+ },
+ "variants": [
+  {
+   "id": "hypergamy--hook-chart-true",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "Is this dating chart actually true?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--cold-open-10s",
+   "parent": "hypergamy",
+   "change": "cold_open",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--first-frame-8-2s",
+   "parent": "hypergamy",
+   "change": "first_frame",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--hook-pov-meaning",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "POV: you finally learn what hypergamy means",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--hook-fifteen-seconds",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "Hypergamy, explained in 15 seconds",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--hook-arguing",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "The chart everyone's arguing about, explained",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2-slap--hook-you-voted",
+   "parent": "the-text-part-2-slap",
+   "change": "hook",
+   "hook": "You voted SLAP HIM. Here's what happened.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2-slap--hook-pov-notes",
+   "parent": "the-text-part-2-slap",
+   "change": "hook",
+   "hook": "POV: he borrowed your notes. Then this.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2-slap--hook-saved-her-grade",
+   "parent": "the-text-part-2-slap",
+   "change": "hook",
+   "hook": "He used YOUR notes to save her grade",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2-slap--hook-give-again",
+   "parent": "the-text-part-2-slap",
+   "change": "hook",
+   "hook": "Would you give him your notes again?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-pov-412",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "POV: your 412-page textbook, as reels",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-havent-opened",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "Haven't opened the 412-page textbook yet?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-what-412-looks-like",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "This is what 412 pages looks like as reels",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-study-hack",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "Study hack: turn the whole textbook into reels",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-three-times",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "You read the chapter 3 times. Still blanked?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-tiktoks-not-notes",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "You remember every TikTok. Not your notes?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-pov-gone",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "POV: you read it 3 times and it's GONE on the test",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-study-hack",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "Study hack: turn your chapter into TikToks",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2--hook-you-voted",
+   "parent": "the-text-part-2",
+   "change": "hook",
+   "hook": "You voted: walk in. Here's what happened.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2--hook-pov-library",
+   "parent": "the-text-part-2",
+   "change": "hook",
+   "hook": "POV: you walk in and they let go of each other's hands",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2--hook-best-friend-notes",
+   "parent": "the-text-part-2",
+   "change": "hook",
+   "hook": "Your best friend since 2nd grade... with YOUR notes",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-text-part-2--hook-final-tomorrow",
+   "parent": "the-text-part-2",
+   "change": "hook",
+   "hook": "Chem final tomorrow at 8 AM. Then THIS happens.",
+   "posts": 0,
+   "scored": 0
+  }
+ ],
+ "throttle": {
+  "tiktok": {
+   "scored_last7": 0,
+   "scored_prev7": 0,
+   "median_views_last7": null,
+   "median_views_prev7": null,
+   "views_ratio": null,
+   "rejected_3d": 0,
+   "avg_score_last7": null,
+   "throttled": false
+  },
+  "instagram": {
+   "scored_last7": 0,
+   "scored_prev7": 0,
+   "median_views_last7": null,
+   "median_views_prev7": null,
+   "views_ratio": null,
+   "rejected_3d": 0,
+   "avg_score_last7": null,
+   "throttled": false
+  },
+  "youtube": {
+   "scored_last7": 0,
+   "scored_prev7": 0,
+   "median_views_last7": null,
+   "median_views_prev7": null,
+   "views_ratio": null,
+   "rejected_3d": 0,
+   "avg_score_last7": null,
+   "throttled": false
+  },
+  "facebook": {
+   "scored_last7": 0,
+   "scored_prev7": 0,
+   "median_views_last7": null,
+   "median_views_prev7": null,
+   "views_ratio": null,
+   "rejected_3d": 0,
+   "avg_score_last7": null,
+   "throttled": false
+  }
+ }
 }

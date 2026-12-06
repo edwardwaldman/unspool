@@ -288,12 +288,111 @@ async function cmdTiktokVolume(f) {
   console.log(JSON.stringify({ wrote: path.relative(ROOT, out), rows: rows.map((r) => `${r.tag}: ${r.post_count ?? "?"} posts, ${r.view_count ?? "?"} views`) }, null, 2));
 }
 
+// ---------- weekly trend research (formats, hook styles, structures, topics) ----------
+// Real organic study/student Shorts from the last 30 days with 50K+ views, grouped by format from their title and
+// description. A format counts as a trend with 3+ such videos from 2+ channels. We use the format, never the
+// content: no creator's video, likeness, script or audio is copied. Sounds can't be read from the YouTube API.
+const TREND_QUERIES = [
+  "pov student", "pov studying for finals", "things I wish I knew before college", "study tips I wish I knew",
+  "rating study methods", "rate my study method", "night before exam", "finals week", "how I went from failing to straight A",
+  "study hack that actually works", "teacher vs student", "how to remember everything you study",
+];
+const FORMATS = [
+  ["pov", "POV", /\bpov\b/i, "first-person setup line on screen (\"POV: ...\"), then the moment plays out"],
+  ["wish_i_knew", "Things I wish I knew", /wish i (had )?kn[eo]wn?|nobody tells you|no one tells you|i wish someone told/i, "list of lessons learned the hard way, one per beat"],
+  ["rate_method", "Rating study methods", /\brat(e|ing|ed)\b.{0,30}\b(stud(y|ying)|method|technique|note)/i, "tries several methods and scores each, ending on the best"],
+  ["night_before", "Night before / last-minute exam", /(night|day|hour)s? before (the |my |an |your )?(exam|test|final)|last[- ]minute|\bcram/i, "panic moment the night before, then the fix"],
+  ["finals_week", "Finals week / exam season moments", /finals?( week| season)|exam (season|szn|week)|finals szn/i, "relatable exam-season moment"],
+  ["grade_glowup", "Grade glow-up (from X to A)", /from (an? )?(f|d|c|failing|failing grades)\b.{0,20}\bto\b|straight a'?s?|4\.0/i, "before/after: bad grade, what changed, the result"],
+  ["study_hack", "Study hack / tip that actually works", /(study|studying|exam|memor\w+) (hack|tip|trick|method|technique)s?|\bhacks?\b.{0,20}\bstud|\d+ (study )?(tips|hacks|tricks)/i, "one concrete trick shown fast, often with a claim to test"],
+  ["skit", "Teacher vs student / class skit", /teacher|\bvs\.?\b|\bwhen (the|your|my) (teacher|prof|professor|class)|\bme when\b|\bstudents? be like\b/i, "short skit with two roles"],
+  ["how_to_remember", "How to remember / memorise", /how to (remember|memori[sz]e|retain|study|focus|learn)/i, "explainer answering one question"],
+];
+// YouTube often leaves the language empty: catch non-English titles (non-Latin script, common Hindi/Urdu words
+// written in Latin letters, Indian festival topics) so the sample stays on a US high school/college audience.
+const HINGLISH = /\b(jab|apki|apka|aapki|kaise|kaisa|hogi|hoga|tayyari|bhai|bhayi|yaar|mummy|nahi|nahin|hai|kya|wala|wali|padhai|didi|chashmish|tuition|diwali|holi|jayanti|navratri)\b/i;
+function offAudience(text) {
+  if (/[\u0900-\u097F\u0600-\u06FF\u0980-\u09FF\u0B80-\u0BFF\u0C00-\u0C7F\u4E00-\u9FFF\uAC00-\uD7AF]/.test(text)) return "non-English title (script)";
+  const m = text.match(HINGLISH);
+  return m ? `non-US title ("${m[0]}")` : null;
+}
+async function cmdTrends(fl) {
+  const days = Number(fl.days || 30);
+  const after = new Date(Date.now() - days * 864e5).toISOString().replace(/\.\d{3}Z$/, "Z");
+  const details = new Map();
+  const foundBy = new Map();
+  const queryLog = [];
+  for (const q of TREND_QUERIES) {
+    const s = await yt("search", { part: "snippet", type: "video", videoDuration: "short", order: "viewCount", publishedAfter: after, maxResults: 50, relevanceLanguage: "en", regionCode: "US", q });
+    const found = (s.items || []).map((i) => i.id?.videoId).filter(Boolean);
+    const fresh = found.filter((id) => !foundBy.has(id));
+    for (const id of fresh) foundBy.set(id, q);
+    queryLog.push({ query: q, results: found.length, new_videos: fresh.length });
+    for (let i = 0; i < fresh.length; i += 50) {
+      const r = await yt("videos", { part: "snippet,statistics,contentDetails,paidProductPlacementDetails", id: fresh.slice(i, i + 50).join(","), maxResults: 50 });
+      for (const v of r.items || []) details.set(v.id, v);
+    }
+  }
+  const all = [...details.values()].map((v) => {
+    const oc = organicCheck(v);
+    const text = `${v.snippet?.title || ""}\n${(v.snippet?.description || "").slice(0, 300)}`;
+    const lang = v.snippet?.defaultAudioLanguage || v.snippet?.defaultLanguage || null;
+    const india = hashtagsIn(text).find((t) => NOT_FOR_POSTS.india[0].includes(t)) || offAudience(`${v.snippet?.title || ""} ${v.snippet?.channelTitle || ""}`);
+    return {
+      url: `https://www.youtube.com/shorts/${v.id}`, title: (v.snippet?.title || "").slice(0, 140), channel: v.snippet?.channelTitle, channel_id: v.snippet?.channelId,
+      views: Number(v.statistics?.viewCount || 0), likes: v.statistics?.likeCount != null ? Number(v.statistics.likeCount) : null, comments: v.statistics?.commentCount != null ? Number(v.statistics.commentCount) : null,
+      posted: (v.snippet?.publishedAt || "").slice(0, 10), duration_s: isoSeconds(v.contentDetails?.duration), language: lang,
+      organic: oc.organic, organic_basis: oc.basis, off_audience: india ? (india.includes(" ") ? india : `Indian exam-board tag #${india}`) : lang && !/^en/i.test(lang) ? `language ${lang}` : null,
+      formats: FORMATS.filter(([, , re]) => re.test(text)).map(([k]) => k), found_by: foundBy.get(v.id), checked: today(),
+    };
+  });
+  const keep = all.filter((v) => v.duration_s != null && v.duration_s <= 180 && v.views >= MIN_VIEWS && v.organic && !v.off_audience);
+  const excluded = all.filter((v) => v.duration_s != null && v.duration_s <= 180 && v.views >= MIN_VIEWS && (!v.organic || v.off_audience)).map((v) => ({ url: v.url, title: v.title, channel: v.channel, views: v.views, why: v.organic ? v.off_audience : v.organic_basis }));
+  // TikTok: the organic sample gathered for the tag bank (per-video URL, views, date from trackers)
+  let tiktok = [];
+  try {
+    const t = JSON.parse(readFileSync(path.join(OUT_DIR, `tiktok-organic-${fl.tiktok || today()}.json`), "utf8"));
+    tiktok = (t.videos || []).filter((v) => v.organic).map((v) => ({ url: v.url, creator: v.creator, views: v.views_num, posted: v.posted, caption: v.caption, formats: FORMATS.filter(([, , re]) => re.test(v.caption || "")).map(([k]) => k), source_page: v.source_page }));
+  } catch { /* no sample for that date */ }
+  const trends = FORMATS.map(([key, name, , structure]) => {
+    const vids = keep.filter((v) => v.formats.includes(key)).sort((a, b) => b.views - a.views);
+    const tt = tiktok.filter((v) => v.formats.includes(key));
+    const channels = new Set(vids.map((v) => v.channel_id));
+    const views = vids.map((v) => v.views).sort((a, b) => a - b);
+    return {
+      key, format: name, structure, is_trend: vids.length >= 3 && channels.size >= 2,
+      youtube_videos: vids.length, channels: channels.size, median_views: views.length ? views[Math.floor(views.length / 2)] : 0, total_views: views.reduce((a, b) => a + b, 0),
+      newest: vids.map((v) => v.posted).sort().pop() || null,
+      sources: vids.slice(0, 8).map((v) => ({ url: v.url, title: v.title, channel: v.channel, views: v.views, posted: v.posted, duration_s: v.duration_s })),
+      tiktok_sources: tt.map((v) => ({ url: v.url, creator: v.creator, views: v.views, posted: v.posted })),
+    };
+  }).sort((a, b) => Number(b.is_trend) - Number(a.is_trend) || b.total_views - a.total_views);
+  const result = {
+    checked_on: today(), window: `last ${days} days (published after ${after.slice(0, 10)})`,
+    method: "YouTube Data API v3: search.list (type=video, videoDuration=short, order=viewCount, relevanceLanguage=en, regionCode=US) for each query, then videos.list. Kept: Shorts (<=180 s) with 50K+ views that are organic (no paid-promotion declaration, not a study-app channel, no ad/promo wording or app hashtag) and in English for a US audience. Format = regex on title + first 300 characters of the description. A format is a trend with 3+ kept videos from 2+ channels. TikTok: organic videos from the tag-bank sample, classified the same way. Instagram: hashtag search unavailable while Instagram is linked with Instagram Login (Ayrshare 380/514), so no Instagram data.",
+    rules: "Use the format, never the content: no creator's video, likeness, script or audio is copied. Sounds are not exposed by the YouTube API.",
+    queries: queryLog, quota_units: quota.units, kept_videos: keep.length, trends,
+    instagram: { status: "not available", why: "Ayrshare hashtag search answers code 380 and the audio check code 514: Instagram is linked with Instagram Login, not the Facebook Page." },
+    excluded_sponsored_or_off_audience: excluded,
+  };
+  const out = path.join(ROOT, "social/trends", `${today()}.json`);
+  write(out, result);
+  const logPath = path.join(ROOT, "social/log.json");
+  if (fl.log !== "no") {
+    const lg = JSON.parse(readFileSync(logPath, "utf8"));
+    (lg.tag_research_runs ||= []).push({ at: new Date().toISOString(), source: "youtube", purpose: "trend research", units_used: quota.units, organic_50k_plus: keep.length, wrote: path.relative(ROOT, out) });
+    writeFileSync(logPath, JSON.stringify(lg, null, 1) + "\n");
+  }
+  console.log(JSON.stringify({ wrote: path.relative(ROOT, out), units: quota.units, kept: keep.length, trends: trends.map((t) => `${t.is_trend ? "TREND" : "     "} ${t.format}: ${t.youtube_videos} videos / ${t.channels} channels, median ${t.median_views}`) }, null, 2));
+}
+
 const cmd = process.argv[2];
 const f = flags();
 try {
   if (cmd === "youtube") await cmdYoutube(f);
   else if (cmd === "tiktok-volume") await cmdTiktokVolume(f);
-  else { console.log("usage: tag-research.mjs youtube [--days 30] [--write] | tiktok-volume [--tags a,b]"); process.exitCode = cmd ? 1 : 0; }
+  else if (cmd === "trends") await cmdTrends(f);
+  else { console.log("usage: tag-research.mjs youtube [--days 30] [--write] | tiktok-volume [--tags a,b] | trends [--days 30] [--tiktok <sample date>]"); process.exitCode = cmd ? 1 : 0; }
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

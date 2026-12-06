@@ -11,7 +11,12 @@
    "caption_short_form": "highlighting isn't studying 🖍️ here's what is",
    "caption_instagram": "what is active recall? the study method that actually makes it stick 🧠 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "study-method explainer that ends in the pitch",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/active-recall-explainer"
   },
   {
    "id": "addicted-to-studying",
@@ -23,7 +28,12 @@
    "caption_short_form": "pov: you got addicted to the right app 📈 be honest, how long do you doomscroll a day?",
    "caption_instagram": "addicted to studying instead of doomscrolling 📈 short study reels made from your own notes. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone POV montage",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "all-nighter",
@@ -35,7 +45,12 @@
    "caption_short_form": "pulled an all-nighter and still blanked 😵 never again",
    "caption_instagram": "pulled an all-nighter and still blanked on the test 😵 sleep + quick quizzes beat it. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "same template as still-blanked",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/all-nighter"
   },
   {
    "id": "ap-five-club",
@@ -47,7 +62,12 @@
    "caption_short_form": "the habit behind a 5 on the AP exam 📈 what AP are you taking?",
    "caption_instagram": "the habit behind a 5 on the AP exam: testing yourself, not rereading 📈 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "AP habit, then the pitch",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/ap-five-club"
   },
   {
    "id": "burger-barn",
@@ -59,7 +79,12 @@
    "caption_short_form": "everyone was partying except him 💀 what would you put into reels?",
    "caption_instagram": "everyone partied. he wrapped burgers. then he learned to cook from reels 🍔 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/burger-barn"
   },
   {
    "id": "cant-explain",
@@ -71,7 +96,12 @@
    "caption_short_form": "read the whole chapter, can't explain one thing 😭 relatable?",
    "caption_instagram": "read the whole chapter but can't explain any of it? test yourself instead of rereading 🧠 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "same template as still-blanked",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/cant-explain"
   },
   {
    "id": "choose",
@@ -83,7 +113,12 @@
    "caption_short_form": "choose wisely 👀 which one are you?",
    "caption_instagram": "choose a study method: you have to pass the final tomorrow 👀 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story (choose a method)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/choose"
   },
   {
    "id": "corporate-training",
@@ -95,7 +130,12 @@
    "caption_short_form": "be honest, did anyone actually read the handbook? 📚",
    "caption_instagram": "be honest: nobody reads the training manual 📚 turn handbooks, SOPs and policies into short videos with a quiz at unspool.cc/teams (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "training-manual pitch (teams)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/corporate-training"
   },
   {
    "id": "crammed",
@@ -107,7 +147,12 @@
    "caption_short_form": "6 hours of cramming, gone by Friday 💀",
    "caption_instagram": "crammed for 6 hours and forgot it by Friday? short, spaced reviews stick better ⏳ turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "same template as still-blanked",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/crammed"
   },
   {
    "id": "derby-magnet",
@@ -119,7 +164,12 @@
    "caption_short_form": "the 14-year-old who cheated with a magnet 🧲",
    "caption_instagram": "the 1973 Soap Box Derby winner had a magnet in his car 🧲 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "history story explained fast",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/derby-magnet"
   },
   {
    "id": "dont-wanna-read",
@@ -131,7 +181,12 @@
    "caption_short_form": "no because why did nobody tell me this sooner 😭 would you rather read or watch it?",
    "caption_instagram": "don't wanna read all that? same. so I turned the chapter into reels 📚 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "beat-cut demo, no voice",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "doubles-every-3-seconds",
@@ -143,7 +198,12 @@
    "caption_short_form": "watch it double 🤯",
    "caption_instagram": "what you know doubles every 3 seconds 🤯 short reels from your own notes, one after another. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "animated concept of the feed",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/doubles-every-3-seconds"
   },
   {
    "id": "final-tomorrow",
@@ -155,7 +215,12 @@
    "caption_short_form": "final tomorrow. zero chapters read. 😭",
    "caption_instagram": "\"my final is tomorrow\" 😭 when the whole chapter becomes reels you can actually get through. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story with Spool",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/final-tomorrow"
   },
   {
    "id": "finals-pov",
@@ -167,7 +232,12 @@
    "caption_short_form": "pov: it's finals week. 'okay. lock in.' 🔒",
    "caption_instagram": "pov: it's finals week and you finally lock in 🔒 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story (POV)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/finals-pov"
   },
   {
    "id": "first-day-at-unspool",
@@ -179,7 +249,12 @@
    "caption_short_form": "his finger slipped and the whole city ended up studying 💀 what would you turn into reels?",
    "caption_instagram": "his first day at support did NOT go to plan 😭 one reel became the whole textbook. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "a story about Unspool itself: the product is the premise",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/first-day-at-unspool"
   },
   {
    "id": "forgetting-curve",
@@ -191,7 +266,12 @@
    "caption_short_form": "you forget most of what you study in days. unless… 🧠",
    "caption_instagram": "the forgetting curve: why you forget most of what you study within days, and how to stop it 🧠 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "history-of-science story (1885)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/forgetting-curve"
   },
   {
    "id": "good-reel",
@@ -203,7 +283,12 @@
    "caption_short_form": "got a 100 on the bio test 🥹",
    "caption_instagram": "\"I got a 100 on the bio test\" 🥹 it was a good reel. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/good-reel"
   },
   {
    "id": "highlighted",
@@ -215,7 +300,12 @@
    "caption_short_form": "highlighted every line, remembered nothing 🖍️ be honest",
    "caption_instagram": "highlighted everything, remembered nothing 🖍️ highlighting feels like studying, but it isn't. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "same template as still-blanked",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/highlighted"
   },
   {
    "id": "hypergamy",
@@ -227,7 +317,12 @@
    "caption_short_form": "hypergamy explained in 15 seconds 📊 what do you think?",
    "caption_instagram": "hypergamy, explained: what the chart actually shows 📊 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "a chart everyone has seen, explained in 15 s",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/hypergamy"
   },
   {
    "id": "i-am-studying",
@@ -239,7 +334,12 @@
    "caption_short_form": "'I am studying' (he was scrolling) 😭",
    "caption_instagram": "\"bro the test is tomorrow\" \"I am studying\" 😭 (he was, on reels) turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/i-am-studying"
   },
   {
    "id": "learn-anything",
@@ -251,7 +351,12 @@
    "caption_short_form": "how does a jumbo jet stay in the air?? ✈️",
    "caption_instagram": "how does a jumbo jet actually stay in the air? ✈️ explained in reels. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "curiosity question; Unspool is the tool that explains it (appears at ~3 s)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/learn-anything"
   },
   {
    "id": "life-of-a-textbook",
@@ -263,7 +368,12 @@
    "caption_short_form": "life of a bio textbook 📕 how many have you never opened?",
    "caption_instagram": "the life of a biology textbook 📕 bought, ignored, then finally turned into reels. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story (a textbook's life)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/life-of-a-textbook"
   },
   {
    "id": "mad-scientist",
@@ -275,7 +385,12 @@
    "caption_short_form": "why is every textbook 400 pages?? 📕",
    "caption_instagram": "why is every textbook four hundred pages long? 📕 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/mad-scientist"
   },
   {
    "id": "make-your-scroll-count",
@@ -287,7 +402,12 @@
    "caption_short_form": "you remember TikToks. so make them count 📲",
    "caption_instagram": "you can quote a reel you saw once, so why not make your scroll count? 📲 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "relatable-rant",
+   "format_why": "You can quote a TikTok you saw ONCE!",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/make-your-scroll-count"
   },
   {
    "id": "never-read-again",
@@ -299,7 +419,12 @@
    "caption_short_form": "never read the whole thing again 📖",
    "caption_instagram": "what if you never had to read the whole thing again? 📖 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "demo",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/never-read-again"
   },
   {
    "id": "one-click",
@@ -311,7 +436,12 @@
    "caption_short_form": "10 minutes, not 2 hours ⏱️",
    "caption_instagram": "what if studying took ten minutes instead of two hours? ⏱️ turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "demo",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/one-click"
   },
   {
    "id": "one-night",
@@ -323,7 +453,12 @@
    "caption_short_form": "could you read a whole textbook in one night? 📚",
    "caption_instagram": "what if you tried to read your entire biology textbook in one night? 📚 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/one-night"
   },
   {
    "id": "paste-homework",
@@ -335,7 +470,12 @@
    "caption_short_form": "the laziest way to actually understand your homework 😴",
    "caption_instagram": "the laziest way to actually understand your homework: paste it, get short reels 😴 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "paste homework, get reels",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/paste-homework"
   },
   {
    "id": "pause-challenge",
@@ -347,7 +487,12 @@
    "caption_short_form": "only 1% can pause it 🤯 screenshot it if you got it",
    "caption_instagram": "only 1% can pause it in the frame 🤯 screenshot it and tag a friend who can't. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "2 s pause-challenge loop with the phone",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "pdf-to-reels",
@@ -359,7 +504,12 @@
    "caption_short_form": "412 pages → reels 📚",
    "caption_instagram": "a 412-page textbook turned into short study reels 📚 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "412-page textbook dropped in, becomes reels",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/pdf-to-reels"
   },
   {
    "id": "penguin",
@@ -371,7 +521,12 @@
    "caption_short_form": "412 pages. one penguin. 🐧",
    "caption_instagram": "412 pages and one very determined penguin 🐧 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "demo with a mascot, no voice",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "perfect-notes",
@@ -383,7 +538,12 @@
    "caption_short_form": "perfect notes, zero memory 😭 who's guilty?",
    "caption_instagram": "made perfect notes, remember none of it? pretty notes aren't the same as remembering them ✍️ turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "study problem, then the pitch",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/perfect-notes"
   },
   {
    "id": "pov",
@@ -395,7 +555,12 @@
    "caption_short_form": "pov: your bio test is tomorrow 😭",
    "caption_instagram": "pov: your bio test is tomorrow and you haven't started 😭 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story (POV)",
+   "series": null,
+   "voice": "demo_only",
+   "voice_why": "silent hook; the only speech is the demo reel's own narration inside the phone"
   },
   {
    "id": "reread-vs-tested",
@@ -407,7 +572,12 @@
    "caption_short_form": "reread 4 times vs tested 3 times. guess who won 👀",
    "caption_instagram": "rereading vs testing yourself: a week later, the tested group remembered way more 👀 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "one experiment explained (2006)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/reread-vs-tested"
   },
   {
    "id": "rise-and-fall",
@@ -419,7 +589,12 @@
    "caption_short_form": "Blockbuster could've bought Netflix for $50M 💀",
    "caption_instagram": "Blockbuster could have bought Netflix for $50 million. it said no 💀 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "business story explained fast",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/rise-and-fall"
   },
   {
    "id": "same-textbook",
@@ -431,7 +606,12 @@
    "caption_short_form": "same textbook. different night. 👀",
    "caption_instagram": "same textbook, different night 👀 one rereads, one watches reels and quizzes. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "demo_only",
+   "voice_why": "silent hook; the only speech is the demo reel's own narration inside the phone"
   },
   {
    "id": "saving-my-grades",
@@ -443,7 +623,12 @@
    "caption_short_form": "mom it's for SCHOOL I promise 😭 who else has said this?",
    "caption_instagram": "mom my phone is literally saving my grades 😭 scrolling reels made from my own notes. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "saving-my-grades-silent",
@@ -455,7 +640,12 @@
    "caption_short_form": "",
    "caption_instagram": " turn your notes into reels at unspool.cc (link in bio)",
    "eligible": false,
-   "excluded_reason": "silent video (meant for adding audio in-app)"
+   "excluded_reason": "silent video (meant for adding audio in-app)",
+   "format": "story-series",
+   "format_why": "standalone story (no-sound cut)",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "screen-recording",
@@ -467,7 +657,12 @@
    "caption_short_form": "bio final in 8 hours and I just found this 😳",
    "caption_instagram": "my bio final is in 8 hours and I just found this 😳 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "screen-recording demo",
+   "series": null,
+   "voice": "demo_only",
+   "voice_why": "silent hook; the only speech is the demo reel's own narration inside the phone"
   },
   {
    "id": "seen-it",
@@ -479,7 +674,12 @@
    "caption_short_form": "test in 30 minutes. read nothing. 'seen it.' 😎",
    "caption_instagram": "test in thirty minutes, haven't read anything… \"seen it\" 😎 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/seen-it"
   },
   {
    "id": "snap-a-page",
@@ -491,7 +691,12 @@
    "caption_short_form": "snap a page, get a study reel 📸",
    "caption_instagram": "snap a photo of any page and get study reels with a quiz 📸 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "snap a page, get reels",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/snap-a-page"
   },
   {
    "id": "spool-skit",
@@ -503,7 +708,12 @@
    "caption_short_form": "8 hours till the final and he hasn't opened the book 😭",
    "caption_instagram": "8 hours till the bio final and the textbook is still closed 😭 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story: Spool panics 8 hours before the final, Unspool mid-plot",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/spool-skit"
   },
   {
    "id": "stats-not-the-problem",
@@ -515,7 +725,12 @@
    "caption_short_form": "6 hours vs 1 hour. same test 👀 which one are you?",
    "caption_instagram": "6 hours of studying vs 1 hour, same test score 👀 it's how you study, not how long. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "two students compared, then the pitch",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/stats-not-the-problem"
   },
   {
    "id": "still-blanked",
@@ -527,7 +742,12 @@
    "caption_short_form": "reread it 3 times and STILL blanked 💀 who else?",
    "caption_instagram": "rereading your notes 3 times and still blanking on the test? that's why active recall works better 🧠 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "study problem, then the pitch",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/still-blanked"
   },
   {
    "id": "stock-market",
@@ -539,7 +759,12 @@
    "caption_short_form": "how the stock market ACTUALLY works 📈",
    "caption_instagram": "how does the stock market actually work? explained in under a minute 📈 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "curiosity question; Unspool is the tool that explains it (appears at ~3 s)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/stock-market"
   },
   {
    "id": "textbook-to-reels",
@@ -551,7 +776,12 @@
    "caption_short_form": "",
    "caption_instagram": " turn your notes into reels at unspool.cc (link in bio)",
    "eligible": false,
-   "excluded_reason": "silent video (meant for adding audio in-app)"
+   "excluded_reason": "silent video (meant for adding audio in-app)",
+   "format": "product-demo",
+   "format_why": "demo",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "the-essay-part-2",
@@ -563,7 +793,13 @@
    "caption_short_form": "part 2: your best friend says YOU copied HIS essay 😳 A or B? comment 👇",
    "caption_instagram": "part 2: your best friend says YOU copied HIS essay 😳 drop it, or explain every page? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Essay series, part 2",
+   "series": "the-essay",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-essay-part-2",
+   "poll": "A: drop it · B: explain every page. comment A or B"
   },
   {
    "id": "the-essay-part-2-angry",
@@ -575,7 +811,13 @@
    "caption_short_form": "she believed HIM 😤 you got the zero, he got the A. drop it or explain every page? comment A or B 👇",
    "caption_instagram": "she believed HIM 😤 you got the zero, he got the A. drop it or explain every page? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Essay series, part 2",
+   "series": "the-essay",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-essay-part-2",
+   "poll": "A: drop it · B: explain every page. comment A or B"
   },
   {
    "id": "the-essay-part-2-long",
@@ -587,7 +829,13 @@
    "caption_short_form": "part 2: your best friend deleted your essay and said YOU copied HIM 💔 stand up or stay seated? A or B 👇",
    "caption_instagram": "part 2: your best friend deleted your essay and said YOU copied HIM 💔 then he begged you to drop it. stand up or stay seated? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Essay series, part 2 (long cut)",
+   "series": "the-essay",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-essay-part-2",
+   "poll": "A: stand up · B: stay in your seat. comment A or B"
   },
   {
    "id": "the-essay-part-3b",
@@ -599,7 +847,13 @@
    "caption_short_form": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇",
    "caption_instagram": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Essay series, part 3",
+   "series": "the-essay",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-essay-part-3b",
+   "poll": "A: report him · B: post the proof. comment A or B"
   },
   {
    "id": "the-text-part-1",
@@ -611,7 +865,13 @@
    "caption_short_form": "she said they were just studying 💔 A: hear them out · B: walk past them. comment A or B 👇",
    "caption_instagram": "she said they were just studying 💔 A: hear them out · B: walk past them. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Text series, part 1",
+   "series": "the-text",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-text-part-1",
+   "poll": "A: hear them out · B: walk past them. comment A or B"
   },
   {
    "id": "the-text-part-2",
@@ -623,7 +883,13 @@
    "caption_short_form": "you walked in. now what? 💔 A: hear them out · B: walk past them. comment A or B 👇",
    "caption_instagram": "you walked in. now what? 💔 A: hear them out · B: walk past them. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Text series, part 2",
+   "series": "the-text",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-text-part-2",
+   "poll": "A: hear them out · B: walk past them. comment A or B"
   },
   {
    "id": "the-text-part-2-long",
@@ -635,7 +901,13 @@
    "caption_short_form": "everyone knew. for WEEKS. 😤 A: hear them out · B: walk past them. comment A or B 👇",
    "caption_instagram": "everyone knew. for WEEKS. 😤 A: hear them out · B: walk past them. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Text series, part 2 (long cut)",
+   "series": "the-text",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-text-part-2",
+   "poll": "A: hear them out · B: walk past them. comment A or B"
   },
   {
    "id": "the-text-part-2-slap",
@@ -644,10 +916,17 @@
    "title": "The Text · Part 2: you all said slap him",
    "duration_s": 62.92,
    "size": "720x1280",
-   "caption_short_form": "you all said slap him. so you raised your hand... 😶 A: hear them out · B: walk past them. comment A or B 👇",
-   "caption_instagram": "you all said slap him. so you raised your hand... 😶 A: hear them out · B: walk past them. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
+   "caption_short_form": "you all said slap him. so you raised your hand... 😶 A: give Jake the notes · B: walk away. comment A or B 👇",
+   "caption_instagram": "you all said slap him. so you raised your hand... 😶 A: give Jake the notes · B: walk away. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "The Text series, part 2 (slap path)",
+   "series": "the-text",
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/the-text-part-2",
+   "poll": "A: give Jake the notes · B: walk away. comment A or B",
+   "caption_fix": "2026-12-06: the caption showed Part 1 options; the video ends on give Jake the notes / walk away"
   },
   {
    "id": "tutor",
@@ -659,7 +938,12 @@
    "caption_short_form": "kids be acing tests like they have a private tutor 👀",
    "caption_instagram": "kids be acing tests like they have a private tutor 👀 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": false,
-   "excluded_reason": "not vertical (960x720)"
+   "excluded_reason": "not vertical (960x720)",
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/tutor"
   },
   {
    "id": "type-a-topic",
@@ -671,7 +955,12 @@
    "caption_short_form": "test tomorrow. zero notes. here's what I did 😮‍💨",
    "caption_instagram": "test tomorrow and zero notes? type the topic, get study reels and a quiz 😮‍💨 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "type a topic, get reels",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/type-a-topic"
   },
   {
    "id": "uranus",
@@ -683,7 +972,12 @@
    "caption_short_form": "uranus is full of gas and it smells. this is science 🪐",
    "caption_instagram": "uranus is full of gas and it smells. this is science 🪐 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "science facts",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/uranus"
   },
   {
    "id": "what-if-every-scroll",
@@ -695,7 +989,12 @@
    "caption_short_form": "what if every scroll stole double the time? ⏳",
    "caption_instagram": "what if every scroll stole double the time? ⏳ make some of it study time. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "scroll-time concept, then the pitch",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/what-if-every-scroll"
   },
   {
    "id": "what-would-you-do",
@@ -707,7 +1006,12 @@
    "caption_short_form": "what would YOU do?? 💀 wrong answers only",
    "caption_instagram": "what would you do if your homeboy woke up as a girl?! 💀 (the answer is studying, obviously) turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "what-would-you-do-hook2",
@@ -719,7 +1023,12 @@
    "caption_short_form": "pov: your homeboy wakes up as a girl on test day 💀 what would YOU do?",
    "caption_instagram": "pov: your homeboy wakes up as a girl on test day 💀 what would YOU do? turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story (hook variant)",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "what-would-you-do-hook3",
@@ -731,7 +1040,12 @@
    "caption_short_form": "your homeboy woke up as a girl. guess what he did first 💀",
    "caption_instagram": "your homeboy woke up as a girl. guess what he did first 💀 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story (hook variant)",
+   "series": null,
+   "voice": "none",
+   "voice_why": "no voiceover (README or source files: music and effects only)"
   },
   {
    "id": "which-outfit",
@@ -743,7 +1057,12 @@
    "caption_short_form": "there is no right answer. there never was 💀",
    "caption_instagram": "there is no right answer. there never was 💀 at least the bio chapter got done. turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "story-series",
+   "format_why": "standalone story",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/which-outfit"
   },
   {
    "id": "why-do-you-suck-at-tests",
@@ -755,7 +1074,12 @@
    "caption_short_form": "it's not you, it's how you study 😤 agree?",
    "caption_instagram": "why do you suck at tests? it's probably how you study, not you 😤 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "relatable-rant",
+   "format_why": "WHY do you SUCK at tests?!",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/why-do-you-suck-at-tests"
   },
   {
    "id": "why-everyone-does-better",
@@ -767,7 +1091,12 @@
    "caption_short_form": "how is everyone else doing better?? 😤 what's their secret?",
    "caption_instagram": "why does everyone do better than you in class? it's usually the method, not the brain 🧠 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "relatable-rant",
+   "format_why": "WHY does EVERYONE do better than you in class?!",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/why-everyone-does-better"
   },
   {
    "id": "why-tiktok-sticks",
@@ -779,8 +1108,14 @@
    "caption_short_form": "why you remember TikToks but not your notes 🧠",
    "caption_instagram": "why do you remember a reel from last week but not your notes from yesterday? 🧠 turn your notes into reels at unspool.cc (link in bio)",
    "eligible": true,
-   "excluded_reason": null
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "study-science explainer with mascot, then the pitch",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "voiceover script in brand/ads/why-tiktok-sticks"
   }
  ],
- "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length."
+ "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
+ "format_note": "format (the owner's five): story-series (a story with Unspool inside the plot; `series` names numbered parts), trend-explainer (teach a topic fast, product last), relatable-rant, product-demo, direct-pitch (study problem then the pitch). voice: narrated, demo_only (silent hook; only the demo reel talks) or none. The planner only posts narrated ads (owner, 2026-12-06: voiceless ads don't work)."
 }

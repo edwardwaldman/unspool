@@ -4,25 +4,30 @@
 //
 //   node scripts/social/autoposter.mjs <command> [--flags]
 //
-//   status                 linked accounts, X credits, tag-bank age, what's scheduled
-//   plan [--date D] [--dry] [--platforms a,b]
-//                          pick today's videos and schedule them (default: today, America/New_York)
-//   sync                   update scheduled posts with their live status, ids and URLs
-//   collect                pull analytics for posts >= 48 h old, score them, update winners
-//   snapshot               save today's follower/view totals per platform (for the weekly report)
+//   status                 linked accounts, how Instagram is linked, tag-bank age, what's scheduled
+//   plan [--date D] [--dry] [--platforms a,b] [--breakouts]
+//                          pick today's videos (originals and variants) and schedule them (default: today,
+//                          America/New_York); --breakouts only pushes breakout ads to the platforms they're not on
+//   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
+//                          descriptions with the post's code (/go?utm_source=youtube-<code>)
+//   cancel --id ID --why W cancel one of our scheduled posts (kept in the log as "deleted")
+//   collect                analytics at 6 h, 24 h, 48 h and 7 days per post, scores, breakouts, winners
+//   snapshot               follower/view totals per platform (every run; the last one per day is kept by date)
 //   backfill               analytics for every post on each account (hand posts too), matched to an ad
-//   rank                   rank every usable ad against each account's average -> social/ad-ranking.json
+//   rank                   rank every usable ad -> social/ad-ranking.json, variant results, volume decisions
+//   runway                 fresh content left per platform
 //   comments [--days N]    list new comments on our posts that still need an answer (JSON)
 //   reply --platform P --comment-id C --text T [--video-id V] [--post-id ID]
 //   ignore --platform P --comment-id C --reason R
 //   escalate --platform P --comment-id C --reason R [--text T]
 //   report [--send --to EMAIL]   weekly report (writes social/reports/<date>.html; --send emails it via Resend)
+//   daily                  short daily summary -> social/daily/<date>.md
 //
 // Auth: the Ayrshare key (Authorization) is added by the network proxy. X needs two more headers on
 // every X request: they're read from AYRSHARE_X_API_KEY / AYRSHARE_X_API_SECRET when set. Nothing
 // secret is written to disk. State lives in social/log.json, tags in social/tag-bank.json.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { execSync, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +43,11 @@ const LOG = path.join(ROOT, "social/log.json");
 const BANK = process.env.AUTOPOSTER_BANK || path.join(ROOT, "social/tag-bank.json"); // override only for dry-run tests
 const ADS = path.join(ROOT, "social/ads.json");
 const RANKING = path.join(ROOT, "social/ad-ranking.json");
+const VARIANTS = path.join(ROOT, "social/variants.json");
+const HOOKS = path.join(ROOT, "social/hooks.json");
+const TREND_ADS = path.join(ROOT, "social/trend-ads.json");
+// analytics checkpoints per post (name, hours after posting)
+const CHECKPOINTS = [["6h", 6], ["24h", 24], ["48h", 48], ["7d", 168]];
 const API = "https://api.ayrshare.com/api";
 const TZ = "America/New_York";
 const REPO_RAW = "https://raw.githubusercontent.com/edwardwaldman/unspool";
@@ -45,7 +55,19 @@ const SITE = "https://unspool.cc";
 const PRODUCT_LINE =
   "Unspool turns your notes, PDFs, slides or a typed topic into short study reels with a voiceover, captions and a quiz.";
 const BENEFIT_HOOK = "study it in reels, not pages 📚";
-const FIRST_COMMENT = "try it free at unspool.cc 📚";
+// Every link in a caption, description or comment is tagged for the owner panel (src/lib/social-attribution.ts):
+// /go?utm_source=<platform>-<code>, code = the first 8 characters of the post's Ayrshare id, lower-cased. The id only
+// exists once the post is created, so the post goes out with utm_source=<platform>; on YouTube the description is then
+// patched to carry the code (PATCH /post can change a YouTube description; other networks can't be edited).
+// TikTok and Instagram captions can't hold a clickable link, so they keep the plain "unspool.cc" text.
+const LINK_PLATFORMS = new Set(["youtube", "facebook", "linkedin", "twitter"]);
+const goLink = (platform, ayrshareId) => `${SITE}/go?utm_source=${platform}${ayrshareId ? "-" + ayrshareId.slice(0, 8).toLowerCase() : ""}`;
+// The first comment: a series part asks for the next part's vote (owner, 2026-12-06), everything else points to the site.
+function firstComment(platform, ad) {
+  const link = LINK_PLATFORMS.has(platform) ? goLink(platform) : "unspool.cc";
+  if (ad?.series && ad.poll) return `${ad.poll} 👇 the most-voted path is the next part. (${link})`;
+  return LINK_PLATFORMS.has(platform) ? `try it free: ${link} 📚` : "try it free at unspool.cc 📚";
+}
 
 // ---------- args ----------
 const [cmd, ...rest] = process.argv.slice(2);
@@ -235,8 +257,7 @@ function buildPost(ad, platform, setting, tags) {
   if (setting.length === "long") lines.push(PRODUCT_LINE);
   if (setting.description === "cta") {
     if (platform === "instagram") lines.push("turn your notes into reels at unspool.cc (link in bio)");
-    else if (platform === "facebook" || platform === "youtube" || platform === "twitter")
-      lines.push(`Turn your notes into study reels: ${SITE}`);
+    else if (LINK_PLATFORMS.has(platform)) lines.push(`Turn your notes into study reels: ${goLink(platform)}`);
     else lines.push("turn your notes into study reels at unspool.cc");
   } else if (hasCta && isMeta) {
     // no_cta: the CTA sentence was stripped above on purpose
@@ -270,18 +291,20 @@ function pushedShaFor(file) {
 const poolSize = {};
 
 // ---------- selection ----------
+// posts that never went out: rejected by the network, or cancelled by us (cancel command)
+const DEAD = new Set(["error", "deleted"]);
 function postedRecently(log, platform, adId, days) {
   const manual = log.manual_history.exclusions.some(
     (e) => e.ad === adId && (e.platforms.includes(platform) || e.platforms.includes("all")) && daysAgo(e.posted) < days,
   );
   const ours = log.posts.some(
-    (p) => p.platform === platform && p.video === adId && p.status !== "error" && daysAgo(p.scheduled_for) < days,
+    (p) => p.platform === platform && p.video === adId && !DEAD.has(p.status) && daysAgo(p.scheduled_for) < days,
   );
   return manual || ours;
 }
 function familyRecently(log, platform, family, ads, days) {
   return log.posts.some((p) => {
-    if (p.platform !== platform || p.status === "error" || daysAgo(p.scheduled_for) >= days) return false;
+    if (p.platform !== platform || DEAD.has(p.status) || daysAgo(p.scheduled_for) >= days) return false;
     const a = ads.find((x) => x.id === p.video);
     return a && a.family === family;
   });
@@ -319,42 +342,145 @@ function chooseVideos(log, ads, platform, n, rand, taken) {
   return out;
 }
 
+// ---------- variants (scripts/social/variants.mjs writes social/variants.json) ----------
+// A variant is a new file made from one of our ads (new hook text, cold open, first frame, tighter cut). It counts as
+// a different file, so it may run on a platform 10 days after its parent ad was last there (config.top_variant_after_days),
+// but never the same variant twice within the repost cooldown.
+function lastPostOfAd(log, platform, adId) {
+  const ours = log.posts.filter((p) => p.platform === platform && p.video === adId && !DEAD.has(p.status)).map((p) => p.scheduled_for);
+  const manual = log.manual_history.exclusions.filter((e) => e.ad === adId && (e.platforms.includes(platform) || e.platforms.includes("all"))).map((e) => e.posted);
+  const all = [...ours, ...manual].sort();
+  return all.length ? all[all.length - 1] : null;
+}
+function usableVariants(log, platform, variants, adId) {
+  const cfg = log.config;
+  const last = lastPostOfAd(log, platform, adId);
+  const rested = (v) => !last || daysAgo(last) >= (v.same_file ? cfg.repost_cooldown_days : cfg.top_variant_after_days || 10);
+  return (variants || []).filter((v) =>
+    v.parent === adId && rested(v) && ["ready", "winner"].includes(v.status) && v.verified?.ok && (v.media_url || v.same_file) &&
+    (!v.expires_at || new Date(v.expires_at).getTime() > Date.now() + 3 * 86400000) &&
+    !log.posts.some((p) => p.platform === platform && p.variant_id === v.id && !DEAD.has(p.status) && daysAgo(p.scheduled_for) < cfg.repost_cooldown_days),
+  ).sort((a, b) => Number(b.status === "winner") - Number(a.status === "winner") || (a.posts_count || 0) - (b.posts_count || 0));
+}
+
 // Planner mix (config.planner_mix): ~60% top-third ads, ~25% untested ads, ~15% experiments. Top ads that haven't
-// run on this platform yet go first, so a winner on one platform gets tried on the others.
-function chooseMix(log, ads, platform, n, rand, taken, ranking) {
+// run on this platform yet go first, so a winner on one platform gets tried on the others. Breakout ads (3x+ the
+// account average) go before everything on platforms they haven't been on. While a top ad sits out its 14 days, its
+// top slot can take a new variant of it (10+ days after it last ran there). Experiment slots try one hook variant
+// (one change to the video) when there is one, otherwise one caption/setting change.
+function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
   const cfg = log.config;
   const mixCfg = cfg.planner_mix;
+  const variants = extra.variants || [];
   const info = Object.fromEntries((ranking?.tested || []).map((r) => [r.ad, r]));
   const onPlatform = (id) => log.posts.some((p) => p.platform === platform && p.video === id) || (log.history_posts || []).some((h) => h.platform === platform && h.ad === id);
+  const familyOk = (a) => !familyRecently(log, platform, a.family, ads, cfg.family_cooldown_days);
   const available = (a) => a.eligible && !taken.has(a.id) && info[a.id]?.tier !== "retired" &&
-    !postedRecently(log, platform, a.id, cfg.repost_cooldown_days) && !familyRecently(log, platform, a.family, ads, cfg.family_cooldown_days);
+    !postedRecently(log, platform, a.id, cfg.repost_cooldown_days) && familyOk(a);
   const byScore = (x, y) => (info[y.id]?.score ?? 0) - (info[x.id]?.score ?? 0) + (rand() - 0.5) * 0.02;
+  const fmtScore = (a) => ranking?.formats?.[a.format]?.score ?? 1;
   const pools = {
     top: () => ads.filter((a) => available(a) && info[a.id]?.tier === "top").sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || byScore(x, y)),
-    untested: () => ads.filter((a) => available(a) && !info[a.id]).sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || rand() - 0.5),
+    // untested ads: not yet on this platform first, then formats that score best for us (ranking.formats), with some chance
+    untested: () => ads.filter((a) => available(a) && !info[a.id]).sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || fmtScore(y) - fmtScore(x) + (rand() - 0.5) * 0.4),
     middle: () => ads.filter((a) => available(a) && info[a.id]?.tier === "middle").sort(byScore),
     tested: () => ads.filter((a) => available(a) && info[a.id]).sort(byScore),
   };
+  // a variant of a top (or any tested, for experiments) ad whose original is resting
+  // needParent: a hook test only means something where the original has already run (its posts are the comparison)
+  const variantPick = (tiers, used, needParent = false) => {
+    for (const a of ads.filter((x) => x.eligible && !taken.has(x.id) && familyOk(x) && tiers.includes(info[x.id]?.tier) && !used.has(x.family) && (!needParent || onPlatform(x.id))).sort(byScore)) {
+      const v = usableVariants(log, platform, variants, a.id)[0];
+      if (v) return { ad: a, variant: v };
+    }
+    return null;
+  };
   const out = [];
   const fams = new Set();
-  for (let i = 0; i < n; i++) {
+  // breakouts first: flagged in the last 24 h, never on this platform (original), else a variant
+  for (const b of extra.breakouts || []) {
+    if (out.length >= n) break;
+    const a = ads.find((x) => x.id === b.ad);
+    if (!a || taken.has(a.id) || fams.has(a.family) || b.platform === platform) continue;
+    if (!onPlatform(a.id) && !postedRecently(log, platform, a.id, cfg.repost_cooldown_days)) {
+      out.push({ ad: a, bucket: "breakout", pool: `breakout from ${b.platform}` });
+    } else {
+      const v = usableVariants(log, platform, variants, a.id)[0];
+      if (!v) continue;
+      out.push({ ad: a, variant: v, bucket: "breakout", pool: `breakout from ${b.platform} (variant)` });
+    }
+    fams.add(a.family);
+    taken.add(a.id);
+  }
+  // queued ads (config.queued_ads: a series part people are waiting for, an owner upload) go next, once per platform
+  for (const q of extra.queued || []) {
+    if (out.length >= n) break;
+    const a = ads.find((x) => x.id === q.ad);
+    if (!a || taken.has(a.id) || fams.has(a.family) || postedRecently(log, platform, a.id, cfg.repost_cooldown_days)) continue;
+    out.push({ ad: a, bucket: "queued", pool: q.why || "queued" });
+    fams.add(a.family);
+    taken.add(a.id);
+  }
+  // owner-approved trend ads that pass the checklist (social/trend-ads.json) count as untested ads
+  for (const t of extra.trendAds || []) {
+    if (out.length >= n) break;
+    const a = ads.find((x) => x.id === t.ad);
+    if (!a || !available(a) || fams.has(a.family) || onPlatform(a.id)) continue;
+    out.push({ ad: a, bucket: "untested", pool: "new trend ad (approved)" });
+    fams.add(a.family);
+    taken.add(a.id);
+  }
+  if (extra.breakoutsOnly) return out;
+  while (out.length < n) {
     const r = rand();
     const bucket = r < mixCfg.top ? "top" : r < mixCfg.top + mixCfg.untested ? "untested" : "experiment";
-    // experiments run on already-tested ads where possible, so the changed variable is the only big difference
-    // a top slot never falls back to a bottom-third ad: while top ads sit out their 30 days it takes middle, then untested
-    const order = bucket === "top" ? ["top", "middle", "untested"] : bucket === "untested" ? ["untested", "middle", "tested"] : ["tested", "untested"];
     let pick = null;
     let from = null;
-    for (const pool of order) {
-      pick = pools[pool]().find((a) => !fams.has(a.family) && !out.some((o) => o.ad.id === a.id));
-      if (pick) { from = pool; break; }
+    let variant = null;
+    if (bucket === "experiment") {
+      const vp = variantPick(["top", "middle", "bottom"], fams, true);
+      if (vp) { pick = vp.ad; variant = vp.variant; from = "variant (hook test)"; }
+    }
+    if (!pick) {
+      // experiments run on already-tested ads where possible, so the changed variable is the only big difference
+      // a top slot never falls back to a bottom-third ad: while top ads rest it takes a top-ad variant, then middle, then untested
+      const order = bucket === "top" ? ["top", "top-variant", "middle", "untested"] : bucket === "untested" ? ["untested", "middle", "tested"] : ["tested", "untested"];
+      for (const pool of order) {
+        if (pool === "top-variant") {
+          const vp = variantPick(["top"], fams);
+          if (vp) { pick = vp.ad; variant = vp.variant; from = pool; break; }
+          continue;
+        }
+        pick = pools[pool]().find((a) => !fams.has(a.family) && !out.some((o) => o.ad.id === a.id));
+        if (pick) {
+          from = pool;
+          // an ad that already ran on this platform comes back as a new variant when there is one, not the same file
+          if (onPlatform(pick.id)) {
+            const v = usableVariants(log, platform, variants, pick.id)[0];
+            if (v) { variant = v; from = `${pool} (new variant; the original already ran here)`; }
+          }
+          break;
+        }
+      }
     }
     if (!pick) break;
     fams.add(pick.family);
     taken.add(pick.id);
-    out.push({ ad: pick, bucket, pool: from });
+    out.push({ ad: pick, variant, bucket, pool: from });
   }
   return out;
+}
+
+// ---------- time slots ----------
+const toMin = (s) => { const [h, m] = String(s).split(":").map(Number); return h * 60 + m; };
+// First of `wanted`, then the platform's slots, then every slot, that is still ahead today and at least
+// config.min_gap_minutes from the platform's other posts that day.
+function pickSlot(cfg, date, wanted, platformSlots, used) {
+  const gap = cfg.min_gap_minutes || 90;
+  const future = (s) => zonedToUtc(date, s).getTime() >= Date.now() + 15 * 60000;
+  const ok = (s) => future(s) && [...used].every((u) => Math.abs(toMin(u) - toMin(s)) >= gap);
+  for (const s of [wanted, ...platformSlots, ...cfg.slots]) if (s && ok(s)) return s;
+  return null;
 }
 
 function champion(log, platform) {
@@ -374,7 +500,7 @@ function pickExperiment(log, platform, rand, usedToday) {
   for (const q of log.config.platforms[platform].queued_experiments || []) {
     if (String(champ[q.variable]) === String(q.value) || usedToday.has(`${q.variable}=${q.value}`)) continue;
     if ((log.dropped[platform] || []).some((d) => d.variable === q.variable && String(d.value) === String(q.value))) continue;
-    const trials = log.posts.filter((p) => p.platform === platform && p.variable_tested === q.variable && String(p.variant) === String(q.value) && p.status !== "error").length;
+    const trials = log.posts.filter((p) => p.platform === platform && p.variable_tested === q.variable && String(p.variant) === String(q.value) && !DEAD.has(p.status)).length;
     if (trials < (q.posts || 3)) return { v: q.variable, val: q.value, trials, queued: true };
   }
   const cands = [];
@@ -409,11 +535,25 @@ async function cmdStatus(log, bank) {
   const xs = xOff ? null : x.twitter && x.twitter.status === "error" ? x.twitter : x.status === "error" ? x : null;
   const bankAge = bank?.checked_on ? daysAgo(bank.checked_on + "T00:00:00Z").toFixed(1) : "none";
   const upcoming = log.posts.filter((p) => p.status === "scheduled").map((p) => `${p.platform} ${p.scheduled_for} ${p.video}`);
-  console.log(JSON.stringify({ active: u.activeSocialAccounts, accounts, x_check: xOff ? "off (owner)" : xs ? `${xs.code}: ${xs.message}` : "ok", tag_bank_age_days: bankAge, scheduled: upcoming, auth_problem: u.auth_problem }, null, 1));
-  return { xOk: !xOff && !xs, xs, xOff };
+  // How Instagram is linked. Meta's audio API answers code 514 only when the account is linked with Instagram
+  // Login; hashtag search, brand lookups and music need the Facebook Page (Facebook Login) link.
+  let igLink = null;
+  if ((u.activeSocialAccounts || []).includes("instagram")) {
+    const a = await api("GET", "/media/instagram/audio/search?query=study&limit=1", null, ["instagram"]);
+    igLink = a.code === 514 ? "Instagram Login (hashtag search, brand lookups and music unavailable)" : a.status === "success" || Array.isArray(a.audio) ? "Facebook Page (Facebook Login)" : `unknown: ${a.code || a._http} ${a.message || ""}`.trim();
+    log.config.platforms.instagram.link_type = igLink;
+    log.config.platforms.instagram.link_checked_at = nowIso();
+  }
+  const linkedin = (u.activeSocialAccounts || []).includes("linkedin");
+  console.log(JSON.stringify({ active: u.activeSocialAccounts, accounts, instagram_link: igLink, linkedin_linked: linkedin, x_check: xOff ? "off (owner)" : xs ? `${xs.code}: ${xs.message}` : "ok", tag_bank_age_days: bankAge, monthly_post_count: u.monthlyPostCount, monthly_post_quota: u.monthlyPostQuota ?? "not returned (Ayrshare omits it when the quota is 10,000+)", scheduled: upcoming, auth_problem: u.auth_problem }, null, 1));
+  return { xOk: !xOff && !xs, xs, xOff, linkedin };
 }
 
-async function cmdPlan(log, bank, ads, ranking) {
+// The owner, 2026-12-06: voiceless ads don't work. Only ads with a voiceover are planned; ads.json marks each one
+// narrated, demo_only (silent hook, only the demo reel talks) or none. An ad without the field (an owner upload) is allowed.
+const VOICELESS = new Set(["none", "demo_only"]);
+async function cmdPlan(log, bank, allAds, ranking) {
+  const ads = allAds.filter((a) => !VOICELESS.has(a.voice));
   const cfg = log.config;
   const date = args.date || tzParts(new Date()).date;
   const only = args.platforms ? String(args.platforms).split(",") : null;
@@ -425,18 +565,28 @@ async function cmdPlan(log, bank, ads, ranking) {
       results.push({ platform, skipped: pc.disabled_reason || "disabled" });
       continue;
     }
-    const already = log.posts.filter((p) => p.platform === platform && p.plan_date === date && p.status !== "error");
-    const need = pc.per_day - already.length;
+    const already = log.posts.filter((p) => p.platform === platform && p.plan_date === date && !DEAD.has(p.status));
+    const breakoutsOnly = Boolean(args.breakouts);
+    // a breakout push may go one over the day's count; nothing else may
+    const cap = breakoutsOnly ? pc.per_day + 1 : pc.per_day;
+    const need = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
     if (need <= 0) {
       results.push({ platform, skipped: "already planned for " + date });
       continue;
     }
-    const rand = rng(`${date}:${platform}`);
+    const rand = rng(`${date}:${platform}${breakoutsOnly ? ":b" : ""}`);
     const taken = new Set(already.map((p) => p.video));
-    const useMix = cfg.planner_mix?.enabled;
+    const useMix = cfg.planner_mix?.enabled || breakoutsOnly;
+    const breakouts = (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && !(b.pushed || []).includes(platform));
+    const trendAds = (readJson(TREND_ADS, { ads: [] }).ads || []).filter((t) => t.approved && t.checklist_ok && t.status !== "retired");
+    const queued = breakoutsOnly ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && !(q.done || {})[platform]);
     const picks = useMix
-      ? chooseMix(log, ads, platform, need, rand, taken, ranking)
+      ? chooseMix(log, ads, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued })
       : chooseVideos(log, ads, platform, need, rand, taken).map((ad) => ({ ad, bucket: null, pool: null }));
+    if (breakoutsOnly && !picks.length) {
+      results.push({ platform, skipped: "no breakout to push" });
+      continue;
+    }
     const videos = picks.map((x) => x.ad);
     const champ = champion(log, platform);
     const scored = log.posts.filter((p) => p.platform === platform && typeof p.score === "number").length;
@@ -448,12 +598,17 @@ async function cmdPlan(log, bank, ads, ranking) {
       const ad = videos[i];
       const idx = already.length + i;
       const totalSoFar = priorCount + i;
-      // explore phase: every other post is an experiment; afterwards ~1 in 4
-      const isExp = useMix ? picks[i].bucket === "experiment" : exploring ? totalSoFar % 2 === 1 : rand() < cfg.experiment_share_after_explore;
+      const vr = picks[i].variant || null;
+      // explore phase: every other post is an experiment; afterwards ~1 in 4. A variant post is itself the
+      // experiment (one change to the video), so its caption settings stay on the champion.
+      const isExp = !vr && (useMix ? picks[i].bucket === "experiment" : exploring ? totalSoFar % 2 === 1 : rand() < cfg.experiment_share_after_explore);
       const setting = { ...champ, slot: pc.default_slots[idx % pc.default_slots.length] };
       let variable = "none";
       let variant = null;
-      if (isExp) {
+      if (vr) {
+        variable = "video";
+        variant = `${vr.change_type}:${vr.id}`;
+      } else if (isExp) {
         const e = pickExperiment(log, platform, rand, usedToday);
         if (e) {
           variable = e.v;
@@ -462,36 +617,44 @@ async function cmdPlan(log, bank, ads, ranking) {
           usedToday.add(`${e.v}=${e.val}`);
         }
       }
-      // keep two posts on one platform apart in time
-      if (slotsUsed.has(setting.slot)) setting.slot = cfg.slots.find((s) => !slotsUsed.has(s)) || setting.slot;
-      slotsUsed.add(setting.slot);
-      let when = zonedToUtc(date, setting.slot);
-      if (when.getTime() < Date.now() + 15 * 60000) {
-        results.push({ platform, video: ad.id, skipped: `slot ${setting.slot} already passed on ${date}` });
+      // keep posts on one platform at least min_gap_minutes apart, and only in slots still ahead today
+      const slot = pickSlot(cfg, date, setting.slot, pc.default_slots, slotsUsed);
+      if (!slot) {
+        results.push({ platform, video: ad.id, skipped: `no free slot left on ${date}` });
         continue;
       }
+      if (variable === "slot" && slot !== setting.slot) { variable = "none"; variant = null; }
+      setting.slot = slot;
+      slotsUsed.add(setting.slot);
+      const when = zonedToUtc(date, setting.slot);
       const { tags, source } = pickTags(bank, platform, cfg, setting);
       if (!tags.length) {
         results.push({ platform, skipped: `no bank tags for ${source}` });
         continue;
       }
-      const { text, title } = buildPost(ad, platform, setting, tags);
-      // pin the media to the last pushed commit that has this file (so the URL never changes or 404s)
-      const sha = pushedShaFor(ad.file);
-      if (!sha) {
-        results.push({ platform, video: ad.id, skipped: "file not on the pushed branch" });
-        continue;
+      const capAd = vr ? { ...ad, caption_short_form: vr.caption_short_form || ad.caption_short_form, caption_instagram: vr.caption_instagram || ad.caption_instagram, title: vr.title || ad.title } : ad;
+      const { text, title } = buildPost(capAd, platform, setting, tags);
+      let mediaUrl;
+      if (vr && !vr.same_file) {
+        mediaUrl = vr.media_url;
+      } else {
+        // pin the media to the last pushed commit that has this file (so the URL never changes or 404s)
+        const sha = pushedShaFor(ad.file);
+        if (!sha) {
+          results.push({ platform, video: ad.id, skipped: "file not on the pushed branch" });
+          continue;
+        }
+        mediaUrl = `${REPO_RAW}/${sha}/${ad.file}`;
       }
-      const mediaUrl = `${REPO_RAW}/${sha}/${ad.file}`;
       const body = {
         post: text,
         platforms: [platform],
         mediaUrls: [mediaUrl],
         scheduleDate: when.toISOString().replace(/\.\d{3}Z$/, "Z"),
-        idempotencyKey: `unspool-${date}-${platform}-${idx}`,
-        notes: `autoposter ${ad.id} ${variable}=${variant ?? "-"}`,
+        idempotencyKey: `unspool-${date}-${platform}-${idx}-${vr ? vr.id : ad.id}`,
+        notes: `autoposter ${vr ? vr.id : ad.id} ${variable}=${variant ?? "-"}`,
       };
-      if (platform !== "twitter") body.firstComment = { comment: FIRST_COMMENT };
+      if (platform !== "twitter") body.firstComment = { comment: firstComment(platform, ad) };
       if (platform === "youtube") {
         const ytTags = [...new Set([...tags, ...youtubeKeywords(bank)])];
         while (ytTags.join(",").length > 450) ytTags.pop(); // YouTube allows 500 characters of tags
@@ -506,6 +669,8 @@ async function cmdPlan(log, bank, ads, ranking) {
         slot: setting.slot,
         scheduled_for: body.scheduleDate,
         video: ad.id,
+        variant_id: vr ? vr.id : null,
+        hook_text: vr ? vr.hook_text || null : null,
         video_url: mediaUrl,
         caption: text,
         title,
@@ -517,6 +682,10 @@ async function cmdPlan(log, bank, ads, ranking) {
         is_experiment: variable !== "none",
         bucket: picks[i].bucket,
         bucket_pool: picks[i].pool,
+        format: ad.format || null,
+        series: ad.series || null,
+        utm_source: LINK_PLATFORMS.has(platform) ? platform : null,
+        link: LINK_PLATFORMS.has(platform) ? goLink(platform) : null,
         status: "planned",
       };
       if (args.dry) {
@@ -534,11 +703,53 @@ async function cmdPlan(log, bank, ads, ranking) {
       if (entry.status === "error") entry.error = r.errors || r.message || r;
       entry.created_at = nowIso();
       log.posts.push(entry);
-      results.push({ platform, video: ad.id, slot: setting.slot, status: entry.status, id: entry.ayrshare_id, test: `${variable}=${variant ?? "-"}`, error: entry.error });
+      if (entry.status === "scheduled" && picks[i].bucket === "queued") {
+        for (const q of (cfg.queued_ads || []).filter((x) => x.ad === ad.id)) (q.done ||= {})[platform] = entry.ayrshare_id;
+      }
+      if (entry.status === "scheduled" && picks[i].bucket === "breakout") {
+        for (const b of (log.breakouts || []).filter((x) => x.ad === ad.id)) (b.pushed ||= []).push(platform);
+      }
+      results.push({ platform, video: vr ? `${ad.id} (variant ${vr.id})` : ad.id, bucket: picks[i].bucket, slot: setting.slot, status: entry.status, id: entry.ayrshare_id, test: `${variable}=${variant ?? "-"}`, error: entry.error });
     }
   }
   console.log(JSON.stringify(results, null, 1));
   return results;
+}
+
+// Once a YouTube post is live, give its description the per-post code (utm_source=youtube-<code>). Ayrshare can only
+// edit a YouTube description after the video exists (a pending post answers code 305), so sync does it. The new
+// description is checked on YouTube itself (Data API, 1 unit); if it didn't take, the post keeps utm_source=youtube.
+async function tagYoutubeLink(p) {
+  if (p.platform !== "youtube" || !p.ayrshare_id || !p.caption || p.link_tagged_at || (p.link_tries || 0) >= 3) return;
+  const coded = goLink("youtube", p.ayrshare_id);
+  const description = p.caption.split(goLink("youtube")).join(coded);
+  if (description === p.caption) return;
+  p.link_tries = (p.link_tries || 0) + 1;
+  const r = await api("PATCH", "/post", { id: p.ayrshare_id, youTubeOptions: { title: p.title, description, categoryId: 27, visibility: "public" } }, ["youtube"]);
+  let onYoutube = null;
+  if (r.status === "success" && p.social_id) {
+    const yt = await googleGet(`https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${encodeURIComponent(p.social_id)}`);
+    onYoutube = Boolean(yt?.items?.[0]?.snippet?.description?.includes(coded));
+  }
+  if (r.status === "success" && onYoutube !== false) {
+    p.caption = description;
+    p.utm_source = `youtube-${p.ayrshare_id.slice(0, 8).toLowerCase()}`;
+    p.link = coded;
+    p.link_tagged_at = nowIso();
+    if (onYoutube === null) p.link_note = "Ayrshare accepted the new description; not checked on YouTube (no video id or API answer)";
+  } else {
+    p.link_note = `description not re-tagged yet (${r.status === "success" ? "YouTube still shows the old description" : r.message || r.code || "PATCH refused"}); utm_source=youtube`;
+  }
+}
+async function googleGet(url) {
+  try {
+    // the key is added by the network proxy for www.googleapis.com, or comes from YOUTUBE_API_KEY
+    const key = process.env.YOUTUBE_API_KEY ? `&key=${process.env.YOUTUBE_API_KEY}` : "";
+    const res = await fetch(url + key);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 function flattenNumbers(o, out = {}, prefix = "") {
@@ -594,15 +805,17 @@ const MEASURED_FIX = {
 };
 const WEIGHTS = { views: 0.3, watch: 0.2, likes: 0.1, comments: 0.1, shares: 0.1, saves: 0.1, follows: 0.1 };
 
-// Baseline = the account's own average. Until we have 5 scored autoposter posts on a platform it uses every
-// earlier post on that account (lifetime numbers, from `backfill`), after that only our 48 h numbers.
-async function baselineFor(log, platform) {
-  const ours = log.posts.filter((p) => p.platform === platform && p.stats48h);
+// Baseline = the account's own rolling average at the same checkpoint (our last 30 posts with that checkpoint).
+// Until a platform has 5 of them it falls back to every earlier post on that account (lifetime numbers from
+// `backfill`), which is a strict bar for the 6 h and 24 h checkpoints; the source says which one was used.
+async function baselineFor(log, platform, checkpoint = "48h") {
+  const ours = log.posts.filter((p) => p.platform === platform && p.checkpoints?.[checkpoint]?.metrics);
   if (ours.length >= 5) {
-    return { source: `our last ${Math.min(ours.length, 30)} scored posts (48 h stats)`, avg: averageMetrics(ours.slice(-30).map((p) => p.stats48h)) };
+    const last = ours.slice(-30);
+    return { source: `rolling: our last ${last.length} posts at ${checkpoint}`, avg: averageMetrics(last.map((p) => p.checkpoints[checkpoint].metrics)) };
   }
   const hist = (log.history_posts || []).filter((h) => h.platform === platform && h.metrics);
-  return { source: `account history: ${hist.length} earlier posts (lifetime numbers) + ${ours.length} scored`, avg: averageMetrics([...hist.map((h) => h.metrics), ...ours.map((p) => p.stats48h)]) };
+  return { source: `account history: ${hist.length} earlier posts (lifetime numbers) + ${ours.length} of ours at ${checkpoint}`, avg: averageMetrics([...hist.map((h) => h.metrics), ...ours.map((p) => p.checkpoints[checkpoint].metrics)]) };
 }
 function averageMetrics(list) {
   const avg = {};
@@ -689,6 +902,7 @@ async function cmdBackfill(log, ads) {
 // ---------- rank every usable ad against each account's own average ----------
 function computeRanking(log, ads) {
   const platforms = Object.keys(log.config.platforms);
+  const variants = readJson(VARIANTS, { variants: [] }).variants || [];
   const base = {};
   for (const pl of platforms) {
     const hist = (log.history_posts || []).filter((h) => h.platform === pl && h.metrics);
@@ -706,11 +920,11 @@ function computeRanking(log, ads) {
   }
   const ranked = ads.filter((a) => a.eligible).map((a) => {
     const posts = byAd[a.id] || [];
-    if (!posts.length) return { ad: a.id, title: a.title, status: "untested", n: 0, platforms: [] };
+    if (!posts.length) return { ad: a.id, title: a.title, format: a.format || null, status: "untested", n: 0, platforms: [] };
     const score = posts.reduce((x, y) => x + y.score, 0) / posts.length;
     const sumOf = (k) => posts.reduce((x, y) => x + (y.metrics[k] || 0), 0);
     return {
-      ad: a.id, title: a.title, status: "tested", score: Number(score.toFixed(3)), n: posts.length,
+      ad: a.id, title: a.title, format: a.format || null, series: a.series || null, status: "tested", score: Number(score.toFixed(3)), n: posts.length,
       platforms: [...new Set(posts.map((x) => x.platform))],
       best_platform: posts.slice().sort((x, y) => y.score - x.score)[0].platform,
       views: sumOf("views"), likes: sumOf("likes"), comments: sumOf("comments"), shares: sumOf("shares"), saves: sumOf("saves"), follows: sumOf("follows"),
@@ -722,19 +936,166 @@ function computeRanking(log, ads) {
   tested.forEach((r, i) => {
     r.rank = i + 1;
     r.tier = i < third ? "top" : i >= tested.length - third ? "bottom" : "middle";
-    // retire only on real evidence: 2+ posts on 2+ platforms, every one under 0.6x that account's average
-    if (r.n >= 2 && r.platforms.length >= 2 && r.posts.every((x) => x.score < 0.6)) r.tier = "retired";
+    // retire only on real evidence: 2+ posts on 2+ platforms, every one under 0.6x that account's average,
+    // or a bottom-third ad with 3+ weak posts (under config.weak_score, 0.7x average)
+    const weak = r.posts.filter((x) => x.score < (log.config.weak_score || 0.7)).length;
+    let why = null;
+    if (r.n >= 2 && r.platforms.length >= 2 && r.posts.every((x) => x.score < 0.6)) why = "2+ posts on 2+ platforms, all under 0.6x";
+    else if (r.tier === "bottom" && weak >= (log.config.retire_bottom_after_weak_posts || 3)) why = `bottom third with ${weak} weak posts (under ${log.config.weak_score || 0.7}x)`;
+    // the owner, 2026-12-06: before a weak ad is retired, test a story-style or curiosity hook in place of its
+    // product-first opening (a hook variant with hook_style story/curiosity and at least one scored post)
+    if (why && !storyHookTested(log, variants, r.ad)) { r.retire_blocked = `${why}, but no story/curiosity hook tested yet`; why = null; }
+    if (why) { r.tier = "retired"; r.retired_why = why; }
   });
-  return { generated_at: nowIso(), baseline: "each account's own average across all its posts", baselines: base, tested, untested: ranked.filter((r) => r.status === "untested").map((r) => r.ad) };
+  return { generated_at: nowIso(), baseline: "each account's own average across all its posts", baselines: base, tested, untested: ranked.filter((r) => r.status === "untested").map((r) => r.ad), formats: formatSummary(ranked, ads) };
 }
+function storyHookTested(log, variants, adId) {
+  const ids = new Set(variants.filter((v) => v.parent === adId && v.change_type === "hook" && ["story", "curiosity"].includes(v.hook_style)).map((v) => v.id));
+  return log.posts.some((p) => ids.has(p.variant_id) && typeof p.score === "number");
+}
+// Performance by format (the owner's five: story-series, trend-explainer, relatable-rant, product-demo, direct-pitch).
+// Score = mean of every scored post of that format against its own account's average. Small samples: read as a lead.
+function formatSummary(ranked, ads) {
+  const out = {};
+  for (const a of ads.filter((x) => x.eligible)) {
+    const f = a.format || "untagged";
+    const o = (out[f] ||= { ads: 0, tested_ads: 0, posts: 0, score_sum: 0, views: 0, comments: 0, saves: 0, best: null, worst: null });
+    o.ads++;
+    const r = ranked.find((x) => x.ad === a.id);
+    if (!r || r.status !== "tested") continue;
+    o.tested_ads++;
+    o.posts += r.n;
+    o.score_sum += r.score * r.n;
+    o.views += r.views || 0;
+    o.comments += r.comments || 0;
+    o.saves += r.saves || 0;
+    if (!o.best || r.score > o.best.score) o.best = { ad: r.ad, score: r.score };
+    if (!o.worst || r.score < o.worst.score) o.worst = { ad: r.ad, score: r.score };
+  }
+  for (const o of Object.values(out)) {
+    o.score = o.posts ? Number((o.score_sum / o.posts).toFixed(3)) : null;
+    delete o.score_sum;
+  }
+  return out;
+}
+// Variant results: each variant's posts (48 h scores) against its parent's own non-variant posts on the same
+// platforms. A variant with 2+ posts at 1.1x+ its parent becomes a winner and its hook is promoted in
+// social/hooks.json; one with 3+ posts under 0.8x is dropped.
+function variantResults(log, decisions) {
+  const vs = readJson(VARIANTS, null);
+  if (!vs?.variants?.length) return [];
+  const hooks = readJson(HOOKS, null);
+  const rows = [];
+  for (const v of vs.variants) {
+    const mine = log.posts.filter((p) => p.variant_id === v.id && typeof p.score === "number");
+    v.posts_count = log.posts.filter((p) => p.variant_id === v.id && !DEAD.has(p.status)).length;
+    v.results = mine.map((p) => ({ platform: p.platform, score: p.score, url: p.url || null, at: p.scored_at }));
+    if (!mine.length) { rows.push({ id: v.id, parent: v.parent, change: v.change_type, hook: v.hook_text, posts: v.posts_count, scored: 0 }); continue; }
+    const avg = mine.reduce((a, p) => a + p.score, 0) / mine.length;
+    const plats = new Set(mine.map((p) => p.platform));
+    const parent = log.posts.filter((p) => p.video === v.parent && !p.variant_id && typeof p.score === "number" && plats.has(p.platform)).map((p) => p.score);
+    const pAvg = parent.length ? parent.reduce((a, b) => a + b, 0) / parent.length : null;
+    const vsParent = pAvg ? avg / pAvg : null;
+    v.avg_score = Number(avg.toFixed(3));
+    v.vs_parent = vsParent === null ? null : Number(vsParent.toFixed(2));
+    if (v.status === "ready" && vsParent !== null && mine.length >= 2 && vsParent >= 1.1) {
+      v.status = "winner";
+      decisions.push({ at: nowIso(), kind: "variant", decision: `${v.id} is a winner (${v.change_type})`, why: `${mine.length} posts average ${avg.toFixed(2)} vs the parent's ${pAvg.toFixed(2)}` });
+      if (hooks && v.hook_text) {
+        hooks.winning ||= [];
+        if (!hooks.winning.some((w) => w.text === v.hook_text)) hooks.winning.push({ text: v.hook_text, ad: v.parent, variant: v.id, vs_parent: v.vs_parent, at: nowIso() });
+      }
+    } else if (v.status === "ready" && vsParent !== null && mine.length >= 3 && vsParent < 0.8) {
+      v.status = "dropped";
+      decisions.push({ at: nowIso(), kind: "variant", decision: `${v.id} dropped`, why: `${mine.length} posts average ${avg.toFixed(2)} vs the parent's ${pAvg.toFixed(2)}` });
+    }
+    rows.push({ id: v.id, parent: v.parent, change: v.change_type, hook: v.hook_text, posts: v.posts_count, scored: mine.length, avg: v.avg_score, vs_parent: v.vs_parent, status: v.status });
+  }
+  writeJson(VARIANTS, vs);
+  if (hooks) writeJson(HOOKS, hooks);
+  return rows;
+}
+
+// Volume: per platform, views per post at 48 h over the last 7 days vs the 7 days before. Steps a platform back
+// by 1 a day when views per post fall under half while volume went up, or when 2+ posts were rejected in 3 days;
+// steps up by 1 (to max_per_day) when the last 7 days average 1.2x+ the account with 6+ scored posts and no throttling.
+function throttleCheck(log) {
+  const out = {};
+  const med = (a) => { if (!a.length) return null; const x = [...a].sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
+  for (const [pl, pc] of Object.entries(log.config.platforms)) {
+    if (!pc.enabled) continue;
+    const posts = log.posts.filter((p) => p.platform === pl);
+    const inDays = (p, a, b) => { const d = daysAgo(p.posted_at || p.scheduled_for); return d >= a && d < b; };
+    const cur = posts.filter((p) => p.stats48h && inDays(p, 2, 9));
+    const prev = posts.filter((p) => p.stats48h && inDays(p, 9, 16));
+    const curViews = med(cur.map((p) => p.stats48h.views).filter((v) => typeof v === "number"));
+    const prevViews = med(prev.map((p) => p.stats48h.views).filter((v) => typeof v === "number"));
+    const rejected = posts.filter((p) => p.status === "error" && daysAgo(p.created_at || p.scheduled_for) < 3).length;
+    const curScore = cur.length ? cur.reduce((a, p) => a + (p.score || 0), 0) / cur.length : null;
+    const volUp = cur.length > prev.length;
+    const drop = curViews !== null && prevViews ? curViews / prevViews : null;
+    out[pl] = { scored_last7: cur.length, scored_prev7: prev.length, median_views_last7: curViews, median_views_prev7: prevViews, views_ratio: drop === null ? null : Number(drop.toFixed(2)), rejected_3d: rejected, avg_score_last7: curScore === null ? null : Number(curScore.toFixed(2)),
+      throttled: (drop !== null && drop < 0.5 && volUp && cur.length >= 4 && prev.length >= 4) || rejected >= 2 };
+  }
+  return out;
+}
+function adjustVolume(log, decisions) {
+  const t = throttleCheck(log);
+  for (const [pl, x] of Object.entries(t)) {
+    const pc = log.config.platforms[pl];
+    if (x.throttled && pc.per_day > 1) {
+      pc.per_day -= 1;
+      decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `${pl} stepped back to ${pc.per_day} a day`, why: x.rejected_3d >= 2 ? `${x.rejected_3d} posts rejected in 3 days` : `median views per post fell to ${x.views_ratio}x the week before while volume rose`, needs_owner: true });
+    } else if (!x.throttled && x.scored_last7 >= 6 && x.avg_score_last7 >= 1.2 && pc.per_day < (pc.max_per_day || pc.per_day)) {
+      pc.per_day += 1;
+      decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `${pl} up to ${pc.per_day} a day`, why: `last 7 days average ${x.avg_score_last7}x the account over ${x.scored_last7} posts, no throttling` });
+    }
+  }
+  return t;
+}
+
 function cmdRank(log, ads) {
+  const prevRank = readJson(RANKING, null);
   const rk = computeRanking(log, ads);
   writeJson(RANKING, rk);
+  const decisions = [];
+  const prevTier = Object.fromEntries((prevRank?.tested || []).map((r) => [r.ad, r.tier]));
+  for (const r of rk.tested) {
+    if (prevTier[r.ad] !== r.tier) {
+      decisions.push({ at: nowIso(), kind: "ad", decision: `${r.ad}: ${prevTier[r.ad] || "untested"} -> ${r.tier}`, why: r.retired_why || `score ${r.score} over ${r.n} post(s) on ${r.platforms.join("+")}; ${r.tier === "top" ? "more top slots" : r.tier === "retired" ? "no more posts" : r.tier === "bottom" ? "fewer slots" : "normal rotation"}` });
+    }
+  }
+  rk.variants = variantResults(log, decisions);
+  rk.throttle = adjustVolume(log, decisions);
+  writeJson(RANKING, rk);
+  log.decisions = [...(log.decisions || []), ...decisions].slice(-500);
+  console.log(`Decisions this run: ${decisions.length ? "\n" + decisions.map((d) => `- ${d.decision} (${d.why})`).join("\n") : "none"}`);
   log.ranking_summary = { at: rk.generated_at, tested: rk.tested.length, untested: rk.untested.length, top: rk.tested.filter((r) => r.tier === "top").map((r) => r.ad), retired: rk.tested.filter((r) => r.tier === "retired").map((r) => r.ad) };
   const line = (r) => `${String(r.rank).padStart(2)}. ${r.ad.padEnd(28)} score ${r.score.toFixed(2)} | ${r.n} post(s) on ${r.platforms.join("+")} | views ${r.views}, likes ${r.likes}, comments ${r.comments}, shares ${r.shares}, saves ${r.saves}, follows ${r.follows} | ${r.tier}`;
   console.log(`Tested ads: ${rk.tested.length}  Untested: ${rk.untested.length}`);
   console.log(rk.tested.map(line).join("\n"));
+  console.log("By format:\n" + Object.entries(rk.formats).map(([f, o]) => `  ${f.padEnd(16)} ${o.score !== null ? o.score.toFixed(2) + "x" : "untested"} (${o.posts} posts, ${o.tested_ads}/${o.ads} ads tested)`).join("\n"));
   return rk;
+}
+
+// Fresh content: per platform, usable ads never shown there (by us or by hand) and ready variants not yet posted
+// there; days of fresh content at the current rate; and whether the library covers the 14-day no-repeat rule.
+function runway(log, ads) {
+  const rk = readJson(RANKING, null);
+  const retired = new Set((rk?.tested || []).filter((r) => r.tier === "retired").map((r) => r.ad));
+  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !VOICELESS.has(a.voice));
+  const vs = (readJson(VARIANTS, { variants: [] }).variants || []).filter((v) => ["ready", "winner"].includes(v.status) && v.verified?.ok);
+  const out = {};
+  for (const [pl, pc] of Object.entries(log.config.platforms)) {
+    if (pl === "twitter") continue;
+    const shown = new Set([...log.posts.filter((p) => p.platform === pl && !DEAD.has(p.status)).map((p) => p.video), ...(log.history_posts || []).filter((h) => h.platform === pl && h.ad).map((h) => h.ad)]);
+    const fresh = usable.filter((a) => !shown.has(a.id)).length;
+    const freshVariants = vs.filter((v) => !log.posts.some((p) => p.platform === pl && p.variant_id === v.id)).length;
+    const perDay = pc.enabled ? pc.per_day : pc.target_per_day || pc.per_day;
+    const need14 = perDay * log.config.repost_cooldown_days;
+    out[pl] = { enabled: pc.enabled, per_day: perDay, fresh_ads: fresh, fresh_variants: freshVariants, days_of_fresh: Number(((fresh + freshVariants) / perDay).toFixed(1)), usable_ads: usable.length, needed_for_14_day_rule: need14, covers_14_day_rule: usable.length + vs.length >= need14 };
+  }
+  return out;
 }
 
 async function cmdSync(log) {
@@ -745,7 +1106,8 @@ async function cmdSync(log) {
     const pi = (h.postIds || []).find((x) => x.platform === p.platform) || {};
     if (h.status === "success" || pi.status === "success") {
       p.status = "posted";
-      p.posted_at = p.posted_at || h.publishDate || p.scheduled_for;
+      // the owner panel matches visits to posts by this time, so take Ayrshare's publish time when it gives one
+      p.posted_at = p.posted_at || pi.publishDate || pi.created || h.publishDate || p.scheduled_for;
       p.social_id = pi.id || p.social_id || null;
       p.url = pi.postUrl || p.url || null;
     } else if (h.status === "error") {
@@ -756,36 +1118,69 @@ async function cmdSync(log) {
     }
     out.push({ platform: p.platform, video: p.video, status: p.status, url: p.url, error: p.status === "error" ? p.error : undefined });
   }
+  // live YouTube posts get the per-post code in their description link (see tagYoutubeLink)
+  for (const p of log.posts.filter((x) => x.platform === "youtube" && x.status === "posted" && !x.link_tagged_at && (x.link_tries || 0) < 3)) {
+    await tagYoutubeLink(p);
+    out.push({ platform: p.platform, video: p.video, link: p.link, note: p.link_note });
+  }
   console.log(JSON.stringify(out, null, 1));
 }
 
+// Analytics at 6 h, 24 h, 48 h and 7 days after posting. Each checkpoint is scored against the account's rolling
+// average at that checkpoint. The 48 h checkpoint is the one experiments and the ranking use (stats48h / score).
+// A post at 3x+ the average (score or views) at any checkpoint is a breakout: the planner puts its ad (or a variant)
+// on the platforms it hasn't been on within 24 h (`plan --breakouts`, run by the comment check every 3 h).
 async function cmdCollect(log) {
   const cfg = log.config;
   const out = [];
+  const flagged = [];
   const baselines = {};
-  for (const p of log.posts.filter((x) => x.status === "posted" && !x.stats48h && hoursAgo(x.posted_at) >= cfg.score_after_hours)) {
-    const r = await api("POST", "/analytics/post", { id: p.ayrshare_id, platforms: [p.platform] }, [p.platform]);
-    const node = r[p.platform];
-    if (!node || node.status === "error") {
-      p.analytics_error = node?.message || r.message || "no analytics";
-      out.push({ platform: p.platform, video: p.video, error: p.analytics_error });
-      continue;
+  log.breakouts ||= [];
+  for (const p of log.posts.filter((x) => x.status === "posted" && x.posted_at && x.ayrshare_id)) {
+    p.checkpoints ||= {};
+    if (p.stats48h && !p.checkpoints["48h"]) p.checkpoints["48h"] = { at: p.scored_at, age_h: p.stats_age_hours, metrics: p.stats48h, score: p.score };
+    const age = hoursAgo(p.posted_at);
+    for (let k = 0; k < CHECKPOINTS.length; k++) {
+      const [name, h] = CHECKPOINTS[k];
+      if (p.checkpoints[name] || age < h) continue;
+      const next = CHECKPOINTS[k + 1];
+      if (next && age >= next[1]) { p.checkpoints[name] = { missed: true, note: `first checked at ${age.toFixed(1)} h` }; continue; }
+      const r = await api("POST", "/analytics/post", { id: p.ayrshare_id, platforms: [p.platform] }, [p.platform]);
+      const node = r[p.platform];
+      if (!node || node.status === "error") {
+        p.analytics_error = node?.message || r.message || "no analytics";
+        out.push({ platform: p.platform, video: p.video, checkpoint: name, error: p.analytics_error });
+        break; // try again next run
+      }
+      const m = metricsFor(p.platform, node.analytics || node);
+      const key = `${p.platform}:${name}`;
+      baselines[key] ||= await baselineFor(log, p.platform, name);
+      const b = baselines[key];
+      const sc = scoreAgainst(m, b.avg);
+      const cp = { at: nowIso(), age_h: Number(age.toFixed(1)), metrics: m, score: sc.score, ratios: sc.ratios, baseline: b.source };
+      // TikTok and YouTube can take 24-48 h to update numbers (Ayrshare docs); a 0 this early is lag, not a flop
+      if (h <= 24 && (p.platform === "tiktok" || p.platform === "youtube") && !m.views) cp.lag_suspected = true;
+      p.checkpoints[name] = cp;
+      if (name === "48h") {
+        p.stats48h = m;
+        p.stats_age_hours = cp.age_h;
+        p.not_measured = Object.keys(WEIGHTS).filter((x) => typeof m[x] !== "number");
+        p.score = sc.score;
+        p.score_ratios = sc.ratios;
+        p.baseline = { source: b.source, avg: Object.fromEntries(Object.entries(b.avg).map(([x, v]) => [x, Number(v.toFixed(2))])) };
+        p.scored_at = nowIso();
+      }
+      const ratio = Math.max(sc.score || 0, sc.ratios.views || 0);
+      if (ratio >= (cfg.breakout_ratio || 3) && !log.breakouts.some((x) => x.post_id === p.ayrshare_id)) {
+        const bo = { at: nowIso(), ad: p.video, variant_id: p.variant_id || null, platform: p.platform, post_id: p.ayrshare_id, url: p.url || null, checkpoint: name, score: sc.score, views_ratio: sc.ratios.views ?? null, pushed: [] };
+        log.breakouts.push(bo);
+        flagged.push(bo);
+      }
+      out.push({ platform: p.platform, video: p.variant_id || p.video, checkpoint: name, score: sc.score, views: m.views, lag_suspected: cp.lag_suspected });
     }
-    const m = metricsFor(p.platform, node.analytics || node);
-    baselines[p.platform] = baselines[p.platform] || (await baselineFor(log, p.platform));
-    const b = baselines[p.platform];
-    const s = scoreAgainst(m, b.avg);
-    p.stats48h = m;
-    p.stats_age_hours = Number(hoursAgo(p.posted_at).toFixed(1));
-    p.not_measured = Object.keys(WEIGHTS).filter((k) => typeof m[k] !== "number");
-    p.score = s.score;
-    p.score_ratios = s.ratios;
-    p.baseline = { source: b.source, avg: Object.fromEntries(Object.entries(b.avg).map(([k, v]) => [k, Number(v.toFixed(2))])) };
-    p.scored_at = nowIso();
-    out.push({ platform: p.platform, video: p.video, test: `${p.variable_tested}=${p.variant ?? "-"}`, score: p.score, stats: p.stats48h, not_measured: p.not_measured });
   }
   const changes = updateWinners(log);
-  console.log(JSON.stringify({ scored: out, winner_changes: changes }, null, 1));
+  console.log(JSON.stringify({ checkpoints: out, breakouts: flagged, winner_changes: changes }, null, 1));
 }
 
 function updateWinners(log) {
@@ -849,7 +1244,8 @@ async function cmdSnapshot(log) {
       posts: a.videoCountTotal ?? a.mediaCount ?? a.videoCount ?? null,
     };
   }
-  log.snapshots[date] = snap;
+  log.snapshots[date] = snap; // the last snapshot of the day is the one the weekly report compares
+  log.snapshot_series = [...(log.snapshot_series || []), { at: nowIso(), snap }].slice(-400);
   console.log(JSON.stringify({ date, snap }, null, 1));
 }
 
@@ -927,8 +1323,8 @@ function cmdReport(log) {
   const start = new Date(end.getTime() - 7 * 86400000);
   const prevStart = new Date(start.getTime() - 7 * 86400000);
   const inRange = (p, a, b) => p.scheduled_for && new Date(p.scheduled_for) >= a && new Date(p.scheduled_for) < b;
-  const week = log.posts.filter((p) => inRange(p, start, end) && p.status !== "error");
-  const prev = log.posts.filter((p) => inRange(p, prevStart, start) && p.status !== "error");
+  const week = log.posts.filter((p) => inRange(p, start, end) && !DEAD.has(p.status));
+  const prev = log.posts.filter((p) => inRange(p, prevStart, start) && !DEAD.has(p.status));
   const failed = log.posts.filter((p) => inRange(p, start, end) && p.status === "error");
   const snapDates = Object.keys(log.snapshots).sort();
   const latest = log.snapshots[snapDates[snapDates.length - 1]] || {};
@@ -971,13 +1367,16 @@ function cmdReport(log) {
   const needs = [];
   for (const e of log.escalations.filter((x) => !x.resolved)) needs.push(`Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url}`);
   for (const [pl, c] of Object.entries(log.config.platforms)) if (!c.enabled) needs.push(`${pl} is off: ${c.disabled_reason || "disabled"}`);
-  if (readJson(BANK, {}).platforms?.instagram?.status !== "ok")
-    needs.push("Instagram hashtag search fails (Ayrshare code 380) because Instagram is linked with Instagram Login. Fix: link the Unspool Facebook Page to @unspoolcc (Page > Settings > Linked accounts), turn Instagram Login off in Ayrshare (Social Accounts > gear on the Instagram card), then unlink and relink Instagram.");
+  if (String(log.config.platforms.instagram.link_type || "").startsWith("Instagram Login"))
+    needs.push("Instagram is still linked with Instagram Login (Ayrshare code 514 on the music check; hashtag search answers 380), so the Instagram tag bank can't be built from real Reels. Fix: in Ayrshare > Social Accounts, unlink Instagram, open the gear on the Instagram card and turn Instagram Login OFF, then link again and pick the Unspool Facebook Page (the Page must be linked to @unspoolcc in Meta Business Suite).");
+  for (const d of (log.decisions || []).filter((x) => x.needs_owner && new Date(x.at) >= start)) needs.push(`${d.decision}: ${d.why}`);
+  const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
+  if (ta.some((t) => !t.approved)) needs.push(`New trend ads waiting for your approval: ${ta.filter((t) => !t.approved).map((t) => t.ad).join(", ")} (reply "approve" in the session or in the scheduled task's prompt).`);
   for (const p of failed) needs.push(`Failed post ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`);
   const bankAge = readJson(BANK, {}).checked_on;
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const rk = readJson(RANKING, null);
-  const rline = (r) => `${r.rank}. ${r.ad}: score ${r.score.toFixed(2)} (${r.n} post${r.n > 1 ? "s" : ""} on ${r.platforms.join("+")}; views ${r.views}, likes ${r.likes}, comments ${r.comments}, shares ${r.shares}, saves ${r.saves}, follows ${r.follows})`;
+  const rline = (r) => `${r.rank}. ${r.ad}${r.format ? ` [${r.format}]` : ""}: score ${r.score.toFixed(2)} (${r.n} post${r.n > 1 ? "s" : ""} on ${r.platforms.join("+")}; views ${r.views}, likes ${r.likes}, comments ${r.comments}, shares ${r.shares}, saves ${r.saves}, follows ${r.follows})`;
   // with fewer than 20 tested ads, split them in half so no ad shows in both lists
   const half = rk ? Math.min(10, Math.ceil(rk.tested.length / 2)) : 0;
   const rankTop = rk ? rk.tested.slice(0, half).map(rline) : [];
@@ -995,6 +1394,7 @@ function cmdReport(log) {
   });
   const posted = week.map((p) => `${p.scheduled_for.slice(0, 16).replace("T", " ")} UTC · ${p.platform} · ${p.video} · ${p.status}${p.url ? " · " + p.url : ""}`);
 
+  const ex = extraSections(log, readJson(ADS, { ads: [] }).ads, start);
   const list = (a) => (a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p>None.</p>");
   const html = `<div style="font-family:system-ui,sans-serif;max-width:720px">
 <h2>Unspool social: week to ${tzParts(end).date}</h2>
@@ -1008,7 +1408,19 @@ ${rows.map((r) => `<tr><td>${r.platform}</td><td>${esc(r.posts)}</td><td>${esc(r
 <h4>Top 10</h4>${list(rankTop)}<h4>Bottom 10</h4>${list(rankBottom)}
 <p>Retired: ${retired.length ? esc(retired.join(", ")) : "none (an ad is retired only after 2+ posts on 2+ platforms all score under 0.6)"}</p>
 <p>Planner: ${log.config.planner_mix?.enabled ? `on, ~${Math.round(log.config.planner_mix.top * 100)}% top-third ads, ~${Math.round(log.config.planner_mix.untested * 100)}% untested, ~${Math.round(log.config.planner_mix.experiment * 100)}% experiments; no ad repeats on a platform within ${log.config.repost_cooldown_days} days` : "mix off (older rule)"}.</p>
+<h3>By format (each post vs its account's average; a small sample, read as a lead)</h3>${list(ex.formats)}
+${ex.blocked.length ? `<p>Kept from retiring until a story/curiosity hook is tested:</p>${list(ex.blocked)}` : ""}
+<h3>Winning hooks and variants</h3>${list(ex.variants)}
+<h3>Time slots (average 48 h score per slot)</h3>${list(ex.slots)}
+<h3>Tags (tag experiments so far)</h3>${list(ex.tags)}
+<h3>Breakouts (3x+ the account average)</h3>${list(ex.breakouts)}
+<h3>Throttling signs</h3>${list(ex.throttle)}
+<h3>Fresh content left</h3>${list(ex.runway)}
+<h3>New trend ads</h3>${list(ex.trendAds)}
+<h3>5 ideas to film this week</h3>${ex.ideasHtml}
+<h3>Decisions this week</h3>${list(ex.decisions)}
 <h3>Measured vs not measured (through Ayrshare)</h3>${measuredTable}
+<p style="font-size:12px;color:#666">Analytics are pulled at 6 h, 24 h, 48 h and 7 days. TikTok and YouTube can take 24-48 h to update, so 6 h and 24 h numbers there can read low or 0 (marked lag_suspected in the log); scores and the ranking use the 48 h checkpoint.</p>
 <h3>Hashtags in use</h3>${list(tagLines)}
 <h3>Testing next</h3>${list(next)}
 <h3>Needs you</h3>${list(needs)}
@@ -1022,6 +1434,84 @@ ${rows.map((r) => `<tr><td>${r.platform}</td><td>${esc(r.posts)}</td><td>${esc(r
   return { html, text, file, subject: `Unspool social weekly: ${tzParts(start).date} to ${tzParts(end).date}` };
 }
 
+// Sections shared by the weekly report and the daily summary.
+function extraSections(log, ads, since) {
+  const rk = readJson(RANKING, null);
+  const hooks = readJson(HOOKS, null);
+  const variants = (rk?.variants || []).map((v) => `${v.id} (${v.change}${v.hook ? `: "${v.hook}"` : ""}) on ${v.parent}: ${v.posts} posted, ${v.scored} scored${v.avg !== undefined ? `, avg ${v.avg}, ${v.vs_parent ?? "?"}x parent` : ""} · ${v.status || "ready"}`);
+  for (const w of hooks?.winning || []) variants.unshift(`WINNING HOOK: "${w.text}" (${w.ad}, ${w.vs_parent}x its parent)`);
+  const slots = [];
+  for (const pl of Object.keys(log.config.platforms)) {
+    const by = {};
+    for (const p of log.posts.filter((x) => x.platform === pl && typeof x.score === "number")) (by[p.setting?.slot || p.slot] ||= []).push(p.score);
+    const row = Object.entries(by).map(([sl, a]) => [sl, a.reduce((x, y) => x + y, 0) / a.length, a.length]).sort((a, b) => b[1] - a[1]);
+    if (row.length) slots.push(`${pl}: ${row.map(([sl, v, n]) => `${sl} ${v.toFixed(2)} (${n})`).join(", ")}`);
+  }
+  const tags = [];
+  for (const pl of Object.keys(log.config.platforms)) {
+    const t = log.posts.filter((p) => p.platform === pl && ["tag_set", "tag_count"].includes(p.variable_tested));
+    if (!t.length) continue;
+    const by = {};
+    for (const p of t) (by[`${p.variable_tested}=${p.variant}`] ||= []).push(p.score);
+    tags.push(`${pl}: champion ${log.champions[pl]?.tag_set}/${log.champions[pl]?.tag_count} tags; ${Object.entries(by).map(([k, a]) => { const sc = a.filter((x) => typeof x === "number"); return `${k}: ${a.length} posted, ${sc.length ? `avg ${(sc.reduce((x, y) => x + y, 0) / sc.length).toFixed(2)}` : "not scored yet"}`; }).join("; ")}`);
+  }
+  const breakouts = (log.breakouts || []).filter((b) => new Date(b.at) >= since).map((b) => `${b.platform} · ${b.variant_id || b.ad} · ${b.score}x at ${b.checkpoint} · pushed to ${b.pushed.length ? b.pushed.join(", ") : "nowhere yet"} ${b.url || ""}`);
+  const thr = rk?.throttle ? Object.entries(rk.throttle).map(([pl, x]) => `${pl}: ${x.throttled ? "THROTTLING SIGNS" : "no signs"} (median views/post ${x.median_views_last7 ?? "n/a"} vs ${x.median_views_prev7 ?? "n/a"} the week before over ${x.scored_last7}/${x.scored_prev7} scored posts; ${x.rejected_3d} rejected in 3 days)`) : ["Not checked yet (runs with rank)."];
+  const rw = Object.entries(runway(log, ads)).map(([pl, x]) => `${pl}${x.enabled ? "" : " (off)"}: ${x.fresh_ads} ads never shown there + ${x.fresh_variants} variants = ${x.days_of_fresh} days at ${x.per_day}/day; library ${x.usable_ads} ads vs ${x.needed_for_14_day_rule} needed for the 14-day rule (${x.covers_14_day_rule ? "covered" : "NOT covered"})`);
+  const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
+  const trendAds = ta.map((t) => `${t.ad} (${t.trend}): ${t.approved ? (log.posts.some((p) => p.video === t.ad && p.status === "posted") ? "posted" : "approved, queued") : "waiting for your approval"} · hook "${t.hook}" · ${t.file_url || t.file}`);
+  const ideaFiles = existsSync(path.join(ROOT, "social/ideas")) ? readdirSync(path.join(ROOT, "social/ideas")).filter((f) => f.endsWith(".md")).sort() : [];
+  const ideasMd = ideaFiles.length ? readFileSync(path.join(ROOT, "social/ideas", ideaFiles[ideaFiles.length - 1]), "utf8") : "";
+  const escH = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const ideasHtml = ideasMd ? `<pre style="white-space:pre-wrap;font-family:inherit;font-size:13px">${escH(ideasMd)}</pre>` : "<p>No ideas file yet.</p>";
+  const decisions = (log.decisions || []).filter((d) => new Date(d.at) >= since).map((d) => `${d.at.slice(0, 10)} ${d.decision} (${d.why})`);
+  const formats = Object.entries(rk?.formats || {}).sort((a, b) => (b[1].score ?? -1) - (a[1].score ?? -1)).map(([f, o]) => `${f}: ${o.score !== null ? `${o.score}x over ${o.posts} post(s) of ${o.tested_ads} ad(s)` : "not tested yet"}; ${o.ads} ads in the library${o.best ? `; best ${o.best.ad} ${o.best.score}x, worst ${o.worst.ad} ${o.worst.score}x` : ""}; ${o.comments} comments, ${o.saves} saves`);
+  const voiceless = ads.filter((a) => a.eligible && VOICELESS.has(a.voice)).map((a) => a.id);
+  if (voiceless.length) formats.push(`Not posted (no voiceover; the owner says voiceless ads don't work): ${voiceless.join(", ")}`);
+  const blocked = (rk?.tested || []).filter((r) => r.retire_blocked).map((r) => `${r.ad}: ${r.retire_blocked}`);
+  return { variants, slots, tags, breakouts, throttle: thr, runway: rw, trendAds, ideasHtml, ideasFile: ideaFiles[ideaFiles.length - 1] || null, decisions, formats, blocked };
+}
+
+// Short daily summary in social/daily/<date>.md.
+function cmdDaily(log, ads) {
+  const date = tzParts(new Date()).date;
+  const since = new Date(Date.now() - 86400000);
+  const ex = extraSections(log, ads, since);
+  const today = log.posts.filter((p) => p.plan_date === date);
+  const snapDates = Object.keys(log.snapshots).sort();
+  const snap = log.snapshots[snapDates[snapDates.length - 1]] || {};
+  const prev = log.snapshots[snapDates[snapDates.length - 2]] || {};
+  const cps = log.posts.flatMap((p) => Object.entries(p.checkpoints || {}).filter(([, c]) => c.at && new Date(c.at) >= since).map(([n, c]) => `${p.platform} · ${p.variant_id || p.video} · ${n}: ${c.metrics?.views ?? "?"} views, score ${c.score ?? "n/a"}${c.lag_suspected ? " (lag suspected)" : ""}`));
+  const errors = log.posts.filter((p) => p.status === "error" && daysAgo(p.created_at || p.scheduled_for) < 1);
+  const md = [
+    `# Unspool social, ${date}`,
+    "",
+    "## Scheduled today",
+    ...(today.length ? today.map((p) => `- ${p.slot} ET · ${p.platform} · ${p.variant_id ? `${p.video} (variant ${p.variant_id})` : p.video} · ${p.bucket || "-"} · test ${p.variable_tested}=${p.variant ?? "-"} · ${p.status}${p.url ? ` · ${p.url}` : ""}`) : ["- nothing"]),
+    "",
+    "## Followers",
+    ...Object.entries(snap).map(([pl, x]) => `- ${pl}: ${x.followers ?? "n/a"}${prev[pl]?.followers != null && x.followers != null ? ` (${x.followers - prev[pl].followers >= 0 ? "+" : ""}${x.followers - prev[pl].followers} since ${snapDates[snapDates.length - 2]})` : ""}`),
+    "",
+    "## Analytics pulled in the last 24 h",
+    ...(cps.length ? cps.map((x) => `- ${x}`) : ["- none due yet"]),
+    "",
+    "## Breakouts", ...(ex.breakouts.length ? ex.breakouts.map((x) => `- ${x}`) : ["- none"]),
+    "",
+    "## Decisions", ...(ex.decisions.length ? ex.decisions.map((x) => `- ${x}`) : ["- none"]),
+    "",
+    "## Failed posts", ...(errors.length ? errors.map((p) => `- ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`) : ["- none"]),
+    "",
+    "## Fresh content left", ...ex.runway.map((x) => `- ${x}`),
+    "",
+    "## By format", ...(ex.formats.length ? ex.formats.map((x) => `- ${x}`) : ["- run rank first"]),
+    "",
+  ].join("\n");
+  const dir = path.join(ROOT, "social/daily");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, `${date}.md`), md);
+  console.log(md);
+}
+
 async function sendReport(rep) {
   const to = args.to;
   if (!to || to === true) throw new Error("--to is required (kept out of the repo on purpose)");
@@ -1033,6 +1523,22 @@ async function sendReport(rep) {
   const j = await res.json().catch(() => ({}));
   console.log(JSON.stringify({ http: res.status, response: j }, null, 1));
   return res.ok;
+}
+
+// Cancel one of our scheduled posts (Ayrshare DELETE /post) and keep it in the log as "deleted", with the reason.
+//   node scripts/social/autoposter.mjs cancel --id <ayrshare id> --why "<reason>"
+async function cmdCancel(log) {
+  const p = log.posts.find((x) => x.ayrshare_id === args.id);
+  if (!p) throw new Error(`no post with Ayrshare id ${args.id} in the log`);
+  if (!["scheduled", "pending"].includes(p.status)) throw new Error(`post is ${p.status}, not scheduled`);
+  const r = await api("DELETE", "/post", { id: p.ayrshare_id }, [p.platform]);
+  const ok = r.status === "success" || /deleted/i.test(JSON.stringify(r));
+  if (!ok) throw new Error(`Ayrshare refused: ${JSON.stringify(r).slice(0, 300)}`);
+  p.status = "deleted";
+  p.deleted_at = nowIso();
+  p.deleted_why = typeof args.why === "string" ? args.why : "cancelled";
+  (log.decisions ||= []).push({ at: nowIso(), kind: "post", decision: `cancelled ${p.platform} ${p.video} at ${p.scheduled_for}`, why: p.deleted_why });
+  console.log(`cancelled ${p.platform} ${p.video} (${p.scheduled_for}): ${p.deleted_why}`);
 }
 
 // ---------- main ----------
@@ -1049,6 +1555,18 @@ async function main() {
   switch (cmd) {
     case "status": {
       const s = await cmdStatus(log, bank);
+      const li = log.config.platforms.linkedin;
+      if (li?.auto_enable_when_linked) {
+        if (s.linkedin && !li.enabled) {
+          li.enabled = true;
+          li.disabled_reason = "";
+          (log.decisions ||= []).push({ at: nowIso(), kind: "platform", decision: "LinkedIn on (1 a day)", why: "LinkedIn now shows as linked in Ayrshare" });
+          console.log("LinkedIn is linked: enabled at 1 a day.");
+        } else if (!s.linkedin && li.enabled) {
+          li.enabled = false;
+          li.disabled_reason = "LinkedIn is no longer linked in Ayrshare.";
+        }
+      }
       const tw = log.config.platforms.twitter;
       if (s.xOff) {
         // The owner turned X off: never switch it back on automatically.
@@ -1066,11 +1584,14 @@ async function main() {
     }
     case "plan": run.result = await cmdPlan(log, bank, ads, readJson(RANKING, null)); break;
     case "sync": await cmdSync(log); break;
+    case "cancel": await cmdCancel(log); break;
     case "collect": await cmdCollect(log); break;
     case "snapshot": await cmdSnapshot(log); break;
     case "comments": await cmdComments(log); return; // read-only
     case "backfill": await cmdBackfill(log, ads); break;
     case "rank": cmdRank(log, ads); break;
+    case "runway": console.log(JSON.stringify(runway(log, ads), null, 1)); return;
+    case "daily": cmdDaily(log, ads); break;
     case "reply": await cmdReply(log); break;
     case "ignore": cmdMark(log, "ignored"); break;
     case "escalate": cmdMark(log, "escalated"); break;

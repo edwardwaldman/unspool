@@ -3,19 +3,26 @@
  "config": {
   "timezone": "America/New_York",
   "slots": [
+   "06:30",
+   "07:00",
    "07:30",
    "12:30",
+   "15:30",
    "16:00",
-   "18:30",
-   "20:30"
+   "16:30",
+   "19:30",
+   "21:00",
+   "22:30",
+   "23:30"
   ],
   "platforms": {
    "tiktok": {
     "enabled": true,
-    "per_day": 2,
+    "per_day": 3,
     "default_slots": [
+     "07:00",
      "16:00",
-     "20:30"
+     "21:00"
     ],
     "tag_source": "tiktok",
     "queued_experiments": [
@@ -25,33 +32,45 @@
       "posts": 3,
       "why": "owner asked to test #studymotivation on TikTok (2026-12-06); 5 organic 50K+ TikToks from 3 creators carry it"
      }
-    ]
+    ],
+    "max_per_day": 5,
+    "target_per_day": 3
    },
    "instagram": {
     "enabled": true,
     "per_day": 2,
     "default_slots": [
-     "12:30",
-     "18:30"
+     "07:30",
+     "19:30"
     ],
-    "tag_source": "instagram"
+    "tag_source": "instagram",
+    "max_per_day": 3,
+    "target_per_day": 2,
+    "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
+    "link_checked_at": "2026-12-06T09:18:46.588Z"
    },
    "youtube": {
     "enabled": true,
-    "per_day": 2,
+    "per_day": 3,
     "default_slots": [
-     "16:00",
-     "20:30"
+     "06:30",
+     "15:30",
+     "19:30"
     ],
-    "tag_source": "youtube"
+    "tag_source": "youtube",
+    "max_per_day": 4,
+    "target_per_day": 3
    },
    "facebook": {
     "enabled": true,
-    "per_day": 1,
+    "per_day": 2,
     "default_slots": [
-     "18:30"
+     "16:30",
+     "22:30"
     ],
-    "tag_source": "instagram"
+    "tag_source": "instagram",
+    "max_per_day": 3,
+    "target_per_day": 2
    },
    "twitter": {
     "enabled": false,
@@ -62,9 +81,21 @@
     "tag_source": "tiktok",
     "disabled_reason": "Turned off by the owner (no X API credits). Only the owner turns it back on.",
     "owner_off": true
+   },
+   "linkedin": {
+    "enabled": false,
+    "per_day": 1,
+    "default_slots": [
+     "12:30"
+    ],
+    "tag_source": "youtube",
+    "max_per_day": 1,
+    "target_per_day": 1,
+    "auto_enable_when_linked": true,
+    "disabled_reason": "Not linked in Ayrshare yet. status switches it on by itself once LinkedIn shows up as linked."
    }
   },
-  "repost_cooldown_days": 30,
+  "repost_cooldown_days": 14,
   "family_cooldown_days": 7,
   "score_after_hours": 48,
   "experiment_share_after_explore": 0.25,
@@ -75,7 +106,60 @@
    "untested": 0.25,
    "experiment": 0.15,
    "note": "On since 2026-12-06 (owner said go): ~60% top-third ads, ~25% untested ads, ~15% experiments (one variable changed); no ad repeats on a platform within 30 days. Ranking comes from social/ad-ranking.json (rank command)."
-  }
+  },
+  "slot_groups": {
+   "early_morning": [
+    "06:30",
+    "07:00",
+    "07:30"
+   ],
+   "midday": [
+    "12:30"
+   ],
+   "after_school": [
+    "15:30",
+    "16:00",
+    "16:30"
+   ],
+   "evening": [
+    "19:30",
+    "21:00"
+   ],
+   "late_night": [
+    "22:30",
+    "23:30"
+   ]
+  },
+  "min_gap_minutes": 90,
+  "top_variant_after_days": 10,
+  "retire_bottom_after_weak_posts": 3,
+  "weak_score": 0.7,
+  "breakout_ratio": 3,
+  "checkpoints": [
+   "6h",
+   "24h",
+   "48h",
+   "7d"
+  ],
+  "volume_note": "Owner targets 2026-12-06: TikTok 3, YouTube 3, Instagram 2, Facebook 2, LinkedIn 1 once linked. rank steps a platform back by 1 when views per post fall below half the previous 7 days or 2+ posts are rejected in 3 days, and up by 1 (to max_per_day) only when the last 7 days score 1.2x+ with no throttling. Every change is logged in decisions.",
+  "queued_ads": [
+   {
+    "ad": "the-essay-part-3b",
+    "platforms": [
+     "tiktok",
+     "youtube",
+     "instagram",
+     "facebook"
+    ],
+    "why": "The Essay Part 3 (path B, the most-voted path on Part 2), never posted; the owner asked to continue the series",
+    "added_at": "2026-12-06T09:44:06.464Z",
+    "done": {
+     "tiktok": "gJHwHZNdHRAhgnMz8zr5",
+     "youtube": "OqHhC01R94OQmTcjVaqS",
+     "facebook": "2rT8jeDnJc9R9MXVVm3Q"
+    }
+   }
+  ]
  },
  "champions": {
   "tiktok": {
@@ -489,9 +573,11 @@
    "variable_tested": "none",
    "variant": null,
    "is_experiment": false,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "DY7afSiNgnXDFqYDYR1R",
-   "created_at": "2026-12-06T07:45:01.176Z"
+   "created_at": "2026-12-06T07:45:01.176Z",
+   "deleted_at": "2026-12-06T09:40:26.489Z",
+   "deleted_why": "no voiceover (the owner, 2026-12-06: voiceless ads don't work); replaced by a narrated ad"
   },
   {
    "plan_date": "2026-12-06",
@@ -520,9 +606,11 @@
    "variable_tested": "none",
    "variant": null,
    "is_experiment": false,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "lfgjvWkhH7P6nA4sZJCX",
-   "created_at": "2026-12-06T07:45:02.165Z"
+   "created_at": "2026-12-06T07:45:02.165Z",
+   "deleted_at": "2026-12-06T09:40:26.810Z",
+   "deleted_why": "silent hook, only the demo reel talks (the owner, 2026-12-06: voiceless ads don't work); replaced by a narrated ad"
   },
   {
    "plan_date": "2026-12-06",
@@ -551,9 +639,245 @@
    "variable_tested": "none",
    "variant": null,
    "is_experiment": false,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "GXQzeCXhfhCcZKoBkYKx",
-   "created_at": "2026-12-06T07:45:03.346Z"
+   "created_at": "2026-12-06T07:45:03.346Z",
+   "deleted_at": "2026-12-06T09:40:27.130Z",
+   "deleted_why": "caption link had no utm tag (the owner, 2026-12-06: every link tagged per post); rescheduled with a tagged link"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-06T12:00:00Z",
+   "video": "the-essay-part-3b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-the-essay-part-3b.mp4",
+   "caption": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇 turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "The Essay Part 3 (path B, the most-voted path on Part 2), never posted; the owner asked to continue the series",
+   "format": "story-series",
+   "series": "the-essay",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "gJHwHZNdHRAhgnMz8zr5",
+   "created_at": "2026-12-06T09:44:42.461Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-06T11:30:00Z",
+   "video": "the-essay-part-3b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-the-essay-part-3b.mp4",
+   "caption": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "The Essay · Part 3: he posted my essay with his name on it",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "The Essay Part 3 (path B, the most-voted path on Part 2), never posted; the owner asked to continue the series",
+   "format": "story-series",
+   "series": "the-essay",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "OqHhC01R94OQmTcjVaqS",
+   "created_at": "2026-12-06T09:44:42.864Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-06T20:30:00Z",
+   "video": "uranus",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-uranus.mp4",
+   "caption": "uranus is full of gas and it smells. this is science 🪐\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "Uranus facts you will never forget 🪐",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "hi2qlr8aMLIgFrB66Thx",
+   "created_at": "2026-12-06T09:44:43.549Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "23:30",
+   "scheduled_for": "2026-12-07T04:30:00Z",
+   "video": "hypergamy",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-hypergamy.mp4",
+   "caption": "hypergamy explained in 15 seconds 📊 what do you think?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "Hypergamy, Explained",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:30"
+   },
+   "variable_tested": "slot",
+   "variant": "23:30",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "tested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "ZzcIpBSZdMdoEJVGJhk7",
+   "created_at": "2026-12-06T09:44:44.503Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-06T21:30:00Z",
+   "video": "the-essay-part-3b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-the-essay-part-3b.mp4",
+   "caption": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "you explained all 12 pages and HE still got the A 😡 report him or post the proof?",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "The Essay Part 3 (path B, the most-voted path on Part 2), never posted; the owner asked to continue the series",
+   "format": "story-series",
+   "series": "the-essay",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "2rT8jeDnJc9R9MXVVm3Q",
+   "created_at": "2026-12-06T09:44:45.216Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-07T02:00:00Z",
+   "video": "hypergamy",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-hypergamy.mp4",
+   "caption": "hypergamy, explained: what the chart actually shows 📊\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "hypergamy explained in 15 seconds 📊 what do you think?",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "slot",
+   "variant": "21:00",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "tested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "ZYInUg3v0IIxyt0CmxTx",
+   "created_at": "2026-12-06T09:44:45.917Z"
   }
  ],
  "comments": {
@@ -823,6 +1147,13 @@
     "action": "ignored",
     "reason": "empty, emoji-only or nothing to answer",
     "at": "2026-12-06T07:46:27.266Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18670723897029619",
+    "action": "ignored",
+    "reason": "end of a thread we already answered (\"No problem\"); nothing to add",
+    "at": "2026-12-06T09:13:56.423Z"
    }
   ]
  },
@@ -1075,6 +1406,42 @@
   {
    "at": "2026-12-06T08:49:34.879Z",
    "command": "report"
+  },
+  {
+   "at": "2026-12-06T09:10:41.620Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-06T09:13:56.423Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T09:18:45.853Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-06T09:18:46.671Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-06T09:39:53.146Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-06T09:40:25.919Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T09:40:26.627Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T09:40:26.928Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-06T09:44:41.468Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -2092,7 +2459,7 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-06T08:47:38.724Z",
+  "at": "2026-12-06T09:39:53.148Z",
   "tested": 9,
   "untested": 53,
   "top": [
@@ -2132,6 +2499,67 @@
    "organic_50k_plus": 182,
    "wrote_bank": true,
    "file": "social/tag-research/youtube-organic-2026-12-06.json"
+  },
+  {
+   "at": "2026-12-06T09:25:26.014Z",
+   "source": "youtube",
+   "purpose": "trend research",
+   "units_used": 1212,
+   "organic_50k_plus": 145,
+   "wrote": "social/trends/2026-12-06.json",
+   "note": "first trend run; Hindi/Hinglish titles with no language set got through, so it was re-run with an off-audience filter (file overwritten)"
+  },
+  {
+   "at": "2026-12-06T09:25:54.199Z",
+   "source": "youtube",
+   "purpose": "trend research",
+   "units_used": 1212,
+   "organic_50k_plus": 132,
+   "wrote": "social/trends/2026-12-06.json"
+  }
+ ],
+ "decisions": [
+  {
+   "at": "2026-12-06T09:15:21.589Z",
+   "kind": "volume",
+   "decision": "TikTok 2->3, YouTube 2->3, Instagram 2, Facebook 1->2 a day; LinkedIn 1 a day once linked; slots spread over early morning, after school, evening and late night; repeats 30->14 days",
+   "why": "owner targets (2026-12-06). Far under Ayrshare/network limits: monthly quota 10,000+ (GET /user omits monthlyPostQuota), TikTok 15/day, Instagram 50/24h, YouTube recommended 10/day, Facebook recommended 25/day."
+  },
+  {
+   "at": "2026-12-06T09:40:26.489Z",
+   "kind": "post",
+   "decision": "cancelled youtube dont-wanna-read at 2026-12-06T21:00:00Z",
+   "why": "no voiceover (the owner, 2026-12-06: voiceless ads don't work); replaced by a narrated ad"
+  },
+  {
+   "at": "2026-12-06T09:40:26.810Z",
+   "kind": "post",
+   "decision": "cancelled youtube same-textbook at 2026-12-07T01:30:00Z",
+   "why": "silent hook, only the demo reel talks (the owner, 2026-12-06: voiceless ads don't work); replaced by a narrated ad"
+  },
+  {
+   "at": "2026-12-06T09:40:27.130Z",
+   "kind": "post",
+   "decision": "cancelled facebook stock-market at 2026-12-06T23:30:00Z",
+   "why": "caption link had no utm tag (the owner, 2026-12-06: every link tagged per post); rescheduled with a tagged link"
+  },
+  {
+   "at": "2026-12-06T09:44:06.464Z",
+   "kind": "ad",
+   "decision": "queued the-essay-part-3b on TikTok, YouTube, Instagram, Facebook",
+   "why": "The Essay Part 3 already exists (path B: explain every page, the most-voted path) and was never posted; the owner asked to continue the series. Part 4 waits for real votes on Part 3."
+  },
+  {
+   "at": "2026-12-06T09:44:06.464Z",
+   "kind": "rule",
+   "decision": "only narrated ads are planned; 10 voiceless + 3 demo-only ads left out",
+   "why": "the owner, 2026-12-06: voiceless ads don't work"
+  },
+  {
+   "at": "2026-12-06T09:44:06.464Z",
+   "kind": "rule",
+   "decision": "every caption/description/comment link is /go?utm_source=<platform>(-<code>)",
+   "why": "the owner, 2026-12-06: the owner panel matches visits to posts by the code or by release time"
   }
  ]
 }
