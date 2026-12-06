@@ -105,7 +105,8 @@
    "top": 0.6,
    "untested": 0.25,
    "experiment": 0.15,
-   "note": "On since 2026-12-06 (owner said go): ~60% top-third ads, ~25% untested ads, ~15% experiments (one variable changed); the same file never runs twice on a platform within 14 days, a top ad may return after 10 days as a new variant. Ranking comes from social/ad-ranking.json (rank command)."
+   "note": "On since 2026-12-06 (owner said go). Since the owner asked to post every kind of ad each day (2026-12-06), lineup is on: each platform day is a proven top-third ad, a story-series part or trend explainer, and an experiment (a story/curiosity hook variant, else an untested ad from our best format), no format twice where avoidable; the top/untested/experiment shares are used only when lineup is off. The same file never runs twice on a platform within 14 days; a top ad may return after 10 days as a new variant.",
+   "lineup": true
   },
   "slot_groups": {
    "early_morning": [

@@ -374,7 +374,8 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
   const mixCfg = cfg.planner_mix;
   const variants = extra.variants || [];
   const info = Object.fromEntries((ranking?.tested || []).map((r) => [r.ad, r]));
-  const onPlatform = (id) => log.posts.some((p) => p.platform === platform && p.video === id) || (log.history_posts || []).some((h) => h.platform === platform && h.ad === id);
+  const onPlatform = (id) => log.posts.some((p) => p.platform === platform && p.video === id && !DEAD.has(p.status)) || (log.history_posts || []).some((h) => h.platform === platform && h.ad === id) ||
+    log.manual_history.exclusions.some((e) => e.ad === id && (e.platforms.includes(platform) || e.platforms.includes("all")));
   const familyOk = (a) => !familyRecently(log, platform, a.family, ads, cfg.family_cooldown_days);
   const available = (a) => a.eligible && !taken.has(a.id) && info[a.id]?.tier !== "retired" &&
     !postedRecently(log, platform, a.id, cfg.repost_cooldown_days) && familyOk(a);
@@ -432,6 +433,7 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
     taken.add(a.id);
   }
   if (extra.breakoutsOnly) return out;
+  if (mixCfg.lineup) return dailyLineup(log, ads, platform, n, rand, taken, extra, { out, fams, info, onPlatform, familyOk, available, pools, fmtScore, variants });
   while (out.length < n) {
     const r = rand();
     const bucket = r < mixCfg.top ? "top" : r < mixCfg.top + mixCfg.untested ? "untested" : "experiment";
@@ -468,6 +470,108 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
     fams.add(pick.family);
     taken.add(pick.id);
     out.push({ ad: pick, variant, bucket, pool: from });
+  }
+  return out;
+}
+
+// Daily lineup (config.planner_mix.lineup; the owner, 2026-12-06: "post every variation of ads during the day: one can
+// be the story, more experimental ads you think will do well"). Each platform's day is a set of roles instead of
+// random draws, so every day covers a proven ad, a story and an experiment, with no format twice where avoidable:
+//   1 post:  proven
+//   2 posts: proven, experiment
+//   3 posts: proven, story, experiment
+//   4+:      proven, story, experiment, experiment, untested, ...
+// proven     = a top-third ad (a new variant of it while the original rests), else middle, else untested
+// story      = a story-series part or a trend explainer (our two best formats), best score or format score first
+// experiment = a hook variant (story/curiosity hooks first, best-scoring parent formats first) where the original has
+//              already run here; else an untested ad from our best-scoring format; else a setting test on a tested ad
+const STORYISH = new Set(["story-series", "trend-explainer"]);
+function lineupRoles(n) {
+  const base = n <= 1 ? ["proven"] : n === 2 ? ["proven", "experiment"] : ["proven", "story", "experiment"];
+  const more = ["experiment", "untested", "story", "experiment", "untested"];
+  for (let i = 0; base.length < n; i++) base.push(more[i % more.length]);
+  return base;
+}
+function dailyLineup(log, ads, platform, n, rand, taken, extra, m) {
+  const { out, fams, info, onPlatform, familyOk, available, pools, fmtScore, variants } = m;
+  const alreadyCount = extra.alreadyCount || 0;
+  // posts already planned today and breakouts/queued/trend ads picked above fill roles first: a story-format one fills
+  // the story role, anything else the proven role
+  const roles = lineupRoles(alreadyCount + n);
+  for (const f of [...(extra.alreadyFormats || []).map((format) => ({ format })), ...out.map((o) => o.ad)]) {
+    const i = STORYISH.has(f.format) && roles.includes("story") ? roles.indexOf("story") : roles.includes("proven") ? roles.indexOf("proven") : 0;
+    roles.splice(i, 1);
+  }
+  const fmts = new Set([...(extra.alreadyFormats || []), ...out.map((o) => o.ad.format)]);
+  const fresh = (a) => !fams.has(a.family) && !out.some((o) => o.ad.id === a.id) && !taken.has(a.id);
+  const firstOf = (list) => list.find((a) => fresh(a) && !fmts.has(a.format)) || list.find(fresh);
+  const score = (a) => info[a.id]?.score ?? fmtScore(a);
+  // an ad that already ran on this platform comes back as a new variant when there is one, not the same file
+  const asNew = (a, pool) => {
+    if (onPlatform(a.id)) {
+      const v = usableVariants(log, platform, variants, a.id)[0];
+      if (v) return { ad: a, variant: v, pool: `${pool} (new variant; the original already ran here)` };
+    }
+    return { ad: a, variant: null, pool };
+  };
+  const variantOf = (cands, pool) => {
+    for (const a of cands) {
+      if (!fresh(a)) continue;
+      const v = usableVariants(log, platform, variants, a.id)[0];
+      if (v) return { ad: a, variant: v, pool };
+    }
+    return null;
+  };
+  const hookTest = () => {
+    const STY = { story: 2, curiosity: 2, question: 1, pov: 1 };
+    const cands = [];
+    for (const a of ads) {
+      if (!a.eligible || !fresh(a) || !familyOk(a) || info[a.id]?.tier === "retired" || !onPlatform(a.id)) continue;
+      for (const v of usableVariants(log, platform, variants, a.id)) {
+        if (v.change_type !== "hook") continue;
+        cands.push({ a, v, pri: (STY[v.hook_style] || 0) + fmtScore(a) + (info[a.id]?.score ?? 0) * 0.5 - (v.posts_count || 0) * 0.5 + rand() * 0.3 });
+      }
+    }
+    cands.sort((x, y) => Number(!fmts.has(y.a.format)) - Number(!fmts.has(x.a.format)) || y.pri - x.pri);
+    return cands.length ? { ad: cands[0].a, variant: cands[0].v, pool: `variant (hook test, ${cands[0].v.hook_style || "hook"})` } : null;
+  };
+  for (const role of roles) {
+    if (out.length >= n) break;
+    let got = null;
+    let bucket = role === "proven" ? "top" : role;
+    if (role === "proven") {
+      let a = firstOf(pools.top());
+      if (a) got = asNew(a, "top");
+      if (!got) got = variantOf(ads.filter((x) => x.eligible && familyOk(x) && info[x.id]?.tier === "top").sort((x, y) => score(y) - score(x)), "top-variant");
+      if (!got && (a = firstOf(pools.middle()))) got = asNew(a, "middle");
+      if (!got && (a = firstOf(pools.untested()))) { got = asNew(a, "untested"); bucket = "untested"; }
+    } else if (role === "story") {
+      const cands = ads.filter((x) => available(x) && STORYISH.has(x.format))
+        .sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || score(y) - score(x) + (rand() - 0.5) * 0.1);
+      const a = firstOf(cands);
+      if (a) got = asNew(a, `story (${a.format})`);
+      if (!got) got = variantOf(ads.filter((x) => x.eligible && familyOk(x) && STORYISH.has(x.format) && info[x.id]?.tier !== "retired").sort((x, y) => score(y) - score(x)), "story (new variant)");
+    } else if (role === "experiment") {
+      got = hookTest();
+      if (!got) {
+        // no hook test due here: an untested ad from our best-scoring format is the experiment
+        const a = firstOf(pools.untested().sort((x, y) => fmtScore(y) - fmtScore(x) + (rand() - 0.5) * 0.2));
+        if (a) { got = { ad: a, variant: null, pool: `untested (best format: ${a.format})` }; bucket = "untested"; }
+      }
+      if (!got) { const a = firstOf(pools.tested()); if (a) got = { ad: a, variant: null, pool: "tested (setting test)" }; }
+    } else {
+      const a = firstOf(pools.untested().sort((x, y) => fmtScore(y) - fmtScore(x) + (rand() - 0.5) * 0.4));
+      if (a) got = asNew(a, "untested");
+    }
+    if (!got) {
+      const a = firstOf(pools.tested()) || firstOf(pools.untested());
+      if (a) { got = asNew(a, "fallback"); bucket = info[a.id] ? "top" : "untested"; }
+    }
+    if (!got) break;
+    fams.add(got.ad.family);
+    taken.add(got.ad.id);
+    fmts.add(got.ad.format);
+    out.push({ ...got, bucket });
   }
   return out;
 }
@@ -589,7 +693,8 @@ async function cmdPlan(log, bank, allAds, ranking) {
     const trendAds = (tj.ads || []).filter((t) => trendAdOk(tj, t));
     const queued = breakoutsOnly ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && !(q.done || {})[platform]);
     const picks = useMix
-      ? chooseMix(log, ads, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued })
+      ? chooseMix(log, ads, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued,
+        alreadyCount: already.length, alreadyFormats: already.map((p) => allAds.find((a) => a.id === p.video)?.format).filter(Boolean) })
       : chooseVideos(log, ads, platform, need, rand, taken).map((ad) => ({ ad, bucket: null, pool: null }));
     if (breakoutsOnly && !picks.length) {
       results.push({ platform, skipped: "no breakout to push" });

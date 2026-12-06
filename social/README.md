@@ -53,9 +53,23 @@ and steps it up when 6+ scored posts average 1.2x or better.
 ## Which ad gets posted
 
 `rank` scores every past post of an ad against that platform's rolling average and splits the tested ads into thirds.
-The planner picks about 60% top third (top ads not yet on a platform first), 25% untested (formats that score best for
-us first) and 15% experiments, after breakouts, queued ads (`config.queued_ads`: a series part people are waiting for,
-an owner upload) and approved trend ads. Rules:
+After breakouts, queued ads (`config.queued_ads`: a series part people are waiting for, an owner upload) and approved
+trend ads, each platform's day is a lineup (`config.planner_mix.lineup`; the owner asked for every kind of ad each day):
+
+| Posts that day | Lineup |
+|---|---|
+| 1 | proven |
+| 2 | proven, experiment |
+| 3 | proven, story, experiment |
+| 4+ | proven, story, experiment, experiment, untested, ... |
+
+- proven: a top-third ad (top ads not yet on the platform first; a new variant of it while the original rests).
+- story: a story-series part or a trend explainer, our two best formats.
+- experiment: a hook variant where the original has already run there, story and curiosity hooks and the
+  best-scoring formats first; else an untested ad from our best-scoring format; else a setting test.
+- No format twice on a platform in a day where another one is available.
+
+With `lineup` off, the planner falls back to random draws: about 60% top third, 25% untested, 15% experiments. Rules:
 
 - Only ads with a voiceover are posted (`voice: narrated`); the owner found voiceless ads don't work.
 - No file runs twice on a platform within 14 days. A top ad may come back after 10 days as a new variant.
