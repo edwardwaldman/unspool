@@ -1,6 +1,7 @@
 # Build the voiceover from the take, word by word: keep the phrases below, close up the gaps inside a phrase,
 # short pauses between phrases (a longer one before each gut punch), then speed up without changing pitch.
-# Writes vo.wav (44.1 kHz) and wt.json (word timings in the final audio, which the captions use).
+# Writes vo.wav (44.1 kHz), voice-tight.mp3 (the same, kept in git) and wt.json (word timings in the final audio, which the captions use).
+#   cd brand/ads/the-text-part-3 && ../tools/.venv/bin/python edit.py 1.2
 import json, subprocess, sys, numpy as np, soundfile as sf
 SR = 44100; TEMPO = float(sys.argv[1]) if len(sys.argv) > 1 else 1.15
 W = [w for w in json.load(open("words-take.json"))["words"] if w.get("type") == "word"]
@@ -43,4 +44,5 @@ for text, pause in PLAN:
 y = np.concatenate(out); sf.write("vo-raw.wav", y, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "vo-raw.wav", "-filter:a", f"atempo={TEMPO}", "-ar", str(SR), "-ac", "1", "vo.wav"], check=True)
 json.dump({"tempo": TEMPO, "words": words}, open("wt.json", "w"))
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "vo.wav", "-b:a", "160k", "voice-tight.mp3"], check=True)  # the edited voice, kept in git (vo.wav is not)
 print("dur", round(len(y) / SR / TEMPO, 2))

@@ -143,7 +143,9 @@ for (let i = -10; i <= 10; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry
 box(2.2, 4.8, 0.3, M("#8a5a32"), 5.6, 2.4, -3.0, hall); box(0.8, 0.9, 0.32, M("#bfe6ff"), 5.6, 3.4, -2.98, hall); // classroom door
 const LX = -1.02; // your locker
 { const cav = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 4.1), M("#14202e")); cav.position.set(LX, 2.2, -2.895); hall.add(cav);
-  box(0.84, 0.05, 0.03, M("#8a96a3"), LX, 3.3, -2.88, hall); box(0.18, 0.5, 0.025, M("#e6402e"), LX - 0.2, 3.58, -2.885, hall); box(0.16, 0.44, 0.025, M("#2bb673"), LX + 0.02, 3.55, -2.885, hall); }
+  box(0.84, 0.05, 0.02, M("#8a96a3"), LX, 3.3, -2.89, hall); box(0.18, 0.5, 0.015, M("#e6402e"), LX - 0.2, 3.58, -2.891, hall); box(0.16, 0.44, 0.015, M("#2bb673"), LX + 0.02, 3.55, -2.891, hall); }
+const nbTex = canvasTex(256, 320, (g) => { g.fillStyle = "#2f6fd6"; g.fillRect(0, 0, 256, 320); g.fillStyle = "#fff"; g.fillRect(30, 70, 196, 90); g.fillStyle = "#111"; g.font = "800 34px Arc"; g.textAlign = "center"; g.fillText("CHEM", 128, 110); g.font = "800 26px Arc"; g.fillText("my notes", 128, 145); });
+{ const nb = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.78), new THREE.MeshBasicMaterial({ map: nbTex })); nb.position.set(LX + 0.04, 2.75, -2.888); nb.rotation.z = -0.06; hall.add(nb); }
 const lockerDoor = new THREE.Group(); lockerDoor.position.set(LX - 0.5, 0, -2.875); hall.add(lockerDoor);
 { const d = new THREE.Mesh(new THREE.BoxGeometry(0.98, 4.3, 0.04), lockMat); d.position.set(0.49, 2.2, 0.02); d.castShadow = true; lockerDoor.add(d); }
 
@@ -225,8 +227,8 @@ const drawUpload = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#081
   g.fillStyle = "#f4f4ea"; g.font = "800 30px Arc"; g.fillText("unspool.cc", 26, 70); g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.roundRect(22, 120, 316, 150, 18); g.fill();
   g.fillStyle = "#f4f1e8"; g.fillRect(44, 146, 54, 76); g.fillStyle = "#cfcabd"; for (let i = 0; i < 6; i++) g.fillRect(50, 158 + i * 10, 40, 4); g.fillStyle = "#f4f4ea"; g.font = "700 24px Arc"; g.fillText("Photo · p. 212", 112, 180); g.fillStyle = "#9aa"; g.font = "700 20px Arc"; g.fillText("your chem textbook", 112, 212);
   g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(22, 320, 316, 14); g.fillStyle = "#b6f24a"; g.fillRect(22, 320, 316 * clamp(k * 1.25), 14);
-  g.fillStyle = "#f4f4ea"; g.font = "700 23px Arc"; g.fillText(k > 0.8 ? "12 reels ready ✓" : "Turning your photo into reels…", 22, 380);
-  g.textAlign = "center"; g.fillStyle = "#b6f24a"; g.font = "800 120px Arc"; g.fillText(String(Math.min(12, Math.floor(clamp(k * 1.25) * 12))), 180, 560); g.font = "800 34px Arc"; g.fillText("REELS", 180, 610); g.textAlign = "left"; phoneTex.needsUpdate = true; };
+  g.fillStyle = "#f4f4ea"; g.font = "800 30px Arc"; if (k > 0.8) g.fillText("12 reels ready ✓", 22, 388); else { g.fillText("Turning your photo", 22, 388); g.fillText("into reels…", 22, 426); }
+  g.textAlign = "center"; g.fillStyle = "#b6f24a"; g.font = "800 120px Arc"; g.fillText(String(Math.min(12, Math.floor(clamp(k * 1.25) * 12))), 180, 580); g.font = "800 34px Arc"; g.fillText("REELS", 180, 630); g.textAlign = "left"; phoneTex.needsUpdate = true; };
 // lock screen with a notification
 const drawLock = (time, who, msg, col, k = 1) => { const { g } = phoneTex.userData; const gr = g.createLinearGradient(0, 0, 0, 740); gr.addColorStop(0, "#3a1f3a"); gr.addColorStop(1, "#1b1f3a"); g.fillStyle = gr; g.fillRect(0, 0, 360, 740);
   g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "800 92px Arc"; g.fillText(time, 180, 180); g.font = "700 22px Arc"; g.fillText("Thursday", 180, 216);
@@ -235,7 +237,7 @@ const drawLock = (time, who, msg, col, k = 1) => { const { g } = phoneTex.userDa
   phoneTex.needsUpdate = true; };
 const phone = new THREE.Group(); { box(0.95, 1.9, 0.09, M("#111", { roughness: 0.3 }), 0, 0, 0, phone); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.78), new THREE.MeshBasicMaterial({ map: phoneTex })); s.position.z = 0.05; phone.add(s); }
 const yphone = new THREE.Group(); { box(0.4, 0.8, 0.05, M("#111", { roughness: 0.3 }), 0, 0, 0, yphone); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.74), new THREE.MeshBasicMaterial({ map: phoneTex })); s.position.z = 0.03; yphone.add(s); }
-const jphone = new THREE.Group(); box(0.4, 0.8, 0.05, M("#111", { roughness: 0.3 }), 0, 0, 0, jphone); box(0.36, 0.72, 0.01, M("#dfe9ff", { emissive: "#9fb8ff", emissiveIntensity: 0.6 }), 0, 0, 0.03, jphone);
+const jphone = new THREE.Group(); box(0.4, 0.8, 0.05, M("#111", { roughness: 0.3 }), 0, 0, 0, jphone); box(0.36, 0.72, 0.01, M("#3a5a9a", { emissive: "#6f8fd8", emissiveIntensity: 0.45 }), 0, 0, 0.03, jphone);
 
 // sign for the end card
 const signTex = canvasTex(640, 400, (g) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, 640, 400); g.strokeStyle = "#08110e"; g.lineWidth = 14; g.strokeRect(7, 7, 626, 386); g.textAlign = "center"; g.fillStyle = "#3a3a3a"; g.font = "800 44px Arc"; g.fillText("Made with", 320, 100);
@@ -251,22 +253,22 @@ const classroom = (who = []) => { // the exam room: everyone seated behind a des
   for (const [P, x, z] of seats) { sit(P, true); put(P, cls, x, z, 0); P.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); P.setFace("neutral"); } };
 const SC = {
   poll(lt) { // PREVIOUSLY (blurred): the end of Part 2, Jake and Mia waiting at your locker
-    sit(JAKE, false); sit(GF, false); put(JAKE, hall, 0.9, -1.7, -0.3); put(GF, hall, 2.1, -2.0, -0.45); JAKE.setFace("worried"); GF.setFace("worried");
-    JAKE.pose({ la: [0, 0.3], ra: [0, -0.3], headTilt: 0.1 }); GF.pose({ la: [-0.5, 0.2], ra: [-0.5, -0.2], headTilt: 0.12 }); lockerDoor.rotation.y = -1.9;
-    sit(YOU, false); put(YOU, hall, -0.9, -1.9, Math.PI); YOU.setFace("neutral");
+    sit(JAKE, false); sit(GF, false); put(JAKE, hall, 0.9, -1.7, -0.3); put(GF, hall, 1.95, -2.1, -0.45); JAKE.setFace("worried"); GF.setFace("worried");
+    JAKE.pose({ la: [0, 0.3], ra: [0, -0.3], headTilt: 0.1 }); GF.pose({ la: [-0.5, 0.2], ra: [-0.5, -0.2], headTilt: 0.12 }); lockerDoor.rotation.y = -1.05;
+    sit(YOU, false); put(YOU, hall, -0.45, -1.9, Math.PI); YOU.setFace("neutral");
     drift(lt / 1.55, v3(0.9, 3.9, 8.0), v3(0.7, 3.7, 7.2), v3(0.4, 2.6, -1.6), v3(0.4, 2.6, -1.6), 44); return hall; },
   locker(lt) { // you shut your locker and walk right past him; Jake holds his phone out: "bro?"
-    const shut = ease((lt - 0.2) / 0.22); lockerDoor.rotation.y = -1.9 * (1 - shut);
+    const shut = ease((lt - 0.2) / 0.22); lockerDoor.rotation.y = -1.05 * (1 - shut);
     sit(YOU, false); sit(JAKE, false); sit(GF, false);
     const wk = clamp((lt - 1.1) / 1.25); // walking from 2.65 s
-    if (lt < 0.75) { put(YOU, hall, -0.9, -1.9, Math.PI); YOU.pose({ ra: [-1.3 + shut * 1.3, -0.1] }); YOU.setFace("determined"); }
-    else if (lt < 1.1) { put(YOU, hall, -0.9, mix(-1.9, -1.0, ease((lt - 0.75) / 0.35)), mix(Math.PI, Math.PI / 2, ease((lt - 0.75) / 0.3))); YOU.setFace("determined"); walk(YOU, lt, 0.6); }
-    else { put(YOU, hall, mix(-0.9, 4.6, wk), mix(-1.0, -0.4, wk), Math.PI / 2 - 0.15); YOU.setFace("determined"); walk(YOU, lt); YOU.head.rotation.y = 0.35; }
-    const follow = clamp((mix(-0.9, 4.6, wk) - 0.9) / 2.5);
+    if (lt < 0.75) { put(YOU, hall, -0.45, -1.9, Math.PI); YOU.pose({ ra: [-1.3 + shut * 1.3, -0.1] }); YOU.setFace("determined"); }
+    else if (lt < 1.1) { put(YOU, hall, -0.45, mix(-1.9, -1.0, ease((lt - 0.75) / 0.35)), mix(Math.PI, Math.PI / 2, ease((lt - 0.75) / 0.3))); YOU.setFace("determined"); walk(YOU, lt, 0.6); }
+    else { put(YOU, hall, mix(-0.45, 4.6, wk), mix(-1.0, -0.4, wk), Math.PI / 2 - 0.15); YOU.setFace("determined"); walk(YOU, lt); YOU.head.rotation.y = 0.35; }
+    const follow = clamp((mix(-0.45, 4.6, wk) - 0.9) / 2.5);
     put(JAKE, hall, 0.9, -1.7, mix(-1.1, 0.5, ease(follow))); JAKE.setFace(lt > 1.6 ? "shock" : "worried"); JAKE.pose({ ra: [-1.35, -0.1], la: [0, 0.1], headTurn: 0.35 * follow, headTilt: 0.1 });
     JAKE.g.add(jphone); jphone.position.set(0.7, 2.12, 1.16); jphone.rotation.set(0.15, 0, 0);
-    put(GF, hall, 2.1, -2.2, -0.5 + 0.9 * ease(follow)); GF.setFace("worried"); GF.pose({ la: [-0.5, 0.2], ra: [-0.5, -0.2], headTilt: 0.1 });
-    drift(lt / 2.3, v3(0.3, 3.8, 8.8), v3(0.9, 3.7, 8.2), v3(0.3, 2.4, -1.6), v3(1.1, 2.5, -1.4), 44); return hall; },
+    put(GF, hall, 1.95, -2.2, -0.5 + 0.9 * ease(follow)); GF.setFace("worried"); GF.pose({ la: [-0.5, 0.2], ra: [-0.5, -0.2], headTilt: 0.1 });
+    drift(lt / 2.3, v3(-0.5, 3.8, 9.2), v3(1.0, 3.7, 8.4), v3(-0.4, 2.4, -1.6), v3(1.2, 2.5, -1.4), 44); return hall; },
   nonotes(lt) { // Jake alone at the lockers, texting you: no notes, not one page
     sit(JAKE, false); put(JAKE, hall, 0.9, -1.8, -0.15); JAKE.setFace(lt > 0.8 ? "cry" : "worried");
     JAKE.pose({ ra: [-1.25, 0.35], la: [-1.15, -0.25], headTilt: 0.08 }); JAKE.head.rotation.x = 0.28; JAKE.g.add(jphone); jphone.position.set(0.12, 2.15, 0.95); jphone.rotation.set(-0.7, 0.1, 0);
@@ -290,13 +292,13 @@ const SC = {
       else if (t < 12.3) drawUpload(clamp((t - SNAP - 0.3) / 0.65));
       else drawPhone(clamp((t - 12.3) / 1.3));
       glow.intensity = t > SNAP && t < SNAP + 0.3 ? 9 : 3; glow.position.set(0.55, 2.95, 2.0);
-      const k = (lt - 0.75) / 2.61; cam(v3(0.75, 3.05, 5.3 - k * 0.35), v3(0.55, 2.82, 1.2), 38); }
+      const k = (lt - 0.75) / 2.61; cam(v3(0.7, 3.0, 6.45 - k * 0.3), v3(0.55, 2.47, 1.2), 38); }
     return room; },
   bus(lt) { // you watched them on the bus
-    sit(YOU, true); put(YOU, bus, 0.4, -0.85, 0); YOU.setFace(lt > 0.4 ? "grin" : "happy"); YOU.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3], headTilt: Math.sin(lt * 9) * 0.02 }); YOU.head.rotation.x = 0.32;
+    sit(YOU, true); put(YOU, bus, 0.4, -0.85, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3], headTilt: Math.sin(lt * 9) * 0.02 }); YOU.head.rotation.x = 0.32;
     YOU.g.add(yphone); yphone.position.set(0, 1.9, 0.95); yphone.rotation.set(-1.0, Math.PI, 0); drawPhone(clamp((lt + 1.6) / 2.4));
     busGlow.intensity = 4; busGlow.position.set(0.4, 2.3, 0.4); sceneryTex.offset.x = (13.41 + lt) * 0.35;
-    const bob = Math.sin(lt * 13) * 0.02; cam(v3(1.6 - lt * 0.1, 3.4 + bob, 4.4 - lt * 0.2), v3(0.4, 2.6 + bob, -0.9), 40); return bus; },
+    const bob = Math.sin(lt * 13) * 0.02; cam(v3(2.0 - lt * 0.15, 3.6 + bob, 6.5 - lt * 0.3), v3(0.5, 2.7 + bob, -1.0), 40); return bus; },
   grades(lt) { // lunch: grades are up. You get an A.
     sit(YOU, false); put(YOU, hall, -0.4, -1.6, 0.12); const a = 14.57 + lt > 15.72; YOU.setFace(a ? "grin" : "neutral");
     YOU.pose({ ra: [-1.25, 0.4], la: a ? [-2.9, 0.3] : [0, 0.08], headTilt: a ? -0.06 : 0.12 }); YOU.head.rotation.x = a ? 0 : 0.3;
@@ -313,7 +315,7 @@ const SC = {
     const k = ease(lt / 2.6); cam(v3(-0.1, 3.6, 3.9 - k * 0.9), v3(-0.25, 2.95, -1.4), 36); return hall; },
   choice(lt) { // you in the hallway; Mia waiting by the lockers
     sit(YOU, false); sit(GF, false); put(GF, hall, -1.5, -2.3, 0.4); GF.setFace("worried"); GF.pose({ la: [-0.7, 0.45], ra: [-0.7, -0.45], headTilt: 0.12 });
-    put(YOU, hall, 1.1, -0.2, -0.25 + Math.sin(lt * 1.2) * 0.1); YOU.setFace(lt > 0.9 ? "determined" : "neutral"); YOU.pose({ ra: [-1.0, 0.2], headTurn: -0.3 });
+    put(YOU, hall, 0.85, -0.2, -0.25 + Math.sin(lt * 1.2) * 0.1); YOU.setFace(lt > 0.9 ? "determined" : "neutral"); YOU.pose({ ra: [-1.0, 0.2], headTurn: -0.3 });
     YOU.g.add(yphone); yphone.position.set(0.1, 2.0, 0.75); yphone.rotation.set(-0.5, 0, 0); drawLock("12:42", "Mia ❤️", "can we talk?\ni made a mistake 💔", "#e86a92", 1);
     drift(lt / 2.16, v3(0.6, 3.8, 7.6), v3(0.4, 3.7, 6.6), v3(-0.1, 2.5, -1.2), v3(-0.1, 2.6, -1.2), 44); return hall; },
   end(lt) { // you hold up the sign
@@ -376,9 +378,9 @@ window.renderAt = (t) => {
     if (t > SNAP + 0.1) { const a = clamp((t - SNAP - 0.1) / 0.25), lg = t >= 12.44 && t < 13.2 ? 1 + 0.12 * Math.sin(clamp((t - 12.44) / 0.76) * Math.PI) : 1;
       h += `<div style="position:absolute;left:0;right:0;top:46px;text-align:center;opacity:${a}"><span style="display:inline-block;transform:scale(${lg});background:#b6f24a;color:#08110e;font:800 40px Arc;padding:6px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span><span style="margin-left:14px;color:#fff;font:800 26px Arc;-webkit-text-stroke:5px #000;paint-order:stroke fill">PHOTO → REELS</span></div>`; }
   }
-  if (name === "grades") { h += tag("LUNCH · GRADES ARE UP", lt, "#ffd23f", "#111", 70); if (t > 15.72) h += gradeCard("YOU", "A", "#1d9e4a", clamp((t - 15.72) / 0.22), "✓ every question"); }
+  if (name === "grades") { h += tag("LUNCH · GRADES ARE UP", lt, "#ffd23f", "#111", 70); if (t > 15.72) h += gradeCard("YOU", "A", "#1d9e4a", clamp((t - 15.72) / 0.22), "great work!"); else if (lt > 0.3) h += notif("School portal", "chem final grades are posted", "#2bb673", clamp((lt - 0.3) / 0.25), 160); }
   if (name === "jaked" && t > 16.92) h += gradeCard("JAKE", "D", "#e33", clamp((t - 16.92) / 0.22), "see me after class");
-  if (name === "text" && t > 17.95) h += notif("Mia ❤️", "can we talk? i made a mistake 💔", "#e86a92", clamp((t - 17.95) / 0.25), 150);
+  if (name === "text" && t > 17.95) h += notif("Mia ❤️", "can we talk? i made a mistake", "#e86a92", clamp((t - 17.95) / 0.25), 150);
   if (name === "choice") {
     h += `<div style="position:absolute;left:80px;right:80px;top:190px">${pick("A", "HEAR HER OUT", "#2bb673", false, clamp((t - 20.136) / 0.25), 36)}${pick("B", "LEAVE HER ON READ", "#e6402e", false, clamp((t - 21.067) / 0.25), 36)}</div>`;
     if (t > 21.55) h += `<div style="position:absolute;left:0;right:0;top:425px;text-align:center;color:#fff;font:800 42px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - 21.55) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`;
@@ -388,7 +390,7 @@ window.renderAt = (t) => {
   if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 4</div>`;
   ov.innerHTML = h;
   if (name === "bus") { // the reels on your phone, big enough to read
-    const k = clamp(lt / 0.2); const box2 = document.createElement("div"); box2.style.cssText = `position:absolute;right:58px;top:150px;width:196px;height:403px;border-radius:30px;background:#000;border:5px solid #2a2a2a;box-shadow:0 16px 40px rgba(0,0,0,.55);overflow:hidden;transform:rotate(4deg) scale(${0.7 + 0.3 * outBack(k)});opacity:${clamp(k * 3)}`;
+    const k = clamp(lt / 0.2); const box2 = document.createElement("div"); box2.style.cssText = `position:absolute;right:52px;top:120px;width:228px;height:469px;border-radius:30px;background:#000;border:5px solid #2a2a2a;box-shadow:0 16px 40px rgba(0,0,0,.55);overflow:hidden;transform:rotate(4deg) scale(${0.7 + 0.3 * outBack(k)});opacity:${clamp(k * 3)}`;
     const cv = phoneTex.userData.c; cv.style.cssText = "width:100%;height:100%;display:block"; box2.appendChild(cv); ov.appendChild(box2); }
 };
 window.renderAt(0); setTimeout(() => (window.ready = true), 80);
