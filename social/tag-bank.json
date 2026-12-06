@@ -7,7 +7,7 @@
  "method": "Collected study-niche short videos posted 2026-11-06..2026-12-06 from third-party trackers read via Exa web_fetch/search on 2026-12-06: darkugc.com (per-video, labels TikTok/Instagram, gives id, views, date, caption), gethandler.ai outliers and tokranks.com (TikTok), monroe.app brand libraries (Studley AI, Solvely, Gauth, Turbo AI; platform not labelled per row, TikTok inferred from numeric share count), vidIQ channel upload lists and viralshooter.com (YouTube). Views are the number the tracker published (Monroe abbreviates, e.g. 762K -> 762000). Popularity thresholds: TikTok >=50K, Instagram >=50K, YouTube Shorts >=10K. Videos with no hashtags were skipped. Tags lowercased, '#' removed. A tag is kept per platform when it appears on >=3 distinct videos from >=2 distinct creators (Instagram: >=2 videos from >=2 creators because only 9 videos); tags with creator_count 2 carry a flag; tags reaching the video count from one creator only are listed in single_creator_tags_not_kept. fyp/foryou/foryoupage/viral/xyzbca/fypshi variants go to excluded_generic. #shorts/#shortsfeed/#youtubeshorts are format tags and left in the bank. Sorted by video_count desc then total_views desc. creator_count is reported because some creators post many videos. Big caveat: much of the TikTok/IG sample is study-app creator UGC (often sponsored), because that is what these trackers index.",
  "platforms": {
   "tiktok": {
-   "videos_checked": 24,
+   "videos_checked": 37,
    "distinct_creators": 16,
    "tags": [
     {
@@ -106,10 +106,10 @@
       }
      ],
      "use_in_posts": true,
-     "organic_video_count": 1,
-     "organic_creator_count": 1,
-     "organic_views": 53900,
-     "organic_support": false
+     "organic_video_count": 8,
+     "organic_creator_count": 6,
+     "organic_views": 1603500,
+     "organic_support": true
     },
     {
      "tag": "studytips",
@@ -199,9 +199,9 @@
       }
      ],
      "use_in_posts": true,
-     "organic_video_count": 0,
-     "organic_creator_count": 0,
-     "organic_views": 0,
+     "organic_video_count": 1,
+     "organic_creator_count": 1,
+     "organic_views": 1900000,
      "organic_support": false
     },
     {
@@ -260,9 +260,9 @@
       }
      ],
      "use_in_posts": true,
-     "organic_video_count": 0,
-     "organic_creator_count": 0,
-     "organic_views": 0,
+     "organic_video_count": 2,
+     "organic_creator_count": 2,
+     "organic_views": 2321000,
      "organic_support": false
     },
     {
@@ -321,10 +321,10 @@
       }
      ],
      "use_in_posts": true,
-     "organic_video_count": 0,
-     "organic_creator_count": 0,
-     "organic_views": 0,
-     "organic_support": false
+     "organic_video_count": 3,
+     "organic_creator_count": 3,
+     "organic_views": 2516600,
+     "organic_support": true
     },
     {
      "tag": "biology",
@@ -583,9 +583,9 @@
      ],
      "flag": "only 2 distinct creators",
      "use_in_posts": true,
-     "organic_video_count": 0,
-     "organic_creator_count": 0,
-     "organic_views": 0,
+     "organic_video_count": 1,
+     "organic_creator_count": 1,
+     "organic_views": 503000,
      "organic_support": false
     },
     {
@@ -870,11 +870,33 @@
    ],
    "status": "ok",
    "notes": "24 videos / 16 creators. 6 videos come from trackers that label the platform as TikTok (darkugc, gethandler, tokranks); 18 come from Monroe brand libraries where TikTok is INFERRED (numeric share count) - flagged per video in platform_basis. Only 2 videos have a real TikTok URL (darkugc gives creator+id); Monroe/Handler/tokranks give no video id, so url is null. Direct tiktok.com fetches via Exa timed out. Most of the sample is creator posts for study apps (Studley, Solvely, Gauth, Turbo, Gizmo), i.e. likely sponsored UGC; 4 videos are German/Spanish. Threshold: >=50K views; tag kept if on >=3 videos from >=2 distinct creators (flag added when only 2).",
-   "organic_videos": 1,
-   "sponsored_or_ad_excluded": 23,
-   "organic_videos_with_url": 0,
-   "organic_tags_not_in_bank": [],
-   "posting_note": "Only 1 of 24 sources is organic, so no TikTok tag has organic support yet. The posting tags are kept (they are among the biggest study tags on TikTok by Ayrshare tag volume, see social/tag-research/) until an organic sample of 30+ videos replaces them."
+   "organic_videos": 13,
+   "sponsored_or_ad_excluded": 24,
+   "organic_videos_with_url": 5,
+   "organic_tags_not_in_bank": [
+    {
+     "tag": "studymotivation",
+     "organic_video_count": 5,
+     "organic_creator_count": 3,
+     "organic_views": 1007000
+    },
+    {
+     "tag": "studywithme",
+     "organic_video_count": 3,
+     "organic_creator_count": 3,
+     "organic_views": 2134000
+    }
+   ],
+   "posting_note": "13 of 37 sources are organic (12 from an organic-only sample on 2026-12-06, see social/tag-research/tiktok-organic-2026-12-06.json, plus 1 earlier); the other 24 are sponsored or self-promotion and are not counted. Organic support (3+ videos, 2+ creators): studytok 8/6, studymotivation 5/3, studying 3/3, studywithme 3/3. Fewer than 30 organic sources, so the posting tags are kept as they were; studymotivation is the first candidate to add once a bigger organic sample confirms it.",
+   "organic_sample": {
+    "checked_on": "2026-12-06",
+    "window": "2026-11-06..2026-12-06",
+    "min_views": 50000,
+    "organic_videos_found": 12,
+    "target": 30,
+    "result": "target not met",
+    "why": "most popular study videos trackers surface in this window are brand UGC, or have no checkable date; tiktok.com itself is blocked here"
+   }
   },
   "youtube": {
    "videos_checked": 70,
@@ -4558,6 +4580,249 @@
    "url_note": "built from tracker's Instagram shortcode; tracker says 'Instagram video'",
    "organic": false,
    "organic_basis": "darkugc.com files it in an app brand's creator (UGC) collection"
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": "https://www.tiktok.com/@pinkglamour01/video/7713991001995611422",
+   "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+   "creator": "pinkglamour01",
+   "views": 154000,
+   "views_as_published": "154K",
+   "posted": "2026-11-30",
+   "posted_basis": "decoded from the TikTok video ID (ContentScout gives no date)",
+   "tags": [
+    "studymotivation",
+    "finalsweek",
+    "studywithme",
+    "academicweapon"
+   ],
+   "organic": true,
+   "organic_basis": "Student study-motivation post; no product, brand tag or #ad in caption; not found in any brand UGC library checked."
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": "https://www.tiktok.com/@susan_mbb/video/7714251081638776103",
+   "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+   "creator": "susan_mbb",
+   "views": 503000,
+   "views_as_published": "503K",
+   "posted": "2026-12-01",
+   "posted_basis": "decoded from the TikTok video ID",
+   "tags": [
+    "student",
+    "lockin",
+    "studytok",
+    "studymotivation",
+    "grades"
+   ],
+   "organic": true,
+   "organic_basis": "Personal student post; caption promotes nothing; no brand/app hashtag; not in brand libraries checked."
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": "https://www.tiktok.com/@addisensaunders/video/7705129621552975135",
+   "source_page": "https://contentscout.co/es/tendencias/tiktok/education/ ; https://overshot.io/video/7705129621552975135",
+   "creator": "addisensaunders",
+   "views": 1900000,
+   "views_as_published": "1.9M",
+   "posted": "2026-11-06",
+   "posted_basis": "Overshot says 'Posted Nov 6, 2026'; matches the video ID (2026-11-06 18:38 UTC)",
+   "tags": [
+    "studywithme",
+    "study",
+    "studying",
+    "studytips",
+    "studytime"
+   ],
+   "organic": true,
+   "organic_basis": "Overshot labels it 'Not selling anything / No product promoted' (a Bloom Nutrition can on the desk is noted as incidental). Pre-dental student, DAT prep."
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": "https://www.tiktok.com/@theresonly_one_tessa/video/7711484036400680213",
+   "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+   "creator": "theresonly_one_tessa",
+   "views": 421000,
+   "views_as_published": "421K",
+   "posted": "2026-11-23",
+   "posted_basis": "decoded from the TikTok video ID",
+   "tags": [
+    "study",
+    "studytok",
+    "studying",
+    "chemistry"
+   ],
+   "organic": true,
+   "organic_basis": "Study time-lapse; caption promotes nothing; no brand/app hashtag."
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": "https://www.tiktok.com/@realreyannaa/video/7714106017268665613",
+   "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+   "creator": "realreyannaa",
+   "views": 80000,
+   "views_as_published": "80K",
+   "posted": "2026-11-30",
+   "posted_basis": "decoded from the TikTok video ID",
+   "tags": [
+    "reyannagrwm",
+    "studywithme",
+    "schoollife",
+    "studytok",
+    "fypviral"
+   ],
+   "organic": true,
+   "organic_basis": "Caption promotes nothing. Caveat: beauty/GRWM creator (1.5M followers) who does paid posts on other videos (#dunkinpartner Oct 23, MEDIHEAL Oct 7 per tokgauge); this one has no partner tag. #reyannagrwm is her own series tag."
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": "https://www.tiktok.com/@aprilstudies/video/7711165896017956109",
+   "source_page": "https://tokgauge.com/@aprilstudies/video/7711165896017956109 ; https://tokgauge.com/@aprilstudies",
+   "creator": "aprilstudies",
+   "views": 158800,
+   "views_as_published": "158.8K",
+   "posted": "2026-11-23",
+   "posted_basis": "tokgauge clip page 'Nov 23, 2026' (ID decodes to 2026-11-23 01:01 UTC)",
+   "tags": [
+    "thanksgivingbreak"
+   ],
+   "organic": false,
+   "organic_basis": "Not counted: the account sells its own study notes and this went up on the first day of its sale ('Follow for more notes!!'), so it reads as self-promotion."
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": null,
+   "source_page": "https://tokgauge.com/@studyingwithshrisha",
+   "creator": "studyingwithshrisha",
+   "views": 67200,
+   "views_as_published": "67.2K",
+   "posted": "2026-12-03",
+   "posted_basis": "tokgauge 'Engagement per clip' table (card updated Dec 5, 2026); tokgauge gives no clip ID/URL",
+   "tags": [
+    "studyingwithshrisha",
+    "utaustin",
+    "studytok",
+    "studymotivation",
+    "discipline"
+   ],
+   "organic": true,
+   "organic_basis": "UT Austin college student; caption promotes only her own account. #studyingwithshrisha is her own name tag. Same creator's Dec 3 #DysonPartner post was excluded (see excluded_sponsored).",
+   "url_note": "tokgauge gives date and views per clip but no clip id"
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": null,
+   "source_page": "https://tokgauge.com/@studyingwithshrisha",
+   "creator": "studyingwithshrisha",
+   "views": 146700,
+   "views_as_published": "146.7K",
+   "posted": "2026-12-03",
+   "posted_basis": "tokgauge 'Engagement per clip' table (card updated Dec 5, 2026); tokgauge gives no clip ID/URL",
+   "tags": [
+    "studyingwithshrisha",
+    "utaustin",
+    "studytok",
+    "studymotivation",
+    "discipline"
+   ],
+   "organic": true,
+   "organic_basis": "UT Austin college student; caption promotes only her own account. #studyingwithshrisha is her own name tag. Same creator's Dec 3 #DysonPartner post was excluded (see excluded_sponsored).",
+   "url_note": "tokgauge gives date and views per clip but no clip id"
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": null,
+   "source_page": "https://tokgauge.com/@studyingwithshrisha",
+   "creator": "studyingwithshrisha",
+   "views": 136100,
+   "views_as_published": "136.1K",
+   "posted": "2026-11-29",
+   "posted_basis": "tokgauge 'Engagement per clip' table (card updated Dec 5, 2026); tokgauge gives no clip ID/URL",
+   "tags": [
+    "studyingwithshrisha",
+    "utaustin",
+    "studytok",
+    "studymotivation",
+    "discipline"
+   ],
+   "organic": true,
+   "organic_basis": "UT Austin college student; caption promotes only her own account. #studyingwithshrisha is her own name tag. Same creator's Dec 3 #DysonPartner post was excluded (see excluded_sponsored).",
+   "url_note": "tokgauge gives date and views per clip but no clip id"
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": null,
+   "source_page": "https://tokgauge.com/@miapaladini",
+   "creator": "miapaladini",
+   "views": 118100,
+   "views_as_published": "118.1K",
+   "posted": "2026-11-22",
+   "posted_basis": "tokgauge per-clip table (card updated Nov 25, 2026)",
+   "tags": [],
+   "organic": true,
+   "organic_basis": "Law-student creator; the visible caption promotes nothing (bio links her own templates, not mentioned here). Off the core study niche (law-school student life).",
+   "url_note": "tokgauge gives date and views per clip but no clip id"
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": null,
+   "source_page": "https://tokgauge.com/@otai_studyy",
+   "creator": "otai_studyy",
+   "views": 195600,
+   "views_as_published": "195.6K",
+   "posted": "2026-11-20",
+   "posted_basis": "tokgauge per-clip table (card updated Nov 25, 2026)",
+   "tags": [
+    "studytok",
+    "timelapse",
+    "fyp",
+    "studying",
+    "勉強"
+   ],
+   "organic": true,
+   "organic_basis": "Study time-lapse; caption promotes nothing. Caveats: Tokyo-based (not US); the account ran #ad FocusFlight (Oct 23) and ThetaWave AI (Oct 28) posts outside the window.",
+   "url_note": "tokgauge gives date and views per clip but no clip id"
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": null,
+   "source_page": "https://tokgauge.com/@otai_studyy",
+   "creator": "otai_studyy",
+   "views": 1000000,
+   "views_as_published": "1M",
+   "posted": "2026-11-13",
+   "posted_basis": "tokgauge per-clip table (card updated Nov 25, 2026)",
+   "tags": [],
+   "organic": true,
+   "organic_basis": "Same as above: study time-lapse, no product in caption; Tokyo-based.",
+   "url_note": "tokgauge gives date and views per clip but no clip id"
+  },
+  {
+   "platform": "tiktok",
+   "checked": "2026-12-06",
+   "url": null,
+   "source_page": "https://tokgauge.com/@liftingenius",
+   "creator": "liftingenius",
+   "views": 70400,
+   "views_as_published": "70.4K",
+   "posted": "2026-11-20",
+   "posted_basis": "tokgauge per-clip table (card updated Nov 27, 2026)",
+   "tags": [],
+   "organic": true,
+   "organic_basis": "Biology-major student explaining his own study method; visible caption promotes nothing.",
+   "url_note": "tokgauge gives date and views per clip but no clip id"
   }
  ],
  "unassigned_platform_not_counted": [

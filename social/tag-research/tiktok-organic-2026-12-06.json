@@ -1,0 +1,557 @@
+{
+  "checked_on": "2026-12-06",
+  "window": {
+    "from": "2026-11-06",
+    "to": "2026-12-06",
+    "popular_threshold_views": 50000,
+    "threshold_lowered": false
+  },
+  "method": "Searched with Exa (web_search_exa / web_fetch_exa) across third-party TikTok trackers: ContentScout trending (ES page has real TikTok links), tokgauge creator and clip pages, Overshot video pages ('Not selling anything' label), gondola post and creator pages, plus brand UGC libraries (Monroe, DarkUGC, Handler, Overshot product labels, ViralAnatomy) to screen out sponsored posts. Kept posts dated 2026-11-06 to 2026-12-06 with 50K+ views, a study/exam/student topic, and no #ad/#partner/brand or app hashtag, no product pitch in the caption, and not in a brand library. Dates come from the tracker; where it gave none, they were decoded from the TikTok video ID (upper 32 bits = Unix time), which matched tracker dates in every case checked. Views are as published by the source on its last refresh (Nov 22 to Dec 5), so they are not like-for-like. Tags are lowercase without '#', exactly as visible; cut-off or garbled tags are left out and flagged.",
+  "videos": [
+    {
+      "url": "https://www.tiktok.com/@pinkglamour01/video/7713991001995611422",
+      "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+      "creator": "pinkglamour01",
+      "views": "154K",
+      "posted": "2026-11-30",
+      "posted_basis": "decoded from the TikTok video ID (ContentScout gives no date)",
+      "caption": "almost Christmas break but that means locking in extra harddd ☕️📖 #studymotivation #finalsweek #studywithme #academicweapon",
+      "tags": [
+        "studymotivation",
+        "finalsweek",
+        "studywithme",
+        "academicweapon"
+      ],
+      "organic_basis": "Student study-motivation post; no product, brand tag or #ad in caption; not found in any brand UGC library checked.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 154000
+    },
+    {
+      "url": "https://www.tiktok.com/@susan_mbb/video/7714251081638776103",
+      "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+      "creator": "susan_mbb",
+      "views": "503K",
+      "posted": "2026-12-01",
+      "posted_basis": "decoded from the TikTok video ID",
+      "caption": "May the odds really be in our favor🫩 #student #lockin #studytok #studymotivation #grades",
+      "tags": [
+        "student",
+        "lockin",
+        "studytok",
+        "studymotivation",
+        "grades"
+      ],
+      "organic_basis": "Personal student post; caption promotes nothing; no brand/app hashtag; not in brand libraries checked.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 503000
+    },
+    {
+      "url": "https://www.tiktok.com/@addisensaunders/video/7705129621552975135",
+      "source_page": "https://contentscout.co/es/tendencias/tiktok/education/ ; https://overshot.io/video/7705129621552975135",
+      "creator": "addisensaunders",
+      "views": "1.9M",
+      "posted": "2026-11-06",
+      "posted_basis": "Overshot says 'Posted Nov 6, 2026'; matches the video ID (2026-11-06 18:38 UTC)",
+      "caption": "STUDY HACK!!!🫶⭐️ I only have one month until my DAT I'm so scared🫪 #studywithme #study #studying #StudyTips #studytime",
+      "tags": [
+        "studywithme",
+        "study",
+        "studying",
+        "studytips",
+        "studytime"
+      ],
+      "organic_basis": "Overshot labels it 'Not selling anything / No product promoted' (a Bloom Nutrition can on the desk is noted as incidental). Pre-dental student, DAT prep.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 1900000
+    },
+    {
+      "url": "https://www.tiktok.com/@theresonly_one_tessa/video/7711484036400680213",
+      "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+      "creator": "theresonly_one_tessa",
+      "views": "421K",
+      "posted": "2026-11-23",
+      "posted_basis": "decoded from the TikTok video ID",
+      "caption": "And this was just a part of the whole time lapse… #study #studytok #studying #chemistry",
+      "tags": [
+        "study",
+        "studytok",
+        "studying",
+        "chemistry"
+      ],
+      "organic_basis": "Study time-lapse; caption promotes nothing; no brand/app hashtag.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 421000
+    },
+    {
+      "url": "https://www.tiktok.com/@realreyannaa/video/7714106017268665613",
+      "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+      "creator": "realreyannaa",
+      "views": "80K",
+      "posted": "2026-11-30",
+      "posted_basis": "decoded from the TikTok video ID",
+      "caption": "i hate to say it but… this is your sign to get those assignments done rn 😊 #reyannagrwm #studywithme #schoollife #studytok #fypviral",
+      "tags": [
+        "reyannagrwm",
+        "studywithme",
+        "schoollife",
+        "studytok",
+        "fypviral"
+      ],
+      "organic_basis": "Caption promotes nothing. Caveat: beauty/GRWM creator (1.5M followers) who does paid posts on other videos (#dunkinpartner Oct 23, MEDIHEAL Oct 7 per tokgauge); this one has no partner tag. #reyannagrwm is her own series tag.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 80000
+    },
+    {
+      "url": "https://www.tiktok.com/@aprilstudies/video/7711165896017956109",
+      "source_page": "https://tokgauge.com/@aprilstudies/video/7711165896017956109 ; https://tokgauge.com/@aprilstudies",
+      "creator": "aprilstudies",
+      "views": "158.8K",
+      "posted": "2026-11-23",
+      "posted_basis": "tokgauge clip page 'Nov 23, 2026' (ID decodes to 2026-11-23 01:01 UTC)",
+      "caption": "Follow for more notes!! Thanksgiving break is literally just one long study session 😭 #thanksgivingbreak #anatomyandphys… (cut off by tokgauge)",
+      "tags": [
+        "thanksgivingbreak"
+      ],
+      "tags_note": "caption cut off after a tag starting 'anatomyandphys' (probably anatomyandphysiology, not recorded because it is not visible in full)",
+      "borderline": true,
+      "organic_basis": "Pre-nursing student; caption has no product/app/#ad. BORDERLINE: the account sells its own digital study notes (bio: Black Friday sale 11/23-11/30) and the caption says 'Follow for more notes'.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 158800
+    },
+    {
+      "url": null,
+      "source_page": "https://tokgauge.com/@studyingwithshrisha",
+      "creator": "studyingwithshrisha",
+      "views": "67.2K",
+      "posted": "2026-12-03",
+      "posted_basis": "tokgauge 'Engagement per clip' table (card updated Dec 5, 2026); tokgauge gives no clip ID/URL",
+      "caption": "need motivation? follow me😋🫶 #studyingwithshrisha #utaustin #studytok #studymotivation #discipline",
+      "tags": [
+        "studyingwithshrisha",
+        "utaustin",
+        "studytok",
+        "studymotivation",
+        "discipline"
+      ],
+      "organic_basis": "UT Austin college student; caption promotes only her own account. #studyingwithshrisha is her own name tag. Same creator's Dec 3 #DysonPartner post was excluded (see excluded_sponsored).",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 67200
+    },
+    {
+      "url": null,
+      "source_page": "https://tokgauge.com/@studyingwithshrisha",
+      "creator": "studyingwithshrisha",
+      "views": "146.7K",
+      "posted": "2026-12-03",
+      "posted_basis": "tokgauge 'Engagement per clip' table (card updated Dec 5, 2026); tokgauge gives no clip ID/URL",
+      "caption": "need motivation? follow me😋🫶 #studyingwithshrisha #utaustin #studytok #studymotivation #discipline",
+      "tags": [
+        "studyingwithshrisha",
+        "utaustin",
+        "studytok",
+        "studymotivation",
+        "discipline"
+      ],
+      "organic_basis": "UT Austin college student; caption promotes only her own account. #studyingwithshrisha is her own name tag. Same creator's Dec 3 #DysonPartner post was excluded (see excluded_sponsored).",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 146700
+    },
+    {
+      "url": null,
+      "source_page": "https://tokgauge.com/@studyingwithshrisha",
+      "creator": "studyingwithshrisha",
+      "views": "136.1K",
+      "posted": "2026-11-29",
+      "posted_basis": "tokgauge 'Engagement per clip' table (card updated Dec 5, 2026); tokgauge gives no clip ID/URL",
+      "caption": "need motivation? follow me😋🫶 #studyingwithshrisha #utaustin #studytok #studymotivation #discipline",
+      "tags": [
+        "studyingwithshrisha",
+        "utaustin",
+        "studytok",
+        "studymotivation",
+        "discipline"
+      ],
+      "organic_basis": "UT Austin college student; caption promotes only her own account. #studyingwithshrisha is her own name tag. Same creator's Dec 3 #DysonPartner post was excluded (see excluded_sponsored).",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 136100
+    },
+    {
+      "url": null,
+      "source_page": "https://tokgauge.com/@miapaladini",
+      "creator": "miapaladini",
+      "views": "118.1K",
+      "posted": "2026-11-22",
+      "posted_basis": "tokgauge per-clip table (card updated Nov 25, 2026)",
+      "caption": "asking 3L law students what type of law they thought they'd practice when they started law school vs. what they want to… (cut off by tokgauge)",
+      "tags": [],
+      "tags_note": "caption cut off before any hashtags",
+      "organic_basis": "Law-student creator; the visible caption promotes nothing (bio links her own templates, not mentioned here). Off the core study niche (law-school student life).",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 118100
+    },
+    {
+      "url": null,
+      "source_page": "https://tokgauge.com/@otai_studyy",
+      "creator": "otai_studyy",
+      "views": "195.6K",
+      "posted": "2026-11-20",
+      "posted_basis": "tokgauge per-clip table (card updated Nov 25, 2026)",
+      "caption": "Studying until the water freezes + reward💎part2 #studytok #timelapse #fyp #studying #勉強",
+      "tags": [
+        "studytok",
+        "timelapse",
+        "fyp",
+        "studying",
+        "勉強"
+      ],
+      "organic_basis": "Study time-lapse; caption promotes nothing. Caveats: Tokyo-based (not US); the account ran #ad FocusFlight (Oct 23) and ThetaWave AI (Oct 28) posts outside the window.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 195600
+    },
+    {
+      "url": null,
+      "source_page": "https://tokgauge.com/@otai_studyy",
+      "creator": "otai_studyy",
+      "views": "1M",
+      "posted": "2026-11-13",
+      "posted_basis": "tokgauge per-clip table (card updated Nov 25, 2026)",
+      "caption": "Studying until my phone dies🪫🏴‍☠️… then back to 100%🔋👼 #s#studytokt#timelapsef#fyps#studying勉強 (hashtags garbled on tokgauge)",
+      "tags": [],
+      "tags_note": "hashtags garbled in tokgauge's text (probably the creator's usual studytok/timelapse/fyp/studying/勉強, not recorded because it is not readable)",
+      "organic_basis": "Same as above: study time-lapse, no product in caption; Tokyo-based.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 1000000
+    },
+    {
+      "url": null,
+      "source_page": "https://tokgauge.com/@liftingenius",
+      "creator": "liftingenius",
+      "views": "70.4K",
+      "posted": "2026-11-20",
+      "posted_basis": "tokgauge per-clip table (card updated Nov 27, 2026)",
+      "caption": "this has been the most in-depth video I've made on how I study biology in order to consistently do very well on my exams… (cut off by tokgauge)",
+      "tags": [],
+      "tags_note": "caption cut off before any hashtags",
+      "organic_basis": "Biology-major student explaining his own study method; visible caption promotes nothing.",
+      "checked": "2026-12-06",
+      "organic": true,
+      "views_num": 70400
+    }
+  ],
+  "tag_counts_3plus_videos_2plus_creators": [
+    {
+      "tag": "studytok",
+      "videos": 7,
+      "creators": 5,
+      "total_views": 1549600
+    },
+    {
+      "tag": "studymotivation",
+      "videos": 5,
+      "creators": 3,
+      "total_views": 1007000
+    },
+    {
+      "tag": "studying",
+      "videos": 3,
+      "creators": 3,
+      "total_views": 2516600
+    },
+    {
+      "tag": "studywithme",
+      "videos": 3,
+      "creators": 3,
+      "total_views": 2134000
+    }
+  ],
+  "excluded_sponsored": [
+    {
+      "source_page": "https://monroe.app/library/studley-ai",
+      "creator": "julianas_studytips",
+      "reason": "In Studley AI's brand UGC library (Monroe): Nov 9, 2026, 762K"
+    },
+    {
+      "source_page": "https://monroe.app/library/studley-ai",
+      "creator": "ioionewborn",
+      "reason": "Studley AI library and #studleyai hashtag: Nov 13, 2026, 531K"
+    },
+    {
+      "source_page": "https://monroe.app/library/studley-ai",
+      "creator": "studytipswithj",
+      "reason": "Studley AI library: Nov 23 (393K), Nov 29 (260K), Nov 7 (70.3K), Dec 2 (17.1K)"
+    },
+    {
+      "source_page": "https://monroe.app/library/studley-ai",
+      "creator": "studytipswnicole",
+      "reason": "Studley AI library and #studleyai: Nov 7 (313K), Nov 29 (178K), Nov 17 (15.7K)"
+    },
+    {
+      "source_page": "https://monroe.app/library/studley-ai",
+      "creator": "study.with.mani",
+      "reason": "Studley AI library and #studleyai: Nov 14, 46.3K"
+    },
+    {
+      "source_page": "https://monroe.app/library/studley-ai",
+      "creator": "dallasstudydiaries, bbstudyhacks, study_withjessi, kaystudytok101, maristudytips, merstudytips, studuwithmuaz, lockedinwithmo",
+      "reason": "Studley AI library (all under 30K in the window)"
+    },
+    {
+      "source_page": "https://monroe.app/library/studyfetch",
+      "creator": "studyfetch.ana",
+      "reason": "StudyFetch library and #studyfetch: Nov 26 (195K), Nov 23 (176K)"
+    },
+    {
+      "source_page": "https://monroe.app/library/studyfetch",
+      "creator": "studyfetchelaina.w, studyfetchcaitlin, studyfetchmaggie, studyfetchangela, ana.studyfetch",
+      "reason": "StudyFetch library (ana.studyfetch also #bumppartner)"
+    },
+    {
+      "source_page": "https://overshot.io/video/7708925682969054478",
+      "creator": "studywithms4.0",
+      "reason": "Overshot: 'selling TLDL', Nov 17, 1.7M (and Nov 20 TLDL post, https://overshot.io/video/7710322711502851341)"
+    },
+    {
+      "source_page": "https://overshot.io/video/7709539174340185366",
+      "creator": "apluslisa",
+      "reason": "Overshot: 'selling Aplus AI', Nov 18"
+    },
+    {
+      "source_page": "https://overshot.io/video/7705255745566166286",
+      "creator": "studywithannahh",
+      "reason": "Overshot/Handler: Solvely app demo, Nov 6-7, about 1.2-1.3M"
+    },
+    {
+      "source_page": "https://overshot.io/video/7711773086193929511",
+      "creator": "study.with.alexxx",
+      "reason": "Overshot: 'selling RETAIN cards', caption has 'Anzeige' (German for ad), Nov 24, 387K"
+    },
+    {
+      "source_page": "https://gethandler.ai/outliers/turbo-learn-tiktok-talking-head/",
+      "creator": "christynasnotes",
+      "reason": "Handler: Turbo Learn promotion, Nov 17, 3.9M"
+    },
+    {
+      "source_page": "https://gethandler.ai/outliers/digital-note-taking-tiktok-silent-ugc-af2459/",
+      "creator": "studyvlogandnotes",
+      "reason": "#freenotes app promotion, Nov 2 (also outside the window)"
+    },
+    {
+      "source_page": "https://tokgauge.com/@meishacarsonn/video/7709408481056443700",
+      "creator": "meishacarsonn",
+      "reason": "Caption ends 'AD' (Callippo + Energy), Nov 18, 82.3K"
+    },
+    {
+      "source_page": "https://darkugc.com/video/tt-7707902302107012373",
+      "creator": "christiangizmovinz",
+      "reason": "DarkUGC: 'posted this video for Gizmo: AI Tutor', Nov 14, 66,154 views"
+    },
+    {
+      "source_page": "https://tokgauge.com/@studyingwithshrisha",
+      "creator": "studyingwithshrisha (one post)",
+      "reason": "#DysonPartner caption, Dec 3, 2,036 views (her other posts are kept)"
+    },
+    {
+      "source_page": "https://tokgauge.com/@studyw.tok",
+      "creator": "studyw.tok",
+      "reason": "'AD |' and '(aff1liate)' captions in the window (Nov 8-16); all her in-window posts are also under 50K"
+    },
+    {
+      "source_page": "https://gondola.cc/goharsguide",
+      "creator": "goharsguide",
+      "reason": "Nov 19 post (68.6K on gondola) carries #ad (Tubi); Nov 21 post (1.3M on gondola; 671.4K in an earlier tokgauge read) promotes his own essay-review service. Both read before a context reset; captions not re-checked"
+    },
+    {
+      "source_page": "https://tokgauge.com/@freya.loren",
+      "creator": "freya.loren",
+      "reason": "Nov 22, 183.7K: caption tags brands (@cusbclo, @Armani beauty)"
+    },
+    {
+      "source_page": "https://contentscout.co/es/tendencias/tiktok/education/",
+      "creator": "martinas.notes",
+      "reason": "#freenotes app hashtag (also posted Oct 11, outside the window by video ID)"
+    },
+    {
+      "source_page": "https://contentscout.co/es/tendencias/tiktok/education/ ; https://tokgauge.com/@studzoo",
+      "creator": "studzoo",
+      "reason": "Not confirmed organic: bio says 'study vlog | AI tools | Tech | UGC' and the caption ('If you want to score 100/100 in Physics, simply studying for long hours isn't enough…') reads like an app pitch. Nov 25, 543K. Left out to be safe"
+    },
+    {
+      "source_page": "https://tokgauge.com/@tineocollegeprep",
+      "creator": "tineocollegeprep",
+      "reason": "Account is a college-admissions consulting business (brand-made) and off the study niche: Nov 23 (100.1K) and Nov 22 (68.2K) #collegeapps posts"
+    },
+    {
+      "source_page": "https://viralanatomy.com/creator/tiktok-lilystudynotes/",
+      "creator": "lilystudynotes, studywithrishab",
+      "reason": "ViralAnatomy: PrepGo (PAID) / Gauth app feeds"
+    },
+    {
+      "source_page": "https://withamplify.ai",
+      "creator": "studywith_eri",
+      "reason": "Freenotes product demo (Nov 5, outside the window anyway)"
+    },
+    {
+      "source_page": "(various)",
+      "creator": "christiaanhenny",
+      "reason": "StudySmart.ai promos; founder of Sailabus"
+    }
+  ],
+  "candidates_not_included_unverified_window": [
+    {
+      "creator": "annielong",
+      "views": "939K",
+      "tags": [
+        "studytips",
+        "study",
+        "fyp",
+        "student"
+      ],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    },
+    {
+      "creator": "phoebespublicdiary",
+      "views": "608K",
+      "tags": [
+        "lockedin",
+        "studytok",
+        "studymotivation",
+        "studytips"
+      ],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    },
+    {
+      "creator": "collegebreakkay",
+      "views": "478K",
+      "tags": [
+        "studytok",
+        "studyhacks",
+        "college",
+        "stem",
+        "student"
+      ],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    },
+    {
+      "creator": "sun.nicoco",
+      "views": "2.4M",
+      "tags": [
+        "howtostudy",
+        "studytips",
+        "memorization",
+        "studytok"
+      ],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    },
+    {
+      "creator": "kstudies9",
+      "views": "496K",
+      "tags": [
+        "viral",
+        "studytok",
+        "fyp"
+      ],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    },
+    {
+      "creator": "imchloekang",
+      "views": "1.3M",
+      "tags": [
+        "studyvlog",
+        "ucla"
+      ],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    },
+    {
+      "creator": "miaelizabethleader",
+      "views": "945K",
+      "tags": [
+        "knowledge",
+        "studytok",
+        "pinterest",
+        "rebrandyourself",
+        "research"
+      ],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    },
+    {
+      "creator": "bella.dane",
+      "views": "949K",
+      "tags": [],
+      "source_page": "https://contentscout.co/top-creators/tiktok/education/ (and ES page)",
+      "why_not_included": "No URL or date on any page read. ContentScout's 'this week' sample also contains old posts (jenniferstudyacc Feb 2026, otai_studyy May 2026, martinas.notes Oct 2026 by video ID), so being in the sample does not put a post in the window."
+    }
+  ],
+  "near_misses_below_50k": [
+    {
+      "creator": ".victorias.notes",
+      "views": "49.1K",
+      "posted": "2026-11-29",
+      "tags": [
+        "studytok",
+        "fyp",
+        "studying"
+      ],
+      "source_page": "https://tokgauge.com/@.victorias.notes"
+    },
+    {
+      "creator": "studyingwithshrisha",
+      "views": "42.2K",
+      "posted": "2026-12-02",
+      "tags": [
+        "studyingwithshrisha",
+        "utaustin",
+        "studytok",
+        "studymotivation",
+        "discipline"
+      ],
+      "source_page": "https://tokgauge.com/@studyingwithshrisha"
+    },
+    {
+      "creator": "otai_studyy",
+      "views": "38.6K",
+      "posted": "2026-11-07",
+      "tags": [
+        "studytok",
+        "timelapse",
+        "fyp",
+        "studying",
+        "勉強"
+      ],
+      "source_page": "https://tokgauge.com/@otai_studyy"
+    },
+    {
+      "creator": "tineocollegeprep (excluded anyway)",
+      "views": "45.6K",
+      "posted": "2026-11-23",
+      "tags": [],
+      "source_page": "https://tokgauge.com/@tineocollegeprep"
+    }
+  ],
+  "blocked": [
+    "tiktok.com video, profile and tag pages via Exa fetch: timed out (CRAWL_LIVECRAWL_TIMEOUT) or returned only the tag description; direct access is blocked from the container.",
+    "tokgauge.com direct curl: refused by the egress proxy (403). Exa fetch works, but only for profiles tokgauge has already indexed. Profiles new to it (phoebespublicdiary, collegebreakkay, sun.nicoco, kstudies9, susan_mbb, pinkglamour01, theresonly_one_tessa, addisensaunders, anika.studies, tati.studies) stayed on 'collecting…' on retry.",
+    "tokgauge creator pages give dates and views per clip but no clip IDs, so those videos have url=null; captions are cut at about 120 characters, so some tags are missing.",
+    "ContentScout English pages show views and captions but no links or dates; the Spanish trending page links to real TikTok URLs (dates decoded from the video IDs).",
+    "tokranks: only 3 recent videos per creator, no per-video dates, Pro paywall. virlo, viralswipefile, tryvolume: aggregates without per-video URLs or dates. toklytics hashtag pages: no lists. outliers.ninefold.ai study niche: last scan 66 days old.",
+    "Downloader/viewer sites (tikwm and similar, plus ttanon) were seen in search results but not used, as instructed."
+  ]
+}
