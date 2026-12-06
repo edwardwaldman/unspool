@@ -47,6 +47,7 @@ type Data = {
   beforeSignup: BeforeSignup;
   starts?: { last90: StartCounts; last7: StartCounts };
   devices?: { last90: DeviceCounts; last7: DeviceCounts };
+  social?: SocialData;
 };
 
 const ago = (iso: string | null) => {
@@ -378,6 +379,7 @@ export function OwnerPanel() {
       <WhereTheyCameFrom accounts={data.accounts} />
       {data.starts && <HowTheyStart starts={data.starts} />}
       {data.devices && <WhatTheyUse devices={data.devices} />}
+      {data.social && <FromThePosts data={data.social} />}
       <WhatPeopleDid data={data.visits} build={data.build} />
       <BeforeTheySignedUp data={data.beforeSignup} />
       <AccountsByAddress rows={data.addresses} />
@@ -689,6 +691,93 @@ function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: Devi
         {group("System", c.systems)}
         {group("Browser", c.browsers)}
       </div>
+    </section>
+  );
+}
+
+type SocialPost = { platform: string; video: string; at: string; experiment: string | null; exact: number; likely: number; first2h: number; signups: number; checkouts: number; expected: number };
+type SocialData = {
+  error: string | null;
+  posts: SocialPost[];
+  platforms: { platform: string; posts: number; visits: number; attributed: number; signups: number; perQuietDay: number | null; how: Record<string, number> }[];
+};
+const PLATFORM_NAME: Record<string, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube", facebook: "Facebook", linkedin: "LinkedIn", twitter: "X" };
+
+/** Visitors from the social apps, put on the autoposter post that most likely sent them (by its release time). */
+function FromThePosts({ data }: { data: SocialData }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? data.posts : data.posts.slice(0, 15);
+  const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return (
+    <section className="mt-8" data-testid="from-the-posts">
+      <h2 className="font-display text-[20px]">Visitors from the posts</h2>
+      <p className="mt-1 text-[12.5px] leading-snug text-muted">
+        Last 30 days, your own visits left out. A visit counts for a platform when it came through a tagged link, that site, or its in-app browser. It goes on the post whose
+        link it used (exact), else the latest post on that platform in the 24 hours before (likely). &ldquo;Usual&rdquo; is what the platform brings in 24 hours with no post.
+      </p>
+      {data.error && <p className="mt-2 text-[13px] text-coral">{data.error}</p>}
+      <div className="mt-3 grid gap-3 md:grid-cols-3">
+        {data.platforms.map((p) => (
+          <div key={p.platform} className="rounded-[18px] bg-surface p-4">
+            <div className="flex items-baseline justify-between">
+              <span className="text-[14px] font-semibold text-ink">{PLATFORM_NAME[p.platform] ?? p.platform}</span>
+              <span className="font-mono text-[12px] text-muted">{p.posts} posts</span>
+            </div>
+            <div className="mt-2 font-mono text-[13px] text-ink">
+              {p.visits} visits · {p.signups} sign-ups
+            </div>
+            <div className="mt-1 text-[12px] text-muted">
+              {p.attributed} within a day of a post · usual {p.perQuietDay ?? "–"}/day without one
+            </div>
+          </div>
+        ))}
+        {!data.platforms.length && <p className="text-[13px] text-muted">No posts or social visits yet.</p>}
+      </div>
+      {data.posts.length > 0 && (
+        <div className="mt-3 overflow-x-auto rounded-[18px] bg-surface p-2">
+          <table className="w-full min-w-[640px] text-left text-[13px]">
+            <thead className="text-[11.5px] uppercase tracking-[0.08em] text-muted">
+              <tr>
+                <th className="px-2 py-1.5 font-medium">Posted</th>
+                <th className="px-2 py-1.5 font-medium">Where</th>
+                <th className="px-2 py-1.5 font-medium">Ad</th>
+                <th className="px-2 py-1.5 text-right font-medium">Visits</th>
+                <th className="px-2 py-1.5 text-right font-medium">First 2h</th>
+                <th className="px-2 py-1.5 text-right font-medium">Usual</th>
+                <th className="px-2 py-1.5 text-right font-medium">Sign-ups</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((r, i) => {
+                const visits = r.exact + r.likely;
+                const lift = r.expected > 0 ? visits / r.expected : null;
+                return (
+                  <tr key={i} className="border-t border-line">
+                    <td className="whitespace-nowrap px-2 py-1.5 font-mono text-[12px] text-muted">{when(r.at)}</td>
+                    <td className="px-2 py-1.5">{PLATFORM_NAME[r.platform] ?? r.platform}</td>
+                    <td className="max-w-[220px] truncate px-2 py-1.5 text-ink" title={r.video}>
+                      {r.video}
+                      {r.experiment && <span className="ml-1.5 text-[11px] text-thread">test: {r.experiment}</span>}
+                    </td>
+                    <td className="px-2 py-1.5 text-right font-mono">
+                      <span className={lift !== null && lift >= 2 ? "text-sage" : "text-ink"}>{visits}</span>
+                      {r.exact > 0 && <span className="text-muted"> ({r.exact} exact)</span>}
+                    </td>
+                    <td className="px-2 py-1.5 text-right font-mono">{r.first2h}</td>
+                    <td className="px-2 py-1.5 text-right font-mono text-muted">{r.expected}</td>
+                    <td className="px-2 py-1.5 text-right font-mono">{r.signups}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          {data.posts.length > 15 && (
+            <button type="button" onClick={() => setAll((v) => !v)} className="mt-1 px-2 py-1.5 text-[12.5px] text-thread">
+              {all ? "Show fewer" : `Show all ${data.posts.length}`}
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }

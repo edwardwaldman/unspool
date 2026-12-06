@@ -1,4 +1,5 @@
 import { parseDevice } from "./device";
+import { socialAttribution } from "./social-attribution";
 import { isOwnerEmail } from "./owner";
 import { adminClient } from "./supabase/admin";
 
@@ -175,6 +176,7 @@ export async function visitAnalytics() {
     addresses,
     starts: startSplit(visits.filter((v) => !isMine(v))),
     devices: deviceSplit(visits.filter((v) => !isMine(v))),
+    social: await socialAttribution(visits.filter((v) => !isMine(v))),
     beforeSignup: {
       visits: anon.length,
       medianStay: median(stayed),
