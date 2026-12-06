@@ -4187,6 +4187,12 @@
    "kind": "post",
    "decision": "re-created 1 scheduled hypergamy posts with the new file",
    "why": "re-voiced with ElevenLabs (the owner: make sure to use eleven labs)"
+  },
+  {
+   "at": "2026-12-06T16:24:13.521Z",
+   "kind": "voice",
+   "decision": "28 Kokoro-voiced ads re-voiced with one ElevenLabs take each (brand/ads/tools/take.py + build.py, 12872 characters) and back in the lineup; their old variants are stale_voice and the hook variants of hypergamy, pdf-to-reels, still-blanked, perfect-notes and why-everyone-does-better were rebuilt; still held (no script file yet): choose, finals-pov, good-reel, i-am-studying, mad-scientist, never-read-again, one-click, one-night, seen-it",
+   "why": "the owner, 2026-12-06: \"make sure to use eleven labs\""
   }
  ]
 }

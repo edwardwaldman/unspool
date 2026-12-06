@@ -252,7 +252,7 @@
    "file": "brand/social/unspool-ad-final-tomorrow.mp4",
    "family": "final-tomorrow",
    "title": "Spool, My Final Is Tomorrow",
-   "duration_s": 28.93,
+   "duration_s": 33.58,
    "size": "720x1280",
    "caption_short_form": "final tomorrow. zero chapters read. 😭",
    "caption_instagram": "\"my final is tomorrow\" 😭 when the whole chapter becomes reels you can actually get through. turn your notes into reels at unspool.cc (link in bio)",
@@ -262,9 +262,11 @@
    "format_why": "standalone story with Spool",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/final-tomorrow",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/final-tomorrow (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Jessica - Playful, Bright, Warm (af_bella lines) + Liam - Energetic, Social Media Creator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 396,
+   "revoiced_at": "2026-12-06T16:24:13.421Z"
   },
   {
    "id": "finals-pov",
@@ -837,7 +839,7 @@
    "file": "brand/social/unspool-ad-spool-skit.mp4",
    "family": "spool-skit",
    "title": "Spool: 8 Hours Till the Final",
-   "duration_s": 20.761,
+   "duration_s": 22.505,
    "size": "720x1280",
    "caption_short_form": "8 hours till the final and he hasn't opened the book 😭",
    "caption_instagram": "8 hours till the bio final and the textbook is still closed 😭 turn your notes into reels at unspool.cc (link in bio)",
@@ -847,9 +849,11 @@
    "format_why": "standalone story: Spool panics 8 hours before the final, Unspool mid-plot",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/spool-skit",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/spool-skit (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Jessica - Playful, Bright, Warm (af_bella lines) + Liam - Energetic, Social Media Creator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 316,
+   "revoiced_at": "2026-12-06T16:24:13.458Z"
   },
   {
    "id": "stats-not-the-problem",

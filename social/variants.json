@@ -2476,6 +2476,215 @@
     "full_decode": true,
     "ok": true
    }
+  },
+  {
+   "id": "why-everyone-does-better--hook-three-times-2",
+   "parent": "why-everyone-does-better",
+   "parent_file": "brand/social/unspool-ad-why-everyone-does-better.mp4",
+   "parent_sha256": "ad3a3a95dfa0604274425a31a9cf0501fd924acdd9ca37571751074724aa6b9f",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:19:45.235Z",
+   "status": "ready",
+   "hook_text": "You read the chapter 3 times. Still blanked?",
+   "hook_id": "three-times",
+   "hook_style": "question",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"You read the chapter 3 times. Still blanked?\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 515,
+    "font_px": 44,
+    "lines": [
+     "You read the chapter 3",
+     "times. Still blanked?"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/why-everyone-does-better--hook-three-times-2.mp4",
+   "duration_s": 28.676,
+   "size_bytes": 5682397,
+   "sha256": "2bb1727090bc44ee86f7a35ad0355c89b1e938a0ee3441d3038b27385db922ea",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/l_xG45xGkASSf3j9oYg48.mp4",
+   "ayrshare_media_id": "l_xG45xGkASSf3j9oYg48",
+   "uploaded_at": "2026-12-06T16:20:14.641Z",
+   "expires_at": "2027-03-04T16:20:14.641Z",
+   "verified": {
+    "at": "2026-12-06T16:20:15.030Z",
+    "http": 200,
+    "bytes": 5682397,
+    "same_bytes": true,
+    "duration_s": 28.676,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "why-everyone-does-better--hook-tiktoks-not-notes-2",
+   "parent": "why-everyone-does-better",
+   "parent_file": "brand/social/unspool-ad-why-everyone-does-better.mp4",
+   "parent_sha256": "ad3a3a95dfa0604274425a31a9cf0501fd924acdd9ca37571751074724aa6b9f",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:20:16.478Z",
+   "status": "ready",
+   "hook_text": "You remember every TikTok. Not your notes?",
+   "hook_id": "tiktoks-not-notes",
+   "hook_style": "question",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"You remember every TikTok. Not your notes?\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 532,
+    "font_px": 44,
+    "lines": [
+     "You remember every",
+     "TikTok. Not your notes?"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/why-everyone-does-better--hook-tiktoks-not-notes-2.mp4",
+   "duration_s": 28.676,
+   "size_bytes": 5678075,
+   "sha256": "efeb57aca1dac3ca49d17a0c7d33deb2b1c577148235b2920cd3cac58d7d8360",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/KcR2bCHd0XjF_TkKaGZqj.mp4",
+   "ayrshare_media_id": "KcR2bCHd0XjF_TkKaGZqj",
+   "uploaded_at": "2026-12-06T16:20:51.357Z",
+   "expires_at": "2027-03-04T16:20:51.357Z",
+   "verified": {
+    "at": "2026-12-06T16:20:51.925Z",
+    "http": 200,
+    "bytes": 5678075,
+    "same_bytes": true,
+    "duration_s": 28.676,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "why-everyone-does-better--hook-pov-gone-2",
+   "parent": "why-everyone-does-better",
+   "parent_file": "brand/social/unspool-ad-why-everyone-does-better.mp4",
+   "parent_sha256": "ad3a3a95dfa0604274425a31a9cf0501fd924acdd9ca37571751074724aa6b9f",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:20:53.450Z",
+   "status": "ready",
+   "hook_text": "POV: you read it 3 times and it's GONE on the test",
+   "hook_id": "pov-gone",
+   "hook_style": "pov",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"POV: you read it 3 times and it's GONE on the test\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 366,
+    "card_width_px": 539,
+    "font_px": 44,
+    "lines": [
+     "POV: you read it 3 times",
+     "and it's GONE on the",
+     "test"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/why-everyone-does-better--hook-pov-gone-2.mp4",
+   "duration_s": 28.676,
+   "size_bytes": 5685471,
+   "sha256": "13305f03bd0c1afec4160decc8bdcbae8d7a276eae559be5f8562a42f17ef868",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/8eHkJ0VWEQBaMsulTD-cg.mp4",
+   "ayrshare_media_id": "8eHkJ0VWEQBaMsulTD-cg",
+   "uploaded_at": "2026-12-06T16:21:29.438Z",
+   "expires_at": "2027-03-04T16:21:29.438Z",
+   "verified": {
+    "at": "2026-12-06T16:21:29.871Z",
+    "http": 200,
+    "bytes": 5685471,
+    "same_bytes": true,
+    "duration_s": 28.676,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "why-everyone-does-better--hook-study-hack-2",
+   "parent": "why-everyone-does-better",
+   "parent_file": "brand/social/unspool-ad-why-everyone-does-better.mp4",
+   "parent_sha256": "ad3a3a95dfa0604274425a31a9cf0501fd924acdd9ca37571751074724aa6b9f",
+   "change_type": "hook",
+   "made_at": "2026-12-06T16:21:31.536Z",
+   "status": "ready",
+   "hook_text": "Study hack: turn your chapter into TikToks",
+   "hook_id": "study-hack",
+   "hook_style": "study_hack",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Study hack: turn your chapter into TikToks\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 492,
+    "font_px": 44,
+    "lines": [
+     "Study hack: turn your",
+     "chapter into TikToks"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/why-everyone-does-better--hook-study-hack-2.mp4",
+   "duration_s": 28.676,
+   "size_bytes": 5679734,
+   "sha256": "a685d68211997fa5c10231dcb7d6113534e1436ccb91844374b3035ab94bfd83",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/4G7j4T1a3TkHXsgCEgk6u.mp4",
+   "ayrshare_media_id": "4G7j4T1a3TkHXsgCEgk6u",
+   "uploaded_at": "2026-12-06T16:22:06.712Z",
+   "expires_at": "2027-03-04T16:22:06.712Z",
+   "verified": {
+    "at": "2026-12-06T16:22:07.140Z",
+    "http": 200,
+    "bytes": 5679734,
+    "same_bytes": true,
+    "duration_s": 28.676,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
   }
  ]
 }

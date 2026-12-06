@@ -181,9 +181,9 @@
      "id": "three-times",
      "text": "You read the chapter 3 times. Still blanked?",
      "based_on": "direct question (our analytics); the ad's second and third lines",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-three-times",
+     "variant": "why-everyone-does-better--hook-three-times-2",
      "style": "question",
      "replaces": "why-everyone-does-better--hook-three-times"
     },
@@ -191,9 +191,9 @@
      "id": "tiktoks-not-notes",
      "text": "You remember every TikTok. Not your notes?",
      "based_on": "direct question; the ad says you know every word of a TikTok you saw once",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-tiktoks-not-notes",
+     "variant": "why-everyone-does-better--hook-tiktoks-not-notes-2",
      "style": "question",
      "replaces": "why-everyone-does-better--hook-tiktoks-not-notes"
     },
@@ -201,9 +201,9 @@
      "id": "pov-gone",
      "text": "POV: you read it 3 times and it's GONE on the test",
      "based_on": "POV trend; the ad's opening beats",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-pov-gone",
+     "variant": "why-everyone-does-better--hook-pov-gone-2",
      "style": "pov",
      "replaces": "why-everyone-does-better--hook-pov-gone"
     },
@@ -211,9 +211,9 @@
      "id": "study-hack",
      "text": "Study hack: turn your chapter into TikToks",
      "based_on": "study-hack trend; the ad shows the chapter snapped and turned into TikToks",
-     "status": "planned",
+     "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-study-hack",
+     "variant": "why-everyone-does-better--hook-study-hack-2",
      "style": "study_hack",
      "replaces": "why-everyone-does-better--hook-study-hack"
     }
