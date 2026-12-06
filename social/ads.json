@@ -6,7 +6,7 @@
    "file": "brand/social/unspool-ad-active-recall-explainer.mp4",
    "family": "active-recall-explainer",
    "title": "What Is Active Recall? (Uni explains)",
-   "duration_s": 36.129,
+   "duration_s": 39.131,
    "size": "720x1280",
    "caption_short_form": "highlighting isn't studying 🖍️ here's what is",
    "caption_instagram": "what is active recall? the study method that actually makes it stick 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -16,9 +16,11 @@
    "format_why": "study-method explainer that ends in the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/active-recall-explainer",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/active-recall-explainer (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Jessica - Playful, Bright, Warm, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 610,
+   "revoiced_at": "2026-12-06T16:04:06.236Z"
   },
   {
    "id": "addicted-to-studying",
@@ -42,7 +44,7 @@
    "file": "brand/social/unspool-ad-all-nighter.mp4",
    "family": "all-nighter",
    "title": "Pulled an All-Nighter. Still Blanked.",
-   "duration_s": 25.481,
+   "duration_s": 24.809,
    "size": "720x1280",
    "caption_short_form": "pulled an all-nighter and still blanked 😵 never again",
    "caption_instagram": "pulled an all-nighter and still blanked on the test 😵 sleep + quick quizzes beat it. turn your notes into reels at unspool.cc (link in bio)",
@@ -52,16 +54,18 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/all-nighter",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/all-nighter (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 412,
+   "revoiced_at": "2026-12-06T16:04:06.314Z"
   },
   {
    "id": "ap-five-club",
    "file": "brand/social/unspool-ad-ap-five-club.mp4",
    "family": "ap-five-club",
    "title": "The Habit Behind a 5 on the AP Exam",
-   "duration_s": 36.89,
+   "duration_s": 38.653,
    "size": "720x1280",
    "caption_short_form": "the habit behind a 5 on the AP exam 📈 what AP are you taking?",
    "caption_instagram": "the habit behind a 5 on the AP exam: testing yourself, not rereading 📈 turn your notes into reels at unspool.cc (link in bio)",
@@ -71,9 +75,11 @@
    "format_why": "AP habit, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/ap-five-club",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/ap-five-club (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 584,
+   "revoiced_at": "2026-12-06T16:04:06.354Z"
   },
   {
    "id": "burger-barn",
@@ -99,7 +105,7 @@
    "file": "brand/social/unspool-ad-cant-explain.mp4",
    "family": "cant-explain",
    "title": "Read the Whole Chapter. Can’t Explain It.",
-   "duration_s": 23.842,
+   "duration_s": 22.513,
    "size": "720x1280",
    "caption_short_form": "read the whole chapter, can't explain one thing 😭 relatable?",
    "caption_instagram": "read the whole chapter but can't explain any of it? test yourself instead of rereading 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -109,9 +115,11 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/cant-explain",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/cant-explain (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 354,
+   "revoiced_at": "2026-12-06T16:04:06.393Z"
   },
   {
    "id": "choose",
@@ -156,7 +164,7 @@
    "file": "brand/social/unspool-ad-crammed.mp4",
    "family": "crammed",
    "title": "Crammed for 6 Hours. Forgot It by Friday.",
-   "duration_s": 22.917,
+   "duration_s": 23.062,
    "size": "720x1280",
    "caption_short_form": "6 hours of cramming, gone by Friday 💀",
    "caption_instagram": "crammed for 6 hours and forgot it by Friday? short, spaced reviews stick better ⏳ turn your notes into reels at unspool.cc (link in bio)",
@@ -166,16 +174,18 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/crammed",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/crammed (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 350,
+   "revoiced_at": "2026-12-06T16:04:06.432Z"
   },
   {
    "id": "derby-magnet",
    "file": "brand/social/unspool-ad-derby-magnet.mp4",
    "family": "derby-magnet",
    "title": "The Soap Box Derby Magnet",
-   "duration_s": 30.212,
+   "duration_s": 32.124,
    "size": "720x1280",
    "caption_short_form": "the 14-year-old who cheated with a magnet 🧲",
    "caption_instagram": "the 1973 Soap Box Derby winner had a magnet in his car 🧲 turn your notes into reels at unspool.cc (link in bio)",
@@ -185,7 +195,7 @@
    "format_why": "history story explained fast",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/derby-magnet",
+   "voice_why": "ElevenLabs voiceover in brand/ads/derby-magnet (voice-take.mp3; was Kokoro, which the owner found choppy)",
    "topic_tags": [
     "soapboxderby",
     "cheating",
@@ -194,8 +204,10 @@
     "storytime"
    ],
    "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Liam - Energetic, Social Media Creator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 543,
+   "revoiced_at": "2026-12-06T16:04:05.998Z"
   },
   {
    "id": "dont-wanna-read",
@@ -295,7 +307,7 @@
    "file": "brand/social/unspool-ad-forgetting-curve.mp4",
    "family": "forgetting-curve",
    "title": "The Forgetting Curve",
-   "duration_s": 44.773,
+   "duration_s": 42.179,
    "size": "720x1280",
    "caption_short_form": "you forget most of what you study in days. unless… 🧠",
    "caption_instagram": "the forgetting curve: why you forget most of what you study within days, and how to stop it 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -305,9 +317,11 @@
    "format_why": "history-of-science story (1885)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/forgetting-curve",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/forgetting-curve (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 668,
+   "revoiced_at": "2026-12-06T16:04:06.196Z"
   },
   {
    "id": "good-reel",
@@ -333,7 +347,7 @@
    "file": "brand/social/unspool-ad-highlighted.mp4",
    "family": "highlighted",
    "title": "Highlighted Everything. Remembered Nothing.",
-   "duration_s": 29.025,
+   "duration_s": 27.213,
    "size": "720x1280",
    "caption_short_form": "highlighted every line, remembered nothing 🖍️ be honest",
    "caption_instagram": "highlighted everything, remembered nothing 🖍️ highlighting feels like studying, but it isn't. turn your notes into reels at unspool.cc (link in bio)",
@@ -343,9 +357,11 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/highlighted",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/highlighted (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 451,
+   "revoiced_at": "2026-12-06T16:04:06.475Z"
   },
   {
    "id": "hypergamy",
@@ -400,7 +416,7 @@
    "file": "brand/social/unspool-ad-learn-anything.mp4",
    "family": "learn-anything",
    "title": "How Does a Jumbo Jet Actually Stay in the Air?",
-   "duration_s": 28.29,
+   "duration_s": 28.013,
    "size": "720x1280",
    "caption_short_form": "how does a jumbo jet stay in the air?? ✈️",
    "caption_instagram": "how does a jumbo jet actually stay in the air? ✈️ explained in reels. turn your notes into reels at unspool.cc (link in bio)",
@@ -410,7 +426,7 @@
    "format_why": "curiosity question; Unspool is the tool that explains it (appears at ~3 s)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/learn-anything",
+   "voice_why": "ElevenLabs voiceover in brand/ads/learn-anything (voice-take.mp3; was Kokoro, which the owner found choppy)",
    "topic_tags": [
     "aviation",
     "planes",
@@ -419,15 +435,17 @@
     "science"
    ],
    "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 426,
+   "revoiced_at": "2026-12-06T16:04:06.055Z"
   },
   {
    "id": "life-of-a-textbook",
    "file": "brand/social/unspool-ad-life-of-a-textbook.mp4",
    "family": "life-of-a-textbook",
    "title": "Life of a Bio Textbook",
-   "duration_s": 48.716,
+   "duration_s": 49.066,
    "size": "720x1280",
    "caption_short_form": "life of a bio textbook 📕 how many have you never opened?",
    "caption_instagram": "the life of a biology textbook 📕 bought, ignored, then finally turned into reels. turn your notes into reels at unspool.cc (link in bio)",
@@ -437,9 +455,11 @@
    "format_why": "standalone story (a textbook's life)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/life-of-a-textbook",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/life-of-a-textbook (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 673,
+   "revoiced_at": "2026-12-06T16:04:06.522Z"
   },
   {
    "id": "mad-scientist",
@@ -615,7 +635,7 @@
    "file": "brand/social/unspool-ad-perfect-notes.mp4",
    "family": "perfect-notes",
    "title": "Made Perfect Notes. Remember None of It.",
-   "duration_s": 24.674,
+   "duration_s": 23.9,
    "size": "720x1280",
    "caption_short_form": "perfect notes, zero memory 😭 who's guilty?",
    "caption_instagram": "made perfect notes, remember none of it? pretty notes aren't the same as remembering them ✍️ turn your notes into reels at unspool.cc (link in bio)",
@@ -625,9 +645,11 @@
    "format_why": "study problem, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/perfect-notes",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/perfect-notes (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 375,
+   "revoiced_at": "2026-12-06T16:04:06.148Z"
   },
   {
    "id": "pov",
@@ -843,7 +865,7 @@
    "file": "brand/social/unspool-ad-still-blanked.mp4",
    "family": "still-blanked",
    "title": "Reread It 3 Times. Still Blanked.",
-   "duration_s": 31.115,
+   "duration_s": 30.008,
    "size": "720x1280",
    "caption_short_form": "reread it 3 times and STILL blanked 💀 who else?",
    "caption_instagram": "rereading your notes 3 times and still blanking on the test? that's why active recall works better 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -853,9 +875,11 @@
    "format_why": "study problem, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/still-blanked",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/still-blanked (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 487,
+   "revoiced_at": "2026-12-06T16:04:06.107Z"
   },
   {
    "id": "stock-market",
@@ -1327,7 +1351,7 @@
    "file": "brand/social/unspool-ad-why-tiktok-sticks.mp4",
    "family": "why-tiktok-sticks",
    "title": "Why You Remember TikToks (and Not Your Final)",
-   "duration_s": 47.034,
+   "duration_s": 49.742,
    "size": "720x1280",
    "caption_short_form": "why you remember TikToks but not your notes 🧠",
    "caption_instagram": "why do you remember a reel from last week but not your notes from yesterday? 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -1337,9 +1361,11 @@
    "format_why": "study-science explainer with mascot, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/why-tiktok-sticks",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/why-tiktok-sticks (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Jessica - Playful, Bright, Warm, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 795,
+   "revoiced_at": "2026-12-06T16:04:06.276Z"
   },
   {
    "id": "the-text-part-3",

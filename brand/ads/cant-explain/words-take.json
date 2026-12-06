@@ -1,0 +1,402 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 354,
+ "made_at": "2026-12-06T15:53:50+00:00",
+ "text": "You can read the whole chapter, and still not be able to explain it. But why? Reading makes everything feel clear. Your brain says: got it. Then someone says: explain it. And the gaps show up. Answering questions fills them in, one connection at a time. That's why every Unspool reel explains it simply, then quizzes you. Try it free, at unspool dot c c.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.08,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 0.16,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "read",
+   "start": 0.32,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.56,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 0.72,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "chapter,",
+   "start": 1.04,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.72,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 1.92,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "not",
+   "start": 2.32,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "be",
+   "start": 2.48,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "able",
+   "start": 2.64,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 2.8,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "explain",
+   "start": 3.08,
+   "end": 3.28,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 3.36,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 3.92,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "why?",
+   "start": 4.16,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "Reading",
+   "start": 5.04,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "makes",
+   "start": 5.6,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "everything",
+   "start": 5.84,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "feel",
+   "start": 6.4,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "clear.",
+   "start": 6.64,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 7.36,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "brain",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 7.92,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "got",
+   "start": 8.4,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 8.64,
+   "end": 8.8,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 9.12,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "someone",
+   "start": 9.44,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 9.76,
+   "end": 10.04,
+   "type": "word"
+  },
+  {
+   "text": "explain",
+   "start": 10.16,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 10.64,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 11.12,
+   "end": 11.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.28,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "gaps",
+   "start": 11.44,
+   "end": 11.76,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 11.88,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "up.",
+   "start": 12.12,
+   "end": 12.44,
+   "type": "word"
+  },
+  {
+   "text": "Answering",
+   "start": 12.64,
+   "end": 13.04,
+   "type": "word"
+  },
+  {
+   "text": "questions",
+   "start": 13.12,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "fills",
+   "start": 13.68,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 14.0,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "in,",
+   "start": 14.16,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 14.64,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "connection",
+   "start": 14.88,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 15.44,
+   "end": 15.52,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 15.6,
+   "end": 15.64,
+   "type": "word"
+  },
+  {
+   "text": "time.",
+   "start": 15.68,
+   "end": 16.16,
+   "type": "word"
+  },
+  {
+   "text": "That's",
+   "start": 16.32,
+   "end": 16.56,
+   "type": "word"
+  },
+  {
+   "text": "why",
+   "start": 16.68,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 16.96,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 17.28,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 17.8,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "explains",
+   "start": 18.08,
+   "end": 18.48,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 18.56,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "simply,",
+   "start": 18.72,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "then",
+   "start": 19.48,
+   "end": 19.6,
+   "type": "word"
+  },
+  {
+   "text": "quizzes",
+   "start": 19.68,
+   "end": 20.0,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 20.08,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 20.56,
+   "end": 20.72,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 20.8,
+   "end": 20.88,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 21.0,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 21.44,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 21.6,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 22.2,
+   "end": 22.24,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 22.4,
+   "end": 22.56,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 22.68,
+   "end": 23.12,
+   "type": "word"
+  }
+ ]
+}

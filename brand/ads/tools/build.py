@@ -40,7 +40,7 @@ def find(rel):  # a path relative to the page -> a file in the repo (or three.js
             if os.path.exists(c): return c
     hits = sorted((t for t in tracked if os.path.basename(t) == os.path.basename(rel)), key=rank)
     return os.path.join(ROOT, hits[0]) if hits else None
-REF = re.compile(r"""(?:src|href)=["']([^"'#?]+)["']|url\(["']?([^"')]+)["']?\)|from\s+["'](\.{1,2}/[^"']+)["']|fetch\(["']([^"']+)["']|import\(["'](\.{1,2}/[^"']+)["']\)|["']((?:\.{1,2}/)?[\w./-]+\.(?:png|jpg|jpeg|svg|ttf|woff2?|glb|vrm|js|webp))["']""")
+REF = re.compile(r"""(?:src|href)=["']([^"'#?]+)["']|url\(["']?([^"')]+)["']?\)|from\s+["'](\.{1,2}/[^"']+)["']|fetch\(["']([^"']+)["']|import\(["'](\.{1,2}/[^"']+)["']\)|["'`]((?:\.{1,2}/)?[\w./-]+\.(?:png|jpg|jpeg|svg|ttf|woff2?|glb|vrm|js|webp))["'`]|`([^`\n]*\$\{[^`\n]*\.(?:png|jpg|jpeg|svg|webp))`""")
 seen = set()
 while True:
     added = False

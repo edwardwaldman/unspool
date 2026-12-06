@@ -1,0 +1,702 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 584,
+ "made_at": "2026-12-06T15:53:10+00:00",
+ "text": "This is the habit behind a five on the AP exam. And at a lot of colleges, a five is college credit, before you even get there. Right now, you're probably sitting at a three. Step one. Turn the unit into reels. Most people reread the unit once, the night before. What actually works is the hardest part. Reps. Step two. Every reel ends with a quiz. You pull the answer out of your own head. One rep. Then twenty. Then eighty. Step three. A few reels a day, every day, until the exam. That's the method. Comment five if you're taking an AP this year. And try it free at unspool dot c c.",
+ "words": [
+  {
+   "text": "This",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 0.28,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.4,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "habit",
+   "start": 0.64,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "behind",
+   "start": 0.88,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 1.12,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 1.36,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 1.72,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.84,
+   "end": 1.88,
+   "type": "word"
+  },
+  {
+   "text": "AP",
+   "start": 1.92,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "exam.",
+   "start": 2.48,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 3.04,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 3.28,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 3.44,
+   "end": 3.48,
+   "type": "word"
+  },
+  {
+   "text": "lot",
+   "start": 3.52,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 3.68,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "colleges,",
+   "start": 3.84,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 4.56,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 4.72,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 5.2,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "college",
+   "start": 5.36,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "credit,",
+   "start": 5.76,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "before",
+   "start": 6.36,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 6.56,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 6.76,
+   "end": 6.88,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 6.96,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "there.",
+   "start": 7.2,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "Right",
+   "start": 7.88,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "now,",
+   "start": 8.12,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 8.52,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "probably",
+   "start": 8.84,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "sitting",
+   "start": 9.08,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 9.36,
+   "end": 9.4,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 9.44,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "three.",
+   "start": 9.6,
+   "end": 10.2,
+   "type": "word"
+  },
+  {
+   "text": "Step",
+   "start": 10.48,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 10.8,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "Turn",
+   "start": 11.48,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.64,
+   "end": 11.68,
+   "type": "word"
+  },
+  {
+   "text": "unit",
+   "start": 11.76,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 12.16,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "reels.",
+   "start": 12.48,
+   "end": 13.16,
+   "type": "word"
+  },
+  {
+   "text": "Most",
+   "start": 13.36,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "people",
+   "start": 13.6,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "reread",
+   "start": 14.0,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 14.4,
+   "end": 14.44,
+   "type": "word"
+  },
+  {
+   "text": "unit",
+   "start": 14.48,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "once,",
+   "start": 14.88,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 15.36,
+   "end": 15.4,
+   "type": "word"
+  },
+  {
+   "text": "night",
+   "start": 15.44,
+   "end": 15.6,
+   "type": "word"
+  },
+  {
+   "text": "before.",
+   "start": 15.84,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "What",
+   "start": 16.52,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 16.72,
+   "end": 17.12,
+   "type": "word"
+  },
+  {
+   "text": "works",
+   "start": 17.32,
+   "end": 17.52,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 17.6,
+   "end": 17.68,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 17.76,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "hardest",
+   "start": 17.92,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "part.",
+   "start": 18.4,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "Reps.",
+   "start": 19.04,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "Step",
+   "start": 19.96,
+   "end": 20.08,
+   "type": "word"
+  },
+  {
+   "text": "two.",
+   "start": 20.16,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 20.96,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 21.2,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "ends",
+   "start": 21.64,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 21.84,
+   "end": 21.92,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 21.96,
+   "end": 22.0,
+   "type": "word"
+  },
+  {
+   "text": "quiz.",
+   "start": 22.08,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 22.88,
+   "end": 22.96,
+   "type": "word"
+  },
+  {
+   "text": "pull",
+   "start": 23.04,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 23.2,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "answer",
+   "start": 23.48,
+   "end": 23.68,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 23.72,
+   "end": 23.76,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 23.84,
+   "end": 23.92,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 24.0,
+   "end": 24.08,
+   "type": "word"
+  },
+  {
+   "text": "own",
+   "start": 24.2,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "head.",
+   "start": 24.48,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "One",
+   "start": 25.12,
+   "end": 25.2,
+   "type": "word"
+  },
+  {
+   "text": "rep.",
+   "start": 25.28,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 25.92,
+   "end": 26.0,
+   "type": "word"
+  },
+  {
+   "text": "twenty.",
+   "start": 26.08,
+   "end": 26.72,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 26.84,
+   "end": 26.96,
+   "type": "word"
+  },
+  {
+   "text": "eighty.",
+   "start": 27.04,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "Step",
+   "start": 27.88,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "three.",
+   "start": 28.08,
+   "end": 28.72,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 28.8,
+   "end": 28.88,
+   "type": "word"
+  },
+  {
+   "text": "few",
+   "start": 28.96,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 29.08,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 29.36,
+   "end": 29.44,
+   "type": "word"
+  },
+  {
+   "text": "day,",
+   "start": 29.56,
+   "end": 30.0,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 30.16,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "day,",
+   "start": 30.44,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "until",
+   "start": 30.88,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 31.08,
+   "end": 31.12,
+   "type": "word"
+  },
+  {
+   "text": "exam.",
+   "start": 31.36,
+   "end": 31.92,
+   "type": "word"
+  },
+  {
+   "text": "That's",
+   "start": 32.0,
+   "end": 32.16,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 32.2,
+   "end": 32.24,
+   "type": "word"
+  },
+  {
+   "text": "method.",
+   "start": 32.32,
+   "end": 32.96,
+   "type": "word"
+  },
+  {
+   "text": "Comment",
+   "start": 33.12,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 33.36,
+   "end": 33.6,
+   "type": "word"
+  },
+  {
+   "text": "if",
+   "start": 33.64,
+   "end": 33.68,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 33.76,
+   "end": 33.84,
+   "type": "word"
+  },
+  {
+   "text": "taking",
+   "start": 34.0,
+   "end": 34.16,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 34.2,
+   "end": 34.24,
+   "type": "word"
+  },
+  {
+   "text": "AP",
+   "start": 34.32,
+   "end": 34.56,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 34.64,
+   "end": 34.72,
+   "type": "word"
+  },
+  {
+   "text": "year.",
+   "start": 34.8,
+   "end": 35.2,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 35.28,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "try",
+   "start": 35.44,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 35.6,
+   "end": 35.68,
+   "type": "word"
+  },
+  {
+   "text": "free",
+   "start": 35.84,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 36.08,
+   "end": 36.16,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 36.24,
+   "end": 36.64,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 36.72,
+   "end": 36.8,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 36.88,
+   "end": 37.04,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 37.12,
+   "end": 37.6,
+   "type": "word"
+  }
+ ]
+}

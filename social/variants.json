@@ -1191,7 +1191,7 @@
    "parent_sha256": "35dd522ee02f0cbf2e0d27be5d95c58d440ec4bd308a2aa0fbb2db9637f138fd",
    "change_type": "hook",
    "made_at": "2026-12-06T09:51:40.452Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "I reread it 3 times. Then the test started...",
    "hook_id": "reread-then-test",
    "hook_style": "story",
@@ -1234,7 +1234,8 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "still-blanked--hook-brain-lies",
@@ -1243,7 +1244,7 @@
    "parent_sha256": "35dd522ee02f0cbf2e0d27be5d95c58d440ec4bd308a2aa0fbb2db9637f138fd",
    "change_type": "hook",
    "made_at": "2026-12-06T09:52:01.232Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Why rereading tricks your brain",
    "hook_id": "brain-lies",
    "hook_style": "curiosity",
@@ -1286,7 +1287,8 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "still-blanked--hook-feels-like-knowing",
@@ -1295,7 +1297,7 @@
    "parent_sha256": "35dd522ee02f0cbf2e0d27be5d95c58d440ec4bd308a2aa0fbb2db9637f138fd",
    "change_type": "hook",
    "made_at": "2026-12-06T09:52:18.287Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "It feels like you know it. You don't. Here's why.",
    "hook_id": "feels-like-knowing",
    "hook_style": "curiosity",
@@ -1338,7 +1340,8 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "perfect-notes--hook-notes-perfect-score-not",
@@ -1347,7 +1350,7 @@
    "parent_sha256": "d2bced375ea4b2657240f1b45d06db822af0c47a5661fc42e51855c2753a7043",
    "change_type": "hook",
    "made_at": "2026-12-06T09:52:38.829Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "My notes were perfect. My memory wasn't.",
    "hook_id": "notes-perfect-score-not",
    "hook_style": "story",
@@ -1390,7 +1393,8 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "perfect-notes--hook-why-dont-stick",
@@ -1399,7 +1403,7 @@
    "parent_sha256": "d2bced375ea4b2657240f1b45d06db822af0c47a5661fc42e51855c2753a7043",
    "change_type": "hook",
    "made_at": "2026-12-06T09:52:54.009Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Why perfect notes don't stick",
    "hook_id": "why-dont-stick",
    "hook_style": "curiosity",
@@ -1442,7 +1446,8 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "perfect-notes--hook-page-pen-page",
@@ -1451,7 +1456,7 @@
    "parent_sha256": "d2bced375ea4b2657240f1b45d06db822af0c47a5661fc42e51855c2753a7043",
    "change_type": "hook",
    "made_at": "2026-12-06T09:53:10.310Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Page. Pen. Page. Your brain? Skipped.",
    "hook_id": "page-pen-page",
    "hook_style": "curiosity",
@@ -1494,7 +1499,8 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "first-day-at-unspool--hook-finger-slipped",
