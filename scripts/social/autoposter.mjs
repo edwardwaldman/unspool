@@ -190,8 +190,22 @@ function pickTags(bank, platform, cfg, setting) {
   let pool = bankTags(bank, source);
   if (!pool.length && platform === "twitter") pool = bankTags(bank, "instagram");
   const n = Number(setting.tag_count);
+  // "swap:<tag>": the usual top tags with the last one replaced by <tag> (one change). The tag must be in this
+  // platform's bank with sources (an experiment_only tag is allowed here and nowhere else).
+  const swap = String(setting.tag_set).startsWith("swap:") ? String(setting.tag_set).slice(5) : null;
+  if (swap) {
+    const known = (bank?.platforms?.[source]?.tags || []).some((t) => t.tag === swap && (t.use_in_posts !== false || t.experiment_only));
+    if (!known) return { tags: pool.slice(0, n), source, note: `#${swap} is not in the ${source} tag bank: champion tags used` };
+    const base = pool.filter((t) => t !== swap).slice(0, n);
+    base[Math.max(0, n - 1)] = swap;
+    return { tags: base, source };
+  }
   const start = setting.tag_set === "next" ? Math.min(2, Math.max(0, pool.length - n)) : 0;
   return { tags: pool.slice(start, start + n), source };
+}
+// Hidden YouTube keywords (snippet.tags seen on 3+ organic Shorts from 2+ channels), sent as youTubeOptions.tags.
+function youtubeKeywords(bank, limit = 8) {
+  return (bank?.platforms?.youtube?.keyword_tags || []).slice(0, limit).map((k) => k.keyword);
 }
 
 // ---------- captions ----------
@@ -239,6 +253,17 @@ function buildPost(ad, platform, setting, tags) {
   }
   if (platform === "twitter" && text.length > 270) text = text.slice(0, 267).trim() + "…";
   return { text, title };
+}
+
+// Last pushed commit that has this file: the branch's upstream, or else any remote branch (a fresh branch has no upstream).
+function pushedShaFor(file) {
+  for (const ref of ["@{u}", "--remotes"]) {
+    try {
+      const sha = execSync(`git log -1 --format=%H ${ref} -- "${file}"`, { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+      if (sha) return sha;
+    } catch { /* no upstream: try the next ref */ }
+  }
+  return "";
 }
 
 // tags available per platform (set in main) so tag_count tests never ask for more than the bank has
@@ -307,6 +332,7 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking) {
   const pools = {
     top: () => ads.filter((a) => available(a) && info[a.id]?.tier === "top").sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || byScore(x, y)),
     untested: () => ads.filter((a) => available(a) && !info[a.id]).sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || rand() - 0.5),
+    middle: () => ads.filter((a) => available(a) && info[a.id]?.tier === "middle").sort(byScore),
     tested: () => ads.filter((a) => available(a) && info[a.id]).sort(byScore),
   };
   const out = [];
@@ -315,7 +341,8 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking) {
     const r = rand();
     const bucket = r < mixCfg.top ? "top" : r < mixCfg.top + mixCfg.untested ? "untested" : "experiment";
     // experiments run on already-tested ads where possible, so the changed variable is the only big difference
-    const order = bucket === "top" ? ["top", "tested", "untested"] : bucket === "untested" ? ["untested", "tested"] : ["tested", "untested"];
+    // a top slot never falls back to a bottom-third ad: while top ads sit out their 30 days it takes middle, then untested
+    const order = bucket === "top" ? ["top", "middle", "untested"] : bucket === "untested" ? ["untested", "middle", "tested"] : ["tested", "untested"];
     let pick = null;
     let from = null;
     for (const pool of order) {
@@ -343,6 +370,13 @@ function variableValues(log, platform, v) {
 }
 function pickExperiment(log, platform, rand, usedToday) {
   const champ = champion(log, platform);
+  // owner-queued experiments (config.platforms.<p>.queued_experiments) go first until each has 3 posts
+  for (const q of log.config.platforms[platform].queued_experiments || []) {
+    if (String(champ[q.variable]) === String(q.value) || usedToday.has(`${q.variable}=${q.value}`)) continue;
+    if ((log.dropped[platform] || []).some((d) => d.variable === q.variable && String(d.value) === String(q.value))) continue;
+    const trials = log.posts.filter((p) => p.platform === platform && p.variable_tested === q.variable && String(p.variant) === String(q.value) && p.status !== "error").length;
+    if (trials < (q.posts || 3)) return { v: q.variable, val: q.value, trials, queued: true };
+  }
   const cands = [];
   for (const v of Object.keys(VARIABLES)) {
     for (const val of variableValues(log, platform, v)) {
@@ -441,7 +475,7 @@ async function cmdPlan(log, bank, ads, ranking) {
       }
       const { text, title } = buildPost(ad, platform, setting, tags);
       // pin the media to the last pushed commit that has this file (so the URL never changes or 404s)
-      const sha = execSync(`git log -1 --format=%H @{u} -- "${ad.file}"`, { cwd: ROOT }).toString().trim();
+      const sha = pushedShaFor(ad.file);
       if (!sha) {
         results.push({ platform, video: ad.id, skipped: "file not on the pushed branch" });
         continue;
@@ -456,8 +490,11 @@ async function cmdPlan(log, bank, ads, ranking) {
         notes: `autoposter ${ad.id} ${variable}=${variant ?? "-"}`,
       };
       if (platform !== "twitter") body.firstComment = { comment: FIRST_COMMENT };
-      if (platform === "youtube")
-        body.youTubeOptions = { title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags };
+      if (platform === "youtube") {
+        const ytTags = [...new Set([...tags, ...youtubeKeywords(bank)])];
+        while (ytTags.join(",").length > 450) ytTags.pop(); // YouTube allows 500 characters of tags
+        body.youTubeOptions = { title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: ytTags };
+      }
       if (platform === "instagram") body.instagramOptions = { shareReelsFeed: true };
       if (platform === "facebook") body.faceBookOptions = { reels: true, title };
       if (platform === "tiktok") body.tikTokOptions = { visibility: "public" };
@@ -537,13 +574,21 @@ function metricsFor(platform, a) {
   }
   return Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined));
 }
-// What each platform gives through Ayrshare (from the 2026-12-06 audit; see social/README.md).
+// What each platform gives through Ayrshare, and what would close each gap. Re-checked 2026-12-06 against the
+// backfill (25 TikTok, 15 Instagram, 2 YouTube, 3 Facebook posts); see social/README.md.
 const MEASURED = {
   tiktok: { views: "yes", watch: "yes (completion rate + avg seconds + retention curve)", likes: "yes", comments: "yes", shares: "yes", saves: "yes (favorites)", follows: "yes (new followers per video)", follower_history: "daily series, but recent days often read 0 (TikTok lag)" },
-  instagram: { views: "yes", watch: "avg seconds only (no completion rate)", likes: "yes", comments: "yes", shares: "yes", saves: "yes", follows: "no (Instagram gives no follows per post)", follower_history: "no (current count only; Meta needs 100+ followers for daily follower counts)" },
-  youtube: { views: "yes", watch: "yes (avg % viewed + avg seconds)", likes: "yes", comments: "yes", shares: "yes", saves: "proxy: added to playlists", follows: "yes (subscribers gained)", follower_history: "daily subscribers gained/lost (about 3 days behind)" },
-  facebook: { views: "yes (media views)", watch: "only video view time / video views, which reads 0 on Reels so far", likes: "yes (reactions)", comments: "yes", shares: "yes", saves: "no", follows: "no per post", follower_history: "daily page follows" },
-  twitter: { views: "not checked yet (no X credits)", watch: "no", likes: "not checked yet", comments: "not checked yet", shares: "not checked yet", saves: "not checked yet", follows: "no", follower_history: "not checked yet" },
+  instagram: { views: "yes", watch: "avg seconds only (no completion rate)", likes: "yes", comments: "yes", shares: "yes", saves: "yes", follows: "no", follower_history: "no (current count only)" },
+  youtube: { views: "yes", watch: "yes (avg % viewed + avg seconds)", likes: "yes", comments: "yes", shares: "yes (reads 0 so far)", saves: "proxy: added to playlists", follows: "yes (subscribers gained)", follower_history: "daily subscribers gained/lost (about 3 days behind)" },
+  facebook: { views: "yes (media views)", watch: "no (video view time reads 0; the 3 Page posts so far are photos, not Reels)", likes: "yes (reactions)", comments: "yes", shares: "yes", saves: "no", follows: "no per post", follower_history: "daily page follows" },
+  twitter: { views: "not checked yet (X link needs relinking)", watch: "no", likes: "not checked yet", comments: "not checked yet", shares: "not checked yet", saves: "not checked yet", follows: "no", follower_history: "not checked yet" },
+};
+const MEASURED_FIX = {
+  tiktok: "Nothing to fix. Follower history lag is on TikTok's side.",
+  instagram: "Follows per post: Instagram's API has none, no fix. Completion rate: none in the API either; avg seconds is used. Follower history: Meta gives daily follower counts only to accounts with 100+ followers. Hashtag search and brand data: relink Instagram through the Facebook Page with Instagram Login off (see Needs you).",
+  youtube: "Saves: YouTube's API has no save count; playlist adds is the closest number, no fix. Nothing to reconnect.",
+  facebook: "Watch time: check again once a Reel posted by the autoposter is 48 h old (the first one goes out today); if it still reads 0, relink Facebook in Ayrshare granting every Page permission (read_insights). Saves and per-post follows: not in Facebook's API, no fix.",
+  twitter: "Unlink and relink X in Ayrshare (Social Accounts), signed in as @unspoolcc, after the developer-app keys are set. Then every number except watch time and follows should come through.",
 };
 const WEIGHTS = { views: 0.3, watch: 0.2, likes: 0.1, comments: 0.1, shares: 0.1, saves: 0.1, follows: 0.1 };
 
@@ -924,6 +969,8 @@ function cmdReport(log) {
   const needs = [];
   for (const e of log.escalations.filter((x) => !x.resolved)) needs.push(`Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url}`);
   for (const [pl, c] of Object.entries(log.config.platforms)) if (!c.enabled) needs.push(`${pl} is off: ${c.disabled_reason || "disabled"}`);
+  if (readJson(BANK, {}).platforms?.instagram?.status !== "ok")
+    needs.push("Instagram hashtag search fails (Ayrshare code 380) because Instagram is linked with Instagram Login. Fix: link the Unspool Facebook Page to @unspoolcc (Page > Settings > Linked accounts), turn Instagram Login off in Ayrshare (Social Accounts > gear on the Instagram card), then unlink and relink Instagram.");
   for (const p of failed) needs.push(`Failed post ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`);
   const bankAge = readJson(BANK, {}).checked_on;
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -935,7 +982,15 @@ function cmdReport(log) {
   const rankBottom = rk ? rk.tested.slice(Math.max(half, rk.tested.length - 10)).reverse().map(rline) : [];
   const retired = rk ? rk.tested.filter((r) => r.tier === "retired").map((r) => r.ad) : [];
   const metricNames = ["views", "watch", "likes", "comments", "shares", "saves", "follows", "follower_history"];
-  const measuredTable = `<table border="1" cellpadding="5" style="border-collapse:collapse;font-size:12px"><tr><th>Metric</th>${Object.keys(MEASURED).map((p) => `<th>${p}</th>`).join("")}</tr>${metricNames.map((m) => `<tr><td>${m}</td>${Object.keys(MEASURED).map((p) => `<td>${esc(MEASURED[p][m])}</td>`).join("")}</tr>`).join("")}</table>`;
+  const measuredTable = `<table border="1" cellpadding="5" style="border-collapse:collapse;font-size:12px"><tr><th>Metric</th>${Object.keys(MEASURED).map((p) => `<th>${p}</th>`).join("")}</tr>${metricNames.map((m) => `<tr><td>${m}</td>${Object.keys(MEASURED).map((p) => `<td>${esc(MEASURED[p][m])}</td>`).join("")}</tr>`).join("")}<tr><td><b>what would fix the gaps</b></td>${Object.keys(MEASURED).map((p) => `<td>${esc(MEASURED_FIX[p])}</td>`).join("")}</tr></table>`;
+  const bankNow = readJson(BANK, {});
+  const tagLines = ["tiktok", "youtube", "instagram"].map((pl) => {
+    const b = bankNow.platforms?.[pl];
+    if (!b) return `${pl}: no tags`;
+    const posting = (b.tags || []).filter((t) => t.use_in_posts !== false).map((t) => "#" + t.tag);
+    const how = pl === "instagram" ? "small list kept as is: Instagram hashtag search fails until Instagram is relinked through the Facebook Page, and no tags are guessed" : `${b.source || "organic sample + tag volumes, see social/tag-research/"}, checked ${b.checked_on || bankNow.checked_on || "?"}`;
+    return `${pl} (${posting.length} posting tags; ${how}): ${posting.slice(0, 8).join(" ")}`;
+  });
   const posted = week.map((p) => `${p.scheduled_for.slice(0, 16).replace("T", " ")} UTC · ${p.platform} · ${p.video} · ${p.status}${p.url ? " · " + p.url : ""}`);
 
   const list = (a) => (a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p>None.</p>");
@@ -950,7 +1005,9 @@ ${rows.map((r) => `<tr><td>${r.platform}</td><td>${esc(r.posts)}</td><td>${esc(r
 <p>${rk ? `${rk.tested.length} ads tested, ${rk.untested.length} untested (no data yet, not guessed). Ranked ${esc(String(rk.generated_at).slice(0, 10))}.` : "No ranking yet."}</p>
 <h4>Top 10</h4>${list(rankTop)}<h4>Bottom 10</h4>${list(rankBottom)}
 <p>Retired: ${retired.length ? esc(retired.join(", ")) : "none (an ad is retired only after 2+ posts on 2+ platforms all score under 0.6)"}</p>
+<p>Planner: ${log.config.planner_mix?.enabled ? `on, ~${Math.round(log.config.planner_mix.top * 100)}% top-third ads, ~${Math.round(log.config.planner_mix.untested * 100)}% untested, ~${Math.round(log.config.planner_mix.experiment * 100)}% experiments; no ad repeats on a platform within ${log.config.repost_cooldown_days} days` : "mix off (older rule)"}.</p>
 <h3>Measured vs not measured (through Ayrshare)</h3>${measuredTable}
+<h3>Hashtags in use</h3>${list(tagLines)}
 <h3>Testing next</h3>${list(next)}
 <h3>Needs you</h3>${list(needs)}
 <h3>Posted this week</h3>${list(posted)}

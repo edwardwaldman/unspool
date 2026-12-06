@@ -17,7 +17,15 @@
      "16:00",
      "20:30"
     ],
-    "tag_source": "tiktok"
+    "tag_source": "tiktok",
+    "queued_experiments": [
+     {
+      "variable": "tag_set",
+      "value": "swap:studymotivation",
+      "posts": 3,
+      "why": "owner asked to test #studymotivation on TikTok (2026-12-06); 5 organic 50K+ TikToks from 3 creators carry it"
+     }
+    ]
    },
    "instagram": {
     "enabled": true,
@@ -52,7 +60,7 @@
      "12:30"
     ],
     "tag_source": "tiktok",
-    "disabled_reason": "X check failed: 416 Your X Developer account has no API credits. Purchase credits at https://console.x.com (Billing → Credits). Even $5 is enough for hundreds of API calls."
+    "disabled_reason": "X check failed: 272 There is an issue authorizing your X/Twitter account. Login to x.com to verify your account status and then try unlinking Twitter and relinking on the social accounts page."
    }
   },
   "repost_cooldown_days": 30,
@@ -61,11 +69,11 @@
   "experiment_share_after_explore": 0.25,
   "explore_until_scored": 10,
   "planner_mix": {
-   "enabled": false,
+   "enabled": true,
    "top": 0.6,
    "untested": 0.25,
    "experiment": 0.15,
-   "note": "Off until the owner approves. When on: ~60% top-third ads, ~25% untested ads, ~15% experiments (one variable changed), still no repeat on a platform within 30 days. Ranking comes from social/ad-ranking.json (rank command)."
+   "note": "On since 2026-12-06 (owner said go): ~60% top-third ads, ~25% untested ads, ~15% experiments (one variable changed); no ad repeats on a platform within 30 days. Ranking comes from social/ad-ranking.json (rank command)."
   }
  },
  "champions": {
@@ -1042,6 +1050,30 @@
   {
    "at": "2026-12-06T08:17:22.859Z",
    "command": "report"
+  },
+  {
+   "at": "2026-12-06T08:45:50.635Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-06T08:46:10.314Z",
+   "command": "backfill"
+  },
+  {
+   "at": "2026-12-06T08:46:27.226Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-06T08:47:26.498Z",
+   "command": "backfill"
+  },
+  {
+   "at": "2026-12-06T08:47:38.723Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-06T08:49:34.879Z",
+   "command": "report"
   }
  ],
  "manual_matches": {
@@ -1056,6 +1088,10 @@
   "instagram:17923218642525006": {
    "ad": "first-day-at-unspool",
    "why": "\"his finger slipped and turned her whole textbook into reels\" is the First Day at Unspool Support story (captions.md)"
+  },
+  "tiktok:7701491428291104014": {
+   "ad": "hypergamy",
+   "why": "caption is all #hypergamy tags and the video is 24.15 s; hypergamy.mp4 is 24.113 s (the other 24.1 s ad, make-your-scroll-count, has nothing to do with hypergamy)"
   }
  },
  "history_posts": [
@@ -1080,7 +1116,7 @@
     "reach": 584,
     "duration_s": 62.927
    },
-   "fetched_at": "2026-12-06T08:16:12.502Z"
+   "fetched_at": "2026-12-06T08:47:27.245Z"
   },
   {
    "platform": "tiktok",
@@ -1103,7 +1139,7 @@
     "reach": 409,
     "duration_s": 20.003
    },
-   "fetched_at": "2026-12-06T08:16:12.685Z"
+   "fetched_at": "2026-12-06T08:47:27.365Z"
   },
   {
    "platform": "tiktok",
@@ -1126,7 +1162,7 @@
     "reach": 179,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-06T08:16:12.803Z"
+   "fetched_at": "2026-12-06T08:47:28.132Z"
   },
   {
    "platform": "tiktok",
@@ -1149,7 +1185,7 @@
     "reach": 390,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-06T08:16:13.018Z"
+   "fetched_at": "2026-12-06T08:47:28.253Z"
   },
   {
    "platform": "tiktok",
@@ -1172,7 +1208,7 @@
     "reach": 349,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-06T08:16:13.192Z"
+   "fetched_at": "2026-12-06T08:47:28.378Z"
   },
   {
    "platform": "tiktok",
@@ -1195,7 +1231,7 @@
     "reach": 443,
     "duration_s": 49.11
    },
-   "fetched_at": "2026-12-06T08:16:14.359Z"
+   "fetched_at": "2026-12-06T08:47:28.559Z"
   },
   {
    "platform": "tiktok",
@@ -1218,7 +1254,7 @@
     "reach": 281,
     "duration_s": 27.265
    },
-   "fetched_at": "2026-12-06T08:16:14.550Z"
+   "fetched_at": "2026-12-06T08:47:28.736Z"
   },
   {
    "platform": "tiktok",
@@ -1241,7 +1277,7 @@
     "reach": 305,
     "duration_s": 27.265
    },
-   "fetched_at": "2026-12-06T08:16:14.727Z"
+   "fetched_at": "2026-12-06T08:47:28.982Z"
   },
   {
    "platform": "tiktok",
@@ -1264,7 +1300,7 @@
     "reach": 44,
     "duration_s": 92.886
    },
-   "fetched_at": "2026-12-06T08:16:14.893Z"
+   "fetched_at": "2026-12-06T08:47:29.146Z"
   },
   {
    "platform": "tiktok",
@@ -1287,7 +1323,7 @@
     "reach": 296,
     "duration_s": 15.105
    },
-   "fetched_at": "2026-12-06T08:16:15.091Z"
+   "fetched_at": "2026-12-06T08:47:29.312Z"
   },
   {
    "platform": "tiktok",
@@ -1310,7 +1346,7 @@
     "reach": 293,
     "duration_s": 15.105
    },
-   "fetched_at": "2026-12-06T08:16:15.226Z"
+   "fetched_at": "2026-12-06T08:47:29.582Z"
   },
   {
    "platform": "tiktok",
@@ -1333,7 +1369,7 @@
     "reach": 583,
     "duration_s": 14.08
    },
-   "fetched_at": "2026-12-06T08:16:15.930Z"
+   "fetched_at": "2026-12-06T08:47:29.857Z"
   },
   {
    "platform": "tiktok",
@@ -1344,7 +1380,7 @@
    "ad": null,
    "match": "older cut",
    "confidence": "none",
-   "match_note": "caption matches why-do-you-suck-at-tests but the video is 33.92s, not 15.1s (an earlier version)",
+   "match_note": "caption matches why-do-you-suck-at-tests but the video is 33.92s, not 15.084s (an earlier version)",
    "metrics": {
     "views": 413,
     "watch": 0.0226,
@@ -1357,7 +1393,7 @@
     "reach": 368,
     "duration_s": 33.92
    },
-   "fetched_at": "2026-12-06T08:16:17.877Z"
+   "fetched_at": "2026-12-06T08:47:30.105Z"
   },
   {
    "platform": "tiktok",
@@ -1381,7 +1417,7 @@
     "reach": 593,
     "duration_s": 29.099
    },
-   "fetched_at": "2026-12-06T08:16:18.226Z"
+   "fetched_at": "2026-12-06T08:47:30.358Z"
   },
   {
    "platform": "tiktok",
@@ -1405,7 +1441,7 @@
     "reach": 817,
     "duration_s": 29.099
    },
-   "fetched_at": "2026-12-06T08:16:18.380Z"
+   "fetched_at": "2026-12-06T08:47:31.151Z"
   },
   {
    "platform": "tiktok",
@@ -1416,7 +1452,7 @@
    "ad": null,
    "match": "older cut",
    "confidence": "none",
-   "match_note": "caption matches why-do-you-suck-at-tests but the video is 33.323s, not 15.1s (an earlier version)",
+   "match_note": "caption matches why-do-you-suck-at-tests but the video is 33.323s, not 15.084s (an earlier version)",
    "metrics": {
     "views": 118,
     "watch": 0.0222,
@@ -1429,7 +1465,7 @@
     "reach": 103,
     "duration_s": 33.323
    },
-   "fetched_at": "2026-12-06T08:16:18.579Z"
+   "fetched_at": "2026-12-06T08:47:31.504Z"
   },
   {
    "platform": "tiktok",
@@ -1452,7 +1488,7 @@
     "reach": 840,
     "duration_s": 24.534
    },
-   "fetched_at": "2026-12-06T08:16:18.749Z"
+   "fetched_at": "2026-12-06T08:47:31.639Z"
   },
   {
    "platform": "tiktok",
@@ -1475,7 +1511,7 @@
     "reach": 631,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-06T08:16:18.975Z"
+   "fetched_at": "2026-12-06T08:47:32.653Z"
   },
   {
    "platform": "tiktok",
@@ -1498,7 +1534,7 @@
     "reach": 94,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-06T08:16:19.249Z"
+   "fetched_at": "2026-12-06T08:47:32.787Z"
   },
   {
    "platform": "tiktok",
@@ -1521,7 +1557,7 @@
     "reach": 248,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-06T08:16:22.585Z"
+   "fetched_at": "2026-12-06T08:47:33.221Z"
   },
   {
    "platform": "tiktok",
@@ -1544,7 +1580,7 @@
     "reach": 145,
     "duration_s": 24.705
    },
-   "fetched_at": "2026-12-06T08:16:22.790Z"
+   "fetched_at": "2026-12-06T08:47:33.625Z"
   },
   {
    "platform": "tiktok",
@@ -1567,7 +1603,7 @@
     "reach": 589,
     "duration_s": 31.186
    },
-   "fetched_at": "2026-12-06T08:16:23.646Z"
+   "fetched_at": "2026-12-06T08:47:33.772Z"
   },
   {
    "platform": "tiktok",
@@ -1590,7 +1626,7 @@
     "reach": 232,
     "duration_s": 12.075
    },
-   "fetched_at": "2026-12-06T08:16:24.163Z"
+   "fetched_at": "2026-12-06T08:47:33.924Z"
   },
   {
    "platform": "tiktok",
@@ -1598,9 +1634,10 @@
    "url": "https://www.tiktok.com/@unspoolccads/video/7701491428291104014?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
    "created": "2026-10-27T23:20:30Z",
    "caption": "#hypergamy #hypergamytok #realatable #foryoupage #fyp",
-   "ad": null,
-   "match": "none",
-   "confidence": "none",
+   "ad": "hypergamy",
+   "match": "manual",
+   "confidence": "high",
+   "match_note": "caption is all #hypergamy tags and the video is 24.15 s; hypergamy.mp4 is 24.113 s (the other 24.1 s ad, make-your-scroll-count, has nothing to do with hypergamy)",
    "metrics": {
     "views": 2713,
     "watch": 0.0364,
@@ -1613,7 +1650,7 @@
     "reach": 2310,
     "duration_s": 24.15
    },
-   "fetched_at": "2026-12-06T08:16:24.374Z"
+   "fetched_at": "2026-12-06T08:47:34.090Z"
   },
   {
    "platform": "tiktok",
@@ -1636,7 +1673,7 @@
     "reach": 1365,
     "duration_s": 14.867
    },
-   "fetched_at": "2026-12-06T08:16:24.630Z"
+   "fetched_at": "2026-12-06T08:47:34.214Z"
   },
   {
    "platform": "instagram",
@@ -1657,7 +1694,7 @@
     "saves": 0,
     "reach": 201
    },
-   "fetched_at": "2026-12-06T08:16:24.923Z"
+   "fetched_at": "2026-12-06T08:47:34.585Z"
   },
   {
    "platform": "instagram",
@@ -1678,7 +1715,7 @@
     "saves": 1,
     "reach": 1258
    },
-   "fetched_at": "2026-12-06T08:16:25.554Z"
+   "fetched_at": "2026-12-06T08:47:34.728Z"
   },
   {
    "platform": "instagram",
@@ -1699,7 +1736,7 @@
     "saves": 2,
     "reach": 125
    },
-   "fetched_at": "2026-12-06T08:16:25.681Z"
+   "fetched_at": "2026-12-06T08:47:34.858Z"
   },
   {
    "platform": "instagram",
@@ -1720,7 +1757,7 @@
     "saves": 2,
     "reach": 1261
    },
-   "fetched_at": "2026-12-06T08:16:26.066Z"
+   "fetched_at": "2026-12-06T08:47:35.032Z"
   },
   {
    "platform": "instagram",
@@ -1741,7 +1778,7 @@
     "saves": 1,
     "reach": 122
    },
-   "fetched_at": "2026-12-06T08:16:26.284Z"
+   "fetched_at": "2026-12-06T08:47:35.196Z"
   },
   {
    "platform": "instagram",
@@ -1762,7 +1799,7 @@
     "saves": 7,
     "reach": 1236
    },
-   "fetched_at": "2026-12-06T08:16:26.795Z"
+   "fetched_at": "2026-12-06T08:47:35.332Z"
   },
   {
    "platform": "instagram",
@@ -1784,7 +1821,7 @@
     "saves": 1,
     "reach": 194
    },
-   "fetched_at": "2026-12-06T08:16:26.922Z"
+   "fetched_at": "2026-12-06T08:47:35.623Z"
   },
   {
    "platform": "instagram",
@@ -1806,7 +1843,7 @@
     "saves": 0,
     "reach": 128
    },
-   "fetched_at": "2026-12-06T08:16:27.507Z"
+   "fetched_at": "2026-12-06T08:47:35.790Z"
   },
   {
    "platform": "instagram",
@@ -1827,7 +1864,7 @@
     "saves": 2,
     "reach": 115
    },
-   "fetched_at": "2026-12-06T08:16:27.655Z"
+   "fetched_at": "2026-12-06T08:47:35.929Z"
   },
   {
    "platform": "instagram",
@@ -1848,7 +1885,7 @@
     "saves": 1,
     "reach": 112
    },
-   "fetched_at": "2026-12-06T08:16:27.830Z"
+   "fetched_at": "2026-12-06T08:47:36.091Z"
   },
   {
    "platform": "instagram",
@@ -1869,7 +1906,7 @@
     "saves": 0,
     "reach": 97
    },
-   "fetched_at": "2026-12-06T08:16:28.169Z"
+   "fetched_at": "2026-12-06T08:47:36.242Z"
   },
   {
    "platform": "instagram",
@@ -1890,7 +1927,7 @@
     "saves": 0,
     "reach": 104
    },
-   "fetched_at": "2026-12-06T08:16:28.376Z"
+   "fetched_at": "2026-12-06T08:47:36.404Z"
   },
   {
    "platform": "instagram",
@@ -1911,7 +1948,7 @@
     "saves": 0,
     "reach": 49
    },
-   "fetched_at": "2026-12-06T08:16:28.527Z"
+   "fetched_at": "2026-12-06T08:47:36.624Z"
   },
   {
    "platform": "instagram",
@@ -1932,7 +1969,7 @@
     "saves": 1,
     "reach": 114
    },
-   "fetched_at": "2026-12-06T08:16:28.859Z"
+   "fetched_at": "2026-12-06T08:47:36.849Z"
   },
   {
    "platform": "instagram",
@@ -1953,7 +1990,7 @@
     "saves": 3,
     "reach": 120
    },
-   "fetched_at": "2026-12-06T08:16:29.016Z"
+   "fetched_at": "2026-12-06T08:47:37.323Z"
   },
   {
    "platform": "youtube",
@@ -1975,7 +2012,7 @@
     "saves": 3,
     "follows": 1
    },
-   "fetched_at": "2026-12-06T08:16:30.385Z"
+   "fetched_at": "2026-12-06T08:47:37.637Z"
   },
   {
    "platform": "youtube",
@@ -1996,7 +2033,7 @@
     "saves": 2,
     "follows": 0
    },
-   "fetched_at": "2026-12-06T08:16:30.518Z"
+   "fetched_at": "2026-12-06T08:47:37.784Z"
   },
   {
    "platform": "facebook",
@@ -2014,7 +2051,7 @@
     "shares": 0,
     "reach": 2
    },
-   "fetched_at": "2026-12-06T08:16:30.973Z"
+   "fetched_at": "2026-12-06T08:47:38.007Z"
   },
   {
    "platform": "facebook",
@@ -2032,7 +2069,7 @@
     "shares": 0,
     "reach": 1
    },
-   "fetched_at": "2026-12-06T08:16:31.191Z"
+   "fetched_at": "2026-12-06T08:47:38.121Z"
   },
   {
    "platform": "facebook",
@@ -2050,18 +2087,50 @@
     "shares": 0,
     "reach": 1
    },
-   "fetched_at": "2026-12-06T08:16:31.401Z"
+   "fetched_at": "2026-12-06T08:47:38.627Z"
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-06T08:17:07.833Z",
-  "tested": 8,
-  "untested": 54,
+  "at": "2026-12-06T08:47:38.724Z",
+  "tested": 9,
+  "untested": 53,
   "top": [
+   "hypergamy",
    "the-text-part-2-slap",
-   "pdf-to-reels",
-   "why-everyone-does-better"
+   "pdf-to-reels"
   ],
   "retired": []
- }
+ },
+ "tag_research_runs": [
+  {
+   "at": "2026-12-06 (earlier in this session; exact time not recorded)",
+   "source": "youtube",
+   "units_used": 1,
+   "note": "key check (videos.list, 1 item)"
+  },
+  {
+   "at": "2026-12-06 (earlier in this session; exact time not recorded)",
+   "source": "youtube",
+   "units_used": 707,
+   "organic_50k_plus": 172,
+   "wrote_bank": false,
+   "note": "first run; app-name matching too loose (anki matched #bankingexams), fixed"
+  },
+  {
+   "at": "2026-12-06 (earlier in this session; exact time not recorded)",
+   "source": "youtube",
+   "units_used": 707,
+   "organic_50k_plus": 181,
+   "wrote_bank": true,
+   "note": "rerun after the fix; bank rewritten again by the next run with the finished exclusion lists"
+  },
+  {
+   "at": "2026-12-06T08:44:41.049Z",
+   "source": "youtube",
+   "units_used": 707,
+   "organic_50k_plus": 182,
+   "wrote_bank": true,
+   "file": "social/tag-research/youtube-organic-2026-12-06.json"
+  }
+ ]
 }

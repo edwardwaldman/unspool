@@ -2,18 +2,20 @@
 // Hashtag research from official sources, for social/tag-bank.json.
 //
 //   node scripts/social/tag-research.mjs youtube [--days 30] [--write]
-//       YouTube Data API v3: search.list (type=video, videoDuration=short, order=viewCount, last N days)
-//       for a set of study queries, then videos.list for views, date, duration, tags and the creator's
-//       paid-promotion declaration. Keeps Shorts (<= 180 s), marks each video organic or not, counts
-//       hashtags on organic videos only. Costs about 100 quota units per query (free quota: 10,000/day).
+//       YouTube Data API v3: search.list (type=video, videoDuration=short, order=viewCount, last N days,
+//       relevanceLanguage=en, regionCode=US) for the study queries below (page 2 only while short of 30),
+//       then videos.list for views, date, duration, tags and the creator's paid-promotion declaration.
+//       Keeps Shorts (<= 180 s) with 50K+ views, leaves out sponsored / app-ad posts (each listed with the
+//       reason), counts hashtags and snippet.tags on organic videos only. search = 100 units, videos = 1;
+//       a run stops at 2,500 units (free quota: 10,000/day) and logs what it used in social/log.json.
 //       Key: YOUTUBE_API_KEY env var, or a network secret on www.googleapis.com (header X-goog-api-key)
 //       that the proxy adds. The key is never printed or written anywhere.
 //   node scripts/social/tag-research.mjs tiktok-volume [--tags a,b,c]
 //       Ayrshare /hashtags/recommend: TikTok post and view totals per hashtag (tag level, no videos).
 //       Uses the Ayrshare key the proxy already adds.
 //
-// Output goes to social/tag-research/<source>-<date>.json. With --write, `youtube` also replaces the
-// YouTube part of social/tag-bank.json (only when it finds 30+ organic Shorts; otherwise the bank is kept).
+// Output: social/tag-research/youtube-organic-<date>.json and tiktok-volume-<date>.json. With --write,
+// `youtube` also replaces the YouTube part of social/tag-bank.json (only with 30+ organic 50K+ Shorts).
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -30,16 +32,39 @@ const BANK = path.join(ROOT, "social/tag-bank.json");
 const OUT_DIR = path.join(ROOT, "social/tag-research");
 const YT = "https://www.googleapis.com/youtube/v3";
 
-const QUERIES = ["study tips", "how to study", "exam prep", "studytok", "study hacks", "finals week", "college study tips", "study motivation"];
+// The owner's query list (2026-12-06). Page 2 of each is fetched only while there are under 30 organic 50K+ Shorts.
+const QUERIES = ["study tips", "studying", "AP exam", "finals week", "study with me", "active recall", "college tips"];
+const MIN_VIEWS = 50000;
+const MIN_ORGANIC = 30;
+const QUOTA_BUDGET = 2500; // stay well under the free 10,000 units/day; search.list = 100, videos.list = 1
 // Tags that say nothing about the niche, or only describe the format: kept out of posts.
-const GENERIC = new Set(["fyp", "foryou", "foryoupage", "viral", "trending", "explore", "xyzbca", "fypシ", "viralvideo", "funny", "meme", "memes"]);
-const FORMAT = new Set(["shorts", "short", "shortsfeed", "youtubeshorts", "ytshorts", "shortvideo", "shortsvideo"]);
+const GENERIC = new Set(["fyp", "foryou", "foryoupage", "viral", "trending", "explore", "xyzbca", "fypシ", "viralvideo", "funny", "meme", "memes", "trend", "viralshorts", "trendingshorts"]);
+const FORMAT = new Set(["shorts", "short", "shortsfeed", "youtubeshorts", "ytshorts", "shortvideo", "shortsvideo", "shortsviral", "shortsyoutube"]);
 // Words in a title, description or tag that mark a post as an ad, a paid partnership or a promo.
 const AD_MARKERS = [
-  /(^|[^a-z])#(ad|ads|sponsored|sponsor|paidpartnership|partner|partnership|promo|gifted|affiliate)\b/i,
-  /\bsponsored by\b/i, /\bpaid partnership\b/i, /\bthanks to .{1,40} for sponsoring\b/i,
-  /\b(use|with) (my )?code\b/i, /\bpromo code\b/i, /\bdiscount code\b/i, /\baffiliate link/i,
+  [/(^|[^\p{L}\p{N}_])#(ad|ads|sponsored|sponsor|paidpartnership|partner|partnership|promo|gifted|affiliate)(?![\p{L}\p{N}_])/iu, "#ad / #sponsored / #partner hashtag"],
+  [/#[\p{L}\p{N}_]+partner(?![\p{L}\p{N}_])/iu, "brand #...partner hashtag"],
+  [/\bsponsored by\b/i, "\"sponsored by\""], [/\bpaid partnership\b/i, "\"paid partnership\""],
+  [/\bthanks to .{1,40} for sponsoring\b/i, "\"thanks to ... for sponsoring\""], [/\bin partnership with\b/i, "\"in partnership with\""],
+  [/\b(use|with) (my )?code\b/i, "promo code"], [/\bpromo code\b/i, "promo code"], [/\bdiscount code\b/i, "discount code"],
+  [/\baffiliate link/i, "affiliate link"], [/\b\d{1,2}% off\b/i, "\"% off\" offer"],
+  [/apps\.apple\.com|play\.google\.com\/store/i, "links to an app store listing"], [/\bdownload (the|our|this) app\b/i, "\"download the app\""],
 ];
+// Study and homework apps (and us): a channel named after one is a brand channel; a hashtag naming one is an app mention.
+const STUDY_APPS = ["quizlet", "studyfetch", "studley", "solvely", "gauth", "gauthmath", "turbolearn", "turboai", "coconote", "knowt", "brainly", "chegg", "photomath", "mathway", "socratic", "coursehero", "studocu", "speechify", "goodnotes", "notability", "remnote", "anki", "notion", "grammarly", "quillbot", "duolingo", "opennote", "revisely", "studysmarter", "unspool", "mindgrasp", "nolej", "doctrina", "questionai", "answerai", "studyx", "transcribeme", "otterai", "shiken"];
+const squash = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+// A channel or hashtag "is" an app when it equals the name or starts with it (studleyai, quizletpartner).
+// Names under 5 letters must match exactly, so "anki" never matches #bankingexams.
+const namesApp = (s) => { const x = squash(s); return STUDY_APPS.find((a) => x === a || (a.length >= 5 && x.startsWith(a))); };
+// Tags with organic support that still don't go in our posts, and why. Applied on every refresh.
+const NOT_FOR_POSTS = {
+  format: [["studywithme", "studyvlog", "vlog", "minivlog", "dayinmylife", "morningroutine", "desksetup", "aestheticstudy", "aesthetic", "studyroutine", "comedy", "challenge", "kdrama", "studygram", "univlog", "collegevlog", "dailyvlog", "4amstudyvlog", "cozystudy", "morningstudy", "handwriting", "studyshorts", "productivestudy", "dailyroutine", "aestheticstudyvlog", "aestheticdesksetup"], "labels a video format or topic our ads are not"],
+  india: [["cbse", "cbseclass10", "cbseboard", "class10", "class11", "class12", "class10maths", "uppsc", "upsc", "neet", "neetpreparation", "neetaspirant", "neet2027", "jeeaspirant", "jee", "boardexam", "boardexams", "boardexampreparation", "boardexam2027", "indianstudent", "toppersecrets", "topper", "apsa12026", "ssc"], "Indian exam or school-board tag; our audience is US high school/AP and college"],
+  brand: [["pw", "physicswallah", "unacademy", "byjus", "vedantu"], "Indian coaching/ed-tech brand tag; never tag another company"],
+  ambiguous: [["ap"], "on these videos #ap means Andhra Pradesh state exams or arithmetic progression, not AP courses"],
+  broad: [["motivation", "productivity", "discipline", "mindset", "focus", "success", "successmindset", "nevergiveup", "selfimprovement", "obsession", "tips", "ego"], "broad self-help, not about studying"],
+};
+const notForPosts = (tag) => { for (const [list, why] of Object.values(NOT_FOR_POSTS)) if (list.includes(tag)) return why; return null; };
 
 function flags() {
   const out = {};
@@ -55,7 +80,12 @@ function flags() {
 const today = () => new Date().toISOString().slice(0, 10);
 const write = (f, d) => { mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, JSON.stringify(d, null, 2) + "\n"); };
 
+const quota = { units: 0, calls: [] };
 async function yt(endpoint, params) {
+  const cost = endpoint === "search" ? 100 : 1;
+  if (quota.units + cost > QUOTA_BUDGET) throw new Error(`Stopping: this run would pass its ${QUOTA_BUDGET}-unit budget (used ${quota.units}).`);
+  quota.units += cost;
+  quota.calls.push({ endpoint, cost, q: params.q, page: params.pageToken ? 2 : 1 });
   const url = new URL(`${YT}/${endpoint}`);
   for (const [k, v] of Object.entries(params)) if (v != null) url.searchParams.set(k, String(v));
   const headers = {};
@@ -80,11 +110,18 @@ function isoSeconds(d) {
 const hashtagsIn = (text) => [...new Set([...(text || "").matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1].toLowerCase()))];
 
 function organicCheck(v) {
-  if (v.paidProductPlacementDetails?.hasPaidProductPlacement) return { organic: false, basis: "creator declared paid promotion (YouTube paidProductPlacementDetails)" };
+  if (v.paidProductPlacementDetails?.hasPaidProductPlacement) return { organic: false, basis: "creator declared paid promotion (YouTube paidProductPlacementDetails.hasPaidProductPlacement)" };
+  const brand = namesApp(v.snippet?.channelTitle) || namesApp(v.snippet?.customUrl);
+  if (brand) return { organic: false, basis: `study-app brand channel ("${v.snippet?.channelTitle}" = ${brand})` };
   const text = [v.snippet?.title, v.snippet?.description, ...(v.snippet?.tags || []).map((t) => `#${t}`)].join("\n");
-  const hit = AD_MARKERS.find((re) => re.test(text));
-  if (hit) return { organic: false, basis: `ad or promo wording in title/description (${hit.source.slice(0, 40)})` };
-  return { organic: true, basis: "no paid-promotion declaration and no ad or promo wording" };
+  const hit = AD_MARKERS.find(([re]) => re.test(text));
+  if (hit) {
+    const m = text.match(hit[0]);
+    return { organic: false, basis: `ad or promo wording: ${hit[1]} ("${String(m?.[0] || "").trim().slice(0, 60)}")` };
+  }
+  const appTag = hashtagsIn(text).find((t) => namesApp(t) && t !== "studysmarter"); // "#studysmarter" is also a plain phrase
+  if (appTag) return { organic: false, basis: `names a study app in its hashtags (#${appTag})` };
+  return { organic: true, basis: "no paid-promotion declaration, not a study-app channel, no ad/promo wording or app hashtag" };
 }
 
 function countTags(videos, key = "hashtags") {
@@ -92,7 +129,7 @@ function countTags(videos, key = "hashtags") {
   for (const v of videos) {
     for (const t of v[key]) {
       const e = by.get(t) || { tag: t, video_count: 0, creators: new Set(), total_views: 0, sources: [] };
-      e.video_count++; e.creators.add(v.creator); e.total_views += v.views || 0;
+      e.video_count++; e.creators.add(v.channel_id || v.creator); e.total_views += v.views || 0;
       e.sources.push({ url: v.url, creator: v.creator, views: v.views, posted: v.posted });
       by.set(t, e);
     }
@@ -104,26 +141,40 @@ function countTags(videos, key = "hashtags") {
 
 async function cmdYoutube(f) {
   const days = Number(f.days || 30);
-  const after = new Date(Date.now() - days * 864e5).toISOString();
+  const after = new Date(Date.now() - days * 864e5).toISOString().replace(/\.\d{3}Z$/, "Z");
   const ids = new Map(); // videoId -> first query that found it
-  const log = [];
-  for (const q of QUERIES) {
-    const s = await yt("search", { part: "snippet", type: "video", videoDuration: "short", order: "viewCount", publishedAfter: after, maxResults: 50, relevanceLanguage: "en", regionCode: "US", safeSearch: "moderate", q });
+  const queryLog = [];
+  const details = new Map(); // videoId -> videos.list item
+  const fetchDetails = async (newIds) => {
+    for (let i = 0; i < newIds.length; i += 50) {
+      const r = await yt("videos", { part: "snippet,statistics,contentDetails,paidProductPlacementDetails", id: newIds.slice(i, i + 50).join(","), maxResults: 50 });
+      for (const v of r.items || []) details.set(v.id, v);
+    }
+  };
+  const searchParams = (q, pageToken) => ({ part: "snippet", type: "video", videoDuration: "short", order: "viewCount", publishedAfter: after, maxResults: 50, relevanceLanguage: "en", regionCode: "US", q, pageToken });
+  const pending = [];
+  const runSearch = async (q, pageToken) => {
+    const s = await yt("search", searchParams(q, pageToken));
     const found = (s.items || []).map((i) => i.id?.videoId).filter(Boolean);
-    for (const id of found) if (!ids.has(id)) ids.set(id, q);
-    log.push({ query: q, results: found.length });
-  }
-  const all = [];
-  const list = [...ids.keys()];
-  for (let i = 0; i < list.length; i += 50) {
-    const r = await yt("videos", { part: "snippet,statistics,contentDetails,paidProductPlacementDetails", id: list.slice(i, i + 50).join(","), maxResults: 50 });
-    all.push(...(r.items || []));
-  }
-  const videos = all.map((v) => {
-    const dur = isoSeconds(v.contentDetails?.duration);
+    const fresh = found.filter((id) => !ids.has(id));
+    for (const id of fresh) ids.set(id, q);
+    queryLog.push({ query: q, page: pageToken ? 2 : 1, results: found.length, new_videos: fresh.length });
+    await fetchDetails(fresh);
+    if (!pageToken && s.nextPageToken) pending.push([q, s.nextPageToken]);
+  };
+  const organicPopular = () => [...details.values()].filter((v) => {
+    const d = isoSeconds(v.contentDetails?.duration);
+    return d != null && d <= 180 && Number(v.statistics?.viewCount || 0) >= MIN_VIEWS && organicCheck(v).organic;
+  }).length;
+  for (const q of QUERIES) await runSearch(q);
+  // page 2 only while we're short of the target, and only within the run's quota budget
+  while (organicPopular() < MIN_ORGANIC && pending.length && quota.units + 101 <= QUOTA_BUDGET) await runSearch(...pending.shift());
+
+  const videos = [...details.values()].map((v) => {
     const oc = organicCheck(v);
     return {
       platform: "youtube",
+      id: v.id,
       url: `https://www.youtube.com/shorts/${v.id}`,
       creator: v.snippet?.channelTitle || v.snippet?.channelId,
       channel_id: v.snippet?.channelId,
@@ -132,61 +183,92 @@ async function cmdYoutube(f) {
       likes: v.statistics?.likeCount != null ? Number(v.statistics.likeCount) : null,
       comments: v.statistics?.commentCount != null ? Number(v.statistics.commentCount) : null,
       posted: (v.snippet?.publishedAt || "").slice(0, 10),
-      duration_s: dur,
+      published_at: v.snippet?.publishedAt || null,
+      duration_s: isoSeconds(v.contentDetails?.duration),
+      language: v.snippet?.defaultAudioLanguage || v.snippet?.defaultLanguage || null,
+      paid_promotion_declared: Boolean(v.paidProductPlacementDetails?.hasPaidProductPlacement),
       organic: oc.organic,
       organic_basis: oc.basis,
       hashtags: hashtagsIn(`${v.snippet?.title}\n${v.snippet?.description}`),
-      keywords: (v.snippet?.tags || []).map((t) => t.toLowerCase()).slice(0, 30),
+      keywords: [...new Set((v.snippet?.tags || []).map((t) => t.toLowerCase().trim()))],
       found_by: ids.get(v.id),
-      source: "YouTube Data API v3 videos.list",
+      source: "YouTube Data API v3 search.list + videos.list",
       checked: today(),
     };
   });
   const shorts = videos.filter((v) => v.duration_s != null && v.duration_s <= 180);
-  const organic = shorts.filter((v) => v.organic);
-  const counted = countTags(organic);
+  const popular = shorts.filter((v) => v.views >= MIN_VIEWS);
+  const organic = popular.filter((v) => v.organic).sort((a, b) => b.views - a.views);
+  const excluded = popular.filter((v) => !v.organic).sort((a, b) => b.views - a.views)
+    .map((v) => ({ url: v.url, creator: v.creator, title: v.title, views: v.views, posted: v.posted, reason: v.organic_basis }));
   const keep = (t) => t.video_count >= 3 && t.creator_count >= 2;
+  const counted = countTags(organic);
   const tags = counted.filter((t) => keep(t) && !GENERIC.has(t.tag)).map((t) => ({
     ...t,
-    use_in_posts: !FORMAT.has(t.tag),
-    ...(FORMAT.has(t.tag) ? { not_used_because: "format tag, not a topic" } : {}),
+    organic_video_count: t.video_count, organic_creator_count: t.creator_count, organic_views: t.total_views, organic_support: true,
+    use_in_posts: !FORMAT.has(t.tag) && !notForPosts(t.tag),
+    ...(FORMAT.has(t.tag) ? { not_used_because: "format tag, not a topic (Ayrshare already adds #shorts to every Short)" } : notForPosts(t.tag) ? { not_used_because: notForPosts(t.tag) } : {}),
   }));
+  const keywords = countTags(organic, "keywords").filter((t) => keep(t) && !GENERIC.has(squash(t.tag)) && !FORMAT.has(squash(t.tag)) && !notForPosts(squash(t.tag)))
+    .map((t) => ({ keyword: t.tag, video_count: t.video_count, creator_count: t.creator_count, total_views: t.total_views }));
   const result = {
     source: "youtube",
     checked_on: today(),
-    window: { from: after.slice(0, 10), to: today() },
-    queries: log,
-    quota_units_used: QUERIES.length * 100 + Math.ceil(list.length / 50),
-    rule: "Shorts (<= 180 s) only; sponsored or ad posts are listed but left out of every count; a tag is kept when it is on >= 3 organic videos from >= 2 channels.",
-    totals: { videos_found: videos.length, shorts: shorts.length, organic_shorts: organic.length, sponsored_or_ad: shorts.length - organic.length },
+    window: { from: after.slice(0, 10), to: today(), published_after: after },
+    search_params: { type: "video", videoDuration: "short", order: "viewCount", relevanceLanguage: "en", regionCode: "US", maxResults: 50 },
+    queries: queryLog,
+    quota: { units_used: quota.units, budget: QUOTA_BUDGET, daily_limit: 10000, search_calls: quota.calls.filter((c) => c.endpoint === "search").length, videos_calls: quota.calls.filter((c) => c.endpoint === "videos").length },
+    rule: `Shorts (<= 180 s) with ${MIN_VIEWS}+ views. Sponsored or app-ad posts (YouTube paid-promotion flag, study-app brand channels, #ad/#partner/promo-code/app-store wording, study-app hashtags) are listed in excluded_sponsored_or_app_ad and left out of every count. A tag is kept when it is on 3+ organic videos from 2+ channels (counted by channel id).`,
+    totals: { videos_found: videos.length, shorts: shorts.length, shorts_50k_plus: popular.length, organic_50k_plus: organic.length, excluded_sponsored_or_app_ad: excluded.length, under_50k: shorts.length - popular.length, distinct_organic_channels: new Set(organic.map((v) => v.channel_id)).size },
+    target_met: organic.length >= MIN_ORGANIC,
     tags,
-    excluded_generic: counted.filter((t) => keep(t) && GENERIC.has(t.tag)).map((t) => t.tag),
-    below_threshold: counted.filter((t) => !keep(t)).slice(0, 40).map((t) => ({ tag: t.tag, video_count: t.video_count, creator_count: t.creator_count })),
-    keyword_counts: countTags(organic, "keywords").filter(keep).slice(0, 40).map((t) => ({ keyword: t.tag, video_count: t.video_count, creator_count: t.creator_count })),
-    videos: shorts.sort((a, b) => b.views - a.views),
+    keyword_tags: keywords,
+    excluded_generic: counted.filter((t) => keep(t) && GENERIC.has(t.tag)).map((t) => ({ tag: t.tag, video_count: t.video_count, creator_count: t.creator_count })),
+    below_threshold: counted.filter((t) => !keep(t)).slice(0, 60).map((t) => ({ tag: t.tag, video_count: t.video_count, creator_count: t.creator_count })),
+    excluded_sponsored_or_app_ad: excluded,
+    videos: organic,
   };
-  const out = path.join(OUT_DIR, `youtube-${today()}.json`);
+  const out = path.join(OUT_DIR, `youtube-organic-${today()}.json`);
   write(out, result);
-  console.log(JSON.stringify({ wrote: path.relative(ROOT, out), ...result.totals, quota_units_used: result.quota_units_used, tags: tags.map((t) => `${t.tag}(${t.video_count}/${t.creator_count})`) }, null, 2));
+  console.log(JSON.stringify({ wrote: path.relative(ROOT, out), ...result.totals, quota_units_used: quota.units, tags: tags.map((t) => `${t.tag}(${t.video_count}/${t.creator_count})${t.use_in_posts ? "" : "[not posted]"}`), keyword_tags: keywords.slice(0, 20).map((k) => `${k.keyword}(${k.video_count}/${k.creator_count})`) }, null, 2));
+
+  // quota log, kept with the posting state (every run, written to the bank or not)
+  const LOGF = path.join(ROOT, "social/log.json");
+  const qlog = JSON.parse(readFileSync(LOGF, "utf8"));
+  (qlog.tag_research_runs ||= []).push({ at: new Date().toISOString(), source: "youtube", units_used: quota.units, organic_50k_plus: organic.length, wrote_bank: Boolean(f.write), file: path.relative(ROOT, out) });
+  writeFileSync(LOGF, JSON.stringify(qlog, null, 1) + "\n");
 
   if (f.write) {
-    if (organic.length < 30) { console.log(`Not writing the bank: only ${organic.length} organic Shorts (need 30). The current YouTube tags stay.`); return; }
     const bank = JSON.parse(readFileSync(BANK, "utf8"));
-    bank.platforms.youtube = {
-      videos_checked: shorts.length,
-      organic_videos: organic.length,
-      sponsored_or_ad_excluded: shorts.length - organic.length,
-      distinct_creators: new Set(organic.map((v) => v.channel_id)).size,
-      source: "YouTube Data API v3 (search.list + videos.list)",
-      checked_on: today(),
-      tags,
-      excluded_generic: result.excluded_generic,
-      below_threshold: result.below_threshold,
-      status: "ok",
-    };
-    bank.videos = [...bank.videos.filter((v) => v.platform !== "youtube"), ...shorts.map((v) => { const c = { ...v }; delete c.keywords; delete c.title; return c; })];
-    write(BANK, bank);
-    console.log(`Replaced the YouTube part of social/tag-bank.json (${tags.filter((t) => t.use_in_posts).length} posting tags).`);
+    const prev = bank.platforms.youtube || {};
+    if (organic.length < MIN_ORGANIC) {
+      bank.platforms.youtube = { ...prev, api_sample: { checked_on: today(), file: path.relative(ROOT, out), organic_50k_plus: organic.length, target: MIN_ORGANIC, result: "target not met: posting tags kept" } };
+      write(BANK, bank);
+      console.log(`Not replacing the YouTube tags: only ${organic.length} organic 50K+ Shorts (need ${MIN_ORGANIC}).`);
+    } else {
+      bank.platforms.youtube = {
+        videos_checked: shorts.length,
+        organic_videos: organic.length,
+        sponsored_or_ad_excluded: excluded.length,
+        distinct_creators: result.totals.distinct_organic_channels,
+        source: "YouTube Data API v3 (search.list + videos.list), organic Shorts with 50K+ views",
+        checked_on: today(),
+        research_file: path.relative(ROOT, out),
+        rule: result.rule,
+        tags: tags.map((t) => ({ ...t, sources: t.sources.slice(0, 10).map((x) => ({ ...x, checked: today() })), sources_note: t.sources.length > 10 ? `top 10 of ${t.sources.length} by views; all in research_file` : undefined })),
+        keyword_tags: keywords,
+        keyword_note: "snippet.tags (hidden YouTube keywords) on 3+ organic videos from 2+ channels; sent as youTubeOptions.tags, not shown in the caption.",
+        excluded_generic: result.excluded_generic,
+        below_threshold: result.below_threshold,
+        replaced: { on: today(), previous_source: prev.source || "third-party trackers (vidIQ channel lists)", previous_tags: (prev.tags || []).map((t) => t.tag) },
+        status: "ok",
+      };
+      bank.videos = [...bank.videos.filter((v) => v.platform !== "youtube"), ...organic.map((v) => ({
+        platform: "youtube", url: v.url, creator: v.creator, channel_id: v.channel_id, views: v.views, posted: v.posted, tags: v.hashtags, checked: today(), organic: true, organic_basis: v.organic_basis,
+      }))];
+      write(BANK, bank);
+      console.log(`Replaced the YouTube part of social/tag-bank.json (${tags.filter((t) => t.use_in_posts).length} posting tags, ${keywords.length} keywords).`);
+    }
   }
 }
 
