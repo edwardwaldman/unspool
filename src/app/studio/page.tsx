@@ -13,7 +13,8 @@ import { freeReelLimit, isUnlocked } from "@/lib/access";
 import { tierOf } from "@/lib/credits";
 import { PLANS } from "@/lib/plans";
 import { adminClient } from "@/lib/supabase/admin";
-import { getViewer, type Viewer } from "@/lib/viewer";
+import { clientIpHash, getViewer, type Viewer } from "@/lib/viewer";
+import { rememberOwnerNetwork } from "@/lib/settings";
 import { nextFreeReelAt, queueState } from "@/lib/queue";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,8 @@ export default async function StudioPage() {
   if (!supabaseConfigured) redirect("/");
   const viewer = await getViewer();
   if (!viewer.userId) redirect("/");
+  // The owner's network: signed-out tests from it (a private window, another browser) skip the free limits.
+  if (viewer.isOwner) await rememberOwnerNetwork(await clientIpHash()).catch(() => undefined);
   // A brand-new account (made in the last day, nothing uploaded yet) gets the welcome pop-up and Studio tour.
   const { data: auth } = await adminClient().auth.admin.getUserById(viewer.realUserId ?? viewer.userId).catch(() => ({ data: { user: null } }));
   const isNew = isNewAccount(auth.user?.created_at);

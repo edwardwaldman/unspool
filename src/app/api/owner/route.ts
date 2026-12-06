@@ -3,13 +3,13 @@ import { compose, emailConfigured, sendBatch, sendEmail, validEmail } from "@/li
 import { sendAlertText, textAlertsConfigured } from "@/lib/alert-text";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerEmail } from "@/lib/owner";
-import { appSettings, setOpenAccess } from "@/lib/settings";
+import { appSettings, rememberOwnerNetwork, setOpenAccess } from "@/lib/settings";
 import { stripeAccount, wrongStripeAccount } from "@/lib/stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { STEP_UP_MESSAGE, markOwnerDevice, ownerAudit, ownerNeedsUnlock, ownerStepUp } from "@/lib/owner-passkey";
 import { deleteAccount } from "@/lib/account-delete";
 import { unsubscribedSet, unsubscribeUrl } from "@/lib/unsubscribe";
-import { getViewer } from "@/lib/viewer";
+import { clientIpHash, getViewer } from "@/lib/viewer";
 import { lookupVisits, visitAnalytics } from "@/lib/visits";
 import { cameFrom } from "@/lib/signup-source";
 
@@ -89,6 +89,8 @@ export async function GET(req: Request) {
   if (lock) return lock;
   // This browser is the owner's: test accounts and signed-out tests made in it skip the per-network free limits.
   await markOwnerDevice(viewer.realUserId!);
+  // And this network: signed-out tests from it (a private window, another browser) skip the free limits too.
+  await rememberOwnerNetwork(await clientIpHash());
   const db = adminClient();
   const lookup = new URL(req.url).searchParams.get("lookup");
   if (lookup !== null) {

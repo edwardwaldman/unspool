@@ -50,7 +50,10 @@ export async function POST(req: Request) {
   // random topics) is stopped for a little while. Each start runs research and the writer, so it costs money.
   // The owner's account and the networks the owner uses are never limited, so testing stays free of it.
   // The owner's own browser (marked when they open the owner panel) is trusted for testing; their network isn't.
-  const ownerDevice = await isOwnerDevice();
+  // The owner's own networks (where the owner was signed in recently, remembered by the owner panel and Studio) are
+  // trusted for testing too, so a private window or another browser on the owner's wifi isn't stopped by the free
+  // limits. The owner asked for this; it lifts the limits for others on the same network while the owner uses it.
+  const ownerDevice = (await isOwnerDevice()) || (ipHash !== "" && (await appSettings()).ownerNetworks.includes(ipHash));
   const trusted = viewer.isOwner || viewer.ownerUnlimited || ownerDevice;
   if (!trusted) {
     const wait = await burstWait(viewer.userId, ipHash);

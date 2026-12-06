@@ -16,7 +16,7 @@ export const appSettings = cache(async (): Promise<AppSettings> => {
  * How long a network stays trusted after the owner was last seen on it. Trust used to be forever, so signing in once
  * on school or café wifi lifted the limits for everyone on it for good.
  */
-const OWNER_NETWORK_TTL = 48 * 3600e3;
+const OWNER_NETWORK_TTL = 7 * 24 * 3600e3;
 
 /** Stored as "hash@lastSeenMs"; a bare hash (stored before expiry existed) counts as long expired. */
 function parseNetworks(raw: string[]) {
