@@ -1,5 +1,6 @@
 import { parseDevice } from "./device";
 import { socialAttribution } from "./social-attribution";
+import { cameFrom } from "./signup-source";
 import { isOwnerEmail } from "./owner";
 import { adminClient } from "./supabase/admin";
 
@@ -177,7 +178,8 @@ export async function visitAnalytics() {
     starts: startSplit(visits.filter((v) => !isMine(v))),
     devices: deviceSplit(visits.filter((v) => !isMine(v))),
     social: await socialAttribution(visits.filter((v) => !isMine(v))),
-    daily: await dailyVisitors(since, ownerVisitors, ownerIps),
+    arrivals: arrivalsOf(visits.filter((v) => !isMine(v))),
+    ...(await dailyVisitors(since, ownerVisitors, ownerIps)),
     beforeSignup: {
       visits: anon.length,
       medianStay: median(stayed),
@@ -310,7 +312,8 @@ function deviceSplit(visits: VisitRow[]) {
     return { people, kinds: top(kinds), systems: top(systems), browsers: top(browsers) };
   };
   // Visits come newest first, so the first visit seen per visitor is their latest device.
-  return { last90: count(visits), last7: count(visits.filter((v) => v.started_at >= weekAgo)) };
+  const dayAgo = new Date(Date.now() - 864e5).toISOString();
+  return { last90: count(visits), last7: count(visits.filter((v) => v.started_at >= weekAgo)), last1: count(visits.filter((v) => v.started_at >= dayAgo)) };
 }
 
 /** "2026-12-06", the calendar day in Eastern time (when the free reels reset). */
@@ -334,6 +337,9 @@ async function dailyVisitors(since: string, ownerVisitors: Set<string>, ownerIps
     if (data.length < 1000) break;
   }
   const days = new Map<string, Set<string>>();
+  // The last 24 hours by hour too (each browser once an hour), for the chart's "1 day" view.
+  const hours = new Map<string, Set<string>>();
+  const dayAgo = Date.now() - 24 * 3600e3;
   for (const v of rows) {
     if (isOwnerEmail(v.email) || ownerVisitors.has(v.visitor_id) || (v.ip && ownerIps.has(v.ip))) continue;
     if (parseDevice(v.user_agent).kind === "Bot") continue;
@@ -341,6 +347,31 @@ async function dailyVisitors(since: string, ownerVisitors: Set<string>, ownerIps
     const set = days.get(d) ?? new Set<string>();
     set.add(v.visitor_id);
     days.set(d, set);
+    const t = Date.parse(v.started_at);
+    if (t >= dayAgo - 3600e3) {
+      const h = new Date(Math.floor(t / 3600e3) * 3600e3).toISOString();
+      const hs = hours.get(h) ?? new Set<string>();
+      hs.add(v.visitor_id);
+      hours.set(h, hs);
+    }
   }
-  return [...days].map(([day, set]) => ({ day, visitors: set.size })).sort((a, b) => a.day.localeCompare(b.day));
+  return {
+    daily: [...days].map(([day, set]) => ({ day, visitors: set.size })).sort((a, b) => a.day.localeCompare(b.day)),
+    hourly: [...hours].map(([hour, set]) => ({ hour, visitors: set.size })).sort((a, b) => a.hour.localeCompare(b.hour)),
+  };
+}
+
+/** The in-app browser a user agent belongs to, as signup-source's app keys ("tiktok", "google_app"...). */
+const APP_KEY: Record<string, string> = { "TikTok app": "tiktok", "Instagram app": "instagram", "Facebook app": "facebook", "Snapchat app": "snapchat", "Google app": "google_app" };
+
+/** The newest visits (bots left out) with where each came from, worked out the same way as for sign-ups. */
+function arrivalsOf(visits: VisitRow[]) {
+  return visits
+    .filter((v) => parseDevice(v.user_agent).kind !== "Bot")
+    .slice(0, 40)
+    .map((v) => {
+      const d = parseDevice(v.user_agent);
+      const c = cameFrom({ referrer: v.referrer, landing: v.landing, app: APP_KEY[d.browser] ?? null, firstSeen: null, sharedRef: null });
+      return { at: v.started_at, channel: c.channel, detail: c.via.join(", ") || null, landing: c.landing, signedUp: v.signed_up, device: d.label };
+    });
 }

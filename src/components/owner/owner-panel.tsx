@@ -46,9 +46,11 @@ type Data = {
   addresses: Address[];
   beforeSignup: BeforeSignup;
   starts?: { last90: StartCounts; last7: StartCounts };
-  devices?: { last90: DeviceCounts; last7: DeviceCounts };
+  devices?: { last90: DeviceCounts; last7: DeviceCounts; last1?: DeviceCounts };
   social?: SocialData;
   daily?: { day: string; visitors: number }[];
+  hourly?: { hour: string; visitors: number }[];
+  arrivals?: Arrival[];
 };
 
 const ago = (iso: string | null) => {
@@ -379,7 +381,8 @@ export function OwnerPanel() {
       <IpEmailLookup />
       <WhereTheyCameFrom accounts={data.accounts} />
       {data.starts && <HowTheyStart starts={data.starts} />}
-      {data.daily && <VisitorsChart daily={data.daily} accounts={data.accounts} posts={data.social?.posts ?? []} />}
+      {data.daily && <VisitorsChart daily={data.daily} hourly={data.hourly ?? []} accounts={data.accounts} posts={data.social?.posts ?? []} />}
+      <NewestArrivals accounts={data.accounts} visits={data.arrivals ?? []} />
       {data.devices && <WhatTheyUse devices={data.devices} />}
       {data.social?.videos && <VideosTable videos={data.social.videos} />}
       {data.social && <FromThePosts data={data.social} />}
@@ -651,9 +654,9 @@ function HowTheyStart({ starts }: { starts: { last90: StartCounts; last7: StartC
 type DeviceCounts = { people: number; kinds: [string, number][]; systems: [string, number][]; browsers: [string, number][] };
 
 /** Phones vs computers, which system and which browser (in-app browsers like TikTok's named), once per visitor. */
-function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: DeviceCounts } }) {
-  const [range, setRange] = useState<"last7" | "last90">("last90");
-  const c = devices[range];
+function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: DeviceCounts; last1?: DeviceCounts } }) {
+  const [range, setRange] = useState<"last1" | "last7" | "last90">("last90");
+  const c = devices[range] ?? devices.last7;
   const pct = (n: number) => (c.people ? Math.round((n / c.people) * 100) : 0);
   const colors = ["bg-thread", "bg-[#72c7ff]", "bg-[#ffd166]", "bg-[#e599f7]", "bg-sage", "bg-coral", "bg-white/40", "bg-white/20"];
   const group = (title: string, rows: [string, number][]) => (
@@ -681,9 +684,9 @@ function WhatTheyUse({ devices }: { devices: { last90: DeviceCounts; last7: Devi
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-display text-[20px]">What people use</h2>
         <div className="flex gap-1 rounded-full bg-surface p-1 text-[12px]">
-          {(["last7", "last90"] as const).map((k) => (
+          {(devices.last1 ? (["last1", "last7", "last90"] as const) : (["last7", "last90"] as const)).map((k) => (
             <button key={k} type="button" role="tab" aria-selected={range === k} onClick={() => setRange(k)} className={`rounded-full px-3 py-1 ${range === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
-              {k === "last7" ? "7 days" : "90 days"}
+              {k === "last1" ? "1 day" : k === "last7" ? "7 days" : "90 days"}
             </button>
           ))}
         </div>
@@ -917,20 +920,46 @@ const barPath = (x: number, y: number, w: number, h: number) => {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 };
 
-/** Visitors and sign-ups per day (Eastern), two charts on one time axis, with the days the autoposter posted marked. */
-function VisitorsChart({ daily, accounts, posts }: { daily: { day: string; visitors: number }[]; accounts: Account[]; posts: SocialPost[] }) {
-  const [range, setRange] = useState<30 | 90>(30);
+type Bucket = { key: string; label: string; visitors: number; signups: number; posts: string[] };
+
+/**
+ * Visitors and sign-ups over time, two charts on one time axis (never one chart with two scales): the last 24 hours by
+ * hour, or 30 / 90 days by Eastern day. Bars or lines. Ticks under the axis mark when the autoposter posted.
+ */
+function VisitorsChart({ daily, hourly, accounts, posts }: { daily: { day: string; visitors: number }[]; hourly: { hour: string; visitors: number }[]; accounts: Account[]; posts: SocialPost[] }) {
+  const [range, setRange] = useState<1 | 30 | 90>(30);
+  const [mode, setMode] = useState<"bars" | "lines">("bars");
   const [hover, setHover] = useState<number | null>(null);
   // "Now", fixed when the panel opens (the panel reloads its data to move on).
   const [now] = useState(() => Date.now());
-  const days: string[] = [];
-  for (let i = range - 1; i >= 0; i--) days.push(dayOf(new Date(now - i * 864e5).toISOString()));
-  const visitors = new Map(daily.map((d) => [d.day, d.visitors]));
-  const signups = new Map<string, number>();
-  for (const a of accounts) if (!a.owner && a.joined) signups.set(dayOf(a.joined), (signups.get(dayOf(a.joined)) ?? 0) + 1);
-  const posted = new Map<string, string[]>();
-  for (const p of posts) posted.set(dayOf(p.at), [...(posted.get(dayOf(p.at)) ?? []), PLATFORM_NAME[p.platform] ?? p.platform]);
-  const rows = days.map((d) => ({ day: d, visitors: visitors.get(d) ?? 0, signups: signups.get(d) ?? 0, posts: posted.get(d) ?? [] }));
+  const others = accounts.filter((a) => !a.owner && a.joined);
+  let rows: Bucket[];
+  if (range === 1) {
+    const hourKey = (t: number) => new Date(Math.floor(t / 3600e3) * 3600e3).toISOString();
+    const byHour = new Map(hourly.map((h) => [h.hour, h.visitors]));
+    rows = Array.from({ length: 24 }, (_, i) => {
+      const key = hourKey(now - (23 - i) * 3600e3);
+      const t = Date.parse(key);
+      const inHour = (iso: string) => Date.parse(iso) >= t && Date.parse(iso) < t + 3600e3;
+      return {
+        key,
+        label: new Date(t).toLocaleTimeString(undefined, { hour: "numeric" }),
+        visitors: byHour.get(key) ?? 0,
+        signups: others.filter((a) => inHour(a.joined)).length,
+        posts: posts.filter((p) => inHour(p.at)).map((p) => PLATFORM_NAME[p.platform] ?? p.platform),
+      };
+    });
+  } else {
+    const visitors = new Map(daily.map((d) => [d.day, d.visitors]));
+    const signups = new Map<string, number>();
+    for (const a of others) signups.set(dayOf(a.joined), (signups.get(dayOf(a.joined)) ?? 0) + 1);
+    const posted = new Map<string, string[]>();
+    for (const p of posts) posted.set(dayOf(p.at), [...(posted.get(dayOf(p.at)) ?? []), PLATFORM_NAME[p.platform] ?? p.platform]);
+    rows = Array.from({ length: range }, (_, i) => {
+      const day = dayOf(new Date(now - (range - 1 - i) * 864e5).toISOString());
+      return { key: day, label: new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }), visitors: visitors.get(day) ?? 0, signups: signups.get(day) ?? 0, posts: posted.get(day) ?? [] };
+    });
+  }
   const totV = rows.reduce((n, r) => n + r.visitors, 0);
   const totS = rows.reduce((n, r) => n + r.signups, 0);
   const W = 720, PADL = 34, PADR = 8, H1 = 120, H2 = 70, GAP = 26, TOP = 8;
@@ -942,27 +971,38 @@ function VisitorsChart({ daily, accounts, posts }: { daily: { day: string; visit
   const maxS = nice(Math.max(...rows.map((r) => r.signups), 1));
   const y2 = TOP + H1 + GAP;
   const total = y2 + H2 + 34;
-  const label = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  const tickEvery = range === 30 ? 7 : 14;
+  const tickEvery = range === 1 ? 6 : range === 30 ? 7 : 14;
+  const cx = (i: number) => PADL + (i + 0.5) * step;
+  const yV = (v: number) => TOP + H1 - (v / maxV) * H1;
+  const yS = (v: number) => y2 + H2 - (v / maxS) * H2;
+  const line = (ys: number[]) => ys.map((y, i) => `${i ? "L" : "M"}${cx(i).toFixed(1)},${y.toFixed(1)}`).join("");
+  const area = (ys: number[], base: number) => `${line(ys)}L${cx(ys.length - 1).toFixed(1)},${base}L${cx(0).toFixed(1)},${base}Z`;
   const h = hover !== null ? rows[hover] : null;
+  const unit = range === 1 ? "hour" : "day";
+  const toggle = <T extends string | number,>(opts: readonly [T, string][], val: T, set: (v: T) => void) => (
+    <div className="flex gap-1 rounded-full bg-surface p-1 text-[12px]">
+      {opts.map(([k, l]) => (
+        <button key={String(k)} type="button" role="tab" aria-selected={val === k} onClick={() => (set(k), setHover(null))} className={`rounded-full px-3 py-1 ${val === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
+          {l}
+        </button>
+      ))}
+    </div>
+  );
   return (
     <section className="mt-8" data-testid="visitors-chart">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-[20px]">Visitors and sign-ups</h2>
-        <div className="flex gap-1 rounded-full bg-surface p-1 text-[12px]">
-          {([30, 90] as const).map((k) => (
-            <button key={k} type="button" role="tab" aria-selected={range === k} onClick={() => setRange(k)} className={`rounded-full px-3 py-1 ${range === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
-              {k} days
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          {toggle([[1, "1 day"], [30, "30 days"], [90, "90 days"]] as const, range, setRange)}
+          {toggle([["bars", "Bars"], ["lines", "Lines"]] as const, mode, setMode)}
         </div>
       </div>
       <p className="mt-1 text-[12.5px] text-muted">
-        Per day, Eastern time. Visitors: each browser once a day, your own visits and bots left out. Sign-ups: new accounts, yours left out. Ticks under the axis mark days the
-        autoposter posted. {totV} visitors and {totS} sign-ups in {range} days.
+        {range === 1 ? "The last 24 hours, by hour (your time)." : "Per day, Eastern time."} Visitors: each browser once a {unit}, your own visits and bots left out. Sign-ups: new accounts,
+        yours left out. Ticks under the axis mark when the autoposter posted. {totV} visitors and {totS} sign-ups {range === 1 ? "in 24 hours" : `in ${range} days`}.
       </p>
       <div className="relative mt-3 rounded-[18px] bg-surface p-3">
-        <svg viewBox={`0 0 ${W} ${total}`} className="block w-full" role="img" aria-label={`Visitors and sign-ups per day for the last ${range} days`} onMouseLeave={() => setHover(null)}>
+        <svg viewBox={`0 0 ${W} ${total}`} className="block w-full" role="img" aria-label={`Visitors and sign-ups per ${unit}`} onMouseLeave={() => setHover(null)}>
           {[0, 0.5, 1].map((f) => (
             <g key={`v${f}`}>
               <line x1={PADL} x2={W - PADR} y1={TOP + H1 - f * H1} y2={TOP + H1 - f * H1} stroke="currentColor" className="text-white/10" strokeWidth={1} />
@@ -977,18 +1017,37 @@ function VisitorsChart({ daily, accounts, posts }: { daily: { day: string; visit
           ))}
           <text x={PADL} y={TOP + 2} className="fill-[var(--muted)] text-[10.5px]" dominantBaseline="hanging" dx={4}>Visitors</text>
           <text x={PADL} y={y2 + 2} className="fill-[var(--muted)] text-[10.5px]" dominantBaseline="hanging" dx={4}>Sign-ups</text>
+          {mode === "lines" && (
+            <g>
+              <path d={area(rows.map((r) => yV(r.visitors)), TOP + H1)} fill="var(--thread)" opacity={0.12} />
+              <path d={line(rows.map((r) => yV(r.visitors)))} fill="none" stroke="var(--thread)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+              <path d={area(rows.map((r) => yS(r.signups)), y2 + H2)} fill="var(--sage)" opacity={0.12} />
+              <path d={line(rows.map((r) => yS(r.signups)))} fill="none" stroke="var(--sage)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+              {hover !== null && (
+                <g>
+                  <line x1={cx(hover)} x2={cx(hover)} y1={TOP} y2={y2 + H2} stroke="var(--muted)" strokeWidth={1} strokeDasharray="3 3" />
+                  <circle cx={cx(hover)} cy={yV(rows[hover].visitors)} r={4.5} fill="var(--thread)" stroke="var(--surface)" strokeWidth={2} />
+                  <circle cx={cx(hover)} cy={yS(rows[hover].signups)} r={4.5} fill="var(--sage)" stroke="var(--surface)" strokeWidth={2} />
+                </g>
+              )}
+            </g>
+          )}
           {rows.map((r, i) => {
             const x = PADL + i * step + (step - bw) / 2;
             const hv = (r.visitors / maxV) * H1;
             const hs = (r.signups / maxS) * H2;
             const dim = hover !== null && hover !== i;
             return (
-              <g key={r.day} opacity={dim ? 0.45 : 1}>
-                <path d={barPath(x, TOP + H1 - hv, bw, hv)} fill="var(--thread)" />
-                <path d={barPath(x, y2 + H2 - hs, bw, hs)} fill="var(--sage)" />
+              <g key={r.key}>
+                {mode === "bars" && (
+                  <g opacity={dim ? 0.45 : 1}>
+                    <path d={barPath(x, TOP + H1 - hv, bw, hv)} fill="var(--thread)" />
+                    <path d={barPath(x, y2 + H2 - hs, bw, hs)} fill="var(--sage)" />
+                  </g>
+                )}
                 {r.posts.length > 0 && <rect x={x} y={y2 + H2 + 5} width={bw} height={3} rx={1.5} fill="var(--ink)" opacity={0.7} />}
                 {i % tickEvery === (rows.length - 1) % tickEvery && (
-                  <text x={x + bw / 2} y={y2 + H2 + 22} textAnchor="middle" className="fill-[var(--muted)] text-[10px]">{label(r.day)}</text>
+                  <text x={x + bw / 2} y={y2 + H2 + 22} textAnchor="middle" className="fill-[var(--muted)] text-[10px]">{r.label}</text>
                 )}
                 <rect x={PADL + i * step} y={0} width={step} height={y2 + H2 + 10} fill="transparent" onMouseEnter={() => setHover(i)} onTouchStart={() => setHover(i)} />
               </g>
@@ -998,9 +1057,9 @@ function VisitorsChart({ daily, accounts, posts }: { daily: { day: string; visit
         {h && hover !== null && (
           <div
             className="pointer-events-none absolute top-2 z-10 min-w-[150px] rounded-[12px] border border-line bg-paper px-3 py-2 text-[12px] shadow-[0_8px_24px_rgba(0,0,0,.4)]"
-            style={{ left: `clamp(8px, calc(${((PADL + (hover + 0.5) * step) / W) * 100}% - 75px), calc(100% - 170px))` }}
+            style={{ left: `clamp(8px, calc(${(cx(hover) / W) * 100}% - 75px), calc(100% - 170px))` }}
           >
-            <div className="font-semibold text-ink">{label(h.day)}</div>
+            <div className="font-semibold text-ink">{h.label}</div>
             <div className="mt-1 flex items-center gap-2 text-muted"><span className="h-2 w-2 rounded-full bg-thread" />Visitors <span className="ml-auto font-mono text-ink">{h.visitors}</span></div>
             <div className="flex items-center gap-2 text-muted"><span className="h-2 w-2 rounded-full bg-sage" />Sign-ups <span className="ml-auto font-mono text-ink">{h.signups}</span></div>
             {h.posts.length > 0 && <div className="mt-1 text-muted">Posted: {h.posts.join(", ")}</div>}
@@ -1010,14 +1069,71 @@ function VisitorsChart({ daily, accounts, posts }: { daily: { day: string; visit
       <details className="mt-2 text-[12.5px] text-muted">
         <summary className="cursor-pointer">Show as a table</summary>
         <table className="mt-2 w-full max-w-[420px] text-left">
-          <thead><tr><th className="py-1 font-medium">Day</th><th className="py-1 text-right font-medium">Visitors</th><th className="py-1 text-right font-medium">Sign-ups</th><th className="py-1 pl-3 font-medium">Posted</th></tr></thead>
+          <thead><tr><th className="py-1 font-medium">{range === 1 ? "Hour" : "Day"}</th><th className="py-1 text-right font-medium">Visitors</th><th className="py-1 text-right font-medium">Sign-ups</th><th className="py-1 pl-3 font-medium">Posts</th></tr></thead>
           <tbody>
             {[...rows].reverse().map((r) => (
-              <tr key={r.day} className="border-t border-line"><td className="py-1">{label(r.day)}</td><td className="py-1 text-right font-mono text-ink">{r.visitors}</td><td className="py-1 text-right font-mono text-ink">{r.signups}</td><td className="py-1 pl-3">{r.posts.length ? r.posts.length : ""}</td></tr>
+              <tr key={r.key} className="border-t border-line"><td className="py-1">{r.label}</td><td className="py-1 text-right font-mono text-ink">{r.visitors}</td><td className="py-1 text-right font-mono text-ink">{r.signups}</td><td className="py-1 pl-3">{r.posts.length ? r.posts.length : ""}</td></tr>
             ))}
           </tbody>
         </table>
       </details>
+    </section>
+  );
+}
+
+type Arrival = { at: string; channel: string; detail: string | null; landing: string | null; signedUp?: boolean; device?: string | null; email?: string };
+
+/** The newest sign-ups and visitors, each with where they came from (Direct, ChatGPT, TikTok, Google...). */
+function NewestArrivals({ accounts, visits }: { accounts: Account[]; visits: Arrival[] }) {
+  const [tab, setTab] = useState<"signups" | "visitors">("signups");
+  const signups: Arrival[] = accounts
+    .filter((a) => !a.owner && a.joined)
+    .sort((a, b) => b.joined.localeCompare(a.joined))
+    .slice(0, 25)
+    .map((a) => ({ at: a.joined, channel: a.cameFrom?.channel ?? "Not known", detail: a.cameFrom ? cameFromDetail(a.cameFrom) || null : null, landing: null, email: a.email }));
+  const list = tab === "signups" ? signups : visits;
+  const counts = new Map<string, number>();
+  for (const a of list) counts.set(a.channel, (counts.get(a.channel) ?? 0) + 1);
+  const tone = (c: string) =>
+    c === "Direct" ? "border-line text-muted" : /chatgpt|perplexity|claude|gemini|copilot/i.test(c) ? "border-[#72c7ff] text-[#72c7ff]" : c === "Not known" ? "border-line text-muted/70" : "border-thread text-thread";
+  const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return (
+    <section className="mt-8" data-testid="newest-arrivals">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-[20px]">Newest, and where they came from</h2>
+        <div className="flex gap-1 rounded-full bg-surface p-1 text-[12px]">
+          {(["signups", "visitors"] as const).map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`rounded-full px-3 py-1 ${tab === k ? "bg-thread font-semibold text-paper" : "text-muted"}`}>
+              {k === "signups" ? "Sign-ups" : "Visitors"}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="mt-1 text-[12.5px] leading-snug text-muted">
+        The newest {list.length} {tab === "signups" ? "accounts (from the first visit of the browser they signed up in)" : "visits"}, your own left out. Direct means no referring site,
+        tagged link or app was seen: a typed address, a bookmark, or an app that hides where it sent people from.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-1.5 text-[12px]">
+        {[...counts].sort((a, b) => b[1] - a[1]).map(([c, n]) => (
+          <span key={c} className={`rounded-full border px-2.5 py-0.5 ${tone(c)}`}>
+            {c} <span className="font-mono">{n}</span>
+          </span>
+        ))}
+      </div>
+      <ul className="mt-3 divide-y divide-line overflow-hidden rounded-[18px] bg-surface px-3">
+        {list.map((a, i) => (
+          <li key={i} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 py-2 text-[13px]">
+            <span className="w-[140px] shrink-0 whitespace-nowrap font-mono text-[12px] text-muted">{when(a.at)}</span>
+            <span className={`rounded-full border px-2 py-0.5 text-[12px] ${tone(a.channel)}`}>{a.channel}</span>
+            {a.detail && <span className="truncate text-[12px] text-muted">{a.detail}</span>}
+            {a.landing && <span className="truncate font-mono text-[11.5px] text-muted">{a.landing}</span>}
+            {a.signedUp && <span className="text-[11.5px] text-sage">signed up</span>}
+            {a.device && <span className="ml-auto text-[11.5px] text-muted">{a.device}</span>}
+            {a.email && <span className="ml-auto truncate font-mono text-[11.5px] text-muted">{maskEmail(a.email)}</span>}
+          </li>
+        ))}
+        {!list.length && <li className="py-3 text-[13px] text-muted">Nobody yet.</li>}
+      </ul>
     </section>
   );
 }
