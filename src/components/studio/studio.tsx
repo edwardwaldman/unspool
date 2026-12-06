@@ -68,86 +68,6 @@ export type StudioProps = {
   refresh?: DailyRefreshQ | null;
 };
 
-/** The library's numbers, at the top of the document list. */
-function LibraryStats({ docs, plan }: { docs: StudioDoc[]; plan: string }) {
-  const reels = docs.reduce((n, d) => n + d.readyCount, 0);
-  return (
-    <div className="grid grid-cols-3 overflow-hidden rounded-[16px] border border-line bg-surface" data-testid="studio-stats" data-tour="studio-stats">
-      {[
-        [docs.length, docs.length === 1 ? "Doc" : "Docs"],
-        [reels, "Reels"],
-        [plan, "Plan"],
-      ].map(([v, l], i) => (
-        <div key={i} className={`px-3 py-2.5 ${i ? "border-l border-line" : ""}`}>
-          <div className="font-mono text-[17px] leading-none text-ink">{v}</div>
-          <div className="mt-1.5 text-[10.5px] uppercase tracking-[0.12em] text-muted">{l}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** A document's reels as a row of little 9:16 frames: tap one to watch it. */
-function ReelStrip({ doc }: { doc: StudioDoc }) {
-  if (!doc.reels.length) return <p className="px-2 pb-3 text-[12.5px] text-muted">Reels show up here as they&apos;re made.</p>;
-  const tone = fileTone(doc.fileType);
-  return (
-    <ol className="flex gap-2 overflow-x-auto px-2 pb-3 [scrollbar-width:thin]" aria-label={`Reels of ${doc.name}`} data-testid="studio-reels">
-      {doc.reels.map((r) => {
-        const ready = r.status === "ready" && !r.locked;
-        return (
-          <li key={r.index} className="shrink-0">
-            <Link
-              href={`/s/${doc.id}?reel=${r.index}`}
-              className={`relative block h-[112px] w-[63px] overflow-hidden rounded-[10px] border transition-transform hover:-translate-y-0.5 ipad:h-[150px] ipad:w-[84px] ${ready ? "border-white/[0.1]" : "border-line opacity-60"}`}
-              style={{ background: reelTint(tone, 22) }}
-              title={r.title}
-            >
-              <span className="absolute inset-x-[5px] top-[6px] line-clamp-6 font-hook text-[7px] font-extrabold leading-[1.25] text-white ipad:text-[9px]">
-                {r.headline ? <MarkedText text={r.headline} /> : r.title}
-              </span>
-              <span className="absolute bottom-[4px] left-[5px] font-mono text-[8px] text-white/75">{r.index}</span>
-              <span className="absolute bottom-[4px] right-[5px] font-mono text-[8px]" style={{ color: r.status === "failed" ? "var(--coral)" : "rgba(255,255,255,.75)" }}>
-                {r.locked ? "locked" : r.status === "ready" ? "" : r.status === "failed" ? "failed" : "…"}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/** One document in the Studio list: its row (opens the feed) and a toggle that shows its reels underneath. */
-function DocItem({ doc, open, onToggle, size = "md" }: { doc: StudioDoc; open: boolean; onToggle: () => void; size?: "sm" | "md" }) {
-  const s = docStatus(doc);
-  return (
-    <li>
-      <div className="flex items-center">
-        <Link href={`/s/${doc.id}`} className={`flex min-w-0 flex-1 items-center gap-3 rounded-[14px] ${size === "sm" ? "py-2.5" : "p-2"} text-left transition-colors hover:bg-white/[0.03]`}>
-          <DocThumb doc={doc} size={size} />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13.5px] font-semibold text-ink ipad:text-[16px]">{doc.name}</span>
-            <span className="mt-0.5 flex items-center gap-2 text-[11.5px] text-muted ipad:text-[13.5px]">
-              {fileLabel(doc.fileType)}, {reelsLabel(doc)}
-              <span className="font-medium tabular-nums" style={{ color: s.tone }}>
-                {s.label}
-              </span>
-            </span>
-            {doc.status === "failed" && <span className="mt-0.5 line-clamp-2 block text-[11.5px] leading-snug text-coral ipad:text-[13px]">{failReason(doc).replace(/^Failed: /, "")}</span>}
-          </span>
-        </Link>
-        <button type="button" onClick={onToggle} aria-expanded={open} aria-label={open ? "Hide reels" : "Show reels"} className="flex h-10 w-10 shrink-0 items-center justify-center text-muted hover:text-ink" data-testid="studio-doc-toggle">
-          <ChevronDown size={17} className={`transition-transform ${open ? "rotate-180" : ""}`} />
-        </button>
-      </div>
-      {open && <ReelStrip doc={doc} />}
-    </li>
-  );
-}
-
-const TYPES_HINT = "PDF, Word, slides, text or a photo of your notes";
-
 function docStatus(d: StudioDoc): { label: string; tone: string } {
   if (d.status === "failed") return { label: "Failed", tone: "var(--coral)" };
   if (d.status === "queued") return { label: "Queued", tone: "var(--muted)" };
@@ -156,7 +76,7 @@ function docStatus(d: StudioDoc): { label: string; tone: string } {
   return { label: "Ready", tone: "var(--sage)" };
 }
 
-const reelsLabel = (d: StudioDoc) => (d.total ? `${d.total} ${d.total === 1 ? "reel" : "reels"}` : d.status === "failed" ? "No reels" : d.status === "queued" ? "Waiting for a free reel" : "Planning");
+const TYPES_HINT = "PDF, Word, slides, text or a photo of your notes";
 
 /** The hidden file input + opener (same flow as every other upload button: sign-up and limits live in useUploader). */
 function usePicker() {
@@ -322,7 +242,7 @@ function Greeting({ name }: { name?: string | null }) {
 /** The oldest upload still waiting in the queue (the one the next free reel goes to). */
 const nextQueuedName = (docs: StudioDoc[]) => docs.filter((d) => d.status === "queued").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]?.name ?? null;
 
-function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string | null; /** A queued upload may be started now. */ ready: boolean }) {
+function ActiveList({ docs, nextAt, ready, flush = false }: { docs: StudioDoc[]; nextAt: string | null; /** A queued upload may be started now. */ ready: boolean; /** Desktop: no own width or side padding (the column sets them). */ flush?: boolean }) {
   const [items, setItems] = useState(docs);
   const left = useCountdown(nextAt);
   const queued = items.some((d) => d.status === "queued");
@@ -359,7 +279,7 @@ function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string
   const heading = (t: string) => <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">{t}</div>;
   if (!items.length) return null;
   return (
-    <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-4 ipad:max-w-[680px]" data-testid="studio-active">
+    <div className={flush ? "w-full pb-6" : "mx-auto w-full max-w-[560px] shrink-0 px-4 pb-4 ipad:max-w-[680px]"} data-testid="studio-active">
       {next && (
         <div className="mb-5" data-testid="ready-to-make">
           {heading("Ready to make")}
@@ -434,7 +354,7 @@ function ActiveList({ docs, nextAt, ready }: { docs: StudioDoc[]; nextAt: string
 const failReason = (d: StudioDoc) => `Failed: ${(d.error ?? "something went wrong. Open it to retry.").split(/(?<=\.)\s/)[0]}`;
 
 /** Finished spools as a list: thumbnail, name, how many reels are unlocked. Edit shows a delete button per row. */
-function DoneList({ docs }: { docs: StudioDoc[] }) {
+function DoneList({ docs, flush = false }: { docs: StudioDoc[]; flush?: boolean }) {
   const [items, setItems] = useState(docs);
   const [editing, setEditing] = useState(false);
   const remove = async (id: string) => {
@@ -446,7 +366,7 @@ function DoneList({ docs }: { docs: StudioDoc[] }) {
     } else toast("Couldn't delete. Try again.");
   };
   return (
-    <div className="mx-4 mt-3" data-testid="studio-done-list">
+    <div className={flush ? "mt-3" : "mx-4 mt-3"} data-testid="studio-done-list">
       <div className="mb-1 flex justify-end">
         <button type="button" onClick={() => setEditing((v) => !v)} className="text-[13px] font-medium text-thread">
           {editing ? "Done" : "Edit"}
@@ -490,11 +410,11 @@ function DoneList({ docs }: { docs: StudioDoc[] }) {
 const STARTERS = ["Photosynthesis, AP Bio", "The causes of World War I", "Supply and demand", "The French Revolution"];
 
 /** A first-time Studio: instead of an empty list, one tap turns a sample topic into reels. */
-function StarterTopics() {
+function StarterTopics({ flush = false }: { flush?: boolean }) {
   const upload = useUploader();
   const pending = usePendingUpload();
   return (
-    <div className="mx-auto w-full max-w-[560px] px-4 pb-6 ipad:max-w-[680px]" data-testid="starter-topics">
+    <div className={flush ? "w-full pb-6" : "mx-auto w-full max-w-[560px] px-4 pb-6 ipad:max-w-[680px]"} data-testid="starter-topics">
       <div className="text-[13px] text-muted">Not sure where to start? Tap one:</div>
       <div className="mt-2 flex flex-wrap gap-2">
         {STARTERS.map((t) => (
@@ -532,71 +452,100 @@ function DocThumb({ doc, size = "md" }: { doc: StudioDoc; size?: "sm" | "md" }) 
   );
 }
 
-function DesktopStudio({ docs, style, canEdit, plan, queue, refresh }: StudioProps) {
+/**
+ * The phone Studio, laid out for a wide screen: the same greeting, timer, big +, topic box, Reel style button, queue,
+ * daily question and spools list, in two columns (upload on the left, everything you've made on the right).
+ */
+function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioProps) {
   const picker = usePicker();
-  const [openId, setOpenId] = useState<string | null>(docs[0]?.id ?? null);
+  const [styleOpen, setStyleOpen] = useState(false);
+  const [upsellOpen, setUpsellOpen] = useState(false);
+  const openStyle = () => (canEdit ? setStyleOpen(true) : setUpsellOpen(true));
+  const active = docs.filter((d) => !["ready", "failed"].includes(d.status));
+  const done = docs.filter((d) => ["ready", "failed"].includes(d.status));
+  const [doneOpen, setDoneOpen] = useState(true);
+  const [saved, setSaved] = useState(style);
   return (
-    <div className="flex h-full w-full min-h-0" data-testid="studio" data-layout="desktop">
+    <div className="h-full w-full overflow-y-auto bg-paper" data-testid="studio" data-layout="desktop">
       <QueuedNotice nextAt={queue?.nextAt ?? null} name={nextQueuedName(docs)} />
       {picker.el}
-      {/* Left: the account's documents */}
-      <aside className="flex w-[280px] shrink-0 flex-col overflow-y-auto border-r border-line xl:w-[320px]">
-        <div className="px-5 pb-4 pt-5">
-          <div className="text-[12.5px] text-muted">Studio</div>
-          <div className="mt-3">
-            <CreditBar />
+      <div className="mx-auto grid w-full max-w-[1120px] grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 px-8 py-8 xl:gap-14">
+        {/* Left: hello, credits, the next free reel, and the big + */}
+        <section className="min-w-0">
+          <Greeting name={name} />
+          <div className="mt-4">
+            <CreditBar size="lg" />
           </div>
-          <h1 className="mt-5 font-display text-[22px] leading-[1.1] text-ink">Your library</h1>
-          <div className="mt-3">
-            <LibraryStats docs={docs} plan={plan} />
-          </div>
-        </div>
-        {docs.length ? (
-          <ol className="space-y-0.5 px-2.5 pb-4" aria-label="Your documents">
-            {docs.map((d) => (
-              <DocItem key={d.id} doc={d} open={openId === d.id} onToggle={() => setOpenId(openId === d.id ? null : d.id)} />
-            ))}
-          </ol>
-        ) : (
-          <p className="px-5 text-[13px] leading-snug text-muted">Nothing here yet. Upload a document and its reels show up in this list.</p>
-        )}
-      </aside>
-
-      {/* Center: an empty reel frame with the "+" */}
-      <div className="flex min-w-0 flex-1 items-center justify-center overflow-hidden px-6 py-6">
-        <div
-          className="relative flex aspect-[9/16] h-[calc(100dvh-112px)] max-h-[920px] min-h-[520px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-[24px] border border-line bg-black px-6 text-center"
-          data-testid="studio-frame"
-        >
-          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "color-mix(in srgb, var(--thread) 5%, transparent)" }} />
-          <PlusButton onClick={picker.open} pending={picker.pending} size="lg" />
-          <div className="relative mt-7 font-display text-[26px] leading-[1.1] text-ink">{picker.pending ? "Starting upload" : "Upload a document"}</div>
-          <p className="relative mt-2 max-w-[260px] text-[13.5px] leading-snug text-muted">{TYPES_HINT}. Or drop a file anywhere here.</p>
-          <PromptBox divider={false} className="relative mt-5 w-full max-w-[360px] text-left" />
-          {refresh && (
-            <div className="relative mt-6 w-full max-w-[420px] text-left empty:hidden">
-              <DailyRefresh q={refresh} />
-            </div>
-          )}
           {queue && (
-            <div className="relative mt-3 w-full max-w-[360px] text-left">
+            <div className="mt-4">
               <QueueTimer nextAt={queue.nextAt} queued={queue.queued} onReady={picker.open} pending={picker.pending} />
             </div>
           )}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[104px] border-t border-line bg-paper/85" />
-          <div className="absolute bottom-[34px] left-4 flex items-center gap-2 text-[12.5px] text-muted">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-thread font-wordmark text-[13px] font-bold text-[#08110e]" aria-hidden>
-              u
-            </span>
-            Your next reel
+          <div className="mt-5 rounded-[28px] border border-line bg-surface px-8 pb-8 pt-10" data-testid="studio-frame">
+            {/* Room around the + so its pulse ring never reaches the title */}
+            <div className="flex flex-col items-center pb-6 text-center">
+              <PlusButton onClick={picker.open} pending={picker.pending} size="lg" />
+              <div className="mt-8 font-display text-[24px] leading-tight text-ink">{picker.pending ? "Starting upload" : "Upload a document"}</div>
+              <p className="mt-1 text-[13.5px] text-muted">{TYPES_HINT}. Or drop a file anywhere here.</p>
+            </div>
+            <PromptBox divider={false} className="" />
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={openStyle}
+                className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-[13px] text-ink transition-colors hover:border-thread"
+                data-testid="style-chip"
+                data-tour="studio-style"
+              >
+                <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" className="shrink-0 text-thread" fill="currentColor">
+                  <path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12C6.6 11.1 11.1 6.6 12 0Z" />
+                </svg>
+                Reel style
+                {!canEdit && <span className="rounded-[4px] bg-thread px-1.5 py-[1px] text-[10px] font-bold text-paper">PLUS</span>}
+              </button>
+            </div>
           </div>
-        </div>
+        </section>
+
+        {/* Right: still being made, today's question, notifications, and the spools */}
+        <section className="min-w-0 pt-1">
+          {active.length > 0 && <ActiveList docs={active} nextAt={queue?.nextAt ?? null} ready={Boolean(queue?.ready)} flush />}
+          {refresh && (
+            <div className="pb-5 empty:hidden">
+              <DailyRefresh q={refresh} />
+            </div>
+          )}
+          <div className="pb-5 empty:hidden">
+            <NotifyCard />
+          </div>
+          {done.length > 0 ? (
+            <div className="pb-6">
+              <button
+                type="button"
+                onClick={() => setDoneOpen((v) => !v)}
+                aria-expanded={doneOpen}
+                className="flex w-full items-center justify-between rounded-[16px] border border-line bg-surface px-4 py-3 text-left"
+                data-testid="studio-done-toggle"
+              >
+                <span className="text-[15px] font-medium text-ink">
+                  Your spools <span className="text-muted">({done.length})</span>
+                </span>
+                <ChevronDown size={18} className={`text-muted transition-transform ${doneOpen ? "rotate-180" : ""}`} />
+              </button>
+              {doneOpen && <DoneList docs={done} flush />}
+            </div>
+          ) : (
+            !active.length && <StarterTopics flush />
+          )}
+        </section>
       </div>
 
-      {/* Right: Reel style (Plus) */}
-      <aside className="w-[300px] shrink-0 overflow-y-auto border-l border-line p-5 xl:w-[360px]" data-tour="studio-style">
-        <ReelStylePanel initial={style} canEdit={canEdit} />
-      </aside>
+      <StyleUpsell open={upsellOpen} onClose={() => setUpsellOpen(false)} />
+      <Sheet open={styleOpen} onClose={() => setStyleOpen(false)} label="Reel style">
+        <div className="max-h-[72dvh] overflow-y-auto">
+          <ReelStylePanel initial={saved} canEdit={canEdit} compact onSaved={setSaved} />
+        </div>
+      </Sheet>
     </div>
   );
 }
