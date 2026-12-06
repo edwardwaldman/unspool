@@ -132,5 +132,9 @@ accounts linked through a Facebook Page.
 - Media is served from raw.githubusercontent.com pinned to a pushed commit, or from Ayrshare's media upload for variants.
   Every URL is checked before posting.
 - The Ayrshare key is added by the environment's network proxy. X is off by the owner's choice.
+- `plan --platforms <p> --extra N` lets a platform go N posts over its daily count (never past `max_per_day`), e.g. when the
+  owner wants approved ads out the same day.
+- Ads made with outside 3D assets carry a `credit` in `ads.json` and in their captions; the asset files themselves never go
+  into this public repo (e.g. future-girl-recall: character by FERUL on CGTrader, royalty free).
 - The weekly report goes through Resend (key added by the proxy for api.resend.com). The recipient address is passed
   with `--to` and is deliberately not stored in the repo.

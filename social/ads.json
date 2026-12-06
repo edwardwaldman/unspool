@@ -1153,6 +1153,27 @@
    "voice_why": "voiceover in brand/ads/teen-sleep-clock (local Kokoro voice)",
    "trend_ad": true,
    "trend_ad_note": "new trend ad, batch 1: held by the planner until the owner approves it (social/trend-ads.json)"
+  },
+  {
+   "id": "future-girl-recall",
+   "file": "brand/social/unspool-ad-future-girl-recall.mp4",
+   "family": "future-girl-recall",
+   "title": "Why Rereading Your Notes Doesn't Stick",
+   "duration_s": 23.941,
+   "size": "720x1280",
+   "caption_short_form": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) · 3D character by FERUL (CGTrader)",
+   "caption_instagram": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) turn your notes into reels at unspool.cc (link in bio) · 3D character by FERUL (CGTrader)",
+   "eligible": true,
+   "excluded_reason": null,
+   "format": "trend-explainer",
+   "format_why": "a 15-second explainer (our best format) hosted by a new 3D character: the owner's experiment",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "ElevenLabs voiceover in brand/ads/future-girl-recall",
+   "experiment_ad": true,
+   "experiment_note": "the owner asked for an experiment ad with this 3D character (2026-12-06); compare it with our other explainers (hypergamy, teen-sleep-clock)",
+   "credit": "3D character: Futuristic Techwear Anime Girl by FERUL (CGTrader, royalty-free licence confirmed by the owner); the model is not in the repo",
+   "elevenlabs_characters": 430
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
