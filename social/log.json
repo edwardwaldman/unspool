@@ -1454,6 +1454,10 @@
   {
    "at": "2026-12-06T09:52:22.601Z",
    "command": "ignore"
+  },
+  {
+   "at": "2026-12-06T10:12:19.078Z",
+   "command": "approval-email"
   }
  ],
  "manual_matches": {
@@ -2580,6 +2584,12 @@
    "kind": "rule",
    "decision": "every caption/description/comment link is /go?utm_source=<platform>(-<code>)",
    "why": "the owner, 2026-12-06: the owner panel matches visits to posts by the code or by release time"
+  },
+  {
+   "at": "2026-12-06T10:12:19.288Z",
+   "kind": "trend-ads",
+   "decision": "batch 1 emailed to the owner for approval: the-text-part-3, teen-sleep-clock",
+   "why": "owner rule: the first batch of new trend ads is emailed and posts only after the owner replies approve"
   }
  ]
 }

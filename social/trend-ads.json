@@ -5,51 +5,112 @@
   {
    "ad": "the-text-part-3",
    "batch": 1,
-   "status": "rendering",
+   "status": "waiting for approval",
    "format": "story-series",
    "series": "the-text",
    "trend": "animated_story",
    "trend_file": "social/trends/2026-12-06-animated.json",
    "trend_why": "animated school stories (3D/Roblox-style and cartoon, narrated) are the biggest animated format in the last 30 days: 75 organic Shorts from 67 channels at 50K+ views, median 587,492; our own story-series ads score 1.14x our average",
-   "series_basis": "The Text · Part 2 asked A: hear them out or B: walk past them; the votes in its comments were 9 for B and 0 for A, so Part 3 follows path B",
+   "series_basis": "The Text · Part 2 (the slap cut) asked \"A: give Jake the notes · B: walk away\"; its comments voted 9 for B and 0 for A, so Part 3 follows path B and opens on \"Most of you said: walk away\"",
    "sources": [
-    { "url": "https://www.youtube.com/shorts/fMPE-tuDKLQ", "title": "GTA 6 comes out but you have school tomorrow", "channel": "Mashles", "views": 48823980, "posted": "2026-11-18" },
-    { "url": "https://www.youtube.com/shorts/AH2McObvyys", "title": "Roblox Bacon late for school", "channel": "FURYxEditz0", "views": 17544524, "posted": "2026-11-29" },
-    { "url": "https://www.youtube.com/shorts/6rUdEJIoPjE", "title": "Childhood friend vs Popular girl", "channel": "YourNoobDude", "views": 5362633, "posted": "2026-11-18" },
-    { "url": "https://www.youtube.com/shorts/92exwiGXeUc", "title": "POV: the kind popular girl makes everyone's school day better", "channel": "Art Journal Comics", "views": 5063791, "posted": "2026-11-16" }
+    {
+     "url": "https://www.youtube.com/shorts/fMPE-tuDKLQ",
+     "title": "GTA 6 comes out but you have school tomorrow",
+     "channel": "Mashles",
+     "views": 48823980,
+     "posted": "2026-11-18"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/AH2McObvyys",
+     "title": "Roblox Bacon late for school",
+     "channel": "FURYxEditz0",
+     "views": 17544524,
+     "posted": "2026-11-29"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/6rUdEJIoPjE",
+     "title": "Childhood friend vs Popular girl",
+     "channel": "YourNoobDude",
+     "views": 5362633,
+     "posted": "2026-11-18"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/92exwiGXeUc",
+     "title": "POV: the kind popular girl makes everyone's school day better",
+     "channel": "Art Journal Comics",
+     "views": 5063791,
+     "posted": "2026-11-16"
+    }
    ],
    "copied": "the format only (a narrated animated school story); our own characters, script, voice and visuals",
-   "hook": null,
+   "hook": "Most of you said: walk away.",
    "poll": "A: hear her out · B: leave her on read. comment A or B",
    "file": "brand/social/unspool-ad-the-text-part-3.mp4",
-   "file_url": null,
-   "checklist_ok": false,
+   "file_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-the-text-part-3.mp4",
+   "checklist_ok": true,
    "approved": false,
-   "elevenlabs_characters": null
+   "elevenlabs_characters": 435,
+   "title": "The Text · Part 3",
+   "duration_s": 23.5,
+   "summary": "You walk past Jake; he and Mia stare at blank chem finals the next morning; at midnight you'd snapped your textbook into reels on unspool.cc and watched them on the bus (the Unspool moment, in the middle); you get an A, Jake gets a D; then she texts \"can we talk? i made a mistake\"",
+   "checklist_note": "hook matches the payoff (opens on the real vote); same characters as Part 2; snap a page -> reels with viewfinder, shutter, flash, '12 reels ready' and a reel; safe zone (encode.sh); no factual claims beyond the story; ends on the Made with UNSPOOL.CC sign; 720x1280, audio, every frame decodes (checked 2026-12-06)",
+   "voice": "ElevenLabs eleven_v4, Teke - Documentary Narrator, one take",
+   "emailed_at": "2026-12-06T10:12:19.287Z"
   },
   {
    "ad": "teen-sleep-clock",
    "batch": 1,
-   "status": "rendering",
+   "status": "waiting for approval",
    "format": "trend-explainer",
    "series": null,
    "trend": "animated_explainer",
    "trend_file": "social/trends/2026-12-06-animated.json",
    "trend_why": "animated 'learn it fast' explainers: 66 organic Shorts from 56 channels at 50K+ views in the last 30 days, median 330,297; the teen body clock is one of the topics doing best right now (sources below); our trend-explainer (hypergamy) scores 2.52x our average",
    "sources": [
-    { "url": "https://www.youtube.com/shorts/bvWks_ubEEo", "title": "The Truth About Lazy Teenagers", "channel": "Brain Related", "views": 7064355, "posted": "2026-11-13" },
-    { "url": "https://www.youtube.com/shorts/CxusmJPLMh4", "title": "Why You Can't Wake Up for School", "channel": "Brain Related", "views": 1345720, "posted": "2026-11-28" },
-    { "url": "https://www.youtube.com/shorts/i9FwFgH116Y", "title": "Your Age Reveals Your Perfect Bedtime!", "channel": "Mind Secrets", "views": 1183178, "posted": "2026-11-17" },
-    { "url": "https://www.youtube.com/shorts/bJ0JV4cog-A", "title": "You're Not Lazy, Your Body Clock Is Late", "channel": "WiseBlox", "views": 351291, "posted": "2026-11-19" }
+    {
+     "url": "https://www.youtube.com/shorts/bvWks_ubEEo",
+     "title": "The Truth About Lazy Teenagers",
+     "channel": "Brain Related",
+     "views": 7064355,
+     "posted": "2026-11-13"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/CxusmJPLMh4",
+     "title": "Why You Can't Wake Up for School",
+     "channel": "Brain Related",
+     "views": 1345720,
+     "posted": "2026-11-28"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/i9FwFgH116Y",
+     "title": "Your Age Reveals Your Perfect Bedtime!",
+     "channel": "Mind Secrets",
+     "views": 1183178,
+     "posted": "2026-11-17"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/bJ0JV4cog-A",
+     "title": "You're Not Lazy, Your Body Clock Is Late",
+     "channel": "WiseBlox",
+     "views": 351291,
+     "posted": "2026-11-19"
+    }
    ],
    "facts_source": "American Academy of Pediatrics policy statement, School Start Times for Adolescents, Pediatrics 2014;134(3):642-649",
    "copied": "the format only (one question answered fast over motion graphics, narrated); our own script, voice and visuals",
-   "hook": null,
+   "hook": "Can't fall asleep before eleven? It's not just your phone.",
    "file": "brand/social/unspool-ad-teen-sleep-clock.mp4",
-   "file_url": null,
-   "checklist_ok": false,
+   "file_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/775e174987a72a1a88b4d956698838decb886acc/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "checklist_ok": true,
    "approved": false,
-   "elevenlabs_characters": null
+   "elevenlabs_characters": 0,
+   "title": "Why Teens Can't Fall Asleep Before 11",
+   "duration_s": 22.2,
+   "summary": "Maya awake at 11 PM; at puberty melatonin comes later and the body clock shifts up to 2 hours, teens still need 8.5-9.5 hours, so pediatricians say school shouldn't start before 8:30; \"you just learned that in 15 seconds\"; snap a page -> three sleep reels; unspool.cc",
+   "checklist_note": "hook matches the payoff; Maya in it; snap a page -> reels with viewfinder, shutter, flash and reels; safe zone (encode.sh); only AAP facts, source on screen; ends on unspool.cc; 720x1280, audio, every frame decodes (checked 2026-12-06)",
+   "voice": "Kokoro am_michael (local)",
+   "emailed_at": "2026-12-06T10:12:19.287Z"
   }
- ]
+ ],
+ "elevenlabs_characters_total": 435
 }
