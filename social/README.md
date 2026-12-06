@@ -1,6 +1,6 @@
 # Social autoposter
 
-Posts Unspool's own ads to TikTok, Instagram, YouTube Shorts, the Facebook Page and X through Ayrshare,
+Posts Unspool's own ads to TikTok, Instagram, YouTube Shorts and the Facebook Page through Ayrshare (X is switched off by the owner: no API credits),
 tests one thing per post, scores each post 48 h later against that account's own average, and answers comments.
 
 | File | What it is |
@@ -15,7 +15,7 @@ tests one thing per post, scores each post 48 h later against that account's own
 ## A daily run
 
 ```bash
-node scripts/social/autoposter.mjs status     # accounts, X credits, tag-bank age (re-enables X when it works)
+node scripts/social/autoposter.mjs status     # accounts, tag-bank age (X is off: owner_off in social/log.json; status never re-enables it)
 node scripts/social/autoposter.mjs sync       # live status + URLs of posts that went out
 node scripts/social/autoposter.mjs collect    # 48 h analytics, scores, winner updates
 node scripts/social/autoposter.mjs snapshot   # follower totals for the weekly report

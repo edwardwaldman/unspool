@@ -403,12 +403,14 @@ async function cmdStatus(log, bank) {
     page_or_channel: d.pageName || d.channelTitle || d.displayName,
     profile: d.profileUrl,
   }));
-  const x = await api("POST", "/analytics/social", { platforms: ["twitter"] }, ["twitter"]);
-  const xs = x.twitter && x.twitter.status === "error" ? x.twitter : x.status === "error" ? x : null;
+  // X switched off by the owner: no check at all (no API call, no X headers sent).
+  const xOff = Boolean(log.config.platforms.twitter?.owner_off);
+  const x = xOff ? {} : await api("POST", "/analytics/social", { platforms: ["twitter"] }, ["twitter"]);
+  const xs = xOff ? null : x.twitter && x.twitter.status === "error" ? x.twitter : x.status === "error" ? x : null;
   const bankAge = bank?.checked_on ? daysAgo(bank.checked_on + "T00:00:00Z").toFixed(1) : "none";
   const upcoming = log.posts.filter((p) => p.status === "scheduled").map((p) => `${p.platform} ${p.scheduled_for} ${p.video}`);
-  console.log(JSON.stringify({ active: u.activeSocialAccounts, accounts, x_check: xs ? `${xs.code}: ${xs.message}` : "ok", tag_bank_age_days: bankAge, scheduled: upcoming, auth_problem: u.auth_problem }, null, 1));
-  return { xOk: !xs, xs };
+  console.log(JSON.stringify({ active: u.activeSocialAccounts, accounts, x_check: xOff ? "off (owner)" : xs ? `${xs.code}: ${xs.message}` : "ok", tag_bank_age_days: bankAge, scheduled: upcoming, auth_problem: u.auth_problem }, null, 1));
+  return { xOk: !xOff && !xs, xs, xOff };
 }
 
 async function cmdPlan(log, bank, ads, ranking) {
@@ -1048,7 +1050,11 @@ async function main() {
     case "status": {
       const s = await cmdStatus(log, bank);
       const tw = log.config.platforms.twitter;
-      if (s.xOk && !tw.enabled) {
+      if (s.xOff) {
+        // The owner turned X off: never switch it back on automatically.
+        tw.enabled = false;
+        tw.disabled_reason = "Turned off by the owner (no X API credits). Only the owner turns it back on.";
+      } else if (s.xOk && !tw.enabled) {
         tw.enabled = true;
         tw.disabled_reason = "";
         console.log("X works now: enabled.");

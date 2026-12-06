@@ -60,7 +60,8 @@
      "12:30"
     ],
     "tag_source": "tiktok",
-    "disabled_reason": "X check failed: 272 There is an issue authorizing your X/Twitter account. Login to x.com to verify your account status and then try unlinking Twitter and relinking on the social accounts page."
+    "disabled_reason": "Turned off by the owner (no X API credits). Only the owner turns it back on.",
+    "owner_off": true
    }
   },
   "repost_cooldown_days": 30,
