@@ -2,6 +2,7 @@ import { freeReelLimit, loadDocument } from "@/lib/access";
 import { LIMITS, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { dispatch } from "@/lib/jobs";
+import { makeReelsAhead } from "@/lib/pipeline";
 import { adminClient } from "@/lib/supabase/admin";
 import { claimUsage } from "@/lib/usage";
 import { clientIpHash, getViewer } from "@/lib/viewer";
@@ -30,10 +31,9 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
   // starting it again straight away would pay for that step twice, so stop/retry/stop/retry can't multiply the cost.
   const busy = (r: { started_at: string | null; error: string | null }) =>
     Boolean(r.error?.startsWith("Stopped")) && Boolean(r.started_at) && Date.now() - Date.parse(r.started_at!) < 2 * 60e3;
-  const toRun = [
-    ...failed.filter((r) => r.attempts < LIMITS.maxReelAttempts && !busy(r)),
-    ...reels.filter((r) => r.status === "pending" && r.index <= playable),
-  ];
+  const failedToRun = failed.filter((r) => r.attempts < LIMITS.maxReelAttempts && !busy(r));
+  const pendingPlayable = reels.filter((r) => r.status === "pending" && r.index <= playable);
+  const toRun = [...failedToRun, ...pendingPlayable];
   if (!reprocess && !toRun.length) {
     if (failed.some(busy)) return error(429, "That reel is still finishing up. Try again in a few minutes.", { code: "slow_down" });
     if (failed.length) return error(429, "This reel couldn't be made. Try uploading the document again.", { code: "retry_limit" });
@@ -58,7 +58,14 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
   }
   if (doc.status === "failed") {
     await db.from("documents").update({ status: "scripting", error: null }).eq("id", id).eq("status", "failed");
+  } else if (doc.status === "ready" && failedToRun.length) {
+    // Being made again: a settled document left "ready" with a reel generating was never looked after.
+    await db.from("documents").update({ status: "scripting" }).eq("id", id).eq("status", "ready");
   }
-  for (const r of toRun) await dispatch({ name: "reel", reelId: r.id });
+  // A pending reel 1 is sent straight away (the queue never sends reel 1: it's the one being waited on).
+  for (const r of [...failedToRun, ...pendingPlayable.filter((p) => p.index === 1)]) await dispatch({ name: "reel", reelId: r.id });
+  // Later pending reels go through the normal queue: a few at a time, and paid reels the viewer isn't near yet keep
+  // waiting (just-in-time reels) instead of all being sent at once.
+  if (pendingPlayable.some((p) => p.index > 1)) await makeReelsAhead(id).catch((err) => console.error("[retry] queueing pending reels failed", id, err));
   return json({ ok: true });
 }

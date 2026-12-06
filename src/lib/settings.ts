@@ -26,6 +26,58 @@ function parseNetworks(raw: string[]) {
   });
 }
 
+/**
+ * Switches for the reel pipeline, kept in public.app_settings.pipeline_flags (jsonb) so they can be flipped in the
+ * database without a deploy, e.g.
+ *   update app_settings set pipeline_flags = pipeline_flags || '{"lean_writer": true}' where id;
+ * A missing column, a missing key or a failed read means the default (the behaviour before the flag existed).
+ */
+export type PipelineFlags = {
+  /** Writer skips image_prompt and the 3D scene (and the 3D parts of its guide) when reels are flat and no video is rendered. Default off. */
+  lean_writer?: boolean;
+  /** Writer runs without thinking (Haiku-class writer only). Default off. */
+  writer_no_thinking?: boolean;
+  /** Model for photo and scanned-PDF reading: "sonnet", "haiku" or "opus". Default Opus. */
+  ocr_model?: string;
+  /** Model for typed-topic research (the quick pass too): "sonnet", "haiku" or "opus". Default Opus. */
+  research_model?: string;
+  /** Content check and topic title at low effort with room to answer; "no_thinking" also turns thinking off. Default off. */
+  content_check_low_effort?: boolean | "no_thinking";
+  /** Paid reels past the first few are made just ahead of the viewer, not all at once. Default on (false = off). */
+  jit_reels?: boolean;
+  /** Just-in-time reels: how many reels to keep made ahead of the furthest one reached (default 3). */
+  jit_ahead?: number;
+  /** Just-in-time reels: reels made straight away, before anything is watched (default 3). */
+  jit_first?: number;
+  /** Stage timings and token usage saved to public.pipeline_timings. Default on (false = off). */
+  durable_timings?: boolean;
+};
+
+const FLAGS_TTL = 30_000;
+let flagsCache: { at: number; flags: PipelineFlags } | null = null;
+let flagsWarned = false;
+
+/** The pipeline switches, read at most every 30 s per server instance. Never throws. */
+export async function pipelineFlags(): Promise<PipelineFlags> {
+  if (flagsCache && Date.now() - flagsCache.at < FLAGS_TTL) return flagsCache.flags;
+  let flags: PipelineFlags = {};
+  try {
+    const { data, error } = await adminClient().from("app_settings").select("pipeline_flags").eq("id", true).maybeSingle();
+    // Before the migration adds the column the read fails: defaults, said once per instance rather than every 30 s.
+    if (error) {
+      if (!flagsWarned) console.warn("[settings] pipeline flags unavailable, using defaults:", error.message);
+      flagsWarned = true;
+    }
+    const raw = (data as { pipeline_flags?: unknown } | null)?.pipeline_flags;
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) flags = raw as PipelineFlags;
+  } catch (err) {
+    if (!flagsWarned) console.warn("[settings] pipeline flags unavailable, using defaults:", (err as Error)?.message);
+    flagsWarned = true;
+  }
+  flagsCache = { at: Date.now(), flags };
+  return flags;
+}
+
 export async function setOpenAccess(on: boolean) {
   const { error } = await adminClient().from("app_settings").upsert({ id: true, open_access: on, updated_at: new Date().toISOString() }, { onConflict: "id" });
   return !error;

@@ -1,6 +1,6 @@
 import { MAX_PAGES, MAX_WORDS, extensionOf } from "./config";
 import type { JSZipObject } from "jszip";
-import { transcribeWithClaude } from "./claude";
+import { transcribeWithClaude, type CallReport } from "./claude";
 
 export type Extracted = {
   text: string;
@@ -190,8 +190,16 @@ function withinTime<T>(work: Promise<T>, ms: number, message: string): Promise<T
 export async function extractDocument(
   buf: Buffer,
   fileName: string,
-  limits: { maxPages?: number; maxWords?: number } = {},
+  limits: {
+    maxPages?: number;
+    maxWords?: number;
+    /** The reading model for scans and photos (pipeline flag ocr_model); the default reader when not given. */
+    ocrModel?: string;
+    /** The reading call's requests, time and token usage. */
+    onOcr?: (r: CallReport) => void;
+  } = {},
 ): Promise<Extracted> {
+  const ocr = { ...(limits.ocrModel ? { model: limits.ocrModel } : {}), ...(limits.onOcr ? { report: limits.onOcr } : {}) };
   const maxPages = Math.min(limits.maxPages ?? 20, MAX_PAGES);
   const ext = extensionOf(fileName);
   let text = "";
@@ -222,9 +230,9 @@ export async function extractDocument(
           );
         }
       } else {
-        const ocr = await transcribeWithClaude({ kind: "pdf", data: buf.toString("base64"), pages: pdf.pageCount });
-        if (countWords(ocr) > pdf.plainWords) {
-          text = ocr;
+        const read = await transcribeWithClaude({ kind: "pdf", data: buf.toString("base64"), pages: pdf.pageCount }, ocr);
+        if (countWords(read) > pdf.plainWords) {
+          text = read;
           method = "ocr";
         }
       }
@@ -243,7 +251,7 @@ export async function extractDocument(
   } else if (IMAGE_TYPES[ext]) {
     // Phone photos are often 6-15 MB, over what the reader takes (about 5 MB): shrink them instead of refusing.
     const img = await fitImage(buf, IMAGE_TYPES[ext]);
-    text = await transcribeWithClaude({ kind: "image", mediaType: img.mediaType, data: img.data.toString("base64") });
+    text = await transcribeWithClaude({ kind: "image", mediaType: img.mediaType, data: img.data.toString("base64") }, ocr);
     // An unreadable photo: the reader says so (UNREADABLE), or it slipped and wrote about the photo instead of its
     // contents ("the photo is too blurry"), which once got made into reels titled "Your Photo Needs a Retake".
     const t = text.trim();

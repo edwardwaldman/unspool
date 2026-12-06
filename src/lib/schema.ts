@@ -219,6 +219,14 @@ export const ReelScriptSchema = z.object({
   outro: OutroSchema,
 });
 
+/**
+ * What the writer is asked for when reels are flat and no video is rendered (the lean_writer pipeline flag): no
+ * image_prompt (only the video used it) and no 3D scene (every scene is replaced by an empty flat one anyway). The
+ * two fields are filled in code afterwards, so the stored script has the same shape.
+ */
+export const LeanBeatSchema = BeatSchema.omit({ scene: true, image_prompt: true });
+export const LeanReelScriptSchema = ReelScriptSchema.extend({ beats: z.array(LeanBeatSchema) });
+
 export type Visual = z.infer<typeof VisualSchema>;
 export type VisualType = Visual["type"] | "quiz" | "outro";
 /** image_prompt is required from the model but absent on scripts written before videos (and on the demo). */

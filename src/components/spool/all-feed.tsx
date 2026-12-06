@@ -12,14 +12,34 @@ export function AllFeed() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    fetch("/api/feed", { cache: "no-store" })
-      .then(async (r) => {
-        const b = await r.json();
-        if (!r.ok) throw new Error(b.error ?? "Couldn't load your spools.");
-        setData(b);
-      })
-      .catch((e: Error) => setFailed(e.message));
+    const load = (first: boolean) =>
+      fetch("/api/feed", { cache: "no-store" })
+        .then(async (r) => {
+          const b = await r.json();
+          if (!r.ok) throw new Error(b.error ?? "Couldn't load your spools.");
+          setData(b);
+        })
+        .catch((e: Error) => {
+          if (first) setFailed(e.message);
+        });
+    void load(true);
+    // Reels made just in time (or still being made) join the feed as they finish: reload when the player sets more
+    // going, and every 20 s while a document here is still making reels.
+    const reload = () => void load(false);
+    window.addEventListener("unspool:reload", reload);
+    return () => window.removeEventListener("unspool:reload", reload);
   }, []);
+  const making = Boolean(data?.spools.some((s) => s.status !== "ready" && s.status !== "failed"));
+  useEffect(() => {
+    if (!making) return;
+    const t = setInterval(() => {
+      fetch("/api/feed", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((b) => b && setData(b))
+        .catch(() => undefined);
+    }, 20_000);
+    return () => clearInterval(t);
+  }, [making]);
 
   const items: FeedItem[] = useMemo(
     () =>

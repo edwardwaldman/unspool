@@ -1,5 +1,6 @@
 import { supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
+import { makeReelsAhead } from "@/lib/pipeline";
 import { adminClient } from "@/lib/supabase/admin";
 import { roleIn } from "@/lib/teams";
 import { getViewer } from "@/lib/viewer";
@@ -25,6 +26,9 @@ export async function POST(req: Request, ctx: RouteContext<"/api/teams/[id]/spoo
   const { data: doc } = await db.from("documents").select("id,user_id").eq("id", docId).maybeSingle<{ id: string; user_id: string | null }>();
   if (!doc || doc.user_id !== m.userId) return error(404, "You can only add spools you made.");
   await db.from("team_spools").upsert({ team_id: m.id, document_id: doc.id, added_by: m.userId }, { onConflict: "team_id,document_id", ignoreDuplicates: true });
+  // A team's training has every paid reel made (members watch it in a player that loads once): make any still
+  // waiting to be made just in time.
+  await makeReelsAhead(doc.id).catch((err) => console.error("[teams] making the training's reels failed", doc.id, err));
   return json({ ok: true });
 }
 

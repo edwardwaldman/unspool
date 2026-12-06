@@ -1,4 +1,4 @@
-import { writeReelScript } from "./claude";
+import { writeReelScript, type CallReport } from "./claude";
 import type { Plan, ReelScript } from "./schema";
 
 /**
@@ -28,6 +28,11 @@ export function startReelOne(input: {
   partial: boolean;
   /** Written from the quick research, not from the document's saved text. */
   fromQuickNotes?: boolean;
+  /** writeReelScript's lean writer and no-thinking settings (pipeline flags). */
+  lean?: boolean;
+  noThinking?: boolean;
+  /** The writing call's requests, time and token usage. */
+  report?: (r: CallReport) => void;
   /** A stand-in for tests. */
   write?: typeof writeReelScript;
 }): ReelOneDraft {
@@ -43,6 +48,9 @@ export function startReelOne(input: {
     quick: input.quick,
     partial: input.partial,
     signal: stop.signal,
+    ...(input.lean ? { lean: true } : {}),
+    ...(input.noThinking ? { noThinking: true } : {}),
+    ...(input.report ? { report: input.report } : {}),
   }).then(
     (script) => ({ script, ms: Date.now() - startedAt }),
     (error: unknown) => {

@@ -22,6 +22,7 @@ import { usePendingUpload, type UploadState } from "../upload/upload-store";
 import { FILE_ACCEPT, useUploader } from "../upload/use-uploader";
 import { FREE_REEL_INTERVAL_MIN } from "@/lib/plans";
 import { ReadyNotify } from "./ready-notify";
+import { useMakeAhead } from "./use-make-ahead";
 
 type ReelState = "ready" | "generating" | "queued" | "failed" | "locked";
 
@@ -574,6 +575,8 @@ export function Workbench({
   const cur = Math.max(0, Math.min(index, items.length - 1));
   const item = items[cur];
   const reel = item?.reel ?? null;
+  // A paid document's later reels are made as the viewer gets near them.
+  useMakeAhead(spool, reel?.index ?? null, reel);
   const lockedCount = reels.filter((r) => r.locked).length;
   const ready = reels.filter((r) => r.status === "ready").length;
   const writing = reels.filter((r) => r.status === "generating").length;

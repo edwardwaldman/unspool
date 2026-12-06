@@ -1,6 +1,7 @@
 import { adminClient } from "./supabase/admin";
 import { checkContent } from "./claude";
 import { ExtractionError } from "./extract";
+import { pipelineFlags } from "./settings";
 
 /** Shown on the failed spool. It's an ExtractionError so the message reaches the user, but it is never refunded. */
 export class ContentBlockedError extends ExtractionError {
@@ -24,8 +25,10 @@ export async function enforceContentRules(
   opts: { strike?: boolean } = {},
 ) {
   let verdict: Awaited<ReturnType<typeof checkContent>> | null = null;
+  const lowEffort = (await pipelineFlags()).content_check_low_effort;
+  const check = lowEffort ? { lowEffort } : {};
   for (let i = 0; i < 3 && !verdict; i++) {
-    verdict = await checkContent(text).catch((e) => {
+    verdict = await checkContent(text, check).catch((e) => {
       if (i === 2) throw e; // the check keeps failing: stop rather than send it on unchecked
       return null;
     });

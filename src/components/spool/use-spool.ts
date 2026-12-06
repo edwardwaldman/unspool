@@ -8,7 +8,9 @@ function settled(s: SpoolDTO) {
   // Still being processed: right after planning every reel is briefly locked until the free reel (or credits)
   // are granted a few seconds later, so "everything locked" mustn't stop polling yet.
   if (s.status !== "ready" || !s.reels.length) return false;
-  return s.reels.every((r) => r.locked || r.status === "ready" || r.status === "failed");
+  // A reel made just in time (`later`) isn't being made yet: nothing to poll for until the viewer gets near it, when
+  // the player asks for it and reloads (useMakeAhead).
+  return s.reels.every((r) => r.locked || r.later || r.status === "ready" || r.status === "failed");
 }
 
 /** A reel minus its signed URLs (re-signed on every fetch), so an unchanged reel compares equal across polls. */

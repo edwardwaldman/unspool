@@ -111,7 +111,9 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
 
   const reels: ReelDTO[] = rows.map((r) => {
     const locked = r.index > playable;
-    const base: ReelDTO = { id: r.id, index: r.index, title: r.title, hook: r.hook, status: r.status, locked, error: r.error };
+    // A playable reel still pending in a settled document waits for the viewer to get closer (just-in-time reels).
+    const later = !locked && r.status === "pending" && doc.status === "ready";
+    const base: ReelDTO = { id: r.id, index: r.index, title: r.title, hook: r.hook, status: r.status, locked, ...(later ? { later: true } : {}), error: r.error };
     if (locked || r.status !== "ready" || !r.script_json) return base;
     const audio = Object.fromEntries(
       Object.entries(r.audio_paths ?? {}).map(([k, a]) => [

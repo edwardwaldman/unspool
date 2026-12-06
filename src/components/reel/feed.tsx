@@ -18,6 +18,7 @@ import { UnlockSheet } from "./drip-gate";
 import { ReelView } from "./reel-view";
 import { ShareSheet } from "./share-sheet";
 import { HomeScreenTip } from "./home-screen-tip";
+import { useMakeAhead } from "../spool/use-make-ahead";
 
 export type FeedItem = { key: string; spool: SpoolDTO | null; reel: ReelDTO | null };
 
@@ -262,6 +263,8 @@ export function Feed({
 
   // Swiping onto a locked reel slides up the paywall (once per reel, unless tapped again).
   const active = items[index];
+  // A paid document's later reels are made as the viewer gets near them.
+  useMakeAhead(active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
   // Only a reel that's actually playable counts as viewed: the loading screen has the same reel id, so counting it there
   // meant the reel turning ready in place was never logged as viewed.
   const viewedId = active?.reel && !active.reel.locked && active.reel.status === "ready" && active.reel.script ? active.reel.id : null;

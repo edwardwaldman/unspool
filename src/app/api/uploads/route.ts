@@ -2,7 +2,7 @@ import { uploadsPaused } from "@/lib/moderation";
 import { ACCEPTED_EXTENSIONS, LIMITS, MAX_FILE_BYTES, extensionOf, isAccepted, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerDevice } from "@/lib/owner-passkey";
-import { appSettings } from "@/lib/settings";
+import { appSettings, pipelineFlags } from "@/lib/settings";
 import { adminClient } from "@/lib/supabase/admin";
 import { entitlementFor, topupBalance } from "@/lib/credits";
 import { claimRate } from "@/lib/rate";
@@ -171,7 +171,12 @@ async function createDocument(
 ) {
   const ext = prompt !== null ? "txt" : extensionOf(fileName);
   // A typed topic gets a cleaned-up title straight away ("ap boo" → "AP Biology"); pasted notes are named later.
-  const topicTitle = prompt !== null && !pasted ? await refineTopicTitle(prompt).catch(() => null) : null;
+  const topicTitle =
+    prompt !== null && !pasted
+      ? await pipelineFlags()
+          .then((f) => refineTopicTitle(prompt, f.content_check_low_effort ? { lowEffort: f.content_check_low_effort } : {}))
+          .catch(() => null)
+      : null;
   const { data: doc, error: insErr } = await db
     .from("documents")
     .insert({

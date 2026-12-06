@@ -14,6 +14,11 @@ export type ReelDTO = {
   hook: string;
   status: ReelStatus;
   locked: boolean;
+  /**
+   * Paid for, but made only when the viewer gets close to it (just-in-time reels): the document is settled with this
+   * reel still pending. The player asks for it (POST /api/documents/[id]/ahead) as the viewer moves.
+   */
+  later?: boolean;
   error?: string | null;
   script?: ReelScript;
   audio?: Record<string, SegmentAudioDTO>;

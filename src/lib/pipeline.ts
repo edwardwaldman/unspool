@@ -1,5 +1,5 @@
 import { ContentBlockedError, enforceContentRules } from "./moderation";
-import { researchTopic, writeReelScript, planSpool, type KeptReels } from "./claude";
+import { modelFor, researchTopic, writeReelScript, planSpool, type CallReport, type KeptReels } from "./claude";
 import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel } from "./credits";
 import { PLANS, maxWordsFor } from "./plans";
@@ -19,6 +19,7 @@ import { alertOnFailureStreak } from "./failure-alert";
 import { alertIfVoiceDown, fullyVoiced, kickVoiceRepair } from "./voice-repair";
 import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
 import { draftFits, startReelOne, type ReelOneDraft } from "./reel-one";
+import { pipelineFlags, type PipelineFlags } from "./settings";
 
 /** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
 function cleanText(t: string) {
@@ -41,11 +42,76 @@ const HEAD_START_INLINE_MS = 90_000;
 /**
  * How long one step of making reel 1 took, for the runtime logs (Vercel): `[pipeline] timing plan=5321ms doc=…`.
  * Stages: extract, check (content rules), research (and research_quick), plan, then reel 1's write, voice, video,
- * save and ready (upload to saved).
+ * save and ready (upload to saved). Model calls (call_plan, call_write, call_research, call_ocr...) add their model,
+ * requests sent and token usage.
+ *
+ * Also saved to public.pipeline_timings (the runtime logs only keep an hour on the Hobby plan), unless the pipeline
+ * flag durable_timings is false. Best effort: a missing table or a failed write never touches the reel.
  */
-function logTiming(documentId: string, stage: string, ms: number, note = "") {
+function logTiming(documentId: string, stage: string, ms: number, note = "", extra: { reelId?: string; call?: CallReport } = {}) {
   console.info(`[pipeline] timing ${stage}=${Math.round(ms)}ms doc=${documentId}${note ? ` ${note}` : ""}`);
+  saveTiming(documentId, stage, ms, note, extra);
 }
+
+const pendingTimings = new Set<Promise<void>>();
+let timingsWarned = false;
+
+function saveTiming(documentId: string, stage: string, ms: number, note: string, extra: { reelId?: string; call?: CallReport }) {
+  const c = extra.call;
+  const save = (async () => {
+    if ((await pipelineFlags()).durable_timings === false) return;
+    const row = {
+      document_id: documentId,
+      reel_id: extra.reelId ?? null,
+      stage: stage.slice(0, 40),
+      ms: Math.round(ms),
+      note: note ? note.slice(0, 300) : null,
+      ...(c ? { model: c.model, tries: c.tries, ok: c.ok, input_tokens: c.input_tokens, output_tokens: c.output_tokens, cache_read_tokens: c.cache_read_tokens, cache_write_tokens: c.cache_write_tokens } : {}),
+    };
+    const { error } = await adminClient().from("pipeline_timings").insert(row);
+    // Before the migration adds the table the write fails: said once per instance, never retried or thrown.
+    if (error && !timingsWarned) {
+      timingsWarned = true;
+      console.warn("[pipeline] timing not saved (table missing?):", error.message);
+    }
+  })().catch(() => undefined);
+  pendingTimings.add(save);
+  void save.finally(() => pendingTimings.delete(save));
+}
+
+/** Wait for the timing rows still being written, so a job doesn't end before they're saved. Never throws. */
+async function flushTimings() {
+  // At most 3 s: a slow database must not keep a finished job running up to its time limit.
+  await Promise.race([Promise.all([...pendingTimings]), new Promise((done) => setTimeout(done, 3000))]);
+}
+
+/** A model call's report, logged as stage `stage` (model, requests sent, tokens). */
+function callTiming(documentId: string, stage: string, opts: { reelId?: string; note?: string } = {}) {
+  return (r: CallReport) =>
+    logTiming(
+      documentId,
+      stage,
+      r.ms,
+      `${opts.note ? `${opts.note} ` : ""}model=${r.model} tries=${r.tries} ok=${r.ok} in=${r.input_tokens} out=${r.output_tokens} cache_read=${r.cache_read_tokens} cache_write=${r.cache_write_tokens}`,
+      { reelId: opts.reelId, call: r },
+    );
+}
+
+/** The writer settings the pipeline flags ask for (lean_writer only while no video is rendered: the video reads image prompts). */
+function writerFlags(flags: PipelineFlags) {
+  return {
+    ...(flags.lean_writer === true && !videoRenderEnabled() ? { lean: true } : {}),
+    ...(flags.writer_no_thinking === true ? { noThinking: true } : {}),
+  };
+}
+
+/** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
+function writerNote(w: ReturnType<typeof writerFlags>) {
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}`;
+}
+
+/** The research model a pipeline flag asks for; undefined keeps the default. */
+const researchModelFrom = (flags: PipelineFlags) => modelFor(flags.research_model, "") || undefined;
 
 /** The raw error for debugging: server-only column, never sent to the browser. Secrets are masked. */
 function errorDetail(err: unknown): string {
@@ -121,24 +187,26 @@ const isPromptDocument = (path: string | null) => Boolean(path?.endsWith(`/${PRO
  * the tier's word limit; only a topic or question is researched. (Seen in a real session: a full pasted study guide
  * was sent to web research, which added about a minute before reel 1.)
  */
-async function promptSource(request: string, maxWords: number) {
+type ResearchOpts = { model?: string; report?: (r: CallReport) => void };
+
+async function promptSource(request: string, maxWords: number, research: ResearchOpts = {}) {
   const text = tidyPrompt(request);
-  if (!isPastedDocument(text)) return researchedNotes(text);
+  if (!isPastedDocument(text)) return researchedNotes(text, research);
   const words = text.split(/\s+/).filter(Boolean);
   const kept = words.length > maxWords ? words.slice(0, maxWords).join(" ") : text;
   return { text: kept, pageCount: null, wordCount: Math.min(words.length, maxWords), truncated: words.length > maxWords, method: "text" as const, researched: false };
 }
 
-async function researchedNotes(request: string) {
+async function researchedNotes(request: string, research: ResearchOpts = {}) {
   const ask = request.trim();
-  const first = await withRetry(() => researchTopic(ask), 2);
+  const first = await withRetry(() => researchTopic(ask, research), 2);
   let notes = first.notes;
   // A short bare name ("unspool.cc", "Notion", "Kahoot") can come back empty where "what is unspool.cc" works: ask
   // that way once more before calling it too vague. Not when the researcher said it isn't a topic at all: asking
   // again only paid for a second research run with the same answer.
   const thin = (n: string | null) => !n || n.split(/\s+/).length < 150;
   if (!first.notATopic && thin(notes) && ask.split(/\s+/).length <= 6 && !/^(what|who|how|why|when|where|explain)\b/i.test(ask)) {
-    notes = (await withRetry(() => researchTopic(`What is ${ask}? Explain it.`), 1).catch(() => null))?.notes ?? notes;
+    notes = (await withRetry(() => researchTopic(`What is ${ask}? Explain it.`, research), 1).catch(() => null))?.notes ?? notes;
   }
   if (!notes || thin(notes)) {
     throw new ExtractionError("That's not specific enough to study. Try naming the topic, class or chapter, like \u201cPhotosynthesis, AP Bio\u201d.");
@@ -160,14 +228,15 @@ type QuickStart = {
  * written from it. The full notes then plan the whole topic around that reel 1 (and the reel 2 it promises) and write
  * every later reel. Anything that fails here only means reel 1 is made the usual way, from the full research.
  */
-function quickFirstReel(request: string, doc: { id: string; user_id: string | null; ip_hash: string | null; file_name: string }): QuickStart {
+function quickFirstReel(request: string, doc: { id: string; user_id: string | null; ip_hash: string | null; file_name: string }, flags: PipelineFlags = {}): QuickStart {
   const stop = new AbortController();
   let head: { draft: ReelOneDraft; keep: KeptReels } | null = null;
   let taken = false;
   const run = async () => {
     const ask = request.trim();
     const t0 = Date.now();
-    const { notes } = await researchTopic(ask, { quick: true, signal: stop.signal });
+    const model = researchModelFrom(flags);
+    const { notes } = await researchTopic(ask, { quick: true, signal: stop.signal, ...(model ? { model } : {}), report: callTiming(doc.id, "call_research_quick") });
     if (stop.signal.aborted || !notes || notes.split(/\s+/).length < 120) return;
     logTiming(doc.id, "research_quick", Date.now() - t0);
     const text = cleanText(`Topic requested: ${ask}\n\n${notes}`);
@@ -182,13 +251,14 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
     const begin = (p: Plan, partial: boolean) => {
       if (head || stop.signal.aborted || p.reels.length < 2) return;
       const [first, next] = p.reels;
-      const draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: true, partial, fromQuickNotes: true });
+      const wf = writerFlags(flags);
+      const draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: true, partial, fromQuickNotes: true, ...wf, report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick${writerNote(wf)}` }) });
       head = { draft, keep: { language: p.language, first: { title: first.title, hook: first.hook, section: first.section }, next: { title: next.title, hook: next.hook } } };
       logTiming(doc.id, "plan_quick", Date.now() - t2, `reels=${p.reels.length}`);
       // Only its first two reels are used: the full notes plan the rest.
       planning.abort();
     };
-    const plan = await planSpool(doc.file_name, text, { onProgress: (p) => begin(p, true), signal: planning.signal }).catch(() => null);
+    const plan = await planSpool(doc.file_name, text, { onProgress: (p) => begin(p, true), signal: planning.signal, report: callTiming(doc.id, "call_plan_quick") }).catch(() => null);
     if (plan) begin(plan, false);
   };
   run().catch((err) => {
@@ -231,6 +301,7 @@ export async function processDocument(documentId: string) {
 
   // Reel 1 written ahead (from the plan's first entries, or a typed topic's quick research): dropped on any failure.
   const lead: { draft: ReelOneDraft | null; quick: QuickStart | null } = { draft: null, quick: null };
+  const flags = await pipelineFlags();
   try {
     // The owner's tier sets the page limit, and is frozen onto the document at plan time.
     const ent = await ownerEntitlement(doc);
@@ -265,14 +336,18 @@ export async function processDocument(documentId: string) {
     }
     // A free account's typed topic (not a pasted document): reel 1 from a quick research pass, alongside the full one.
     const topic = typed !== null ? tidyPrompt(typed) : null;
-    if (topic !== null && quickFirst && !isPastedDocument(topic)) lead.quick = quickFirstReel(topic, doc);
+    if (topic !== null && quickFirst && !isPastedDocument(topic)) lead.quick = quickFirstReel(topic, doc, flags);
+    const researchModel = researchModelFrom(flags);
+    const ocrModel = modelFor(flags.ocr_model, "") || undefined;
     // A file's read is timed from its download; a typed topic's research from here.
     if (typed !== null) t0 = Date.now();
     const extracted = typed !== null
-      ? await promptSource(typed, maxWordsFor(ent.tier))
+      ? await promptSource(typed, maxWordsFor(ent.tier), { ...(researchModel ? { model: researchModel } : {}), report: callTiming(documentId, "call_research") })
       : await extractDocument(Buffer.from(await file.arrayBuffer()), doc.file_name, {
           maxPages: plan_.maxPages,
           maxWords: maxWordsFor(ent.tier),
+          ...(ocrModel ? { ocrModel } : {}),
+          onOcr: callTiming(documentId, "call_ocr"),
         });
     const researched = "researched" in extracted && extracted.researched;
     logTiming(documentId, researched ? "research" : "extract", Date.now() - t0, extracted.method ? `method=${extracted.method}` : "");
@@ -302,7 +377,8 @@ export async function processDocument(documentId: string) {
     // is: same plan, same reel 1. generateReel only adopts it if the saved plan's reels 1 and 2 match it.
     const streamFirst = (p: Plan) => {
       if (lead.draft || p.reels.length < 2) return;
-      lead.draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: quickFirst, partial: true });
+      const wf = writerFlags(flags);
+      lead.draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: quickFirst, partial: true, ...wf, report: callTiming(documentId, "call_write", { note: `reel=1 ahead=plan${writerNote(wf)}` }) });
       logTiming(documentId, "plan_first", Date.now() - t0, `reels=${p.reels.length}`);
     };
     // A typed topic's reel 1 already written from the quick research (if it's ready by now): the plan keeps it.
@@ -310,16 +386,17 @@ export async function processDocument(documentId: string) {
     if (head) lead.draft = head.draft;
     let kept = Boolean(head);
     t0 = Date.now();
+    const report = callTiming(documentId, "call_plan");
     const plan = head
-      ? await withRetry(() => planSpool(doc.file_name, text, { keep: head.keep }), 2).catch((err) => {
+      ? await withRetry(() => planSpool(doc.file_name, text, { keep: head.keep, report }), 2).catch((err) => {
           // The plan wouldn't keep that reel 1: plan afresh, and reel 1 is written from the full notes.
           console.warn("[pipeline] the plan couldn't keep the quick reel 1, planning afresh", documentId, errorDetail(err));
           head.draft.drop();
           lead.draft = null;
           kept = false;
-          return withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst }), 2);
+          return withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report }), 2);
         })
-      : await withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst }), 2);
+      : await withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report }), 2);
     logTiming(documentId, "plan", Date.now() - t0, `reels=${plan.reels.length}${kept ? " kept=quick-reel-1" : ""}`);
 
     const { data: reels, error: insErr } = await db
@@ -370,6 +447,8 @@ export async function processDocument(documentId: string) {
     if (final && !(err instanceof ContentBlockedError) && doc.user_id) await refundUnreadableUpload(documentId, doc.user_id).catch(() => {});
     // A server-side failure (not an unreadable file): tell the owner if uploads are now failing in a row.
     if (!(err instanceof ExtractionError) && !doc.test_mode) await alertOnFailureStreak(documentId).catch((e) => console.error("[pipeline] failure alert failed", e));
+  } finally {
+    await flushTimings();
   }
 }
 
@@ -402,6 +481,11 @@ async function savePlanAndFund(documentId: string, doc: FundableDoc, ent: Awaite
   const funded = doc.test_mode ? 1 : doc.unlocked ? plan.count : await fundPlannedDocument(documentId, ent, plan.count, doc.ip_hash);
   if (doc.test_mode) await db.from("documents").update({ credit_reels: 1, unlocked: false }).eq("id", documentId);
   if (doc.unlocked) await db.from("documents").update({ credit_reels: funded }).eq("id", documentId);
+  // The reels this plan's credits paid for keep its look (long reels, no watermark) even when made later, after the plan
+  // ended (just-in-time reels make most reels later). Not for free documents or test mode. Best effort.
+  if (!doc.test_mode && funded > 0 && (doc.unlocked || !plan_.watermark)) {
+    await db.from("documents").update({ paid_reels: Math.min(funded, 32767) }).eq("id", documentId).then(() => undefined, () => undefined);
+  }
   if (funded === 0) await db.from("documents").update({ status: "ready" }).eq("id", documentId);
   return funded;
 }
@@ -493,22 +577,88 @@ const STANDARD_IN_FLIGHT = 3;
 const isStale = (r: Pick<ReelRow, "status" | "started_at">) =>
   r.status === "generating" && Boolean(r.started_at) && Date.now() - new Date(r.started_at!).getTime() > STALE_MS;
 
+// ---------------------------------------------------------------------------
+// Just-in-time reels (pipeline flag jit_reels, on unless set to false)
+// ---------------------------------------------------------------------------
+
+type AheadDoc = Pick<DocumentRow, "id" | "test_mode" | "unlocked" | "watermark">;
+const NOTHING_WAITS = (index: number) => index < 0;
+const wholeFlag = (x: unknown, fallback: number) => (typeof x === "number" && Number.isFinite(x) && x >= 1 ? Math.min(20, Math.floor(x)) : fallback);
+
+/**
+ * Which pending paid reels wait to be made (true = not yet). Owners watched 4 of 32 paid reels past reel 3, so making
+ * every paid reel up front mostly paid for reels nobody saw: reels 1..jit_first are made straight away, then each one
+ * up to jit_ahead past the furthest reel the viewer has reached (watched, in reel_progress; or opened, in
+ * documents.reached_reel and `at`), so the next ones are ready before a swipe gets there. Nothing waits on the free
+ * drip (each reel there is unlocked by hand and made then), in owner test mode, for a team's training (members watch it
+ * in a player that loads once), with the flag off, or when a read fails: a database hiccup never holds a paid reel back.
+ * The credits were spent at planning as before; a waiting reel is still paid for and is made when it's due.
+ */
+async function reelsWaiting(doc: AheadDoc, rows?: Pick<ReelRow, "id" | "index">[], at = 0): Promise<(index: number) => boolean> {
+  const flags = await pipelineFlags();
+  if (flags.jit_reels === false || doc.test_mode || (doc.watermark && !doc.unlocked)) return NOTHING_WAITS;
+  const db = adminClient();
+  const [progress, teams, listed, opened] = await Promise.all([
+    db.from("reel_progress").select("reel_id").eq("document_id", doc.id),
+    db.from("team_spools").select("team_id").eq("document_id", doc.id).limit(1),
+    rows ? Promise.resolve({ data: rows, error: null }) : db.from("reels").select("id,index").eq("document_id", doc.id),
+    // Its own read: before the migration adds the column it fails, and only the opened reel is lost.
+    db.from("documents").select("reached_reel").eq("id", doc.id).maybeSingle<{ reached_reel: number | null }>(),
+  ]);
+  if (progress.error || teams.error || listed.error || !listed.data) return NOTHING_WAITS;
+  if (teams.data?.length) return NOTHING_WAITS;
+  const watched = new Set((progress.data ?? []).map((p) => p.reel_id as string));
+  const reached = Math.max(at, opened.error ? 0 : opened.data?.reached_reel ?? 0, ...(listed.data as Pick<ReelRow, "id" | "index">[]).filter((r) => watched.has(r.id)).map((r) => r.index));
+  const upTo = Math.max(wholeFlag(flags.jit_first, 3), reached + wholeFlag(flags.jit_ahead, 3));
+  return (index) => index > upTo;
+}
+
+/**
+ * The viewer is on reel `index` (the feed and the workbench say so as they move; none: just check again, e.g. once
+ * the document joins a team's training): send off the reels now due that are still waiting. Returns how many.
+ */
+export async function makeReelsAhead(documentId: string, index?: number): Promise<number> {
+  const db = adminClient();
+  const [{ data: doc }, { data: reels }] = await Promise.all([
+    db.from("documents").select("id,status,test_mode,unlocked,watermark,credit_reels").eq("id", documentId).maybeSingle<AheadDoc & Pick<DocumentRow, "status" | "credit_reels">>(),
+    db.from("reels").select("id,index,status").eq("document_id", documentId),
+  ]);
+  if (!doc || (doc.status !== "ready" && doc.status !== "scripting")) return 0;
+  const at = index && Number.isInteger(index) && index > 0 ? index : 0;
+  // Remembered, so the next reel to finish (and the self-healer) know how far the viewer got. Fails harmlessly
+  // before the column exists: `at` still counts for this call.
+  if (at) await db.from("documents").update({ reached_reel: at }).eq("id", documentId).or(`reached_reel.is.null,reached_reel.lt.${at}`).then(() => undefined, () => undefined);
+  const rows = (reels ?? []) as Pick<ReelRow, "id" | "index" | "status">[];
+  const funded = doc.unlocked ? Infinity : doc.credit_reels ?? 0;
+  const waits = await reelsWaiting(doc, rows, at);
+  if (!rows.some((r) => r.status === "pending" && r.index <= funded && !waits(r.index))) return 0;
+  // Settled while these waited: making again (the self-healer only looks after documents being made).
+  if (doc.status === "ready") await db.from("documents").update({ status: "scripting" }).eq("id", documentId).eq("status", "ready");
+  return queueRemainingReels(documentId, { pendingOnly: true, at });
+}
+
 /** Queue every reel that isn't done or in flight (used after reel 1, after each reel, after unlocking, and for retries). */
-export async function queueRemainingReels(documentId: string, opts: { includeFirst?: boolean; pendingOnly?: boolean } = {}) {
+export async function queueRemainingReels(documentId: string, opts: { includeFirst?: boolean; pendingOnly?: boolean; at?: number } = {}) {
   const db = adminClient();
   const [{ data: reels }, { data: doc }] = await Promise.all([
     db.from("reels").select("id,index,status,started_at,attempts").eq("document_id", documentId).order("index"),
-    db.from("documents").select("credit_reels,unlocked,priority").eq("id", documentId).maybeSingle<Pick<DocumentRow, "credit_reels" | "unlocked" | "priority">>(),
+    db.from("documents").select("credit_reels,unlocked,priority,test_mode,watermark").eq("id", documentId).maybeSingle<Pick<DocumentRow, "credit_reels" | "unlocked" | "priority" | "test_mode" | "watermark">>(),
   ]);
   const funded = doc?.unlocked ? Infinity : doc?.credit_reels ?? 0;
   const rows = (reels ?? []) as Pick<ReelRow, "id" | "index" | "status" | "started_at" | "attempts">[];
+  // Paid reels further ahead than the viewer needs yet wait (just-in-time reels); failed and stale ones are retried.
+  const waits = doc && rows.some((r) => r.status === "pending") ? await reelsWaiting({ id: documentId, ...doc }, rows, opts.at) : NOTHING_WAITS;
   // The priority queue: standard documents keep a few reels in flight and the rest wait their turn.
   let slots = doc?.priority ? Infinity : STANDARD_IN_FLIGHT - rows.filter((r) => r.status === "generating" && !isStale(r)).length;
   const picked: string[] = [];
-  for (const r of rows) {
+  // From the reel the viewer is on, when known: a jump to reel 10 makes 10 first, not 4..9 before it.
+  const at = opts.at ?? 0;
+  const order = at > 1 ? [...rows.filter((r) => r.index >= at), ...rows.filter((r) => r.index < at)] : rows;
+  for (const r of order) {
     if (slots <= 0) break;
     if (r.index === 1 && !opts.includeFirst) continue;
     if (r.index > funded || r.attempts >= LIMITS.maxReelAttempts) continue; // unpaid, or failed for good
+    if (r.status === "pending" && waits(r.index)) continue; // made when the viewer gets closer
     if (r.status === "pending" || (!opts.pendingOnly && (r.status === "failed" || isStale(r)))) {
       picked.push(r.id);
       slots--;
@@ -519,6 +669,7 @@ export async function queueRemainingReels(documentId: string, opts: { includeFir
   // Nothing to make (the newly paid reels were already made, as with a reused topic): settle it now rather than
   // leaving it "making your reels" until the next poll heals it.
   if (!picked.length) await settleDocument(documentId);
+  return picked.length;
 }
 
 type ReelRun = {
@@ -534,6 +685,7 @@ export async function generateReel(reelId: string, opts: ReelRun = {}) {
   } finally {
     // Used or not, a head start stops here (a no-op once its script is written).
     opts.draft?.drop();
+    await flushTimings();
   }
 }
 
@@ -589,7 +741,11 @@ async function runReel(reelId: string, opts: ReelRun) {
     // The paid look (long reels, no watermark) is decided by the plan the account has NOW, not the one it had when the
     // document was planned: reels dripped after a trial or a lapsed week used to keep the paid settings for good.
     const nowPlan = PLANS[(await ownerEntitlement(doc)).tier];
-    if (!doc.unlocked) {
+    // Except reels the plan's credits paid for when the document was planned (documents.paid_reels): those keep the
+    // look they were paid for even when made later (just-in-time reels). Its own read, so a missing column only loses this.
+    const { data: paidRow } = await db.from("documents").select("paid_reels").eq("id", doc.id).maybeSingle<{ paid_reels: number | null }>();
+    const paidLook = typeof paidRow?.paid_reels === "number" && reel.index <= paidRow.paid_reels;
+    if (!doc.unlocked && !paidLook) {
       doc.long_reels = doc.long_reels && nowPlan.longReels;
       doc.watermark = doc.watermark || nowPlan.watermark;
     }
@@ -630,12 +786,23 @@ async function runReel(reelId: string, opts: ReelRun) {
     const ahead = draft && fits ? await draft.result : null;
     const used = ahead && "script" in ahead ? ahead : null;
     // Reel 1 is the one being waited on: always the standard length (long reels start from reel 2), so it's quick.
+    const wf = writerFlags(await pipelineFlags());
     const script: ReelScript = used
       ? used.script
-      : await writeReelScript({ fileName: doc.file_name, text: doc.extracted_text, plan, index: reel.index, long: doc.long_reels && reel.index !== 1, edit, quick });
+      : await writeReelScript({
+          fileName: doc.file_name,
+          text: doc.extracted_text,
+          plan,
+          index: reel.index,
+          long: doc.long_reels && reel.index !== 1,
+          edit,
+          quick,
+          ...wf,
+          report: callTiming(doc.id, "call_write", { reelId, note: `reel=${reel.index}${edit ? " edit" : ""}${writerNote(wf)}` }),
+        });
     if (firstReel) {
       const note = used ? " written-ahead" : draft ? " written-ahead-unused" : "";
-      logTiming(doc.id, "write", used ? used.ms : Date.now() - writeStart, `reel=1 waited=${Date.now() - writeStart}ms${note}`);
+      logTiming(doc.id, "write", used ? used.ms : Date.now() - writeStart, `reel=1 waited=${Date.now() - writeStart}ms${note}`, { reelId });
     }
 
     // Then the rest of the reels that are paid for (none on free: the drip generates on demand), sent off alongside
@@ -667,7 +834,7 @@ async function runReel(reelId: string, opts: ReelRun) {
       return [seg.key, { path, duration: tts.duration, words: tts.words, exact: tts.exact }] as const;
     });
     const audio: AudioMap = Object.fromEntries(entries);
-    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}`);
+    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}`, { reelId });
     // Every line voiced. A line missing its clip plays silent (captions only), so a reel short of any line is queued
     // for repair and counts towards the voice alert, not only a reel with no voice at all.
     const complete = segments.length > 0 && clips.size === segments.length;
@@ -692,7 +859,7 @@ async function runReel(reelId: string, opts: ReelRun) {
         const watermark = doc.watermark && !doc.unlocked;
         const videoStart = Date.now();
         video = await renderReelVideo({ reel, script, segments, audio, clips, deadline: Math.min(startedAt + REEL_BUDGET_MS, opts.deadline ?? Infinity), watermark });
-        if (firstReel) logTiming(doc.id, "video", Date.now() - videoStart, `reel=1 ${video ? "rendered" : "skipped"}`);
+        if (firstReel) logTiming(doc.id, "video", Date.now() - videoStart, `reel=1 ${video ? "rendered" : "skipped"}`, { reelId });
       } catch (err) {
         console.error("[pipeline] video render failed, keeping the animated player", reelId, err);
       }
@@ -713,9 +880,9 @@ async function runReel(reelId: string, opts: ReelRun) {
       if (error) await db.from("reels").update(ready).eq("id", reelId).eq("status", "generating");
     }
     if (firstReel) {
-      logTiming(doc.id, "save", Date.now() - saveStart, "reel=1");
+      logTiming(doc.id, "save", Date.now() - saveStart, "reel=1", { reelId });
       const since = Date.parse(doc.created_at);
-      if (Number.isFinite(since)) logTiming(doc.id, "ready", Date.now() - since, `reel=1 job=${Date.now() - startedAt}ms`);
+      if (Number.isFinite(since)) logTiming(doc.id, "ready", Date.now() - since, `reel=1 job=${Date.now() - startedAt}ms`, { reelId });
     }
 
     if (!complete && segments.length) await alertIfVoiceDown(reelId).catch((err) => console.error("[pipeline] voice alert failed", err));
@@ -761,19 +928,27 @@ async function runReel(reelId: string, opts: ReelRun) {
 /**
  * Mark a document "ready" once none of its paid-for reels is still pending or generating (ready and failed
  * both count as settled). On the free drip the unpaid reels stay pending (they generate on demand when
- * unlocked, which puts the document back to "scripting"), so only paid ones are counted. True when settled.
+ * unlocked, which puts the document back to "scripting"), so only paid ones are counted. Paid reels waiting for the
+ * viewer to get closer (just-in-time reels) don't count either: makeReelsAhead puts the document back to "scripting"
+ * when they're due. True when settled.
  */
 export async function settleDocument(documentId: string) {
   const db = adminClient();
-  const { data: paid } = await db.from("documents").select("credit_reels,unlocked").eq("id", documentId).maybeSingle<Pick<DocumentRow, "credit_reels" | "unlocked">>();
+  const { data: paid } = await db.from("documents").select("credit_reels,unlocked,test_mode,watermark").eq("id", documentId).maybeSingle<Pick<DocumentRow, "credit_reels" | "unlocked" | "test_mode" | "watermark">>();
   let waiting = db
     .from("reels")
-    .select("id", { count: "exact", head: true })
+    .select("id,index,status")
     .eq("document_id", documentId)
     .in("status", ["pending", "generating"]);
   if (paid && !paid.unlocked) waiting = waiting.lte("index", paid.credit_reels ?? 0);
-  const { count, error } = await waiting;
-  if (error || count !== 0) return false;
+  const { data: left, error } = await waiting;
+  if (error || !left) return false;
+  if (left.length) {
+    // Only pending reels can be waiting their turn; anything generating means not yet.
+    if (!paid || left.some((r) => r.status !== "pending")) return false;
+    const waits = await reelsWaiting({ id: documentId, ...paid });
+    if (!left.every((r) => waits(r.index as number))) return false;
+  }
   await db.from("documents").update({ status: "ready" }).eq("id", documentId).eq("status", "scripting");
   return true;
 }
@@ -803,15 +978,27 @@ export async function healIfStuck(doc: DocumentRow, reels: Pick<ReelRow, "id" | 
     await dispatch({ name: "process", documentId: doc.id });
     return;
   }
+  // A settled document with a reel stuck mid-make (its job died after the document was marked ready, which
+  // just-in-time reels make possible): back to "scripting" and send it again, or the player spins for good.
+  if (doc.status === "ready") {
+    const stale = reels.filter((r) => isStale(r));
+    if (stale.length) {
+      await adminClient().from("documents").update({ status: "scripting" }).eq("id", doc.id).eq("status", "ready");
+      for (const r of stale) await dispatch({ name: "reel", reelId: r.id });
+    }
+    return;
+  }
   if (doc.status !== "scripting") return;
   // Every paid reel already settled (ready or failed) but the document never flipped: finish it now.
   if (await settleDocument(doc.id)) return;
   const firstReady = reels.find((r) => r.index === 1)?.status === "ready";
   // Reels waiting their turn in the standard queue aren't orphans: only refill the in-flight slots.
   let slots = doc.priority ? Infinity : STANDARD_IN_FLIGHT - reels.filter((r) => r.status === "generating" && !isStale(r)).length;
+  // Nor are paid reels waiting for the viewer to get closer (just-in-time reels).
+  const waits = reels.some((r) => r.status === "pending") ? await reelsWaiting(doc, reels) : NOTHING_WAITS;
   for (const r of reels) {
     if (r.index > playable) continue; // not paid for: never generated
-    const orphaned = r.status === "pending" && age > 60_000 && (r.index === 1 || firstReady);
+    const orphaned = r.status === "pending" && !waits(r.index) && age > 60_000 && (r.index === 1 || firstReady);
     if (isStale(r)) await dispatch({ name: "reel", reelId: r.id });
     else if (orphaned && slots > 0) {
       slots--;
