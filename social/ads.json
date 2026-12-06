@@ -16,7 +16,9 @@
    "format_why": "study-method explainer that ends in the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/active-recall-explainer"
+   "voice_why": "voiceover script in brand/ads/active-recall-explainer",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "addicted-to-studying",
@@ -50,7 +52,9 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/all-nighter"
+   "voice_why": "voiceover script in brand/ads/all-nighter",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "ap-five-club",
@@ -67,7 +71,9 @@
    "format_why": "AP habit, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/ap-five-club"
+   "voice_why": "voiceover script in brand/ads/ap-five-club",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "burger-barn",
@@ -84,7 +90,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/burger-barn"
+   "voice_why": "voiceover script in brand/ads/burger-barn",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "cant-explain",
@@ -101,7 +109,9 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/cant-explain"
+   "voice_why": "voiceover script in brand/ads/cant-explain",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "choose",
@@ -118,7 +128,9 @@
    "format_why": "standalone story (choose a method)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/choose"
+   "voice_why": "voiceover script in brand/ads/choose",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "corporate-training",
@@ -135,7 +147,9 @@
    "format_why": "training-manual pitch (teams)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/corporate-training"
+   "voice_why": "voiceover script in brand/ads/corporate-training",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "crammed",
@@ -152,7 +166,9 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/crammed"
+   "voice_why": "voiceover script in brand/ads/crammed",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "derby-magnet",
@@ -177,7 +193,9 @@
     "funfacts",
     "storytime"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "dont-wanna-read",
@@ -211,7 +229,9 @@
    "format_why": "animated concept of the feed",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/doubles-every-3-seconds"
+   "voice_why": "voiceover script in brand/ads/doubles-every-3-seconds",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "final-tomorrow",
@@ -228,7 +248,9 @@
    "format_why": "standalone story with Spool",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/final-tomorrow"
+   "voice_why": "voiceover script in brand/ads/final-tomorrow",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "finals-pov",
@@ -245,7 +267,9 @@
    "format_why": "standalone story (POV)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/finals-pov"
+   "voice_why": "voiceover script in brand/ads/finals-pov",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "first-day-at-unspool",
@@ -262,7 +286,9 @@
    "format_why": "a story about Unspool itself: the product is the premise",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/first-day-at-unspool"
+   "voice_why": "voiceover script in brand/ads/first-day-at-unspool",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "forgetting-curve",
@@ -279,7 +305,9 @@
    "format_why": "history-of-science story (1885)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/forgetting-curve"
+   "voice_why": "voiceover script in brand/ads/forgetting-curve",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "good-reel",
@@ -296,7 +324,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/good-reel"
+   "voice_why": "voiceover script in brand/ads/good-reel",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "highlighted",
@@ -313,7 +343,9 @@
    "format_why": "same template as still-blanked",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/highlighted"
+   "voice_why": "voiceover script in brand/ads/highlighted",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "hypergamy",
@@ -338,7 +370,9 @@
     "foryoupage",
     "fyp"
    ],
-   "topic_tags_why": "the owner's own tags on their hypergamy post (2,713 views, our best)"
+   "topic_tags_why": "the owner's own tags on their hypergamy post (2,713 views, our best)",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "i-am-studying",
@@ -355,7 +389,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/i-am-studying"
+   "voice_why": "voiceover script in brand/ads/i-am-studying",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "learn-anything",
@@ -380,7 +416,9 @@
     "howitworks",
     "science"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "life-of-a-textbook",
@@ -397,7 +435,9 @@
    "format_why": "standalone story (a textbook's life)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/life-of-a-textbook"
+   "voice_why": "voiceover script in brand/ads/life-of-a-textbook",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "mad-scientist",
@@ -414,7 +454,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/mad-scientist"
+   "voice_why": "voiceover script in brand/ads/mad-scientist",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "make-your-scroll-count",
@@ -431,7 +473,9 @@
    "format_why": "You can quote a TikTok you saw ONCE!",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/make-your-scroll-count"
+   "voice_why": "voiceover script in brand/ads/make-your-scroll-count",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "never-read-again",
@@ -448,7 +492,9 @@
    "format_why": "demo",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/never-read-again"
+   "voice_why": "voiceover script in brand/ads/never-read-again",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "one-click",
@@ -465,7 +511,9 @@
    "format_why": "demo",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/one-click"
+   "voice_why": "voiceover script in brand/ads/one-click",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "one-night",
@@ -482,7 +530,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/one-night"
+   "voice_why": "voiceover script in brand/ads/one-night",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tl.json from vo.py before ElevenLabs was set up (Kokoro)"
   },
   {
    "id": "paste-homework",
@@ -499,7 +549,9 @@
    "format_why": "paste homework, get reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/paste-homework"
+   "voice_why": "voiceover script in brand/ads/paste-homework",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "pause-challenge",
@@ -533,7 +585,9 @@
    "format_why": "412-page textbook dropped in, becomes reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/pdf-to-reels"
+   "voice_why": "voiceover script in brand/ads/pdf-to-reels",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "penguin",
@@ -567,7 +621,9 @@
    "format_why": "study problem, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/perfect-notes"
+   "voice_why": "voiceover script in brand/ads/perfect-notes",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "pov",
@@ -601,7 +657,9 @@
    "format_why": "one experiment explained (2006)",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/reread-vs-tested"
+   "voice_why": "voiceover script in brand/ads/reread-vs-tested",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "rise-and-fall",
@@ -626,7 +684,9 @@
     "history",
     "funfacts"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "same-textbook",
@@ -711,7 +771,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/seen-it"
+   "voice_why": "voiceover script in brand/ads/seen-it",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "snap-a-page",
@@ -728,7 +790,9 @@
    "format_why": "snap a page, get reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/snap-a-page"
+   "voice_why": "voiceover script in brand/ads/snap-a-page",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "spool-skit",
@@ -745,7 +809,9 @@
    "format_why": "standalone story: Spool panics 8 hours before the final, Unspool mid-plot",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/spool-skit"
+   "voice_why": "voiceover script in brand/ads/spool-skit",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "stats-not-the-problem",
@@ -762,7 +828,9 @@
    "format_why": "two students compared, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/stats-not-the-problem"
+   "voice_why": "voiceover script in brand/ads/stats-not-the-problem",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "still-blanked",
@@ -779,7 +847,9 @@
    "format_why": "study problem, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/still-blanked"
+   "voice_why": "voiceover script in brand/ads/still-blanked",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "stock-market",
@@ -804,7 +874,9 @@
     "finance",
     "money"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "textbook-to-reels",
@@ -847,7 +919,9 @@
     "school",
     "storytime"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "the-essay-part-2-angry",
@@ -873,7 +947,9 @@
     "school",
     "storytime"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "the-essay-part-2-long",
@@ -899,7 +975,9 @@
     "school",
     "storytime"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "the-essay-part-3b",
@@ -927,7 +1005,9 @@
    ],
    "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
    "revoiced_at": "2026-12-06",
-   "elevenlabs_characters": 392
+   "elevenlabs_characters": 392,
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "the-text-part-1",
@@ -953,7 +1033,9 @@
     "school",
     "girl"
    ],
-   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "the-text-part-2",
@@ -979,7 +1061,9 @@
     "school",
     "girl"
    ],
-   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "the-text-part-2-long",
@@ -1005,7 +1089,9 @@
     "school",
     "girl"
    ],
-   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "the-text-part-2-slap",
@@ -1032,7 +1118,9 @@
     "school",
     "girl"
    ],
-   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)"
+   "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "tutor",
@@ -1049,7 +1137,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/tutor"
+   "voice_why": "voiceover script in brand/ads/tutor",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "tts.py in its folder uses Kokoro"
   },
   {
    "id": "type-a-topic",
@@ -1066,7 +1156,9 @@
    "format_why": "type a topic, get reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/type-a-topic"
+   "voice_why": "voiceover script in brand/ads/type-a-topic",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "uranus",
@@ -1091,7 +1183,9 @@
     "science",
     "funfacts"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "what-if-every-scroll",
@@ -1108,7 +1202,9 @@
    "format_why": "scroll-time concept, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/what-if-every-scroll"
+   "voice_why": "voiceover script in brand/ads/what-if-every-scroll",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "what-would-you-do",
@@ -1176,7 +1272,9 @@
    "format_why": "standalone story",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/which-outfit"
+   "voice_why": "voiceover script in brand/ads/which-outfit",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "why-do-you-suck-at-tests",
@@ -1193,7 +1291,9 @@
    "format_why": "WHY do you SUCK at tests?!",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/why-do-you-suck-at-tests"
+   "voice_why": "voiceover script in brand/ads/why-do-you-suck-at-tests",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "why-everyone-does-better",
@@ -1210,7 +1310,9 @@
    "format_why": "WHY does EVERYONE do better than you in class?!",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/why-everyone-does-better"
+   "voice_why": "voiceover script in brand/ads/why-everyone-does-better",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "why-tiktok-sticks",
@@ -1227,7 +1329,9 @@
    "format_why": "study-science explainer with mascot, then the pitch",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/why-tiktok-sticks"
+   "voice_why": "voiceover script in brand/ads/why-tiktok-sticks",
+   "voice_engine": "kokoro",
+   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
   },
   {
    "id": "the-text-part-3",
@@ -1257,7 +1361,9 @@
    ],
    "topic_tags_why": "the owner's own tags on their Part 2 slap post (680 views, 7 comments vs 321 and 323 for the study-tagged cuts)",
    "revoiced_at": "2026-12-06",
-   "elevenlabs_characters": 435
+   "elevenlabs_characters": 435,
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "teen-sleep-clock",
@@ -1286,7 +1392,9 @@
    ],
    "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
    "revoiced_at": "2026-12-06",
-   "elevenlabs_characters": 385
+   "elevenlabs_characters": 385,
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   },
   {
    "id": "future-girl-recall",
@@ -1315,7 +1423,9 @@
     "3danimation",
     "animegirl"
    ],
-   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)"
+   "topic_tags_why": "tags that match what the video is about; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-06.json)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",

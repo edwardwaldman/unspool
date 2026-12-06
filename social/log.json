@@ -162,7 +162,7 @@
     "done": {
      "tiktok": "gJHwHZNdHRAhgnMz8zr5",
      "youtube": "OqHhC01R94OQmTcjVaqS",
-     "facebook": "2rT8jeDnJc9R9MXVVm3Q",
+     "facebook": "oyzreL0YCHk1CmU263TJ",
      "instagram": "KRR5LgTyokcFjDBjsjeC"
     }
    },
@@ -177,7 +177,36 @@
     "why": "the owner's 3D-character experiment ad: post it on every platform as soon as there is room",
     "added_at": "2026-12-06T10:53:08.721Z",
     "done": {
-     "tiktok": "7edw6ipsSEgO8rihpBMf"
+     "tiktok": "7edw6ipsSEgO8rihpBMf",
+     "instagram": "8tpBh4GmAFpZ1vGC7Tlj",
+     "youtube": "LoqrH67xyikx8rT5p8m8",
+     "facebook": "TMphxmIJ3UjQEsuTGH2j"
+    }
+   },
+   {
+    "ad": "teen-sleep-clock",
+    "platforms": [
+     "instagram",
+     "youtube",
+     "tiktok"
+    ],
+    "why": "re-voiced with ElevenLabs (the owner said the voice was choppy); these three posts were held for it",
+    "added_at": "2026-12-06T15:07:16.579Z",
+    "done": {
+     "tiktok": "uCxdBn2Tat9LOyjofqhG",
+     "instagram": "9UBaR1YjuAV5s7Aq1I0P",
+     "youtube": "Tab8VJymKwt0RoFViTbj"
+    }
+   },
+   {
+    "ad": "the-essay-part-3b",
+    "platforms": [
+     "facebook"
+    ],
+    "why": "re-voiced with one clean ElevenLabs take; the Facebook post was held for it",
+    "added_at": "2026-12-06T15:07:16.579Z",
+    "done": {
+     "facebook": "oyzreL0YCHk1CmU263TJ"
     }
    }
   ]
@@ -1399,10 +1428,12 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "kgM52P8E8pm2U3JVORmM",
    "created_at": "2026-12-06T14:49:41.685Z",
-   "retag_of": "rX36hdUJqhPIoYwSnVbB"
+   "retag_of": "rX36hdUJqhPIoYwSnVbB",
+   "deleted_at": "2026-12-06T15:07:04.287Z",
+   "deleted_why": "re-created with the new file as I9aHcQeYV34bOY6bbOGE"
   },
   {
    "plan_date": "2026-12-06",
@@ -1440,10 +1471,12 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "wlrrJL4C6MGthTxos8WK",
    "created_at": "2026-12-06T14:49:42.374Z",
-   "retag_of": "uHQh6gHcyEc78yFHig0x"
+   "retag_of": "uHQh6gHcyEc78yFHig0x",
+   "deleted_at": "2026-12-06T15:07:05.216Z",
+   "deleted_why": "re-created with the new file as 5VRF7C7iJfrSGei5Jr3p"
   },
   {
    "plan_date": "2026-12-06",
@@ -1481,10 +1514,12 @@
    "series": "the-text",
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "tXkhHoHQwAPcL9442pGY",
    "created_at": "2026-12-06T14:49:43.111Z",
-   "retag_of": "LyA2ThDRQYhvGzShWNyE"
+   "retag_of": "LyA2ThDRQYhvGzShWNyE",
+   "deleted_at": "2026-12-06T15:07:05.974Z",
+   "deleted_why": "re-created with the new file as WzqdkLwWVsT4Rqp2WAq4"
   },
   {
    "plan_date": "2026-12-06",
@@ -1522,10 +1557,12 @@
    "series": "the-text",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "kgkGQ0rvndqRP2dybbAI",
    "created_at": "2026-12-06T14:49:43.655Z",
-   "retag_of": "mdm5Jb08PYIrlBZsRMPX"
+   "retag_of": "mdm5Jb08PYIrlBZsRMPX",
+   "deleted_at": "2026-12-06T15:07:08.554Z",
+   "deleted_why": "re-created with the new file as 22yXXWDOwr9q9NDSpJud"
   },
   {
    "plan_date": "2026-12-06",
@@ -1567,6 +1604,533 @@
    "ayrshare_id": "7edw6ipsSEgO8rihpBMf",
    "created_at": "2026-12-06T14:49:44.617Z",
    "retag_of": "rJ5EoRnVVtICzicCNpvt"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-06T21:00:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇 turn your notes into study reels at unspool.cc #relationship #cheating #loyalty #school #girl",
+   "title": null,
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "I9aHcQeYV34bOY6bbOGE",
+   "created_at": "2026-12-06T15:07:04.287Z",
+   "retag_of": "rX36hdUJqhPIoYwSnVbB",
+   "refile_of": "kgM52P8E8pm2U3JVORmM"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-07T00:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #relationship #cheating #loyalty #school #girl",
+   "title": null,
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "5VRF7C7iJfrSGei5Jr3p",
+   "created_at": "2026-12-06T15:07:05.216Z",
+   "retag_of": "uHQh6gHcyEc78yFHig0x",
+   "refile_of": "wlrrJL4C6MGthTxos8WK"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-07T00:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#relationship #cheating #loyalty #school #girl",
+   "title": "The Text · Part 3: you walked away. Then she texted.",
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "WzqdkLwWVsT4Rqp2WAq4",
+   "created_at": "2026-12-06T15:07:05.974Z",
+   "retag_of": "LyA2ThDRQYhvGzShWNyE",
+   "refile_of": "tXkhHoHQwAPcL9442pGY"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-07T03:30:00Z",
+   "video": "the-text-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-the-text-part-3.mp4",
+   "caption": "most of you said walk away 😳 so I did. then she texted me. hear her out or leave her on read? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#relationship #cheating #loyalty #school #girl",
+   "title": "most of you said walk away 😳 so I did.",
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "22yXXWDOwr9q9NDSpJud",
+   "created_at": "2026-12-06T15:07:08.554Z",
+   "retag_of": "mdm5Jb08PYIrlBZsRMPX",
+   "refile_of": "kgkGQ0rvndqRP2dybbAI"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-07T00:00:00Z",
+   "video": "teen-sleep-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "caption": "why you can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics) turn your notes into study reels at unspool.cc #sleep #insomnia #cantsleep #teenagers #sleepschedule",
+   "title": null,
+   "tags": [
+    "sleep",
+    "insomnia",
+    "cantsleep",
+    "teenagers",
+    "sleepschedule"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "re-voiced with ElevenLabs (the owner said the voice was choppy); these three posts were held for it",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "uCxdBn2Tat9LOyjofqhG",
+   "created_at": "2026-12-06T15:11:38.580Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-07T02:30:00Z",
+   "video": "first-day-at-unspool",
+   "variant_id": "first-day-at-unspool--hook-one-reel-38",
+   "hook_text": "She asked for one reel. She got 38.",
+   "video_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/w_w5w7pO652d6HBejyXfK.mp4",
+   "caption": "his finger slipped and the whole city ended up studying 💀 what would you turn into reels? turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "video",
+   "variant": "hook:first-day-at-unspool--hook-one-reel-38",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "variant (hook test, story)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "DDEfPNObycMcf9PgaQQf",
+   "created_at": "2026-12-06T15:11:40.062Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "tiktok",
+   "slot": "23:30",
+   "scheduled_for": "2026-12-07T04:30:00Z",
+   "video": "uranus",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-uranus.mp4",
+   "caption": "uranus is full of gas and it smells. this is science 🪐 turn your notes into study reels at unspool.cc #uranus #spacetok #astronomy #science #funfacts",
+   "title": null,
+   "tags": [
+    "uranus",
+    "spacetok",
+    "astronomy",
+    "science",
+    "funfacts"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "fS6njHCEVt9Jg7NTceUZ",
+   "created_at": "2026-12-06T15:11:40.991Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-06T17:30:00Z",
+   "video": "future-girl-recall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9085032f6ee8fcdbac33c735682ee3330bf424bd/brand/social/unspool-ad-future-girl-recall.mp4",
+   "caption": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) · 3D character by FERUL (CGTrader) turn your notes into reels at unspool.cc (link in bio) #studytips #studyhacks #memory #3danimation #animegirl",
+   "title": null,
+   "tags": [
+    "studytips",
+    "studyhacks",
+    "memory",
+    "3danimation",
+    "animegirl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's 3D-character experiment ad: post it on every platform as soon as there is room",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "8tpBh4GmAFpZ1vGC7Tlj",
+   "created_at": "2026-12-06T15:11:41.852Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "instagram",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-06T20:30:00Z",
+   "video": "teen-sleep-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "caption": "why teens can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics, 2014) turn your notes into reels at unspool.cc (link in bio) #sleep #insomnia #cantsleep #teenagers #sleepschedule",
+   "title": null,
+   "tags": [
+    "sleep",
+    "insomnia",
+    "cantsleep",
+    "teenagers",
+    "sleepschedule"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "re-voiced with ElevenLabs (the owner said the voice was choppy); these three posts were held for it",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "9UBaR1YjuAV5s7Aq1I0P",
+   "created_at": "2026-12-06T15:11:42.456Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "12:00",
+   "scheduled_for": "2026-12-06T17:00:00Z",
+   "video": "future-girl-recall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9085032f6ee8fcdbac33c735682ee3330bf424bd/brand/social/unspool-ad-future-girl-recall.mp4",
+   "caption": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) · 3D character by FERUL (CGTrader)\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #studyhacks #memory #3danimation #animegirl",
+   "title": "Why Rereading Your Notes Doesn't Stick",
+   "tags": [
+    "studytips",
+    "studyhacks",
+    "memory",
+    "3danimation",
+    "animegirl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's 3D-character experiment ad: post it on every platform as soon as there is room",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "LoqrH67xyikx8rT5p8m8",
+   "created_at": "2026-12-06T15:11:42.981Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "youtube",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-06T20:30:00Z",
+   "video": "teen-sleep-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-teen-sleep-clock.mp4",
+   "caption": "why you can't fall asleep before 11, explained in 15 seconds 🌙 (source: American Academy of Pediatrics)\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#sleep #insomnia #cantsleep #teenagers #sleepschedule",
+   "title": "Why Teens Can't Fall Asleep Before 11",
+   "tags": [
+    "sleep",
+    "insomnia",
+    "cantsleep",
+    "teenagers",
+    "sleepschedule"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "re-voiced with ElevenLabs (the owner said the voice was choppy); these three posts were held for it",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "Tab8VJymKwt0RoFViTbj",
+   "created_at": "2026-12-06T15:11:43.573Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-06T17:30:00Z",
+   "video": "future-girl-recall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9085032f6ee8fcdbac33c735682ee3330bf424bd/brand/social/unspool-ad-future-girl-recall.mp4",
+   "caption": "why rereading your notes doesn't stick, in 15 seconds 🧠 (Roediger & Karpicke, 2006) · 3D character by FERUL (CGTrader)\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #studyhacks #memory #3danimation #animegirl",
+   "title": "why rereading your notes doesn't stick, in 15 seconds 🧠",
+   "tags": [
+    "studytips",
+    "studyhacks",
+    "memory",
+    "3danimation",
+    "animegirl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's 3D-character experiment ad: post it on every platform as soon as there is room",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "TMphxmIJ3UjQEsuTGH2j",
+   "created_at": "2026-12-06T15:11:44.263Z"
+  },
+  {
+   "plan_date": "2026-12-06",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-06T21:30:00Z",
+   "video": "the-essay-part-3b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c86f0a1208cc395481a58695a3ecba36285b4eb4/brand/social/unspool-ad-the-essay-part-3b.mp4",
+   "caption": "you explained all 12 pages and HE still got the A 😡 report him or post the proof? comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#fakefriends #betrayal #friendship #school #storytime",
+   "title": "you explained all 12 pages and HE still got the A 😡 report him or post the proof?",
+   "tags": [
+    "fakefriends",
+    "betrayal",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "re-voiced with one clean ElevenLabs take; the Facebook post was held for it",
+   "format": "story-series",
+   "series": "the-essay",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "oyzreL0YCHk1CmU263TJ",
+   "created_at": "2026-12-06T15:11:45.163Z"
   }
  ],
  "comments": {
@@ -2309,6 +2873,14 @@
   {
    "at": "2026-12-06T14:49:39.569Z",
    "command": "retag"
+  },
+  {
+   "at": "2026-12-06T15:07:02.962Z",
+   "command": "refile"
+  },
+  {
+   "at": "2026-12-06T15:11:36.840Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -3543,6 +4115,24 @@
    "kind": "tags",
    "decision": "re-created 6 scheduled posts with topic tags",
    "why": "their ads now carry topic_tags (social/ads.json)"
+  },
+  {
+   "at": "2026-12-06T15:07:08.555Z",
+   "kind": "post",
+   "decision": "re-created 4 scheduled the-text-part-3 posts with the new file",
+   "why": "re-voiced with one clean ElevenLabs take (the owner said the voice was choppy)"
+  },
+  {
+   "at": "2026-12-06T15:12:04.064Z",
+   "kind": "voice",
+   "decision": "ads whose voice is not ElevenLabs (38 Kokoro-voiced ads, voice_engine in ads.json) are held from the planner, with their variants, until re-voiced with one ElevenLabs take",
+   "why": "the owner, 2026-12-06: \"make sure to use eleven labs\"; Kokoro is the choppy local voice"
+  },
+  {
+   "at": "2026-12-06T15:12:04.064Z",
+   "kind": "volume",
+   "decision": "today planned with --extra 1: the re-voiced teen-sleep-clock (TikTok 19:00, Instagram 15:30, YouTube 15:30) and The Essay Part 3b (Facebook 16:30) alongside future-girl-recall",
+   "why": "the owner asked for more posts and approved all ads; the held posts were re-voiced"
   }
  ]
 }

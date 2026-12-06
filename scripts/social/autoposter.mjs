@@ -669,6 +669,9 @@ async function cmdStatus(log, bank) {
 // The owner, 2026-12-06: voiceless ads don't work. Only ads with a voiceover are planned; ads.json marks each one
 // narrated, demo_only (silent hook, only the demo reel talks) or none. An ad without the field (an owner upload) is allowed.
 const VOICELESS = new Set(["none", "demo_only"]);
+// The owner, 2026-12-06: "make sure to use eleven labs" (the Kokoro voices sounded choppy). Ads whose voice_engine in
+// ads.json is not ElevenLabs are held until they are re-voiced (brand/ads/tools/take.py), and so are their variants.
+const notElevenLabs = (a) => ["kokoro", "unknown"].includes(a.voice_engine);
 // New trend ads (social/trend-ads.json) only post once approved: the first batch needs the owner's "approve"; after a
 // batch has been approved (first_batch_approved), later ads that pass the checklist may post (owner, 2026-12-06).
 function trendAdOk(tj, t) {
@@ -677,7 +680,7 @@ function trendAdOk(tj, t) {
 async function cmdPlan(log, bank, allAds, ranking) {
   const tj = readJson(TREND_ADS, { ads: [] });
   const held = new Set((tj.ads || []).filter((t) => !trendAdOk(tj, t)).map((t) => t.ad));
-  const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !held.has(a.id));
+  const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !notElevenLabs(a) && !held.has(a.id));
   const cfg = log.config;
   const date = args.date || tzParts(new Date()).date;
   const only = args.platforms ? String(args.platforms).split(",") : null;
@@ -1212,7 +1215,7 @@ function cmdRank(log, ads) {
 function runway(log, ads) {
   const rk = readJson(RANKING, null);
   const retired = new Set((rk?.tested || []).filter((r) => r.tier === "retired").map((r) => r.ad));
-  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !VOICELESS.has(a.voice));
+  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !VOICELESS.has(a.voice) && !notElevenLabs(a));
   const vs = (readJson(VARIANTS, { variants: [] }).variants || []).filter((v) => ["ready", "winner"].includes(v.status) && v.verified?.ok);
   const out = {};
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
@@ -1604,6 +1607,8 @@ function extraSections(log, ads, since) {
   const formats = Object.entries(rk?.formats || {}).sort((a, b) => (b[1].score ?? -1) - (a[1].score ?? -1)).map(([f, o]) => `${f}: ${o.score !== null ? `${o.score}x over ${o.posts} post(s) of ${o.tested_ads} ad(s)` : "not tested yet"}; ${o.ads} ads in the library${o.best ? `; best ${o.best.ad} ${o.best.score}x, worst ${o.worst.ad} ${o.worst.score}x` : ""}; ${o.comments} comments, ${o.saves} saves`);
   const voiceless = ads.filter((a) => a.eligible && VOICELESS.has(a.voice)).map((a) => a.id);
   if (voiceless.length) formats.push(`Not posted (no voiceover; the owner says voiceless ads don't work): ${voiceless.join(", ")}`);
+  const kokoro = ads.filter((a) => a.eligible && !VOICELESS.has(a.voice) && notElevenLabs(a)).map((a) => a.id);
+  if (kokoro.length) formats.push(`Held until re-voiced with ElevenLabs (the owner: "make sure to use eleven labs"): ${kokoro.join(", ")}`);
   const blocked = (rk?.tested || []).filter((r) => r.retire_blocked).map((r) => `${r.ad}: ${r.retire_blocked}`);
   return { variants, slots, tags, breakouts, throttle: thr, runway: rw, trendAds, ideasHtml, ideasFile: ideaFiles[ideaFiles.length - 1] || null, decisions, formats, blocked };
 }
