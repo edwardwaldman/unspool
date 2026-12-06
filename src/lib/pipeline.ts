@@ -18,7 +18,7 @@ import { notifyFirstReelReady } from "./ready-email";
 import { alertOnFailureStreak } from "./failure-alert";
 import { alertIfVoiceDown, fullyVoiced, kickVoiceRepair } from "./voice-repair";
 import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
-import { draftFits, startReelOne, type ReelOneDraft } from "./reel-one";
+import { draftMismatch, startReelOne, type ReelOneDraft, type ReelOneVoice } from "./reel-one";
 import { pipelineFlags, type PipelineFlags } from "./settings";
 
 /** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
@@ -85,16 +85,39 @@ async function flushTimings() {
   await Promise.race([Promise.all([...pendingTimings]), new Promise((done) => setTimeout(done, 3000))]);
 }
 
-/** A model call's report, logged as stage `stage` (model, requests sent, tokens). */
+/**
+ * A model call's report, logged as stage `stage` (model, requests sent, tokens). "json=prompted" when the reply was
+ * asked for as prompted JSON; "why=" says why each further request was sent and how a failed call ended (codes only,
+ * see CallReport.why).
+ */
 function callTiming(documentId: string, stage: string, opts: { reelId?: string; note?: string } = {}) {
   return (r: CallReport) =>
     logTiming(
       documentId,
       stage,
       r.ms,
-      `${opts.note ? `${opts.note} ` : ""}model=${r.model} tries=${r.tries} ok=${r.ok} in=${r.input_tokens} out=${r.output_tokens} cache_read=${r.cache_read_tokens} cache_write=${r.cache_write_tokens}`,
+      `${opts.note ? `${opts.note} ` : ""}model=${r.model} tries=${r.tries} ok=${r.ok}${r.json === "prompted" ? " json=prompted" : ""}${r.why ? ` why=${r.why.slice(0, 140)}` : ""} in=${r.input_tokens} out=${r.output_tokens} cache_read=${r.cache_read_tokens} cache_write=${r.cache_write_tokens}`,
       { reelId: opts.reelId, call: r },
     );
+}
+
+/**
+ * Pipeline flag prevoice_reel_one: the voice for reel 1's written-ahead script, made as soon as the script is written
+ * (src/lib/reel-one.ts). The same lines, language and voice settings generateReel would use; the seed comes from the
+ * document, as the reel row doesn't exist yet. Undefined (nothing voiced ahead) with the flag off.
+ */
+function prevoiceFor(documentId: string, language: string | null | undefined, flags: PipelineFlags) {
+  if (flags.prevoice_reel_one !== true) return undefined;
+  // As savePlanAndFund stores it (documents.language), which is what generateReel voices with.
+  const lang = (language ?? "").trim().slice(0, 40) || null;
+  return async (script: ReelScript): Promise<ReelOneVoice | null> => {
+    const t0 = Date.now();
+    const lines = buildSegments(script).map((s) => s.speech);
+    if (!lines.length) return null;
+    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`) });
+    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}`);
+    return { lines, language: lang, results, ms: Date.now() - t0 };
+  };
 }
 
 /** The writer settings the pipeline flags ask for (lean_writer only while no video is rendered: the video reads image prompts). */
@@ -220,6 +243,9 @@ type QuickStart = {
   take(): { draft: ReelOneDraft; keep: KeptReels } | null;
   /** Stop the quick pass and drop anything it started. */
   cancel(): void;
+  /** How far it got, for the timing log: research, check, plan, written, thin, failed. */
+  state(): string;
+  startedAt: number;
 };
 
 /**
@@ -232,13 +258,20 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
   const stop = new AbortController();
   let head: { draft: ReelOneDraft; keep: KeptReels } | null = null;
   let taken = false;
+  let stage = "research";
+  const startedAt = Date.now();
   const run = async () => {
     const ask = request.trim();
     const t0 = Date.now();
     const model = researchModelFrom(flags);
     const { notes } = await researchTopic(ask, { quick: true, signal: stop.signal, ...(model ? { model } : {}), report: callTiming(doc.id, "call_research_quick") });
-    if (stop.signal.aborted || !notes || notes.split(/\s+/).length < 120) return;
+    if (stop.signal.aborted) return;
+    if (!notes || notes.split(/\s+/).length < 120) {
+      stage = "thin";
+      return;
+    }
     logTiming(doc.id, "research_quick", Date.now() - t0);
+    stage = "check";
     const text = cleanText(`Topic requested: ${ask}\n\n${notes}`);
     // The writer only ever reads checked text: the quick notes get the same check as the full ones (no strike: the
     // person only typed the topic, which passed).
@@ -246,14 +279,16 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
     await enforceContentRules(text, doc, { strike: false });
     logTiming(doc.id, "check_quick", Date.now() - t1);
     if (stop.signal.aborted) return;
+    stage = "plan";
     const planning = new AbortController();
     const t2 = Date.now();
     const begin = (p: Plan, partial: boolean) => {
       if (head || stop.signal.aborted || p.reels.length < 2) return;
       const [first, next] = p.reels;
       const wf = writerFlags(flags);
-      const draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: true, partial, fromQuickNotes: true, ...wf, report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick${writerNote(wf)}` }) });
+      const draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: true, partial, fromQuickNotes: true, ...wf, voice: prevoiceFor(doc.id, p.language, flags), report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick${writerNote(wf)}` }) });
       head = { draft, keep: { language: p.language, first: { title: first.title, hook: first.hook, section: first.section }, next: { title: next.title, hook: next.hook } } };
+      stage = "written";
       logTiming(doc.id, "plan_quick", Date.now() - t2, `reels=${p.reels.length}`);
       // Only its first two reels are used: the full notes plan the rest.
       planning.abort();
@@ -262,7 +297,9 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
     if (plan) begin(plan, false);
   };
   run().catch((err) => {
-    if (!stop.signal.aborted) console.warn("[pipeline] quick research for reel 1 skipped", doc.id, errorDetail(err));
+    if (stop.signal.aborted) return;
+    stage = "failed";
+    console.warn("[pipeline] quick research for reel 1 skipped", doc.id, errorDetail(err));
   });
   return {
     take() {
@@ -275,6 +312,8 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
       stop.abort();
       if (!taken) head?.draft.drop();
     },
+    state: () => stage,
+    startedAt,
   };
 }
 
@@ -378,12 +417,14 @@ export async function processDocument(documentId: string) {
     const streamFirst = (p: Plan) => {
       if (lead.draft || p.reels.length < 2) return;
       const wf = writerFlags(flags);
-      lead.draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: quickFirst, partial: true, ...wf, report: callTiming(documentId, "call_write", { note: `reel=1 ahead=plan${writerNote(wf)}` }) });
+      lead.draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: quickFirst, partial: true, ...wf, voice: prevoiceFor(documentId, p.language, flags), report: callTiming(documentId, "call_write", { note: `reel=1 ahead=plan${writerNote(wf)}` }) });
       logTiming(documentId, "plan_first", Date.now() - t0, `reels=${p.reels.length}`);
     };
     // A typed topic's reel 1 already written from the quick research (if it's ready by now): the plan keeps it.
     const head = lead.quick?.take() ?? null;
     if (head) lead.draft = head.draft;
+    // The quick pass hadn't written reel 1 by now (still going, too thin, failed): reel 1 waits for the full plan.
+    else if (lead.quick) logTiming(documentId, "quick_missed", Date.now() - lead.quick.startedAt, `state=${lead.quick.state()}`);
     let kept = Boolean(head);
     t0 = Date.now();
     const report = callTiming(documentId, "call_plan");
@@ -391,6 +432,7 @@ export async function processDocument(documentId: string) {
       ? await withRetry(() => planSpool(doc.file_name, text, { keep: head.keep, report }), 2).catch((err) => {
           // The plan wouldn't keep that reel 1: plan afresh, and reel 1 is written from the full notes.
           console.warn("[pipeline] the plan couldn't keep the quick reel 1, planning afresh", documentId, errorDetail(err));
+          logTiming(documentId, "plan_keep_failed", Date.now() - t0);
           head.draft.drop();
           lead.draft = null;
           kept = false;
@@ -777,16 +819,18 @@ async function runReel(reelId: string, opts: ReelRun) {
     const firstReel = reel.index === 1 && !edit;
     const writeStart = Date.now();
     // Reel 1 written ahead: used only if it was written from this same plan entry, notes and settings (and worked).
+    const flags = await pipelineFlags();
     const draft = firstReel ? opts.draft : undefined;
-    const fits = Boolean(draft && draftFits(draft, { fileName: doc.file_name, text: doc.extracted_text, plan, quick }));
+    const unfit = draft ? draftMismatch(draft, { fileName: doc.file_name, text: doc.extracted_text, plan, quick }, { looseQuick: flags.quick_draft_loose_fit === true }) : [];
+    const fits = Boolean(draft && !unfit.length);
     if (draft && !fits) {
-      console.info("[pipeline] reel 1 written ahead no longer fits the saved plan, writing it again", reelId);
+      console.info("[pipeline] reel 1 written ahead no longer fits the saved plan, writing it again", reelId, unfit.join("+"));
       draft.drop();
     }
     const ahead = draft && fits ? await draft.result : null;
     const used = ahead && "script" in ahead ? ahead : null;
     // Reel 1 is the one being waited on: always the standard length (long reels start from reel 2), so it's quick.
-    const wf = writerFlags(await pipelineFlags());
+    const wf = writerFlags(flags);
     const script: ReelScript = used
       ? used.script
       : await writeReelScript({
@@ -801,7 +845,8 @@ async function runReel(reelId: string, opts: ReelRun) {
           report: callTiming(doc.id, "call_write", { reelId, note: `reel=${reel.index}${edit ? " edit" : ""}${writerNote(wf)}` }),
         });
     if (firstReel) {
-      const note = used ? " written-ahead" : draft ? " written-ahead-unused" : "";
+      // Unused: which fields no longer fit the saved plan (names only), or the draft's write failed.
+      const note = used ? " written-ahead" : draft ? ` written-ahead-unused ${fits ? "failed" : `unfit=${unfit.join("+")}`}` : "";
       logTiming(doc.id, "write", used ? used.ms : Date.now() - writeStart, `reel=1 waited=${Date.now() - writeStart}ms${note}`, { reelId });
     }
 
@@ -813,11 +858,13 @@ async function runReel(reelId: string, opts: ReelRun) {
     const voiceStart = Date.now();
     const segments = buildSegments(script);
     const clips = new Map<string, Buffer>();
+    const lines = segments.map((s) => s.speech);
+    // Voiced ahead with the script (pipeline flag prevoice_reel_one): used when it's every line of this same script,
+    // in this language; otherwise voiced here as usual.
+    const pre = used && draft?.voiced ? await draft.voiced : null;
+    const preVoiced = pre && pre.language === (doc.language ?? null) && pre.lines.length === lines.length && pre.lines.every((l, i) => l === lines[i]) && pre.results.every(Boolean) ? pre.results : null;
     // The whole reel's voice in one go (one take where the provider allows it), then each line's clip uploaded.
-    const voiced = await synthesizeReel(
-      segments.map((s) => s.speech),
-      { language: doc.language, seed: seedFor(reelId) },
-    );
+    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId) }));
     const stamp = edit ? `e${Date.now()}` : `${reel.attempts + 1}`;
     const entries = await mapLimit(segments, 8, async (seg, i) => {
       const tts = voiced[i];
@@ -834,7 +881,7 @@ async function runReel(reelId: string, opts: ReelRun) {
       return [seg.key, { path, duration: tts.duration, words: tts.words, exact: tts.exact }] as const;
     });
     const audio: AudioMap = Object.fromEntries(entries);
-    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}`, { reelId });
+    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}${preVoiced ? " prevoiced=1" : pre ? " prevoice=unused" : ""}`, { reelId });
     // Every line voiced. A line missing its clip plays silent (captions only), so a reel short of any line is queued
     // for repair and counts towards the voice alert, not only a reel with no voice at all.
     const complete = segments.length > 0 && clips.size === segments.length;

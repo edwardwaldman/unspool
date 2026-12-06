@@ -51,6 +51,19 @@ export type PipelineFlags = {
   jit_first?: number;
   /** Stage timings and token usage saved to public.pipeline_timings. Default on (false = off). */
   durable_timings?: boolean;
+  /**
+   * Reel 1 written ahead (a typed topic's quick draft, or a file's draft from the streaming plan) is voiced as soon as
+   * its script is written, while the full research and plan carry on, instead of once its reel is saved and paid for.
+   * Same lines, voice, model and settings; the take's seed comes from the document instead of the reel (the reel row
+   * doesn't exist yet), so it's a different take of the same read. Used only if the saved reel 1 is that same script;
+   * a draft that's dropped wastes its voice (one take). Default off.
+   */
+  prevoice_reel_one?: boolean;
+  /**
+   * A typed topic's reel 1 written from the quick research is kept even when the full plan judged doc_type or
+   * sensitive differently from the quick plan (it was rewritten from scratch, about 30 s). Default off.
+   */
+  quick_draft_loose_fit?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

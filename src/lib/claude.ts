@@ -48,6 +48,15 @@ export type CallReport = {
   output_tokens: number;
   cache_read_tokens: number;
   cache_write_tokens: number;
+  /**
+   * Why each further request was sent, in order, then how the call ended if it failed: codes and schema paths only,
+   * never reply text. "schema_rejected:<the API's reason>" (structured outputs refused this schema, so the call went
+   * on as prompted JSON), "refusal", "max_tokens", "empty", "no_json", "bad_json", "schema:<path>+<path>",
+   * "rule:<id>+<id>" (the validator's rules), "end:aborted|invalid|http_<status>|error".
+   */
+  why?: string;
+  /** "prompted" when the reply was asked for as prompted JSON (the API refused the schema, now or earlier). */
+  json?: "structured" | "prompted";
 };
 type Usage = Pick<CallReport, "input_tokens" | "output_tokens" | "cache_read_tokens" | "cache_write_tokens">;
 const noUsage = (): Usage => ({ input_tokens: 0, output_tokens: 0, cache_read_tokens: 0, cache_write_tokens: 0 });
@@ -168,16 +177,19 @@ function repairEnums(raw: unknown, issues: readonly z.core.$ZodIssue[]): boolean
   return changed;
 }
 
-/** The first JSON object in a reply, validated; the zod issues (for the retry prompt) when it doesn't fit. */
-function parseReply<T extends z.ZodType>(schema: T, text: string): { value: z.infer<T> } | { problem: string } {
+/**
+ * The first JSON object in a reply, validated; the zod issues (for the retry prompt) when it doesn't fit, and a short
+ * code for the timing log (schema paths with item numbers as "*", never reply text).
+ */
+function parseReply<T extends z.ZodType>(schema: T, text: string): { value: z.infer<T> } | { problem: string; code: string } {
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
-  if (start < 0 || end <= start) return { problem: text.trim() ? "the reply wasn't a JSON object" : "the reply was empty" };
+  if (start < 0 || end <= start) return text.trim() ? { problem: "the reply wasn't a JSON object", code: "no_json" } : { problem: "the reply was empty", code: "empty" };
   let raw: unknown;
   try {
     raw = JSON.parse(text.slice(start, end + 1));
   } catch {
-    return { problem: "the reply wasn't valid JSON" };
+    return { problem: "the reply wasn't valid JSON", code: "bad_json" };
   }
   let parsed = schema.safeParse(raw);
   // A made-up option for a cosmetic choice (an object's colour "teal", a camera move "zoom") used to fail the whole
@@ -185,7 +197,60 @@ function parseReply<T extends z.ZodType>(schema: T, text: string): { value: z.in
   if (!parsed.success && repairEnums(raw, parsed.error.issues)) parsed = schema.safeParse(raw);
   if (parsed.success) return { value: parsed.data };
   const issues = parsed.error.issues.slice(0, 6).map((i) => `${i.path.join(".") || "root"}: ${i.message}`);
-  return { problem: `schema mismatch (${issues.join("; ")})` };
+  const paths = [...new Set(parsed.error.issues.map((i) => i.path.map((p) => (typeof p === "number" ? "*" : String(p))).join(".") || "root"))];
+  return { problem: `schema mismatch (${issues.join("; ")})`, code: `schema:${paths.slice(0, 3).join("+")}` };
+}
+
+/**
+ * The validators' problems as rule ids for the timing log. Their messages can quote the reply (a plan's kept title),
+ * so only the id of each known rule is logged, "other" for anything else.
+ */
+const RULES: [RegExp, string][] = [
+  [/^needs at least 3 beats/, "few_beats"],
+  [/^quiz needs 2/, "quiz_options"],
+  [/^quiz\.answer out of range/, "quiz_answer"],
+  [/^quiz options must be about the same length/, "quiz_lengths"],
+  [/^quiz: give every option the same form/, "quiz_reasons"],
+  [/^quiz: the right option repeats words/, "quiz_echo"],
+  [/^expected \d+.\d+ reels, got/, "plan_reel_count"],
+  [/^reel 1 must be titled/, "keep_title_1"],
+  [/^reel 2 must be titled/, "keep_title_2"],
+];
+function ruleCodes(problems: string[]): string {
+  return [...new Set(problems.map((p) => RULES.find(([re]) => re.test(p))?.[1] ?? "other"))].join("+");
+}
+
+/** The API's own reason for refusing a schema (about our schema, never the document), cut to a short safe code. */
+function apiReason(err: unknown): string {
+  const body = (err as { error?: { error?: { message?: unknown } } })?.error?.error?.message;
+  const raw = typeof body === "string" ? body : (err as Error)?.message ?? "";
+  return raw.replace(/[^A-Za-z0-9 _.:/()-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+}
+
+/** How a failed call ended, for the timing log. */
+function endCode(err: unknown, signal?: AbortSignal): string {
+  if (signal?.aborted || err instanceof Anthropic.APIUserAbortError || (err as Error)?.name === "AbortError") return "aborted";
+  if (err instanceof InvalidOutput) return "invalid";
+  const status = (err as { status?: number })?.status;
+  return typeof status === "number" ? `http_${status}` : "error";
+}
+
+/**
+ * Schemas the API refused for structured outputs (per server instance, for a few hours), by schema and model. The
+ * live timings showed every writer call opening with that refusal: a 400 (no tokens) and then the same call as
+ * prompted JSON. Once refused, later calls with the same schema and model go straight to the prompted request they
+ * would have sent next anyway, byte for byte, so the reply can't change; only the wasted round trip goes.
+ */
+const SCHEMA_REFUSAL_TTL = 6 * 3600e3;
+const refusedSchemas = new WeakMap<z.ZodType, Map<string, number>>();
+function schemaRefused(schema: z.ZodType, model: string) {
+  const at = refusedSchemas.get(schema)?.get(model);
+  return at !== undefined && Date.now() - at < SCHEMA_REFUSAL_TTL;
+}
+function rememberSchemaRefused(schema: z.ZodType, model: string) {
+  let byModel = refusedSchemas.get(schema);
+  if (!byModel) refusedSchemas.set(schema, (byModel = new Map()));
+  byModel.set(model, Date.now());
 }
 
 const replyText = (res: Anthropic.Beta.BetaMessage) => res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
@@ -214,20 +279,23 @@ type StructuredOpts<T extends z.ZodType> = {
   report?: (r: CallReport) => void;
 };
 
-/** Requests sent so far by one structured call, and their token usage. */
-type CallTrack = Usage & { model: string; sent: number };
+/** Requests sent so far by one structured call, their token usage, and why each further one was sent. */
+type CallTrack = Usage & { model: string; sent: number; why: string[]; prompted: boolean };
 
 async function structured<T extends z.ZodType>(opts: StructuredOpts<T>): Promise<z.infer<T>> {
-  const track: CallTrack = { model: opts.model ?? SCRIPT_MODEL, sent: 0, ...noUsage() };
+  const track: CallTrack = { model: opts.model ?? SCRIPT_MODEL, sent: 0, why: [], prompted: false, ...noUsage() };
   const started = Date.now();
   let ok = false;
   try {
     const value = await structuredTries(opts, track);
     ok = true;
     return value;
+  } catch (err) {
+    track.why.push(`end:${endCode(err, opts.signal)}`);
+    throw err;
   } finally {
-    const { model, sent, ...usage } = track;
-    sendReport(opts.report, { model, tries: sent, ms: Date.now() - started, ok, ...usage });
+    const { model, sent, why, prompted, ...usage } = track;
+    sendReport(opts.report, { model, tries: sent, ms: Date.now() - started, ok, ...usage, ...(why.length ? { why: why.join(",") } : {}), json: prompted ? "prompted" : "structured" });
   }
 }
 
@@ -237,11 +305,13 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
   let model = opts.model ?? SCRIPT_MODEL;
   let effort = opts.effort ?? (model === SCRIPT_MODEL ? SCRIPT_EFFORT : EFFORT);
   let escalated = false;
-  let prompted = false;
+  // Refused by the API earlier on this server: straight to the prompted request the refusal would lead to.
+  let prompted = schemaRefused(opts.schema, model);
   let requests = 0;
   for (let attempt = 0; attempt < 3; attempt++) {
     // Last try: a stronger model, which follows the format far more reliably.
     if (attempt === 2 && model !== MODEL) { model = MODEL; effort = EFFORT; }
+    track.prompted = prompted;
     const prompt = lastProblem
       ? `${opts.prompt}\n\nYour previous answer was invalid (${lastProblem}). Return corrected output.`
       : opts.prompt;
@@ -284,6 +354,8 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
     } catch (err) {
       if (!prompted && err instanceof Anthropic.BadRequestError && /schema|output_config|format/i.test(err.message)) {
         console.warn("[claude] structured output rejected, using prompted JSON:", err.message);
+        track.why.push(`schema_rejected:${apiReason(err)}`);
+        rememberSchemaRefused(opts.schema, model);
         prompted = true;
         attempt--;
         continue;
@@ -294,6 +366,7 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
     if (res.stop_reason === "refusal") {
       if (!escalated && model !== MODEL) {
         // Client-side fallback for models without the server-side one.
+        track.why.push("refusal");
         escalated = true;
         model = MODEL;
         effort = EFFORT;
@@ -303,16 +376,19 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
       throw new InvalidOutput("the model declined to process this document");
     }
     if (res.stop_reason === "max_tokens") {
+      track.why.push("max_tokens");
       lastProblem = "output was cut off; be more concise";
       continue;
     }
     const reply = parseReply(opts.schema, replyText(res));
     if ("problem" in reply) {
+      track.why.push(reply.code);
       lastProblem = reply.problem;
       continue;
     }
     const problems = opts.validate?.(reply.value) ?? [];
     if (problems.length === 0) return reply.value;
+    track.why.push(`rule:${ruleCodes(problems)}`);
     lastProblem = problems.join("; ");
   }
   throw new InvalidOutput(`invalid output after retry: ${lastProblem}`);

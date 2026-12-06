@@ -1,12 +1,14 @@
 import { writeReelScript, type CallReport } from "./claude";
 import type { Plan, ReelScript } from "./schema";
+import type { TtsResult } from "./tts";
 
 /**
  * Reel 1's script, written ahead: started from the first entries of a plan that is still streaming in (a file), or
  * from the quick research while the full research runs (a free account's typed topic), before its reel row is saved
  * or paid for. generateReel adopts it only if the saved plan and settings still match what it was written from;
  * otherwise it is dropped and reel 1 is written exactly as before. Only the script is written ahead: the voice is
- * made by generateReel once the reel is claimed and paid for, as before.
+ * made by generateReel once the reel is claimed and paid for, as before, unless the pipeline flag prevoice_reel_one
+ * voices the finished script straight away (`voiced`), which generateReel uses when its lines and language still match.
  */
 export type ReelOneDraft = {
   /** What it was written from. */
@@ -16,7 +18,12 @@ export type ReelOneDraft = {
   result: Promise<{ script: ReelScript; ms: number } | { error: unknown }>;
   /** Not wanted (or done with): stop writing. */
   drop(): void;
+  /** The script voiced as soon as it was written (pipeline flag prevoice_reel_one); null when not asked for. */
+  voiced: Promise<ReelOneVoice | null> | null;
 };
+
+/** A written-ahead script's voice: the lines and language it was made for, one result per line (null: that line failed). */
+export type ReelOneVoice = { lines: string[]; language: string | null; results: (TtsResult | null)[]; ms: number };
 
 export function startReelOne(input: {
   fileName: string;
@@ -33,6 +40,8 @@ export function startReelOne(input: {
   noThinking?: boolean;
   /** The writing call's requests, time and token usage. */
   report?: (r: CallReport) => void;
+  /** Voice the script as soon as it's written (pipeline flag prevoice_reel_one). Never started once dropped. */
+  voice?: (script: ReelScript) => Promise<ReelOneVoice | null>;
   /** A stand-in for tests. */
   write?: typeof writeReelScript;
 }): ReelOneDraft {
@@ -58,35 +67,51 @@ export function startReelOne(input: {
       return { error };
     },
   );
+  const voice = input.voice;
+  const voiced = voice
+    ? result.then((r) => ("script" in r && !stop.signal.aborted ? voice(r.script).catch(() => null) : null))
+    : null;
   return {
     basis: { fileName: input.fileName, text: input.text, plan: input.plan, quick: input.quick, fromQuickNotes: Boolean(input.fromQuickNotes) },
     startedAt,
     result,
     drop: () => stop.abort(),
+    voiced,
   };
 }
 
 const languageOf = (x: string | null | undefined) => (x ?? "").trim().slice(0, 40);
 
 /**
- * True when a draft was written from what reel 1 would be written from now: the same file name, notes and settings,
- * and the saved plan's reel 1 (title, hook, section) and reel 2 (title, hook: the outro promises it) word for word.
+ * What differs between what a draft was written from and what reel 1 would be written from now (field names only, for
+ * the timing log): the file name, notes and settings, and the saved plan's reel 1 (title, hook, section) and reel 2
+ * (title, hook: the outro promises it), word for word. Empty when it fits.
+ *
+ * `looseQuick` (pipeline flag quick_draft_loose_fit): a draft written from a typed topic's quick research is kept even
+ * when the full plan judged doc_type or sensitive differently from the quick plan it was written with.
  */
-export function draftFits(draft: Pick<ReelOneDraft, "basis">, now: { fileName: string; text: string; plan: Plan; quick: boolean }): boolean {
+export function draftMismatch(draft: Pick<ReelOneDraft, "basis">, now: { fileName: string; text: string; plan: Plan; quick: boolean }, opts: { looseQuick?: boolean } = {}): string[] {
   const b = draft.basis;
   const [r1, r2] = b.plan.reels;
   const [n1, n2] = now.plan.reels;
-  if (!r1 || !n1) return false;
-  return (
-    b.fileName === now.fileName &&
-    b.quick === now.quick &&
-    (b.fromQuickNotes || b.text === now.text) &&
-    languageOf(b.plan.language) === languageOf(now.plan.language) &&
-    b.plan.doc_type === now.plan.doc_type &&
-    Boolean(b.plan.sensitive) === Boolean(now.plan.sensitive) &&
-    r1.title === n1.title &&
-    r1.hook === n1.hook &&
-    (r1.section ?? "") === (n1.section ?? "") &&
-    (r2 ? Boolean(n2) && r2.title === n2.title && r2.hook === n2.hook : !n2)
-  );
+  if (!r1 || !n1) return ["reel_1"];
+  const loose = Boolean(opts.looseQuick && b.fromQuickNotes);
+  const off: [string, boolean][] = [
+    ["file_name", b.fileName !== now.fileName],
+    ["quick", b.quick !== now.quick],
+    ["text", !b.fromQuickNotes && b.text !== now.text],
+    ["language", languageOf(b.plan.language) !== languageOf(now.plan.language)],
+    ["doc_type", !loose && b.plan.doc_type !== now.plan.doc_type],
+    ["sensitive", !loose && Boolean(b.plan.sensitive) !== Boolean(now.plan.sensitive)],
+    ["reel_1_title", r1.title !== n1.title],
+    ["reel_1_hook", r1.hook !== n1.hook],
+    ["reel_1_section", (r1.section ?? "") !== (n1.section ?? "")],
+    ["reel_2", r2 ? !n2 || r2.title !== n2.title || r2.hook !== n2.hook : Boolean(n2)],
+  ];
+  return off.filter(([, differs]) => differs).map(([name]) => name);
+}
+
+/** True when a draft was written from what reel 1 would be written from now (see draftMismatch). */
+export function draftFits(draft: Pick<ReelOneDraft, "basis">, now: { fileName: string; text: string; plan: Plan; quick: boolean }, opts: { looseQuick?: boolean } = {}): boolean {
+  return draftMismatch(draft, now, opts).length === 0;
 }
