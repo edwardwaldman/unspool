@@ -1,0 +1,528 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 486,
+ "made_at": "2026-12-06T15:40:35+00:00",
+ "text": "What you know doubles every three seconds. You open a reel. One fact. Every three seconds, it doubles. Two. Four. Eight. Your teacher is finally impressed. Thirty seconds in: a thousand facts. One minute: a million. Your brain is on fire. Ninety seconds: a billion. You know everything. Okay, that won't happen. Your feed isn't teaching you anything. Step one: make it teach you. Snap your notes. Unspool turns them into reels, with a quiz in every one. Try it free, at unspool dot c c.",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "know",
+   "start": 0.4,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "doubles",
+   "start": 0.88,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 1.36,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "three",
+   "start": 1.84,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "seconds.",
+   "start": 2.24,
+   "end": 3.0,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 3.2,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "open",
+   "start": 3.44,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 3.68,
+   "end": 3.72,
+   "type": "word"
+  },
+  {
+   "text": "reel.",
+   "start": 3.76,
+   "end": 4.28,
+   "type": "word"
+  },
+  {
+   "text": "One",
+   "start": 4.48,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "fact.",
+   "start": 4.72,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 5.44,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "three",
+   "start": 5.84,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "seconds,",
+   "start": 6.16,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 6.8,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "doubles.",
+   "start": 7.0,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "Two.",
+   "start": 7.84,
+   "end": 8.32,
+   "type": "word"
+  },
+  {
+   "text": "Four.",
+   "start": 8.48,
+   "end": 9.0,
+   "type": "word"
+  },
+  {
+   "text": "Eight.",
+   "start": 9.12,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 9.84,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "teacher",
+   "start": 10.0,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 10.4,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "finally",
+   "start": 10.72,
+   "end": 11.12,
+   "type": "word"
+  },
+  {
+   "text": "impressed.",
+   "start": 11.2,
+   "end": 11.96,
+   "type": "word"
+  },
+  {
+   "text": "Thirty",
+   "start": 12.16,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "seconds",
+   "start": 12.48,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "in:",
+   "start": 12.88,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 13.36,
+   "end": 13.48,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 13.6,
+   "end": 14.0,
+   "type": "word"
+  },
+  {
+   "text": "facts.",
+   "start": 14.08,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "One",
+   "start": 14.88,
+   "end": 15.04,
+   "type": "word"
+  },
+  {
+   "text": "minute:",
+   "start": 15.12,
+   "end": 15.68,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 15.72,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "million.",
+   "start": 15.92,
+   "end": 16.52,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 16.64,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "brain",
+   "start": 16.88,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 17.28,
+   "end": 17.36,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 17.44,
+   "end": 17.52,
+   "type": "word"
+  },
+  {
+   "text": "fire.",
+   "start": 17.76,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "Ninety",
+   "start": 18.48,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "seconds:",
+   "start": 18.88,
+   "end": 19.6,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 19.64,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "billion.",
+   "start": 19.84,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 20.64,
+   "end": 20.72,
+   "type": "word"
+  },
+  {
+   "text": "know",
+   "start": 20.8,
+   "end": 21.04,
+   "type": "word"
+  },
+  {
+   "text": "everything.",
+   "start": 21.12,
+   "end": 21.88,
+   "type": "word"
+  },
+  {
+   "text": "Okay,",
+   "start": 22.08,
+   "end": 22.52,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 22.64,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "won't",
+   "start": 22.84,
+   "end": 22.96,
+   "type": "word"
+  },
+  {
+   "text": "happen.",
+   "start": 23.04,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 23.68,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "feed",
+   "start": 23.92,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "isn't",
+   "start": 24.24,
+   "end": 24.48,
+   "type": "word"
+  },
+  {
+   "text": "teaching",
+   "start": 24.52,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 24.96,
+   "end": 25.12,
+   "type": "word"
+  },
+  {
+   "text": "anything.",
+   "start": 25.2,
+   "end": 25.88,
+   "type": "word"
+  },
+  {
+   "text": "Step",
+   "start": 26.08,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "one:",
+   "start": 26.4,
+   "end": 26.96,
+   "type": "word"
+  },
+  {
+   "text": "make",
+   "start": 27.04,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 27.28,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "teach",
+   "start": 27.48,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 27.84,
+   "end": 28.24,
+   "type": "word"
+  },
+  {
+   "text": "Snap",
+   "start": 28.4,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 28.64,
+   "end": 28.72,
+   "type": "word"
+  },
+  {
+   "text": "notes.",
+   "start": 28.92,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 29.48,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 30.0,
+   "end": 30.24,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 30.28,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 30.4,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "reels,",
+   "start": 30.64,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 31.24,
+   "end": 31.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 31.36,
+   "end": 31.44,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 31.6,
+   "end": 31.76,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 31.84,
+   "end": 32.0,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 32.16,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 32.4,
+   "end": 32.8,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 32.92,
+   "end": 33.04,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 33.12,
+   "end": 33.2,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 33.32,
+   "end": 33.6,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 33.68,
+   "end": 33.76,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 33.88,
+   "end": 34.32,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 34.4,
+   "end": 34.48,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 34.64,
+   "end": 34.8,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 34.92,
+   "end": 35.28,
+   "type": "word"
+  }
+ ]
+}

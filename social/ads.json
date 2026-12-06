@@ -231,7 +231,7 @@
    "file": "brand/social/unspool-ad-doubles-every-3-seconds.mp4",
    "family": "doubles-every-3-seconds",
    "title": "What You Know Doubles Every 3 Seconds",
-   "duration_s": 33.166,
+   "duration_s": 33.911,
    "size": "720x1280",
    "caption_short_form": "watch it double 🤯",
    "caption_instagram": "what you know doubles every 3 seconds 🤯 short reels from your own notes, one after another. turn your notes into reels at unspool.cc (link in bio)",
@@ -241,9 +241,11 @@
    "format_why": "animated concept of the feed",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/doubles-every-3-seconds",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/doubles-every-3-seconds (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 486,
+   "revoiced_at": "2026-12-06T16:19:33.267Z"
   },
   {
    "id": "final-tomorrow",
@@ -814,7 +816,7 @@
    "file": "brand/social/unspool-ad-snap-a-page.mp4",
    "family": "snap-a-page",
    "title": "Snap a Page",
-   "duration_s": 12.034,
+   "duration_s": 12.977,
    "size": "720x1280",
    "caption_short_form": "snap a page, get a study reel 📸",
    "caption_instagram": "snap a photo of any page and get study reels with a quiz 📸 turn your notes into reels at unspool.cc (link in bio)",
@@ -824,9 +826,11 @@
    "format_why": "snap a page, get reels",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/snap-a-page",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/snap-a-page (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Jessica - Playful, Bright, Warm, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 138,
+   "revoiced_at": "2026-12-06T16:19:33.314Z"
   },
   {
    "id": "spool-skit",
@@ -1344,7 +1348,7 @@
    "file": "brand/social/unspool-ad-why-everyone-does-better.mp4",
    "family": "why-everyone-does-better",
    "title": "Why Does Everyone Do Better Than You in Class?",
-   "duration_s": 24.53,
+   "duration_s": 28.665,
    "size": "720x1280",
    "caption_short_form": "how is everyone else doing better?? 😤 what's their secret?",
    "caption_instagram": "why does everyone do better than you in class? it's usually the method, not the brain 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -1354,9 +1358,11 @@
    "format_why": "WHY does EVERYONE do better than you in class?!",
    "series": null,
    "voice": "narrated",
-   "voice_why": "voiceover script in brand/ads/why-everyone-does-better",
-   "voice_engine": "kokoro",
-   "voice_engine_why": "lines.json engine kokoro (local Kokoro voice)"
+   "voice_why": "ElevenLabs voiceover in brand/ads/why-everyone-does-better (voice-take.mp3; was Kokoro, which the owner found choppy)",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (James - Conversational, Energetic, Punchy, eleven_v4), one take per speaker via brand/ads/tools/take.py",
+   "elevenlabs_characters": 411,
+   "revoiced_at": "2026-12-06T16:19:33.206Z"
   },
   {
    "id": "why-tiktok-sticks",

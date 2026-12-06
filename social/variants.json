@@ -755,7 +755,7 @@
    "parent_sha256": "05fcaf7db440843950857a5fa5cb9cef8a2eae0ea03661bc08d68ac50fb58a96",
    "change_type": "hook",
    "made_at": "2026-12-06T09:33:37.481Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "You read the chapter 3 times. Still blanked?",
    "hook_id": "three-times",
    "hook_seconds": 2.5,
@@ -800,7 +800,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "question"
+   "hook_style": "question",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "why-everyone-does-better--hook-tiktoks-not-notes",
@@ -809,7 +810,7 @@
    "parent_sha256": "05fcaf7db440843950857a5fa5cb9cef8a2eae0ea03661bc08d68ac50fb58a96",
    "change_type": "hook",
    "made_at": "2026-12-06T09:34:02.720Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "You remember every TikTok. Not your notes?",
    "hook_id": "tiktoks-not-notes",
    "hook_seconds": 2.5,
@@ -854,7 +855,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "question"
+   "hook_style": "question",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "why-everyone-does-better--hook-pov-gone",
@@ -863,7 +865,7 @@
    "parent_sha256": "05fcaf7db440843950857a5fa5cb9cef8a2eae0ea03661bc08d68ac50fb58a96",
    "change_type": "hook",
    "made_at": "2026-12-06T09:34:26.963Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "POV: you read it 3 times and it's GONE on the test",
    "hook_id": "pov-gone",
    "hook_seconds": 2.5,
@@ -909,7 +911,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "pov"
+   "hook_style": "pov",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "why-everyone-does-better--hook-study-hack",
@@ -918,7 +921,7 @@
    "parent_sha256": "05fcaf7db440843950857a5fa5cb9cef8a2eae0ea03661bc08d68ac50fb58a96",
    "change_type": "hook",
    "made_at": "2026-12-06T09:34:57.020Z",
-   "status": "ready",
+   "status": "stale_voice",
    "hook_text": "Study hack: turn your chapter into TikToks",
    "hook_id": "study-hack",
    "hook_seconds": 2.5,
@@ -963,7 +966,8 @@
    },
    "posts_count": 0,
    "results": [],
-   "hook_style": "study_hack"
+   "hook_style": "study_hack",
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
   },
   {
    "id": "the-text-part-2--hook-you-voted",
