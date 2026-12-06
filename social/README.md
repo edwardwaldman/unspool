@@ -1,80 +1,122 @@
 # Social autoposter
 
-Posts Unspool's own ads to TikTok, Instagram, YouTube Shorts and the Facebook Page through Ayrshare (X is switched off by the owner: no API credits),
-tests one thing per post, scores each post 48 h later against that account's own average, and answers comments.
+Posts Unspool's own ads to TikTok, Instagram, YouTube Shorts and the Facebook Page through Ayrshare (LinkedIn switches on
+by itself once it is linked; X is switched off by the owner: no API credits), tests one thing per post, pulls analytics
+at 6 h, 24 h, 48 h and 7 days, scores every post against that account's own rolling average, makes new versions of our
+best ads, and answers comments.
 
 | File | What it is |
 |---|---|
 | `scripts/social/autoposter.mjs` | The script (commands listed at the top of the file). |
-| `social/ads.json` | The 65 ads: file, title, base captions with all hashtags removed, and whether each is usable (3 aren't: two silent, one landscape). |
-| `social/tag-bank.json` | Hashtags seen on several popular study videos in the last 30 days, each with its sources. Only tags with `use_in_posts: true` are ever posted. Refresh weekly. |
-| `social/ad-ranking.json` | Every usable ad ranked against each account's own average (written by `rank`). Ads with no data are listed as untested, never guessed. |
-| `social/tag-research/` | Raw samples: `youtube-organic-<date>.json` (YouTube Data API, organic Shorts with 50K+ views, every excluded sponsored/app-ad video with its reason, quota used), `tiktok-organic-<date>.json` (organic TikTok sample), `tiktok-volume-<date>.json` (TikTok tag totals from Ayrshare). |
-| `social/log.json` | Every post (video, caption, tags, the variable tested, 48 h stats, score), the current winners per platform, dropped variants, comments handled, escalations and daily follower snapshots. |
+| `scripts/social/variants.mjs` | Makes variants of our ads (hook card, cold open, first frame, tighter cut, caption), hosts them on Ayrshare and checks each one plays through. |
+| `scripts/social/tag-research.mjs` | Hashtag research (YouTube API), trend research (`trends`, `trends --set animated`) and `classify` (animated or live-action). |
+| `scripts/social/trend-sheets.py` | Thumbnail contact sheets of a trends file's source videos, to check by eye whether a trend is animated. |
+| `social/ads.json` | Every ad: file, title, captions with hashtags removed, `format`, `series` and `poll`, `voice`, and whether it is usable. |
+| `social/variants.json` | Every variant: parent ad, what changed, hook text and style, hosted URL, check result, posts. |
+| `social/hooks.json` | Hook options per ad, each tied to the moment in the ad that pays it off; `winning` holds promoted hooks. |
+| `social/trend-ads.json` | New ads made from trends, with their trend, sources, checklist and approval. |
+| `social/trends/<date>.json` | Weekly trend research (real organic videos, views, dates); `<date>-animated.json` is the animated-only search. |
+| `social/ideas/<date>.md` | The 5 weekly ideas for the owner to film. |
+| `social/daily/<date>.md`, `social/reports/<date>.html` | Daily summary and Monday report. |
+| `social/tag-bank.json` | Hashtags seen on several popular organic study videos in the last 30 days, each with its sources. |
+| `social/ad-ranking.json` | Every usable ad ranked against each account's own average, plus results by format, variants and throttle checks. |
+| `social/log.json` | Every post, its checkpoints and score, the winners per platform, breakouts, decisions and their reasons, comments handled, follower snapshots. The owner panel reads this file from this branch. |
 
 ## A daily run
 
 ```bash
-node scripts/social/autoposter.mjs status     # accounts, tag-bank age (X is off: owner_off in social/log.json; status never re-enables it)
-node scripts/social/autoposter.mjs sync       # live status + URLs of posts that went out
-node scripts/social/autoposter.mjs collect    # 48 h analytics, scores, winner updates
-node scripts/social/autoposter.mjs snapshot   # follower totals for the weekly report
-node scripts/social/autoposter.mjs backfill   # analytics for every post on each account, hand posts included, matched to an ad
-node scripts/social/autoposter.mjs rank       # rank all usable ads against each account's average -> social/ad-ranking.json
-node scripts/social/autoposter.mjs plan       # schedule today's posts (1-2 per platform, different times)
+node scripts/social/autoposter.mjs status     # accounts, how Instagram is linked, LinkedIn auto-on, plan usage
+node scripts/social/autoposter.mjs sync       # live status + URLs; tags live YouTube descriptions with the post code
+node scripts/social/autoposter.mjs collect    # analytics at 6 h / 24 h / 48 h / 7 d, scores, breakouts
+node scripts/social/autoposter.mjs snapshot   # follower and view totals
+node scripts/social/autoposter.mjs rank       # ranking, by-format results, variant results, volume decisions
+node scripts/social/autoposter.mjs plan       # schedule today's posts (originals, queued ads and variants)
 node scripts/social/autoposter.mjs comments   # comments that still need an answer
+node scripts/social/autoposter.mjs daily      # social/daily/<date>.md
 ```
 
-Then answer each comment with `reply`, or mark it with `ignore` (spam, abuse, nothing to say) or `escalate`
-(billing, refunds, press, schools or companies, safety, legal). Commit `social/` after every run.
+Every 3 hours the comment check also runs `sync`, `collect` (the 6 h and 24 h checkpoints come due there) and
+`plan --breakouts` (a post at 3x+ its account's average goes to the platforms it hasn't been on within 24 h).
+Answer each comment with `reply`, or mark it with `ignore` or `escalate` (billing, refunds, press, schools or companies,
+safety, legal). On a series part (`series_poll` in the list) the reply asks for the vote: "A or B?". Commit `social/`
+after every run.
 
-## How testing works
+## Volume and timing
 
-Each post uses the platform's current winner ("champion") settings, and an experiment changes exactly one of:
-hook, length, tag count, tag set, description (call to action) or posting time. Until a platform has 10 scored posts,
-every other post is an experiment; after that about 1 in 4. A variant with 3+ scored posts that beats the champion's
-average by 10% becomes the champion; one that scores under 80% of it is dropped. Videos with high scores are picked
-again first once their 30-day cooldown on that platform ends.
-
-Score = weighted average of (this post's metric / the account's average for that metric): views 30%, watch time or
-retention 20%, likes, comments, shares, saves and follows 10% each, using only the metrics the platform reports
-(`not_measured` lists the rest). Until a platform has 5 scored posts the average comes from its recent post history.
+Per day: TikTok 3, YouTube Shorts 3, Instagram Reels 2, Facebook Reels 2, LinkedIn 1 once linked (`config.platforms`),
+at least 90 minutes apart, in early morning (06:30-07:30 ET), midday (12:30), after school (15:30-16:30), evening
+(19:30-22:30) and late night (23:30). Slot experiments test the other slots. Ayrshare's limits are far above this
+(Instagram 50 posts a day, TikTok 15, YouTube 10 recommended; 300 API calls per 5 minutes). `rank` steps a platform back
+a post a day when its median 48 h views fall by half week on week or posts get rejected (and flags it for the owner),
+and steps it up when 6+ scored posts average 1.2x or better.
 
 ## Which ad gets posted
 
-`rank` scores every past post of an ad (ours and the hand posts `backfill` could match to an ad by caption and length)
-against that platform's average, then splits the tested ads into thirds (top / middle / bottom). An ad is retired only
-after 2+ posts on 2+ platforms that all scored under 0.6. With `config.planner_mix.enabled` in `log.json` the planner picks
-about 60% from the top third (top ads not yet on a platform first), 25% from untested ads and 15% as experiments from
-the rest; while it is off, the older rule applies (untested ads slightly ahead, then by score). The 30-day no-repeat per
-platform holds either way (hand posts count, via `manual_history.exclusions`). The mix has been on since 2026-12-06. While
-every top ad is sitting out its 30 days, a top slot takes a middle-third ad, then an untested one, never a bottom-third ad.
+`rank` scores every past post of an ad against that platform's rolling average and splits the tested ads into thirds.
+The planner picks about 60% top third (top ads not yet on a platform first), 25% untested (formats that score best for
+us first) and 15% experiments, after breakouts, queued ads (`config.queued_ads`: a series part people are waiting for,
+an owner upload) and approved trend ads. Rules:
 
-Owner-requested tests go in `config.platforms.<platform>.queued_experiments` and run first on experiment posts until each
-has 3 posts. Queued now: TikTok `tag_set=swap:studymotivation` (the usual tags with the last one replaced by
-#studymotivation, which is in the TikTok bank as `experiment_only`).
+- Only ads with a voiceover are posted (`voice: narrated`); the owner found voiceless ads don't work.
+- No file runs twice on a platform within 14 days. A top ad may come back after 10 days as a new variant.
+- A bottom-third ad retires after 3 weak posts (under 0.7x), but only once a story or curiosity hook variant of it has
+  been tested (owner, 2026-12-06).
+- A hook test only runs where the original ad has already posted, so there is something to compare it with.
+
+## Formats
+
+Every ad in `ads.json` has a `format`: `story-series` (a story with Unspool inside the plot; numbered parts carry
+`series` and the A/B `poll`), `trend-explainer` (teach a topic fast, product last), `relatable-rant`, `product-demo`, or
+`direct-pitch` (study problem, then the pitch). `rank` and the reports show results by format. New ads lean towards
+story-series and trend-explainer, with Unspool as a moment inside the story, never the opening pitch. A series part's
+first comment is its poll ("A: ... · B: ... comment A or B"); Ayrshare can't pin comments, so pin it by hand if wanted.
+
+## Links
+
+Every link in a caption, description or comment is `https://unspool.cc/go?utm_source=<platform>-<code>`, where code is
+the first 8 characters of the post's Ayrshare id, lower-cased. The id only exists after the post is created, so posts go
+out with `utm_source=<platform>`; `sync` then patches live YouTube descriptions to carry the code (Ayrshare can't edit
+other networks' text). TikTok and Instagram captions can't hold a clickable link and keep the plain "unspool.cc". The
+owner panel matches visits to posts by the code, else by `posted_at` / `scheduled_for`, so those stay accurate.
+
+## Variants
+
+```bash
+node scripts/social/variants.mjs make --ad hypergamy --type hook --text "Is this dating chart actually true?" --host
+node scripts/social/variants.mjs build            # every hook in social/hooks.json with status "planned"
+node scripts/social/variants.mjs list
+```
+
+A variant changes one thing: the on-screen hook for the first 1.5-3 s (burned in with ffmpeg inside the safe zone),
+a cold open, the first frame, a tighter cut, or the caption. Every hook must promise only what the ad pays off.
+Files are uploaded to Ayrshare (kept about 90 days) and checked: same bytes downloaded, 720x1280 with audio, every
+frame decodes. A variant with 2+ posts at 1.1x+ its parent wins and its hook goes into `hooks.json` `winning`.
+
+## Trends and new ads
+
+`tag-research.mjs trends` (weekly) and `trends --set animated` search organic Shorts from the last 30 days (50K+ views,
+sponsored and app posts left out). A format with 3+ videos from 2+ channels is a trend. Each trend is then checked by
+eye (`trend-sheets.py`) and recorded with `classify --kind animated|live-action`. Only animated trends (motion-graphic
+explainers, kinetic text, 2D/3D cartoon stories, whiteboard, screen recordings) become new ads, copied from an existing
+ad folder in `brand/ads/` and following every rule in `brand/ads/README.md`, at most 3 a week. Live-action trends go
+into the weekly filming ideas. The first batch of new trend ads was emailed to the owner for approval; a trend ad posts
+only once `approved` is true in `trend-ads.json`.
 
 ## Hashtag research
 
 `node scripts/social/tag-research.mjs youtube --write` runs search.list (type=video, videoDuration=short, last 30 days,
-order=viewCount, relevanceLanguage=en, regionCode=US) for: study tips, studying, AP exam, finals week, study with me, active
-recall, college tips (page 2 only while under 30 hits), then videos.list. It keeps Shorts with 50K+ views and leaves out
-posts the creator declared as paid promotion, study-app brand channels, #ad/#partner/promo-code/app-store wording and
-study-app hashtags (each listed with its reason). A tag counts when it is on 3+ organic videos from 2+ channels; tags that
-label a format we aren't (study with me, vlogs), Indian exam boards, other brands or broad self-help are kept but marked
-`use_in_posts: false` with the reason. Hidden YouTube keywords (snippet.tags) with the same support go in `keyword_tags`
-and are sent as `youTubeOptions.tags`. A run costs about 707 of the 10,000 free daily units and stops at 2,500; every run
-is logged in `log.json` `tag_research_runs`. The key is a network secret for www.googleapis.com (or `YOUTUBE_API_KEY`).
+order=viewCount, relevanceLanguage=en, regionCode=US) for study queries, then videos.list. It keeps Shorts with 50K+
+views and leaves out paid promotion, study-app channels and promo wording (each listed with its reason). A tag counts
+when it is on 3+ organic videos from 2+ channels. A run costs about 707 of the 10,000 free daily units; a trends run
+about 1,212. Every run is logged in `log.json` `tag_research_runs`. The key is a network secret for www.googleapis.com.
 
-Instagram hashtag search (`/hashtags/search`) fails with code 380 while Instagram is linked with Instagram Login: Ayrshare
-only offers it on accounts linked through a Facebook Page. Until that is relinked, the small Instagram list stays as is.
-It is also capped at 30 unique hashtags per 7 days per account.
-`tiktok-volume` adds TikTok post and view totals per tag from Ayrshare.
+Instagram hashtag search fails with code 380 while Instagram is linked with Instagram Login: Ayrshare only offers it on
+accounts linked through a Facebook Page.
 
 ## Notes
 
-- Media is served from raw.githubusercontent.com, pinned to the pushed commit that has each file. Every URL is checked before posting.
-- The Ayrshare key is added by the environment's network proxy. The X headers (`X-Twitter-OAuth1-Api-Key/Secret`) are not added
-  by the proxy: they come from the environment variables `AYRSHARE_X_API_KEY` / `AYRSHARE_X_API_SECRET`.
+- Media is served from raw.githubusercontent.com pinned to a pushed commit, or from Ayrshare's media upload for variants.
+  Every URL is checked before posting.
+- The Ayrshare key is added by the environment's network proxy. X is off by the owner's choice.
 - The weekly report goes through Resend (key added by the proxy for api.resend.com). The recipient address is passed
   with `--to` and is deliberately not stored in the repo.

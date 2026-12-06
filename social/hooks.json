@@ -1,5 +1,5 @@
 {
- "note": "On-screen hook options for variants (scripts/social/variants.mjs build makes every option with status \"planned\"). Each hook is burned in for the first 1.5-3 s inside the safe zone and must promise only what the ad pays off (brand/ads/README.md rule 1): `payoff` is the moment in the ad that delivers it. One change per variant: the hook card is the only difference from the parent. `autoposter.mjs rank` promotes winners into `winning`.",
+ "note": "On-screen hook options for variants (scripts/social/variants.mjs build makes every option with status \"planned\"). Each hook is burned in for the first 1.5-3 s inside the safe zone and must promise only what the ad pays off (brand/ads/README.md rule 1): `payoff` is the moment in the ad that delivers it. One change per variant: the hook card is the only difference from the parent. `autoposter.mjs rank` promotes winners into `winning`. `style` (story, curiosity, question, pov, study_hack) feeds the retire rule: a bottom ad is only retired after a story or curiosity hook variant of it has a scored post.",
  "styles": {
   "from_our_analytics": [
    {
@@ -52,7 +52,8 @@
      "based_on": "question hook (our analytics) + curiosity; answered by the data line and 'off the apps, it's debated'",
      "status": "testing",
      "variant": "hypergamy--hook-chart-true",
-     "seconds": 2.5
+     "seconds": 2.5,
+     "style": "question"
     },
     {
      "id": "pov-meaning",
@@ -60,7 +61,8 @@
      "based_on": "POV trend; the ad defines the word in its second line",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "hypergamy--hook-pov-meaning"
+     "variant": "hypergamy--hook-pov-meaning",
+     "style": "pov"
     },
     {
      "id": "fifteen-seconds",
@@ -68,7 +70,8 @@
      "based_on": "our winning curiosity hook, made concrete; the ad says 'you just learned that in fifteen seconds'",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "hypergamy--hook-fifteen-seconds"
+     "variant": "hypergamy--hook-fifteen-seconds",
+     "style": "curiosity"
     },
     {
      "id": "arguing",
@@ -76,7 +79,8 @@
      "based_on": "curiosity about something everyone has seen (our top hook); the ad explains it and says it's debated",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "hypergamy--hook-arguing"
+     "variant": "hypergamy--hook-arguing",
+     "style": "curiosity"
     }
    ]
   },
@@ -89,7 +93,8 @@
      "based_on": "story continuation (our analytics: the slap cut is #2)",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2-slap--hook-you-voted"
+     "variant": "the-text-part-2-slap--hook-you-voted",
+     "style": "story"
     },
     {
      "id": "pov-notes",
@@ -97,7 +102,8 @@
      "based_on": "POV trend; the ad shows her story with your notes and his text",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2-slap--hook-pov-notes"
+     "variant": "the-text-part-2-slap--hook-pov-notes",
+     "style": "pov"
     },
     {
      "id": "saved-her-grade",
@@ -105,7 +111,8 @@
      "based_on": "story hook; her story caption says 'He saved my grade' over your notes",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2-slap--hook-saved-her-grade"
+     "variant": "the-text-part-2-slap--hook-saved-her-grade",
+     "style": "story"
     },
     {
      "id": "give-again",
@@ -113,7 +120,8 @@
      "based_on": "direct question (our analytics); the ad ends on 'Do you give Jake the notes... or walk away?'",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2-slap--hook-give-again"
+     "variant": "the-text-part-2-slap--hook-give-again",
+     "style": "question"
     }
    ]
   },
@@ -126,7 +134,8 @@
      "based_on": "POV trend + our big-number hook",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-pov-412"
+     "variant": "pdf-to-reels--hook-pov-412",
+     "style": "pov"
     },
     {
      "id": "havent-opened",
@@ -134,7 +143,8 @@
      "based_on": "night-before-the-exam trend (the relatable moment, without claiming a deadline); the ad shows that textbook turning into reels",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-havent-opened"
+     "variant": "pdf-to-reels--hook-havent-opened",
+     "style": "question"
     },
     {
      "id": "what-412-looks-like",
@@ -142,7 +152,8 @@
      "based_on": "our big-number hook",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-what-412-looks-like"
+     "variant": "pdf-to-reels--hook-what-412-looks-like",
+     "style": "curiosity"
     },
     {
      "id": "study-hack",
@@ -150,7 +161,8 @@
      "based_on": "study-hack trend; the ad shows exactly that",
      "status": "testing",
      "seconds": 2,
-     "variant": "pdf-to-reels--hook-study-hack"
+     "variant": "pdf-to-reels--hook-study-hack",
+     "style": "study_hack"
     }
    ]
   },
@@ -163,7 +175,8 @@
      "based_on": "direct question (our analytics); the ad's second and third lines",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-three-times"
+     "variant": "why-everyone-does-better--hook-three-times",
+     "style": "question"
     },
     {
      "id": "tiktoks-not-notes",
@@ -171,7 +184,8 @@
      "based_on": "direct question; the ad says you know every word of a TikTok you saw once",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-tiktoks-not-notes"
+     "variant": "why-everyone-does-better--hook-tiktoks-not-notes",
+     "style": "question"
     },
     {
      "id": "pov-gone",
@@ -179,7 +193,8 @@
      "based_on": "POV trend; the ad's opening beats",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-pov-gone"
+     "variant": "why-everyone-does-better--hook-pov-gone",
+     "style": "pov"
     },
     {
      "id": "study-hack",
@@ -187,7 +202,8 @@
      "based_on": "study-hack trend; the ad shows the chapter snapped and turned into TikToks",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "why-everyone-does-better--hook-study-hack"
+     "variant": "why-everyone-does-better--hook-study-hack",
+     "style": "study_hack"
     }
    ]
   },
@@ -200,7 +216,8 @@
      "based_on": "story continuation (our analytics)",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2--hook-you-voted"
+     "variant": "the-text-part-2--hook-you-voted",
+     "style": "story"
     },
     {
      "id": "pov-library",
@@ -208,7 +225,8 @@
      "based_on": "POV trend; the ad's opening shots",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2--hook-pov-library"
+     "variant": "the-text-part-2--hook-pov-library",
+     "style": "pov"
     },
     {
      "id": "best-friend-notes",
@@ -216,7 +234,8 @@
      "based_on": "story hook; the ad shows the flashback and your notes on their table",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2--hook-best-friend-notes"
+     "variant": "the-text-part-2--hook-best-friend-notes",
+     "style": "story"
     },
     {
      "id": "final-tomorrow",
@@ -224,7 +243,107 @@
      "based_on": "night-before-the-exam trend; the ad shows CHEM FINAL TOMORROW 8 AM",
      "status": "testing",
      "seconds": 2.5,
-     "variant": "the-text-part-2--hook-final-tomorrow"
+     "variant": "the-text-part-2--hook-final-tomorrow",
+     "style": "story"
+    }
+   ]
+  },
+  "still-blanked": {
+   "payoff": "You can reread your notes three times and still blank on the test. Rereading makes your brain go 'I've seen this before': that's recognition, and it feels like knowing it. A test asks for recall, a faint path until you practise it; quizzing yourself makes it easier to find, which is why every Unspool reel ends with a quiz.",
+   "why_new_hooks": "bottom third (0.54x); the owner: test a story or curiosity hook in place of the opening before retiring it",
+   "options": [
+    {
+     "id": "reread-then-test",
+     "text": "I reread it 3 times. Then the test started...",
+     "based_on": "story hook; the ad's first line: reread three times, still blank",
+     "style": "story",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "still-blanked--hook-reread-then-test"
+    },
+    {
+     "id": "brain-lies",
+     "text": "Why rereading tricks your brain",
+     "based_on": "curiosity; the ad explains recognition feels like knowing it",
+     "style": "curiosity",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "still-blanked--hook-brain-lies"
+    },
+    {
+     "id": "feels-like-knowing",
+     "text": "It feels like you know it. You don't. Here's why.",
+     "based_on": "curiosity; 'That's recognition. It feels like knowing it.'",
+     "style": "curiosity",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "still-blanked--hook-feels-like-knowing"
+    }
+   ]
+  },
+  "perfect-notes": {
+   "payoff": "You can make perfect notes and still remember none of it: copying feels like studying, but the words go page to pen to page, your brain never has to use them, so they fade. Pulling the answer out yourself makes it stick, which is why every Unspool reel explains it simply, then quizzes you.",
+   "why_new_hooks": "bottom third (0.14x); the owner: test a story or curiosity hook in place of the opening before retiring it",
+   "options": [
+    {
+     "id": "notes-perfect-score-not",
+     "text": "My notes were perfect. My memory wasn't.",
+     "based_on": "story hook; the ad's first line: perfect notes, remember none of it",
+     "style": "story",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "perfect-notes--hook-notes-perfect-score-not"
+    },
+    {
+     "id": "why-dont-stick",
+     "text": "Why perfect notes don't stick",
+     "based_on": "curiosity; the ad explains copying never makes your brain use the words",
+     "style": "curiosity",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "perfect-notes--hook-why-dont-stick"
+    },
+    {
+     "id": "page-pen-page",
+     "text": "Page. Pen. Page. Your brain? Skipped.",
+     "based_on": "curiosity; 'the words go from the page, to your pen, to the page. Your brain copied them. It never had to use them.'",
+     "style": "curiosity",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "perfect-notes--hook-page-pen-page"
+    }
+   ]
+  },
+  "first-day-at-unspool": {
+   "payoff": "A blocky-3D story: on his first day at support, his finger slips and one student's one reel becomes a whole textbook of 38 reels; she watches one and aces the quiz; it spreads to her friend, the class, the school and the whole city scrolling biology.",
+   "why_new_hooks": "bottom third (0.46x); the owner: test a story or curiosity hook in place of the product-first opening before retiring it",
+   "options": [
+    {
+     "id": "finger-slipped",
+     "text": "His finger slipped on day one. Then the whole city started studying.",
+     "based_on": "story hook; the slip and the city scrolling biology",
+     "style": "story",
+     "status": "testing",
+     "seconds": 3,
+     "variant": "first-day-at-unspool--hook-finger-slipped"
+    },
+    {
+     "id": "one-reel-38",
+     "text": "She asked for one reel. She got 38.",
+     "based_on": "story hook; one reel, the slip, the whole textbook = 38 reels",
+     "style": "story",
+     "status": "testing",
+     "seconds": 2.5,
+     "variant": "first-day-at-unspool--hook-one-reel-38"
+    },
+    {
+     "id": "how-one-slip",
+     "text": "How one mistake turned a whole city into a study group",
+     "based_on": "curiosity; friend -> class -> school -> the whole city",
+     "style": "curiosity",
+     "status": "testing",
+     "seconds": 3,
+     "variant": "first-day-at-unspool--hook-how-one-slip"
     }
    ]
   }

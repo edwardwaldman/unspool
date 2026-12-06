@@ -150,7 +150,7 @@ function make(opts) {
     out = path.join(WORK, `${v.id}.mp4`);
     const h = hookFilter(text, dur, tmp);
     ff(["-i", src, "-vf", h.filter, ...ENC, out]);
-    Object.assign(v, { hook_text: text, hook_id: opts["hook-id"] || null, hook_seconds: dur, change: `on-screen hook "${text}" for the first ${dur}s`, safe_zone: { card_top_px: h.box.top, card_bottom_px: h.box.bottom, card_width_px: h.box.maxWidth, font_px: h.size, lines: h.lines, ok: h.box.top >= 128 && h.box.bottom <= 640 && h.box.maxWidth <= 600 } });
+    Object.assign(v, { hook_text: text, hook_id: opts["hook-id"] || null, hook_style: opts["hook-style"] || null, hook_seconds: dur, change: `on-screen hook "${text}" for the first ${dur}s`, safe_zone: { card_top_px: h.box.top, card_bottom_px: h.box.bottom, card_width_px: h.box.maxWidth, font_px: h.size, lines: h.lines, ok: h.box.top >= 128 && h.box.bottom <= 640 && h.box.maxWidth <= 600 } });
   } else if (type === "cold_open") {
     const at = Number(opts.at);
     const len = Number(opts.len || 2.5);
@@ -297,7 +297,7 @@ async function build() {
     if (args.ad && args.ad !== adId) continue;
     for (const o of h.options || []) {
       if (o.status !== "planned") continue;
-      const v = make({ ad: adId, type: "hook", text: o.text, dur: o.seconds || 2.5, "hook-id": o.id });
+      const v = make({ ad: adId, type: "hook", text: o.text, dur: o.seconds || 2.5, "hook-id": o.id, "hook-style": o.style });
       await host(v.id);
       const done = await verify(v.id);
       o.status = done.status === "ready" ? "testing" : done.status;

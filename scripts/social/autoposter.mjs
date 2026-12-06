@@ -1251,8 +1251,13 @@ async function cmdSnapshot(log) {
 
 // Our own handles, so we never reply to ourselves.
 const OWN = ["unspoolcc", "unspoolccads", "@unspoolcc", "unspool", "unspool.cc"];
-async function cmdComments(log) {
+// Each comment carries `series_poll` when its post is a part of a story series: the reply then asks for the vote
+// ("A or B?") so people come back for the next part (the owner, 2026-12-06). `taking_off` marks posts flagged as
+// breakouts in the last 24 h: answer those first.
+async function cmdComments(log, ads = []) {
   const days = Number(args.days || 14);
+  const adById = Object.fromEntries(ads.map((a) => [a.id, a]));
+  const hot = new Set((log.breakouts || []).filter((b) => hoursAgo(b.at) < 24).map((b) => b.post_id));
   const handled = new Set(log.comments.handled.map((h) => `${h.platform}:${h.comment_id}`));
   const targets = [];
   for (const p of log.posts.filter((x) => x.status === "posted" && daysAgo(x.posted_at) < days)) {
@@ -1281,13 +1286,14 @@ async function cmdComments(log) {
         fresh.push({
           platform: t.platform, comment_id: id, parent_id: parent || null, video_id: c.videoId || null, post: t.post, post_url: t.url, ad: t.video,
           author: c.username || c.userName || c.displayName || c.from?.name || "", text: c.comment || c.text || "", created: c.created, likes: c.likeCount ?? c.likes ?? 0,
+          series_poll: adById[t.video]?.series ? adById[t.video].poll || null : null, taking_off: hot.has(t.post) || undefined,
         });
       }
       for (const rp of c.replies || []) walk(rp, id);
     };
     for (const c of list) walk(c, null);
   }
-  fresh.sort((a, b) => String(b.created).localeCompare(String(a.created)));
+  fresh.sort((a, b) => Number(Boolean(b.taking_off)) - Number(Boolean(a.taking_off)) || String(b.created).localeCompare(String(a.created)));
   console.log(JSON.stringify({ checked_posts: targets.length, needs_answer: fresh }, null, 1));
 }
 
@@ -1587,7 +1593,7 @@ async function main() {
     case "cancel": await cmdCancel(log); break;
     case "collect": await cmdCollect(log); break;
     case "snapshot": await cmdSnapshot(log); break;
-    case "comments": await cmdComments(log); return; // read-only
+    case "comments": await cmdComments(log, ads); return; // read-only
     case "backfill": await cmdBackfill(log, ads); break;
     case "rank": cmdRank(log, ads); break;
     case "runway": console.log(JSON.stringify(runway(log, ads), null, 1)); return;

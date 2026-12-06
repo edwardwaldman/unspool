@@ -52,7 +52,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "question"
   },
   {
    "id": "hypergamy--cold-open-10s",
@@ -192,7 +193,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "pov"
   },
   {
    "id": "hypergamy--hook-fifteen-seconds",
@@ -245,7 +247,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "curiosity"
   },
   {
    "id": "hypergamy--hook-arguing",
@@ -299,7 +302,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "curiosity"
   },
   {
    "id": "the-text-part-2-slap--hook-you-voted",
@@ -352,7 +356,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "story"
   },
   {
    "id": "the-text-part-2-slap--hook-pov-notes",
@@ -405,7 +410,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "pov"
   },
   {
    "id": "the-text-part-2-slap--hook-saved-her-grade",
@@ -458,7 +464,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "story"
   },
   {
    "id": "the-text-part-2-slap--hook-give-again",
@@ -511,7 +518,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "question"
   },
   {
    "id": "pdf-to-reels--hook-pov-412",
@@ -564,7 +572,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "pov"
   },
   {
    "id": "pdf-to-reels--hook-havent-opened",
@@ -617,7 +626,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "question"
   },
   {
    "id": "pdf-to-reels--hook-what-412-looks-like",
@@ -670,7 +680,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "curiosity"
   },
   {
    "id": "pdf-to-reels--hook-study-hack",
@@ -724,7 +735,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "study_hack"
   },
   {
    "id": "why-everyone-does-better--hook-three-times",
@@ -777,7 +789,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "question"
   },
   {
    "id": "why-everyone-does-better--hook-tiktoks-not-notes",
@@ -830,7 +843,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "question"
   },
   {
    "id": "why-everyone-does-better--hook-pov-gone",
@@ -884,7 +898,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "pov"
   },
   {
    "id": "why-everyone-does-better--hook-study-hack",
@@ -937,7 +952,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "study_hack"
   },
   {
    "id": "the-text-part-2--hook-you-voted",
@@ -990,7 +1006,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "story"
   },
   {
    "id": "the-text-part-2--hook-pov-library",
@@ -1044,7 +1061,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "pov"
   },
   {
    "id": "the-text-part-2--hook-best-friend-notes",
@@ -1098,7 +1116,8 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "story"
   },
   {
    "id": "the-text-part-2--hook-final-tomorrow",
@@ -1152,7 +1171,478 @@
     "ok": true
    },
    "posts_count": 0,
-   "results": []
+   "results": [],
+   "hook_style": "story"
+  },
+  {
+   "id": "still-blanked--hook-reread-then-test",
+   "parent": "still-blanked",
+   "parent_file": "brand/social/unspool-ad-still-blanked.mp4",
+   "parent_sha256": "35dd522ee02f0cbf2e0d27be5d95c58d440ec4bd308a2aa0fbb2db9637f138fd",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:51:40.452Z",
+   "status": "ready",
+   "hook_text": "I reread it 3 times. Then the test started...",
+   "hook_id": "reread-then-test",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"I reread it 3 times. Then the test started...\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 532,
+    "font_px": 44,
+    "lines": [
+     "I reread it 3 times. Then",
+     "the test started..."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/still-blanked--hook-reread-then-test.mp4",
+   "duration_s": 31.146,
+   "size_bytes": 3072395,
+   "sha256": "6c4d1bd2a9aa0c12ed734126849ae45a35883067007880805cf2fc8895f2c56d",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/7b3CoWKQv5BeGIiGGrpRw.mp4",
+   "ayrshare_media_id": "7b3CoWKQv5BeGIiGGrpRw",
+   "uploaded_at": "2026-12-06T09:51:59.253Z",
+   "expires_at": "2027-03-04T09:51:59.253Z",
+   "verified": {
+    "at": "2026-12-06T09:51:59.933Z",
+    "http": 200,
+    "bytes": 3072395,
+    "same_bytes": true,
+    "duration_s": 31.146,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "still-blanked--hook-brain-lies",
+   "parent": "still-blanked",
+   "parent_file": "brand/social/unspool-ad-still-blanked.mp4",
+   "parent_sha256": "35dd522ee02f0cbf2e0d27be5d95c58d440ec4bd308a2aa0fbb2db9637f138fd",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:52:01.232Z",
+   "status": "ready",
+   "hook_text": "Why rereading tricks your brain",
+   "hook_id": "brain-lies",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Why rereading tricks your brain\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 482,
+    "font_px": 44,
+    "lines": [
+     "Why rereading tricks",
+     "your brain"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/still-blanked--hook-brain-lies.mp4",
+   "duration_s": 31.146,
+   "size_bytes": 3078010,
+   "sha256": "7635d2660d9141c0cc00b077e6590857c8c7e8f9b162f77d53bb30ec15cc7e6e",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/CHzqkiZdjmgbdwt8vhQFZ.mp4",
+   "ayrshare_media_id": "CHzqkiZdjmgbdwt8vhQFZ",
+   "uploaded_at": "2026-12-06T09:52:16.831Z",
+   "expires_at": "2027-03-04T09:52:16.831Z",
+   "verified": {
+    "at": "2026-12-06T09:52:17.150Z",
+    "http": 200,
+    "bytes": 3078010,
+    "same_bytes": true,
+    "duration_s": 31.146,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "still-blanked--hook-feels-like-knowing",
+   "parent": "still-blanked",
+   "parent_file": "brand/social/unspool-ad-still-blanked.mp4",
+   "parent_sha256": "35dd522ee02f0cbf2e0d27be5d95c58d440ec4bd308a2aa0fbb2db9637f138fd",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:52:18.287Z",
+   "status": "ready",
+   "hook_text": "It feels like you know it. You don't. Here's why.",
+   "hook_id": "feels-like-knowing",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"It feels like you know it. You don't. Here's why.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 522,
+    "font_px": 44,
+    "lines": [
+     "It feels like you know it.",
+     "You don't. Here's why."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/still-blanked--hook-feels-like-knowing.mp4",
+   "duration_s": 31.146,
+   "size_bytes": 3075561,
+   "sha256": "31b9e72df5e125ef431d545b36091ca42da526b2257bfcdbc472b200bddbbec6",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/sE1JlUKeO1E9ykU5SMgfQ.mp4",
+   "ayrshare_media_id": "sE1JlUKeO1E9ykU5SMgfQ",
+   "uploaded_at": "2026-12-06T09:52:36.452Z",
+   "expires_at": "2027-03-04T09:52:36.452Z",
+   "verified": {
+    "at": "2026-12-06T09:52:36.954Z",
+    "http": 200,
+    "bytes": 3075561,
+    "same_bytes": true,
+    "duration_s": 31.146,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "perfect-notes--hook-notes-perfect-score-not",
+   "parent": "perfect-notes",
+   "parent_file": "brand/social/unspool-ad-perfect-notes.mp4",
+   "parent_sha256": "d2bced375ea4b2657240f1b45d06db822af0c47a5661fc42e51855c2753a7043",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:52:38.829Z",
+   "status": "ready",
+   "hook_text": "My notes were perfect. My memory wasn't.",
+   "hook_id": "notes-perfect-score-not",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"My notes were perfect. My memory wasn't.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 523,
+    "font_px": 44,
+    "lines": [
+     "My notes were perfect.",
+     "My memory wasn't."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/perfect-notes--hook-notes-perfect-score-not.mp4",
+   "duration_s": 24.704,
+   "size_bytes": 2701395,
+   "sha256": "6d0e8538f76d57fafdf2140cb045870b8ecaf24fdedc57530d4ed0be584b3b57",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/X8rjjNcxLXw5APjJd9Na5.mp4",
+   "ayrshare_media_id": "X8rjjNcxLXw5APjJd9Na5",
+   "uploaded_at": "2026-12-06T09:52:52.484Z",
+   "expires_at": "2027-03-04T09:52:52.484Z",
+   "verified": {
+    "at": "2026-12-06T09:52:52.958Z",
+    "http": 200,
+    "bytes": 2701395,
+    "same_bytes": true,
+    "duration_s": 24.704,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "perfect-notes--hook-why-dont-stick",
+   "parent": "perfect-notes",
+   "parent_file": "brand/social/unspool-ad-perfect-notes.mp4",
+   "parent_sha256": "d2bced375ea4b2657240f1b45d06db822af0c47a5661fc42e51855c2753a7043",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:52:54.009Z",
+   "status": "ready",
+   "hook_text": "Why perfect notes don't stick",
+   "hook_id": "why-dont-stick",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Why perfect notes don't stick\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 550,
+    "font_px": 44,
+    "lines": [
+     "Why perfect notes don't",
+     "stick"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/perfect-notes--hook-why-dont-stick.mp4",
+   "duration_s": 24.704,
+   "size_bytes": 2694795,
+   "sha256": "0ee9ee1692413238d15d1eda6ecc32d73dfb97ed6792ee86dda13b2e4690b525",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/2BcwmcpORIHSONq7EvVUd.mp4",
+   "ayrshare_media_id": "2BcwmcpORIHSONq7EvVUd",
+   "uploaded_at": "2026-12-06T09:53:09.042Z",
+   "expires_at": "2027-03-04T09:53:09.042Z",
+   "verified": {
+    "at": "2026-12-06T09:53:09.369Z",
+    "http": 200,
+    "bytes": 2694795,
+    "same_bytes": true,
+    "duration_s": 24.704,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "perfect-notes--hook-page-pen-page",
+   "parent": "perfect-notes",
+   "parent_file": "brand/social/unspool-ad-perfect-notes.mp4",
+   "parent_sha256": "d2bced375ea4b2657240f1b45d06db822af0c47a5661fc42e51855c2753a7043",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:53:10.310Z",
+   "status": "ready",
+   "hook_text": "Page. Pen. Page. Your brain? Skipped.",
+   "hook_id": "page-pen-page",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Page. Pen. Page. Your brain? Skipped.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 494,
+    "font_px": 44,
+    "lines": [
+     "Page. Pen. Page. Your",
+     "brain? Skipped."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/perfect-notes--hook-page-pen-page.mp4",
+   "duration_s": 24.704,
+   "size_bytes": 2698079,
+   "sha256": "542d483314968b6d86ae642fa3c9c601048a8e89b8d1762029605a0897da0c60",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/iRKG3uiqM6rSjesE38Juc.mp4",
+   "ayrshare_media_id": "iRKG3uiqM6rSjesE38Juc",
+   "uploaded_at": "2026-12-06T09:53:28.006Z",
+   "expires_at": "2027-03-04T09:53:28.006Z",
+   "verified": {
+    "at": "2026-12-06T09:53:28.523Z",
+    "http": 200,
+    "bytes": 2698079,
+    "same_bytes": true,
+    "duration_s": 24.704,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "first-day-at-unspool--hook-finger-slipped",
+   "parent": "first-day-at-unspool",
+   "parent_file": "brand/social/unspool-ad-first-day-at-unspool.mp4",
+   "parent_sha256": "bf846590326304c58515bdafeb4b530a8a35e5aa542a391cfe3ab8d14be3af10",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:53:29.924Z",
+   "status": "ready",
+   "hook_text": "His finger slipped on day one. Then the whole city started studying.",
+   "hook_id": "finger-slipped",
+   "hook_style": "story",
+   "hook_seconds": 3,
+   "change": "on-screen hook \"His finger slipped on day one. Then the whole city started studying.\" for the first 3s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 366,
+    "card_width_px": 554,
+    "font_px": 44,
+    "lines": [
+     "His finger slipped on day",
+     "one. Then the whole city",
+     "started studying."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/first-day-at-unspool--hook-finger-slipped.mp4",
+   "duration_s": 25.813,
+   "size_bytes": 3098930,
+   "sha256": "d7fcf3f3b6dce7ff1a250d25dcc649003f776a2cbdc82e33e4184c367ea5900f",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/6syaJtVw4rThH8myP5wLt.mp4",
+   "ayrshare_media_id": "6syaJtVw4rThH8myP5wLt",
+   "uploaded_at": "2026-12-06T09:53:48.377Z",
+   "expires_at": "2027-03-04T09:53:48.377Z",
+   "verified": {
+    "at": "2026-12-06T09:53:48.810Z",
+    "http": 200,
+    "bytes": 3098930,
+    "same_bytes": true,
+    "duration_s": 25.813,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "first-day-at-unspool--hook-one-reel-38",
+   "parent": "first-day-at-unspool",
+   "parent_file": "brand/social/unspool-ad-first-day-at-unspool.mp4",
+   "parent_sha256": "bf846590326304c58515bdafeb4b530a8a35e5aa542a391cfe3ab8d14be3af10",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:53:49.988Z",
+   "status": "ready",
+   "hook_text": "She asked for one reel. She got 38.",
+   "hook_id": "one-reel-38",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"She asked for one reel. She got 38.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 515,
+    "font_px": 44,
+    "lines": [
+     "She asked for one reel.",
+     "She got 38."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/first-day-at-unspool--hook-one-reel-38.mp4",
+   "duration_s": 25.813,
+   "size_bytes": 3084304,
+   "sha256": "793496c9b11b4da9b9762d3c182eb5dd530af56a91621a71b77cac165285c8ac",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/w_w5w7pO652d6HBejyXfK.mp4",
+   "ayrshare_media_id": "w_w5w7pO652d6HBejyXfK",
+   "uploaded_at": "2026-12-06T09:54:05.921Z",
+   "expires_at": "2027-03-04T09:54:05.921Z",
+   "verified": {
+    "at": "2026-12-06T09:54:06.505Z",
+    "http": 200,
+    "bytes": 3084304,
+    "same_bytes": true,
+    "duration_s": 25.813,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "first-day-at-unspool--hook-how-one-slip",
+   "parent": "first-day-at-unspool",
+   "parent_file": "brand/social/unspool-ad-first-day-at-unspool.mp4",
+   "parent_sha256": "bf846590326304c58515bdafeb4b530a8a35e5aa542a391cfe3ab8d14be3af10",
+   "change_type": "hook",
+   "made_at": "2026-12-06T09:54:07.716Z",
+   "status": "ready",
+   "hook_text": "How one mistake turned a whole city into a study group",
+   "hook_id": "how-one-slip",
+   "hook_style": "curiosity",
+   "hook_seconds": 3,
+   "change": "on-screen hook \"How one mistake turned a whole city into a study group\" for the first 3s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 366,
+    "card_width_px": 554,
+    "font_px": 44,
+    "lines": [
+     "How one mistake turned",
+     "a whole city into a study",
+     "group"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/claude-0/s/642645641034/scratchpad/variants/first-day-at-unspool--hook-how-one-slip.mp4",
+   "duration_s": 25.813,
+   "size_bytes": 3092193,
+   "sha256": "f21825bdfff27df582f93ac3c8709521844d664b2491f5234bd20bb6983cac83",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/fFX5K2Xdlip-TOxFfFN9O.mp4",
+   "ayrshare_media_id": "fFX5K2Xdlip-TOxFfFN9O",
+   "uploaded_at": "2026-12-06T09:54:24.643Z",
+   "expires_at": "2027-03-04T09:54:24.643Z",
+   "verified": {
+    "at": "2026-12-06T09:54:25.083Z",
+    "http": 200,
+    "bytes": 3092193,
+    "same_bytes": true,
+    "duration_s": 25.813,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
   }
  ]
 }

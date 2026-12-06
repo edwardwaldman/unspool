@@ -297,6 +297,18 @@ const TREND_QUERIES = [
   "rating study methods", "rate my study method", "night before exam", "finals week", "how I went from failing to straight A",
   "study hack that actually works", "teacher vs student", "how to remember everything you study",
 ];
+// Animated-only search (the owner, 2026-12-06: new trend ads only copy formats whose source videos are animated:
+// motion-graphic explainers, kinetic text, 2D/3D cartoon skits, whiteboard/diagram animation, screen recordings).
+const ANIMATED_QUERIES = [
+  "animated school story", "3d animation school", "roblox school story", "school animation funny", "animated study tips",
+  "study tips animation", "whiteboard animation study", "explained in 60 seconds animation", "learn in 60 seconds",
+  "science explained animation", "chart explained", "explained shorts animation",
+];
+const ANIMATED_FORMATS = [
+  ["animated_story", "Animated school story / skit (3D, Roblox-style or cartoon)", /\b(story|storytime|pov|school|class|teacher|student|exam|test)\b/i, "a short school story told with animated characters, usually narrated"],
+  ["animated_explainer", "Animated explainer (learn it fast)", /explain|in \d+ seconds|\bhow (does|do|is)\b|\bwhy (does|do|is|are)\b|\bwhat (is|are|happens)\b|science|chart|fact/i, "one question answered fast over motion graphics, usually narrated"],
+  ["animated_study_tips", "Animated / illustrated study tips", /(study|studying|exam|memor\w+|focus|learn\w*) (hack|tip|trick|method|technique|rule)s?|\d+ (study )?(tips|hacks|tricks|rules)/i, "study technique explained over illustrations or animation, narrated"],
+];
 const FORMATS = [
   ["pov", "POV", /\bpov\b/i, "first-person setup line on screen (\"POV: ...\"), then the moment plays out"],
   ["wish_i_knew", "Things I wish I knew", /wish i (had )?kn[eo]wn?|nobody tells you|no one tells you|i wish someone told/i, "list of lessons learned the hard way, one per beat"],
@@ -322,7 +334,10 @@ async function cmdTrends(fl) {
   const details = new Map();
   const foundBy = new Map();
   const queryLog = [];
-  for (const q of TREND_QUERIES) {
+  const animated = fl.set === "animated";
+  const queries = animated ? ANIMATED_QUERIES : TREND_QUERIES;
+  const formats = animated ? ANIMATED_FORMATS : FORMATS;
+  for (const q of queries) {
     const s = await yt("search", { part: "snippet", type: "video", videoDuration: "short", order: "viewCount", publishedAfter: after, maxResults: 50, relevanceLanguage: "en", regionCode: "US", q });
     const found = (s.items || []).map((i) => i.id?.videoId).filter(Boolean);
     const fresh = found.filter((id) => !foundBy.has(id));
@@ -343,7 +358,7 @@ async function cmdTrends(fl) {
       views: Number(v.statistics?.viewCount || 0), likes: v.statistics?.likeCount != null ? Number(v.statistics.likeCount) : null, comments: v.statistics?.commentCount != null ? Number(v.statistics.commentCount) : null,
       posted: (v.snippet?.publishedAt || "").slice(0, 10), duration_s: isoSeconds(v.contentDetails?.duration), language: lang,
       organic: oc.organic, organic_basis: oc.basis, off_audience: india ? (india.includes(" ") ? india : `Indian exam-board tag #${india}`) : lang && !/^en/i.test(lang) ? `language ${lang}` : null,
-      formats: FORMATS.filter(([, , re]) => re.test(text)).map(([k]) => k), found_by: foundBy.get(v.id), checked: today(),
+      formats: formats.filter(([, , re]) => re.test(text)).map(([k]) => k), found_by: foundBy.get(v.id), checked: today(),
     };
   });
   const keep = all.filter((v) => v.duration_s != null && v.duration_s <= 180 && v.views >= MIN_VIEWS && v.organic && !v.off_audience);
@@ -352,9 +367,9 @@ async function cmdTrends(fl) {
   let tiktok = [];
   try {
     const t = JSON.parse(readFileSync(path.join(OUT_DIR, `tiktok-organic-${fl.tiktok || today()}.json`), "utf8"));
-    tiktok = (t.videos || []).filter((v) => v.organic).map((v) => ({ url: v.url, creator: v.creator, views: v.views_num, posted: v.posted, caption: v.caption, formats: FORMATS.filter(([, , re]) => re.test(v.caption || "")).map(([k]) => k), source_page: v.source_page }));
+    tiktok = (t.videos || []).filter((v) => v.organic).map((v) => ({ url: v.url, creator: v.creator, views: v.views_num, posted: v.posted, caption: v.caption, formats: formats.filter(([, , re]) => re.test(v.caption || "")).map(([k]) => k), source_page: v.source_page }));
   } catch { /* no sample for that date */ }
-  const trends = FORMATS.map(([key, name, , structure]) => {
+  const trends = formats.map(([key, name, , structure]) => {
     const vids = keep.filter((v) => v.formats.includes(key)).sort((a, b) => b.views - a.views);
     const tt = tiktok.filter((v) => v.formats.includes(key));
     const channels = new Set(vids.map((v) => v.channel_id));
@@ -363,7 +378,9 @@ async function cmdTrends(fl) {
       key, format: name, structure, is_trend: vids.length >= 3 && channels.size >= 2,
       youtube_videos: vids.length, channels: channels.size, median_views: views.length ? views[Math.floor(views.length / 2)] : 0, total_views: views.reduce((a, b) => a + b, 0),
       newest: vids.map((v) => v.posted).sort().pop() || null,
-      sources: vids.slice(0, 8).map((v) => ({ url: v.url, title: v.title, channel: v.channel, views: v.views, posted: v.posted, duration_s: v.duration_s })),
+      // animated or live-action: set by `classify` after looking at the sources' frames (trend-sheets.py), never guessed
+      format_kind: "unreviewed",
+      sources: vids.slice(0, animated ? 12 : 8).map((v) => ({ url: v.url, title: v.title, channel: v.channel, views: v.views, posted: v.posted, duration_s: v.duration_s })),
       tiktok_sources: tt.map((v) => ({ url: v.url, creator: v.creator, views: v.views, posted: v.posted })),
     };
   }).sort((a, b) => Number(b.is_trend) - Number(a.is_trend) || b.total_views - a.total_views);
@@ -375,15 +392,43 @@ async function cmdTrends(fl) {
     instagram: { status: "not available", why: "Ayrshare hashtag search answers code 380 and the audio check code 514: Instagram is linked with Instagram Login, not the Facebook Page." },
     excluded_sponsored_or_off_audience: excluded,
   };
-  const out = path.join(ROOT, "social/trends", `${today()}.json`);
+  if (animated) result.set = "animated: queries aimed at animated study/school Shorts (owner rule, 2026-12-06); each source's look is checked by eye with scripts/social/trend-sheets.py and recorded with `classify`";
+  const out = path.join(ROOT, "social/trends", `${today()}${animated ? "-animated" : ""}.json`);
   write(out, result);
   const logPath = path.join(ROOT, "social/log.json");
   if (fl.log !== "no") {
     const lg = JSON.parse(readFileSync(logPath, "utf8"));
-    (lg.tag_research_runs ||= []).push({ at: new Date().toISOString(), source: "youtube", purpose: "trend research", units_used: quota.units, organic_50k_plus: keep.length, wrote: path.relative(ROOT, out) });
+    (lg.tag_research_runs ||= []).push({ at: new Date().toISOString(), source: "youtube", purpose: animated ? "trend research (animated)" : "trend research", units_used: quota.units, organic_50k_plus: keep.length, wrote: path.relative(ROOT, out) });
     writeFileSync(logPath, JSON.stringify(lg, null, 1) + "\n");
   }
   console.log(JSON.stringify({ wrote: path.relative(ROOT, out), units: quota.units, kept: keep.length, trends: trends.map((t) => `${t.is_trend ? "TREND" : "     "} ${t.format}: ${t.youtube_videos} videos / ${t.channels} channels, median ${t.median_views}`) }, null, 2));
+}
+
+// Record whether a trend's source videos are animated or live-action, after looking at their frames
+// (python3 scripts/social/trend-sheets.py social/trends/<file>.json <dir>, then open the sheets).
+//   classify --file social/trends/<f>.json --trend <key> --kind animated|live-action|mixed --why "<reason>"
+//            [--looks "1:animated,2:live-action,3:edit,..."]   (source numbers as on the sheet)
+// Only "animated" trends may become new ads; live-action ones go to the weekly filming ideas.
+function cmdClassify(fl) {
+  const file = path.resolve(ROOT, String(fl.file));
+  const j = JSON.parse(readFileSync(file, "utf8"));
+  const t = (j.trends || []).find((x) => x.key === fl.trend);
+  if (!t) throw new Error(`no trend ${fl.trend} in ${fl.file}`);
+  if (!["animated", "live-action", "mixed"].includes(fl.kind)) throw new Error("--kind must be animated, live-action or mixed");
+  if (!fl.why || fl.why === true) throw new Error("--why is required");
+  t.format_kind = fl.kind;
+  t.format_kind_why = String(fl.why);
+  t.format_kind_checked = today();
+  if (fl.looks && fl.looks !== true) {
+    for (const part of String(fl.looks).split(",")) {
+      const [n, look] = part.split(":").map((x) => x.trim());
+      const src = t.sources[Number(n) - 1];
+      if (src && look) src.look = look;
+    }
+  }
+  t.use = fl.kind === "animated" ? "may become a new ad (animated format)" : "filming ideas only (live-action); not a new ad";
+  write(file, j);
+  console.log(`${t.key}: ${t.format_kind} (${t.format_kind_why})`);
 }
 
 const cmd = process.argv[2];
@@ -392,7 +437,8 @@ try {
   if (cmd === "youtube") await cmdYoutube(f);
   else if (cmd === "tiktok-volume") await cmdTiktokVolume(f);
   else if (cmd === "trends") await cmdTrends(f);
-  else { console.log("usage: tag-research.mjs youtube [--days 30] [--write] | tiktok-volume [--tags a,b] | trends [--days 30] [--tiktok <sample date>]"); process.exitCode = cmd ? 1 : 0; }
+  else if (cmd === "classify") cmdClassify(f);
+  else { console.log("usage: tag-research.mjs youtube [--days 30] [--write] | tiktok-volume [--tags a,b] | trends [--days 30] [--tiktok <sample date>] [--set animated] | classify --file F --trend K --kind animated|live-action|mixed --why W [--looks 1:animated,2:live-action]"); process.exitCode = cmd ? 1 : 0; }
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

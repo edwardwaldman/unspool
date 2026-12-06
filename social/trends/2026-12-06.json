@@ -85,7 +85,8 @@
           "channel": "Aaron Dinin",
           "views": 19183822,
           "posted": "2026-11-10",
-          "duration_s": 139
+          "duration_s": 139,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/HdlATOVWyDQ",
@@ -93,7 +94,8 @@
           "channel": "fattafatschool",
           "views": 15220361,
           "posted": "2026-11-17",
-          "duration_s": 103
+          "duration_s": 103,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/f6hNJMhB14w",
@@ -101,7 +103,8 @@
           "channel": "Underpaid Teacher",
           "views": 14521347,
           "posted": "2026-11-07",
-          "duration_s": 47
+          "duration_s": 47,
+          "look": "edit"
         },
         {
           "url": "https://www.youtube.com/shorts/uPDrVTRc0ig",
@@ -109,7 +112,8 @@
           "channel": "fattafatschool",
           "views": 11738548,
           "posted": "2026-11-16",
-          "duration_s": 125
+          "duration_s": 125,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/MTvldwIbGDc",
@@ -117,7 +121,8 @@
           "channel": "Shadow_Trivia",
           "views": 10704168,
           "posted": "2026-11-15",
-          "duration_s": 6
+          "duration_s": 6,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/7GP6B7z6eJw",
@@ -125,7 +130,8 @@
           "channel": "Teacher Tommy T",
           "views": 10385052,
           "posted": "2026-11-07",
-          "duration_s": 10
+          "duration_s": 10,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/_AuQpglTL3M",
@@ -133,7 +139,8 @@
           "channel": "Umesh Patidar",
           "views": 10086392,
           "posted": "2026-11-15",
-          "duration_s": 41
+          "duration_s": 41,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/-RNGf0VxBUQ",
@@ -141,7 +148,8 @@
           "channel": "Dr. Nick",
           "views": 9468040,
           "posted": "2026-11-10",
-          "duration_s": 7
+          "duration_s": 7,
+          "look": "live-action"
         }
       ],
       "tiktok_sources": [
@@ -151,7 +159,11 @@
           "views": 118100,
           "posted": "2026-11-22"
         }
-      ]
+      ],
+      "format_kind": "live-action",
+      "format_kind_why": "7 of the 8 top sources are real people acting out class scenes; #3 is a meme-image edit; none is animated",
+      "format_kind_checked": "2026-12-06",
+      "use": "filming ideas only (live-action); not a new ad"
     },
     {
       "key": "pov",
@@ -170,7 +182,8 @@
           "channel": "Cenzo - BlockmanGo",
           "views": 5335968,
           "posted": "2026-12-03",
-          "duration_s": 11
+          "duration_s": 11,
+          "look": "edit"
         },
         {
           "url": "https://www.youtube.com/shorts/EARJG-ocI4Q",
@@ -178,7 +191,8 @@
           "channel": "SUNILEDITZ",
           "views": 4817780,
           "posted": "2026-11-14",
-          "duration_s": 22
+          "duration_s": 22,
+          "look": "edit"
         },
         {
           "url": "https://www.youtube.com/shorts/-vjzP2eYuq0",
@@ -186,7 +200,8 @@
           "channel": "Voice of Sozoni",
           "views": 4424067,
           "posted": "2026-11-30",
-          "duration_s": 57
+          "duration_s": 57,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/ng0X15yMtZ0",
@@ -194,7 +209,8 @@
           "channel": "PSYCHO EDIT",
           "views": 1769850,
           "posted": "2026-11-30",
-          "duration_s": 37
+          "duration_s": 37,
+          "look": "edit"
         },
         {
           "url": "https://www.youtube.com/shorts/32edPq87Bk4",
@@ -202,7 +218,8 @@
           "channel": "GelNox",
           "views": 1584891,
           "posted": "2026-11-06",
-          "duration_s": 10
+          "duration_s": 10,
+          "look": "edit"
         },
         {
           "url": "https://www.youtube.com/shorts/QCqhxvSIjbQ",
@@ -210,7 +227,8 @@
           "channel": "IDIOCRAZY",
           "views": 1486382,
           "posted": "2026-11-14",
-          "duration_s": 64
+          "duration_s": 64,
+          "look": "animated"
         },
         {
           "url": "https://www.youtube.com/shorts/XPiyqYRxMQg",
@@ -218,7 +236,8 @@
           "channel": "Glow2Mush",
           "views": 1448076,
           "posted": "2026-11-13",
-          "duration_s": 66
+          "duration_s": 66,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/nBgmWCocAA8",
@@ -226,10 +245,15 @@
           "channel": "Jeff Pfeiffer",
           "views": 1376871,
           "posted": "2026-11-10",
-          "duration_s": 62
+          "duration_s": 62,
+          "look": "live-action"
         }
       ],
-      "tiktok_sources": []
+      "tiktok_sources": [],
+      "format_kind": "live-action",
+      "format_kind_why": "filmed people and meme/AI-image edits; only #6 (IDIOCRAZY, 3D) is animated",
+      "format_kind_checked": "2026-12-06",
+      "use": "filming ideas only (live-action); not a new ad"
     },
     {
       "key": "study_hack",
@@ -248,7 +272,8 @@
           "channel": "More Najia",
           "views": 6370038,
           "posted": "2026-11-26",
-          "duration_s": 12
+          "duration_s": 12,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/0-Dq9-OsKII",
@@ -256,7 +281,8 @@
           "channel": "Mindset With Shiva",
           "views": 1549395,
           "posted": "2026-11-24",
-          "duration_s": 65
+          "duration_s": 65,
+          "look": "animated"
         },
         {
           "url": "https://www.youtube.com/shorts/xuBDiCyO8Aw",
@@ -264,7 +290,8 @@
           "channel": "StyledByAva",
           "views": 1271949,
           "posted": "2026-11-23",
-          "duration_s": 22
+          "duration_s": 22,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/0KQV3ueA-4Q",
@@ -272,7 +299,8 @@
           "channel": "Brain Nuora",
           "views": 729226,
           "posted": "2026-11-12",
-          "duration_s": 53
+          "duration_s": 53,
+          "look": "animated"
         },
         {
           "url": "https://www.youtube.com/shorts/9vkccZNzGLU",
@@ -280,7 +308,8 @@
           "channel": "Chatting Mindset ",
           "views": 521839,
           "posted": "2026-12-01",
-          "duration_s": 61
+          "duration_s": 61,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/CCDA3R1CToI",
@@ -288,7 +317,8 @@
           "channel": "The Iconic Faculty",
           "views": 302607,
           "posted": "2026-11-20",
-          "duration_s": 66
+          "duration_s": 66,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/FqmJqhtIOWk",
@@ -296,7 +326,8 @@
           "channel": "StyledByAva",
           "views": 295352,
           "posted": "2026-11-09",
-          "duration_s": 41
+          "duration_s": 41,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/tPK97lWOMew",
@@ -304,7 +335,8 @@
           "channel": "Indentitydecode",
           "views": 275689,
           "posted": "2026-11-27",
-          "duration_s": 61
+          "duration_s": 61,
+          "look": "live-action"
         }
       ],
       "tiktok_sources": [
@@ -314,7 +346,11 @@
           "views": 1900000,
           "posted": "2026-11-06"
         }
-      ]
+      ],
+      "format_kind": "live-action",
+      "format_kind_why": "6 of 8 are filmed (talking heads, hands writing, satisfying b-roll under a voiceover); 2 are narrated illustrations (#2, #4), too few to call it an animated trend",
+      "format_kind_checked": "2026-12-06",
+      "use": "filming ideas only (live-action); not a new ad"
     },
     {
       "key": "night_before",
@@ -333,7 +369,8 @@
           "channel": "GelNox",
           "views": 3035676,
           "posted": "2026-11-11",
-          "duration_s": 9
+          "duration_s": 9,
+          "look": "animated"
         },
         {
           "url": "https://www.youtube.com/shorts/GMKksbSHnc8",
@@ -341,7 +378,8 @@
           "channel": "Jie GamingStudio",
           "views": 707321,
           "posted": "2026-11-22",
-          "duration_s": 49
+          "duration_s": 49,
+          "look": "animated"
         },
         {
           "url": "https://www.youtube.com/shorts/ofCQVJC0JQI",
@@ -349,7 +387,8 @@
           "channel": "Studywithemmane",
           "views": 599491,
           "posted": "2026-11-23",
-          "duration_s": 8
+          "duration_s": 8,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/I32TIzTWAOk",
@@ -357,7 +396,8 @@
           "channel": "iBanty",
           "views": 564951,
           "posted": "2026-11-09",
-          "duration_s": 40
+          "duration_s": 40,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/9o1ckAsZ_Vs",
@@ -365,7 +405,8 @@
           "channel": "JuicedItUp",
           "views": 356096,
           "posted": "2026-11-10",
-          "duration_s": 88
+          "duration_s": 88,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/Zr6fq9fwZEM",
@@ -373,7 +414,8 @@
           "channel": "JuicedItUp",
           "views": 244788,
           "posted": "2026-11-19",
-          "duration_s": 95
+          "duration_s": 95,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/404ANA8rysw",
@@ -381,7 +423,8 @@
           "channel": "STUDY VOICE",
           "views": 231550,
           "posted": "2026-12-01",
-          "duration_s": 9
+          "duration_s": 9,
+          "look": "edit"
         },
         {
           "url": "https://www.youtube.com/shorts/umKD5QLbsVY",
@@ -389,10 +432,15 @@
           "channel": "JuicedItUp",
           "views": 215792,
           "posted": "2026-11-30",
-          "duration_s": 18
+          "duration_s": 18,
+          "look": "live-action"
         }
       ],
-      "tiktok_sources": []
+      "tiktok_sources": [],
+      "format_kind": "live-action",
+      "format_kind_why": "6 of 8 are filmed or film-clip edits; #1 (3D render) and #2 (Roblox-style 3D, narrated) are animated, so it can land as animation, but the trend itself is live-action",
+      "format_kind_checked": "2026-12-06",
+      "use": "filming ideas only (live-action); not a new ad"
     },
     {
       "key": "finals_week",
@@ -411,7 +459,8 @@
           "channel": "JuicedItUp",
           "views": 2640758,
           "posted": "2026-11-16",
-          "duration_s": 19
+          "duration_s": 19,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/8SGugcLdrcU",
@@ -419,7 +468,8 @@
           "channel": "aliya",
           "views": 794983,
           "posted": "2026-12-02",
-          "duration_s": 90
+          "duration_s": 90,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/ofCQVJC0JQI",
@@ -427,7 +477,8 @@
           "channel": "Studywithemmane",
           "views": 599491,
           "posted": "2026-11-23",
-          "duration_s": 8
+          "duration_s": 8,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/9gDxBqXIFYQ",
@@ -435,7 +486,8 @@
           "channel": "Studywithemmane",
           "views": 599339,
           "posted": "2026-11-12",
-          "duration_s": 12
+          "duration_s": 12,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/U38h8Bt0qJk",
@@ -443,7 +495,8 @@
           "channel": "Biggy Bailey",
           "views": 422122,
           "posted": "2026-12-01",
-          "duration_s": 62
+          "duration_s": 62,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/p89GWlHjruY",
@@ -451,7 +504,8 @@
           "channel": "Biggy Bailey",
           "views": 396351,
           "posted": "2026-12-04",
-          "duration_s": 62
+          "duration_s": 62,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/O4QyOKTCuEM",
@@ -459,7 +513,8 @@
           "channel": "liz | studytube",
           "views": 157929,
           "posted": "2026-11-30",
-          "duration_s": 44
+          "duration_s": 44,
+          "look": "live-action"
         },
         {
           "url": "https://www.youtube.com/shorts/zXftyvReDL8",
@@ -467,10 +522,15 @@
           "channel": "Lauren Kim",
           "views": 157102,
           "posted": "2026-12-03",
-          "duration_s": 90
+          "duration_s": 90,
+          "look": "live-action"
         }
       ],
-      "tiktok_sources": []
+      "tiktok_sources": [],
+      "format_kind": "live-action",
+      "format_kind_why": "all 8 top sources are filmed (vlogs, study-with-me, comedy skits)",
+      "format_kind_checked": "2026-12-06",
+      "use": "filming ideas only (live-action); not a new ad"
     },
     {
       "key": "wish_i_knew",

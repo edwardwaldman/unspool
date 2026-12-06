@@ -1154,6 +1154,13 @@
     "action": "ignored",
     "reason": "end of a thread we already answered (\"No problem\"); nothing to add",
     "at": "2026-12-06T09:13:56.423Z"
+   },
+   {
+    "platform": "tiktok",
+    "comment_id": "7708685550891057933",
+    "action": "ignored",
+    "reason": "empty comment (sticker or GIF only), nothing to answer",
+    "at": "2026-12-06T09:52:22.602Z"
    }
   ]
  },
@@ -1442,6 +1449,10 @@
   {
    "at": "2026-12-06T09:44:41.468Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-06T09:52:22.601Z",
+   "command": "ignore"
   }
  ],
  "manual_matches": {
@@ -2516,6 +2527,14 @@
    "units_used": 1212,
    "organic_50k_plus": 132,
    "wrote": "social/trends/2026-12-06.json"
+  },
+  {
+   "at": "2026-12-06T09:48:18.046Z",
+   "source": "youtube",
+   "purpose": "trend research (animated)",
+   "units_used": 1212,
+   "organic_50k_plus": 210,
+   "wrote": "social/trends/2026-12-06-animated.json"
   }
  ],
  "decisions": [
