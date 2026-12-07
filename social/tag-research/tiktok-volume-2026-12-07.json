@@ -1,0 +1,304 @@
+{
+  "source": "ayrshare /hashtags/recommend (TikTok)",
+  "checked_on": "2026-12-07",
+  "note": "Lifetime totals for each hashtag on TikTok. Tag level only: no per-video data, no dates, and no organic/sponsored split.",
+  "rows": [
+    {
+      "tag": "asmr",
+      "status": 200,
+      "post_count": 50715367,
+      "view_count": 2862461563171,
+      "related": [
+        {
+          "tag": "asmrsounds",
+          "post_count": 7350434,
+          "view_count": 588023834748
+        },
+        {
+          "tag": "asmrvideo",
+          "post_count": 4183343,
+          "view_count": 389161308942
+        },
+        {
+          "tag": "asmrtiktoks",
+          "post_count": 2231726,
+          "view_count": 180758536225
+        },
+        {
+          "tag": "asmrfood",
+          "post_count": 1102109,
+          "view_count": 128226772898
+        },
+        {
+          "tag": "asmreating",
+          "post_count": 549254,
+          "view_count": 70730154443
+        }
+      ]
+    },
+    {
+      "tag": "slime",
+      "status": 200,
+      "post_count": 6347669,
+      "view_count": 224210160176,
+      "related": [
+        {
+          "tag": "slimes",
+          "post_count": 378911,
+          "view_count": 16725859520
+        },
+        {
+          "tag": "slimeasmr",
+          "post_count": 0,
+          "view_count": 0
+        },
+        {
+          "tag": "slimestorytime",
+          "post_count": 176419,
+          "view_count": 25317953286
+        },
+        {
+          "tag": "slimevideo",
+          "post_count": 190807,
+          "view_count": 9962175025
+        },
+        {
+          "tag": "slimecicle",
+          "post_count": 86364,
+          "view_count": 1254985817
+        }
+      ]
+    },
+    {
+      "tag": "slimeasmr",
+      "status": 200,
+      "post_count": 0,
+      "view_count": 0,
+      "related": [
+        {
+          "tag": "slime asmr",
+          "post_count": 0,
+          "view_count": 307
+        },
+        {
+          "tag": "slimeasmrvideo",
+          "post_count": 62380,
+          "view_count": 3293812005
+        },
+        {
+          "tag": "slimeasmr💖🍭",
+          "post_count": 26449,
+          "view_count": 470949843
+        },
+        {
+          "tag": "slimeasmr899",
+          "post_count": 11783,
+          "view_count": 21019482
+        },
+        {
+          "tag": "slimeasmrs",
+          "post_count": 298,
+          "view_count": 21144904
+        }
+      ]
+    },
+    {
+      "tag": "satisfying",
+      "status": 200,
+      "post_count": 26465143,
+      "view_count": 1291011433451,
+      "related": [
+        {
+          "tag": "satisfyingvideo",
+          "post_count": 4409099,
+          "view_count": 316879618259
+        },
+        {
+          "tag": "satisfyingvideos",
+          "post_count": 1657286,
+          "view_count": 96614409011
+        },
+        {
+          "tag": "satisfyingcleans",
+          "post_count": 114233,
+          "view_count": 8468855790
+        },
+        {
+          "tag": "satisfyingsound",
+          "post_count": 75755,
+          "view_count": 13135923654
+        },
+        {
+          "tag": "satisfyingcleaning",
+          "post_count": 273341,
+          "view_count": 9675504075
+        }
+      ]
+    },
+    {
+      "tag": "oddlysatisfying",
+      "status": 200,
+      "post_count": 3941184,
+      "view_count": 274065995683,
+      "related": [
+        {
+          "tag": "oddlysatisfyingvideo",
+          "post_count": 290765,
+          "view_count": 21553765746
+        },
+        {
+          "tag": "oddlysatisfyingasmr",
+          "post_count": 25295,
+          "view_count": 2557397185
+        },
+        {
+          "tag": "oddlysatisfyingvideos",
+          "post_count": 75197,
+          "view_count": 2877750388
+        },
+        {
+          "tag": "oddlysatisfyingfyp",
+          "post_count": 3225,
+          "view_count": 291330392
+        },
+        {
+          "tag": "oddlysatisfyingsounds",
+          "post_count": 4381,
+          "view_count": 343415073
+        }
+      ]
+    },
+    {
+      "tag": "studytok",
+      "status": 200,
+      "post_count": 4922604,
+      "view_count": 103663593970,
+      "related": [
+        {
+          "tag": "studytokaesthetic",
+          "post_count": 50152,
+          "view_count": 1085486897
+        },
+        {
+          "tag": "studytokapp",
+          "post_count": 519,
+          "view_count": 1027347
+        },
+        {
+          "tag": "studytoknursing",
+          "post_count": 293,
+          "view_count": 2131626
+        },
+        {
+          "tag": "studytokpl",
+          "post_count": 1324,
+          "view_count": 20947980
+        },
+        {
+          "tag": "studytokph",
+          "post_count": 5098,
+          "view_count": 85673383
+        }
+      ]
+    },
+    {
+      "tag": "studytips",
+      "status": 200,
+      "post_count": 1368211,
+      "view_count": 27652597920,
+      "related": [
+        {
+          "tag": "studytipsforstudents",
+          "post_count": 15710,
+          "view_count": 298036732
+        },
+        {
+          "tag": "studytipsguru",
+          "post_count": 11859,
+          "view_count": 290249482
+        },
+        {
+          "tag": "studytipsandtricks",
+          "post_count": 3021,
+          "view_count": 58692621
+        },
+        {
+          "tag": "studytipsfornurses",
+          "post_count": 108,
+          "view_count": 580742
+        },
+        {
+          "tag": "studytipss",
+          "post_count": 344,
+          "view_count": 7751792
+        }
+      ]
+    },
+    {
+      "tag": "studywithme",
+      "status": 200,
+      "post_count": 2790256,
+      "view_count": 43695939238,
+      "related": [
+        {
+          "tag": "studywithmee",
+          "post_count": 37599,
+          "view_count": 416803715
+        },
+        {
+          "tag": "studywithme📚",
+          "post_count": 6429,
+          "view_count": 83463308
+        },
+        {
+          "tag": "studywithmel",
+          "post_count": 381,
+          "view_count": 1636312
+        },
+        {
+          "tag": "studywithmevlog",
+          "post_count": 2166,
+          "view_count": 57157827
+        },
+        {
+          "tag": "studywithmeasmr",
+          "post_count": 490,
+          "view_count": 25330980
+        }
+      ]
+    },
+    {
+      "tag": "studyhacks",
+      "status": 200,
+      "post_count": 677182,
+      "view_count": 14413738580,
+      "related": [
+        {
+          "tag": "studyhacksandlearning",
+          "post_count": 604,
+          "view_count": 5929336
+        },
+        {
+          "tag": "studyhacksforexams",
+          "post_count": 2381,
+          "view_count": 28924477
+        },
+        {
+          "tag": "studyhacks🤨",
+          "post_count": 529,
+          "view_count": 4623657
+        },
+        {
+          "tag": "studyhackss",
+          "post_count": 101,
+          "view_count": 1015548
+        },
+        {
+          "tag": "studyhacks101",
+          "post_count": 129,
+          "view_count": 202058
+        }
+      ]
+    }
+  ]
+}

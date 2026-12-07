@@ -1,7 +1,8 @@
 # Slime ASMR study (AI student, satisfying slime + whisper)
 
 18.7 s, 1080x1920. Output: `brand/social/unspool-ad-slime-asmr.mp4`. Made 2026-12-07 at the owner's request ("Make the
-slime one") for the owner to review. Not in `social/ads.json` yet, so the planner won't post it until it's added.
+slime one"). The owner approved it the same day ("Approve"). It's in `social/ads.json` as `slime-asmr` and queued on
+TikTok, YouTube, Instagram and Facebook: it takes the next slot the planner fills on each one.
 
 Kept calm and non-sexual on purpose: hands, slime and a smiling student at a desk, a soft friendly whisper about
 studying. The audience includes high schoolers. Keep it that way in any remake.
@@ -51,12 +52,14 @@ as "Narrated, captioned, with a quiz at the end" comes up; "Unspool.cc" at 15.2 
 `bash build.sh` rebuilds the mp4 from `clips/` and `audio/` (needs the snap-a-page mp4 for the insert and end card).
 Cut points are variables at the top (`O`, `GAP2`, `I_LEN`, `B_IN`).
 
-## Before posting
+## Posting (in `social/ads.json`)
 
-- It shows a realistic AI-generated person: set `ai_generated: true` in `ads.json`, so the autoposter sends YouTube's
-  altered-content flag and TikTok's AI label.
-- Format `product-demo` (the product moment is most of the middle), `voice_engine: "elevenlabs"`. Topic tags: study
-  plus ASMR or satisfying tags that are actually in use; check them with `tag-research.mjs`, never made up.
+- `ai_generated: true`: it shows a realistic AI-generated person, so the autoposter sends YouTube's altered-content
+  flag and TikTok's AI label.
+- Format `direct-pitch`: the study problem ("the chapter you've been avoiding"), then the pitch, behind an ASMR hook.
+  `voice_engine: "elevenlabs"`.
+- Topic tags: #asmr #satisfying #slime #studytok #studytips, each checked on TikTok
+  (`social/tag-research/tiktok-volume-2026-12-07.json`). #slimeasmr returned 0 posts there, so it isn't used.
 - Rules checked:
   1. The hook matches the payoff: a relaxing ASMR video that turns into a relaxed way to study.
   2. A person is on screen.

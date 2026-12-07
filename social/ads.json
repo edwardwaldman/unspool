@@ -1557,6 +1557,37 @@
    "owner_approved_at": "2026-12-07T06:00:48.957Z",
    "owner_approved_note": "the owner, 2026-12-07, after version 2 (blue-eyed character): \"Ok set these up to post for tmrw\"",
    "topic_tags_why": "none: it is about studying, so it keeps the study tag bank"
+  },
+  {
+   "id": "slime-asmr",
+   "file": "brand/social/unspool-ad-slime-asmr.mp4",
+   "family": "slime-asmr",
+   "title": "Slime ASMR That Helps You Study",
+   "duration_s": 18.7,
+   "size": "1080x1920",
+   "caption_short_form": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels. what chapter have you been avoiding?",
+   "caption_instagram": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels. what chapter have you been avoiding? turn your notes into reels at unspool.cc (link in bio)",
+   "eligible": true,
+   "excluded_reason": null,
+   "format": "direct-pitch",
+   "format_why": "satisfying-slime ASMR hook, then the study problem (\"the chapter you've been avoiding\") and the pitch: snap the page, get reels (brand/ads/slime-asmr/README.md)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one whispered ElevenLabs voiceover take over her slime sounds",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs Jessica - Playful, Bright, Warm (cgSgspJ2msm6clMCkdW9), eleven_v4, whispering; one take, cut only between sentences, no speed change",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI-generated person (Veo 3.1 in ElevenLabs), so YouTube gets its altered or synthetic content disclosure and TikTok its AI-generated label (sent automatically)",
+   "owner_approved_at": "2026-12-07T16:00:43.600Z",
+   "owner_approved_note": "the owner, 2026-12-07: \"Approve\"",
+   "topic_tags": [
+    "asmr",
+    "satisfying",
+    "slime",
+    "studytok",
+    "studytips"
+   ],
+   "topic_tags_why": "ASMR viewers are who this format reaches, so the tags match the video: slime ASMR about studying; each checked on TikTok (social/tag-research/tiktok-volume-2026-12-07.json: asmr 50.7M posts, satisfying 26.5M, slime 6.3M, studytok 4.9M, studytips 1.4M)"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",

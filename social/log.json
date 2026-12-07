@@ -71,7 +71,7 @@
     "max_per_day": 5,
     "target_per_day": 5,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-07T10:06:32.879Z",
+    "link_checked_at": "2026-12-07T16:00:45.345Z",
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -331,6 +331,18 @@
      "youtube": "uP1ftPwBjJXYI9jCcDoS",
      "facebook": "XKIOMfwduAuQoR4uN34s"
     }
+   },
+   {
+    "ad": "slime-asmr",
+    "platforms": [
+     "tiktok",
+     "youtube",
+     "instagram",
+     "facebook"
+    ],
+    "why": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
+    "added_at": "2026-12-07T16:00:43.600Z",
+    "done": {}
    }
   ]
  },
@@ -4926,6 +4938,10 @@
   {
    "at": "2026-12-07T10:13:38.092Z",
    "command": "daily"
+  },
+  {
+   "at": "2026-12-07T16:00:43.720Z",
+   "command": "status"
   }
  ],
  "manual_matches": {
@@ -6282,6 +6298,12 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-07T16:00:43.600Z",
+   "kind": "owner",
+   "decision": "added Slime ASMR That Helps You Study (slime-asmr) and queued it on TikTok, YouTube, Instagram and Facebook, AI label on",
+   "why": "the owner approved it (\"Approve\"); queued ads take the next slot the planner fills, so no extra posts are added"
   }
  ],
  "breakouts": [
