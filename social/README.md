@@ -89,6 +89,12 @@ Studio. `relabel` re-creates the Instagram/Facebook posts of AI-made ads that we
 puts the original back unlabelled if the labelled copy is refused). AI-made posts that went live on Instagram or
 Facebook before 2026-12-07 23:20 UTC (every-students-problem, good-better-best, highlight-the-important-parts) have no label.
 
+Every TikTok post carries TikTok's content disclosure "Your brand" (`tikTokOptions.isBrandOrganic`, shown as
+"Promotional content"): all our TikTok posts promote our own app, TikTok requires the disclosure on those and "may remove
+or restrict" posts without it, and says it doesn't affect distribution (TikTok Support, "Promoting a brand, product, or
+service"). Posts made before 2026-12-07 23:40 UTC went out without it; the owner can turn it on for a live post in the
+TikTok app (the post's ⋯ menu → Content disclosure and ads).
+
 ## Volume and timing
 
 Per day: TikTok 7, YouTube Shorts 6, Instagram Reels 5, Facebook Reels 5 (23 a day, max the same; the owner,

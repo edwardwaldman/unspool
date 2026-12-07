@@ -79,6 +79,11 @@ const goLink = (platform, ayrshareId) => `${SITE}/go?utm_source=${platform}${ayr
 // IG_FB_AI_LABEL_SINCE went out without it: `relabel` re-creates the ones still scheduled.
 const aiFlags = (ad, platform) => (!ad?.ai_generated ? {} : platform === "youtube" ? { containsSyntheticMedia: true } : ["tiktok", "instagram", "facebook"].includes(platform) ? { isAIGenerated: true } : {});
 const IG_FB_AI_LABEL_SINCE = "2026-12-07T23:20:00Z";
+// Every TikTok post is an Unspool ad, i.e. "promoting yourself or your own business": TikTok requires the content
+// disclosure setting ("Your brand", labelled "Promotional content") on those, says it may remove or restrict posts
+// without it, and says the label doesn't affect distribution (TikTok Support FAQ 7636670088170904085). Ayrshare sends it
+// as tikTokOptions.isBrandOrganic. Posts made before 2026-12-07 23:40 UTC went out without it.
+const TIKTOK_DISCLOSURE = { isBrandOrganic: true };
 // The first comment: a series part asks for the next part's vote (owner, 2026-12-06), everything else points to the site.
 // The poll comment carries no link (the owner, 2026-12-06: a link in brackets read like a bot, and YouTube took the ")"
 // into the URL so it broke); the caption or description already has the link.
@@ -877,7 +882,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       }
       if (platform === "instagram") body.instagramOptions = { shareReelsFeed: true, ...aiFlags(ad, "instagram") };
       if (platform === "facebook") body.faceBookOptions = { reels: true, title, ...aiFlags(ad, "facebook") };
-      if (platform === "tiktok") body.tikTokOptions = { visibility: "public", ...aiFlags(ad, "tiktok") };
+      if (platform === "tiktok") body.tikTokOptions = { visibility: "public", ...TIKTOK_DISCLOSURE, ...aiFlags(ad, "tiktok") };
       const entry = {
         plan_date: date,
         platform,
@@ -2222,7 +2227,7 @@ async function cmdRetag(log, ads) {
     if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags, ...aiFlags(ad, "youtube") };
     if (p.platform === "instagram") body.instagramOptions = { shareReelsFeed: true, ...aiFlags(ad, "instagram") };
     if (p.platform === "facebook") body.faceBookOptions = { reels: true, title: p.title, ...aiFlags(ad, "facebook") };
-    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public", ...aiFlags(ad, "tiktok") };
+    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public", ...TIKTOK_DISCLOSURE, ...aiFlags(ad, "tiktok") };
     if (args.dry) {
       out.push({ dry: true, platform: p.platform, video: p.video, at: p.scheduled_for, caption, first_comment: body.firstComment?.comment });
       continue;
@@ -2266,7 +2271,7 @@ async function cmdRefile(log, ads) {
     if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: p.tag_source === "topic" ? p.tags : [...new Set([...(p.tags || []), ...youtubeKeywords(readJson(BANK, null))])].filter((t, i, l) => l.slice(0, i + 1).join(",").length <= 450), ...aiFlags(ad, "youtube") };
     if (p.platform === "instagram") body.instagramOptions = { shareReelsFeed: true, ...aiFlags(ad, "instagram") };
     if (p.platform === "facebook") body.faceBookOptions = { reels: true, title: p.title, ...aiFlags(ad, "facebook") };
-    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public", ...aiFlags(ad, "tiktok") };
+    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public", ...TIKTOK_DISCLOSURE, ...aiFlags(ad, "tiktok") };
     if (args.dry) { out.push({ dry: true, platform: p.platform, at: p.scheduled_for, from: p.video_url, to: mediaUrl }); continue; }
     const check = await api("POST", "/media/urlExists", { mediaUrl }, [p.platform]);
     if (check.status !== "success") throw new Error(`media URL not reachable: ${check.message || check.statusText}`);
