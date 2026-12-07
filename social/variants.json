@@ -2743,6 +2743,268 @@
    },
    "posts_count": 0,
    "results": []
+  },
+  {
+   "id": "the-essay-part-2--hook-he-says-you-copied",
+   "parent": "the-essay-part-2",
+   "parent_file": "brand/social/unspool-ad-the-essay-part-2.mp4",
+   "parent_sha256": "11aa9dcc50b6cfcaf7cceed04273b256a5bd30b29849f10f6608fc239944deac",
+   "change_type": "hook",
+   "made_at": "2026-12-07T10:09:18.942Z",
+   "status": "ready",
+   "hook_text": "Your best friend says YOU copied HIS essay",
+   "hook_id": "he-says-you-copied",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Your best friend says YOU copied HIS essay\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 501,
+    "font_px": 44,
+    "lines": [
+     "Your best friend says",
+     "YOU copied HIS essay"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/the-essay-part-2--hook-he-says-you-copied.mp4",
+   "duration_s": 19.713,
+   "size_bytes": 3184800,
+   "sha256": "31924cd565dbdefa76ec4bb1ccbbb045bd098065a77e2a25c250cf8f9033561e",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/bgH2xHgRJypcb8ixVNWYl.mp4",
+   "ayrshare_media_id": "bgH2xHgRJypcb8ixVNWYl",
+   "uploaded_at": "2026-12-07T10:09:40.454Z",
+   "expires_at": "2027-03-05T10:09:40.454Z",
+   "verified": {
+    "at": "2026-12-07T10:09:40.873Z",
+    "http": 200,
+    "bytes": 3184800,
+    "same_bytes": true,
+    "duration_s": 19.713,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "the-essay-part-2--hook-you-said-tell",
+   "parent": "the-essay-part-2",
+   "parent_file": "brand/social/unspool-ad-the-essay-part-2.mp4",
+   "parent_sha256": "11aa9dcc50b6cfcaf7cceed04273b256a5bd30b29849f10f6608fc239944deac",
+   "change_type": "hook",
+   "made_at": "2026-12-07T10:09:41.812Z",
+   "status": "ready",
+   "hook_text": "You all said tell the teacher. He flipped it on you.",
+   "hook_id": "you-said-tell",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"You all said tell the teacher. He flipped it on you.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 366,
+    "card_width_px": 539,
+    "font_px": 44,
+    "lines": [
+     "You all said tell the",
+     "teacher. He flipped it on",
+     "you."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/the-essay-part-2--hook-you-said-tell.mp4",
+   "duration_s": 19.713,
+   "size_bytes": 3174096,
+   "sha256": "d01159c7f737f11ddd4b2f89ee0f8ca888a94aef73c593f751a40071c74af2d2",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/SzkcKHouUHkB4V-Zhj52Z.mp4",
+   "ayrshare_media_id": "SzkcKHouUHkB4V-Zhj52Z",
+   "uploaded_at": "2026-12-07T10:10:00.646Z",
+   "expires_at": "2027-03-05T10:10:00.646Z",
+   "verified": {
+    "at": "2026-12-07T10:10:01.111Z",
+    "http": 200,
+    "bytes": 3174096,
+    "same_bytes": true,
+    "duration_s": 19.713,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "the-essay-part-2--hook-twelve-pages",
+   "parent": "the-essay-part-2",
+   "parent_file": "brand/social/unspool-ad-the-essay-part-2.mp4",
+   "parent_sha256": "11aa9dcc50b6cfcaf7cceed04273b256a5bd30b29849f10f6608fc239944deac",
+   "change_type": "hook",
+   "made_at": "2026-12-07T10:10:01.951Z",
+   "status": "ready",
+   "hook_text": "12 pages. One night. Explain it out loud tomorrow.",
+   "hook_id": "twelve-pages",
+   "hook_style": "curiosity",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"12 pages. One night. Explain it out loud tomorrow.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 366,
+    "card_width_px": 464,
+    "font_px": 44,
+    "lines": [
+     "12 pages. One night.",
+     "Explain it out loud",
+     "tomorrow."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/the-essay-part-2--hook-twelve-pages.mp4",
+   "duration_s": 19.713,
+   "size_bytes": 3181194,
+   "sha256": "7f89615439edf60bbba9ee9613983726fada79455983442b9d957478b1624dfe",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/m4jp6TUDFL8wMhXxWCRfD.mp4",
+   "ayrshare_media_id": "m4jp6TUDFL8wMhXxWCRfD",
+   "uploaded_at": "2026-12-07T10:10:29.469Z",
+   "expires_at": "2027-03-05T10:10:29.469Z",
+   "verified": {
+    "at": "2026-12-07T10:10:29.958Z",
+    "http": 200,
+    "bytes": 3181194,
+    "same_bytes": true,
+    "duration_s": 19.713,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "final-tomorrow--hook-zero-chapters",
+   "parent": "final-tomorrow",
+   "parent_file": "brand/social/unspool-ad-final-tomorrow.mp4",
+   "parent_sha256": "bb637717c4b5884bdca8dc1b8013cf26fd92a8b04e431274490de21f69421c0b",
+   "change_type": "hook",
+   "made_at": "2026-12-07T10:10:31.592Z",
+   "status": "ready",
+   "hook_text": "Final tomorrow. Zero chapters read.",
+   "hook_id": "zero-chapters",
+   "hook_style": "story",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"Final tomorrow. Zero chapters read.\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 478,
+    "font_px": 44,
+    "lines": [
+     "Final tomorrow. Zero",
+     "chapters read."
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/final-tomorrow--hook-zero-chapters.mp4",
+   "duration_s": 33.599,
+   "size_bytes": 4403062,
+   "sha256": "dd55e73e213137e0b0afc4afb6327ddede3d1049bec72632f01c40efce938481",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/MAVMWTd492LJcyMFkA5Q_.mp4",
+   "ayrshare_media_id": "MAVMWTd492LJcyMFkA5Q_",
+   "uploaded_at": "2026-12-07T10:10:56.085Z",
+   "expires_at": "2027-03-05T10:10:56.085Z",
+   "verified": {
+    "at": "2026-12-07T10:10:56.596Z",
+    "http": 200,
+    "bytes": 4403062,
+    "same_bytes": true,
+    "duration_s": 33.599,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
+  },
+  {
+   "id": "final-tomorrow--hook-64-pages",
+   "parent": "final-tomorrow",
+   "parent_file": "brand/social/unspool-ad-final-tomorrow.mp4",
+   "parent_sha256": "bb637717c4b5884bdca8dc1b8013cf26fd92a8b04e431274490de21f69421c0b",
+   "change_type": "hook",
+   "made_at": "2026-12-07T10:10:57.898Z",
+   "status": "ready",
+   "hook_text": "64 pages the night before the final?",
+   "hook_id": "64-pages",
+   "hook_style": "question",
+   "hook_seconds": 2.5,
+   "change": "on-screen hook \"64 pages the night before the final?\" for the first 2.5s",
+   "safe_zone": {
+    "card_top_px": 150,
+    "card_bottom_px": 304,
+    "card_width_px": 437,
+    "font_px": 44,
+    "lines": [
+     "64 pages the night",
+     "before the final?"
+    ],
+    "ok": true
+   },
+   "file_local": "/tmp/unspool-variants/final-tomorrow--hook-64-pages.mp4",
+   "duration_s": 33.599,
+   "size_bytes": 4408776,
+   "sha256": "1859081d32ae2d374cf193ab846320e1cf694f83b13f757697f74ae22696e9dd",
+   "local_check": {
+    "width": 720,
+    "height": 1280,
+    "video": "h264",
+    "audio": "aac",
+    "ok": true
+   },
+   "hosting": "ayrshare",
+   "media_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/afLVisLc1AeQUaMT9kFAA.mp4",
+   "ayrshare_media_id": "afLVisLc1AeQUaMT9kFAA",
+   "uploaded_at": "2026-12-07T10:11:23.318Z",
+   "expires_at": "2027-03-05T10:11:23.318Z",
+   "verified": {
+    "at": "2026-12-07T10:11:23.852Z",
+    "http": 200,
+    "bytes": 4408776,
+    "same_bytes": true,
+    "duration_s": 33.599,
+    "size": "720x1280",
+    "audio": "aac",
+    "full_decode": true,
+    "ok": true
+   }
   }
  ]
 }

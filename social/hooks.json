@@ -364,6 +364,61 @@
      "variant": "first-day-at-unspool--hook-how-one-slip"
     }
    ]
+  },
+  "the-essay-part-2": {
+   "payoff": "Opens on PREVIOUSLY and the poll, \"Most of you said: Tell the teacher.\" You tell her your best friend copied your essay; Jake stands and points: \"I wrote it. He copied me.\" The teacher: whoever wrote it explains it tomorrow, out loud. 11:47 PM, twelve pages, you put them into Unspool and learn every line. 7:58 AM Jake whispers \"Drop it, or we are done.\" Ends on the A/B choice: drop it or explain every page.",
+   "options": [
+    {
+     "id": "he-says-you-copied",
+     "text": "Your best friend says YOU copied HIS essay",
+     "based_on": "story hook; Jake stands and says \"I wrote it. He copied me.\" at 4.4 s",
+     "status": "testing",
+     "seconds": 2.5,
+     "style": "story",
+     "variant": "the-essay-part-2--hook-he-says-you-copied"
+    },
+    {
+     "id": "you-said-tell",
+     "text": "You all said tell the teacher. He flipped it on you.",
+     "based_on": "story continuation / you voted (our analytics); the ad opens on \"Most of you said: Tell the teacher\" and Jake turns it around at 4.4 s",
+     "status": "testing",
+     "seconds": 2.5,
+     "style": "story",
+     "variant": "the-essay-part-2--hook-you-said-tell"
+    },
+    {
+     "id": "twelve-pages",
+     "text": "12 pages. One night. Explain it out loud tomorrow.",
+     "based_on": "night-before trend; the teacher says explain it tomorrow (6.9 s), then 11:47 PM, twelve pages (9.3 s)",
+     "status": "testing",
+     "seconds": 2.5,
+     "style": "curiosity",
+     "variant": "the-essay-part-2--hook-twelve-pages"
+    }
+   ]
+  },
+  "final-tomorrow": {
+   "payoff": "\"Spool. My final is tomorrow.\" \"How ready are you?\" \"I have read zero chapters.\" Spool takes the notes: snap them or drop in the PDF (\"All sixty-four pages?!\"), every idea becomes a short narrated reel with captions, every reel ends with a quiz. \"So I just... scroll?\" \"Yes.\" \"Wait. I actually get photosynthesis now.\" Ends on unspool.cc.",
+   "options": [
+    {
+     "id": "zero-chapters",
+     "text": "Final tomorrow. Zero chapters read.",
+     "based_on": "night-before trend; his first two lines (0-4 s)",
+     "status": "testing",
+     "seconds": 2.5,
+     "style": "story",
+     "variant": "final-tomorrow--hook-zero-chapters"
+    },
+    {
+     "id": "64-pages",
+     "text": "64 pages the night before the final?",
+     "based_on": "question hook; \"All sixty-four pages?!\" then the reels and quiz steps",
+     "status": "testing",
+     "seconds": 2.5,
+     "style": "question",
+     "variant": "final-tomorrow--hook-64-pages"
+    }
+   ]
   }
  },
  "winning": []

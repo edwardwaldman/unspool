@@ -1664,7 +1664,9 @@ function cmdReport(log) {
   const latest = log.snapshots[snapDates[snapDates.length - 1]] || {};
   const weekAgoKey = snapDates.filter((d) => d <= tzParts(start).date).pop();
   const weekAgo = weekAgoKey ? log.snapshots[weekAgoKey] : null;
-  const rows = Object.keys(log.config.platforms).map((pl) => {
+  // platforms that are on (X is off by the owner's choice and isn't reported on)
+  const shown = Object.keys(log.config.platforms).filter((pl) => log.config.platforms[pl].enabled);
+  const rows = shown.map((pl) => {
     const w = week.filter((p) => p.platform === pl);
     const pv = prev.filter((p) => p.platform === pl);
     const ws = w.filter((p) => p.stats48h);
@@ -1684,11 +1686,12 @@ function cmdReport(log) {
       followers: f == null ? "n/a" : f0 == null ? `${f} (no snapshot a week ago)` : `${f} (${f - f0 >= 0 ? "+" : ""}${f - f0})`,
     };
   });
-  const scored = log.posts.filter((p) => typeof p.score === "number" && p.scored_at && new Date(p.scored_at) >= start);
+  // each post at 48 h where it has that score, else at its latest checkpoint that isn't lag-suspected (marked)
+  const scored = week.map((p) => (typeof p.score === "number" ? { p, score: p.score, at: "48h", ratios: p.score_ratios } : (() => { const ls = latestScore(p); return ls ? { p, score: ls.score, at: ls.checkpoint, ratios: p.checkpoints?.[ls.checkpoint]?.ratios } : null; })())).filter(Boolean);
   const sorted = [...scored].sort((a, b) => b.score - a.score);
-  const why = (p) => {
-    const r = Object.entries(p.score_ratios || {}).map(([k, v]) => `${k} ${v}x avg`).join(", ");
-    return `${p.platform} · ${p.video} · tested ${p.variable_tested}=${p.variant ?? "champion"} · score ${p.score} (${r || "no ratios"})${p.url ? ` · ${p.url}` : ""}`;
+  const why = ({ p, score, at, ratios }) => {
+    const r = Object.entries(ratios || {}).map(([k, v]) => `${k} ${v}x avg`).join(", ");
+    return `${p.platform} · ${p.variant_id || p.video} · tested ${p.variable_tested}=${p.variant ?? "champion"} · score ${score} at ${at}${at === "48h" ? "" : " (early)"} (${r || "no ratios"})${p.url ? ` · ${p.url}` : ""}`;
   };
   const top = sorted.slice(0, 3).map(why);
   const bottom = sorted.slice(-3).reverse().map(why);
@@ -1700,7 +1703,7 @@ function cmdReport(log) {
     });
   const needs = [];
   for (const e of log.escalations.filter((x) => !x.resolved)) needs.push(`Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url}`);
-  for (const [pl, c] of Object.entries(log.config.platforms)) if (!c.enabled) needs.push(`${pl} is off: ${c.disabled_reason || "disabled"}`);
+  for (const [pl, c] of Object.entries(log.config.platforms)) if (!c.enabled && !c.owner_off && pl !== "twitter") needs.push(`${pl} is off: ${c.disabled_reason || "disabled"}`);
   if (String(log.config.platforms.instagram.link_type || "").startsWith("Instagram Login"))
     needs.push("Instagram is still linked with Instagram Login (Ayrshare code 514 on the music check; hashtag search answers 380), so the Instagram tag bank can't be built from real Reels. Fix: in Ayrshare > Social Accounts, unlink Instagram, open the gear on the Instagram card and turn Instagram Login OFF, then link again and pick the Unspool Facebook Page (the Page must be linked to @unspoolcc in Meta Business Suite).");
   for (const d of (log.decisions || []).filter((x) => x.needs_owner && new Date(x.at) >= start)) needs.push(`${d.decision}: ${d.why}`);
@@ -1717,7 +1720,8 @@ function cmdReport(log) {
   const rankBottom = rk ? rk.tested.slice(Math.max(half, rk.tested.length - 10)).reverse().map(rline) : [];
   const retired = rk ? rk.tested.filter((r) => r.tier === "retired").map((r) => r.ad) : [];
   const metricNames = ["views", "watch", "likes", "comments", "shares", "saves", "follows", "follower_history"];
-  const measuredTable = `<table border="1" cellpadding="5" style="border-collapse:collapse;font-size:12px"><tr><th>Metric</th>${Object.keys(MEASURED).map((p) => `<th>${p}</th>`).join("")}</tr>${metricNames.map((m) => `<tr><td>${m}</td>${Object.keys(MEASURED).map((p) => `<td>${esc(MEASURED[p][m])}</td>`).join("")}</tr>`).join("")}<tr><td><b>what would fix the gaps</b></td>${Object.keys(MEASURED).map((p) => `<td>${esc(MEASURED_FIX[p])}</td>`).join("")}</tr></table>`;
+  const mp = Object.keys(MEASURED).filter((p) => shown.includes(p));
+  const measuredTable = `<table border="1" cellpadding="5" style="border-collapse:collapse;font-size:12px"><tr><th>Metric</th>${mp.map((p) => `<th>${p}</th>`).join("")}</tr>${metricNames.map((m) => `<tr><td>${m}</td>${mp.map((p) => `<td>${esc(MEASURED[p][m])}</td>`).join("")}</tr>`).join("")}<tr><td><b>what would fix the gaps</b></td>${mp.map((p) => `<td>${esc(MEASURED_FIX[p])}</td>`).join("")}</tr></table>`;
   const bankNow = readJson(BANK, {});
   const tagLines = ["tiktok", "youtube", "instagram"].map((pl) => {
     const b = bankNow.platforms?.[pl];
@@ -1861,7 +1865,10 @@ function cmdDaily(log, ads) {
   const recent = log.posts.filter((p) => p.status === "posted" && p.scheduled_for && hoursAgo(p.scheduled_for) <= 72).map((p) => ({ p, s: latestScore(p) }));
   const scored = recent.filter((x) => x.s).sort((a, b) => b.s.score - a.s.score);
   const weak = log.config.weak_score || 0.7;
-  const line = ({ p, s }) => `${p.platform} · ${name(p)} [${fmtOf(p)}] · ${s.views ?? "?"} views at ${s.checkpoint} · ${s.score}x the account average${p.url ? ` · ${p.url}` : ""}`;
+  // an account that usually gets under 50 views a post (the Facebook Page so far) shows big multiples on small numbers
+  const usual = Object.fromEntries(pls.map((pl) => { const v = [...(log.history_posts || []).filter((h) => h.platform === pl).map((h) => h.metrics?.views), ...log.posts.filter((p) => p.platform === pl).map((p) => p.stats48h?.views)].filter((x) => typeof x === "number").sort((a, b) => a - b); return [pl, v.length ? v[Math.floor(v.length / 2)] : null]; }));
+  const small = (pl) => (usual[pl] !== null && usual[pl] < 50 ? ` (small account: ${pl} usually gets ${usual[pl]} views a post)` : "");
+  const line = ({ p, s }) => `${p.platform} · ${name(p)} [${fmtOf(p)}] · ${s.views ?? "?"} views at ${s.checkpoint} · ${s.score}x the account average${small(p.platform)}${p.url ? ` · ${p.url}` : ""}`;
   const worked = scored.filter((x) => x.s.score >= 1).slice(0, 6).map(line);
   const didnt = scored.filter((x) => x.s.score < weak).reverse().slice(0, 6).map(line);
   const early = recent.filter((x) => !x.s).length;
