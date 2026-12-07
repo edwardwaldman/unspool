@@ -306,7 +306,12 @@
     ],
     "why": "the owner's own video: \"post this video\" (owner, 2026-12-07)",
     "added_at": "2026-12-07T05:12:22.542Z",
-    "done": {}
+    "done": {
+     "tiktok": "fGL06fISj6eu0hnjiBCJ",
+     "instagram": "RTGk8vsc17GPNIg8tf5w",
+     "youtube": "fYImrsNePp5eRkVXxlEp",
+     "facebook": "H7K3iZr8P5B2oZyYNkEM"
+    }
    }
   ]
  },
@@ -2905,6 +2910,162 @@
      "baseline": "account history: 3 earlier posts (lifetime numbers) + 1 of ours at 6h"
     }
    }
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "tiktok",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-07T11:30:00Z",
+   "video": "good-better-best",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2b24e26f691ce195307cbc3c5ee3ddef84420c07/brand/social/unspool-ad-good-better-best.mp4",
+   "caption": "good, better, best: study edition 📚 study spots, study sounds and the best way to learn a chapter (snap a page, get reels). turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: \"post this video\" (owner, 2026-12-07)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "fGL06fISj6eu0hnjiBCJ",
+   "created_at": "2026-12-07T05:13:14.550Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "instagram",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-07T11:30:00Z",
+   "video": "good-better-best",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2b24e26f691ce195307cbc3c5ee3ddef84420c07/brand/social/unspool-ad-good-better-best.mp4",
+   "caption": "good, better, best: study edition 📚 study spots, study sounds and the best way to learn a chapter (snap a page, get reels). turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: \"post this video\" (owner, 2026-12-07)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "RTGk8vsc17GPNIg8tf5w",
+   "created_at": "2026-12-07T05:13:15.802Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "youtube",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-07T11:30:00Z",
+   "video": "good-better-best",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2b24e26f691ce195307cbc3c5ee3ddef84420c07/brand/social/unspool-ad-good-better-best.mp4",
+   "caption": "good, better, best: study edition 📚 study spots, study sounds and the best way to learn a chapter (snap a page, get reels).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "Good, Better, Best: Study Edition",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: \"post this video\" (owner, 2026-12-07)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "fYImrsNePp5eRkVXxlEp",
+   "created_at": "2026-12-07T05:13:16.268Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "facebook",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-07T11:30:00Z",
+   "video": "good-better-best",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2b24e26f691ce195307cbc3c5ee3ddef84420c07/brand/social/unspool-ad-good-better-best.mp4",
+   "caption": "good, better, best: study edition 📚 study spots, study sounds and the best way to learn a chapter (snap a page, get reels).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "good, better, best: study edition 📚 study spots, study sounds and the best way to learn a chapt",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: \"post this video\" (owner, 2026-12-07)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "H7K3iZr8P5B2oZyYNkEM",
+   "created_at": "2026-12-07T05:13:17.076Z"
   }
  ],
  "comments": {
@@ -3711,6 +3872,10 @@
   {
    "at": "2026-12-07T03:34:18.739Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-07T05:13:12.875Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
