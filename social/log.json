@@ -95,7 +95,7 @@
    },
    "youtube": {
     "enabled": true,
-    "per_day": 6,
+    "per_day": 3,
     "default_slots": [
      "06:30",
      "09:30",
@@ -125,7 +125,9 @@
      "why": "YouTube, 2026-12-06: Shorts got 600-1,200 views within hours whatever the format (story 1,193 and 624, explainer 1,211, product demo 885; teen-sleep-clock the outlier at 11), but the story parts drew the comments (9 and 4 against 0-3). Two story slots a day."
     },
     "no_repeats": true,
-    "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever."
+    "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
+    "spam_guard_at": "2026-12-07T23:57:00.782Z",
+    "spam_guard_until": "2026-12-10T23:57:00.782Z"
    },
    "facebook": {
     "enabled": true,
@@ -189,7 +191,7 @@
    "top": 0.6,
    "untested": 0.25,
    "experiment": 0.15,
-   "note": "On since 2026-12-06 (owner said go). Since the owner asked to post every kind of ad each day (2026-12-06), lineup is on: each platform day is a proven top-third ad, a story-series part or trend explainer, and an experiment (a story/curiosity hook variant, else an untested ad from our best format), no format twice where avoidable; the top/untested/experiment shares are used only when lineup is off. The same file never runs twice on a platform within 14 days; a top ad may return after 10 days as a new variant.",
+   "note": "On since 2026-12-06 (owner said go). Since the owner asked to post every kind of ad each day (2026-12-06), lineup is on: each platform day is a proven top-third ad, a story-series part or trend explainer, and an experiment (a story/curiosity hook variant, else an untested ad from our best format), no format twice where avoidable; the top/untested/experiment shares are used only when lineup is off. No reposts (config.no_repeats, the owner, 2026-12-07): each ad, its hook variants and its family go up once per account, ever.",
    "lineup": true
   },
   "slot_groups": {
@@ -349,14 +351,13 @@
     "why": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
     "added_at": "2026-12-07T16:00:43.600Z",
     "done": {
-     "instagram": "RsuLFlNRXV9lPJOBh2AC",
-     "youtube": "rsJeQag1ZDljLYb1Ykbj"
+     "instagram": "RsuLFlNRXV9lPJOBh2AC"
     }
    }
   ],
   "no_repeats": {
    "on": true,
-   "since": "2026-12-07T23:50:00Z",
+   "since": "2026-12-07T23:45:00Z",
    "why": "The owner, 2026-12-07: \"Yes no more reposts form now on make that a rule\". Every platform: an ad goes up once per account, ever; no second upload, no hook variant of a video the account already posted, nothing from the same family. Hand posts (history_posts, manual_history) count. Instagram story reels did about 12x our usual views (n=3), but only 3 story ads were still new to Instagram, and reposting the old ones is the duplicate pattern the platforms rank down."
   }
  },
@@ -2104,6 +2105,33 @@
       "follows": 0
      },
      "baseline": "account history: 25 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T23:56:53.088Z",
+     "age_h": 26.9,
+     "metrics": {
+      "views": 265,
+      "watch": 0.1197,
+      "avg_watch_s": 11.59,
+      "likes": 2,
+      "comments": 13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 248,
+      "duration_s": 26.611
+     },
+     "score": 1.054,
+     "ratios": {
+      "views": 0.44,
+      "watch": 2.05,
+      "likes": 0.11,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 25 earlier posts (lifetime numbers) + 3 of ours at 24h"
     }
    }
   },
@@ -2692,6 +2720,30 @@
       "saves": 0
      },
      "baseline": "account history: 15 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T23:56:54.251Z",
+     "age_h": 27.4,
+     "metrics": {
+      "views": 180,
+      "watch": 6.44,
+      "avg_watch_s": 6.44,
+      "likes": 0,
+      "comments": 1,
+      "shares": 1,
+      "saves": 0,
+      "reach": 154
+     },
+     "score": 0.402,
+     "ratios": {
+      "views": 0.38,
+      "watch": 0.82,
+      "likes": 0,
+      "comments": 0.62,
+      "shares": 0.22,
+      "saves": 0
+     },
+     "baseline": "account history: 15 earlier posts (lifetime numbers) + 3 of ours at 24h"
     }
    }
   },
@@ -2854,6 +2906,30 @@
       "follows": 0
      },
      "baseline": "account history: 2 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T23:56:54.727Z",
+     "age_h": 27.4,
+     "metrics": {
+      "views": 38,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.032,
+     "ratios": {
+      "views": 0.04,
+      "watch": 0,
+      "likes": 0,
+      "comments": 0.19,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 2 earlier posts (lifetime numbers) + 3 of ours at 24h"
     }
    }
   },
@@ -3003,6 +3079,27 @@
       "comments": 2
      },
      "baseline": "account history: 3 earlier posts (lifetime numbers) + 3 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T23:56:54.849Z",
+     "age_h": 26.4,
+     "metrics": {
+      "views": 217,
+      "watch": 19.002325581395347,
+      "avg_watch_s": 19.002325581395347,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 192
+     },
+     "score": 2.896,
+     "ratios": {
+      "views": 5,
+      "watch": 1.64,
+      "likes": 0,
+      "comments": 2
+     },
+     "baseline": "account history: 3 earlier posts (lifetime numbers) + 3 of ours at 24h"
     }
    }
   },
@@ -3784,9 +3881,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "JkdsKy5ZdgxtD0CV9Ohd",
-   "created_at": "2026-12-07T06:01:06.976Z"
+   "created_at": "2026-12-07T06:01:06.976Z",
+   "posted_at": "2026-12-07T21:00:00Z",
+   "social_id": "18123942119082355",
+   "url": "https://www.instagram.com/reel/DgqWdO2Racv/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3797,7 +3898,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/48b7fb0185b058a88db80bd2b02b9da111abe7ea/brand/social/unspool-ad-highlight-the-important-parts.mp4",
-   "caption": "exam tip nobody tells you: highlight the important parts 💛 (or snap the page and get reels that actually explain it).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "caption": "exam tip nobody tells you: highlight the important parts 💛 (or snap the page and get reels that actually explain it).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-up1ftpwb\n\n#studytips #study #studymotivation #studentlife",
    "title": "Exam Tip Nobody Tells You",
    "tags": [
     "studytips",
@@ -3821,11 +3922,17 @@
    "bucket_pool": "new ad the owner approved: post it on Monday 2026-12-07 (owner: \"set these up to post for tmrw\")",
    "format": "relatable-rant",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-up1ftpwb",
+   "link": "https://unspool.cc/go?utm_source=youtube-up1ftpwb",
+   "status": "posted",
    "ayrshare_id": "uP1ftPwBjJXYI9jCcDoS",
-   "created_at": "2026-12-07T06:01:10.087Z"
+   "created_at": "2026-12-07T06:01:10.087Z",
+   "posted_at": "2026-12-07T21:00:00Z",
+   "social_id": "aw8u3Mj81Es",
+   "url": "https://youtu.be/aw8u3Mj81Es",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-07T23:56:51.395Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3862,9 +3969,13 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "XKIOMfwduAuQoR4uN34s",
-   "created_at": "2026-12-07T06:01:11.293Z"
+   "created_at": "2026-12-07T06:01:11.293Z",
+   "posted_at": "2026-12-07T21:00:00Z",
+   "social_id": "1088757454189147",
+   "url": "https://www.facebook.com/reel/1088757454189147",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3908,7 +4019,35 @@
    "posted_at": "2026-12-07T14:30:00Z",
    "social_id": "7716569772355341581",
    "url": "https://www.tiktok.com/@unspoolccads/video/7716569772355341581",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T23:56:56.234Z",
+     "age_h": 9.4,
+     "metrics": {
+      "views": 6,
+      "watch": 0.1667,
+      "avg_watch_s": 8.06,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 24.405
+     },
+     "score": 0.584,
+     "ratios": {
+      "views": 0.04,
+      "watch": 2.7,
+      "likes": 0,
+      "comments": 0.33,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 8 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -4035,7 +4174,35 @@
    "posted_at": "2026-12-07T17:30:00Z",
    "social_id": "7716616180441599245",
    "url": "https://www.tiktok.com/@unspoolccads/video/7716616180441599245",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T23:56:57.324Z",
+     "age_h": 6.4,
+     "metrics": {
+      "views": 4,
+      "watch": 0,
+      "avg_watch_s": 2.67,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 17.532
+     },
+     "score": 0.041,
+     "ratios": {
+      "views": 0.02,
+      "watch": 0,
+      "likes": 0,
+      "comments": 0.33,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 8 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -4122,7 +4289,28 @@
    "url": "https://youtu.be/_OYNyP2t_Ts",
    "link_tries": 1,
    "link_tagged_at": "2026-12-07T18:11:17.932Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T23:56:57.976Z",
+     "age_h": 6.9,
+     "metrics": {
+      "views": 2,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.074,
+     "ratios": {
+      "views": 0,
+      "comments": 0.29
+     },
+     "baseline": "rolling: our last 7 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -4167,7 +4355,28 @@
    "url": "https://youtu.be/gNKbuHeji0s",
    "link_tries": 1,
    "link_tagged_at": "2026-12-07T18:11:19.341Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T23:56:58.503Z",
+     "age_h": 9.4,
+     "metrics": {
+      "views": 1,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.074,
+     "ratios": {
+      "views": 0,
+      "comments": 0.29
+     },
+     "baseline": "rolling: our last 7 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -4297,7 +4506,32 @@
    "posted_at": "2026-12-07T17:30:00Z",
    "social_id": "18137886920494901",
    "url": "https://www.instagram.com/reel/Dgp-WifPcs2/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T23:56:59.609Z",
+     "age_h": 6.4,
+     "metrics": {
+      "views": 1410,
+      "watch": 11.917,
+      "avg_watch_s": 11.917,
+      "likes": 13,
+      "comments": 7,
+      "shares": 0,
+      "saves": 1,
+      "reach": 1106
+     },
+     "score": 1.515,
+     "ratios": {
+      "views": 1.7,
+      "watch": 1.32,
+      "likes": 3.12,
+      "comments": 1.56,
+      "shares": 0,
+      "saves": 1.2
+     },
+     "baseline": "rolling: our last 6 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -4425,7 +4659,29 @@
    "posted_at": "2026-12-07T14:00:00Z",
    "social_id": "1701206614676029",
    "url": "https://www.facebook.com/reel/1701206614676029",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T23:57:00.776Z",
+     "age_h": 9.9,
+     "metrics": {
+      "views": 127,
+      "watch": 16.68213157894737,
+      "avg_watch_s": 16.68213157894737,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 109
+     },
+     "score": 0.898,
+     "ratios": {
+      "views": 0.95,
+      "watch": 1.23,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 6 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -4632,11 +4888,13 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "replan": "trend-explainer is weak on youtube (0.58x the account average over its 3 posts in the last 36 h; weak is under 0.7x); story-series is weak on youtube (0.63x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
    "ayrshare_id": "rsJeQag1ZDljLYb1Ykbj",
    "created_at": "2026-12-07T18:12:56.036Z",
-   "replaces": "uPYeddguWZbwa6LBuAME"
+   "replaces": "uPYeddguWZbwa6LBuAME",
+   "deleted_at": "2026-12-07T23:57:00.880Z",
+   "deleted_why": "spam guard on until 2026-12-10T23:57:00.782Z: youtube held at 3 a day"
   },
   {
    "plan_date": "2026-12-07",
@@ -5105,6 +5363,22 @@
     "action": "ignored",
     "reason": "one account posted 'C' 11 times in 16 s (not a poll option)",
     "at": "2026-12-06T14:40:06Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18123236065772650",
+    "action": "replied",
+    "reply": "no looking back 😤",
+    "at": "2026-12-07T23:41:06Z",
+    "note": "sent by the 6:38 pm ET comment check, whose push was refused; logged here so nobody answers twice"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17999066076025144",
+    "action": "replied",
+    "reply": "B gang rise 🚶",
+    "at": "2026-12-07T23:41:08Z",
+    "note": "sent by the 6:38 pm ET comment check, whose push was refused; logged here so nobody answers twice"
    }
   ]
  },
@@ -5715,6 +5989,14 @@
   {
    "at": "2026-12-07T23:44:12.560Z",
    "command": "cancel"
+  },
+  {
+   "at": "2026-12-07T23:56:50.089Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-07T23:56:51.497Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
@@ -7144,10 +7426,11 @@
    "needs_owner": true
   },
   {
-   "at": "2026-12-07T23:50:00Z",
+   "at": "2026-12-07T23:45:00Z",
    "why": "The owner, 2026-12-07: \"Yes no more reposts form now on make that a rule\". Every platform: an ad goes up once per account, ever; no second upload, no hook variant of a video the account already posted, nothing from the same family. Hand posts (history_posts, manual_history) count. Instagram story reels did about 12x our usual views (n=3), but only 3 story ads were still new to Instagram, and reposting the old ones is the duplicate pattern the platforms rank down.",
    "decision": "No reposts on any platform (config.no_repeats.on). Instagram and Facebook move from the 14-day rule to once per account, ever, like TikTok and YouTube.",
-   "by_owner": true
+   "by_owner": true,
+   "kind": "rule"
   },
   {
    "at": "2026-12-07T23:44:12.104Z",
@@ -7166,6 +7449,22 @@
    "kind": "post",
    "decision": "cancelled youtube first-day-at-unspool at 2026-12-08T02:30:00Z",
    "why": "repost: owner rule 2026-12-07, no reposts on any platform (a hook variant of a video this account already posted)"
+  },
+  {
+   "at": "2026-12-07T23:57:00.782Z",
+   "kind": "volume",
+   "platform": "youtube",
+   "decision": "spam guard: youtube cut from 6 to 3 a day for 72 h",
+   "why": "2 of the last 3 posts were held back at 6 h (2, 1, 1137 views; held back is 54 or fewer, the usual is 1084)",
+   "needs_owner": true
+  },
+  {
+   "at": "2026-12-07T23:57:00.880Z",
+   "kind": "volume",
+   "platform": "youtube",
+   "decision": "spam guard: cancelled 1 scheduled youtube post(s) on 2026-12-07 to stay at 3 that day (slime-asmr)",
+   "why": "the guard is on until 2026-12-10T23:57:00.782Z; queued ads among them wait in the queue",
+   "needs_owner": true
   }
  ],
  "breakouts": [

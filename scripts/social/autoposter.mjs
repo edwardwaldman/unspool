@@ -798,6 +798,9 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       results.push({ platform, skipped: "no breakout to push" });
       continue;
     }
+    if (!breakoutsOnly && !opts.refill && picks.length < need && noRepeatsOn(log, platform)) {
+      results.push({ platform, short: `${need - picks.length} of ${need} not planned on ${date}: no ads left that this account hasn't had (no reposts). New ads needed, new story parts first.` });
+    }
     const videos = picks.map((x) => x.ad);
     const champ = champion(log, platform);
     const scored = log.posts.filter((p) => p.platform === platform && typeof p.score === "number").length;
@@ -1410,6 +1413,12 @@ function runway(log, ads) {
   return out;
 }
 
+// Platforms close to running out of ads they haven't had (no reposts): lines for the owner's "needs you" lists.
+function runwayNeeds(log, ads) {
+  return Object.entries(runway(log, ads)).filter(([, x]) => x.enabled && x.no_repeats && x.days_of_fresh <= 3)
+    .map(([pl, x]) => `${pl}: ${x.fresh_ads ? `only ${x.days_of_fresh} days of new ads left at ${x.per_day}/day` : "no new ads left, so nothing new is planned there"} (no reposts). New ads needed, new story parts first.`);
+}
+
 // Posts on Ayrshare made by another run of this script whose log.json was never saved (e.g. a scheduled session that
 // couldn't push) are added to the log, so they're tracked and counted and nothing is planned twice. Ours carry
 // notes "autoposter <ad or variant id> <variable>=<value>".
@@ -1755,6 +1764,7 @@ function cmdReport(log) {
   const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
   if (ta.some((t) => !t.approved && t.batch === 1)) needs.push(`New trend ads waiting for your approval: ${ta.filter((t) => !t.approved && t.batch === 1).map((t) => t.ad).join(", ")} (reply "approve" in the session or in the scheduled task's prompt).`);
   for (const p of failed) needs.push(`Failed post ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`);
+  needs.push(...runwayNeeds(log, readJson(ADS, { ads: [] }).ads || []));
   const bankAge = readJson(BANK, {}).checked_on;
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const rk = readJson(RANKING, null);
@@ -1939,6 +1949,7 @@ function cmdDaily(log, ads) {
     ...stuck.map((p) => `TikTok hasn't published ${name(p)} (${p.slot} ${p.plan_date}) after 2+ hours: check the TikTok app's inbox and drafts`),
     ...(log.escalations || []).filter((e) => !e.resolved).map((e) => `Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url || ""}`),
     ...(log.decisions || []).filter((d) => d.needs_owner && new Date(d.at) >= since).map((d) => `${d.decision}: ${d.why}`),
+    ...runwayNeeds(log, ads),
   ];
   const sections = [
     ["Posted", [`Yesterday (${yesterday}): ${yLive} posts went out${yc.map(([pl, c]) => ` · ${pl} ${c.live}${c.failed ? ` (${c.failed} failed)` : ""}${c.waiting ? ` (+${c.waiting} still waiting)` : ""}`).join("")}.`, `Today (${date}): ${todayPosts.length} planned${pls.map((pl) => ` · ${pl} ${todayPosts.filter((p) => p.platform === pl).length}`).join("")}.`]],
@@ -2149,9 +2160,13 @@ async function cmdReplan(log, bank, allAds, ranking) {
       if (out.length >= MAX_SWAPS) break;
       out.push({ p, why: `${fmtOf(p)} is weak on ${platform} (${health[fmtOf(p)].evidence}; weak is under ${weak}x)` });
     }
+    // the same test the planner uses: under no reposts a breakout this account already had (or one of its family) can't
+    // go, so no post is cancelled to make room for it
+    const allowedHere = repeatFilter(log, platform, allAds);
     const pushable = (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && b.platform !== platform && !(b.pushed || []).includes(platform)).filter((b) => {
       const a = adById[b.ad];
-      if (!a || today.some((p) => p.video === a.id)) return false;
+      if (!a || today.some((p) => p.video === a.id) || !allowedHere(a)) return false;
+      if (noRepeatsOn(log, platform)) return true;
       return !postedRecently(log, platform, a.id, cfg.repost_cooldown_days) || usableVariants(log, platform, variants, a.id).length > 0;
     });
     if (pushable.length && !out.length) {

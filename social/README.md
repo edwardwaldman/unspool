@@ -137,8 +137,8 @@ and anything else from the same family (the -long or -angry cuts of a story). Ol
   owner chose new parts over reposting old ones.
 
 When a platform runs out of ads it hasn't had, the planner posts fewer that day rather than repeat one (`runway` shows
-how many days of new ads each platform has left). The fix is new ads, not reposts. The 14-day and 10-day variant rules
-below only matter if the owner ever turns no-reposts off.
+how many days of new ads each platform has left). The fix is new ads, not reposts. The older 14-day file and 10-day variant windows
+(`config.repost_cooldown_days`, `top_variant_after_days`) only matter if the owner ever turns no-reposts off.
 
 ## Which ad gets posted
 
