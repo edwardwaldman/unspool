@@ -686,7 +686,7 @@ export async function processDocument(documentId: string) {
     const savedQuick = quickEarly ? await quickEarly.quickCommitted() : false;
     if (head && !savedQuick) lead.draft = head.draft;
     // The quick pass hadn't written reel 1 by now (still going, too thin, failed): reel 1 waits for the full plan.
-    else if (lead.quick) logTiming(documentId, "quick_missed", Date.now() - lead.quick.startedAt, `state=${lead.quick.state()}`);
+    else if (!head && lead.quick) logTiming(documentId, "quick_missed", Date.now() - lead.quick.startedAt, `state=${lead.quick.state()}`);
     let kept = Boolean(head);
     t0 = Date.now();
     const report = plannerNote(flags) ? callTiming(documentId, "call_plan", { note: plannerNote(flags) }) : callTiming(documentId, "call_plan");
