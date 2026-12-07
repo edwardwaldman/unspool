@@ -4567,6 +4567,13 @@
    "kind": "volume",
    "decision": "more posts a day: YouTube 4 -> 5 (max 6), Instagram 3 -> 4 (max 5), Facebook 3 -> 4 (max 5); TikTok held at 5 (max 6); new spam guard drops a platform to TikTok 3 / YouTube 3 / Instagram 2 / Facebook 2 for 72 h when posts stop being seen",
    "why": "the owner: \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". YouTube's spam policy has no upload count, only repetitive content; Instagram has no set number; TikTok is already above its reported 1-4 a day guidance and has 12 days of fresh content at 5 a day. Every platform still covers the 14-day no-repeat rule at the new counts."
+  },
+  {
+   "at": "2026-12-07T00:38:29.754Z",
+   "kind": "ad",
+   "decision": "every-students-problem is the owner's AI video (\"the AI kid reel\"): marked ai_generated, so new posts of it carry YouTube's altered or synthetic content disclosure and TikTok's AI-generated label. Not posted again: it went live on YouTube on 2026-12-06 at 14:10 ET (https://youtu.be/PiN1HGGonzE, public)",
+   "why": "the owner: \"Put the ai kid real on YouTube too\"; the file they uploaded is byte-identical to the one posted on 2026-12-06. Ayrshare cannot add the disclosure to a video already published; the owner can set it in YouTube Studio",
+   "needs_owner": true
   }
  ],
  "breakouts": [

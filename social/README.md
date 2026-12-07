@@ -47,6 +47,11 @@ noted", "thanks for watching", poll rules or links (unless someone asks where to
 comments that word: those comments carry `keyword_ask` and always get a reply, a few fresh casual words ending in its
 `link` ("say less 👉 unspool.cc"; the tagged /go link on YouTube and Facebook). Commit `social/` after every run.
 
+An AI-made video (ads.json `ai_generated: true`, e.g. the owner's "AI kid reel", Every Student's Problem) carries each
+platform's own AI label when it is posted, retagged or refiled: YouTube's altered or synthetic content disclosure
+(`youTubeOptions.containsSyntheticMedia`) and TikTok's "Creator labeled as AI-generated" (`tikTokOptions.isAIGenerated`).
+Both can only be set when a post is created; on a video already live, the owner sets YouTube's in YouTube Studio.
+
 ## Volume and timing
 
 Per day (the owner, 2026-12-06: "be more aggressive with posting but don't do it too much that we risk getting shadow

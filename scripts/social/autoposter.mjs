@@ -66,6 +66,11 @@ const BENEFIT_HOOK = "study it in reels, not pages 📚";
 // TikTok and Instagram captions can't hold a clickable link, so they keep the plain "unspool.cc" text.
 const LINK_PLATFORMS = new Set(["youtube", "facebook", "linkedin", "twitter"]);
 const goLink = (platform, ayrshareId) => `${SITE}/go?utm_source=${platform}${ayrshareId ? "-" + ayrshareId.slice(0, 8).toLowerCase() : ""}`;
+// AI-made videos (ads.json ai_generated: true) carry each platform's own AI label: YouTube's "altered or synthetic
+// content" disclosure (youTubeOptions.containsSyntheticMedia) and TikTok's "Creator labeled as AI-generated"
+// (tikTokOptions.isAIGenerated). Both can only be set when a post is created; YouTube's can be changed later in
+// YouTube Studio. Neither label affects reach, per YouTube and TikTok.
+const aiFlags = (ad, platform) => (!ad?.ai_generated ? {} : platform === "youtube" ? { containsSyntheticMedia: true } : platform === "tiktok" ? { isAIGenerated: true } : {});
 // The first comment: a series part asks for the next part's vote (owner, 2026-12-06), everything else points to the site.
 // The poll comment carries no link (the owner, 2026-12-06: a link in brackets read like a bot, and YouTube took the ")"
 // into the URL so it broke); the caption or description already has the link.
@@ -816,11 +821,11 @@ async function cmdPlan(log, bank, allAds, ranking) {
       if (platform === "youtube") {
         const ytTags = [...new Set(source === "topic" ? tags : [...tags, ...youtubeKeywords(bank)])]; // study keywords only on study ads
         while (ytTags.join(",").length > 450) ytTags.pop(); // YouTube allows 500 characters of tags
-        body.youTubeOptions = { title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: ytTags };
+        body.youTubeOptions = { title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: ytTags, ...aiFlags(ad, "youtube") };
       }
       if (platform === "instagram") body.instagramOptions = { shareReelsFeed: true };
       if (platform === "facebook") body.faceBookOptions = { reels: true, title };
-      if (platform === "tiktok") body.tikTokOptions = { visibility: "public" };
+      if (platform === "tiktok") body.tikTokOptions = { visibility: "public", ...aiFlags(ad, "tiktok") };
       const entry = {
         plan_date: date,
         platform,
@@ -1829,10 +1834,10 @@ async function cmdRetag(log, ads) {
     const caption = p.caption.slice(0, -oldLine.length) + tags.map((t) => "#" + t).join(" ");
     const body = { post: caption, platforms: [p.platform], mediaUrls: [p.video_url], scheduleDate: p.scheduled_for, idempotencyKey: `unspool-retag-${p.ayrshare_id}`, notes: `autoposter retag ${p.variant_id || p.video}` };
     if (p.platform !== "twitter") body.firstComment = { comment: firstComment(p.platform, ad) };
-    if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags };
+    if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags, ...aiFlags(ad, "youtube") };
     if (p.platform === "instagram") body.instagramOptions = { shareReelsFeed: true };
     if (p.platform === "facebook") body.faceBookOptions = { reels: true, title: p.title };
-    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public" };
+    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public", ...aiFlags(ad, "tiktok") };
     if (args.dry) {
       out.push({ dry: true, platform: p.platform, video: p.video, at: p.scheduled_for, caption, first_comment: body.firstComment?.comment });
       continue;
@@ -1873,10 +1878,10 @@ async function cmdRefile(log, ads) {
     if (new Date(p.scheduled_for).getTime() < Date.now() + 20 * 60000) { out.push({ platform: p.platform, at: p.scheduled_for, skipped: "goes out within 20 minutes" }); continue; }
     const body = { post: p.caption, platforms: [p.platform], mediaUrls: [mediaUrl], scheduleDate: p.scheduled_for, idempotencyKey: `unspool-refile-${p.ayrshare_id}`, notes: `autoposter refile ${ad.id}` };
     if (p.platform !== "twitter") body.firstComment = { comment: firstComment(p.platform, ad) };
-    if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: p.tag_source === "topic" ? p.tags : [...new Set([...(p.tags || []), ...youtubeKeywords(readJson(BANK, null))])].filter((t, i, l) => l.slice(0, i + 1).join(",").length <= 450) };
+    if (p.platform === "youtube") body.youTubeOptions = { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, tags: p.tag_source === "topic" ? p.tags : [...new Set([...(p.tags || []), ...youtubeKeywords(readJson(BANK, null))])].filter((t, i, l) => l.slice(0, i + 1).join(",").length <= 450), ...aiFlags(ad, "youtube") };
     if (p.platform === "instagram") body.instagramOptions = { shareReelsFeed: true };
     if (p.platform === "facebook") body.faceBookOptions = { reels: true, title: p.title };
-    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public" };
+    if (p.platform === "tiktok") body.tikTokOptions = { visibility: "public", ...aiFlags(ad, "tiktok") };
     if (args.dry) { out.push({ dry: true, platform: p.platform, at: p.scheduled_for, from: p.video_url, to: mediaUrl }); continue; }
     const check = await api("POST", "/media/urlExists", { mediaUrl }, [p.platform]);
     if (check.status !== "success") throw new Error(`media URL not reachable: ${check.message || check.statusText}`);
