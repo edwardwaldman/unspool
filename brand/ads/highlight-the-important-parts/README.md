@@ -1,7 +1,8 @@
 # Highlight the important parts (AI student, deadpan tip)
 
-22.3 s, 1080x1920. Output: `brand/social/unspool-ad-highlight-the-important-parts.mp4`. Made 2026-12-07 for the owner to
-review; not in `social/ads.json` yet, so the planner won't post it until it's added.
+21.4 s, 1080x1920. Output: `brand/social/unspool-ad-highlight-the-important-parts.mp4`. Made 2026-12-07 for the owner to
+review; not in `social/ads.json` yet, so the planner won't post it until it's added. Re-cut the same day (the owner:
+"make it get to the painting quicker"): the roller now lands on the book at about 2.5 s instead of 3.4 s.
 
 ## The format (and where it came from)
 
@@ -15,11 +16,11 @@ person, the gag (a paint roller as a highlighter) and every shot are ours.
 
 | Time | Shot | Line (on-screen caption) |
 |---|---|---|
-| 0.0-7.9 | A: deadpan student at his desk, then rolls yellow paint across the open textbook | "Exam tip nobody tells you: highlight the important parts." |
-| 7.9-10.9 | B: closer, the book soaked yellow | "Okay. So it's all important." |
-| 10.9-15.7 | snap-a-page insert (camera, shutter, page turns into reels) | "So I just snapped the page, and Unspool turned it into reels that actually explain it." |
-| 15.7-18.6 | D: on his bed scrolling, small impressed nod | "Now I actually get it." |
-| 18.6-22.3 | unspool.cc end card ("First reel free") | "unspool dot C C. Your first reel is free." |
+| 0.0-7.0 | A: deadpan student at his desk, then rolls yellow paint across the open textbook (roller lands at about 2.5 s) | "Exam tip nobody tells you: highlight the important parts." |
+| 7.0-10.0 | B: closer, the book soaked yellow | "Okay. So it's all important." |
+| 10.0-14.8 | snap-a-page insert (camera, shutter, page turns into reels) | "So I just snapped the page, and Unspool turned it into reels that actually explain it." |
+| 14.8-17.7 | D: on his bed scrolling, small impressed nod | "Now I actually get it." |
+| 17.7-21.4 | unspool.cc end card ("First reel free") | "unspool dot C C. Your first reel is free." |
 
 ## How it was made (all ElevenLabs)
 
@@ -32,11 +33,14 @@ person, the gag (a paint roller as a highlighter) and every shot are ours.
   with ElevenLabs speech-to-speech (`eleven_multilingual_sts_v2`), so the voice is Mark while his lips keep Veo's timing
   (Scribe confirmed identical word times). The three voiceover lines are one ElevenLabs take
   (`eleven_multilingual_v2`, `audio/vo-take.mp3`), cut only in the silences between sentences.
-- Shutter, whoosh and the lo-fi bed are ElevenLabs sound effects and music. Mixed to -13 LUFS.
+- Shot A is tightened in `build.sh`: it starts on his first word, the pause after "you," is cut, and the spoken part
+  plays at 1.15x with the pitch kept (the most a voice may be sped up), picture and voice cut at the same points so his
+  lips stay in sync (Scribe: "highlight" at 1.48 s, "parts" at 2.38 s). The painting itself plays at normal speed.
+- Shutter, whoosh and the lo-fi bed are ElevenLabs sound effects and music. Mixed to about -13 LUFS.
 - Cost: about 63,100 ElevenLabs credits in all (images 6,090; Veo 38,784; voice, speech-to-speech, sound effects and
   music about 18,200), measured from the account's usage before and after.
 
-`A_END=7.9 B_IN=1.0 B_END=4.0 B_VO_AT=0.3 B_CAP_IN=0.5 D_IN=0 D_END=2.9 bash build.sh` rebuilds the mp4 from `clips/` and `audio/` (needs the snap-a-page mp4 for the insert and end card).
+`B_IN=1.0 B_END=4.0 B_VO_AT=0.3 B_CAP_IN=0.5 D_IN=0 D_END=2.9 bash build.sh` rebuilds the mp4 from `clips/` and `audio/` (needs the snap-a-page mp4 for the insert and end card).
 
 ## Before posting
 
