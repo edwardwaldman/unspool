@@ -71,9 +71,13 @@ export type PipelineFlags = {
    * stays "planning" (so it keeps polling and isn't reused) until the whole plan is saved. Only when the draft fits
    * those first entries and its funding doesn't depend on the reel count (not with top-up credits). If the plan fails
    * after reel 1 was paid for, the reels planned so far are kept (and the topic isn't offered for reuse) instead of
-   * failing a document whose reel 1 is playing. Default off.
+   * failing a document whose reel 1 is playing. "quick" goes further: reel 1 is saved from the quick plan itself as soon
+   * as the quick pass has written it, without waiting for the full research (about 25-35 s), and the quick notes stand in
+   * as the document's text until the full notes replace them (or for good, if the full research fails). Reel 1 then rests
+   * on the quick plan's sensitive / doc_type judgement (the owner's call, 2026-12-07: "Yes quick first look"); the
+   * document and the rest of the plan follow the full research. Default off.
    */
-  early_reel_one?: boolean;
+  early_reel_one?: boolean | "quick";
   /** The planner runs without thinking (Haiku-class planner only): its first reels stream in sooner. Default off. */
   planner_no_thinking?: boolean;
   /**

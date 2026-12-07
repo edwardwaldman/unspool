@@ -272,6 +272,8 @@ type QuickStart = {
   take(): { draft: ReelOneDraft; keep: KeptReels } | null;
   /** Stop the quick pass and drop anything it started. */
   cancel(): void;
+  /** Reel 1's draft is in use elsewhere (saved from the quick plan, early_reel_one "quick"): cancel() leaves it be. */
+  claim(): void;
   /** How far it got, for the timing log: research, check, plan, written, thin, failed. */
   state(): string;
   startedAt: number;
@@ -283,7 +285,10 @@ type QuickStart = {
  * written from it. The full notes then plan the whole topic around that reel 1 (and the reel 2 it promises) and write
  * every later reel. Anything that fails here only means reel 1 is made the usual way, from the full research.
  */
-function quickFirstReel(request: string, doc: { id: string; user_id: string | null; ip_hash: string | null; file_name: string }, flags: PipelineFlags = {}): QuickStart {
+/** Reel 1 written from the quick pass, with the plan and the checked notes it was written from. */
+type QuickHead = { draft: ReelOneDraft; plan: Plan; text: string };
+
+function quickFirstReel(request: string, doc: { id: string; user_id: string | null; ip_hash: string | null; file_name: string }, flags: PipelineFlags = {}, onHead?: (h: QuickHead) => void): QuickStart {
   const stop = new AbortController();
   let head: { draft: ReelOneDraft; keep: KeptReels } | null = null;
   let taken = false;
@@ -319,6 +324,11 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
       head = { draft, keep: { language: p.language, first: { title: first.title, hook: first.hook, section: first.section }, next: { title: next.title, hook: next.hook } } };
       stage = "written";
       logTiming(doc.id, "plan_quick", Date.now() - t2, `reels=${p.reels.length}`);
+      try {
+        onHead?.({ draft, plan: p, text });
+      } catch (err) {
+        console.warn("[pipeline] quick reel 1 listener failed", doc.id, errorDetail(err));
+      }
       // Only its first two reels are used: the full notes plan the rest.
       planning.abort();
     };
@@ -341,6 +351,9 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
       stop.abort();
       if (!taken) head?.draft.drop();
     },
+    claim() {
+      taken = true;
+    },
     state: () => stage,
     startedAt,
   };
@@ -349,6 +362,17 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
 type EarlyReelOne = {
   /** planSpool's onProgress (the plan so far, its kept reels in place). */
   onPlan(p: Plan): void;
+  /**
+   * early_reel_one "quick": reel 1 saved and paid for from the quick plan as soon as the quick pass has written it,
+   * without waiting for the full research. Its notes stand in as the document's text until the full notes arrive.
+   */
+  fromQuick(h: QuickHead, claim: () => void): void;
+  /** Saved from the quick plan (see fromQuick); waits for a save under way. */
+  quickCommitted(): Promise<boolean>;
+  /** The quick notes reel 1 was written from, for when the full research fails after it was saved from them. */
+  quickText(): string | null;
+  /** The run is failing: a save not yet under way never starts (a commit already saving still finishes). */
+  abandon(): void;
   /**
    * True once reel 1 was paid for while the plan streamed in (or its funding said no), so this run now follows it
    * through; false when that didn't happen, and the plan is saved and paid for as usual. Waits for a save under way.
@@ -408,9 +432,11 @@ function earlyReelOne(ctx: {
   };
   const rows = (reels: Plan["reels"]) => reels.map((r) => ({ document_id: documentId, index: r.index, title: r.title, hook: r.hook, section: r.section, status: "pending" as const }));
 
-  const commit = async (p: Plan): Promise<boolean> => {
+  let quick: { text: string } | null = null;
+  let abandoned = false;
+  const commit = async (p: Plan, fromQuick?: { draft: ReelOneDraft; text: string; claim: () => void }): Promise<boolean> => {
     if (Date.now() > ctx.inlineUntil) return skip("late");
-    const draft = ctx.lead.draft;
+    const draft = fromQuick?.draft ?? ctx.lead.draft;
     if (!draft) return skip("no_draft");
     // Written from the quick notes a few seconds ago, normally; a draft that failed is written again the usual way.
     const written = await draft.result;
@@ -418,14 +444,18 @@ function earlyReelOne(ctx: {
     const unfit = draftMismatch(draft, { fileName: doc.file_name, text: ctx.text, plan: p, quick: ctx.quick }, { looseQuick: ctx.looseQuick });
     if (unfit.length) return skip(`unfit=${unfit.join("+")}`);
     if (!doc.test_mode && (ctx.ent.tier !== "free" || doc.unlocked || (await topupBalance(ctx.ent.subject).catch(() => 1)) > 0)) return skip("count_funding");
-    if (ctx.lead.draft !== draft) return skip("dropped");
+    if (!fromQuick && ctx.lead.draft !== draft) return skip("dropped");
+    // The run failed while the draft was finishing: nothing is saved or paid for under a failed document.
+    if (abandoned) return skip("abandoned");
     // Reels 1 and 2 (the outro promises reel 2), never overwriting a row already there (a re-run keeps its reel 1).
     const { error: insErr } = await db.from("reels").upsert(rows(p.reels.slice(0, 2)), { onConflict: "document_id,index", ignoreDuplicates: true });
     if (insErr) return skip("save_failed");
-    // savePlanAndFund's details, but the status stays "planning" and reel_count waits for the whole plan.
+    // savePlanAndFund's details, but the status stays "planning" and reel_count waits for the whole plan. From the quick
+    // plan, the document is "planning" from here (its full research still running) and the quick notes reel 1 was
+    // written from are its text until the full notes replace them (reel 1's own run reads the document's text).
     const { error: docErr } = await db
       .from("documents")
-      .update({ title: p.title, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked })
+      .update({ title: p.title, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked, ...(fromQuick ? { status: "planning", extracted_text: fromQuick.text } : {}) })
       .eq("id", documentId);
     if (docErr) return skip("save_failed");
     try {
@@ -436,13 +466,17 @@ function earlyReelOne(ctx: {
     }
     // Paid for (or refused): from here on this run follows reel 1 through, whatever the plan does next.
     saved = p;
+    if (fromQuick) {
+      quick = { text: fromQuick.text };
+      fromQuick.claim();
+    }
     cutoff = setTimeout(() => stop.abort(), Math.max(0, ctx.planCutoff - Date.now()));
     if (doc.test_mode) await db.from("documents").update({ credit_reels: 1, unlocked: false }).eq("id", documentId);
     ctx.lead.draft = null;
     const { data: first } = funded > 0 ? await db.from("reels").select("id").eq("document_id", documentId).eq("index", 1).maybeSingle<{ id: string }>() : { data: null };
     if (first) reel = generateReel(first.id, { draft, deadline: ctx.deadline }).catch((err) => console.error("[pipeline] early reel 1 failed", documentId, err));
     else draft.drop();
-    logTiming(documentId, "early_commit", Date.now() - ctx.planStart, `funded=${funded} reels=${p.reels.length}`);
+    logTiming(documentId, "early_commit", Date.now() - ctx.planStart, `funded=${funded} reels=${p.reels.length}${fromQuick ? " from=quick" : ""}`);
     return true;
   };
 
@@ -454,6 +488,24 @@ function earlyReelOne(ctx: {
         console.error("[pipeline] saving reel 1 early failed, waiting for the whole plan", documentId, err);
         return false;
       });
+    },
+    fromQuick(h, claim) {
+      if (attempt) return;
+      const tried: Promise<boolean> = commit(h.plan, { draft: h.draft, text: h.text, claim }).catch((err) => {
+        console.error("[pipeline] saving reel 1 from the quick plan failed, waiting for the full plan", documentId, err);
+        return false;
+      });
+      // Not saved (late, not free-reel funding, a failed save): the full plan's first entries get their own try.
+      const chained: Promise<boolean> = tried.then((ok) => {
+        if (!ok && attempt === chained) attempt = null;
+        return ok;
+      });
+      attempt = chained;
+    },
+    quickCommitted: async () => Boolean(await (attempt ?? Promise.resolve(false))) && quick !== null,
+    quickText: () => quick?.text ?? null,
+    abandon() {
+      abandoned = true;
     },
     committed: () => attempt ?? Promise.resolve(false),
     signal: stop.signal,
@@ -528,6 +580,8 @@ export async function processDocument(documentId: string) {
   // Reel 1 written ahead (from the plan's first entries, or a typed topic's quick research): dropped on any failure.
   const lead: { draft: ReelOneDraft | null; quick: QuickStart | null } = { draft: null, quick: null };
   const flags = await pipelineFlags();
+  // Reel 1 saved and paid for before the whole plan (early_reel_one): a failure after that keeps what's planned.
+  let anyEarly: EarlyReelOne | null = null;
   try {
     // The owner's tier sets the page limit, and is frozen onto the document at plan time.
     const ent = await ownerEntitlement(doc);
@@ -562,13 +616,32 @@ export async function processDocument(documentId: string) {
     }
     // A free account's typed topic (not a pasted document): reel 1 from a quick research pass, alongside the full one.
     const topic = typed !== null ? tidyPrompt(typed) : null;
-    if (topic !== null && quickFirst && !isPastedDocument(topic)) lead.quick = quickFirstReel(topic, doc, flags);
+    let quickEarly: EarlyReelOne | null = null;
+    if (topic !== null && quickFirst && !isPastedDocument(topic)) {
+      // early_reel_one "quick": reel 1 is saved from the quick plan as soon as the quick pass has written it, while the
+      // full research is still running.
+      if (flags.early_reel_one === "quick") {
+        quickEarly = earlyReelOne({ documentId, doc, ent, plan_, text: "", lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: processStart, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS });
+        anyEarly = quickEarly;
+      }
+      const qe = quickEarly;
+      lead.quick = quickFirstReel(topic, doc, flags, qe ? (h) => qe.fromQuick(h, () => lead.quick?.claim()) : undefined);
+    }
+    // The full research failing (or its notes breaking the content rules) after reel 1 was saved from the quick notes:
+    // those notes, already checked, stand in for it rather than failing a document whose reel 1 is playing.
+    const quickNotes = async (err: unknown) => {
+      const q = quickEarly && (await quickEarly.quickCommitted()) ? quickEarly.quickText() : null;
+      if (q === null) throw err;
+      console.warn("[pipeline] the full research failed after reel 1 was saved from the quick notes: using those", documentId, errorDetail(err));
+      logTiming(documentId, "research_quick_kept", Date.now() - processStart);
+      return { text: q, pageCount: null, wordCount: q.split(/\s+/).filter(Boolean).length, truncated: false, method: "text" as const, researched: false, quickKept: true };
+    };
     const researchModel = researchModelFrom(flags);
     const ocrModel = modelFor(flags.ocr_model, "") || undefined;
     // A file's read is timed from its download; a typed topic's research from here.
     if (typed !== null) t0 = Date.now();
-    const extracted = typed !== null
-      ? await promptSource(typed, maxWordsFor(ent.tier), { ...(researchModel ? { model: researchModel } : {}), report: callTiming(documentId, "call_research") })
+    let extracted = typed !== null
+      ? await promptSource(typed, maxWordsFor(ent.tier), { ...(researchModel ? { model: researchModel } : {}), report: callTiming(documentId, "call_research") }).catch(quickNotes)
       : await extractDocument(Buffer.from(await file.arrayBuffer()), doc.file_name, {
           maxPages: plan_.maxPages,
           maxWords: maxWordsFor(ent.tier),
@@ -581,7 +654,7 @@ export async function processDocument(documentId: string) {
     if (typed === null) await enforceContentRules(extracted.text, doc);
     // A researched topic: the notes came from the web, not from the user, and go to the writer and the voice, so they
     // are checked too (without a strike: the user only typed the topic, which passed above).
-    else if (researched) await enforceContentRules(extracted.text, doc, { strike: false });
+    else if (researched) await enforceContentRules(extracted.text, doc, { strike: false }).catch(async (err) => (extracted = await quickNotes(err)));
     logTiming(documentId, "check", Date.now() - t0);
 
     // Postgres refuses text with NUL characters or broken surrogate pairs (PDFs are full of them). The save failed
@@ -609,7 +682,9 @@ export async function processDocument(documentId: string) {
     };
     // A typed topic's reel 1 already written from the quick research (if it's ready by now): the plan keeps it.
     const head = lead.quick?.take() ?? null;
-    if (head) lead.draft = head.draft;
+    // Already saved from the quick plan and being made (early_reel_one "quick"): the draft is in use, never adopted again.
+    const savedQuick = quickEarly ? await quickEarly.quickCommitted() : false;
+    if (head && !savedQuick) lead.draft = head.draft;
     // The quick pass hadn't written reel 1 by now (still going, too thin, failed): reel 1 waits for the full plan.
     else if (lead.quick) logTiming(documentId, "quick_missed", Date.now() - lead.quick.startedAt, `state=${lead.quick.state()}`);
     let kept = Boolean(head);
@@ -617,9 +692,10 @@ export async function processDocument(documentId: string) {
     const report = plannerNote(flags) ? callTiming(documentId, "call_plan", { note: plannerNote(flags) }) : callTiming(documentId, "call_plan");
     const planner = plannerFlags(flags);
     // Pipeline flag early_reel_one: the kept reel 1 is saved and paid for once the plan's first two entries are in.
-    const early = head && quickFirst && flags.early_reel_one === true
+    const early = quickEarly ?? (head && quickFirst && (flags.early_reel_one === true || flags.early_reel_one === "quick")
       ? earlyReelOne({ documentId, doc, ent, plan_, text, lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS })
-      : null;
+      : null);
+    anyEarly = early;
     const plan = head
       ? await withRetry(() => planSpool(doc.file_name, text, { keep: head.keep, report, ...planner, ...(early ? { onProgress: early.onPlan, signal: early.signal } : {}) }), 2).catch(async (err) => {
           // Reel 1 is already saved and paid for (early_reel_one): the reels planned so far are kept, never re-planned.
@@ -679,6 +755,16 @@ export async function processDocument(documentId: string) {
       else if (first) await generateReel(first.id);
     }
   } catch (err) {
+    // Reel 1 already saved and paid for (early_reel_one), maybe playing: never fail the document under it. The reels
+    // planned so far stand (the quick plan's two at least), and it settles as an early run's plan does.
+    // First: a save that hasn't started yet never will (the quick pass could finish reel 1 under the failure).
+    anyEarly?.abandon();
+    if (anyEarly && (await anyEarly.committed().catch(() => false))) {
+      console.error("[pipeline] processDocument failed after reel 1 was saved early: keeping what's planned", documentId, err);
+      lead.quick?.cancel();
+      await anyEarly.finish(anyEarly.planSoFar(err));
+      return;
+    }
     lead.quick?.cancel();
     lead.draft?.drop();
     console.error("[pipeline] processDocument failed", documentId, err);
