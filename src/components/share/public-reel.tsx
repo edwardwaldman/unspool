@@ -13,6 +13,10 @@ import { ReplayIcon, Wordmark } from "../ui/icons";
 import { Toaster } from "../ui/toast";
 
 const ctaHref = (slug: string) => `/?upload=1&ref=share&s=${encodeURIComponent(slug)}`;
+// The header's "Try it free" and the "Made with unspool" tag go to the plain home page: /?upload=1 opens the file
+// picker as the page loads, which a viewer who only tapped the tag (or wanted to look first) backed out of, and
+// went round again. Only the buttons that say "Unspool your own doc" open it.
+const homeHref = (slug: string) => `/?ref=share&s=${encodeURIComponent(slug)}`;
 const CTA = "Unspool your own doc. First reel free";
 
 function Promo({ slug, compact = false }: { slug: string; compact?: boolean }) {
@@ -133,7 +137,7 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
 
   const watermark = (
     <Link
-      href={ctaHref(slug)}
+      href={homeHref(slug)}
       onClick={(e) => e.stopPropagation()}
       className="absolute right-3 top-3 z-30 bg-paper/80 px-2 py-1 text-[11.5px] font-semibold text-white/90 hover:text-white"
       data-testid="share-watermark"
@@ -148,7 +152,7 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
         <Link href="/" aria-label="Unspool home" className="text-ink">
           <Wordmark size={22} />
         </Link>
-        <Link href={ctaHref(slug)} className="rounded-[16px] border border-line px-3 py-1.5 text-[13px] font-medium text-ink hover:border-muted">
+        <Link href={homeHref(slug)} className="rounded-[16px] border border-line px-3 py-1.5 text-[13px] font-medium text-ink hover:border-muted">
           Try it free
         </Link>
       </header>

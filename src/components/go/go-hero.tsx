@@ -187,13 +187,13 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
   const short = useMemo(() => topics.filter((t) => t.length <= MAX_TOPIC), [topics]);
   const example = useTypewriter(short.length ? short : EXAMPLE_TOPICS, !text && !focused);
   const camera = useRef<HTMLInputElement>(null);
-  // Arriving from a topic page's "Try it free" (/?start=1): bring the box into view and put the cursor in it, instead of
-  // leaving them at the top of a page they've already read about. Only the first box on the page takes it.
+  // Arriving from a topic page's "Try it free" (/?start=1): the cursor goes in the box. Only the first box on the page
+  // takes it. Never scrolled to: it's already on the first screen, and scrolling slid the "Pull up" sheet over it and
+  // the Upload button.
   const box = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     if (startClaimed || new URLSearchParams(window.location.search).get("start") !== "1") return;
     startClaimed = true;
-    box.current?.scrollIntoView({ block: "center" });
     box.current?.focus({ preventScroll: true });
   }, []);
   return (

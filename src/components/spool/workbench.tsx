@@ -584,8 +584,27 @@ export function Workbench({
   const ext = spool?.fileType ?? upload?.fileName?.split(".").pop() ?? "";
 
   const paywallTimer = useRef(0);
-  // Locked reels whose pop-up has already shown (by scrolling); clicking a locked reel always shows it.
+  // The paywall comes up on its own once per document per tab, as in the phone feed (same sessionStorage flag, so a
+  // phone and this view agree): landing on locked reel after locked reel, and every reel ending onto a locked one,
+  // showed it again each time (seven times in six minutes for one visitor). After that a locked reel shows its own
+  // unlock card; clicking a locked reel in the list still opens it.
   const paywalled = useRef(new Set<string>());
+  const paywalledBefore = (spoolId: string) => {
+    if (paywalled.current.has(spoolId)) return true;
+    try {
+      return window.sessionStorage.getItem(`unspool_paywalled_${spoolId}`) === "1";
+    } catch {
+      return false;
+    }
+  };
+  const markPaywalled = (spoolId: string) => {
+    paywalled.current.add(spoolId);
+    try {
+      window.sessionStorage.setItem(`unspool_paywalled_${spoolId}`, "1");
+    } catch {
+      // storage blocked: the in-memory set still covers this page
+    }
+  };
   useEffect(() => () => window.clearTimeout(paywallTimer.current), []);
   const select = useCallback(
     (i: number, opts: { paywall?: boolean } = {}) => {
@@ -593,10 +612,10 @@ export function Workbench({
       window.clearTimeout(paywallTimer.current);
       setIndex((from) => {
         // A locked reel's paywall waits for the track to land on it instead of covering the scroll.
-        // Landing on a locked reel by scrolling (wheel, keys, arrows) shows the pop-up once per reel, as on phones.
-        const locked = items[i]?.reel;
-        const autoPop = locked?.locked && !paywalled.current.has(locked.id);
-        if (locked?.locked) paywalled.current.add(locked.id);
+        // Landing on a locked reel on its own (wheel, keys, arrows, a reel ending) shows it once per document.
+        const it = items[i];
+        const autoPop = Boolean(it?.reel?.locked && it.spool && !paywalledBefore(it.spool.id));
+        if (autoPop && it?.spool) markPaywalled(it.spool.id);
         if ((opts.paywall || autoPop) && items[i]?.reel?.locked) paywallTimer.current = window.setTimeout(() => setPaywall(true), Math.min(650, 300 + 70 * Math.abs(i - from)));
         return i;
       });
@@ -750,7 +769,7 @@ export function Workbench({
                   onShare={() => setShareOpen(true)}
                   onEnded={() => {}}
                   onAdvance={() => {
-                    if (i + 1 < items.length) select(i + 1, { paywall: true });
+                    if (i + 1 < items.length) select(i + 1);
                   }}
                 />
               )}
