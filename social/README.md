@@ -80,8 +80,14 @@ comments that word: those comments carry `keyword_ask` and always get a reply, a
 
 An AI-made video (ads.json `ai_generated: true`, e.g. the owner's "AI kid reel", Every Student's Problem) carries each
 platform's own AI label when it is posted, retagged or refiled: YouTube's altered or synthetic content disclosure
-(`youTubeOptions.containsSyntheticMedia`) and TikTok's "Creator labeled as AI-generated" (`tikTokOptions.isAIGenerated`).
-Both can only be set when a post is created; on a video already live, the owner sets YouTube's in YouTube Studio.
+(`youTubeOptions.containsSyntheticMedia`), TikTok's "Creator labeled as AI-generated" (`tikTokOptions.isAIGenerated`),
+and since 2026-12-07 Instagram's and Facebook's "AI info" label (`instagramOptions.isAIGenerated`,
+`faceBookOptions.isAIGenerated`; Ayrshare added them on 2026-08-06 and 2026-12-01, and Instagram's can't be added once
+a post is live). All are set when a post is created; on a video already live, the owner sets YouTube's in YouTube
+Studio. `relabel` re-creates the Instagram/Facebook posts of AI-made ads that were scheduled before the label was sent
+(it cancels the old one first, because Ayrshare refuses an identical post while the old one is still scheduled, and
+puts the original back unlabelled if the labelled copy is refused). AI-made posts that went live on Instagram or
+Facebook before 2026-12-07 23:20 UTC (every-students-problem, good-better-best, highlight-the-important-parts) have no label.
 
 ## Volume and timing
 

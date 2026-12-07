@@ -348,7 +348,7 @@
     "why": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
     "added_at": "2026-12-07T16:00:43.600Z",
     "done": {
-     "instagram": "5a01DWO0h0sbyZC9Zv4k",
+     "instagram": "RsuLFlNRXV9lPJOBh2AC",
      "youtube": "rsJeQag1ZDljLYb1Ykbj"
     }
    }
@@ -4578,11 +4578,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "replan": "trend-explainer is weak on instagram (0.37x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
    "ayrshare_id": "5a01DWO0h0sbyZC9Zv4k",
    "created_at": "2026-12-07T18:12:55.476Z",
-   "replaces": "7yfarDFVHOMnBLGBTNBK"
+   "replaces": "7yfarDFVHOMnBLGBTNBK",
+   "deleted_at": "2026-12-07T23:23:49.726Z",
+   "deleted_why": "re-created with the AI label as RsuLFlNRXV9lPJOBh2AC"
   },
   {
    "plan_date": "2026-12-07",
@@ -4666,6 +4668,49 @@
    "ayrshare_id": "04RkfeoPJ9ElpQuu6m5n",
    "created_at": "2026-12-07T18:12:57.638Z",
    "replaces": "myatb17TQUYTkrsM7uHd"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-08T00:30:00Z",
+   "video": "slime-asmr",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0847b99d2081bcc63a1d7285180fe488377fa087/brand/social/unspool-ad-slime-asmr.mp4",
+   "caption": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels. what chapter have you been avoiding? turn your notes into reels at unspool.cc (link in bio) #asmr #satisfying #slime #studytok #studytips",
+   "title": null,
+   "tags": [
+    "asmr",
+    "satisfying",
+    "slime",
+    "studytok",
+    "studytips"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "replan": "trend-explainer is weak on instagram (0.37x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "RsuLFlNRXV9lPJOBh2AC",
+   "created_at": "2026-12-07T23:23:49.726Z",
+   "replaces": "7yfarDFVHOMnBLGBTNBK",
+   "relabel_of": "5a01DWO0h0sbyZC9Zv4k"
   }
  ],
  "comments": {
@@ -5638,6 +5683,14 @@
   {
    "at": "2026-12-07T19:26:09.626Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-07T23:23:00.303Z",
+   "command": "relabel"
+  },
+  {
+   "at": "2026-12-07T23:23:48.180Z",
+   "command": "relabel"
   }
  ],
  "manual_matches": {
@@ -7051,6 +7104,12 @@
    "decision": "TikTok and YouTube: each ad goes up once per account, ever (no repeats, no hook variants of videos already there, nothing from the same family); spam guard counts 10 views or fewer (or 5% of usual) as held back",
    "why": "the owner, 2026-12-07: \"Check your last two videos on every social platform they are getting cooked\". TikTok: last 4 posts at 8, 0, 1, 2 views (usual 412) since 11:30 p.m. ET Dec 6, after weeks of hand-reposted duplicates and then 7 a day; TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible. YouTube: PDF to Reels (a re-upload of an October video) 0 views at 4.8 h, The Text Part 1 2 views at 2.3 h; YouTube Shorts has downranked re-uploads since October 2026. The old exact-0 test never tripped the guard.",
    "needs_owner": true
+  },
+  {
+   "at": "2026-12-07T23:23:49.726Z",
+   "kind": "post",
+   "decision": "re-created 1 scheduled AI-made Instagram/Facebook post(s) with the AI label: slime-asmr on instagram",
+   "why": "AI-made ads carry each platform's AI label (owner rule); Ayrshare now sends Instagram's and Facebook's, and Instagram's can't be added after a post is live"
   }
  ],
  "breakouts": [
