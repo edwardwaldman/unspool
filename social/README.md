@@ -99,11 +99,28 @@ when 6+ scored posts average 1.2x or better.
 
 What keeps the volume from reading as spam: never the same file on a platform within 14 days, a variant only 10+
 days after its original, no format twice a day on a platform, posts 90+ minutes apart, real tags only, and the
-**spam guard** (`collect` every 3 hours, `plan`, `rank`). It trips when 2 of the last 3 posts on a platform have 0
-views after 6 h (held back or under review), or the last 3 all have a fifth or less of the account's usual views after
-24 h. A trip drops that platform to `safe_per_day` (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h, with no
-step-ups, breakout pushes or `--extra` posts until it ends (only an owner `--over-max`), and flags it for the owner.
-An account that usually gets under 50 views a post (the Facebook Page so far) can't show a drop, so the guard waits.
+**spam guard** (`collect` every 3 hours, `plan`, `rank`). It trips when 2 of the last 3 posts on a platform are held
+back after 6 h: 10 views or fewer, or 5% of the account's usual views if that's more. It also trips when the last 3 all
+have a fifth or less of the account's usual views after 24 h. Until 2026-12-07 "held back" meant exactly 0 views, so
+it missed TikTok posts sitting at 8, 0, 1 and 2 views.
+
+A trip drops that platform to `safe_per_day` (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for
+the owner. It takes effect at once: `collect` cancels that platform's scheduled posts past the safe count, latest first.
+Until the guard ends there are no step-ups, breakout pushes or `--extra` posts (only an owner `--over-max`). Queued ads
+wait in the queue, so a new video isn't spent on a feed that isn't showing our posts. An account that usually gets
+under 50 views a post (the Facebook Page so far) can't show a drop, so the guard waits.
+
+**No repeats on TikTok and YouTube** (`config.platforms.<p>.no_repeats`, 2026-12-07). There an ad goes up once per
+account, ever. That rules out a second upload of the same video, a hook variant of a video the account already posted,
+and anything else from the same family (the -long or -angry cuts of a story). Older posts matched to an ad
+(`history_posts`) count too.
+- TikTok doesn't recommend "duplicated content" or "unoriginal or reproduced content that does not have any new or
+  creative changes". Accounts that keep posting it can lose recommendations altogether.
+- YouTube's Shorts feed has downranked re-uploads since October 2026.
+- On 2026-12-07 TikTok stopped showing our posts after weeks of hand-reposted duplicates followed by 7 a day. The
+  YouTube Short that got 0 views was a re-upload of a video the channel had posted in October.
+
+Instagram and Facebook keep the 14-day rule below.
 
 ## Which ad gets posted
 
@@ -140,7 +157,8 @@ With `lineup` off, the planner falls back to random draws: about 60% top third, 
 - Only ElevenLabs voices are posted (`voice_engine` in `ads.json`; the owner, 2026-12-06: "make sure to use eleven
   labs"). An ad still voiced with Kokoro is held until it is re-voiced (`brand/ads/tools/take.py` + `build.py`), and
   so are variants cut from an older copy of their ad's file (`parent_sha256` no longer matches).
-- No file runs twice on a platform within 14 days. A top ad may come back after 10 days as a new variant.
+- No file runs twice on a platform within 14 days. A top ad may come back after 10 days as a new variant (Instagram and
+  Facebook only: TikTok and YouTube take each ad once, ever; see "No repeats" above).
 - A bottom-third ad retires after 3 weak posts (under 0.7x), but only once a story or curiosity hook variant of it has
   been tested (owner, 2026-12-06).
 - A hook test only runs where the original ad has already posted, so there is something to compare it with.

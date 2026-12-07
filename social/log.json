@@ -18,7 +18,7 @@
   "platforms": {
    "tiktok": {
     "enabled": true,
-    "per_day": 7,
+    "per_day": 3,
     "default_slots": [
      "07:00",
      "09:30",
@@ -55,7 +55,11 @@
      ],
      "set_on": "2026-12-07",
      "why": "TikTok, 2026-12-06: story parts and explainers with topic tags did best (The Text Part 3 255 views and 13 comments in 6.5 h; teen-sleep-clock 266 views, 8% engagement in 3.5 h; future-girl-recall 285 in 10 h); the product demo had 163 views and 2% watched to the end, and The Essay Part 3b with study tags only 68 in 15 h. Two story slots (story-series or explainer) a day; product demos only as experiments."
-    }
+    },
+    "no_repeats": true,
+    "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
+    "spam_guard_at": "2026-12-07T19:26:09.632Z",
+    "spam_guard_until": "2026-12-10T19:26:09.632Z"
    },
    "instagram": {
     "enabled": true,
@@ -118,7 +122,9 @@
      ],
      "set_on": "2026-12-07",
      "why": "YouTube, 2026-12-06: Shorts got 600-1,200 views within hours whatever the format (story 1,193 and 624, explainer 1,211, product demo 885; teen-sleep-clock the outlier at 11), but the story parts drew the comments (9 and 4 against 0-3). Two story slots a day."
-    }
+    },
+    "no_repeats": true,
+    "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever."
    },
    "facebook": {
     "enabled": true,
@@ -326,7 +332,6 @@
     "why": "new ad the owner approved: post it on Monday 2026-12-07 (owner: \"set these up to post for tmrw\")",
     "added_at": "2026-12-07T06:00:48.957Z",
     "done": {
-     "tiktok": "bgSXfLeoVaXSw6HDruvs",
      "instagram": "JkdsKy5ZdgxtD0CV9Ohd",
      "youtube": "uP1ftPwBjJXYI9jCcDoS",
      "facebook": "XKIOMfwduAuQoR4uN34s"
@@ -343,7 +348,6 @@
     "why": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
     "added_at": "2026-12-07T16:00:43.600Z",
     "done": {
-     "tiktok": "sukSZjIrMhEGuo2MPTBZ",
      "instagram": "5a01DWO0h0sbyZC9Zv4k",
      "youtube": "rsJeQag1ZDljLYb1Ykbj"
     }
@@ -3132,6 +3136,33 @@
       "follows": 1.86
      },
      "baseline": "account history: 25 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T19:19:14.512Z",
+     "age_h": 24.2,
+     "metrics": {
+      "views": 195,
+      "watch": 0.0142,
+      "avg_watch_s": 4.56,
+      "likes": 3,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 1,
+      "reach": 0,
+      "duration_s": 22.315
+     },
+     "score": 0.445,
+     "ratios": {
+      "views": 0.32,
+      "watch": 0.24,
+      "likes": 0.16,
+      "comments": 0.93,
+      "shares": 0,
+      "saves": 0,
+      "follows": 1.93
+     },
+     "baseline": "account history: 25 earlier posts (lifetime numbers) + 2 of ours at 24h"
     }
    }
   },
@@ -3200,6 +3231,30 @@
       "saves": 0.73
      },
      "baseline": "account history: 15 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T19:19:16.020Z",
+     "age_h": 24.2,
+     "metrics": {
+      "views": 153,
+      "watch": 5.494,
+      "avg_watch_s": 5.494,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "reach": 133
+     },
+     "score": 0.429,
+     "ratios": {
+      "views": 0.31,
+      "watch": 0.69,
+      "likes": 0.18,
+      "comments": 0.61,
+      "shares": 0,
+      "saves": 0.77
+     },
+     "baseline": "account history: 15 earlier posts (lifetime numbers) + 2 of ours at 24h"
     }
    }
   },
@@ -3268,6 +3323,28 @@
       "follows": 0
      },
      "baseline": "account history: 2 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T19:19:16.611Z",
+     "age_h": 24.2,
+     "metrics": {
+      "views": 913,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.419,
+     "ratios": {
+      "views": 0.82,
+      "watch": 0,
+      "comments": 0.91,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 2 earlier posts (lifetime numbers) + 2 of ours at 24h"
     }
    }
   },
@@ -3332,6 +3409,26 @@
       "comments": 4
      },
      "baseline": "account history: 3 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T19:19:17.572Z",
+     "age_h": 24.2,
+     "metrics": {
+      "views": 121,
+      "watch": 9.556571428571429,
+      "avg_watch_s": 9.556571428571429,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "reach": 109
+     },
+     "score": 3.168,
+     "ratios": {
+      "views": 5,
+      "watch": 0.76,
+      "comments": 2.5
+     },
+     "baseline": "account history: 3 earlier posts (lifetime numbers) + 2 of ours at 24h"
     }
    }
   },
@@ -3640,9 +3737,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "bgSXfLeoVaXSw6HDruvs",
-   "created_at": "2026-12-07T06:01:04.965Z"
+   "created_at": "2026-12-07T06:01:04.965Z",
+   "deleted_at": "2026-12-07T19:26:11.169Z",
+   "deleted_why": "spam guard on until 2026-12-10T19:26:09.632Z: tiktok held at 3 a day"
   },
   {
    "plan_date": "2026-12-07",
@@ -3883,9 +3982,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "9sfP1dxCVVZNNlwzBGN7",
-   "created_at": "2026-12-07T06:03:14.906Z"
+   "created_at": "2026-12-07T06:03:14.906Z",
+   "deleted_at": "2026-12-07T19:26:10.742Z",
+   "deleted_why": "spam guard on until 2026-12-10T19:26:09.632Z: tiktok held at 3 a day"
   },
   {
    "plan_date": "2026-12-07",
@@ -3965,9 +4066,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "mBjzE0PBhMET1LfSzrCY",
-   "created_at": "2026-12-07T06:03:18.151Z"
+   "created_at": "2026-12-07T06:03:18.151Z",
+   "deleted_at": "2026-12-07T19:26:10.470Z",
+   "deleted_why": "spam guard on until 2026-12-10T19:26:09.632Z: tiktok held at 3 a day"
   },
   {
    "plan_date": "2026-12-07",
@@ -4431,11 +4534,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "replan": "trend-explainer is weak on tiktok (0.48x the account average over its 3 posts in the last 36 h; weak is under 0.7x)",
    "ayrshare_id": "sukSZjIrMhEGuo2MPTBZ",
    "created_at": "2026-12-07T18:12:53.649Z",
-   "replaces": "bd5mo3JsBAoR2ysBPd1b"
+   "replaces": "bd5mo3JsBAoR2ysBPd1b",
+   "deleted_at": "2026-12-07T19:26:11.007Z",
+   "deleted_why": "spam guard on until 2026-12-10T19:26:09.632Z: tiktok held at 3 a day"
   },
   {
    "plan_date": "2026-12-07",
@@ -5521,6 +5626,18 @@
   {
    "at": "2026-12-07T18:12:51.806Z",
    "command": "replan"
+  },
+  {
+   "at": "2026-12-07T19:19:12.050Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-07T19:19:13.076Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-07T19:26:09.626Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
@@ -6911,6 +7028,29 @@
    "platform": "youtube",
    "decision": "youtube 21:30: the-text-part-2--hook-best-friend-notes [story-series] swapped for first-day-at-unspool--hook-finger-slipped [direct-pitch]",
    "why": "story-series is weak on youtube (0.63x the account average over its 2 posts in the last 36 h; weak is under 0.7x)"
+  },
+  {
+   "at": "2026-12-07T19:26:09.632Z",
+   "kind": "volume",
+   "platform": "tiktok",
+   "decision": "spam guard: tiktok cut from 7 to 3 a day for 72 h",
+   "why": "2 of the last 3 posts were held back at 6 h (0, 8, 262 views; held back is 21 or fewer, the usual is 412)",
+   "needs_owner": true
+  },
+  {
+   "at": "2026-12-07T19:26:11.169Z",
+   "kind": "volume",
+   "platform": "tiktok",
+   "decision": "spam guard: cancelled 4 scheduled tiktok post(s) on 2026-12-07 to stay at 3 that day (spool-skit, paste-homework, slime-asmr, highlight-the-important-parts)",
+   "why": "the guard is on until 2026-12-10T19:26:09.632Z; queued ads among them wait in the queue",
+   "needs_owner": true
+  },
+  {
+   "at": "2026-12-07T19:27:08.860Z",
+   "kind": "rules",
+   "decision": "TikTok and YouTube: each ad goes up once per account, ever (no repeats, no hook variants of videos already there, nothing from the same family); spam guard counts 10 views or fewer (or 5% of usual) as held back",
+   "why": "the owner, 2026-12-07: \"Check your last two videos on every social platform they are getting cooked\". TikTok: last 4 posts at 8, 0, 1, 2 views (usual 412) since 11:30 p.m. ET Dec 6, after weeks of hand-reposted duplicates and then 7 a day; TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible. YouTube: PDF to Reels (a re-upload of an October video) 0 views at 4.8 h, The Text Part 1 2 views at 2.3 h; YouTube Shorts has downranked re-uploads since October 2026. The old exact-0 test never tripped the guard.",
+   "needs_owner": true
   }
  ],
  "breakouts": [

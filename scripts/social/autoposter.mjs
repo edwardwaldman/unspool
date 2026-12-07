@@ -324,6 +324,23 @@ function postedRecently(log, platform, adId, days) {
   );
   return manual || ours;
 }
+// No repeats (config.platforms.<p>.no_repeats; 2026-12-07, after TikTok and YouTube stopped showing our posts): on
+// these platforms an ad goes up once per account, ever. No second upload of the same video, no hook variant of a
+// video the account already posted, nothing from the same family (the -long / -angry cuts of one story). TikTok doesn't
+// recommend "duplicated content" or "unoriginal or reproduced content that does not have any new or creative changes",
+// and accounts that keep posting it can lose recommendations altogether; YouTube's Shorts feed has downranked re-uploads
+// since October 2026. Counts our posts (not cancelled), the account's older posts matched to an ad (history_posts) and
+// hand posts (manual_history). Returns a filter that keeps the ads still allowed on the platform.
+function repeatFilter(log, platform, ads) {
+  if (!log.config.platforms[platform]?.no_repeats) return () => true;
+  const ids = new Set([
+    ...log.posts.filter((p) => p.platform === platform && !DEAD.has(p.status)).map((p) => p.video),
+    ...(log.history_posts || []).filter((h) => h.platform === platform && h.ad).map((h) => h.ad),
+    ...log.manual_history.exclusions.filter((e) => e.platforms.includes(platform) || e.platforms.includes("all")).map((e) => e.ad),
+  ]);
+  const fams = new Set(ads.filter((a) => ids.has(a.id)).map((a) => a.family));
+  return (a) => !ids.has(a.id) && !fams.has(a.family);
+}
 function familyRecently(log, platform, family, ads, days) {
   return log.posts.some((p) => {
     if (p.platform !== platform || DEAD.has(p.status) || daysAgo(p.scheduled_for) >= days) return false;
@@ -753,10 +770,13 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     const useMix = cfg.planner_mix?.enabled || breakoutsOnly;
     const breakouts = (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && !(b.pushed || []).includes(platform));
     const trendAds = (tj.ads || []).filter((t) => trendAdOk(tj, t));
-    const queued = breakoutsOnly ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && !(q.done || {})[platform]);
+    // queued ads (new ads the owner approved, owner uploads) wait while the spam guard is on: a new video gets one first
+    // upload per account (a re-upload is a duplicate), so it isn't spent on a feed that isn't showing our posts
+    const queued = breakoutsOnly || guardOn(pc) ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && !(q.done || {})[platform]);
     // replan: formats doing badly on this platform today are left out (a breakout still goes)
     const avoid = opts.avoid?.[platform];
-    const adsHere = avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads;
+    const notRepeat = repeatFilter(log, platform, allAds);
+    const adsHere = (avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads).filter(notRepeat);
     const picks = useMix
       ? chooseMix(log, adsHere, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued,
         alreadyCount: already.length, alreadyFormats: already.map((p) => allAds.find((a) => a.id === p.video)?.format).filter(Boolean) })
@@ -1263,11 +1283,13 @@ function throttleCheck(log) {
 }
 // Spam guard (the owner, 2026-12-06: "be more aggressive with posting but don't do it too much that we risk getting
 // shadow banned for spam"). Posting above a platform's safe_per_day only holds while the posts keep getting seen. It
-// trips when 2 of the last 3 posts read 0 views at the 6 h checkpoint (held back or under review), or the last 3 posts
+// trips when 2 of the last 3 posts are held back at the 6 h checkpoint (10 views or fewer, or 5% of the account's usual
+// views if that's more: on 2026-12-07 TikTok posts sat at 8, 0, 1 and 2 views and an exact-0 test never fired), or the last 3 posts
 // at 24 h all sit at a fifth or less of the account's usual views. A trip drops the platform to safe_per_day at once,
 // blocks step-ups and extra posts for 72 h, and flags it for the owner. Accounts that usually get under 50 views a post
 // (the Facebook Page so far) can't show a drop, so the guard waits until they do. Only posts made after the last trip
-// count towards the next one, so one bad patch trips it once.
+// count towards the next one, so one bad patch trips it once. A trip takes effect at once: enforceGuard cancels that
+// platform's scheduled posts past safe_per_day (latest first), and a queued ad among them goes back in the queue.
 const GUARD_HOURS = 72;
 const guardOn = (pc) => Boolean(pc.spam_guard_until && new Date(pc.spam_guard_until).getTime() > Date.now());
 function spamGuard(log, decisions = []) {
@@ -1282,11 +1304,12 @@ function spamGuard(log, decisions = []) {
     const at6 = mine.filter((p) => typeof views(p, "6h") === "number").slice(0, 3);
     const at24 = mine.filter((p) => typeof views(p, "24h") === "number").slice(0, 3);
     const usual = med([...(log.history_posts || []).filter((h) => h.platform === pl).map((h) => h.metrics?.views), ...log.posts.filter((p) => p.platform === pl).map((p) => p.stats48h?.views)].filter((v) => typeof v === "number"));
-    const zero6 = at6.filter((p) => views(p, "6h") === 0).length;
+    const heldMax = Math.max(10, Math.round((usual || 0) * 0.05));
+    const zero6 = at6.filter((p) => views(p, "6h") <= heldMax).length;
     const low24 = at24.length === 3 && at24.every((p) => views(p, "24h") <= usual / 5);
     const watching = usual !== null && usual >= 50;
     const trip = watching && (zero6 >= 2 || low24);
-    out[pl] = { usual_views: usual, watching, zero_at_6h: zero6, last3_at_24h: at24.map((p) => views(p, "24h")), tripped: trip, on_until: guardOn(pc) ? pc.spam_guard_until : null };
+    out[pl] = { usual_views: usual, watching, held_max: heldMax, zero_at_6h: zero6, last3_at_6h: at6.map((p) => views(p, "6h")), last3_at_24h: at24.map((p) => views(p, "24h")), tripped: trip, on_until: guardOn(pc) ? pc.spam_guard_until : null };
     if (!trip) continue;
     const was = pc.per_day;
     pc.per_day = Math.min(pc.per_day, pc.safe_per_day);
@@ -1294,7 +1317,7 @@ function spamGuard(log, decisions = []) {
     pc.spam_guard_until = new Date(Date.now() + GUARD_HOURS * 3600000).toISOString();
     out[pl].on_until = pc.spam_guard_until;
     decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `spam guard: ${pl} ${was === pc.per_day ? "held at" : `cut from ${was} to`} ${pc.per_day} a day for ${GUARD_HOURS} h`,
-      why: zero6 >= 2 ? `${zero6} of the last 3 posts had 0 views at 6 h (looks held back)` : `the last 3 posts had ${at24.map((p) => views(p, "24h")).join(", ")} views at 24 h, a fifth or less of the usual ${usual}`, needs_owner: true });
+      why: zero6 >= 2 ? `${zero6} of the last 3 posts were held back at 6 h (${at6.map((p) => views(p, "6h")).join(", ")} views; held back is ${heldMax} or fewer, the usual is ${usual})` : `the last 3 posts had ${at24.map((p) => views(p, "24h")).join(", ")} views at 24 h, a fifth or less of the usual ${usual}`, needs_owner: true });
   }
   return out;
 }
@@ -1302,7 +1325,7 @@ const spamLine = (log, pl, g) => {
   const pc = log.config.platforms[pl] || {};
   if (guardOn(pc)) return `; SPAM GUARD ON until ${pc.spam_guard_until}: held at ${pc.per_day} a day`;
   if (!g) return "";
-  return g.watching ? `; spam guard watching (usual ${g.usual_views} views; ${g.zero_at_6h} of the last 3 at 0 views after 6 h; last 3 at 24 h: ${g.last3_at_24h.join(", ") || "n/a"})` : `; spam guard waiting (usual views ${g.usual_views ?? "n/a"}, under 50)`;
+  return g.watching ? `; spam guard watching (usual ${g.usual_views} views; ${g.zero_at_6h} of the last 3 held back at 6 h (${g.held_max ?? 0} views or fewer); last 3 at 24 h: ${g.last3_at_24h.join(", ") || "n/a"})` : `; spam guard waiting (usual views ${g.usual_views ?? "n/a"}, under 50)`;
 };
 function adjustVolume(log, decisions) {
   const t = throttleCheck(log);
@@ -1497,8 +1520,9 @@ async function cmdCollect(log) {
   const changes = updateWinners(log);
   const gd = [];
   const guard = spamGuard(log, gd);
+  const enforced = await enforceGuard(log, gd);
   log.decisions = [...(log.decisions || []), ...gd].slice(-500);
-  console.log(JSON.stringify({ checkpoints: out, breakouts: flagged, winner_changes: changes, spam_guard: guard, spam_guard_tripped: gd.map((d) => `${d.decision} (${d.why})`) }, null, 1));
+  console.log(JSON.stringify({ checkpoints: out, breakouts: flagged, winner_changes: changes, spam_guard: guard, spam_guard_tripped: gd.map((d) => `${d.decision} (${d.why})`), spam_guard_cancelled: enforced }, null, 1));
 }
 
 function updateWinners(log) {
@@ -1982,6 +2006,35 @@ ${blocks}
   const file = path.join(dir, `trend-ads-batch-${batch}.html`);
   writeFileSync(file, html);
   return { subject, html, text, file, list };
+}
+
+// While a platform's spam guard is on, no day keeps more than safe_per_day posts there: scheduled posts past it are
+// cancelled, latest first (never one due in the next 15 minutes). A queued ad that was in one of them goes back in the
+// queue for that platform (it waits there until the guard ends). Returns what it cancelled.
+async function enforceGuard(log, decisions = []) {
+  const out = [];
+  const today = tzParts(new Date()).date;
+  for (const [pl, pc] of Object.entries(log.config.platforms)) {
+    if (!pc.enabled || !guardOn(pc) || !pc.safe_per_day) continue;
+    const days = [...new Set(log.posts.filter((p) => p.platform === pl && p.plan_date >= today && p.status === "scheduled").map((p) => p.plan_date))];
+    for (const day of days) {
+      const live = log.posts.filter((p) => p.platform === pl && p.plan_date === day && !DEAD.has(p.status));
+      const over = live.length - pc.safe_per_day;
+      if (over <= 0) continue;
+      const cut = live.filter((p) => p.status === "scheduled" && new Date(p.scheduled_for).getTime() > Date.now() + 15 * 60000)
+        .sort((a, b) => b.scheduled_for.localeCompare(a.scheduled_for)).slice(0, over);
+      for (const p of cut) {
+        const id = p.ayrshare_id;
+        const err = await cancelPost(p, `spam guard on until ${pc.spam_guard_until}: ${pl} held at ${pc.safe_per_day} a day`);
+        if (err) { out.push({ platform: pl, video: p.variant_id || p.video, at: p.scheduled_for, error: err }); continue; }
+        for (const q of log.config.queued_ads || []) if ((q.done || {})[pl] === id) delete q.done[pl];
+        out.push({ platform: pl, video: p.variant_id || p.video, at: p.scheduled_for, cancelled: true });
+      }
+      const done = out.filter((x) => x.platform === pl && x.cancelled && cut.some((p) => p.scheduled_for === x.at));
+      if (done.length) decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `spam guard: cancelled ${done.length} scheduled ${pl} post(s) on ${day} to stay at ${pc.safe_per_day} that day (${done.map((x) => x.video).join(", ")})`, why: `the guard is on until ${pc.spam_guard_until}; queued ads among them wait in the queue`, needs_owner: true });
+    }
+  }
+  return out;
 }
 
 // Cancel one of our scheduled posts (Ayrshare DELETE /post) and keep it in the log as "deleted", with the reason.
