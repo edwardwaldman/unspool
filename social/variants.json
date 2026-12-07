@@ -1239,7 +1239,9 @@
     "full_decode": true,
     "ok": true
    },
-   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06",
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "still-blanked--hook-brain-lies",
@@ -1292,7 +1294,9 @@
     "full_decode": true,
     "ok": true
    },
-   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06",
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "still-blanked--hook-feels-like-knowing",
@@ -1345,7 +1349,9 @@
     "full_decode": true,
     "ok": true
    },
-   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06",
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "perfect-notes--hook-notes-perfect-score-not",
@@ -1398,7 +1404,9 @@
     "full_decode": true,
     "ok": true
    },
-   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06",
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "perfect-notes--hook-why-dont-stick",
@@ -1451,7 +1459,9 @@
     "full_decode": true,
     "ok": true
    },
-   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06",
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "perfect-notes--hook-page-pen-page",
@@ -1504,7 +1514,9 @@
     "full_decode": true,
     "ok": true
    },
-   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06"
+   "stale_note": "cut from the Kokoro-voiced file; the ad was re-voiced with ElevenLabs on 2026-12-06",
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "first-day-at-unspool--hook-finger-slipped",
@@ -1557,7 +1569,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "first-day-at-unspool--hook-one-reel-38",
@@ -1609,7 +1623,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 1,
+   "results": []
   },
   {
    "id": "first-day-at-unspool--hook-how-one-slip",
@@ -1662,7 +1678,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "hypergamy--hook-chart-true-2",
@@ -1714,7 +1732,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "hypergamy--hook-pov-meaning-2",
@@ -1766,7 +1786,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "hypergamy--hook-fifteen-seconds-2",
@@ -1818,7 +1840,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "hypergamy--hook-arguing-2",
@@ -1871,7 +1895,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "pdf-to-reels--hook-pov-412-2",
@@ -1923,7 +1949,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "pdf-to-reels--hook-havent-opened-2",
@@ -1975,7 +2003,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "pdf-to-reels--hook-what-412-looks-like-2",
@@ -2027,7 +2057,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "pdf-to-reels--hook-study-hack-2",
@@ -2080,7 +2112,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "hypergamy--cold-open-10s-2",
@@ -2121,7 +2155,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "hypergamy--first-frame-8-2s-2",
@@ -2163,7 +2199,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "still-blanked--hook-reread-then-test-2",
@@ -2215,7 +2253,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "still-blanked--hook-brain-lies-2",
@@ -2267,7 +2307,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "still-blanked--hook-feels-like-knowing-2",
@@ -2319,7 +2361,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "perfect-notes--hook-notes-perfect-score-not-2",
@@ -2371,7 +2415,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "perfect-notes--hook-why-dont-stick-2",
@@ -2423,7 +2469,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "perfect-notes--hook-page-pen-page-2",
@@ -2475,7 +2523,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "why-everyone-does-better--hook-three-times-2",
@@ -2527,7 +2577,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "why-everyone-does-better--hook-tiktoks-not-notes-2",
@@ -2579,7 +2631,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "why-everyone-does-better--hook-pov-gone-2",
@@ -2632,7 +2686,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   },
   {
    "id": "why-everyone-does-better--hook-study-hack-2",
@@ -2684,7 +2740,9 @@
     "audio": "aac",
     "full_decode": true,
     "ok": true
-   }
+   },
+   "posts_count": 0,
+   "results": []
   }
  ]
 }

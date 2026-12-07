@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T09:39:53.148Z",
+ "generated_at": "2026-12-07T03:31:48.315Z",
  "baseline": "each account's own average across all its posts",
  "baselines": {
   "tiktok": {
@@ -12,10 +12,10 @@
    "follows": 0.56
   },
   "instagram": {
-   "views": 430.6666666666667,
-   "watch": 7.953066666666667,
+   "views": 431,
+   "watch": 7.958933333333333,
    "likes": 5.666666666666667,
-   "comments": 0.8,
+   "comments": 0.8666666666666667,
    "shares": 5.333333333333333,
    "saves": 1.4
   },
@@ -38,44 +38,6 @@
   "linkedin": {}
  },
  "tested": [
-  {
-   "ad": "hypergamy",
-   "title": "Hypergamy, Explained",
-   "format": "trend-explainer",
-   "series": null,
-   "status": "tested",
-   "score": 2.522,
-   "n": 1,
-   "platforms": [
-    "tiktok"
-   ],
-   "best_platform": "tiktok",
-   "views": 2713,
-   "likes": 56,
-   "comments": 3,
-   "shares": 12,
-   "saves": 3,
-   "follows": 0,
-   "posts": [
-    {
-     "platform": "tiktok",
-     "score": 2.522,
-     "ratios": {
-      "views": 4.23,
-      "watch": 0.63,
-      "likes": 2.86,
-      "comments": 3,
-      "shares": 4.55,
-      "saves": 0.85,
-      "follows": 0
-     },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7701491428291104014?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
-     "source": "by hand"
-    }
-   ],
-   "rank": 1,
-   "tier": "top"
-  },
   {
    "ad": "the-text-part-2-slap",
    "title": "The Text · Part 2: you all said slap him",
@@ -126,136 +88,128 @@
      "source": "by hand"
     }
    ],
+   "rank": 1,
+   "tier": "top"
+  },
+  {
+   "ad": "life-of-a-textbook",
+   "title": "Life of a Bio Textbook",
+   "format": "story-series",
+   "series": null,
+   "status": "tested",
+   "score": 1.164,
+   "n": 1,
+   "platforms": [
+    "tiktok"
+   ],
+   "best_platform": "tiktok",
+   "views": 477,
+   "likes": 19,
+   "comments": 2,
+   "shares": 10,
+   "saves": 3,
+   "follows": 0,
+   "posts": [
+    {
+     "platform": "tiktok",
+     "score": 1.164,
+     "ratios": {
+      "views": 0.74,
+      "watch": 0.9,
+      "likes": 0.97,
+      "comments": 2,
+      "shares": 3.79,
+      "saves": 0.85,
+      "follows": 0
+     },
+     "url": "https://www.tiktok.com/@unspoolccads/video/7711413350034345247?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "source": "by hand"
+    }
+   ],
    "rank": 2,
    "tier": "top"
   },
   {
-   "ad": "pdf-to-reels",
-   "title": "PDF → Reels",
-   "format": "product-demo",
+   "ad": "hypergamy",
+   "title": "Hypergamy, Explained",
+   "format": "trend-explainer",
    "series": null,
    "status": "tested",
-   "score": 1.13,
-   "n": 1,
+   "score": 0.969,
+   "n": 4,
    "platforms": [
     "tiktok"
    ],
    "best_platform": "tiktok",
-   "views": 1692,
-   "likes": 20,
-   "comments": 0,
-   "shares": 0,
-   "saves": 0,
+   "views": 4179,
+   "likes": 76,
+   "comments": 3,
+   "shares": 12,
+   "saves": 7,
    "follows": 1,
    "posts": [
     {
      "platform": "tiktok",
-     "score": 1.13,
+     "score": 0.541,
      "ratios": {
-      "views": 2.64,
-      "watch": 0.29,
-      "likes": 1.02,
+      "views": 1.69,
+      "watch": 0.11,
+      "likes": 0.1,
       "comments": 0,
       "shares": 0,
       "saves": 0,
-      "follows": 1.79
-     },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7701461043561696526?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
-     "source": "by hand"
-    }
-   ],
-   "rank": 3,
-   "tier": "top"
-  },
-  {
-   "ad": "why-everyone-does-better",
-   "title": "Why Does Everyone Do Better Than You in Class?",
-   "format": "relatable-rant",
-   "series": null,
-   "status": "tested",
-   "score": 1.046,
-   "n": 1,
-   "platforms": [
-    "tiktok"
-   ],
-   "best_platform": "tiktok",
-   "views": 1430,
-   "likes": 41,
-   "comments": 1,
-   "shares": 0,
-   "saves": 1,
-   "follows": 0,
-   "posts": [
-    {
-     "platform": "tiktok",
-     "score": 1.046,
-     "ratios": {
-      "views": 2.23,
-      "watch": 0.2,
-      "likes": 2.09,
-      "comments": 1,
-      "shares": 0,
-      "saves": 0.28,
       "follows": 0
      },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7705619632559869214?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
-     "source": "by hand"
-    }
-   ],
-   "rank": 4,
-   "tier": "middle"
-  },
-  {
-   "ad": "the-text-part-2",
-   "title": "The Text · Part 2: you walked in",
-   "format": "story-series",
-   "series": "the-text",
-   "status": "tested",
-   "score": 0.801,
-   "n": 2,
-   "platforms": [
-    "tiktok"
-   ],
-   "best_platform": "tiktok",
-   "views": 644,
-   "likes": 16,
-   "comments": 2,
-   "shares": 12,
-   "saves": 5,
-   "follows": 0,
-   "posts": [
-    {
-     "platform": "tiktok",
-     "score": 0.589,
-     "ratios": {
-      "views": 0.5,
-      "watch": 0.54,
-      "likes": 0.41,
-      "comments": 1,
-      "shares": 1.89,
-      "saves": 0,
-      "follows": 0
-     },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7711101862585453855?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "url": "https://www.tiktok.com/@unspoolccads/video/7705567878786911518?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
      "source": "by hand"
     },
     {
      "platform": "tiktok",
-     "score": 1.013,
+     "score": 0.17,
      "ratios": {
-      "views": 0.5,
-      "watch": 1.57,
-      "likes": 0.41,
-      "comments": 1,
-      "shares": 2.65,
-      "saves": 1.42,
+      "views": 0.15,
+      "watch": 0.48,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0.28,
       "follows": 0
      },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7711092279875849503?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "url": "https://www.tiktok.com/@unspoolccads/video/7705555250039590174?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "source": "by hand"
+    },
+    {
+     "platform": "tiktok",
+     "score": 0.642,
+     "ratios": {
+      "views": 0.44,
+      "watch": 0.77,
+      "likes": 0.92,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0.85,
+      "follows": 1.79
+     },
+     "url": "https://www.tiktok.com/@unspoolccads/video/7705540742327946527?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "source": "by hand"
+    },
+    {
+     "platform": "tiktok",
+     "score": 2.522,
+     "ratios": {
+      "views": 4.23,
+      "watch": 0.63,
+      "likes": 2.86,
+      "comments": 3,
+      "shares": 4.55,
+      "saves": 0.85,
+      "follows": 0
+     },
+     "url": "https://www.tiktok.com/@unspoolccads/video/7701491428291104014?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
      "source": "by hand"
     }
    ],
-   "rank": 5,
+   "rank": 3,
    "tier": "middle"
   },
   {
@@ -323,46 +277,8 @@
      "source": "by hand"
     }
    ],
-   "rank": 6,
+   "rank": 4,
    "tier": "middle"
-  },
-  {
-   "ad": "still-blanked",
-   "title": "Reread It 3 Times. Still Blanked.",
-   "format": "direct-pitch",
-   "series": null,
-   "status": "tested",
-   "score": 0.537,
-   "n": 1,
-   "platforms": [
-    "tiktok"
-   ],
-   "best_platform": "tiktok",
-   "views": 1093,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "saves": 0,
-   "follows": 0,
-   "posts": [
-    {
-     "platform": "tiktok",
-     "score": 0.537,
-     "ratios": {
-      "views": 1.7,
-      "watch": 0.08,
-      "likes": 0.1,
-      "comments": 0,
-      "shares": 0,
-      "saves": 0,
-      "follows": 0
-     },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7702075783665208606?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
-     "source": "by hand"
-    }
-   ],
-   "rank": 7,
-   "tier": "bottom"
   },
   {
    "ad": "first-day-at-unspool",
@@ -370,7 +286,7 @@
    "format": "direct-pitch",
    "series": null,
    "status": "tested",
-   "score": 0.461,
+   "score": 0.46,
    "n": 2,
    "platforms": [
     "instagram"
@@ -385,7 +301,7 @@
    "posts": [
     {
      "platform": "instagram",
-     "score": 0.453,
+     "score": 0.452,
      "ratios": {
       "views": 0.51,
       "watch": 0.92,
@@ -412,23 +328,23 @@
      "source": "by hand"
     }
    ],
-   "rank": 8,
+   "rank": 5,
    "tier": "bottom"
   },
   {
-   "ad": "perfect-notes",
-   "title": "Made Perfect Notes. Remember None of It.",
-   "format": "direct-pitch",
+   "ad": "addicted-to-studying",
+   "title": "POV: Addicted to Studying Instead of Doomscrolling",
+   "format": "story-series",
    "series": null,
    "status": "tested",
-   "score": 0.14,
+   "score": 0.3,
    "n": 1,
    "platforms": [
     "tiktok"
    ],
    "best_platform": "tiktok",
-   "views": 161,
-   "likes": 5,
+   "views": 412,
+   "likes": 3,
    "comments": 0,
    "shares": 0,
    "saves": 0,
@@ -436,27 +352,26 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.14,
+     "score": 0.3,
      "ratios": {
-      "views": 0.25,
-      "watch": 0.19,
-      "likes": 0.26,
+      "views": 0.64,
+      "watch": 0.46,
+      "likes": 0.15,
       "comments": 0,
       "shares": 0,
       "saves": 0,
       "follows": 0
      },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7702422946387660062?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "url": "https://www.tiktok.com/@unspoolccads/video/7701905577093369118?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
      "source": "by hand"
     }
    ],
-   "rank": 9,
+   "rank": 6,
    "tier": "bottom"
   }
  ],
  "untested": [
   "active-recall-explainer",
-  "addicted-to-studying",
   "all-nighter",
   "ap-five-club",
   "burger-barn",
@@ -474,7 +389,6 @@
   "highlighted",
   "i-am-studying",
   "learn-anything",
-  "life-of-a-textbook",
   "mad-scientist",
   "make-your-scroll-count",
   "never-read-again",
@@ -482,7 +396,9 @@
   "one-night",
   "paste-homework",
   "pause-challenge",
+  "pdf-to-reels",
   "penguin",
+  "perfect-notes",
   "pov",
   "reread-vs-tested",
   "rise-and-fall",
@@ -493,12 +409,14 @@
   "snap-a-page",
   "spool-skit",
   "stats-not-the-problem",
+  "still-blanked",
   "stock-market",
   "the-essay-part-2",
   "the-essay-part-2-angry",
   "the-essay-part-2-long",
   "the-essay-part-3b",
   "the-text-part-1",
+  "the-text-part-2",
   "the-text-part-2-long",
   "type-a-topic",
   "uranus",
@@ -507,93 +425,228 @@
   "what-would-you-do-hook2",
   "what-would-you-do-hook3",
   "which-outfit",
-  "why-tiktok-sticks"
+  "why-everyone-does-better",
+  "why-tiktok-sticks",
+  "the-text-part-3",
+  "teen-sleep-clock",
+  "future-girl-recall",
+  "every-students-problem"
  ],
  "formats": {
   "direct-pitch": {
    "ads": 13,
-   "tested_ads": 3,
-   "posts": 4,
-   "views": 1620,
+   "tested_ads": 1,
+   "posts": 2,
+   "views": 366,
    "comments": 0,
    "saves": 1,
    "best": {
-    "ad": "still-blanked",
-    "score": 0.537
+    "ad": "first-day-at-unspool",
+    "score": 0.46
    },
    "worst": {
-    "ad": "perfect-notes",
-    "score": 0.14
+    "ad": "first-day-at-unspool",
+    "score": 0.46
    },
-   "score": 0.4
+   "score": 0.46
   },
   "story-series": {
-   "ads": 27,
-   "tested_ads": 2,
+   "ads": 28,
+   "tested_ads": 3,
    "posts": 4,
-   "views": 2408,
+   "views": 2653,
    "comments": 21,
-   "saves": 15,
+   "saves": 13,
    "best": {
     "ad": "the-text-part-2-slap",
     "score": 1.486
    },
    "worst": {
-    "ad": "the-text-part-2",
-    "score": 0.801
+    "ad": "addicted-to-studying",
+    "score": 0.3
    },
-   "score": 1.143
+   "score": 1.109
   },
   "trend-explainer": {
-   "ads": 8,
+   "ads": 10,
    "tested_ads": 1,
-   "posts": 1,
-   "views": 2713,
+   "posts": 4,
+   "views": 4179,
    "comments": 3,
-   "saves": 3,
+   "saves": 7,
    "best": {
     "ad": "hypergamy",
-    "score": 2.522
+    "score": 0.969
    },
    "worst": {
     "ad": "hypergamy",
-    "score": 2.522
+    "score": 0.969
    },
-   "score": 2.522
+   "score": 0.969
   },
   "product-demo": {
-   "ads": 11,
-   "tested_ads": 1,
-   "posts": 1,
-   "views": 1692,
+   "ads": 12,
+   "tested_ads": 0,
+   "posts": 0,
+   "views": 0,
    "comments": 0,
    "saves": 0,
-   "best": {
-    "ad": "pdf-to-reels",
-    "score": 1.13
-   },
-   "worst": {
-    "ad": "pdf-to-reels",
-    "score": 1.13
-   },
-   "score": 1.13
+   "best": null,
+   "worst": null,
+   "score": null
   },
   "relatable-rant": {
    "ads": 3,
-   "tested_ads": 2,
-   "posts": 4,
-   "views": 2217,
-   "comments": 1,
-   "saves": 9,
+   "tested_ads": 1,
+   "posts": 3,
+   "views": 787,
+   "comments": 0,
+   "saves": 8,
    "best": {
-    "ad": "why-everyone-does-better",
-    "score": 1.046
+    "ad": "why-do-you-suck-at-tests",
+    "score": 0.6
    },
    "worst": {
     "ad": "why-do-you-suck-at-tests",
     "score": 0.6
    },
-   "score": 0.712
+   "score": 0.6
+  }
+ },
+ "formats_by_platform": {
+  "tiktok": {
+   "story-series": {
+    "posts": 5,
+    "ads": [
+     "the-essay-part-3b (6h)",
+     "the-text-part-3 (6h)",
+     "the-text-part-2-slap (by hand)",
+     "life-of-a-textbook (by hand)",
+     "addicted-to-studying (by hand)"
+    ],
+    "score": 0.971,
+    "median_views": 412
+   },
+   "trend-explainer": {
+    "posts": 5,
+    "ads": [
+     "future-girl-recall (6h)",
+     "hypergamy (by hand)",
+     "hypergamy (by hand)",
+     "hypergamy (by hand)",
+     "hypergamy (by hand)"
+    ],
+    "score": 0.853,
+    "median_views": 285
+   },
+   "product-demo": {
+    "posts": 1,
+    "ads": [
+     "every-students-problem (6h)"
+    ],
+    "score": 0.43,
+    "median_views": 163
+   },
+   "relatable-rant": {
+    "posts": 2,
+    "ads": [
+     "why-do-you-suck-at-tests (by hand)",
+     "why-do-you-suck-at-tests (by hand)"
+    ],
+    "score": 0.72,
+    "median_views": 354
+   }
+  },
+  "youtube": {
+   "story-series": {
+    "posts": 2,
+    "ads": [
+     "the-essay-part-3b (6h)",
+     "the-text-part-2-slap (by hand)"
+    ],
+    "score": 0.96,
+    "median_views": 1187
+   },
+   "trend-explainer": {
+    "posts": 2,
+    "ads": [
+     "future-girl-recall (6h)",
+     "teen-sleep-clock (6h)"
+    ],
+    "score": 0.231,
+    "median_views": 1211
+   },
+   "product-demo": {
+    "posts": 1,
+    "ads": [
+     "every-students-problem (6h)"
+    ],
+    "score": 0.382,
+    "median_views": 885
+   }
+  },
+  "instagram": {
+   "story-series": {
+    "posts": 1,
+    "ads": [
+     "the-essay-part-3b (6h)"
+    ],
+    "score": 2.501,
+    "median_views": 1754
+   },
+   "trend-explainer": {
+    "posts": 2,
+    "ads": [
+     "future-girl-recall (6h)",
+     "teen-sleep-clock (6h)"
+    ],
+    "score": 0.332,
+    "median_views": 168
+   },
+   "product-demo": {
+    "posts": 1,
+    "ads": [
+     "every-students-problem (6h)"
+    ],
+    "score": 0.415,
+    "median_views": 151
+   },
+   "relatable-rant": {
+    "posts": 1,
+    "ads": [
+     "why-do-you-suck-at-tests (by hand)"
+    ],
+    "score": 0.361,
+    "median_views": 126
+   },
+   "direct-pitch": {
+    "posts": 2,
+    "ads": [
+     "first-day-at-unspool (by hand)",
+     "first-day-at-unspool (by hand)"
+    ],
+    "score": 0.46,
+    "median_views": 218
+   }
+  },
+  "facebook": {
+   "trend-explainer": {
+    "posts": 2,
+    "ads": [
+     "teen-sleep-clock (6h)",
+     "future-girl-recall (6h)"
+    ],
+    "score": 4.172,
+    "median_views": 50
+   },
+   "product-demo": {
+    "posts": 1,
+    "ads": [
+     "every-students-problem (6h)"
+    ],
+    "score": 3.357,
+    "median_views": 96
+   }
   }
  },
  "variants": [
@@ -770,6 +823,236 @@
    "hook": "Chem final tomorrow at 8 AM. Then THIS happens.",
    "posts": 0,
    "scored": 0
+  },
+  {
+   "id": "still-blanked--hook-reread-then-test",
+   "parent": "still-blanked",
+   "change": "hook",
+   "hook": "I reread it 3 times. Then the test started...",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "still-blanked--hook-brain-lies",
+   "parent": "still-blanked",
+   "change": "hook",
+   "hook": "Why rereading tricks your brain",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "still-blanked--hook-feels-like-knowing",
+   "parent": "still-blanked",
+   "change": "hook",
+   "hook": "It feels like you know it. You don't. Here's why.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "perfect-notes--hook-notes-perfect-score-not",
+   "parent": "perfect-notes",
+   "change": "hook",
+   "hook": "My notes were perfect. My memory wasn't.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "perfect-notes--hook-why-dont-stick",
+   "parent": "perfect-notes",
+   "change": "hook",
+   "hook": "Why perfect notes don't stick",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "perfect-notes--hook-page-pen-page",
+   "parent": "perfect-notes",
+   "change": "hook",
+   "hook": "Page. Pen. Page. Your brain? Skipped.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "first-day-at-unspool--hook-finger-slipped",
+   "parent": "first-day-at-unspool",
+   "change": "hook",
+   "hook": "His finger slipped on day one. Then the whole city started studying.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "first-day-at-unspool--hook-one-reel-38",
+   "parent": "first-day-at-unspool",
+   "change": "hook",
+   "hook": "She asked for one reel. She got 38.",
+   "posts": 1,
+   "scored": 0
+  },
+  {
+   "id": "first-day-at-unspool--hook-how-one-slip",
+   "parent": "first-day-at-unspool",
+   "change": "hook",
+   "hook": "How one mistake turned a whole city into a study group",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--hook-chart-true-2",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "Is this dating chart actually true?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--hook-pov-meaning-2",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "POV: you finally learn what hypergamy means",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--hook-fifteen-seconds-2",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "Hypergamy, explained in 15 seconds",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--hook-arguing-2",
+   "parent": "hypergamy",
+   "change": "hook",
+   "hook": "The chart everyone's arguing about, explained",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-pov-412-2",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "POV: your 412-page textbook, as reels",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-havent-opened-2",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "Haven't opened the 412-page textbook yet?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-what-412-looks-like-2",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "This is what 412 pages looks like as reels",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "pdf-to-reels--hook-study-hack-2",
+   "parent": "pdf-to-reels",
+   "change": "hook",
+   "hook": "Study hack: turn the whole textbook into reels",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--cold-open-10s-2",
+   "parent": "hypergamy",
+   "change": "cold_open",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "hypergamy--first-frame-8-2s-2",
+   "parent": "hypergamy",
+   "change": "first_frame",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "still-blanked--hook-reread-then-test-2",
+   "parent": "still-blanked",
+   "change": "hook",
+   "hook": "I reread it 3 times. Then the test started...",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "still-blanked--hook-brain-lies-2",
+   "parent": "still-blanked",
+   "change": "hook",
+   "hook": "Why rereading tricks your brain",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "still-blanked--hook-feels-like-knowing-2",
+   "parent": "still-blanked",
+   "change": "hook",
+   "hook": "It feels like you know it. You don't. Here's why.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "perfect-notes--hook-notes-perfect-score-not-2",
+   "parent": "perfect-notes",
+   "change": "hook",
+   "hook": "My notes were perfect. My memory wasn't.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "perfect-notes--hook-why-dont-stick-2",
+   "parent": "perfect-notes",
+   "change": "hook",
+   "hook": "Why perfect notes don't stick",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "perfect-notes--hook-page-pen-page-2",
+   "parent": "perfect-notes",
+   "change": "hook",
+   "hook": "Page. Pen. Page. Your brain? Skipped.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-three-times-2",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "You read the chapter 3 times. Still blanked?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-tiktoks-not-notes-2",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "You remember every TikTok. Not your notes?",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-pov-gone-2",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "POV: you read it 3 times and it's GONE on the test",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "why-everyone-does-better--hook-study-hack-2",
+   "parent": "why-everyone-does-better",
+   "change": "hook",
+   "hook": "Study hack: turn your chapter into TikToks",
+   "posts": 0,
+   "scored": 0
   }
  ],
  "throttle": {
@@ -781,7 +1064,15 @@
    "views_ratio": null,
    "rejected_3d": 0,
    "avg_score_last7": null,
-   "throttled": false
+   "throttled": false,
+   "spam_guard": {
+    "usual_views": 412,
+    "watching": true,
+    "zero_at_6h": 0,
+    "last3_at_24h": [],
+    "tripped": false,
+    "on_until": null
+   }
   },
   "instagram": {
    "scored_last7": 0,
@@ -791,7 +1082,15 @@
    "views_ratio": null,
    "rejected_3d": 0,
    "avg_score_last7": null,
-   "throttled": false
+   "throttled": false,
+   "spam_guard": {
+    "usual_views": 147,
+    "watching": true,
+    "zero_at_6h": 0,
+    "last3_at_24h": [],
+    "tripped": false,
+    "on_until": null
+   }
   },
   "youtube": {
    "scored_last7": 0,
@@ -801,7 +1100,15 @@
    "views_ratio": null,
    "rejected_3d": 0,
    "avg_score_last7": null,
-   "throttled": false
+   "throttled": false,
+   "spam_guard": {
+    "usual_views": 1084,
+    "watching": true,
+    "zero_at_6h": 0,
+    "last3_at_24h": [],
+    "tripped": false,
+    "on_until": null
+   }
   },
   "facebook": {
    "scored_last7": 0,
@@ -811,7 +1118,15 @@
    "views_ratio": null,
    "rejected_3d": 0,
    "avg_score_last7": null,
-   "throttled": false
+   "throttled": false,
+   "spam_guard": {
+    "usual_views": 3,
+    "watching": false,
+    "zero_at_6h": 0,
+    "last3_at_24h": [],
+    "tripped": false,
+    "on_until": null
+   }
   }
  }
 }

@@ -92,6 +92,16 @@ trend ads, each platform's day is a lineup (`config.planner_mix.lineup`; the own
   best-scoring formats first; else an untested ad from our best-scoring format; else a setting test.
 - No format twice on a platform in a day where another one is available.
 
+Each platform can set its own lineup in `config.platforms.<platform>.lineup` (`roles` in order, which formats count as
+`story_formats`, and a `why` with the numbers behind it); that beats the table above. Set on 2026-12-07 from each
+platform's results by format: Instagram and Facebook get two story-series parts a day (story reels did 10x the views of
+everything else there); TikTok and YouTube get two story slots where a trend explainer also counts. When a story slot
+picks a series, short parts (45 s or less) come first, then the lowest part number not yet on that platform.
+
+`rank` also writes `formats_by_platform` (each format's score, post count and median views on each platform, from our
+posts' latest checkpoint plus the owner's hand-posted history). The planner uses a format's score on that platform once
+it has 2 posts there, else the score across all platforms.
+
 With `lineup` off, the planner falls back to random draws: about 60% top third, 25% untested, 15% experiments. Rules:
 
 - Only ads with a voiceover are posted (`voice: narrated`); the owner found voiceless ads don't work.
@@ -178,3 +188,8 @@ accounts linked through a Facebook Page.
   into this public repo (e.g. future-girl-recall: character by FERUL on CGTrader, royalty free).
 - The weekly report goes through Resend (key added by the proxy for api.resend.com). The recipient address is passed
   with `--to` and is deliberately not stored in the repo.
+- TikTok takes an upload first and publishes it later. Until it does, Ayrshare reports the post's id as `pending` with
+  no link, so `sync` keeps it `processing` (not counted as live) and notes when it has waited over 2 hours. If one sits
+  there for good, check the TikTok app's inbox and drafts.
+- `backfill` skips a platform post within 10 minutes of one of ours on that platform, because Facebook lists a reel
+  under a page-post id that differs from the reel id Ayrshare gave us.

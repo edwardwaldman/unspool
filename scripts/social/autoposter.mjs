@@ -410,7 +410,8 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
   const available = (a) => a.eligible && !taken.has(a.id) && info[a.id]?.tier !== "retired" &&
     !postedRecently(log, platform, a.id, cfg.repost_cooldown_days) && familyOk(a);
   const byScore = (x, y) => (info[y.id]?.score ?? 0) - (info[x.id]?.score ?? 0) + (rand() - 0.5) * 0.02;
-  const fmtScore = (a) => ranking?.formats?.[a.format]?.score ?? 1;
+  // a format's score on this platform once it has 2+ posts here, else across all platforms (formats_by_platform)
+  const fmtScore = (a) => { const pf = ranking?.formats_by_platform?.[platform]?.[a.format]; return pf && pf.posts >= 2 ? pf.score : ranking?.formats?.[a.format]?.score ?? 1; };
   const pools = {
     top: () => ads.filter((a) => available(a) && info[a.id]?.tier === "top").sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || byScore(x, y)),
     // untested ads: not yet on this platform first, then formats that score best for us (ranking.formats), with some chance
@@ -516,7 +517,11 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
 // experiment = a hook variant (story/curiosity hooks first, best-scoring parent formats first) where the original has
 //              already run here; else an untested ad from our best-scoring format; else a setting test on a tested ad
 const STORYISH = new Set(["story-series", "trend-explainer"]);
-function lineupRoles(n) {
+// A platform can set its own day (config.platforms.<p>.lineup = { roles, story_formats, why }), from how each format
+// does there: e.g. Instagram and Facebook take two story-series parts a day because stories get several times the
+// views of anything else there. roles are read in order and repeat from the start past their end.
+function lineupRoles(n, pl) {
+  if (pl?.lineup?.roles?.length) return Array.from({ length: n }, (_, i) => pl.lineup.roles[i % pl.lineup.roles.length]);
   const base = n <= 1 ? ["proven"] : n === 2 ? ["proven", "experiment"] : ["proven", "story", "experiment"];
   const more = ["experiment", "untested", "story", "experiment", "untested"];
   for (let i = 0; base.length < n; i++) base.push(more[i % more.length]);
@@ -527,9 +532,11 @@ function dailyLineup(log, ads, platform, n, rand, taken, extra, m) {
   const alreadyCount = extra.alreadyCount || 0;
   // posts already planned today and breakouts/queued/trend ads picked above fill roles first: a story-format one fills
   // the story role, anything else the proven role
-  const roles = lineupRoles(alreadyCount + n);
+  const pc = log.config.platforms[platform] || {};
+  const roles = lineupRoles(alreadyCount + n, pc);
+  const storyFmts = pc.lineup?.story_formats?.length ? new Set(pc.lineup.story_formats) : STORYISH;
   for (const f of [...(extra.alreadyFormats || []).map((format) => ({ format })), ...out.map((o) => o.ad)]) {
-    const i = STORYISH.has(f.format) && roles.includes("story") ? roles.indexOf("story") : roles.includes("proven") ? roles.indexOf("proven") : 0;
+    const i = storyFmts.has(f.format) && roles.includes("story") ? roles.indexOf("story") : roles.includes("proven") ? roles.indexOf("proven") : 0;
     roles.splice(i, 1);
   }
   const fmts = new Set([...(extra.alreadyFormats || []), ...out.map((o) => o.ad.format)]);
@@ -576,11 +583,17 @@ function dailyLineup(log, ads, platform, n, rand, taken, extra, m) {
       if (!got && (a = firstOf(pools.middle()))) got = asNew(a, "middle");
       if (!got && (a = firstOf(pools.untested()))) { got = asNew(a, "untested"); bucket = "untested"; }
     } else if (role === "story") {
-      const cands = ads.filter((x) => available(x) && STORYISH.has(x.format))
-        .sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || score(y) - score(x) + (rand() - 0.5) * 0.1);
+      // not yet on this platform first; then 45 s or shorter (story watch time runs about 11-20 s, 2026-12-06), so a
+      // long cut only goes out when no short one is left; then series parts (they drew the views and comments on
+      // Instagram, Facebook and YouTube), earliest part first so newcomers can catch up; then score
+      const partNo = (x) => Number((x.id.match(/part-(\d+)/) || [])[1] || 0);
+      const long = (x) => (x.duration_s || 0) > 45;
+      const cands = ads.filter((x) => available(x) && storyFmts.has(x.format))
+        .sort((x, y) => Number(onPlatform(x.id)) - Number(onPlatform(y.id)) || Number(long(x)) - Number(long(y)) || Number(!x.series) - Number(!y.series)
+          || (x.series && x.series === y.series ? partNo(x) - partNo(y) : 0) || score(y) - score(x) + (rand() - 0.5) * 0.1);
       const a = firstOf(cands);
       if (a) got = asNew(a, `story (${a.format})`);
-      if (!got) got = variantOf(ads.filter((x) => x.eligible && familyOk(x) && STORYISH.has(x.format) && info[x.id]?.tier !== "retired").sort((x, y) => score(y) - score(x)), "story (new variant)");
+      if (!got) got = variantOf(ads.filter((x) => x.eligible && familyOk(x) && storyFmts.has(x.format) && info[x.id]?.tier !== "retired").sort((x, y) => score(y) - score(x)), "story (new variant)");
     } else if (role === "experiment") {
       got = hookTest();
       if (!got) {
@@ -1038,13 +1051,17 @@ function matchAd(platform, post, metrics, ads, overrides) {
 async function cmdBackfill(log, ads) {
   const overrides = log.manual_matches || {};
   const ours = new Set(log.posts.map((p) => p.social_id).filter(Boolean));
+  // Facebook lists our Reels under the Page post id, not the video id we store, so a post of ours is also known by
+  // going out within 10 minutes of one of our posts on the same platform
+  const ourTimes = log.posts.filter((p) => p.posted_at && !DEAD.has(p.status)).map((p) => [p.platform, new Date(p.posted_at).getTime()]);
+  const oursByTime = (platform, created) => created && ourTimes.some(([pl, t]) => pl === platform && Math.abs(t - new Date(created).getTime()) < 10 * 60000);
   const out = [];
   const keep = [];
   for (const platform of ["tiktok", "instagram", "youtube", "facebook", "twitter"]) {
     if (!log.config.platforms[platform].enabled) continue;
     const h = await api("GET", `/history/${platform}?limit=100`, null, [platform]);
     for (const post of h.posts || []) {
-      if (ours.has(post.id)) continue;
+      if (ours.has(post.id) || oursByTime(platform, post.created || post.publishedAt)) continue;
       const r = await api("POST", "/analytics/post", { id: post.id, platforms: [platform], searchPlatformId: true }, [platform]);
       const node = r[platform];
       const a = node?.analytics || (platform === "tiktok" ? post : null);
@@ -1110,7 +1127,34 @@ function computeRanking(log, ads) {
     if (why && !storyHookTested(log, variants, r.ad)) { r.retire_blocked = `${why}, but no story/curiosity hook tested yet`; why = null; }
     if (why) { r.tier = "retired"; r.retired_why = why; }
   });
-  return { generated_at: nowIso(), baseline: "each account's own average across all its posts", baselines: base, tested, untested: ranked.filter((r) => r.status === "untested").map((r) => r.ad), formats: formatSummary(ranked, ads) };
+  return { generated_at: nowIso(), baseline: "each account's own average across all its posts", baselines: base, tested, untested: ranked.filter((r) => r.status === "untested").map((r) => r.ad), formats: formatSummary(ranked, ads), formats_by_platform: formatsByPlatform(log, ads, byAd) };
+}
+// Each format on each platform (the owner, 2026-12-07: "check how each type of video is performing on each platform"):
+// our posts at their latest checkpoint (7 d, 48 h, 24 h or 6 h, scored against that account at the same age) plus
+// posts made by hand (lifetime numbers against the account's average). The planner uses a platform's own number for
+// a format once it has 2+ posts there, else the all-platform one.
+function formatsByPlatform(log, ads, byAd) {
+  const fmt = Object.fromEntries(ads.map((a) => [a.id, a.format || "untagged"]));
+  const ours = new Set(log.posts.flatMap((p) => [p.url, p.social_id].filter(Boolean)));
+  const pts = [];
+  for (const p of log.posts.filter((x) => x.status === "posted" && x.checkpoints)) {
+    const cp = ["7d", "48h", "24h", "6h"].map((k) => [k, p.checkpoints[k]]).find(([, c]) => c && typeof c.score === "number");
+    if (cp) pts.push({ platform: p.platform, format: p.format || fmt[p.video] || "untagged", score: cp[1].score, views: cp[1].metrics?.views ?? null, at: cp[0], ad: p.variant_id || p.video, src: "ours" });
+  }
+  for (const r of Object.values(byAd).flat().filter((x) => x.source === "by hand" && !ours.has(x.url))) {
+    pts.push({ platform: r.platform, format: fmt[r.ad] || "untagged", score: r.score, views: r.metrics?.views ?? null, at: "by hand", ad: r.ad, src: "by hand" });
+  }
+  const out = {};
+  for (const x of pts) {
+    const o = ((out[x.platform] ||= {})[x.format] ||= { posts: 0, score_sum: 0, views: [], ads: [] });
+    o.posts++; o.score_sum += x.score; if (x.views !== null) o.views.push(x.views); o.ads.push(`${x.ad} (${x.at})`);
+  }
+  for (const pl of Object.values(out)) for (const o of Object.values(pl)) {
+    o.score = Number((o.score_sum / o.posts).toFixed(3));
+    const v = [...o.views].sort((a, b) => a - b); o.median_views = v.length ? v[Math.floor(v.length / 2)] : null;
+    delete o.score_sum; delete o.views;
+  }
+  return out;
 }
 function storyHookTested(log, variants, adId) {
   const ids = new Set(variants.filter((v) => v.parent === adId && v.change_type === "hook" && ["story", "curiosity"].includes(v.hook_style)).map((v) => v.id));
@@ -1309,10 +1353,22 @@ function runway(log, ads) {
 
 async function cmdSync(log) {
   const out = [];
+  // TikTok posts marked live before the pending check (no link) are looked at again
+  for (const p of log.posts.filter((x) => x.platform === "tiktok" && x.status === "posted" && !x.url)) p.status = "processing";
   for (const p of log.posts.filter((x) => x.ayrshare_id && ["scheduled", "pending", "processing"].includes(x.status))) {
     if (new Date(p.scheduled_for).getTime() > Date.now()) continue;
     const h = await api("GET", `/history/${p.ayrshare_id}`, null, [p.platform]);
     const pi = (h.postIds || []).find((x) => x.platform === p.platform) || {};
+    // TikTok accepts the upload first and publishes later: until it does, the id reads "pending" and there is no
+    // link. That post isn't live yet, so it stays "processing" (and is flagged when it sits there over 2 hours).
+    if (p.platform === "tiktok" && (h.status === "success" || pi.status === "success") && (!pi.id || pi.id === "pending" || pi.id === "failed")) {
+      p.status = "processing";
+      p.posted_at = null;
+      const late = (Date.now() - new Date(p.scheduled_for).getTime()) / 3600000;
+      p.note = late > 2 ? `TikTok has not published it ${late.toFixed(1)} h after upload (Ayrshare: still pending); check the TikTok app's inbox and drafts` : "TikTok is still processing it";
+      out.push({ platform: p.platform, video: p.video, status: p.status, note: p.note });
+      continue;
+    }
     if (h.status === "success" || pi.status === "success") {
       p.status = "posted";
       // the owner panel matches visits to posts by this time, so take Ayrshare's publish time when it gives one
