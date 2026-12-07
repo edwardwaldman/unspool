@@ -18,7 +18,7 @@
   "platforms": {
    "tiktok": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 1,
     "default_slots": [
      "07:00",
      "09:30",
@@ -59,7 +59,8 @@
     "no_repeats": true,
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-07T19:26:09.632Z",
-    "spam_guard_until": "2026-12-10T19:26:09.632Z"
+    "spam_guard_until": "2026-12-10T19:26:09.632Z",
+    "per_day_why": "2026-12-07 23:30 UTC: 1 a day while the spam guard is on (TikTok shows our posts on For You 0%; with no repeats every TikTok upload uses that ad up there for good, so 1 a day keeps a daily check on whether For You is back without burning 3 fresh ads a day). Back to the guard's 3 if the owner says so; normal step-ups resume after the guard ends."
    },
    "instagram": {
     "enabled": true,
@@ -7110,6 +7111,14 @@
    "kind": "post",
    "decision": "re-created 1 scheduled AI-made Instagram/Facebook post(s) with the AI label: slime-asmr on instagram",
    "why": "AI-made ads carry each platform's AI label (owner rule); Ayrshare now sends Instagram's and Facebook's, and Instagram's can't be added after a post is live"
+  },
+  {
+   "at": "2026-12-07T23:27:07.886Z",
+   "kind": "volume",
+   "platform": "tiktok",
+   "decision": "TikTok cut from 3 to 1 a day while the spam guard is on",
+   "why": "research 2026-12-07: For You share 0% on every post since 23:31 ET Dec 6 (Ayrshare analytics); TikTok says reused content and accounts with lots of it can be made ineligible, and creator sources agree posting more of the same cannot help; with no repeats on, each post uses that ad up on TikTok. One a day still shows when For You returns.",
+   "needs_owner": true
   }
  ],
  "breakouts": [
