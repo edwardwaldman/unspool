@@ -34,10 +34,9 @@ export type ReelChrome = {
   topInset?: number;
 };
 
-// Frame layout (px). The right gutter belongs to the action rail; captions and the account block stay
-// left of it. The motion graphic sits between the headline/stats at the top and the top of the rail,
-// so nothing in the frame ever overlaps, at any frame size.
-const GUTTER = 76;
+// Frame layout (px). The right side belongs to the action rail; captions and the account block stay left of it. The
+// motion graphic sits between the headline/stats at the top and the top of the rail, so nothing in the frame ever
+// overlaps, at any frame size. (The quiz card takes the whole width: the rail steps aside for it.)
 /** Room each side of the stage: clear of the side buttons on the right, and the same on the left so it stays centred. */
 const STAGE_SIDE = 44;
 /**
@@ -478,7 +477,10 @@ export function ReelView({
       {isQuiz && (
         // The share nudge drops in over the top of this area once the quiz is answered: the card moves down out of its
         // way (on a short phone it covered the sticker and the verdict).
-        <motion.div key="quiz-card" className="absolute left-3 z-20 flex items-center" style={{ right: GUTTER, top: below + (nudgeRoom ? 70 : 4), bottom: bottom + 20 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, pointerEvents: "none" }} transition={QUIZ_FADE}>
+        // The whole width, centred: the right rail steps aside during the quiz (with its gutter kept, the card sat squeezed
+        // to the left of the frame). It stops above the mute button, which stays.
+        <motion.div key="quiz-card" className="absolute inset-x-3 z-20 flex items-center justify-center" style={{ top: below + (nudgeRoom ? 70 : 4), bottom: bottom + (record ? 20 : 58) }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, pointerEvents: "none" }} transition={QUIZ_FADE}>
+          <div className="h-full w-full max-w-[440px]">
           <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} progress={kind === "quiz" && !pb.lineWaiting ? fraction : kind === "quiz" ? 0 : undefined} timing={{ speech: pb.segment.speech, words: pb.words }} onAnswer={(i) => {
             // Inside the tap: wake the sound engine so the verdict's chime / thud plays (it waits for it if needed).
             if (!preview && !record) unlockReelAudio();
@@ -486,6 +488,7 @@ export function ReelView({
             // Teams progress: the server checks who's signed in and whether the answer is right
             if (!spool.id.startsWith("share-") && spool.id !== "demo") void fetch("/api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reelId: reel.id, answer: i }), keepalive: true }).catch(() => undefined);
           }} />
+          </div>
         </motion.div>
       )}
       </AnimatePresence>
@@ -505,7 +508,8 @@ export function ReelView({
           grow only when the reel itself is wide (a full-screen iPad), not on any iPad: in the phone-width column the
           iPad layout shows, 1.6x made them huge. */}
       {!record && (<>
-      <div className="absolute right-2 z-20 origin-bottom-right @min-[560px]:right-5 @min-[560px]:scale-[1.6]" style={{ bottom: bottom + 96 }}>
+      {/* Steps aside while the quiz card takes the whole width (back for the outro). */}
+      <div className={`absolute right-2 z-20 origin-bottom-right transition-opacity duration-300 @min-[560px]:right-5 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 96 }} aria-hidden={isQuiz || undefined}>
         <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={pb.replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} liked={liked} onLike={(on) => setLikedId(on ? reel.id : null)} />
       </div>
 

@@ -724,7 +724,9 @@ export function QuizCard({
         initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -1.5 }}
         animate={wrong && !reduce ? { opacity: 1, y: 0, scale: 1, rotate: 0, x: [0, -10, 9, -6, 4, 0] } : { opacity: 1, y: 0, scale: 1, rotate: 0 }}
         transition={wrong ? { duration: 0.45 } : { type: "spring", stiffness: 260, damping: 20 }}
-        className="relative w-full overflow-visible rounded-[24px] border bg-[#0a100e]/[0.92] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur-md"
+        // No backdrop blur: at 92% opacity it was barely visible, and on iPhone Safari a blurred box flickers while
+        // anything inside it animates (the answers coming in "glitched").
+        className="relative w-full overflow-visible rounded-[24px] border bg-[#0a100e]/[0.96] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.4)]"
         style={{ borderColor: right ? "var(--sage)" : wrong ? "var(--coral)" : "rgba(255,255,255,.16)", boxShadow: right ? "0 0 0 2px var(--sage), 0 18px 50px rgba(0,0,0,.45)" : wrong ? "0 0 0 2px var(--coral), 0 18px 50px rgba(0,0,0,.45)" : "0 18px 50px rgba(0,0,0,.45)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -759,7 +761,8 @@ export function QuizCard({
           </motion.span>
           {/* One slot, as big as the countdown ring or the widest verdict, kept from the start: the ring coming in grew
               the card 14 px and the verdict 42 px more, and the card, centred, jumped each time. */}
-          <span className="grid items-center justify-items-end [&>*]:[grid-area:1/1]">
+          {/* ml-auto: on a narrow card, where it drops under the sticker, it stays at the right edge (it sat mid-card). */}
+          <span className="ml-auto grid items-center justify-items-end [&>*]:[grid-area:1/1]">
             {[`⏰ ${t.timeUp}`, `🎉 ${t.correct}`, `😬 ${t.notQuite}`].map((v) => (
               <span key={v} aria-hidden className="invisible whitespace-nowrap text-[18px] font-black leading-none">
                 {v}
@@ -805,14 +808,15 @@ export function QuizCard({
                   onAnswer(i);
                 }}
                 disabled={revealed}
-                // Its room is kept while it waits to be read, so nothing below moves when it comes in.
+                // Every answer's slot is there from the start (its letter in a dim box), so the card never stands half
+                // empty and nothing moves: an answer's words fade in where they belong as the voice reads them. They
+                // used to fly in from the sides and grow, which looked like a glitch on a phone.
                 tabIndex={shown ? undefined : -1}
                 aria-hidden={shown ? undefined : true}
-                initial={{ opacity: 0, x: i % 2 ? 40 : -40, scale: 0.9 }}
-                animate={shown ? { opacity: revealed && !correct && !chosen ? 0.4 : 1, x: 0, scale: revealed && correct ? [1, 1.05, 1] : 1 } : { opacity: 0, x: i % 2 ? 40 : -40, scale: 0.9 }}
+                initial={false}
+                animate={{ opacity: !shown ? 0.45 : revealed && !correct && !chosen ? 0.4 : 1, scale: revealed && correct ? [1, 1.05, 1] : 1 }}
                 whileTap={{ scale: 0.96 }}
-                // A spring can't run three keyframes (the [1, 1.05, 1] pop threw a page error): the pop is a short tween.
-                transition={{ delay: revealed || reads ? 0 : 0.2 + i * 0.1, type: "spring", stiffness: 300, damping: 22, scale: { duration: 0.35, ease: "easeOut" } }}
+                transition={{ opacity: { duration: 0.2 }, scale: { duration: 0.35, ease: "easeOut" } }}
                 className={`flex items-center gap-3 rounded-[18px] border px-3.5 py-3.5 text-left text-[17px] font-semibold leading-snug text-white transition-colors enabled:hover:bg-white/[0.12] ${shown ? "" : "pointer-events-none"}`}
                 style={{
                   borderColor: tone ?? (i === reading ? "var(--thread)" : "rgba(255,255,255,.16)"),
@@ -825,25 +829,39 @@ export function QuizCard({
                 >
                   {revealed && correct ? <Check size={15} strokeWidth={3.2} /> : revealed && chosen ? <X size={15} strokeWidth={3.2} /> : LETTERS[i]}
                 </span>
-                <MarkedText text={o} />
+                <motion.span className="min-w-0" initial={false} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 0.2 }}>
+                  <MarkedText text={o} />
+                </motion.span>
               </motion.button>
             );
           })}
         </div>
-        {/* The explanation's room is kept from the start (both ways it can read, with and without the "+1"), so the
-            reveal changes nothing's size or place; it fades in there. */}
-        <div className="mt-3.5 grid text-[15.5px] leading-snug text-white/85 [text-wrap:pretty] [&>*]:[grid-area:1/1]">
-          {[true, false].map((plus) => {
-            const on = state.revealed && plus === right;
-            return (
-              <motion.p key={String(plus)} aria-hidden={on ? undefined : true} className={on ? "" : "invisible"} initial={false} animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }} transition={{ delay: on ? 0.15 : 0 }}>
+      </motion.div>
+      {/* The explanation, in its own panel under the card. Its room is kept from the start (both ways it can read, with
+          and without the "+1"), so the reveal changes nothing's size or place; it fades in there. Inside the card that
+          room stood as an empty band at the bottom; out here it is clear, with what to do in it until the answer. */}
+      <div className="mt-2.5 grid [&>*]:[grid-area:1/1]">
+        <motion.p aria-hidden className="self-start text-center text-[14px] font-semibold text-white/60" initial={false} animate={{ opacity: allShown && !state.revealed ? 1 : 0 }} transition={{ duration: 0.2 }}>
+          👆 {t.tap}
+        </motion.p>
+        <motion.div
+          aria-hidden={state.revealed ? undefined : true}
+          className="rounded-[20px] border bg-[#0a100e]/[0.96] px-4 py-3.5 text-[15.5px] leading-snug text-white/85 [text-wrap:pretty]"
+          style={{ borderColor: right ? "color-mix(in srgb, var(--sage) 55%, transparent)" : "rgba(255,255,255,.16)" }}
+          initial={false}
+          animate={state.revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+          transition={{ delay: state.revealed ? 0.15 : 0, duration: 0.25 }}
+        >
+          <div className="grid [&>*]:[grid-area:1/1]">
+            {[true, false].map((plus) => (
+              <p key={String(plus)} className={state.revealed && plus === right ? "" : "invisible"}>
                 {plus && <span className="mr-1.5 font-black text-sage">+1 🧠</span>}
                 <MarkedText text={quiz.explain} />
-              </motion.p>
-            );
-          })}
-        </div>
-      </motion.div>
+              </p>
+            ))}
+          </div>
+        </motion.div>
+      </div>
     </FitBox>
   );
 }

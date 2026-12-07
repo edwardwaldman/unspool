@@ -279,19 +279,19 @@ export function glue(s: string): string {
 // ---------------------------------------------------------------------------
 
 export type PlayerLang = "en" | "sk" | "cs" | "pl" | "es" | "pt" | "fr" | "it" | "de" | "nl";
-export type PlayerWords = { quick: string; timeUp: string; correct: string; notQuite: string; timeLeft: string; step: string; upNext: string; end: string; swipe: string };
+export type PlayerWords = { quick: string; timeUp: string; correct: string; notQuite: string; timeLeft: string; step: string; upNext: string; end: string; swipe: string; tap: string };
 
 const WORDS: Record<PlayerLang, PlayerWords> = {
-  en: { quick: "Quick check", timeUp: "Time's up", correct: "Correct!", notQuite: "Not quite", timeLeft: "Time left to answer", step: "Step", upNext: "Up next", end: "End of document", swipe: "Swipe for the next reel" },
-  sk: { quick: "Rýchly test", timeUp: "Čas vypršal", correct: "Správne!", notQuite: "Nie celkom", timeLeft: "Zostávajúci čas", step: "Krok", upNext: "Ďalej", end: "Koniec dokumentu", swipe: "Potiahni na ďalšie video" },
-  cs: { quick: "Rychlý test", timeUp: "Čas vypršel", correct: "Správně!", notQuite: "Ne úplně", timeLeft: "Zbývající čas", step: "Krok", upNext: "Další", end: "Konec dokumentu", swipe: "Přejeď na další video" },
-  pl: { quick: "Szybki test", timeUp: "Koniec czasu", correct: "Dobrze!", notQuite: "Nie do końca", timeLeft: "Pozostały czas", step: "Krok", upNext: "Dalej", end: "Koniec dokumentu", swipe: "Przesuń do następnego" },
-  es: { quick: "Pregunta rápida", timeUp: "Se acabó el tiempo", correct: "¡Correcto!", notQuite: "No del todo", timeLeft: "Tiempo restante", step: "Paso", upNext: "Siguiente", end: "Fin del documento", swipe: "Desliza para ver el siguiente" },
-  pt: { quick: "Teste rápido", timeUp: "Acabou o tempo", correct: "Correto!", notQuite: "Não exatamente", timeLeft: "Tempo restante", step: "Passo", upNext: "A seguir", end: "Fim do documento", swipe: "Deslize para o próximo" },
-  fr: { quick: "Petit quiz", timeUp: "Temps écoulé", correct: "Bonne réponse !", notQuite: "Pas tout à fait", timeLeft: "Temps restant", step: "Étape", upNext: "À suivre", end: "Fin du document", swipe: "Glisse pour la suite" },
-  it: { quick: "Quiz veloce", timeUp: "Tempo scaduto", correct: "Esatto!", notQuite: "Non proprio", timeLeft: "Tempo rimasto", step: "Passo", upNext: "A seguire", end: "Fine del documento", swipe: "Scorri per il prossimo" },
-  de: { quick: "Kurzer Check", timeUp: "Zeit um", correct: "Richtig!", notQuite: "Nicht ganz", timeLeft: "Verbleibende Zeit", step: "Schritt", upNext: "Als Nächstes", end: "Ende des Dokuments", swipe: "Wisch zum nächsten Reel" },
-  nl: { quick: "Snelle check", timeUp: "Tijd is om", correct: "Goed zo!", notQuite: "Niet helemaal", timeLeft: "Resterende tijd", step: "Stap", upNext: "Hierna", end: "Einde van het document", swipe: "Swipe naar de volgende" },
+  en: { quick: "Quick check", timeUp: "Time's up", correct: "Correct!", notQuite: "Not quite", timeLeft: "Time left to answer", step: "Step", upNext: "Up next", end: "End of document", swipe: "Swipe for the next reel", tap: "Tap your answer" },
+  sk: { quick: "Rýchly test", timeUp: "Čas vypršal", correct: "Správne!", notQuite: "Nie celkom", timeLeft: "Zostávajúci čas", step: "Krok", upNext: "Ďalej", end: "Koniec dokumentu", swipe: "Potiahni na ďalšie video", tap: "Ťukni na odpoveď" },
+  cs: { quick: "Rychlý test", timeUp: "Čas vypršel", correct: "Správně!", notQuite: "Ne úplně", timeLeft: "Zbývající čas", step: "Krok", upNext: "Další", end: "Konec dokumentu", swipe: "Přejeď na další video", tap: "Klepni na odpověď" },
+  pl: { quick: "Szybki test", timeUp: "Koniec czasu", correct: "Dobrze!", notQuite: "Nie do końca", timeLeft: "Pozostały czas", step: "Krok", upNext: "Dalej", end: "Koniec dokumentu", swipe: "Przesuń do następnego", tap: "Stuknij odpowiedź" },
+  es: { quick: "Pregunta rápida", timeUp: "Se acabó el tiempo", correct: "¡Correcto!", notQuite: "No del todo", timeLeft: "Tiempo restante", step: "Paso", upNext: "Siguiente", end: "Fin del documento", swipe: "Desliza para ver el siguiente", tap: "Toca tu respuesta" },
+  pt: { quick: "Teste rápido", timeUp: "Acabou o tempo", correct: "Correto!", notQuite: "Não exatamente", timeLeft: "Tempo restante", step: "Passo", upNext: "A seguir", end: "Fim do documento", swipe: "Deslize para o próximo", tap: "Toque na sua resposta" },
+  fr: { quick: "Petit quiz", timeUp: "Temps écoulé", correct: "Bonne réponse !", notQuite: "Pas tout à fait", timeLeft: "Temps restant", step: "Étape", upNext: "À suivre", end: "Fin du document", swipe: "Glisse pour la suite", tap: "Touche ta réponse" },
+  it: { quick: "Quiz veloce", timeUp: "Tempo scaduto", correct: "Esatto!", notQuite: "Non proprio", timeLeft: "Tempo rimasto", step: "Passo", upNext: "A seguire", end: "Fine del documento", swipe: "Scorri per il prossimo", tap: "Tocca la tua risposta" },
+  de: { quick: "Kurzer Check", timeUp: "Zeit um", correct: "Richtig!", notQuite: "Nicht ganz", timeLeft: "Verbleibende Zeit", step: "Schritt", upNext: "Als Nächstes", end: "Ende des Dokuments", swipe: "Wisch zum nächsten Reel", tap: "Tippe deine Antwort an" },
+  nl: { quick: "Snelle check", timeUp: "Tijd is om", correct: "Goed zo!", notQuite: "Niet helemaal", timeLeft: "Resterende tijd", step: "Stap", upNext: "Hierna", end: "Einde van het document", swipe: "Swipe naar de volgende", tap: "Tik je antwoord aan" },
 };
 
 /** The script's language field, by code or by name in English or in the language itself. */
