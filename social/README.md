@@ -109,8 +109,8 @@ YouTube 10 recommended; 300 API calls per 5 minutes). `rank` steps a platform ba
 views fall by half week on week or posts get rejected (and flags it for the owner), and steps it up (to `max_per_day`)
 when 6+ scored posts average 1.2x or better.
 
-What keeps the volume from reading as spam: never the same file on a platform within 14 days, a variant only 10+
-days after its original, no format twice a day on a platform, posts 90+ minutes apart, real tags only, and the
+What keeps the volume from reading as spam: no reposts on any platform (see "No reposts" below), no format twice a
+day on a platform, posts 90+ minutes apart, real tags only, and the
 **spam guard** (`collect` every 3 hours, `plan`, `rank`). It trips when 2 of the last 3 posts on a platform are held
 back after 6 h: 10 views or fewer, or 5% of the account's usual views if that's more. It also trips when the last 3 all
 have a fifth or less of the account's usual views after 24 h. Until 2026-12-07 "held back" meant exactly 0 views, so
@@ -122,8 +122,10 @@ Until the guard ends there are no step-ups, breakout pushes or `--extra` posts (
 wait in the queue, so a new video isn't spent on a feed that isn't showing our posts. An account that usually gets
 under 50 views a post (the Facebook Page so far) can't show a drop, so the guard waits.
 
-**No repeats on TikTok and YouTube** (`config.platforms.<p>.no_repeats`, 2026-12-07). There an ad goes up once per
-account, ever. That rules out a second upload of the same video, a hook variant of a video the account already posted,
+**No reposts, on every platform** (`config.no_repeats.on`; the owner, 2026-12-07: "no more reposts from now on make
+that a rule"). An ad goes up once per account, ever. TikTok and YouTube got this first (`config.platforms.<p>.no_repeats`,
+earlier on 2026-12-07); Instagram and Facebook joined the same evening, and it is the default for any platform we add.
+Never turn it off without the owner. That rules out a second upload of the same video, a hook variant of a video the account already posted,
 and anything else from the same family (the -long or -angry cuts of a story). Older posts matched to an ad
 (`history_posts`) count too.
 - TikTok doesn't recommend "duplicated content" or "unoriginal or reproduced content that does not have any new or
@@ -131,8 +133,12 @@ and anything else from the same family (the -long or -angry cuts of a story). Ol
 - YouTube's Shorts feed has downranked re-uploads since October 2026.
 - On 2026-12-07 TikTok stopped showing our posts after weeks of hand-reposted duplicates followed by 7 a day. The
   YouTube Short that got 0 views was a re-upload of a video the channel had posted in October.
+- On Instagram, story reels got about 12x our usual views (n=3), but only 3 story ads were still new to Instagram; the
+  owner chose new parts over reposting old ones.
 
-Instagram and Facebook keep the 14-day rule below.
+When a platform runs out of ads it hasn't had, the planner posts fewer that day rather than repeat one (`runway` shows
+how many days of new ads each platform has left). The fix is new ads, not reposts. The 14-day and 10-day variant rules
+below only matter if the owner ever turns no-reposts off.
 
 ## Which ad gets posted
 
@@ -169,8 +175,8 @@ With `lineup` off, the planner falls back to random draws: about 60% top third, 
 - Only ElevenLabs voices are posted (`voice_engine` in `ads.json`; the owner, 2026-12-06: "make sure to use eleven
   labs"). An ad still voiced with Kokoro is held until it is re-voiced (`brand/ads/tools/take.py` + `build.py`), and
   so are variants cut from an older copy of their ad's file (`parent_sha256` no longer matches).
-- No file runs twice on a platform within 14 days. A top ad may come back after 10 days as a new variant (Instagram and
-  Facebook only: TikTok and YouTube take each ad once, ever; see "No repeats" above).
+- No reposts: each ad (and its family, and its hook variants) goes up once per account, ever, on every platform (see
+  "No reposts" above). The older 14-day and 10-day variant rules only apply if the owner turns that off.
 - A bottom-third ad retires after 3 weak posts (under 0.7x), but only once a story or curiosity hook variant of it has
   been tested (owner, 2026-12-06).
 - A hook test only runs where the original ad has already posted, so there is something to compare it with.

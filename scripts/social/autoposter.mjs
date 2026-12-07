@@ -341,8 +341,11 @@ function postedRecently(log, platform, adId, days) {
 // and accounts that keep posting it can lose recommendations altogether; YouTube's Shorts feed has downranked re-uploads
 // since October 2026. Counts our posts (not cancelled), the account's older posts matched to an ad (history_posts) and
 // hand posts (manual_history). Returns a filter that keeps the ads still allowed on the platform.
+// Since 2026-12-07 this is the rule on every platform (config.no_repeats.on, the owner: "no more reposts from now on
+// make that a rule"); a platform's own no_repeats flag still works on its own.
+const noRepeatsOn = (log, platform) => Boolean(log.config.no_repeats?.on || log.config.platforms[platform]?.no_repeats);
 function repeatFilter(log, platform, ads) {
-  if (!log.config.platforms[platform]?.no_repeats) return () => true;
+  if (!noRepeatsOn(log, platform)) return () => true;
   const ids = new Set([
     ...log.posts.filter((p) => p.platform === platform && !DEAD.has(p.status)).map((p) => p.video),
     ...(log.history_posts || []).filter((h) => h.platform === platform && h.ad).map((h) => h.ad),
@@ -1381,6 +1384,8 @@ function cmdRank(log, ads) {
 
 // Fresh content: per platform, usable ads never shown there (by us or by hand) and ready variants not yet posted
 // there; days of fresh content at the current rate; and whether the library covers the 14-day no-repeat rule.
+// With no repeats (every platform since 2026-12-07) a family goes up once per account: fresh counts the families still
+// allowed there (the original or one hook variant of it, never both), and fresh_variants is 0.
 function runway(log, ads) {
   const rk = readJson(RANKING, null);
   const retired = new Set((rk?.tested || []).filter((r) => r.tier === "retired").map((r) => r.ad));
@@ -1390,9 +1395,15 @@ function runway(log, ads) {
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
     if (pl === "twitter") continue;
     const shown = new Set([...log.posts.filter((p) => p.platform === pl && !DEAD.has(p.status)).map((p) => p.video), ...(log.history_posts || []).filter((h) => h.platform === pl && h.ad).map((h) => h.ad)]);
+    const perDay = pc.enabled ? pc.per_day : pc.target_per_day || pc.per_day;
+    if (noRepeatsOn(log, pl)) {
+      const allowed = repeatFilter(log, pl, ads);
+      const fams = new Set(usable.filter(allowed).map((a) => a.family));
+      out[pl] = { enabled: pc.enabled, per_day: perDay, no_repeats: true, fresh_ads: fams.size, fresh_variants: 0, days_of_fresh: Number((fams.size / perDay).toFixed(1)), usable_ads: usable.length };
+      continue;
+    }
     const fresh = usable.filter((a) => !shown.has(a.id)).length;
     const freshVariants = vs.filter((v) => !log.posts.some((p) => p.platform === pl && p.variant_id === v.id)).length;
-    const perDay = pc.enabled ? pc.per_day : pc.target_per_day || pc.per_day;
     const need14 = perDay * log.config.repost_cooldown_days;
     out[pl] = { enabled: pc.enabled, per_day: perDay, fresh_ads: fresh, fresh_variants: freshVariants, days_of_fresh: Number(((fresh + freshVariants) / perDay).toFixed(1)), usable_ads: usable.length, needed_for_14_day_rule: need14, covers_14_day_rule: usable.length + vs.length >= need14 };
   }
@@ -1779,7 +1790,7 @@ ${rows.map((r) => `<tr><td>${r.platform}</td><td>${esc(r.posts)}</td><td>${esc(r
 <p>${rk ? `${rk.tested.length} ads tested, ${rk.untested.length} untested (no data yet, not guessed). Ranked ${esc(String(rk.generated_at).slice(0, 10))}.` : "No ranking yet."}</p>
 <h4>Top 10</h4>${list(rankTop)}<h4>Bottom 10</h4>${list(rankBottom)}
 <p>Retired: ${retired.length ? esc(retired.join(", ")) : "none (an ad is retired only after 2+ posts on 2+ platforms all score under 0.6)"}</p>
-<p>Planner: ${log.config.planner_mix?.enabled ? `on, ~${Math.round(log.config.planner_mix.top * 100)}% top-third ads, ~${Math.round(log.config.planner_mix.untested * 100)}% untested, ~${Math.round(log.config.planner_mix.experiment * 100)}% experiments; no ad repeats on a platform within ${log.config.repost_cooldown_days} days` : "mix off (older rule)"}.</p>
+<p>Planner: ${log.config.planner_mix?.enabled ? `on, ~${Math.round(log.config.planner_mix.top * 100)}% top-third ads, ~${Math.round(log.config.planner_mix.untested * 100)}% untested, ~${Math.round(log.config.planner_mix.experiment * 100)}% experiments; ${log.config.no_repeats?.on ? "no reposts: each ad (and its family) goes up once per account, ever" : `no ad repeats on a platform within ${log.config.repost_cooldown_days} days`}` : "mix off (older rule)"}.</p>
 <h3>By format (each post vs its account's average; a small sample, read as a lead)</h3>${list(ex.formats)}
 ${ex.blocked.length ? `<p>Kept from retiring until a story/curiosity hook is tested:</p>${list(ex.blocked)}` : ""}
 <h3>Winning hooks and variants</h3>${list(ex.variants)}
@@ -1829,7 +1840,9 @@ function extraSections(log, ads, since) {
   }
   const breakouts = (log.breakouts || []).filter((b) => new Date(b.at) >= since).map((b) => `${b.platform} · ${b.variant_id || b.ad} · ${b.score}x at ${b.checkpoint} · pushed to ${b.pushed.length ? b.pushed.join(", ") : "nowhere yet"} ${b.url || ""}`);
   const thr = rk?.throttle ? Object.entries(rk.throttle).map(([pl, x]) => `${pl}: ${x.throttled ? "THROTTLING SIGNS" : "no signs"} (median views/post ${x.median_views_last7 ?? "n/a"} vs ${x.median_views_prev7 ?? "n/a"} the week before over ${x.scored_last7}/${x.scored_prev7} scored posts; ${x.rejected_3d} rejected in 3 days)${spamLine(log, pl, x.spam_guard)}`) : ["Not checked yet (runs with rank)."];
-  const rw = Object.entries(runway(log, ads)).map(([pl, x]) => `${pl}${x.enabled ? "" : " (off)"}: ${x.fresh_ads} ads never shown there + ${x.fresh_variants} variants = ${x.days_of_fresh} days at ${x.per_day}/day; library ${x.usable_ads} ads vs ${x.needed_for_14_day_rule} needed for the 14-day rule (${x.covers_14_day_rule ? "covered" : "NOT covered"})`);
+  const rw = Object.entries(runway(log, ads)).map(([pl, x]) => x.no_repeats
+    ? `${pl}${x.enabled ? "" : " (off)"}: ${x.fresh_ads} ads never shown there (no reposts) = ${x.days_of_fresh} days at ${x.per_day}/day`
+    : `${pl}${x.enabled ? "" : " (off)"}: ${x.fresh_ads} ads never shown there + ${x.fresh_variants} variants = ${x.days_of_fresh} days at ${x.per_day}/day; library ${x.usable_ads} ads vs ${x.needed_for_14_day_rule} needed for the 14-day rule (${x.covers_14_day_rule ? "covered" : "NOT covered"})`);
   const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
   const tjAll = readJson(TREND_ADS, { ads: [] });
   const trendAds = ta.map((t) => `${t.ad} (${t.trend}): ${trendAdOk(tjAll, t) ? (log.posts.some((p) => p.video === t.ad && p.status === "posted") ? "posted" : t.approved ? "approved, queued" : "passed the checklist, queued (batch already approved)") : t.checklist_ok ? "waiting for your approval" : "failed the checklist, held"} · hook "${t.hook}" · ${t.file_url || t.file}`);
