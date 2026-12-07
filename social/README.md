@@ -93,7 +93,7 @@ Every TikTok post carries TikTok's content disclosure "Your brand" (`tikTokOptio
 "Promotional content"): all our TikTok posts promote our own app, TikTok requires the disclosure on those and "may remove
 or restrict" posts without it, and says it doesn't affect distribution (TikTok Support, "Promoting a brand, product, or
 service"). Posts made before 2026-12-07 23:40 UTC went out without it; the owner can turn it on for a live post in the
-TikTok app (the post's ⋯ menu → Content disclosure and ads).
+TikTok app: profile → the post → ⋯ More options → Ad settings → Disclose commercial content → Your brand.
 
 ## Volume and timing
 
