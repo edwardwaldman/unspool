@@ -18,13 +18,15 @@
   "platforms": {
    "tiktok": {
     "enabled": true,
-    "per_day": 5,
+    "per_day": 7,
     "default_slots": [
      "07:00",
+     "09:30",
      "12:30",
      "16:00",
      "19:00",
-     "21:30"
+     "21:30",
+     "23:30"
     ],
     "tag_source": "tiktok",
     "queued_experiments": [
@@ -35,8 +37,8 @@
       "why": "owner asked to test #studymotivation on TikTok (2026-12-06); 5 organic 50K+ TikToks from 3 creators carry it"
      }
     ],
-    "max_per_day": 6,
-    "target_per_day": 5,
+    "max_per_day": 7,
+    "target_per_day": 7,
     "safe_per_day": 3,
     "lineup": {
      "roles": [
@@ -57,7 +59,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 4,
+    "per_day": 5,
     "default_slots": [
      "07:30",
      "12:30",
@@ -67,7 +69,7 @@
     ],
     "tag_source": "instagram",
     "max_per_day": 5,
-    "target_per_day": 4,
+    "target_per_day": 5,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
     "link_checked_at": "2026-12-06T09:18:46.588Z",
     "safe_per_day": 2,
@@ -88,7 +90,7 @@
    },
    "youtube": {
     "enabled": true,
-    "per_day": 5,
+    "per_day": 6,
     "default_slots": [
      "06:30",
      "09:30",
@@ -99,7 +101,7 @@
     ],
     "tag_source": "youtube",
     "max_per_day": 6,
-    "target_per_day": 5,
+    "target_per_day": 6,
     "safe_per_day": 3,
     "lineup": {
      "roles": [
@@ -120,7 +122,7 @@
    },
    "facebook": {
     "enabled": true,
-    "per_day": 4,
+    "per_day": 5,
     "default_slots": [
      "09:00",
      "12:30",
@@ -130,7 +132,7 @@
     ],
     "tag_source": "instagram",
     "max_per_day": 5,
-    "target_per_day": 4,
+    "target_per_day": 5,
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -4732,6 +4734,10 @@
   {
    "at": "2026-12-07T06:03:21.808Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-07T06:12:52.725Z",
+   "command": "daily"
   }
  ],
  "manual_matches": {
@@ -6075,6 +6081,13 @@
    "kind": "lineup",
    "decision": "per-platform daily lineups from each format's results: Instagram and Facebook get two story-series parts a day; TikTok and YouTube two story slots (story-series or trend explainer); product demos only as experiments on TikTok; the planner now scores formats per platform (formats_by_platform) once a format has 2+ posts there",
    "why": "the owner (2026-12-07): \"Check how each type of video is performing on each platform\" and email what changes for tomorrow"
+  },
+  {
+   "at": "2026-12-07T06:13:46.205Z",
+   "kind": "volume",
+   "decision": "per day from 2026-12-08: TikTok 5 -> 7, YouTube 5 -> 6, Instagram 4 -> 5, Facebook 4 -> 5 (23 a day, max the same; TikTok slots 07:00, 09:30, 12:30, 16:00, 19:00, 21:30, 23:30, 90+ minutes apart); spam guard unchanged (safe counts 3/3/2/2 for 72 h when posts stop being seen)",
+   "why": "the owner (2026-12-07): \"put the whole days worth of adds ... the similar amount you put out yesterday\" (23 on 2026-12-06), then \"do this plan post analysis change plan post check trends cycle everyday\"",
+   "needs_owner": false
   }
  ],
  "breakouts": [

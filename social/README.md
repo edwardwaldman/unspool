@@ -15,14 +15,24 @@ best ads, and answers comments.
 | `social/variants.json` | Every variant: parent ad, what changed, hook text and style, hosted URL, check result, posts. |
 | `social/hooks.json` | Hook options per ad, each tied to the moment in the ad that pays it off; `winning` holds promoted hooks. |
 | `social/trend-ads.json` | New ads made from trends, with their trend, sources, checklist and approval. |
-| `social/trends/<date>.json` | Weekly trend research (real organic videos, views, dates); `<date>-animated.json` is the animated-only search. |
+| `social/trends/<date>.json` | Daily trend research (real organic videos, views, dates); `<date>-animated.json` is the animated-only search. |
 | `social/ideas/<date>.md` | The 5 weekly ideas for the owner to film. |
-| `social/daily/<date>.md`, `social/reports/<date>.html` | Daily summary and Monday report. |
+| `social/daily/<date>.md` and `.html`, `social/reports/<date>.html` | Daily report (emailed every morning) and Monday report. |
 | `social/tag-bank.json` | Hashtags seen on several popular organic study videos in the last 30 days, each with its sources. |
 | `social/ad-ranking.json` | Every usable ad ranked against each account's own average, plus results by format, variants and throttle checks. |
 | `social/log.json` | Every post, its checkpoints and score, the winners per platform, breakouts, decisions and their reasons, comments handled, follower snapshots. The owner panel reads this file from this branch. |
 
-## A daily run
+## The daily cycle
+
+The owner, 2026-12-07: "do this plan, post, analysis, change plan, post, check trends cycle every day; report to me what
+worked, what didn't, how many you posted every day". Three runs a day (America/New_York), each ending with a commit and
+push of `social/` so the next run and the owner panel see what happened:
+
+| When | Steps |
+|---|---|
+| 05:35 morning: analysis, plan, report | `status`, `sync`, `collect`, `snapshot`, `backfill`, `rank`, `plan` (today's posts), variants if the story or experiment slots run short, `daily --send --to <owner>` |
+| 12:40 midday: analysis, change plan | `sync`, `collect`, `rank`, `replan` (below), `comments` |
+| 20:40 evening: check trends | `sync`, `collect`, trends (`tag-research.mjs trends` and `trends --set animated`, classified by eye), new trend ads from animated trends, `comments` |
 
 ```bash
 node scripts/social/autoposter.mjs status     # accounts, how Instagram is linked, LinkedIn auto-on, plan usage
@@ -31,12 +41,30 @@ node scripts/social/autoposter.mjs collect    # analytics at 6 h / 24 h / 48 h /
 node scripts/social/autoposter.mjs snapshot   # follower and view totals
 node scripts/social/autoposter.mjs rank       # ranking, by-format results, variant results, volume decisions
 node scripts/social/autoposter.mjs plan       # schedule today's posts (originals, queued ads and variants)
+node scripts/social/autoposter.mjs replan     # midday: swap later posts in formats doing badly today; push breakouts
 node scripts/social/autoposter.mjs comments   # comments that still need an answer
-node scripts/social/autoposter.mjs daily      # social/daily/<date>.md
+node scripts/social/autoposter.mjs daily --send --to <owner address>   # the daily report, emailed
 ```
 
-Every 3 hours the comment check also runs `sync`, `collect` (the 6 h and 24 h checkpoints come due there) and
-`plan --breakouts` (a post at 3x+ its account's average goes to the platforms it hasn't been on within 24 h).
+`daily` writes `social/daily/<date>.md` and `.html` and, with `--send --to`, emails it through Resend (the address is
+passed on the command line, never stored in the repo). It has: posts per day for the last 7 days on each platform
+(live, failed, by hand; today = planned), how many went out yesterday, what worked and what didn't (posts from the last
+3 days at their latest checkpoint against the account's average; TikTok and YouTube 6 h readings that look stuck are
+left out as "too early to tell"), results by format on each platform, every change of plan in the last 24 h, the
+trends check (new and dropped trends), breakouts, the spam guard, today's posts, followers and what needs the owner.
+
+`replan` changes the rest of the day from how each format is doing on each platform: a later post (1 h+ away) in a
+format scoring under `weak_score` (0.7x) there is swapped for an ad from a format that isn't weak, in the same slot (at
+most 2 per platform a run), and a breakout from the last 24 h that hasn't reached a platform takes that platform's next
+untested or experiment slot. A format's score is its posts' latest checkpoint in the last 36 h (2+ posts), else its
+score on that platform in `ad-ranking.json` (3+ posts). The day's count never changes; queued ads (owner uploads, a
+series part people are waiting for), breakouts, story slots and new trend ads are never touched. The new post is
+scheduled before the old one is cancelled, and every swap is logged in `decisions` with its numbers. `replan --dry`
+shows the swaps without making them.
+
+The scheduled runs fire into the Claude session that set them up (it can push to this branch); a fresh scheduled
+session can only push once the owner adds the repository to that scheduled task.
+
 Answer each comment with `reply`, or mark it with `ignore` or `escalate` (billing, refunds, press, schools or companies,
 safety, legal). Replies sound like a real person running a teen creator account, not a brand (the owner, 2026-12-06,
 about "Counting that as a vote for B... Whichever of A or B gets the most votes decides Part 4": "these aren't right"):
@@ -54,9 +82,10 @@ Both can only be set when a post is created; on a video already live, the owner 
 
 ## Volume and timing
 
-Per day (the owner, 2026-12-06: "be more aggressive with posting but don't do it too much that we risk getting shadow
-banned for spam"): TikTok 5, YouTube Shorts 5, Instagram Reels 4, Facebook Reels 4 (max 6/6/5/5), LinkedIn 1 once
-linked (`config.platforms`), at least 90 minutes apart, in early morning (06:30-07:30 ET), mid-morning (09:00-09:30),
+Per day: TikTok 7, YouTube Shorts 6, Instagram Reels 5, Facebook Reels 5 (23 a day, max the same; the owner,
+2026-12-07: "the similar amount you put out yesterday", 23 on 2026-12-06; before that 5/5/4/4 from "be more aggressive
+with posting but don't do it too much that we risk getting shadow banned for spam"), LinkedIn 1 once linked
+(`config.platforms`), at least 90 minutes apart, in early morning (06:30-07:30 ET), mid-morning (09:00-09:30),
 midday (12:00-12:30), after school (15:30-16:30), evening (19:00-22:30) and late night (23:30). Slot experiments test
 the other slots. TikTok stays at 5: that is already above the 1-4 a day TikTok's creator guidance is reported to
 suggest, and TikTok has the least fresh content. YouTube's spam policy sets no upload count, only no repetitive
@@ -155,7 +184,7 @@ frame decodes. A variant with 2+ posts at 1.1x+ its parent wins and its hook goe
 
 ## Trends and new ads
 
-`tag-research.mjs trends` (weekly) and `trends --set animated` search organic Shorts from the last 30 days (50K+ views,
+`tag-research.mjs trends` and `trends --set animated` (daily, in the evening run: about 2,424 of the 10,000 free daily YouTube units together) search organic Shorts from the last 30 days (50K+ views,
 sponsored and app posts left out). A format with 3+ videos from 2+ channels is a trend. Each trend is then checked by
 eye (`trend-sheets.py`) and recorded with `classify --kind animated|live-action`. Only animated trends (motion-graphic
 explainers, kinetic text, 2D/3D cartoon stories, whiteboard, screen recordings) become new ads, copied from an existing

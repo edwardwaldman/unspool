@@ -11,6 +11,8 @@
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
 //                          descriptions with the post's code (/go?utm_source=youtube-<code>)
 //   cancel --id ID --why W cancel one of our scheduled posts (kept in the log as "deleted")
+//   replan [--dry] [--platforms a,b]   midday change of plan: later posts in formats doing badly today are swapped
+//                          for other ads in the same slots; breakouts take the next untested/experiment slot
 //   retag [--dry] [--platforms a,b]   re-create scheduled posts whose ad now has topic_tags, with those tags
 //   refile --ad ID [--dry]  re-create scheduled posts of an ad whose video file changed (e.g. re-voiced), with the new file
 //   collect                analytics at 6 h, 24 h, 48 h and 7 days per post, scores, breakouts, winners
@@ -23,7 +25,8 @@
 //   ignore --platform P --comment-id C --reason R
 //   escalate --platform P --comment-id C --reason R [--text T]
 //   report [--send --to EMAIL]   weekly report (writes social/reports/<date>.html; --send emails it via Resend)
-//   daily                  short daily summary -> social/daily/<date>.md
+//   daily [--send --to EMAIL]   daily report: posts per day, what worked and what didn't, changes, trends, today's plan
+//                          -> social/daily/<date>.md and .html; --send emails it via Resend
 //   approval-email [--batch N] [--send --to EMAIL]   the owner's approval email for a batch of new trend ads
 //
 // Auth: the Ayrshare key (Authorization) is added by the network proxy. X needs two more headers on
@@ -623,11 +626,11 @@ function dailyLineup(log, ads, platform, n, rand, taken, extra, m) {
 const toMin = (s) => { const [h, m] = String(s).split(":").map(Number); return h * 60 + m; };
 // First of `wanted`, then the platform's slots, then every slot, that is still ahead today and at least
 // config.min_gap_minutes from the platform's other posts that day.
-function pickSlot(cfg, date, wanted, platformSlots, used) {
+function pickSlot(cfg, date, wanted, platformSlots, used, only = false) {
   const gap = cfg.min_gap_minutes || 90;
   const future = (s) => zonedToUtc(date, s).getTime() >= Date.now() + 15 * 60000;
   const ok = (s) => future(s) && [...used].every((u) => Math.abs(toMin(u) - toMin(s)) >= gap);
-  for (const s of [wanted, ...platformSlots, ...cfg.slots]) if (s && ok(s)) return s;
+  for (const s of only ? [wanted] : [wanted, ...platformSlots, ...cfg.slots]) if (s && ok(s)) return s;
   return null;
 }
 
@@ -708,15 +711,19 @@ const notElevenLabs = (a) => ["kokoro", "unknown"].includes(a.voice_engine);
 function trendAdOk(tj, t) {
   return Boolean(t.checklist_ok && t.status !== "retired" && (t.approved || tj.all_ads_approved || (tj.first_batch_approved && t.batch !== 1)));
 }
-async function cmdPlan(log, bank, allAds, ranking) {
+// opts (used by replan): date, platforms, dry, refill {platform: n} (plan exactly n more there, replacing posts replan
+// takes out), slots {platform: [HH:MM]} (where each new post goes, falling back to the next free slot), avoid {platform:
+// Set of formats} (formats doing badly there today), exclude {platform: Set of ad ids}, keySuffix, replan {platform: why}
+async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
   const tj = readJson(TREND_ADS, { ads: [] });
   const held = new Set((tj.ads || []).filter((t) => !trendAdOk(tj, t)).map((t) => t.ad));
   const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !notElevenLabs(a) && !held.has(a.id));
   const cfg = log.config;
-  const date = args.date || tzParts(new Date()).date;
-  const only = args.platforms ? String(args.platforms).split(",") : null;
+  const date = opts.date || args.date || tzParts(new Date()).date;
+  const only = opts.platforms || (args.platforms ? String(args.platforms).split(",") : null);
+  const dry = opts.dry ?? Boolean(args.dry);
   if (!bank || !bank.platforms) throw new Error("social/tag-bank.json is missing: build the tag bank first (no made-up tags).");
-  if (!args.dry) { const gd = []; spamGuard(log, gd); log.decisions = [...(log.decisions || []), ...gd].slice(-500); }
+  if (!dry) { const gd = []; spamGuard(log, gd); log.decisions = [...(log.decisions || []), ...gd].slice(-500); }
   const results = [];
   for (const [platform, pc] of Object.entries(cfg.platforms)) {
     if (only && !only.includes(platform)) continue;
@@ -732,6 +739,8 @@ async function cmdPlan(log, bank, allAds, ranking) {
     // `--over-max` (only on the owner's request, e.g. an owner upload to go out next): N more than already planned,
     // even past max_per_day (our own cap; Ayrshare allows TikTok 15, YouTube 10, Instagram 50 a day)
     let cap = breakoutsOnly ? pc.per_day + 1 : args["over-max"] ? already.length + extra : Math.min(pc.per_day + extra, pc.max_per_day || pc.per_day + extra);
+    // replan: as many new posts as it took out, so the day's count stays the same
+    if (opts.refill) cap = already.length + (opts.refill[platform] || 0);
     // the spam guard is on (posts stopped being seen): nothing over safe_per_day, not even breakouts; only an owner --over-max
     if (guardOn(pc) && !args["over-max"]) cap = Math.min(cap, pc.safe_per_day || pc.per_day);
     const need = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
@@ -740,15 +749,18 @@ async function cmdPlan(log, bank, allAds, ranking) {
       continue;
     }
     const rand = rng(`${date}:${platform}${breakoutsOnly ? ":b" : ""}`);
-    const taken = new Set(already.map((p) => p.video));
+    const taken = new Set([...already.map((p) => p.video), ...(opts.exclude?.[platform] || [])]);
     const useMix = cfg.planner_mix?.enabled || breakoutsOnly;
     const breakouts = (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && !(b.pushed || []).includes(platform));
     const trendAds = (tj.ads || []).filter((t) => trendAdOk(tj, t));
     const queued = breakoutsOnly ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && !(q.done || {})[platform]);
+    // replan: formats doing badly on this platform today are left out (a breakout still goes)
+    const avoid = opts.avoid?.[platform];
+    const adsHere = avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads;
     const picks = useMix
-      ? chooseMix(log, ads, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued,
+      ? chooseMix(log, adsHere, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued,
         alreadyCount: already.length, alreadyFormats: already.map((p) => allAds.find((a) => a.id === p.video)?.format).filter(Boolean) })
-      : chooseVideos(log, ads, platform, need, rand, taken).map((ad) => ({ ad, bucket: null, pool: null }));
+      : chooseVideos(log, adsHere, platform, need, rand, taken).map((ad) => ({ ad, bucket: null, pool: null }));
     if (breakoutsOnly && !picks.length) {
       results.push({ platform, skipped: "no breakout to push" });
       continue;
@@ -790,7 +802,9 @@ async function cmdPlan(log, bank, allAds, ranking) {
       const at = i === 0 && args.at ? String(args.at) : null;
       // `--gap M` (owner requests only) lowers the minimum gap between posts for this run
       const gapCfg = args.gap ? { ...cfg, min_gap_minutes: Number(args.gap) } : cfg;
-      const slot = pickSlot(gapCfg, date, at || setting.slot, pc.default_slots, slotsUsed);
+      // replan puts each new post in the slot of a post it took out
+      const want = opts.slots?.[platform]?.[i];
+      const slot = (want && pickSlot(gapCfg, date, want, [], slotsUsed, true)) || pickSlot(gapCfg, date, at || setting.slot, pc.default_slots, slotsUsed);
       if (at && slot !== at) {
         results.push({ platform, video: ad.id, skipped: `--at ${at} is under 15 minutes away or within ${gapCfg.min_gap_minutes || 90} minutes of another post on ${date}` });
         continue;
@@ -827,7 +841,7 @@ async function cmdPlan(log, bank, allAds, ranking) {
         platforms: [platform],
         mediaUrls: [mediaUrl],
         scheduleDate: when.toISOString().replace(/\.\d{3}Z$/, "Z"),
-        idempotencyKey: `unspool-${date}-${platform}-${idx}-${vr ? vr.id : ad.id}`,
+        idempotencyKey: `unspool-${date}-${platform}-${idx}-${vr ? vr.id : ad.id}${opts.keySuffix || ""}`,
         notes: `autoposter ${vr ? vr.id : ad.id} ${variable}=${variant ?? "-"}`,
       };
       if (platform !== "twitter") body.firstComment = { comment: firstComment(platform, ad) };
@@ -864,7 +878,8 @@ async function cmdPlan(log, bank, allAds, ranking) {
         link: LINK_PLATFORMS.has(platform) ? goLink(platform) : null,
         status: "planned",
       };
-      if (args.dry) {
+      if (opts.replan?.[platform]) entry.replan = opts.replan[platform];
+      if (dry) {
         results.push({ dry: true, ...entry });
         continue;
       }
@@ -1759,44 +1774,118 @@ function extraSections(log, ads, since) {
   return { variants, slots, tags, breakouts, throttle: thr, runway: rw, trendAds, ideasHtml, ideasFile: ideaFiles[ideaFiles.length - 1] || null, decisions, formats, blocked };
 }
 
-// Short daily summary in social/daily/<date>.md.
+// Daily report (the owner, 2026-12-07: "report to me what worked, what didn't, how many you posted every day"):
+// social/daily/<date>.md and .html; `daily --send --to EMAIL` emails it through Resend. It covers how many posts went
+// out yesterday and on each of the last 7 days per platform, what worked and what didn't (each post's latest checkpoint
+// against its account's average), results by format on each platform, every change of plan in the last 24 h, the
+// trends check, breakouts, the spam guard, today's plan and anything that needs the owner.
+const LIVE_STATUSES = new Set(["scheduled", "planned", "pending", "processing"]);
+function trendsCheck() {
+  const dir = path.join(ROOT, "social/trends");
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort() : [];
+  if (!files.length) return { lines: ["No trends check yet."], date: null };
+  const cur = readJson(path.join(dir, files[files.length - 1]), {});
+  const prev = files.length > 1 ? readJson(path.join(dir, files[files.length - 2]), {}) : null;
+  const was = new Set((prev?.trends || []).filter((t) => t.is_trend).map((t) => t.key));
+  const fmtViews = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : String(n));
+  const live = (cur.trends || []).filter((t) => t.is_trend);
+  const lines = live.map((t) => `${t.format || t.key}: ${t.youtube_videos} organic Shorts from ${t.channels} channels, median ${fmtViews(t.median_views || 0)} views, newest ${t.newest || "?"}${t.format_kind ? ` · ${t.format_kind}${t.format_kind === "animated" ? " (can become one of our ads)" : " (goes to the filming ideas)"}` : " · not looked at yet"}${prev && !was.has(t.key) ? " · NEW since the last check" : ""}`);
+  if (prev) for (const t of (prev.trends || []).filter((x) => x.is_trend && !live.some((y) => y.key === x.key))) lines.push(`${t.format || t.key}: no longer a trend`);
+  const date = cur.checked_on || files[files.length - 1].slice(0, 10);
+  const age = Math.floor(daysAgo(date + "T12:00:00Z"));
+  lines.unshift(`Checked ${date}${age >= 1 ? ` (${age} day${age > 1 ? "s" : ""} ago)` : ""}; ${cur.quota_units ? `${cur.quota_units} YouTube API units; ` : ""}${live.length} trends (3+ organic videos from 2+ channels, last 30 days).`);
+  return { lines, date };
+}
 function cmdDaily(log, ads) {
-  const date = tzParts(new Date()).date;
+  const now = new Date();
+  const date = tzParts(now).date;
   const since = new Date(Date.now() - 86400000);
   const ex = extraSections(log, ads, since);
-  const today = log.posts.filter((p) => p.plan_date === date);
+  const pls = Object.keys(log.config.platforms).filter((pl) => log.config.platforms[pl].enabled);
+  const dayOf = (offset) => tzParts(new Date(zonedToUtc(date, "12:00").getTime() - offset * 86400000)).date;
+  const yesterday = dayOf(1);
+  const adById = Object.fromEntries(ads.map((a) => [a.id, a]));
+  const name = (p) => (p.variant_id ? `${p.video} (variant ${p.variant_id})` : p.video);
+  const fmtOf = (p) => p.format || adById[p.video]?.format || "?";
+
+  // how many went out: the last 7 days by platform (our scheduled posts; status from sync)
+  const count = (d, pl) => {
+    const x = log.posts.filter((p) => p.plan_date === d && p.platform === pl);
+    // posts made by hand on the account (backfill keeps them in history_posts, never one of ours)
+    const hand = (log.history_posts || []).filter((h) => h.platform === pl && h.created && tzParts(new Date(h.created)).date === d).length;
+    return { live: x.filter((p) => p.status === "posted").length, waiting: x.filter((p) => LIVE_STATUSES.has(p.status)).length, failed: x.filter((p) => p.status === "error").length, changed: x.filter((p) => p.status === "deleted").length, hand };
+  };
+  const days = Array.from({ length: 7 }, (_, i) => dayOf(6 - i));
+  const cell = (c, d) => (d === date ? `${c.live + c.waiting}${c.live ? ` (${c.live} out)` : ""}` : `${c.live}${c.waiting ? ` +${c.waiting} waiting` : ""}${c.failed ? `, ${c.failed} failed` : ""}`) + (c.hand ? ` +${c.hand} by hand` : "");
+  const table = days.map((d) => { const cs = pls.map((pl) => count(d, pl)); return { d, cells: cs.map((c) => cell(c, d)), total: cs.reduce((a, c) => a + c.live + (d === date ? c.waiting : 0), 0) }; });
+  const yc = pls.map((pl) => [pl, count(yesterday, pl)]);
+  const yLive = yc.reduce((a, [, c]) => a + c.live, 0);
+  const todayPosts = log.posts.filter((p) => p.plan_date === date && !DEAD.has(p.status)).sort((a, b) => String(a.scheduled_for).localeCompare(String(b.scheduled_for)));
+
+  // what worked / what didn't: posts out in the last 3 days, each at its latest checkpoint that isn't lag-suspected
+  const recent = log.posts.filter((p) => p.status === "posted" && p.scheduled_for && hoursAgo(p.scheduled_for) <= 72).map((p) => ({ p, s: latestScore(p) }));
+  const scored = recent.filter((x) => x.s).sort((a, b) => b.s.score - a.s.score);
+  const weak = log.config.weak_score || 0.7;
+  const line = ({ p, s }) => `${p.platform} · ${name(p)} [${fmtOf(p)}] · ${s.views ?? "?"} views at ${s.checkpoint} · ${s.score}x the account average${p.url ? ` · ${p.url}` : ""}`;
+  const worked = scored.filter((x) => x.s.score >= 1).slice(0, 6).map(line);
+  const didnt = scored.filter((x) => x.s.score < weak).reverse().slice(0, 6).map(line);
+  const early = recent.filter((x) => !x.s).length;
+  const fbp = readJson(RANKING, null)?.formats_by_platform || {};
+  const byFormat = pls.map((pl) => `${pl}: ${Object.entries(fbp[pl] || {}).sort((a, b) => (b[1].score ?? -1) - (a[1].score ?? -1)).map(([f, o]) => `${f} ${o.score}x (${o.posts})`).join(", ") || "not scored yet"}`);
+
   const snapDates = Object.keys(log.snapshots).sort();
   const snap = log.snapshots[snapDates[snapDates.length - 1]] || {};
-  const prev = log.snapshots[snapDates[snapDates.length - 2]] || {};
-  const cps = log.posts.flatMap((p) => Object.entries(p.checkpoints || {}).filter(([, c]) => c.at && new Date(c.at) >= since).map(([n, c]) => `${p.platform} · ${p.variant_id || p.video} · ${n}: ${c.metrics?.views ?? "?"} views, score ${c.score ?? "n/a"}${c.lag_suspected ? " (lag suspected)" : ""}`));
+  const prevSnap = log.snapshots[snapDates[snapDates.length - 2]] || {};
+  const followers = Object.entries(snap).filter(([pl]) => pls.includes(pl)).map(([pl, x]) => `${pl}: ${x.followers ?? "n/a"}${prevSnap[pl]?.followers != null && x.followers != null ? ` (${x.followers - prevSnap[pl].followers >= 0 ? "+" : ""}${x.followers - prevSnap[pl].followers} since ${snapDates[snapDates.length - 2]})` : ""}`);
+  const trends = trendsCheck();
+  const allChanges = (log.decisions || []).filter((d) => new Date(d.at) >= since && d.kind !== "report").reverse();
+  const changes = allChanges.slice(0, 20).map((d) => `${tzParts(new Date(d.at)).date} ${d.decision} (${d.why})`);
+  if (allChanges.length > 20) changes.push(`...and ${allChanges.length - 20} older ones (social/log.json "decisions").`);
+  const guard = pls.filter((pl) => guardOn(log.config.platforms[pl])).map((pl) => `${pl}: SPAM GUARD ON until ${log.config.platforms[pl].spam_guard_until}, held at ${log.config.platforms[pl].per_day} a day`);
   const errors = log.posts.filter((p) => p.status === "error" && daysAgo(p.created_at || p.scheduled_for) < 1);
-  const md = [
-    `# Unspool social, ${date}`,
-    "",
-    "## Scheduled today",
-    ...(today.length ? today.map((p) => `- ${p.slot} ET · ${p.platform} · ${p.variant_id ? `${p.video} (variant ${p.variant_id})` : p.video} · ${p.bucket || "-"} · test ${p.variable_tested}=${p.variant ?? "-"} · ${p.status}${p.url ? ` · ${p.url}` : ""}`) : ["- nothing"]),
-    "",
-    "## Followers",
-    ...Object.entries(snap).map(([pl, x]) => `- ${pl}: ${x.followers ?? "n/a"}${prev[pl]?.followers != null && x.followers != null ? ` (${x.followers - prev[pl].followers >= 0 ? "+" : ""}${x.followers - prev[pl].followers} since ${snapDates[snapDates.length - 2]})` : ""}`),
-    "",
-    "## Analytics pulled in the last 24 h",
-    ...(cps.length ? cps.map((x) => `- ${x}`) : ["- none due yet"]),
-    "",
-    "## Breakouts", ...(ex.breakouts.length ? ex.breakouts.map((x) => `- ${x}`) : ["- none"]),
-    "",
-    "## Decisions", ...(ex.decisions.length ? ex.decisions.map((x) => `- ${x}`) : ["- none"]),
-    "",
-    "## Failed posts", ...(errors.length ? errors.map((p) => `- ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`) : ["- none"]),
-    "",
-    "## Fresh content left", ...ex.runway.map((x) => `- ${x}`),
-    "",
-    "## By format", ...(ex.formats.length ? ex.formats.map((x) => `- ${x}`) : ["- run rank first"]),
-    "",
-  ].join("\n");
+  const stuck = log.posts.filter((p) => p.status === "processing" && p.platform === "tiktok" && hoursAgo(p.scheduled_for) >= 2);
+  const needs = [
+    ...guard,
+    ...errors.map((p) => `Failed post ${p.platform} ${name(p)}: ${JSON.stringify(p.error).slice(0, 200)}`),
+    ...stuck.map((p) => `TikTok hasn't published ${name(p)} (${p.slot} ${p.plan_date}) after 2+ hours: check the TikTok app's inbox and drafts`),
+    ...(log.escalations || []).filter((e) => !e.resolved).map((e) => `Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url || ""}`),
+    ...(log.decisions || []).filter((d) => d.needs_owner && new Date(d.at) >= since).map((d) => `${d.decision}: ${d.why}`),
+  ];
+  const sections = [
+    ["Posted", [`Yesterday (${yesterday}): ${yLive} posts went out${yc.map(([pl, c]) => ` · ${pl} ${c.live}${c.failed ? ` (${c.failed} failed)` : ""}${c.waiting ? ` (+${c.waiting} still waiting)` : ""}`).join("")}.`, `Today (${date}): ${todayPosts.length} planned${pls.map((pl) => ` · ${pl} ${todayPosts.filter((p) => p.platform === pl).length}`).join("")}.`]],
+    ["What worked (last 3 days, 1.0x = the account's average)", worked.length ? worked : ["Nothing at or above the account average yet."]],
+    ["What didn't", didnt.length ? didnt : [`Nothing under ${weak}x.`]],
+    ...(early ? [["Too early to tell", [`${early} recent post${early > 1 ? "s have" : " has"} no reliable reading yet (TikTok and YouTube numbers lag 24-48 h; their 6 h readings are left out when they look stuck).`]]] : []),
+    ["By format on each platform (score, posts)", byFormat],
+    ["What I changed (last 24 h)", changes.length ? changes : ["Nothing."]],
+    ["Trends", trends.lines],
+    ["Breakouts (3x+ the account average)", ex.breakouts.length ? ex.breakouts : ["None."]],
+    ["Spam guard and throttling", ex.throttle],
+    ["Today's posts", todayPosts.length ? todayPosts.map((p) => `${p.slot} ET · ${p.platform} · ${name(p)} [${fmtOf(p)}] · ${p.bucket || "-"} · ${p.status}${p.url ? ` · ${p.url}` : ""}`) : ["Nothing planned."]],
+    ["Followers", followers.length ? followers : ["No snapshot yet."]],
+    ["Fresh content left", ex.runway],
+    ["Needs you", needs.length ? needs : ["Nothing."]],
+  ];
+  const md = [`# Unspool social, ${date}`, "", "## Posts per day (live; today = planned)", "", `| Day | ${pls.join(" | ")} | Total |`, `|---|${pls.map(() => "---").join("|")}|---|`,
+    ...table.map((r) => `| ${r.d} | ${r.cells.join(" | ")} | ${r.total} |`), "",
+    ...sections.flatMap(([h, items]) => [`## ${h}`, ...items.map((x) => `- ${x}`), ""])].join("\n");
+  const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const html = `<div style="font-family:system-ui,sans-serif;max-width:720px">
+<h2>Unspool social: ${date}</h2>
+<p><b>${yLive} posts went out yesterday; ${todayPosts.length} planned today.</b></p>
+<h3>Posts per day (live; today = planned)</h3>
+<table border="1" cellpadding="5" style="border-collapse:collapse;font-size:13px"><tr><th>Day</th>${pls.map((pl) => `<th>${pl}</th>`).join("")}<th>Total</th></tr>
+${table.map((r) => `<tr><td>${r.d}</td>${r.cells.map((c) => `<td>${esc(c)}</td>`).join("")}<td><b>${r.total}</b></td></tr>`).join("\n")}</table>
+${sections.map(([h, items]) => `<h3>${esc(h)}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`).join("\n")}
+<p style="font-size:12px;color:#666">Scores compare each post with its own account's average (1.0x = average). Data: social/log.json on the branch.</p></div>`;
+  const text = md;
   const dir = path.join(ROOT, "social/daily");
   mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, `${date}.md`), md);
+  const file = path.join(dir, `${date}.md`);
+  writeFileSync(file, md);
+  writeFileSync(path.join(dir, `${date}.html`), html);
   console.log(md);
+  return { html, text, file, subject: `Unspool daily ${date}: ${yLive} posted yesterday, ${todayPosts.length} planned today` };
 }
 
 async function sendReport(rep) {
@@ -1855,18 +1944,158 @@ ${blocks}
 
 // Cancel one of our scheduled posts (Ayrshare DELETE /post) and keep it in the log as "deleted", with the reason.
 //   node scripts/social/autoposter.mjs cancel --id <ayrshare id> --why "<reason>"
+// Take one of our scheduled posts off Ayrshare; it stays in the log as "deleted". Returns Ayrshare's refusal, or null.
+async function cancelPost(p, why) {
+  const r = await api("DELETE", "/post", { id: p.ayrshare_id }, [p.platform]);
+  const ok = r.status === "success" || /deleted/i.test(JSON.stringify(r));
+  if (!ok) return JSON.stringify(r).slice(0, 300);
+  p.status = "deleted";
+  p.deleted_at = nowIso();
+  p.deleted_why = why;
+  return null;
+}
 async function cmdCancel(log) {
   const p = log.posts.find((x) => x.ayrshare_id === args.id);
   if (!p) throw new Error(`no post with Ayrshare id ${args.id} in the log`);
   if (!["scheduled", "pending"].includes(p.status)) throw new Error(`post is ${p.status}, not scheduled`);
-  const r = await api("DELETE", "/post", { id: p.ayrshare_id }, [p.platform]);
-  const ok = r.status === "success" || /deleted/i.test(JSON.stringify(r));
-  if (!ok) throw new Error(`Ayrshare refused: ${JSON.stringify(r).slice(0, 300)}`);
-  p.status = "deleted";
-  p.deleted_at = nowIso();
-  p.deleted_why = typeof args.why === "string" ? args.why : "cancelled";
+  const err = await cancelPost(p, typeof args.why === "string" ? args.why : "cancelled");
+  if (err) throw new Error(`Ayrshare refused: ${err}`);
   (log.decisions ||= []).push({ at: nowIso(), kind: "post", decision: `cancelled ${p.platform} ${p.video} at ${p.scheduled_for}`, why: p.deleted_why });
   console.log(`cancelled ${p.platform} ${p.video} (${p.scheduled_for}): ${p.deleted_why}`);
+}
+
+// ---------- midday change of plan ----------
+// The owner, 2026-12-07: "plan, post, analysis, change plan, post, check trends, every day". After the morning posts
+// have been out a few hours, replan looks at how each format is doing on each platform and changes the rest of the day:
+//   - a later post (1 h+ away) in a format scoring under weak_score on that platform is swapped for another ad, in the
+//     same slot, from a format that isn't weak there (at most 2 swaps per platform per run);
+//   - a breakout from the last 24 h that hasn't reached a platform takes the place of that platform's next untested or
+//     experiment post, so it goes out today.
+// The day's count never changes (one new post for each one taken out). Never touched: queued ads (owner uploads, a
+// series part people are waiting for), breakouts, story slots (the owner's lineups) and new trend ads. The new post is
+// scheduled first and the old one cancelled only once it is in; if the cancel fails, the new one is taken back out.
+// A format's score here: its posts' latest checkpoint in the last 36 h (2+ posts, TikTok/YouTube "lag suspected"
+// readings left out), else its score on that platform in ad-ranking.json (3+ posts). Every swap is a decision.
+//   node scripts/social/autoposter.mjs replan [--dry] [--platforms a,b]
+const MAX_SWAPS = 2;
+function latestScore(p) {
+  for (const [n] of [...CHECKPOINTS].reverse()) {
+    const c = p.checkpoints?.[n];
+    if (c && typeof c.score === "number" && !c.lag_suspected) return { checkpoint: n, score: c.score, views: c.metrics?.views ?? null };
+  }
+  return null;
+}
+function formatHealth(log, ranking, platform, ads, weak) {
+  const fmtOf = (p) => p.format || ads.find((a) => a.id === p.video)?.format;
+  const recent = {};
+  for (const p of log.posts.filter((x) => x.platform === platform && x.status === "posted" && x.scheduled_for && hoursAgo(x.scheduled_for) <= 36)) {
+    const s = latestScore(p);
+    const f = fmtOf(p);
+    if (s && f) (recent[f] ||= []).push(s.score);
+  }
+  const hist = ranking?.formats_by_platform?.[platform] || {};
+  const out = {};
+  for (const f of new Set([...Object.keys(recent), ...Object.keys(hist)])) {
+    const r = recent[f] || [];
+    const avg = r.length ? r.reduce((a, b) => a + b, 0) / r.length : null;
+    const h = hist[f];
+    let score = null;
+    let evidence = "";
+    if (r.length >= 2) { score = avg; evidence = `${avg.toFixed(2)}x the account average over its ${r.length} posts in the last 36 h`; }
+    // one good post today outweighs an older weak average
+    else if (h && h.posts >= 3 && typeof h.score === "number" && !(r.length === 1 && r[0] >= 1)) { score = h.score; evidence = `${h.score}x the account average over ${h.posts} posts`; }
+    if (score !== null) out[f] = { score: Number(score.toFixed(3)), weak: score < weak, evidence };
+  }
+  return out;
+}
+async function cmdReplan(log, bank, allAds, ranking) {
+  const cfg = log.config;
+  const dry = Boolean(args.dry);
+  const date = tzParts(new Date()).date;
+  const weak = cfg.weak_score || 0.7;
+  const only = args.platforms ? String(args.platforms).split(",") : null;
+  const adById = Object.fromEntries(allAds.map((a) => [a.id, a]));
+  const variants = readJson(VARIANTS, { variants: [] }).variants;
+  const fmtOf = (p) => p.format || adById[p.video]?.format || "?";
+  const opts = { date, dry, platforms: [], refill: {}, slots: {}, avoid: {}, exclude: {}, replan: {}, keySuffix: `-r${Date.now().toString(36)}` };
+  const picked = {};
+  const summary = [];
+  for (const [platform, pc] of Object.entries(cfg.platforms)) {
+    if (!pc.enabled || (only && !only.includes(platform))) continue;
+    const health = formatHealth(log, ranking, platform, allAds, weak);
+    const today = log.posts.filter((p) => p.platform === platform && p.plan_date === date && !DEAD.has(p.status));
+    const later = today.filter((p) => p.status === "scheduled" && new Date(p.scheduled_for).getTime() >= Date.now() + 3600000);
+    const movable = later.filter((p) => !["queued", "breakout", "story"].includes(p.bucket) && !adById[p.video]?.owner_upload && !String(p.bucket_pool || "").startsWith("new trend ad"));
+    const out = [];
+    for (const p of movable.filter((x) => health[fmtOf(x)]?.weak).sort((a, b) => health[fmtOf(a)].score - health[fmtOf(b)].score)) {
+      if (out.length >= MAX_SWAPS) break;
+      out.push({ p, why: `${fmtOf(p)} is weak on ${platform} (${health[fmtOf(p)].evidence}; weak is under ${weak}x)` });
+    }
+    const pushable = (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && b.platform !== platform && !(b.pushed || []).includes(platform)).filter((b) => {
+      const a = adById[b.ad];
+      if (!a || today.some((p) => p.video === a.id)) return false;
+      return !postedRecently(log, platform, a.id, cfg.repost_cooldown_days) || usableVariants(log, platform, variants, a.id).length > 0;
+    });
+    if (pushable.length && !out.length) {
+      const b = pushable[0];
+      const p = movable.filter((x) => ["untested", "experiment"].includes(x.bucket)).sort((x, y) => x.scheduled_for.localeCompare(y.scheduled_for))[0];
+      if (p) out.push({ p, why: `making room for breakout ${b.variant_id || b.ad} (${b.score}x the account average on ${b.platform} at ${b.checkpoint})` });
+    }
+    const weakList = Object.entries(health).filter(([, h]) => h.weak).map(([f, h]) => `${f} ${h.score}x`);
+    summary.push({ platform, formats: Object.fromEntries(Object.entries(health).map(([f, h]) => [f, `${h.score}x${h.weak ? " (weak)" : ""}`])), later_posts: later.length, changing: out.map((x) => `${x.p.slot} ${x.p.variant_id || x.p.video} [${fmtOf(x.p)}]: ${x.why}`) });
+    if (!out.length) continue;
+    out.sort((a, b) => a.p.scheduled_for.localeCompare(b.p.scheduled_for));
+    picked[platform] = out;
+    opts.platforms.push(platform);
+    opts.refill[platform] = out.length;
+    opts.slots[platform] = out.map((x) => x.p.slot);
+    opts.avoid[platform] = new Set(Object.entries(health).filter(([, h]) => h.weak).map(([f]) => f));
+    opts.exclude[platform] = new Set(out.map((x) => x.p.video));
+    opts.replan[platform] = out.map((x) => x.why).join("; ");
+    if (weakList.length) console.log(`${platform}: weak today: ${weakList.join(", ")}`);
+  }
+  console.log(JSON.stringify(summary, null, 1));
+  if (!opts.platforms.length) {
+    console.log("replan: nothing to change (no later post in a weak format and no breakout waiting).");
+    (log.decisions ||= []).push({ at: nowIso(), kind: "replan", decision: "midday check: plan kept", why: summary.map((s) => `${s.platform}: ${Object.entries(s.formats).map(([f, v]) => `${f} ${v}`).join(", ") || "no format scores yet"}`).join("; ") });
+    return { changed: 0 };
+  }
+  // the old posts step aside while the new ones are planned (their slots and ads are free), then come back if not replaced
+  const before = new Map();
+  for (const list of Object.values(picked)) for (const { p } of list) { before.set(p, p.status); p.status = "deleted"; }
+  const start = log.posts.length;
+  let results;
+  try {
+    results = await cmdPlan(log, bank, allAds, ranking, opts);
+  } finally {
+    for (const [p, st] of before) p.status = st;
+  }
+  if (dry) return { dry: true, results };
+  const made = log.posts.slice(start);
+  let changed = 0;
+  for (const [platform, list] of Object.entries(picked)) {
+    const fresh = made.filter((p) => p.platform === platform && p.status === "scheduled").sort((a, b) => a.scheduled_for.localeCompare(b.scheduled_for));
+    for (let i = 0; i < list.length; i++) {
+      const { p, why } = list[i];
+      const n = fresh[i];
+      if (!n) { console.log(`${platform} ${p.slot} ${p.video}: kept (nothing better to put there)`); continue; }
+      const err = await cancelPost(p, `replan: ${why}`);
+      if (err) {
+        // the old post couldn't be cancelled: take the new one back out so nothing posts twice
+        const undo = await cancelPost(n, "replan undone: the post it replaced couldn't be cancelled");
+        console.log(`${platform} ${p.slot}: Ayrshare refused to cancel ${p.video} (${err}); new post ${undo ? "ALSO STILL SCHEDULED: " + undo : "taken back out"}`);
+        continue;
+      }
+      p.replaced_by = n.ayrshare_id;
+      n.replaces = p.ayrshare_id;
+      changed++;
+      (log.decisions ||= []).push({ at: nowIso(), kind: "replan", platform, decision: `${platform} ${n.slot}: ${p.variant_id || p.video} [${fmtOf(p)}] swapped for ${n.variant_id || n.video} [${fmtOf(n)}]`, why });
+      console.log(`${platform} ${n.slot}: ${p.variant_id || p.video} -> ${n.variant_id || n.video} (${why})`);
+    }
+    // a new post whose old one was kept (cancel refused) is already out; any extra new post would change the count
+    for (const n of fresh.slice(list.length)) await cancelPost(n, "replan: more new posts than posts taken out");
+  }
+  return { changed };
 }
 
 // Re-create our scheduled posts whose ad now carries topic tags (Ayrshare can't edit TikTok or Instagram text): the same
@@ -2003,6 +2232,7 @@ async function main() {
     case "plan": run.result = await cmdPlan(log, bank, ads, readJson(RANKING, null)); break;
     case "sync": await cmdSync(log); break;
     case "cancel": await cmdCancel(log); break;
+    case "replan": run.result = await cmdReplan(log, bank, ads, readJson(RANKING, null)); if (args.dry) return; break;
     case "retag": await cmdRetag(log, ads); if (args.dry) return; break;
     case "refile": await cmdRefile(log, ads); if (args.dry) return; break;
     case "collect": await cmdCollect(log); break;
@@ -2011,7 +2241,14 @@ async function main() {
     case "backfill": await cmdBackfill(log, ads); break;
     case "rank": cmdRank(log, ads); break;
     case "runway": console.log(JSON.stringify(runway(log, ads), null, 1)); return;
-    case "daily": cmdDaily(log, ads); break;
+    case "daily": {
+      const rep = cmdDaily(log, ads);
+      if (args.send) {
+        run.sent = await sendReport(rep);
+        (log.decisions ||= []).push({ at: nowIso(), kind: "report", decision: run.sent ? "daily report emailed to the owner" : "daily report email failed", why: "owner (2026-12-07): report what worked, what didn't and how many posted every day" });
+      }
+      break;
+    }
     case "reply": await cmdReply(log); break;
     case "ignore": cmdMark(log, "ignored"); break;
     case "escalate": cmdMark(log, "escalated"); break;
