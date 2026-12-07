@@ -121,7 +121,8 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   if (!open) return null;
   const unlockAll = () => (usage.trialEligible ? go("trial", { kind: "trial" }) : go("plus", { kind: "subscription", tier: "plus" }));
 
-  // Kept short on purpose: the headline, the countdown, one button.
+  // Kept short on purpose: the headline, the countdown, one button. The button says "Start free trial" when it starts
+  // the trial (Dec 7 2026: "Skip the wait" read as an instant unlock, and all four who tapped it left at the card form).
   return (
     <Modal label="Watch every reel" onClose={onClose} compact>
       <h2 className="mr-10 font-display text-[26px] leading-[1.05]">Watch every reel</h2>
@@ -161,7 +162,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         className="mt-4 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : "Skip the wait"}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Start free trial" : "Skip the wait"}
       </button>
       {usage.trialEligible && <TrialTerms className="mt-2 text-center text-[12.5px] text-muted" />}
       <SeeAllPlans />

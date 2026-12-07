@@ -64,7 +64,7 @@ export function SkipPopup({ left, onClose, justQueued = false }: { left: number;
           className="mt-5 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
           data-testid="skip-cta"
         >
-          {busy ? "Loading..." : "Skip the wait"}
+          {busy ? "Loading..." : usage?.trialEligible ? "Start free trial" : "Skip the wait"}
         </button>
         {usage?.trialEligible && <TrialTerms className="mt-2 text-center text-[12.5px] text-muted" />}
         <SeeAllPlans returnTo="/studio" />
@@ -185,7 +185,7 @@ export function QueueTimer({ nextAt, queued, onReady, pending = false }: { nextA
           className="mt-3 min-h-[44px] w-full rounded-full bg-thread px-4 text-[15px] font-semibold text-paper transition-opacity hover:opacity-90 disabled:opacity-60"
           data-testid="timer-skip"
         >
-          {busy ? "Loading..." : "Skip the wait"}
+          {busy ? "Loading..." : usage?.trialEligible ? "Start free trial" : "Skip the wait"}
         </button>
         {usage?.trialEligible && <TrialTerms className="mt-2 text-center text-[12px] text-muted" />}
       </div>
