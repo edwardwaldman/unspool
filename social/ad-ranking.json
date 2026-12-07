@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T03:31:48.315Z",
+ "generated_at": "2026-12-07T06:02:17.013Z",
  "baseline": "each account's own average across all its posts",
  "baselines": {
   "tiktok": {
@@ -430,11 +430,13 @@
   "the-text-part-3",
   "teen-sleep-clock",
   "future-girl-recall",
-  "every-students-problem"
+  "every-students-problem",
+  "good-better-best",
+  "highlight-the-important-parts"
  ],
  "formats": {
   "direct-pitch": {
-   "ads": 13,
+   "ads": 14,
    "tested_ads": 1,
    "posts": 2,
    "views": 366,
@@ -496,7 +498,7 @@
    "score": null
   },
   "relatable-rant": {
-   "ads": 3,
+   "ads": 4,
    "tested_ads": 1,
    "posts": 3,
    "views": 787,
@@ -528,16 +530,17 @@
     "median_views": 412
    },
    "trend-explainer": {
-    "posts": 5,
+    "posts": 6,
     "ads": [
      "future-girl-recall (6h)",
+     "teen-sleep-clock (6h)",
      "hypergamy (by hand)",
      "hypergamy (by hand)",
      "hypergamy (by hand)",
      "hypergamy (by hand)"
     ],
-    "score": 0.853,
-    "median_views": 285
+    "score": 0.878,
+    "median_views": 289
    },
    "product-demo": {
     "posts": 1,
@@ -638,6 +641,14 @@
     ],
     "score": 4.172,
     "median_views": 50
+   },
+   "story-series": {
+    "posts": 1,
+    "ads": [
+     "the-essay-part-3b (6h)"
+    ],
+    "score": 2.902,
+    "median_views": 214
    },
    "product-demo": {
     "posts": 1,
