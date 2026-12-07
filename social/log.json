@@ -323,7 +323,12 @@
     ],
     "why": "new ad the owner approved: post it on Monday 2026-12-07 (owner: \"set these up to post for tmrw\")",
     "added_at": "2026-12-07T06:00:48.957Z",
-    "done": {}
+    "done": {
+     "tiktok": "bgSXfLeoVaXSw6HDruvs",
+     "instagram": "JkdsKy5ZdgxtD0CV9Ohd",
+     "youtube": "uP1ftPwBjJXYI9jCcDoS",
+     "facebook": "XKIOMfwduAuQoR4uN34s"
+    }
    }
   ]
  },
@@ -3078,6 +3083,162 @@
    "status": "scheduled",
    "ayrshare_id": "H7K3iZr8P5B2oZyYNkEM",
    "created_at": "2026-12-07T05:13:17.076Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "tiktok",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-07T21:00:00Z",
+   "video": "highlight-the-important-parts",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/48b7fb0185b058a88db80bd2b02b9da111abe7ea/brand/social/unspool-ad-highlight-the-important-parts.mp4",
+   "caption": "exam tip nobody tells you: highlight the important parts 💛 (or snap the page and get reels that actually explain it). turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved: post it on Monday 2026-12-07 (owner: \"set these up to post for tmrw\")",
+   "format": "relatable-rant",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "bgSXfLeoVaXSw6HDruvs",
+   "created_at": "2026-12-07T06:01:04.965Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "instagram",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-07T21:00:00Z",
+   "video": "highlight-the-important-parts",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/48b7fb0185b058a88db80bd2b02b9da111abe7ea/brand/social/unspool-ad-highlight-the-important-parts.mp4",
+   "caption": "exam tip nobody tells you: highlight the important parts 💛 (or snap the page and get reels that actually explain it). turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved: post it on Monday 2026-12-07 (owner: \"set these up to post for tmrw\")",
+   "format": "relatable-rant",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "JkdsKy5ZdgxtD0CV9Ohd",
+   "created_at": "2026-12-07T06:01:06.976Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "youtube",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-07T21:00:00Z",
+   "video": "highlight-the-important-parts",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/48b7fb0185b058a88db80bd2b02b9da111abe7ea/brand/social/unspool-ad-highlight-the-important-parts.mp4",
+   "caption": "exam tip nobody tells you: highlight the important parts 💛 (or snap the page and get reels that actually explain it).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "Exam Tip Nobody Tells You",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved: post it on Monday 2026-12-07 (owner: \"set these up to post for tmrw\")",
+   "format": "relatable-rant",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "uP1ftPwBjJXYI9jCcDoS",
+   "created_at": "2026-12-07T06:01:10.087Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "facebook",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-07T21:00:00Z",
+   "video": "highlight-the-important-parts",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/48b7fb0185b058a88db80bd2b02b9da111abe7ea/brand/social/unspool-ad-highlight-the-important-parts.mp4",
+   "caption": "exam tip nobody tells you: highlight the important parts 💛 (or snap the page and get reels that actually explain it).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "exam tip nobody tells you: highlight the important parts 💛 (or snap the page and get reels that",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved: post it on Monday 2026-12-07 (owner: \"set these up to post for tmrw\")",
+   "format": "relatable-rant",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "XKIOMfwduAuQoR4uN34s",
+   "created_at": "2026-12-07T06:01:11.293Z"
   }
  ],
  "comments": {
@@ -3887,6 +4048,10 @@
   },
   {
    "at": "2026-12-07T05:13:12.875Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-07T06:01:02.558Z",
    "command": "plan"
   }
  ],
