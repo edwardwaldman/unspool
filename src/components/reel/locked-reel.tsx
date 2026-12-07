@@ -25,7 +25,7 @@ export function LockedReel({
   reel: ReelDTO;
   total: number;
   onUnlock: () => void;
-  /** Still has the 1-day free trial: the button offers the rest of the reels free. */
+  /** Still has the free trial: the button offers the rest of the reels free. */
   trialEligible?: boolean;
   bottomInset: number;
   topInset?: number;

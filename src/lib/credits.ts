@@ -78,7 +78,7 @@ export function entitlementFor(profile: Profile | null, fallbackSubject?: string
     trialing,
     trialEndsAt: trialing ? profile.current_period_end : null,
     subject,
-    // During the 1-day trial the user gets Plus limits, capped so a trial can't be farmed. After a mid-week upgrade,
+    // During the free trial the user gets Plus limits, capped so a trial can't be farmed. After a mid-week upgrade,
     // the pro-rata allowance for this period (what was actually paid for), never more than the plan's own.
     allowance: trialing
       ? Math.min(TRIAL.maxReels, PLANS[tier].credits)

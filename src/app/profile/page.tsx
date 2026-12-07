@@ -10,7 +10,7 @@ import { BillingButton } from "@/components/shell/billing-button";
 import { UsageMeter } from "@/components/billing/usage-meter";
 import { supabaseConfigured } from "@/lib/config";
 import { entitlementFor, tierOf, usageFor } from "@/lib/credits";
-import { approxMonthly, formatCents, nextTier, PLANS, TOPUP, FREE_REEL_INTERVAL_MIN } from "@/lib/plans";
+import { approxMonthly, formatCents, nextTier, PLANS, TOPUP, TRIAL, FREE_REEL_INTERVAL_MIN } from "@/lib/plans";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -67,7 +67,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
             <div className="mt-6 space-y-3">
               {usage?.trialEligible && (
                 <div>
-                  <BillingButton mode="trial" label="Start 1-day free trial of Plus" />
+                  <BillingButton mode="trial" label={`Start ${TRIAL.days}-day free trial of Plus`} />
                   <p className="mt-2 text-center text-[12.5px] text-muted">Card required. Then {formatCents(PLANS.plus.priceCents)}/week unless you cancel. We&apos;ll email you before you&apos;re charged.</p>
                 </div>
               )}

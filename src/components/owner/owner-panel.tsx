@@ -1851,7 +1851,7 @@ function PremiumCard({ data }: { data: Data }) {
         </div>
         <div className="border border-thread/50 p-4">
           <div className="font-mono text-[34px] leading-none text-thread">{data.stats.trialing}</div>
-          <div className="mt-1 text-[13px] text-muted">On the 1-day free trial</div>
+          <div className="mt-1 text-[13px] text-muted">On the free trial</div>
         </div>
       </div>
       {data.premium.length === 0 ? (

@@ -40,6 +40,8 @@ function renewsEvery(sub: Stripe.Subscription): string {
 
 export function confirmation(sub: Stripe.Subscription, endMs: number) {
   const hours = Math.max(1, Math.round((endMs - Date.now()) / 3_600_000));
+  const days = Math.round(hours / 24);
+  const left = hours >= 36 ? `${days} days` : `${hours} hour${hours === 1 ? "" : "s"}`;
   return letter({
     subject: "Your Unspool Plus trial has started",
     hero: "trial",
@@ -47,7 +49,7 @@ export function confirmation(sub: Stripe.Subscription, endMs: number) {
     headline: "Your free trial has started",
     body: [
       "Thanks for trying Unspool! Your free trial of Unspool Plus has started.",
-      `It ends on ${when(endMs)} (in about ${hours} hour${hours === 1 ? "" : "s"}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
+      `It ends on ${when(endMs)} (in about ${left}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
       "We'll email you again about 3 hours before your trial ends.",
     ],
     button: { label: "Make a reel with Plus", url: SITE },

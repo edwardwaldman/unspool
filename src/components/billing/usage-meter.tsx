@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TRIAL } from "@/lib/plans";
 import type { UsageDTO } from "@/lib/spool-types";
 
 const TIER_NAME = { free: "Free", plus: "Plus", pro: "Pro", ultra: "Ultra" } as const;
@@ -11,10 +12,11 @@ export function shortDate(iso: string) {
   return `${d.toLocaleDateString("en-GB", { weekday: "short" })} ${d.getDate()} ${d.toLocaleDateString("en-GB", { month: "short" })}`;
 }
 
-function hoursLeft(iso: string | null) {
+/** Time left on the trial: "2d 5h" while more than a day is left, then "5h". */
+function trialLeft(iso: string | null) {
   if (!iso) return null;
   const h = Math.max(0, Math.ceil((Date.parse(iso) - Date.now()) / 3600_000));
-  return h;
+  return h >= 24 ? `${Math.floor(h / 24)}d${h % 24 ? ` ${h % 24}h` : ""}` : `${h}h`;
 }
 
 /** The credit meter: "32 of 40 credits left, resets Mon 3 Nov", or the free drip's daily count. */
@@ -25,7 +27,7 @@ export function UsageMeter({ usage, compact = false, onUpgrade }: { usage: Usage
   const pct = total ? Math.max(0, Math.min(100, (left / total) * 100)) : 0;
   const low = !free && total > 0 && left / total < 0.2;
   const out = left === 0 && usage.topup === 0;
-  const trialH = usage.trialing ? hoursLeft(usage.trialEndsAt) : null;
+  const trialLeftText = usage.trialing ? trialLeft(usage.trialEndsAt) : null;
 
   return (
     <div className={compact ? "" : "rounded-[18px] border border-line p-4"} data-testid="usage-meter">
@@ -34,7 +36,7 @@ export function UsageMeter({ usage, compact = false, onUpgrade }: { usage: Usage
           {TIER_NAME[usage.tier]}
           {usage.trialing && " trial"}
         </span>
-        {trialH !== null && <span className="tabular-nums text-thread">Trial ends in {trialH}h</span>}
+        {trialLeftText !== null && <span className="tabular-nums text-thread">Trial ends in {trialLeftText}</span>}
       </div>
       <p className="mt-1.5 text-[13.5px] tabular-nums text-ink" data-testid="usage-line">
         {free ? (
@@ -60,11 +62,11 @@ export function UsageMeter({ usage, compact = false, onUpgrade }: { usage: Usage
               : "Want every reel now? "}
           {onUpgrade ? (
             <button type="button" onClick={onUpgrade} className="text-thread hover:underline">
-              {usage.trialEligible ? "Unlock the rest for a day" : "See plans"}
+              {usage.trialEligible ? `Unlock the rest free for ${TRIAL.days} days` : "See plans"}
             </button>
           ) : (
             <Link href="/pricing" className="text-thread hover:underline">
-              {usage.trialEligible ? "Unlock the rest for a day" : "See plans"}
+              {usage.trialEligible ? `Unlock the rest free for ${TRIAL.days} days` : "See plans"}
             </Link>
           )}
         </p>

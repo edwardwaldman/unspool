@@ -84,7 +84,7 @@ export const FREE_FIRST_REELS = 1;
 // limits how many free reels anyone gets, so this only lets people reach the cap (and the upgrade prompt) while they're still here.
 export const FREE_REEL_INTERVAL_MIN = envLimit("FREE_REEL_INTERVAL_MIN", 5, 1440);
 // 3 a day (was 5): engaged free users watched the whole day's free reels without ever seeing the trial offer; the
-// cap is where the upgrade sheet appears, so a lower cap shows the 1-day free trial sooner. Env override still works.
+// cap is where the upgrade sheet appears, so a lower cap shows the free trial sooner. Env override still works.
 export const FREE_REELS_PER_DAY = envLimit("FREE_REELS_PER_DAY", 3, 100);
 
 /**
@@ -107,8 +107,8 @@ export function topupSavingsPct(pack: TopupPack) {
   return Math.max(0, Math.round((1 - pack.priceCents / pack.credits / base) * 100));
 }
 
-/** The 1-day Plus trial (one per account, card required). */
-export const TRIAL = { tier: "plus" as const, days: 1, maxReels: 30 };
+/** The free Plus trial (one per account, card required): 3 days, up to 30 reels. It was 1 day until Dec 7 2026. */
+export const TRIAL = { tier: "plus" as const, days: 3, maxReels: 30 };
 
 /**
  * Black Friday 2026: a real, time-boxed discount on new subscriptions (trial included: it applies once the trial ends).

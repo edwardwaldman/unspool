@@ -21,7 +21,7 @@ export type Profile = {
   /** Paid tier (free/plus/pro/ultra); only meaningful while the subscription is active (see tierOf). */
   tier?: "free" | "plus" | "pro" | "ultra" | null;
   current_period_start?: string | null;
-  /** The one 1-day Plus trial has been started. */
+  /** The one free Plus trial has been started. */
   trial_used?: boolean | null;
   /** Plan granted from the owner panel, no payment (null = none). */
   comp_tier?: "plus" | "pro" | "ultra" | null;

@@ -58,7 +58,7 @@ export type UsageDTO = {
   tier: "free" | "plus" | "pro" | "ultra";
   trialing: boolean;
   trialEndsAt: string | null;
-  /** Signed in, free, and hasn't used the one 1-day Plus trial. */
+  /** Signed in, free, and hasn't used the one free Plus trial. */
   trialEligible: boolean;
   /** Reel credits this billing period (weekly on paid tiers; 0 on free). */
   allowance: number;
