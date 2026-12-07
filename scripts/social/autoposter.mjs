@@ -1366,8 +1366,43 @@ function runway(log, ads) {
   return out;
 }
 
+// Posts on Ayrshare made by another run of this script whose log.json was never saved (e.g. a scheduled session that
+// couldn't push) are added to the log, so they're tracked and counted and nothing is planned twice. Ours carry
+// notes "autoposter <ad or variant id> <variable>=<value>".
+async function adoptUnlogged(log) {
+  const h = await api("GET", "/history?lastDays=3&limit=200", null, ["tiktok"]);
+  const known = new Set(log.posts.map((p) => p.ayrshare_id).filter(Boolean));
+  const variants = readJson(VARIANTS, { variants: [] }).variants;
+  const adsList = readJson(ADS, { ads: [] }).ads;
+  const adopted = [];
+  for (const x of h.history || []) {
+    const m = String(x.notes || "").match(/^autoposter (\S+) (\S+)=(\S+)/);
+    if (!m || known.has(x.id) || !["pending", "success", "error"].includes(x.status) || !x.scheduleDate) continue;
+    const platform = (x.platforms || [])[0];
+    if (!log.config.platforms[platform]) continue;
+    const vr = variants.find((v) => v.id === m[1]);
+    const when = new Date(x.scheduleDate);
+    const t = tzParts(when);
+    const entry = {
+      plan_date: t.date, platform, slot: t.time, scheduled_for: x.scheduleDate, video: vr ? vr.parent : m[1], variant_id: vr ? vr.id : null,
+      format: adsList.find((a) => a.id === (vr ? vr.parent : m[1]))?.format || null,
+      video_url: (x.mediaUrls || [])[0] || null, caption: x.post || "", variable_tested: m[2], variant: m[3] === "-" ? null : m[3], is_experiment: m[2] !== "none",
+      bucket: null, ayrshare_id: x.id, status: x.status === "pending" ? "scheduled" : x.status === "error" ? "error" : "scheduled", created_at: x.created || nowIso(),
+      adopted: "found on Ayrshare, made by a run whose log wasn't saved",
+    };
+    log.posts.push(entry);
+    known.add(x.id);
+    for (const q of (log.config.queued_ads || []).filter((q) => q.ad === entry.video && (q.platforms || []).includes(platform))) (q.done ||= {})[platform] ||= x.id;
+    for (const b of (log.breakouts || []).filter((b) => b.ad === entry.video && b.platform !== platform && !(b.pushed || []).includes(platform) && new Date(b.at) <= when)) (b.pushed ||= []).push(platform);
+    adopted.push(`${platform} ${entry.plan_date} ${entry.slot} ${entry.variant_id || entry.video}`);
+  }
+  if (adopted.length) (log.decisions ||= []).push({ at: nowIso(), kind: "post", decision: `added ${adopted.length} post(s) found on Ayrshare but missing from the log: ${adopted.join("; ")}`, why: "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice" });
+  return adopted;
+}
 async function cmdSync(log) {
   const out = [];
+  const adopted = await adoptUnlogged(log);
+  if (adopted.length) out.push({ adopted });
   // TikTok posts marked live before the pending check (no link) are looked at again
   for (const p of log.posts.filter((x) => x.platform === "tiktok" && x.status === "posted" && !x.url)) p.status = "processing";
   for (const p of log.posts.filter((x) => x.ayrshare_id && ["scheduled", "pending", "processing"].includes(x.status))) {

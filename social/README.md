@@ -30,9 +30,9 @@ push of `social/` so the next run and the owner panel see what happened:
 
 | When | Steps |
 |---|---|
-| 05:35 morning: analysis, plan, report | `status`, `sync`, `collect`, `snapshot`, `backfill`, `rank`, `plan` (today's posts), variants if the story or experiment slots run short, `daily --send --to <owner>` |
-| 12:40 midday: analysis, change plan | `sync`, `collect`, `rank`, `replan` (below), `comments` |
-| 20:40 evening: check trends | `sync`, `collect`, trends (`tag-research.mjs trends` and `trends --set animated`, classified by eye), new trend ads from animated trends, `comments` |
+| 05:05 morning: analysis, plan, report | `status`, `sync`, `collect`, `snapshot`, `backfill`, `rank`, `plan` (today's posts), variants if the story or experiment slots run short, `daily --send --to <owner>` |
+| 13:10 midday: analysis, change plan | `sync`, `collect`, `rank`, `replan` (below), `comments` |
+| 20:10 evening: check trends | `sync`, `collect`, trends (`tag-research.mjs trends` and `trends --set animated`, classified by eye), new trend ads from animated trends, `comments` |
 
 ```bash
 node scripts/social/autoposter.mjs status     # accounts, how Instagram is linked, LinkedIn auto-on, plan usage
@@ -63,7 +63,10 @@ scheduled before the old one is cancelled, and every swap is logged in `decision
 shows the swaps without making them.
 
 The scheduled runs fire into the Claude session that set them up (it can push to this branch); a fresh scheduled
-session can only push once the owner adds the repository to that scheduled task.
+session can only push once the owner adds the repository to that scheduled task. `sync` also adds to the log any post on
+Ayrshare from the last 3 days that carries our "autoposter" note but isn't in the log (made by a run that couldn't save
+its log), marking queued ads and breakouts as done for that platform, so a run that couldn't push never causes a post
+to go out twice.
 
 Answer each comment with `reply`, or mark it with `ignore` or `escalate` (billing, refunds, press, schools or companies,
 safety, legal). Replies sound like a real person running a teen creator account, not a brand (the owner, 2026-12-06,
