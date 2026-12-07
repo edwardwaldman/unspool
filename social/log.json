@@ -71,7 +71,7 @@
     "max_per_day": 5,
     "target_per_day": 5,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-06T09:18:46.588Z",
+    "link_checked_at": "2026-12-07T10:06:32.879Z",
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -2007,7 +2007,32 @@
    "posted_at": "2026-12-07T00:30:00Z",
    "social_id": "17893809966688213",
    "url": "https://www.instagram.com/reel/DgoJY0SiTU-/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T10:06:34.452Z",
+     "age_h": 9.6,
+     "metrics": {
+      "views": 1899,
+      "watch": 17.103,
+      "avg_watch_s": 17.103,
+      "likes": 11,
+      "comments": 9,
+      "shares": 0,
+      "saves": 3,
+      "reach": 1468
+     },
+     "score": 2.948,
+     "ratios": {
+      "views": 4.15,
+      "watch": 2.2,
+      "likes": 2.2,
+      "comments": 5,
+      "shares": 0,
+      "saves": 2.48
+     },
+     "baseline": "account history: 15 earlier posts (lifetime numbers) + 4 of ours at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -2055,7 +2080,30 @@
    "url": "https://youtu.be/faPFF3V8wLw",
    "link_tries": 1,
    "link_tagged_at": "2026-12-07T03:26:20.802Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T10:06:34.994Z",
+     "age_h": 9.6,
+     "metrics": {
+      "views": 1112,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.61,
+     "ratios": {
+      "views": 1.26,
+      "watch": 0,
+      "comments": 1.11,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 2 earlier posts (lifetime numbers) + 4 of ours at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -2101,7 +2149,29 @@
    "posted_at": "2026-12-07T03:30:00Z",
    "social_id": "1669123448010144",
    "url": "https://www.facebook.com/reel/1669123448010144",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T10:06:45.331Z",
+     "age_h": 6.6,
+     "metrics": {
+      "views": 186,
+      "watch": 18.000944444444446,
+      "avg_watch_s": 18.000944444444446,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 159
+     },
+     "score": 2.043,
+     "ratios": {
+      "views": 3.28,
+      "watch": 1.35,
+      "likes": 0,
+      "comments": 1.75
+     },
+     "baseline": "account history: 3 earlier posts (lifetime numbers) + 4 of ours at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -2216,7 +2286,35 @@
    "posted_at": "2026-12-07T02:30:00Z",
    "social_id": "7716383910782962957",
    "url": "https://www.tiktok.com/@unspoolccads/video/7716383910782962957",
-   "checkpoints": {},
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T10:06:51.248Z",
+     "age_h": 7.6,
+     "metrics": {
+      "views": 262,
+      "watch": 0.0825,
+      "avg_watch_s": 6.17,
+      "likes": 3,
+      "comments": 1,
+      "shares": 1,
+      "saves": 2,
+      "follows": 1,
+      "reach": 0,
+      "duration_s": 25.821
+     },
+     "score": 1.754,
+     "ratios": {
+      "views": 1.25,
+      "watch": 1,
+      "likes": 0.71,
+      "comments": 0.24,
+      "shares": 2.5,
+      "saves": 3.33,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 5 posts at 6h"
+    }
+   },
    "note": "TikTok is still processing it"
   },
   {
@@ -4308,6 +4406,32 @@
     "total_likes": null,
     "posts": null
    }
+  },
+  "2026-12-07": {
+   "tiktok": {
+    "followers": 15,
+    "total_views": 15581,
+    "total_likes": 513,
+    "posts": 32
+   },
+   "instagram": {
+    "followers": 8,
+    "total_views": null,
+    "total_likes": 106,
+    "posts": 20
+   },
+   "youtube": {
+    "followers": 4,
+    "total_views": 2023,
+    "total_likes": 15,
+    "posts": 8
+   },
+   "facebook": {
+    "followers": 0,
+    "total_views": 631,
+    "total_likes": null,
+    "posts": null
+   }
   }
  },
  "runs": [
@@ -4742,6 +4866,38 @@
   {
    "at": "2026-12-07T06:16:56.998Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-07T10:06:24.886Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-07T10:06:29.481Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-07T10:06:32.972Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-07T10:06:33.339Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-07T10:06:51.342Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-07T10:07:10.331Z",
+   "command": "backfill"
+  },
+  {
+   "at": "2026-12-07T10:07:43.152Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-07T10:07:58.266Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -4773,18 +4929,18 @@
    "match": "video length",
    "confidence": "high",
    "metrics": {
-    "views": 680,
-    "watch": 0.1609,
-    "avg_watch_s": 24.5,
+    "views": 772,
+    "watch": 0.1624,
+    "avg_watch_s": 20.64,
     "likes": 20,
-    "comments": 7,
+    "comments": 9,
     "shares": 0,
-    "saves": 7,
+    "saves": 8,
     "follows": 0,
-    "reach": 584,
+    "reach": 591,
     "duration_s": 62.927
    },
-   "fetched_at": "2026-12-07T03:31:32.648Z"
+   "fetched_at": "2026-12-07T10:07:20.845Z"
   },
   {
    "platform": "tiktok",
@@ -4796,7 +4952,7 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 474,
+    "views": 484,
     "watch": 0.0366,
     "avg_watch_s": 4.01,
     "likes": 13,
@@ -4804,10 +4960,10 @@
     "shares": 9,
     "saves": 3,
     "follows": 0,
-    "reach": 409,
+    "reach": 410,
     "duration_s": 20.003
    },
-   "fetched_at": "2026-12-07T03:31:32.901Z"
+   "fetched_at": "2026-12-07T10:07:21.091Z"
   },
   {
    "platform": "tiktok",
@@ -4830,7 +4986,7 @@
     "reach": 179,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-07T03:31:33.000Z"
+   "fetched_at": "2026-12-07T10:07:21.248Z"
   },
   {
    "platform": "tiktok",
@@ -4842,7 +4998,7 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 403,
+    "views": 408,
     "watch": 0.1892,
     "avg_watch_s": 3.75,
     "likes": 21,
@@ -4853,7 +5009,7 @@
     "reach": 390,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-07T03:31:33.993Z"
+   "fetched_at": "2026-12-07T10:07:21.548Z"
   },
   {
    "platform": "tiktok",
@@ -4865,18 +5021,18 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 372,
-    "watch": 0.1864,
+    "views": 381,
+    "watch": 0.1859,
     "avg_watch_s": 4.19,
     "likes": 19,
     "comments": 2,
     "shares": 0,
     "saves": 5,
     "follows": 0,
-    "reach": 349,
+    "reach": 350,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-07T03:31:34.120Z"
+   "fetched_at": "2026-12-07T10:07:22.022Z"
   },
   {
    "platform": "tiktok",
@@ -4888,18 +5044,18 @@
    "match": "video length",
    "confidence": "high",
    "metrics": {
-    "views": 477,
-    "watch": 0.0515,
-    "avg_watch_s": 13.48,
+    "views": 488,
+    "watch": 0.0507,
+    "avg_watch_s": 13.31,
     "likes": 19,
     "comments": 2,
     "shares": 10,
     "saves": 3,
     "follows": 0,
-    "reach": 443,
+    "reach": 449,
     "duration_s": 49.11
    },
-   "fetched_at": "2026-12-07T03:31:35.503Z"
+   "fetched_at": "2026-12-07T10:07:22.527Z"
   },
   {
    "platform": "tiktok",
@@ -4911,7 +5067,7 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 321,
+    "views": 323,
     "watch": 0.0312,
     "avg_watch_s": 4.63,
     "likes": 8,
@@ -4922,7 +5078,7 @@
     "reach": 281,
     "duration_s": 27.265
    },
-   "fetched_at": "2026-12-07T03:31:35.667Z"
+   "fetched_at": "2026-12-07T10:07:25.210Z"
   },
   {
    "platform": "tiktok",
@@ -4945,7 +5101,7 @@
     "reach": 305,
     "duration_s": 27.265
    },
-   "fetched_at": "2026-12-07T03:31:36.667Z"
+   "fetched_at": "2026-12-07T10:07:25.509Z"
   },
   {
    "platform": "tiktok",
@@ -4968,7 +5124,7 @@
     "reach": 44,
     "duration_s": 92.886
    },
-   "fetched_at": "2026-12-07T03:31:36.865Z"
+   "fetched_at": "2026-12-07T10:07:25.679Z"
   },
   {
    "platform": "tiktok",
@@ -4991,7 +5147,7 @@
     "reach": 296,
     "duration_s": 15.105
    },
-   "fetched_at": "2026-12-07T03:31:36.979Z"
+   "fetched_at": "2026-12-07T10:07:25.840Z"
   },
   {
    "platform": "tiktok",
@@ -5014,7 +5170,7 @@
     "reach": 293,
     "duration_s": 15.105
    },
-   "fetched_at": "2026-12-07T03:31:39.502Z"
+   "fetched_at": "2026-12-07T10:07:25.973Z"
   },
   {
    "platform": "tiktok",
@@ -5037,7 +5193,7 @@
     "reach": 583,
     "duration_s": 14.08
    },
-   "fetched_at": "2026-12-07T03:31:39.727Z"
+   "fetched_at": "2026-12-07T10:07:26.179Z"
   },
   {
    "platform": "tiktok",
@@ -5061,7 +5217,7 @@
     "reach": 368,
     "duration_s": 33.92
    },
-   "fetched_at": "2026-12-07T03:31:39.930Z"
+   "fetched_at": "2026-12-07T10:07:26.499Z"
   },
   {
    "platform": "tiktok",
@@ -5085,7 +5241,7 @@
     "reach": 593,
     "duration_s": 29.099
    },
-   "fetched_at": "2026-12-07T03:31:40.251Z"
+   "fetched_at": "2026-12-07T10:07:27.140Z"
   },
   {
    "platform": "tiktok",
@@ -5109,7 +5265,7 @@
     "reach": 817,
     "duration_s": 29.099
    },
-   "fetched_at": "2026-12-07T03:31:40.391Z"
+   "fetched_at": "2026-12-07T10:07:27.291Z"
   },
   {
    "platform": "tiktok",
@@ -5133,7 +5289,7 @@
     "reach": 103,
     "duration_s": 33.323
    },
-   "fetched_at": "2026-12-07T03:31:40.501Z"
+   "fetched_at": "2026-12-07T10:07:29.876Z"
   },
   {
    "platform": "tiktok",
@@ -5157,7 +5313,7 @@
     "reach": 840,
     "duration_s": 24.534
    },
-   "fetched_at": "2026-12-07T03:31:40.607Z"
+   "fetched_at": "2026-12-07T10:07:30.039Z"
   },
   {
    "platform": "tiktok",
@@ -5180,7 +5336,7 @@
     "reach": 631,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-07T03:31:40.788Z"
+   "fetched_at": "2026-12-07T10:07:30.787Z"
   },
   {
    "platform": "tiktok",
@@ -5203,7 +5359,7 @@
     "reach": 94,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-07T03:31:40.893Z"
+   "fetched_at": "2026-12-07T10:07:30.972Z"
   },
   {
    "platform": "tiktok",
@@ -5226,7 +5382,7 @@
     "reach": 248,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-07T03:31:41.237Z"
+   "fetched_at": "2026-12-07T10:07:31.191Z"
   },
   {
    "platform": "tiktok",
@@ -5249,7 +5405,7 @@
     "reach": 145,
     "duration_s": 24.705
    },
-   "fetched_at": "2026-12-07T03:31:41.428Z"
+   "fetched_at": "2026-12-07T10:07:31.375Z"
   },
   {
    "platform": "tiktok",
@@ -5272,7 +5428,7 @@
     "reach": 589,
     "duration_s": 31.186
    },
-   "fetched_at": "2026-12-07T03:31:41.589Z"
+   "fetched_at": "2026-12-07T10:07:31.772Z"
   },
   {
    "platform": "tiktok",
@@ -5295,7 +5451,7 @@
     "reach": 232,
     "duration_s": 12.075
    },
-   "fetched_at": "2026-12-07T03:31:41.775Z"
+   "fetched_at": "2026-12-07T10:07:32.014Z"
   },
   {
    "platform": "tiktok",
@@ -5319,7 +5475,7 @@
     "reach": 2310,
     "duration_s": 24.15
    },
-   "fetched_at": "2026-12-07T03:31:41.930Z"
+   "fetched_at": "2026-12-07T10:07:32.195Z"
   },
   {
    "platform": "tiktok",
@@ -5342,7 +5498,7 @@
     "reach": 1365,
     "duration_s": 14.867
    },
-   "fetched_at": "2026-12-07T03:31:42.254Z"
+   "fetched_at": "2026-12-07T10:07:32.365Z"
   },
   {
    "platform": "instagram",
@@ -5363,7 +5519,7 @@
     "saves": 0,
     "reach": 201
    },
-   "fetched_at": "2026-12-07T03:31:42.484Z"
+   "fetched_at": "2026-12-07T10:07:33.928Z"
   },
   {
    "platform": "instagram",
@@ -5375,16 +5531,16 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 1806,
-    "watch": 12.611,
-    "avg_watch_s": 12.611,
+    "views": 1846,
+    "watch": 12.537,
+    "avg_watch_s": 12.537,
     "likes": 15,
     "comments": 5,
     "shares": 0,
     "saves": 1,
-    "reach": 1258
+    "reach": 1292
    },
-   "fetched_at": "2026-12-07T03:31:42.831Z"
+   "fetched_at": "2026-12-07T10:07:34.074Z"
   },
   {
    "platform": "instagram",
@@ -5405,7 +5561,7 @@
     "saves": 2,
     "reach": 125
    },
-   "fetched_at": "2026-12-07T03:31:43.015Z"
+   "fetched_at": "2026-12-07T10:07:34.232Z"
   },
   {
    "platform": "instagram",
@@ -5426,7 +5582,7 @@
     "saves": 2,
     "reach": 1261
    },
-   "fetched_at": "2026-12-07T03:31:43.297Z"
+   "fetched_at": "2026-12-07T10:07:34.567Z"
   },
   {
    "platform": "instagram",
@@ -5447,7 +5603,7 @@
     "saves": 1,
     "reach": 122
    },
-   "fetched_at": "2026-12-07T03:31:43.553Z"
+   "fetched_at": "2026-12-07T10:07:34.713Z"
   },
   {
    "platform": "instagram",
@@ -5468,7 +5624,7 @@
     "saves": 7,
     "reach": 1236
    },
-   "fetched_at": "2026-12-07T03:31:44.063Z"
+   "fetched_at": "2026-12-07T10:07:34.884Z"
   },
   {
    "platform": "instagram",
@@ -5481,16 +5637,16 @@
    "confidence": "high",
    "match_note": "\"his finger slipped and turned her whole textbook into reels\" is the First Day at Unspool Support story (captions.md)",
    "metrics": {
-    "views": 218,
-    "watch": 7.316,
-    "avg_watch_s": 7.316,
+    "views": 231,
+    "watch": 7.169,
+    "avg_watch_s": 7.169,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "saves": 1,
-    "reach": 194
+    "reach": 202
    },
-   "fetched_at": "2026-12-07T03:31:44.468Z"
+   "fetched_at": "2026-12-07T10:07:35.027Z"
   },
   {
    "platform": "instagram",
@@ -5512,7 +5668,7 @@
     "saves": 0,
     "reach": 128
    },
-   "fetched_at": "2026-12-07T03:31:45.017Z"
+   "fetched_at": "2026-12-07T10:07:35.253Z"
   },
   {
    "platform": "instagram",
@@ -5533,7 +5689,7 @@
     "saves": 2,
     "reach": 115
    },
-   "fetched_at": "2026-12-07T03:31:45.347Z"
+   "fetched_at": "2026-12-07T10:07:35.441Z"
   },
   {
    "platform": "instagram",
@@ -5554,7 +5710,7 @@
     "saves": 1,
     "reach": 112
    },
-   "fetched_at": "2026-12-07T03:31:45.519Z"
+   "fetched_at": "2026-12-07T10:07:35.604Z"
   },
   {
    "platform": "instagram",
@@ -5575,7 +5731,7 @@
     "saves": 0,
     "reach": 97
    },
-   "fetched_at": "2026-12-07T03:31:45.683Z"
+   "fetched_at": "2026-12-07T10:07:35.780Z"
   },
   {
    "platform": "instagram",
@@ -5596,7 +5752,7 @@
     "saves": 0,
     "reach": 104
    },
-   "fetched_at": "2026-12-07T03:31:45.836Z"
+   "fetched_at": "2026-12-07T10:07:35.923Z"
   },
   {
    "platform": "instagram",
@@ -5617,7 +5773,7 @@
     "saves": 0,
     "reach": 49
    },
-   "fetched_at": "2026-12-07T03:31:45.994Z"
+   "fetched_at": "2026-12-07T10:07:36.144Z"
   },
   {
    "platform": "instagram",
@@ -5638,7 +5794,7 @@
     "saves": 1,
     "reach": 114
    },
-   "fetched_at": "2026-12-07T03:31:46.167Z"
+   "fetched_at": "2026-12-07T10:07:38.745Z"
   },
   {
    "platform": "instagram",
@@ -5659,7 +5815,7 @@
     "saves": 3,
     "reach": 120
    },
-   "fetched_at": "2026-12-07T03:31:46.759Z"
+   "fetched_at": "2026-12-07T10:07:39.115Z"
   },
   {
    "platform": "youtube",
@@ -5681,7 +5837,7 @@
     "saves": 3,
     "follows": 1
    },
-   "fetched_at": "2026-12-07T03:31:46.961Z"
+   "fetched_at": "2026-12-07T10:07:39.629Z"
   },
   {
    "platform": "youtube",
@@ -5702,7 +5858,7 @@
     "saves": 2,
     "follows": 0
    },
-   "fetched_at": "2026-12-07T03:31:47.343Z"
+   "fetched_at": "2026-12-07T10:07:39.792Z"
   },
   {
    "platform": "facebook",
@@ -5714,13 +5870,13 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 4,
+    "views": 15,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "reach": 2
    },
-   "fetched_at": "2026-12-07T03:31:47.921Z"
+   "fetched_at": "2026-12-07T10:07:42.743Z"
   },
   {
    "platform": "facebook",
@@ -5732,13 +5888,13 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 3,
+    "views": 7,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "reach": 1
    },
-   "fetched_at": "2026-12-07T03:31:48.057Z"
+   "fetched_at": "2026-12-07T10:07:42.919Z"
   },
   {
    "platform": "facebook",
@@ -5750,17 +5906,17 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 2,
+    "views": 5,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "reach": 1
    },
-   "fetched_at": "2026-12-07T03:31:48.168Z"
+   "fetched_at": "2026-12-07T10:07:43.063Z"
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-07T06:02:17.013Z",
+  "at": "2026-12-07T10:07:43.154Z",
   "tested": 6,
   "untested": 62,
   "top": [
@@ -6154,6 +6310,30 @@
    "score": 2.902,
    "views_ratio": 5,
    "pushed": []
+  },
+  {
+   "at": "2026-12-07T10:06:34.452Z",
+   "ad": "the-text-part-3",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "5VRF7C7iJfrSGei5Jr3p",
+   "url": "https://www.instagram.com/reel/DgoJY0SiTU-/",
+   "checkpoint": "6h",
+   "score": 2.948,
+   "views_ratio": 4.15,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-07T10:06:45.331Z",
+   "ad": "the-text-part-3",
+   "variant_id": null,
+   "platform": "facebook",
+   "post_id": "22yXXWDOwr9q9NDSpJud",
+   "url": "https://www.facebook.com/reel/1669123448010144",
+   "checkpoint": "6h",
+   "score": 2.043,
+   "views_ratio": 3.28,
+   "pushed": []
   }
  ],
  "snapshot_series": [
@@ -6181,6 +6361,35 @@
     "facebook": {
      "followers": 0,
      "total_views": 398,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-07T10:07:04.456Z",
+   "snap": {
+    "tiktok": {
+     "followers": 15,
+     "total_views": 15581,
+     "total_likes": 513,
+     "posts": 32
+    },
+    "instagram": {
+     "followers": 8,
+     "total_views": null,
+     "total_likes": 106,
+     "posts": 20
+    },
+    "youtube": {
+     "followers": 4,
+     "total_views": 2023,
+     "total_likes": 15,
+     "posts": 8
+    },
+    "facebook": {
+     "followers": 0,
+     "total_views": 631,
      "total_likes": null,
      "posts": null
     }
