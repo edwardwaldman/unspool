@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T10:07:43.154Z",
+ "generated_at": "2026-12-07T18:12:25.822Z",
  "baseline": "each account's own average across all its posts",
  "baselines": {
   "tiktok": {
@@ -432,11 +432,12 @@
   "future-girl-recall",
   "every-students-problem",
   "good-better-best",
-  "highlight-the-important-parts"
+  "highlight-the-important-parts",
+  "slime-asmr"
  ],
  "formats": {
   "direct-pitch": {
-   "ads": 14,
+   "ads": 15,
    "tested_ads": 1,
    "posts": 2,
    "views": 379,
@@ -520,34 +521,36 @@
    "story-series": {
     "posts": 5,
     "ads": [
-     "the-essay-part-3b (6h)",
+     "the-essay-part-3b (24h)",
      "the-text-part-3 (6h)",
      "the-text-part-2-slap (by hand)",
      "life-of-a-textbook (by hand)",
      "addicted-to-studying (by hand)"
     ],
-    "score": 0.982,
+    "score": 0.979,
     "median_views": 412
    },
    "trend-explainer": {
-    "posts": 6,
+    "posts": 7,
     "ads": [
-     "future-girl-recall (6h)",
+     "future-girl-recall (24h)",
      "teen-sleep-clock (6h)",
+     "uranus (6h)",
      "hypergamy (by hand)",
      "hypergamy (by hand)",
      "hypergamy (by hand)",
      "hypergamy (by hand)"
     ],
-    "score": 0.871,
+    "score": 0.752,
     "median_views": 289
    },
    "direct-pitch": {
-    "posts": 1,
+    "posts": 2,
     "ads": [
-     "first-day-at-unspool--hook-one-reel-38 (6h)"
+     "first-day-at-unspool--hook-one-reel-38 (6h)",
+     "good-better-best (6h)"
     ],
-    "score": 1.754,
+    "score": 0.89,
     "median_views": 262
    },
    "product-demo": {
@@ -572,21 +575,22 @@
    "story-series": {
     "posts": 3,
     "ads": [
-     "the-essay-part-3b (6h)",
+     "the-essay-part-3b (24h)",
      "the-text-part-3 (6h)",
      "the-text-part-2-slap (by hand)"
     ],
-    "score": 0.843,
+    "score": 0.847,
     "median_views": 1112
    },
    "trend-explainer": {
-    "posts": 2,
+    "posts": 3,
     "ads": [
-     "future-girl-recall (6h)",
-     "teen-sleep-clock (6h)"
+     "future-girl-recall (24h)",
+     "teen-sleep-clock (6h)",
+     "hypergamy (6h)"
     ],
-    "score": 0.231,
-    "median_views": 1211
+    "score": 0.585,
+    "median_views": 1236
    },
    "product-demo": {
     "posts": 1,
@@ -595,25 +599,33 @@
     ],
     "score": 0.382,
     "median_views": 885
+   },
+   "direct-pitch": {
+    "posts": 1,
+    "ads": [
+     "good-better-best (6h)"
+    ],
+    "score": 1.155,
+    "median_views": 1137
    }
   },
   "instagram": {
    "story-series": {
     "posts": 2,
     "ads": [
-     "the-essay-part-3b (6h)",
+     "the-essay-part-3b (24h)",
      "the-text-part-3 (6h)"
     ],
-    "score": 2.724,
+    "score": 2.739,
     "median_views": 1899
    },
    "trend-explainer": {
     "posts": 2,
     "ads": [
-     "future-girl-recall (6h)",
+     "future-girl-recall (24h)",
      "teen-sleep-clock (6h)"
     ],
-    "score": 0.332,
+    "score": 0.373,
     "median_views": 168
    },
    "product-demo": {
@@ -624,6 +636,16 @@
     "score": 0.415,
     "median_views": 151
    },
+   "direct-pitch": {
+    "posts": 3,
+    "ads": [
+     "good-better-best (6h)",
+     "first-day-at-unspool (by hand)",
+     "first-day-at-unspool (by hand)"
+    ],
+    "score": 0.719,
+    "median_views": 231
+   },
    "relatable-rant": {
     "posts": 1,
     "ads": [
@@ -631,26 +653,17 @@
     ],
     "score": 0.36,
     "median_views": 126
-   },
-   "direct-pitch": {
-    "posts": 2,
-    "ads": [
-     "first-day-at-unspool (by hand)",
-     "first-day-at-unspool (by hand)"
-    ],
-    "score": 0.463,
-    "median_views": 231
    }
   },
   "facebook": {
    "trend-explainer": {
     "posts": 2,
     "ads": [
-     "teen-sleep-clock (6h)",
-     "future-girl-recall (6h)"
+     "teen-sleep-clock (24h)",
+     "future-girl-recall (24h)"
     ],
-    "score": 4.172,
-    "median_views": 50
+    "score": 4.111,
+    "median_views": 51
    },
    "story-series": {
     "posts": 2,
@@ -668,6 +681,14 @@
     ],
     "score": 3.357,
     "median_views": 96
+   },
+   "direct-pitch": {
+    "posts": 1,
+    "ads": [
+     "good-better-best (6h)"
+    ],
+    "score": 1.219,
+    "median_views": 232
    }
   }
  },
@@ -1075,6 +1096,46 @@
    "hook": "Study hack: turn your chapter into TikToks",
    "posts": 0,
    "scored": 0
+  },
+  {
+   "id": "the-essay-part-2--hook-he-says-you-copied",
+   "parent": "the-essay-part-2",
+   "change": "hook",
+   "hook": "Your best friend says YOU copied HIS essay",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-essay-part-2--hook-you-said-tell",
+   "parent": "the-essay-part-2",
+   "change": "hook",
+   "hook": "You all said tell the teacher. He flipped it on you.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "the-essay-part-2--hook-twelve-pages",
+   "parent": "the-essay-part-2",
+   "change": "hook",
+   "hook": "12 pages. One night. Explain it out loud tomorrow.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "final-tomorrow--hook-zero-chapters",
+   "parent": "final-tomorrow",
+   "change": "hook",
+   "hook": "Final tomorrow. Zero chapters read.",
+   "posts": 0,
+   "scored": 0
+  },
+  {
+   "id": "final-tomorrow--hook-64-pages",
+   "parent": "final-tomorrow",
+   "change": "hook",
+   "hook": "64 pages the night before the final?",
+   "posts": 0,
+   "scored": 0
   }
  ],
  "throttle": {
@@ -1090,8 +1151,11 @@
    "spam_guard": {
     "usual_views": 412,
     "watching": true,
-    "zero_at_6h": 0,
-    "last3_at_24h": [],
+    "zero_at_6h": 1,
+    "last3_at_24h": [
+     295,
+     78
+    ],
     "tripped": false,
     "on_until": null
    }
@@ -1109,7 +1173,10 @@
     "usual_views": 147,
     "watching": true,
     "zero_at_6h": 0,
-    "last3_at_24h": [],
+    "last3_at_24h": [
+     154,
+     1807
+    ],
     "tripped": false,
     "on_until": null
    }
@@ -1127,7 +1194,10 @@
     "usual_views": 1084,
     "watching": true,
     "zero_at_6h": 0,
-    "last3_at_24h": [],
+    "last3_at_24h": [
+     1236,
+     1220
+    ],
     "tripped": false,
     "on_until": null
    }
@@ -1145,7 +1215,10 @@
     "usual_views": 7,
     "watching": false,
     "zero_at_6h": 0,
-    "last3_at_24h": [],
+    "last3_at_24h": [
+     51,
+     29
+    ],
     "tripped": false,
     "on_until": null
    }

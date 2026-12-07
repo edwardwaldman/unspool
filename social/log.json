@@ -342,7 +342,11 @@
     ],
     "why": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
     "added_at": "2026-12-07T16:00:43.600Z",
-    "done": {}
+    "done": {
+     "tiktok": "sukSZjIrMhEGuo2MPTBZ",
+     "instagram": "5a01DWO0h0sbyZC9Zv4k",
+     "youtube": "rsJeQag1ZDljLYb1Ykbj"
+    }
    }
   ]
  },
@@ -920,6 +924,33 @@
       "follows": 0
      },
      "baseline": "account history: 25 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:25.074Z",
+     "age_h": 30.2,
+     "metrics": {
+      "views": 78,
+      "watch": 0.1505,
+      "avg_watch_s": 9.04,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 21.502
+     },
+     "score": 0.681,
+     "ratios": {
+      "views": 0.12,
+      "watch": 2.62,
+      "likes": 0,
+      "comments": 0.93,
+      "shares": 0,
+      "saves": 0.28,
+      "follows": 0
+     },
+     "baseline": "account history: 25 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -988,6 +1019,28 @@
       "follows": 0
      },
      "baseline": "account history: 2 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:25.854Z",
+     "age_h": 30.7,
+     "metrics": {
+      "views": 1220,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 9,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.64,
+     "ratios": {
+      "views": 1.21,
+      "watch": 0,
+      "comments": 1.5,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 2 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -1302,6 +1355,30 @@
       "saves": 0.71
      },
      "baseline": "account history: 15 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:34.205Z",
+     "age_h": 29.7,
+     "metrics": {
+      "views": 1807,
+      "watch": 11.863,
+      "avg_watch_s": 11.863,
+      "likes": 9,
+      "comments": 14,
+      "shares": 0,
+      "saves": 1,
+      "reach": 1328
+     },
+     "score": 2.529,
+     "ratios": {
+      "views": 4.16,
+      "watch": 1.49,
+      "likes": 1.59,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0.71
+     },
+     "baseline": "account history: 15 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -1569,6 +1646,24 @@
       "views": 5
      },
      "baseline": "account history: 3 earlier posts (lifetime numbers) + 0 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:40.181Z",
+     "age_h": 30.7,
+     "metrics": {
+      "views": 29,
+      "watch": 16.514333333333333,
+      "avg_watch_s": 16.514333333333333,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 18
+     },
+     "score": 3.222,
+     "ratios": {
+      "views": 3.22
+     },
+     "baseline": "account history: 3 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -1898,6 +1993,33 @@
       "follows": 0
      },
      "baseline": "account history: 25 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:41.802Z",
+     "age_h": 24.7,
+     "metrics": {
+      "views": 295,
+      "watch": 0.0389,
+      "avg_watch_s": 5.7,
+      "likes": 4,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 23.979
+     },
+     "score": 0.385,
+     "ratios": {
+      "views": 0.46,
+      "watch": 0.68,
+      "likes": 0.2,
+      "comments": 0.93,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 25 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -2371,7 +2493,35 @@
    "posted_at": "2026-12-07T04:30:00Z",
    "social_id": "7716415175590432014",
    "url": "https://www.tiktok.com/@unspoolccads/video/7716415175590432014",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T18:11:43.043Z",
+     "age_h": 13.7,
+     "metrics": {
+      "views": 8,
+      "watch": 0,
+      "avg_watch_s": 2.46,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 38.012
+     },
+     "score": 0.038,
+     "ratios": {
+      "views": 0.04,
+      "watch": 0,
+      "likes": 0,
+      "comments": 0.27,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 6 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -2439,6 +2589,30 @@
       "saves": 0
      },
      "baseline": "account history: 15 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:43.386Z",
+     "age_h": 24.7,
+     "metrics": {
+      "views": 154,
+      "watch": 4.275,
+      "avg_watch_s": 4.275,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 132
+     },
+     "score": 0.366,
+     "ratios": {
+      "views": 0.35,
+      "watch": 0.54,
+      "likes": 0,
+      "comments": 1.15,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "account history: 15 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -2577,6 +2751,28 @@
       "follows": 0
      },
      "baseline": "account history: 2 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:47.050Z",
+     "age_h": 25.2,
+     "metrics": {
+      "views": 1236,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.479,
+     "ratios": {
+      "views": 1.22,
+      "watch": 0,
+      "comments": 0.17,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 2 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -2713,6 +2909,24 @@
       "comments": 4
      },
      "baseline": "account history: 3 earlier posts (lifetime numbers) + 1 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-07T18:11:51.583Z",
+     "age_h": 24.7,
+     "metrics": {
+      "views": 51,
+      "watch": 8.794,
+      "avg_watch_s": 8.794,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 45
+     },
+     "score": 5,
+     "ratios": {
+      "views": 5
+     },
+     "baseline": "account history: 3 earlier posts (lifetime numbers) + 0 of ours at 24h"
     }
    }
   },
@@ -2828,7 +3042,27 @@
    "url": "https://youtu.be/9CZMgjQZT8U",
    "link_tries": 1,
    "link_tagged_at": "2026-12-07T06:02:08.045Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T18:11:52.421Z",
+     "age_h": 13.7,
+     "metrics": {
+      "views": 1403,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.257,
+     "ratios": {
+      "views": 1.59,
+      "comments": 0.25
+     },
+     "baseline": "rolling: our last 5 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-06",
@@ -3136,9 +3370,42 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "fGL06fISj6eu0hnjiBCJ",
-   "created_at": "2026-12-07T05:13:14.550Z"
+   "created_at": "2026-12-07T05:13:14.550Z",
+   "posted_at": "2026-12-07T11:30:00Z",
+   "social_id": "7716522917948919053",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7716522917948919053",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T18:11:53.731Z",
+     "age_h": 6.7,
+     "metrics": {
+      "views": 0,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 23.5
+     },
+     "score": 0.027,
+     "ratios": {
+      "views": 0,
+      "watch": 0,
+      "likes": 0,
+      "comments": 0.27,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 6 posts at 6h",
+     "lag_suspected": true
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -3175,9 +3442,38 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "RTGk8vsc17GPNIg8tf5w",
-   "created_at": "2026-12-07T05:13:15.802Z"
+   "created_at": "2026-12-07T05:13:15.802Z",
+   "posted_at": "2026-12-07T11:30:00Z",
+   "social_id": "17918898225474174",
+   "url": "https://www.instagram.com/reel/DgpVJGHJH2K/",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T18:11:54.976Z",
+     "age_h": 6.7,
+     "metrics": {
+      "views": 844,
+      "watch": 8.485,
+      "avg_watch_s": 8.485,
+      "likes": 4,
+      "comments": 1,
+      "shares": 2,
+      "saves": 0,
+      "reach": 714
+     },
+     "score": 1.231,
+     "ratios": {
+      "views": 1.02,
+      "watch": 0.93,
+      "likes": 0.95,
+      "comments": 0.19,
+      "shares": 5,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 5 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -3188,7 +3484,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2b24e26f691ce195307cbc3c5ee3ddef84420c07/brand/social/unspool-ad-good-better-best.mp4",
-   "caption": "good, better, best: study edition 📚 study spots, study sounds and the best way to learn a chapter (snap a page, get reels).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "caption": "good, better, best: study edition 📚 study spots, study sounds and the best way to learn a chapter (snap a page, get reels).\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-fyimrsne\n\n#studytips #study #studymotivation #studentlife",
    "title": "Good, Better, Best: Study Edition",
    "tags": [
     "studytips",
@@ -3212,11 +3508,37 @@
    "bucket_pool": "the owner's own video: \"post this video\" (owner, 2026-12-07)",
    "format": "direct-pitch",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-fyimrsne",
+   "link": "https://unspool.cc/go?utm_source=youtube-fyimrsne",
+   "status": "posted",
    "ayrshare_id": "fYImrsNePp5eRkVXxlEp",
-   "created_at": "2026-12-07T05:13:16.268Z"
+   "created_at": "2026-12-07T05:13:16.268Z",
+   "posted_at": "2026-12-07T11:30:00Z",
+   "social_id": "Ib3ZQMwGNS0",
+   "url": "https://youtu.be/Ib3ZQMwGNS0",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-07T18:11:16.251Z",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T18:12:09.977Z",
+     "age_h": 6.7,
+     "metrics": {
+      "views": 1137,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.155,
+     "ratios": {
+      "views": 1.29,
+      "comments": 0.75
+     },
+     "baseline": "rolling: our last 5 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -3253,9 +3575,35 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "H7K3iZr8P5B2oZyYNkEM",
-   "created_at": "2026-12-07T05:13:17.076Z"
+   "created_at": "2026-12-07T05:13:17.076Z",
+   "posted_at": "2026-12-07T11:30:00Z",
+   "social_id": "1486485320127194",
+   "url": "https://www.facebook.com/reel/1486485320127194",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-07T18:12:11.339Z",
+     "age_h": 6.7,
+     "metrics": {
+      "views": 232,
+      "watch": 10.45114074074074,
+      "avg_watch_s": 10.45114074074074,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 211
+     },
+     "score": 1.219,
+     "ratios": {
+      "views": 2.02,
+      "watch": 0.73,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 5 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -3449,9 +3797,13 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "9wZQPJZZafZMNo8MjhfS",
-   "created_at": "2026-12-07T06:03:11.750Z"
+   "created_at": "2026-12-07T06:03:11.750Z",
+   "posted_at": "2026-12-07T14:30:00Z",
+   "social_id": "7716569772355341581",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7716569772355341581",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3489,9 +3841,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "bd5mo3JsBAoR2ysBPd1b",
-   "created_at": "2026-12-07T06:03:13.382Z"
+   "created_at": "2026-12-07T06:03:13.382Z",
+   "deleted_at": "2026-12-07T18:12:57.823Z",
+   "deleted_why": "replan: trend-explainer is weak on tiktok (0.48x the account average over its 3 posts in the last 36 h; weak is under 0.7x)",
+   "replaced_by": "sukSZjIrMhEGuo2MPTBZ"
   },
   {
    "plan_date": "2026-12-07",
@@ -3567,9 +3922,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "Ccg4FHgxRKi7BWq4IAin",
-   "created_at": "2026-12-07T06:03:16.617Z"
+   "created_at": "2026-12-07T06:03:16.617Z",
+   "posted_at": "2026-12-07T17:30:00Z",
+   "social_id": "7716616180441599245",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7716616180441599245",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3619,7 +3978,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-the-text-part-1.mp4",
-   "caption": "she said they were just studying 💔 A: hear them out · B: walk past them. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#relationship #cheating #loyalty #school #girl",
+   "caption": "she said they were just studying 💔 A: hear them out · B: walk past them. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-4gltsppd\n\n#relationship #cheating #loyalty #school #girl",
    "title": "The Text · Part 1: \"it's not what it looks like\"",
    "tags": [
     "relationship",
@@ -3644,11 +4003,17 @@
    "bucket_pool": "story (story-series)",
    "format": "story-series",
    "series": "the-text",
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-4gltsppd",
+   "link": "https://unspool.cc/go?utm_source=youtube-4gltsppd",
+   "status": "posted",
    "ayrshare_id": "4GLtSPpD0qMIk8GXxl8a",
-   "created_at": "2026-12-07T06:03:18.965Z"
+   "created_at": "2026-12-07T06:03:18.965Z",
+   "posted_at": "2026-12-07T17:00:00Z",
+   "social_id": "_OYNyP2t_Ts",
+   "url": "https://youtu.be/_OYNyP2t_Ts",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-07T18:11:17.932Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3659,7 +4024,7 @@
    "variant_id": "pdf-to-reels--hook-what-412-looks-like-2",
    "hook_text": "This is what 412 pages looks like as reels",
    "video_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/v_pey68Z5JlSFndWHe0cb.mp4",
-   "caption": "412 pages → reels 📚\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "caption": "412 pages → reels 📚\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-cjkqpdjp\n\n#studytips #study #studymotivation #studentlife",
    "title": "PDF → Reels",
    "tags": [
     "studytips",
@@ -3683,11 +4048,17 @@
    "bucket_pool": "variant (hook test, curiosity)",
    "format": "product-demo",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-cjkqpdjp",
+   "link": "https://unspool.cc/go?utm_source=youtube-cjkqpdjp",
+   "status": "posted",
    "ayrshare_id": "cJKQpdjp6AOVnMChkuWA",
-   "created_at": "2026-12-07T06:03:19.713Z"
+   "created_at": "2026-12-07T06:03:19.713Z",
+   "posted_at": "2026-12-07T14:30:00Z",
+   "social_id": "gNKbuHeji0s",
+   "url": "https://youtu.be/gNKbuHeji0s",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-07T18:11:19.341Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3725,9 +4096,12 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "uPYeddguWZbwa6LBuAME",
-   "created_at": "2026-12-07T06:03:20.660Z"
+   "created_at": "2026-12-07T06:03:20.660Z",
+   "deleted_at": "2026-12-07T18:12:58.197Z",
+   "deleted_why": "replan: trend-explainer is weak on youtube (0.58x the account average over its 3 posts in the last 36 h; weak is under 0.7x)",
+   "replaced_by": "rsJeQag1ZDljLYb1Ykbj"
   },
   {
    "plan_date": "2026-12-07",
@@ -3765,9 +4139,12 @@
    "series": "the-text",
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "myatb17TQUYTkrsM7uHd",
-   "created_at": "2026-12-07T06:03:21.701Z"
+   "created_at": "2026-12-07T06:03:21.701Z",
+   "deleted_at": "2026-12-07T18:12:58.664Z",
+   "deleted_why": "replan: story-series is weak on youtube (0.63x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
+   "replaced_by": "04RkfeoPJ9ElpQuu6m5n"
   },
   {
    "plan_date": "2026-12-07",
@@ -3805,9 +4182,13 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "niRT1F71DFKIqxtabB9x",
-   "created_at": "2026-12-07T06:03:22.970Z"
+   "created_at": "2026-12-07T06:03:22.970Z",
+   "posted_at": "2026-12-07T17:30:00Z",
+   "social_id": "18137886920494901",
+   "url": "https://www.instagram.com/reel/Dgp-WifPcs2/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -3845,9 +4226,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "7yfarDFVHOMnBLGBTNBK",
-   "created_at": "2026-12-07T06:03:23.920Z"
+   "created_at": "2026-12-07T06:03:23.920Z",
+   "deleted_at": "2026-12-07T18:12:57.997Z",
+   "deleted_why": "replan: trend-explainer is weak on instagram (0.37x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
+   "replaced_by": "5a01DWO0h0sbyZC9Zv4k"
   },
   {
    "plan_date": "2026-12-07",
@@ -3924,9 +4308,13 @@
    "series": "the-text",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "8u4uctrBpG1oZ0MdrjGl",
-   "created_at": "2026-12-07T06:03:26.786Z"
+   "created_at": "2026-12-07T06:03:26.786Z",
+   "posted_at": "2026-12-07T14:00:00Z",
+   "social_id": "1701206614676029",
+   "url": "https://www.facebook.com/reel/1701206614676029",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -4006,6 +4394,173 @@
    "status": "scheduled",
    "ayrshare_id": "ze67vV4tHcdWpyaYcuNH",
    "created_at": "2026-12-07T06:03:28.535Z"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "tiktok",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-08T00:00:00Z",
+   "video": "slime-asmr",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0847b99d2081bcc63a1d7285180fe488377fa087/brand/social/unspool-ad-slime-asmr.mp4",
+   "caption": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels. what chapter have you been avoiding? turn your notes into study reels at unspool.cc #asmr #satisfying #slime #studytok #studytips",
+   "title": null,
+   "tags": [
+    "asmr",
+    "satisfying",
+    "slime",
+    "studytok",
+    "studytips"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "replan": "trend-explainer is weak on tiktok (0.48x the account average over its 3 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "sukSZjIrMhEGuo2MPTBZ",
+   "created_at": "2026-12-07T18:12:53.649Z",
+   "replaces": "bd5mo3JsBAoR2ysBPd1b"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-08T00:30:00Z",
+   "video": "slime-asmr",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0847b99d2081bcc63a1d7285180fe488377fa087/brand/social/unspool-ad-slime-asmr.mp4",
+   "caption": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels. what chapter have you been avoiding? turn your notes into reels at unspool.cc (link in bio) #asmr #satisfying #slime #studytok #studytips",
+   "title": null,
+   "tags": [
+    "asmr",
+    "satisfying",
+    "slime",
+    "studytok",
+    "studytips"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "replan": "trend-explainer is weak on instagram (0.37x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "5a01DWO0h0sbyZC9Zv4k",
+   "created_at": "2026-12-07T18:12:55.476Z",
+   "replaces": "7yfarDFVHOMnBLGBTNBK"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-08T00:30:00Z",
+   "video": "slime-asmr",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0847b99d2081bcc63a1d7285180fe488377fa087/brand/social/unspool-ad-slime-asmr.mp4",
+   "caption": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels. what chapter have you been avoiding?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#asmr #satisfying #slime #studytok #studytips",
+   "title": "Slime ASMR That Helps You Study",
+   "tags": [
+    "asmr",
+    "satisfying",
+    "slime",
+    "studytok",
+    "studytips"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "replan": "trend-explainer is weak on youtube (0.58x the account average over its 3 posts in the last 36 h; weak is under 0.7x); story-series is weak on youtube (0.63x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "rsJeQag1ZDljLYb1Ykbj",
+   "created_at": "2026-12-07T18:12:56.036Z",
+   "replaces": "uPYeddguWZbwa6LBuAME"
+  },
+  {
+   "plan_date": "2026-12-07",
+   "platform": "youtube",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-08T02:30:00Z",
+   "video": "first-day-at-unspool",
+   "variant_id": "first-day-at-unspool--hook-finger-slipped",
+   "hook_text": "His finger slipped on day one. Then the whole city started studying.",
+   "video_url": "https://images.ayrshare.com/Zezhj41EEOc5LHYu0KrsQzQ7dmY2/6syaJtVw4rThH8myP5wLt.mp4",
+   "caption": "his finger slipped and the whole city ended up studying 💀 what would you turn into reels?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "First Day at Unspool Support",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "video",
+   "variant": "hook:first-day-at-unspool--hook-finger-slipped",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "variant (hook test, story)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "replan": "trend-explainer is weak on youtube (0.58x the account average over its 3 posts in the last 36 h; weak is under 0.7x); story-series is weak on youtube (0.63x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "04RkfeoPJ9ElpQuu6m5n",
+   "created_at": "2026-12-07T18:12:57.638Z",
+   "replaces": "myatb17TQUYTkrsM7uHd"
   }
  ],
  "comments": {
@@ -4424,23 +4979,23 @@
     "followers": 15,
     "total_views": 15581,
     "total_likes": 513,
-    "posts": 32
+    "posts": 35
    },
    "instagram": {
-    "followers": 8,
+    "followers": 11,
     "total_views": null,
-    "total_likes": 106,
-    "posts": 20
+    "total_likes": 110,
+    "posts": 22
    },
    "youtube": {
     "followers": 4,
     "total_views": 2023,
     "total_likes": 15,
-    "posts": 8
+    "posts": 11
    },
    "facebook": {
     "followers": 0,
-    "total_views": 631,
+    "total_views": 959,
     "total_likes": null,
     "posts": null
    }
@@ -4942,6 +5497,30 @@
   {
    "at": "2026-12-07T16:00:43.720Z",
    "command": "status"
+  },
+  {
+   "at": "2026-12-07T18:11:07.664Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-07T18:11:24.222Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-07T18:11:24.670Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-07T18:12:16.215Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-07T18:12:25.594Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-07T18:12:51.806Z",
+   "command": "replan"
   }
  ],
  "manual_matches": {
@@ -5960,9 +6539,9 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-07T10:07:43.154Z",
+  "at": "2026-12-07T18:12:25.822Z",
   "tested": 6,
-  "untested": 62,
+  "untested": 63,
   "top": [
    "the-text-part-2-slap",
    "life-of-a-textbook"
@@ -6304,6 +6883,34 @@
    "kind": "owner",
    "decision": "added Slime ASMR That Helps You Study (slime-asmr) and queued it on TikTok, YouTube, Instagram and Facebook, AI label on",
    "why": "the owner approved it (\"Approve\"); queued ads take the next slot the planner fills, so no extra posts are added"
+  },
+  {
+   "at": "2026-12-07T18:12:57.823Z",
+   "kind": "replan",
+   "platform": "tiktok",
+   "decision": "tiktok 19:00: hypergamy--hook-fifteen-seconds-2 [trend-explainer] swapped for slime-asmr [direct-pitch]",
+   "why": "trend-explainer is weak on tiktok (0.48x the account average over its 3 posts in the last 36 h; weak is under 0.7x)"
+  },
+  {
+   "at": "2026-12-07T18:12:57.997Z",
+   "kind": "replan",
+   "platform": "instagram",
+   "decision": "instagram 19:30: hypergamy--hook-fifteen-seconds-2 [trend-explainer] swapped for slime-asmr [direct-pitch]",
+   "why": "trend-explainer is weak on instagram (0.37x the account average over its 2 posts in the last 36 h; weak is under 0.7x)"
+  },
+  {
+   "at": "2026-12-07T18:12:58.197Z",
+   "kind": "replan",
+   "platform": "youtube",
+   "decision": "youtube 19:30: rise-and-fall [trend-explainer] swapped for slime-asmr [direct-pitch]",
+   "why": "trend-explainer is weak on youtube (0.58x the account average over its 3 posts in the last 36 h; weak is under 0.7x)"
+  },
+  {
+   "at": "2026-12-07T18:12:58.664Z",
+   "kind": "replan",
+   "platform": "youtube",
+   "decision": "youtube 21:30: the-text-part-2--hook-best-friend-notes [story-series] swapped for first-day-at-unspool--hook-finger-slipped [direct-pitch]",
+   "why": "story-series is weak on youtube (0.63x the account average over its 2 posts in the last 36 h; weak is under 0.7x)"
   }
  ],
  "breakouts": [
@@ -6446,6 +7053,35 @@
     "facebook": {
      "followers": 0,
      "total_views": 631,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-07T18:12:25.458Z",
+   "snap": {
+    "tiktok": {
+     "followers": 15,
+     "total_views": 15581,
+     "total_likes": 513,
+     "posts": 35
+    },
+    "instagram": {
+     "followers": 11,
+     "total_views": null,
+     "total_likes": 110,
+     "posts": 22
+    },
+    "youtube": {
+     "followers": 4,
+     "total_views": 2023,
+     "total_likes": 15,
+     "posts": 11
+    },
+    "facebook": {
+     "followers": 0,
+     "total_views": 959,
      "total_likes": null,
      "posts": null
     }
