@@ -11,7 +11,7 @@ import type { AudioMap, Plan, ReelScript } from "./schema";
 import { buildSegments } from "./segments";
 import { adminClient } from "./supabase/admin";
 import { estimateDuration, estimateWordFractions } from "./timing";
-import { seedFor, synthesizeReel } from "./tts";
+import { seedFor, synthesizeReel, ttsProvider, voiceModelFrom } from "./tts";
 import { renderReelVideo, videoRenderEnabled, type ReelVideo } from "./video/reel-video";
 import { refundUnreadableUpload } from "./usage";
 import { notifyFirstReelReady } from "./ready-email";
@@ -118,8 +118,9 @@ function prevoiceFor(documentId: string, language: string | null | undefined, fl
     const lines = segments.map((s) => s.speech);
     if (!lines.length) return null;
     const split = voiceSplit(segments, flags);
-    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split });
-    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}`);
+    const model = voiceModel(flags);
+    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split, ...model });
+    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}`);
     return { lines, language: lang, results, ms: Date.now() - t0 };
   };
 }
@@ -161,6 +162,17 @@ function voiceSplit(segments: { kind: string; speech: string }[], flags: Pipelin
   for (let i = 2; i < segments.length; i++) if (Math.abs(before[i] - half) < Math.abs(before[best] - half)) best = i;
   return { split: best };
 }
+
+/**
+ * Pipeline flag voice_model: the ElevenLabs model the pipeline's voicing asks for ({ model }), or {} (unset or not an
+ * ElevenLabs model id), which keeps ELEVENLABS_MODEL / eleven_v4. Applies to every reel, so a spool keeps one voice.
+ */
+function voiceModel(flags: PipelineFlags): { model?: string } {
+  const model = voiceModelFrom(flags.voice_model);
+  return model ? { model } : {};
+}
+/** The voice model in a timing note (" tts=eleven_v4_turbo", while ElevenLabs is the voice), so timings can be compared with the flag on and off. */
+const voiceModelNote = (m: { model?: string }) => (m.model && ttsProvider() === "elevenlabs" ? ` tts=${m.model}` : "");
 
 /** The research model a pipeline flag asks for; undefined keeps the default. */
 const researchModelFrom = (flags: PipelineFlags) => modelFor(flags.research_model, "") || undefined;
@@ -1154,7 +1166,9 @@ async function runReel(reelId: string, opts: ReelRun) {
     // each line's clip uploaded.
     // Split in two (voice_split_take) only where someone is waiting on it: reel 1. Later reels keep the single take.
     const split = preVoiced || !firstReel ? {} : voiceSplit(segments, flags);
-    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split }));
+    // Pipeline flag voice_model: every reel's voice on that ElevenLabs model (reel 1 voiced ahead used it too).
+    const model = voiceModel(flags);
+    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model }));
     const stamp = edit ? `e${Date.now()}` : `${reel.attempts + 1}`;
     const entries = await mapLimit(segments, 8, async (seg, i) => {
       const tts = voiced[i];
@@ -1171,7 +1185,7 @@ async function runReel(reelId: string, opts: ReelRun) {
       return [seg.key, { path, duration: tts.duration, words: tts.words, exact: tts.exact }] as const;
     });
     const audio: AudioMap = Object.fromEntries(entries);
-    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}${preVoiced ? " prevoiced=1" : pre ? " prevoice=unused" : ""}${split.split ? ` split=${split.split}` : ""}`, { reelId });
+    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}${preVoiced ? " prevoiced=1" : pre ? " prevoice=unused" : ""}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}`, { reelId });
     // Every line voiced. A line missing its clip plays silent (captions only), so a reel short of any line is queued
     // for repair and counts towards the voice alert, not only a reel with no voice at all.
     const complete = segments.length > 0 && clips.size === segments.length;

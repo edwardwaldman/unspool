@@ -89,6 +89,16 @@ export type PipelineFlags = {
    */
   voice_split_take?: boolean | "half";
   /**
+   * The ElevenLabs model every reel is voiced with (reel 1 voiced ahead, each reel's own take and its line-by-line
+   * fallback, and voice repair), e.g. "eleven_v4_turbo": v4's low-latency sibling, same voice, settings and seed.
+   * Measured 2026-12-07 on six made-up reel-1 scripts: a take in 5.3-7.1 s instead of 8.6-16.0 s (reel 1 about 4.5 s
+   * sooner, for files and topics alike), half the characters billed, the same words heard back by speech-to-text and
+   * exact word timings on every line; but it is a different read (each line's pace and pitch differ from v4's by up to
+   * about 25%), so the owner's ear decides. Only ElevenLabs model ids ("eleven_..."); anything else, or unset, keeps
+   * ELEVENLABS_MODEL (else eleven_v4). Only matters while ElevenLabs is the voice (TTS_PROVIDER). Default off.
+   */
+  voice_model?: string;
+  /**
    * The writer is told, right before it writes, that each wrong quiz option must be a mistake a real student would
    * make, and a quiz with a throwaway option ("none of the above", "I don't know") is sent back once. Default off.
    */

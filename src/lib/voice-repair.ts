@@ -10,7 +10,8 @@ import { buildSegments } from "./segments";
 import { adminClient } from "./supabase/admin";
 import { claimRate } from "./rate";
 import { dropDownload } from "./reel-download";
-import { lastTtsError, seedFor, synthesize, synthesizeReel } from "./tts";
+import { lastTtsError, seedFor, synthesize, synthesizeReel, voiceModelFrom } from "./tts";
+import { pipelineFlags } from "./settings";
 
 // Reels saved without all of their voiceover (the voice service failed: on Nov 29 the OpenAI account ran out of
 // credits and every reel that day came out silent; a timeout can also drop a line or two). Two jobs here: tell the
@@ -107,7 +108,9 @@ async function repairOne(reel: RepairRow): Promise<boolean> {
   const db = adminClient();
   const segments = buildSegments(reel.script_json!);
   const doc = await db.from("documents").select("language").eq("id", reel.document_id).maybeSingle<{ language: string | null }>();
-  const voiced = await synthesizeReel(segments.map((s) => s.speech), { language: doc.data?.language, seed: seedFor(reel.id) });
+  // Pipeline flag voice_model: the same ElevenLabs model the pipeline voices reels with, so a spool keeps one voice.
+  const model = voiceModelFrom((await pipelineFlags()).voice_model);
+  const voiced = await synthesizeReel(segments.map((s) => s.speech), { language: doc.data?.language, seed: seedFor(reel.id), ...(model ? { model } : {}) });
   if (voiced.some((v) => !v)) return false;
   // An edited reel keeps its edit marker in the file names too (topic-reuse.ts reads it from older reels).
   const edited = reel.script_json!.edited || Object.values(reel.audio_paths ?? {}).some((a) => /-e\d+\.mp3$/.test(a.path ?? ""));

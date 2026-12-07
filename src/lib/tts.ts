@@ -164,6 +164,14 @@ async function wordTimesFromAudio(audio: Buffer, text: string, duration: number)
 /** The voice, overridable with ELEVENLABS_VOICE_ID (the owner's pick from the ElevenLabs voice library). */
 const elevenVoice = () => process.env.ELEVENLABS_VOICE_ID?.trim() || "21m00Tcm4TlvDq8ikWAM";
 const elevenModel = () => process.env.ELEVENLABS_MODEL?.trim() || "eleven_v4";
+/**
+ * Pipeline flag voice_model: the ElevenLabs model id it names ("eleven_v4_turbo"), or undefined (unset, or not an
+ * ElevenLabs model id), which keeps ELEVENLABS_MODEL / eleven_v4.
+ */
+export function voiceModelFrom(flag: unknown): string | undefined {
+  const id = typeof flag === "string" ? flag.trim() : "";
+  return /^eleven_[a-z0-9_]{1,40}$/.test(id) ? id : undefined;
+}
 /** Steady settings, the same for every reel: ElevenLabs' recommended starting point, with style at 0 (higher made the
  * delivery drift from line to line and slowed it down). Speed 1.0, no stretching. */
 const ELEVEN_SETTINGS = { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 1.0 };
@@ -196,10 +204,11 @@ export function seedFor(id: string): number {
 /** v4 reads square-bracketed words as performance cues ("[laughs]"); script text is only ever meant to be read. */
 const unbracket = (t: string) => t.replace(/\[/g, "(").replace(/\]/g, ")");
 
-type ElevenOpts = { language?: string | null; seed?: number; previous?: string; next?: string; timeoutMs?: number };
+/** `model`: pipeline flag voice_model (voiceModelFrom), in place of ELEVENLABS_MODEL / eleven_v4. */
+type ElevenOpts = { language?: string | null; seed?: number; previous?: string; next?: string; timeoutMs?: number; model?: string };
 
 async function elevenlabsRequest(text: string, o: ElevenOpts): Promise<{ audio: Buffer; alignment: CharAlignment | null }> {
-  const model = elevenModel();
+  const model = o.model || elevenModel();
   const language_code = elevenLanguageCode(o.language, model);
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(elevenVoice())}/with-timestamps?output_format=mp3_44100_128`, {
     method: "POST",
@@ -344,8 +353,11 @@ export async function synthesize(text: string): Promise<TtsResult | null> {
  * list read line by line, and the word timings are exact. If the take fails, each line through ElevenLabs with its
  * neighbours as context; then OpenAI for any line still missing (until its speech models shut down). With OpenAI as
  * the main voice, as before: line by line, ElevenLabs for any line OpenAI couldn't do.
+ *
+ * `model` (pipeline flag voice_model): every ElevenLabs request of this reel, the take and any line-by-line fallback,
+ * goes to that model instead of ELEVENLABS_MODEL / eleven_v4. OpenAI lines are unaffected.
  */
-export async function synthesizeReel(lines: string[], opts: { language?: string | null; seed?: number; split?: number } = {}): Promise<(TtsResult | null)[]> {
+export async function synthesizeReel(lines: string[], opts: { language?: string | null; seed?: number; split?: number; model?: string } = {}): Promise<(TtsResult | null)[]> {
   const out: (TtsResult | null)[] = lines.map(() => null);
   const provider = ttsProvider();
   if (provider === "none" || !lines.length) return out;
