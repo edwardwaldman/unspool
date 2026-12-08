@@ -20,6 +20,7 @@ import { alertIfVoiceDown, fullyVoiced, kickVoiceRepair } from "./voice-repair";
 import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
 import { draftMismatch, startReelOne, type ReelOneDraft, type ReelOneVoice } from "./reel-one";
 import { pipelineFlags, type PipelineFlags } from "./settings";
+import { afterCheck, passed } from "./check-gate";
 
 /** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
 function cleanText(t: string) {
@@ -107,12 +108,16 @@ function callTiming(documentId: string, stage: string, opts: { reelId?: string; 
  * Pipeline flag prevoice_reel_one: the voice for reel 1's written-ahead script, made as soon as the script is written
  * (src/lib/reel-one.ts). The same lines, language and voice settings generateReel would use; the seed comes from the
  * document, as the reel row doesn't exist yet. Undefined (nothing voiced ahead) with the flag off.
+ *
+ * `checked` (content_check_alongside): the content check of the text the script was written from, still running when
+ * the writing started. Nothing is voiced until it has passed, and nothing at all if it fails.
  */
-function prevoiceFor(documentId: string, language: string | null | undefined, flags: PipelineFlags) {
+function prevoiceFor(documentId: string, language: string | null | undefined, flags: PipelineFlags, checked?: Promise<unknown>) {
   if (flags.prevoice_reel_one !== true) return undefined;
   // As savePlanAndFund stores it (documents.language), which is what generateReel voices with.
   const lang = (language ?? "").trim().slice(0, 40) || null;
   return async (script: ReelScript): Promise<ReelOneVoice | null> => {
+    if (checked && !(await passed(checked))) return null;
     const t0 = Date.now();
     const segments = buildSegments(script);
     const lines = segments.map((s) => s.speech);
@@ -131,12 +136,14 @@ function writerFlags(flags: PipelineFlags) {
     ...(flags.lean_writer === true && !videoRenderEnabled() ? { lean: true } : {}),
     ...(flags.writer_no_thinking === true ? { noThinking: true } : {}),
     ...(flags.quiz_plausible_distractors === true ? { plausibleDistractors: true } : {}),
+    ...(flags.quiz_repair === true ? { quizRepair: true } : {}),
+    ...(flags.writer_structured_json === true ? { structuredJson: true } : {}),
   };
 }
 
 /** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
 function writerNote(w: ReturnType<typeof writerFlags>) {
-  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}`;
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}`;
 }
 
 /** The planner settings the pipeline flags ask for (planner_no_thinking). */
@@ -280,8 +287,11 @@ async function researchedNotes(request: string, research: ResearchOpts = {}) {
 }
 
 type QuickStart = {
-  /** Reel 1's draft and the reels the full plan must keep for it, if the quick pass got that far by now; else null (and it stops). */
-  take(): { draft: ReelOneDraft; keep: KeptReels } | null;
+  /**
+   * Reel 1's draft and the reels the full plan must keep for it, if the quick pass got that far by now; else null (and
+   * it stops). Waits for the quick notes' content check if it's still running (content_check_alongside): null if it fails.
+   */
+  take(): Promise<{ draft: ReelOneDraft; keep: KeptReels } | null>;
   /** Stop the quick pass and drop anything it started. */
   cancel(): void;
   /** Reel 1's draft is in use elsewhere (saved from the quick plan, early_reel_one "quick"): cancel() leaves it be. */
@@ -306,41 +316,62 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
   let taken = false;
   let stage = "research";
   const startedAt = Date.now();
+  // The quick notes' content check (content_check_alongside: still running while reel 1 is planned and written).
+  let checked: Promise<boolean> = Promise.resolve(true);
+  const alongside = flags.content_check_alongside === true;
   const run = async () => {
     const ask = request.trim();
     const t0 = Date.now();
     const model = researchModelFrom(flags);
-    const { notes } = await researchTopic(ask, { quick: true, signal: stop.signal, ...(model ? { model } : {}), report: callTiming(doc.id, "call_research_quick") });
+    const lean = flags.quick_research_lean === true || flags.quick_research_lean === "no_thinking" ? flags.quick_research_lean : undefined;
+    const { notes } = await researchTopic(ask, { quick: true, signal: stop.signal, ...(model ? { model } : {}), ...(lean ? { lean } : {}), report: callTiming(doc.id, "call_research_quick", lean ? { note: `lean=${lean === true ? 1 : lean}` } : {}) });
     if (stop.signal.aborted) return;
     if (!notes || notes.split(/\s+/).length < 120) {
       stage = "thin";
       return;
     }
-    logTiming(doc.id, "research_quick", Date.now() - t0);
+    logTiming(doc.id, "research_quick", Date.now() - t0, lean ? `lean=${lean === true ? 1 : lean}` : "");
     stage = "check";
     const text = cleanText(`Topic requested: ${ask}\n\n${notes}`);
+    const planning = new AbortController();
     // The writer only ever reads checked text: the quick notes get the same check as the full ones (no strike: the
-    // person only typed the topic, which passed).
+    // person only typed the topic, which passed). Alongside: reel 1 is planned and written meanwhile, but nothing is
+    // voiced, handed over or saved until it passes; if it fails, the quick pass stops as it did when it failed here.
     const t1 = Date.now();
-    await enforceContentRules(text, doc, { strike: false });
-    logTiming(doc.id, "check_quick", Date.now() - t1);
+    const check = enforceContentRules(text, doc, { strike: false }).then(() => logTiming(doc.id, "check_quick", Date.now() - t1, alongside ? "alongside=1" : ""));
+    if (!alongside) await check;
+    else {
+      checked = passed(check);
+      check.catch((err) => {
+        if (!stop.signal.aborted) console.warn("[pipeline] quick research for reel 1 skipped", doc.id, errorDetail(err));
+        stage = "failed";
+        stop.abort();
+        planning.abort();
+        // Not handed over (take() and the listener wait for the check), so nothing else holds it.
+        head?.draft.drop();
+      });
+    }
     if (stop.signal.aborted) return;
     stage = "plan";
-    const planning = new AbortController();
     const t2 = Date.now();
     const begin = (p: Plan, partial: boolean) => {
       if (head || stop.signal.aborted || p.reels.length < 2) return;
       const [first, next] = p.reels;
       const wf = writerFlags(flags);
-      const draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: true, partial, fromQuickNotes: true, ...wf, voice: prevoiceFor(doc.id, p.language, flags), report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick${writerNote(wf)}` }) });
+      const draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: true, partial, fromQuickNotes: true, ...wf, voice: prevoiceFor(doc.id, p.language, flags, alongside ? check : undefined), report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick${writerNote(wf)}` }) });
       head = { draft, keep: { language: p.language, first: { title: first.title, hook: first.hook, section: first.section }, next: { title: next.title, hook: next.hook } } };
       stage = "written";
       logTiming(doc.id, "plan_quick", Date.now() - t2, `reels=${p.reels.length}`);
-      try {
-        onHead?.({ draft, plan: p, text });
-      } catch (err) {
-        console.warn("[pipeline] quick reel 1 listener failed", doc.id, errorDetail(err));
-      }
+      const hand = () => {
+        try {
+          onHead?.({ draft, plan: p, text });
+        } catch (err) {
+          console.warn("[pipeline] quick reel 1 listener failed", doc.id, errorDetail(err));
+        }
+      };
+      // Alongside: handed over (to be saved and paid for) only once the notes have passed.
+      if (!alongside) hand();
+      else if (onHead) void checked.then((ok) => ok && !stop.signal.aborted && hand());
       // Only its first two reels are used: the full notes plan the rest.
       planning.abort();
     };
@@ -353,11 +384,15 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
     console.warn("[pipeline] quick research for reel 1 skipped", doc.id, errorDetail(err));
   });
   return {
-    take() {
+    async take() {
       taken = true;
       const h = head;
-      if (!h) stop.abort();
-      return h;
+      if (!h) {
+        stop.abort();
+        return null;
+      }
+      // Its notes' check still running (alongside): waited for; failed, and the draft was dropped with the pass.
+      return (await checked) ? h : null;
     },
     cancel() {
       stop.abort();
@@ -426,6 +461,11 @@ function earlyReelOne(ctx: {
   deadline: number;
   /** Once reel 1 is paid for, the plan is stopped here (its reels so far kept), leaving time to save it in this job. */
   planCutoff: number;
+  /**
+   * content_check_alongside: the document text's content check (and its save), maybe still running. Nothing is saved or
+   * paid for until it has passed; if it fails, nothing is.
+   */
+  checked?: Promise<unknown>;
 }): EarlyReelOne {
   const db = adminClient();
   const { documentId, doc } = ctx;
@@ -457,6 +497,8 @@ function earlyReelOne(ctx: {
     if (unfit.length) return skip(`unfit=${unfit.join("+")}`);
     if (!doc.test_mode && (ctx.ent.tier !== "free" || doc.unlocked || (await topupBalance(ctx.ent.subject).catch(() => 1)) > 0)) return skip("count_funding");
     if (!fromQuick && ctx.lead.draft !== draft) return skip("dropped");
+    // The text's content check, if it's still running (content_check_alongside): nothing is saved before it passes.
+    if (ctx.checked && !(await passed(ctx.checked))) return skip("check");
     // The run failed while the draft was finishing: nothing is saved or paid for under a failed document.
     if (abandoned) return skip("abandoned");
     // Reels 1 and 2 (the outro promises reel 2), never overwriting a row already there (a re-run keeps its reel 1).
@@ -594,6 +636,8 @@ export async function processDocument(documentId: string) {
   const flags = await pipelineFlags();
   // Reel 1 saved and paid for before the whole plan (early_reel_one): a failure after that keeps what's planned.
   let anyEarly: EarlyReelOne | null = null;
+  // The text's content check and save (content_check_alongside: still running while the plan is made).
+  let ready: Promise<void> | null = null;
   try {
     // The owner's tier sets the page limit, and is frozen onto the document at plan time.
     const ent = await ownerEntitlement(doc);
@@ -662,38 +706,62 @@ export async function processDocument(documentId: string) {
         });
     const researched = "researched" in extracted && extracted.researched;
     logTiming(documentId, researched ? "research" : "extract", Date.now() - t0, extracted.method ? `method=${extracted.method}` : "");
-    t0 = Date.now();
-    if (typed === null) await enforceContentRules(extracted.text, doc);
-    // A researched topic: the notes came from the web, not from the user, and go to the writer and the voice, so they
-    // are checked too (without a strike: the user only typed the topic, which passed above).
-    else if (researched) await enforceContentRules(extracted.text, doc, { strike: false }).catch(async (err) => (extracted = await quickNotes(err)));
-    logTiming(documentId, "check", Date.now() - t0);
-
     // Postgres refuses text with NUL characters or broken surrogate pairs (PDFs are full of them). The save failed
     // silently, planning carried on, and every reel then failed with "document text missing".
-    const text = cleanText(extracted.text);
-    const { error: textErr } = await db
-      .from("documents")
-      .update({
-        status: "planning",
-        extracted_text: text,
-        word_count: extracted.wordCount,
-        page_count: extracted.pageCount,
-        truncated: extracted.truncated,
-      })
-      .eq("id", documentId);
-    if (textErr) throw new Error(`couldn't save the document text: ${textErr.message}`);
+    const saveText = async (text: string) => {
+      const { error: textErr } = await db
+        .from("documents")
+        .update({
+          status: "planning",
+          extracted_text: text,
+          word_count: extracted.wordCount,
+          page_count: extracted.pageCount,
+          truncated: extracted.truncated,
+        })
+        .eq("id", documentId);
+      if (textErr) throw new Error(`couldn't save the document text: ${textErr.message}`);
+    };
+    // Pipeline flag content_check_alongside: a file's text (or a typed topic's full notes) is checked while the plan
+    // and reel 1 are made from it, instead of before. Not when reel 1 may already be saved from the quick notes
+    // (early_reel_one "quick"): a block there means carrying on from those notes instead, which needs the verdict first.
+    const alongside = flags.content_check_alongside === true && (typed === null || (researched && !quickEarly));
+    // A blocked text stops the plan and reel 1's draft.
+    const blocked = new AbortController();
+    let text: string;
+    t0 = Date.now();
+    if (alongside) {
+      text = cleanText(extracted.text);
+      const checkStart = t0;
+      const checkedText = text;
+      // Same check, same strike as below; the text is saved (status "planning") once it has passed. Every step that
+      // saves, shows, pays for or voices anything waits for this.
+      ready = enforceContentRules(extracted.text, doc, typed === null ? {} : { strike: false }).then(() => {
+        logTiming(documentId, "check", Date.now() - checkStart, "alongside=1");
+        return saveText(checkedText);
+      });
+      ready.catch(() => blocked.abort());
+    } else {
+      if (typed === null) await enforceContentRules(extracted.text, doc);
+      // A researched topic: the notes came from the web, not from the user, and go to the writer and the voice, so they
+      // are checked too (without a strike: the user only typed the topic, which passed above).
+      else if (researched) await enforceContentRules(extracted.text, doc, { strike: false }).catch(async (err) => (extracted = await quickNotes(err)));
+      logTiming(documentId, "check", Date.now() - t0);
+      text = cleanText(extracted.text);
+      await saveText(text);
+      ready = Promise.resolve();
+    }
+    const checked = ready;
 
     // Reel 1 starts as soon as the plan's first two entries are in (its outro teases reel 2), not when the whole plan
     // is: same plan, same reel 1. generateReel only adopts it if the saved plan's reels 1 and 2 match it.
     const streamFirst = (p: Plan) => {
-      if (lead.draft || p.reels.length < 2) return;
+      if (lead.draft || p.reels.length < 2 || blocked.signal.aborted) return;
       const wf = writerFlags(flags);
-      lead.draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: quickFirst, partial: true, ...wf, voice: prevoiceFor(documentId, p.language, flags), report: callTiming(documentId, "call_write", { note: `reel=1 ahead=plan${writerNote(wf)}` }) });
+      lead.draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: quickFirst, partial: true, ...wf, voice: prevoiceFor(documentId, p.language, flags, alongside ? checked : undefined), report: callTiming(documentId, "call_write", { note: `reel=1 ahead=plan${writerNote(wf)}` }) });
       logTiming(documentId, "plan_first", Date.now() - t0, `reels=${p.reels.length}`);
     };
     // A typed topic's reel 1 already written from the quick research (if it's ready by now): the plan keeps it.
-    const head = lead.quick?.take() ?? null;
+    const head = (await lead.quick?.take()) ?? null;
     // Already saved from the quick plan and being made (early_reel_one "quick"): the draft is in use, never adopted again.
     const savedQuick = quickEarly ? await quickEarly.quickCommitted() : false;
     if (head && !savedQuick) lead.draft = head.draft;
@@ -702,14 +770,20 @@ export async function processDocument(documentId: string) {
     let kept = Boolean(head);
     t0 = Date.now();
     const report = plannerNote(flags) ? callTiming(documentId, "call_plan", { note: plannerNote(flags) }) : callTiming(documentId, "call_plan");
-    const planner = plannerFlags(flags);
+    // Pipeline flag plan_retry_keeps_reel_one: a plan sent back for its reel count keeps the reels 1 and 2 reel 1 is
+    // being written from.
+    const planner = { ...plannerFlags(flags), ...(flags.plan_retry_keeps_reel_one === true ? { keepOnRetry: true } : {}) };
     // Pipeline flag early_reel_one: the kept reel 1 is saved and paid for once the plan's first two entries are in.
     const early = quickEarly ?? (head && quickFirst && (flags.early_reel_one === true || flags.early_reel_one === "quick")
-      ? earlyReelOne({ documentId, doc, ent, plan_, text, lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS })
+      ? earlyReelOne({ documentId, doc, ent, plan_, text, lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS, ...(alongside ? { checked } : {}) })
       : null);
     anyEarly = early;
-    const plan = head
-      ? await withRetry(() => planSpool(doc.file_name, text, { keep: head.keep, report, ...planner, ...(early ? { onProgress: early.onPlan, signal: early.signal } : {}) }), 2).catch(async (err) => {
+    // The plan, while the content check may still be running (alongside): a blocked text stops it, and the block is
+    // what's thrown (afterCheck), exactly as when the check ran first.
+    const planning = head
+      ? withRetry(() => planSpool(doc.file_name, text, { keep: head.keep, report, ...planner, ...(early ? { onProgress: early.onPlan } : {}), signal: early ? AbortSignal.any([early.signal, blocked.signal]) : blocked.signal }), 2).catch(async (err) => {
+          // Blocked: never planned again.
+          if (blocked.signal.aborted) throw err;
           // Reel 1 is already saved and paid for (early_reel_one): the reels planned so far are kept, never re-planned.
           if (early && (await early.committed())) return early.planSoFar(err);
           // The plan wouldn't keep that reel 1: plan afresh, and reel 1 is written from the full notes.
@@ -718,9 +792,10 @@ export async function processDocument(documentId: string) {
           head.draft.drop();
           lead.draft = null;
           kept = false;
-          return withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner }), 2);
+          return withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner, signal: blocked.signal }), 2);
         })
-      : await withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner }), 2);
+      : withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner, signal: blocked.signal }), 2);
+    const plan = await afterCheck(checked, planning);
     const planMs = Date.now() - t0;
     const earlyDone = early ? await early.committed() : false;
     logTiming(documentId, "plan", planMs, `reels=${plan.reels.length}${kept ? " kept=quick-reel-1" : ""}${earlyDone ? " early=1" : ""}`);
@@ -767,6 +842,9 @@ export async function processDocument(documentId: string) {
       else if (first) await generateReel(first.id);
     }
   } catch (err) {
+    // A content check still running alongside (content_check_alongside) finishes first: its text save must never land
+    // after the document is marked failed below.
+    await ready?.catch(() => undefined);
     // Reel 1 already saved and paid for (early_reel_one), maybe playing: never fail the document under it. The reels
     // planned so far stand (the quick plan's two at least), and it settles as an early run's plan does.
     // First: a save that hasn't started yet never will (the quick pass could finish reel 1 under the failure).
