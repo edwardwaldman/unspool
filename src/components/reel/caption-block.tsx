@@ -67,11 +67,12 @@ export function CaptionBlock({ title, docName, summary, sensitive, onOpenChange 
           setOpen(!open);
           onOpenChange?.(!open);
         }}
-        // line-clamp needs its own display (-webkit-box): with "block" beside it the clamp never applied and the line
-        // ran onto a second row.
-        className={`mt-1.5 w-full text-left text-[14px] leading-snug ${open ? "block" : "line-clamp-1"}`}
+        // The clamp sits on a span inside: on the <button> itself (display -webkit-box) browsers ignored it, so a long
+        // title and its hashtags ran to three lines and pushed the account row up into the captions (Dec 2026).
+        className="mt-1.5 block w-full text-left text-[14px] leading-snug"
         data-testid="reel-caption"
       >
+        <span className={open ? "block" : "line-clamp-1"}>
         {open ? (
           <>
             <span className="font-semibold">{sentenceCase(title)}.</span> {summary}
@@ -84,6 +85,7 @@ export function CaptionBlock({ title, docName, summary, sensitive, onOpenChange 
             <span className="font-semibold">{sentenceCase(title)}</span><span className="text-white/70">, tap for the summary</span> {hashtags(docName)}
           </>
         )}
+        </span>
       </button>
 
     </div>

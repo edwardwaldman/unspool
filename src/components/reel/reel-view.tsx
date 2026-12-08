@@ -194,11 +194,30 @@ export function ReelView({
   // The tallest caption this beat will show (measured), so the stage ends above it: with a fixed line, a four-line
   // caption ran up over the bottom of the picture and the guide's legs.
   const [capH, setCapH] = useState(0);
-  const midCaptions = spool.style?.position === "middle";
-  const capBottom = `calc(${bottom}px + ${CAP_LIFT})`;
-  const stageBottom = midCaptions ? bottom + RAIL_TOP : `calc(${bottom}px + ${CAP_LIFT} + ${capH || CAP_FALLBACK}px + ${CAP_GAP}px)`;
   // The summary opened from the account row grows up over the captions: they step aside while it's open.
   const [blockOpen, setBlockOpen] = useState(false);
+  // The account block's real height (measured, closed): the captions always sit above it. CAP_LIFT assumed a one-line
+  // caption under the account row, and a block that came out taller (a long title wrapping, a big text size) ran into
+  // the captions (Dec 2026).
+  const blockRef = useRef<HTMLDivElement>(null);
+  const [blockH, setBlockH] = useState(0);
+  useEffect(() => {
+    const el = blockRef.current;
+    if (!el) return;
+    // Not while the summary is open (data-open): it grows up over the captions, which step aside for it.
+    const measure = () => {
+      if (!el.dataset.open) setBlockH(Math.round(el.getBoundingClientRect().height));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // At least CAP_LIFT, and always clear of the block (it sits at bottom + 16) by 10 px.
+  const capLift = blockH ? `max(${CAP_LIFT}, ${blockH + 26}px)` : CAP_LIFT;
+  const midCaptions = spool.style?.position === "middle";
+  const capBottom = `calc(${bottom}px + ${capLift})`;
+  const stageBottom = midCaptions ? bottom + RAIL_TOP : `calc(${bottom}px + ${capLift} + ${capH || CAP_FALLBACK}px + ${CAP_GAP}px)`;
   const heart = useDoubleTapHeart();
   // Liked (per reel): the rail's heart and a double tap on the reel are the same like.
   const [likedId, setLikedId] = useState<string | null>(null);
@@ -515,7 +534,7 @@ export function ReelView({
 
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
       {/* Hidden during the quiz, which takes the bottom of the frame. */}
-      <div className={`absolute inset-x-0 z-20 origin-bottom-left px-3.5 pr-16 transition-opacity duration-300 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 16 }}>
+      <div ref={blockRef} data-open={blockOpen ? "1" : undefined} className={`absolute inset-x-0 z-20 origin-bottom-left px-3.5 pr-16 transition-opacity duration-300 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 16 }}>
         <CaptionBlock title={script.title} hook={script.headline} docName={spool.title ?? spool.fileName} summary={script.summary} sensitive={spool.sensitive} onOpenChange={setBlockOpen} />
       </div>
       <button
