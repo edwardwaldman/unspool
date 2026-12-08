@@ -235,7 +235,7 @@ const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
 // lib/stripe.ts invoicePaid), and the trial reminder (3 hours before a one-day trial ends: SHORT_REMIND_MS in
 // lib/trial-notice.ts). The last line answers the worry about being charged.
 const thousandPlus = (n: number) => (n > 1000 ? "1,000+" : n.toLocaleString("en-US"));
-const U = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-2 underline-offset-[5px]">{children}</span>;
+const U = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-thread decoration-[1.5px] underline-offset-[3px]">{children}</span>;
 const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
   { icon: "pages", title: <><U>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Upload your entire textbook" },
   { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Scroll for hours" },
@@ -254,11 +254,12 @@ const HERO_REELS = ["/go/dna.jpg", "/go/mito.jpg", "/demo/reel-2.jpg"];
 function UltraCard() {
   return (
     <div className="mt-4 overflow-hidden rounded-[20px] border border-line bg-paper" data-testid="ultra-card">
-      <div className="relative h-[124px] overflow-hidden" aria-hidden>
+      <div className="relative h-[136px] overflow-hidden" aria-hidden>
         <div className="absolute left-4 top-4 z-10">
           <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Try free for a day</div>
           <div className="mt-1.5 font-headline text-[32px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[36px] min-[400px]:text-[42px]">ULTRA</div>
           <div className="mt-1.5 text-[12.5px] font-semibold text-muted">Our best plan</div>
+          <div className="mt-0.5 text-[13.5px] font-bold text-thread">Ace every test</div>
         </div>
         <div className="absolute -bottom-6 right-2 flex">
           {HERO_REELS.map((src, i) => (
@@ -277,24 +278,24 @@ function UltraCard() {
       </div>
       <ul className="divide-y divide-line border-t border-line">
         {ULTRA_PERKS.map(({ icon, title, body }) => (
-          <li key={body} className="flex items-center gap-3 px-4 py-2.5">
+          <li key={body} className="grid grid-cols-[32px_1fr] items-center gap-x-3 px-3.5 py-3 min-[380px]:px-4">
             <UltraIcon kind={icon} />
-            <span className="min-w-0 leading-tight">
-              <span className="block text-[15px] font-bold tracking-[-0.01em] text-ink">{title}</span>
-              <span className="mt-0.5 block text-[12.5px] text-muted">{body}</span>
+            <span className="min-w-0">
+              <span className="block text-balance text-[14px] font-bold leading-[1.2] tracking-[-0.01em] text-ink min-[380px]:text-[15px]">{title}</span>
+              <span className="mt-1 block text-balance text-[12px] leading-[1.25] text-muted min-[380px]:text-[13px]">{body}</span>
             </span>
           </li>
         ))}
       </ul>
       <div className="flex items-baseline justify-between gap-3 border-t border-line px-4 py-3">
         <span className="shrink-0 whitespace-nowrap text-[15px] font-bold text-ink">$0 today</span>
-        <span className="text-right text-[12.5px] text-muted">
-          then {PLANS[TRIAL.tier].name} {formatCents(PLANS[TRIAL.tier].priceCents)}/week. Cancel any time.
+        <span className="whitespace-nowrap text-right text-[12px] text-muted min-[380px]:text-[13px]">
+          then {PLANS[TRIAL.tier].name} {formatCents(PLANS[TRIAL.tier].priceCents)}/week
         </span>
       </div>
       {/* The free trial's own caps, in one line of small print (past them it says "free trial mode doesn't support"). */}
       <p className="border-t border-line px-4 py-2 text-[11px] leading-snug text-muted">
-        Free trial: up to {TRIAL.maxPages} pages per upload, {TRIAL.maxReels} reels and {LIMITS.trialUploadsPerDay} uploads a day.
+        Cancel any time. Free trial: up to {TRIAL.maxPages} pages per upload, {TRIAL.maxReels} reels and {LIMITS.trialUploadsPerDay} uploads a day.
       </p>
     </div>
   );
