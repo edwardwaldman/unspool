@@ -6,7 +6,25 @@ stressed studier, then into the unspool: happy student, valedictorian, happy par
 friends", realistic, with ElevenLabs. Then the owner said: "make it stressed out mid looking ugly student to the looks
 max guy from before as the second". In `social/ads.json` with `eligible: false` until the owner has watched it.
 
-## No voiceover (current cut)
+## Short cut (current)
+
+The owner said "Have it only last the duration of the audio, have the unspool thing be shorter but more concise, and
+just have it as 'things don't have to be the same' throughout the grey parts" (2026-12-08). The cut that posts is
+`brand/social/unspool-ad-two-am-short.mp4`, 14.37 s, built by `SONG=<reel mp4> brand/ads/tools/.venv/bin/python
+brand/ads/two-am/build-short.py`:
+
+| Time | Shot | On screen |
+|---|---|---|
+| 0-6.93 | G1, G2, G3 (grey) | "things don't have to be the same." throughout |
+| 6.93-8.37 | G4: the phone flash on the song's drop | "snap your notes." |
+| 8.37-9.81 | snap-a-page insert: page -> reels fan out | "Unspool turns them into reels + quizzes." |
+| 9.81-13.18 | 10 min a day, A+, valedictorian, parents (cuts on the beat) | - |
+| 13.18-14.37 | friends | "unspool.cc" |
+
+No voiceover. The song plays from its first frame to where the reel stops it (after 14.37 s the reel has only
+Instagram's outro sound), at -10.6 LUFS.
+
+## No voiceover, long cut
 
 The owner said "No voice over louder music way louder" (2026-12-08). The cut that posts is now
 `brand/social/unspool-ad-two-am-music-only.mp4`: same edit and captions, no voiceover, the reel's song alone at full
