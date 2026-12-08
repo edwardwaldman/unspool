@@ -8429,6 +8429,10 @@
   {
    "at": "2026-12-08T16:40:51.842Z",
    "command": "status"
+  },
+  {
+   "at": "2026-12-08T16:46:21.847Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
