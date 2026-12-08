@@ -1,0 +1,54 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "jake",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam - Energetic, Social Media Creator",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-08T04:20:03+00:00",
+ "text": "She asked me to give this back.",
+ "words": [
+  {
+   "text": "She",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "asked",
+   "start": 0.32,
+   "end": 0.52,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 0.56,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 0.68,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "give",
+   "start": 0.8,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 0.96,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "back.",
+   "start": 1.2,
+   "end": 1.84,
+   "type": "word"
+  }
+ ]
+}
