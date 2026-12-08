@@ -119,4 +119,23 @@ So the same two ffmpeg passes were run with the full-frame copy kept in a tempor
 
 ## Checks
 
-CHECKS_PLACEHOLDER
+Run on the final file `brand/social/unspool-ad-the-group-project.mp4`:
+- **File:** 27.915 s, 720x1280, 30 fps (838 frames rendered), H.264 + AAC, 4.4 MB.
+- **Loudness:** −14.2 LUFS integrated, true peak −3.0 dBFS, measured with ffmpeg ebur128 on the encoded mp4 (target −14, under −1).
+- **Frames looked at:**
+  - Opening: 0.5 s (hook, board readable), 1.6 (name tags clear of the board), 3.4 (dead chat, DAY 6), 5.4 (slide counter),
+    6.6 (2:00 AM, clock clear of the tag), 7.6 (presentation day), 9.3 (Jake squints).
+  - Snap beat: 10.5 (LAST NIGHT, "▲ YOUR NOTES" on the page), 11.2 (viewfinder over your notes), 11.6 (upload), 12.6 (reels +
+    quizzes ready), 13.4 (a reel), 13.7, 13.95, 14.3 and 14.6 (the quiz, the tap on Stroma ✓, the cut to the teacher).
+  - Rest: 15.5 (the teacher's question), 17.3 (Jake's answer), 19.2 (A), 20.6 (B), 21.9 (the note), 23.4 (glare), 25.6 (the chat
+    wakes up) and the last frame (end card).
+  - Nothing clipped. In the first full render, "take a picture → reels + quizzes" overlapped the top of the phone in the quiz
+    shot, so that camera was pulled back and frames 416–439 rendered again.
+  - "unspool.cc" and "take a picture → reels + quizzes" are readable from 10.91 to 14.62 s (3.7 s), inside the 86% safe frame.
+- **Transcript of the final audio** (ElevenLabs speech-to-text, scribe_v1): "Group project, four people. The group chat goes
+  silent for two weeks. You make all 12 slides. At 2:00 a.m., presentation day. Jake has never seen the slides, but last night
+  he took a picture of your notes and Unspool turned them into reels and quizzes. The teacher asks one question. Jake answers it
+  perfectly. Grades come out. Jake gets an A, you get a B. Teacher's note, "Let your group contribute more." [music]"
+  - It contains "Unspool", "took a picture of your notes" and "reels and quizzes" (rule 0, `says_snap_line: true`).
+  - 73 words, the same 73 as the script and the captions; the only differences are the numerals 12 and 2:00.
+  - Every caption word starts within 0.18 s of where the transcriber hears it.

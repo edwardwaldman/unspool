@@ -40,7 +40,7 @@ A 27.8 s narrated story skit. The format comes from an owner-supplied reference 
 | 3.97 | face | "But you have social anxiety." | Extreme close-up of your frozen, sweating face, slow push-in |
 | 5.83 | clock | "So you sit there for three hours," | The wall clock spins 2:00 to 5:00 with a "+N HOURS" tag; cut to wide as empty bags pile up |
 | 7.46 | decide | "and decide the real problem is the chip company." | Your face turns determined; cut to the CRUNCHO bag close-up |
-| 9.78 | mail | "So you email them. Then again." | The laptop screen as a card ("Dear Cruncho, your chips are too loud…"): Send then Sent ✓, twice |
+| 9.77 | mail | "So you email them. Then again." | The laptop screen as a card ("Dear Cruncho, your chips are too loud…"): Send then Sent ✓, twice |
 | 11.35 | forty | "Forty emails." | The Sent counter races to 40 (RE: RE: the crunch) |
 | 12.40 | essay | "Longer than your history essay." | "email #40.txt, 2,417 words" next to "history_essay.docx, 312 words" |
 | 13.73 | doorstep | "They write back with a lifetime supply." | *DING DONG*: the door opens on two mountains of CRUNCHO LIFETIME SUPPLY boxes; push-in on your shocked face |
