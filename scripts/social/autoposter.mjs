@@ -17,7 +17,7 @@
 //                          for other ads in the same slots; breakouts take the next untested/experiment slot
 //   retag [--dry] [--platforms a,b]   re-create scheduled posts whose ad now has topic_tags, with those tags
 //   refile --ad ID [--dry]  re-create scheduled posts of an ad whose video file changed (e.g. re-voiced), with the new file
-//   relabel [--dry]        re-create scheduled Instagram/Facebook posts of AI-made ads that were made without the AI label
+//   relabel [--dry]        re-create scheduled posts that need the AI label (AI video or AI voice) but were made without it
 //   collect                analytics at 6 h, 24 h, 48 h and 7 days per post, scores, breakouts, winners
 //   snapshot               follower/view totals per platform (every run; the last one per day is kept by date)
 //   backfill               analytics for every post on each account (hand posts too), matched to an ad
@@ -79,8 +79,23 @@ const goLink = (platform, ayrshareId) => `${SITE}/go?utm_source=${platform}${ayr
 // created; YouTube's can be changed later in YouTube Studio, Instagram's can't be added once a post is live. The
 // platforms say the label itself doesn't cut reach. Instagram and Facebook posts created before
 // IG_FB_AI_LABEL_SINCE went out without it: `relabel` re-creates the ones still scheduled.
-const aiFlags = (ad, platform) => (!ad?.ai_generated ? {} : platform === "youtube" ? { containsSyntheticMedia: true } : ["tiktok", "instagram", "facebook"].includes(platform) ? { isAIGenerated: true } : {});
+// AI voices are labelled too (the owner, 2026-12-08, "do all" on the research report's "label voices"): Instagram lists
+// "a Reel narrated with a realistic AI voiceover" as needing the label, Meta may stop recommending unlabelled realistic
+// AI content (updated 2 Dec 2026) and TikTok requires it "for realistic images, audio, and video". So an ad narrated by
+// a text-to-speech voice (ads.json voice "narrated", voice_engine elevenlabs or kokoro) gets the same label as an
+// AI-made video. The owner's own voice (voice_engine owner_video) needs none.
+const AI_VOICE_ENGINES = new Set(["elevenlabs", "kokoro"]);
+const aiVoice = (ad) => Boolean(ad && ad.voice === "narrated" && AI_VOICE_ENGINES.has(ad.voice_engine));
+const needsAiLabel = (ad) => Boolean(ad?.ai_generated || aiVoice(ad));
+const aiFlags = (ad, platform) => (!needsAiLabel(ad) ? {} : platform === "youtube" ? { containsSyntheticMedia: true } : ["tiktok", "instagram", "facebook"].includes(platform) ? { isAIGenerated: true } : {});
 const IG_FB_AI_LABEL_SINCE = "2026-12-07T23:20:00Z";
+const AI_VOICE_LABEL_SINCE = "2026-12-08T04:30:00Z";
+// Whether a post made at createdAt was sent with the label it needs now.
+const labelWasSent = (ad, platform, createdAt) => {
+  const at = String(createdAt || "");
+  if (ad?.ai_generated && (["tiktok", "youtube"].includes(platform) || at >= IG_FB_AI_LABEL_SINCE)) return true;
+  return at >= AI_VOICE_LABEL_SINCE;
+};
 // Every TikTok post is an Unspool ad, i.e. "promoting yourself or your own business": TikTok requires the content
 // disclosure setting ("Your brand", labelled "Promotional content") on those, says it may remove or restrict posts
 // without it, and says the label doesn't affect distribution (TikTok Support FAQ 7636670088170904085). Ayrshare sends it
@@ -291,6 +306,9 @@ function buildPost(ad, platform, setting, tags) {
   if (setting.length === "long") lines.push(PRODUCT_LINE);
   if (setting.description === "cta") {
     if (platform === "instagram") lines.push("turn your notes into reels at unspool.cc (link in bio)");
+    // Facebook: no link in the caption (the owner, 2026-12-08, "do all" on the research report): Meta says Reels
+    // captions without a link do best. The tagged /go link stays in the first comment, so visits are still counted.
+    else if (platform === "facebook") lines.push("turn your notes into study reels at unspool.cc");
     else if (LINK_PLATFORMS.has(platform)) lines.push(`Turn your notes into study reels: ${goLink(platform)}`);
     else lines.push("turn your notes into study reels at unspool.cc");
   } else if (hasCta && isMeta) {
@@ -2376,20 +2394,28 @@ async function cmdRefile(log, ads) {
   console.log(JSON.stringify(out, null, 1));
 }
 
-// Instagram and Facebook posts of AI-made ads scheduled before their AI label was sent (IG_FB_AI_LABEL_SINCE) are
-// re-created with it at the same time, caption and file; Instagram's label can't be added after a post is live.
+// Scheduled posts of ads that need the AI label (AI-made video or AI voice) but were created without it are re-created
+// with it at the same time, caption, file and first comment, on every platform; Instagram's and TikTok's label can't be
+// added after a post is live.
 //   node scripts/social/autoposter.mjs relabel [--dry]
+function labelOpts(p, ad, label) {
+  const f = (pl) => (label ? aiFlags(ad, pl) : {});
+  if (p.platform === "youtube") return { youTubeOptions: { title: p.title, visibility: "public", shorts: true, madeForKids: false, categoryId: 27, ...(p.tags?.length ? { tags: p.tags } : {}), ...f("youtube") } };
+  if (p.platform === "instagram") return { instagramOptions: { shareReelsFeed: true, ...f("instagram") } };
+  if (p.platform === "facebook") return { faceBookOptions: { reels: true, title: p.title, ...f("facebook") } };
+  if (p.platform === "tiktok") return { tikTokOptions: { visibility: "public", ...TIKTOK_DISCLOSURE, ...f("tiktok") } };
+  return {};
+}
 async function cmdRelabel(log, ads) {
   const out = [];
   for (const p of [...log.posts]) {
-    if (p.status !== "scheduled" || !p.ayrshare_id || !["instagram", "facebook"].includes(p.platform)) continue;
-    if (!(String(p.created_at || "") < IG_FB_AI_LABEL_SINCE)) continue;
+    if (p.status !== "scheduled" || !p.ayrshare_id || !["instagram", "facebook", "tiktok", "youtube"].includes(p.platform)) continue;
     const ad = ads.find((a) => a.id === p.video);
-    if (!ad?.ai_generated) continue;
+    if (!needsAiLabel(ad) || labelWasSent(ad, p.platform, p.created_at)) continue;
     if (new Date(p.scheduled_for).getTime() < Date.now() + 20 * 60000) { out.push({ platform: p.platform, video: p.video, at: p.scheduled_for, skipped: "goes out within 20 minutes" }); continue; }
-    const opts = (label) => (p.platform === "instagram" ? { instagramOptions: { shareReelsFeed: true, ...(label ? aiFlags(ad, "instagram") : {}) } } : { faceBookOptions: { reels: true, title: p.title, ...(label ? aiFlags(ad, "facebook") : {}) } });
-    const body = (label) => ({ post: p.caption, platforms: [p.platform], mediaUrls: [p.video_url], scheduleDate: p.scheduled_for, idempotencyKey: `unspool-relabel-v2-${p.ayrshare_id}${label ? "" : "-plain"}`, notes: `autoposter relabel ${p.variant_id || p.video}`, firstComment: { comment: firstComment(p.platform, ad) }, ...opts(label) });
-    if (args.dry) { out.push({ dry: true, platform: p.platform, video: p.video, at: p.scheduled_for, options: opts(true) }); continue; }
+    const opts = (label) => labelOpts(p, ad, label);
+    const body = (label) => ({ post: p.caption, platforms: [p.platform], mediaUrls: [p.video_url], scheduleDate: p.scheduled_for, idempotencyKey: `unspool-relabel-v3-${p.ayrshare_id}${label ? "" : "-plain"}`, notes: `autoposter relabel ${p.variant_id || p.video}`, firstComment: { comment: firstComment(p.platform, ad) }, ...opts(label) });
+    if (args.dry) { out.push({ dry: true, platform: p.platform, video: p.video, at: p.scheduled_for, why: ad.ai_generated ? "AI-made video" : "AI voice", options: opts(true) }); continue; }
     // Ayrshare refuses an identical post while the old one is still scheduled (code 137, duplicate content), so the
     // old one is cancelled first; if the labelled copy is then refused, the original goes back without the label.
     const d = await api("DELETE", "/post", { id: p.ayrshare_id }, [p.platform]);
@@ -2413,7 +2439,7 @@ async function cmdRelabel(log, ads) {
     out.push({ platform: p.platform, video: p.video, at: p.scheduled_for, old: p.ayrshare_id, new: r.id, labelled: !refused, ...(refused ? { refused } : {}) });
   }
   const done = out.filter((o) => o.new && o.labelled);
-  if (done.length) (log.decisions ||= []).push({ at: nowIso(), kind: "post", decision: `re-created ${done.length} scheduled AI-made Instagram/Facebook post(s) with the AI label: ${done.map((o) => `${o.video} on ${o.platform}`).join(", ")}`, why: "AI-made ads carry each platform's AI label (owner rule); Ayrshare now sends Instagram's and Facebook's, and Instagram's can't be added after a post is live" });
+  if (done.length) (log.decisions ||= []).push({ at: nowIso(), kind: "post", decision: `re-created ${done.length} scheduled post(s) with the AI label: ${done.map((o) => `${o.video} on ${o.platform}`).join(", ")}`, why: "ads with an AI-made video or an AI voice carry each platform's AI label (owner rules, 2026-12-07 and 2026-12-08 'label voices'); Instagram's and TikTok's can't be added after a post is live" });
   console.log(JSON.stringify(out, null, 1));
 }
 

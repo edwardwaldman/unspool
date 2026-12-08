@@ -89,6 +89,17 @@ Studio. `relabel` re-creates the Instagram/Facebook posts of AI-made ads that we
 puts the original back unlabelled if the labelled copy is refused). AI-made posts that went live on Instagram or
 Facebook before 2026-12-07 23:20 UTC (every-students-problem, good-better-best, highlight-the-important-parts) have no label.
 
+**AI voices get the same label** (the owner, 2026-12-08, "label voices" via "do all"): an ad narrated by a
+text-to-speech voice (ads.json `voice: "narrated"` with `voice_engine` elevenlabs or kokoro) is labelled on every
+platform exactly like an AI-made video. Instagram lists "a Reel narrated with a realistic AI voiceover" as needing
+the label, and Meta may stop recommending unlabelled realistic AI content. The owner's own voice (`owner_video`)
+needs none. `relabel` now covers all four platforms and both reasons; the 13 posts scheduled for 8 Dec were
+re-created with the label. AI-voiced posts already live went out unlabelled.
+
+**Facebook captions carry no link** (the owner, 2026-12-08): they end "turn your notes into study reels at
+unspool.cc". The tagged /go link stays in the first comment, so Facebook visits are still counted. Posts scheduled
+before this change keep the link in their caption.
+
 Every TikTok post carries TikTok's content disclosure "Your brand" (`tikTokOptions.isBrandOrganic`, shown as
 "Promotional content"): all our TikTok posts promote our own app, TikTok requires the disclosure on those and "may remove
 or restrict" posts without it, and says it doesn't affect distribution (TikTok Support, "Promoting a brand, product, or
