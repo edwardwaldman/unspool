@@ -351,7 +351,7 @@ const STUDENT_COPY: GoCopy = {
   headline: <>Snap a photo. Get study <span className="text-thread">TikToks.</span></>,
   subline: "Short TikToks with a voiceover, captions and a quiz.",
   docTitle: "My notes",
-  ticks: ["First reel free", "No card needed", "Your files stay private"],
+  ticks: ["First reel free", "Free plan, no card", "Your files stay private"],
 };
 
 /**

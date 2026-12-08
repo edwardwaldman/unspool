@@ -4,14 +4,16 @@ import { cancelScheduled, emailConfigured, letter, sendTracked } from "./email";
 import { adminClient } from "./supabase/admin";
 
 // The free-trial emails. When a trial starts we send a confirmation (what happens when it ends, the price, how to
-// cancel) and schedule a reminder with Resend for a few hours before the first charge; if the trial is cancelled or
+// cancel) and schedule a reminder with Resend for a day before the first charge; if the trial is cancelled or
 // ends early, the scheduled reminder is cancelled. These are notices about the subscription the person just started,
 // so they go out even to addresses that unsubscribed from announcements.
 //
 // Runs from syncSubscription, which several events reach at once (checkout return, subscription.created, .updated):
 // each email is claimed in the database first, so it goes out once.
 
-const REMIND_BEFORE_MS = 3 * 60 * 60 * 1000;
+// A day before (Dec 8 2026; it was 3 hours): the paywall now promises "we email you a day before", and Indian cards need
+// 24 hours' notice of a recurring charge anyway.
+const REMIND_BEFORE_MS = 24 * 60 * 60 * 1000;
 const SITE = "https://www.unspool.cc";
 const FOOTER = "You're getting this because you started a free trial at unspool.cc. It's a notice about your subscription, not marketing.";
 // reminder_email_id values that aren't a Resend id.
@@ -50,7 +52,7 @@ export function confirmation(sub: Stripe.Subscription, endMs: number) {
     body: [
       "Thanks for trying Unspool! Your free trial of Unspool Plus has started.",
       `It ends on ${when(endMs)} (in about ${left}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
-      "We'll email you again about 3 hours before your trial ends.",
+      "We'll email you again a day before your trial ends.",
     ],
     button: { label: "Make a reel with Plus", url: SITE },
     after: [`To cancel, go to ${SITE}/profile and tap Manage subscription. If you cancel before the trial ends, you won't be charged anything.`, "Questions? Just reply to this email or write to hello@unspool.cc."],
@@ -59,14 +61,14 @@ export function confirmation(sub: Stripe.Subscription, endMs: number) {
 }
 
 export function reminder(sub: Stripe.Subscription, endMs: number) {
-  // The banner says "3 hours" (public/email/reminder.gif): redraw it if REMIND_BEFORE_MS changes.
+  // The banner says "1 day" (public/email/reminder.gif, scripts/email-heroes): redraw it if REMIND_BEFORE_MS changes.
   return letter({
-    subject: "Your Unspool trial ends in about 3 hours",
+    subject: "Your Unspool trial ends tomorrow",
     hero: "reminder",
-    heroAlt: "3 hours left on your trial",
-    headline: "Your trial ends in about 3 hours",
+    heroAlt: "1 day left on your trial",
+    headline: "Your trial ends tomorrow",
     body: [
-      `Your free trial of Unspool Plus ends in about 3 hours, on ${when(endMs)}.`,
+      `Your free trial of Unspool Plus ends in about 24 hours, on ${when(endMs)}.`,
       `If you don't cancel before then, we'll charge ${priceLine(sub)} to the card you gave us, and your Plus subscription renews ${renewsEvery(sub)} until you cancel.`,
       "If you'd like to keep Plus, you don't need to do anything.",
     ],

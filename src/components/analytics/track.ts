@@ -38,6 +38,8 @@ export type TrackName =
   | "auth_social"
   | "checkout_clicked"
   | "checkout_cancelled"
+  | "checkout_reason"
+  | "checkout_retry"
   | "paywall_shown"
   | "paywall_closed"
   | "demo_gate"

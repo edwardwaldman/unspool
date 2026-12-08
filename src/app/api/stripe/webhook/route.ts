@@ -1,5 +1,6 @@
 import type Stripe from "stripe";
 import { error } from "@/lib/http";
+import { logCheckoutEvent } from "@/lib/checkout-events";
 import { fulfillCheckout, getStripe, invoicePaid, revokePayment, syncSubscription } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,9 @@ export async function POST(req: Request) {
     console.warn("[stripe] webhook signature verification failed", (err as Error).message);
     return error(400, "Webhook signature verification failed");
   }
+
+  // The checkout funnel's inside steps (submitted, declined, expired, completed), for the owner's funnel numbers.
+  await logCheckoutEvent(event);
 
   switch (event.type) {
     case "checkout.session.completed":

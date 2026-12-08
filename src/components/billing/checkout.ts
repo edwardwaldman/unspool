@@ -26,6 +26,12 @@ export async function startCheckout(req: CheckoutRequest, documentId?: string, r
     // Coming back from Stripe with the back button (a call came in, they changed their mind) restores this page from
     // the browser's cache with its button still on "Opening...": load it fresh instead.
     window.addEventListener("pageshow", (e) => e.persisted && window.location.reload(), { once: true });
+    // So a back-button return (no cancel link) is noticed too: see CheckoutReturn.
+    try {
+      window.sessionStorage.setItem("unspool_checkout_out", JSON.stringify({ kind: req.kind, at: Date.now() }));
+    } catch {
+      // storage blocked: only the cancel link's return is noticed
+    }
     window.location.href = body.url;
     return null;
   }

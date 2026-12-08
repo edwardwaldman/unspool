@@ -208,10 +208,10 @@ const SCENES = {
     return s;
   },
 
-  /** The trial-ending reminder (sent 3 hours before the first charge: REMIND_BEFORE_MS in trial-notice.ts). */
+  /** The trial-ending reminder (sent 1 day before the first charge: REMIND_BEFORE_MS in trial-notice.ts). */
   reminder(t) {
     let s = `<rect width="600" height="300" fill="${C.bg}"/>`;
-    s += `<text x="36" y="140" font-family="${H}" font-weight="700" font-size="64" fill="${C.lime}" letter-spacing="-1">3 hours</text>`;
+    s += `<text x="36" y="140" font-family="${H}" font-weight="700" font-size="64" fill="${C.lime}" letter-spacing="-1">1 day</text>`;
     s += `<text x="38" y="186" font-family="${H}" font-weight="600" font-size="24" fill="${C.ink}">left on your trial</text>`;
     s += label(38, 226, "Keep Plus, or cancel in a tap", C.muted, 19);
     const cx = 476, top = 40, bot = 260, w = 130, neck = 10;

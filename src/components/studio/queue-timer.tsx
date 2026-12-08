@@ -67,7 +67,7 @@ export function SkipPopup({ left, onClose, justQueued = false }: { left: number;
           {busy ? "Loading..." : usage?.trialEligible ? "Start free trial" : "Skip the wait"}
         </button>
         {usage?.trialEligible && <TrialTerms className="mt-2 text-center text-[12.5px] text-muted" />}
-        <SeeAllPlans returnTo="/studio" />
+        <SeeAllPlans returnTo="/studio" trialEligible={usage?.trialEligible} />
         <button type="button" onClick={onClose} className="w-full py-2 text-[13.5px] text-muted hover:text-ink" data-testid="skip-keep">
           {justQueued ? "Got it, I'll wait" : "Keep waiting"}
         </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PAID_TIERS, PLANS, approxMonthly, formatCents, priceFor, yearlySavingsPct, type Billing, type Tier } from "@/lib/plans";
+import { PAID_TIERS, PLANS, TRIAL, approxMonthly, formatCents, priceFor, yearlySavingsPct, type Billing, type Tier } from "@/lib/plans";
 import { track } from "../analytics/track";
 import { Sheet } from "../ui/sheet";
 import { toast } from "../ui/toast";
@@ -18,8 +18,9 @@ const PERKS: Record<Exclude<Tier, "free">, string> = {
  * Opened from "See all plans" next to the one-tap trial button, so the default path stays one tap.
  */
 /** The small "See all plans" link that opens the picker, for under a one-tap trial button. */
-export function SeeAllPlans({ returnTo }: { returnTo?: "/studio" }) {
+export function SeeAllPlans({ returnTo, trialEligible }: { returnTo?: "/studio"; /** Plus weekly then starts the free trial, as the main button does. */ trialEligible?: boolean }) {
   const [open, setOpen] = useState(false);
+  const eligible = Boolean(trialEligible);
   return (
     <>
       <button
@@ -33,18 +34,23 @@ export function SeeAllPlans({ returnTo }: { returnTo?: "/studio" }) {
       >
         See all plans
       </button>
-      <PlanPicker open={open} onClose={() => setOpen(false)} returnTo={returnTo} />
+      <PlanPicker open={open} onClose={() => setOpen(false)} returnTo={returnTo} trialEligible={eligible} />
     </>
   );
 }
 
-export function PlanPicker({ open, onClose, returnTo }: { open: boolean; onClose: () => void; returnTo?: "/studio" }) {
+/**
+ * With the trial still unused, weekly Plus starts the free trial (as the one-tap button does): "See all plans" used to
+ * send people who still had the trial to a pay-now checkout without it (Dec 2026 friction audit).
+ */
+export function PlanPicker({ open, onClose, returnTo, trialEligible = false }: { open: boolean; onClose: () => void; returnTo?: "/studio"; trialEligible?: boolean }) {
   const [billing, setBilling] = useState<Billing>("week");
   const [busy, setBusy] = useState<Tier | null>(null);
   const pick = async (tier: Exclude<Tier, "free">) => {
     setBusy(tier);
-    track("plan_picked", `${tier} ${billing}`);
-    const err = await startCheckout({ kind: "subscription", tier, billing, returnTo });
+    const trial = trialEligible && tier === TRIAL.tier && billing === "week";
+    track("plan_picked", `${tier} ${billing}${trial ? " trial" : ""}`);
+    const err = await startCheckout(trial ? { kind: "trial", returnTo } : { kind: "subscription", tier, billing, returnTo });
     if (err) {
       toast(err, 4000);
       setBusy(null);
@@ -84,6 +90,9 @@ export function PlanPicker({ open, onClose, returnTo }: { open: boolean; onClose
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[17px] font-semibold text-ink">{p.name}</span>
+                      {trialEligible && tier === TRIAL.tier && billing === "week" && (
+                        <span className="rounded-full bg-thread px-2 py-0.5 text-[11px] font-semibold text-paper">{TRIAL.days} days free</span>
+                      )}
                     </div>
                     <div className="mt-0.5 text-[13px] text-muted">
                       {p.credits} reels a week, {PERKS[tier]}
@@ -98,7 +107,10 @@ export function PlanPicker({ open, onClose, returnTo }: { open: boolean; onClose
             );
           })}
         </ul>
-        <p className="mt-3 text-[12px] text-muted">Cancel any time from Plan & billing. Secure checkout by Stripe.</p>
+        <p className="mt-3 text-[12px] text-muted">
+          {trialEligible ? `Weekly Plus starts with ${TRIAL.days} days free: card needed, $0 today, and we email you a day before it's charged. ` : ""}
+          Cancel any time from Plan & billing. Secure checkout by Stripe.
+        </p>
       </div>
     </Sheet>
   );

@@ -15,6 +15,7 @@ import { promptFile, usePendingUpload } from "../upload/upload-store";
 import { FILE_ACCEPT, useUploader } from "../upload/use-uploader";
 import { CreditBar, RechargeButton } from "./credit-bar";
 import { SeeAllPlans } from "../billing/plan-picker";
+import { useCredits } from "./credit-bar";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { QueuedNotice, QueueTimer, SkipPopup } from "./queue-timer";
 import { toast } from "../ui/toast";
@@ -243,6 +244,7 @@ function Greeting({ name }: { name?: string | null }) {
 const nextQueuedName = (docs: StudioDoc[]) => docs.filter((d) => d.status === "queued").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]?.name ?? null;
 
 function ActiveList({ docs, nextAt, ready, flush = false }: { docs: StudioDoc[]; nextAt: string | null; /** A queued upload may be started now. */ ready: boolean; /** Desktop: no own width or side padding (the column sets them). */ flush?: boolean }) {
+  const credits = useCredits();
   const [items, setItems] = useState(docs);
   const left = useCountdown(nextAt);
   const queued = items.some((d) => d.status === "queued");
@@ -344,7 +346,7 @@ function ActiveList({ docs, nextAt, ready, flush = false }: { docs: StudioDoc[];
           </li>
         ))}
       </ul>
-      {queued && <SeeAllPlans returnTo="/studio" />}
+      {queued && <SeeAllPlans returnTo="/studio" trialEligible={credits?.trialEligible} />}
       {skipOpen && <SkipPopup left={left} onClose={() => setSkipOpen(false)} />}
     </div>
   );

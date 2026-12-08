@@ -90,7 +90,7 @@ export function NotesToVideoPage({ slug = "notes-to-video" }: { slug?: string })
         </div>
         <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13.5px] text-muted lg:text-[14.5px]">
           <li>{"✓"} First reel free</li>
-          <li>{"✓"} No card needed</li>
+          <li>{"✓"} Free plan, no card</li>
           <li>{"✓"} Your notes stay private</li>
         </ul>
       </section>

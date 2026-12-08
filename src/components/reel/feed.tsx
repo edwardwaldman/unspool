@@ -204,15 +204,23 @@ export function Feed({
   const didInit = useRef(false);
   useEffect(() => {
     if (didInit.current || !items.length) return;
+    // Still loading (just the one placeholder, no reel yet): wait for the real reels. Jumping now clamped ?reel=3 to the
+    // placeholder's 0 and never tried again, so phones back from Stripe landed on reel 1 instead of the locked reel
+    // (13 of 14 returns, Dec 2026).
+    if (initialIndex > 0 && items.length === 1 && !items[0].reel) return;
     didInit.current = true;
     const i = Math.min(initialIndex, items.length - 1);
-    requestAnimationFrame(() => {
-      if (i !== initialIndex) {
-        setIndex(i);
-        onIndexChange?.(i);
-      }
-      scrollTo(i, false);
-    });
+    const jump = (tries: number) =>
+      requestAnimationFrame(() => {
+        // Not laid out yet (height 0): scrolling now goes nowhere, so try again next frame.
+        if (!scroller.current?.clientHeight && tries < 30) return jump(tries + 1);
+        if (i !== initialIndex) {
+          setIndex(i);
+          onIndexChange?.(i);
+        }
+        scrollTo(i, false);
+      });
+    jump(0);
   }, [initialIndex, items.length, scrollTo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onScroll = () => {

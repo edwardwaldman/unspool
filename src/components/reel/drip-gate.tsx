@@ -1,13 +1,12 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Lock, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { approxMonthly, formatCents, nextTier, type Tier } from "@/lib/plans";
+import { approxMonthly, formatCents, nextTier, PLANS, TRIAL, type Tier } from "@/lib/plans";
 import type { SpoolDTO, UsageDTO, ViewerDTO } from "@/lib/spool-types";
 import { startCheckout, unlockReels, type CheckoutRequest } from "../billing/checkout";
 import { SeeAllPlans } from "../billing/plan-picker";
-import { TrialTerms } from "../billing/trial-terms";
 import { shortDate } from "../billing/usage-meter";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { nextEasternMidnight } from "@/lib/eastern";
@@ -120,41 +119,39 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
 
   if (!open) return null;
   const unlockAll = () => (usage.trialEligible ? go("trial", { kind: "trial" }) : go("plus", { kind: "subscription", tier: "plus" }));
+  const locked = spool.reels.filter((r) => r.locked);
+  const upNext = locked.slice(0, 3);
 
-  // Kept short on purpose: the headline, the countdown, one button. The button says "Start free trial" when it starts
-  // the trial (Dec 7 2026: "Skip the wait" read as an instant unlock, and all four who tapped it left at the card form).
+  // Dec 2026 rewrite: the countdown used to be the biggest thing here, with one button and no word about the card, and
+  // 22 of 24 people who tapped the trial left Stripe's card form within seconds. Now it leads with what's locked (from
+  // their own document), spells out the trial (card needed, $0 today, the dates, the reminder), and the free wait
+  // becomes a small line with a clear "keep waiting" way out.
   return (
     <Modal label="Watch every reel" onClose={onClose} compact>
-      <h2 className="mr-10 font-display text-[26px] leading-[1.05]">Watch every reel</h2>
-      <div
-        className="mt-4 rounded-[14px] px-4 py-4 text-center"
-        style={{ background: "color-mix(in srgb, var(--thread) 10%, var(--paper))", border: "1px solid color-mix(in srgb, var(--thread) 45%, transparent)" }}
-        data-testid="drip-countdown"
-      >
-        {unlocking ? (
-          <p className="py-2 text-[15px] font-semibold text-thread">Unspooling your next free reel</p>
-        ) : capped ? (
-          <>
-            {/* All of today's free reels are used: count down to the reset at 12:00 AM Eastern */}
-            <p className="text-[12.5px] font-semibold text-thread">More free reels in</p>
-            <p className="mt-1 font-mono text-[46px] font-bold leading-none tracking-[-0.03em] text-thread" aria-live="off" data-testid="reset-countdown">
-              {formatCountdown(resetLeft)}
-            </p>
-            <p className="mt-2 text-[12px] text-muted">
-              {usage.freeUsedToday} of {usage.freePerDay} used today, resets 12:00 AM ET
-            </p>
-          </>
-        ) : left > 0 ? (
-          <>
-            <p className="text-[12.5px] font-semibold text-thread">Next free reel in</p>
-            <p className="mt-1 font-mono text-[46px] font-bold leading-none tracking-[-0.03em] text-thread" aria-live="off">
-              {formatCountdown(left)}
-            </p>
-          </>
-        ) : (
-          <p className="py-2 text-[14px] font-semibold text-thread">Open part {nextReel} to unspool it free</p>
-        )}
-      </div>
+      <h2 className="mr-10 font-display text-[24px] leading-[1.08]" data-testid="drip-headline">
+        {locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
+      </h2>
+      {upNext.length > 0 && (
+        <ul className="mt-3 space-y-1.5" data-testid="drip-up-next">
+          {upNext.map((r) => (
+            <li key={r.id} className="flex items-center gap-2.5 rounded-[12px] border border-line bg-paper px-3 py-2">
+              <Lock size={13} strokeWidth={2.2} className="shrink-0 text-thread" aria-hidden />
+              <span className="font-mono text-[11px] text-muted">{r.index}</span>
+              <span className="min-w-0 truncate text-[14px] font-medium text-ink">{r.title || r.hook}</span>
+            </li>
+          ))}
+          {locked.length > upNext.length && <li className="pl-1 text-[12.5px] text-muted">and {locked.length - upNext.length} more</li>}
+        </ul>
+      )}
+
+      {unlocking ? (
+        <p className="mt-4 rounded-[14px] border border-line py-3 text-center text-[15px] font-semibold text-thread" data-testid="drip-countdown">Unspooling your next free reel</p>
+      ) : !capped && left === 0 ? (
+        <p className="mt-4 rounded-[14px] border border-line py-3 text-center text-[14px] font-semibold text-thread" data-testid="drip-countdown">Open part {nextReel} to unspool it free</p>
+      ) : null}
+
+      {usage.trialEligible && <TrialTimeline />}
+
       <button
         type="button"
         onClick={unlockAll}
@@ -164,8 +161,23 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
       >
         {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Start free trial" : "Skip the wait"}
       </button>
-      {usage.trialEligible && <TrialTerms className="mt-2 text-center text-[12.5px] text-muted" />}
-      <SeeAllPlans />
+      {usage.trialEligible && <p className="mt-2 text-center text-[12px] text-muted">Card needed at checkout. Cancel any time in Plan & billing.</p>}
+      <SeeAllPlans trialEligible={usage.trialEligible} />
+
+      {/* The free way, kept but small: the wait and a clear way to take it. */}
+      {!unlocking && (capped || left > 0) && (
+        <div className="mt-2 flex items-center justify-between gap-3 rounded-[14px] border border-line px-3.5 py-2.5" data-testid="drip-countdown">
+          <span className="text-[13px] text-muted">
+            {capped ? "Free reels reset in " : "Next free reel in "}
+            <span className="font-mono font-semibold text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
+              {formatCountdown(capped ? resetLeft : left)}
+            </span>
+          </span>
+          <button type="button" onClick={onClose} className="shrink-0 text-[13px] font-semibold text-ink underline underline-offset-4 hover:text-thread" data-testid="keep-waiting">
+            Keep waiting free
+          </button>
+        </div>
+      )}
       {usage.topup > 0 && (
         <button
           type="button"
@@ -187,9 +199,39 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
           {err}
         </p>
       )}
-      {/* Kept to the countdown and one button. The trial's price and renewal terms are shown on Stripe's checkout
-          page, next to where the card is entered and the trial is agreed to. */}
     </Modal>
+  );
+}
+
+/** "Thu, Dec 11" in the viewer's own locale and time zone. */
+const day = (t: number) => new Date(t).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+
+/**
+ * The trial as three dated steps: $0 today, the reminder email the day before (lib/trial-notice.ts sends it 24 h before
+ * the trial ends), then the weekly price. Published paywall tests credit a timeline like this with more trial starts.
+ */
+export function TrialTimeline({ className = "mt-4" }: { className?: string }) {
+  // Taken once, when it first shows (not on every render).
+  const [now] = useState(() => Date.now());
+  const end = now + TRIAL.days * 86_400_000;
+  const steps: [string, string][] = [
+    ["Today", "$0. Every reel unlocks."],
+    [day(end - 86_400_000), "We email you a reminder."],
+    [day(end), `${formatCents(PLANS[TRIAL.tier].priceCents)}/week starts, unless you cancel.`],
+  ];
+  return (
+    <ol className={`${className} rounded-[14px] border border-line bg-paper px-3.5 py-3`} data-testid="trial-timeline">
+      {steps.map(([when, what], i) => (
+        <li key={when} className="relative flex gap-3 pb-2.5 last:pb-0">
+          {i < steps.length - 1 && <span className="absolute left-[5px] top-[14px] h-full w-px bg-line" aria-hidden />}
+          <span className={`relative mt-[5px] h-[11px] w-[11px] shrink-0 rounded-full ${i === 0 ? "bg-thread" : "border border-line bg-surface"}`} aria-hidden />
+          <span className="text-[13px] leading-snug">
+            <span className="font-semibold text-ink">{when}: </span>
+            <span className="text-muted">{what}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }
 
