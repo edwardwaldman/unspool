@@ -351,7 +351,8 @@
     "why": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
     "added_at": "2026-12-07T16:00:43.600Z",
     "done": {
-     "instagram": "RsuLFlNRXV9lPJOBh2AC"
+     "instagram": "RsuLFlNRXV9lPJOBh2AC",
+     "facebook": "n3XsYUIHHeGMOB7qR9Wy"
     }
    }
   ],
@@ -359,7 +360,34 @@
    "on": true,
    "since": "2026-12-07T23:45:00Z",
    "why": "The owner, 2026-12-07: \"Yes no more reposts form now on make that a rule\". Every platform: an ad goes up once per account, ever; no second upload, no hook variant of a video the account already posted, nothing from the same family. Hand posts (history_posts, manual_history) count. Instagram story reels did about 12x our usual views (n=3), but only 3 story ads were still new to Instagram, and reposting the old ones is the duplicate pattern the platforms rank down."
-  }
+  },
+  "hold_ads": [
+   {
+    "ad": "what-if-every-scroll",
+    "at": "2026-12-08T04:20:00Z",
+    "why": "its product half repeats make-your-scroll-count, already posted on every platform, nearly word for word: a repost under the owner rule (research 2026-12-07 (social/research/2026-12-07-next-upload.md, library check))"
+   },
+   {
+    "ad": "spool-skit",
+    "at": "2026-12-08T04:20:00Z",
+    "why": "opener \"Spool. My bio final is in eight hours\" is close to final-tomorrow (already posted) and it reuses the 412-pages hook: too close to a repost (research 2026-12-07 (social/research/2026-12-07-next-upload.md, library check))"
+   },
+   {
+    "ad": "which-outfit",
+    "at": "2026-12-08T04:20:00Z",
+    "why": "its README says it has the same premise and storyboard as a reference video: owner rule, never copy another creator's video (research 2026-12-07 (social/research/2026-12-07-next-upload.md, library check))"
+   },
+   {
+    "ad": "ap-five-club",
+    "at": "2026-12-08T04:20:00Z",
+    "why": "ends on \"Comment 5 if you're taking an AP this year\" (comment bait; Meta demotes it) and is about May exams (research 2026-12-07 (social/research/2026-12-07-next-upload.md, library check))"
+   },
+   {
+    "ad": "why-tiktok-sticks",
+    "at": "2026-12-08T04:20:00Z",
+    "why": "waiting on the owner: UNI's outfit (teen audience) and her VRM licence says commercial use: Disallow (research 2026-12-07 (social/research/2026-12-07-next-upload.md, library check))"
+   }
+  ]
  },
  "champions": {
   "tiktok": {
@@ -2203,6 +2231,30 @@
       "saves": 2.48
      },
      "baseline": "account history: 15 earlier posts (lifetime numbers) + 4 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-08T04:13:53.157Z",
+     "age_h": 27.7,
+     "metrics": {
+      "views": 1950,
+      "watch": 17.138,
+      "avg_watch_s": 17.138,
+      "likes": 12,
+      "comments": 9,
+      "shares": 0,
+      "saves": 3,
+      "reach": 1507
+     },
+     "score": 2.991,
+     "ratios": {
+      "views": 4.2,
+      "watch": 2.21,
+      "likes": 2.4,
+      "comments": 5,
+      "shares": 0,
+      "saves": 2.48
+     },
+     "baseline": "account history: 15 earlier posts (lifetime numbers) + 4 of ours at 24h"
     }
    }
   },
@@ -2274,6 +2326,28 @@
       "follows": 0
      },
      "baseline": "account history: 2 earlier posts (lifetime numbers) + 4 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-08T04:13:53.866Z",
+     "age_h": 27.7,
+     "metrics": {
+      "views": 1156,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.613,
+     "ratios": {
+      "views": 1.28,
+      "watch": 0,
+      "comments": 1.07,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "account history: 2 earlier posts (lifetime numbers) + 4 of ours at 24h"
     }
    }
   },
@@ -2342,6 +2416,27 @@
       "comments": 1.75
      },
      "baseline": "account history: 3 earlier posts (lifetime numbers) + 4 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-08T04:13:54.933Z",
+     "age_h": 24.7,
+     "metrics": {
+      "views": 188,
+      "watch": 17.91454054054054,
+      "avg_watch_s": 17.91454054054054,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 161
+     },
+     "score": 1.897,
+     "ratios": {
+      "views": 2.96,
+      "watch": 1.33,
+      "likes": 0,
+      "comments": 1.75
+     },
+     "baseline": "account history: 3 earlier posts (lifetime numbers) + 4 of ours at 24h"
     }
    }
   },
@@ -2414,6 +2509,33 @@
       "follows": 0
      },
      "baseline": "account history: 25 earlier posts (lifetime numbers) + 4 of ours at 6h"
+    },
+    "24h": {
+     "at": "2026-12-08T04:13:55.207Z",
+     "age_h": 28.2,
+     "metrics": {
+      "views": 315,
+      "watch": 0.0756,
+      "avg_watch_s": 10.67,
+      "likes": 13,
+      "comments": 5,
+      "shares": 2,
+      "saves": 2,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 23.297
+     },
+     "score": 0.976,
+     "ratios": {
+      "views": 0.54,
+      "watch": 1.25,
+      "likes": 0.76,
+      "comments": 3.37,
+      "shares": 0.88,
+      "saves": 0.64,
+      "follows": 0
+     },
+     "baseline": "account history: 25 earlier posts (lifetime numbers) + 4 of ours at 24h"
     }
    }
   },
@@ -2485,6 +2607,33 @@
       "follows": 5
      },
      "baseline": "rolling: our last 5 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-08T04:13:56.977Z",
+     "age_h": 25.7,
+     "metrics": {
+      "views": 269,
+      "watch": 0.0836,
+      "avg_watch_s": 6.19,
+      "likes": 3,
+      "comments": 1,
+      "shares": 1,
+      "saves": 2,
+      "follows": 1,
+      "reach": 0,
+      "duration_s": 25.821
+     },
+     "score": 0.8,
+     "ratios": {
+      "views": 0.46,
+      "watch": 1.38,
+      "likes": 0.17,
+      "comments": 0.67,
+      "shares": 0.44,
+      "saves": 0.64,
+      "follows": 1.93
+     },
+     "baseline": "account history: 25 earlier posts (lifetime numbers) + 4 of ours at 24h"
     }
    },
    "note": "TikTok is still processing it"
@@ -3887,7 +4036,32 @@
    "posted_at": "2026-12-07T21:00:00Z",
    "social_id": "18123942119082355",
    "url": "https://www.instagram.com/reel/DgqWdO2Racv/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-08T04:13:58.691Z",
+     "age_h": 7.2,
+     "metrics": {
+      "views": 197,
+      "watch": 5.188,
+      "avg_watch_s": 5.188,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 178
+     },
+     "score": 0.238,
+     "ratios": {
+      "views": 0.22,
+      "watch": 0.55,
+      "likes": 0.18,
+      "comments": 0.21,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 7 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -3932,7 +4106,29 @@
    "url": "https://youtu.be/aw8u3Mj81Es",
    "link_tries": 1,
    "link_tagged_at": "2026-12-07T23:56:51.395Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-08T04:13:59.213Z",
+     "age_h": 7.2,
+     "metrics": {
+      "views": 0,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.087,
+     "ratios": {
+      "views": 0,
+      "comments": 0.35
+     },
+     "baseline": "rolling: our last 9 posts at 6h",
+     "lag_suspected": true
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -3975,7 +4171,29 @@
    "posted_at": "2026-12-07T21:00:00Z",
    "social_id": "1088757454189147",
    "url": "https://www.facebook.com/reel/1088757454189147",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-08T04:14:06.239Z",
+     "age_h": 7.2,
+     "metrics": {
+      "views": 45,
+      "watch": 10.3318,
+      "avg_watch_s": 10.3318,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 45
+     },
+     "score": 0.498,
+     "ratios": {
+      "views": 0.34,
+      "watch": 0.74,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 7 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-07",
@@ -4760,9 +4978,13 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "ze67vV4tHcdWpyaYcuNH",
-   "created_at": "2026-12-07T06:03:28.535Z"
+   "created_at": "2026-12-07T06:03:28.535Z",
+   "posted_at": "2026-12-08T03:30:00Z",
+   "social_id": "1029547532908670",
+   "url": "https://www.facebook.com/reel/1029547532908670",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-07",
@@ -4975,12 +5197,568 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "replan": "trend-explainer is weak on instagram (0.37x the account average over its 2 posts in the last 36 h; weak is under 0.7x)",
    "ayrshare_id": "RsuLFlNRXV9lPJOBh2AC",
    "created_at": "2026-12-07T23:23:49.726Z",
    "replaces": "7yfarDFVHOMnBLGBTNBK",
-   "relabel_of": "5a01DWO0h0sbyZC9Zv4k"
+   "relabel_of": "5a01DWO0h0sbyZC9Zv4k",
+   "posted_at": "2026-12-08T00:30:00Z",
+   "social_id": "18103484969094609",
+   "url": "https://www.instagram.com/reel/DgquOcdBxz4/",
+   "checkpoints": {}
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "tiktok",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-08T12:00:00Z",
+   "video": "stock-market",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c505e6c1dc9b8877dcb7b075216b04f822fe7829/brand/social/unspool-ad-stock-market.mp4",
+   "caption": "how the stock market ACTUALLY works 📈 turn your notes into study reels at unspool.cc #stockmarket #investing #stocks #finance #money",
+   "title": null,
+   "tags": [
+    "stockmarket",
+    "investing",
+    "stocks",
+    "finance",
+    "money"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "z6dm4PXmk6Q7nSALA22n",
+   "created_at": "2026-12-08T04:14:25.178Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "07:30",
+   "scheduled_for": "2026-12-08T12:30:00Z",
+   "video": "burger-barn",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-burger-barn.mp4",
+   "caption": "everyone partied. he wrapped burgers. then he learned to cook from reels 🍔 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "pAeA2t374xSf3p9QL2Rx",
+   "created_at": "2026-12-08T04:14:28.225Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-08T17:30:00Z",
+   "video": "snap-a-page",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/193e167aa7b79ffef95e836ae3d5bc7e1eab8e9b/brand/social/unspool-ad-snap-a-page.mp4",
+   "caption": "snap a photo of any page and get study reels with a quiz 📸 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "fallback",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "JjBG2vx62ouAI7m3xMHr",
+   "created_at": "2026-12-08T04:14:29.463Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-08T21:30:00Z",
+   "video": "active-recall-explainer",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6a4d90a3b270ec7ddd4830eee00cf50ba2ad5c18/brand/social/unspool-ad-active-recall-explainer.mp4",
+   "caption": "what is active recall? the study method that actually makes it stick 🧠 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "87UsLh5vG1ZsPZfk9eKJ",
+   "created_at": "2026-12-08T04:14:30.433Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-09T00:30:00Z",
+   "video": "paste-homework",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2cf38a9468a85d0ec1397c9a54c18a06ab85ae16/brand/social/unspool-ad-paste-homework.mp4",
+   "caption": "the laziest way to actually understand your homework: paste it, get short reels 😴 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: product-demo)",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "gNXvhAJafBH1N2Rmk8fR",
+   "created_at": "2026-12-08T04:14:31.382Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-09T02:30:00Z",
+   "video": "type-a-topic",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2cf38a9468a85d0ec1397c9a54c18a06ab85ae16/brand/social/unspool-ad-type-a-topic.mp4",
+   "caption": "test tomorrow and zero notes? type the topic, get study reels and a quiz 😮‍💨 turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "nBblMAyMyQj0Ocma8hDz",
+   "created_at": "2026-12-08T04:14:32.390Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "youtube",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-08T11:30:00Z",
+   "video": "learn-anything",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6a4d90a3b270ec7ddd4830eee00cf50ba2ad5c18/brand/social/unspool-ad-learn-anything.mp4",
+   "caption": "how does a jumbo jet stay in the air?? ✈️\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#aviation #planes #physics #howitworks #science",
+   "title": "How Does a Jumbo Jet Actually Stay in the Air?",
+   "tags": [
+    "aviation",
+    "planes",
+    "physics",
+    "howitworks",
+    "science"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "UwVmgMDrEh7JKtCSeDsu",
+   "created_at": "2026-12-08T04:14:33.097Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "youtube",
+   "slot": "09:30",
+   "scheduled_for": "2026-12-08T14:30:00Z",
+   "video": "burger-barn",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-burger-barn.mp4",
+   "caption": "everyone was partying except him 💀 what would you put into reels?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "Burger Barn: Everyone Parties Except Me",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "IhXuk1gSqP6n4thYvK85",
+   "created_at": "2026-12-08T04:14:33.622Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "youtube",
+   "slot": "12:00",
+   "scheduled_for": "2026-12-08T17:00:00Z",
+   "video": "derby-magnet",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6a4d90a3b270ec7ddd4830eee00cf50ba2ad5c18/brand/social/unspool-ad-derby-magnet.mp4",
+   "caption": "the 14-year-old who cheated with a magnet 🧲\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#soapboxderby #cheating #history #funfacts #storytime",
+   "title": "The Soap Box Derby Magnet",
+   "tags": [
+    "soapboxderby",
+    "cheating",
+    "history",
+    "funfacts",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "RC468ZcMuHUQ7DXF5NdY",
+   "created_at": "2026-12-08T04:14:34.369Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "09:00",
+   "scheduled_for": "2026-12-08T14:00:00Z",
+   "video": "slime-asmr",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0847b99d2081bcc63a1d7285180fe488377fa087/brand/social/unspool-ad-slime-asmr.mp4",
+   "caption": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels. what chapter have you been avoiding?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#asmr #satisfying #slime #studytok #studytips",
+   "title": "slime ASMR, but you actually learn the chapter 💜 snap the page, get reels.",
+   "tags": [
+    "asmr",
+    "satisfying",
+    "slime",
+    "studytok",
+    "studytips"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new ad the owner approved (\"Approve\", 2026-12-07): next slot the plan fills on each platform (today if the midday replan swaps a weak post, else first in tomorrow's plan)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "n3XsYUIHHeGMOB7qR9Wy",
+   "created_at": "2026-12-08T04:14:35.616Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-08T17:30:00Z",
+   "video": "burger-barn",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c24b9e3e6f168dfdc123116925f270ca747aa3c9/brand/social/unspool-ad-burger-barn.mp4",
+   "caption": "everyone partied. he wrapped burgers. then he learned to cook from reels 🍔\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "everyone was partying except him 💀 what would you put into reels?",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "t6rSgWPEvZaCQSR4LjjS",
+   "created_at": "2026-12-08T04:14:36.363Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-08T21:30:00Z",
+   "video": "learn-anything",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6a4d90a3b270ec7ddd4830eee00cf50ba2ad5c18/brand/social/unspool-ad-learn-anything.mp4",
+   "caption": "how does a jumbo jet actually stay in the air? ✈️ explained in reels.\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#aviation #planes #physics #howitworks #science",
+   "title": "how does a jumbo jet stay in the air??",
+   "tags": [
+    "aviation",
+    "planes",
+    "physics",
+    "howitworks",
+    "science"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "fallback",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "Oxh6BDk9Q4faU3LOHlPb",
+   "created_at": "2026-12-08T04:14:36.895Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-09T00:30:00Z",
+   "video": "paste-homework",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2cf38a9468a85d0ec1397c9a54c18a06ab85ae16/brand/social/unspool-ad-paste-homework.mp4",
+   "caption": "the laziest way to actually understand your homework: paste it, get short reels 😴\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#studytips #study #college #collegehacks",
+   "title": "the laziest way to actually understand your homework 😴",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: product-demo)",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "OToDxNrGwYqdzsPrbeNP",
+   "created_at": "2026-12-08T04:14:37.440Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-09T03:30:00Z",
+   "video": "rise-and-fall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d2e5d1f306b1987cd2fa1a2c30bf68f5321c2749/brand/social/unspool-ad-rise-and-fall.mp4",
+   "caption": "Blockbuster could have bought Netflix for $50 million. it said no 💀\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=facebook\n\n#blockbuster #netflix #business #history #funfacts",
+   "title": "Blockbuster could've bought Netflix for $50M 💀",
+   "tags": [
+    "blockbuster",
+    "netflix",
+    "business",
+    "history",
+    "funfacts"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "g7L4eIhL7GRK8TyzJRqo",
+   "created_at": "2026-12-08T04:14:39.221Z"
   }
  ],
  "comments": {
@@ -5412,26 +6190,26 @@
   },
   "2026-12-07": {
    "tiktok": {
-    "followers": 15,
-    "total_views": 15581,
+    "followers": 16,
+    "total_views": 16547,
     "total_likes": 513,
     "posts": 35
    },
    "instagram": {
-    "followers": 11,
+    "followers": 12,
     "total_views": null,
-    "total_likes": 110,
-    "posts": 22
+    "total_likes": 129,
+    "posts": 24
    },
    "youtube": {
     "followers": 4,
-    "total_views": 2023,
+    "total_views": 2024,
     "total_likes": 15,
-    "posts": 11
+    "posts": 12
    },
    "facebook": {
     "followers": 0,
-    "total_views": 959,
+    "total_views": 1048,
     "total_likes": null,
     "posts": null
    }
@@ -5997,6 +6775,30 @@
   {
    "at": "2026-12-07T23:56:51.497Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-08T01:10:43.112Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-08T04:13:51.317Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-08T04:13:52.110Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-08T04:14:06.338Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-08T04:14:16.445Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-08T04:14:23.559Z",
+   "command": "nightly"
   }
  ],
  "manual_matches": {
@@ -7015,7 +7817,7 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-07T18:12:25.822Z",
+  "at": "2026-12-08T04:14:16.447Z",
   "tested": 6,
   "untested": 63,
   "top": [
@@ -7465,6 +8267,19 @@
    "decision": "spam guard: cancelled 1 scheduled youtube post(s) on 2026-12-07 to stay at 3 that day (slime-asmr)",
    "why": "the guard is on until 2026-12-10T23:57:00.782Z; queued ads among them wait in the queue",
    "needs_owner": true
+  },
+  {
+   "at": "2026-12-08T04:20:00Z",
+   "kind": "rule",
+   "decision": "held 5 ads out of every plan (config.hold_ads): what-if-every-scroll, spool-skit, which-outfit, ap-five-club, why-tiktok-sticks",
+   "why": "today's research found reuse, copying, comment-bait or safety problems in each; the owner can release any of them",
+   "needs_owner": true
+  },
+  {
+   "at": "2026-12-08T04:14:39.223Z",
+   "kind": "plan",
+   "decision": "planned 2026-12-08 at the end of 2026-12-07",
+   "why": "tiktok: left out product-demo; instagram: left out trend-explainer; youtube: left out product-demo; facebook: no format left out"
   }
  ],
  "breakouts": [
@@ -7636,6 +8451,35 @@
     "facebook": {
      "followers": 0,
      "total_views": 959,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-08T04:14:16.323Z",
+   "snap": {
+    "tiktok": {
+     "followers": 16,
+     "total_views": 16547,
+     "total_likes": 513,
+     "posts": 35
+    },
+    "instagram": {
+     "followers": 12,
+     "total_views": null,
+     "total_likes": 129,
+     "posts": 24
+    },
+    "youtube": {
+     "followers": 4,
+     "total_views": 2024,
+     "total_likes": 15,
+     "posts": 12
+    },
+    "facebook": {
+     "followers": 0,
+     "total_views": 1048,
      "total_likes": null,
      "posts": null
     }

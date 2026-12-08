@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T18:12:25.822Z",
+ "generated_at": "2026-12-08T04:14:16.447Z",
  "baseline": "each account's own average across all its posts",
  "baselines": {
   "tiktok": {
@@ -519,47 +519,49 @@
  "formats_by_platform": {
   "tiktok": {
    "story-series": {
-    "posts": 5,
+    "posts": 6,
     "ads": [
      "the-essay-part-3b (24h)",
-     "the-text-part-3 (6h)",
+     "the-text-part-3 (24h)",
+     "the-text-part-1 (6h)",
      "the-text-part-2-slap (by hand)",
      "life-of-a-textbook (by hand)",
      "addicted-to-studying (by hand)"
     ],
-    "score": 0.979,
+    "score": 0.92,
     "median_views": 412
    },
    "trend-explainer": {
     "posts": 7,
     "ads": [
      "future-girl-recall (24h)",
-     "teen-sleep-clock (6h)",
+     "teen-sleep-clock (24h)",
      "uranus (6h)",
      "hypergamy (by hand)",
      "hypergamy (by hand)",
      "hypergamy (by hand)",
      "hypergamy (by hand)"
     ],
-    "score": 0.752,
-    "median_views": 289
+    "score": 0.748,
+    "median_views": 295
    },
    "direct-pitch": {
     "posts": 2,
     "ads": [
-     "first-day-at-unspool--hook-one-reel-38 (6h)",
+     "first-day-at-unspool--hook-one-reel-38 (24h)",
      "good-better-best (6h)"
     ],
-    "score": 0.89,
-    "median_views": 262
+    "score": 0.414,
+    "median_views": 269
    },
    "product-demo": {
-    "posts": 1,
+    "posts": 2,
     "ads": [
-     "every-students-problem (6h)"
+     "every-students-problem (24h)",
+     "pdf-to-reels--hook-what-412-looks-like-2 (6h)"
     ],
-    "score": 0.43,
-    "median_views": 163
+    "score": 0.243,
+    "median_views": 195
    },
    "relatable-rant": {
     "posts": 2,
@@ -573,32 +575,34 @@
   },
   "youtube": {
    "story-series": {
-    "posts": 3,
+    "posts": 4,
     "ads": [
      "the-essay-part-3b (24h)",
-     "the-text-part-3 (6h)",
+     "the-text-part-3 (24h)",
+     "the-text-part-1 (6h)",
      "the-text-part-2-slap (by hand)"
     ],
-    "score": 0.847,
-    "median_views": 1112
+    "score": 0.655,
+    "median_views": 1156
    },
    "trend-explainer": {
     "posts": 3,
     "ads": [
      "future-girl-recall (24h)",
-     "teen-sleep-clock (6h)",
+     "teen-sleep-clock (24h)",
      "hypergamy (6h)"
     ],
-    "score": 0.585,
+    "score": 0.589,
     "median_views": 1236
    },
    "product-demo": {
-    "posts": 1,
+    "posts": 2,
     "ads": [
-     "every-students-problem (6h)"
+     "every-students-problem (24h)",
+     "pdf-to-reels--hook-what-412-looks-like-2 (6h)"
     ],
-    "score": 0.382,
-    "median_views": 885
+    "score": 0.246,
+    "median_views": 913
    },
    "direct-pitch": {
     "posts": 1,
@@ -607,34 +611,43 @@
     ],
     "score": 1.155,
     "median_views": 1137
+   },
+   "relatable-rant": {
+    "posts": 1,
+    "ads": [
+     "highlight-the-important-parts (6h)"
+    ],
+    "score": 0.087,
+    "median_views": 0
    }
   },
   "instagram": {
    "story-series": {
-    "posts": 2,
+    "posts": 3,
     "ads": [
      "the-essay-part-3b (24h)",
-     "the-text-part-3 (6h)"
+     "the-text-part-3 (24h)",
+     "the-text-part-1 (6h)"
     ],
-    "score": 2.739,
-    "median_views": 1899
+    "score": 2.345,
+    "median_views": 1807
    },
    "trend-explainer": {
     "posts": 2,
     "ads": [
      "future-girl-recall (24h)",
-     "teen-sleep-clock (6h)"
+     "teen-sleep-clock (24h)"
     ],
-    "score": 0.373,
-    "median_views": 168
+    "score": 0.384,
+    "median_views": 180
    },
    "product-demo": {
     "posts": 1,
     "ads": [
-     "every-students-problem (6h)"
+     "every-students-problem (24h)"
     ],
-    "score": 0.415,
-    "median_views": 151
+    "score": 0.429,
+    "median_views": 153
    },
    "direct-pitch": {
     "posts": 3,
@@ -647,12 +660,13 @@
     "median_views": 231
    },
    "relatable-rant": {
-    "posts": 1,
+    "posts": 2,
     "ads": [
+     "highlight-the-important-parts (6h)",
      "why-do-you-suck-at-tests (by hand)"
     ],
-    "score": 0.36,
-    "median_views": 126
+    "score": 0.299,
+    "median_views": 197
    }
   },
   "facebook": {
@@ -666,21 +680,22 @@
     "median_views": 51
    },
    "story-series": {
-    "posts": 2,
+    "posts": 3,
     "ads": [
-     "the-text-part-3 (6h)",
-     "the-essay-part-3b (6h)"
+     "the-text-part-3 (24h)",
+     "the-essay-part-3b (24h)",
+     "the-text-part-1 (6h)"
     ],
-    "score": 2.473,
-    "median_views": 214
+    "score": 1.897,
+    "median_views": 188
    },
    "product-demo": {
     "posts": 1,
     "ads": [
-     "every-students-problem (6h)"
+     "every-students-problem (24h)"
     ],
-    "score": 3.357,
-    "median_views": 96
+    "score": 3.168,
+    "median_views": 121
    },
    "direct-pitch": {
     "posts": 1,
@@ -689,6 +704,14 @@
     ],
     "score": 1.219,
     "median_views": 232
+   },
+   "relatable-rant": {
+    "posts": 1,
+    "ads": [
+     "highlight-the-important-parts (6h)"
+    ],
+    "score": 0.498,
+    "median_views": 45
    }
   }
  },
@@ -856,7 +879,7 @@
    "parent": "the-text-part-2",
    "change": "hook",
    "hook": "Your best friend since 2nd grade... with YOUR notes",
-   "posts": 1,
+   "posts": 0,
    "scored": 0
   },
   {
@@ -960,7 +983,7 @@
    "parent": "hypergamy",
    "change": "hook",
    "hook": "Hypergamy, explained in 15 seconds",
-   "posts": 3,
+   "posts": 0,
    "scored": 0
   },
   {
@@ -976,7 +999,7 @@
    "parent": "pdf-to-reels",
    "change": "hook",
    "hook": "POV: your 412-page textbook, as reels",
-   "posts": 1,
+   "posts": 0,
    "scored": 0
   },
   {
@@ -1151,13 +1174,12 @@
    "spam_guard": {
     "usual_views": 412,
     "watching": true,
-    "zero_at_6h": 1,
-    "last3_at_24h": [
-     295,
-     78
-    ],
+    "held_max": 21,
+    "zero_at_6h": 0,
+    "last3_at_6h": [],
+    "last3_at_24h": [],
     "tripped": false,
-    "on_until": null
+    "on_until": "2026-12-10T19:26:09.632Z"
    }
   },
   "instagram": {
@@ -1172,10 +1194,17 @@
    "spam_guard": {
     "usual_views": 147,
     "watching": true,
+    "held_max": 10,
     "zero_at_6h": 0,
+    "last3_at_6h": [
+     197,
+     1410,
+     844
+    ],
     "last3_at_24h": [
-     154,
-     1807
+     1950,
+     180,
+     153
     ],
     "tripped": false,
     "on_until": null
@@ -1193,13 +1222,12 @@
    "spam_guard": {
     "usual_views": 1084,
     "watching": true,
+    "held_max": 54,
     "zero_at_6h": 0,
-    "last3_at_24h": [
-     1236,
-     1220
-    ],
+    "last3_at_6h": [],
+    "last3_at_24h": [],
     "tripped": false,
-    "on_until": null
+    "on_until": "2026-12-10T23:57:00.782Z"
    }
   },
   "facebook": {
@@ -1214,10 +1242,17 @@
    "spam_guard": {
     "usual_views": 7,
     "watching": false,
+    "held_max": 10,
     "zero_at_6h": 0,
+    "last3_at_6h": [
+     45,
+     127,
+     232
+    ],
     "last3_at_24h": [
-     51,
-     29
+     188,
+     217,
+     121
     ],
     "tripped": false,
     "on_until": null

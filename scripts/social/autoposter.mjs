@@ -11,6 +11,8 @@
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
 //                          descriptions with the post's code (/go?utm_source=youtube-<code>)
 //   cancel --id ID --why W cancel one of our scheduled posts (kept in the log as "deleted")
+//   nightly [--dry] [--date D]   end of day: plan tomorrow from today's results (formats weak in the last 36 h left out,
+//                          story slots kept) and write social/plans/<date>.md
 //   replan [--dry] [--platforms a,b]   midday change of plan: later posts in formats doing badly today are swapped
 //                          for other ads in the same slots; breakouts take the next untested/experiment slot
 //   retag [--dry] [--platforms a,b]   re-create scheduled posts whose ad now has topic_tags, with those tags
@@ -747,6 +749,8 @@ function trendAdOk(tj, t) {
 async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
   const tj = readJson(TREND_ADS, { ads: [] });
   const held = new Set((tj.ads || []).filter((t) => !trendAdOk(tj, t)).map((t) => t.ad));
+  // config.hold_ads: ads kept out of every plan until taken off the list (each entry has its reason)
+  for (const h of log.config.hold_ads || []) held.add(h.ad);
   const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !notElevenLabs(a) && !held.has(a.id));
   const cfg = log.config;
   const date = opts.date || args.date || tzParts(new Date()).date;
@@ -1392,7 +1396,8 @@ function cmdRank(log, ads) {
 function runway(log, ads) {
   const rk = readJson(RANKING, null);
   const retired = new Set((rk?.tested || []).filter((r) => r.tier === "retired").map((r) => r.ad));
-  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !VOICELESS.has(a.voice) && !notElevenLabs(a));
+  const holds = new Set((log.config.hold_ads || []).map((h) => h.ad));
+  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !holds.has(a.id) && !VOICELESS.has(a.voice) && !notElevenLabs(a));
   const vs = (readJson(VARIANTS, { variants: [] }).variants || []).filter((v) => ["ready", "winner"].includes(v.status) && v.verified?.ok);
   const out = {};
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
@@ -2137,6 +2142,56 @@ function formatHealth(log, ranking, platform, ads, weak) {
   }
   return out;
 }
+// ---------- end of day: plan tomorrow from today's results ----------
+// The owner, 2026-12-08: "at the end of everyday plan out tomorrows content with data from the past day". Run after
+// sync, collect, snapshot and rank. For each platform, a format scoring under weak_score over its posts in the last
+// 36 h (formatHealth, the same test the midday replan uses) is left out of tomorrow's plan, except the formats that
+// fill that platform's story slots (the owner's lineups). Then tomorrow is planned as usual (no reposts, spam guard,
+// lineups) and social/plans/<date>.md says what today's numbers were and what that changed.
+//   node scripts/social/autoposter.mjs nightly [--dry] [--date YYYY-MM-DD]
+async function cmdNightly(log, bank, allAds, ranking) {
+  const cfg = log.config;
+  const weak = cfg.weak_score || 0.7;
+  const today = tzParts(new Date()).date;
+  const date = args.date || new Date(Date.parse(today + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
+  const dry = Boolean(args.dry);
+  const avoid = {};
+  const notes = {};
+  for (const [platform, pc] of Object.entries(cfg.platforms)) {
+    if (!pc.enabled) continue;
+    const health = formatHealth(log, ranking, platform, allAds, weak);
+    const storyFmts = new Set(pc.lineup?.story_formats || ["story-series"]);
+    const weakFmts = Object.entries(health).filter(([f, h]) => h.weak && !storyFmts.has(f)).map(([f]) => f);
+    avoid[platform] = new Set(weakFmts);
+    notes[platform] = { health, left_out: weakFmts, protected: [...storyFmts], per_day: pc.per_day, guard_until: guardOn(pc) ? pc.spam_guard_until : null };
+  }
+  const results = await cmdPlan(log, bank, allAds, ranking, { date, dry, avoid });
+  const fmtOf = (id) => allAds.find((a) => a.id === id)?.format || "?";
+  const lines = [`# Plan for ${date}`, "", `Made ${nowIso()} from today's results (${today}, posts from the last 36 h; 1.0x = the account's average).${dry ? " DRY RUN: nothing scheduled." : ""}`, ""];
+  for (const [platform, n] of Object.entries(notes)) {
+    const picks = results.filter((r) => r.platform === platform && r.video);
+    lines.push(`## ${platform}`, "");
+    lines.push(`- Posts: ${picks.length} planned (${n.per_day} a day${n.guard_until ? `, spam guard on until ${n.guard_until}` : ""}).`);
+    const h = Object.entries(n.health).sort((a, b) => b[1].score - a[1].score).map(([f, x]) => `${f} ${x.score}x${x.weak ? " (weak)" : ""}`);
+    lines.push(`- Formats: ${h.length ? h.join(", ") : "no readings yet"}.`);
+    lines.push(`- Left out tomorrow: ${n.left_out.length ? n.left_out.map((f) => `${f} (${n.health[f].evidence})`).join("; ") : "nothing"}. Story slots keep ${n.protected.join(", ")}.`);
+    for (const r of results.filter((x) => x.platform === platform && (x.short || x.skipped))) lines.push(`- ${r.short || r.skipped}`);
+    for (const r of picks) lines.push(`  - ${r.slot || ""} ${r.variant_id || r.video} [${r.format || fmtOf(r.video)}] ${r.bucket || ""}${r.pool ? ` (${r.pool})` : ""}`);
+    lines.push("");
+  }
+  const holds = cfg.hold_ads || [];
+  if (holds.length) lines.push("## Held out of every plan", "", ...holds.map((x) => `- ${x.ad}: ${x.why}`), "");
+  const rw = runway(log, allAds);
+  lines.push("## New ads left (no reposts)", "", ...Object.entries(rw).filter(([, x]) => x.enabled).map(([pl, x]) => `- ${pl}: ${x.fresh_ads} = ${x.days_of_fresh} days at ${x.per_day}/day`), "");
+  if (!dry) {
+    mkdirSync(path.join(ROOT, "social/plans"), { recursive: true });
+    writeFileSync(path.join(ROOT, `social/plans/${date}.md`), lines.join("\n"));
+    (log.decisions ||= []).push({ at: nowIso(), kind: "plan", decision: `planned ${date} at the end of ${today}`, why: Object.entries(notes).map(([pl, n]) => `${pl}: ${n.left_out.length ? `left out ${n.left_out.join(", ")}` : "no format left out"}`).join("; ") });
+  }
+  console.log(lines.join("\n"));
+  return results;
+}
+
 async function cmdReplan(log, bank, allAds, ranking) {
   const cfg = log.config;
   const dry = Boolean(args.dry);
@@ -2407,6 +2462,7 @@ async function main() {
     case "sync": await cmdSync(log); break;
     case "cancel": await cmdCancel(log); break;
     case "replan": run.result = await cmdReplan(log, bank, ads, readJson(RANKING, null)); if (args.dry) return; break;
+    case "nightly": run.result = await cmdNightly(log, bank, ads, readJson(RANKING, null)); if (args.dry) return; break;
     case "retag": await cmdRetag(log, ads); if (args.dry) return; break;
     case "refile": await cmdRefile(log, ads); if (args.dry) return; break;
     case "relabel": await cmdRelabel(log, ads); if (args.dry) return; break;
