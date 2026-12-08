@@ -4,9 +4,9 @@
  "voice_id": "QlCjkPJUp6HlitA0KpSD",
  "voice_name": "Teke - Documentary Narrator",
  "model": "eleven_v4",
- "characters": 350,
- "made_at": "2026-12-06T15:55:20+00:00",
- "text": "You can cram for six hours, and still forget it all by Friday. Here's why. Cramming loads everything in at once. But without review, it fades fast. Day after day. Short reviews, spread over a few days, keep it from fading. That's Unspool. Your notes as short reels you can review in minutes, with a quiz in every one. Try it free, at unspool dot c c.",
+ "characters": 362,
+ "made_at": "2026-12-08T17:24:32+00:00",
+ "text": "You can cram for six hours, and still forget it all by Friday. Here's why. Cramming loads everything in at once. But without review, it fades fast. Day after day. Short reviews, spread over a few days, keep it from fading. That's Unspool. Take a picture of your notes and turn it into reels and quizzes you can review in minutes. Try it free, at unspool dot c c.",
  "words": [
   {
    "text": "You",
@@ -34,19 +34,19 @@
   },
   {
    "text": "six",
-   "start": 1.04,
+   "start": 0.96,
    "end": 1.2,
    "type": "word"
   },
   {
    "text": "hours,",
    "start": 1.28,
-   "end": 1.8,
+   "end": 1.84,
    "type": "word"
   },
   {
    "text": "and",
-   "start": 1.84,
+   "start": 1.92,
    "end": 2.0,
    "type": "word"
   },
@@ -106,308 +106,320 @@
   },
   {
    "text": "loads",
-   "start": 5.56,
-   "end": 5.76,
+   "start": 5.44,
+   "end": 5.84,
    "type": "word"
   },
   {
    "text": "everything",
-   "start": 6.0,
-   "end": 6.24,
+   "start": 6.08,
+   "end": 6.32,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 6.32,
-   "end": 6.4,
+   "start": 6.4,
+   "end": 6.48,
    "type": "word"
   },
   {
    "text": "at",
-   "start": 6.48,
-   "end": 6.56,
+   "start": 6.56,
+   "end": 6.64,
    "type": "word"
   },
   {
    "text": "once.",
-   "start": 6.64,
-   "end": 7.28,
+   "start": 6.72,
+   "end": 7.44,
    "type": "word"
   },
   {
    "text": "But",
-   "start": 7.4,
-   "end": 7.52,
+   "start": 7.56,
+   "end": 7.68,
    "type": "word"
   },
   {
    "text": "without",
-   "start": 7.68,
-   "end": 7.84,
+   "start": 7.76,
+   "end": 8.0,
    "type": "word"
   },
   {
    "text": "review,",
-   "start": 8.08,
-   "end": 8.56,
-   "type": "word"
-  },
-  {
-   "text": "it",
-   "start": 8.64,
+   "start": 8.24,
    "end": 8.72,
    "type": "word"
   },
   {
-   "text": "fades",
+   "text": "it",
    "start": 8.8,
-   "end": 9.04,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "fades",
+   "start": 8.96,
+   "end": 9.2,
    "type": "word"
   },
   {
    "text": "fast.",
-   "start": 9.12,
-   "end": 9.84,
+   "start": 9.28,
+   "end": 10.08,
    "type": "word"
   },
   {
    "text": "Day",
-   "start": 10.0,
-   "end": 10.16,
+   "start": 10.24,
+   "end": 10.4,
    "type": "word"
   },
   {
    "text": "after",
-   "start": 10.32,
-   "end": 10.56,
+   "start": 10.56,
+   "end": 10.8,
    "type": "word"
   },
   {
    "text": "day.",
-   "start": 10.72,
-   "end": 11.44,
-   "type": "word"
-  },
-  {
-   "text": "Short",
-   "start": 11.56,
+   "start": 10.96,
    "end": 11.68,
    "type": "word"
   },
   {
-   "text": "reviews,",
-   "start": 11.76,
-   "end": 12.4,
+   "text": "Short",
+   "start": 11.8,
+   "end": 11.92,
    "type": "word"
   },
   {
-   "text": "spread",
-   "start": 12.52,
+   "text": "reviews,",
+   "start": 12.0,
    "end": 12.64,
    "type": "word"
   },
   {
-   "text": "over",
+   "text": "spread",
    "start": 12.76,
    "end": 12.88,
    "type": "word"
   },
   {
-   "text": "a",
+   "text": "over",
    "start": 12.96,
-   "end": 13.04,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 13.28,
+   "end": 13.333,
    "type": "word"
   },
   {
    "text": "few",
-   "start": 13.12,
-   "end": 13.2,
+   "start": 13.387,
+   "end": 13.44,
    "type": "word"
   },
   {
    "text": "days,",
-   "start": 13.28,
-   "end": 13.76,
+   "start": 13.52,
+   "end": 14.0,
    "type": "word"
   },
   {
    "text": "keep",
-   "start": 13.84,
-   "end": 13.92,
+   "start": 14.08,
+   "end": 14.16,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 14.0,
-   "end": 14.08,
+   "start": 14.24,
+   "end": 14.32,
    "type": "word"
   },
   {
    "text": "from",
-   "start": 14.16,
-   "end": 14.24,
+   "start": 14.44,
+   "end": 14.56,
    "type": "word"
   },
   {
    "text": "fading.",
-   "start": 14.32,
-   "end": 15.04,
-   "type": "word"
-  },
-  {
-   "text": "That's",
-   "start": 15.16,
+   "start": 14.693,
    "end": 15.36,
    "type": "word"
   },
   {
+   "text": "That's",
+   "start": 15.48,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
    "text": "Unspool.",
-   "start": 15.44,
-   "end": 16.4,
+   "start": 15.84,
+   "end": 16.72,
    "type": "word"
   },
   {
-   "text": "Your",
-   "start": 16.48,
-   "end": 16.56,
-   "type": "word"
-  },
-  {
-   "text": "notes",
-   "start": 16.64,
+   "text": "Take",
+   "start": 16.8,
    "end": 16.88,
    "type": "word"
   },
   {
-   "text": "as",
-   "start": 16.96,
-   "end": 17.12,
+   "text": "a",
+   "start": 16.92,
+   "end": 16.96,
    "type": "word"
   },
   {
-   "text": "short",
-   "start": 17.24,
+   "text": "picture",
+   "start": 17.04,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 17.32,
    "end": 17.36,
    "type": "word"
   },
   {
-   "text": "reels",
+   "text": "your",
    "start": 17.44,
-   "end": 17.76,
+   "end": 17.52,
    "type": "word"
   },
   {
-   "text": "you",
-   "start": 17.8,
-   "end": 17.84,
+   "text": "notes",
+   "start": 17.72,
+   "end": 17.92,
    "type": "word"
   },
   {
-   "text": "can",
-   "start": 17.92,
-   "end": 18.0,
+   "text": "and",
+   "start": 18.0,
+   "end": 18.08,
    "type": "word"
   },
   {
-   "text": "review",
-   "start": 18.2,
-   "end": 18.4,
-   "type": "word"
-  },
-  {
-   "text": "in",
-   "start": 18.52,
-   "end": 18.64,
-   "type": "word"
-  },
-  {
-   "text": "minutes,",
-   "start": 18.84,
-   "end": 19.2,
-   "type": "word"
-  },
-  {
-   "text": "with",
-   "start": 19.24,
-   "end": 19.28,
-   "type": "word"
-  },
-  {
-   "text": "a",
-   "start": 19.36,
-   "end": 19.44,
-   "type": "word"
-  },
-  {
-   "text": "quiz",
-   "start": 19.6,
-   "end": 19.76,
-   "type": "word"
-  },
-  {
-   "text": "in",
-   "start": 19.84,
-   "end": 19.92,
-   "type": "word"
-  },
-  {
-   "text": "every",
-   "start": 20.0,
-   "end": 20.24,
-   "type": "word"
-  },
-  {
-   "text": "one.",
-   "start": 20.32,
-   "end": 20.72,
-   "type": "word"
-  },
-  {
-   "text": "Try",
-   "start": 20.84,
-   "end": 20.96,
+   "text": "turn",
+   "start": 18.16,
+   "end": 18.24,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 21.04,
-   "end": 21.12,
+   "start": 18.32,
+   "end": 18.36,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 18.4,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 18.72,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 19.04,
+   "end": 19.12,
+   "type": "word"
+  },
+  {
+   "text": "quizzes",
+   "start": 19.2,
+   "end": 19.6,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 19.64,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 19.76,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "review",
+   "start": 20.04,
+   "end": 20.24,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 20.32,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "minutes.",
+   "start": 20.72,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 21.32,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 21.52,
+   "end": 21.6,
    "type": "word"
   },
   {
    "text": "free,",
-   "start": 21.24,
-   "end": 21.52,
+   "start": 21.72,
+   "end": 22.08,
    "type": "word"
   },
   {
    "text": "at",
-   "start": 21.6,
-   "end": 21.68,
-   "type": "word"
-  },
-  {
-   "text": "unspool",
-   "start": 21.76,
+   "start": 22.16,
    "end": 22.24,
    "type": "word"
   },
   {
+   "text": "unspool",
+   "start": 22.36,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
    "text": "dot",
-   "start": 22.32,
-   "end": 22.4,
+   "start": 22.88,
+   "end": 22.96,
    "type": "word"
   },
   {
    "text": "c",
-   "start": 22.56,
-   "end": 22.72,
+   "start": 23.12,
+   "end": 23.28,
    "type": "word"
   },
   {
    "text": "c.",
-   "start": 22.84,
-   "end": 23.2,
+   "start": 23.4,
+   "end": 23.76,
    "type": "word"
   }
  ]

@@ -1,5 +1,5 @@
 {
- "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-08); was Kokoro",
  "lead": 0.15,
  "tail": 0,
  "gap": 0.1,
@@ -37,9 +37,9 @@
   ],
   [
    "reels",
-   "Turn any document into reels, with Unspool.",
+   "With Unspool, take a picture of your notes and turn it into reels and quizzes.",
    0.6,
-   "Turn any document into reels with Unspool."
+   "With Unspool, take a picture of your notes and turn it into reels and quizzes."
   ],
   [
    "cta",
@@ -59,5 +59,7 @@
  "engine": "files",
  "files_tempo": 1.15,
  "files_tempo_why": "1.15x (rule 6 maximum) so \"you just learned that in fifteen seconds\" lands at about 15 s",
- "kokoro_voice_was": "am_michael"
+ "kokoro_voice_was": "am_michael",
+ "snap_shot": "reels",
+ "snap_y": 920
 }

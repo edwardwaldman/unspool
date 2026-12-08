@@ -4,19 +4,19 @@
  "voice_id": "QlCjkPJUp6HlitA0KpSD",
  "voice_name": "Teke - Documentary Narrator",
  "model": "eleven_v4",
- "characters": 412,
- "made_at": "2026-12-06T15:51:28+00:00",
- "text": "You can pull an all-nighter, and still blank on the test. Here's why. Everything you study lands in short-term storage first. Then, while you sleep, your brain saves it for the long term. Skip the sleep, and a lot of it never gets saved. So study earlier, in short bursts, and quiz yourself. That's Unspool. Your notes as short reels with quizzes, so you're done before midnight. Try it free, at unspool dot c c.",
+ "characters": 437,
+ "made_at": "2026-12-08T17:20:10+00:00",
+ "text": "You can pull an all-nighter, and still blank on the test. Here's why. Everything you study lands in short-term storage first. Then, while you sleep, your brain saves it for the long term. Skip the sleep, and a lot of it never gets saved. So study earlier, in short bursts, and quiz yourself. That's Unspool. Take a picture of your notes and turn it into reels and quizzes, so you're done before midnight. Try it free, at unspool dot c c.",
  "words": [
   {
    "text": "You",
    "start": 0.0,
-   "end": 0.08,
+   "end": 0.16,
    "type": "word"
   },
   {
    "text": "can",
-   "start": 0.16,
+   "start": 0.2,
    "end": 0.24,
    "type": "word"
   },
@@ -28,13 +28,13 @@
   },
   {
    "text": "an",
-   "start": 0.56,
-   "end": 0.64,
+   "start": 0.6,
+   "end": 0.72,
    "type": "word"
   },
   {
    "text": "all-nighter,",
-   "start": 0.72,
+   "start": 0.84,
    "end": 1.52,
    "type": "word"
   },
@@ -47,415 +47,451 @@
   {
    "text": "still",
    "start": 1.76,
-   "end": 2.08,
+   "end": 2.0,
    "type": "word"
   },
   {
    "text": "blank",
-   "start": 2.32,
-   "end": 2.64,
+   "start": 2.16,
+   "end": 2.48,
    "type": "word"
   },
   {
    "text": "on",
-   "start": 2.68,
-   "end": 2.72,
+   "start": 2.52,
+   "end": 2.56,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 2.8,
-   "end": 2.84,
+   "start": 2.64,
+   "end": 2.72,
    "type": "word"
   },
   {
    "text": "test.",
-   "start": 2.88,
-   "end": 3.44,
+   "start": 2.8,
+   "end": 3.36,
    "type": "word"
   },
   {
    "text": "Here's",
-   "start": 3.76,
-   "end": 3.92,
+   "start": 3.52,
+   "end": 3.76,
    "type": "word"
   },
   {
    "text": "why.",
-   "start": 4.0,
+   "start": 3.92,
    "end": 4.32,
    "type": "word"
   },
   {
    "text": "Everything",
-   "start": 4.72,
-   "end": 5.12,
+   "start": 4.56,
+   "end": 4.88,
    "type": "word"
   },
   {
    "text": "you",
-   "start": 5.2,
-   "end": 5.28,
+   "start": 4.96,
+   "end": 5.04,
    "type": "word"
   },
   {
    "text": "study",
-   "start": 5.48,
-   "end": 5.68,
+   "start": 5.12,
+   "end": 5.44,
    "type": "word"
   },
   {
    "text": "lands",
-   "start": 5.76,
-   "end": 6.0,
+   "start": 5.52,
+   "end": 5.76,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 6.04,
-   "end": 6.08,
+   "start": 5.84,
+   "end": 5.92,
    "type": "word"
   },
   {
    "text": "short-term",
-   "start": 6.24,
-   "end": 6.72,
+   "start": 6.0,
+   "end": 6.4,
    "type": "word"
   },
   {
    "text": "storage",
-   "start": 6.8,
-   "end": 7.2,
+   "start": 6.48,
+   "end": 6.88,
    "type": "word"
   },
   {
    "text": "first.",
-   "start": 7.28,
-   "end": 7.92,
+   "start": 6.96,
+   "end": 7.76,
    "type": "word"
   },
   {
    "text": "Then,",
-   "start": 8.08,
-   "end": 8.48,
+   "start": 7.92,
+   "end": 8.24,
    "type": "word"
   },
   {
    "text": "while",
-   "start": 8.56,
-   "end": 8.64,
+   "start": 8.32,
+   "end": 8.4,
    "type": "word"
   },
   {
    "text": "you",
-   "start": 8.72,
-   "end": 8.8,
+   "start": 8.48,
+   "end": 8.56,
    "type": "word"
   },
   {
    "text": "sleep,",
-   "start": 8.88,
-   "end": 9.44,
+   "start": 8.64,
+   "end": 9.2,
    "type": "word"
   },
   {
    "text": "your",
-   "start": 9.52,
-   "end": 9.6,
+   "start": 9.28,
+   "end": 9.36,
    "type": "word"
   },
   {
    "text": "brain",
-   "start": 9.68,
-   "end": 9.92,
+   "start": 9.52,
+   "end": 9.68,
    "type": "word"
   },
   {
    "text": "saves",
-   "start": 10.0,
-   "end": 10.32,
+   "start": 9.72,
+   "end": 10.0,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 10.4,
-   "end": 10.48,
+   "start": 10.08,
+   "end": 10.16,
    "type": "word"
   },
   {
    "text": "for",
-   "start": 10.52,
-   "end": 10.56,
+   "start": 10.2,
+   "end": 10.24,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 10.6,
-   "end": 10.64,
+   "start": 10.32,
+   "end": 10.4,
    "type": "word"
   },
   {
    "text": "long",
-   "start": 10.72,
-   "end": 10.88,
+   "start": 10.48,
+   "end": 10.56,
    "type": "word"
   },
   {
    "text": "term.",
-   "start": 10.96,
-   "end": 11.28,
+   "start": 10.64,
+   "end": 11.2,
    "type": "word"
   },
   {
    "text": "Skip",
-   "start": 11.6,
-   "end": 11.84,
+   "start": 11.28,
+   "end": 11.52,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 11.88,
-   "end": 11.92,
+   "start": 11.56,
+   "end": 11.6,
    "type": "word"
   },
   {
    "text": "sleep,",
-   "start": 12.0,
-   "end": 12.56,
+   "start": 11.68,
+   "end": 12.16,
    "type": "word"
   },
   {
    "text": "and",
-   "start": 12.6,
-   "end": 12.64,
+   "start": 12.2,
+   "end": 12.24,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 12.72,
-   "end": 12.8,
+   "start": 12.32,
+   "end": 12.4,
    "type": "word"
   },
   {
    "text": "lot",
-   "start": 12.88,
-   "end": 13.04,
+   "start": 12.48,
+   "end": 12.64,
    "type": "word"
   },
   {
    "text": "of",
-   "start": 13.08,
-   "end": 13.12,
+   "start": 12.68,
+   "end": 12.72,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 13.2,
-   "end": 13.36,
+   "start": 12.8,
+   "end": 12.96,
    "type": "word"
   },
   {
    "text": "never",
-   "start": 13.52,
-   "end": 13.76,
+   "start": 13.04,
+   "end": 13.28,
    "type": "word"
   },
   {
    "text": "gets",
-   "start": 13.88,
-   "end": 14.0,
+   "start": 13.36,
+   "end": 13.52,
    "type": "word"
   },
   {
    "text": "saved.",
-   "start": 14.2,
-   "end": 14.72,
+   "start": 13.6,
+   "end": 14.32,
    "type": "word"
   },
   {
    "text": "So",
-   "start": 14.8,
-   "end": 14.88,
+   "start": 14.36,
+   "end": 14.4,
    "type": "word"
   },
   {
    "text": "study",
-   "start": 15.04,
-   "end": 15.36,
+   "start": 14.48,
+   "end": 14.8,
    "type": "word"
   },
   {
    "text": "earlier,",
-   "start": 15.44,
-   "end": 16.0,
+   "start": 14.88,
+   "end": 15.44,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 16.04,
-   "end": 16.08,
+   "start": 15.48,
+   "end": 15.52,
    "type": "word"
   },
   {
    "text": "short",
-   "start": 16.24,
-   "end": 16.48,
+   "start": 15.68,
+   "end": 15.84,
    "type": "word"
   },
   {
    "text": "bursts,",
-   "start": 16.6,
-   "end": 17.04,
+   "start": 16.0,
+   "end": 16.48,
    "type": "word"
   },
   {
    "text": "and",
-   "start": 17.08,
-   "end": 17.12,
+   "start": 16.52,
+   "end": 16.56,
    "type": "word"
   },
   {
    "text": "quiz",
-   "start": 17.2,
-   "end": 17.44,
+   "start": 16.72,
+   "end": 16.88,
    "type": "word"
   },
   {
    "text": "yourself.",
-   "start": 17.52,
-   "end": 18.08,
+   "start": 16.96,
+   "end": 17.68,
    "type": "word"
   },
   {
    "text": "That's",
-   "start": 18.24,
-   "end": 18.48,
+   "start": 17.8,
+   "end": 18.0,
    "type": "word"
   },
   {
    "text": "Unspool.",
-   "start": 18.56,
-   "end": 19.36,
+   "start": 18.08,
+   "end": 18.88,
    "type": "word"
   },
   {
-   "text": "Your",
-   "start": 19.44,
+   "text": "Take",
+   "start": 18.96,
+   "end": 19.04,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 19.12,
+   "end": 19.16,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 19.2,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 19.48,
    "end": 19.52,
    "type": "word"
   },
   {
-   "text": "notes",
-   "start": 19.68,
-   "end": 19.84,
+   "text": "your",
+   "start": 19.6,
+   "end": 19.68,
    "type": "word"
   },
   {
-   "text": "as",
-   "start": 19.92,
+   "text": "notes",
+   "start": 19.76,
    "end": 20.0,
    "type": "word"
   },
   {
-   "text": "short",
+   "text": "and",
    "start": 20.08,
-   "end": 20.32,
+   "end": 20.16,
    "type": "word"
   },
   {
-   "text": "reels",
-   "start": 20.36,
-   "end": 20.64,
-   "type": "word"
-  },
-  {
-   "text": "with",
-   "start": 20.72,
-   "end": 20.8,
-   "type": "word"
-  },
-  {
-   "text": "quizzes,",
-   "start": 20.88,
-   "end": 21.44,
-   "type": "word"
-  },
-  {
-   "text": "so",
-   "start": 21.48,
-   "end": 21.52,
-   "type": "word"
-  },
-  {
-   "text": "you're",
-   "start": 21.6,
-   "end": 21.76,
-   "type": "word"
-  },
-  {
-   "text": "done",
-   "start": 21.88,
-   "end": 22.0,
-   "type": "word"
-  },
-  {
-   "text": "before",
-   "start": 22.08,
-   "end": 22.4,
-   "type": "word"
-  },
-  {
-   "text": "midnight.",
-   "start": 22.48,
-   "end": 23.2,
-   "type": "word"
-  },
-  {
-   "text": "Try",
-   "start": 23.28,
-   "end": 23.36,
+   "text": "turn",
+   "start": 20.24,
+   "end": 20.4,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 23.44,
-   "end": 23.52,
+   "start": 20.44,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 20.56,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 20.84,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 21.2,
+   "end": 21.28,
+   "type": "word"
+  },
+  {
+   "text": "quizzes,",
+   "start": 21.36,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "so",
+   "start": 21.8,
+   "end": 21.84,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 21.92,
+   "end": 22.08,
+   "type": "word"
+  },
+  {
+   "text": "done",
+   "start": 22.16,
+   "end": 22.32,
+   "type": "word"
+  },
+  {
+   "text": "before",
+   "start": 22.4,
+   "end": 22.64,
+   "type": "word"
+  },
+  {
+   "text": "midnight.",
+   "start": 22.72,
+   "end": 23.44,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 23.52,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 23.68,
+   "end": 23.76,
    "type": "word"
   },
   {
    "text": "free,",
-   "start": 23.6,
-   "end": 24.0,
+   "start": 23.84,
+   "end": 24.293,
    "type": "word"
   },
   {
    "text": "at",
-   "start": 24.08,
-   "end": 24.16,
+   "start": 24.347,
+   "end": 24.4,
    "type": "word"
   },
   {
    "text": "unspool",
-   "start": 24.28,
-   "end": 24.72,
+   "start": 24.52,
+   "end": 24.96,
    "type": "word"
   },
   {
    "text": "dot",
-   "start": 24.8,
-   "end": 24.88,
+   "start": 25.04,
+   "end": 25.12,
    "type": "word"
   },
   {
    "text": "c",
-   "start": 25.04,
-   "end": 25.2,
+   "start": 25.28,
+   "end": 25.44,
    "type": "word"
   },
   {
    "text": "c.",
-   "start": 25.32,
-   "end": 25.76,
+   "start": 25.52,
+   "end": 25.92,
    "type": "word"
   }
  ]

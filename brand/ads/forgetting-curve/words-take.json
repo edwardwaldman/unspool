@@ -4,9 +4,9 @@
  "voice_id": "QlCjkPJUp6HlitA0KpSD",
  "voice_name": "Teke - Documentary Narrator",
  "model": "eleven_v4",
- "characters": 668,
- "made_at": "2026-12-06T15:42:49+00:00",
- "text": "In eighteen eighty-five, a German scientist named Hermann Ebbinghaus did something strange. He memorized lists of made-up nonsense words. Then he tested himself, again and again, to see how fast he'd forget them. Within a day, most of it was gone. He'd found the forgetting curve. It's why rereading your notes the night before doesn't stick. What does stick? Short reviews, and testing yourself. That's Unspool. For students buried in reading. The rereading. The rewriting. The flashcards. Drop in any PDF, notes, or slides. Unspool turns it into short reels, with a quiz at the end. Works with what you already have. Your first reel is free. Only at unspool dot c c.",
+ "characters": 674,
+ "made_at": "2026-12-08T17:35:25+00:00",
+ "text": "In eighteen eighty-five, a German scientist named Hermann Ebbinghaus did something strange. He memorized lists of made-up nonsense words. Then he tested himself, again and again, to see how fast he'd forget them. Within a day, most of it was gone. He'd found the forgetting curve. It's why rereading your notes the night before doesn't stick. What does stick? Short reviews, and testing yourself. That's Unspool. For students buried in reading. The rereading. The rewriting. The flashcards. Drop in any PDF, notes, or slides. Take a picture of your notes and turn it into reels and quizzes. Works with what you already have. Your first reel is free. Only at unspool dot c c.",
  "words": [
   {
    "text": "In",
@@ -23,91 +23,91 @@
   {
    "text": "eighty-five,",
    "start": 0.24,
-   "end": 1.112,
+   "end": 1.192,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 1.168,
-   "end": 1.224,
+   "start": 1.248,
+   "end": 1.304,
    "type": "word"
   },
   {
    "text": "German",
-   "start": 1.28,
-   "end": 1.893,
+   "start": 1.36,
+   "end": 1.787,
    "type": "word"
   },
   {
    "text": "scientist",
-   "start": 1.92,
-   "end": 2.347,
+   "start": 1.84,
+   "end": 2.367,
    "type": "word"
   },
   {
    "text": "named",
    "start": 2.4,
-   "end": 2.688,
+   "end": 2.768,
    "type": "word"
   },
   {
    "text": "Hermann",
-   "start": 2.736,
-   "end": 3.173,
+   "start": 2.816,
+   "end": 3.147,
    "type": "word"
   },
   {
    "text": "Ebbinghaus",
    "start": 3.2,
-   "end": 3.68,
+   "end": 3.76,
    "type": "word"
   },
   {
    "text": "did",
-   "start": 3.76,
-   "end": 4.0,
+   "start": 3.84,
+   "end": 4.08,
    "type": "word"
   },
   {
    "text": "something",
-   "start": 4.08,
-   "end": 4.551,
+   "start": 4.16,
+   "end": 4.631,
    "type": "word"
   },
   {
    "text": "strange.",
-   "start": 4.573,
-   "end": 5.56,
+   "start": 4.653,
+   "end": 5.6,
    "type": "word"
   },
   {
    "text": "He",
    "start": 5.76,
-   "end": 5.84,
+   "end": 5.92,
    "type": "word"
   },
   {
    "text": "memorized",
-   "start": 5.92,
-   "end": 6.4,
+   "start": 6.0,
+   "end": 6.48,
    "type": "word"
   },
   {
    "text": "lists",
-   "start": 6.48,
-   "end": 6.88,
+   "start": 6.56,
+   "end": 6.96,
    "type": "word"
   },
   {
    "text": "of",
-   "start": 6.96,
-   "end": 7.04,
+   "start": 7.04,
+   "end": 7.12,
    "type": "word"
   },
   {
    "text": "made-up",
-   "start": 7.12,
-   "end": 7.52,
+   "start": 7.2,
+   "end": 7.6,
    "type": "word"
   },
   {
@@ -118,8 +118,8 @@
   },
   {
    "text": "words.",
-   "start": 8.36,
-   "end": 8.76,
+   "start": 8.24,
+   "end": 8.8,
    "type": "word"
   },
   {
@@ -131,18 +131,18 @@
   {
    "text": "he",
    "start": 9.28,
-   "end": 9.36,
+   "end": 9.44,
    "type": "word"
   },
   {
    "text": "tested",
-   "start": 9.44,
+   "start": 9.6,
    "end": 9.76,
    "type": "word"
   },
   {
    "text": "himself,",
-   "start": 9.84,
+   "start": 9.88,
    "end": 10.4,
    "type": "word"
   },
@@ -160,7 +160,7 @@
   },
   {
    "text": "again,",
-   "start": 11.24,
+   "start": 11.28,
    "end": 11.68,
    "type": "word"
   },
@@ -178,512 +178,518 @@
   },
   {
    "text": "how",
-   "start": 12.08,
-   "end": 12.32,
+   "start": 12.12,
+   "end": 12.24,
    "type": "word"
   },
   {
    "text": "fast",
    "start": 12.4,
-   "end": 12.72,
+   "end": 12.56,
    "type": "word"
   },
   {
    "text": "he'd",
-   "start": 12.76,
-   "end": 12.88,
+   "start": 12.6,
+   "end": 12.72,
    "type": "word"
   },
   {
    "text": "forget",
-   "start": 13.04,
-   "end": 13.2,
+   "start": 12.92,
+   "end": 13.12,
    "type": "word"
   },
   {
    "text": "them.",
-   "start": 13.28,
-   "end": 13.64,
+   "start": 13.2,
+   "end": 13.6,
    "type": "word"
   },
   {
    "text": "Within",
-   "start": 13.84,
-   "end": 14.0,
+   "start": 13.72,
+   "end": 13.84,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 14.08,
-   "end": 14.16,
+   "start": 13.88,
+   "end": 13.92,
    "type": "word"
   },
   {
    "text": "day,",
-   "start": 14.24,
-   "end": 14.8,
+   "start": 14.08,
+   "end": 14.64,
    "type": "word"
   },
   {
    "text": "most",
-   "start": 14.92,
-   "end": 15.04,
+   "start": 14.76,
+   "end": 14.88,
    "type": "word"
   },
   {
    "text": "of",
-   "start": 15.12,
-   "end": 15.2,
+   "start": 14.96,
+   "end": 15.0,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 15.24,
-   "end": 15.28,
+   "start": 15.04,
+   "end": 15.12,
    "type": "word"
   },
   {
    "text": "was",
-   "start": 15.36,
-   "end": 15.52,
+   "start": 15.24,
+   "end": 15.36,
    "type": "word"
   },
   {
    "text": "gone.",
-   "start": 15.68,
-   "end": 16.04,
+   "start": 15.52,
+   "end": 16.0,
    "type": "word"
   },
   {
    "text": "He'd",
-   "start": 16.24,
-   "end": 16.48,
+   "start": 16.04,
+   "end": 16.24,
    "type": "word"
   },
   {
    "text": "found",
-   "start": 16.64,
-   "end": 16.8,
+   "start": 16.4,
+   "end": 16.56,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 16.88,
-   "end": 16.96,
+   "start": 16.6,
+   "end": 16.64,
    "type": "word"
   },
   {
    "text": "forgetting",
-   "start": 17.04,
-   "end": 17.52,
+   "start": 16.72,
+   "end": 17.2,
    "type": "word"
   },
   {
    "text": "curve.",
-   "start": 17.6,
-   "end": 18.0,
+   "start": 17.28,
+   "end": 17.92,
    "type": "word"
   },
   {
    "text": "It's",
-   "start": 18.32,
-   "end": 18.48,
+   "start": 17.96,
+   "end": 18.08,
    "type": "word"
   },
   {
    "text": "why",
-   "start": 18.56,
-   "end": 18.64,
+   "start": 18.2,
+   "end": 18.32,
    "type": "word"
   },
   {
    "text": "rereading",
-   "start": 18.72,
-   "end": 19.2,
+   "start": 18.4,
+   "end": 18.88,
    "type": "word"
   },
   {
    "text": "your",
-   "start": 19.28,
-   "end": 19.36,
+   "start": 18.96,
+   "end": 19.04,
    "type": "word"
   },
   {
    "text": "notes",
-   "start": 19.44,
-   "end": 19.68,
+   "start": 19.12,
+   "end": 19.36,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 19.76,
-   "end": 19.8,
+   "start": 19.4,
+   "end": 19.44,
    "type": "word"
   },
   {
    "text": "night",
-   "start": 19.84,
-   "end": 20.0,
+   "start": 19.52,
+   "end": 19.68,
    "type": "word"
   },
   {
    "text": "before",
-   "start": 20.24,
-   "end": 20.48,
+   "start": 19.92,
+   "end": 20.16,
    "type": "word"
   },
   {
    "text": "doesn't",
-   "start": 20.56,
-   "end": 20.8,
+   "start": 20.24,
+   "end": 20.56,
    "type": "word"
   },
   {
    "text": "stick.",
-   "start": 20.88,
-   "end": 21.48,
+   "start": 20.76,
+   "end": 21.36,
    "type": "word"
   },
   {
    "text": "What",
-   "start": 21.68,
-   "end": 21.84,
+   "start": 21.48,
+   "end": 21.6,
    "type": "word"
   },
   {
    "text": "does",
-   "start": 21.92,
-   "end": 22.08,
+   "start": 21.72,
+   "end": 21.84,
    "type": "word"
   },
   {
    "text": "stick?",
-   "start": 22.16,
-   "end": 22.68,
+   "start": 22.0,
+   "end": 22.48,
    "type": "word"
   },
   {
    "text": "Short",
-   "start": 22.88,
-   "end": 23.12,
+   "start": 22.56,
+   "end": 22.8,
    "type": "word"
   },
   {
    "text": "reviews,",
-   "start": 23.2,
-   "end": 23.92,
+   "start": 22.88,
+   "end": 23.6,
    "type": "word"
   },
   {
    "text": "and",
-   "start": 23.96,
-   "end": 24.0,
+   "start": 23.68,
+   "end": 23.76,
    "type": "word"
   },
   {
    "text": "testing",
-   "start": 24.08,
-   "end": 24.4,
+   "start": 23.96,
+   "end": 24.16,
    "type": "word"
   },
   {
    "text": "yourself.",
-   "start": 24.48,
-   "end": 25.16,
+   "start": 24.24,
+   "end": 24.96,
    "type": "word"
   },
   {
    "text": "That's",
-   "start": 25.36,
-   "end": 25.68,
+   "start": 25.08,
+   "end": 25.36,
    "type": "word"
   },
   {
    "text": "Unspool.",
-   "start": 25.76,
-   "end": 26.52,
+   "start": 25.44,
+   "end": 26.24,
    "type": "word"
   },
   {
    "text": "For",
-   "start": 26.64,
-   "end": 26.72,
+   "start": 26.28,
+   "end": 26.32,
    "type": "word"
   },
   {
    "text": "students",
-   "start": 26.8,
-   "end": 27.28,
+   "start": 26.4,
+   "end": 26.88,
    "type": "word"
   },
   {
    "text": "buried",
-   "start": 27.44,
-   "end": 27.76,
+   "start": 27.04,
+   "end": 27.36,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 27.84,
-   "end": 27.92,
+   "start": 27.44,
+   "end": 27.52,
    "type": "word"
   },
   {
    "text": "reading.",
-   "start": 28.12,
-   "end": 28.48,
+   "start": 27.6,
+   "end": 28.24,
    "type": "word"
   },
   {
    "text": "The",
-   "start": 28.64,
-   "end": 28.72,
+   "start": 28.293,
+   "end": 28.347,
    "type": "word"
   },
   {
    "text": "rereading.",
-   "start": 28.8,
-   "end": 29.68,
+   "start": 28.4,
+   "end": 29.28,
    "type": "word"
   },
   {
    "text": "The",
-   "start": 29.72,
-   "end": 29.76,
+   "start": 29.333,
+   "end": 29.387,
    "type": "word"
   },
   {
    "text": "rewriting.",
-   "start": 29.84,
-   "end": 30.72,
+   "start": 29.44,
+   "end": 30.32,
    "type": "word"
   },
   {
    "text": "The",
-   "start": 30.773,
-   "end": 30.827,
+   "start": 30.36,
+   "end": 30.4,
    "type": "word"
   },
   {
    "text": "flashcards.",
-   "start": 30.88,
-   "end": 31.76,
+   "start": 30.48,
+   "end": 31.52,
    "type": "word"
   },
   {
    "text": "Drop",
-   "start": 31.92,
-   "end": 32.16,
+   "start": 31.64,
+   "end": 31.76,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 32.24,
-   "end": 32.4,
+   "start": 31.88,
+   "end": 32.0,
    "type": "word"
   },
   {
    "text": "any",
-   "start": 32.48,
-   "end": 32.64,
+   "start": 32.12,
+   "end": 32.24,
    "type": "word"
   },
   {
    "text": "PDF,",
-   "start": 32.72,
-   "end": 33.36,
+   "start": 32.32,
+   "end": 33.04,
    "type": "word"
   },
   {
    "text": "notes,",
-   "start": 33.44,
-   "end": 33.84,
+   "start": 33.2,
+   "end": 33.44,
    "type": "word"
   },
   {
    "text": "or",
-   "start": 33.88,
-   "end": 33.92,
+   "start": 33.48,
+   "end": 33.52,
    "type": "word"
   },
   {
    "text": "slides.",
-   "start": 34.0,
-   "end": 34.72,
+   "start": 33.6,
+   "end": 34.32,
    "type": "word"
   },
   {
-   "text": "Unspool",
-   "start": 34.84,
-   "end": 35.28,
-   "type": "word"
-  },
-  {
-   "text": "turns",
-   "start": 35.4,
-   "end": 35.56,
-   "type": "word"
-  },
-  {
-   "text": "it",
-   "start": 35.6,
-   "end": 35.68,
-   "type": "word"
-  },
-  {
-   "text": "into",
-   "start": 35.76,
-   "end": 35.92,
-   "type": "word"
-  },
-  {
-   "text": "short",
-   "start": 36.0,
-   "end": 36.24,
-   "type": "word"
-  },
-  {
-   "text": "reels,",
-   "start": 36.32,
-   "end": 36.8,
-   "type": "word"
-  },
-  {
-   "text": "with",
-   "start": 36.84,
-   "end": 36.88,
+   "text": "Take",
+   "start": 34.4,
+   "end": 34.48,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 36.96,
-   "end": 37.04,
+   "start": 34.56,
+   "end": 34.64,
    "type": "word"
   },
   {
-   "text": "quiz",
-   "start": 37.16,
-   "end": 37.28,
+   "text": "picture",
+   "start": 34.8,
+   "end": 34.96,
    "type": "word"
   },
   {
-   "text": "at",
-   "start": 37.32,
-   "end": 37.36,
+   "text": "of",
+   "start": 35.0,
+   "end": 35.04,
    "type": "word"
   },
   {
-   "text": "the",
-   "start": 37.44,
-   "end": 37.48,
+   "text": "your",
+   "start": 35.12,
+   "end": 35.2,
    "type": "word"
   },
   {
-   "text": "end.",
-   "start": 37.52,
-   "end": 38.08,
+   "text": "notes",
+   "start": 35.28,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 35.6,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "turn",
+   "start": 35.84,
+   "end": 35.92,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 36.0,
+   "end": 36.08,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 36.2,
+   "end": 36.32,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 36.4,
+   "end": 36.72,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 36.8,
+   "end": 36.96,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 37.0,
+   "end": 37.68,
    "type": "word"
   },
   {
    "text": "Works",
-   "start": 38.16,
-   "end": 38.4,
+   "start": 37.84,
+   "end": 38.0,
    "type": "word"
   },
   {
    "text": "with",
-   "start": 38.48,
-   "end": 38.56,
+   "start": 38.08,
+   "end": 38.16,
    "type": "word"
   },
   {
    "text": "what",
-   "start": 38.64,
-   "end": 38.72,
+   "start": 38.24,
+   "end": 38.32,
    "type": "word"
   },
   {
    "text": "you",
-   "start": 38.8,
-   "end": 38.96,
+   "start": 38.4,
+   "end": 38.56,
    "type": "word"
   },
   {
    "text": "already",
-   "start": 39.16,
-   "end": 39.36,
+   "start": 38.64,
+   "end": 39.04,
    "type": "word"
   },
   {
    "text": "have.",
-   "start": 39.52,
-   "end": 39.92,
+   "start": 39.2,
+   "end": 39.6,
    "type": "word"
   },
   {
    "text": "Your",
-   "start": 40.0,
-   "end": 40.16,
+   "start": 39.68,
+   "end": 39.76,
    "type": "word"
   },
   {
    "text": "first",
-   "start": 40.28,
-   "end": 40.4,
+   "start": 39.84,
+   "end": 40.08,
    "type": "word"
   },
   {
    "text": "reel",
-   "start": 40.48,
-   "end": 40.72,
+   "start": 40.16,
+   "end": 40.4,
    "type": "word"
   },
   {
    "text": "is",
-   "start": 40.8,
-   "end": 40.96,
+   "start": 40.48,
+   "end": 40.56,
    "type": "word"
   },
   {
    "text": "free.",
-   "start": 41.08,
-   "end": 41.52,
+   "start": 40.64,
+   "end": 41.2,
    "type": "word"
   },
   {
    "text": "Only",
-   "start": 41.72,
-   "end": 41.92,
+   "start": 41.4,
+   "end": 41.6,
    "type": "word"
   },
   {
    "text": "at",
-   "start": 42.04,
-   "end": 42.16,
+   "start": 41.68,
+   "end": 41.76,
    "type": "word"
   },
   {
    "text": "unspool",
-   "start": 42.28,
-   "end": 42.72,
+   "start": 41.88,
+   "end": 42.32,
    "type": "word"
   },
   {
    "text": "dot",
-   "start": 42.8,
-   "end": 42.88,
+   "start": 42.4,
+   "end": 42.48,
    "type": "word"
   },
   {
    "text": "c",
-   "start": 43.04,
-   "end": 43.2,
+   "start": 42.64,
+   "end": 42.8,
    "type": "word"
   },
   {
    "text": "c.",
-   "start": 43.32,
-   "end": 43.68,
+   "start": 42.92,
+   "end": 43.36,
    "type": "word"
   }
  ]

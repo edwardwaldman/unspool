@@ -1,11 +1,12 @@
 {
  "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
  "voice_id": "QlCjkPJUp6HlitA0KpSD",
  "voice_name": "Teke - Documentary Narrator",
  "model": "eleven_v4",
- "characters": 378,
- "made_at": "2026-12-06T15:14:47+00:00",
- "text": "This chart is everywhere. It's called hypergamy. It means partnering up: higher status or income. The chart says men would date most women, but women aim at the top few men. One dating site found women rated most men below average. Off the apps, it's debated. You just learned that in fifteen seconds. Turn any document into reels, with Unspool. Try it free, at unspool dot c c.",
+ "characters": 413,
+ "made_at": "2026-12-08T17:58:48+00:00",
+ "text": "This chart is everywhere. It's called hypergamy. It means partnering up: higher status or income. The chart says men would date most women, but women aim at the top few men. One dating site found women rated most men below average. Off the apps, it's debated. You just learned that in fifteen seconds. With Unspool, take a picture of your notes and turn it into reels and quizzes. Try it free, at unspool dot c c.",
  "words": [
   {
    "text": "This",
@@ -40,12 +41,12 @@
   {
    "text": "called",
    "start": 2.12,
-   "end": 2.4,
+   "end": 2.32,
    "type": "word"
   },
   {
    "text": "hypergamy.",
-   "start": 2.42,
+   "start": 2.36,
    "end": 3.04,
    "type": "word"
   },
@@ -58,12 +59,12 @@
   {
    "text": "means",
    "start": 3.36,
-   "end": 3.808,
+   "end": 3.872,
    "type": "word"
   },
   {
    "text": "partnering",
-   "start": 3.856,
+   "start": 3.904,
    "end": 4.434,
    "type": "word"
   },
@@ -76,13 +77,13 @@
   {
    "text": "higher",
    "start": 4.64,
-   "end": 5.44,
+   "end": 5.36,
    "type": "word"
   },
   {
    "text": "status",
-   "start": 5.52,
-   "end": 6.0,
+   "start": 5.44,
+   "end": 5.92,
    "type": "word"
   },
   {
@@ -94,66 +95,66 @@
   {
    "text": "income.",
    "start": 6.24,
-   "end": 6.72,
+   "end": 6.8,
    "type": "word"
   },
   {
    "text": "The",
-   "start": 7.04,
-   "end": 7.12,
+   "start": 6.96,
+   "end": 7.04,
    "type": "word"
   },
   {
    "text": "chart",
-   "start": 7.2,
-   "end": 7.44,
+   "start": 7.16,
+   "end": 7.28,
    "type": "word"
   },
   {
    "text": "says",
-   "start": 7.6,
-   "end": 7.76,
+   "start": 7.36,
+   "end": 7.68,
    "type": "word"
   },
   {
    "text": "men",
-   "start": 8.0,
-   "end": 8.16,
+   "start": 7.92,
+   "end": 8.08,
    "type": "word"
   },
   {
    "text": "would",
-   "start": 8.28,
-   "end": 8.4,
+   "start": 8.16,
+   "end": 8.32,
    "type": "word"
   },
   {
    "text": "date",
-   "start": 8.52,
-   "end": 8.64,
+   "start": 8.44,
+   "end": 8.56,
    "type": "word"
   },
   {
    "text": "most",
-   "start": 8.72,
-   "end": 9.04,
+   "start": 8.64,
+   "end": 8.96,
    "type": "word"
   },
   {
    "text": "women,",
-   "start": 9.12,
-   "end": 9.6,
+   "start": 9.04,
+   "end": 9.52,
    "type": "word"
   },
   {
    "text": "but",
-   "start": 9.68,
-   "end": 9.76,
+   "start": 9.6,
+   "end": 9.68,
    "type": "word"
   },
   {
    "text": "women",
-   "start": 9.84,
+   "start": 9.76,
    "end": 10.16,
    "type": "word"
   },
@@ -190,18 +191,18 @@
   {
    "text": "men.",
    "start": 11.28,
-   "end": 11.72,
+   "end": 11.6,
    "type": "word"
   },
   {
    "text": "One",
    "start": 11.92,
-   "end": 12.0,
+   "end": 12.08,
    "type": "word"
   },
   {
    "text": "dating",
-   "start": 12.08,
+   "start": 12.24,
    "end": 12.4,
    "type": "word"
   },
@@ -225,67 +226,67 @@
   },
   {
    "text": "rated",
-   "start": 13.72,
+   "start": 13.6,
    "end": 13.92,
    "type": "word"
   },
   {
    "text": "most",
    "start": 14.0,
-   "end": 14.24,
+   "end": 14.32,
    "type": "word"
   },
   {
    "text": "men",
-   "start": 14.32,
-   "end": 14.56,
+   "start": 14.4,
+   "end": 14.64,
    "type": "word"
   },
   {
    "text": "below",
-   "start": 14.64,
-   "end": 15.04,
+   "start": 14.72,
+   "end": 15.12,
    "type": "word"
   },
   {
    "text": "average.",
-   "start": 15.12,
-   "end": 15.68,
+   "start": 15.2,
+   "end": 15.76,
    "type": "word"
   },
   {
    "text": "Off",
-   "start": 15.92,
-   "end": 16.08,
+   "start": 16.0,
+   "end": 16.16,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 16.16,
+   "start": 16.2,
    "end": 16.24,
    "type": "word"
   },
   {
    "text": "apps,",
-   "start": 16.44,
-   "end": 16.8,
+   "start": 16.32,
+   "end": 16.88,
    "type": "word"
   },
   {
    "text": "it's",
-   "start": 16.88,
-   "end": 17.0,
+   "start": 16.96,
+   "end": 17.12,
    "type": "word"
   },
   {
    "text": "debated.",
-   "start": 17.04,
-   "end": 17.6,
+   "start": 17.2,
+   "end": 17.92,
    "type": "word"
   },
   {
    "text": "You",
-   "start": 18.08,
+   "start": 18.16,
    "end": 18.24,
    "type": "word"
   },
@@ -309,110 +310,158 @@
   },
   {
    "text": "in",
-   "start": 18.96,
-   "end": 19.2,
+   "start": 19.0,
+   "end": 19.12,
    "type": "word"
   },
   {
    "text": "fifteen",
-   "start": 19.28,
-   "end": 19.76,
+   "start": 19.2,
+   "end": 19.52,
    "type": "word"
   },
   {
    "text": "seconds.",
-   "start": 19.84,
-   "end": 20.52,
+   "start": 19.68,
+   "end": 20.36,
    "type": "word"
   },
   {
-   "text": "Turn",
+   "text": "With",
+   "start": 20.48,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "Unspool,",
    "start": 20.64,
-   "end": 20.88,
+   "end": 21.36,
    "type": "word"
   },
   {
-   "text": "any",
-   "start": 20.96,
-   "end": 21.12,
+   "text": "take",
+   "start": 21.44,
+   "end": 21.52,
    "type": "word"
   },
   {
-   "text": "document",
-   "start": 21.2,
-   "end": 21.68,
+   "text": "a",
+   "start": 21.56,
+   "end": 21.6,
    "type": "word"
   },
   {
-   "text": "into",
-   "start": 21.8,
+   "text": "picture",
+   "start": 21.68,
    "end": 21.92,
    "type": "word"
   },
   {
-   "text": "reels,",
-   "start": 22.0,
-   "end": 22.56,
+   "text": "of",
+   "start": 21.96,
+   "end": 22.0,
    "type": "word"
   },
   {
-   "text": "with",
-   "start": 22.64,
+   "text": "your",
+   "start": 22.08,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 22.24,
+   "end": 22.48,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 22.56,
    "end": 22.72,
    "type": "word"
   },
   {
-   "text": "Unspool.",
-   "start": 22.84,
-   "end": 23.6,
-   "type": "word"
-  },
-  {
-   "text": "Try",
-   "start": 23.72,
-   "end": 23.84,
+   "text": "turn",
+   "start": 22.8,
+   "end": 22.88,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 23.92,
-   "end": 24.0,
+   "start": 22.96,
+   "end": 23.0,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 23.04,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 23.36,
+   "end": 23.76,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 23.8,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 24.0,
+   "end": 24.64,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 24.72,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 24.88,
+   "end": 24.96,
    "type": "word"
   },
   {
    "text": "free,",
-   "start": 24.12,
-   "end": 24.4,
+   "start": 25.04,
+   "end": 25.44,
    "type": "word"
   },
   {
    "text": "at",
-   "start": 24.48,
-   "end": 24.56,
-   "type": "word"
-  },
-  {
-   "text": "unspool",
-   "start": 24.68,
-   "end": 25.2,
-   "type": "word"
-  },
-  {
-   "text": "dot",
-   "start": 25.24,
-   "end": 25.28,
-   "type": "word"
-  },
-  {
-   "text": "c",
-   "start": 25.44,
+   "start": 25.52,
    "end": 25.6,
    "type": "word"
   },
   {
-   "text": "c.",
+   "text": "unspool",
    "start": 25.72,
-   "end": 26.16,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 26.32,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 26.48,
+   "end": 26.64,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 26.72,
+   "end": 27.2,
    "type": "word"
   }
  ]

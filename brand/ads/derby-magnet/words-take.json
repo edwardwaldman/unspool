@@ -4,9 +4,9 @@
  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
  "voice_name": "Liam - Energetic, Social Media Creator",
  "model": "eleven_v4",
- "characters": 543,
- "made_at": "2026-12-06T15:32:49+00:00",
- "text": "In nineteen seventy-three, a fourteen-year-old won the All-American Soap Box Derby. Then officials X-rayed his car. Hidden in the nose was an electromagnet. When he leaned his helmet back against a switch, it pulled his car toward the steel starting gate. So when the gate dropped, he got a little yank forward. He lost the title. The kid in second became the champion. You just learned that in twenty seconds. Now imagine that was your bio chapter. Unspool turns any document into reels like this. Your first reel is free, at unspool dot c c.",
+ "characters": 583,
+ "made_at": "2026-12-08T17:26:23+00:00",
+ "text": "In nineteen seventy-three, a fourteen-year-old won the All-American Soap Box Derby. Then officials X-rayed his car. Hidden in the nose was an electromagnet. When he leaned his helmet back against a switch, it pulled his car toward the steel starting gate. So when the gate dropped, he got a little yank forward. He lost the title. The kid in second became the champion. You just learned that in twenty seconds. Now imagine that was your bio chapter. With Unspool, take a picture of your notes and turn it into reels and quizzes like this. Your first reel is free, at unspool dot c c.",
  "words": [
   {
    "text": "In",
@@ -17,565 +17,619 @@
   {
    "text": "nineteen",
    "start": 0.24,
-   "end": 0.56,
+   "end": 0.48,
    "type": "word"
   },
   {
    "text": "seventy-three,",
-   "start": 0.64,
-   "end": 1.6,
+   "start": 0.56,
+   "end": 1.52,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 1.68,
-   "end": 1.76,
+   "start": 1.6,
+   "end": 1.68,
    "type": "word"
   },
   {
    "text": "fourteen-year-old",
-   "start": 1.88,
-   "end": 2.56,
+   "start": 1.8,
+   "end": 2.48,
    "type": "word"
   },
   {
    "text": "won",
-   "start": 2.64,
-   "end": 2.8,
+   "start": 2.56,
+   "end": 2.64,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 2.88,
-   "end": 2.96,
+   "start": 2.72,
+   "end": 2.88,
    "type": "word"
   },
   {
    "text": "All-American",
-   "start": 3.04,
-   "end": 3.68,
+   "start": 3.0,
+   "end": 3.6,
    "type": "word"
   },
   {
    "text": "Soap",
-   "start": 3.84,
-   "end": 4.0,
+   "start": 3.68,
+   "end": 3.92,
    "type": "word"
   },
   {
    "text": "Box",
-   "start": 4.08,
-   "end": 4.32,
+   "start": 4.04,
+   "end": 4.16,
    "type": "word"
   },
   {
    "text": "Derby.",
-   "start": 4.4,
-   "end": 5.12,
+   "start": 4.24,
+   "end": 5.04,
    "type": "word"
   },
   {
    "text": "Then",
-   "start": 5.28,
-   "end": 5.44,
+   "start": 5.2,
+   "end": 5.36,
    "type": "word"
   },
   {
    "text": "officials",
-   "start": 5.6,
-   "end": 6.08,
+   "start": 5.52,
+   "end": 6.0,
    "type": "word"
   },
   {
    "text": "X-rayed",
-   "start": 6.16,
-   "end": 6.48,
+   "start": 6.08,
+   "end": 6.4,
    "type": "word"
   },
   {
    "text": "his",
-   "start": 6.56,
-   "end": 6.64,
+   "start": 6.48,
+   "end": 6.56,
    "type": "word"
   },
   {
    "text": "car.",
-   "start": 6.72,
-   "end": 7.52,
+   "start": 6.64,
+   "end": 7.44,
    "type": "word"
   },
   {
    "text": "Hidden",
-   "start": 7.64,
+   "start": 7.56,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 7.72,
    "end": 7.76,
    "type": "word"
   },
   {
-   "text": "in",
-   "start": 7.8,
-   "end": 7.84,
-   "type": "word"
-  },
-  {
    "text": "the",
-   "start": 7.92,
-   "end": 8.0,
+   "start": 7.84,
+   "end": 7.92,
    "type": "word"
   },
   {
    "text": "nose",
-   "start": 8.08,
-   "end": 8.4,
+   "start": 8.0,
+   "end": 8.32,
    "type": "word"
   },
   {
    "text": "was",
-   "start": 8.48,
-   "end": 8.64,
+   "start": 8.4,
+   "end": 8.48,
    "type": "word"
   },
   {
    "text": "an",
-   "start": 8.68,
-   "end": 8.72,
+   "start": 8.52,
+   "end": 8.56,
    "type": "word"
   },
   {
    "text": "electromagnet.",
-   "start": 8.88,
-   "end": 10.0,
+   "start": 8.72,
+   "end": 9.84,
    "type": "word"
   },
   {
    "text": "When",
-   "start": 10.04,
+   "start": 9.88,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 10.0,
    "end": 10.08,
    "type": "word"
   },
   {
-   "text": "he",
+   "text": "leaned",
    "start": 10.16,
-   "end": 10.24,
+   "end": 10.32,
    "type": "word"
   },
   {
-   "text": "leaned",
-   "start": 10.32,
+   "text": "his",
+   "start": 10.4,
    "end": 10.48,
    "type": "word"
   },
   {
-   "text": "his",
-   "start": 10.56,
-   "end": 10.64,
-   "type": "word"
-  },
-  {
    "text": "helmet",
-   "start": 10.72,
-   "end": 10.96,
+   "start": 10.56,
+   "end": 10.8,
    "type": "word"
   },
   {
    "text": "back",
-   "start": 11.04,
-   "end": 11.2,
+   "start": 10.88,
+   "end": 11.04,
    "type": "word"
   },
   {
    "text": "against",
-   "start": 11.36,
-   "end": 11.52,
+   "start": 11.16,
+   "end": 11.28,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 11.6,
-   "end": 11.68,
+   "start": 11.36,
+   "end": 11.44,
    "type": "word"
   },
   {
    "text": "switch,",
-   "start": 11.88,
-   "end": 12.24,
+   "start": 11.52,
+   "end": 12.08,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 12.32,
-   "end": 12.4,
+   "start": 12.16,
+   "end": 12.32,
    "type": "word"
   },
   {
    "text": "pulled",
-   "start": 12.48,
-   "end": 12.72,
+   "start": 12.4,
+   "end": 12.64,
    "type": "word"
   },
   {
    "text": "his",
-   "start": 12.8,
-   "end": 12.88,
+   "start": 12.72,
+   "end": 12.8,
    "type": "word"
   },
   {
    "text": "car",
-   "start": 12.96,
-   "end": 13.2,
+   "start": 12.88,
+   "end": 13.12,
    "type": "word"
   },
   {
    "text": "toward",
-   "start": 13.24,
-   "end": 13.52,
+   "start": 13.227,
+   "end": 13.44,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 13.6,
-   "end": 13.68,
+   "start": 13.52,
+   "end": 13.6,
    "type": "word"
   },
   {
    "text": "steel",
-   "start": 13.8,
-   "end": 13.92,
+   "start": 13.72,
+   "end": 13.84,
    "type": "word"
   },
   {
    "text": "starting",
-   "start": 14.08,
-   "end": 14.4,
+   "start": 13.92,
+   "end": 14.24,
    "type": "word"
   },
   {
    "text": "gate.",
-   "start": 14.48,
-   "end": 15.04,
+   "start": 14.32,
+   "end": 14.88,
    "type": "word"
   },
   {
    "text": "So",
-   "start": 15.16,
-   "end": 15.28,
+   "start": 14.92,
+   "end": 14.96,
    "type": "word"
   },
   {
    "text": "when",
-   "start": 15.32,
-   "end": 15.36,
+   "start": 15.0,
+   "end": 15.04,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 15.44,
-   "end": 15.52,
+   "start": 15.12,
+   "end": 15.16,
    "type": "word"
   },
   {
    "text": "gate",
-   "start": 15.64,
-   "end": 15.76,
+   "start": 15.2,
+   "end": 15.36,
    "type": "word"
   },
   {
    "text": "dropped,",
-   "start": 15.88,
-   "end": 16.32,
+   "start": 15.44,
+   "end": 16.0,
    "type": "word"
   },
   {
    "text": "he",
-   "start": 16.36,
-   "end": 16.4,
+   "start": 16.04,
+   "end": 16.08,
    "type": "word"
   },
   {
    "text": "got",
-   "start": 16.48,
-   "end": 16.56,
+   "start": 16.16,
+   "end": 16.24,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 16.587,
-   "end": 16.613,
+   "start": 16.267,
+   "end": 16.293,
    "type": "word"
   },
   {
    "text": "little",
-   "start": 16.64,
-   "end": 16.8,
+   "start": 16.32,
+   "end": 16.48,
    "type": "word"
   },
   {
    "text": "yank",
-   "start": 16.88,
-   "end": 17.2,
+   "start": 16.56,
+   "end": 16.88,
    "type": "word"
   },
   {
    "text": "forward.",
-   "start": 17.28,
-   "end": 18.0,
+   "start": 16.96,
+   "end": 17.68,
    "type": "word"
   },
   {
    "text": "He",
-   "start": 18.04,
-   "end": 18.08,
+   "start": 17.76,
+   "end": 17.84,
    "type": "word"
   },
   {
    "text": "lost",
-   "start": 18.16,
-   "end": 18.32,
+   "start": 17.96,
+   "end": 18.08,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 18.4,
-   "end": 18.48,
+   "start": 18.12,
+   "end": 18.16,
    "type": "word"
   },
   {
    "text": "title.",
-   "start": 18.8,
-   "end": 19.147,
+   "start": 18.24,
+   "end": 18.8,
    "type": "word"
   },
   {
    "text": "The",
-   "start": 19.173,
-   "end": 19.2,
+   "start": 18.827,
+   "end": 18.853,
    "type": "word"
   },
   {
    "text": "kid",
-   "start": 19.28,
-   "end": 19.36,
+   "start": 18.88,
+   "end": 19.04,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 19.44,
-   "end": 19.52,
+   "start": 19.12,
+   "end": 19.2,
    "type": "word"
   },
   {
    "text": "second",
-   "start": 19.6,
-   "end": 19.92,
+   "start": 19.28,
+   "end": 19.6,
    "type": "word"
   },
   {
    "text": "became",
-   "start": 20.0,
-   "end": 20.16,
+   "start": 19.64,
+   "end": 19.84,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 20.24,
-   "end": 20.32,
+   "start": 19.88,
+   "end": 19.92,
    "type": "word"
   },
   {
    "text": "champion.",
-   "start": 20.36,
-   "end": 21.28,
+   "start": 20.0,
+   "end": 20.96,
    "type": "word"
   },
   {
    "text": "You",
-   "start": 21.36,
-   "end": 21.44,
+   "start": 21.04,
+   "end": 21.12,
    "type": "word"
   },
   {
    "text": "just",
-   "start": 21.52,
-   "end": 21.6,
+   "start": 21.2,
+   "end": 21.28,
    "type": "word"
   },
   {
    "text": "learned",
-   "start": 21.68,
-   "end": 21.84,
+   "start": 21.36,
+   "end": 21.52,
    "type": "word"
   },
   {
    "text": "that",
-   "start": 21.92,
-   "end": 22.0,
+   "start": 21.6,
+   "end": 21.68,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 22.08,
-   "end": 22.24,
+   "start": 21.76,
+   "end": 21.92,
    "type": "word"
   },
   {
    "text": "twenty",
-   "start": 22.44,
-   "end": 22.64,
+   "start": 22.0,
+   "end": 22.24,
    "type": "word"
   },
   {
    "text": "seconds.",
-   "start": 22.72,
-   "end": 23.52,
+   "start": 22.4,
+   "end": 23.2,
    "type": "word"
   },
   {
    "text": "Now",
-   "start": 23.6,
-   "end": 23.68,
+   "start": 23.28,
+   "end": 23.44,
    "type": "word"
   },
   {
    "text": "imagine",
-   "start": 23.76,
-   "end": 24.08,
+   "start": 23.56,
+   "end": 23.92,
    "type": "word"
   },
   {
    "text": "that",
+   "start": 24.0,
+   "end": 24.08,
+   "type": "word"
+  },
+  {
+   "text": "was",
    "start": 24.16,
    "end": 24.24,
    "type": "word"
   },
   {
-   "text": "was",
-   "start": 24.28,
-   "end": 24.32,
-   "type": "word"
-  },
-  {
    "text": "your",
-   "start": 24.4,
-   "end": 24.56,
+   "start": 24.36,
+   "end": 24.48,
    "type": "word"
   },
   {
    "text": "bio",
-   "start": 24.72,
-   "end": 24.88,
+   "start": 24.64,
+   "end": 24.8,
    "type": "word"
   },
   {
    "text": "chapter.",
-   "start": 24.96,
-   "end": 25.84,
+   "start": 24.88,
+   "end": 25.76,
    "type": "word"
   },
   {
-   "text": "Unspool",
-   "start": 25.96,
-   "end": 26.32,
+   "text": "With",
+   "start": 25.84,
+   "end": 25.92,
    "type": "word"
   },
   {
-   "text": "turns",
-   "start": 26.4,
+   "text": "Unspool,",
+   "start": 26.04,
    "end": 26.8,
    "type": "word"
   },
   {
-   "text": "any",
-   "start": 26.92,
-   "end": 27.04,
+   "text": "take",
+   "start": 26.88,
+   "end": 26.96,
    "type": "word"
   },
   {
-   "text": "document",
+   "text": "a",
+   "start": 27.04,
+   "end": 27.08,
+   "type": "word"
+  },
+  {
+   "text": "picture",
    "start": 27.12,
-   "end": 27.52,
+   "end": 27.36,
    "type": "word"
   },
   {
-   "text": "into",
-   "start": 27.6,
-   "end": 27.76,
+   "text": "of",
+   "start": 27.4,
+   "end": 27.44,
    "type": "word"
   },
   {
-   "text": "reels",
-   "start": 27.84,
+   "text": "your",
+   "start": 27.52,
+   "end": 27.6,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 27.76,
+   "end": 27.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 28.0,
    "end": 28.08,
    "type": "word"
   },
   {
-   "text": "like",
-   "start": 28.2,
+   "text": "turn",
+   "start": 28.16,
+   "end": 28.24,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 28.28,
    "end": 28.32,
    "type": "word"
   },
   {
-   "text": "this.",
+   "text": "into",
    "start": 28.44,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 28.64,
    "end": 28.88,
    "type": "word"
   },
   {
-   "text": "Your",
+   "text": "and",
    "start": 28.96,
    "end": 29.04,
    "type": "word"
   },
   {
-   "text": "first",
+   "text": "quizzes",
    "start": 29.12,
-   "end": 29.28,
+   "end": 29.44,
    "type": "word"
   },
   {
-   "text": "reel",
-   "start": 29.36,
+   "text": "like",
+   "start": 29.52,
    "end": 29.6,
    "type": "word"
   },
   {
-   "text": "is",
+   "text": "this.",
    "start": 29.68,
-   "end": 29.84,
-   "type": "word"
-  },
-  {
-   "text": "free,",
-   "start": 29.96,
    "end": 30.32,
    "type": "word"
   },
   {
-   "text": "at",
+   "text": "Your",
    "start": 30.4,
    "end": 30.48,
    "type": "word"
   },
   {
-   "text": "unspool",
-   "start": 30.56,
+   "text": "first",
+   "start": 30.6,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 30.8,
    "end": 31.04,
    "type": "word"
   },
   {
-   "text": "dot",
+   "text": "is",
    "start": 31.12,
-   "end": 31.2,
+   "end": 31.28,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 31.36,
+   "end": 31.893,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 31.947,
+   "end": 32.0,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 32.08,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 32.64,
+   "end": 32.72,
    "type": "word"
   },
   {
    "text": "c",
-   "start": 31.36,
-   "end": 31.52,
+   "start": 32.88,
+   "end": 33.04,
    "type": "word"
   },
   {
    "text": "c.",
-   "start": 31.64,
-   "end": 32.0,
+   "start": 33.16,
+   "end": 33.6,
    "type": "word"
   }
  ]

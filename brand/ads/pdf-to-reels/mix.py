@@ -26,8 +26,9 @@ add(IMPACT,tone(48,0.8,5,(1,.6,.3)),0.7); add(IMPACT,noise(0.35,12),0.35)
 for k in range(12): add(st["upload"]+k*0.065,tone(900+k*90,0.04,60,(1,)),0.06)
 add(st["upload"]+0.8,tone(note(88),0.25,10,(1,)),0.08)
 # unspool whoosh + riffle
-n=int(SR*1.3); add(st["unspool"],noise(1.3,1.2)*np.sin(np.linspace(0,np.pi,n)),0.2)
-for k in range(24): add(st["unspool"]+k*0.035,noise(0.04,70),0.06)
+# (quieter since 2026-12-08: at 0.2 it masked the word "Unspool" in the transcript check)
+n=int(SR*1.3); add(st["unspool"],noise(1.3,1.2)*np.sin(np.linspace(0,np.pi,n)),0.04)
+for k in range(24): add(st["unspool"]+k*0.035,noise(0.04,70),0.012)
 # doc->reels: pop, ring, card flips
 add(st["reels"]+0.1,tone(note(76),0.2,14,(1,.4)),0.12); add(st["reels"]+0.75,tone(note(83),0.6,4,(1,.3)),0.1)
 for j in range(3): add(st["reels"]+0.95+j*0.12,noise(0.06,50),0.12)

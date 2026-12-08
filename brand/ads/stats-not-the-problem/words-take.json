@@ -4,9 +4,9 @@
  "voice_id": "QlCjkPJUp6HlitA0KpSD",
  "voice_name": "Teke - Documentary Narrator",
  "model": "eleven_v4",
- "characters": 987,
- "made_at": "2026-12-06T16:05:08+00:00",
- "text": "If you think you're just bad at studying, watch this. Two students. Same class. Same chapter. One studied for six hours. The other, for one. Then the test. So what did the one-hour student do, that the six-hour student didn't? It's not talent. And it's not time. The six-hour student reread the chapter three times. Every page felt familiar. But familiar isn't the same as remembered. The one-hour student closed the book, and quizzed themself every few pages. Every time you pull an answer out of your own head, it sticks a little harder. And that's exactly what the test asks you to do. If your test isn't until Friday, you still have the chance. But here's what most people do instead. Highlight everything. Ask mom. Ask ChatGPT for a summary. All of it is just more reading. Unspool turns your chapter into short reels. And every reel ends with a quiz, so you're pulling it out, not just reading it. Miss one, and it tells you why. Try it at unspool dot c c. Your first reel is free.",
+ "characters": 1021,
+ "made_at": "2026-12-08T17:49:04+00:00",
+ "text": "If you think you're just bad at studying, watch this. Two students. Same class. Same chapter. One studied for six hours. The other, for one. Then the test. So what did the one-hour student do, that the six-hour student didn't? It's not talent. And it's not time. The six-hour student reread the chapter three times. Every page felt familiar. But familiar isn't the same as remembered. The one-hour student closed the book, and quizzed themself every few pages. Every time you pull an answer out of your own head, it sticks a little harder. And that's exactly what the test asks you to do. If your test isn't until Friday, you still have the chance. But here's what most people do instead. Highlight everything. Ask mom. Ask ChatGPT for a summary. All of it is just more reading. With Unspool, take a picture of your notes and turn it into reels and quizzes. And every reel ends with a quiz, so you're pulling it out, not just reading it. Miss one, and it tells you why. Try it at unspool dot c c. Your first reel is free.",
  "words": [
   {
    "text": "If",
@@ -28,152 +28,152 @@
   },
   {
    "text": "you're",
-   "start": 0.6,
+   "start": 0.613,
    "end": 0.72,
    "type": "word"
   },
   {
    "text": "just",
    "start": 0.8,
-   "end": 0.96,
+   "end": 0.88,
    "type": "word"
   },
   {
    "text": "bad",
-   "start": 1.12,
-   "end": 1.36,
+   "start": 1.04,
+   "end": 1.28,
    "type": "word"
   },
   {
    "text": "at",
-   "start": 1.44,
-   "end": 1.52,
+   "start": 1.36,
+   "end": 1.44,
    "type": "word"
   },
   {
    "text": "studying,",
-   "start": 1.64,
-   "end": 2.4,
+   "start": 1.52,
+   "end": 2.32,
    "type": "word"
   },
   {
    "text": "watch",
-   "start": 2.56,
-   "end": 2.72,
+   "start": 2.48,
+   "end": 2.64,
    "type": "word"
   },
   {
    "text": "this.",
-   "start": 2.92,
-   "end": 3.4,
+   "start": 2.84,
+   "end": 3.32,
    "type": "word"
   },
   {
    "text": "Two",
-   "start": 3.68,
-   "end": 3.84,
+   "start": 3.6,
+   "end": 3.68,
    "type": "word"
   },
   {
    "text": "students.",
-   "start": 3.92,
-   "end": 4.48,
+   "start": 3.76,
+   "end": 4.52,
    "type": "word"
   },
   {
    "text": "Same",
-   "start": 4.8,
-   "end": 5.04,
+   "start": 4.72,
+   "end": 4.88,
    "type": "word"
   },
   {
    "text": "class.",
-   "start": 5.12,
-   "end": 5.68,
+   "start": 4.96,
+   "end": 5.6,
    "type": "word"
   },
   {
    "text": "Same",
-   "start": 5.84,
-   "end": 6.08,
+   "start": 5.76,
+   "end": 5.92,
    "type": "word"
   },
   {
    "text": "chapter.",
-   "start": 6.16,
-   "end": 6.64,
+   "start": 6.0,
+   "end": 6.8,
    "type": "word"
   },
   {
    "text": "One",
-   "start": 6.96,
-   "end": 7.12,
+   "start": 6.88,
+   "end": 7.04,
    "type": "word"
   },
   {
    "text": "studied",
-   "start": 7.2,
-   "end": 7.6,
+   "start": 7.12,
+   "end": 7.52,
    "type": "word"
   },
   {
    "text": "for",
-   "start": 7.68,
+   "start": 7.64,
    "end": 7.76,
    "type": "word"
   },
   {
    "text": "six",
-   "start": 7.84,
-   "end": 8.08,
+   "start": 7.88,
+   "end": 8.0,
    "type": "word"
   },
   {
    "text": "hours.",
-   "start": 8.16,
-   "end": 8.68,
+   "start": 8.24,
+   "end": 8.8,
    "type": "word"
   },
   {
    "text": "The",
-   "start": 8.8,
+   "start": 8.84,
    "end": 8.88,
    "type": "word"
   },
   {
    "text": "other,",
    "start": 8.96,
-   "end": 9.28,
+   "end": 9.44,
    "type": "word"
   },
   {
    "text": "for",
-   "start": 9.44,
-   "end": 9.52,
+   "start": 9.52,
+   "end": 9.6,
    "type": "word"
   },
   {
    "text": "one.",
    "start": 9.68,
-   "end": 10.12,
+   "end": 10.32,
    "type": "word"
   },
   {
    "text": "Then",
-   "start": 10.32,
+   "start": 10.44,
    "end": 10.56,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 10.8,
-   "end": 10.88,
+   "start": 10.64,
+   "end": 10.68,
    "type": "word"
   },
   {
    "text": "test.",
-   "start": 10.96,
-   "end": 11.44,
+   "start": 10.72,
+   "end": 11.6,
    "type": "word"
   },
   {
@@ -184,908 +184,956 @@
   },
   {
    "text": "what",
-   "start": 12.0,
-   "end": 12.08,
-   "type": "word"
-  },
-  {
-   "text": "did",
-   "start": 12.16,
+   "start": 12.08,
    "end": 12.24,
    "type": "word"
   },
   {
-   "text": "the",
+   "text": "did",
    "start": 12.32,
    "end": 12.4,
    "type": "word"
   },
   {
+   "text": "the",
+   "start": 12.44,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
    "text": "one-hour",
-   "start": 12.56,
-   "end": 12.88,
+   "start": 12.64,
+   "end": 13.04,
    "type": "word"
   },
   {
    "text": "student",
-   "start": 12.96,
-   "end": 13.28,
+   "start": 13.12,
+   "end": 13.44,
    "type": "word"
   },
   {
    "text": "do,",
-   "start": 13.36,
-   "end": 13.6,
-   "type": "word"
-  },
-  {
-   "text": "that",
-   "start": 13.68,
-   "end": 13.76,
-   "type": "word"
-  },
-  {
-   "text": "the",
-   "start": 13.84,
+   "start": 13.52,
    "end": 13.92,
    "type": "word"
   },
   {
-   "text": "six-hour",
+   "text": "that",
    "start": 14.0,
-   "end": 14.4,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 14.12,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "six-hour",
+   "start": 14.32,
+   "end": 14.72,
    "type": "word"
   },
   {
    "text": "student",
-   "start": 14.48,
-   "end": 14.8,
+   "start": 14.8,
+   "end": 15.2,
    "type": "word"
   },
   {
    "text": "didn't?",
-   "start": 14.96,
-   "end": 15.56,
+   "start": 15.28,
+   "end": 15.76,
    "type": "word"
   },
   {
    "text": "It's",
-   "start": 15.76,
-   "end": 15.96,
+   "start": 16.08,
+   "end": 16.32,
    "type": "word"
   },
   {
    "text": "not",
-   "start": 16.0,
-   "end": 16.16,
+   "start": 16.44,
+   "end": 16.56,
    "type": "word"
   },
   {
    "text": "talent.",
-   "start": 16.24,
-   "end": 16.88,
+   "start": 16.68,
+   "end": 17.36,
    "type": "word"
   },
   {
    "text": "And",
-   "start": 17.04,
-   "end": 17.12,
+   "start": 17.52,
+   "end": 17.68,
    "type": "word"
   },
   {
    "text": "it's",
-   "start": 17.2,
-   "end": 17.32,
+   "start": 17.84,
+   "end": 17.96,
    "type": "word"
   },
   {
    "text": "not",
-   "start": 17.36,
-   "end": 17.52,
+   "start": 18.0,
+   "end": 18.24,
    "type": "word"
   },
   {
    "text": "time.",
-   "start": 17.6,
-   "end": 18.28,
-   "type": "word"
-  },
-  {
-   "text": "The",
-   "start": 18.48,
-   "end": 18.56,
-   "type": "word"
-  },
-  {
-   "text": "six-hour",
-   "start": 18.64,
+   "start": 18.44,
    "end": 19.04,
    "type": "word"
   },
   {
-   "text": "student",
+   "text": "The",
    "start": 19.12,
-   "end": 19.52,
+   "end": 19.2,
    "type": "word"
   },
   {
-   "text": "reread",
-   "start": 19.68,
-   "end": 20.08,
+   "text": "six-hour",
+   "start": 19.32,
+   "end": 19.68,
    "type": "word"
   },
   {
-   "text": "the",
-   "start": 20.12,
+   "text": "student",
+   "start": 19.76,
    "end": 20.16,
    "type": "word"
   },
   {
-   "text": "chapter",
-   "start": 20.24,
+   "text": "reread",
+   "start": 20.32,
    "end": 20.64,
    "type": "word"
   },
   {
-   "text": "three",
+   "text": "the",
+   "start": 20.72,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "chapter",
    "start": 20.88,
-   "end": 21.12,
+   "end": 21.28,
+   "type": "word"
+  },
+  {
+   "text": "three",
+   "start": 21.52,
+   "end": 21.76,
    "type": "word"
   },
   {
    "text": "times.",
-   "start": 21.2,
-   "end": 21.84,
+   "start": 21.84,
+   "end": 22.48,
    "type": "word"
   },
   {
    "text": "Every",
-   "start": 22.0,
-   "end": 22.32,
+   "start": 22.64,
+   "end": 22.96,
    "type": "word"
   },
   {
    "text": "page",
-   "start": 22.48,
-   "end": 22.8,
+   "start": 23.04,
+   "end": 23.44,
    "type": "word"
   },
   {
    "text": "felt",
-   "start": 22.88,
-   "end": 23.04,
+   "start": 23.52,
+   "end": 23.68,
    "type": "word"
   },
   {
    "text": "familiar.",
-   "start": 23.12,
-   "end": 23.72,
+   "start": 23.76,
+   "end": 24.4,
    "type": "word"
   },
   {
    "text": "But",
-   "start": 23.84,
-   "end": 24.0,
-   "type": "word"
-  },
-  {
-   "text": "familiar",
-   "start": 24.08,
+   "start": 24.56,
    "end": 24.64,
    "type": "word"
   },
   {
+   "text": "familiar",
+   "start": 24.72,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
    "text": "isn't",
-   "start": 24.8,
-   "end": 25.04,
-   "type": "word"
-  },
-  {
-   "text": "the",
-   "start": 25.12,
-   "end": 25.2,
-   "type": "word"
-  },
-  {
-   "text": "same",
-   "start": 25.28,
-   "end": 25.52,
-   "type": "word"
-  },
-  {
-   "text": "as",
-   "start": 25.6,
+   "start": 25.44,
    "end": 25.68,
    "type": "word"
   },
   {
-   "text": "remembered.",
+   "text": "the",
    "start": 25.76,
-   "end": 26.56,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "same",
+   "start": 25.92,
+   "end": 26.16,
+   "type": "word"
+  },
+  {
+   "text": "as",
+   "start": 26.24,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "remembered.",
+   "start": 26.4,
+   "end": 27.36,
    "type": "word"
   },
   {
    "text": "The",
-   "start": 26.72,
-   "end": 26.8,
+   "start": 27.4,
+   "end": 27.44,
    "type": "word"
   },
   {
    "text": "one-hour",
-   "start": 26.88,
-   "end": 27.2,
+   "start": 27.52,
+   "end": 27.84,
    "type": "word"
   },
   {
    "text": "student",
-   "start": 27.28,
-   "end": 27.6,
+   "start": 27.92,
+   "end": 28.32,
    "type": "word"
   },
   {
    "text": "closed",
-   "start": 27.76,
-   "end": 28.08,
+   "start": 28.4,
+   "end": 28.72,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 28.12,
-   "end": 28.16,
+   "start": 28.8,
+   "end": 28.84,
    "type": "word"
   },
   {
    "text": "book,",
-   "start": 28.24,
-   "end": 28.56,
+   "start": 28.88,
+   "end": 29.28,
    "type": "word"
   },
   {
    "text": "and",
-   "start": 28.6,
-   "end": 28.64,
+   "start": 29.32,
+   "end": 29.36,
    "type": "word"
   },
   {
    "text": "quizzed",
-   "start": 28.8,
-   "end": 29.04,
+   "start": 29.52,
+   "end": 29.76,
    "type": "word"
   },
   {
    "text": "themself",
-   "start": 29.16,
-   "end": 29.52,
+   "start": 29.88,
+   "end": 30.32,
    "type": "word"
   },
   {
    "text": "every",
-   "start": 29.6,
-   "end": 29.84,
+   "start": 30.44,
+   "end": 30.56,
    "type": "word"
   },
   {
    "text": "few",
-   "start": 30.0,
-   "end": 30.08,
+   "start": 30.64,
+   "end": 30.8,
    "type": "word"
   },
   {
    "text": "pages.",
-   "start": 30.16,
-   "end": 30.72,
+   "start": 30.88,
+   "end": 31.56,
    "type": "word"
   },
   {
    "text": "Every",
-   "start": 31.04,
-   "end": 31.28,
-   "type": "word"
-  },
-  {
-   "text": "time",
-   "start": 31.36,
-   "end": 31.6,
-   "type": "word"
-  },
-  {
-   "text": "you",
-   "start": 31.68,
-   "end": 31.76,
-   "type": "word"
-  },
-  {
-   "text": "pull",
-   "start": 31.84,
-   "end": 31.92,
-   "type": "word"
-  },
-  {
-   "text": "an",
-   "start": 31.96,
+   "start": 31.76,
    "end": 32.0,
    "type": "word"
   },
   {
-   "text": "answer",
+   "text": "time",
    "start": 32.08,
-   "end": 32.32,
+   "end": 32.24,
    "type": "word"
   },
   {
-   "text": "out",
-   "start": 32.4,
-   "end": 32.48,
+   "text": "you",
+   "start": 32.32,
+   "end": 32.4,
    "type": "word"
   },
   {
-   "text": "of",
-   "start": 32.52,
+   "text": "pull",
+   "start": 32.48,
    "end": 32.56,
    "type": "word"
   },
   {
+   "text": "an",
+   "start": 32.6,
+   "end": 32.64,
+   "type": "word"
+  },
+  {
+   "text": "answer",
+   "start": 32.72,
+   "end": 33.04,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 33.12,
+   "end": 33.2,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 33.24,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
    "text": "your",
-   "start": 32.64,
-   "end": 32.8,
-   "type": "word"
-  },
-  {
-   "text": "own",
-   "start": 32.88,
-   "end": 32.96,
-   "type": "word"
-  },
-  {
-   "text": "head,",
-   "start": 33.04,
+   "start": 33.36,
    "end": 33.52,
    "type": "word"
   },
   {
-   "text": "it",
+   "text": "own",
    "start": 33.6,
-   "end": 33.68,
+   "end": 33.76,
+   "type": "word"
+  },
+  {
+   "text": "head,",
+   "start": 33.92,
+   "end": 34.32,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 34.4,
+   "end": 34.48,
    "type": "word"
   },
   {
    "text": "sticks",
-   "start": 33.84,
-   "end": 34.0,
-   "type": "word"
-  },
-  {
-   "text": "a",
-   "start": 34.08,
-   "end": 34.16,
-   "type": "word"
-  },
-  {
-   "text": "little",
-   "start": 34.24,
-   "end": 34.4,
-   "type": "word"
-  },
-  {
-   "text": "harder.",
-   "start": 34.48,
+   "start": 34.56,
    "end": 34.88,
    "type": "word"
   },
   {
-   "text": "And",
-   "start": 35.12,
+   "text": "a",
+   "start": 34.96,
+   "end": 35.0,
+   "type": "word"
+  },
+  {
+   "text": "little",
+   "start": 35.04,
    "end": 35.28,
    "type": "word"
   },
   {
-   "text": "that's",
+   "text": "harder.",
    "start": 35.36,
-   "end": 35.48,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 36.08,
+   "end": 36.16,
+   "type": "word"
+  },
+  {
+   "text": "that's",
+   "start": 36.24,
+   "end": 36.36,
    "type": "word"
   },
   {
    "text": "exactly",
-   "start": 35.52,
-   "end": 36.08,
+   "start": 36.4,
+   "end": 36.96,
    "type": "word"
   },
   {
    "text": "what",
-   "start": 36.16,
-   "end": 36.24,
-   "type": "word"
-  },
-  {
-   "text": "the",
-   "start": 36.28,
-   "end": 36.32,
-   "type": "word"
-  },
-  {
-   "text": "test",
-   "start": 36.4,
-   "end": 36.64,
-   "type": "word"
-  },
-  {
-   "text": "asks",
-   "start": 36.72,
-   "end": 37.04,
-   "type": "word"
-  },
-  {
-   "text": "you",
-   "start": 37.08,
+   "start": 37.04,
    "end": 37.12,
    "type": "word"
   },
   {
-   "text": "to",
-   "start": 37.2,
-   "end": 37.28,
-   "type": "word"
-  },
-  {
-   "text": "do.",
-   "start": 37.4,
-   "end": 37.72,
-   "type": "word"
-  },
-  {
-   "text": "If",
-   "start": 37.92,
-   "end": 38.0,
-   "type": "word"
-  },
-  {
-   "text": "your",
-   "start": 38.08,
-   "end": 38.16,
+   "text": "the",
+   "start": 37.16,
+   "end": 37.2,
    "type": "word"
   },
   {
    "text": "test",
-   "start": 38.24,
-   "end": 38.48,
+   "start": 37.28,
+   "end": 37.6,
    "type": "word"
   },
   {
-   "text": "isn't",
-   "start": 38.56,
-   "end": 38.8,
-   "type": "word"
-  },
-  {
-   "text": "until",
-   "start": 38.92,
-   "end": 39.04,
-   "type": "word"
-  },
-  {
-   "text": "Friday,",
-   "start": 39.2,
-   "end": 39.84,
+   "text": "asks",
+   "start": 37.68,
+   "end": 38.0,
    "type": "word"
   },
   {
    "text": "you",
+   "start": 38.04,
+   "end": 38.08,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 38.16,
+   "end": 38.24,
+   "type": "word"
+  },
+  {
+   "text": "do.",
+   "start": 38.36,
+   "end": 38.72,
+   "type": "word"
+  },
+  {
+   "text": "If",
+   "start": 38.96,
+   "end": 39.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 39.12,
+   "end": 39.2,
+   "type": "word"
+  },
+  {
+   "text": "test",
+   "start": 39.32,
+   "end": 39.44,
+   "type": "word"
+  },
+  {
+   "text": "isn't",
+   "start": 39.52,
+   "end": 39.76,
+   "type": "word"
+  },
+  {
+   "text": "until",
    "start": 39.92,
-   "end": 40.0,
+   "end": 40.08,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 40.16,
+   "end": 40.8,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 40.88,
+   "end": 40.96,
    "type": "word"
   },
   {
    "text": "still",
-   "start": 40.12,
-   "end": 40.24,
+   "start": 41.08,
+   "end": 41.2,
    "type": "word"
   },
   {
    "text": "have",
-   "start": 40.32,
-   "end": 40.48,
-   "type": "word"
-  },
-  {
-   "text": "the",
-   "start": 40.52,
-   "end": 40.56,
-   "type": "word"
-  },
-  {
-   "text": "chance.",
-   "start": 40.64,
-   "end": 41.16,
-   "type": "word"
-  },
-  {
-   "text": "But",
    "start": 41.28,
    "end": 41.44,
    "type": "word"
   },
   {
+   "text": "the",
+   "start": 41.48,
+   "end": 41.52,
+   "type": "word"
+  },
+  {
+   "text": "chance.",
+   "start": 41.6,
+   "end": 42.16,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 42.32,
+   "end": 42.48,
+   "type": "word"
+  },
+  {
    "text": "here's",
-   "start": 41.52,
-   "end": 41.68,
+   "start": 42.56,
+   "end": 42.8,
    "type": "word"
   },
   {
    "text": "what",
-   "start": 41.76,
-   "end": 41.84,
+   "start": 42.88,
+   "end": 42.96,
    "type": "word"
   },
   {
    "text": "most",
-   "start": 41.92,
-   "end": 42.08,
-   "type": "word"
-  },
-  {
-   "text": "people",
-   "start": 42.16,
-   "end": 42.4,
-   "type": "word"
-  },
-  {
-   "text": "do",
-   "start": 42.48,
-   "end": 42.56,
-   "type": "word"
-  },
-  {
-   "text": "instead.",
-   "start": 42.8,
+   "start": 43.04,
    "end": 43.2,
    "type": "word"
   },
   {
+   "text": "people",
+   "start": 43.28,
+   "end": 43.52,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 43.6,
+   "end": 43.68,
+   "type": "word"
+  },
+  {
+   "text": "instead.",
+   "start": 43.76,
+   "end": 44.44,
+   "type": "word"
+  },
+  {
    "text": "Highlight",
-   "start": 43.36,
-   "end": 43.76,
-   "type": "word"
-  },
-  {
-   "text": "everything.",
-   "start": 43.92,
-   "end": 44.64,
-   "type": "word"
-  },
-  {
-   "text": "Ask",
-   "start": 44.8,
+   "start": 44.64,
    "end": 45.04,
    "type": "word"
   },
   {
-   "text": "mom.",
-   "start": 45.12,
-   "end": 45.56,
+   "text": "everything.",
+   "start": 45.2,
+   "end": 45.84,
    "type": "word"
   },
   {
    "text": "Ask",
-   "start": 45.68,
-   "end": 45.92,
-   "type": "word"
-  },
-  {
-   "text": "ChatGPT",
    "start": 46.0,
-   "end": 46.72,
+   "end": 46.24,
    "type": "word"
   },
   {
-   "text": "for",
-   "start": 46.8,
+   "text": "mom.",
+   "start": 46.32,
    "end": 46.88,
    "type": "word"
   },
   {
-   "text": "a",
+   "text": "Ask",
    "start": 46.96,
-   "end": 47.0,
+   "end": 47.12,
+   "type": "word"
+  },
+  {
+   "text": "ChatGPT",
+   "start": 47.2,
+   "end": 48.0,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 48.08,
+   "end": 48.16,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 48.24,
+   "end": 48.28,
    "type": "word"
   },
   {
    "text": "summary.",
-   "start": 47.04,
-   "end": 47.6,
+   "start": 48.32,
+   "end": 49.04,
    "type": "word"
   },
   {
    "text": "All",
-   "start": 47.76,
-   "end": 47.92,
+   "start": 49.12,
+   "end": 49.2,
    "type": "word"
   },
   {
    "text": "of",
-   "start": 48.0,
-   "end": 48.08,
+   "start": 49.28,
+   "end": 49.36,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 48.16,
-   "end": 48.24,
+   "start": 49.44,
+   "end": 49.6,
    "type": "word"
   },
   {
    "text": "is",
-   "start": 48.32,
-   "end": 48.4,
+   "start": 49.72,
+   "end": 49.84,
    "type": "word"
   },
   {
    "text": "just",
-   "start": 48.48,
-   "end": 48.72,
+   "start": 49.92,
+   "end": 50.08,
    "type": "word"
   },
   {
    "text": "more",
-   "start": 48.88,
-   "end": 49.12,
-   "type": "word"
-  },
-  {
-   "text": "reading.",
-   "start": 49.2,
-   "end": 49.68,
-   "type": "word"
-  },
-  {
-   "text": "Unspool",
-   "start": 50.0,
+   "start": 50.24,
    "end": 50.48,
    "type": "word"
   },
   {
-   "text": "turns",
+   "text": "reading.",
    "start": 50.56,
-   "end": 50.8,
+   "end": 51.28,
    "type": "word"
   },
   {
-   "text": "your",
-   "start": 50.88,
-   "end": 50.96,
+   "text": "With",
+   "start": 51.36,
+   "end": 51.44,
    "type": "word"
   },
   {
-   "text": "chapter",
-   "start": 51.16,
-   "end": 51.36,
+   "text": "Unspool,",
+   "start": 51.56,
+   "end": 52.32,
    "type": "word"
   },
   {
-   "text": "into",
-   "start": 51.44,
-   "end": 51.6,
+   "text": "take",
+   "start": 52.4,
+   "end": 52.48,
    "type": "word"
   },
   {
-   "text": "short",
-   "start": 51.76,
-   "end": 52.0,
-   "type": "word"
-  },
-  {
-   "text": "reels.",
-   "start": 52.08,
+   "text": "a",
+   "start": 52.56,
    "end": 52.64,
    "type": "word"
   },
   {
-   "text": "And",
-   "start": 52.72,
-   "end": 52.88,
+   "text": "picture",
+   "start": 52.8,
+   "end": 52.96,
    "type": "word"
   },
   {
-   "text": "every",
-   "start": 52.96,
+   "text": "of",
+   "start": 53.0,
+   "end": 53.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 53.12,
    "end": 53.2,
    "type": "word"
   },
   {
-   "text": "reel",
+   "text": "notes",
    "start": 53.28,
    "end": 53.6,
    "type": "word"
   },
   {
-   "text": "ends",
-   "start": 53.72,
-   "end": 53.84,
+   "text": "and",
+   "start": 53.68,
+   "end": 53.76,
    "type": "word"
   },
   {
-   "text": "with",
-   "start": 53.88,
-   "end": 53.92,
-   "type": "word"
-  },
-  {
-   "text": "a",
-   "start": 54.0,
-   "end": 54.08,
-   "type": "word"
-  },
-  {
-   "text": "quiz,",
-   "start": 54.28,
-   "end": 54.64,
-   "type": "word"
-  },
-  {
-   "text": "so",
-   "start": 54.68,
-   "end": 54.72,
-   "type": "word"
-  },
-  {
-   "text": "you're",
-   "start": 54.8,
-   "end": 54.96,
-   "type": "word"
-  },
-  {
-   "text": "pulling",
-   "start": 55.04,
-   "end": 55.28,
+   "text": "turn",
+   "start": 53.84,
+   "end": 54.0,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 55.36,
-   "end": 55.4,
+   "start": 54.08,
+   "end": 54.16,
    "type": "word"
   },
   {
-   "text": "out,",
-   "start": 55.44,
-   "end": 55.84,
+   "text": "into",
+   "start": 54.28,
+   "end": 54.4,
    "type": "word"
   },
   {
-   "text": "not",
-   "start": 55.92,
-   "end": 56.08,
-   "type": "word"
-  },
-  {
-   "text": "just",
-   "start": 56.16,
-   "end": 56.24,
-   "type": "word"
-  },
-  {
-   "text": "reading",
-   "start": 56.32,
-   "end": 56.64,
-   "type": "word"
-  },
-  {
-   "text": "it.",
-   "start": 56.72,
-   "end": 57.12,
-   "type": "word"
-  },
-  {
-   "text": "Miss",
-   "start": 57.2,
-   "end": 57.44,
-   "type": "word"
-  },
-  {
-   "text": "one,",
-   "start": 57.52,
-   "end": 57.92,
+   "text": "reels",
+   "start": 54.48,
+   "end": 54.88,
    "type": "word"
   },
   {
    "text": "and",
-   "start": 57.96,
+   "start": 54.96,
+   "end": 55.04,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 55.12,
+   "end": 55.84,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 55.96,
+   "end": 56.08,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 56.16,
+   "end": 56.4,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 56.48,
+   "end": 56.8,
+   "type": "word"
+  },
+  {
+   "text": "ends",
+   "start": 56.88,
+   "end": 57.12,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 57.16,
+   "end": 57.2,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 57.28,
+   "end": 57.36,
+   "type": "word"
+  },
+  {
+   "text": "quiz,",
+   "start": 57.56,
    "end": 58.0,
    "type": "word"
   },
   {
-   "text": "it",
-   "start": 58.08,
-   "end": 58.16,
+   "text": "so",
+   "start": 58.04,
+   "end": 58.08,
    "type": "word"
   },
   {
-   "text": "tells",
-   "start": 58.2,
-   "end": 58.4,
+   "text": "you're",
+   "start": 58.16,
+   "end": 58.32,
    "type": "word"
   },
   {
-   "text": "you",
-   "start": 58.48,
+   "text": "pulling",
+   "start": 58.4,
    "end": 58.56,
    "type": "word"
   },
   {
-   "text": "why.",
-   "start": 58.68,
-   "end": 59.12,
-   "type": "word"
-  },
-  {
-   "text": "Try",
-   "start": 59.2,
-   "end": 59.44,
-   "type": "word"
-  },
-  {
    "text": "it",
-   "start": 59.52,
-   "end": 59.6,
+   "start": 58.64,
+   "end": 58.72,
    "type": "word"
   },
   {
-   "text": "at",
-   "start": 59.68,
-   "end": 59.84,
+   "text": "out,",
+   "start": 58.8,
+   "end": 59.28,
    "type": "word"
   },
   {
-   "text": "unspool",
-   "start": 59.92,
-   "end": 60.4,
+   "text": "not",
+   "start": 59.36,
+   "end": 59.52,
    "type": "word"
   },
   {
-   "text": "dot",
-   "start": 60.44,
-   "end": 60.48,
+   "text": "just",
+   "start": 59.6,
+   "end": 59.68,
    "type": "word"
   },
   {
-   "text": "c",
+   "text": "reading",
+   "start": 59.76,
+   "end": 60.0,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 60.08,
+   "end": 60.56,
+   "type": "word"
+  },
+  {
+   "text": "Miss",
    "start": 60.64,
    "end": 60.8,
    "type": "word"
   },
   {
-   "text": "c.",
-   "start": 60.92,
+   "text": "one,",
+   "start": 60.88,
+   "end": 61.28,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 61.32,
    "end": 61.36,
    "type": "word"
   },
   {
-   "text": "Your",
+   "text": "it",
    "start": 61.44,
    "end": 61.52,
    "type": "word"
   },
   {
-   "text": "first",
-   "start": 61.64,
+   "text": "tells",
+   "start": 61.56,
    "end": 61.76,
    "type": "word"
   },
   {
-   "text": "reel",
+   "text": "you",
    "start": 61.84,
-   "end": 62.16,
+   "end": 61.92,
+   "type": "word"
+  },
+  {
+   "text": "why.",
+   "start": 62.04,
+   "end": 62.56,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 62.68,
+   "end": 62.8,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 62.88,
+   "end": 63.04,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 63.12,
+   "end": 63.28,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 63.4,
+   "end": 63.84,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 63.92,
+   "end": 64.0,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 64.08,
+   "end": 64.24,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 64.32,
+   "end": 64.88,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 64.96,
+   "end": 65.04,
+   "type": "word"
+  },
+  {
+   "text": "first",
+   "start": 65.16,
+   "end": 65.28,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 65.36,
+   "end": 65.68,
    "type": "word"
   },
   {
    "text": "is",
-   "start": 62.24,
-   "end": 62.32,
+   "start": 65.76,
+   "end": 65.84,
    "type": "word"
   },
   {
    "text": "free.",
-   "start": 62.48,
-   "end": 62.88,
+   "start": 65.96,
+   "end": 66.4,
    "type": "word"
   }
  ]

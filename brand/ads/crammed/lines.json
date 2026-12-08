@@ -1,5 +1,5 @@
 {
- "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-08); was Kokoro",
  "lead": 0.2,
  "tail": 0,
  "gap": 0.16,
@@ -32,7 +32,7 @@
   ],
   [
    "pivot",
-   "That's Unspool. Your notes as short reels you can review in minutes, with a quiz in every one.",
+   "That's Unspool. Take a picture of your notes and turn it into reels and quizzes you can review in minutes.",
    0.25
   ],
   [
@@ -49,5 +49,7 @@
  ],
  "kokoro_voice_was": "am_michael",
  "engine": "files",
- "files_tempo": 1.12
+ "files_tempo": 1.12,
+ "snap_shot": "pivot",
+ "snap_y": 920
 }

@@ -4,9 +4,9 @@
  "voice_id": "QlCjkPJUp6HlitA0KpSD",
  "voice_name": "Teke - Documentary Narrator",
  "model": "eleven_v4",
- "characters": 487,
- "made_at": "2026-12-06T15:37:07+00:00",
- "text": "You can reread your notes three times, and still blank on the test. But how? When you reread your notes, your brain goes: I've seen this before. That's recognition. It feels like knowing it. But a test asks for recall. Pulling the answer out, with nothing in front of you. And that path is faint, until you practice it. Every time you quiz yourself, it gets easier to find. That's why every Unspool reel ends with a quiz. Turn your notes into reels. First one's free, at unspool dot c c.",
+ "characters": 535,
+ "made_at": "2026-12-08T17:50:17+00:00",
+ "text": "You can reread your notes three times, and still blank on the test. But how? When you reread your notes, your brain goes: I've seen this before. That's recognition. It feels like knowing it. But a test asks for recall. Pulling the answer out, with nothing in front of you. And that path is faint, until you practice it. Every time you quiz yourself, it gets easier to find. So test yourself with Unspool: take a picture of your notes and turn it into reels and quizzes. Turn your notes into reels. First one's free, at unspool dot c c.",
  "words": [
   {
    "text": "You",
@@ -47,511 +47,565 @@
   {
    "text": "times,",
    "start": 1.68,
-   "end": 2.32,
+   "end": 2.24,
    "type": "word"
   },
   {
    "text": "and",
-   "start": 2.4,
-   "end": 2.48,
+   "start": 2.32,
+   "end": 2.4,
    "type": "word"
   },
   {
    "text": "still",
-   "start": 2.56,
-   "end": 2.88,
+   "start": 2.48,
+   "end": 2.72,
    "type": "word"
   },
   {
    "text": "blank",
-   "start": 2.96,
-   "end": 3.28,
+   "start": 2.88,
+   "end": 3.2,
    "type": "word"
   },
   {
    "text": "on",
-   "start": 3.32,
-   "end": 3.36,
+   "start": 3.24,
+   "end": 3.28,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 3.44,
-   "end": 3.52,
+   "start": 3.36,
+   "end": 3.44,
    "type": "word"
   },
   {
    "text": "test.",
-   "start": 3.76,
-   "end": 4.16,
+   "start": 3.52,
+   "end": 4.08,
    "type": "word"
   },
   {
    "text": "But",
-   "start": 4.32,
-   "end": 4.4,
+   "start": 4.24,
+   "end": 4.32,
    "type": "word"
   },
   {
    "text": "how?",
-   "start": 4.56,
-   "end": 5.04,
+   "start": 4.48,
+   "end": 5.12,
    "type": "word"
   },
   {
    "text": "When",
-   "start": 5.44,
-   "end": 5.52,
+   "start": 5.36,
+   "end": 5.44,
    "type": "word"
   },
   {
    "text": "you",
-   "start": 5.6,
-   "end": 5.68,
+   "start": 5.52,
+   "end": 5.6,
    "type": "word"
   },
   {
    "text": "reread",
-   "start": 5.76,
+   "start": 5.68,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 6.12,
    "end": 6.16,
    "type": "word"
   },
   {
-   "text": "your",
+   "text": "notes,",
    "start": 6.24,
-   "end": 6.32,
+   "end": 6.8,
    "type": "word"
   },
   {
-   "text": "notes,",
-   "start": 6.4,
+   "text": "your",
+   "start": 6.88,
    "end": 6.96,
    "type": "word"
   },
   {
-   "text": "your",
-   "start": 7.04,
-   "end": 7.12,
-   "type": "word"
-  },
-  {
    "text": "brain",
-   "start": 7.24,
-   "end": 7.36,
+   "start": 7.08,
+   "end": 7.2,
    "type": "word"
   },
   {
    "text": "goes:",
-   "start": 7.44,
-   "end": 7.92,
+   "start": 7.28,
+   "end": 7.6,
    "type": "word"
   },
   {
    "text": "I've",
-   "start": 8.08,
-   "end": 8.24,
+   "start": 7.92,
+   "end": 8.08,
    "type": "word"
   },
   {
    "text": "seen",
+   "start": 8.16,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "this",
    "start": 8.32,
    "end": 8.4,
    "type": "word"
   },
   {
-   "text": "this",
-   "start": 8.48,
-   "end": 8.56,
-   "type": "word"
-  },
-  {
    "text": "before.",
-   "start": 8.64,
-   "end": 9.36,
+   "start": 8.6,
+   "end": 9.12,
    "type": "word"
   },
   {
    "text": "That's",
-   "start": 9.48,
-   "end": 9.68,
+   "start": 9.24,
+   "end": 9.44,
    "type": "word"
   },
   {
    "text": "recognition.",
-   "start": 9.76,
-   "end": 10.72,
+   "start": 9.52,
+   "end": 10.36,
    "type": "word"
   },
   {
    "text": "It",
-   "start": 10.8,
-   "end": 10.88,
+   "start": 10.48,
+   "end": 10.56,
    "type": "word"
   },
   {
    "text": "feels",
-   "start": 10.96,
-   "end": 11.2,
+   "start": 10.72,
+   "end": 10.96,
    "type": "word"
   },
   {
    "text": "like",
-   "start": 11.28,
-   "end": 11.44,
+   "start": 11.04,
+   "end": 11.2,
    "type": "word"
   },
   {
    "text": "knowing",
-   "start": 11.52,
+   "start": 11.28,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 11.68,
    "end": 11.84,
    "type": "word"
   },
   {
-   "text": "it.",
-   "start": 11.96,
-   "end": 12.4,
-   "type": "word"
-  },
-  {
    "text": "But",
-   "start": 12.48,
-   "end": 12.56,
+   "start": 12.16,
+   "end": 12.24,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 12.6,
-   "end": 12.64,
+   "start": 12.28,
+   "end": 12.32,
    "type": "word"
   },
   {
    "text": "test",
-   "start": 12.72,
-   "end": 13.12,
+   "start": 12.4,
+   "end": 12.8,
    "type": "word"
   },
   {
    "text": "asks",
-   "start": 13.28,
-   "end": 13.6,
+   "start": 12.88,
+   "end": 13.2,
    "type": "word"
   },
   {
    "text": "for",
-   "start": 13.68,
-   "end": 13.76,
+   "start": 13.28,
+   "end": 13.36,
    "type": "word"
   },
   {
    "text": "recall.",
-   "start": 13.84,
-   "end": 14.64,
+   "start": 13.44,
+   "end": 14.0,
    "type": "word"
   },
   {
    "text": "Pulling",
-   "start": 14.72,
-   "end": 14.96,
+   "start": 14.24,
+   "end": 14.48,
    "type": "word"
   },
   {
    "text": "the",
-   "start": 15.0,
-   "end": 15.04,
+   "start": 14.56,
+   "end": 14.6,
    "type": "word"
   },
   {
    "text": "answer",
-   "start": 15.12,
-   "end": 15.44,
+   "start": 14.64,
+   "end": 14.96,
    "type": "word"
   },
   {
    "text": "out,",
-   "start": 15.6,
-   "end": 16.0,
+   "start": 15.04,
+   "end": 15.36,
    "type": "word"
   },
   {
    "text": "with",
-   "start": 16.08,
-   "end": 16.16,
+   "start": 15.44,
+   "end": 15.52,
    "type": "word"
   },
   {
    "text": "nothing",
-   "start": 16.32,
-   "end": 16.56,
+   "start": 15.68,
+   "end": 16.0,
    "type": "word"
   },
   {
    "text": "in",
-   "start": 16.64,
-   "end": 16.72,
+   "start": 16.04,
+   "end": 16.08,
    "type": "word"
   },
   {
    "text": "front",
-   "start": 16.84,
-   "end": 16.96,
+   "start": 16.16,
+   "end": 16.32,
    "type": "word"
   },
   {
    "text": "of",
-   "start": 17.04,
-   "end": 17.12,
+   "start": 16.4,
+   "end": 16.48,
    "type": "word"
   },
   {
    "text": "you.",
-   "start": 17.2,
-   "end": 17.6,
+   "start": 16.56,
+   "end": 16.8,
    "type": "word"
   },
   {
    "text": "And",
-   "start": 17.68,
-   "end": 17.76,
+   "start": 16.96,
+   "end": 17.12,
    "type": "word"
   },
   {
    "text": "that",
-   "start": 17.84,
-   "end": 17.92,
+   "start": 17.2,
+   "end": 17.28,
    "type": "word"
   },
   {
    "text": "path",
-   "start": 18.0,
-   "end": 18.32,
+   "start": 17.36,
+   "end": 17.6,
    "type": "word"
   },
   {
    "text": "is",
-   "start": 18.4,
-   "end": 18.48,
+   "start": 17.68,
+   "end": 17.84,
    "type": "word"
   },
   {
    "text": "faint,",
-   "start": 18.64,
-   "end": 19.2,
+   "start": 17.92,
+   "end": 18.56,
    "type": "word"
   },
   {
    "text": "until",
-   "start": 19.36,
-   "end": 19.52,
+   "start": 18.72,
+   "end": 18.88,
    "type": "word"
   },
   {
    "text": "you",
-   "start": 19.6,
-   "end": 19.68,
+   "start": 18.96,
+   "end": 19.04,
    "type": "word"
   },
   {
    "text": "practice",
-   "start": 19.88,
-   "end": 20.08,
+   "start": 19.24,
+   "end": 19.44,
    "type": "word"
   },
   {
    "text": "it.",
-   "start": 20.16,
-   "end": 20.56,
+   "start": 19.52,
+   "end": 19.92,
    "type": "word"
   },
   {
    "text": "Every",
+   "start": 20.04,
+   "end": 20.16,
+   "type": "word"
+  },
+  {
+   "text": "time",
+   "start": 20.24,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 20.48,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
    "start": 20.68,
    "end": 20.8,
    "type": "word"
   },
   {
-   "text": "time",
-   "start": 20.88,
-   "end": 21.04,
-   "type": "word"
-  },
-  {
-   "text": "you",
-   "start": 21.12,
-   "end": 21.2,
-   "type": "word"
-  },
-  {
-   "text": "quiz",
-   "start": 21.28,
-   "end": 21.44,
-   "type": "word"
-  },
-  {
    "text": "yourself,",
-   "start": 21.52,
-   "end": 22.0,
+   "start": 20.88,
+   "end": 21.36,
    "type": "word"
   },
   {
    "text": "it",
-   "start": 22.08,
-   "end": 22.16,
+   "start": 21.4,
+   "end": 21.44,
    "type": "word"
   },
   {
    "text": "gets",
-   "start": 22.28,
-   "end": 22.4,
+   "start": 21.52,
+   "end": 21.76,
    "type": "word"
   },
   {
    "text": "easier",
-   "start": 22.48,
-   "end": 22.8,
+   "start": 21.84,
+   "end": 22.08,
    "type": "word"
   },
   {
    "text": "to",
-   "start": 22.88,
-   "end": 22.96,
+   "start": 22.16,
+   "end": 22.24,
    "type": "word"
   },
   {
    "text": "find.",
-   "start": 23.16,
-   "end": 23.6,
+   "start": 22.32,
+   "end": 22.96,
    "type": "word"
   },
   {
-   "text": "That's",
-   "start": 23.68,
-   "end": 23.84,
+   "text": "So",
+   "start": 23.0,
+   "end": 23.04,
    "type": "word"
   },
   {
-   "text": "why",
-   "start": 24.0,
-   "end": 24.16,
+   "text": "test",
+   "start": 23.2,
+   "end": 23.36,
    "type": "word"
   },
   {
-   "text": "every",
-   "start": 24.24,
-   "end": 24.48,
-   "type": "word"
-  },
-  {
-   "text": "Unspool",
-   "start": 24.56,
-   "end": 24.96,
-   "type": "word"
-  },
-  {
-   "text": "reel",
-   "start": 25.0,
-   "end": 25.28,
-   "type": "word"
-  },
-  {
-   "text": "ends",
-   "start": 25.4,
-   "end": 25.52,
+   "text": "yourself",
+   "start": 23.44,
+   "end": 23.76,
    "type": "word"
   },
   {
    "text": "with",
-   "start": 25.6,
-   "end": 25.68,
+   "start": 23.84,
+   "end": 23.92,
+   "type": "word"
+  },
+  {
+   "text": "Unspool:",
+   "start": 24.04,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 24.88,
+   "end": 24.96,
    "type": "word"
   },
   {
    "text": "a",
-   "start": 25.72,
-   "end": 25.76,
+   "start": 25.04,
+   "end": 25.08,
    "type": "word"
   },
   {
-   "text": "quiz.",
-   "start": 25.84,
-   "end": 26.48,
+   "text": "picture",
+   "start": 25.12,
+   "end": 25.36,
    "type": "word"
   },
   {
-   "text": "Turn",
-   "start": 26.56,
-   "end": 26.64,
+   "text": "of",
+   "start": 25.4,
+   "end": 25.44,
    "type": "word"
   },
   {
    "text": "your",
-   "start": 26.72,
-   "end": 26.8,
+   "start": 25.52,
+   "end": 25.6,
    "type": "word"
   },
   {
    "text": "notes",
-   "start": 26.88,
-   "end": 27.2,
+   "start": 25.76,
+   "end": 25.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 26.0,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "turn",
+   "start": 26.2,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 26.36,
+   "end": 26.4,
    "type": "word"
   },
   {
    "text": "into",
-   "start": 27.32,
-   "end": 27.44,
+   "start": 26.48,
+   "end": 26.72,
    "type": "word"
   },
   {
-   "text": "reels.",
-   "start": 27.52,
-   "end": 28.16,
+   "text": "reels",
+   "start": 26.76,
+   "end": 27.04,
    "type": "word"
   },
   {
-   "text": "First",
-   "start": 28.28,
+   "text": "and",
+   "start": 27.12,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 27.28,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "Turn",
+   "start": 28.12,
+   "end": 28.24,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 28.32,
    "end": 28.4,
    "type": "word"
   },
   {
-   "text": "one's",
-   "start": 28.48,
-   "end": 28.64,
+   "text": "notes",
+   "start": 28.6,
+   "end": 28.8,
    "type": "word"
   },
   {
-   "text": "free,",
-   "start": 28.76,
-   "end": 29.12,
+   "text": "into",
+   "start": 28.92,
+   "end": 29.04,
    "type": "word"
   },
   {
-   "text": "at",
-   "start": 29.2,
-   "end": 29.28,
+   "text": "reels.",
+   "start": 29.12,
+   "end": 29.76,
    "type": "word"
   },
   {
-   "text": "unspool",
-   "start": 29.36,
-   "end": 29.84,
-   "type": "word"
-  },
-  {
-   "text": "dot",
-   "start": 29.92,
+   "text": "First",
+   "start": 29.88,
    "end": 30.0,
    "type": "word"
   },
   {
-   "text": "c",
+   "text": "one's",
    "start": 30.08,
-   "end": 30.24,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 30.44,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 30.8,
+   "end": 30.88,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 30.96,
+   "end": 31.44,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 31.52,
+   "end": 31.6,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 31.76,
+   "end": 31.92,
    "type": "word"
   },
   {
    "text": "c.",
-   "start": 30.32,
-   "end": 30.72,
+   "start": 32.04,
+   "end": 32.4,
    "type": "word"
   }
  ]

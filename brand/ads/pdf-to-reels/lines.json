@@ -1,5 +1,5 @@
 {
- "voice": "ElevenLabs Jessica - Playful, Bright, Warm (cgSgspJ2msm6clMCkdW9), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
+ "voice": "ElevenLabs Jessica - Playful, Bright, Warm (cgSgspJ2msm6clMCkdW9), eleven_v4, one take per speaker (tools/take.py, 2026-12-08); was Kokoro",
  "lead": 0.25,
  "tail": 0,
  "gap": 0.2,
@@ -17,7 +17,7 @@
   ],
   [
    "unspool",
-   "Unspool.",
+   "Unspool. Take a picture of your notes and turn it into reels and quizzes.",
    0.9
   ],
   [
@@ -58,5 +58,7 @@
   "r2.jpg": "dna.jpg",
   "r3.jpg": "resp.jpg"
  },
- "build_aliases_why": "the swipe montage's other reel stills were never committed; the shared biology stills stand in (0.5 s each)"
+ "build_aliases_why": "the swipe montage's other reel stills were never committed; the shared biology stills stand in (0.5 s each)",
+ "snap_shot": "unspool",
+ "snap_y": 920
 }

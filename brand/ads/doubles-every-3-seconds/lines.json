@@ -1,5 +1,5 @@
 {
- "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-06); was Kokoro",
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-08); was Kokoro",
  "lead": 0.3,
  "tail": 0,
  "gap": 0.15,
@@ -71,7 +71,7 @@
   ],
   [
    "how",
-   "Snap your notes. Unspool turns them into reels, with a quiz in every one.",
+   "With Unspool, take a picture of your notes and turn it into reels and quizzes.",
    0.3
   ],
   [
@@ -88,5 +88,7 @@
  ],
  "kokoro_voice_was": "am_michael",
  "engine": "files",
- "files_tempo": 1.12
+ "files_tempo": 1.12,
+ "snap_shot": "how",
+ "snap_y": 920
 }

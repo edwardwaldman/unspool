@@ -44,7 +44,7 @@
    "file": "brand/social/unspool-ad-all-nighter.mp4",
    "family": "all-nighter",
    "title": "Pulled an All-Nighter. Still Blanked.",
-   "duration_s": 24.809,
+   "duration_s": 25.774,
    "size": "720x1280",
    "caption_short_form": "pulled an all-nighter and still blanked 😵 never again",
    "caption_instagram": "pulled an all-nighter and still blanked on the test 😵 sleep + quick quizzes beat it. turn your notes into reels at unspool.cc (link in bio)",
@@ -58,7 +58,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 412,
-   "revoiced_at": "2026-12-06T16:04:06.314Z"
+   "revoiced_at": "2026-12-06T16:04:06.314Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes so you're done before midnight\""
   },
   {
    "id": "ap-five-club",
@@ -105,7 +107,7 @@
    "file": "brand/social/unspool-ad-cant-explain.mp4",
    "family": "cant-explain",
    "title": "Read the Whole Chapter. Can’t Explain It.",
-   "duration_s": 22.513,
+   "duration_s": 23.996,
    "size": "720x1280",
    "caption_short_form": "read the whole chapter, can't explain one thing 😭 relatable?",
    "caption_instagram": "read the whole chapter but can't explain any of it? test yourself instead of rereading 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -119,7 +121,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 354,
-   "revoiced_at": "2026-12-06T16:04:06.393Z"
+   "revoiced_at": "2026-12-06T16:04:06.393Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes that explain it simply\""
   },
   {
    "id": "choose",
@@ -145,7 +149,7 @@
    "file": "brand/social/unspool-ad-corporate-training.mp4",
    "family": "corporate-training",
    "title": "Nobody Reads the Training Manual",
-   "duration_s": 15.288,
+   "duration_s": 19.671,
    "size": "720x1280",
    "caption_short_form": "be honest, did anyone actually read the handbook? 📚",
    "caption_instagram": "be honest: nobody reads the training manual 📚 turn handbooks, SOPs and policies into short videos with a quiz at unspool.cc/teams (link in bio)",
@@ -157,14 +161,16 @@
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/corporate-training",
    "voice_engine": "elevenlabs",
-   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "crammed",
    "file": "brand/social/unspool-ad-crammed.mp4",
    "family": "crammed",
    "title": "Crammed for 6 Hours. Forgot It by Friday.",
-   "duration_s": 23.062,
+   "duration_s": 23.496,
    "size": "720x1280",
    "caption_short_form": "6 hours of cramming, gone by Friday 💀",
    "caption_instagram": "crammed for 6 hours and forgot it by Friday? short, spaced reviews stick better ⏳ turn your notes into reels at unspool.cc (link in bio)",
@@ -178,14 +184,16 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 350,
-   "revoiced_at": "2026-12-06T16:04:06.432Z"
+   "revoiced_at": "2026-12-06T16:04:06.432Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes you can review in minutes\""
   },
   {
    "id": "derby-magnet",
    "file": "brand/social/unspool-ad-derby-magnet.mp4",
    "family": "derby-magnet",
    "title": "The Soap Box Derby Magnet",
-   "duration_s": 32.124,
+   "duration_s": 33.711,
    "size": "720x1280",
    "caption_short_form": "the 14-year-old who cheated with a magnet 🧲",
    "caption_instagram": "the 1973 Soap Box Derby winner had a magnet in his car 🧲 turn your notes into reels at unspool.cc (link in bio)",
@@ -207,7 +215,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Liam - Energetic, Social Media Creator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 543,
-   "revoiced_at": "2026-12-06T16:04:05.998Z"
+   "revoiced_at": "2026-12-06T16:04:05.998Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"With Unspool, take a picture of your notes and turn it into reels and quizzes like this\""
   },
   {
    "id": "dont-wanna-read",
@@ -231,7 +241,7 @@
    "file": "brand/social/unspool-ad-doubles-every-3-seconds.mp4",
    "family": "doubles-every-3-seconds",
    "title": "What You Know Doubles Every 3 Seconds",
-   "duration_s": 33.911,
+   "duration_s": 34.11,
    "size": "720x1280",
    "caption_short_form": "watch it double 🤯",
    "caption_instagram": "what you know doubles every 3 seconds 🤯 short reels from your own notes, one after another. turn your notes into reels at unspool.cc (link in bio)",
@@ -245,7 +255,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 486,
-   "revoiced_at": "2026-12-06T16:19:33.267Z"
+   "revoiced_at": "2026-12-06T16:19:33.267Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"With Unspool, take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "final-tomorrow",
@@ -311,7 +323,7 @@
    "file": "brand/social/unspool-ad-forgetting-curve.mp4",
    "family": "forgetting-curve",
    "title": "The Forgetting Curve",
-   "duration_s": 42.179,
+   "duration_s": 43.791,
    "size": "720x1280",
    "caption_short_form": "you forget most of what you study in days. unless… 🧠",
    "caption_instagram": "the forgetting curve: why you forget most of what you study within days, and how to stop it 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -325,7 +337,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 668,
-   "revoiced_at": "2026-12-06T16:04:06.196Z"
+   "revoiced_at": "2026-12-06T16:04:06.196Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "good-reel",
@@ -351,7 +365,7 @@
    "file": "brand/social/unspool-ad-highlighted.mp4",
    "family": "highlighted",
    "title": "Highlighted Everything. Remembered Nothing.",
-   "duration_s": 27.213,
+   "duration_s": 27.626,
    "size": "720x1280",
    "caption_short_form": "highlighted every line, remembered nothing 🖍️ be honest",
    "caption_instagram": "highlighted everything, remembered nothing 🖍️ highlighting feels like studying, but it isn't. turn your notes into reels at unspool.cc (link in bio)",
@@ -365,14 +379,16 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 451,
-   "revoiced_at": "2026-12-06T16:04:06.475Z"
+   "revoiced_at": "2026-12-06T16:04:06.475Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "hypergamy",
    "file": "brand/social/unspool-ad-hypergamy.mp4",
    "family": "hypergamy",
    "title": "Hypergamy, Explained",
-   "duration_s": 24.172,
+   "duration_s": 25.355,
    "size": "720x1280",
    "caption_short_form": "hypergamy explained in 15 seconds 📊 what do you think?",
    "caption_instagram": "hypergamy, explained: what the chart actually shows 📊 turn your notes into reels at unspool.cc (link in bio)",
@@ -394,7 +410,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 378,
-   "revoiced_at": "2026-12-06T15:21:35.015Z"
+   "revoiced_at": "2026-12-06T15:21:35.015Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"With Unspool, take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "i-am-studying",
@@ -449,7 +467,7 @@
    "file": "brand/social/unspool-ad-life-of-a-textbook.mp4",
    "family": "life-of-a-textbook",
    "title": "Life of a Bio Textbook",
-   "duration_s": 49.066,
+   "duration_s": 52.345,
    "size": "720x1280",
    "caption_short_form": "life of a bio textbook 📕 how many have you never opened?",
    "caption_instagram": "the life of a biology textbook 📕 bought, ignored, then finally turned into reels. turn your notes into reels at unspool.cc (link in bio)",
@@ -463,7 +481,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 673,
-   "revoiced_at": "2026-12-06T16:04:06.522Z"
+   "revoiced_at": "2026-12-06T16:04:06.522Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "mad-scientist",
@@ -489,7 +509,7 @@
    "file": "brand/social/unspool-ad-make-your-scroll-count.mp4",
    "family": "make-your-scroll-count",
    "title": "Make Your Scroll Count",
-   "duration_s": 28.301,
+   "duration_s": 31.894,
    "size": "720x1280",
    "caption_short_form": "you remember TikToks. so make them count 📲",
    "caption_instagram": "you can quote a reel you saw once, so why not make your scroll count? 📲 turn your notes into reels at unspool.cc (link in bio)",
@@ -503,7 +523,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (James - Conversational, Energetic, Punchy, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 405,
-   "revoiced_at": "2026-12-06T16:14:35.386Z"
+   "revoiced_at": "2026-12-06T16:14:35.386Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "never-read-again",
@@ -605,7 +627,7 @@
    "file": "brand/social/unspool-ad-pdf-to-reels.mp4",
    "family": "pdf-to-reels",
    "title": "PDF → Reels",
-   "duration_s": 17.531,
+   "duration_s": 19.56,
    "size": "720x1280",
    "caption_short_form": "412 pages → reels 📚",
    "caption_instagram": "a 412-page textbook turned into short study reels 📚 turn your notes into reels at unspool.cc (link in bio)",
@@ -619,7 +641,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Jessica - Playful, Bright, Warm, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 173,
-   "revoiced_at": "2026-12-06T15:34:09.258Z"
+   "revoiced_at": "2026-12-06T15:34:09.258Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "penguin",
@@ -643,7 +667,7 @@
    "file": "brand/social/unspool-ad-perfect-notes.mp4",
    "family": "perfect-notes",
    "title": "Made Perfect Notes. Remember None of It.",
-   "duration_s": 23.9,
+   "duration_s": 25.599,
    "size": "720x1280",
    "caption_short_form": "perfect notes, zero memory 😭 who's guilty?",
    "caption_instagram": "made perfect notes, remember none of it? pretty notes aren't the same as remembering them ✍️ turn your notes into reels at unspool.cc (link in bio)",
@@ -657,7 +681,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 375,
-   "revoiced_at": "2026-12-06T16:04:06.148Z"
+   "revoiced_at": "2026-12-06T16:04:06.148Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes that explain it simply\""
   },
   {
    "id": "pov",
@@ -864,7 +890,7 @@
    "file": "brand/social/unspool-ad-stats-not-the-problem.mp4",
    "family": "stats-not-the-problem",
    "title": "6 Hours vs 1 Hour",
-   "duration_s": 57.957,
+   "duration_s": 62.258,
    "size": "720x1280",
    "caption_short_form": "6 hours vs 1 hour. same test 👀 which one are you?",
    "caption_instagram": "6 hours of studying vs 1 hour, same test score 👀 it's how you study, not how long. turn your notes into reels at unspool.cc (link in bio)",
@@ -878,14 +904,16 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 987,
-   "revoiced_at": "2026-12-06T16:14:35.245Z"
+   "revoiced_at": "2026-12-06T16:14:35.245Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"With Unspool, take a picture of your notes and turn it into reels and quizzes, and every reel ends with a quiz, so you're pulling it out, not just reading it\""
   },
   {
    "id": "still-blanked",
    "file": "brand/social/unspool-ad-still-blanked.mp4",
    "family": "still-blanked",
    "title": "Reread It 3 Times. Still Blanked.",
-   "duration_s": 30.008,
+   "duration_s": 31.019,
    "size": "720x1280",
    "caption_short_form": "reread it 3 times and STILL blanked 💀 who else?",
    "caption_instagram": "rereading your notes 3 times and still blanking on the test? that's why active recall works better 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -899,14 +927,16 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 487,
-   "revoiced_at": "2026-12-06T16:04:06.107Z"
+   "revoiced_at": "2026-12-06T16:04:06.107Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "stock-market",
    "file": "brand/social/unspool-ad-stock-market.mp4",
    "family": "stock-market",
    "title": "How Does the Stock Market ACTUALLY Work?",
-   "duration_s": 28.02,
+   "duration_s": 30.793,
    "size": "720x1280",
    "caption_short_form": "how the stock market ACTUALLY works 📈",
    "caption_instagram": "how does the stock market actually work? explained in under a minute 📈 turn your notes into reels at unspool.cc (link in bio)",
@@ -928,7 +958,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 423,
-   "revoiced_at": "2026-12-06T15:21:35.073Z"
+   "revoiced_at": "2026-12-06T15:21:35.073Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "textbook-to-reels",
@@ -1337,7 +1369,7 @@
    "file": "brand/social/unspool-ad-why-do-you-suck-at-tests.mp4",
    "family": "why-do-you-suck-at-tests",
    "title": "Why Do You Suck at Tests?",
-   "duration_s": 15.084,
+   "duration_s": 15.724,
    "size": "720x1280",
    "caption_short_form": "it's not you, it's how you study 😤 agree?",
    "caption_instagram": "why do you suck at tests? it's probably how you study, not you 😤 turn your notes into reels at unspool.cc (link in bio)",
@@ -1349,14 +1381,16 @@
    "voice": "narrated",
    "voice_why": "voiceover script in brand/ads/why-do-you-suck-at-tests",
    "voice_engine": "elevenlabs",
-   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)"
+   "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads)",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "why-everyone-does-better",
    "file": "brand/social/unspool-ad-why-everyone-does-better.mp4",
    "family": "why-everyone-does-better",
    "title": "Why Does Everyone Do Better Than You in Class?",
-   "duration_s": 28.665,
+   "duration_s": 31.667,
    "size": "720x1280",
    "caption_short_form": "how is everyone else doing better?? 😤 what's their secret?",
    "caption_instagram": "why does everyone do better than you in class? it's usually the method, not the brain 🧠 turn your notes into reels at unspool.cc (link in bio)",
@@ -1370,7 +1404,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (James - Conversational, Energetic, Punchy, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 411,
-   "revoiced_at": "2026-12-06T16:19:33.206Z"
+   "revoiced_at": "2026-12-06T16:19:33.206Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "why-tiktok-sticks",
