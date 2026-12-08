@@ -118,6 +118,20 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   }, [open, canFree, spool.id]);
 
   if (!open) return null;
+  // Their free reel is ready (the wait is over): just unlock it, with a small note instead of the paywall. Returning
+  // visitors opening their document hit this first, and a full paywall popping up over a free reel read as being
+  // asked to pay for it (Dec 8 2026: one came back hours later and left 3 s after it appeared). The paywall still opens
+  // if the unlock fails (err), and when they tap to unlock a reel that isn't free yet.
+  if (canFree && !err && typeof document !== "undefined") {
+    return createPortal(
+      <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[80] flex justify-center px-4" role="status" data-testid="free-unlocking">
+        <div className="rounded-full border border-line bg-surface px-4 py-2.5 text-[14px] font-semibold text-thread shadow-[0_10px_30px_rgba(0,0,0,.45)]">
+          Unspooling your next free reel
+        </div>
+      </div>,
+      document.body,
+    );
+  }
   const unlockAll = () => (usage.trialEligible ? go("trial", { kind: "trial" }) : go("plus", { kind: "subscription", tier: "plus" }));
   const locked = spool.reels.filter((r) => r.locked);
   const upNext = locked.slice(0, 3);
