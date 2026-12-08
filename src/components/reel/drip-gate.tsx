@@ -176,7 +176,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         className="mt-4 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Try Ultra free" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock the rest of your reels" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
       </button>
       <p className="mt-2 text-center text-[12px] text-muted">{usage.trialEligible ? "Card needed, $0 today. We email you before you're charged." : "Card needed. Cancel any time in Plan & billing."}</p>
       <SeeAllPlans trialEligible={usage.trialEligible} />
@@ -237,9 +237,9 @@ const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
 const thousandPlus = (n: number) => (n > 1000 ? "1,000+" : n.toLocaleString("en-US"));
 const U = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-2 underline-offset-[5px]">{children}</span>;
 const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
-  { icon: "pages", title: <><U>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: `${TRIAL.maxPages} in the free trial` },
-  { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: `${TRIAL.maxReels} in your free ${TRIAL.days === 1 ? "day" : `${TRIAL.days} days`}` },
-  { icon: "summary", title: <><U>Unlimited</U> uploads & searches</>, body: `${LIMITS.trialUploadsPerDay} a day in the free trial` },
+  { icon: "pages", title: <><U>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Upload your entire textbook" },
+  { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Scroll for hours" },
+  { icon: "summary", title: <><U>Unlimited</U> uploads & searches</>, body: "Every class, every topic" },
   { icon: "gift", title: <><U>${FIRST_PAYMENT_BONUS.dollars}</U> in free credit</>, body: `${Math.floor(FIRST_PAYMENT_BONUS.credits / 100) * 100}+ bonus reels with your plan` },
   { icon: "bell", title: "Reminder 3 hours before it ends", body: "Cancel before then and pay $0" },
 ];
@@ -256,7 +256,7 @@ function UltraCard() {
     <div className="mt-4 overflow-hidden rounded-[20px] border border-line bg-paper" data-testid="ultra-card">
       <div className="relative h-[124px] overflow-hidden" aria-hidden>
         <div className="absolute left-4 top-4 z-10">
-          <div className="inline-block rounded-full border border-line px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted">Free for a day</div>
+          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Try free for a day</div>
           <div className="mt-1.5 font-headline text-[32px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[36px] min-[400px]:text-[42px]">ULTRA</div>
           <div className="mt-1.5 text-[12.5px] font-semibold text-muted">Our best plan</div>
         </div>
@@ -292,6 +292,10 @@ function UltraCard() {
           then {PLANS[TRIAL.tier].name} {formatCents(PLANS[TRIAL.tier].priceCents)}/week. Cancel any time.
         </span>
       </div>
+      {/* The free trial's own caps, in one line of small print (past them it says "free trial mode doesn't support"). */}
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-snug text-muted">
+        Free trial: up to {TRIAL.maxPages} pages per upload, {TRIAL.maxReels} reels and {LIMITS.trialUploadsPerDay} uploads a day.
+      </p>
     </div>
   );
 }
