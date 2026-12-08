@@ -89,6 +89,14 @@ const aiVoice = (ad) => Boolean(ad && ad.voice === "narrated" && AI_VOICE_ENGINE
 const needsAiLabel = (ad) => Boolean(ad?.ai_generated || aiVoice(ad));
 const aiFlags = (ad, platform) => (!needsAiLabel(ad) ? {} : platform === "youtube" ? { containsSyntheticMedia: true } : ["tiktok", "instagram", "facebook"].includes(platform) ? { isAIGenerated: true } : {});
 const IG_FB_AI_LABEL_SINCE = "2026-12-07T23:20:00Z";
+const dayAfter = (d) => new Date(Date.parse(d + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
+const pausedFor = (pc, date) => {
+  const pz = pc?.paused;
+  if (!pz) return null;
+  if (pz.until == null) return `paused until the owner lifts it: ${pz.why}`;
+  return date <= pz.until ? `paused through ${pz.until}: ${pz.why}` : null;
+};
+const firstDayBack = (pc, date) => Boolean(pc?.paused?.until && pc.paused.first_day_posts && date === dayAfter(pc.paused.until));
 const AI_VOICE_LABEL_SINCE = "2026-12-08T04:30:00Z";
 // Whether a post made at createdAt was sent with the label it needs now.
 const labelWasSent = (ad, platform, createdAt) => {
@@ -783,6 +791,14 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       results.push({ platform, skipped: pc.disabled_reason || "disabled" });
       continue;
     }
+    // config.platforms[p].paused: nothing new is planned there through paused.until (an ET date), or at all while
+    // paused.until is null (only the owner lifts it). Under no reposts each ad gets one shot per account, so posting into
+    // an account the platform is holding back wastes it. The first day back carries paused.first_day_posts (a test post).
+    const pz = pausedFor(pc, date);
+    if (pz) {
+      results.push({ platform, skipped: pz });
+      continue;
+    }
     const already = log.posts.filter((p) => p.platform === platform && p.plan_date === date && !DEAD.has(p.status));
     const breakoutsOnly = Boolean(args.breakouts);
     // a breakout push may go one over the day's count; `--extra N` (owner asks for more posts that day, e.g. approved
@@ -793,6 +809,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     let cap = breakoutsOnly ? pc.per_day + 1 : args["over-max"] ? already.length + extra : Math.min(pc.per_day + extra, pc.max_per_day || pc.per_day + extra);
     // replan: as many new posts as it took out, so the day's count stays the same
     if (opts.refill) cap = already.length + (opts.refill[platform] || 0);
+    if (firstDayBack(pc, date)) cap = Math.min(cap, pc.paused.first_day_posts);
     // the spam guard is on (posts stopped being seen): nothing over safe_per_day, not even breakouts; only an owner --over-max
     if (guardOn(pc) && !args["over-max"]) cap = Math.min(cap, pc.safe_per_day || pc.per_day);
     const need = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
@@ -1781,6 +1798,7 @@ function cmdReport(log) {
   const needs = [];
   for (const e of log.escalations.filter((x) => !x.resolved)) needs.push(`Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url}`);
   for (const [pl, c] of Object.entries(log.config.platforms)) if (!c.enabled && !c.owner_off && pl !== "twitter") needs.push(`${pl} is off: ${c.disabled_reason || "disabled"}`);
+  for (const [pl, c] of Object.entries(log.config.platforms)) if (c.enabled && c.paused) needs.push(`${pl} is paused${c.paused.until ? ` through ${c.paused.until}` : " until you lift it"}: ${c.paused.why}`);
   if (String(log.config.platforms.instagram.link_type || "").startsWith("Instagram Login"))
     needs.push("Instagram is still linked with Instagram Login (Ayrshare code 514 on the music check; hashtag search answers 380), so the Instagram tag bank can't be built from real Reels. Fix: in Ayrshare > Social Accounts, unlink Instagram, open the gear on the Instagram card and turn Instagram Login OFF, then link again and pick the Unspool Facebook Page (the Page must be linked to @unspoolcc in Meta Business Suite).");
   for (const d of (log.decisions || []).filter((x) => x.needs_owner && new Date(x.at) >= start)) needs.push(`${d.decision}: ${d.why}`);

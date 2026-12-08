@@ -96,6 +96,12 @@ the label, and Meta may stop recommending unlabelled realistic AI content. The o
 needs none. `relabel` now covers all four platforms and both reasons; the 13 posts scheduled for 8 Dec were
 re-created with the label. AI-voiced posts already live went out unlabelled.
 
+**Pausing a platform** (`config.platforms.<p>.paused`, the owner, 2026-12-08): nothing new is planned there through
+`paused.until` (an ET date), or at all while `until` is null (only the owner lifts it); the first day back carries
+`first_day_posts` (one test post). Under no reposts each ad has one shot per account, so we don't spend them on an
+account the platform is holding back. Now: YouTube through 10 Dec, then 1 test post; TikTok until the owner has read
+TikTok's Account check. The daily report lists paused platforms under what's needed.
+
 **Facebook captions carry no link** (the owner, 2026-12-08): they end "turn your notes into study reels at
 unspool.cc". The tagged /go link stays in the first comment, so Facebook visits are still counted. Posts scheduled
 before this change keep the link in their caption.

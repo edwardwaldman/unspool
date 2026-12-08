@@ -60,7 +60,12 @@
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-07T19:26:09.632Z",
     "spam_guard_until": "2026-12-10T19:26:09.632Z",
-    "per_day_why": "2026-12-07 23:30 UTC: 1 a day while the spam guard is on (TikTok shows our posts on For You 0%; with no repeats every TikTok upload uses that ad up there for good, so 1 a day keeps a daily check on whether For You is back without burning 3 fresh ads a day). Back to the guard's 3 if the owner says so; normal step-ups resume after the guard ends."
+    "per_day_why": "2026-12-07 23:30 UTC: 1 a day while the spam guard is on (TikTok shows our posts on For You 0%; with no repeats every TikTok upload uses that ad up there for good, so 1 a day keeps a daily check on whether For You is back without burning 3 fresh ads a day). Back to the guard's 3 if the owner says so; normal step-ups resume after the guard ends.",
+    "paused": {
+     "until": null,
+     "since": "2026-12-08T04:22:22Z",
+     "why": "TikTok is holding our posts back (last posts 4-6 views; guard on until 10 Dec 19:26 UTC). Held until the owner has read TikTok's Account check, then one test post (owner, 2026-12-08: \"do all\" on the research report)"
+    }
    },
    "instagram": {
     "enabled": true,
@@ -127,7 +132,13 @@
     "no_repeats": true,
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-07T23:57:00.782Z",
-    "spam_guard_until": "2026-12-10T23:57:00.782Z"
+    "spam_guard_until": "2026-12-10T23:57:00.782Z",
+    "paused": {
+     "until": "2026-12-10",
+     "first_day_posts": 1,
+     "since": "2026-12-08T04:22:22Z",
+     "why": "YouTube is holding our Shorts back (spam guard on until 10 Dec 23:57 UTC; 2 of the last 3 posts under 54 views at 6 h). Under no reposts each ad gets one shot, so none are spent until it ends; the first day back is one test post (owner, 2026-12-08: \"do all\" on the research report)"
+    }
    },
    "facebook": {
     "enabled": true,
@@ -5822,10 +5833,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "a8sCeGxQ2DbamNCp457E",
    "created_at": "2026-12-08T04:19:31.992Z",
-   "relabel_of": "z6dm4PXmk6Q7nSALA22n"
+   "relabel_of": "z6dm4PXmk6Q7nSALA22n",
+   "deleted_at": "2026-12-08T04:22:29.792Z",
+   "deleted_why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
   },
   {
    "plan_date": "2026-12-08",
@@ -6063,10 +6076,12 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "zwnTbpK2GDB8KAwtQwhm",
    "created_at": "2026-12-08T04:19:44.284Z",
-   "relabel_of": "UwVmgMDrEh7JKtCSeDsu"
+   "relabel_of": "UwVmgMDrEh7JKtCSeDsu",
+   "deleted_at": "2026-12-08T04:22:30.534Z",
+   "deleted_why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
   },
   {
    "plan_date": "2026-12-08",
@@ -6103,10 +6118,12 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "zWl4IPCEAgTWGQNLBla2",
    "created_at": "2026-12-08T04:19:44.995Z",
-   "relabel_of": "IhXuk1gSqP6n4thYvK85"
+   "relabel_of": "IhXuk1gSqP6n4thYvK85",
+   "deleted_at": "2026-12-08T04:22:30.868Z",
+   "deleted_why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
   },
   {
    "plan_date": "2026-12-08",
@@ -6144,10 +6161,12 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "BjqqtlGZfQRabtPrO76K",
    "created_at": "2026-12-08T04:19:46.683Z",
-   "relabel_of": "RC468ZcMuHUQ7DXF5NdY"
+   "relabel_of": "RC468ZcMuHUQ7DXF5NdY",
+   "deleted_at": "2026-12-08T04:22:31.291Z",
+   "deleted_why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
   },
   {
    "plan_date": "2026-12-08",
@@ -7354,6 +7373,22 @@
   {
    "at": "2026-12-08T04:19:31.078Z",
    "command": "relabel"
+  },
+  {
+   "at": "2026-12-08T04:22:29.291Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T04:22:29.911Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T04:22:30.657Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T04:22:30.981Z",
+   "command": "cancel"
   }
  ],
  "manual_matches": {
@@ -8841,6 +8876,37 @@
    "kind": "post",
    "decision": "re-created 13 scheduled post(s) with the AI label: stock-market on tiktok, burger-barn on instagram, snap-a-page on instagram, active-recall-explainer on instagram, paste-homework on instagram, type-a-topic on instagram, learn-anything on youtube, burger-barn on youtube, derby-magnet on youtube, burger-barn on facebook, learn-anything on facebook, paste-homework on facebook, rise-and-fall on facebook",
    "why": "ads with an AI-made video or an AI voice carry each platform's AI label (owner rules, 2026-12-07 and 2026-12-08 'label voices'); Instagram's and TikTok's can't be added after a post is live"
+  },
+  {
+   "at": "2026-12-08T04:22:22Z",
+   "kind": "rule",
+   "by_owner": true,
+   "decision": "paused new YouTube posts through 10 Dec (then 1 test post) and TikTok until the owner reads Account check; cancelled the 4 posts scheduled there for 8 Dec",
+   "why": "owner replied \"do all i connected everything\" to the research report (to-do 4); both accounts are being held back and under no reposts each ad has one shot per account"
+  },
+  {
+   "at": "2026-12-08T04:22:29.792Z",
+   "kind": "post",
+   "decision": "cancelled tiktok stock-market at 2026-12-08T12:00:00Z",
+   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
+  },
+  {
+   "at": "2026-12-08T04:22:30.534Z",
+   "kind": "post",
+   "decision": "cancelled youtube learn-anything at 2026-12-08T11:30:00Z",
+   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
+  },
+  {
+   "at": "2026-12-08T04:22:30.868Z",
+   "kind": "post",
+   "decision": "cancelled youtube burger-barn at 2026-12-08T14:30:00Z",
+   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
+  },
+  {
+   "at": "2026-12-08T04:22:31.291Z",
+   "kind": "post",
+   "decision": "cancelled youtube derby-magnet at 2026-12-08T17:00:00Z",
+   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
   }
  ],
  "breakouts": [
