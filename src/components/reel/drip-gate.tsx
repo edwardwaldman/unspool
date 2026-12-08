@@ -146,7 +146,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   return (
     <Modal label="Watch every reel" onClose={onClose} compact>
       <h2 className="mr-10 font-display text-[24px] leading-[1.08]" data-testid="drip-headline">
-        {locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
+        {usage.trialEligible ? "Unlock the rest of your reels" : locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
       </h2>
       {upNext.length > 0 && (
         <ul className="mt-3 space-y-1.5" data-testid="drip-up-next">
@@ -157,7 +157,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
               <span className="min-w-0 truncate text-[14px] font-medium text-ink">{r.title || r.hook}</span>
             </li>
           ))}
-          {locked.length > upNext.length && <li className="pl-1 text-[12.5px] text-muted">and {locked.length - upNext.length} more</li>}
+          {locked.length > upNext.length && <li className="pl-1 text-[12.5px] text-muted">and {locked.length - upNext.length} more{usage.trialEligible ? ` (${locked.length} locked)` : ""}</li>}
         </ul>
       )}
 
@@ -173,12 +173,18 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         type="button"
         onClick={unlockAll}
         disabled={busy !== null}
-        className="mt-4 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
+        className="mt-3 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock the rest of your reels" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Start your free trial" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
       </button>
-      <p className="mt-2 text-center text-[12px] text-muted">{usage.trialEligible ? "Card needed, $0 today. We email you before you're charged." : "Card needed. Cancel any time in Plan & billing."}</p>
+      {/* The terms, in plain text under the button (owner's call: the button sits right under the list). The free trial's
+          own caps are here too: past them it says "free trial mode doesn't support". */}
+      <p className="mt-2 text-center text-[12px] leading-snug text-muted">
+        {usage.trialEligible
+          ? `$0 today, then ${PLANS[TRIAL.tier].name} at ${formatCents(PLANS[TRIAL.tier].priceCents)}/week. Card needed, cancel any time, and we email you before you're charged. Free trial: up to ${TRIAL.maxPages} pages per upload, ${TRIAL.maxReels} reels and ${LIMITS.trialUploadsPerDay} uploads a day.`
+          : "Card needed. Cancel any time in Plan & billing."}
+      </p>
       <SeeAllPlans trialEligible={usage.trialEligible} />
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
@@ -235,7 +241,7 @@ const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
 // lib/stripe.ts invoicePaid), and the trial reminder (3 hours before a one-day trial ends: SHORT_REMIND_MS in
 // lib/trial-notice.ts). The last line answers the worry about being charged.
 const thousandPlus = (n: number) => (n > 1000 ? "1,000+" : n.toLocaleString("en-US"));
-const U = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-thread decoration-[1.5px] underline-offset-[3px]">{children}</span>;
+const U = ({ children }: { children: React.ReactNode }) => <span className="inline-block border-b-[1.5px] border-thread pb-px leading-[1.1]">{children}</span>;
 const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
   { icon: "pages", title: <><U>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Upload your entire textbook" },
   { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Scroll for hours" },
@@ -287,16 +293,6 @@ function UltraCard() {
           </li>
         ))}
       </ul>
-      <div className="flex items-baseline justify-between gap-3 border-t border-line px-4 py-3">
-        <span className="shrink-0 whitespace-nowrap text-[15px] font-bold text-ink">$0 today</span>
-        <span className="whitespace-nowrap text-right text-[12px] text-muted min-[380px]:text-[13px]">
-          then {PLANS[TRIAL.tier].name} {formatCents(PLANS[TRIAL.tier].priceCents)}/week
-        </span>
-      </div>
-      {/* The free trial's own caps, in one line of small print (past them it says "free trial mode doesn't support"). */}
-      <p className="border-t border-line px-4 py-2 text-[11px] leading-snug text-muted">
-        Cancel any time. Free trial: up to {TRIAL.maxPages} pages per upload, {TRIAL.maxReels} reels and {LIMITS.trialUploadsPerDay} uploads a day.
-      </p>
     </div>
   );
 }
