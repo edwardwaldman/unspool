@@ -8,7 +8,7 @@ export const FREE_REELS = 1;
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 export const MAX_WORDS = 40_000;
 /** The largest page limit of any tier (per-tier limits live in src/lib/plans.ts). */
-export const MAX_PAGES = 300;
+export const MAX_PAGES = 1200;
 
 export const ACCEPTED_EXTENSIONS = ["pdf", "docx", "pptx", "txt", "md", "png", "jpg", "jpeg", "webp"] as const;
 export type AcceptedExtension = (typeof ACCEPTED_EXTENSIONS)[number];

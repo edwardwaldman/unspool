@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 /** Flat colours from the reel palette, one per perk (no glow, no gradient). */
-export const ULTRA_ICON_COLORS = { film: "#ff8b6c", first: "#f2d36b", pages: "#7fd3a6", clean: "#9db8ff", rocket: "#e59cff", summary: "#9db8ff", longer: "#f2d36b" } as const;
+export const ULTRA_ICON_COLORS = { film: "#ff8b6c", first: "#f2d36b", pages: "#7fd3a6", clean: "#9db8ff", rocket: "#e59cff", summary: "#e59cff", longer: "#f2d36b", bell: "#9db8ff" } as const;
 export type UltraIconKind = keyof typeof ULTRA_ICON_COLORS;
 
 const INK = "#0f1d18";
@@ -73,6 +73,12 @@ export function UltraIcon({ kind }: { kind: UltraIconKind }) {
               {...a({ animate: { scale: [0.7, 1.15, 0.7], rotate: [0, 45, 0] }, transition: loop(1.6) })}
             />
           </>
+        )}
+        {kind === "bell" && (
+          <motion.g style={{ originX: "50%", originY: "15%" }} {...a({ animate: { rotate: [0, -14, 12, -8, 5, 0, 0] }, transition: { duration: 1.8, repeat: Infinity, ease: "easeInOut", times: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 1] } })}>
+            <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill={ULTRA_ICON_COLORS.bell} />
+            <path d="M10.2 20a2 2 0 0 0 3.6 0" />
+          </motion.g>
         )}
         {kind === "longer" && (
           <>

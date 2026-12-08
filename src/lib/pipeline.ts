@@ -2,7 +2,7 @@ import { ContentBlockedError, enforceContentRules } from "./moderation";
 import { modelFor, researchTopic, writeReelScript, planSpool, type CallReport, type KeptReels } from "./claude";
 import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel, topupBalance } from "./credits";
-import { PLANS, maxWordsFor } from "./plans";
+import { PLANS, TRIAL, TRIAL_PAGES_MESSAGE, maxWordsFor } from "./plans";
 import type { DocumentRow, ReelRow } from "./db-types";
 import { ExtractionError, extractDocument } from "./extract";
 import { isPastedDocument, tidyPrompt } from "./prompt-text";
@@ -721,6 +721,8 @@ export async function processDocument(documentId: string) {
           ...(ocrModel ? { ocrModel } : {}),
           onOcr: callTiming(documentId, "call_ocr"),
         });
+    // The free trial turns long documents down (owner's call, Dec 8 2026): Ultra's 1,000 pages are for paying accounts.
+    if (ent.trialing && typed === null && (extracted.pageCount ?? 0) > TRIAL.maxPages) throw new ExtractionError(TRIAL_PAGES_MESSAGE);
     const researched = "researched" in extracted && extracted.researched;
     logTiming(documentId, researched ? "research" : "extract", Date.now() - t0, extracted.method ? `method=${extracted.method}` : "");
     // Postgres refuses text with NUL characters or broken surrogate pairs (PDFs are full of them). The save failed

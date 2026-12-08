@@ -4,7 +4,7 @@ import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerDevice } from "@/lib/owner-passkey";
 import { appSettings, pipelineFlags } from "@/lib/settings";
 import { adminClient } from "@/lib/supabase/admin";
-import { entitlementFor, topupBalance } from "@/lib/credits";
+import { entitlementFor, tierOf, topupBalance } from "@/lib/credits";
 import { claimRate } from "@/lib/rate";
 import { claimUsage, freeDocumentUsed } from "@/lib/usage";
 import { canStartNow } from "@/lib/queue";
@@ -128,7 +128,10 @@ export async function POST(req: Request) {
   // A $0 trial gets a trial-sized day (each upload is a paid read, research and plan, whatever its credits): it used
   // to get the full 40 a day of a paying plan.
   const trialing = viewer.subscribed && entitlementFor(viewer.profile).trialing;
-  const limit = owner ? 1_000_000 : viewer.subscribed ? (trialing ? LIMITS.trialUploadsPerDay : LIMITS.subscriberUploadsPerDay) : scope === "first_user_or_ip" ? LIMITS.freeFirstDocsPerNetwork : LIMITS.freeUploadsPerDay;
+  // Ultra (paid, not on the trial) has no daily upload limit (Dec 8 2026: "unlimited uploads and searches" on the
+  // paywall): its reels are still bounded by its weekly credits, so the cost is too.
+  const unlimited = viewer.subscribed && !trialing && tierOf(viewer.profile) === "ultra";
+  const limit = owner || unlimited ? 1_000_000 : viewer.subscribed ? (trialing ? LIMITS.trialUploadsPerDay : LIMITS.subscriberUploadsPerDay) : scope === "first_user_or_ip" ? LIMITS.freeFirstDocsPerNetwork : LIMITS.freeUploadsPerDay;
   const allowed = await claimUsage({
     kind: "upload",
     // first_user_or_ip re-checks "never uploaded" under the same lock, so parallel requests can't each get a free document.
@@ -144,7 +147,9 @@ export async function POST(req: Request) {
   if (!allowed) {
     return error(
       429,
-      perAccount
+      trialing
+        ? `Free trial mode doesn't support more than ${LIMITS.trialUploadsPerDay} uploads a day. Try again tomorrow, or keep going with Pro.`
+        : perAccount
         ? "You've hit today's upload limit. Try again tomorrow."
         : "Too many free documents from this network today. Upgrade, or try again tomorrow.",
       { code: "limit" },

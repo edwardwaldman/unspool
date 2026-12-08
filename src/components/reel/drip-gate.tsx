@@ -11,6 +11,7 @@ import { SeeAllPlans } from "../billing/plan-picker";
 import { shortDate } from "../billing/usage-meter";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { nextEasternMidnight } from "@/lib/eastern";
+import { LIMITS } from "@/lib/config";
 import { PaywallSheet } from "./paywall-sheet";
 import { track } from "../analytics/track";
 
@@ -228,11 +229,18 @@ const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
 ];
 
 /** What the trial day gives, every line true of Ultra (lib/plans.ts) while the trial runs. */
-const ULTRA_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
-  { icon: "pages", title: `Up to ${PLANS.ultra.maxPages.toLocaleString("en-US")} pages`, body: "Whole textbooks in one upload." },
-  { icon: "film", title: `Up to ${PLANS.ultra.credits.toLocaleString("en-US")} reels a week`, body: `${TRIAL.maxReels} to try in your free ${TRIAL.days === 1 ? "day" : `${TRIAL.days} days`}.` },
-  { icon: "longer", title: "Longer, deeper reels", body: "More examples and detail in each one." },
-  { icon: "summary", title: "A summary with every reel", body: "The key points to reread before the test." },
+// A number on every line (owner's call), each true of the trial or of Ultra: Ultra's limits (1,200 pages and reels a
+// week, shown as "1,000+"), no daily upload limit on paid Ultra (api/uploads), the trial's own caps (which turn
+// anything past them down with a "free trial mode" message), the measured first-reel time (about 20-30 s on Dec 8
+// 2026), and the trial reminder (3 hours before a one-day trial ends: SHORT_REMIND_MS in lib/trial-notice.ts). The
+// last line answers the worry about being charged.
+const thousandPlus = (n: number) => (n > 1000 ? "1,000+" : n.toLocaleString("en-US"));
+const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
+  { icon: "pages", title: <><u className="decoration-2 underline-offset-4">{thousandPlus(PLANS.ultra.maxPages)}</u> pages</>, body: `Whole textbooks in one upload (${TRIAL.maxPages} in the free trial).` },
+  { icon: "film", title: <><u className="decoration-2 underline-offset-4">{thousandPlus(PLANS.ultra.credits)}</u> reels a week</>, body: `${TRIAL.maxReels} to try in your free ${TRIAL.days === 1 ? "day" : `${TRIAL.days} days`}.` },
+  { icon: "summary", title: "Unlimited uploads and searches", body: `Files, photos and typed topics (${LIMITS.trialUploadsPerDay} a day in the free trial).` },
+  { icon: "first", title: "Your first reel in about 30 seconds", body: "Ultra puts your reels first in line." },
+  { icon: "bell", title: "A reminder 3 hours before it ends", body: "Cancel before then and pay $0." },
 ];
 
 /** Three real reels fanned out, the hero at the top of the Ultra card. */
@@ -268,7 +276,7 @@ function UltraCard() {
       </div>
       <ul className="space-y-2.5 px-3.5 pb-1 pt-3">
         {ULTRA_PERKS.map(({ icon, title, body }) => (
-          <li key={title} className="flex items-center gap-3">
+          <li key={body} className="flex items-center gap-3">
             <UltraIcon kind={icon} />
             <span className="min-w-0 leading-tight">
               <span className="block text-[15px] font-bold text-ink">{title}</span>

@@ -10,7 +10,7 @@ import { startCheckout } from "./checkout";
 const PERKS: Record<Exclude<Tier, "free">, string> = {
   plus: "reel style, no watermark, up to 60 pages",
   pro: "priority, longer reels, up to 150 pages",
-  ultra: "everything in Pro, up to 300 pages, early features",
+  ultra: `everything in Pro, up to ${PLANS.ultra.maxPages.toLocaleString("en-US")} pages, early features`,
 };
 
 /**
