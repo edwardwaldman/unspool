@@ -96,6 +96,11 @@ the label, and Meta may stop recommending unlabelled realistic AI content. The o
 needs none. `relabel` now covers all four platforms and both reasons; the 13 posts scheduled for 8 Dec were
 re-created with the label. AI-voiced posts already live went out unlabelled.
 
+**Every ad says the Unspool line, in the story** (the owner, 2026-12-08: "MUST ALWAYS HAVE THAT ... PUT IT IN
+THE STORY"): the planner only plans ads with `says_snap_line: true` in ads.json, set after reading the ad's final
+transcript (the voice names Unspool and says to take a picture of your notes and turn it into reels and quizzes,
+inside the story; brand/ads/README.md rule 0). Older library ads without it are not planned until they are re-made.
+
 **Pausing a platform** (`config.platforms.<p>.paused`, the owner, 2026-12-08): nothing new is planned there through
 `paused.until` (an ET date), or at all while `until` is null (only the owner lifts it); the first day back carries
 `first_day_posts` (one test post). Under no reposts each ad has one shot per account, so we don't spend them on an

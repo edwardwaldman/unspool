@@ -777,7 +777,10 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
   const held = new Set((tj.ads || []).filter((t) => !trendAdOk(tj, t)).map((t) => t.ad));
   // config.hold_ads: ads kept out of every plan until taken off the list (each entry has its reason)
   for (const h of log.config.hold_ads || []) held.add(h.ad);
-  const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !notElevenLabs(a) && !held.has(a.id));
+  // Owner rule (2026-12-08, "MUST ALWAYS HAVE THAT ... PUT IT IN THE STORY"): every ad says Unspool and "take a picture
+  // of your notes and turn it into reels and quizzes" inside the story. Only ads checked for it (ads.json
+  // says_snap_line: true, set after reading the final transcript) are planned.
+  const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !notElevenLabs(a) && !held.has(a.id) && a.says_snap_line === true);
   const cfg = log.config;
   const date = opts.date || args.date || tzParts(new Date()).date;
   const only = opts.platforms || (args.platforms ? String(args.platforms).split(",") : null);
@@ -1432,7 +1435,7 @@ function runway(log, ads) {
   const rk = readJson(RANKING, null);
   const retired = new Set((rk?.tested || []).filter((r) => r.tier === "retired").map((r) => r.ad));
   const holds = new Set((log.config.hold_ads || []).map((h) => h.ad));
-  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !holds.has(a.id) && !VOICELESS.has(a.voice) && !notElevenLabs(a));
+  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !holds.has(a.id) && !VOICELESS.has(a.voice) && !notElevenLabs(a) && a.says_snap_line === true);
   const vs = (readJson(VARIANTS, { variants: [] }).variants || []).filter((v) => ["ready", "winner"].includes(v.status) && v.verified?.ok);
   const out = {};
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
