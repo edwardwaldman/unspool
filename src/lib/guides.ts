@@ -75,9 +75,11 @@ export const GUIDES: Guide[] = [
       ],
     },
     faqs: [
-      ["Can I use handwritten notes?", "Yes. Take a clear photo of the page and upload it. Neat handwriting and good lighting give the best results."],
-      ["What files work?", FILES],
       ["Is it free?", FREE],
+      ["Can I use handwritten notes?", "Yes. Take a clear photo of the page and upload it. Neat handwriting and good lighting give the best results."],
+      ["How long does it take?", "Your first reel is usually ready in about a minute."],
+      ["What files work?", FILES],
+      ["Do I need an account?", "You can add your notes first. A free account, with Google or your email, lets you watch the reels and keeps them for later."],
       ["Who can see my notes?", "Only you. Your files are private, never public, and never used to train AI. Delete a document and its files go with it."],
     ],
     topics: ["forgetting-curve", "mitosis", "classical-conditioning", "derivatives"],

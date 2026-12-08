@@ -21,7 +21,7 @@ const FADE = "linear-gradient(to bottom, #000 78%, transparent)";
 const LOOP_S = 4.2;
 
 /** The ads' document → reels animation, looping, scaled to the width it's given. */
-function AdAnimation({ docTitle = "My notes", reels = ["/go/mito", "/go/dna", "/go/r1"] }: { docTitle?: string; reels?: string[] }) {
+export function AdAnimation({ docTitle = "My notes", reels = ["/go/mito", "/go/dna", "/go/r1"], badge = "PDF" }: { docTitle?: string; reels?: string[]; /** the red tag on the page: "PDF", "NOTES"… */ badge?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.5);
@@ -37,7 +37,7 @@ function AdAnimation({ docTitle = "My notes", reels = ["/go/mito", "/go/dna", "/
     const draw = (t: number) => {
       if (!stage.current) return;
       // The ads name their fonts Unb and Ins; on the site the same fonts live in next/font variables.
-      stage.current.innerHTML = docToReels(t, { title: "", reels, docTitle, badge: "PDF" })
+      stage.current.innerHTML = docToReels(t, { title: "", reels, docTitle, badge })
         .replace(/ Unb\b/g, " var(--font-unbounded)")
         .replace(/ Ins\b/g, " var(--font-instrument-sans)");
     };
@@ -52,7 +52,7 @@ function AdAnimation({ docTitle = "My notes", reels = ["/go/mito", "/go/dna", "/
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [docTitle, reels]);
+  }, [docTitle, reels, badge]);
   return (
     <div ref={box} className="relative w-full overflow-hidden" style={{ height: CROP_H * k, maskImage: FADE, WebkitMaskImage: FADE }} aria-hidden>
       <div ref={stage} className="absolute left-0" style={{ width: FRAME_W, height: 1280, top: -CROP_TOP * k, transform: `scale(${k})`, transformOrigin: "0 0" }} />
@@ -61,7 +61,7 @@ function AdAnimation({ docTitle = "My notes", reels = ["/go/mito", "/go/dna", "/
 }
 
 /** One big + button. Phones offer "Take Photo" alongside files in the same picker. Sign-up (if needed) comes after the file. */
-function PlusUpload({ label = "Snap a photo", sub = "or upload a PDF, slides or notes", className = "" }: { label?: string; sub?: string; className?: string }) {
+export function PlusUpload({ label = "Snap a photo", sub = "or upload a PDF, slides or notes", className = "" }: { label?: string; sub?: string; className?: string }) {
   const file = useRef<HTMLInputElement>(null);
   const upload = useUploader();
   const pending = usePendingUpload();

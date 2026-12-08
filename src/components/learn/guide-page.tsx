@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MarketingPage } from "@/components/shell/marketing-page";
-import { guideBySlug, GUIDES } from "@/lib/guides";
+import { guideBySlug, GUIDES, type Guide } from "@/lib/guides";
 import { topicBySlug } from "@/lib/topics";
 import { JsonLd } from "./json-ld";
 
@@ -23,21 +23,7 @@ export function guideMetadata(slug: string): Metadata {
 export function GuidePage({ slug }: { slug: string }) {
   const g = guideBySlug(slug);
   if (!g) notFound();
-  const ld = [
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: g.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: g.title,
-      description: g.blurb,
-      step: g.steps.map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text })),
-    },
-  ];
-  const topics = g.topics.map(topicBySlug).filter((t) => !!t);
+  const ld = guideLd(g);
   return (
     <MarketingPage>
       <JsonLd data={ld} />
@@ -90,6 +76,35 @@ export function GuidePage({ slug }: { slug: string }) {
           ))}
         </dl>
 
+        <GuideLinks g={g} />
+      </article>
+    </MarketingPage>
+  );
+}
+
+/** The guide's FAQ and steps as structured data (FAQPage + HowTo). */
+export function guideLd(g: Guide) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: g.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: g.title,
+      description: g.blurb,
+      step: g.steps.map(([name, text], i) => ({ "@type": "HowToStep", position: i + 1, name, text })),
+    },
+  ];
+}
+
+/** The free topic explainers and the other guides, at the foot of a guide page. */
+export function GuideLinks({ g }: { g: Guide }) {
+  const topics = g.topics.map(topicBySlug).filter((t) => !!t);
+  return (
+    <>
         {topics.length > 0 && (
           <>
             <h2 className="mt-14 font-display text-[24px]">Free topic explainers</h2>
@@ -115,8 +130,7 @@ export function GuidePage({ slug }: { slug: string }) {
             </li>
           ))}
         </ul>
-      </article>
-    </MarketingPage>
+    </>
   );
 }
 
