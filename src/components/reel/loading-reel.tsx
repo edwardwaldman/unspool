@@ -51,12 +51,13 @@ export function stageLine(spool: SpoolDTO | null, upload: UploadState | null) {
 }
 
 // Measured on real uploads (first reel ready, last 14 days, Nov 2026): 80% of documents within ~75 s,
-// 80% of typed topics within ~115 s. Used to pace the progress bar, never shown as a promise.
+// 80% of typed topics within ~115 s. Past this, a line says bigger files take longer; never shown as a promise.
 const MOST_READY_BY_S = { doc: 75, topic: 115 };
 
 /**
- * How far along the first reel is, as a bar (not a countdown): fills towards ~90% over the usual time for this kind
- * of upload, then creeps on slowly, and only completes when the reel is actually ready (the feed swaps it in).
+ * The jobs racing beside the heading while the first reel is made. No overall percentage (the owner's call, Dec 8
+ * 2026): reels now arrive while a paced number still read about 20-35%, so it looked stuck. Only after the usual
+ * time for this kind of upload does a line say bigger files take a little longer.
  */
 function WaitClock({ since, topic, pool, jobs }: { since?: string; topic: boolean; pool: TickerPool; jobs: string[] }) {
   // Starts empty and fills on the first tick, so the server and browser render the same thing.
@@ -68,13 +69,12 @@ function WaitClock({ since, topic, pool, jobs }: { since?: string; topic: boolea
   const start = since ? Date.parse(since) : NaN;
   if (now === null || !Number.isFinite(start)) return null;
   const elapsed = Math.max(0, (now - start) / 1000);
-  const target = topic ? MOST_READY_BY_S.topic : MOST_READY_BY_S.doc;
-  const pct = elapsed < target ? (elapsed / target) * 90 : Math.min(97, 90 + (elapsed - target) / 12);
+  const slow = elapsed >= (topic ? MOST_READY_BY_S.topic : MOST_READY_BY_S.doc);
   return (
     <div className="mt-3 max-w-[320px]" aria-live="off" data-testid="wait-clock">
-      {/* No bar (the owner's call): just how far along it is, with the jobs racing beside it. */}
+      {/* No bar and no percentage (the owner's calls): just the jobs racing, plus a line if it runs long. */}
       <div className="flex items-center gap-2 text-[12.5px] text-white/70">
-        <span className="shrink-0">{pct < 90 ? `${Math.round(pct)}% there` : "Almost there, bigger files take a little longer"}</span>
+        {slow && <span className="shrink-0">Almost there, bigger files take a little longer</span>}
         {/* Restarts when the real stage changes, so the jobs always match what's actually happening. */}
         <TaskTicker key={`${topic}-${pool}`} jobs={jobs} />
       </div>
@@ -84,9 +84,9 @@ function WaitClock({ since, topic, pool, jobs }: { since?: string; topic: boolea
 
 type TickerPool = "research" | "read" | "plan" | "write";
 
-// The small jobs racing to 100% beside the main number, one pool per real stage. Each pool is long enough that, at
+// The small jobs racing to 100% under the heading, one pool per real stage. Each pool is long enough that, at
 // about 1.4 s a job, nothing comes round again during a normal wait (the old list of ten looped every 13 s). Labels
-// stay short so they fit beside "47% there" on a phone without being cut off.
+// stay short so they fit beside "Almost there, ..." on a phone without being cut off.
 const TICKS: Record<TickerPool, string[]> = {
   research: [
     "Planning the searches", "Searching the web", "Opening top results", "Reading a .edu page", "Checking who wrote it", "Skipping ads and spam",
@@ -143,8 +143,8 @@ function tickerJobs(pool: TickerPool, pages: number | null, reels: number) {
 }
 
 /**
- * Beside the main number: one small job after another racing from 0 to 100% (each takes 0.8 to 2 s, so the rhythm
- * isn't mechanical), so it feels like a lot is happening (the main number moves slowly on purpose).
+ * One small job after another racing from 0 to 100% (each takes 0.8 to 2 s, so the rhythm isn't mechanical), so it
+ * feels like a lot is happening.
  */
 /** Ticks for job i: 14 to 34 (at 60 ms), the last 4 held at 100%. */
 const jobTicks = (i: number) => 14 + ((i * 7919 + 13) % 21);
