@@ -4,6 +4,12 @@ import { mp3Duration } from "./mp3";
 import { bareFrames, cutTake, frameLevels, joinLines, mp3Frames, type CharAlignment } from "./take-cut";
 import { resolveFfmpeg } from "./video/render";
 import { estimateDuration, estimateWordFractions, splitWords } from "./timing";
+import { INWORLD_MAX_CHARS, INWORLD_URL, inworldRequestBody, parseInworld, type InworldResponse } from "./tts-inworld";
+import { logVoiceRequest } from "./voice-log";
+import { characterCost, type VoiceLog } from "./voice-usage";
+import { alignWordStarts } from "./word-align";
+
+export type { VoiceLog, VoiceSource } from "./voice-usage";
 
 export type TtsResult = {
   audio: Buffer;
@@ -12,7 +18,7 @@ export type TtsResult = {
   exact: boolean;
 };
 
-type Provider = "openai" | "elevenlabs" | "none";
+type Provider = "openai" | "elevenlabs" | "inworld" | "none";
 
 // OpenAI shuts down tts-1, tts-1-hd and every gpt-4o-mini-tts snapshot on 2027-01-06, and whisper-1 (the only model
 // that gives word timings) on 2027-02-26. After those dates the calls only fail, so they aren't made at all.
@@ -21,6 +27,8 @@ const WHISPER_ENDS = Date.parse("2027-02-26T00:00:00Z");
 export const openaiSpeechAvailable = (now = Date.now()) => now < OPENAI_SPEECH_ENDS && Boolean(process.env.OPENAI_API_KEY);
 const whisperAvailable = (now = Date.now()) => now < WHISPER_ENDS;
 const elevenlabsAvailable = () => Boolean(process.env.ELEVENLABS_API_KEY);
+/** The standby voice (src/lib/tts-inworld.ts): dormant until the owner sets INWORLD_API_KEY. */
+const inworldAvailable = () => Boolean(process.env.INWORLD_API_KEY?.trim());
 
 let warned = "";
 function warnOnce(msg: string) {
@@ -30,25 +38,42 @@ function warnOnce(msg: string) {
 }
 
 /**
- * The main voice. Only TTS_PROVIDER picks it ("elevenlabs", "openai" or "none"): adding ELEVENLABS_API_KEY alone used
- * to switch every new reel to ElevenLabs on the spot. Unset, it stays OpenAI while OpenAI's speech models exist, and
- * moves to ElevenLabs (when its key is set) once they shut down. A provider named without its key falls back to the
- * other one instead of leaving every reel silent.
+ * The main voice. Only TTS_PROVIDER picks it ("elevenlabs", "inworld", "openai" or "none"): adding ELEVENLABS_API_KEY
+ * alone used to switch every new reel to ElevenLabs on the spot. Unset, it stays OpenAI while OpenAI's speech models
+ * exist, and moves to ElevenLabs (when its key is set), then Inworld (when its key is set), once they shut down. A
+ * provider named without its key falls back to the next one instead of leaving every reel silent.
  */
 export function ttsProvider(now = Date.now()): Provider {
   const want = process.env.TTS_PROVIDER?.trim().toLowerCase();
   const el = elevenlabsAvailable();
+  const iw = inworldAvailable();
   const oa = openaiSpeechAvailable(now);
   if (want === "none") return "none";
   if (want === "elevenlabs") {
     if (el) return "elevenlabs";
-    warnOnce("TTS_PROVIDER=elevenlabs but ELEVENLABS_API_KEY is not set: using OpenAI");
-    return oa ? "openai" : "none";
+    warnOnce(`TTS_PROVIDER=elevenlabs but ELEVENLABS_API_KEY is not set: using ${iw ? "Inworld" : "OpenAI"}`);
+    return iw ? "inworld" : oa ? "openai" : "none";
+  }
+  if (want === "inworld") {
+    if (iw) return "inworld";
+    warnOnce(`TTS_PROVIDER=inworld but INWORLD_API_KEY is not set: using ${el ? "ElevenLabs" : "OpenAI"}`);
+    return el ? "elevenlabs" : oa ? "openai" : "none";
   }
   if (want && want !== "openai") warnOnce(`unknown TTS_PROVIDER "${want}", treated as unset`);
   if (oa) return "openai";
-  if (want === "openai" && el) warnOnce(now >= OPENAI_SPEECH_ENDS ? "OpenAI's speech models have shut down: using ElevenLabs" : "TTS_PROVIDER=openai but OPENAI_API_KEY is not set: using ElevenLabs");
-  return el ? "elevenlabs" : "none";
+  const next: Provider = el ? "elevenlabs" : iw ? "inworld" : "none";
+  if (want === "openai" && next !== "none") warnOnce(`${now >= OPENAI_SPEECH_ENDS ? "OpenAI's speech models have shut down" : "TTS_PROVIDER=openai but OPENAI_API_KEY is not set"}: using ${next === "elevenlabs" ? "ElevenLabs" : "Inworld"}`);
+  return next;
+}
+
+/**
+ * Who voices a line, in order, starting from the main voice: ElevenLabs → Inworld → OpenAI (until its speech models
+ * shut down) → silent. Only providers with a key (and OpenAI before its shutdown) are listed.
+ */
+export function voiceOrder(main: Provider, now = Date.now()): Provider[] {
+  if (main === "none") return [];
+  const chain: Provider[] = main === "openai" ? ["openai", "elevenlabs", "inworld"] : main === "inworld" ? ["inworld", "elevenlabs", "openai"] : ["elevenlabs", "inworld", "openai"];
+  return chain.filter((p) => (p === "elevenlabs" ? elevenlabsAvailable() : p === "inworld" ? inworldAvailable() : openaiSpeechAvailable(now)));
 }
 
 const VOICE_STYLE =
@@ -89,13 +114,9 @@ async function openaiSpeech(text: string): Promise<TtsResult> {
   return { audio, duration, words: timed ?? estimateWordFractions(text), exact: Boolean(timed) };
 }
 
-const norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-const SPOKEN: Record<string, string> = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten" };
-
 /**
- * Word start times (fractions of the clip) for `text`, from a word-level transcription of the audio. Script
- * words are matched in order to transcript words (allowing for numbers read out and symbols the transcript
- * spells differently); unmatched words are spread between their matched neighbours. Null when too few match.
+ * Word start times (fractions of the clip) for `text`, from a word-level transcription of the audio, lined up with
+ * the script by alignWordStarts (src/lib/word-align.ts). Null when too few words match.
  */
 async function wordTimesFromAudio(audio: Buffer, text: string, duration: number): Promise<number[] | null> {
   const form = new FormData();
@@ -112,49 +133,7 @@ async function wordTimesFromAudio(audio: Buffer, text: string, duration: number)
   });
   if (!res.ok) throw new Error(`transcription ${res.status}: ${(await res.text()).slice(0, 150)}`);
   const body = (await res.json()) as { words?: { word: string; start: number }[] };
-  const heard = (body.words ?? []).map((w) => ({ w: norm(w.word), start: w.start }));
-  const script = splitWords(text);
-  if (!heard.length || !script.length || !(duration > 0)) return null;
-
-  const starts: (number | null)[] = new Array(script.length).fill(null);
-  let j = 0;
-  script.forEach((word, i) => {
-    const want = norm(word);
-    if (!want) return;
-    const alt = SPOKEN[want];
-    // Look a few words ahead: the transcript may split ("f of 2") or merge words the script writes differently.
-    for (let k = j; k < Math.min(heard.length, j + 4); k++) {
-      const h = heard[k].w;
-      if (h === want || (alt && h === alt) || (want.length > 3 && (h.startsWith(want.slice(0, 4)) || want.startsWith(h) && h.length > 3))) {
-        starts[i] = heard[k].start;
-        j = k + 1;
-        return;
-      }
-    }
-  });
-  const matched = starts.filter((s) => s !== null).length;
-  if (matched < Math.max(2, script.length * 0.6)) return null;
-
-  // Fill the gaps: spread unmatched words evenly between the matched times on either side.
-  const est = estimateWordFractions(text).map((f) => f * duration);
-  const out = starts.slice();
-  for (let i = 0; i < out.length; i++) {
-    if (out[i] !== null) continue;
-    let a = i - 1;
-    while (a >= 0 && out[a] === null) a--;
-    let b = i + 1;
-    while (b < out.length && starts[b] === null) b++;
-    const t0 = a >= 0 ? (out[a] as number) : 0;
-    const t1 = b < out.length ? (starts[b] as number) : duration;
-    const e0 = a >= 0 ? est[a] : 0, e1 = b < out.length ? est[b] : duration;
-    out[i] = t0 + ((est[i] - e0) / Math.max(1e-6, e1 - e0)) * (t1 - t0);
-  }
-  // Monotonic and inside the clip.
-  let last = 0;
-  return out.map((s) => {
-    last = Math.max(last, Math.min(duration, s as number));
-    return Math.min(1, last / duration);
-  });
+  return alignWordStarts(splitWords(text), body.words ?? [], duration, estimateWordFractions(text).map((f) => f * duration));
 }
 
 // ---------------------------------------------------------------------------
@@ -205,12 +184,36 @@ export function seedFor(id: string): number {
 const unbracket = (t: string) => t.replace(/\[/g, "(").replace(/\]/g, ")");
 
 /** `model`: pipeline flag voice_model (voiceModelFrom), in place of ELEVENLABS_MODEL / eleven_v4. */
-type ElevenOpts = { language?: string | null; seed?: number; previous?: string; next?: string; timeoutMs?: number; model?: string };
+type ElevenOpts = { language?: string | null; seed?: number; previous?: string; next?: string; timeoutMs?: number; model?: string; log?: VoiceLog };
 
-async function elevenlabsRequest(text: string, o: ElevenOpts): Promise<{ audio: Buffer; alignment: CharAlignment | null }> {
+/**
+ * One ElevenLabs request. Every request, failed ones too, is saved as a pipeline_timings row (src/lib/voice-log.ts)
+ * with what asked for it (`o.log`), the characters sent, the character-cost ElevenLabs charged, the model and the time.
+ */
+async function elevenlabsRequest(text: string, o: ElevenOpts, kind: "take" | "line" = "line"): Promise<{ audio: Buffer; alignment: CharAlignment | null }> {
   const model = o.model || elevenModel();
+  const t0 = Date.now();
+  let status = 0;
+  let billed: number | null = null;
+  let audioSeconds: number | null = null;
+  try {
+    const res = await elevenlabsFetch(text, o, model);
+    status = res.status;
+    billed = characterCost(res.headers.get("character-cost"));
+    if (!res.ok) throw new Error(`ElevenLabs TTS failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
+    const body = (await res.json()) as { audio_base64: string; alignment?: CharAlignment | null };
+    const audio = Buffer.from(body.audio_base64, "base64");
+    audioSeconds = mp3Duration(audio);
+    return { audio, alignment: body.alignment ?? null };
+  } finally {
+    const ok = status >= 200 && status < 300 && audioSeconds !== null;
+    logVoiceRequest({ provider: "elevenlabs", model, kind, characters: text.length, billed, ms: Date.now() - t0, ok, status, audioSeconds }, o.log);
+  }
+}
+
+async function elevenlabsFetch(text: string, o: ElevenOpts, model: string): Promise<Response> {
   const language_code = elevenLanguageCode(o.language, model);
-  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(elevenVoice())}/with-timestamps?output_format=mp3_44100_128`, {
+  return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(elevenVoice())}/with-timestamps?output_format=mp3_44100_128`, {
     method: "POST",
     headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY!, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -226,11 +229,6 @@ async function elevenlabsRequest(text: string, o: ElevenOpts): Promise<{ audio: 
     }),
     signal: AbortSignal.timeout(o.timeoutMs ?? 60_000),
   });
-  if (!res.ok) throw new Error(`ElevenLabs TTS failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
-  const body = (await res.json()) as { audio_base64: string; alignment?: CharAlignment | null };
-  const cost = res.headers.get("character-cost");
-  if (cost) console.info(`[tts] elevenlabs ${model}: ${cost} characters`);
-  return { audio: Buffer.from(body.audio_base64, "base64"), alignment: body.alignment ?? null };
 }
 
 /**
@@ -284,9 +282,69 @@ async function elevenlabsTake(lines: string[], o: ElevenOpts): Promise<TtsResult
   const { text, ranges } = joinLines(lines.map(unbracket));
   // Far under the per-request cap; a reel this long is voiced line by line instead.
   if (text.length > 5000) throw new Error("take too long for one request");
-  const { audio, alignment } = await elevenlabsRequest(text, { ...o, timeoutMs: 120_000 });
+  const { audio, alignment } = await elevenlabsRequest(text, { ...o, timeoutMs: 120_000 }, "take");
   if (!alignment?.characters?.length) throw new Error("take came back without timings");
   return cutTake(audio, text, ranges, alignment, { levels: await takeLevels(audio) }).map((c) => ({ audio: c.audio, duration: c.duration, words: c.words, exact: true }));
+}
+
+// ---------------------------------------------------------------------------
+// Inworld (the standby voice, src/lib/tts-inworld.ts)
+// ---------------------------------------------------------------------------
+
+const inworldVoice = () => process.env.INWORLD_VOICE_ID?.trim() || "Ashley";
+const inworldModel = () => process.env.INWORLD_MODEL?.trim() || "inworld-tts-2";
+
+type InworldLineOpts = { language?: string | null; previous?: string; log?: VoiceLog };
+
+async function inworldRequest(text: string, o: InworldLineOpts, language: string | undefined): Promise<InworldResponse> {
+  const model = inworldModel();
+  const t0 = Date.now();
+  let status = 0;
+  let billed: number | null = null;
+  let audioSeconds: number | null = null;
+  try {
+    const res = await fetch(INWORLD_URL, {
+      method: "POST",
+      // The key is the Base64 credential from the Inworld Portal, sent as it is.
+      headers: { Authorization: `Basic ${process.env.INWORLD_API_KEY!.trim()}`, "Content-Type": "application/json" },
+      body: JSON.stringify(inworldRequestBody(text, { voiceId: inworldVoice(), modelId: model, language, previous: o.previous && unbracket(o.previous) })),
+      signal: AbortSignal.timeout(60_000),
+    });
+    status = res.status;
+    if (!res.ok) throw new Error(`Inworld TTS failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
+    const body = (await res.json()) as InworldResponse;
+    const parsed = parseInworld(body);
+    billed = parsed.billed;
+    audioSeconds = mp3Duration(parsed.audio);
+    return body;
+  } finally {
+    const ok = status >= 200 && status < 300 && audioSeconds !== null;
+    logVoiceRequest({ provider: "inworld", model, kind: "line", characters: text.length, billed, ms: Date.now() - t0, ok, status, audioSeconds }, o.log);
+  }
+}
+
+/** One line through Inworld, with word timings from the word timestamps it returns (lined up with the script). */
+async function inworldSpeech(text: string, o: InworldLineOpts = {}): Promise<TtsResult> {
+  const sent = unbracket(text).slice(0, INWORLD_MAX_CHARS);
+  // ISO 639-1 codes are BCP-47 tags too; English and unknown languages are left to Inworld's detection.
+  const language = elevenLanguageCode(o.language, "inworld");
+  const body = await inworldRequest(sent, o, language).catch((err: Error) => {
+    // A language Inworld doesn't take is refused (400): read it again with the language left to its detection.
+    if (language && /\(400\)/.test(err.message)) return inworldRequest(sent, o, undefined);
+    throw err;
+  });
+  const { audio, words, lastEnd } = parseInworld(body);
+  return inworldResult(text, audio, words, lastEnd, mp3Duration(audio));
+}
+
+/**
+ * Inworld's audio and timed words as the result every voice gives: word start fractions for each script word, exact
+ * when enough words line up, the estimates otherwise.
+ */
+export function inworldResult(text: string, audio: Buffer, words: { word: string; start: number }[], lastEnd: number | null, measured: number | null): TtsResult {
+  const duration = measured ?? (lastEnd ? lastEnd + 0.25 : estimateDuration(text));
+  const timed = alignWordStarts(splitWords(text), words, duration, estimateWordFractions(text).map((f) => f * duration));
+  return { audio, duration, words: timed ?? estimateWordFractions(text), exact: Boolean(timed) };
 }
 
 // ---------------------------------------------------------------------------
@@ -331,16 +389,14 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number
 
 /**
  * One line's voiceover (the voice health check, and anything else outside a reel). A provider that fails (out of
- * credits, bad key, outage) falls through to the other configured provider, then to null.
+ * credits, bad key, outage) falls through to the next configured one (voiceOrder), then to null.
+ *
+ * `log`: what the line is for, saved with each paid request (source "reel" unless said; the health check passes
+ * "health").
  */
-export async function synthesize(text: string): Promise<TtsResult | null> {
-  const provider = ttsProvider();
-  if (provider === "none") return null;
-  const order: Provider[] = provider === "elevenlabs" ? ["elevenlabs", "openai"] : ["openai", "elevenlabs"];
-  for (const p of order) {
-    if (p === "openai" && !openaiSpeechAvailable()) continue;
-    if (p === "elevenlabs" && !elevenlabsAvailable()) continue;
-    const r = await once(p, () => (p === "elevenlabs" ? elevenlabsSpeech(text) : openaiSpeech(text)));
+export async function synthesize(text: string, log?: VoiceLog): Promise<TtsResult | null> {
+  for (const p of voiceOrder(ttsProvider())) {
+    const r = await once(p, () => (p === "elevenlabs" ? elevenlabsSpeech(text, { log }) : p === "inworld" ? inworldSpeech(text, { log }) : openaiSpeech(text)));
     if (r) return r;
   }
   return null;
@@ -351,18 +407,23 @@ export async function synthesize(text: string): Promise<TtsResult | null> {
  *
  * ElevenLabs first: the reel read in one take and cut at the pauses, so it sounds like one person explaining, not a
  * list read line by line, and the word timings are exact. If the take fails, each line through ElevenLabs with its
- * neighbours as context; then OpenAI for any line still missing (until its speech models shut down). With OpenAI as
- * the main voice, as before: line by line, ElevenLabs for any line OpenAI couldn't do.
+ * neighbours as context; then Inworld, the standby voice (when INWORLD_API_KEY is set), for any line still missing;
+ * then OpenAI (until its speech models shut down). With OpenAI or Inworld as the main voice: line by line, then the
+ * others in the same order (voiceOrder) for any line it couldn't do.
  *
  * `model` (pipeline flag voice_model): every ElevenLabs request of this reel, the take and any line-by-line fallback,
- * goes to that model instead of ELEVENLABS_MODEL / eleven_v4. OpenAI lines are unaffected.
+ * goes to that model instead of ELEVENLABS_MODEL / eleven_v4. Other providers' lines are unaffected.
+ *
+ * `log`: what the voice is for (source "reel" unless said: "prevoice", "repair"...) and its document and reel, saved
+ * with each paid request. An owner test-mode document's requests are saved as "test".
  */
-export async function synthesizeReel(lines: string[], opts: { language?: string | null; seed?: number; split?: number; model?: string } = {}): Promise<(TtsResult | null)[]> {
+export async function synthesizeReel(lines: string[], opts: { language?: string | null; seed?: number; split?: number; model?: string; log?: VoiceLog } = {}): Promise<(TtsResult | null)[]> {
   const out: (TtsResult | null)[] = lines.map(() => null);
   const provider = ttsProvider();
   if (provider === "none" || !lines.length) return out;
   const missing = () => out.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
   const { split, ...voice } = opts;
+  const order = voiceOrder(provider);
   // Pipeline flag voice_split_take: the line the second take starts at (a line inside the reel, or no split).
   const at = typeof split === "number" && Number.isInteger(split) && split >= 1 && split < lines.length ? split : 0;
 
@@ -376,6 +437,18 @@ export async function synthesizeReel(lines: string[], opts: { language?: string 
     await mapLimit(missing(), 12, async (i) => {
       out[i] = await once("openai", () => openaiSpeech(lines[i]));
     });
+  };
+  const inworldLines = async () => {
+    await mapLimit(missing(), 4, async (i) => {
+      out[i] = await once("inworld", () => inworldSpeech(lines[i], { language: voice.language, previous: lines[i - 1], log: voice.log }));
+    });
+  };
+  /** The providers after `from` in the voice order, each for the lines still missing. */
+  const fallBack = async (from: Provider) => {
+    for (const p of order.slice(order.indexOf(from) + 1)) {
+      if (!missing().length) return;
+      await (p === "elevenlabs" ? elevenLines() : p === "inworld" ? inworldLines() : openaiLines());
+    }
   };
 
   if (provider === "elevenlabs") {
@@ -405,11 +478,11 @@ export async function synthesizeReel(lines: string[], opts: { language?: string 
       skipEleven = accountProblem(err as Error);
     }
     if (missing().length && !skipEleven) await elevenLines();
-    if (missing().length && openaiSpeechAvailable()) await openaiLines();
+    await fallBack("elevenlabs");
     return out;
   }
 
-  await openaiLines();
-  if (missing().length && elevenlabsAvailable()) await elevenLines();
+  await (provider === "inworld" ? inworldLines() : openaiLines());
+  await fallBack(provider);
   return out;
 }
