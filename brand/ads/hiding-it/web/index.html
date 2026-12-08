@@ -210,7 +210,7 @@ const VEND = WORDS[WORDS.length - 1].end + 0.45, CARD_T = VEND; DUR = CARD_T + 1
 const SNAP = T("quiz") + 0.05, QUIZ_T = T("instead") - 0.05;
 const SH = [["face", 0], ["bed", T("under") - 0.05], ["mom", T("your", 1) - 0.06], ["sleep", T("you") - 0.05], ["reveal", T("that's") - 0.05], ["title", T("here's") - 0.05],
   ["tip1", T("one") - 0.06], ["email", T("ask") - 0.05], ["tip2", T("two") - 0.06], ["need", T("work") - 0.05], ["tip3", T("three", 2) - 0.06], ["snap", T("quiz") - 0.25],
-  ["stat", T("twenty") - 0.2], ["bars", T("rated") - 0.05], ["friend", T("then") - 0.05], ["jake", J0 - 0.12], ["save", T("save") - 0.05], ["end", CARD_T]];
+  ["stat", T("twenty") - 0.2], ["bars", T("rated") - 0.05], ["friend", T("then") - 0.05], ["says", T("says", 1) - 0.05], ["jake", J0 - 0.12], ["save", T("save") - 0.05], ["end", CARD_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1];
 const SC = {
   face(lt) { // extreme close-up, sweat, the lamp from below; slow push in
@@ -264,6 +264,9 @@ const SC = {
     EX.forEach((P, i) => seat(P, [0, 1, 4, 8, 9, 11][i])); seat(YOU, 6); seat(JAKE, 7); YOU.setFace("worried"); YOU.pose({ la: [-1.1, 0.1], ra: [-1.1, -0.1], headTurn: -0.4 });
     JAKE.setFace("happy"); JAKE.pose({ la: [-2.6, 0.3], ra: [-2.6, -0.3] }); JAKE.head.rotation.x = -0.1; JAKE.g.rotation.x = -0.08;
     const [x, z] = DESKS[6]; cam(v3(x + 1.2, 3.7, z - 5.0 + lt * 0.2), v3(x + 1.2, 2.5, z), 60); return cls; },
+  says(lt) { // you, close, turning to Jake: waiting for the help
+    EX.forEach((P, i) => seat(P, [0, 1, 4, 8, 9, 11][i])); seat(YOU, 6); seat(JAKE, 7); YOU.setFace("worried"); YOU.pose({ la: [-1.1, 0.1], ra: [-1.1, -0.1] }); YOU.head.rotation.x = 0;
+    const [x, z] = DESKS[6]; cam(v3(x - 0.5, 3.1, z - 3.1 + lt * 0.15), v3(x, 2.8, z), 36); return cls; },
   jake(lt) { // Jake's blank face, close
     EX.forEach((P, i) => seat(P, [0, 1, 4, 8, 9, 11][i])); seat(YOU, 6); seat(JAKE, 7); JAKE.setFace("neutral"); JAKE.pose({ la: [-1.1, 0.1], ra: [-1.1, -0.1], headTurn: 0.35 }); JAKE.head.rotation.x = 0;
     const [x, z] = DESKS[7]; cam(v3(x - 0.3, 3.0, z - 2.7), v3(x, 2.8, z), 34); return cls; },

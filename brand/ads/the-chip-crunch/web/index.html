@@ -220,7 +220,7 @@ const SC = {
     const sh = Math.sin(t * 60) * 0.01; cam(v3(CX + 1.1 + sh, 3.25, 2.9 - lt * 0.15), v3(CX, 2.85, 0.3), 36); return lib; },
   leave(lt, t) { // most people just move: the two other readers pack up and walk off
     seat(YOU, YX); YOU.setFace("worried"); seat(CRUNCH, CX); eat(CRUNCH, t, -1); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9);
-    for (const [P, x0, dir] of [[LEAVE1, -5.2, -1], [LEAVE2, 5.2, 1]]) { const k = clamp((lt - 0.15) / 1.0); sit(P, k <= 0); put(P, lib, x0 + dir * k * 3.2, -0.05 + k * 1.2, k > 0 ? dir * Math.PI / 2 : 0); if (k > 0) walk(P, t, 0.8); P.setFace("angry"); }
+    for (const [P, x0, dir] of [[LEAVE1, -2.1, -1], [LEAVE2, 2.2, 1]]) { const k = clamp((lt - 0.15) / 1.0); sit(P, k <= 0); put(P, lib, x0 + dir * k * 4.0, -0.05 + k * 1.2, k > 0 ? dir * Math.PI / 2 : 0); if (k > 0) walk(P, t, 0.8); P.setFace("angry"); }
     drawClock(2, 0); cam(v3(0, 6.0, 15.5), v3(0, 2.2, 0), 44); return lib; },
   face(lt, t) { // but you have social anxiety: extreme close-up, sweat
     seat(YOU, YX); YOU.setFace("frozen"); YOU.head.rotation.set(0.05, 0, Math.sin(t * 40) * 0.006); seat(CRUNCH, CX); eat(CRUNCH, t, -1); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9);

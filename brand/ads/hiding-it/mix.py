@@ -85,5 +85,9 @@ envv = lp(np.abs(vo), 2205); duck = 1 - 0.45 * np.clip(envv / (envv.max() * 0.3)
 m = np.tanh(bed * 1.3) / np.tanh(1.3) * duck * 0.55 + vo * 1.0
 m *= np.minimum(1, tt / 0.01) * np.minimum(1, (DUR - tt) / 0.3); m /= np.abs(m).max() / 0.9
 sf.write(f"{D}/pre.wav", m.astype(np.float32), SR)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{D}/pre.wav", "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-ar", str(SR), f"{D}/mix.wav"], check=True); os.remove(f"{D}/pre.wav")
+# a limiter, then two-pass linear loudnorm aimed at -13.5 (it lands about 0.5 LU low): the file measures about -14 LUFS, true peak under -1 dB
+r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{D}/pre.wav", "-af", "alimiter=limit=0.35:attack=3:release=60:level=false,loudnorm=I=-13.5:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+ms = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
+ln = "alimiter=limit=0.35:attack=3:release=60:level=false," + f"loudnorm=I=-13.5:TP=-1.5:LRA=11:measured_I={ms['input_i']}:measured_TP={ms['input_tp']}:measured_LRA={ms['input_lra']}:measured_thresh={ms['input_thresh']}:offset={ms['target_offset']}:linear=true"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{D}/pre.wav", "-af", ln, "-ar", str(SR), f"{D}/mix.wav"], check=True); os.remove(f"{D}/pre.wav")
 print("ok", round(DUR, 3))
