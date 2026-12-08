@@ -95,6 +95,21 @@ assert os.path.exists(os.path.join(B, "mix.wav")), "the mixer did not write mix.
 run("ffmpeg", "-v", "error", "-y", "-i", os.path.join(B, "mix.wav"), "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-ar", "44100", os.path.join(B, "mix-ln.wav"))
 os.replace(os.path.join(B, "mix-ln.wav"), os.path.join(B, "mix.wav"))
 
+# 3b. rule 0 on screen: lines.json "snap_shot" names the line where the voice says to take a picture of your notes and
+# turn it into reels and quizzes; the same words are drawn over the page while it is said (snapline.js wraps renderAt).
+# "snap_text" overrides the words, "snap_y" the top of the pill in page pixels (720x1280; default 960, above the
+# bottom caption zone once encode.sh zooms the page to 86%).
+cfgL = json.load(open(os.path.join(AD, "lines.json")))
+if cfgL.get("snap_shot"):
+    opts = {"shot": cfgL["snap_shot"], "y": cfgL.get("snap_y", 960),
+            "text": cfgL.get("snap_text", "Unspool: take a picture of your notes and turn it into reels and quizzes")}
+    shutil.copy(os.path.join(TOOLS, "snapline.js"), os.path.join(W, "snapline.js"))
+    open(os.path.join(W, "snapline-opts.js"), "w").write("window.SNAPLINE = " + json.dumps(opts) + ";\n")
+    idx = os.path.join(W, "index.html"); h = open(idx).read()
+    tag = '<script src="snapline-opts.js"></script><script src="snapline.js"></script>'
+    h = re.sub(r"<head[^>]*>", lambda m: m.group(0) + tag, h, count=1) if re.search(r"<head[^>]*>", h) else tag + h
+    open(idx, "w").write(h)
+
 # 4. frames and the two mp4s
 run("node", os.path.join(TOOLS, "render.mjs"), B, o.workers)
 run("bash", os.path.join(TOOLS, "encode.sh"), B, o.name)

@@ -681,7 +681,7 @@
    "file": "brand/social/unspool-ad-reread-vs-tested.mp4",
    "family": "reread-vs-tested",
    "title": "Reread 4 Times vs. Tested 3 Times",
-   "duration_s": 29.695,
+   "duration_s": 29.99,
    "size": "720x1280",
    "caption_short_form": "reread 4 times vs tested 3 times. guess who won 👀",
    "caption_instagram": "rereading vs testing yourself: a week later, the tested group remembered way more 👀 turn your notes into reels at unspool.cc (link in bio)",
@@ -695,7 +695,9 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "re-voiced 2026-12-06 with ElevenLabs (Teke - Documentary Narrator, eleven_v4), one take per speaker via brand/ads/tools/take.py",
    "elevenlabs_characters": 458,
-   "revoiced_at": "2026-12-06T16:14:35.200Z"
+   "revoiced_at": "2026-12-06T16:14:35.200Z",
+   "says_snap_line": true,
+   "says_snap_line_note": "re-voiced 2026-12-08 (owner: \"re-voice the library with the line\"): one new ElevenLabs take with the line inside the story, and the same words on screen with unspool.cc while it is said (tools/snapline.js). Final transcript (scribe_v1) checked: \"Take a picture of your notes and turn it into reels and quizzes\""
   },
   {
    "id": "rise-and-fall",
