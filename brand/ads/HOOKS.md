@@ -40,8 +40,11 @@ never go in the repo.
 ## Our rules for hooks, from now on
 
 - Open on a lived student moment in second person, in under 2 seconds. No product, no promise, no question in the hook.
-- Keep the product out of the punchline. The story stands on its own. Unspool appears as a prop (the phone in a
-  shot), in the last 1.5 s end card (unspool.cc, "your first reel is free") and in the caption, never as the twist.
+- **Always say it, in the story (owner rule, 2026-12-08, "PUT IT IN THE STORY"):** the voice names Unspool and
+  says to take a picture of your notes and turn it into reels and quizzes, inside the story (a tip, or what a
+  character does), with the words on screen. Never a tacked-on ending. This overrides the line below.
+- The story still has to work as a story first: lived hook, escalation, payoff. Unspool is part of it (a tip, or
+  how a character studies), said plainly, then the story carries on to its punchline.
 - Give "you" a flaw people recognise (anxiety, procrastination, overthinking, over-studying).
 - Escalate every line; end on a mirror or callback of the first line.
 - Misdirection is allowed only if it's clean: no sexual, violent or cruel double meanings.

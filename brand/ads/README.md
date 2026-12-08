@@ -5,6 +5,12 @@ frame by frame (`index.html`), the voiceover script (`lines.json` or `tts.py`) a
 
 ## Rules for every ad
 
+0. **EVERY AD SAYS IT, INSIDE THE STORY (owner rule, 2026-12-08: "MUST ALWAYS HAVE THAT" and "NOOO PUT IT IN THE
+   STORY").** The voice names Unspool and says to take a picture of your notes and turn it into reels and quizzes,
+   as part of the story itself, e.g. tip 3 "Test yourself using Unspool: take a picture of your notes and turn it
+   into reels and quizzes", or a character who does exactly that. Never as a separate ending tacked on after the
+   story. The same words are on screen while it is said, with unspool.cc. No ad is posted without it. Check it in
+   the final transcript before the ad goes in social/ads.json and set `says_snap_line: true` on the entry.
 1. **The hook matches the ad.** The opening title and first line must promise exactly what the rest of the
    ad pays off. If the ad explains why rereading fails, the hook names rereading; if it tells the Netflix
    story, the hook is the Netflix moment. Check the hook against the payoff before rendering.
