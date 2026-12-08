@@ -74,7 +74,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 5,
     "default_slots": [
      "07:30",
      "12:30",
@@ -102,7 +102,7 @@
      "set_on": "2026-12-07",
      "why": "Instagram, 2026-12-06: our two story-series reels had 1,795 and 1,871 views (The Essay Part 3b in 15 h, The Text Part 3 in 3 h) against 151-168 for the two trend explainers and 151 for the product demo; the owner's hand-posted story reels (What If..., the respect meter) reached 1,464-1,801 against 65-218 for study posts. Two story-series parts a day."
     },
-    "per_day_why": "owner 2026-12-08: post the new AI ads to Instagram \"lightly\": 3 a day (was 5)",
+    "per_day_why": "owner 2026-12-08 12:06 ET: \"there should be more ads everywhere\": back to 5 a day (only story ads and AI-made ads)",
     "only": {
      "formats": [
       "story-series"
@@ -395,7 +395,7 @@
     "why": "new story part the owner approved (\"do all i connected everything\", 2026-12-08, research report to-dos 2-3): Instagram and Facebook at 12:30 pm ET Tue 8 Dec; TikTok and YouTube only after their pauses end",
     "added_at": "2026-12-08T04:32:28.237Z",
     "done": {
-     "instagram": "I74Qqr5ypHrfa2PXolM9",
+     "instagram": "triikojAMj7iH3FDnV5V",
      "facebook": "wZPLIW93TQujNBhRoDnx"
     }
    },
@@ -406,7 +406,9 @@
     ],
     "why": "story part the owner released for Instagram: owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)",
     "added_at": "2026-12-08T16:40:00Z",
-    "done": {}
+    "done": {
+     "instagram": "triikojAMj7iH3FDnV5V"
+    }
    },
    {
     "ad": "the-group-project",
@@ -440,7 +442,9 @@
     ],
     "why": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
     "added_at": "2026-12-08T14:15:00Z",
-    "done": {}
+    "done": {
+     "instagram": "We8VAPjnmQ4u95uDkboG"
+    }
    }
   ],
   "no_repeats": {
@@ -7227,6 +7231,283 @@
    "status": "scheduled",
    "ayrshare_id": "Moib0czkgWdZwJM7sBRJ",
    "created_at": "2026-12-08T14:11:14.959Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-09T00:30:00Z",
+   "video": "the-text-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/991387ee2eaa89701703062a5c7f521af5fbc254/brand/social/unspool-ad-the-text-part-4.mp4",
+   "caption": "Part 4. you left her on read... your move? snap a page of your notes, get reels and a quiz: first reel free. turn your notes into reels at unspool.cc (link in bio) #relationship #cheating #loyalty #school #girl",
+   "title": null,
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "story part the owner released for Instagram: owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "triikojAMj7iH3FDnV5V",
+   "created_at": "2026-12-08T17:08:07.937Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-09T02:30:00Z",
+   "video": "hiding-it",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-hiding-it.mp4",
+   "caption": "failing a class? do these 3 things before the next progress report 📉 save this. take a picture of your notes, get reels and quizzes. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "We8VAPjnmQ4u95uDkboG",
+   "created_at": "2026-12-08T17:08:10.364Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "youtube",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-08T20:30:00Z",
+   "video": "two-am",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/e61bcab124ea9f5239b08cc1d88d3de52b568a62/brand/social/unspool-ad-two-am-short.mp4",
+   "caption": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era. unspool.cc\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #studying #glow up #finals #relatable",
+   "title": "Two a.m.: stressed and mid at 2 a.m., then the glow-up (A+, valedictorian)",
+   "tags": [
+    "school",
+    "studying",
+    "glow up",
+    "finals",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "XKm8e288yH8mB7eCAGB3",
+   "created_at": "2026-12-08T17:08:11.723Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-08T17:30:00Z",
+   "video": "the-group-project",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/58e536eb76601d6cca0e95f5fdaa11fde4625efb/brand/social/unspool-ad-the-group-project.mp4",
+   "caption": "you made all 12 slides at 2am and still got the lower grade 💀 tag your group project's jake. take a picture of your notes and turn it into reels and quizzes at your first reel is free.\n\nturn your notes into study reels at unspool.cc\n\n#school #group project #grades #relatable #studying",
+   "title": "you made all 12 slides at 2am and still got the lower grade 💀 tag your group project's jake.",
+   "tags": [
+    "school",
+    "group project",
+    "grades",
+    "relatable",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "Qg20GsmSUQYAwSwAQ2vs",
+   "created_at": "2026-12-08T17:08:17.140Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-08T21:30:00Z",
+   "video": "two-am",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/e61bcab124ea9f5239b08cc1d88d3de52b568a62/brand/social/unspool-ad-two-am-short.mp4",
+   "caption": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era 🎓 your first reel is free.\n\nturn your notes into study reels at unspool.cc\n\n#school #studying #glow up #finals #relatable",
+   "title": "2 a.m., 3 chapters behind...",
+   "tags": [
+    "school",
+    "studying",
+    "glow up",
+    "finals",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "uEYt6y0Oj6SYlUZ4EJ7m",
+   "created_at": "2026-12-08T17:08:20.309Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-09T00:30:00Z",
+   "video": "hiding-it",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-hiding-it.mp4",
+   "caption": "failing a class? do these 3 things before the next progress report 📉 save this. take a picture of your notes, get reels and quizzes.\n\nturn your notes into study reels at unspool.cc\n\n#studytips #study #college #collegehacks",
+   "title": "failing a class?",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "RH9x2RXhII0d1ahrxyB7",
+   "created_at": "2026-12-08T17:08:22.262Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-09T03:30:00Z",
+   "video": "snap-a-page",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/193e167aa7b79ffef95e836ae3d5bc7e1eab8e9b/brand/social/unspool-ad-snap-a-page.mp4",
+   "caption": "snap a photo of any page and get study reels with a quiz 📸\n\nturn your notes into study reels at unspool.cc\n\n#studytips #study #college #collegehacks",
+   "title": "snap a page, get a study reel 📸",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "1ybmKSMGL38DHHv3vfCx",
+   "created_at": "2026-12-08T17:08:24.793Z"
   }
  ],
  "comments": {
@@ -8578,6 +8859,10 @@
   {
    "at": "2026-12-08T16:49:26.113Z",
    "command": "reply"
+  },
+  {
+   "at": "2026-12-08T17:08:04.833Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -10198,6 +10483,13 @@
    "kind": "post",
    "decision": "Instagram plans only story-series and AI-made ads; The Text Part 4 released on Instagram only (still held elsewhere) and queued as a 4th Instagram post today",
    "why": "owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)"
+  },
+  {
+   "at": "2026-12-08T17:10:00Z",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "Instagram back to 5 a day; Facebook and YouTube filled to their counts today",
+   "why": "owner: \"Where are the rest of the ads like ai clips we made last night ... there should be more ads everywhere\""
   }
  ],
  "breakouts": [
