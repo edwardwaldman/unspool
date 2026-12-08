@@ -100,7 +100,9 @@ export function NotesToVideoPage({ slug = "notes-to-video" }: { slug?: string })
         <section className="mt-20 overflow-hidden rounded-[28px] border border-line bg-surface px-3 py-10 sm:px-10 lg:mt-28 lg:py-14">
           <div className="text-center">
             <h2 className="font-headline text-[26px] font-bold leading-[1.1] tracking-[-0.01em] lg:text-[40px]">One page of notes. A reel for every idea.</h2>
-            <p className="mx-auto mt-3 max-w-[36em] text-[15.5px] leading-[1.55] text-muted lg:text-[17px]">{g.intro[0]}</p>
+            {g.intro.map((para) => (
+              <p key={para.slice(0, 24)} className="mx-auto mt-3 max-w-[36em] text-[15.5px] leading-[1.55] text-muted lg:text-[17px]">{para}</p>
+            ))}
           </div>
           <div className="mt-9 flex items-center justify-center gap-2 sm:gap-8">
             <NotebookPage />
