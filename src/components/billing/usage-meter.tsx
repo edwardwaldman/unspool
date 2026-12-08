@@ -62,11 +62,11 @@ export function UsageMeter({ usage, compact = false, onUpgrade }: { usage: Usage
               : "Want every reel now? "}
           {onUpgrade ? (
             <button type="button" onClick={onUpgrade} className="text-thread hover:underline">
-              {usage.trialEligible ? `Unlock the rest free for ${TRIAL.days} days` : "See plans"}
+              {usage.trialEligible ? `Unlock ${TRIAL.maxReels} reels free` : "See plans"}
             </button>
           ) : (
             <Link href="/pricing" className="text-thread hover:underline">
-              {usage.trialEligible ? `Unlock the rest free for ${TRIAL.days} days` : "See plans"}
+              {usage.trialEligible ? `Unlock ${TRIAL.maxReels} reels free` : "See plans"}
             </Link>
           )}
         </p>

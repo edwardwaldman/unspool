@@ -1,15 +1,13 @@
 import { formatCents, PLANS, TRIAL } from "@/lib/plans";
 
 /**
- * The trial's terms in one line, under every button that starts the free trial: that Stripe will ask for a card but
- * charges nothing today, how long it lasts, what it costs afterwards, that it renews until cancelled, and that we email
- * a day before the first charge (lib/trial-notice.ts does). Dec 2026: 22 of 24 who tapped the trial left Stripe's card
- * form within seconds, and nothing in the app had said a card was needed.
+ * The free sample's terms in one line, under every button that starts it: no card, the next TRIAL.maxReels reels free
+ * once, then Plus at its weekly price (lib/plans.ts TRIAL, lib/sample-trial.ts). Until Dec 8 2026 this was a card trial.
  */
 export function TrialTerms({ className = "" }: { className?: string }) {
   return (
     <p className={className} data-testid="trial-terms">
-      Card needed, $0 today. {TRIAL.days}-day free trial, then {formatCents(PLANS[TRIAL.tier].priceCents)}/week until you cancel. We&apos;ll email you a day before you&apos;re charged.
+      No card needed. Your next {TRIAL.maxReels} reels unlock free, once per account. After that, Plus is {formatCents(PLANS[TRIAL.tier].priceCents)}/week.
     </p>
   );
 }

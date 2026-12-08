@@ -88,7 +88,8 @@ export async function trialNotices(sub: Stripe.Subscription, userId: string): Pr
   try {
     if (!emailConfigured()) return;
     const endMs = (sub.trial_end ?? 0) * 1000;
-    const live = sub.status === "trialing" && !sub.cancel_at_period_end && !sub.cancel_at && endMs > Date.now();
+    // The no-card sample (Dec 8 2026) gets no trial emails: nothing will ever be charged, and it ends on its own.
+    const live = sub.status === "trialing" && !sub.cancel_at_period_end && !sub.cancel_at && endMs > Date.now() && Boolean(sub.default_payment_method);
     if (!live) return await cancelReminder(sub.id, endMs - REMIND_BEFORE_MS);
     const db = adminClient();
     let to: string | null | undefined;

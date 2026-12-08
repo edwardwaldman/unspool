@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * kind "subscription" + tier: subscribe, or switch an existing subscription in the billing portal (upgrades charge the
- * difference at once, downgrades wait for the end of the paid period; see planSwitchConfiguration). kind "trial": the one free Plus trial (TRIAL.days long, card required).
+ * difference at once, downgrades wait for the end of the paid period; see planSwitchConfiguration). kind "trial": the one free sample (TRIAL.maxReels reels, no card; see lib/sample-trial.ts).
  * kind "topup": a one-time pack of reel credits that never expire.
  */
 export async function POST(req: Request) {
@@ -157,9 +157,11 @@ async function checkout(req: Request) {
     metadata,
     subscription_data: {
       metadata: { user_id: viewer.userId, tier, billing },
-      ...(kind === "trial" ? { trial_period_days: TRIAL.days } : {}),
+      // The sample: a Plus trial with no card. If it's never used up it ends on its own (cancelled, nothing charged).
+      ...(kind === "trial" ? { trial_period_days: TRIAL.days, trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}),
     },
-    ...(kind === "trial" ? { payment_method_collection: "always" as const } : {}),
+    // No card for the sample (Dec 8 2026): Checkout asks for no payment method on a $0 trial.
+    ...(kind === "trial" ? { payment_method_collection: "if_required" as const } : {}),
     // No custom_text here: Stripe refuses it on accounts with Managed Payments ("custom_text cannot be used with
     // Managed Payments"), and that refusal broke every trial checkout from Nov 25. The "nothing charged today" line
     // lives on our own paywall, right under the button, instead.

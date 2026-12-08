@@ -191,6 +191,9 @@ export async function fundPlannedDocument(documentId: string, ent: Entitlement, 
     p_period_start: ent.periodStart,
   });
   if (error) console.error("[credits] claim_credits failed", error);
+  // The free sample's reels all spent: it ends here (lib/sample-trial.ts). Imported late: sample-trial imports stripe.ts,
+  // which imports this file.
+  if (ent.trialing) await (await import("./sample-trial")).endSampleIfUsed(ent);
   return typeof data === "number" ? data : 0;
 }
 
@@ -232,6 +235,7 @@ export async function unlockWithCredits(doc: Pick<DocumentRow, "id" | "reel_coun
     return { status: "error", granted: 0 };
   }
   if (data > 0) await queueFunded(doc.id);
+  if (ent.trialing) await (await import("./sample-trial")).endSampleIfUsed(ent);
   return { status: data > 0 ? "ok" : "none", granted: data };
 }
 

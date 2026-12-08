@@ -159,9 +159,9 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         className="mt-4 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Start free trial" : "Skip the wait"}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? `Unlock ${TRIAL.maxReels} reels free` : `Get Plus · ${formatCents(PLANS[TRIAL.tier].priceCents)}/week`}
       </button>
-      {usage.trialEligible && <p className="mt-2 text-center text-[12px] text-muted">Card needed at checkout. Cancel any time in Plan & billing.</p>}
+      <p className="mt-2 text-center text-[12px] text-muted">{usage.trialEligible ? "No card needed. Once per account." : "Card needed. Cancel any time in Plan & billing."}</p>
       <SeeAllPlans trialEligible={usage.trialEligible} />
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
@@ -203,21 +203,14 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   );
 }
 
-/** "Thu, Dec 11" in the viewer's own locale and time zone. */
-const day = (t: number) => new Date(t).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-
 /**
- * The trial as three dated steps: $0 today, the reminder email the day before (lib/trial-notice.ts sends it 24 h before
- * the trial ends), then the weekly price. Published paywall tests credit a timeline like this with more trial starts.
+ * The free sample in two steps: the next reels unlock now with no card, then Plus or the free wait. (Until Dec 8 2026
+ * this was a dated card-trial timeline.)
  */
 export function TrialTimeline({ className = "mt-4" }: { className?: string }) {
-  // Taken once, when it first shows (not on every render).
-  const [now] = useState(() => Date.now());
-  const end = now + TRIAL.days * 86_400_000;
   const steps: [string, string][] = [
-    ["Today", "$0. Every reel unlocks."],
-    [day(end - 86_400_000), "We email you a reminder."],
-    [day(end), `${formatCents(PLANS[TRIAL.tier].priceCents)}/week starts, unless you cancel.`],
+    ["Now", `Your next ${TRIAL.maxReels} reels unlock. $0, no card.`],
+    ["After that", `Keep going with Plus at ${formatCents(PLANS[TRIAL.tier].priceCents)}/week, or wait for free reels.`],
   ];
   return (
     <ol className={`${className} rounded-[14px] border border-line bg-paper px-3.5 py-3`} data-testid="trial-timeline">
