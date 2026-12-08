@@ -1684,6 +1684,29 @@
     "3danimation"
    ],
    "topic_tags_why": "only tags already used in social/ads.json: a school storytime skit in the 3D style ('realatable' is the existing spelling)"
+  },
+  {
+   "id": "hiding-it",
+   "file": "brand/social/unspool-ad-hiding-it.mp4",
+   "family": "hiding-it",
+   "title": "You've Been Hiding It Under Your Bed",
+   "duration_s": 37.218,
+   "size": "720x1280",
+   "caption_short_form": "failing a class? do these 3 things before the next progress report 📉 save this. turn your notes into reels at unspool.cc",
+   "caption_instagram": "failing a class? do these 3 things before the next progress report 📉 save this. turn your notes into reels at unspool.cc (link in bio)",
+   "eligible": false,
+   "excluded_reason": "waiting for the owner to watch it before it posts (2026-12-08)",
+   "format": "trend-explainer",
+   "format_why": "misdirection-hook tips explainer: \"you've been hiding it under your bed\" turns out to be a 54% progress report, then 3 numbered tips (email the teacher, work out the score you need, quiz yourself instead of rereading), a sourced stat (Dunlosky et al. 2013), the oblivious friend as the punchline and \"save this for your next progress report\"; Unspool only as the snap-and-quiz prop in tip 3 and the end card (brand/ads/hiding-it/README.md)",
+   "format_source_note": "the beat structure (clean misdirection hook, reveal, 3 tips, real stat, oblivious friend, save this) came from a reference reel the owner supplied; only the format was used, none of its words, characters, art or audio",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take plus one ElevenLabs take for Jake's line",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD) for the narration, Liam (TX3LPaxmHKxFdv7VOQHJ) for Jake; one take each, pauses shortened only inside silences, narrator sped up 1.12x with the pitch kept",
+   "elevenlabs_characters": 662,
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI-generated voices (ElevenLabs), so YouTube gets its altered or synthetic content disclosure and TikTok its AI-generated label (sent automatically); the picture is our own three.js animation, no AI images or video"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
