@@ -2,7 +2,7 @@ import "server-only";
 import Stripe from "stripe";
 import { entitlementFor, unlockWithCredits } from "./credits";
 import { DOCUMENT_COLUMNS, type DocumentRow } from "./db-types";
-import { BILLING_INTERVAL, CURRENCY, isTier, PAID_TIERS, PLANS, priceFor, TIERS, TOPUP, type Billing, type Tier } from "./plans";
+import { BILLING_INTERVAL, CURRENCY, FIRST_PAYMENT_BONUS, isTier, PAID_TIERS, PLANS, priceFor, TIERS, TOPUP, type Billing, type Tier } from "./plans";
 import { adminClient } from "./supabase/admin";
 import { thankForInvoice, thankForTopup } from "./thank-you";
 import { trialNotices } from "./trial-notice";
@@ -397,6 +397,13 @@ export async function invoicePaid(inv: Stripe.Invoice) {
   // First payment: no earlier invoice on this subscription took money (a trial's $0 invoice doesn't count).
   const paid = await stripe.invoices.list({ subscription: subId, status: "paid", limit: 20 });
   const earlier = paid.has_more || paid.data.some((i) => i.id !== inv.id && i.amount_paid > 0 && i.created <= inv.created);
+  // The first-payment bonus, once per account (the ledger's one-row-per-key index makes a retry a no-op).
+  if (!earlier) {
+    const { error: bonusErr } = await adminClient()
+      .from("credit_events")
+      .insert({ subject: await topupSubject(userId), kind: "topup", topup_delta: FIRST_PAYMENT_BONUS.credits, stripe_session_id: `bonus:${userId}` });
+    if (bonusErr && bonusErr.code !== "23505") console.error("[stripe] first-payment bonus failed", inv.id, bonusErr);
+  }
   const result = await thankForInvoice(inv, sub, tierForPrice(sub.items.data[0]?.price), userId, !earlier);
   if (result === "failed") throw new Error(`thank-you email for ${inv.id} failed`);
 }

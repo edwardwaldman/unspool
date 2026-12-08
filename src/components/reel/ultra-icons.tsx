@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 /** Flat colours from the reel palette, one per perk (no glow, no gradient). */
-export const ULTRA_ICON_COLORS = { film: "#ff8b6c", first: "#f2d36b", pages: "#7fd3a6", clean: "#9db8ff", rocket: "#e59cff", summary: "#e59cff", longer: "#f2d36b", bell: "#9db8ff" } as const;
+export const ULTRA_ICON_COLORS = { film: "#ff8b6c", first: "#f2d36b", pages: "#7fd3a6", clean: "#9db8ff", rocket: "#e59cff", summary: "#e59cff", longer: "#f2d36b", bell: "#9db8ff", gift: "#f2d36b" } as const;
 export type UltraIconKind = keyof typeof ULTRA_ICON_COLORS;
 
 const INK = "#0f1d18";
@@ -72,6 +72,16 @@ export function UltraIcon({ kind }: { kind: UltraIconKind }) {
               style={{ originX: "50%", originY: "50%" }}
               {...a({ animate: { scale: [0.7, 1.15, 0.7], rotate: [0, 45, 0] }, transition: loop(1.6) })}
             />
+          </>
+        )}
+        {kind === "gift" && (
+          <>
+            <rect x="4" y="10" width="16" height="10" rx="1.5" />
+            <motion.g style={{ originX: "50%", originY: "100%" }} {...a({ animate: { y: [0, -2.5, 0], rotate: [0, -6, 0] }, transition: loop(1.4) })}>
+              <rect x="3" y="7" width="18" height="3.5" rx="1" fill={ULTRA_ICON_COLORS.gift} />
+              <path d="M12 7c-1.5-3-5-3-5-.8C7 7 9 7 12 7zm0 0c1.5-3 5-3 5-.8C17 7 15 7 12 7z" />
+            </motion.g>
+            <path d="M12 10.5V20" />
           </>
         )}
         {kind === "bell" && (

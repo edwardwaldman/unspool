@@ -4,7 +4,7 @@ import { Lock, X } from "lucide-react";
 import { UltraIcon, type UltraIconKind } from "./ultra-icons";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { approxMonthly, formatCents, nextTier, PLANS, TRIAL, type Tier } from "@/lib/plans";
+import { approxMonthly, FIRST_PAYMENT_BONUS, formatCents, nextTier, PLANS, TRIAL, type Tier } from "@/lib/plans";
 import type { SpoolDTO, UsageDTO, ViewerDTO } from "@/lib/spool-types";
 import { startCheckout, unlockReels, type CheckoutRequest } from "../billing/checkout";
 import { SeeAllPlans } from "../billing/plan-picker";
@@ -231,16 +231,17 @@ const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
 /** What the trial day gives, every line true of Ultra (lib/plans.ts) while the trial runs. */
 // A number on every line (owner's call), each true of the trial or of Ultra: Ultra's limits (1,200 pages and reels a
 // week, shown as "1,000+"), no daily upload limit on paid Ultra (api/uploads), the trial's own caps (which turn
-// anything past them down with a "free trial mode" message), the measured first-reel time (about 20-30 s on Dec 8
-// 2026), and the trial reminder (3 hours before a one-day trial ends: SHORT_REMIND_MS in lib/trial-notice.ts). The
-// last line answers the worry about being charged.
+// anything past them down with a "free trial mode" message), the first-payment bonus (lib/plans.ts, granted in
+// lib/stripe.ts invoicePaid), and the trial reminder (3 hours before a one-day trial ends: SHORT_REMIND_MS in
+// lib/trial-notice.ts). The last line answers the worry about being charged.
 const thousandPlus = (n: number) => (n > 1000 ? "1,000+" : n.toLocaleString("en-US"));
+const U = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-2 underline-offset-[5px]">{children}</span>;
 const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
-  { icon: "pages", title: <><u className="decoration-2 underline-offset-4">{thousandPlus(PLANS.ultra.maxPages)}</u> pages</>, body: `Whole textbooks in one upload (${TRIAL.maxPages} in the free trial).` },
-  { icon: "film", title: <><u className="decoration-2 underline-offset-4">{thousandPlus(PLANS.ultra.credits)}</u> reels a week</>, body: `${TRIAL.maxReels} to try in your free ${TRIAL.days === 1 ? "day" : `${TRIAL.days} days`}.` },
-  { icon: "summary", title: "Unlimited uploads and searches", body: `Files, photos and typed topics (${LIMITS.trialUploadsPerDay} a day in the free trial).` },
-  { icon: "first", title: "Your first reel in about 30 seconds", body: "Ultra puts your reels first in line." },
-  { icon: "bell", title: "A reminder 3 hours before it ends", body: "Cancel before then and pay $0." },
+  { icon: "pages", title: <><U>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: `${TRIAL.maxPages} in the free trial` },
+  { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: `${TRIAL.maxReels} in your free ${TRIAL.days === 1 ? "day" : `${TRIAL.days} days`}` },
+  { icon: "summary", title: <><U>Unlimited</U> uploads & searches</>, body: `${LIMITS.trialUploadsPerDay} a day in the free trial` },
+  { icon: "gift", title: <><U>${FIRST_PAYMENT_BONUS.dollars}</U> in free credit</>, body: `${Math.floor(FIRST_PAYMENT_BONUS.credits / 100) * 100}+ bonus reels with your plan` },
+  { icon: "bell", title: "Reminder 3 hours before it ends", body: "Cancel before then and pay $0" },
 ];
 
 /** Three real reels fanned out, the hero at the top of the Ultra card. */
@@ -248,18 +249,18 @@ const HERO_REELS = ["/go/dna.jpg", "/go/mito.jpg", "/demo/reel-2.jpg"];
 
 /**
  * The trial as an Ultra taster (owner's call, Dec 8 2026): a hero of real reels and the word ULTRA, what Ultra gives
- * with small animated icons in flat colours (no glow), then the terms.
+ * with small animated icons in flat colours (no glow), then the price line.
  */
 function UltraCard() {
   return (
-    <div className="mt-4 overflow-hidden rounded-[18px] border border-line bg-paper" data-testid="ultra-card">
-      <div className="relative h-[112px] overflow-hidden border-b border-line" aria-hidden>
-        <div className="absolute left-4 top-3.5 z-10">
-          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Try free for a day</div>
-          <div className="font-headline text-[34px] font-bold leading-[0.95] tracking-[-0.02em] text-ink min-[400px]:text-[40px]">ULTRA</div>
-          <div className="mt-1 text-[12px] font-semibold text-muted">Our best plan</div>
+    <div className="mt-4 overflow-hidden rounded-[20px] border border-line bg-paper" data-testid="ultra-card">
+      <div className="relative h-[124px] overflow-hidden" aria-hidden>
+        <div className="absolute left-4 top-4 z-10">
+          <div className="inline-block rounded-full border border-line px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted">Free for a day</div>
+          <div className="mt-1.5 font-headline text-[32px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[36px] min-[400px]:text-[42px]">ULTRA</div>
+          <div className="mt-1.5 text-[12.5px] font-semibold text-muted">Our best plan</div>
         </div>
-        <div className="absolute -bottom-5 right-1 flex">
+        <div className="absolute -bottom-6 right-2 flex">
           {HERO_REELS.map((src, i) => (
             // eslint-disable-next-line @next/next/no-img-element -- three small static stills
             <img
@@ -268,25 +269,28 @@ function UltraCard() {
               alt=""
               width={540}
               height={960}
-              className="-ml-4 h-[94px] w-[53px] rounded-[8px] border-2 border-paper object-cover"
-              style={{ transform: `rotate(${(i - 1) * 9}deg) translateY(${i === 1 ? -8 : 4}px)`, zIndex: i === 1 ? 2 : 1 }}
+              className="-ml-4 h-[80px] w-[45px] rounded-[8px] border-2 border-paper object-cover min-[380px]:h-[104px] min-[380px]:w-[58px]"
+              style={{ transform: `rotate(${(i - 1) * 9}deg) translateY(${i === 1 ? -10 : 4}px)`, zIndex: i === 1 ? 2 : 1 }}
             />
           ))}
         </div>
       </div>
-      <ul className="space-y-2.5 px-3.5 pb-1 pt-3">
+      <ul className="divide-y divide-line border-t border-line">
         {ULTRA_PERKS.map(({ icon, title, body }) => (
-          <li key={body} className="flex items-center gap-3">
+          <li key={body} className="flex items-center gap-3 px-4 py-2.5">
             <UltraIcon kind={icon} />
             <span className="min-w-0 leading-tight">
-              <span className="block text-[15px] font-bold text-ink">{title}</span>
-              <span className="block text-[12.5px] text-muted">{body}</span>
+              <span className="block text-[15px] font-bold tracking-[-0.01em] text-ink">{title}</span>
+              <span className="mt-0.5 block text-[12.5px] text-muted">{body}</span>
             </span>
           </li>
         ))}
       </ul>
-      <div className="mx-3.5 mt-2 border-t border-line py-2.5 text-[13px] font-semibold text-ink">
-        {TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra free, then {PLANS[TRIAL.tier].name} at {formatCents(PLANS[TRIAL.tier].priceCents)}/week. Cancel any time.
+      <div className="flex items-baseline justify-between gap-3 border-t border-line px-4 py-3">
+        <span className="shrink-0 whitespace-nowrap text-[15px] font-bold text-ink">$0 today</span>
+        <span className="text-right text-[12.5px] text-muted">
+          then {PLANS[TRIAL.tier].name} {formatCents(PLANS[TRIAL.tier].priceCents)}/week. Cancel any time.
+        </span>
       </div>
     </div>
   );

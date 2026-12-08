@@ -101,6 +101,12 @@ export const TOPUP_PACKS: TopupPack[] = [
 ];
 /** The smallest pack (the one most pages quote). */
 export const TOPUP = TOPUP_PACKS[0];
+/**
+ * The first-payment bonus (owner's call, Dec 8 2026), like a store's gift-card bonus: the first time an account pays
+ * for a plan (a trial turning paid, or buying one), it gets $50 worth of top-up credits at the pay-as-you-go price
+ * (TOPUP: $2.49 for 20), rounded up so it's at least $50. Once per account; top-up credits never expire.
+ */
+export const FIRST_PAYMENT_BONUS = { dollars: 50, credits: Math.ceil((50 * 100) / (TOPUP.priceCents / TOPUP.credits)) };
 export const topupPack = (id: unknown) => TOPUP_PACKS.find((p) => p.id === id) ?? TOPUP;
 /** Percent saved per credit vs the smallest pack. */
 export function topupSavingsPct(pack: TopupPack) {

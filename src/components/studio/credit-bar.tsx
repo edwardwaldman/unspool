@@ -50,13 +50,15 @@ function counts(u: UsageDTO) {
 export function CreditBar({ size = "md", recharge = true }: { size?: "md" | "lg"; /** Show the Recharge button (off where the header carries it). */ recharge?: boolean }) {
   const usage = useCredits();
   const [open, setOpen] = useState(false);
+  // The credit usage breakdown (owner's call, Dec 8 2026): tap the count to see where the credits are.
+  const [usageOpen, setUsageOpen] = useState(false);
   const c = usage ? counts(usage) : null;
   const big = size === "lg";
   return (
     <>
       <div className={`flex items-center gap-3 rounded-[16px] border border-line bg-surface ${big ? "px-4 py-2.5" : "px-3.5 py-2.5"}`} data-testid="credit-bar" data-tour="credit-bar">
         <Zap size={big ? 18 : 16} className="shrink-0 text-thread" aria-hidden />
-        <div className="min-w-0 flex-1" aria-live="polite">
+        <button type="button" onClick={() => setUsageOpen(true)} className="min-w-0 flex-1 text-left" aria-live="polite" aria-label="See your credit usage" data-testid="credit-usage-open">
           <div className={`font-display leading-none tabular-nums text-ink ${big ? "text-[22px]" : "text-[20px] ipad:text-[24px]"}`} data-testid="credit-count">
             {!c ? <span className="text-muted">…</span> : c.unlimited ? "Unlimited" : c.total.toLocaleString("en-US")}
             {c && !c.unlimited && <span className="ml-1.5 text-[13px] font-sans text-muted">{c.total === 1 ? "credit" : "credits"} left</span>}
@@ -66,9 +68,10 @@ export function CreditBar({ size = "md", recharge = true }: { size?: "md" | "lg"
               {c.free
                 ? `${c.weekly} free ${c.weekly === 1 ? "reel" : "reels"} today${usage.topup ? `, ${usage.topup} top-up` : ""}`
                 : `${c.weekly} this week, ${usage.topup} top-up, resets ${shortDate(usage.resetsAt)}`}
+              <span className="ml-1 text-thread">· Usage</span>
             </div>
           )}
-        </div>
+        </button>
         {recharge && (
           <button
             type="button"
@@ -81,7 +84,81 @@ export function CreditBar({ size = "md", recharge = true }: { size?: "md" | "lg"
         )}
       </div>
       <RechargePopup open={open} onClose={() => setOpen(false)} />
+      <UsageSheet usage={usage} open={usageOpen} onClose={() => setUsageOpen(false)} onRecharge={() => { setUsageOpen(false); setOpen(true); }} />
     </>
+  );
+}
+
+/** One row of the usage breakdown: a label, a value, and a bar when there's an amount out of a total. */
+function UsageRow({ label, value, note, used, of }: { label: string; value: string; note?: string; used?: number; of?: number }) {
+  const pct = used != null && of ? Math.min(100, Math.round((used / of) * 100)) : null;
+  return (
+    <div className="py-3">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-[14px] font-semibold text-ink">{label}</span>
+        <span className="font-mono text-[14px] tabular-nums text-ink">{value}</span>
+      </div>
+      {pct != null && (
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>
+          <div className="h-full rounded-full bg-thread" style={{ width: `${pct}%` }} />
+        </div>
+      )}
+      {note && <div className="mt-1.5 text-[12.5px] text-muted">{note}</div>}
+    </div>
+  );
+}
+
+/** Where the account's credits stand: plan, this week's allowance (or today's free reels), top-up and bonus credits. */
+function UsageSheet({ usage, open, onClose, onRecharge }: { usage: UsageDTO | null; open: boolean; onClose: () => void; onRecharge: () => void }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+  if (typeof document === "undefined") return null;
+  const free = usage?.tier === "free";
+  const plan = !usage ? "" : usage.trialing ? `${usage.tier[0].toUpperCase()}${usage.tier.slice(1)} free trial` : free ? "Free" : `${usage.tier[0].toUpperCase()}${usage.tier.slice(1)}`;
+  return createPortal(
+    <AnimatePresence>
+      {open && usage && (
+        <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:px-4" key="usage">
+          <motion.div className="absolute inset-0 bg-black/60" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} />
+          <motion.div
+            role="dialog"
+            aria-modal
+            aria-label="Credit usage"
+            className="relative w-full max-w-[420px] rounded-t-[22px] border border-line bg-surface px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-5 sm:rounded-[22px]"
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 40, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            data-testid="credit-usage"
+          >
+            <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
+              <X size={18} strokeWidth={1.5} />
+            </button>
+            <h2 className="font-display text-[22px] text-ink">Credit usage</h2>
+            <p className="mt-1 text-[13px] text-muted">1 credit makes 1 reel.</p>
+            <div className="mt-3 divide-y divide-line border-y border-line">
+              <UsageRow label="Plan" value={plan} note={usage.trialing && usage.trialEndsAt ? `Trial ends ${shortDate(usage.trialEndsAt)}` : undefined} />
+              {free ? (
+                <UsageRow label="Free reels today" value={`${usage.freeUsedToday} of ${usage.freePerDay} used`} used={usage.freeUsedToday} of={usage.freePerDay} note={`One every ${usage.freeIntervalMin} minutes, resets at 12:00 AM Eastern`} />
+              ) : usage.allowance >= UNLIMITED ? (
+                <UsageRow label="This week" value="Unlimited" />
+              ) : (
+                <UsageRow label={usage.trialing ? "This trial" : "This week"} value={`${usage.used} of ${usage.allowance} used`} used={usage.used} of={usage.allowance} note={`${usage.left} left, resets ${shortDate(usage.resetsAt)}`} />
+              )}
+              <UsageRow label="Top-up and bonus credits" value={`${usage.topup.toLocaleString("en-US")} left`} note="Never expire. Used after your plan's credits." />
+            </div>
+            <button type="button" onClick={onRecharge} className="mt-4 min-h-[48px] w-full rounded-full bg-thread text-[15px] font-semibold text-paper hover:opacity-90">
+              Recharge
+            </button>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>,
+    document.body,
   );
 }
 

@@ -582,6 +582,10 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
       <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 pt-5 ipad:max-w-[680px]">
         {/* Hello, name and the date */}
         <Greeting name={name} />
+        {/* Credits, tap for the usage breakdown (Recharge stays in the header) */}
+        <div className="mt-4">
+          <CreditBar recharge={false} />
+        </div>
         {/* The next free reel, above the + */}
         {queue && (
           <div className="mt-4">
