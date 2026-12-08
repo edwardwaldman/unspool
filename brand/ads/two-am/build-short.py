@@ -20,14 +20,17 @@ SHOTS = [  # (source, in-point s, start, end, grade, caption "line1|line2", capt
     ("G1.mp4", 3.0, 0.0,   b(-9), "before", GREY, 1080),
     ("G2.mp4", 2.0, b(-9), b(-4), "before", GREY, 1080),
     ("G3.mp4", 3.4, b(-4), b(0),  "before", GREY, 1080),
-    ("G4.mp4", 4.85, b(0), b(3),  "turn",   "snap your notes.|", 1080),
-    # the snap-a-page animation (phone frames the page, shutter, photo) from 0.4-2.9 s, played 1.74x to fit 3 beats
-    ("SNAP",   0.4, b(3),  b(6),  "none",   "Unspool turns it into|reels + quizzes.", 1590, 2.5),
-    ("G5.mp4", 3.6, b(6),  b(8),  "after",  "|", 0),
-    ("G6.mp4", 3.6, b(8),  b(9),  "after",  "|", 0),
-    ("G8.mp4", 2.0, b(9),  b(11), "after",  "|", 0),
-    ("S9.mp4", 1.0, b(11), b(13), "after",  "|", 0),
-    ("G7.mp4", 4.6, b(13), END,   "after",  "unspool.cc|", 1080),
+    ("G4.mp4", 4.85, b(0), b(2),  "turn",   "snap your notes.|", 1080),
+    # the picture: snap-a-page's phone frames the page, shutter, photo (its 0.9-2.9 s, played about 2x)
+    ("SNAP",   0.9, b(2),  b(4),  "none",   "|", 0, 2.0),
+    # the scrolling reels: snap-a-page's "Just watch." phone swiping through the reels (its 6.3-9.0 s, about 1.9x)
+    ("SNAP",   6.3, b(4),  b(7),  "none",   "Unspool turns it into|reels + quizzes.", 1540, 2.7),
+    # back to the montage, cut on the beat
+    ("G5.mp4", 3.6, b(7),  b(9),  "after",  "|", 0),
+    ("G6.mp4", 3.6, b(9),  b(10), "after",  "|", 0),
+    ("G8.mp4", 2.0, b(10), b(11), "after",  "|", 0),
+    ("S9.mp4", 1.0, b(11), b(12), "after",  "|", 0),
+    ("G7.mp4", 4.6, b(12), END,   "after",  "unspool.cc|", 1080),
 ]
 GRADE = {"before": "eq=saturation=0.22:contrast=1.08:brightness=-0.03,colorbalance=bs=0.10:bm=0.05",
          "turn": "eq=saturation=1.05", "after": "eq=saturation=1.18:contrast=1.04", "none": "null"}
