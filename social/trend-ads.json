@@ -114,9 +114,65 @@
    "emailed_at": "2026-12-06T10:12:19.287Z",
    "approved_at": "2026-12-06T10:15:43.408Z",
    "approved_by": "owner, in the Claude session"
+  },
+  {
+   "ad": "the-text-part-4",
+   "batch": 2,
+   "status": "approved",
+   "format": "story-series",
+   "series": "the-text",
+   "trend": "animated_story",
+   "trend_file": "social/trends/2026-12-06-animated.json",
+   "trend_why": "animated school stories (3D/Roblox-style and cartoon, narrated) are the biggest animated format in the last 30 days: 75 organic Shorts from 67 channels at 50K+ views, median 587,492; our own story-series ads score 1.14x our average",
+   "series_basis": "The Text · Part 3 asked \"A: hear her out · B: leave her on read\"; its comments voted 9 for B and 3 for A (TikTok 4-2, Instagram 3-1, YouTube 2-0), so Part 4 follows path B and opens on \"You left her on read\"",
+   "sources": [
+    {
+     "url": "https://www.youtube.com/shorts/fMPE-tuDKLQ",
+     "title": "GTA 6 comes out but you have school tomorrow",
+     "channel": "Mashles",
+     "views": 48823980,
+     "posted": "2026-11-18"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/AH2McObvyys",
+     "title": "Roblox Bacon late for school",
+     "channel": "FURYxEditz0",
+     "views": 17544524,
+     "posted": "2026-11-29"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/6rUdEJIoPjE",
+     "title": "Childhood friend vs Popular girl",
+     "channel": "YourNoobDude",
+     "views": 5362633,
+     "posted": "2026-11-18"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/92exwiGXeUc",
+     "title": "POV: the kind popular girl makes everyone's school day better",
+     "channel": "Art Journal Comics",
+     "views": 5063791,
+     "posted": "2026-11-16"
+    }
+   ],
+   "copied": "the format only (a narrated animated school story); our own characters, script, voice and visuals",
+   "hook": "You left her on read.",
+   "poll": "A: ask Jake what she said · B: take the hoodie and go",
+   "file": "brand/social/unspool-ad-the-text-part-4.mp4",
+   "file_url": null,
+   "checklist_ok": true,
+   "approved": true,
+   "elevenlabs_characters": 308,
+   "title": "The Text · Part 4",
+   "duration_s": 23.4,
+   "summary": "PREVIOUSLY: Part 3's poll, B ticks, her text marked Read 9:14 PM; that night your phone buzzes face-down (\"ok.\", \"wow.\") and you leave it; next morning in the library (bio final Friday) you snap one page of your handwritten photosynthesis notes and get reels and a quiz (the Unspool moment); Jake reads unspool.cc off your screen and types it in; then he walks over with your blue hoodie: \"She asked me to give this back.\"; choice A: ask Jake what she said · B: take the hoodie and go",
+   "checklist_note": "hook matches the payoff (opens on the real vote); same characters as Parts 2-3; snap a page -> reels with viewfinder, shutter, flash, upload and reels, then a quiz card; unspool.cc readable 3.5 s and said out loud; real photosynthesis facts only (light reactions in the thylakoids make ATP and NADPH; the Calvin cycle uses them to build sugar from CO2; quiz answer: Calvin cycle); safe zone (encode.sh); teen-safe (texts, notes, a hoodie); ends on the Made with UNSPOOL.CC sign and the unspool.cc end card; 720x1280, audio -15 LUFS, every frame decodes (checked 2026-12-08)",
+   "voice": "ElevenLabs eleven_v4: Teke - Documentary Narrator, one take; Jake's line Liam, one take",
+   "approved_at": "2026-12-08T04:20:00Z",
+   "approved_by": "owner, in the Claude session (\"do all i connected everything\")"
   }
  ],
- "elevenlabs_characters_total": 1255,
+ "elevenlabs_characters_total": 1563,
  "first_batch_approved_at": "2026-12-06T10:15:43.408Z",
  "all_ads_approved": true,
  "all_ads_approved_at": "2026-12-06T14:44:09.636Z",
