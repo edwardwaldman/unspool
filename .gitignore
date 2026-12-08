@@ -52,3 +52,6 @@ next-env.d.ts
 
 # reel lab output (generated scripts and screenshots)
 /scripts/reel-lab/out/
+
+# Background agents' private working copies
+.claude/worktrees/
