@@ -1,11 +1,11 @@
-# The Chip Crunch voice: the narrator's one take with only its long pauses shortened (cut inside silence, 10 ms fades)
+# The Chip Crunch voice (v2 take, with the Unspool line in the story, owner rule 0): the narrator's one take with only its long pauses shortened (cut inside silence, 10 ms fades)
 # and the whole take sped up with rubberband (pitch kept). Two pauses keep a longer beat for the jokes: before
 # "crunching" and before "And the kid". brand/ads/README.md rule 6: one take, never rebuilt word by word, at most 1.15x.
-#   brand/ads/tools/.venv/bin/python build-vo.py   (reads voice-take.mp3, words-take.json; writes vo.wav and web/tl.js)
+#   brand/ads/tools/.venv/bin/python build-vo.py   (reads voice-take-v2.mp3, words-take-v2.json; writes vo.wav and web/tl.js)
 import json, os, subprocess
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 44100
-TEMPO, MAXP, LEAD, SIL = 1.10, 0.20, 0.06, -33
+TEMPO, MAXP, LEAD, SIL = 1.15, 0.18, 0.06, -33
 KEEP = {"crunching.": 0.42, "And": 0.55}       # word -> pause kept before it (s, in take time)
 def load(mp3):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
@@ -14,7 +14,7 @@ def rubber(x, tempo):
     sf.write("/tmp/_cc_in.wav", x, SR)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_cc_in.wav", "-af", f"rubberband=tempo={tempo}:formant=preserved", "-ar", str(SR), "-ac", "1", "/tmp/_cc_out.wav"], check=True)
     y, _ = sf.read("/tmp/_cc_out.wav"); return y
-a = load(os.path.join(HERE, "voice-take.mp3")); words = json.load(open(os.path.join(HERE, "words-take.json")))["words"]
+a = load(os.path.join(HERE, "voice-take-v2.mp3")); words = json.load(open(os.path.join(HERE, "words-take-v2.json")))["words"]
 hop = SR // 100
 rms = np.sqrt(np.array([np.mean(a[i:i + hop] ** 2) for i in range(0, len(a) - hop, hop)]) + 1e-12); silent = 20 * np.log10(rms / rms.max()) < SIL
 runs, i = [], 0

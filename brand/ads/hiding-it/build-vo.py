@@ -1,11 +1,11 @@
 # hiding-it voice: the narrator's one take with only its long pauses shortened (cut inside silence, 10 ms fades)
-# and sped up 1.12x with rubberband (pitch kept), then a gap opened before "Save this" for Jake's one take, played at its
+# and sped up 1.15x with rubberband (pitch kept), then a gap opened before "Save this" for Jake's one take, played at its
 # own speed (brand/ads/README.md rule 6: one take per speaker, never rebuilt word by word, at most 1.15x).
 #   brand/ads/tools/.venv/bin/python build-vo.py   (reads voice-take*.mp3, words-take*.json; writes vo.wav and web/tl.js)
 import json, os, subprocess
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 44100
-TEMPO, MAXP, LEAD, SIL = 1.12, 0.22, 0.08, -33
+TEMPO, MAXP, LEAD, SIL = 1.15, 0.2, 0.08, -33
 JAKE_PRE, JAKE_POST = 0.30, 0.38          # silence around Jake's line
 def load(mp3):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout

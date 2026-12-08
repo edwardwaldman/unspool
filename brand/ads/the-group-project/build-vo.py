@@ -1,12 +1,12 @@
 # the-group-project voice: the narrator's one take with only its long pauses shortened (cut inside silence, 10 ms fades)
 # and the whole take sped up 1.12x with rubberband (pitch kept). brand/ads/README.md rule 6: one take, never rebuilt
 # word by word, at most 1.15x. A slightly longer beat is kept before the punchlines (comic timing).
-#   brand/ads/tools/.venv/bin/python build-vo.py   (reads voice-take.mp3, words-take.json; writes vo.wav and web/tl.js)
+#   brand/ads/tools/.venv/bin/python build-vo.py   (reads voice-take-v2.mp3, words-take-v2.json: the take with the Unspool line, rule 0; writes vo.wav and web/tl.js)
 import json, os, subprocess
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 44100
 TEMPO, MAXP, LEAD, SIL = 1.12, 0.22, 0.08, -33
-BEAT = {"Jake answers": 0.42, "Grades come": 0.34, "You get": 0.40, "Teacher's note:": 0.50}   # pause kept before these
+BEAT = {"But last": 0.30, "The teacher": 0.30, "Jake answers": 0.42, "Grades come": 0.34, "You get": 0.40, "Teacher's note:": 0.50}   # pause kept before these
 def load(mp3):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, "<f4").copy()
@@ -14,7 +14,7 @@ def rubber(x, tempo):
     sf.write("/tmp/_gp_rb_in.wav", x, SR)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/_gp_rb_in.wav", "-af", f"rubberband=tempo={tempo}:formant=preserved", "-ar", str(SR), "-ac", "1", "/tmp/_gp_rb_out.wav"], check=True)
     y, _ = sf.read("/tmp/_gp_rb_out.wav"); return y
-a = load(os.path.join(HERE, "voice-take.mp3")); words = json.load(open(os.path.join(HERE, "words-take.json")))["words"]
+a = load(os.path.join(HERE, "voice-take-v2.mp3")); words = json.load(open(os.path.join(HERE, "words-take-v2.json")))["words"]
 hop = SR // 100
 rms = np.sqrt(np.array([np.mean(a[i:i + hop] ** 2) for i in range(0, len(a) - hop, hop)]) + 1e-12); silent = 20 * np.log10(rms / rms.max()) < SIL
 runs, i = [], 0
