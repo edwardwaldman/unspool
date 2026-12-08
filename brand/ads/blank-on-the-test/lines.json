@@ -1,0 +1,95 @@
+{
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), Liam (TX3LPaxmHKxFdv7VOQHJ) for the jake lines, eleven_v4, one take per speaker (tools/take.py, 2026-12-08); was Kokoro",
+ "engine": "files",
+ "files_tempo": 1.15,
+ "lead": 0.12,
+ "tail": 0,
+ "gap": 0.25,
+ "lines": [
+  [
+   "hook1",
+   "You've been staring at it for ten minutes.",
+   0.12,
+   "YOU'VE BEEN STARING AT IT FOR TEN MINUTES."
+  ],
+  [
+   "hook2",
+   "Your hands are shaking.",
+   0.1,
+   "YOUR HANDS ARE SHAKING."
+  ],
+  [
+   "hook3",
+   "And it's getting worse.",
+   0.28,
+   "AND IT'S GETTING WORSE."
+  ],
+  [
+   "reveal",
+   "Because it's your bio final, and your mind just went blank.",
+   0.3,
+   "BECAUSE IT'S YOUR BIO FINAL, AND YOUR MIND JUST WENT BLANK."
+  ],
+  [
+   "three",
+   "Here's three things that actually help.",
+   0.25,
+   "HERE'S THREE THINGS THAT ACTUALLY HELP."
+  ],
+  [
+   "one",
+   "One. Breathe slow. In for four... out for six.",
+   0.7,
+   "1. BREATHE SLOW. IN FOR 4, OUT FOR 6."
+  ],
+  [
+   "two",
+   "Two. Skip it. Do the ones you know, then come back.",
+   0.3,
+   "2. SKIP IT. DO THE ONES YOU KNOW, THEN COME BACK."
+  ],
+  [
+   "dump",
+   "Three. Brain dump. Write down every formula you remember.",
+   0.35,
+   "3. BRAIN DUMP. WRITE DOWN EVERY FORMULA YOU REMEMBER."
+  ],
+  [
+   "stat",
+   "In one study, seventy-two percent of students said regular quizzes made them less nervous for tests.",
+   0.3,
+   "IN ONE STUDY, 72% OF STUDENTS SAID REGULAR QUIZZES MADE THEM LESS NERVOUS FOR TESTS."
+  ],
+  [
+   "unspool",
+   "So next time, snap a page of your notes on unspool dot c c. You get reels, and a quiz.",
+   0.3,
+   "SO NEXT TIME, SNAP A PAGE OF YOUR NOTES ON UNSPOOL.CC. YOU GET REELS, AND A QUIZ."
+  ],
+  [
+   "lean",
+   "Then Jake leans over:",
+   0.15,
+   "THEN JAKE LEANS OVER:"
+  ],
+  [
+   "jake",
+   "Wait... there's a back page?",
+   0.45,
+   "“WAIT… THERE'S A BACK PAGE?”",
+   "jake"
+  ],
+  [
+   "save",
+   "Save this for your next exam.",
+   0.2,
+   "SAVE THIS FOR YOUR NEXT EXAM."
+  ],
+  [
+   "end",
+   "",
+   1.4
+  ]
+ ],
+ "kokoro_voice_was": "teke"
+}

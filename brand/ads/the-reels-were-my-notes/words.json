@@ -1,0 +1,519 @@
+{
+ "tempo": 1.15,
+ "max_pause": 0.2,
+ "lead": 0.06,
+ "cuts": 23,
+ "vo_dur": 34.069,
+ "words": [
+  {
+   "text": "Bio",
+   "start": 0.06,
+   "end": 0.338
+  },
+  {
+   "text": "final.",
+   "start": 0.477,
+   "end": 0.895
+  },
+  {
+   "text": "You",
+   "start": 1.025,
+   "end": 1.095
+  },
+  {
+   "text": "need",
+   "start": 1.164,
+   "end": 1.234
+  },
+  {
+   "text": "an",
+   "start": 1.338,
+   "end": 1.443
+  },
+  {
+   "text": "eighty-eight",
+   "start": 1.547,
+   "end": 1.93
+  },
+  {
+   "text": "to",
+   "start": 1.999,
+   "end": 2.069
+  },
+  {
+   "text": "keep",
+   "start": 2.138,
+   "end": 2.208
+  },
+  {
+   "text": "your",
+   "start": 2.277,
+   "end": 2.347
+  },
+  {
+   "text": "B.",
+   "start": 2.417,
+   "end": 2.695
+  },
+  {
+   "text": "So",
+   "start": 2.86,
+   "end": 3.069
+  },
+  {
+   "text": "you",
+   "start": 3.277,
+   "end": 3.347
+  },
+  {
+   "text": "reread",
+   "start": 3.486,
+   "end": 3.764
+  },
+  {
+   "text": "the",
+   "start": 3.799,
+   "end": 3.834
+  },
+  {
+   "text": "textbook.",
+   "start": 3.903,
+   "end": 4.399
+  },
+  {
+   "text": "Three",
+   "start": 4.538,
+   "end": 4.747
+  },
+  {
+   "text": "times.",
+   "start": 4.817,
+   "end": 5.303
+  },
+  {
+   "text": "You",
+   "start": 5.408,
+   "end": 5.477
+  },
+  {
+   "text": "highlight",
+   "start": 5.547,
+   "end": 5.895
+  },
+  {
+   "text": "every",
+   "start": 6.034,
+   "end": 6.312
+  },
+  {
+   "text": "page,",
+   "start": 6.382,
+   "end": 6.799
+  },
+  {
+   "text": "till",
+   "start": 6.869,
+   "end": 6.938
+  },
+  {
+   "text": "it's",
+   "start": 7.008,
+   "end": 7.217
+  },
+  {
+   "text": "all",
+   "start": 7.321,
+   "end": 7.425
+  },
+  {
+   "text": "yellow.",
+   "start": 7.495,
+   "end": 7.843
+  },
+  {
+   "text": "Two",
+   "start": 7.999,
+   "end": 8.069
+  },
+  {
+   "text": "A",
+   "start": 8.138,
+   "end": 8.208
+  },
+  {
+   "text": "M,",
+   "start": 8.347,
+   "end": 8.669
+  },
+  {
+   "text": "you",
+   "start": 8.738,
+   "end": 8.808
+  },
+  {
+   "text": "rewrite",
+   "start": 8.982,
+   "end": 9.156
+  },
+  {
+   "text": "your",
+   "start": 9.19,
+   "end": 9.225
+  },
+  {
+   "text": "notes.",
+   "start": 9.295,
+   "end": 9.712
+  },
+  {
+   "text": "Again.",
+   "start": 9.851,
+   "end": 10.269
+  },
+  {
+   "text": "And",
+   "start": 10.408,
+   "end": 10.547
+  },
+  {
+   "text": "Jake?",
+   "start": 10.721,
+   "end": 10.947
+  },
+  {
+   "text": "On",
+   "start": 11.086,
+   "end": 11.156
+  },
+  {
+   "text": "his",
+   "start": 11.225,
+   "end": 11.364
+  },
+  {
+   "text": "bed.",
+   "start": 11.503,
+   "end": 11.651
+  },
+  {
+   "text": "Watching",
+   "start": 11.79,
+   "end": 12.069
+  },
+  {
+   "text": "videos.",
+   "start": 12.138,
+   "end": 12.764
+  },
+  {
+   "text": "Laughing.",
+   "start": 12.903,
+   "end": 13.347
+  },
+  {
+   "text": "Exam",
+   "start": 13.556,
+   "end": 13.903
+  },
+  {
+   "text": "day.",
+   "start": 13.973,
+   "end": 14.173
+  },
+  {
+   "text": "You",
+   "start": 14.312,
+   "end": 14.451
+  },
+  {
+   "text": "write",
+   "start": 14.59,
+   "end": 14.73
+  },
+  {
+   "text": "till",
+   "start": 14.764,
+   "end": 14.869
+  },
+  {
+   "text": "your",
+   "start": 14.938,
+   "end": 15.008
+  },
+  {
+   "text": "hand",
+   "start": 15.077,
+   "end": 15.286
+  },
+  {
+   "text": "cramps.",
+   "start": 15.356,
+   "end": 15.834
+  },
+  {
+   "text": "Jake",
+   "start": 15.973,
+   "end": 16.182
+  },
+  {
+   "text": "finishes",
+   "start": 16.251,
+   "end": 16.53
+  },
+  {
+   "text": "early,",
+   "start": 16.703,
+   "end": 16.947
+  },
+  {
+   "text": "and",
+   "start": 17.017,
+   "end": 17.086
+  },
+  {
+   "text": "leans",
+   "start": 17.19,
+   "end": 17.295
+  },
+  {
+   "text": "back.",
+   "start": 17.364,
+   "end": 17.651
+  },
+  {
+   "text": "Grades",
+   "start": 17.825,
+   "end": 18.034
+  },
+  {
+   "text": "come",
+   "start": 18.103,
+   "end": 18.173
+  },
+  {
+   "text": "out.",
+   "start": 18.243,
+   "end": 18.39
+  },
+  {
+   "text": "You",
+   "start": 18.53,
+   "end": 18.599
+  },
+  {
+   "text": "got",
+   "start": 18.669,
+   "end": 18.738
+  },
+  {
+   "text": "an",
+   "start": 18.808,
+   "end": 18.947
+  },
+  {
+   "text": "eighty-four.",
+   "start": 19.017,
+   "end": 19.703
+  },
+  {
+   "text": "Seventy-nine",
+   "start": 19.877,
+   "end": 20.434
+  },
+  {
+   "text": "point",
+   "start": 20.573,
+   "end": 20.851
+  },
+  {
+   "text": "two.",
+   "start": 20.99,
+   "end": 21.156
+  },
+  {
+   "text": "No",
+   "start": 21.364,
+   "end": 21.503
+  },
+  {
+   "text": "B.",
+   "start": 21.573,
+   "end": 21.808
+  },
+  {
+   "text": "Then",
+   "start": 21.947,
+   "end": 22.086
+  },
+  {
+   "text": "Jake",
+   "start": 22.156,
+   "end": 22.295
+  },
+  {
+   "text": "texts:",
+   "start": 22.364,
+   "end": 22.886
+  },
+  {
+   "text": "\"ninety-three",
+   "start": 22.99,
+   "end": 23.686
+  },
+  {
+   "text": "lol.\"",
+   "start": 23.964,
+   "end": 24.503
+  },
+  {
+   "text": "\"bro,",
+   "start": 24.608,
+   "end": 24.921
+  },
+  {
+   "text": "those",
+   "start": 24.956,
+   "end": 25.095
+  },
+  {
+   "text": "videos",
+   "start": 25.234,
+   "end": 25.512
+  },
+  {
+   "text": "were",
+   "start": 25.582,
+   "end": 25.651
+  },
+  {
+   "text": "my",
+   "start": 25.756,
+   "end": 25.86
+  },
+  {
+   "text": "notes.\"",
+   "start": 26.069,
+   "end": 26.347
+  },
+  {
+   "text": "He",
+   "start": 26.486,
+   "end": 26.625
+  },
+  {
+   "text": "snapped",
+   "start": 26.66,
+   "end": 26.903
+  },
+  {
+   "text": "a",
+   "start": 26.938,
+   "end": 26.973
+  },
+  {
+   "text": "photo",
+   "start": 27.043,
+   "end": 27.251
+  },
+  {
+   "text": "of",
+   "start": 27.286,
+   "end": 27.321
+  },
+  {
+   "text": "his",
+   "start": 27.425,
+   "end": 27.53
+  },
+  {
+   "text": "notes",
+   "start": 27.669,
+   "end": 27.808
+  },
+  {
+   "text": "on",
+   "start": 27.877,
+   "end": 27.947
+  },
+  {
+   "text": "unspool",
+   "start": 28.017,
+   "end": 28.364
+  },
+  {
+   "text": "dot",
+   "start": 28.434,
+   "end": 28.503
+  },
+  {
+   "text": "c",
+   "start": 28.643,
+   "end": 28.782
+  },
+  {
+   "text": "c.",
+   "start": 28.886,
+   "end": 28.982
+  },
+  {
+   "text": "Reels,",
+   "start": 29.19,
+   "end": 29.712
+  },
+  {
+   "text": "then",
+   "start": 29.817,
+   "end": 29.886
+  },
+  {
+   "text": "a",
+   "start": 29.956,
+   "end": 29.99
+  },
+  {
+   "text": "quiz.",
+   "start": 30.025,
+   "end": 30.443
+  },
+  {
+   "text": "Rereading",
+   "start": 30.617,
+   "end": 31.173
+  },
+  {
+   "text": "feels",
+   "start": 31.243,
+   "end": 31.451
+  },
+  {
+   "text": "like",
+   "start": 31.521,
+   "end": 31.59
+  },
+  {
+   "text": "studying.",
+   "start": 31.66,
+   "end": 32.121
+  },
+  {
+   "text": "Quizzing",
+   "start": 32.26,
+   "end": 32.538
+  },
+  {
+   "text": "yourself",
+   "start": 32.608,
+   "end": 33.095
+  },
+  {
+   "text": "actually",
+   "start": 33.303,
+   "end": 33.512
+  },
+  {
+   "text": "works.",
+   "start": 33.721,
+   "end": 34.138
+  }
+ ]
+}

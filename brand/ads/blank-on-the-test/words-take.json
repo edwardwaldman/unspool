@@ -1,0 +1,660 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 587,
+ "made_at": "2026-12-08T04:30:35+00:00",
+ "text": "You've been staring at it for ten minutes. Your hands are shaking. And it's getting worse. Because it's your bio final, and your mind just went blank. Here's three things that actually help. One. Breathe slow. In for four... out for six. Two. Skip it. Do the ones you know, then come back. Three. Brain dump. Write down every formula you remember. In one study, seventy-two percent of students said regular quizzes made them less nervous for tests. So next time, snap a page of your notes on unspool dot c c. You get reels, and a quiz. Then Jake leans over: Save this for your next exam.",
+ "words": [
+  {
+   "text": "You've",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "been",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "staring",
+   "start": 0.48,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 0.88,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 1.04,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 1.24,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "ten",
+   "start": 1.52,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "minutes.",
+   "start": 1.76,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 2.56,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "hands",
+   "start": 2.84,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "are",
+   "start": 3.04,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "shaking.",
+   "start": 3.28,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 4.12,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "it's",
+   "start": 4.24,
+   "end": 4.36,
+   "type": "word"
+  },
+  {
+   "text": "getting",
+   "start": 4.4,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "worse.",
+   "start": 4.72,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "Because",
+   "start": 5.6,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "it's",
+   "start": 5.88,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 6.08,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "bio",
+   "start": 6.24,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "final,",
+   "start": 6.56,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 7.28,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 7.44,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "mind",
+   "start": 7.6,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 8.0,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "went",
+   "start": 8.24,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "blank.",
+   "start": 8.56,
+   "end": 9.24,
+   "type": "word"
+  },
+  {
+   "text": "Here's",
+   "start": 9.44,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "three",
+   "start": 9.76,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "things",
+   "start": 10.0,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 10.4,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 10.88,
+   "end": 11.12,
+   "type": "word"
+  },
+  {
+   "text": "help.",
+   "start": 11.2,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "One.",
+   "start": 12.0,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "Breathe",
+   "start": 12.68,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "slow.",
+   "start": 13.28,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "In",
+   "start": 14.2,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 14.4,
+   "end": 14.48,
+   "type": "word"
+  },
+  {
+   "text": "four...",
+   "start": 14.64,
+   "end": 15.52,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 15.64,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 15.84,
+   "end": 15.92,
+   "type": "word"
+  },
+  {
+   "text": "six.",
+   "start": 16.0,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "Two.",
+   "start": 16.88,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "Skip",
+   "start": 17.6,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 17.92,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 18.36,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 18.48,
+   "end": 18.56,
+   "type": "word"
+  },
+  {
+   "text": "ones",
+   "start": 18.68,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 18.84,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "know,",
+   "start": 18.96,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "then",
+   "start": 19.44,
+   "end": 19.52,
+   "type": "word"
+  },
+  {
+   "text": "come",
+   "start": 19.6,
+   "end": 19.76,
+   "type": "word"
+  },
+  {
+   "text": "back.",
+   "start": 19.92,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "Three.",
+   "start": 20.72,
+   "end": 21.28,
+   "type": "word"
+  },
+  {
+   "text": "Brain",
+   "start": 21.4,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "dump.",
+   "start": 21.6,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "Write",
+   "start": 22.28,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "down",
+   "start": 22.6,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 22.96,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "formula",
+   "start": 23.2,
+   "end": 23.68,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 23.76,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "remember.",
+   "start": 24.08,
+   "end": 24.72,
+   "type": "word"
+  },
+  {
+   "text": "In",
+   "start": 24.8,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 24.96,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "study,",
+   "start": 25.12,
+   "end": 25.68,
+   "type": "word"
+  },
+  {
+   "text": "seventy-two",
+   "start": 25.72,
+   "end": 26.16,
+   "type": "word"
+  },
+  {
+   "text": "percent",
+   "start": 26.32,
+   "end": 26.56,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 26.64,
+   "end": 26.72,
+   "type": "word"
+  },
+  {
+   "text": "students",
+   "start": 26.96,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "said",
+   "start": 27.32,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "regular",
+   "start": 27.52,
+   "end": 27.84,
+   "type": "word"
+  },
+  {
+   "text": "quizzes",
+   "start": 27.92,
+   "end": 28.4,
+   "type": "word"
+  },
+  {
+   "text": "made",
+   "start": 28.48,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 28.64,
+   "end": 28.8,
+   "type": "word"
+  },
+  {
+   "text": "less",
+   "start": 28.88,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "nervous",
+   "start": 29.12,
+   "end": 29.44,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 29.52,
+   "end": 29.68,
+   "type": "word"
+  },
+  {
+   "text": "tests.",
+   "start": 29.92,
+   "end": 30.4,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 30.48,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "next",
+   "start": 30.68,
+   "end": 30.8,
+   "type": "word"
+  },
+  {
+   "text": "time,",
+   "start": 30.92,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "snap",
+   "start": 31.28,
+   "end": 31.52,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 31.56,
+   "end": 31.6,
+   "type": "word"
+  },
+  {
+   "text": "page",
+   "start": 31.68,
+   "end": 31.84,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 31.88,
+   "end": 31.92,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 32.0,
+   "end": 32.08,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 32.24,
+   "end": 32.4,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 32.52,
+   "end": 32.64,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 32.76,
+   "end": 33.2,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 33.28,
+   "end": 33.36,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 33.44,
+   "end": 33.6,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 33.72,
+   "end": 34.08,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 34.16,
+   "end": 34.24,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 34.32,
+   "end": 34.4,
+   "type": "word"
+  },
+  {
+   "text": "reels,",
+   "start": 34.48,
+   "end": 35.04,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 35.12,
+   "end": 35.2,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 35.24,
+   "end": 35.28,
+   "type": "word"
+  },
+  {
+   "text": "quiz.",
+   "start": 35.36,
+   "end": 36.08,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 36.2,
+   "end": 36.32,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 36.4,
+   "end": 36.64,
+   "type": "word"
+  },
+  {
+   "text": "leans",
+   "start": 36.76,
+   "end": 36.88,
+   "type": "word"
+  },
+  {
+   "text": "over:",
+   "start": 36.96,
+   "end": 37.6,
+   "type": "word"
+  },
+  {
+   "text": "Save",
+   "start": 37.72,
+   "end": 37.84,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 37.92,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 38.24,
+   "end": 38.32,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 38.4,
+   "end": 38.48,
+   "type": "word"
+  },
+  {
+   "text": "next",
+   "start": 38.6,
+   "end": 38.72,
+   "type": "word"
+  },
+  {
+   "text": "exam.",
+   "start": 38.96,
+   "end": 39.52,
+   "type": "word"
+  }
+ ]
+}
