@@ -6,6 +6,7 @@ import {
   LeanReelScriptSchema,
   ORGANS,
   PlanSchema,
+  QuizSchema,
   ReelScriptSchema,
   looksEnglish,
   normalizeReelScript,
@@ -278,6 +279,27 @@ type StructuredOpts<T extends z.ZodType> = {
   noThinking?: boolean;
   /** Told once the call is over (or has failed): requests sent, time and token usage. */
   report?: (r: CallReport) => void;
+  /** Requests at most, rule retries included (3 by default); the last one goes to MODEL. */
+  tries?: number;
+  /**
+   * Ask for prompted JSON from the first request (the schema in the prompt), skipping the structured-output request
+   * the API refuses for this schema anyway: the same request it would send next, byte for byte.
+   */
+  prompted?: boolean;
+  /** The effort of a last try moved to MODEL (EFFORT by default). */
+  lastEffort?: Effort;
+  /**
+   * A reply that parsed but broke `validate`'s rules: more to say in the retry, after the problems (`text`), with a
+   * code for the timing log. Kept for every later retry of this call. Nothing (undefined) changes nothing.
+   */
+  onInvalid?: (value: z.infer<T>, problems: string[]) => { text: string; code: string } | undefined;
+  /**
+   * A reply that parsed but broke `validate`'s rules, fixed without sending the whole request again (once per call):
+   * the fixed value (the repair checks it with the same rules), "failed" (the repair was tried and didn't work: the
+   * next request is the last one, on MODEL) or null (not something it repairs: retried as usual). Its requests are
+   * counted in this call's report.
+   */
+  repair?: (value: z.infer<T>, problems: string[], ctx: { model: string; track: CallTrack }) => Promise<{ value: z.infer<T> } | "failed" | null>;
 };
 
 /** Requests sent so far by one structured call, their token usage, and why each further one was sent. */
@@ -307,16 +329,19 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
   let effort = opts.effort ?? (model === SCRIPT_MODEL ? SCRIPT_EFFORT : EFFORT);
   let escalated = false;
   // Refused by the API earlier on this server: straight to the prompted request the refusal would lead to.
-  let prompted = schemaRefused(opts.schema, model);
+  let prompted = Boolean(opts.prompted) || schemaRefused(opts.schema, model);
   // The API refused "thinking off" for this request (a combination not seen live yet): sent again with its default.
   let thinkingRefused = false;
   let requests = 0;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  const tries = opts.tries ?? 3;
+  let amend = "";
+  let repaired = false;
+  for (let attempt = 0; attempt < tries; attempt++) {
     // Last try: a stronger model, which follows the format far more reliably.
-    if (attempt === 2 && model !== MODEL) { model = MODEL; effort = EFFORT; }
+    if (attempt === tries - 1 && model !== MODEL) { model = MODEL; effort = opts.lastEffort ?? EFFORT; }
     track.prompted = prompted;
     const prompt = lastProblem
-      ? `${opts.prompt}\n\nYour previous answer was invalid (${lastProblem}). Return corrected output.`
+      ? `${opts.prompt}\n\nYour previous answer was invalid (${lastProblem}). Return corrected output.${amend ? `\n\n${amend}` : ""}`
       : opts.prompt;
     let res: Anthropic.Beta.BetaMessage;
     const params: Anthropic.Beta.Messages.MessageCreateParamsNonStreaming = {
@@ -400,6 +425,20 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
     if (problems.length === 0) return reply.value;
     track.why.push(`rule:${ruleCodes(problems)}`);
     lastProblem = problems.join("; ");
+    const more = opts.onInvalid?.(reply.value, problems);
+    if (more) {
+      if (more.text !== amend) track.why.push(more.code);
+      amend = more.text;
+    }
+    if (opts.repair && !repaired) {
+      const fixed = await opts.repair(reply.value, problems, { model, track });
+      if (fixed) {
+        repaired = true;
+        if (fixed !== "failed") return fixed.value;
+        // The cheaper repair didn't work: straight to the last try (the stronger model, the whole request), as before.
+        attempt = Math.max(attempt, tries - 2);
+      }
+    }
   }
   throw new InvalidOutput(`invalid output after retry: ${lastProblem}`);
 }
@@ -445,16 +484,18 @@ export async function planSpool(
     report?: (r: CallReport) => void;
     /** Plan without thinking (pipeline flag planner_no_thinking; Haiku-class planner only). */
     noThinking?: boolean;
+    /**
+     * Pipeline flag plan_retry_keeps_reel_one: a plan sent back only for its reel count is asked again with its own
+     * reels 1 and 2 kept (as `keep` keeps them), since reel 1 may already be being written from them. No effect with `keep`.
+     */
+    keepOnRetry?: boolean;
   } = {},
 ): Promise<Plan> {
   const { keep, onProgress } = opts;
-  const kept = keep
-    ? `
-
-Reel 1 is already written, and its last line promises reel 2. Keep both:
-- reel 1: title ${JSON.stringify(keep.first.title)}, hook ${JSON.stringify(keep.first.hook)}. It covers: ${keep.first.section}. Use exactly this title and hook for reel 1, and never teach what it covers again in a later reel.${keep.next ? `\n- reel 2: title ${JSON.stringify(keep.next.title)}, hook ${JSON.stringify(keep.next.hook)}. Use exactly this title and hook for reel 2, and write its "section" from this document.` : ""}
-Plan every other reel around them, so that together the reels still cover the whole document. "language" is ${JSON.stringify(keep.language)}.`
-    : "";
+  // keepOnRetry: the reels 1 and 2 of a plan sent back only for its reel count, kept in every later try.
+  let retryKeep: KeptReels | null = null;
+  const keeping = () => keep ?? retryKeep ?? undefined;
+  const kept = keep ? `\n\n${keptBrief(keep)}` : "";
   const prompt = `Plan the reels for this document.
 
 Rules:
@@ -478,10 +519,12 @@ Rules:
         const plan = partialPlan(snapshot);
         if (!plan || plan.reels.length <= shown) return;
         shown = plan.reels.length;
-        onProgress(keep ? withKept(plan, keep) : plan);
+        const k = keeping();
+        onProgress(k ? withKept(plan, k) : plan);
       }
     : undefined;
 
+  const countProblem = (n: number) => (n >= MIN_REELS && n <= MAX_REELS ? null : `expected ${MIN_REELS}–${MAX_REELS} reels, got ${n}`);
   const plan = await structured({
     schema: PlanSchema,
     system: systemBlocks(fileName, text),
@@ -492,17 +535,42 @@ Rules:
     report: opts.report,
     ...(opts.noThinking ? { noThinking: true } : {}),
     validate: (p) => {
-      const problems = p.reels.length >= MIN_REELS && p.reels.length <= MAX_REELS ? [] : [`expected ${MIN_REELS}–${MAX_REELS} reels, got ${p.reels.length}`];
-      if (keep && !sameTitle(p.reels[0]?.title ?? "", keep.first.title)) problems.push(`reel 1 must be titled ${JSON.stringify(keep.first.title)}`);
-      if (keep?.next && !sameTitle(p.reels[1]?.title ?? "", keep.next.title)) problems.push(`reel 2 must be titled ${JSON.stringify(keep.next.title)}`);
+      const count = countProblem(p.reels.length);
+      const problems = count ? [count] : [];
+      const k = keeping();
+      if (k && !sameTitle(p.reels[0]?.title ?? "", k.first.title)) problems.push(`reel 1 must be titled ${JSON.stringify(k.first.title)}`);
+      if (k?.next && !sameTitle(p.reels[1]?.title ?? "", k.next.title)) problems.push(`reel 2 must be titled ${JSON.stringify(k.next.title)}`);
       return problems;
     },
+    ...(opts.keepOnRetry && !keep
+      ? {
+          onInvalid: (p: Plan, problems: string[]) => {
+            // Only when the reel count was all that was wrong, and the first two reels were there to keep.
+            if (!retryKeep && problems.length === 1 && problems[0] === countProblem(p.reels.length) && p.reels.length >= 2) retryKeep = keptFrom(p);
+            return retryKeep ? { text: keptBrief(retryKeep), code: "kept_reels_1_2" } : undefined;
+          },
+        }
+      : {}),
   });
   // Hold the bounds even if the model ignored them twice.
   if (plan.reels.length < MIN_REELS) throw new Error(`plan has only ${plan.reels.length} reels`);
   const reels = plan.reels.slice(0, MAX_REELS).map((r, i) => ({ ...r, index: i + 1 }));
-  if (!keep) return { ...plan, reels };
-  return withKept({ ...plan, reels }, keep);
+  const k = keeping();
+  if (!k) return { ...plan, reels };
+  return withKept({ ...plan, reels }, k);
+}
+
+/** What the planner is told about reels already decided (a reel 1 already written, and the reel 2 it promises). */
+function keptBrief(keep: KeptReels) {
+  return `Reel 1 is already written, and its last line promises reel 2. Keep both:
+- reel 1: title ${JSON.stringify(keep.first.title)}, hook ${JSON.stringify(keep.first.hook)}. It covers: ${keep.first.section}. Use exactly this title and hook for reel 1, and never teach what it covers again in a later reel.${keep.next ? `\n- reel 2: title ${JSON.stringify(keep.next.title)}, hook ${JSON.stringify(keep.next.hook)}. Use exactly this title and hook for reel 2, and write its "section" from this document.` : ""}
+Plan every other reel around them, so that together the reels still cover the whole document. "language" is ${JSON.stringify(keep.language)}.`;
+}
+
+/** A plan's own reels 1 and 2 (and language) as reels to keep in a new try. */
+function keptFrom(p: Plan): KeptReels {
+  const [first, next] = p.reels;
+  return { language: p.language, first: { title: first.title, hook: first.hook, section: first.section }, ...(next ? { next: { title: next.title, hook: next.hook } } : {}) };
 }
 
 /** The kept reels word for word (reel 1 is already written to them), and the kept language. */
@@ -817,6 +885,15 @@ export async function writeReelScript(input: {
   noThinking?: boolean;
   /** Pipeline flag quiz_plausible_distractors: a last reminder about wrong options, and throwaway options sent back. */
   plausibleDistractors?: boolean;
+  /** Pipeline flag quiz_repair: a reel that breaks only the quiz rules gets just its quiz rewritten (see quizRepair). */
+  quizRepair?: boolean;
+  /**
+   * Pipeline flag writer_structured_json: ask for structured output first, as before. Off (the default), the writer
+   * asks for prompted JSON from the start: the API refuses the reel schema for structured output ("The compiled grammar
+   * is too large", 36 of 59 writes in three days, the rest already prompted from a warm instance's memory), and the
+   * prompted request that followed is the one sent now, byte for byte, so the reply and its checks are unchanged.
+   */
+  structuredJson?: boolean;
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
 }): Promise<ReelScript> {
@@ -849,14 +926,18 @@ ${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5�
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
 ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
 
+  const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
+  const system = systemBlocks(input.fileName, input.text);
   const call = {
-    system: systemBlocks(input.fileName, input.text),
+    system,
     prompt,
     maxTokens: 16000,
-    validate: input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems,
+    validate,
     signal: input.signal,
+    ...(input.structuredJson ? {} : { prompted: true }),
     ...(input.noThinking ? { noThinking: true } : {}),
     ...(input.report ? { report: input.report } : {}),
+    ...(input.quizRepair ? { repair: quizRepair({ system, index, title: reel.title, language, validate, plausibleDistractors: input.plausibleDistractors, noThinking: input.noThinking, signal: input.signal }) } : {}),
   };
   // Lean: the two skipped fields filled exactly as the flat player had them (an empty flat scene; no image prompt,
   // which nothing reads while no video is rendered).
@@ -867,6 +948,77 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
+}
+
+/** The guide's quiz rule, word for word (the quiz repair holds the new quiz to the same rule). */
+const QUIZ_RULE = SCRIPT_GUIDE.split("\n").find((l) => l.startsWith("- quiz: one multiple-choice question")) ?? "";
+if (!QUIZ_RULE) console.warn("[claude] the guide's quiz rule wasn't found: quiz_repair is off until it's updated");
+/** The validator's quiz rules (every one starts "quiz"); any other problem means the reel itself is rewritten. */
+const isQuizProblem = (p: string) => /^quiz\b/.test(p);
+type Quiz = z.infer<typeof QuizSchema>;
+
+/**
+ * Pipeline flag quiz_repair. A written reel whose only problems are quiz rules (the right option echoing the question,
+ * reasons on some options, lengths) used to be rewritten whole, twice at worst, the second time on the stronger model:
+ * 20-40 s each, while reel 1 is being waited on. Instead only the quiz is rewritten, from the reel's own lines and the
+ * same document (read from the writer's prompt cache), held to the guide's quiz rule and checked with the same rules
+ * on the whole reel: once on the writer's model, then once on the stronger one, both small replies. If both fail, the
+ * whole reel gets the usual last try on the stronger model.
+ */
+function quizRepair(ctx: {
+  system: Anthropic.Beta.BetaTextBlockParam[];
+  index: number;
+  title: string;
+  language?: string;
+  validate: (s: ReelScript) => string[];
+  plausibleDistractors?: boolean;
+  noThinking?: boolean;
+  signal?: AbortSignal;
+}) {
+  return async <S extends ReelScript>(value: S, problems: string[], { model, track }: { model: string; track: CallTrack }): Promise<{ value: S } | "failed" | null> => {
+    if (!QUIZ_RULE || !problems.length || !problems.every(isQuizProblem)) return null;
+    track.why.push("quiz_repair");
+    const prompted = track.prompted;
+    try {
+      const quiz = await structuredTries(
+        {
+          model,
+          schema: QuizSchema,
+          system: ctx.system,
+          prompt: quizRepairPrompt(value, problems, ctx),
+          maxTokens: 4000,
+          tries: 2,
+          lastEffort: "low",
+          validate: (q: Quiz) => ctx.validate({ ...value, quiz: q }),
+          signal: ctx.signal,
+          ...(ctx.noThinking ? { noThinking: true } : {}),
+        },
+        track,
+      );
+      return { value: { ...value, quiz } };
+    } catch (err) {
+      // Stopped, or the API failing: as a rewrite would. Only a quiz that still breaks the rules falls through.
+      if (!(err instanceof InvalidOutput) || ctx.signal?.aborted) throw err;
+      track.why.push("quiz_repair_failed");
+      return "failed";
+    } finally {
+      track.prompted = prompted;
+    }
+  };
+}
+
+function quizRepairPrompt(s: { beats: { say: string }[]; quiz: Quiz }, problems: string[], ctx: { index: number; title: string; language?: string; plausibleDistractors?: boolean }) {
+  const lines = s.beats.map((b, i) => `${i + 1}. ${b.say.trim()}`).join("\n");
+  return `Reel ${ctx.index}, "${ctx.title}", is written: here is everything it says, in order (line 1 is its hook).
+${lines}
+
+Its quiz broke the rules:
+${JSON.stringify(s.quiz)}
+What's wrong with it: ${problems.join("; ")}
+
+Write a new quiz for this reel that fixes that. The rule for the quiz:
+${QUIZ_RULE}
+${ctx.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}It checks what this reel taught (above), from the document; never anything the reel didn't teach. ${ctx.language ? `Write it in ${ctx.language}, the reel's language.` : "Write it in the reel's language."} Return only the quiz: "question", "options", "answer" (the 0-based index of the right option) and "explain".`;
 }
 
 // ---------------------------------------------------------------------------
@@ -955,6 +1107,27 @@ const QUICK_RESEARCH_SYSTEM = RESEARCH_SYSTEM.replace(
 );
 
 /**
+ * Pipeline flag quick_research_lean: the quick pass with shorter notes on the first idea or two, from one search.
+ * Built from QUICK_RESEARCH_SYSTEM so the rules never drift apart; null (the flag does nothing) if a cut no longer fits.
+ */
+const LEAN_RESEARCH_LENGTH =
+  "- Write 200–300 words of plain study notes on only the first one or two ideas someone must learn about it, in that order: a short heading for each, then what it is, the definition, how it works and one key number, date or worked example, in enough detail to teach it. Nothing else.";
+const LEAN_QUICK_RESEARCH_SYSTEM = ((): string | null => {
+  const quickLength = QUICK_RESEARCH_SYSTEM.split("\n").find((l) => l.startsWith("- Write 400–700 words"));
+  const intro = "Search the web, then write the study notes Unspool will turn into short study reels.";
+  if (!quickLength || !QUICK_RESEARCH_SYSTEM.includes(intro)) return null;
+  return QUICK_RESEARCH_SYSTEM.replace(quickLength, LEAN_RESEARCH_LENGTH).replace(
+    intro,
+    "Run one web search with one well-chosen query, then write the study notes Unspool will turn into short study reels from its results.",
+  );
+})();
+if (!LEAN_QUICK_RESEARCH_SYSTEM) console.warn("[claude] the lean quick research prompt no longer fits: quick_research_lean is off until it's updated");
+
+/** Thinking settings the API refused for a model (per server instance, for a few hours): sent without them after that. */
+const refusedThinking = new Map<string, number>();
+const thinkingRefusedFor = (key: string) => Date.now() - (refusedThinking.get(key) ?? -Infinity) < SCHEMA_REFUSAL_TTL;
+
+/**
  * Research a typed topic and return study notes (null when none came back). `notATopic`: the researcher said it isn't
  * something to study, so asking again another way would only pay for the same answer.
  */
@@ -962,6 +1135,11 @@ export async function researchTopic(
   request: string,
   opts: {
     quick?: boolean;
+    /**
+     * Pipeline flag quick_research_lean (quick pass only): 200-300 words, one direct web search (no second search, no
+     * code filtering its results), no thinking before the search (true) or none at all ("no_thinking").
+     */
+    lean?: boolean | "no_thinking";
     signal?: AbortSignal;
     /** The research model (pipeline flag research_model); MODEL when not given. */
     model?: string;
@@ -971,26 +1149,38 @@ export async function researchTopic(
   const model = opts.model ?? MODEL;
   const started = Date.now();
   const usage = noUsage();
+  const why: string[] = [];
   let sent = 0;
   let ok = false;
   try {
-    return await research(request, opts, model, usage, () => sent++).then((r) => {
+    return await research(request, opts, model, usage, () => sent++, why).then((r) => {
       ok = true;
       return r;
     });
   } finally {
-    sendReport(opts.report, { model, tries: sent, ms: Date.now() - started, ok, ...usage });
+    sendReport(opts.report, { model, tries: sent, ms: Date.now() - started, ok, ...usage, ...(why.length ? { why: why.join(",") } : {}) });
   }
 }
 
-async function research(request: string, opts: { quick?: boolean; signal?: AbortSignal }, model: string, usage: Usage, count: () => void): Promise<{ notes: string | null; notATopic: boolean }> {
+/** The quick pass's lean settings (quick_research_lean), or null for the usual request. */
+function leanResearch(opts: { quick?: boolean; lean?: boolean | "no_thinking" }, model: string) {
+  if (!opts.quick || !opts.lean || !LEAN_QUICK_RESEARCH_SYSTEM) return null;
+  // "between_tools": no thinking before the search, still some once its results are in.
+  const thinking = opts.lean === "no_thinking" ? ("disabled" as const) : ("between_tools" as const);
+  return { system: LEAN_QUICK_RESEARCH_SYSTEM, thinking, thinkingKey: `${model}:${thinking}` };
+}
+
+async function research(request: string, opts: { quick?: boolean; lean?: boolean | "no_thinking"; signal?: AbortSignal }, model: string, usage: Usage, count: () => void, why: string[] = []): Promise<{ notes: string | null; notATopic: boolean }> {
   const messages: Anthropic.Beta.BetaMessageParam[] = [
     { role: "user", content: `<request>${request.replace(/[<>]/g, "")}</request>` },
   ];
+  const lean = leanResearch(opts, model);
+  if (lean) why.push(`lean:${lean.thinking}`);
   let msg: Anthropic.Beta.BetaMessage | null = null;
   // A long search can pause the turn; resend it as-is (up to twice) and the server carries on.
   for (let i = 0; i < 3; i++) {
     count();
+    const thinking = lean && !thinkingRefusedFor(lean.thinkingKey) ? { thinking: { type: lean.thinking } } : {};
     const stream = anthropic().beta.messages.stream({
       model,
       max_tokens: opts.quick ? 8000 : 32000,
@@ -999,11 +1189,28 @@ async function research(request: string, opts: { quick?: boolean; signal?: Abort
       // it again.
       cache_control: { type: "ephemeral" },
       output_config: { effort: "low" },
-      system: opts.quick ? QUICK_RESEARCH_SYSTEM : RESEARCH_SYSTEM,
-      tools: [{ type: "web_search_20260209", name: "web_search", max_uses: opts.quick ? 2 : 5 }],
+      ...thinking,
+      system: lean ? lean.system : opts.quick ? QUICK_RESEARCH_SYSTEM : RESEARCH_SYSTEM,
+      // Lean: one search, called by the model itself only (not from code, which is how results get filtered and
+      // searched again).
+      tools: [lean
+        ? { type: "web_search_20260209", name: "web_search", max_uses: 1, allowed_callers: ["direct"] }
+        : { type: "web_search_20260209", name: "web_search", max_uses: opts.quick ? 2 : 5 }],
       messages,
     }, opts.signal ? { signal: opts.signal } : undefined);
-    msg = await stream.finalMessage();
+    try {
+      msg = await stream.finalMessage();
+    } catch (err) {
+      // The model refused that thinking setting: sent again as usual (its default thinking), and remembered.
+      if (lean && "thinking" in thinking && err instanceof Anthropic.BadRequestError && /thinking/i.test(err.message)) {
+        console.warn("[claude] research thinking setting refused, sending it without:", err.message);
+        why.push(`thinking_rejected:${apiReason(err)}`);
+        refusedThinking.set(lean.thinkingKey, Date.now());
+        i--;
+        continue;
+      }
+      throw err;
+    }
     addUsage(usage, msg.usage);
     if (msg.stop_reason !== "pause_turn") break;
     messages.push({ role: "assistant", content: msg.content });

@@ -103,6 +103,43 @@ export type PipelineFlags = {
    * make, and a quiz with a throwaway option ("none of the above", "I don't know") is sent back once. Default off.
    */
   quiz_plausible_distractors?: boolean;
+  /**
+   * A plan sent back only because it had too few or too many reels is asked again with its own reels 1 and 2 kept word
+   * for word (title, hook and reel 1's section, as a typed topic's quick reel 1 is kept), so reel 1, already being
+   * written from them (and maybe voiced), still fits instead of being written and voiced again (seen live: +15 s).
+   * Default off.
+   */
+  plan_retry_keeps_reel_one?: boolean;
+  /**
+   * The content check runs alongside planning and writing instead of before them: nothing is saved, shown, paid for or
+   * voiced until it has passed (the document's text, its planned reels, reel 1 and its voice all wait for it), and a
+   * blocked document fails exactly as before (same error, same strike) with the plan and any draft stopped. Applies to
+   * a file's text, a typed topic's full notes (not with early_reel_one "quick", which needs their verdict to choose its
+   * notes) and its quick notes; what someone types is still checked before it is researched. About 0.5 s sooner.
+   * Default off.
+   */
+  content_check_alongside?: boolean;
+  /**
+   * A written reel that fails only the quiz rules gets just its quiz rewritten (a small call on the same model, then
+   * once on the stronger one) instead of the whole reel, with the same rules checked on the result. Only if both fail
+   * is the whole reel rewritten on the stronger model, as before. Seen live: a typed reel 1 at 76 s instead of ~37 s
+   * after two full rewrites for its quiz. Default off.
+   */
+  quiz_repair?: boolean;
+  /**
+   * A free typed topic's quick research (reel 1's notes) asks for shorter notes (200-300 words on the first idea or
+   * two), one direct web search (no second search, no filtering the results with code) and no thinking before it
+   * searches (it still thinks once the results are in); "no_thinking" turns thinking off altogether. Measured live
+   * without it: 10.5 s with one search, 14.8 s with a second. The full research is unchanged. Default off.
+   */
+  quick_research_lean?: boolean | "no_thinking";
+  /**
+   * The writer asks for structured output first, as it did before: the API refuses the reel schema ("The compiled grammar
+   * is too large") and the write is sent again as prompted JSON, a wasted request on every reel a fresh server instance
+   * writes. Off (the default), the writer goes straight to that same prompted request. Set true to try structured output
+   * again (e.g. once the API accepts the schema). Default off.
+   */
+  writer_structured_json?: boolean;
 };
 
 const FLAGS_TTL = 30_000;
