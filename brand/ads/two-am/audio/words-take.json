@@ -1,0 +1,288 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 265,
+ "made_at": "2026-12-08T06:39:39+00:00",
+ "text": "You. Two a.m. Three chapters behind. Same page, sixth time. Test's tomorrow. So you take a picture of your notes, and Unspool turns them into reels and quizzes. Ten minutes a day. A plus. Valedictorian. Mom's crying. Good tears. And you haven't seen two a.m. since.",
+ "words": [
+  {
+   "text": "You.",
+   "start": 0.0,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 0.88,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "a.m.",
+   "start": 1.04,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "Three",
+   "start": 1.84,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "chapters",
+   "start": 2.16,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "behind.",
+   "start": 2.56,
+   "end": 3.32,
+   "type": "word"
+  },
+  {
+   "text": "Same",
+   "start": 3.52,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "page,",
+   "start": 3.84,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "sixth",
+   "start": 4.64,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "time.",
+   "start": 5.04,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "Test's",
+   "start": 5.88,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "tomorrow.",
+   "start": 6.16,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 7.16,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 7.44,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 7.6,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 7.76,
+   "end": 7.8,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 7.84,
+   "end": 8.08,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 8.12,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 8.24,
+   "end": 8.32,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 8.52,
+   "end": 8.8,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 8.92,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 9.12,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 9.68,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 9.96,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 10.08,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 10.32,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 10.68,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 10.8,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "Ten",
+   "start": 11.6,
+   "end": 11.68,
+   "type": "word"
+  },
+  {
+   "text": "minutes",
+   "start": 11.76,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 12.04,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "day.",
+   "start": 12.2,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 12.76,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "plus.",
+   "start": 13.12,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "Valedictorian.",
+   "start": 13.64,
+   "end": 14.88,
+   "type": "word"
+  },
+  {
+   "text": "Mom's",
+   "start": 15.0,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "crying.",
+   "start": 15.32,
+   "end": 16.08,
+   "type": "word"
+  },
+  {
+   "text": "Good",
+   "start": 16.2,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "tears.",
+   "start": 16.4,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 17.16,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 17.36,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "haven't",
+   "start": 17.52,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "seen",
+   "start": 17.88,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 18.08,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "a.m.",
+   "start": 18.2,
+   "end": 18.48,
+   "type": "word"
+  },
+  {
+   "text": "since.",
+   "start": 18.68,
+   "end": 19.2,
+   "type": "word"
+  }
+ ]
+}
