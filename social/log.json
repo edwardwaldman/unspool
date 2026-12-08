@@ -37,7 +37,7 @@
       "why": "owner asked to test #studymotivation on TikTok (2026-12-06); 5 organic 50K+ TikToks from 3 creators carry it"
      }
     ],
-    "max_per_day": 7,
+    "max_per_day": 1,
     "target_per_day": 7,
     "safe_per_day": 3,
     "lineup": {
@@ -60,11 +60,16 @@
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-07T19:26:09.632Z",
     "spam_guard_until": "2026-12-10T19:26:09.632Z",
-    "per_day_why": "2026-12-07 23:30 UTC: 1 a day while the spam guard is on (TikTok shows our posts on For You 0%; with no repeats every TikTok upload uses that ad up there for good, so 1 a day keeps a daily check on whether For You is back without burning 3 fresh ads a day). Back to the guard's 3 if the owner says so; normal step-ups resume after the guard ends.",
-    "paused": {
-     "until": null,
-     "since": "2026-12-08T04:22:22Z",
-     "why": "TikTok is holding our posts back (last posts 4-6 views; guard on until 10 Dec 19:26 UTC). Held until the owner has read TikTok's Account check, then one test post (owner, 2026-12-08: \"do all\" on the research report)"
+    "per_day_why": "owner 2026-12-08 08:20 UTC: \"Unpause both but be calm on those\". Pause lifted; 1 a day and max_per_day 1 so nothing ramps it up until the owner says. Spam guard still on until 2026-12-10T19:26 UTC",
+    "unpaused": {
+     "at": "2026-12-08T08:20:00Z",
+     "by": "owner",
+     "quote": "Unpause both but be calm on those",
+     "was": {
+      "until": null,
+      "since": "2026-12-08T04:22:22Z",
+      "why": "TikTok is holding our posts back (last posts 4-6 views; guard on until 10 Dec 19:26 UTC). Held until the owner has read TikTok's Account check, then one test post (owner, 2026-12-08: \"do all\" on the research report)"
+     }
     }
    },
    "instagram": {
@@ -100,7 +105,7 @@
    },
    "youtube": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 1,
     "default_slots": [
      "06:30",
      "09:30",
@@ -110,7 +115,7 @@
      "21:30"
     ],
     "tag_source": "youtube",
-    "max_per_day": 6,
+    "max_per_day": 1,
     "target_per_day": 6,
     "safe_per_day": 3,
     "lineup": {
@@ -133,11 +138,17 @@
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-07T23:57:00.782Z",
     "spam_guard_until": "2026-12-10T23:57:00.782Z",
-    "paused": {
-     "until": "2026-12-10",
-     "first_day_posts": 1,
-     "since": "2026-12-08T04:22:22Z",
-     "why": "YouTube is holding our Shorts back (spam guard on until 10 Dec 23:57 UTC; 2 of the last 3 posts under 54 views at 6 h). Under no reposts each ad gets one shot, so none are spent until it ends; the first day back is one test post (owner, 2026-12-08: \"do all\" on the research report)"
+    "per_day_why": "owner 2026-12-08 08:20 UTC: \"Unpause both but be calm on those\". Pause lifted; 1 a day and max_per_day 1 so nothing ramps it up until the owner says. Spam guard still on until 2026-12-10T23:57 UTC",
+    "unpaused": {
+     "at": "2026-12-08T08:20:00Z",
+     "by": "owner",
+     "quote": "Unpause both but be calm on those",
+     "was": {
+      "until": "2026-12-10",
+      "first_day_posts": 1,
+      "since": "2026-12-08T04:22:22Z",
+      "why": "YouTube is holding our Shorts back (spam guard on until 10 Dec 23:57 UTC; 2 of the last 3 posts under 54 views at 6 h). Under no reposts each ad gets one shot, so none are spent until it ends; the first day back is one test post (owner, 2026-12-08: \"do all\" on the research report)"
+     }
     }
    },
    "facebook": {
@@ -6426,6 +6437,86 @@
    "status": "scheduled",
    "ayrshare_id": "wZPLIW93TQujNBhRoDnx",
    "created_at": "2026-12-08T04:32:38.050Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "tiktok",
+   "slot": "13:00",
+   "scheduled_for": "2026-12-08T18:00:00Z",
+   "video": "the-text-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/991387ee2eaa89701703062a5c7f521af5fbc254/brand/social/unspool-ad-the-text-part-4.mp4",
+   "caption": "Part 4. you left her on read... your move? snap a page of your notes, get reels and a quiz at unspool.cc turn your notes into study reels at unspool.cc #relationship #cheating #loyalty #school #girl",
+   "title": null,
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "13:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "rMp1BVjzyKfM2kiY1HTo",
+   "created_at": "2026-12-08T08:19:41.024Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "youtube",
+   "slot": "13:00",
+   "scheduled_for": "2026-12-08T18:00:00Z",
+   "video": "the-text-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/991387ee2eaa89701703062a5c7f521af5fbc254/brand/social/unspool-ad-the-text-part-4.mp4",
+   "caption": "Part 4. you left her on read... your move? snap a page of your notes, get reels and a quiz at unspool.cc\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#relationship #cheating #loyalty #school #girl",
+   "title": "The Text · Part 4: you left her on read",
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "13:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "new trend ad (approved)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "tHhunLaYpzwy6fIyQitj",
+   "created_at": "2026-12-08T08:19:41.583Z"
   }
  ],
  "comments": {
@@ -7497,6 +7588,10 @@
   },
   {
    "at": "2026-12-08T04:32:35.222Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-08T08:19:35.926Z",
    "command": "plan"
   }
  ],
@@ -9028,6 +9123,13 @@
    "kind": "post",
    "decision": "cancelled facebook burger-barn at 2026-12-08T17:30:00Z",
    "why": "slot given to The Text Part 4 (owner approved Part 4 taking Tuesday 12:30 pm ET, 2026-12-08 'do all'); ad stays new for later"
+  },
+  {
+   "at": "2026-12-08T08:20:00Z",
+   "kind": "volume",
+   "platform": "tiktok,youtube",
+   "decision": "unpaused TikTok and YouTube at 1 a day each (max 1)",
+   "why": "owner: \"Unpause both but be calm on those\""
   }
  ],
  "breakouts": [
