@@ -7625,6 +7625,99 @@
     "reply": "B gang rise 🚶",
     "at": "2026-12-07T23:41:08Z",
     "note": "sent by the 6:38 pm ET comment check, whose push was refused; logged here so nobody answers twice"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgxhjhFTku-QBb3Hfz54AaABAg",
+    "action": "replied",
+    "reply": "team A 🫶 part 4 soon",
+    "at": "2026-12-08T16:47:44.711Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18119372348613764",
+    "action": "replied",
+    "reply": "B gang 😭 part 4 is coming",
+    "at": "2026-12-08T16:47:45.962Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18148958911599753",
+    "action": "replied",
+    "reply": "no hesitation 💀",
+    "at": "2026-12-08T16:47:46.978Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18120119678119431",
+    "action": "replied",
+    "reply": "B is winning on here 👀",
+    "at": "2026-12-08T16:47:47.890Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgyNzB7jHt4GBCSlHGh4AaABAg",
+    "action": "replied",
+    "reply": "😭 the B side is ruthless",
+    "at": "2026-12-08T16:47:48.923Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgzDw10jJEIoJ5qSTq54AaABAg.Ae7R3CDhB8tAe9sLc5fYgn",
+    "action": "reply_failed",
+    "reply": "A gang 🙏",
+    "at": "2026-12-08T16:47:49.371Z",
+    "error": "Error posting comment. Please be sure you are posting a valid comment, the original post exists, the original post is unlisted or publicly available."
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgzDw10jJEIoJ5qSTq54AaABAg.Ae7R3CDhB8tAe9piKy-eEH",
+    "action": "reply_failed",
+    "reply": "the A side is loyal fr",
+    "at": "2026-12-08T16:47:49.817Z",
+    "error": "Error posting comment. Please be sure you are posting a valid comment, the original post exists, the original post is unlisted or publicly available."
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgzDw10jJEIoJ5qSTq54AaABAg",
+    "action": "replied",
+    "reply": "A gang 🙏 the A side is loyal fr",
+    "at": "2026-12-08T16:48:02.707Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgzDw10jJEIoJ5qSTq54AaABAg.Ae7R3CDhB8tAe9sLc5fYgn",
+    "action": "ignored",
+    "reason": "an A vote inside a reply thread; YouTube won't take replies to replies, so answered once on the parent thread",
+    "at": "2026-12-08T16:48:02.828Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgzDw10jJEIoJ5qSTq54AaABAg.Ae7R3CDhB8tAe9piKy-eEH",
+    "action": "ignored",
+    "reason": "an A vote inside a reply thread; YouTube won't take replies to replies, so answered once on the parent thread",
+    "at": "2026-12-08T16:48:02.929Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgyGkvuDLzNccvDa5-B4AaABAg",
+    "action": "ignored",
+    "reason": "negative, not a vote; leave it",
+    "at": "2026-12-08T16:48:03.042Z"
+   },
+   {
+    "platform": "youtube",
+    "comment_id": "UgzDw10jJEIoJ5qSTq54AaABAg.Ae7R3CDhB8tAe9q4YbPdRG",
+    "action": "ignored",
+    "reason": "a viewer tagging a friend; nothing to answer",
+    "at": "2026-12-08T16:48:03.142Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "18040215983898646",
+    "action": "replied",
+    "reply": "another B 😭 she's cooked",
+    "at": "2026-12-08T16:49:27.085Z"
    }
   ]
  },
@@ -8433,6 +8526,58 @@
   {
    "at": "2026-12-08T16:46:21.847Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-08T16:47:44.010Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:47:44.859Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:47:46.098Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:47:47.130Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:47:48.038Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:47:49.097Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:47:49.551Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:48:01.108Z",
+   "command": "reply"
+  },
+  {
+   "at": "2026-12-08T16:48:02.828Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-08T16:48:02.929Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-08T16:48:03.042Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-08T16:48:03.141Z",
+   "command": "ignore"
+  },
+  {
+   "at": "2026-12-08T16:49:26.113Z",
+   "command": "reply"
   }
  ],
  "manual_matches": {
