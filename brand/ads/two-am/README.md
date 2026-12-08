@@ -1,18 +1,29 @@
 # Two a.m. (stressed and mid, then the glow-up)
 
-24.1 s, 1080x1920. Output: `brand/social/unspool-ad-two-am.mp4`. Made 2026-12-08 from the owner's request: "first half
+23.6 s, 1080x1920. Output: `brand/social/unspool-ad-two-am-song.mp4` (the reel's song, synced) and
+`brand/social/unspool-ad-two-am.mp4` (24.1 s, original music). Made 2026-12-08 from the owner's request: "first half
 stressed studier, then into the unspool: happy student, valedictorian, happy parents, studying for 10 min, A+, happy
 friends", realistic, with ElevenLabs. Then the owner said: "make it stressed out mid looking ugly student to the looks
 max guy from before as the second". In `social/ads.json` with `eligible: false` until the owner has watched it.
 
 ## The format, and the song
 
-The owner's reference reel (not in the repo) cuts from a dull black-and-white first half to a vivid second half on a
-change in its music. Only that format is used here. The owner asked to copy that reel's song. It is a commercial
-track, so it isn't in the ad: the brand accounts can't post an unlicensed song (the platforms mute or remove the
-video), and the ad rules allow only our own audio. The music here is original ElevenLabs music in the same mood: sad
-piano, then a bright track that starts on the switch. To use the real song, add it in the Instagram or TikTok app
-when posting by hand, from the app's licensed music library; `work/vo.wav` is the voice on its own for that.
+The owner's reference reel (not in the repo) cuts from a dull black-and-white first half to a vivid second half on the
+drop of its song ("Because I miss you all the time", 124.9 BPM). The owner said: "You're supposed to use trending music
+on videos ... just copy the music from the video I sent and sync it" (2026-12-08). So the main file,
+`brand/social/unspool-ad-two-am-song.mp4` (23.6 s), uses that song, beat-synced:
+
+- The song starts so that its drop (6.93 s into the reel) lands on "So", the cut to the photo (7.16 s in the ad).
+- It then loops at a bar-exact point (reel 14.137 s back to the pickup at 6.449 s, exactly 4 bars), so the drop hits
+  again on "valedictorian" (14.4 s) and once more on the end card (22.6 s), then fades.
+- It is ducked under the voice and dipped under "Unspool turns them into reels and quizzes"; the final transcript
+  still reads "Unspool" clearly.
+
+The song is never committed: `build.py` reads it from the upload with `SONG=<path to the reel mp4>`. It is a
+commercial track baked into the file, so a platform may mute it or block the video in some regions, and baked-in
+audio does not count toward the trending sound. For the trending boost, post a voice-only cut (`work/song/vo.wav` is the voice)
+and pick the song in the app's sound library instead. `brand/social/unspool-ad-two-am.mp4` (24.1 s) is the fallback
+with original ElevenLabs music (sad piano, then a bright track from the flash).
 
 ## Beats
 
@@ -60,10 +71,11 @@ dips under "and Unspool turns them" and ducks harder under the voice.)
   is transcript checks.
 
 `brand/ads/tools/.venv/bin/python brand/ads/two-am/build.py` rebuilds the mp4 from `clips/` and `audio/` (it needs the
-snap-a-page mp4 for the insert and the end card). `INPOINTS='{"0": 2.5}'` moves a shot's in-point (by beat number) without
+snap-a-page mp4 for the insert and the end card). Add `SONG=<path to the reference reel mp4>` for the song version
+(writes `unspool-ad-two-am-song.mp4`; in that mode the 0.45 s pause before "So" is not added). `INPOINTS='{"0": 2.5}'` moves a shot's in-point (by beat number) without
 editing the file.
 
 ## Before posting
 
-- `ai_generated: true` (realistic AI people, an AI voice and AI music): the autoposter sends every platform's AI label.
+- `ai_generated: true` (realistic AI people and an AI voice; the fallback also has AI music): the autoposter sends every platform's AI label.
 - Format `story-series` (standalone story). Topic tags: school, studying, glow up, finals, relatable.

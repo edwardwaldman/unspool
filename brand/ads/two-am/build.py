@@ -1,14 +1,18 @@
 # Build "Two a.m." (stressed, mid-looking student -> Unspool -> the looksmax guy from the highlight ad, valedictorian).
 # Realistic AI video (ElevenLabs flow JdI7n8KXplRLjjgM1Vy9, Veo 3.1 Fast 1080p), one ElevenLabs voice take (Teke),
-# original ElevenLabs music (sad piano half, then a happy half that starts on the switch). No outside audio.
+# original ElevenLabs music (sad piano half, then a happy half that starts on the switch).
 #   brand/ads/tools/.venv/bin/python brand/ads/two-am/build.py
+# Song version (the owner, 2026-12-08: "use trending music ... copy the music from the video I sent and sync it"):
+#   SONG=/path/to/the-owner's-reference-reel.mp4 brand/ads/tools/.venv/bin/python brand/ads/two-am/build.py
+# reads the song from the owner's reel (never copied into the repo) and writes brand/social/unspool-ad-two-am-song.mp4.
 # Inputs: clips/*.mp4, audio/voice-take.mp3 + words-take.json, audio/music-a.mp3 (its piano intro), audio/music-happy.mp3,
 # and the snap-a-page ad (product insert + end card). Output: brand/social/unspool-ad-two-am.mp4
 import json, os, subprocess
-D = os.path.dirname(os.path.abspath(__file__)); W = f"{D}/work"; os.makedirs(W, exist_ok=True)
+SONG = os.environ.get("SONG")
+D = os.path.dirname(os.path.abspath(__file__)); W = f"{D}/work" + ("/song" if SONG else ""); os.makedirs(W, exist_ok=True)
 ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, cwd=D).stdout.strip()
 SNAP = f"{ROOT}/brand/social/unspool-ad-snap-a-page.mp4"
-OUT = f"{ROOT}/brand/social/unspool-ad-two-am.mp4"
+OUT = f"{ROOT}/brand/social/unspool-ad-two-am{'-song' if SONG else ''}.mp4"
 FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 def run(*a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
@@ -17,6 +21,7 @@ def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entrie
 #    against its neighbours; the take itself is untouched, no speed-up).
 words = json.load(open(f"{D}/audio/words-take.json"))["words"]
 GAPS = {11: 0.45, 27: 0.25, 31: 0.2, 33: 0.25, 34: 0.3, 38: 0.3}     # after "tomorrow." "quizzes." "day." "plus." "Valedictorian." "tears."
+if SONG: del GAPS[11]       # the song's drop lands on "So" (the cut to the snap) with no extra pause before it
 cuts = sorted(GAPS); pieces, t0, T, shift = [], 0.0, [], 0.0
 for i, w in enumerate(words):
     T.append(w["start"] + shift)
@@ -74,19 +79,35 @@ open(f"{W}/list.txt", "w").write("".join(f"file 'v{i:02d}.mp4'\n" for i in range
 run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{W}/list.txt", "-c", "copy", f"{W}/video.mp4")
 SWITCH = T[16]              # "picture": the phone flash (G4 at 4.3 s + 0.7 s); sad piano out, happy track in
 
-# 3. Mix: sad piano (music-a's intro) up to the switch, a short swell into it, the happy track from the switch to the end;
-#    music ducks under the voice; -14 LUFS.
+# 3. Mix.
 ms = lambda s: int(round(s * 1000))
-run("ffmpeg", "-v", "error", "-y", "-i", f"{W}/vo.wav", "-i", f"{D}/audio/music-a.mp3", "-i", f"{D}/audio/music-happy.mp3",
-    "-filter_complex",
-    f"[1]aresample=44100,atrim=0:{SWITCH + 0.05},afade=t=out:st={SWITCH - 0.25}:d=0.3,volume=0.9[sad];"
-    f"[2]aresample=44100,atrim=0:{TOT - SWITCH},afade=t=in:d=0.04,afade=t=out:st={TOT - SWITCH - 0.6}:d=0.6,adelay={ms(SWITCH)}|{ms(SWITCH)},volume=0.42[hap];"
-    # the brand name must read clearly (Scribe heard "Unschool" under the full mix): an extra dip under "and Unspool turns them"
-    f"[sad][hap]amix=inputs=2:normalize=0:duration=longest,volume=0.35:enable='between(t,{T[20] - 0.1:.2f},{T[23] + 0.05:.2f})'[mus];"
-    f"[0]aresample=44100,apad=whole_dur={TOT},asplit=2[v1][v2];"
-    f"[mus][v1]sidechaincompress=threshold=0.02:ratio=10:attack=10:release=300[duck];"
-    f"[duck][v2]amix=inputs=2:normalize=0:weights='1 1.6',atrim=0:{TOT},loudnorm=I=-14:TP=-1.5:LRA=11[out]",
-    "-map", "[out]", "-ac", "2", "-ar", "44100", f"{W}/mix.wav")
+DIP = f"volume=0.35:enable='between(t,{T[20] - 0.1:.2f},{T[23] + 0.05:.2f})'"   # "and Unspool turns them" must read clearly
+DUCK = (f"[0]aresample=44100,apad=whole_dur={TOT},asplit=2[v1][v2];"
+        f"[mus][v1]sidechaincompress=threshold=0.02:ratio=10:attack=10:release=300[duck];"
+        f"[duck][v2]amix=inputs=2:normalize=0:weights='1 1.6',atrim=0:{TOT},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+if SONG:
+    # The reel's song, beat-synced: its drop (6.93 s in the song) lands on "So", the cut to the snap. Its beat grid is
+    # 0.4805 s (124.9 BPM); the "So get away" pickup sits on the beat at 6.449 s and 14.137 s is exactly 4 bars later, so
+    # at 14.137 s it loops back to the pickup (the reel cuts the song at 14.3 s). The second drop lands on "valedictorian",
+    # the third on the end card.
+    PICK, DROP, LOOP_END = 6.449, 6.93, 14.137
+    O = T[12] - DROP; L2 = LOOP_END - PICK; t2 = O + LOOP_END; t3 = t2 + L2; L3 = TOT - t3
+    mus = (f"[1]aresample=44100,asplit=3[s1][s2][s3];"
+           f"[s1]atrim=0:{LOOP_END},asetpts=PTS-STARTPTS,afade=t=out:st={LOOP_END - 0.012}:d=0.012,adelay={ms(O)}|{ms(O)}[m1];"
+           f"[s2]atrim={PICK}:{LOOP_END},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={L2 - 0.012}:d=0.012,adelay={ms(t2)}|{ms(t2)}[m2];"
+           f"[s3]atrim={PICK}:{PICK + L3},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={L3 - 0.7}:d=0.7,adelay={ms(t3)}|{ms(t3)}[m3];"
+           f"[m1][m2][m3]amix=inputs=3:normalize=0:duration=longest,volume=0.5,{DIP}[mus];")
+    run("ffmpeg", "-v", "error", "-y", "-i", f"{W}/vo.wav", "-i", SONG, "-filter_complex", mus + DUCK,
+        "-map", "[out]", "-ac", "2", "-ar", "44100", f"{W}/mix.wav")
+    SWITCH = T[12]
+else:
+    # sad piano (music-a's intro) up to the switch, the happy track from the switch to the end; music ducks under the voice
+    run("ffmpeg", "-v", "error", "-y", "-i", f"{W}/vo.wav", "-i", f"{D}/audio/music-a.mp3", "-i", f"{D}/audio/music-happy.mp3",
+        "-filter_complex",
+        f"[1]aresample=44100,atrim=0:{SWITCH + 0.05},afade=t=out:st={SWITCH - 0.25}:d=0.3,volume=0.9[sad];"
+        f"[2]aresample=44100,atrim=0:{TOT - SWITCH},afade=t=in:d=0.04,afade=t=out:st={TOT - SWITCH - 0.6}:d=0.6,adelay={ms(SWITCH)}|{ms(SWITCH)},volume=0.42[hap];"
+        f"[sad][hap]amix=inputs=2:normalize=0:duration=longest,{DIP}[mus];" + DUCK,
+        "-map", "[out]", "-ac", "2", "-ar", "44100", f"{W}/mix.wav")
 run("ffmpeg", "-v", "error", "-y", "-i", f"{W}/video.mp4", "-i", f"{W}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT)
 print(f"voice ends {VO_END:.2f}s; switch at {SWITCH:.2f}s; cuts: " + " ".join(f"{s:.2f}" for s in starts) + f"; total {TOT:.2f}s -> {OUT}")

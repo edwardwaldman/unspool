@@ -1723,10 +1723,13 @@
   },
   {
    "id": "two-am",
-   "file": "brand/social/unspool-ad-two-am.mp4",
+   "file": "brand/social/unspool-ad-two-am-song.mp4",
    "family": "two-am",
    "title": "Two a.m.: stressed and mid at 2 a.m., then the glow-up (A+, valedictorian)",
-   "duration_s": 24.067,
+   "duration_s": 23.633,
+   "file_original_music": "brand/social/unspool-ad-two-am.mp4",
+   "music": "the reference reel's song (\"Because I miss you all the time\"), copied and beat-synced at the owner's request (2026-12-08): the drop lands on the cut to the photo, again on 'valedictorian' and on the end card; ducked under the voice",
+   "music_rights_note": "commercial song baked into the file: platforms may mute it or block it in some regions, and baked-in audio doesn't count toward the trending sound. For the trending boost, post work/song/vo.wav's video and pick the song in the app's sound library. file_original_music is the fallback with original ElevenLabs music",
    "size": "1080x1920",
    "caption_short_form": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era. unspool.cc",
    "caption_instagram": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era 🎓 unspool.cc (link in bio). your first reel is free.",
@@ -1747,12 +1750,12 @@
     "relatable"
    ],
    "topic_tags_why": "a school glow-up story: the 2 a.m. cram, the A+, graduation",
-   "reference_format_note": "format taken from an owner-supplied reference reel (sent 2026-12-08): a dull first half that switches into a vivid second half on a music change. Format only: none of its footage, words or audio are reused; its song was not copied (brand/ads/two-am/README.md)",
+   "reference_format_note": "format and song taken from an owner-supplied reference reel (sent 2026-12-08): a dull first half that switches into a vivid second half on the music drop. Its footage and words are not reused; its song is used at the owner's request (2026-12-08) and is read from the upload at build time, never committed (brand/ads/two-am/README.md)",
    "elevenlabs_characters": 265,
    "voice_engine": "elevenlabs",
    "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads/two-am)",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI video of fictional people (Veo 3.1 through ElevenLabs), a realistic AI voiceover and AI music: needs the AI label on every platform"
+   "ai_generated_why": "realistic AI video of fictional people (Veo 3.1 through ElevenLabs) and a realistic AI voiceover: needs the AI label on every platform"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
