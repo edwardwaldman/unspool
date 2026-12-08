@@ -119,7 +119,7 @@ function prevoiceFor(documentId: string, language: string | null | undefined, fl
     if (!lines.length) return null;
     const split = voiceSplit(segments, flags);
     const model = voiceModel(flags);
-    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split, ...model });
+    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split, ...model, log: { source: "prevoice", documentId } });
     logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}`);
     return { lines, language: lang, results, ms: Date.now() - t0 };
   };
@@ -1168,7 +1168,7 @@ async function runReel(reelId: string, opts: ReelRun) {
     const split = preVoiced || !firstReel ? {} : voiceSplit(segments, flags);
     // Pipeline flag voice_model: every reel's voice on that ElevenLabs model (reel 1 voiced ahead used it too).
     const model = voiceModel(flags);
-    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model }));
+    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model, log: { source: "reel", documentId: doc.id, reelId } }));
     const stamp = edit ? `e${Date.now()}` : `${reel.attempts + 1}`;
     const entries = await mapLimit(segments, 8, async (seg, i) => {
       const tts = voiced[i];

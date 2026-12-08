@@ -33,7 +33,7 @@ export const fullyVoiced = (a: AudioMap | null) => Object.keys(a ?? {}).length >
 export async function alertIfVoiceDown(reelId: string) {
   // A reel can come out short of a line because of its own text (a line the voice service refuses), which any user
   // can cause: only alert when the service also fails a plain test line, so nobody can set off false alerts.
-  if (await synthesize("Quick voice check.").catch(() => null)) {
+  if (await synthesize("Quick voice check.", { source: "health" }).catch(() => null)) {
     // The service answers: it was a blip (a timeout, a busy minute). Voice the reel now rather than tomorrow.
     await kickVoiceRepair({ force: true });
     return;
@@ -110,7 +110,7 @@ async function repairOne(reel: RepairRow): Promise<boolean> {
   const doc = await db.from("documents").select("language").eq("id", reel.document_id).maybeSingle<{ language: string | null }>();
   // Pipeline flag voice_model: the same ElevenLabs model the pipeline voices reels with, so a spool keeps one voice.
   const model = voiceModelFrom((await pipelineFlags()).voice_model);
-  const voiced = await synthesizeReel(segments.map((s) => s.speech), { language: doc.data?.language, seed: seedFor(reel.id), ...(model ? { model } : {}) });
+  const voiced = await synthesizeReel(segments.map((s) => s.speech), { language: doc.data?.language, seed: seedFor(reel.id), ...(model ? { model } : {}), log: { source: "repair", documentId: reel.document_id, reelId: reel.id } });
   if (voiced.some((v) => !v)) return false;
   // An edited reel keeps its edit marker in the file names too (topic-reuse.ts reads it from older reels).
   const edited = reel.script_json!.edited || Object.values(reel.audio_paths ?? {}).some((a) => /-e\d+\.mp3$/.test(a.path ?? ""));
