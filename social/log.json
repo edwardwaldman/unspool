@@ -18,7 +18,7 @@
   "platforms": {
    "tiktok": {
     "enabled": true,
-    "per_day": 1,
+    "per_day": 3,
     "default_slots": [
      "07:00",
      "09:30",
@@ -37,7 +37,7 @@
       "why": "owner asked to test #studymotivation on TikTok (2026-12-06); 5 organic 50K+ TikToks from 3 creators carry it"
      }
     ],
-    "max_per_day": 1,
+    "max_per_day": 3,
     "target_per_day": 7,
     "safe_per_day": 3,
     "lineup": {
@@ -70,6 +70,12 @@
       "since": "2026-12-08T04:22:22Z",
       "why": "TikTok is holding our posts back (last posts 4-6 views; guard on until 10 Dec 19:26 UTC). Held until the owner has read TikTok's Account check, then one test post (owner, 2026-12-08: \"do all\" on the research report)"
      }
+    },
+    "only": {
+     "formats": [],
+     "ai_generated": true,
+     "why": "owner 2026-12-08 4:50 pm ET: \"You never uploaded the elevenlabs skits to TikTok ? But they are getting views now\" + Two a.m. \"is most meant for insta and tik\"; 3 a day = the spam guard safe count",
+     "since": "2026-12-08"
     }
    },
    "instagram": {
@@ -86,7 +92,7 @@
     "max_per_day": 5,
     "target_per_day": 5,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-08T16:40:53.312Z",
+    "link_checked_at": "2026-12-08T21:52:32.349Z",
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -261,6 +267,19 @@
   ],
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
+   {
+    "ad": "two-am",
+    "platforms": [
+     "tiktok",
+     "instagram"
+    ],
+    "why": "owner 2026-12-08 4:50 pm ET, on the Facebook post: \"This one is most meant for insta and tik\"",
+    "added_at": "2026-12-08T21:52:00Z",
+    "done": {
+     "instagram": "EeGU6ahhycYWvxYGxONb",
+     "tiktok": "FBOjYY7M6rUjRyzLXDjY"
+    }
+   },
    {
     "ad": "every-students-problem",
     "platforms": [
@@ -443,7 +462,7 @@
     "why": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
     "added_at": "2026-12-08T14:15:00Z",
     "done": {
-     "instagram": "We8VAPjnmQ4u95uDkboG"
+     "tiktok": "leEAU2Yzo9Xlda2Xgd8a"
     }
    }
   ],
@@ -7615,9 +7634,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "We8VAPjnmQ4u95uDkboG",
-   "created_at": "2026-12-08T17:08:10.364Z"
+   "created_at": "2026-12-08T17:08:10.364Z",
+   "deleted_at": "2026-12-08T21:52:24.981Z",
+   "deleted_why": "owner 2026-12-08 4:50 pm ET: Two a.m. \"is most meant for insta and tik\"; Hiding It moves to the next Instagram plan"
   },
   {
    "plan_date": "2026-12-08",
@@ -7820,6 +7841,125 @@
    "status": "scheduled",
    "ayrshare_id": "1ybmKSMGL38DHHv3vfCx",
    "created_at": "2026-12-08T17:08:24.793Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "tiktok",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-09T00:00:00Z",
+   "video": "hiding-it",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-hiding-it.mp4",
+   "caption": "failing a class? do these 3 things before the next progress report 📉 save this. take a picture of your notes, get reels and quizzes at unspool.cc turn your notes into study reels at unspool.cc #studytok #studytips #study #studying",
+   "title": null,
+   "tags": [
+    "studytok",
+    "studytips",
+    "study",
+    "studying"
+   ],
+   "tag_source": "tiktok",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "leEAU2Yzo9Xlda2Xgd8a",
+   "created_at": "2026-12-08T21:52:18.137Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "tiktok",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-09T02:30:00Z",
+   "video": "two-am",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/e61bcab124ea9f5239b08cc1d88d3de52b568a62/brand/social/unspool-ad-two-am-short.mp4",
+   "caption": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era. unspool.cc turn your notes into study reels at unspool.cc #school #studying #glow up #finals #relatable",
+   "title": null,
+   "tags": [
+    "school",
+    "studying",
+    "glow up",
+    "finals",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "FBOjYY7M6rUjRyzLXDjY",
+   "created_at": "2026-12-08T21:52:19.569Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-09T02:30:00Z",
+   "video": "two-am",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/e61bcab124ea9f5239b08cc1d88d3de52b568a62/brand/social/unspool-ad-two-am-short.mp4",
+   "caption": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era 🎓 your first reel is free. turn your notes into reels at unspool.cc (link in bio) #school #studying #glow up #finals #relatable",
+   "title": null,
+   "tags": [
+    "school",
+    "studying",
+    "glow up",
+    "finals",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08 4:50 pm ET, on the Facebook post: \"This one is most meant for insta and tik\"",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "EeGU6ahhycYWvxYGxONb",
+   "created_at": "2026-12-08T21:52:31.884Z"
   }
  ],
  "comments": {
@@ -8403,26 +8543,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T07:38:33.418Z",
-   "command": "status"
-  },
-  {
-   "at": "2026-12-06T07:44:56.255Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-06T07:45:19.894Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-06T07:46:07.984Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-06T07:46:08.843Z",
-   "command": "reply"
-  },
   {
    "at": "2026-12-06T07:46:09.381Z",
    "command": "reply"
@@ -9202,6 +9322,26 @@
   {
    "at": "2026-12-08T18:12:46.382Z",
    "command": "reply"
+  },
+  {
+   "at": "2026-12-08T21:50:55.776Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-08T21:52:15.014Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-08T21:52:24.739Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T21:52:30.650Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-08T21:52:32.006Z",
+   "command": "status"
   }
  ],
  "manual_matches": {
@@ -10854,6 +10994,19 @@
    "kind": "ad",
    "decision": "why-do-you-suck-at-tests: middle -> bottom",
    "why": "score 0.61 over 3 post(s) on tiktok+instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-08T21:52:00Z",
+   "kind": "volume",
+   "platform": "tiktok",
+   "decision": "TikTok 1 -> 3 today (the spam guard safe count, guard left on until 2026-12-10), AI ads only: Two a.m. and The Chip Crunch tonight after The Group Project; Hiding It next",
+   "why": "owner 2026-12-08: \"You never uploaded the elevenlabs skits to TikTok ? But they are getting views now\" / Two a.m. \"is most meant for insta and tik\""
+  },
+  {
+   "at": "2026-12-08T21:52:24.981Z",
+   "kind": "post",
+   "decision": "cancelled instagram hiding-it at 2026-12-09T02:30:00Z",
+   "why": "owner 2026-12-08 4:50 pm ET: Two a.m. \"is most meant for insta and tik\"; Hiding It moves to the next Instagram plan"
   }
  ],
  "breakouts": [
