@@ -74,7 +74,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 5,
+    "per_day": 3,
     "default_slots": [
      "07:30",
      "12:30",
@@ -86,7 +86,7 @@
     "max_per_day": 5,
     "target_per_day": 5,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-08T10:06:11.140Z",
+    "link_checked_at": "2026-12-08T14:11:24.426Z",
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -101,7 +101,8 @@
      ],
      "set_on": "2026-12-07",
      "why": "Instagram, 2026-12-06: our two story-series reels had 1,795 and 1,871 views (The Essay Part 3b in 15 h, The Text Part 3 in 3 h) against 151-168 for the two trend explainers and 151 for the product demo; the owner's hand-posted story reels (What If..., the respect meter) reached 1,464-1,801 against 65-218 for study posts. Two story-series parts a day."
-    }
+    },
+    "per_day_why": "owner 2026-12-08: post the new AI ads to Instagram \"lightly\": 3 a day (was 5)"
    },
    "youtube": {
     "enabled": true,
@@ -389,6 +390,40 @@
      "instagram": "I74Qqr5ypHrfa2PXolM9",
      "facebook": "wZPLIW93TQujNBhRoDnx"
     }
+   },
+   {
+    "ad": "the-group-project",
+    "platforms": [
+     "instagram",
+     "tiktok"
+    ],
+    "why": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
+    "added_at": "2026-12-08T14:15:00Z",
+    "done": {
+     "instagram": "CWtvTWP84XvpJtlDm0Ij"
+    }
+   },
+   {
+    "ad": "the-chip-crunch",
+    "platforms": [
+     "instagram",
+     "tiktok"
+    ],
+    "why": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
+    "added_at": "2026-12-08T14:15:00Z",
+    "done": {
+     "instagram": "Rbd1QjpdNDdsJV3hhi5l"
+    }
+   },
+   {
+    "ad": "hiding-it",
+    "platforms": [
+     "instagram",
+     "tiktok"
+    ],
+    "why": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
+    "added_at": "2026-12-08T14:15:00Z",
+    "done": {}
    }
   ],
   "no_repeats": {
@@ -421,6 +456,36 @@
     "ad": "why-tiktok-sticks",
     "at": "2026-12-08T04:20:00Z",
     "why": "waiting on the owner: UNI's outfit (teen audience) and her VRM licence says commercial use: Disallow (research 2026-12-07 (social/research/2026-12-07-next-upload.md, library check))"
+   },
+   {
+    "ad": "the-text-part-4",
+    "at": "2026-12-08T14:15:00Z",
+    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
+   },
+   {
+    "ad": "active-recall-explainer",
+    "at": "2026-12-08T14:15:00Z",
+    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
+   },
+   {
+    "ad": "learn-anything",
+    "at": "2026-12-08T14:15:00Z",
+    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
+   },
+   {
+    "ad": "paste-homework",
+    "at": "2026-12-08T14:15:00Z",
+    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
+   },
+   {
+    "ad": "type-a-topic",
+    "at": "2026-12-08T14:15:00Z",
+    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
+   },
+   {
+    "ad": "rise-and-fall",
+    "at": "2026-12-08T14:15:00Z",
+    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
    }
   ]
  },
@@ -5744,9 +5809,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "n3XsYUIHHeGMOB7qR9Wy",
-   "created_at": "2026-12-08T04:14:35.616Z"
+   "created_at": "2026-12-08T04:14:35.616Z",
+   "posted_at": "2026-12-08T14:00:00Z",
+   "social_id": "1178852791752504",
+   "url": "https://www.facebook.com/reel/1178852791752504"
   },
   {
    "plan_date": "2026-12-08",
@@ -5992,10 +6060,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "4cx1oJ4iWXW3EYxCr5qs",
    "created_at": "2026-12-08T04:19:34.896Z",
-   "relabel_of": "pAeA2t374xSf3p9QL2Rx"
+   "relabel_of": "pAeA2t374xSf3p9QL2Rx",
+   "posted_at": "2026-12-08T12:30:00Z",
+   "social_id": "18223011976348447",
+   "url": "https://www.instagram.com/reel/DgsAoNfCmPg/"
   },
   {
    "plan_date": "2026-12-08",
@@ -6074,10 +6145,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "uyJbMBd7ksO8goiMto1B",
    "created_at": "2026-12-08T04:19:40.562Z",
-   "relabel_of": "87UsLh5vG1ZsPZfk9eKJ"
+   "relabel_of": "87UsLh5vG1ZsPZfk9eKJ",
+   "deleted_at": "2026-12-08T14:10:48.071Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6114,10 +6187,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "0Hp4yKhzHByUAauIVVGm",
    "created_at": "2026-12-08T04:19:41.496Z",
-   "relabel_of": "gNXvhAJafBH1N2Rmk8fR"
+   "relabel_of": "gNXvhAJafBH1N2Rmk8fR",
+   "deleted_at": "2026-12-08T14:10:48.730Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6154,10 +6229,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "Y73kSXl1aAbnMAkqq3r8",
    "created_at": "2026-12-08T04:19:43.421Z",
-   "relabel_of": "nBblMAyMyQj0Ocma8hDz"
+   "relabel_of": "nBblMAyMyQj0Ocma8hDz",
+   "deleted_at": "2026-12-08T14:10:49.412Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6365,10 +6442,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "RcFugJwJfFJ13AkYnz9n",
    "created_at": "2026-12-08T04:19:47.854Z",
-   "relabel_of": "Oxh6BDk9Q4faU3LOHlPb"
+   "relabel_of": "Oxh6BDk9Q4faU3LOHlPb",
+   "deleted_at": "2026-12-08T14:10:48.379Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6405,10 +6484,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "S3pC8ghrz3OlKiLD9UXu",
    "created_at": "2026-12-08T04:19:48.406Z",
-   "relabel_of": "OToDxNrGwYqdzsPrbeNP"
+   "relabel_of": "OToDxNrGwYqdzsPrbeNP",
+   "deleted_at": "2026-12-08T14:10:49.054Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6446,10 +6527,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "XhsUiJw92QxTZGBEXWvo",
    "created_at": "2026-12-08T04:19:54.406Z",
-   "relabel_of": "g7L4eIhL7GRK8TyzJRqo"
+   "relabel_of": "g7L4eIhL7GRK8TyzJRqo",
+   "deleted_at": "2026-12-08T14:10:49.762Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6487,9 +6570,11 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "I74Qqr5ypHrfa2PXolM9",
-   "created_at": "2026-12-08T04:32:36.921Z"
+   "created_at": "2026-12-08T04:32:36.921Z",
+   "deleted_at": "2026-12-08T14:10:46.719Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6527,9 +6612,11 @@
    "series": "the-text",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "wZPLIW93TQujNBhRoDnx",
-   "created_at": "2026-12-08T04:32:38.050Z"
+   "created_at": "2026-12-08T04:32:38.050Z",
+   "deleted_at": "2026-12-08T14:10:47.034Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6567,9 +6654,11 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "rMp1BVjzyKfM2kiY1HTo",
-   "created_at": "2026-12-08T08:19:41.024Z"
+   "created_at": "2026-12-08T08:19:41.024Z",
+   "deleted_at": "2026-12-08T14:10:47.388Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
   },
   {
    "plan_date": "2026-12-08",
@@ -6607,9 +6696,130 @@
    "series": "the-text",
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "tHhunLaYpzwy6fIyQitj",
-   "created_at": "2026-12-08T08:19:41.583Z"
+   "created_at": "2026-12-08T08:19:41.583Z",
+   "deleted_at": "2026-12-08T14:10:47.742Z",
+   "deleted_why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-08T17:30:00Z",
+   "video": "the-group-project",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/58e536eb76601d6cca0e95f5fdaa11fde4625efb/brand/social/unspool-ad-the-group-project.mp4",
+   "caption": "you made all 12 slides at 2am and still got the lower grade 💀 tag your group project's jake. take a picture of your notes and turn it into reels and quizzes at your first reel is free. turn your notes into reels at unspool.cc (link in bio) #school #group project #grades #relatable #studying",
+   "title": null,
+   "tags": [
+    "school",
+    "group project",
+    "grades",
+    "relatable",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "CWtvTWP84XvpJtlDm0Ij",
+   "created_at": "2026-12-08T14:11:12.655Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-08T21:30:00Z",
+   "video": "the-chip-crunch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-the-chip-crunch.mp4",
+   "caption": "40 emails instead of one \"could you stop?\" 💀 take a picture of your notes and turn them into reels and quizzes at first reel free. turn your notes into reels at unspool.cc (link in bio) #storytime #school #realatable #3danimation",
+   "title": null,
+   "tags": [
+    "storytime",
+    "school",
+    "realatable",
+    "3danimation"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Rbd1QjpdNDdsJV3hhi5l",
+   "created_at": "2026-12-08T14:11:13.804Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "tiktok",
+   "slot": "13:00",
+   "scheduled_for": "2026-12-08T18:00:00Z",
+   "video": "the-group-project",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/58e536eb76601d6cca0e95f5fdaa11fde4625efb/brand/social/unspool-ad-the-group-project.mp4",
+   "caption": "you made all 12 slides at 2am and still got the lower grade 💀 tag your group project's jake. take a picture of your notes and turn it into reels and quizzes at unspool.cc turn your notes into study reels at unspool.cc #school #group project #grades #relatable #studying",
+   "title": null,
+   "tags": [
+    "school",
+    "group project",
+    "grades",
+    "relatable",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "13:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Moib0czkgWdZwJM7sBRJ",
+   "created_at": "2026-12-08T14:11:14.959Z"
   }
  ],
  "comments": {
@@ -7748,6 +7958,62 @@
   {
    "at": "2026-12-08T10:09:13.255Z",
    "command": "daily"
+  },
+  {
+   "at": "2026-12-08T14:10:45.263Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-08T14:10:46.505Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:46.853Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:47.160Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:47.522Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:47.878Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:48.209Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:48.510Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:48.846Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:49.189Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:10:49.525Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T14:11:11.240Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-08T14:11:13.929Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-08T14:11:23.921Z",
+   "command": "status"
   }
  ],
  "manual_matches": {
@@ -9296,6 +9562,72 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-08T14:10:46.719Z",
+   "kind": "post",
+   "decision": "cancelled instagram the-text-part-4 at 2026-12-08T17:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:47.034Z",
+   "kind": "post",
+   "decision": "cancelled facebook the-text-part-4 at 2026-12-08T17:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:47.388Z",
+   "kind": "post",
+   "decision": "cancelled tiktok the-text-part-4 at 2026-12-08T18:00:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:47.742Z",
+   "kind": "post",
+   "decision": "cancelled youtube the-text-part-4 at 2026-12-08T18:00:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:48.071Z",
+   "kind": "post",
+   "decision": "cancelled instagram active-recall-explainer at 2026-12-08T21:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:48.379Z",
+   "kind": "post",
+   "decision": "cancelled facebook learn-anything at 2026-12-08T21:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:48.730Z",
+   "kind": "post",
+   "decision": "cancelled instagram paste-homework at 2026-12-09T00:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:49.054Z",
+   "kind": "post",
+   "decision": "cancelled facebook paste-homework at 2026-12-09T00:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:49.412Z",
+   "kind": "post",
+   "decision": "cancelled instagram type-a-topic at 2026-12-09T02:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:10:49.762Z",
+   "kind": "post",
+   "decision": "cancelled facebook rise-and-fall at 2026-12-09T03:30:00Z",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made\""
+  },
+  {
+   "at": "2026-12-08T14:15:00Z",
+   "kind": "post",
+   "decision": "cancelled today's 10 upcoming posts, held their 6 ads, approved and queued the-group-project, the-chip-crunch and hiding-it for Instagram and TikTok; Instagram 3 a day",
+   "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\""
   }
  ],
  "breakouts": [
