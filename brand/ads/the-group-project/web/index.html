@@ -179,12 +179,75 @@ const laptop = new THREE.Group(); { box(1.5, 0.06, 1.0, M("#2a2d33", { roughness
 const cans = []; for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.32, 16), M(["#3df07a", "#2f6fd6", "#e6402e", "#f0b429"][i], { roughness: 0.3, metalness: 0.4 })); c.castShadow = true; cans.push(c); }
 const yphone = new THREE.Group(); box(0.4, 0.8, 0.05, M("#111", { roughness: 0.3 }), 0, 0, 0, yphone); box(0.36, 0.72, 0.01, M("#ffffff", { emissive: "#e8eef8", emissiveIntensity: 0.6 }), 0, 0, 0.03, yphone);
 
+// ---------- Jake's room, the night before: Jake on his bed with a page of YOUR notes, and his phone (rule 0: the snap-a-page beat) ----------
+const jroom = mkScene("#120f24"); jroom.add(new THREE.HemisphereLight("#8078c8", "#2a2030", 1.05));
+box(30, 0.1, 30, M("#3a3046"), 0, -0.05, 0, jroom); box(30, 14, 0.2, M("#47304a"), 0, 7, -4, jroom);
+const posterTex = canvasTex(256, 340, (g) => { g.fillStyle = "#e6402e"; g.fillRect(0, 0, 256, 340); g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(128, 150, 80, 0, 7); g.fill(); g.fillStyle = "#111"; g.font = "800 54px Arc"; g.textAlign = "center"; g.fillText("GG", 128, 300); });
+{ const w = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.0), new THREE.MeshBasicMaterial({ map: posterTex, color: "#8a8098" })); w.position.set(-2.4, 4.6, -3.88); jroom.add(w); }
+box(5.2, 0.8, 3.6, M("#8e2f2f"), 0, 0.4, 0.2, jroom); box(5.2, 0.12, 3.6, M("#a53a3a"), 0, 0.86, 0.2, jroom); box(1.6, 0.35, 0.9, M("#f2f2f2"), -1.6, 1.08, -1.2, jroom); // bed
+const jglow = new THREE.PointLight("#d8e6ff", 7, 6, 1.6); jglow.position.set(0, 2.4, 1.3); jroom.add(jglow);
+const jlamp = new THREE.PointLight("#b48cff", 4, 10, 1.6); jlamp.position.set(3.2, 4.2, 1.5); jroom.add(jlamp);
+const NOTES_LINES = ["light + H₂O + CO₂", "→ glucose + O₂", "1) light reactions", "   thylakoids: ATP, NADPH", "2) Calvin cycle", "   stroma: CO₂ → sugar", "uses the ATP + NADPH!"];
+const drawNotes = (g, w, h, s = 1) => { g.fillStyle = "#fdfcf6"; g.fillRect(0, 0, w, h); g.strokeStyle = "#a9c8ec"; g.lineWidth = 2 * s; for (let y = 64 * s; y < h; y += 30 * s) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.strokeStyle = "#f08a8a"; g.beginPath(); g.moveTo(30 * s, 0); g.lineTo(30 * s, h); g.stroke();
+  g.fillStyle = "#1d3f9a"; g.textAlign = "left"; g.font = `800 ${26 * s}px Arc`; g.fillText("Photosynthesis", 40 * s, 52 * s); g.fillRect(40 * s, 58 * s, 190 * s, 3 * s);
+  g.font = `700 ${16 * s}px Arc`; NOTES_LINES.forEach((l, i) => g.fillText(l, 40 * s, (88 + i * 30) * s));
+  g.fillStyle = "#3aa84a"; g.beginPath(); g.ellipse(200 * s, 290 * s, 26 * s, 14 * s, -0.6, 0, 7); g.fill(); g.strokeStyle = "#2a7a35"; g.lineWidth = 3 * s; g.beginPath(); g.moveTo(178 * s, 306 * s); g.lineTo(222 * s, 274 * s); g.stroke(); };
+const notesTex = canvasTex(256, 336, (g, w, h) => drawNotes(g, w, h));
+const notesPage = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.18), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 })); notesPage.rotation.set(-Math.PI / 2, 0, 0.1); notesPage.position.set(0.05, 0.93, 1.25); jroom.add(notesPage);
+const phoneTex = canvasTex(360, 740, () => {});
+const PFOOT = (g) => { g.fillStyle = "rgba(255,255,255,.75)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); };
+const REELS = [["PHOTOSYNTHESIS", "Light, water and CO₂ in. Glucose and oxygen out."], ["LIGHT REACTIONS", "In the thylakoids. They make ATP and NADPH."], ["CALVIN CYCLE", "In the stroma. Uses ATP and NADPH to build sugar."]];
+const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
+  const n = Math.min(2, Math.floor(k * 3)), f = k * 3 - n, slide = n < 2 && f > 0.82 ? ease((f - 0.82) / 0.18) : 0;
+  for (let j = 0; j < 2; j++) { const idx = Math.min(2, n + j), y = (j - slide) * 740; if (y > 740) continue; const [hd, body] = REELS[idx];
+    g.save(); g.translate(0, y); g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
+    for (let q = 0; q < 3; q++) { g.fillStyle = q <= idx ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+    g.fillStyle = "#b6f24a"; g.font = "800 30px Arc"; g.textAlign = "left"; g.fillText(hd, 26, 120);
+    g.fillStyle = "#f4f4ea"; g.font = "800 42px Arc"; const ws = body.split(" "); let line = "", ly = 196; for (const w of ws) { if (g.measureText(line + w).width > 300) { g.fillText(line, 26, ly); line = ""; ly += 54; } line += w + " "; } g.fillText(line, 26, ly);
+    g.strokeStyle = "#b6f24a"; g.lineWidth = 6; g.beginPath(); g.moveTo(26, ly + 34); g.lineTo(26 + 260 * clamp(f * 1.4), ly + 34); g.stroke(); g.restore(); }
+  PFOOT(g); phoneTex.needsUpdate = true; };
+const drawQuiz = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
+  g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("QUIZ · 1 of 5", 26, 90);
+  g.fillStyle = "#f4f4ea"; g.font = "800 36px Arc"; ["Where does the", "Calvin cycle run?"].forEach((l, i) => g.fillText(l, 26, 160 + i * 46));
+  ["Thylakoids", "Stroma", "Nucleus"].forEach((o, i) => { const right = i === 1 && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 100, 316, 80, 16); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 32px Arc"; g.fillText(o + (right ? "  ✓" : ""), 44, 321 + i * 100); });
+  if (k > 0.35 && k < 0.95) { const r = 20 + (k - 0.35) * 120; g.strokeStyle = `rgba(255,255,255,${1 - (k - 0.35) / 0.6})`; g.lineWidth = 6; g.beginPath(); g.arc(250, 410, r, 0, 7); g.stroke(); } // the tap
+  PFOOT(g); phoneTex.needsUpdate = true; };
+const camNotes = canvasTex(264, 392, (g, w, h) => drawNotes(g, w, h, 1.03));
+const drawCamera = (flash = 0, press = 0) => { const { g } = phoneTex.userData; g.fillStyle = "#121212"; g.fillRect(0, 0, 360, 740);
+  g.save(); g.translate(180, 332); g.rotate(-0.04); g.drawImage(camNotes.userData.c, -132, -196, 264, 392); g.restore();
+  g.strokeStyle = "#d3f05a"; g.lineWidth = 6; g.lineCap = "round"; const c = (x, y, dx, dy) => { g.beginPath(); g.moveTo(x, y + dy * 36); g.lineTo(x, y); g.lineTo(x + dx * 36, y); g.stroke(); };
+  c(30, 116, 1, 1); c(330, 116, -1, 1); c(30, 552, 1, -1); c(330, 552, -1, -1);
+  g.fillStyle = "rgba(255,255,255,.92)"; g.font = "800 26px Arc"; g.textAlign = "center"; g.fillText("Take a picture", 180, 80);
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(180, 640, 40, 0, 7); g.fill(); g.fillStyle = "#121212"; g.beginPath(); g.arc(180, 640, 33, 0, 7); g.fill();
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(180, 640, 29 - press * 6, 0, 7); g.fill(); g.textAlign = "left";
+  if (flash > 0) { g.fillStyle = `rgba(255,255,255,${flash})`; g.fillRect(0, 0, 360, 740); }
+  phoneTex.needsUpdate = true; };
+const drawUpload = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
+  g.fillStyle = "#b6f24a"; g.font = "800 34px Arc"; g.fillText("unspool.cc", 26, 76); g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.roundRect(22, 120, 316, 150, 18); g.fill();
+  g.drawImage(camNotes.userData.c, 44, 146, 54, 80); g.fillStyle = "#f4f4ea"; g.font = "700 26px Arc"; g.fillText("Photo · 1 page", 112, 180); g.fillStyle = "#9aa"; g.font = "700 22px Arc"; g.fillText("bio notes", 112, 214);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(22, 320, 316, 14); g.fillStyle = "#b6f24a"; g.fillRect(22, 320, 316 * clamp(k * 1.25), 14);
+  g.fillStyle = "#f4f4ea"; g.font = "800 32px Arc"; if (k > 0.8) { g.fillText("Reels + quizzes", 22, 392); g.fillText("ready ✓", 22, 434); } else { g.fillText("Turning your photo", 22, 392); g.fillText("into reels + quizzes…", 22, 434); }
+  phoneTex.needsUpdate = true; };
+const jphone = new THREE.Group(); { box(0.62, 1.26, 0.06, M("#111", { roughness: 0.3 }), 0, 0, 0, jphone); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 1.16), new THREE.MeshBasicMaterial({ map: phoneTex })); sc.position.z = 0.035; jphone.add(sc); }
+
 // ---------------- timing: every cut and caption sits on a word of the take (web/tl.js, written by build-vo.py) ----------------
 const TW = window.TL.words.map((w) => w.start), WE = window.TL.words.map((w) => w.end);
 const VEND = WE[WE.length - 1] + 0.55, CHAT2_T = VEND + 0.25, CARD_T = CHAT2_T + 1.75; window.DUR = CARD_T + 1.6;
-const SH = [["hook", 0], ["chat", TW[4] - 0.06], ["slides", TW[12] - 0.06], ["clock", TW[18] - 0.06], ["present", TW[21] - 0.06], ["squint", TW[23] - 0.06], ["question", TW[29] - 0.06],
-  ["answer", TW[34] - 0.06], ["grades", TW[38] - 0.06], ["grades2", TW[45] - 0.06], ["note", TW[49] - 0.06], ["note2", TW[54] - 0.06], ["chat2", CHAT2_T], ["card", CARD_T]];
+const SH = [["hook", 0], ["chat", TW[4] - 0.06], ["slides", TW[12] - 0.06], ["clock", TW[17] - 0.06], ["present", TW[20] - 0.06], ["squint", TW[22] - 0.06], ["snapA", TW[28] - 0.06], ["snapB", TW[32] - 0.06], ["reels", TW[38] - 0.06], ["quiz", TW[45] - 0.06], ["question", TW[46] - 0.06],
+  ["answer", TW[51] - 0.06], ["grades", TW[55] - 0.06], ["grades2", TW[62] - 0.06], ["note", TW[66] - 0.06], ["note2", TW[71] - 0.06], ["chat2", CHAT2_T], ["card", CARD_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1];
+const shotName = (t) => { let n = SH[0][0]; for (const [k, t0] of SH) if (t >= t0) n = k; return n; };
+// the snap-a-page beat (rule 0): shutter on "picture", the upload, reels on "turned them into reels", the quiz on "quizzes"
+const SNAP = TW[34] + 0.05, REEL_T = TW[40] - 0.02, QUIZ_T = TW[45] - 0.06;
+const phoneAt = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14));
+  else if (t < SNAP + 0.3) { drawUpload(0); const { g } = phoneTex.userData; g.fillStyle = `rgba(255,255,255,${1 - (t - SNAP - 0.12) / 0.18})`; g.fillRect(0, 0, 360, 740); phoneTex.needsUpdate = true; }
+  else if (t < REEL_T) drawUpload(clamp((t - SNAP - 0.3) / (REEL_T - SNAP - 0.45)));
+  else if (t < QUIZ_T) drawReels(0.7 * clamp((t - REEL_T) / (QUIZ_T - REEL_T)));
+  else drawQuiz(clamp((t - QUIZ_T) / 0.7)); };
+const jakeOnBed = (face) => { sit(JAKE, true); put(JAKE, jroom, 0, -0.3, 0); JAKE.g.position.y = 0.52; JAKE.setFace(face); JAKE.pose({ la: [-1.0, 0.35], ra: [-1.0, -0.35], headTilt: 0.1 }); JAKE.head.rotation.x = 0.5;
+  jroom.add(jphone); jphone.position.set(0.05, 1.72, 1.1); jphone.rotation.set(-Math.PI / 2 - 0.25, 0, 0.08); };
 const front4 = (faces = {}) => { // the four of you at the pushed-together desks, facing the camera
   [[YOU, -2.4], [JAKE, -0.8], [SAM, 0.8], [AVA, 2.4]].forEach(([P, x]) => { sit(P, true); put(P, cls, x, -2.3, 0); P.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); P.head.rotation.x = 0.12; }); };
 const audience = () => [[ex1, -3.2], [ex2, 0], [ex3, 3.2]].forEach(([P, x]) => { sit(P, true); put(P, cls, x, 3.6, Math.PI); P.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); });
@@ -198,7 +261,7 @@ const SC = {
     YOU.g.add(yphone); yphone.position.set(0, 1.95, 0.9); yphone.rotation.set(-1.0, 0, 0);
     drift(lt / 2.4, v3(-2.6, 3.4, 6.2), v3(-3.0, 3.2, 5.4), v3(-4.6, 2.4, 0.4), v3(-4.7, 2.5, 0.4), 40); return room; },
   slides(lt) { // so you make all twelve slides: the laptop counts up, the cans pile up
-    const t = shot("slides") + lt, k = clamp((t - TW[12]) / (TW[18] - TW[12] - 0.15)); drawLap(Math.max(1, Math.min(12, 1 + Math.floor(k * 11.99))));
+    const t = shot("slides") + lt, k = clamp((t - TW[12]) / (TW[17] - TW[12] - 0.15)); drawLap(Math.max(1, Math.min(12, 1 + Math.floor(k * 11.99))));
     sit(YOU, true); put(YOU, room, 0.6, -0.15, 0); YOU.setFace(k > 0.6 ? "determined" : "neutral"); YOU.pose({ la: [-1.3, 0.25 + Math.sin(t * 22) * 0.05], ra: [-1.3, -0.25 - Math.cos(t * 19) * 0.05] }); YOU.head.rotation.x = 0.25;
     room.add(laptop); laptop.position.set(0.6, 1.59, 0.95); laptop.rotation.set(0, Math.PI, 0); laptop.rotation.set(0, Math.PI, 0);
     cans.forEach((c, i) => { if (k > i * 0.25) { room.add(c); c.position.set(1.7 - (i % 2) * 0.25, 1.72, 0.6 + Math.floor(i / 2) * 0.25); } });
@@ -215,6 +278,18 @@ const SC = {
     drawBoard("slide"); presenters(); const tw = ease(lt / 0.4); JAKE.g.rotation.y = mix(0.06, -1.05, tw); JAKE.setFace("worried"); JAKE.pose({ la: [0, 0.12], ra: [-0.8, -0.6], headTurn: -0.75 * tw, headTilt: 0.14 }); JAKE.head.rotation.x = -0.18 * tw;
     YOU.setFace("neutral"); SAM.setFace("neutral"); AVA.setFace("neutral");
     drift(lt / 1.75, v3(5.6, 3.7, 0.2), v3(5.2, 3.65, -0.5), v3(1.6, 3.7, -4.9), v3(1.5, 3.7, -4.9), 40); return cls; },
+  snapA(lt) { // but last night: Jake on his bed, a page of YOUR notes, phone up over it
+    const t = shot("snapA") + lt; jakeOnBed("smug"); phoneAt(t);
+    drift(lt / 0.9, v3(2.3, 3.2, 5.0), v3(2.0, 3.1, 4.6), v3(0.1, 1.7, 0.4), v3(0.1, 1.7, 0.4), 44); return jroom; },
+  snapB(lt) { // he took a picture of your notes: over his shoulder, the viewfinder over your page, the shutter
+    const t = shot("snapB") + lt; jakeOnBed("smug"); phoneAt(t);
+    drift(lt / 1.3, v3(0.45, 4.6, 0.05), v3(0.4, 4.45, 0.15), v3(0.05, 1.5, 0.82), v3(0.05, 1.5, 0.84), 40); return jroom; },
+  reels(lt) { // and Unspool turned them into reels: closer, a little rotated
+    const t = shot("reels") + lt; jakeOnBed("smug"); phoneAt(t);
+    drift(lt / 1.8, v3(-0.35, 4.2, 0.3), v3(-0.3, 4.05, 0.38), v3(0.05, 1.5, 0.86), v3(0.05, 1.5, 0.88), 38); return jroom; },
+  quiz(lt) { // and quizzes: he taps the right answer
+    const t = shot("quiz") + lt; jakeOnBed("smug"); phoneAt(t);
+    drift(lt / 0.8, v3(0.5, 3.75, 0.55), v3(0.48, 3.65, 0.6), v3(0.05, 1.55, 0.95), v3(0.05, 1.55, 0.97), 36); return jroom; },
   question(lt) { // the teacher asks one question
     drawBoard("slide"); presenters(); audience(); TEACH.setFace("neutral"); sit(TEACH, true); put(TEACH, cls, 5.6, 0.6, -Math.PI / 2 - 0.4); TEACH.pose({ la: [-1.15, 0.12], ra: [lt > 0.25 ? -2.6 : -1.15, -0.2] });
     JAKE.setFace("neutral"); YOU.setFace("worried");
@@ -247,16 +322,16 @@ const SC = {
 // ---------------- overlay ----------------
 const ov = document.getElementById("ov"), glc = document.getElementById("gl");
 // captions: 2-4 words at a time, all caps, centred; the word being said sits in a green box (word times from the take)
-const CHUNKS = [0, 2, 4, 7, 9, 12, 15, 18, 21, 23, 26, 29, 32, 34, 37, 38, 41, 45, 49, 51, 54];
-const SAY = { 19: "2", 20: "A.M." };
-const word = (i) => SAY[i] || window.TL.words[i].text.toUpperCase().replace("TEACHER'S", "TEACHER’S");
+const CHUNKS = [0, 2, 4, 7, 9, 12, 14, 17, 20, 22, 25, 28, 31, 35, 38, 40, 43, 46, 49, 51, 54, 55, 58, 62, 66, 68, 71];
+const SAY = { 18: "2", 19: "A.M." };
+const word = (i) => SAY[i] || window.TL.words[i].text.replace(/["“”]/g, "").toUpperCase().replace("TEACHER'S", "TEACHER’S");
 const capHtml = (t) => { if (t < TW[0] - 0.03 || t > VEND - 0.2) return "";
   let c = 0; for (let j = 0; j < CHUNKS.length; j++) if (t >= TW[CHUNKS[j]] - 0.03) c = j;
   const a = CHUNKS[c], z = c + 1 < CHUNKS.length ? CHUNKS[c + 1] : TW.length; let cur = a; for (let i = a; i < z; i++) if (t >= TW[i] - 0.03) cur = i;
-  const quote = a >= 51; const k = clamp((t - TW[a] + 0.03) / 0.12);
-  const toks = []; for (let i = a; i < z; i++) { let w = word(i); if (quote && i === 51) w = "“" + w; if (quote && i === TW.length - 1) w = w + "”";
+  const quote = a >= 68; const k = clamp((t - TW[a] + 0.03) / 0.12);
+  const toks = []; for (let i = a; i < z; i++) { let w = word(i); if (quote && i === 68) w = "“" + w; if (quote && i === TW.length - 1) w = w + "”";
     toks.push(i === cur ? `<span style="display:inline-block;background:#2fc463;border-radius:10px;padding:0 10px;margin:0 -4px;-webkit-text-stroke:0;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)">${w}</span>` : w); }
-  return `<div style="position:absolute;left:56px;right:56px;top:760px;text-align:center;transform:scale(${0.8 + 0.2 * outBack(k)})"><span style="color:#fff;font:800 64px/1.18 Arc;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000">${toks.join(" ")}</span></div>`; };
+  return `<div style="position:absolute;left:56px;right:56px;top:${["snapB", "reels", "quiz"].includes(shotName(t)) ? 945 : 760}px;text-align:center;transform:scale(${0.8 + 0.2 * outBack(k)})"><span style="color:#fff;font:800 64px/1.18 Arc;-webkit-text-stroke:11px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000">${toks.join(" ")}</span></div>`; };
 // a phone-style chat panel
 const chatPanel = (rows, k, extra = "") => `<div style="position:absolute;left:110px;right:110px;top:${120 - (1 - outBack(k)) * 50}px;opacity:${clamp(k * 3)};background:#f6f6f8;border-radius:34px;border:6px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden">
   <div style="background:#e9e9ee;padding:16px 22px;display:flex;align-items:center;gap:14px;border-bottom:2px solid #d8d8de"><span style="width:52px;height:52px;border-radius:50%;background:#3aa84a;display:inline-flex;align-items:center;justify-content:center;font:800 28px Arc;color:#fff">🧬</span><span><span style="display:block;font:800 30px Arc;color:#111">Bio Group</span><span style="display:block;font:700 22px Arc;color:#777">You, Jake, Sam, Ava</span></span></div>
@@ -272,7 +347,7 @@ const gradeCard = (t) => { const row = (name, g, col, show, note = "") => `<div 
   const k = clamp((t - shot("grades")) / 0.25);
   return `<div style="position:absolute;left:96px;right:96px;top:${150 - (1 - outBack(k)) * 40}px;opacity:${clamp(k * 3)};background:#fff;border-radius:28px;border:6px solid #111;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden">
     <div style="background:#1d3f9a;color:#fff;padding:16px 26px;font:800 30px Arc">GRADES · BIO</div><div style="padding:14px 26px 6px;font:700 26px Arc;color:#666">Group project: Photosynthesis</div>
-    ${row("Jake", "A", "#2fa84f", clamp((t - TW[43]) / 0.15))}${row("You", "B", "#e6402e", clamp((t - TW[47]) / 0.15))}</div>`; };
+    ${row("Jake", "A", "#2fa84f", clamp((t - TW[60]) / 0.15))}${row("You", "B", "#e6402e", clamp((t - TW[64]) / 0.15))}</div>`; };
 
 window.renderAt = (t) => {
   let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
@@ -289,14 +364,19 @@ window.renderAt = (t) => {
     h += chatPanel(rows, clamp(lt / 0.2));
     if (t > TW[7] - 0.05) h += tag(`DAY ${days}`, clamp((t - TW[7] + 0.05) / 0.2), "#111", "#fff", 560, 46);
     if (t > TW[7] - 0.05) h += `<div style="position:absolute;left:0;right:0;top:640px;text-align:center;font:800 30px Arc;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;opacity:${clamp((t - TW[7]) / 0.3)}">no new messages</div>`; }
-  if (name === "slides") { const k = clamp((t - TW[12]) / (TW[18] - TW[12] - 0.15)); h += tag(`SLIDE ${Math.max(1, Math.min(12, 1 + Math.floor(k * 11.99)))} / 12`, clamp(lt / 0.2), "#fff", "#111", 150, 46); }
+  if (name === "slides") { const k = clamp((t - TW[12]) / (TW[17] - TW[12] - 0.15)); h += tag(`SLIDE ${Math.max(1, Math.min(12, 1 + Math.floor(k * 11.99)))} / 12`, clamp(lt / 0.2), "#fff", "#111", 150, 46); }
   if (name === "clock") h += tag("2:00 AM", clamp(lt / 0.15), "#e6402e", "#fff", 150, 54);
   if (name === "present") h += tag("PRESENTATION DAY", clamp(lt / 0.2), "#ffd23f", "#111", 150);
   if (name === "squint" && lt > 0.45) { const [x, y] = toScreen(JAKE.head, 1.3); h += `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-100%) scale(${0.6 + 0.4 * outBack((lt - 0.45) / 0.2)});font:800 96px Arc;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill">?</div>`; }
   if (name === "question" && lt > 0.3) { const [x, y] = toScreen(TEACH.head, 1.3); h += bubble(Math.min(470, Math.max(250, x)), Math.max(300, y), "Where does the Calvin cycle happen?", clamp((lt - 0.3) / 0.2)); }
-  if (name === "answer" && t > TW[35] - 0.1) { const [x, y] = toScreen(JAKE.head, 1.25); h += bubble(Math.min(480, Math.max(240, x)), Math.max(300, y), "In the stroma. It runs on ATP and NADPH.", clamp((t - TW[35] + 0.1) / 0.2), 380); }
+  if (name === "answer" && t > TW[52] - 0.1) { const [x, y] = toScreen(JAKE.head, 1.25); h += bubble(Math.min(480, Math.max(240, x)), Math.max(300, y), "In the stroma. It runs on ATP and NADPH.", clamp((t - TW[52] + 0.1) / 0.2), 380); }
+  if (name === "snapA") { h += tag("LAST NIGHT · 11:48 PM", clamp(lt / 0.15), "#1b1f3a", "#fff", 150);
+    const [x, y] = toScreen(notesPage, 0.05); h += `<div style="position:absolute;left:${x}px;top:${y + 40}px;transform:translate(-50%,0) scale(${0.5 + 0.5 * outBack(clamp((lt - 0.1) / 0.2))})"><span style="background:#2f6fd6;color:#fff;font:800 28px Arc;padding:6px 14px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.35)">▲ YOUR NOTES</span></div>`; }
+  if (name === "snapB" || name === "reels" || name === "quiz") { const a = clamp((t - shot("snapB")) / 0.2);
+    h += `<div style="position:absolute;left:0;right:0;top:112px;text-align:center;opacity:${a}"><span style="display:inline-block;background:#b6f24a;color:#08110e;font:800 50px Arc;padding:6px 26px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div>
+      <div style="position:absolute;left:0;right:0;top:200px;text-align:center;opacity:${a};color:#fff;font:800 38px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill">take a picture → reels + quizzes</div>`; }
   if (name === "grades" || name === "grades2") h += gradeCard(t);
-  if ((name === "note" || name === "note2") && t > TW[50] - 0.05) { const k = clamp((t - TW[50] + 0.05) / 0.25);
+  if ((name === "note" || name === "note2") && t > TW[67] - 0.05) { const k = clamp((t - TW[67] + 0.05) / 0.25);
     h += `<div style="position:absolute;left:90px;right:90px;top:${150 - (1 - outBack(k)) * 40}px;opacity:${clamp(k * 3)};background:#fffbe6;border:6px solid #111;border-radius:24px;padding:20px 26px;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(-1.5deg)"><div style="font:800 24px Arc;color:#a07a10;margin-bottom:8px">TEACHER’S COMMENT</div><div style="font:800 40px/1.2 Arc;color:#111">“Let your group contribute more.”</div><div style="margin-top:10px;font:800 30px Arc;color:#e6402e">B</div></div>`; }
   if (name === "chat2") { const m = (i) => clamp((lt - 0.15 - i * 0.42) / 0.2);
     const rows = stamp("Today 6:04 PM") + msg("Jake", "good work team 💪", false, m(0), "#d6453a") + msg("Sam", "we ate 🔥", false, m(1), "#c98a10") + msg("Ava", "best group fr", false, m(2), "#8e5bd6");

@@ -187,6 +187,16 @@ const drawQuiz = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110
   ["Nucleus", "Mitochondria", "Ribosome"].forEach((o, i) => { const right = i === 1 && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 96, 316, 76, 16); g.fill();
     g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 28px Arc"; g.fillText(o + (right ? "  ✓" : ""), 44, 318 + i * 96); });
   g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); phoneTex.needsUpdate = true; };
+const drawReel = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#0d1a2b"; g.fillRect(0, 0, 360, 740); g.textAlign = "center";
+  g.fillStyle = "#b6f24a"; g.font = "800 24px Arc"; g.fillText("REEL 1 of 4 · Unit 4: Cells", 180, 70);
+  [0, 1, 2, 3].forEach((i) => { g.fillStyle = i === 0 ? "#fff" : "rgba(255,255,255,.3)"; g.fillRect(24 + i * 81, 24, 75, 6); });
+  g.fillStyle = "#fff"; g.fillRect(24, 24, 75 * clamp(k), 6);
+  g.save(); g.translate(180, 470); g.scale(1 + 0.05 * k, 1 + 0.05 * k); // a mitochondrion: outer oval, folded inner membrane
+  g.fillStyle = "#ff8a3d"; g.beginPath(); g.ellipse(0, 0, 130, 76, 0, 0, 7); g.fill(); g.fillStyle = "#ffd29a"; g.beginPath(); g.ellipse(0, 0, 112, 60, 0, 0, 7); g.fill();
+  g.strokeStyle = "#e0601c"; g.lineWidth = 9; g.beginPath(); g.moveTo(-100, 0); for (let x = -100; x <= 100; x += 25) g.lineTo(x, (x / 25) % 2 ? -40 : 40); g.stroke(); g.restore();
+  g.fillStyle = "#fff"; g.font = "800 34px Arc"; ["Mitochondria:", "the cell's power", "plant (makes ATP)"].forEach((l, i) => g.fillText(l, 180, 150 + i * 44));
+  g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.fillText("unspool.cc", 180, 712); g.textAlign = "left"; phoneTex.needsUpdate = true; };
+const phoneScreen = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14)); else if (t < QUIZ_T) drawReel((t - REEL_T) / 1.2); else drawQuiz(clamp((t - QUIZ_T) / 0.4)); };
 const phone = new THREE.Group(); { box(0.95, 1.9, 0.09, M("#111", { roughness: 0.3 }), 0, 0, 0, phone); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.78), new THREE.MeshBasicMaterial({ map: phoneTex })); s.position.z = 0.05; phone.add(s); }
 
 // ---------- the bio classroom: whiteboard, rows of desks, students ----------
@@ -207,9 +217,9 @@ const WORDS = window.TL.words, TW = WORDS.map((w) => w.start), JW = window.TL.ja
 const W = (txt, n = 0) => { const clean = (s) => s.toLowerCase().replace(/[^a-z0-9'-]/g, ""); let c = 0; for (let i = 0; i < WORDS.length; i++) if (clean(WORDS[i].text) === txt) { if (c === n) return i; c++; } throw new Error("word " + txt); };
 const T = (txt, n = 0) => TW[W(txt, n)];
 const VEND = WORDS[WORDS.length - 1].end + 0.45, CARD_T = VEND; DUR = CARD_T + 1.6; window.DUR = DUR;
-const SNAP = T("quiz") + 0.05, QUIZ_T = T("instead") - 0.05;
+const SNAP = T("picture") + 0.12, REEL_T = T("turns") - 0.05, QUIZ_T = T("quizzes") - 0.05, SNAPLINE_T = T("test") - 0.06;
 const SH = [["face", 0], ["bed", T("under") - 0.05], ["mom", T("your", 1) - 0.06], ["sleep", T("you") - 0.05], ["reveal", T("that's") - 0.05], ["title", T("here's") - 0.05],
-  ["tip1", T("one") - 0.06], ["email", T("ask") - 0.05], ["tip2", T("two") - 0.06], ["need", T("work") - 0.05], ["tip3", T("three", 2) - 0.06], ["snap", T("quiz") - 0.25],
+  ["tip1", T("one") - 0.06], ["email", T("ask") - 0.05], ["tip2", T("two") - 0.06], ["need", T("work") - 0.05], ["tip3", T("three", 2) - 0.06], ["snap", T("test") - 0.06], ["snap2", T("take") - 0.05], ["result", T("turns") - 0.05],
   ["stat", T("twenty") - 0.2], ["bars", T("rated") - 0.05], ["friend", T("then") - 0.05], ["says", T("says", 1) - 0.05], ["jake", J0 - 0.12], ["save", T("save") - 0.05], ["end", CARD_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1];
 const SC = {
@@ -252,9 +262,17 @@ const SC = {
   snap(lt) { // the phone over the notes: viewfinder, shutter, a quiz
     const t = shot("snap") + lt; room.add(notes); notes.position.set(2.4, 1.565, -2.05);
     room.add(phone); phone.position.set(2.45, 2.7, -1.75); phone.rotation.set(-0.15, 0, 0);
-    if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14)); else drawQuiz(clamp((t - QUIZ_T) / 0.4));
+    phoneScreen(t);
     lapGlow.intensity = 3;
-    cam(v3(2.5, 2.85, 1.55), v3(2.45, 2.68, -1.75), 38); return room; },
+    cam(v3(2.5, 3.05, 2.6 - lt * 0.2), v3(2.45, 2.95, -1.75), 38); return room; },
+  snap2(lt) { // closer on the phone: the shutter on "picture"
+    const t = shot("snap2") + lt; room.add(notes); notes.position.set(2.4, 1.565, -2.05);
+    room.add(phone); phone.position.set(2.45, 2.7, -1.75); phone.rotation.set(-0.15, 0, 0); phoneScreen(t); lapGlow.intensity = 3;
+    cam(v3(1.9, 2.9, 1.5 - lt * 0.15), v3(2.45, 2.95, -1.75), 40); return room; },
+  result(lt) { // you holding the phone up: the reel, then the quiz
+    const t = shot("result") + lt; room.add(notes); notes.position.set(2.4, 1.565, -2.05);
+    room.add(phone); phone.position.set(2.45, 2.7, -1.75); phone.rotation.set(-0.15, 0, 0); phoneScreen(t); lapGlow.intensity = 3;
+    cam(v3(2.95, 2.95, 2.1 - lt * 0.12), v3(2.45, 2.9, -1.75), 40); return room; },
   stat(lt) { // a wide shot of the classroom
     EX.forEach((P, i) => seat(P, [0, 1, 4, 8, 9, 11][i])); seat(YOU, 6); seat(JAKE, 7); YOU.setFace("neutral"); JAKE.setFace("happy");
     drift(lt / 2.6, v3(4.6, 7.0, -6.3), v3(4.2, 6.5, -5.9), v3(-0.8, 1.8, 1.2), v3(-0.6, 1.8, 1.0), 44); return cls; },
@@ -279,7 +297,7 @@ const SC = {
 // ---------------- overlay ----------------
 const C = { y: "#ffd23f", r: "#ff5a4a", g: "#3df07a", b: "#5fb8ff" };
 // captions: 2-5 words at a time, cut at punctuation, one word highlighted
-const HL = { hiding: C.y, bed: C.y, mom: C.r, sleep: C.b, progress: C.y, "fifty-four": C.r, failing: C.r, email: C.y, left: C.y, final: C.y, need: C.y, rereading: C.r, quiz: C.g, low: C.r, high: C.g, friend: C.y, save: C.y, thirteen: C.y };
+const HL = { hiding: C.y, bed: C.y, mom: C.r, sleep: C.b, progress: C.y, "fifty-four": C.r, failing: C.r, email: C.y, make: C.y, final: C.y, need: C.y, rereading: C.r, unspool: C.g, picture: C.y, reels: C.g, quizzes: C.g, test: C.y, low: C.r, high: C.g, friend: C.y, save: C.y, thirteen: C.y };
 const CAPS = []; { let cur = [];
   const flush = () => { if (!cur.length) return; CAPS.push([cur[0].start, cur.map((w) => w.text)]); cur = []; };
   WORDS.forEach((w, i) => { cur.push(w); const end = /[.,:?!…]$|\.\.\.$/.test(w.text); if (end || cur.length >= 4) flush(); if (i === W("says")) flush(); }); flush(); }
@@ -307,7 +325,7 @@ window.renderAt = (t) => {
       <div style="display:flex;justify-content:space-between;align-items:center;font:800 34px Arc;border-top:2px solid #ddd;padding:12px 0"><span>Biology</span><span style="color:#d0261b;font-size:${mix(34, 64, st)}px;transform:rotate(${-6 * st}deg)">${t > T("fifty-four") - 0.05 ? "54%" : "…"}</span></div></div>`; }
   if (name === "title") { const k = clamp(lt / 0.25); h += `<div style="position:absolute;left:60px;right:60px;top:${200 + (1 - outBack(k)) * 40}px;opacity:${clamp(k * 3)};text-align:center;color:#fff;font:800 66px/1.08 Arc;-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000"><span style="color:${C.y}">3 THINGS</span> TO DO WHEN YOU'RE <span style="color:${C.r}">FAILING</span> A CLASS</div>`; }
   if (name === "tip1") h += BIG("1", lt / 0.2);
-  if (name === "email") { const msg = "Hi Ms. Reyes, what's left this term, and what can I still make up?"; const n = Math.ceil(clamp((lt - 0.15) / 1.7) * msg.length);
+  if (name === "email") { const msg = "Hi Ms. Reyes, what can I still make up this term?"; const n = Math.ceil(clamp((lt - 0.12) / 0.95) * msg.length);
     h += card(`<div style="font:800 26px Arc;color:#2f6fd6;margin-bottom:12px">New message</div><div style="font:700 26px Arc;color:#666;border-bottom:2px solid #e3e3e3;padding-bottom:10px">To: Ms. Reyes (Biology)</div><div style="font:700 26px Arc;color:#666;border-bottom:2px solid #e3e3e3;padding:10px 0">Subject: my bio grade</div><div style="font:700 34px/1.3 Arc;margin-top:16px;min-height:140px">${msg.slice(0, n)}<span style="color:#2f6fd6">${Math.floor(t * 3) % 2 ? "|" : ""}</span></div><div style="display:inline-block;margin-top:12px;background:#2f6fd6;color:#fff;font:800 28px Arc;padding:10px 26px;border-radius:12px;opacity:${n >= msg.length ? 1 : 0.4}">Send</div>`, lt / 0.2, 240); }
   if (name === "tip2" || name === "need") { if (name === "tip2") h += BIG("2", lt / 0.2);
     const k = name === "tip2" ? clamp((lt - 0.25) / 0.25) : 1, res = name === "need" ? clamp((t - T("need") + 0.15) / 0.25) : 0;
@@ -315,6 +333,8 @@ window.renderAt = (t) => {
     h += card(`<div style="font:800 34px Arc;margin-bottom:8px">What do I need on the final?</div>${row("Grade right now", "54%", 1)}${row("Final is worth", "30%", name === "need" || t > T("worth") - 0.05 ? 1 : 0.15)}${row("Grade I want", "60%", name === "need" ? 1 : 0.15)}
       <div style="margin-top:18px;font:800 40px Arc;opacity:${res};transform:scale(${0.7 + 0.3 * outBack(res)});transform-origin:left">You need: <span style="color:#d0261b;font-size:62px">74%</span></div>`, k, name === "tip2" ? 470 : 260); }
   if (name === "tip3") h += BIG("3", lt / 0.2);
+  if (["snap", "snap2", "result"].includes(name)) { const k = clamp((t - SNAPLINE_T) / 0.2);
+    h += `<div style="position:absolute;left:0;right:0;top:140px;text-align:center;opacity:${k};transform:translateY(${(1 - ease(k)) * -14}px)"><div style="display:inline-block;background:#b6f24a;color:#08110e;font:800 54px Arc;padding:8px 26px;border-radius:18px">unspool.cc</div><div style="margin-top:12px"><span style="display:inline-block;background:rgba(8,17,14,.92);color:#fff;font:800 42px Arc;padding:8px 22px;border-radius:14px">take a picture → reels + quizzes</span></div></div>`; }
   if (name === "stat" || name === "bars") { const k = name === "stat" ? clamp((lt - 0.1) / 0.25) : 1;
     h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center;opacity:${clamp(k * 3)}"><span style="background:#ffd23f;color:#111;font:800 36px Arc;padding:8px 18px;border-radius:10px">2013 REVIEW · 10 STUDY METHODS</span></div>`;
     if (name === "bars") { const bar = (lab, col, w, k2, word) => `<div style="margin:18px 0;opacity:${clamp(k2 * 3)}"><div style="font:800 34px Arc;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;margin-bottom:8px">${lab}</div><div style="height:58px;border-radius:14px;background:rgba(0,0,0,.45);border:4px solid #000;overflow:hidden"><div style="height:100%;width:${w * ease(k2)}%;background:${col};display:flex;align-items:center;justify-content:flex-end;padding-right:16px;box-sizing:border-box;font:800 32px Arc;color:#111">${word}</div></div></div>`;

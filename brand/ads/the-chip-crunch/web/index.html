@@ -200,10 +200,55 @@ const MOUNT = []; { let i = 0; const stack = (cx, rows) => { for (let row = 0; r
   stack(-3.6, 7); stack(3.6, 7); for (const x of [-0.95, 0.95]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.8, 0.9), boxMat); m.position.set(x, 0.7, 2.4); m.rotation.y = x * 0.2; m.castShadow = true; door.add(m); MOUNT.push(m); } }
 
 // ---------------- timing: every cut and caption sits on a word of the take (web/tl.js, written by build-vo.py) ----------------
+// ---------- the Unspool beat (owner rule 0): your history notes, the phone camera, reels, a quiz ----------
+const NOTES_LINES = ["1789: Bastille stormed", "   (14 July)", "3 estates: clergy,", "   nobles, everyone else", "Rights of Man (1789)", "1793-94: the Terror", "   Robespierre"];
+const drawNotes = (g, w, h, s = 1) => { g.fillStyle = "#fdfcf6"; g.fillRect(0, 0, w, h); g.strokeStyle = "#a9c8ec"; g.lineWidth = 2 * s; for (let y = 64 * s; y < h; y += 30 * s) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.strokeStyle = "#f08a8a"; g.beginPath(); g.moveTo(30 * s, 0); g.lineTo(30 * s, h); g.stroke();
+  g.fillStyle = "#1d3f9a"; g.textAlign = "left"; g.font = `800 ${22 * s}px Arc`; g.fillText("French Revolution", 40 * s, 50 * s); g.fillRect(40 * s, 56 * s, 196 * s, 3 * s);
+  g.font = `700 ${16 * s}px Arc`; NOTES_LINES.forEach((l, i) => g.fillText(l, 40 * s, (88 + i * 30) * s)); };
+const notesTex = canvasTex(256, 336, (g, w, h) => drawNotes(g, w, h));
+const NOTE = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.94), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 })); NOTE.rotation.set(-Math.PI / 2, 0, 0.12);
+const phoneTex = canvasTex(360, 740, () => {});
+const REELS = [["FRENCH REVOLUTION", "It began in 1789. On 14 July, crowds stormed the Bastille."], ["THREE ESTATES", "Clergy, nobles, and everyone else: the Third Estate."], ["THE TERROR", "1793 to 1794, led by Robespierre."]];
+const drawPhone = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
+  const n = Math.min(2, Math.floor(k * 3)), f = k * 3 - n, slide = n < 2 && f > 0.82 ? ease((f - 0.82) / 0.18) : 0;
+  for (let j = 0; j < 2; j++) { const idx = Math.min(2, n + j), y = (j - slide) * 740; if (y > 740) continue; const [h, body] = REELS[idx];
+    g.save(); g.translate(0, y); g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
+    for (let q = 0; q < 3; q++) { g.fillStyle = q <= idx ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+    g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.textAlign = "left"; g.fillText(h, 26, 120);
+    g.fillStyle = "#f4f4ea"; g.font = "800 40px Arc"; const words = body.split(" "); let line = "", ly = 190; for (const w of words) { if (g.measureText(line + w).width > 300) { g.fillText(line, 26, ly); line = ""; ly += 52; } line += w + " "; } g.fillText(line, 26, ly);
+    g.strokeStyle = "#b6f24a"; g.lineWidth = 6; g.beginPath(); g.moveTo(26, ly + 34); g.lineTo(26 + 260 * clamp(f * 1.4), ly + 34); g.stroke(); g.restore(); }
+  g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); phoneTex.needsUpdate = true; };
+const drawQuiz = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
+  g.fillStyle = "#b6f24a"; g.font = "800 26px Arc"; g.fillText("QUIZ · 1 of 5", 26, 90);
+  g.fillStyle = "#f4f4ea"; g.font = "800 34px Arc"; ["When was the", "Bastille stormed?"].forEach((l, i) => g.fillText(l, 26, 160 + i * 44));
+  ["1776", "1789", "1815"].forEach((o, i) => { const right = i === 1 && k > 0.45; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 96, 316, 76, 16); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 28px Arc"; g.fillText(o + (right ? "  ✓" : ""), 44, 318 + i * 96); });
+  g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); phoneTex.needsUpdate = true; };
+const camNotes = canvasTex(264, 392, (g, w, h) => drawNotes(g, w, h, 1.03));
+const drawCamera = (flash = 0, press = 0) => { const { g } = phoneTex.userData; g.fillStyle = "#121212"; g.fillRect(0, 0, 360, 740);
+  g.save(); g.translate(180, 332); g.rotate(-0.04); g.drawImage(camNotes.userData.c, -132, -196, 264, 392); g.restore();
+  g.strokeStyle = "#d3f05a"; g.lineWidth = 6; g.lineCap = "round"; const c = (x, y, dx, dy) => { g.beginPath(); g.moveTo(x, y + dy * 36); g.lineTo(x, y); g.lineTo(x + dx * 36, y); g.stroke(); };
+  c(30, 116, 1, 1); c(330, 116, -1, 1); c(30, 552, 1, -1); c(330, 552, -1, -1);
+  g.fillStyle = "rgba(255,255,255,.9)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("Snap a page", 180, 80);
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(180, 640, 40, 0, 7); g.fill(); g.fillStyle = "#121212"; g.beginPath(); g.arc(180, 640, 33, 0, 7); g.fill();
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(180, 640, 29 - press * 6, 0, 7); g.fill(); g.textAlign = "left";
+  if (flash > 0) { g.fillStyle = `rgba(255,255,255,${flash})`; g.fillRect(0, 0, 360, 740); }
+  phoneTex.needsUpdate = true; };
+const drawUpload = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
+  g.fillStyle = "#f4f4ea"; g.font = "800 30px Arc"; g.fillText("unspool.cc", 26, 70); g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.roundRect(22, 120, 316, 150, 18); g.fill();
+  g.drawImage(camNotes.userData.c, 44, 146, 54, 80); g.fillStyle = "#f4f4ea"; g.font = "700 24px Arc"; g.fillText("Photo · 1 page", 112, 180); g.fillStyle = "#9aa"; g.font = "700 20px Arc"; g.fillText("your history notes", 112, 212);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(22, 320, 316, 14); g.fillStyle = "#b6f24a"; g.fillRect(22, 320, 316 * clamp(k * 1.25), 14);
+  g.fillStyle = "#f4f4ea"; g.font = "800 30px Arc"; if (k > 0.8) g.fillText("Reels + quiz ready ✓", 22, 388); else { g.fillText("Turning your photo", 22, 388); g.fillText("into reels…", 22, 426); }
+  g.textAlign = "left"; phoneTex.needsUpdate = true; };
+const phone = new THREE.Group(); { box(0.95, 1.9, 0.09, M("#111", { roughness: 0.3 }), 0, 0, 0, phone); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.78), new THREE.MeshBasicMaterial({ map: phoneTex })); sc.position.z = 0.05; phone.add(sc); }
+const yphone = new THREE.Group(); { box(0.4, 0.8, 0.05, M("#111", { roughness: 0.3 }), 0, 0, 0, yphone); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.74), new THREE.MeshBasicMaterial({ map: phoneTex })); sc.position.z = 0.03; yphone.add(sc); }
 const W = window.TL.words, TW = W.map((w) => w.start);
 const VEND = window.TL.voice_end, CARD_T = VEND + 0.55; DUR = CARD_T + 1.6; window.DUR = DUR;
 const SH = [["open", 0], ["bag", TW[4] - 0.05], ["leave", TW[11] - 0.05], ["face", TW[15] - 0.05], ["clock", TW[20] - 0.05], ["decide", TW[27] - 0.05], ["mail", TW[36] - 0.05], ["forty", TW[42] - 0.05],
-  ["essay", TW[44] - 0.05], ["doorstep", TW[49] - 0.05], ["now", TW[56] - 0.05], ["allday", TW[64] - 0.05], ["kid", TW[67] - 0.05], ["both", TW[73] - 0.05], ["card", CARD_T]];
+  ["essay", TW[44] - 0.05], ["doorstep", TW[49] - 0.05], ["now", TW[56] - 0.05], ["snap", TW[64] - 0.05], ["allday", TW[82] - 0.05], ["kid", TW[85] - 0.05], ["both", TW[91] - 0.05], ["card", CARD_T]];
+// the Unspool beat: "Testing yourself on Unspool. You take a picture of your notes, and turn them into reels and quizzes."
+const SNAP = TW[71] + 0.05, REEL_T = TW[76] - 0.05, QUIZ_T = TW[81] - 0.05, SNAP_B = TW[68] - 0.05, SNAP_C = TW[75] - 0.05;
 const shot = (n) => SH.find((s) => s[0] === n)[1];
 const seat = (P, x, ry = 0) => { sit(P, true); put(P, lib, x, -0.05, ry); P.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); P.head.rotation.x = 0.28; };
 const YX = -0.75, CX = 0.85, QX = -2.25; // seats: the chip kid is on your right
@@ -263,6 +308,22 @@ const SC = {
     if (!crunching) drift(lt / 1.4, v3(0.0, 4.0, 8.0), v3(-0.2, 3.6, 6.6), v3(0, 2.6, 0.6), v3(-0.2, 2.7, 0.6), 40);
     else { const hp = v3(0, 0, 0); YOU.head.getWorldPosition(hp); hp.y += 0.3; cam(v3(hp.x + 0.9, hp.y + 0.2, hp.z + 2.6), hp, 38); }
     return lib; },
+  snap(lt, t) { // testing yourself on Unspool: snap a page of your notes -> reels -> a quiz, crunching the whole time
+    drawClock(10, 0); seat(YOU, YX); YOU.g.add(BAG2); BAG2.position.set(-0.55, 2.0, 0.9); BAG2.rotation.set(-0.2, 0, 0.15);
+    lib.add(NOTE); NOTE.position.set(YX + 0.15, 1.565, 1.2); seat(QUIET, CX); QUIET.setFace("neutral"); QUIET.head.rotation.x = 0.35;
+    if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14));
+    else if (t < SNAP + 0.3) { drawUpload(0); const { g } = phoneTex.userData; g.fillStyle = `rgba(255,255,255,${1 - (t - SNAP - 0.12) / 0.18})`; g.fillRect(0, 0, 360, 740); phoneTex.needsUpdate = true; }
+    else if (t < REEL_T) drawUpload(clamp((t - SNAP - 0.3) / (REEL_T - SNAP - 0.45)));
+    else if (t < QUIZ_T) drawPhone(clamp((t - REEL_T) / (QUIZ_T - REEL_T)) * 0.62);
+    else drawQuiz(clamp((t - QUIZ_T) / 0.5));
+    if (t < SNAP_B) { // you, phone in one hand over the notes, chips in the other
+      eat(YOU, t, 1, 1.2); YOU.g.add(yphone); yphone.position.set(0.3, 1.95, 1.0); yphone.rotation.set(-1.0, 0, 0); lib.add(CRUMBS); const hp = v3(0, 0, 0); YOU.head.getWorldPosition(hp); crumbs(t, hp.add(v3(0, 0.25, 0.55)), 0.4);
+      drift((t - SH[11][1]) / 1.5, v3(YX + 0.6, 3.7, 6.2), v3(YX + 0.5, 3.6, 5.6), v3(YX + 0.1, 2.5, 0.6), v3(YX + 0.1, 2.5, 0.6), 40); return lib; }
+    eat(YOU, t, 1, 1.2); const px = YX + 0.2; lib.add(phone); phone.position.set(px, 2.85, 1.3); phone.rotation.set(-0.1, -0.04, 0);
+    if (t < SNAP_C) { const k = (t - SNAP_B) / 1.2; cam(v3(px + 0.12, 2.75, 7.6 - k * 0.3), v3(px, 2.6, 1.3), 38); }
+    else if (t < QUIZ_T) cam(v3(px - 0.55, 2.78, 7.3), v3(px, 2.6, 1.3), 38);
+    else cam(v3(px + 0.5, 2.72, 7.3), v3(px, 2.6, 1.3), 38);
+    return lib; },
   allday(lt, t) { // all day long: the window light and the clock run through the day, the pile grows
     const k = clamp(lt / 1.5); const hrs = 9 + 8 * ease(k); drawClock(Math.floor(hrs), (hrs % 1) * 60);
     seat(YOU, YX); eat(YOU, t, 1, 1.4); YOU.g.add(BAG2); BAG2.position.set(-0.55, 2.0, 0.9);
@@ -287,7 +348,7 @@ const SC = {
 const ov = document.getElementById("ov"), glc = document.getElementById("gl");
 // captions: one word at a time, bold white with a dark outline, centred in the lower third (inside the safe zone)
 const CAPS = W.map((w, i) => [w.start, w.text.replace(/[.,?]+$/, "").replace(/\.\.\.$/, "")]);
-const HL = new Set([3, 18, 19, 25, 26, 34, 35, 42, 43, 47, 48, 54, 55, 63, 66, 69, 73, 74]); // words in yellow
+const HL = new Set([3, 18, 19, 25, 26, 34, 35, 42, 43, 47, 48, 54, 55, 63, 67, 71, 74, 79, 81, 84, 87, 91, 92]); // words in yellow
 const capAt = (t) => { let k = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0] - 0.02) k = i; if (k < 0) return null; if (t > W[k].end + 0.45 && k === CAPS.length - 1) return null; return k; };
 const docCard = (title, words, len, col, k, x) => `<div style="position:absolute;top:${180 - (1 - outBack(k)) * 40}px;left:${x}px;width:290px;opacity:${clamp(k * 3)};font-family:Arc">
   <div style="background:${col};color:#fff;font:800 24px Arc;padding:10px 14px;border-radius:14px 14px 0 0">${title}</div>
@@ -298,13 +359,15 @@ window.renderAt = (t) => {
   let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
   const [name, t0] = SH[i], lt = t - t0;
   PEOPLE.forEach((P) => { P.g.removeFromParent(); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; P.pose(); P.setFace("neutral"); });
-  [BAG, BAG2, CRUMBS, lap].forEach((o) => o.removeFromParent()); pile(0); lib.background = new THREE.Color("#e9dcc4"); doorLeaf.rotation.y = 0;
+  [BAG, BAG2, CRUMBS, lap, NOTE, phone, yphone].forEach((o) => o.removeFromParent()); pile(0); lib.background = new THREE.Color("#e9dcc4"); doorLeaf.rotation.y = 0;
   glc.style.filter = name === "face" || name === "kid" ? "contrast(1.12) saturate(1.05)" : "contrast(1.08) saturate(1.12)";
   const scene = SC[name](lt, t); renderer.render(scene, camera);
   let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)"></div>`;
   if (name === "clock") h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center"><span style="background:#111;color:#fff;font:800 40px Arc;padding:8px 20px;border-radius:12px;opacity:${clamp(lt * 4)}">+${Math.max(1, Math.min(3, Math.ceil(clamp(lt / 1.55) * 3)))} HOUR${Math.max(1, Math.min(3, Math.ceil(clamp(lt / 1.55) * 3))) > 1 ? "S" : ""}</span></div>`;
   if (name === "essay") { h += docCard("email #40.txt", "2,417 words", 22, "#2f6fd6", clamp(lt / 0.25), 50); h += docCard("history_essay.docx", "312 words", 3, "#8a8f98", clamp((lt - 0.3) / 0.25), 380); }
   if (name === "doorstep" && lt < 0.8) h += `<div style="position:absolute;left:0;right:0;top:200px;text-align:center;font:800 54px Arc;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;transform:rotate(-4deg);opacity:${clamp(lt * 5)}">*DING DONG*</div>`;
+  if (name === "snap") { const a = clamp(lt / 0.2);
+    h += `<div style="position:absolute;left:0;right:0;top:${118 - (1 - outBack(a)) * 30}px;text-align:center;opacity:${clamp(a * 3)}"><div><span style="display:inline-block;background:#b6f24a;color:#08110e;font:800 54px Arc;padding:6px 26px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div><div style="margin-top:12px;color:#fff;font:800 36px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill">take a picture → reels + quizzes</div></div>`; }
   if (name === "allday") h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center"><span style="background:#111;color:#fff;font:800 40px Arc;padding:8px 20px;border-radius:12px;opacity:${clamp(lt * 4)}">${["9 AM", "11 AM", "1 PM", "3 PM", "5 PM"][Math.min(4, Math.floor(clamp(lt / 1.5) * 4.99))]}</span></div>`;
   const k = name === "card" ? -1 : capAt(t);
   if (k !== null && k >= 0 && CAPS[k][1]) { const kk = clamp((t - CAPS[k][0]) / 0.08); const col = HL.has(k) ? "#ffd23f" : "#ffffff";

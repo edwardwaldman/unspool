@@ -1,6 +1,6 @@
 # Original bed for "hiding-it": a tense late-night bed (C minor drone, ticking clock, low heartbeat) under the hook,
 # sub hits on "hiding", the door creak on "mom" and a red stamp on "fifty-four", then a lighter pulse for the three
-# tips: a whoosh and a hit on every number, key taps on the email, the camera shutter at the snap and a bright lift on
+# tips: a whoosh and a hit on every number, key taps on the email, the camera shutter on "picture", small lifts as the reel and the quiz appear, and a bright lift on
 # "High". On Jake's line everything stops dead (a tape-stop sweep), so the punchline lands in silence; the bed comes
 # back on "Save" and a chime plays on the end card. Every sound sits on a word of the take (web/tl.js, from build-vo.py).
 # The voice sits on top; the bed ducks under it; -14 LUFS, true peak -1 dB. No outside audio.
@@ -17,7 +17,7 @@ def T(txt, n=0):  # same lookup as the page
             c += 1
     raise KeyError(txt)
 VEND = WORDS[-1]["end"] + 0.45; CARD = VEND; DUR = CARD + 1.6           # same as the page
-SNAP = T("quiz") + 0.05; TIPS = T("here's"); SAVE = T("save")
+SNAP = T("picture") + 0.12; TIPS = T("here's"); SAVE = T("save")
 N = int(SR * DUR); bed = np.zeros(N); rng = np.random.default_rng(23); tt = np.arange(N) / SR
 note = lambda m: 440 * 2 ** ((m - 69) / 12)
 def add(buf, t0, x, g):
@@ -65,10 +65,11 @@ for t in (T("one"), T("two"), T("three", 2)):
 add(bed, TIPS, tone(note(60), 0.8, 3, (1, .4)), 0.06); add(bed, TIPS + 0.12, tone(note(67), 0.8, 3, (1, .4)), 0.05)
 # the email: soft key taps as it types
 k0 = T("ask")
-for k in range(18): add(bed, k0 + k * 0.075 + rng.uniform(0, 0.02), lp(noise(0.02, 200), 2), 0.1 + 0.04 * (k % 2))
-# the snap: shutter, then a small lift when the quiz appears
+for k in range(12): add(bed, k0 + k * 0.075 + rng.uniform(0, 0.02), lp(noise(0.02, 200), 2), 0.1 + 0.04 * (k % 2))
+# the snap: shutter on "picture", then small lifts when the reel and the quiz appear
 add(bed, SNAP, lp(noise(0.05, 90), 2), 0.5); add(bed, SNAP + 0.06, lp(noise(0.04, 120), 3), 0.3)
-add(bed, T("instead"), tone(note(76), 0.6, 5, (1, .4)), 0.05); add(bed, T("instead") + 0.1, tone(note(79), 0.6, 5, (1, .4)), 0.045)
+add(bed, T("turns"), tone(note(72), 0.6, 5, (1, .4)), 0.05); add(bed, T("turns") + 0.1, tone(note(76), 0.6, 5, (1, .4)), 0.045)
+add(bed, T("quizzes"), tone(note(79), 0.6, 5, (1, .4)), 0.05); add(bed, T("quizzes") + 0.1, tone(note(84), 0.6, 5, (1, .4)), 0.045)
 # "low" a dull thud, "High" a bright lift
 add(bed, T("low"), tone(note(43), 0.6, 5, (1, .3)), 0.12)
 for i, m in enumerate([72, 76, 79, 84]): add(bed, T("high") + i * 0.07, tone(note(m), 0.5, 6, (1, .4, .2)), 0.07)

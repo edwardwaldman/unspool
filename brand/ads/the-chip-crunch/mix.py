@@ -1,7 +1,8 @@
 # Original light comedy bed for "The Chip Crunch": a dry pizzicato pattern in C major over a plucked walking bass
 # (100 BPM), chip crunches synced to every hand-to-mouth of the eating loop on the page (eat(): phase = t*1.6*speed),
 # a ticking clock that whirrs while the hands spin, key taps and an email whoosh on "them" / "again", a burst of
-# whooshes on "forty", a doorbell "ding dong" on the doorstep, and a sub hit on "crunching" and "Social anxiety".
+# whooshes on "forty", a doorbell "ding dong" on the doorstep, a shutter and pops on the Unspool beat, and sub hits on
+# "crunching" and "Social anxiety".
 # The music drops out on "And the kid next to you?" so only the crunching is left. Every sound sits on a word of
 # the take (web/tl.js, from build-vo.py). The voice sits on top; the bed ducks under it; -14 LUFS. No outside audio.
 #   brand/ads/tools/.venv/bin/python brand/ads/the-chip-crunch/mix.py   (reads vo.wav, writes mix.wav)
@@ -34,7 +35,7 @@ def crunch(big=1.0):
         out[a:a + len(g)] += g[:len(out) - a] * rng.uniform(0.3, 1.0)
     return out
 # ---- music: C major pizzicato, 100 BPM, out from "And the kid next to you?" until the card
-BEAT = 0.6; STOP = S(67)
+BEAT = 0.6; STOP = S(85)
 prog = [(48, (60, 64, 67)), (53, (60, 65, 69)), (55, (59, 62, 67)), (48, (60, 64, 67))]   # C F G C
 for i in range(int(STOP / BEAT)):
     t0 = i * BEAT; root, ch = prog[(i // 4) % 4]
@@ -45,7 +46,7 @@ fade = np.clip((STOP - tt) / 0.06, 0, 1); bed *= fade
 # ---- the crunches: one per hand-to-mouth (phase 0.38) plus two chews, for every shot the page shows eating
 EAT = [(0, S(4), 0, 1, 1.0), (S(4), S(11), 0.2, 1.25, 1.2), (S(11), S(15), 0, 1, 0.8), (S(15), S(20), 0, 1, 0.9),
        (S(20), S(27), 0, 1.6, 0.8), (S(27), S(36), 0, 1, 0.9), (S(36), S(42), 0, 1, 0.45),             # him
-       (TW[63] - 0.05, S(64), 0, 1.2, 1.3), (S(64), S(67), 0, 1.4, 1.1), (S(67), S(73), 0, 1.2, 1.2), (S(73), CARD, 0, 1.1, 1.3)]  # you
+       (TW[63] - 0.05, S(64), 0, 1.2, 1.3), (S(64), S(82), 0, 1.2, 0.7), (S(82), S(85), 0, 1.4, 1.1), (S(85), S(91), 0, 1.2, 1.2), (S(91), CARD, 0, 1.1, 1.3)]  # you
 for a, z, off, sp, g in EAT:
     k0 = int(np.floor((a + off) * 1.6 * sp)) - 1
     for k in range(k0, k0 + 40):
@@ -53,7 +54,7 @@ for a, z, off, sp, g in EAT:
             t = (k + ph) / (1.6 * sp) - off
             if a <= t < z - 0.02: add(sfx, t, crunch(gg), 0.4 * g * gg)
 # ---- clock: ticks every half second under "three hours", whirring faster as the hands spin; again on "all day"
-for a, z in ((S(20), S(27)), (S(64), S(67))):
+for a, z in ((S(20), S(27)), (S(82), S(85))):
     t = a; step = 0.25
     while t < z: add(sfx, t, hp(noise(0.02, 160), 3), 0.2); t += step; step = max(0.05, step * 0.86)
 # ---- the emails: key taps, a whoosh on "them" and on "again", then a burst for "forty"
@@ -69,7 +70,12 @@ for t, m in ((S(49) + 0.02, 76), (S(49) + 0.42, 72)):
 add(sfx, S(49) + 0.55, sub(0.9), 0.45); add(sfx, S(49) + 0.3, whoosh(0.4), 0.2)   # door swings open
 # ---- hits: "crunching" (you join in) and "Social anxiety" (the punchline), chime on the card
 add(sfx, TW[63], sub(1.0), 0.6)
-add(sfx, TW[73], sub(1.3), 0.75); add(sfx, TW[73], lp(noise(0.8, 4), 6), 0.08)
+add(sfx, TW[91], sub(1.3), 0.75); add(sfx, TW[91], lp(noise(0.8, 4), 6), 0.08)
+# ---- the Unspool beat: a small lift on "Unspool", the camera shutter on "picture", a pop for the reels and the quiz
+SNAP = TW[71] + 0.05; REEL = TW[76] - 0.05; QUIZ = TW[81] - 0.05
+for i, m in enumerate([72, 76, 79, 84]): add(bed, TW[67] + i * 0.09, tone(note(m), 0.4, 7, (1, .5, .2)), 0.06)
+add(sfx, SNAP, lp(noise(0.05, 90), 2), 0.5); add(sfx, SNAP + 0.06, lp(noise(0.04, 120), 3), 0.3)
+add(sfx, REEL, tone(note(88), 0.3, 12, (1, .3)), 0.07); add(sfx, QUIZ + 0.25, tone(note(91), 0.35, 10, (1, .3)), 0.08)
 add(bed, CARD, tone(note(84), 1.0, 3, (1, .3)), 0.1); add(bed, CARD + 0.12, tone(note(91), 1.0, 3, (1, .3)), 0.08)
 # ---- voice + ducking
 vw, vsr = sf.read(f"{D}/vo.wav"); vw = vw if vw.ndim == 1 else vw.mean(1); assert vsr == SR
