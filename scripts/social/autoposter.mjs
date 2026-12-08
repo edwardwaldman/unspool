@@ -766,7 +766,7 @@ const VOICELESS = new Set(["none", "demo_only"]);
 const notElevenLabs = (a) => ["kokoro", "unknown"].includes(a.voice_engine);
 // config.platforms.<p>.only (the owner's call): that platform plans only ads in these formats, or AI-made ads when
 // ai_generated is true (the owner, 2026-12-08, Instagram: "only story + the ai stuff we made for insta").
-const onlyOk = (pc, a) => !pc?.only || (pc.only.formats || []).includes(a.format) || Boolean(pc.only.ai_generated && a.ai_generated);
+const onlyOk = (pc, a) => !pc?.only || (pc.only.formats || []).includes(a.format) || Boolean(pc.only.ai_generated && a.ai_generated) || (pc.only.ads || []).includes(a.id); // only.ads: single ads the owner let through by name
 // The voice and snap-line rules (both above and in cmdPlan) are the owner's, so the owner can pass one ad as it is:
 // ads.json owner_approved_as_is {date, quote} (only ever set from the owner's own words, never by the agent alone).
 const voiceRulesOk = (a) => (!VOICELESS.has(a.voice) && a.says_snap_line === true) || Boolean(a.owner_approved_as_is?.quote);

@@ -1612,6 +1612,36 @@
    "topic_tags_why": "none: it is about studying, so it keeps the study tag bank"
   },
   {
+   "id": "oh-you-dont-want-to-read",
+   "file": "brand/social/unspool-ad-oh-you-dont-want-to-read.mp4",
+   "family": "oh-you-dont-want-to-read",
+   "title": "Oh You Don't Want to Read That?",
+   "duration_s": 8.569,
+   "size": "1080x1920",
+   "caption_short_form": "oh you don't want to read that? 😈 say less: turn text into reels.",
+   "caption_instagram": "oh you don't want to read that? 😈 say less: turn text into reels. turn your notes into reels at unspool.cc (link in bio)",
+   "eligible": true,
+   "excluded_reason": null,
+   "format": "product-demo",
+   "format_why": "the owner's own phone recording of the real app on a monitor: a long PDF ('oh you don't want to read that? 😈'), then 'say less... turn text into reels 😈' over an AP Stats reel and the Upload a document box",
+   "series": null,
+   "voice": "none",
+   "voice_why": "music only, no words (ElevenLabs Scribe heard only music); the words are on screen",
+   "voice_engine": "owner_video",
+   "voice_engine_why": "the owner's own finished video, posted as sent; not a voiceover we generate",
+   "says_snap_line": false,
+   "owner_approved_as_is": {
+    "date": "2026-12-08",
+    "quote": "Also put this in the rotation"
+   },
+   "owner_upload": true,
+   "owner_upload_at": "2026-12-08T22:10:00Z",
+   "owner_upload_note": "the owner, 2026-12-08: \"Also put this in the rotation\". Already on TikTok 3 times (Nov 23: 7711429070860471583 pinned, 7711487837450882335, 7711500825218108702; about 400 views each), so never TikTok again (no reposts). The sound is the one the owner added in TikTok; Instagram or Facebook may mute it if it is a licensed track.",
+   "ai_generated": false,
+   "ai_generated_why": "a real screen recording of the app, not AI-made",
+   "topic_tags_why": "studying / reading / AP Stats; same hashtags the TikTok used (#study #student #highschool #college)"
+  },
+  {
    "id": "highlight-the-important-parts",
    "file": "brand/social/unspool-ad-highlight-the-important-parts.mp4",
    "family": "highlight-the-important-parts",

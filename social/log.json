@@ -115,7 +115,10 @@
      ],
      "ai_generated": true,
      "why": "owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)",
-     "since": "2026-12-08"
+     "since": "2026-12-08",
+     "ads": [
+      "oh-you-dont-want-to-read"
+     ]
     }
    },
    "youtube": {
@@ -279,6 +282,17 @@
      "instagram": "EeGU6ahhycYWvxYGxONb",
      "tiktok": "FBOjYY7M6rUjRyzLXDjY"
     }
+   },
+   {
+    "ad": "oh-you-dont-want-to-read",
+    "platforms": [
+     "instagram",
+     "facebook",
+     "youtube"
+    ],
+    "why": "the owner's own video: \"Also put this in the rotation\" (owner, 2026-12-08); not TikTok, where it is already up 3 times",
+    "added_at": "2026-12-08T22:10:00Z",
+    "done": {}
    },
    {
     "ad": "every-students-problem",
@@ -530,6 +544,16 @@
     "ad": "rise-and-fall",
     "at": "2026-12-08T14:15:00Z",
     "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
+   },
+   {
+    "ad": "oh-you-dont-want-to-read",
+    "allow_on": [
+     "instagram",
+     "facebook",
+     "youtube"
+    ],
+    "why": "already on TikTok 3 times (Nov 23); no reposts",
+    "at": "2026-12-08T22:10:00Z"
    }
   ]
  },
@@ -11007,6 +11031,12 @@
    "kind": "post",
    "decision": "cancelled instagram hiding-it at 2026-12-09T02:30:00Z",
    "why": "owner 2026-12-08 4:50 pm ET: Two a.m. \"is most meant for insta and tik\"; Hiding It moves to the next Instagram plan"
+  },
+  {
+   "at": "2026-12-08T22:10:00Z",
+   "kind": "post",
+   "decision": "owner video \"oh you don't want to read that?\" added and queued for Instagram, Facebook and YouTube (next plan); Instagram's story/AI-only rule lets this one ad through; never TikTok (already up 3 times there)",
+   "why": "owner 2026-12-08: \"Also put this in the rotation\""
   }
  ],
  "breakouts": [
