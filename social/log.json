@@ -365,6 +365,19 @@
      "instagram": "RsuLFlNRXV9lPJOBh2AC",
      "facebook": "n3XsYUIHHeGMOB7qR9Wy"
     }
+   },
+   {
+    "ad": "the-text-part-4",
+    "platforms": [
+     "instagram",
+     "facebook"
+    ],
+    "why": "new story part the owner approved (\"do all i connected everything\", 2026-12-08, research report to-dos 2-3): Instagram and Facebook at 12:30 pm ET Tue 8 Dec; TikTok and YouTube only after their pauses end",
+    "added_at": "2026-12-08T04:32:28.237Z",
+    "done": {
+     "instagram": "I74Qqr5ypHrfa2PXolM9",
+     "facebook": "wZPLIW93TQujNBhRoDnx"
+    }
    }
   ],
   "no_repeats": {
@@ -5915,10 +5928,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "UQFHtSfUXyNHivQGrh0U",
    "created_at": "2026-12-08T04:19:36.942Z",
-   "relabel_of": "JjBG2vx62ouAI7m3xMHr"
+   "relabel_of": "JjBG2vx62ouAI7m3xMHr",
+   "deleted_at": "2026-12-08T04:32:27.859Z",
+   "deleted_why": "slot given to The Text Part 4 (owner approved Part 4 taking Tuesday 12:30 pm ET, 2026-12-08 'do all'); ad stays new for later"
   },
   {
    "plan_date": "2026-12-08",
@@ -6203,10 +6218,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "wom1LyLvOBHV3uRHVr62",
    "created_at": "2026-12-08T04:19:47.293Z",
-   "relabel_of": "t6rSgWPEvZaCQSR4LjjS"
+   "relabel_of": "t6rSgWPEvZaCQSR4LjjS",
+   "deleted_at": "2026-12-08T04:32:28.176Z",
+   "deleted_why": "slot given to The Text Part 4 (owner approved Part 4 taking Tuesday 12:30 pm ET, 2026-12-08 'do all'); ad stays new for later"
   },
   {
    "plan_date": "2026-12-08",
@@ -6329,6 +6346,86 @@
    "ayrshare_id": "XhsUiJw92QxTZGBEXWvo",
    "created_at": "2026-12-08T04:19:54.406Z",
    "relabel_of": "g7L4eIhL7GRK8TyzJRqo"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "instagram",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-08T17:30:00Z",
+   "video": "the-text-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/991387ee2eaa89701703062a5c7f521af5fbc254/brand/social/unspool-ad-the-text-part-4.mp4",
+   "caption": "Part 4. you left her on read... your move? snap a page of your notes, get reels and a quiz: first reel free. turn your notes into reels at unspool.cc (link in bio) #relationship #cheating #loyalty #school #girl",
+   "title": null,
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new story part the owner approved (\"do all i connected everything\", 2026-12-08, research report to-dos 2-3): Instagram and Facebook at 12:30 pm ET Tue 8 Dec; TikTok and YouTube only after their pauses end",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "I74Qqr5ypHrfa2PXolM9",
+   "created_at": "2026-12-08T04:32:36.921Z"
+  },
+  {
+   "plan_date": "2026-12-08",
+   "platform": "facebook",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-08T17:30:00Z",
+   "video": "the-text-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/991387ee2eaa89701703062a5c7f521af5fbc254/brand/social/unspool-ad-the-text-part-4.mp4",
+   "caption": "Part 4. you left her on read... your move? snap a page of your notes, get reels and a quiz: first reel free.\n\nturn your notes into study reels at unspool.cc\n\n#relationship #cheating #loyalty #school #girl",
+   "title": "Part 4.",
+   "tags": [
+    "relationship",
+    "cheating",
+    "loyalty",
+    "school",
+    "girl"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new story part the owner approved (\"do all i connected everything\", 2026-12-08, research report to-dos 2-3): Instagram and Facebook at 12:30 pm ET Tue 8 Dec; TikTok and YouTube only after their pauses end",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "wZPLIW93TQujNBhRoDnx",
+   "created_at": "2026-12-08T04:32:38.050Z"
   }
  ],
  "comments": {
@@ -7389,6 +7486,18 @@
   {
    "at": "2026-12-08T04:22:30.981Z",
    "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T04:32:27.514Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T04:32:27.985Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-08T04:32:35.222Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -8907,6 +9016,18 @@
    "kind": "post",
    "decision": "cancelled youtube derby-magnet at 2026-12-08T17:00:00Z",
    "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
+  },
+  {
+   "at": "2026-12-08T04:32:27.859Z",
+   "kind": "post",
+   "decision": "cancelled instagram snap-a-page at 2026-12-08T17:30:00Z",
+   "why": "slot given to The Text Part 4 (owner approved Part 4 taking Tuesday 12:30 pm ET, 2026-12-08 'do all'); ad stays new for later"
+  },
+  {
+   "at": "2026-12-08T04:32:28.176Z",
+   "kind": "post",
+   "decision": "cancelled facebook burger-barn at 2026-12-08T17:30:00Z",
+   "why": "slot given to The Text Part 4 (owner approved Part 4 taking Tuesday 12:30 pm ET, 2026-12-08 'do all'); ad stays new for later"
   }
  ],
  "breakouts": [
