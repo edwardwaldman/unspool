@@ -1,4 +1,4 @@
--- NOT YET APPLIED. Additive only: the app runs the same before and after it.
+-- Applied Dec 8 2026. Additive only: the app runs the same before and after it.
 --
 -- Voice spend by source. Every paid voice request (ElevenLabs, and the Inworld standby voice) is saved to
 -- public.pipeline_timings as one row with stage = 'tts_request' (src/lib/voice-log.ts): the model (model), the request's
