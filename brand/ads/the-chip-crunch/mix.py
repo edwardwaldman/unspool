@@ -44,6 +44,7 @@ for i in range(int(STOP / BEAT)):
     if i % 4 == 3: add(bed, t0 + 0.3, tone(note(ch[-1] + 12), 0.2, 18, (1, .3)), 0.05)
 fade = np.clip((STOP - tt) / 0.06, 0, 1); bed *= fade
 # ---- the crunches: one per hand-to-mouth (phase 0.38) plus two chews, for every shot the page shows eating
+UA, UZ = TW[67], TL["words"][67]["end"]                            # "Unspool": no crunch under the brand name
 EAT = [(0, S(4), 0, 1, 1.0), (S(4), S(11), 0.2, 1.25, 1.2), (S(11), S(15), 0, 1, 0.8), (S(15), S(20), 0, 1, 0.9),
        (S(20), S(27), 0, 1.6, 0.8), (S(27), S(36), 0, 1, 0.9), (S(36), S(42), 0, 1, 0.45),             # him
        (TW[63] - 0.05, S(64), 0, 1.2, 1.3), (S(64), S(82), 0, 1.2, 0.7), (S(82), S(85), 0, 1.4, 1.1), (S(85), S(91), 0, 1.2, 1.2), (S(91), CARD, 0, 1.1, 1.3)]  # you
@@ -52,7 +53,7 @@ for a, z, off, sp, g in EAT:
     for k in range(k0, k0 + 40):
         for ph, gg in ((0.38, 1.0), (0.5, 0.45), (0.62, 0.35)):
             t = (k + ph) / (1.6 * sp) - off
-            if a <= t < z - 0.02: add(sfx, t, crunch(gg), 0.4 * g * gg)
+            if a <= t < z - 0.02 and not (UA - 0.2 < t < UZ + 0.05): add(sfx, t, crunch(gg), 0.4 * g * gg)   # keep "Unspool" clear
 # ---- clock: ticks every half second under "three hours", whirring faster as the hands spin; again on "all day"
 for a, z in ((S(20), S(27)), (S(82), S(85))):
     t = a; step = 0.25
@@ -73,7 +74,7 @@ add(sfx, TW[63], sub(1.0), 0.6)
 add(sfx, TW[91], sub(1.3), 0.75); add(sfx, TW[91], lp(noise(0.8, 4), 6), 0.08)
 # ---- the Unspool beat: a small lift on "Unspool", the camera shutter on "picture", a pop for the reels and the quiz
 SNAP = TW[71] + 0.05; REEL = TW[76] - 0.05; QUIZ = TW[81] - 0.05
-for i, m in enumerate([72, 76, 79, 84]): add(bed, TW[67] + i * 0.09, tone(note(m), 0.4, 7, (1, .5, .2)), 0.06)
+for i, m in enumerate([72, 76, 79, 84]): add(bed, UZ + 0.02 + i * 0.09, tone(note(m), 0.4, 7, (1, .5, .2)), 0.06)
 add(sfx, SNAP, lp(noise(0.05, 90), 2), 0.5); add(sfx, SNAP + 0.06, lp(noise(0.04, 120), 3), 0.3)
 add(sfx, REEL, tone(note(88), 0.3, 12, (1, .3)), 0.07); add(sfx, QUIZ + 0.25, tone(note(91), 0.35, 10, (1, .3)), 0.08)
 add(bed, CARD, tone(note(84), 1.0, 3, (1, .3)), 0.1); add(bed, CARD + 0.12, tone(note(91), 1.0, 3, (1, .3)), 0.08)

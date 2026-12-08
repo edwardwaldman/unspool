@@ -105,4 +105,23 @@ rather than `brand/social/full-frame/`, which was outside this job's write area.
 
 ## Checks (2026-12-08, version 2)
 
-CHECKS_PENDING
+- File: `brand/social/unspool-ad-hiding-it.mp4`, 720x1280, 30 fps, 38.092 s, 5.4 MB; the picture scaled to the 86% safe
+  zone over a blurred copy (rule 3).
+- Loudness (ebur128 on the mp4): **-13.7 LUFS integrated, true peak -1.4 dBFS**.
+- Frames looked at: 0.5 s and every beat (1.5, 3.0, 3.7, 4.6, 6.5, 8.0, 10.0, 11.8, 13.3, 15.0, 16.6, 17.8, 19.6, 20.9,
+  21.3, 22.2, 23.0, 24.3, 26.2, 27.6, 29.0, 30.6, 32.5, 35.0) and the last frame (37.0 s, the end card); before the
+  render, the snap beat frame by frame (19.2, 20.2, 20.7, 20.95 shutter flash, 21.6 reel, 22.3, 23.1 quiz). unspool.cc
+  and "take a picture → reels + quizzes" are readable, top of the frame inside the safe zone, from 18.86 to 23.30 s
+  (4.4 s). The reel's text sits above the caption line so the two never overlap. Nothing clipped.
+- Transcript of the final audio (ElevenLabs speech-to-text, scribe_v1): "You've been hiding it under your bed for three
+  weeks. Your mom almost found it today. You can't sleep. That's because it's your progress report, and it says 54 in
+  bio. Here's three things to do when you're failing a class. One, email your teacher today and ask what you can still
+  make up. Two, find out what the final is worth and work out the score you need. Three, stop rereading. Test yourself
+  using Unspool. Take a picture of your notes, and it turns them into reels and quizzes. In 2013, a review of 10 study
+  methods rated rereading low, testing yourself high. Then your friend, who's also in bio, says... Wait, we get progress
+  reports? Save this for your next progress report. [ding]". It contains "Unspool", "take a picture of your notes" and
+  "reels and quizzes" (rule 0), and matches the script word for word ("54", "2013", "10" are the spoken numbers); the
+  captions come from the same take's words.
+- Length: 38.1 s. Trimming tip 1 saved about 2 s, but the Unspool line in tip 3 added about 3 s, so even at the 1.15x
+  limit the voice ends at 35.97 s. Getting to 30 s would take a shorter script and a new take, for example dropping the
+  stat's "In twenty thirteen, a review of ten study methods" lead-in or tip 2's second half.

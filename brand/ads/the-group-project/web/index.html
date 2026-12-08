@@ -290,7 +290,7 @@ const SC = {
     drift(lt / 1.8, v3(-0.7, 2.6, 4.6), v3(-0.62, 2.58, 4.4), v3(0.05, 2.02, 1.05), v3(0.05, 2.02, 1.05), 38); return jroom; },
   quiz(lt) { // and quizzes: he taps the right answer
     const t = shot("quiz") + lt; jakeOnBed("smug", true); phoneAt(t);
-    drift(lt / 0.8, v3(0.75, 2.5, 4.2), v3(0.7, 2.48, 4.05), v3(0.05, 2.02, 1.05), v3(0.05, 2.02, 1.05), 36); return jroom; },
+    drift(lt / 0.8, v3(0.75, 2.62, 4.45), v3(0.7, 2.6, 4.3), v3(0.05, 2.2, 1.05), v3(0.05, 2.2, 1.05), 36); return jroom; },
   question(lt) { // the teacher asks one question
     drawBoard("slide"); presenters(); audience(); TEACH.setFace("neutral"); sit(TEACH, true); put(TEACH, cls, 5.6, 0.6, -Math.PI / 2 - 0.4); TEACH.pose({ la: [-1.15, 0.12], ra: [lt > 0.25 ? -2.6 : -1.15, -0.2] });
     JAKE.setFace("neutral"); YOU.setFace("worried");
