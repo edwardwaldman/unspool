@@ -86,7 +86,7 @@
     "max_per_day": 5,
     "target_per_day": 5,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-08T14:11:24.426Z",
+    "link_checked_at": "2026-12-08T16:40:53.312Z",
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -102,7 +102,15 @@
      "set_on": "2026-12-07",
      "why": "Instagram, 2026-12-06: our two story-series reels had 1,795 and 1,871 views (The Essay Part 3b in 15 h, The Text Part 3 in 3 h) against 151-168 for the two trend explainers and 151 for the product demo; the owner's hand-posted story reels (What If..., the respect meter) reached 1,464-1,801 against 65-218 for study posts. Two story-series parts a day."
     },
-    "per_day_why": "owner 2026-12-08: post the new AI ads to Instagram \"lightly\": 3 a day (was 5)"
+    "per_day_why": "owner 2026-12-08: post the new AI ads to Instagram \"lightly\": 3 a day (was 5)",
+    "only": {
+     "formats": [
+      "story-series"
+     ],
+     "ai_generated": true,
+     "why": "owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)",
+     "since": "2026-12-08"
+    }
    },
    "youtube": {
     "enabled": true,
@@ -392,6 +400,15 @@
     }
    },
    {
+    "ad": "the-text-part-4",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "story part the owner released for Instagram: owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)",
+    "added_at": "2026-12-08T16:40:00Z",
+    "done": {}
+   },
+   {
     "ad": "the-group-project",
     "platforms": [
      "instagram",
@@ -460,7 +477,11 @@
    {
     "ad": "the-text-part-4",
     "at": "2026-12-08T14:15:00Z",
-    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)"
+    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\" (it was on today's schedule; the owner swapped it out for the new AI ads)",
+    "allow_on": [
+     "instagram"
+    ],
+    "allow_on_why": "owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)"
    },
    {
     "ad": "active-recall-explainer",
@@ -8404,6 +8425,10 @@
   {
    "at": "2026-12-08T16:36:13.841Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-08T16:40:51.842Z",
+   "command": "status"
   }
  ],
  "manual_matches": {
@@ -10018,6 +10043,12 @@
    "kind": "post",
    "decision": "cancelled today's 10 upcoming posts, held their 6 ads, approved and queued the-group-project, the-chip-crunch and hiding-it for Instagram and TikTok; Instagram 3 a day",
    "why": "owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\""
+  },
+  {
+   "at": "2026-12-08T16:40:00Z",
+   "kind": "post",
+   "decision": "Instagram plans only story-series and AI-made ads; The Text Part 4 released on Instagram only (still held elsewhere) and queued as a 4th Instagram post today",
+   "why": "owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)"
   }
  ],
  "breakouts": [

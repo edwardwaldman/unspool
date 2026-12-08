@@ -764,6 +764,9 @@ const VOICELESS = new Set(["none", "demo_only"]);
 // The owner, 2026-12-06: "make sure to use eleven labs" (the Kokoro voices sounded choppy). Ads whose voice_engine in
 // ads.json is not ElevenLabs are held until they are re-voiced (brand/ads/tools/take.py), and so are their variants.
 const notElevenLabs = (a) => ["kokoro", "unknown"].includes(a.voice_engine);
+// config.platforms.<p>.only (the owner's call): that platform plans only ads in these formats, or AI-made ads when
+// ai_generated is true (the owner, 2026-12-08, Instagram: "only story + the ai stuff we made for insta").
+const onlyOk = (pc, a) => !pc?.only || (pc.only.formats || []).includes(a.format) || Boolean(pc.only.ai_generated && a.ai_generated);
 // The voice and snap-line rules (both above and in cmdPlan) are the owner's, so the owner can pass one ad as it is:
 // ads.json owner_approved_as_is {date, quote} (only ever set from the owner's own words, never by the agent alone).
 const voiceRulesOk = (a) => (!VOICELESS.has(a.voice) && a.says_snap_line === true) || Boolean(a.owner_approved_as_is?.quote);
@@ -779,7 +782,9 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
   const tj = readJson(TREND_ADS, { ads: [] });
   const held = new Set((tj.ads || []).filter((t) => !trendAdOk(tj, t)).map((t) => t.ad));
   // config.hold_ads: ads kept out of every plan until taken off the list (each entry has its reason)
-  for (const h of log.config.hold_ads || []) held.add(h.ad);
+  // an entry with allow_on (owner's call) is held everywhere except those platforms
+  for (const h of log.config.hold_ads || []) if (!h.allow_on?.length) held.add(h.ad);
+  const heldOn = (a, platform) => (log.config.hold_ads || []).some((h) => h.ad === a.id && h.allow_on?.length && !h.allow_on.includes(platform));
   // Owner rule (2026-12-08, "MUST ALWAYS HAVE THAT ... PUT IT IN THE STORY"): every ad says Unspool and "take a picture
   // of your notes and turn it into reels and quizzes" inside the story. Only ads checked for it (ads.json
   // says_snap_line: true, set after reading the final transcript) are planned.
@@ -834,7 +839,8 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     // replan: formats doing badly on this platform today are left out (a breakout still goes)
     const avoid = opts.avoid?.[platform];
     const notRepeat = repeatFilter(log, platform, allAds);
-    const adsHere = (avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads).filter(notRepeat);
+    const adsHere = (avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads).filter(notRepeat)
+      .filter((a) => !heldOn(a, platform) && onlyOk(pc, a));
     const picks = useMix
       ? chooseMix(log, adsHere, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued,
         alreadyCount: already.length, alreadyFormats: already.map((p) => allAds.find((a) => a.id === p.video)?.format).filter(Boolean) })
@@ -1437,14 +1443,15 @@ function cmdRank(log, ads) {
 function runway(log, ads) {
   const rk = readJson(RANKING, null);
   const retired = new Set((rk?.tested || []).filter((r) => r.tier === "retired").map((r) => r.ad));
-  const holds = new Set((log.config.hold_ads || []).map((h) => h.ad));
-  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !holds.has(a.id) && voiceRulesOk(a) && !notElevenLabs(a));
+  const heldFor = (a, pl) => (log.config.hold_ads || []).some((h) => h.ad === a.id && !(h.allow_on || []).includes(pl));
+  const usableAll = ads.filter((a) => a.eligible && !retired.has(a.id) && voiceRulesOk(a) && !notElevenLabs(a));
   const vs = (readJson(VARIANTS, { variants: [] }).variants || []).filter((v) => ["ready", "winner"].includes(v.status) && v.verified?.ok);
   const out = {};
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
     if (pl === "twitter") continue;
     const shown = new Set([...log.posts.filter((p) => p.platform === pl && !DEAD.has(p.status)).map((p) => p.video), ...(log.history_posts || []).filter((h) => h.platform === pl && h.ad).map((h) => h.ad)]);
     const perDay = pc.enabled ? pc.per_day : pc.target_per_day || pc.per_day;
+    const usable = usableAll.filter((a) => !heldFor(a, pl) && onlyOk(pc, a));
     if (noRepeatsOn(log, pl)) {
       const allowed = repeatFilter(log, pl, ads);
       const fams = new Set(usable.filter(allowed).map((a) => a.family));
