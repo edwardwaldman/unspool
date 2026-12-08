@@ -5,14 +5,16 @@
 # Song version (the owner, 2026-12-08: "use trending music ... copy the music from the video I sent and sync it"):
 #   SONG=/path/to/the-owner's-reference-reel.mp4 brand/ads/tools/.venv/bin/python brand/ads/two-am/build.py
 # reads the song from the owner's reel (never copied into the repo) and writes brand/social/unspool-ad-two-am-song.mp4.
+# Add NOVO=1 for no voiceover, the song alone at full level -> brand/social/unspool-ad-two-am-music-only.mp4.
 # Inputs: clips/*.mp4, audio/voice-take.mp3 + words-take.json, audio/music-a.mp3 (its piano intro), audio/music-happy.mp3,
 # and the snap-a-page ad (product insert + end card). Output: brand/social/unspool-ad-two-am.mp4
 import json, os, subprocess
 SONG = os.environ.get("SONG")
+NOVO = bool(SONG and os.environ.get("NOVO"))   # owner 2026-12-08: "No voice over louder music way louder"
 D = os.path.dirname(os.path.abspath(__file__)); W = f"{D}/work" + ("/song" if SONG else ""); os.makedirs(W, exist_ok=True)
 ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, cwd=D).stdout.strip()
 SNAP = f"{ROOT}/brand/social/unspool-ad-snap-a-page.mp4"
-OUT = f"{ROOT}/brand/social/unspool-ad-two-am{'-song' if SONG else ''}.mp4"
+OUT = f"{ROOT}/brand/social/unspool-ad-two-am{'-music-only' if NOVO else '-song' if SONG else ''}.mp4"
 FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 def run(*a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
@@ -96,9 +98,14 @@ if SONG:
            f"[s1]atrim=0:{LOOP_END},asetpts=PTS-STARTPTS,afade=t=out:st={LOOP_END - 0.012}:d=0.012,adelay={ms(O)}|{ms(O)}[m1];"
            f"[s2]atrim={PICK}:{LOOP_END},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={L2 - 0.012}:d=0.012,adelay={ms(t2)}|{ms(t2)}[m2];"
            f"[s3]atrim={PICK}:{PICK + L3},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={L3 - 0.7}:d=0.7,adelay={ms(t3)}|{ms(t3)}[m3];"
-           f"[m1][m2][m3]amix=inputs=3:normalize=0:duration=longest,volume=0.5,{DIP}[mus];")
-    run("ffmpeg", "-v", "error", "-y", "-i", f"{W}/vo.wav", "-i", SONG, "-filter_complex", mus + DUCK,
-        "-map", "[out]", "-ac", "2", "-ar", "44100", f"{W}/mix.wav")
+           f"[m1][m2][m3]amix=inputs=3:normalize=0:duration=longest" + ("" if NOVO else f",volume=0.5,{DIP}") + "[mus];")
+    if NOVO:   # no voiceover: the song alone at full level (captions still carry the story and the snap line)
+        run("ffmpeg", "-v", "error", "-y", "-i", SONG, "-filter_complex",
+            mus.replace("[1]", "[0]") + f"[mus]atrim=0:{TOT},loudnorm=I=-10:TP=-1:LRA=11[out]",
+            "-map", "[out]", "-ac", "2", "-ar", "44100", f"{W}/mix.wav")
+    else:
+        run("ffmpeg", "-v", "error", "-y", "-i", f"{W}/vo.wav", "-i", SONG, "-filter_complex", mus + DUCK,
+            "-map", "[out]", "-ac", "2", "-ar", "44100", f"{W}/mix.wav")
     SWITCH = T[12]
 else:
     # sad piano (music-a's intro) up to the switch, the happy track from the switch to the end; music ducks under the voice

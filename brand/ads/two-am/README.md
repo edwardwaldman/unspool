@@ -6,6 +6,14 @@ stressed studier, then into the unspool: happy student, valedictorian, happy par
 friends", realistic, with ElevenLabs. Then the owner said: "make it stressed out mid looking ugly student to the looks
 max guy from before as the second". In `social/ads.json` with `eligible: false` until the owner has watched it.
 
+## No voiceover (current cut)
+
+The owner said "No voice over louder music way louder" (2026-12-08). The cut that posts is now
+`brand/social/unspool-ad-two-am-music-only.mp4`: same edit and captions, no voiceover, the reel's song alone at full
+level (-10.4 LUFS, about 4 dB above our usual -14 and about 10 dB louder than it sat under the voice). The snap line is
+on screen only, so `says_snap_line` is false. Build it with `SONG=<reel mp4> NOVO=1`. The narrated song cut below stays as
+`unspool-ad-two-am-song.mp4`.
+
 ## The format, and the song
 
 The owner's reference reel (not in the repo) cuts from a dull black-and-white first half to a vivid second half on the
