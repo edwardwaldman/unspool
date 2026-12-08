@@ -1,0 +1,321 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #000; }
+canvas { position: absolute; left: 0; top: 0; }
+#ov { position: absolute; inset: 0; font-family: Arc; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><div id="ov"></div>
+<script src="tl.js"></script>
+<script type="module">
+import * as THREE from "./three/three.module.js";
+let DUR = 25; window.DUR = DUR;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const outBack = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const mix = (a, b, k) => a + (b - a) * k;
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+await document.fonts.load("40px Arc");
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const camera = new THREE.PerspectiveCamera(42, 720 / 1280, 0.1, 300);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { c, g }; return t; };
+const lights = (scene, warm = false) => { scene.add(new THREE.HemisphereLight("#ffffff", warm ? "#b08a6a" : "#8090a8", 1.5)); const d = new THREE.DirectionalLight(warm ? "#ffe2b8" : "#ffffff", 2.2); d.position.set(4, 9, 7); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); Object.assign(d.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(d); };
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---------------- rounded people (the look of the reference videos) ----------------
+// Egg-shaped heads with the face painted onto the sphere, big eyes with whites and highlights, brows, a small nose and ears,
+// capsule bodies, round hands and shoes. Same interface as the old cube people: { g, head, face, arms, legs, hip, torso,
+// setFace, pose }, so every shot keeps working. arms[i].children[0] = sleeve, [1] = forearm; legs[i].children[0] = trouser leg.
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    case "chew": lid(90, 118); lid(166, 118); brow(90, 84, 0, 4); brow(166, 84, 0, 4); mouth("o"); break;
+    case "chew2": lid(90, 118); lid(166, 118); brow(90, 84, 0, 4); brow(166, 84, 0, 4); mouth(); break;
+    case "frozen": eye(90, 116, { r: 23, look: -7 }); eye(166, 116, { r: 23, look: -7 }); brow(90, 80, 7); brow(166, 80, -7); mouth("wavy"); sweat(); break;
+    case "stare": eye(90, 116, { r: 23, open: 1.05 }); eye(166, 116, { r: 23, open: 1.05 }); brow(90, 74, -3, 2); brow(166, 74, -3, 2); mouth(); sweat(); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+
+// ================= "The Chip Crunch", about 25 s =================
+// Format of the owner's reference reel (a lived annoyance in the first line, "most people... but you have social
+// anxiety", escalation every line, an ending that mirrors the opening). Our own words, world and cast. No product in
+// the story: Unspool is the 1.6 s end card only. Teen-safe: chips, emails, a library.
+const lerpV = (a, b, k) => a.clone().lerp(b, k);
+const cam = (p, l, fov = 40) => { camera.position.copy(p); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(l); };
+const drift = (k, p0, p1, l0, l1, fov = 40) => cam(lerpV(p0, p1, ease(k)), lerpV(l0, l1, ease(k)), fov);
+const hood = (P, c) => { box(1.12, 0.42, 0.5, M(c), 0, 2.42, -0.36, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), -0.2, 1.95, 0.34, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), 0.2, 1.95, 0.34, P.g); };
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+const put = (P, scene, x, z, ry = 0) => { scene.add(P.g); P.g.position.x = x; P.g.position.z = z; P.g.rotation.y = ry; };
+const walk = (P, t, k = 1) => { const s = Math.sin(t * 10) * k; P.pose({ ll: s * 0.5, rl: -s * 0.5, la: [-s * 0.35, 0.06], ra: [s * 0.35, -0.06] }); };
+const mkScene = (bg) => { const s = new THREE.Scene(); s.background = new THREE.Color(bg); return s; };
+
+// ---------- the cast ----------
+const YOU = blocky({ shirt: "#2f6fd6", pants: "#2a2f3a", hair: "#4a2c1a", style: "short" }); hood(YOU, "#2a62c0");          // you (blue hoodie)
+const CRUNCH = blocky({ shirt: "#f0b429", pants: "#3a3550", hair: "#2a1a12", style: "curly", skin: "#8d5a3b" });              // the chip kid
+const QUIET = blocky({ shirt: "#3bb273", pants: "#2a2f3a", hair: "#6b4a2a", style: "short", skin: "#e2b08a", glasses: true });  // the quiet kid at the end
+const LEAVE1 = blocky({ shirt: "#8e5bd6", hair: "#d8b26a", style: "bun" });
+const LEAVE2 = blocky({ shirt: "#e67e22", hair: "#151515", style: "spiky", skin: "#d9a27a" });
+const PEOPLE = [YOU, CRUNCH, QUIET, LEAVE1, LEAVE2];
+
+// ---------- chips: an invented brand ("CRUNCHO", not a real one), the bag, flying crumbs ----------
+const bagTex = canvasTex(256, 360, (g) => { const gr = g.createLinearGradient(0, 0, 0, 360); gr.addColorStop(0, "#e8322a"); gr.addColorStop(1, "#b8201a"); g.fillStyle = gr; g.fillRect(0, 0, 256, 360);
+  g.fillStyle = "#ffd23f"; g.beginPath(); g.ellipse(128, 150, 108, 62, -0.12, 0, 7); g.fill(); g.fillStyle = "#b8201a"; g.font = "800 50px Arc"; g.textAlign = "center"; g.save(); g.translate(128, 166); g.rotate(-0.12); g.fillText("CRUNCHO", 0, 0); g.restore();
+  g.fillStyle = "#fff"; g.font = "800 26px Arc"; g.fillText("EXTRA LOUD", 128, 262); g.fillStyle = "#f6c64a"; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(80 + i * 48, 312, 22, 15, i, 0, 7); g.fill(); } });
+const bagMat = new THREE.MeshStandardMaterial({ map: bagTex, roughness: 0.35, metalness: 0.15 });
+const mkBag = (s = 1) => { const b = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.0, 0.26), bagMat); m.castShadow = true; b.add(m);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.08, 0.1), M("#c0261f")); top.position.y = 0.52; b.add(top); b.scale.setScalar(s); return b; };
+const BAG = mkBag(0.7), BAG2 = mkBag(0.7);
+const chipMat = M("#f2c14e", { roughness: 0.5 });
+const CRUMBS = new THREE.Group(); for (let i = 0; i < 18; i++) { const c = new THREE.Mesh(new THREE.SphereGeometry(0.025 + rnd(i) * 0.03, 6, 4), chipMat); c.scale.set(1, 0.35, 1); CRUMBS.add(c); }
+const crumbs = (t, at, rate = 0.33) => { CRUMBS.children.forEach((c, i) => { const ph = ((t * 1.7 + rnd(i + 9)) % 1); const a = rnd(i) * 6.28;
+  c.position.set(Math.cos(a) * (0.1 + ph * 0.9), -ph * ph * 1.6 + ph * 0.5, Math.sin(a) * 0.4 + ph * 0.5); c.rotation.set(t * 7 + i, t * 5, 0); c.visible = rnd(i + 20) < 0.5 + rate; });
+  CRUMBS.position.copy(at); };
+const chip = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 6), chipMat); chip.scale.set(1, 0.25, 0.8);
+// eating: hand to mouth every ~0.6 s, the face alternates chew / chew2
+const eat = (P, t, side = 1, speed = 1) => { const ph = (t * 1.6 * speed) % 1, up = ph < 0.35 ? ease(ph / 0.35) : 1 - ease((ph - 0.35) / 0.3);
+  const arm = side > 0 ? "ra" : "la"; const o = { la: [-1.15, 0.12], ra: [-1.15, -0.12] }; o[arm] = [mix(-1.15, -2.55, up), side > 0 ? mix(-0.12, 0.55, up) : mix(0.12, -0.55, up)]; P.pose(o);
+  P.setFace(Math.floor(t * 8.5) % 2 ? "chew" : "chew2"); return up; };
+
+// ---------- clock (hour + minute hands) ----------
+const clockTex = canvasTex(256, 256, () => {});
+function drawClock(h, m) { const { g } = clockTex.userData; g.clearRect(0, 0, 256, 256); g.fillStyle = "#e6402e"; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill();
+  g.strokeStyle = "#222"; g.lineWidth = 7; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.beginPath(); g.moveTo(128 + Math.sin(a) * 84, 128 - Math.cos(a) * 84); g.lineTo(128 + Math.sin(a) * 98, 128 - Math.cos(a) * 98); g.stroke(); }
+  const hand = (a, len, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(a) * len, 128 - Math.cos(a) * len); g.stroke(); };
+  hand((h % 12 + m / 60) / 12 * Math.PI * 2, 54, 12, "#222"); hand(m / 60 * Math.PI * 2, 80, 8, "#222"); g.fillStyle = "#e6402e"; g.beginPath(); g.arc(128, 128, 11, 0, 7); g.fill(); clockTex.needsUpdate = true; }
+const makeClock = (parent, x, y, z, s = 1) => { const c = new THREE.Group(); c.position.set(x, y, z); c.scale.setScalar(s); parent.add(c); const body = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.2, 28), M("#e6402e")); body.rotation.x = Math.PI / 2; c.add(body);
+  const f = new THREE.Mesh(new THREE.CircleGeometry(0.47, 28), new THREE.MeshBasicMaterial({ map: clockTex })); f.position.z = 0.105; c.add(f); return c; };
+
+// ---------- the library (warm, shelves, long tables) ----------
+const lib = mkScene("#e9dcc4"); lights(lib, true);
+box(40, 0.1, 40, M("#9a6a44"), 0, -0.05, 0, lib); box(40, 14, 0.2, M("#efe4cc"), 0, 7, -6, lib); box(0.2, 14, 40, M("#e6d9bd"), -9, 7, 0, lib);
+const SPINE = ["#c0392b", "#2f6fd6", "#27ae60", "#f0b429", "#8e5bd6", "#e67e22", "#16a085", "#7f4f24", "#d35400", "#34495e"];
+const shelfTex = canvasTex(512, 512, (g) => { g.fillStyle = "#6a4428"; g.fillRect(0, 0, 512, 512);
+  for (let r = 0; r < 4; r++) { g.fillStyle = "#3e2716"; g.fillRect(0, r * 128 + 116, 512, 12); let x = 8, i = r * 37;
+    while (x < 496) { const w = 14 + rnd(i) * 20, h = 72 + rnd(i + 3) * 38; g.fillStyle = SPINE[Math.floor(rnd(i + 5) * SPINE.length)]; g.fillRect(x, r * 128 + 116 - h, w, h);
+      g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(x + 3, r * 128 + 126 - h, w - 6, 4); x += w + 2; i++; } } });
+for (const x of [-7.4, -2.5, 2.5, 7.4]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 5.2), new THREE.MeshStandardMaterial({ map: shelfTex, roughness: 0.85 })); s.position.set(x, 2.6, -5.86); lib.add(s); box(4.8, 0.25, 0.7, M("#4a2e1a"), x, 5.3, -5.6, lib); }
+for (const z of [-2.5, 2.5]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.6), new THREE.MeshBasicMaterial({ color: "#d6efff" })); w.position.set(-8.88, 4.6, z); w.rotation.y = Math.PI / 2; lib.add(w); }
+const libDesk = (x, z, w = 3.0) => { box(w, 0.12, 1.3, M("#b98a5e"), x, 1.5, z, lib); for (const sx of [-w / 2 + 0.15, w / 2 - 0.15]) for (const sz of [-0.5, 0.5]) box(0.1, 1.5, 0.1, M("#6a4a30"), x + sx, 0.75, z + sz, lib); };
+libDesk(0, 1.0, 4.2); libDesk(-5.2, 1.0); libDesk(5.2, 1.0); libDesk(-2.2, -3.0); libDesk(2.8, -3.0);
+const clockG = makeClock(lib, 0, 6.4, -5.74, 0.8);
+const CX_BOOK = 0.95; // open textbooks / notes on the long table
+const pageTex = canvasTex(256, 180, (g) => { g.fillStyle = "#fdfcf6"; g.fillRect(0, 0, 256, 180); g.fillStyle = "#c9c4b4"; for (let y = 22; y < 170; y += 16) { g.fillRect(14, y, 100 - rnd(y) * 30, 5); g.fillRect(142, y, 100 - rnd(y + 1) * 30, 5); } g.fillStyle = "#d8d2c0"; g.fillRect(126, 0, 4, 180); });
+const book = (x, z, r = 0) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.62), new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.9 })); b.rotation.set(-Math.PI / 2, 0, r); b.position.set(x, 1.565, z); lib.add(b); return b; };
+book(-0.85, 1.2, 0.08); book(0.95, 1.25, -0.1);
+// chip bags pile up on your side of the table over the day
+const PILE = []; for (let i = 0; i < 12; i++) { const b = mkBag(0.42); b.rotation.set(-Math.PI / 2 + 0.05, 0, rnd(i) * 3); b.position.set(-1.65 + (i % 4) * 0.28 + rnd(i) * 0.08, 1.6 + Math.floor(i / 4) * 0.12, 0.85 + rnd(i + 4) * 0.4); PILE.push(b); }
+const pile = (n) => PILE.forEach((b, i) => { if (i < n) lib.add(b); else b.removeFromParent(); });
+
+// ---------- laptop (the emails) ----------
+const lapTex = canvasTex(720, 450, () => {});
+const lap = new THREE.Group(); { box(1.5, 0.06, 1.0, M("#c9ccd2", { roughness: 0.4, metalness: 0.3 }), 0, 0, 0, lap); const scr = new THREE.Group(); scr.position.set(0, 0.03, -0.48); scr.rotation.x = -0.25; lap.add(scr);
+  box(1.5, 0.95, 0.04, M("#2a2c30", { roughness: 0.4 }), 0, 0.48, 0, scr); const s = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.875), new THREE.MeshBasicMaterial({ map: lapTex })); s.position.set(0, 0.48, 0.025); scr.add(s); }
+const drawMail = (n, send) => { const { g } = lapTex.userData; g.fillStyle = "#f4f6fa"; g.fillRect(0, 0, 720, 450); g.fillStyle = "#2f6fd6"; g.fillRect(0, 0, 720, 56);
+  g.fillStyle = "#fff"; g.font = "800 28px Arc"; g.textAlign = "left"; g.fillText("New message", 22, 38); g.textAlign = "right"; g.fillText(`Sent: ${n}`, 700, 38); g.textAlign = "left";
+  g.fillStyle = "#555"; g.font = "700 26px Arc"; g.fillText("To:", 22, 100); g.fillStyle = "#111"; g.fillText("Cruncho Customer Care", 80, 100); g.fillStyle = "#ddd"; g.fillRect(22, 116, 676, 3);
+  g.fillStyle = "#555"; g.fillText("Subject:", 22, 158); g.fillStyle = "#111"; g.fillText(n > 1 ? `RE: RE: the crunch (${n})` : "the crunch", 140, 158); g.fillStyle = "#ddd"; g.fillRect(22, 174, 676, 3);
+  g.fillStyle = "#111"; g.font = "700 25px Arc"; ["Dear Cruncho,", "Your chips are too loud.", "Some of us are trying to study.", "Please make a quieter chip."].forEach((l, i) => g.fillText(l, 22, 218 + i * 36));
+  g.fillStyle = send > 0 ? "#3db35a" : "#2f6fd6"; g.beginPath(); g.roundRect(560, 380, 140, 52, 12); g.fill(); g.fillStyle = "#fff"; g.font = "800 26px Arc"; g.textAlign = "center"; g.fillText(send > 0 ? "Sent ✓" : "Send", 630, 415);
+  if (send > 0) { g.fillStyle = `rgba(47,111,214,${0.25 * (1 - send)})`; g.fillRect(0, 0, 720, 450); } lapTex.needsUpdate = true; };
+
+// ---------- your front door, the delivery ----------
+const door = mkScene("#9fc7e6"); lights(door, false);
+box(40, 0.1, 40, M("#7fa25a"), 0, -0.05, 0, door); box(10, 0.3, 4, M("#b9b3a6"), 0, 0.15, 1.2, door);              // grass, porch
+box(14, 7, 0.3, M("#e8d9c0"), 0, 3.5, -1.0, door); box(1.9, 3.6, 0.2, M("#7a4a2a"), 0, 1.95, -0.82, door);             // wall, door frame
+const doorLeaf = new THREE.Group(); doorLeaf.position.set(-0.85, 0, -0.74); door.add(doorLeaf); box(1.7, 3.4, 0.12, M("#2f6fd6"), 0.85, 1.95, 0, doorLeaf); box(0.12, 0.12, 0.12, M("#f0c040"), 1.5, 1.9, 0.1, doorLeaf);
+box(1.4, 0.8, 0.12, M("#bfe6ff"), -3.4, 3.4, -0.84, door); box(1.4, 0.8, 0.12, M("#bfe6ff"), 3.4, 3.4, -0.84, door);
+const boxTex = canvasTex(256, 256, (g) => { g.fillStyle = "#c79a5e"; g.fillRect(0, 0, 256, 256); g.fillStyle = "#a87c44"; g.fillRect(0, 118, 256, 20); g.fillStyle = "#e8322a"; g.font = "800 46px Arc"; g.textAlign = "center"; g.fillText("CRUNCHO", 128, 96); g.fillStyle = "#3a2a14"; g.font = "800 22px Arc"; g.fillText("LIFETIME SUPPLY", 128, 196); });
+const boxMat = new THREE.MeshStandardMaterial({ map: boxTex, roughness: 0.85 });
+const MOUNT = []; { let i = 0; const stack = (cx, rows) => { for (let row = 0; row < rows; row++) for (let c = 0; c < rows - row; c++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.8, 0.9), boxMat);
+    m.position.set(cx + (c - (rows - row - 1) / 2) * 0.93 + (rnd(i) - 0.5) * 0.08, 0.7 + row * 0.8, 1.7 + (rnd(i + 3) - 0.5) * 0.25); m.rotation.y = (rnd(i + 7) - 0.5) * 0.3; m.castShadow = m.receiveShadow = true; door.add(m); MOUNT.push(m); i++; } };
+  stack(-3.6, 7); stack(3.6, 7); for (const x of [-0.95, 0.95]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.8, 0.9), boxMat); m.position.set(x, 0.7, 2.4); m.rotation.y = x * 0.2; m.castShadow = true; door.add(m); MOUNT.push(m); } }
+
+// ---------------- timing: every cut and caption sits on a word of the take (web/tl.js, written by build-vo.py) ----------------
+const W = window.TL.words, TW = W.map((w) => w.start);
+const VEND = window.TL.voice_end, CARD_T = VEND + 0.55; DUR = CARD_T + 1.6; window.DUR = DUR;
+const SH = [["open", 0], ["bag", TW[4] - 0.05], ["leave", TW[11] - 0.05], ["face", TW[15] - 0.05], ["clock", TW[20] - 0.05], ["decide", TW[27] - 0.05], ["mail", TW[36] - 0.05], ["forty", TW[42] - 0.05],
+  ["essay", TW[44] - 0.05], ["doorstep", TW[49] - 0.05], ["now", TW[56] - 0.05], ["allday", TW[64] - 0.05], ["kid", TW[67] - 0.05], ["both", TW[73] - 0.05], ["card", CARD_T]];
+const shot = (n) => SH.find((s) => s[0] === n)[1];
+const seat = (P, x, ry = 0) => { sit(P, true); put(P, lib, x, -0.05, ry); P.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); P.head.rotation.x = 0.28; };
+const YX = -0.75, CX = 0.85, QX = -2.25; // seats: the chip kid is on your right
+const SC = {
+  open(lt, t) { // the library: you trying to read, the chip kid next to you crunching
+    seat(YOU, YX); YOU.setFace("worried"); YOU.head.rotation.x = 0.3; YOU.pose({ la: [-1.2, 0.15], ra: [-1.2, -0.15], headTurn: lt > 0.9 ? -0.35 : 0 });
+    seat(CRUNCH, CX); const up = eat(CRUNCH, t, -1); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9); BAG.rotation.set(-0.2, 0, -0.15);
+    seat(LEAVE1, -5.2); seat(LEAVE2, 5.2); drawClock(2, 0);
+    drift(lt / 1.6, v3(0.4, 4.1, 8.0), v3(0.2, 3.8, 7.0), v3(0.1, 2.6, 0.6), v3(0.1, 2.6, 0.6), 40); return lib; },
+  bag(lt, t) { // close: the bag, the hand, the crunch, crumbs everywhere
+    seat(CRUNCH, CX); const up = eat(CRUNCH, t + 0.2, -1, 1.25); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9); BAG.rotation.set(-0.2, 0, -0.15);
+    lib.add(CRUMBS); const hp = v3(0, 0, 0); CRUNCH.head.getWorldPosition(hp); crumbs(t, hp.add(v3(0, 0.25, 0.55)), 0.4);
+    seat(YOU, YX); YOU.setFace("worried");
+    const sh = Math.sin(t * 60) * 0.01; cam(v3(CX + 1.1 + sh, 3.25, 2.9 - lt * 0.15), v3(CX, 2.85, 0.3), 36); return lib; },
+  leave(lt, t) { // most people just move: the two other readers pack up and walk off
+    seat(YOU, YX); YOU.setFace("worried"); seat(CRUNCH, CX); eat(CRUNCH, t, -1); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9);
+    for (const [P, x0, dir] of [[LEAVE1, -5.2, -1], [LEAVE2, 5.2, 1]]) { const k = clamp((lt - 0.15) / 1.0); sit(P, k <= 0); put(P, lib, x0 + dir * k * 3.2, -0.05 + k * 1.2, k > 0 ? dir * Math.PI / 2 : 0); if (k > 0) walk(P, t, 0.8); P.setFace("angry"); }
+    drawClock(2, 0); cam(v3(0, 6.0, 15.5), v3(0, 2.2, 0), 44); return lib; },
+  face(lt, t) { // but you have social anxiety: extreme close-up, sweat
+    seat(YOU, YX); YOU.setFace("frozen"); YOU.head.rotation.set(0.05, 0, Math.sin(t * 40) * 0.006); seat(CRUNCH, CX); eat(CRUNCH, t, -1); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9);
+    const hp = v3(0, 0, 0); YOU.head.getWorldPosition(hp); hp.y += 0.45; const k = ease(lt / 2.0); cam(v3(hp.x - 0.05, hp.y + 0.05, hp.z + mix(2.3, 1.75, k)), hp, 40); return lib; },
+  clock(lt, t) { // so you sit there for three hours: the clock spins 2:00 → 5:00, the bags pile up next to him
+    const k = clamp(lt / 1.55); const hrs = 2 + 3 * ease(k); drawClock(Math.floor(hrs), (hrs % 1) * 60);
+    seat(YOU, YX); YOU.setFace("frozen"); seat(CRUNCH, CX); eat(CRUNCH, t, -1, 1.6); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9);
+    PILE.forEach((b, i) => { if (i < Math.floor(k * 12)) { lib.add(b); b.position.x = CX + 0.35 + (i % 4) * 0.26; } else b.removeFromParent(); });
+    if (lt < 0.55) cam(v3(0, 6.3, 3.6), v3(0, 6.3, -5.7), 38); else drift((lt - 0.55) / 1.2, v3(0, 3.8, 6.4), v3(0, 3.7, 6.0), v3(0, 2.4, 0.6), v3(0, 2.4, 0.6), 40);
+    return lib; },
+  decide(lt, t) { // and decide the real problem is the chip company: you, squinting at the bag
+    drawClock(5, 0); seat(YOU, YX); YOU.setFace(lt > 0.7 ? "determined" : "frozen"); YOU.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12], headTurn: -0.45 }); YOU.head.rotation.x = 0.1;
+    seat(CRUNCH, CX); eat(CRUNCH, t, -1); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9); BAG.rotation.set(-0.2, 0, -0.15);
+    PILE.forEach((b, i) => { lib.add(b); b.position.x = CX + 0.35 + (i % 4) * 0.26; });
+    if (lt < 1.2) { const hp = v3(0, 0, 0); YOU.head.getWorldPosition(hp); hp.y += 0.4; cam(v3(hp.x - 1.2, hp.y + 0.15, hp.z + 2.4), v3(hp.x + 0.4, hp.y, hp.z), 38); }
+    else { const bp = v3(0, 0, 0); BAG.getWorldPosition(bp); const k = ease((lt - 1.2) / 1.2); cam(v3(bp.x - 0.2, bp.y + 0.1, bp.z + mix(2.2, 1.3, k)), bp, 36); }
+    return lib; },
+  mail(lt, t) { // so you email them. then again.
+    const tt = t; const second = tt >= TW[40] - 0.05; const sentAt = second ? TW[41] + 0.15 : TW[39] + 0.05;
+    drawMail(second ? 2 : 1, tt > sentAt ? clamp((tt - sentAt) / 0.35) : 0);
+    seat(YOU, YX); YOU.setFace("determined"); YOU.pose({ la: [-1.35, 0.25], ra: [-1.35, -0.25] }); YOU.head.rotation.x = 0.4; lib.add(lap); lap.position.set(YX, 1.6, 1.05); lap.rotation.set(0, Math.PI, 0);
+    seat(CRUNCH, CX); eat(CRUNCH, t, -1); CRUNCH.g.add(BAG); BAG.position.set(0.55, 2.0, 0.9);
+    cam(v3(YX - 0.2, 3.7, 6.6 - lt * 0.25), v3(YX, 3.5, 0.4), 40); return lib; },
+  forty(lt, t) { // forty emails: the counter races
+    const n = Math.min(40, 2 + Math.floor(38 * ease(clamp(lt / 0.75)))); drawMail(n, (lt * 6) % 1);
+    seat(YOU, YX); YOU.setFace("determined"); const s = Math.sin(t * 40); YOU.pose({ la: [-1.35 + s * 0.08, 0.25], ra: [-1.35 - s * 0.08, -0.25] }); YOU.head.rotation.x = 0.4; lib.add(lap); lap.position.set(YX, 1.6, 1.05); lap.rotation.set(0, Math.PI, 0);
+    cam(v3(YX - 0.2, 3.7, 6.4), v3(YX, 3.5, 0.4), 40); return lib; },
+  essay(lt, t) { // longer than your history essay (the overlay draws the two documents)
+    drawMail(40, 0); seat(YOU, YX); YOU.setFace("smug"); YOU.pose({ la: [-1.35, 0.25], ra: [-1.35, -0.25] }); YOU.head.rotation.x = 0.4; lib.add(lap); lap.position.set(YX, 1.6, 1.05); lap.rotation.set(0, Math.PI, 0);
+    cam(v3(YX - 0.2, 3.7, 6.4), v3(YX, 3.5, 0.4), 40); return lib; },
+  doorstep(lt, t) { // they write back with a lifetime supply: the doorbell, the door opens on two mountains of boxes
+    const open = ease(clamp((lt - 0.3) / 0.4)); doorLeaf.rotation.y = -open * 1.7;
+    sit(YOU, false); put(YOU, door, 0, mix(-1.4, -0.35, open), 0); YOU.setFace(open > 0.6 ? "shock" : "neutral"); YOU.pose(open > 0.6 ? { la: [-0.3, 0.9], ra: [-0.3, -0.9] } : { la: [-0.2, 0.3], ra: [-0.2, -0.3] });
+    const k = ease(clamp((lt - 0.9) / 1.0)); cam(v3(mix(0.5, 0.25, k), mix(3.8, 3.2, k), mix(12.5, 7.0, k)), v3(0, mix(3.0, 2.8, k), 0), mix(48, 42, k)); return door; },
+  now(lt, t) { // so now you sit in the library... crunching.
+    drawClock(9, 0); seat(YOU, YX); const crunching = t >= TW[63] - 0.05; YOU.g.add(BAG2); BAG2.position.set(-0.55, 2.0, 0.9); BAG2.rotation.set(-0.2, 0, 0.15);
+    if (crunching) { eat(YOU, t, 1, 1.2); lib.add(CRUMBS); const hp = v3(0, 0, 0); YOU.head.getWorldPosition(hp); crumbs(t, hp.add(v3(0, 0.25, 0.55)), 0.5); } else { YOU.setFace("smug"); YOU.pose({ la: [-1.15, 0.12], ra: [-1.5, -0.1] }); }
+    seat(QUIET, CX); QUIET.setFace("neutral"); QUIET.head.rotation.x = 0.35;
+    seat(LEAVE1, -5.2); seat(LEAVE2, 5.2);
+    if (!crunching) drift(lt / 1.4, v3(0.0, 4.0, 8.0), v3(-0.2, 3.6, 6.6), v3(0, 2.6, 0.6), v3(-0.2, 2.7, 0.6), 40);
+    else { const hp = v3(0, 0, 0); YOU.head.getWorldPosition(hp); hp.y += 0.3; cam(v3(hp.x + 0.9, hp.y + 0.2, hp.z + 2.6), hp, 38); }
+    return lib; },
+  allday(lt, t) { // all day long: the window light and the clock run through the day, the pile grows
+    const k = clamp(lt / 1.5); const hrs = 9 + 8 * ease(k); drawClock(Math.floor(hrs), (hrs % 1) * 60);
+    seat(YOU, YX); eat(YOU, t, 1, 1.4); YOU.g.add(BAG2); BAG2.position.set(-0.55, 2.0, 0.9);
+    PILE.forEach((b, i) => { if (i < 2 + Math.floor(k * 10)) { lib.add(b); b.position.x = YX - 0.4 - (i % 4) * 0.26; } else b.removeFromParent(); });
+    seat(QUIET, CX); QUIET.setFace("worried"); QUIET.head.rotation.x = 0.35;
+    lib.background = new THREE.Color().lerpColors(new THREE.Color("#e9dcc4"), new THREE.Color("#4a4466"), k * 0.7);
+    if (lt < 0.5) cam(v3(0, 6.3, 3.6), v3(0, 6.3, -5.7), 38); else cam(v3(0.2, 3.9, 7.4), v3(0, 2.5, 0.6), 40);
+    return lib; },
+  kid(lt, t) { // and the kid next to you? frozen, staring at his notes, sweating
+    drawClock(5, 0); seat(QUIET, CX); QUIET.setFace("stare"); QUIET.head.rotation.set(0.12, 0, Math.sin(t * 40) * 0.006);
+    seat(YOU, YX); eat(YOU, t, 1, 1.2); YOU.g.add(BAG2); BAG2.position.set(-0.55, 2.0, 0.9);
+    const hp = v3(0, 0, 0); QUIET.head.getWorldPosition(hp); hp.y += 0.45; const k = ease(lt / 1.4); cam(v3(hp.x + 0.05, hp.y + 0.05, hp.z + mix(2.4, 1.8, k)), hp, 40); return lib; },
+  both(lt, t) { // social anxiety: wide, you crunching, him frozen, the pile; hold
+    drawClock(5, 0); seat(QUIET, CX); QUIET.setFace("frozen"); QUIET.pose({ la: [-1.2, 0.15], ra: [-1.2, -0.15], headTurn: 0.25 }); QUIET.head.rotation.x = 0.2;
+    seat(YOU, YX); eat(YOU, t, 1, 1.1); YOU.g.add(BAG2); BAG2.position.set(-0.55, 2.0, 0.9); lib.add(CRUMBS); const hp = v3(0, 0, 0); YOU.head.getWorldPosition(hp); crumbs(t, hp.add(v3(0, 0.25, 0.55)), 0.3);
+    PILE.forEach((b, i) => { lib.add(b); b.position.x = YX - 0.4 - (i % 4) * 0.26; });
+    drift(lt / 2.2, v3(0.1, 3.9, 7.6), v3(0.1, 3.7, 6.8), v3(0.05, 2.5, 0.6), v3(0.05, 2.6, 0.6), 40); return lib; },
+  card(lt, t) { return SC.both(lt + 2.0, t); },
+};
+
+// ---------------- overlay ----------------
+const ov = document.getElementById("ov"), glc = document.getElementById("gl");
+// captions: one word at a time, bold white with a dark outline, centred in the lower third (inside the safe zone)
+const CAPS = W.map((w, i) => [w.start, w.text.replace(/[.,?]+$/, "").replace(/\.\.\.$/, "")]);
+const HL = new Set([3, 18, 19, 25, 26, 34, 35, 42, 43, 47, 48, 54, 55, 63, 66, 69, 73, 74]); // words in yellow
+const capAt = (t) => { let k = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0] - 0.02) k = i; if (k < 0) return null; if (t > W[k].end + 0.45 && k === CAPS.length - 1) return null; return k; };
+const docCard = (title, words, len, col, k, x) => `<div style="position:absolute;top:${180 - (1 - outBack(k)) * 40}px;left:${x}px;width:290px;opacity:${clamp(k * 3)};font-family:Arc">
+  <div style="background:${col};color:#fff;font:800 24px Arc;padding:10px 14px;border-radius:14px 14px 0 0">${title}</div>
+  <div style="background:#fff;border-radius:0 0 14px 14px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.45)">
+  ${Array.from({ length: len }, (_, i) => `<div style="height:9px;margin:7px 0;border-radius:4px;background:#d6d9df;width:${70 + rnd(i + x) * 30}%"></div>`).join("")}
+  <div style="font:800 30px Arc;color:#111;margin-top:10px">${words}</div></div></div>`;
+window.renderAt = (t) => {
+  let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
+  const [name, t0] = SH[i], lt = t - t0;
+  PEOPLE.forEach((P) => { P.g.removeFromParent(); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; P.pose(); P.setFace("neutral"); });
+  [BAG, BAG2, CRUMBS, lap].forEach((o) => o.removeFromParent()); pile(0); lib.background = new THREE.Color("#e9dcc4"); doorLeaf.rotation.y = 0;
+  glc.style.filter = name === "face" || name === "kid" ? "contrast(1.12) saturate(1.05)" : "contrast(1.08) saturate(1.12)";
+  const scene = SC[name](lt, t); renderer.render(scene, camera);
+  let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%)"></div>`;
+  if (name === "clock") h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center"><span style="background:#111;color:#fff;font:800 40px Arc;padding:8px 20px;border-radius:12px;opacity:${clamp(lt * 4)}">+${Math.max(1, Math.min(3, Math.ceil(clamp(lt / 1.55) * 3)))} HOUR${Math.max(1, Math.min(3, Math.ceil(clamp(lt / 1.55) * 3))) > 1 ? "S" : ""}</span></div>`;
+  if (name === "essay") { h += docCard("email #40.txt", "2,417 words", 22, "#2f6fd6", clamp(lt / 0.25), 50); h += docCard("history_essay.docx", "312 words", 3, "#8a8f98", clamp((lt - 0.3) / 0.25), 380); }
+  if (name === "doorstep" && lt < 0.8) h += `<div style="position:absolute;left:0;right:0;top:200px;text-align:center;font:800 54px Arc;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;transform:rotate(-4deg);opacity:${clamp(lt * 5)}">*DING DONG*</div>`;
+  if (name === "allday") h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center"><span style="background:#111;color:#fff;font:800 40px Arc;padding:8px 20px;border-radius:12px;opacity:${clamp(lt * 4)}">${["9 AM", "11 AM", "1 PM", "3 PM", "5 PM"][Math.min(4, Math.floor(clamp(lt / 1.5) * 4.99))]}</span></div>`;
+  const k = name === "card" ? -1 : capAt(t);
+  if (k !== null && k >= 0 && CAPS[k][1]) { const kk = clamp((t - CAPS[k][0]) / 0.08); const col = HL.has(k) ? "#ffd23f" : "#ffffff";
+    h += `<div style="position:absolute;left:40px;right:40px;top:860px;text-align:center;transform:scale(${0.82 + 0.18 * outBack(kk)})"><span style="color:${col};font:800 78px/1.1 Arc;-webkit-text-stroke:13px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000">${CAPS[k][1]}</span></div>`; }
+  if (t >= CARD_T) { const kc = clamp((t - CARD_T) / 0.25);
+    h += `<div style="position:absolute;inset:0;background:#08110e;opacity:${kc};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px"><div style="background:#b6f24a;color:#08110e;font:800 92px Arc;padding:14px 40px;border-radius:26px;transform:scale(${0.8 + 0.2 * outBack(kc)})">unspool.cc</div><div style="color:#f4f4ea;font:800 38px Arc">turn your notes into reels</div><div style="color:#b6f24a;font:800 34px Arc">your first reel is free</div></div>`; }
+  ov.innerHTML = h;
+  if (name === "mail" || name === "forty") { // the laptop screen, big, over the shot of you typing
+    const kk = name === "mail" ? clamp(lt / 0.2) : 1, d = document.createElement("div");
+    d.style.cssText = `position:absolute;left:36px;right:36px;top:${190 - (1 - outBack(kk)) * 30}px;border:10px solid #2a2c30;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:${clamp(kk * 3)}`;
+    const im = document.createElement("img"); im.src = lapTex.userData.c.toDataURL("image/png"); im.style.cssText = "display:block;width:100%;height:auto"; d.appendChild(im); ov.insertBefore(d, ov.children[1] || null); }
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 80);
+</script></body></html>
