@@ -107,7 +107,7 @@ export function CheckoutReturn() {
         <h2 className="mr-10 font-display text-[24px] leading-[1.1]">No charge was made</h2>
         <p className="mt-2 text-[14.5px] leading-snug text-muted">
           {trial
-            ? `Your free reels are still here. Unlocking your next ${TRIAL.maxReels} reels is free and needs no card: Stripe just confirms your email. After that, Plus is ${formatCents(PLANS[TRIAL.tier].priceCents)}/week if you want more.`
+            ? `Your free reels are still here. The Ultra trial is $0 today: Stripe asks for a card only so ${PLANS[TRIAL.tier].name} can carry on after ${TRIAL.days === 1 ? "a day" : `${TRIAL.days} days`}, at ${formatCents(PLANS[TRIAL.tier].priceCents)}/week, if you don't cancel. We email you before you're charged.`
             : "Your free reels are still here, and nothing was charged."}
         </p>
 
@@ -136,7 +136,7 @@ export function CheckoutReturn() {
         )}
 
         <button type="button" onClick={retry} disabled={busy} className="mt-5 min-h-[50px] w-full rounded-full bg-thread px-4 text-[15.5px] font-semibold text-paper hover:opacity-90 disabled:opacity-60" data-testid="checkout-retry">
-          {busy ? "Loading..." : trial ? `Unlock ${TRIAL.maxReels} reels free` : "Try again"}
+          {busy ? "Loading..." : trial ? "Try Ultra free" : "Try again"}
         </button>
         <button type="button" onClick={close} className="mt-2 w-full py-2 text-center text-[14px] font-medium text-muted hover:text-ink">
           Not now, keep it free

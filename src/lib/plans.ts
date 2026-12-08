@@ -108,15 +108,12 @@ export function topupSavingsPct(pack: TopupPack) {
 }
 
 /**
- * The free sample (Dec 8 2026): one per account, no card. Through Stripe Checkout with no payment method, which
- * starts a Plus trial; it unlocks the next `maxReels` reels at once, and ends itself the moment they're used
- * (src/lib/sample-trial.ts), which puts the account back on the free plan in front of the paywall. `days` only bounds
- * an unused sample (it then ends on its own: missing_payment_method "cancel"). Why: 22 of 24 who tapped the card trial
- * left at Stripe's card form, only ~8% of new accounts ever come back, and most who watch more than one reel stop
- * around 3, so 3 free reels in one sitting is a taste without the whole thing. Until Dec 7: 1 day, 30 reels, card;
- * Dec 7-8: 3 days, 30 reels, card.
+ * The free trial (owner's call, Dec 8 2026 evening): card needed, one day with Ultra's features (`features`), then it
+ * becomes a paid weekly `tier` (Pro) subscription unless cancelled. Capped at `maxReels` so a day can't be farmed.
+ * History: until Dec 7 a 1-day Plus card trial (30 reels); Dec 7-8 3 days; Dec 8 for a few hours a no-card 3-reel
+ * sample (lib/sample-trial.ts, which still ends any such sample once used).
  */
-export const TRIAL = { tier: "plus" as const, days: 3, maxReels: 3 };
+export const TRIAL = { tier: "pro" as const, features: "ultra" as const, days: 1, maxReels: 30 };
 
 /**
  * Black Friday 2026: a real, time-boxed discount on new subscriptions (trial included: it applies once the trial ends).

@@ -67,8 +67,8 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
             <div className="mt-6 space-y-3">
               {usage?.trialEligible && (
                 <div>
-                  <BillingButton mode="trial" label={`Unlock ${TRIAL.maxReels} reels free`} />
-                  <p className="mt-2 text-center text-[12.5px] text-muted">No card needed, once per account. After them, Plus is {formatCents(PLANS.plus.priceCents)}/week.</p>
+                  <BillingButton mode="trial" label="Try Ultra free" />
+                  <p className="mt-2 text-center text-[12.5px] text-muted">Card needed, $0 today. {TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra, then {PLANS[TRIAL.tier].name} at {formatCents(PLANS[TRIAL.tier].priceCents)}/week unless you cancel. We&apos;ll email you before you&apos;re charged.</p>
                 </div>
               )}
               {up && (

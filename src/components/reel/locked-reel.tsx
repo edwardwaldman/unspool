@@ -4,7 +4,6 @@ import type { ReelDTO } from "@/lib/spool-types";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { LockIcon } from "../ui/icons";
 import { TrialTerms } from "../billing/trial-terms";
-import { TRIAL } from "@/lib/plans";
 import { reelVars } from "./accent";
 import { sentenceCase } from "./text";
 
@@ -73,7 +72,7 @@ export function LockedReel({
           className={`${gateOpen ? "invisible " : ""}mt-5 flex min-h-[52px] w-full max-w-[300px] items-center justify-center gap-2 rounded-full px-5 text-[16px] font-semibold text-[#08110e] shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:opacity-90`}
           style={{ background: "#d3f05a" }}
         >
-          {trialEligible ? `Unlock ${TRIAL.maxReels} reels free` : "Unlock all reels"}
+          {trialEligible ? "Try Ultra free" : "Unlock all reels"}
         </button>
         {trialEligible && <TrialTerms className="mt-2 max-w-[300px] text-center text-[13px] text-white/70" />}
       </div>

@@ -91,7 +91,7 @@ export function PlanPicker({ open, onClose, returnTo, trialEligible = false }: {
                     <div className="flex items-center gap-2">
                       <span className="text-[17px] font-semibold text-ink">{p.name}</span>
                       {trialEligible && tier === TRIAL.tier && billing === "week" && (
-                        <span className="rounded-full bg-thread px-2 py-0.5 text-[11px] font-semibold text-paper">{TRIAL.maxReels} reels free</span>
+                        <span className="rounded-full bg-thread px-2 py-0.5 text-[11px] font-semibold text-paper">{TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra free</span>
                       )}
                     </div>
                     <div className="mt-0.5 text-[13px] text-muted">
@@ -108,7 +108,7 @@ export function PlanPicker({ open, onClose, returnTo, trialEligible = false }: {
           })}
         </ul>
         <p className="mt-3 text-[12px] text-muted">
-          {trialEligible ? `Weekly Plus first unlocks your next ${TRIAL.maxReels} reels free, with no card. ` : ""}
+          {trialEligible ? `Weekly ${PLANS[TRIAL.tier].name} starts with ${TRIAL.days === 1 ? "a day" : `${TRIAL.days} days`} of Ultra free: card needed, $0 today, and we email you before it's charged. ` : ""}
           Cancel any time from Plan & billing. Secure checkout by Stripe.
         </p>
       </div>

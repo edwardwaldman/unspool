@@ -13,7 +13,7 @@ const ASSETS = "https://www.unspool.cc";
  * The animated banners at the top of each email (public/email/<name>.gif, drawn by scripts/email-heroes). Each loops,
  * and its first frame is a finished picture for mail apps that don't animate GIFs.
  */
-export type Hero = "brand" | "ready" | "plus" | "pro" | "ultra" | "credits" | "trial" | "reminder" | "alert" | "security" | "lead" | "welcome" | "reset" | "email-change";
+export type Hero = "brand" | "ready" | "plus" | "pro" | "ultra" | "credits" | "trial" | "reminder" | "reminder-3h" | "alert" | "security" | "lead" | "welcome" | "reset" | "email-change";
 
 /** One email, in parts; letter() lays it out (HTML and plain text) the same way for every email Unspool sends. */
 export type Letter = {

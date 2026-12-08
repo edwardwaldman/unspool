@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { cancelScheduled, emailConfigured, letter, sendTracked } from "./email";
 import { adminClient } from "./supabase/admin";
+import { PLANS, TRIAL } from "./plans";
 
 // The free-trial emails. When a trial starts we send a confirmation (what happens when it ends, the price, how to
 // cancel) and schedule a reminder with Resend for a day before the first charge; if the trial is cancelled or
@@ -14,6 +15,13 @@ import { adminClient } from "./supabase/admin";
 // A day before (Dec 8 2026; it was 3 hours): the paywall now promises "we email you a day before", and Indian cards need
 // 24 hours' notice of a recurring charge anyway.
 const REMIND_BEFORE_MS = 24 * 60 * 60 * 1000;
+/** A one-day trial (Dec 8 2026) is reminded 3 hours before instead: a day before would be the moment it starts. */
+const SHORT_REMIND_MS = 3 * 60 * 60 * 1000;
+const remindBefore = (sub: Stripe.Subscription) =>
+  sub.trial_start && sub.trial_end && (sub.trial_end - sub.trial_start) * 1000 <= 36 * 3_600_000 ? SHORT_REMIND_MS : REMIND_BEFORE_MS;
+/** The plan the trial turns into (its price's tier), and the plan its features come from while it runs. */
+const planName = (sub: Stripe.Subscription) => PLANS[(sub.metadata?.tier as keyof typeof PLANS) in PLANS ? (sub.metadata.tier as keyof typeof PLANS) : TRIAL.tier].name;
+const trialName = () => PLANS[TRIAL.features].name;
 const SITE = "https://www.unspool.cc";
 const FOOTER = "You're getting this because you started a free trial at unspool.cc. It's a notice about your subscription, not marketing.";
 // reminder_email_id values that aren't a Resend id.
@@ -45,32 +53,35 @@ export function confirmation(sub: Stripe.Subscription, endMs: number) {
   const days = Math.round(hours / 24);
   const left = hours >= 36 ? `${days} days` : `${hours} hour${hours === 1 ? "" : "s"}`;
   return letter({
-    subject: "Your Unspool Plus trial has started",
+    subject: `Your Unspool ${trialName()} trial has started`,
     hero: "trial",
     heroAlt: "Your free trial has started",
     headline: "Your free trial has started",
     body: [
-      "Thanks for trying Unspool! Your free trial of Unspool Plus has started.",
-      `It ends on ${when(endMs)} (in about ${left}). Unless you cancel before then, your subscription continues automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
-      "We'll email you again a day before your trial ends.",
+      `Thanks for trying Unspool! Your free trial of Unspool ${trialName()} has started.`,
+      `It ends on ${when(endMs)} (in about ${left}). Unless you cancel before then, it becomes Unspool ${planName(sub)} automatically: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel.`,
+      remindBefore(sub) === SHORT_REMIND_MS ? "We'll email you again about 3 hours before your trial ends." : "We'll email you again a day before your trial ends.",
     ],
-    button: { label: "Make a reel with Plus", url: SITE },
+    button: { label: `Make a reel with ${trialName()}`, url: SITE },
     after: [`To cancel, go to ${SITE}/profile and tap Manage subscription. If you cancel before the trial ends, you won't be charged anything.`, "Questions? Just reply to this email or write to hello@unspool.cc."],
     footer: FOOTER,
   });
 }
 
 export function reminder(sub: Stripe.Subscription, endMs: number) {
-  // The banner says "1 day" (public/email/reminder.gif, scripts/email-heroes): redraw it if REMIND_BEFORE_MS changes.
+  // The banners say "1 day" and "3 hours" (public/email/reminder.gif and reminder-3h.gif, scripts/email-heroes): redraw
+  // them if the reminder times change.
+  const short = remindBefore(sub) === SHORT_REMIND_MS;
+  const when_ = short ? "in about 3 hours" : "tomorrow";
   return letter({
-    subject: "Your Unspool trial ends tomorrow",
-    hero: "reminder",
-    heroAlt: "1 day left on your trial",
-    headline: "Your trial ends tomorrow",
+    subject: `Your Unspool trial ends ${when_}`,
+    hero: short ? "reminder-3h" : "reminder",
+    heroAlt: short ? "3 hours left on your trial" : "1 day left on your trial",
+    headline: `Your trial ends ${when_}`,
     body: [
-      `Your free trial of Unspool Plus ends in about 24 hours, on ${when(endMs)}.`,
-      `If you don't cancel before then, we'll charge ${priceLine(sub)} to the card you gave us, and your Plus subscription renews ${renewsEvery(sub)} until you cancel.`,
-      "If you'd like to keep Plus, you don't need to do anything.",
+      `Your free trial of Unspool ${trialName()} ends ${short ? "in about 3 hours" : "in about 24 hours"}, on ${when(endMs)}.`,
+      `If you don't cancel before then, we'll charge ${priceLine(sub)} to the card you gave us, and your Unspool ${planName(sub)} subscription renews ${renewsEvery(sub)} until you cancel.`,
+      `If you'd like to keep going with ${planName(sub)}, you don't need to do anything.`,
     ],
     button: { label: "Keep or cancel your trial", url: `${SITE}/profile` },
     after: [`To cancel, go to ${SITE}/profile and tap Manage subscription. Cancel before the trial ends and you won't be charged anything.`, "Questions? Just reply to this email or write to hello@unspool.cc."],
@@ -90,7 +101,7 @@ export async function trialNotices(sub: Stripe.Subscription, userId: string): Pr
     const endMs = (sub.trial_end ?? 0) * 1000;
     // The no-card sample (Dec 8 2026) gets no trial emails: nothing will ever be charged, and it ends on its own.
     const live = sub.status === "trialing" && !sub.cancel_at_period_end && !sub.cancel_at && endMs > Date.now() && Boolean(sub.default_payment_method);
-    if (!live) return await cancelReminder(sub.id, endMs - REMIND_BEFORE_MS);
+    if (!live) return await cancelReminder(sub.id, endMs - remindBefore(sub));
     const db = adminClient();
     let to: string | null | undefined;
     const address = async () => (to === undefined ? (to = await emailOf(userId)) : to);
@@ -112,7 +123,7 @@ export async function trialNotices(sub: Stripe.Subscription, userId: string): Pr
     }
 
     // The reminder, scheduled once (again if the trial was cancelled and then resumed).
-    const remindAt = endMs - REMIND_BEFORE_MS;
+    const remindAt = endMs - remindBefore(sub);
     if (remindAt < Date.now() + 5 * 60_000) return; // too close to the end: the confirmation already says when it ends
     const { data: slot } = await db
       .from("trial_users")

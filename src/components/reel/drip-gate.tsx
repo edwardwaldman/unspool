@@ -1,6 +1,7 @@
 "use client";
 
 import { Lock, X } from "lucide-react";
+import { UltraIcon, type UltraIconKind } from "./ultra-icons";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { approxMonthly, formatCents, nextTier, PLANS, TRIAL, type Tier } from "@/lib/plans";
@@ -134,7 +135,8 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   }
   const unlockAll = () => (usage.trialEligible ? go("trial", { kind: "trial" }) : go("plus", { kind: "subscription", tier: "plus" }));
   const locked = spool.reels.filter((r) => r.locked);
-  const upNext = locked.slice(0, 3);
+  // Two titles, not three: the Plus card below needs the room on a phone.
+  const upNext = locked.slice(0, 2);
 
   // Dec 2026 rewrite: the countdown used to be the biggest thing here, with one button and no word about the card, and
   // 22 of 24 people who tapped the trial left Stripe's card form within seconds. Now it leads with what's locked (from
@@ -164,7 +166,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         <p className="mt-4 rounded-[14px] border border-line py-3 text-center text-[14px] font-semibold text-thread" data-testid="drip-countdown">Open part {nextReel} to unspool it free</p>
       ) : null}
 
-      {usage.trialEligible && <TrialTimeline />}
+      {usage.trialEligible ? <UltraCard /> : <PlusCard sample={false} />}
 
       <button
         type="button"
@@ -173,9 +175,9 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         className="mt-4 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? `Unlock ${TRIAL.maxReels} reels free` : `Get Plus · ${formatCents(PLANS[TRIAL.tier].priceCents)}/week`}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Try Ultra free" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
       </button>
-      <p className="mt-2 text-center text-[12px] text-muted">{usage.trialEligible ? "No card needed. Once per account." : "Card needed. Cancel any time in Plan & billing."}</p>
+      <p className="mt-2 text-center text-[12px] text-muted">{usage.trialEligible ? "Card needed, $0 today. We email you before you're charged." : "Card needed. Cancel any time in Plan & billing."}</p>
       <SeeAllPlans trialEligible={usage.trialEligible} />
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
@@ -217,30 +219,100 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   );
 }
 
+/** What Plus gives, every line true of the plan (lib/plans.ts): no "unlimited" (Plus is 40 reels a week). */
+const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
+  { icon: "first", title: "Zero waiting", body: "Every reel the moment you want it. No 5-minute timer." },
+  { icon: "film", title: `${PLANS.plus.credits} reels every week`, body: "Get through whole chapters in one sitting." },
+  { icon: "pages", title: `${Math.round(PLANS.plus.maxPages / PLANS.free.maxPages)}× longer documents`, body: `Up to ${PLANS.plus.maxPages} pages per upload (${PLANS.free.maxPages} on free).` },
+  { icon: "clean", title: "No watermark, your own style", body: "Pick the look of your reels." },
+];
+
+/** What the trial day gives, every line true of Ultra (lib/plans.ts) while the trial runs. */
+const ULTRA_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
+  { icon: "pages", title: `Up to ${PLANS.ultra.maxPages.toLocaleString("en-US")} pages`, body: "Whole textbooks in one upload." },
+  { icon: "film", title: `Up to ${PLANS.ultra.credits.toLocaleString("en-US")} reels a week`, body: `${TRIAL.maxReels} to try in your free ${TRIAL.days === 1 ? "day" : `${TRIAL.days} days`}.` },
+  { icon: "longer", title: "Longer, deeper reels", body: "More examples and detail in each one." },
+  { icon: "summary", title: "A summary with every reel", body: "The key points to reread before the test." },
+];
+
+/** Three real reels fanned out, the hero at the top of the Ultra card. */
+const HERO_REELS = ["/go/dna.jpg", "/go/mito.jpg", "/demo/reel-2.jpg"];
+
 /**
- * The free sample in two steps: the next reels unlock now with no card, then Plus or the free wait. (Until Dec 8 2026
- * this was a dated card-trial timeline.)
+ * The trial as an Ultra taster (owner's call, Dec 8 2026): a hero of real reels and the word ULTRA, what Ultra gives
+ * with small animated icons in flat colours (no glow), then the terms.
  */
-export function TrialTimeline({ className = "mt-4" }: { className?: string }) {
-  const steps: [string, string][] = [
-    ["Now", `Your next ${TRIAL.maxReels} reels unlock. $0, no card.`],
-    ["After that", `Keep going with Plus at ${formatCents(PLANS[TRIAL.tier].priceCents)}/week, or wait for free reels.`],
-  ];
+function UltraCard() {
   return (
-    <ol className={`${className} rounded-[14px] border border-line bg-paper px-3.5 py-3`} data-testid="trial-timeline">
-      {steps.map(([when, what], i) => (
-        <li key={when} className="relative flex gap-3 pb-2.5 last:pb-0">
-          {i < steps.length - 1 && <span className="absolute left-[5px] top-[14px] h-full w-px bg-line" aria-hidden />}
-          <span className={`relative mt-[5px] h-[11px] w-[11px] shrink-0 rounded-full ${i === 0 ? "bg-thread" : "border border-line bg-surface"}`} aria-hidden />
-          <span className="text-[13px] leading-snug">
-            <span className="font-semibold text-ink">{when}: </span>
-            <span className="text-muted">{what}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div className="mt-4 overflow-hidden rounded-[18px] border border-line bg-paper" data-testid="ultra-card">
+      <div className="relative h-[112px] overflow-hidden border-b border-line" aria-hidden>
+        <div className="absolute left-4 top-3.5 z-10">
+          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Try free for a day</div>
+          <div className="font-headline text-[34px] font-bold leading-[0.95] tracking-[-0.02em] text-ink min-[400px]:text-[40px]">ULTRA</div>
+          <div className="mt-1 text-[12px] font-semibold text-muted">Our best plan</div>
+        </div>
+        <div className="absolute -bottom-5 right-1 flex">
+          {HERO_REELS.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- three small static stills
+            <img
+              key={src}
+              src={src}
+              alt=""
+              width={540}
+              height={960}
+              className="-ml-4 h-[94px] w-[53px] rounded-[8px] border-2 border-paper object-cover"
+              style={{ transform: `rotate(${(i - 1) * 9}deg) translateY(${i === 1 ? -8 : 4}px)`, zIndex: i === 1 ? 2 : 1 }}
+            />
+          ))}
+        </div>
+      </div>
+      <ul className="space-y-2.5 px-3.5 pb-1 pt-3">
+        {ULTRA_PERKS.map(({ icon, title, body }) => (
+          <li key={title} className="flex items-center gap-3">
+            <UltraIcon kind={icon} />
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[15px] font-bold text-ink">{title}</span>
+              <span className="block text-[12.5px] text-muted">{body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="mx-3.5 mt-2 border-t border-line py-2.5 text-[13px] font-semibold text-ink">
+        {TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra free, then {PLANS[TRIAL.tier].name} at {formatCents(PLANS[TRIAL.tier].priceCents)}/week. Cancel any time.
+      </div>
+    </div>
   );
 }
+
+/**
+ * The paywall sells Plus instead of only pushing a button (owner's call, Dec 8 2026): what you get, big and bold, then
+ * the offer. With the sample still unused the offer is 3 reels free with no card; after it, Plus itself.
+ */
+function PlusCard({ sample }: { sample: boolean }) {
+  return (
+    <div className="mt-4 rounded-[16px] border border-line bg-paper p-3.5" data-testid="plus-card">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-display text-[19px] leading-none text-ink">Unspool Plus</span>
+        <span className="rounded-full border border-line px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-muted">Built for exam week</span>
+      </div>
+      <ul className="mt-3 space-y-2.5">
+        {PLUS_PERKS.map(({ icon, title, body }) => (
+          <li key={title} className="flex items-center gap-3">
+            <UltraIcon kind={icon} />
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[15px] font-bold text-ink">{title}</span>
+              <span className="block text-[12.5px] text-muted">{body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-3 border-t border-line pt-2.5 text-[13px] font-semibold text-ink">
+        {sample ? `Try it now: your next ${TRIAL.maxReels} reels free. No card.` : `${formatCents(PLANS.plus.priceCents)}/week. Cancel any time.`}
+      </div>
+    </div>
+  );
+}
+
 
 /**
  * Paid tiers out of credits (the hook): how much they've unspooled this week and what the next tier

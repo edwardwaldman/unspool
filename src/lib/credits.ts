@@ -36,7 +36,10 @@ export function tierOf(profile: Profile | null): Tier {
 }
 
 export function entitlementFor(profile: Profile | null, fallbackSubject?: string | null): Entitlement {
-  const tier = tierOf(profile);
+  const paidTier = tierOf(profile);
+  // On the free trial the account gets the trial's features (Ultra), whatever plan it turns into afterwards (Pro).
+  const onTrial = paidTier !== "free" && !profile?.comp_tier && profile?.subscription_status === "trialing" && !ownerUnlimited(profile);
+  const tier: Tier = onTrial ? TRIAL.features : paidTier;
   // An owner test view gets its own ledger, so it starts like a real account of that tier instead of
   // inheriting the owner's unlimited spending (which would show a Plus view as already used up).
   const subject = profile ? `u:${profile.id}${profile.view_as ? `:view:${profile.view_as}` : ""}` : fallbackSubject ?? "ip:unknown";
@@ -44,7 +47,7 @@ export function entitlementFor(profile: Profile | null, fallbackSubject?: string
   if (profile && ownerUnlimited(profile)) {
     return { tier, trialing: false, trialEndsAt: null, subject, allowance: 1_000_000, periodStart: weekStart().toISOString(), resetsAt: new Date(weekStart().getTime() + 7 * 864e5).toISOString() };
   }
-  const trialing = tier !== "free" && !profile?.comp_tier && profile?.subscription_status === "trialing";
+  const trialing = onTrial;
   if (tier === "free" || !profile?.current_period_start || profile?.comp_tier) {
     return {
       tier,

@@ -58,11 +58,11 @@ export default function PricingPage() {
         <div className="bg-paper p-6">
           <div className="label">Try it free</div>
           <p className="mt-3 text-[14px] text-ink/85">
-            Unlock your next {TRIAL.maxReels} reels free, with no card, once per account. Nothing is charged, ever: after them you&apos;re back on the free plan,
-            and Plus is {formatCents(PLANS.plus.priceCents)}/week if you want more.
+            {TRIAL.days === 1 ? "One day" : `${TRIAL.days} days`} of Ultra free, one per account (up to {TRIAL.maxReels} reels). Card required, $0 today; it becomes {PLANS[TRIAL.tier].name} at{" "}
+            {formatCents(PLANS[TRIAL.tier].priceCents)}/week unless you cancel before it ends. We&apos;ll email you before you&apos;re charged.
           </p>
           <div className="mt-5">
-            <BillingButton mode="trial" label={`Unlock ${TRIAL.maxReels} reels free`} />
+            <BillingButton mode="trial" label="Try Ultra free" />
           </div>
         </div>
       </section>

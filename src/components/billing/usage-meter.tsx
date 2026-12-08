@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { TRIAL } from "@/lib/plans";
 import type { UsageDTO } from "@/lib/spool-types";
 
 const TIER_NAME = { free: "Free", plus: "Plus", pro: "Pro", ultra: "Ultra" } as const;
@@ -62,11 +61,11 @@ export function UsageMeter({ usage, compact = false, onUpgrade }: { usage: Usage
               : "Want every reel now? "}
           {onUpgrade ? (
             <button type="button" onClick={onUpgrade} className="text-thread hover:underline">
-              {usage.trialEligible ? `Unlock ${TRIAL.maxReels} reels free` : "See plans"}
+              {usage.trialEligible ? "Try Ultra free" : "See plans"}
             </button>
           ) : (
             <Link href="/pricing" className="text-thread hover:underline">
-              {usage.trialEligible ? `Unlock ${TRIAL.maxReels} reels free` : "See plans"}
+              {usage.trialEligible ? "Try Ultra free" : "See plans"}
             </Link>
           )}
         </p>

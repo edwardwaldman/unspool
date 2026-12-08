@@ -326,6 +326,11 @@ export async function fulfillCheckout(session: Stripe.Checkout.Session) {
         ? await getStripe().subscriptions.retrieve(session.subscription)
         : session.subscription;
     await syncSubscription(sub);
+    // The free sample (a no-card Ultra trial): the document it was started from gets Ultra's longer reels and priority
+    // for the reels it unlocks (later reels check the plan again when they're made, so they go back to free).
+    if (sub.status === "trialing" && documentId && userId) {
+      await db.from("documents").update({ long_reels: true, priority: true }).eq("id", documentId).eq("user_id", userId);
+    }
     await db.from("purchases").upsert(
       { user_id: userId, document_id: documentId, kind, stripe_session_id: session.id, amount: session.amount_total, currency: session.currency },
       { onConflict: "stripe_session_id", ignoreDuplicates: true },
