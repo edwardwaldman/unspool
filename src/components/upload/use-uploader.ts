@@ -7,6 +7,7 @@ import { openAuth } from "../auth/auth-store";
 import { getSessionUser, useSessionUser } from "../auth/use-session";
 import { toast } from "../ui/toast";
 import { sweepStash, RESUME_PARAM, takeStashedFile } from "./file-stash";
+import { isHeic, shrinkImage } from "./shrink-image";
 import { beginLaunch, endLaunch, holdFile, isPromptFile, startPrompt, startUpload, validateFile } from "./upload-store";
 
 /**
@@ -21,7 +22,10 @@ export type UploadOutcome = "started" | "queued" | "signup" | "error" | "invalid
 export function useUploader() {
   const router = useRouter();
   return useCallback(
-    async (file: File) => {
+    async (picked: File) => {
+      // An iPhone HEIC photo the browser can decode (Safari) is turned into a JPEG first, so it's accepted; one it
+      // can't decode stays HEIC and is turned down as before.
+      const file = isHeic(picked.name, picked.type) ? await shrinkImage(picked) : picked;
       const typed = isPromptFile(file);
       const invalid = typed ? null : validateFile(file);
       if (invalid) {

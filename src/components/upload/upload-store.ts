@@ -5,6 +5,7 @@ import { ACCEPTED_EXTENSIONS, MAX_FILE_BYTES, extensionOf } from "@/lib/config";
 import { PROMPT_MAX_CHARS, isPastedDocument, promptTitle, tidyPrompt } from "@/lib/prompt-text";
 import { supabaseBrowser } from "../auth/supabase-browser";
 import { dropUpload, stashUpload, takeUpload } from "./file-stash";
+import { shrinkImage } from "./shrink-image";
 
 // Uploads live in a module-level store so they keep going while we navigate straight into the feed.
 
@@ -74,11 +75,15 @@ const MIME: Record<string, string> = {
  * Create the document, hand its id to `onCreated` (so the caller can route into the feed immediately),
  * then upload the file and kick off generation.
  */
-export async function startUpload(file: File, onCreated: (documentId: string) => void, opts: { testOne?: boolean } = {}): Promise<{ error?: string; code?: string; queued?: boolean }> {
-  const invalid = validateFile(file);
+export async function startUpload(picked: File, onCreated: (documentId: string) => void, opts: { testOne?: boolean } = {}): Promise<{ error?: string; code?: string; queued?: boolean }> {
+  const invalid = validateFile(picked);
   if (invalid) return { error: invalid };
-  pending = { phase: "creating", fileName: file.name };
+  pending = { phase: "creating", fileName: picked.name };
   emit();
+  // A big photo goes up at the size the reader uses (2400 px, JPEG): seconds less on a phone connection. The original
+  // when it's small already or anything fails. Checked again: the smaller copy is what's declared and sent.
+  const shrunk = await shrinkImage(picked);
+  const file = shrunk !== picked && !validateFile(shrunk) ? shrunk : picked;
 
   let res: Response;
   try {
