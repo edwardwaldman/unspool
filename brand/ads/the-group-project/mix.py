@@ -110,15 +110,15 @@ envv = lp(np.abs(vo), 2205); duck = 1 - 0.5 * np.clip(envv / (envv.max() * 0.3),
 m = np.tanh(bed * 1.4) / np.tanh(1.4) * duck * 0.6 + sfx * (0.6 + 0.4 * duck) + vo * 1.0
 m *= np.minimum(1, tt / 0.01) * np.minimum(1, (DUR - tt) / 0.3); m /= np.abs(m).max() / 0.9
 sf.write(f"{D}/pre.wav", m.astype(np.float32), SR)
-# loudness: measure, gain to -14 LUFS, then a 4x-oversampled brickwall limiter at -2.5 dBFS so the true peak stays under -1 dB
+# loudness: measure, gain to -14 LUFS, then a 4x-oversampled brickwall limiter at -3.3 dBFS (headroom for the AAC encode) so the true peak stays under -1 dB
 def lufs(path):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(r.rsplit("I:", 1)[1].split("LUFS")[0])
 g = -14 - lufs(f"{D}/pre.wav")
-for _ in range(3):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{D}/pre.wav", "-af", f"volume={g:.2f}dB,aresample=176400,alimiter=limit=0.75:attack=1:release=60:level=disabled,aresample=44100", "-ar", str(SR), f"{D}/mix.wav"], check=True)
+for _ in range(6):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{D}/pre.wav", "-af", f"volume={g:.2f}dB,aresample=176400,alimiter=limit=0.68:attack=1:release=60:level=disabled,aresample=44100", "-ar", str(SR), f"{D}/mix.wav"], check=True)
     e = -14 - lufs(f"{D}/mix.wav")
-    if abs(e) < 0.15: break
+    if abs(e) < 0.1: break
     g += e
 os.remove(f"{D}/pre.wav")
 print("ok", round(DUR, 3))

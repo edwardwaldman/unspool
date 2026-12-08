@@ -3,7 +3,7 @@
   "file": "brand/social/unspool-ad-the-group-project.mp4",
   "family": "the-group-project",
   "title": "The group project: you did all 12 slides, Jake got the A",
-  "duration_s": 0,
+  "duration_s": 24.132,
   "size": "720x1280",
   "caption_short_form": "you made all 12 slides at 2am and still got the lower grade 💀 tag your group project's jake. turn your notes into reels at unspool.cc",
   "caption_instagram": "you made all 12 slides at 2am and still got the lower grade 💀 tag your group project's jake. turn your notes into reels at unspool.cc (link in bio). your first reel is free.",
@@ -14,7 +14,13 @@
   "series": null,
   "voice": "narrated",
   "voice_why": "ElevenLabs voiceover in brand/ads/the-group-project: one narrator take (Teke), pauses shortened inside silence, 1.12x, no word-by-word edit",
-  "topic_tags": ["school", "group project", "grades", "relatable", "studying"],
+  "topic_tags": [
+    "school",
+    "group project",
+    "grades",
+    "relatable",
+    "studying"
+  ],
   "topic_tags_why": "a school skit: the group project everyone has had, the slacker who gets the better grade",
   "reference_format_note": "format taken from an owner-supplied reference reel (3.2 M likes, sent 2026-12-08): narrator, hard cuts every 1-2 s, big centred word-highlight captions, grind vs slacker, unfair ending. Format only: none of its words, characters, art, audio or twist are reused (brand/ads/the-group-project/README.md)",
   "elevenlabs_characters": 314,

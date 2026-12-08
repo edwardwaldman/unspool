@@ -91,4 +91,19 @@ scope, so the same two ffmpeg passes were run with the full-frame copy kept in a
 
 ## Checks
 
-CHECKS_PLACEHOLDER
+Run on the final file `brand/social/unspool-ad-the-group-project.mp4`:
+- **File:** 24.132 s, 720x1280, 30 fps (724 frames rendered), H.264 + AAC, 3.5 MB.
+- **Loudness:** −14.2 LUFS integrated, true peak −2.3 dBFS, measured with ffmpeg ebur128 on the encoded mp4 (target −14, under −1).
+- **Frames looked at:**
+  - 0.5 s (hook, four at the desks, board readable), 1.6 (name tags, no overlap with the board), 3.4 (dead chat, DAY 6), 5.6
+    (slide counter, laptop facing you), 7.1 (2:00 AM, clock clear of the tag), 8.1 (presentation day).
+  - 9.5 (Jake squints, "?"), 11.4 (the teacher's question), 13.3 (Jake's answer, you beside him), 15.6 (A), 16.8 (B).
+  - 18.2 (the note card), 19.6 (close-up glare), 21.8 (the chat wakes up) and the last frame (end card).
+  - Nothing clipped: captions, cards and chat stay inside the 86% safe frame, and the board text is fully on screen.
+- **Transcript of the final audio** (ElevenLabs speech-to-text, scribe_v1): "Group project, four people. The group chat goes
+  silent for two weeks, so you make all 12 slides. At 2:00 a.m., presentation day, Jake has never seen the slides. The
+  teacher asks one question. Jake answers it perfectly. Grades come out. Jake gets an A, you get a B. Teacher's note, "Let
+  your group contribute more." [music]"
+  - 56 words, the same 56 as the script and the captions; the only differences are the numerals 12 and 2:00.
+  - Every caption word starts within 0.125 s of where the transcriber hears it.
+  - The music never covers a word.
