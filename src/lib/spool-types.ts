@@ -5,7 +5,8 @@ import type { VideoTimeline } from "./video/types";
 
 // Client-facing shapes returned by /api/documents/[id] and /api/feed.
 
-export type SegmentAudioDTO = { url?: string; duration: number; words: number[] };
+/** `pending`: a streaming reel's line whose voice hasn't landed yet (duration and words are estimates until it does). */
+export type SegmentAudioDTO = { url?: string; duration: number; words: number[]; pending?: boolean };
 
 export type ReelDTO = {
   id: string;
@@ -20,6 +21,11 @@ export type ReelDTO = {
    */
   later?: boolean;
   error?: string | null;
+  /**
+   * Reel 1 shown while its voice is still streaming in (pipeline flag stream_reel_one): playable (status "ready"), with
+   * the lines still to come marked pending in `audio`. Not ready yet for anything else (sharing, editing, progress).
+   */
+  streaming?: boolean;
   script?: ReelScript;
   audio?: Record<string, SegmentAudioDTO>;
   /** A rendered MP4 of this reel, once reels are rendered as video. Like script/audio, only sent for playable reels. */

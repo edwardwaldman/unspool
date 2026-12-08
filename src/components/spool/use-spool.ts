@@ -10,7 +10,8 @@ function settled(s: SpoolDTO) {
   if (s.status !== "ready" || !s.reels.length) return false;
   // A reel made just in time (`later`) isn't being made yet: nothing to poll for until the viewer gets near it, when
   // the player asks for it and reloads (useMakeAhead).
-  return s.reels.every((r) => r.locked || r.later || r.status === "ready" || r.status === "failed");
+  // A reel playing while its voice streams in (`streaming`) is still being made: keep polling for its next lines.
+  return s.reels.every((r) => r.locked || r.later || (r.status === "ready" && !r.streaming) || r.status === "failed");
 }
 
 /** A reel minus its signed URLs (re-signed on every fetch), so an unchanged reel compares equal across polls. */

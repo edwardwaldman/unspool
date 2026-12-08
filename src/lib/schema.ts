@@ -1030,6 +1030,13 @@ export type SegmentAudio = {
   /** Word start times as fractions of duration (0..1). */
   words: number[];
   exact?: boolean;
+  /**
+   * Saved while reel 1's voice is still streaming in (pipeline flag stream_reel_one, src/lib/reel-stream.ts): every
+   * entry of such a map carries it, so the half-voiced reel can be played before it's ready. Never on a ready reel.
+   */
+  streaming?: boolean;
+  /** Streaming only: this line's voice hasn't landed yet (no path; duration and words are estimates). */
+  pending?: boolean;
 };
 
 export type AudioMap = Record<string, SegmentAudio>;

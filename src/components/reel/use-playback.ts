@@ -25,6 +25,7 @@ import {
   voiceUnlocked,
 } from "./voice";
 import { getPrefs, rateOf, setPrefs, usePrefs } from "./prefs";
+import { awaitLine, holdBeforeNext } from "./stream-wait";
 
 export const QUIZ_WAIT_MS = 7000;
 /** Recording: how long the quiz question shows before the right answer is picked. */
@@ -150,6 +151,14 @@ type Engine = {
   /** The quiz was just answered: the explanation (this segment) starts at `explainAt`, after the answer's sound. */
   explain: number;
   explainAt: number;
+  /**
+   * Streaming reels: the segment whose voice is on its way (its line starts the moment it lands), or -1; since when the
+   * reel has been holding for a pending line (0: not holding); a segment whose wait already ran out at the end of the
+   * line before it (it isn't waited for twice).
+   */
+  awaiting: number;
+  holdSince: number;
+  waited: number;
 };
 
 function freshEngine(durations: number[]): Engine {
@@ -175,6 +184,9 @@ function freshEngine(durations: number[]): Engine {
     timed: false,
     explain: -1,
     explainAt: 0,
+    awaiting: -1,
+    holdSince: 0,
+    waited: -1,
   };
 }
 
@@ -339,6 +351,8 @@ export function usePlayback(opts: {
   );
   /** Each segment's clip URL (null: no clip, or it failed - that segment runs on the silent clock). */
   const clips = useRef<(string | null)[]>([]);
+  /** Streaming reels (stream_reel_one): segments whose voice is still on its way (the reel holds for it briefly). */
+  const pending = useRef<boolean[]>([]);
   // Each segment's speech window (record mode keeps whole clips: the recorder lays them at each segment's mark).
   const windowsMemo = useMemo(() => segments.map((s) => (record || vt ? null : speechWindow(s.speech, audio?.[s.key]))), [segments, audio, record, vt]);
   const windows = useRef(windowsMemo);
@@ -441,7 +455,10 @@ export function usePlayback(opts: {
   const latestAudio = opts.audio;
   useEffect(() => {
     const urls = segments.map((s) => (videoMode || record || silent ? null : (latestAudio?.[s.key]?.url ?? null)));
-    const first = active ? (resumeRef.current ?? 0) : 0;
+    pending.current = segments.map((s, i) => !urls[i] && !videoMode && !record && !silent && latestAudio?.[s.key]?.pending === true);
+    // Clips that land while the reel plays (a streaming reel's lines): the line it's on and the next are fetched first.
+    const e0 = engine.current;
+    const first = active ? (e0.playing ? e0.seg : (resumeRef.current ?? 0)) : 0;
     urls.forEach((u, i) => {
       if (!u) return;
       if (active) prefetchClip(u, i === first || i === first + 1 ? "high" : "low");
@@ -643,6 +660,12 @@ export function usePlayback(opts: {
       e.movedAt = performance.now();
       e.buffering = false;
       e.lineWaiting = Boolean(clips.current[i]);
+      // Streaming: this line's voice is on its way. Hold here and start it the moment it lands (unless the reel already
+      // waited for it at the end of the line before).
+      e.awaiting = !clips.current[i] && pending.current[i] && e.waited !== i ? i : -1;
+      e.holdSince = e.awaiting >= 0 ? performance.now() : 0;
+      e.waited = -1;
+      if (e.awaiting >= 0) e.lineWaiting = true;
       lineSeg.current = -1;
       if (record) recordMark(i, segments[i].key);
       if (e.playing) playClip(i);
@@ -738,6 +761,8 @@ export function usePlayback(opts: {
     }
     e.movedAt = performance.now();
     e.lastClipT = -1;
+    // Time paused doesn't count against the wait for a streaming line's voice.
+    if (e.holdSince) e.holdSince = performance.now();
     const v = vt ? videoRef.current : null;
     if (v) {
       // While the quiz waits for an answer the video stays parked at the question's end.
@@ -953,6 +978,27 @@ export function usePlayback(opts: {
         // under the ring). It used to wait for the clip's trailing silence, half a second of nothing.
         if (win && segments[e.seg].kind === "quiz" && !e.quiz.revealed && c.t >= win.said) done = true;
       } else {
+        if (e.awaiting === e.seg) {
+          // Streaming: this line's voice is on its way. Start it the moment it lands; hold (captions waiting) until then,
+          // for a few seconds at most, then carry on without it.
+          const next = awaitLine({ now, holdSince: e.holdSince, hasClip: Boolean(url), stillPending: Boolean(pending.current[e.seg]) });
+          if (next === "play") {
+            e.awaiting = -1;
+            e.holdSince = 0;
+            e.t = startOf(e.seg);
+            playClip(e.seg);
+            render();
+            return;
+          }
+          if (next === "hold") {
+            e.lineWaiting = true;
+            e.buffering = now - e.holdSince > BUFFER_CUE_MS;
+            render();
+            return;
+          }
+          e.awaiting = -1;
+          e.holdSince = 0;
+        }
         e.buffering = false;
         e.lineWaiting = false;
         // The silent clock (no clip, or it failed): to the end of the speech window when the clip had one.
@@ -966,8 +1012,23 @@ export function usePlayback(opts: {
           if (e.durations[e.seg] >= initialDurations[e.seg] * 2.5) done = true;
         }
       }
-      if (done) finishSeg();
-      else render();
+      if (done) {
+        // Streaming: the next line's voice hasn't landed yet. Hold on this line (its caption stays) until it does, for a
+        // few seconds at most; then move on and let the next line run without it. Never while the quiz waits.
+        const next = e.seg + 1;
+        const nextPending = next < segments.length && !clips.current[next] && Boolean(pending.current[next]);
+        const wait = holdBeforeNext({ now, holdSince: e.holdSince, nextPending, quizWaiting: segments[e.seg].kind === "quiz" && !e.quiz.revealed });
+        if (wait.hold) {
+          e.holdSince = wait.holdSince;
+          e.buffering = wait.buffering;
+          render();
+          return;
+        }
+        // Waited the whole time and it still hasn't landed: the next line runs without its voice (not waited for again).
+        if (nextPending && e.holdSince) e.waited = next;
+        e.holdSince = 0;
+        finishSeg();
+      } else render();
     };
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
@@ -999,7 +1060,7 @@ export function usePlayback(opts: {
       document.removeEventListener("visibilitychange", kick);
       window.removeEventListener("pageshow", kick);
     };
-  }, [active, finishSeg, initialDurations, render, segments, startSeg, vt, record, script.quiz.answer, me, interrupt, refusedFor, sayLine, silent, startOf, syncSession]);
+  }, [active, finishSeg, initialDurations, render, segments, startSeg, vt, record, script.quiz.answer, me, interrupt, refusedFor, sayLine, silent, startOf, syncSession, playClip]);
 
   // Start from the top whenever the reel snaps into view (the first time after a reload, where it was); stop when it
   // leaves.
@@ -1016,7 +1077,8 @@ export function usePlayback(opts: {
       // Never into the answer's explanation without the question: back to the quiz question.
       if (segments[from]?.kind === "explain") from = Math.max(0, segments.findIndex((s) => s.kind === "quiz"));
       if (!(from > 0 && from < segments.length) || record || silent) from = 0;
-      Object.assign(e, freshEngine(e.durations), { playing: true, seg: from, t: startOf(from), lineWaiting: Boolean(clips.current[from]), movedAt: performance.now() });
+      const awaitFirst = !clips.current[from] && Boolean(pending.current[from]);
+      Object.assign(e, freshEngine(e.durations), { playing: true, seg: from, t: startOf(from), lineWaiting: Boolean(clips.current[from]) || awaitFirst, movedAt: performance.now(), awaiting: awaitFirst ? from : -1, holdSince: awaitFirst ? performance.now() : 0 });
       if (record) recordMark(0, segments[0].key);
       if (!silent && !record && hidden()) {
         // Snapped into view in a background tab: start when the page is looked at.

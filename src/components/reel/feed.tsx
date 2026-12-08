@@ -92,7 +92,7 @@ export function SpoolMoreSheet({ spool, reel, viewer, open, onClose, onDeleted }
       onClose={onClose}
       canDelete={!spool.demo}
       sensitive={spool.sensitive}
-      editReelId={!spool.demo && reel && !reel.locked && reel.status === "ready" ? reel.id : undefined}
+      editReelId={!spool.demo && reel && !reel.locked && reel.status === "ready" && !reel.streaming ? reel.id : undefined}
       canEdit={tier === "pro" || tier === "ultra"}
       canStyle={tier === "plus" || tier === "pro" || tier === "ultra"}
       onDelete={async () => {
@@ -275,7 +275,8 @@ export function Feed({
   useMakeAhead(active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
   // Only a reel that's actually playable counts as viewed: the loading screen has the same reel id, so counting it there
   // meant the reel turning ready in place was never logged as viewed.
-  const viewedId = active?.reel && !active.reel.locked && active.reel.status === "ready" && active.reel.script ? active.reel.id : null;
+  // A reel still streaming in its voice counts once it's saved ready (only ready reels are recorded as watched).
+  const viewedId = active?.reel && !active.reel.locked && active.reel.status === "ready" && !active.reel.streaming && active.reel.script ? active.reel.id : null;
   // The loading screen turning into the reel ("loading_left" fires then too): logged so the visit log can tell a reel
   // that arrived from someone who gave up waiting.
   const wasLoading = useRef<string | null>(null);

@@ -11,14 +11,15 @@ import type { AudioMap, Plan, ReelScript } from "./schema";
 import { buildSegments } from "./segments";
 import { adminClient } from "./supabase/admin";
 import { estimateDuration, estimateWordFractions } from "./timing";
-import { seedFor, synthesizeReel, ttsProvider, voiceModelFrom } from "./tts";
+import { seedFor, synthesizeReel, ttsProvider, voiceModelFrom, type TtsResult } from "./tts";
 import { renderReelVideo, videoRenderEnabled, type ReelVideo } from "./video/reel-video";
 import { refundUnreadableUpload } from "./usage";
 import { notifyFirstReelReady } from "./ready-email";
 import { alertOnFailureStreak } from "./failure-alert";
 import { alertIfVoiceDown, fullyVoiced, kickVoiceRepair } from "./voice-repair";
 import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
-import { draftMismatch, startReelOne, type ReelOneDraft, type ReelOneVoice } from "./reel-one";
+import { draftMismatch, startReelOne, VoiceFeed, type ReelOneDraft, type ReelOneVoice, type ReelOneVoicer } from "./reel-one";
+import { ReelStream, streamingMap, streamLines } from "./reel-stream";
 import { pipelineFlags, type PipelineFlags } from "./settings";
 import { afterCheck, passed } from "./check-gate";
 
@@ -112,11 +113,13 @@ function callTiming(documentId: string, stage: string, opts: { reelId?: string; 
  * `checked` (content_check_alongside): the content check of the text the script was written from, still running when
  * the writing started. Nothing is voiced until it has passed, and nothing at all if it fails.
  */
-function prevoiceFor(documentId: string, language: string | null | undefined, flags: PipelineFlags, checked?: Promise<unknown>) {
+function prevoiceFor(documentId: string, language: string | null | undefined, flags: PipelineFlags, checked?: Promise<unknown>): ReelOneVoicer | undefined {
   if (flags.prevoice_reel_one !== true) return undefined;
   // As savePlanAndFund stores it (documents.language), which is what generateReel voices with.
   const lang = (language ?? "").trim().slice(0, 40) || null;
-  return async (script: ReelScript): Promise<ReelOneVoice | null> => {
+  // Pipeline flag stream_reel_one: each line handed on as it's made, for generateReel to save as it lands.
+  const feed = streamLinesFor(flags) ? new VoiceFeed() : undefined;
+  const voicer = async (script: ReelScript): Promise<ReelOneVoice | null> => {
     if (checked && !(await passed(checked))) return null;
     const t0 = Date.now();
     const segments = buildSegments(script);
@@ -124,10 +127,24 @@ function prevoiceFor(documentId: string, language: string | null | undefined, fl
     if (!lines.length) return null;
     const split = voiceSplit(segments, flags);
     const model = voiceModel(flags);
-    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split, ...model, log: { source: "prevoice", documentId } });
-    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}`);
+    feed?.begin(lines, lang);
+    let first = 0;
+    const streamed = feed ? { stream: true, onLine: (i: number, r: TtsResult) => ((first ||= Date.now() - t0), feed.push(i, r)) } : {};
+    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split, ...model, ...streamed, log: { source: "prevoice", documentId } });
+    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}${feed ? ` stream=1 first_line=${first}ms` : ""}`);
     return { lines, language: lang, results, ms: Date.now() - t0 };
   };
+  return Object.assign(voicer, { feed });
+}
+
+/**
+ * Pipeline flag stream_reel_one: how many of reel 1's lines must be voiced before it's shown (src/lib/reel-stream.ts),
+ * or 0 (off). Not while reels are rendered as video (the video needs every line) or while ElevenLabs isn't the voice
+ * (the other voices aren't streamed).
+ */
+function streamLinesFor(flags: PipelineFlags): number {
+  if (videoRenderEnabled() || ttsProvider() !== "elevenlabs") return 0;
+  return streamLines(flags.stream_reel_one);
 }
 
 /** The writer settings the pipeline flags ask for (lean_writer only while no video is rendered: the video reads image prompts). */
@@ -1133,7 +1150,9 @@ async function runReel(reelId: string, opts: ReelRun) {
   const runStart = new Date().toISOString();
   const { data: claimed } = await db
     .from("reels")
-    .update({ status: "generating", started_at: runStart, attempts: reel.attempts + 1, error: null })
+    // A half-voiced reel left by a run that died while its voice streamed in (stream_reel_one) is cleared, so the feed
+    // doesn't show it while this run starts over. Never an edit's (its old, finished version stays until the edit is saved).
+    .update({ status: "generating", started_at: runStart, attempts: reel.attempts + 1, error: null, ...(!edit && streamingMap(reel.audio_paths) ? { script_json: null, audio_paths: null } : {}) })
     .eq("id", reelId)
     .eq("updated_at", reel.updated_at)
     .select("id")
@@ -1236,24 +1255,65 @@ async function runReel(reelId: string, opts: ReelRun) {
     const segments = buildSegments(script);
     const clips = new Map<string, Buffer>();
     const lines = segments.map((s) => s.speech);
+    const stamp = edit ? `e${Date.now()}` : `${reel.attempts + 1}`;
+    const clipPath = (key: string) => `${reel.document_id}/${reel.index}/${key}-${stamp}.mp3`;
+    // Pipeline flag stream_reel_one: reel 1 is saved playable once its first lines are voiced, and each further line as
+    // it lands (src/lib/reel-stream.ts); the final save below then marks it ready with every line.
+    const need = firstReel ? streamLinesFor(flags) : 0;
+    const createdMs = Date.parse(doc.created_at);
+    const live = need
+      ? new ReelStream({
+          segments,
+          script,
+          pathFor: clipPath,
+          need,
+          estimate: (speech) => ({ duration: estimateDuration(speech), words: estimateWordFractions(speech) }),
+          store: {
+            upload: (path, audio) =>
+              withRetry(async () => {
+                const { error } = await db.storage.from("audio").upload(path, audio, { contentType: "audio/mpeg", upsert: true });
+                if (error) throw error;
+              }),
+            save: async (state) => {
+              // Only while this run still has the reel (a stop, or a newer run, ends the saves).
+              const { data, error } = await db.from("reels").update(state).eq("id", reelId).eq("status", "generating").eq("attempts", reel.attempts + 1).select("id").maybeSingle();
+              if (error) throw error;
+              return Boolean(data);
+            },
+          },
+          onPlayable: (n) => logTiming(doc.id, "playable", Number.isFinite(createdMs) ? Date.now() - createdMs : 0, `reel=1 lines=${n}/${segments.length} after_voice=${Date.now() - voiceStart}ms`, { reelId }),
+        })
+      : null;
     // Voiced ahead with the script (pipeline flag prevoice_reel_one): used when it's every line of this same script,
     // in this language; otherwise voiced here as usual.
+    const sameLines = (l: string[] | null | undefined, language: string | null | undefined) => Boolean(l) && language === (doc.language ?? null) && l!.length === lines.length && l!.every((x, i) => x === lines[i]);
+    // Streaming, the lines voiced ahead are saved as they land, while that voice is still being made.
+    const feed = live && used ? draft?.voiceFeed : null;
+    const unlisten = feed ? feed.listen((i, r) => sameLines(feed.lines, feed.language) && live!.push(i, r)) : null;
     const pre = used && draft?.voiced ? await draft.voiced : null;
-    const preVoiced = pre && pre.language === (doc.language ?? null) && pre.lines.length === lines.length && pre.lines.every((l, i) => l === lines[i]) && pre.results.every(Boolean) ? pre.results : null;
+    unlisten?.();
+    const preVoiced = pre && sameLines(pre.lines, pre.language) && pre.results.every(Boolean) ? pre.results : null;
     // The whole reel's voice in one go (one take where the provider allows it, or two at once: voice_split_take), then
     // each line's clip uploaded.
     // Split in two (voice_split_take) only where someone is waiting on it: reel 1. Later reels keep the single take.
     const split = preVoiced || !firstReel ? {} : voiceSplit(segments, flags);
     // Pipeline flag voice_model: every reel's voice on that ElevenLabs model (reel 1 voiced ahead used it too).
     const model = voiceModel(flags);
-    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model, log: { source: "reel", documentId: doc.id, reelId } }));
-    const stamp = edit ? `e${Date.now()}` : `${reel.attempts + 1}`;
+    const streamed = live ? { stream: true, onLine: live.push } : {};
+    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model, ...streamed, log: { source: "reel", documentId: doc.id, reelId } }));
+    // Clips already uploaded while streaming are kept as they are (they may already be playing).
+    await live?.settle();
     const entries = await mapLimit(segments, 8, async (seg, i) => {
+      const kept = live?.uploaded(i);
+      if (kept) {
+        clips.set(seg.key, kept.audio);
+        return [seg.key, { path: kept.path, duration: kept.duration, words: kept.words, exact: kept.exact }] as const;
+      }
       const tts = voiced[i];
       if (!tts) {
         return [seg.key, { duration: estimateDuration(seg.speech), words: estimateWordFractions(seg.speech) }] as const;
       }
-      const path = `${reel.document_id}/${reel.index}/${seg.key}-${stamp}.mp3`;
+      const path = clipPath(seg.key);
       // Storage sometimes times out (a 504): retry the upload rather than failing the whole reel.
       await withRetry(async () => {
         const { error } = await db.storage.from("audio").upload(path, tts.audio, { contentType: "audio/mpeg", upsert: true });
@@ -1263,7 +1323,10 @@ async function runReel(reelId: string, opts: ReelRun) {
       return [seg.key, { path, duration: tts.duration, words: tts.words, exact: tts.exact }] as const;
     });
     const audio: AudioMap = Object.fromEntries(entries);
-    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}${preVoiced ? " prevoiced=1" : pre ? " prevoice=unused" : ""}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}`, { reelId });
+    // No more saves of the reel so far: the final save is next.
+    await live?.close();
+    const streamNote = live ? ` stream=1 playable=${live.playableAt ? `${live.playableAt - voiceStart}ms lines=${live.playableLines}` : "no"}` : "";
+    if (firstReel) logTiming(doc.id, "voice", Date.now() - voiceStart, `reel=1 lines=${segments.length} voiced=${clips.size}${preVoiced ? " prevoiced=1" : pre ? " prevoice=unused" : ""}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}${streamNote}`, { reelId });
     // Every line voiced. A line missing its clip plays silent (captions only), so a reel short of any line is queued
     // for repair and counts towards the voice alert, not only a reel with no voice at all.
     const complete = segments.length > 0 && clips.size === segments.length;

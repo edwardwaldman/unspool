@@ -99,6 +99,18 @@ export type PipelineFlags = {
    */
   voice_model?: string;
   /**
+   * Reel 1 (the one being waited on) plays once its first lines are voiced instead of after its whole take: the take is
+   * read through ElevenLabs' streaming endpoint (/stream/with-timestamps, same request, voice, model, seed and
+   * characters billed), each line is cut and saved as soon as the pause after it has arrived, and the reel is shown
+   * with the lines voiced so far while the rest land (src/lib/reel-stream.ts). The player holds on a line whose voice
+   * hasn't landed yet for a few seconds, then carries on without it. A stream that breaks part-way has its remaining
+   * lines read by the ordinary take, then line by line, as before. Works with voice_split_take, voice_model and
+   * prevoice_reel_one. true = playable from the first voiced line; a number = from that many lines. Not while reels are
+   * rendered as video. Measured on the wire 2026-12-07: a v4 take's first line complete at ~2.1 s of ~11.6 s (turbo
+   * ~1.1 s), every line ahead of playback. Default off.
+   */
+  stream_reel_one?: boolean | number;
+  /**
    * The writer is told, right before it writes, that each wrong quiz option must be a mistake a real student would
    * make, and a quiz with a throwaway option ("none of the above", "I don't know") is sent back once. Default off.
    */

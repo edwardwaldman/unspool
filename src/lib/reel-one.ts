@@ -20,10 +20,44 @@ export type ReelOneDraft = {
   drop(): void;
   /** The script voiced as soon as it was written (pipeline flag prevoice_reel_one); null when not asked for. */
   voiced: Promise<ReelOneVoice | null> | null;
+  /** That voice's lines as they're made (pipeline flag stream_reel_one); null otherwise. */
+  voiceFeed: VoiceFeed | null;
 };
 
 /** A written-ahead script's voice: the lines and language it was made for, one result per line (null: that line failed). */
 export type ReelOneVoice = { lines: string[]; language: string | null; results: (TtsResult | null)[]; ms: number };
+
+/**
+ * The written-ahead voice's lines as they're made (pipeline flag stream_reel_one), so generateReel can save each one as
+ * it lands instead of waiting for the whole take. `lines` and `language` are set when voicing starts; a listener gets
+ * the lines already made at once, then each new one.
+ */
+export class VoiceFeed {
+  lines: string[] | null = null;
+  language: string | null = null;
+  private got = new Map<number, TtsResult>();
+  private listeners = new Set<(i: number, r: TtsResult) => void>();
+
+  begin(lines: string[], language: string | null) {
+    this.lines = lines;
+    this.language = language;
+  }
+
+  push = (i: number, r: TtsResult) => {
+    if (this.got.get(i) === r) return;
+    this.got.set(i, r);
+    for (const l of this.listeners) l(i, r);
+  };
+
+  listen(cb: (i: number, r: TtsResult) => void): () => void {
+    for (const [i, r] of this.got) cb(i, r);
+    this.listeners.add(cb);
+    return () => this.listeners.delete(cb);
+  }
+}
+
+/** Voices a written-ahead script; `feed` (stream_reel_one) carries its lines as they're made. */
+export type ReelOneVoicer = ((script: ReelScript) => Promise<ReelOneVoice | null>) & { feed?: VoiceFeed };
 
 export function startReelOne(input: {
   fileName: string;
@@ -44,7 +78,7 @@ export function startReelOne(input: {
   /** The writing call's requests, time and token usage. */
   report?: (r: CallReport) => void;
   /** Voice the script as soon as it's written (pipeline flag prevoice_reel_one). Never started once dropped. */
-  voice?: (script: ReelScript) => Promise<ReelOneVoice | null>;
+  voice?: ReelOneVoicer;
   /** A stand-in for tests. */
   write?: typeof writeReelScript;
 }): ReelOneDraft {
@@ -83,6 +117,7 @@ export function startReelOne(input: {
     result,
     drop: () => stop.abort(),
     voiced,
+    voiceFeed: (voice && voice.feed) || null,
   };
 }
 

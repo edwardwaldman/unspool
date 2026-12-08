@@ -54,6 +54,8 @@ export type VoiceRequestReport = {
   status: number;
   /** Length of the audio that came back, in seconds. */
   audioSeconds?: number | null;
+  /** Read through the streaming endpoint (pipeline flag stream_reel_one). */
+  stream?: boolean;
 };
 
 /** The columns migration 20261208120000_voice_usage adds; a row is saved without them until it's applied. */
@@ -73,6 +75,7 @@ export function voiceTimingRow(r: VoiceRequestReport, source: VoiceSource, log: 
     `cost=${r.billed ?? "?"}`,
     `status=${r.status}`,
     ...(r.audioSeconds ? [`audio=${r.audioSeconds.toFixed(1)}s`] : []),
+    ...(r.stream ? ["stream=1"] : []),
   ].join(" ");
   return {
     document_id: log?.documentId || null,

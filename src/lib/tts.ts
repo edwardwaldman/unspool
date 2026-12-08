@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mp3Duration } from "./mp3";
 import { bareFrames, cutTake, frameLevels, joinLines, mp3Frames, type CharAlignment } from "./take-cut";
+import { ChunkReader, StreamedTake, type StreamChunk } from "./take-stream";
 import { resolveFfmpeg } from "./video/render";
 import { estimateDuration, estimateWordFractions, splitWords } from "./timing";
 import { INWORLD_MAX_CHARS, INWORLD_URL, inworldRequestBody, parseInworld, type InworldResponse } from "./tts-inworld";
@@ -211,9 +212,10 @@ async function elevenlabsRequest(text: string, o: ElevenOpts, kind: "take" | "li
   }
 }
 
-async function elevenlabsFetch(text: string, o: ElevenOpts, model: string): Promise<Response> {
+async function elevenlabsFetch(text: string, o: ElevenOpts, model: string, stream?: { signal: AbortSignal }): Promise<Response> {
   const language_code = elevenLanguageCode(o.language, model);
-  return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(elevenVoice())}/with-timestamps?output_format=mp3_44100_128`, {
+  // The streaming endpoint takes the same request and bills the same characters; it sends the take as it's read.
+  return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(elevenVoice())}/${stream ? "stream/" : ""}with-timestamps?output_format=mp3_44100_128`, {
     method: "POST",
     headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY!, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -227,8 +229,58 @@ async function elevenlabsFetch(text: string, o: ElevenOpts, model: string): Prom
       ...(o.previous ? { previous_text: unbracket(o.previous) } : {}),
       ...(o.next ? { next_text: unbracket(o.next) } : {}),
     }),
-    signal: AbortSignal.timeout(o.timeoutMs ?? 60_000),
+    signal: stream ? AbortSignal.any([stream.signal, AbortSignal.timeout(o.timeoutMs ?? 60_000)]) : AbortSignal.timeout(o.timeoutMs ?? 60_000),
   });
+}
+
+/** A streamed take that has sent nothing for this long has stalled: it's given up (its remaining lines are read again). */
+const STREAM_IDLE_MS = 10_000;
+
+/**
+ * One ElevenLabs take through the streaming endpoint (pipeline flag stream_reel_one): each object of the stream is
+ * handed to `onChunk` as it arrives. Saved as a pipeline_timings row like every request (its note says stream=1).
+ */
+async function elevenlabsStreamRequest(text: string, o: ElevenOpts, onChunk: (c: StreamChunk) => void): Promise<void> {
+  const model = o.model || elevenModel();
+  const t0 = Date.now();
+  let status = 0;
+  let billed: number | null = null;
+  let audioBytes = 0;
+  let complete = false;
+  const idle = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const awake = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => idle.abort(new Error("ElevenLabs stream stalled (timeout)")), STREAM_IDLE_MS);
+  };
+  try {
+    awake();
+    const res = await elevenlabsFetch(text, o, model, { signal: idle.signal });
+    status = res.status;
+    billed = characterCost(res.headers.get("character-cost"));
+    if (!res.ok) throw new Error(`ElevenLabs TTS failed (${res.status}): ${(await res.text()).slice(0, 200)}`);
+    if (!res.body) throw new Error("ElevenLabs stream came back without a body");
+    const reader = res.body.getReader();
+    const chunks = new ChunkReader();
+    const take = (c: StreamChunk) => {
+      if (c.audio_base64) audioBytes += Math.floor((c.audio_base64.length * 3) / 4);
+      onChunk(c);
+    };
+    for (;;) {
+      awake();
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (value) chunks.push(value).forEach(take);
+    }
+    chunks.end().forEach(take);
+    complete = true;
+  } finally {
+    clearTimeout(timer);
+    // The audio's length from its size at 128 kbps (only for the row: the take's own frames are counted when it's cut).
+    const audioSeconds = complete && audioBytes > 0 ? (audioBytes * 8) / 128_000 : null;
+    const ok = status >= 200 && status < 300 && audioSeconds !== null;
+    logVoiceRequest({ provider: "elevenlabs", model, kind: "take", characters: text.length, billed, ms: Date.now() - t0, ok, status, audioSeconds, stream: true }, o.log);
+  }
 }
 
 /**
@@ -275,6 +327,73 @@ async function elevenlabsSpeech(text: string, o: ElevenOpts = {}): Promise<TtsRe
     }
   }
   return { audio, duration: mp3Duration(audio) ?? estimateDuration(text), words: estimateWordFractions(text), exact: false };
+}
+
+/** A streamed take that broke part-way: `voiced` lines (from the first) were already handed over, the rest weren't. */
+class TakeBroke extends Error {
+  readonly reason: Error;
+  readonly voiced: number;
+  constructor(reason: Error, voiced: number) {
+    super(reason.message);
+    this.name = reason.name;
+    this.reason = reason;
+    this.voiced = voiced;
+  }
+}
+
+/**
+ * The whole reel in one ElevenLabs take read through the streaming endpoint (pipeline flag stream_reel_one): each line is
+ * cut and handed to `onLine` as soon as the pause after it has arrived (src/lib/take-stream.ts), the last one when the
+ * take ends. Resolves with every line's clip; a take that breaks part-way rejects with TakeBroke.
+ */
+async function elevenlabsTakeStreamed(lines: string[], o: ElevenOpts, onLine: (i: number, r: TtsResult) => void): Promise<TtsResult[]> {
+  const { text, ranges } = joinLines(lines.map(unbracket));
+  if (text.length > 5000) throw new Error("take too long for one request");
+  const take = new StreamedTake(text, ranges);
+  const out: TtsResult[] = [];
+  let cut = 0;
+  /** Cutting line by line stopped (timings that don't fit a prefix): the rest come from the whole take at the end. */
+  let wholeOnly = false;
+  let working: Promise<void> = Promise.resolve();
+  const cutReady = async () => {
+    if (wholeOnly) return;
+    // The take as it is now: chunks that arrive while it's measured don't change what's cut.
+    const now = take.snapshot();
+    const ready = Math.min(now.cuttable(), lines.length - 1);
+    if (ready <= cut) return;
+    try {
+      const levels = await takeLevels(now.mp3());
+      for (; cut < ready; cut++) {
+        const c = now.cutLine(cut, { levels });
+        out[cut] = { audio: c.audio, duration: c.duration, words: c.words, exact: true };
+        onLine(cut, out[cut]);
+      }
+    } catch (err) {
+      wholeOnly = true;
+      console.warn("[tts] couldn't cut the streamed take line by line, waiting for all of it", (err as Error).message?.slice(0, 200));
+    }
+  };
+  try {
+    await elevenlabsStreamRequest(text, { ...o, timeoutMs: 120_000 }, (chunk) => {
+      take.add(chunk);
+      working = working.then(cutReady);
+    });
+  } catch (err) {
+    await working;
+    throw new TakeBroke(err as Error, cut);
+  }
+  await working;
+  try {
+    if (!take.alignment().characters.length) throw new Error("take came back without timings");
+    const all = take.cutAll({ levels: await takeLevels(take.mp3()) });
+    for (let k = cut; k < lines.length; k++) {
+      out[k] = { audio: all[k].audio, duration: all[k].duration, words: all[k].words, exact: true };
+      onLine(k, out[k]);
+    }
+  } catch (err) {
+    throw new TakeBroke(err as Error, cut);
+  }
+  return out;
 }
 
 /** The whole reel in one ElevenLabs take, cut into one clip per line at the pauses between them. */
@@ -416,31 +535,51 @@ export async function synthesize(text: string, log?: VoiceLog): Promise<TtsResul
  *
  * `log`: what the voice is for (source "reel" unless said: "prevoice", "repair"...) and its document and reel, saved
  * with each paid request. An owner test-mode document's requests are saved as "test".
+ *
+ * `onLine` is told each line's clip as soon as it's made (by any voice), once per line. `stream` (pipeline flag
+ * stream_reel_one): ElevenLabs takes are read through the streaming endpoint, so lines are told as the take is read
+ * instead of all at its end; a take that breaks part-way has its remaining lines read by the ordinary take (reading on
+ * from the lines already heard), then line by line as before.
  */
-export async function synthesizeReel(lines: string[], opts: { language?: string | null; seed?: number; split?: number; model?: string; log?: VoiceLog } = {}): Promise<(TtsResult | null)[]> {
+export async function synthesizeReel(
+  lines: string[],
+  opts: { language?: string | null; seed?: number; split?: number; model?: string; log?: VoiceLog; stream?: boolean; onLine?: (i: number, r: TtsResult) => void } = {},
+): Promise<(TtsResult | null)[]> {
   const out: (TtsResult | null)[] = lines.map(() => null);
   const provider = ttsProvider();
   if (provider === "none" || !lines.length) return out;
   const missing = () => out.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
-  const { split, ...voice } = opts;
+  const { split, stream, onLine, ...voice } = opts;
   const order = voiceOrder(provider);
   // Pipeline flag voice_split_take: the line the second take starts at (a line inside the reel, or no split).
   const at = typeof split === "number" && Number.isInteger(split) && split >= 1 && split < lines.length ? split : 0;
+  /** A line's clip, kept and told to onLine (once: a streamed line comes back again with its whole take). */
+  const put = (i: number, r: TtsResult | null) => {
+    if (out[i] === r) return;
+    out[i] = r;
+    if (r && onLine) {
+      try {
+        onLine(i, r);
+      } catch (err) {
+        console.error("[tts] onLine failed", (err as Error).message?.slice(0, 200));
+      }
+    }
+  };
 
   const elevenLines = async () => {
     await mapLimit(missing(), 3, async (i) => {
-      out[i] = await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1], next: lines[i + 1] }));
+      put(i, await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1], next: lines[i + 1] })));
     });
   };
   const openaiLines = async () => {
     // A reel is about 9 to 12 lines: all of them at once, not in two rounds.
     await mapLimit(missing(), 12, async (i) => {
-      out[i] = await once("openai", () => openaiSpeech(lines[i]));
+      put(i, await once("openai", () => openaiSpeech(lines[i])));
     });
   };
   const inworldLines = async () => {
     await mapLimit(missing(), 4, async (i) => {
-      out[i] = await once("inworld", () => inworldSpeech(lines[i], { language: voice.language, previous: lines[i - 1], log: voice.log }));
+      put(i, await once("inworld", () => inworldSpeech(lines[i], { language: voice.language, previous: lines[i - 1], log: voice.log })));
     });
   };
   /** The providers after `from` in the voice order, each for the lines still missing. */
@@ -453,24 +592,41 @@ export async function synthesizeReel(lines: string[], opts: { language?: string 
 
   if (provider === "elevenlabs") {
     let skipEleven = false;
-    const takeOf = (part: string[], o: ElevenOpts) =>
+    const plainTake = (part: string[], o: ElevenOpts) =>
       elevenlabsTake(part, o).catch(async (err: Error) => {
         if (!retryable(err)) throw err;
         await new Promise((r) => setTimeout(r, 1500));
         return elevenlabsTake(part, o);
       });
+    /** `part` (the lines from `base` on) in one take: streamed when asked, each line kept as it lands. */
+    const takeOf = async (part: string[], o: ElevenOpts, base: number): Promise<TtsResult[]> => {
+      if (!stream) return plainTake(part, o);
+      try {
+        return await elevenlabsTakeStreamed(part, o, (k, r) => put(base + k, r));
+      } catch (err) {
+        const broke = err instanceof TakeBroke ? err : null;
+        const reason = broke?.reason ?? (err as Error);
+        if (accountProblem(reason)) throw reason;
+        const from = broke?.voiced ?? 0;
+        console.warn(`[tts] streamed take broke after ${from} of ${part.length} lines, reading the rest in an ordinary take`, reason.message?.slice(0, 200));
+        // The rest read on from what was already heard (and into whatever follows this part).
+        const heard = [o.previous, from ? joinLines(part.slice(0, from)).text : ""].filter(Boolean).join("\n\n");
+        const rest = await plainTake(part.slice(from), { ...o, ...(heard ? { previous: heard } : {}) });
+        return [...part.slice(0, from).map((_, k) => out[base + k]!), ...rest];
+      }
+    };
     try {
       if (at) {
         // Two takes at once, each reading on from (or into) the other half's text; a half that fails leaves its lines
         // to the line-by-line fallback below, as a failed whole take does.
         const [first, second] = [lines.slice(0, at), lines.slice(at)];
-        const halves = await Promise.allSettled([takeOf(first, { ...voice, next: joinLines(second).text }), takeOf(second, { ...voice, previous: joinLines(first).text })]);
-        halves.forEach((h, k) => h.status === "fulfilled" && h.value.forEach((r, i) => (out[(k ? at : 0) + i] = r)));
+        const halves = await Promise.allSettled([takeOf(first, { ...voice, next: joinLines(second).text }, 0), takeOf(second, { ...voice, previous: joinLines(first).text }, at)]);
+        halves.forEach((h, k) => h.status === "fulfilled" && h.value.forEach((r, i) => put((k ? at : 0) + i, r)));
         const failed = halves.find((h) => h.status === "rejected");
         if (failed) throw (failed as PromiseRejectedResult).reason;
       } else {
-        const take = await takeOf(lines, voice);
-        take.forEach((r, i) => (out[i] = r));
+        const take = await takeOf(lines, voice, 0);
+        take.forEach((r, i) => put(i, r));
       }
     } catch (err) {
       lastTtsError = `elevenlabs: ${(err as Error).message?.slice(0, 300) ?? ""}`;

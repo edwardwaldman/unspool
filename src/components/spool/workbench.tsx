@@ -806,7 +806,7 @@ export function Workbench({
       {/* Right: details for the active reel (wide desktops) */}
       <aside className="hidden w-[360px] shrink-0 overflow-y-auto border-l border-line p-5 xl:block">
         <Details spool={spool} reel={reel} viewer={viewer} onUnlock={() => setPaywall(true)} onRetry={() => onRetry?.(spool)} />
-        {spool && reel && viewer?.signedIn && !spool.demo && !reel.locked && reel.status === "ready" && (
+        {spool && reel && viewer?.signedIn && !spool.demo && !reel.locked && reel.status === "ready" && !reel.streaming && (
           <SharedLinks key={`${reel.id}-${shareRev}`} reelId={reel.id} onShare={() => setShareOpen(true)} />
         )}
       </aside>

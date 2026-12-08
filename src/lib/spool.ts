@@ -7,6 +7,7 @@ import { styleForViewer } from "./studio";
 import type { ReelDTO, SpoolDTO } from "./spool-types";
 import { adminClient } from "./supabase/admin";
 import { removeDownloads } from "./reel-download";
+import { streamingMap } from "./reel-stream";
 import { refundUnreadableUpload } from "./usage";
 import { VIDEO_BUCKET } from "./video/types";
 import type { Viewer } from "./viewer";
@@ -93,8 +94,11 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
   if (opts.heal) await healIfStuck(doc, rows, playable);
 
   const visible = rows.filter((r) => r.index <= playable);
+  // Reel 1 whose voice is still streaming in (pipeline flag stream_reel_one, src/lib/reel-stream.ts): playable with the
+  // lines voiced so far, the rest marked pending until they land.
+  const live = (r: ReelLite) => r.status === "generating" && Boolean(r.script_json) && streamingMap(r.audio_paths);
   const paths = visible.flatMap((r) =>
-    r.status === "ready" ? Object.values(r.audio_paths ?? {}).flatMap((a) => (a.path ? [a.path] : [])) : [],
+    r.status === "ready" || live(r) ? Object.values(r.audio_paths ?? {}).flatMap((a) => (a.path ? [a.path] : [])) : [],
   );
   const urls = new Map<string, string>();
   if (paths.length) {
@@ -114,13 +118,15 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
     // A playable reel still pending in a settled document waits for the viewer to get closer (just-in-time reels).
     const later = !locked && r.status === "pending" && doc.status === "ready";
     const base: ReelDTO = { id: r.id, index: r.index, title: r.title, hook: r.hook, status: r.status, locked, ...(later ? { later: true } : {}), error: r.error };
-    if (locked || r.status !== "ready" || !r.script_json) return base;
+    const streaming = !locked && live(r);
+    if (locked || (r.status !== "ready" && !streaming) || !r.script_json) return base;
     const audio = Object.fromEntries(
       Object.entries(r.audio_paths ?? {}).map(([k, a]) => [
         k,
-        { url: a.path ? urls.get(a.path) : undefined, duration: a.duration, words: a.words },
+        { url: a.path ? urls.get(a.path) : undefined, duration: a.duration, words: a.words, ...(streaming && a.pending ? { pending: true } : {}) },
       ]),
     );
+    if (streaming) return { ...base, status: "ready", streaming: true, script: r.script_json, audio };
     const videoUrl = r.video_path ? videoUrls.get(r.video_path) : undefined;
     return { ...base, script: r.script_json, audio, ...(videoUrl && r.video_meta ? { videoUrl, video: r.video_meta } : {}) };
   });
