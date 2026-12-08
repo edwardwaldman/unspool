@@ -1735,15 +1735,14 @@
    "size": "1080x1920",
    "caption_short_form": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era. unspool.cc",
    "caption_instagram": "2 a.m., 3 chapters behind... then you take a picture of your notes and turn it into reels and quizzes. valedictorian era 🎓 unspool.cc (link in bio). your first reel is free.",
-   "eligible": false,
-   "excluded_reason": "waiting for the owner to watch it before it posts (2026-12-08)",
+   "eligible": true,
    "format": "story-series",
    "format_why": "standalone story: a grey, stressed first half that flips at the switch into a bright, happy second half, in the format of an owner-supplied reference reel (format only)",
    "series": null,
    "voice": "none",
    "voice_why": "owner 2026-12-08: \"No voice over louder music way louder\", then \"have it only last the duration of the audio\". No voiceover; the reel's song alone at full level (-10.6 LUFS), 14.37 s, exactly where the reel's song stops. Grey half captioned \"things don't have to be the same.\" throughout (owner's words); the snap line is on screen at the switch",
    "says_snap_line": false,
-   "says_snap_line_note": "no voiceover at the owner's request (2026-12-08), so the line is not spoken; it is on screen: \"snap your notes.\" then \"Unspool turns them into reels + quizzes.\" over the page-to-reels insert",
+   "says_snap_line_note": "no voiceover at the owner's request (2026-12-08), so the line is not spoken; it is on screen: \"snap your notes.\" then the snap-a-page animation (phone snaps a page) with \"Unspool turns it into reels + quizzes.\"",
    "topic_tags": [
     "school",
     "studying",
@@ -1757,7 +1756,12 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "no voice in this cut; the narrated cut (file_song_with_voice) uses an ElevenLabs take (brand/ads/two-am)",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI video of fictional people (Veo 3.1 through ElevenLabs): needs the AI label on every platform"
+   "ai_generated_why": "realistic AI video of fictional people (Veo 3.1 through ElevenLabs): needs the AI label on every platform",
+   "owner_approved_as_is": {
+    "date": "2026-12-08",
+    "quote": "Show the snap a page animation instead quickly and it's ready for posting",
+    "note": "approved with no voiceover; the snap line is on screen, not spoken"
+   }
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",

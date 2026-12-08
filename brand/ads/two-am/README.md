@@ -17,11 +17,11 @@ brand/ads/two-am/build-short.py`:
 |---|---|---|
 | 0-6.93 | G1, G2, G3 (grey) | "things don't have to be the same." throughout |
 | 6.93-8.37 | G4: the phone flash on the song's drop | "snap your notes." |
-| 8.37-9.81 | snap-a-page insert: page -> reels fan out | "Unspool turns them into reels + quizzes." |
+| 8.37-9.81 | the snap-a-page animation, 1.74x (phone frames the page, shutter, photo) | "Unspool turns it into reels + quizzes." |
 | 9.81-13.18 | 10 min a day, A+, valedictorian, parents (cuts on the beat) | - |
 | 13.18-14.37 | friends | "unspool.cc" |
 
-No voiceover. The song plays from its first frame to where the reel stops it (after 14.37 s the reel has only
+Approved for posting by the owner on 2026-12-08 ("it's ready for posting"; ads.json `owner_approved_as_is`). No voiceover. The song plays from its first frame to where the reel stops it (after 14.37 s the reel has only
 Instagram's outro sound), at -10.6 LUFS.
 
 ## No voiceover, long cut

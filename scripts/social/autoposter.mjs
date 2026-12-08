@@ -764,6 +764,9 @@ const VOICELESS = new Set(["none", "demo_only"]);
 // The owner, 2026-12-06: "make sure to use eleven labs" (the Kokoro voices sounded choppy). Ads whose voice_engine in
 // ads.json is not ElevenLabs are held until they are re-voiced (brand/ads/tools/take.py), and so are their variants.
 const notElevenLabs = (a) => ["kokoro", "unknown"].includes(a.voice_engine);
+// The voice and snap-line rules (both above and in cmdPlan) are the owner's, so the owner can pass one ad as it is:
+// ads.json owner_approved_as_is {date, quote} (only ever set from the owner's own words, never by the agent alone).
+const voiceRulesOk = (a) => (!VOICELESS.has(a.voice) && a.says_snap_line === true) || Boolean(a.owner_approved_as_is?.quote);
 // New trend ads (social/trend-ads.json) only post once approved: the first batch needs the owner's "approve"; after a
 // batch has been approved (first_batch_approved), later ads that pass the checklist may post (owner, 2026-12-06).
 function trendAdOk(tj, t) {
@@ -780,7 +783,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
   // Owner rule (2026-12-08, "MUST ALWAYS HAVE THAT ... PUT IT IN THE STORY"): every ad says Unspool and "take a picture
   // of your notes and turn it into reels and quizzes" inside the story. Only ads checked for it (ads.json
   // says_snap_line: true, set after reading the final transcript) are planned.
-  const ads = allAds.filter((a) => !VOICELESS.has(a.voice) && !notElevenLabs(a) && !held.has(a.id) && a.says_snap_line === true);
+  const ads = allAds.filter((a) => voiceRulesOk(a) && !notElevenLabs(a) && !held.has(a.id));
   const cfg = log.config;
   const date = opts.date || args.date || tzParts(new Date()).date;
   const only = opts.platforms || (args.platforms ? String(args.platforms).split(",") : null);
@@ -1435,7 +1438,7 @@ function runway(log, ads) {
   const rk = readJson(RANKING, null);
   const retired = new Set((rk?.tested || []).filter((r) => r.tier === "retired").map((r) => r.ad));
   const holds = new Set((log.config.hold_ads || []).map((h) => h.ad));
-  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !holds.has(a.id) && !VOICELESS.has(a.voice) && !notElevenLabs(a) && a.says_snap_line === true);
+  const usable = ads.filter((a) => a.eligible && !retired.has(a.id) && !holds.has(a.id) && voiceRulesOk(a) && !notElevenLabs(a));
   const vs = (readJson(VARIANTS, { variants: [] }).variants || []).filter((v) => ["ready", "winner"].includes(v.status) && v.verified?.ok);
   const out = {};
   for (const [pl, pc] of Object.entries(log.config.platforms)) {

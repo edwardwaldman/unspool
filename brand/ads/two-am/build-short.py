@@ -21,7 +21,8 @@ SHOTS = [  # (source, in-point s, start, end, grade, caption "line1|line2", capt
     ("G2.mp4", 2.0, b(-9), b(-4), "before", GREY, 1080),
     ("G3.mp4", 3.4, b(-4), b(0),  "before", GREY, 1080),
     ("G4.mp4", 4.85, b(0), b(3),  "turn",   "snap your notes.|", 1080),
-    ("SNAP",   3.7, b(3),  b(6),  "none",   "Unspool turns them|into reels + quizzes.", 1180),
+    # the snap-a-page animation (phone frames the page, shutter, photo) from 0.4-2.9 s, played 1.74x to fit 3 beats
+    ("SNAP",   0.4, b(3),  b(6),  "none",   "Unspool turns it into|reels + quizzes.", 1590, 2.5),
     ("G5.mp4", 3.6, b(6),  b(8),  "after",  "|", 0),
     ("G6.mp4", 3.6, b(8),  b(9),  "after",  "|", 0),
     ("G8.mp4", 2.0, b(9),  b(11), "after",  "|", 0),
@@ -41,9 +42,10 @@ def cap(text, cid, y):
     return ",".join(f) or "null"
 # Lengths are rounded to whole frames from the absolute times, so the cuts never drift off the beat.
 fr = lambda t: round(t * 30)
-for k, (src, inp, a, z, grade, text, y) in enumerate(SHOTS):
+for k, (src, inp, a, z, grade, text, y, *span) in enumerate(SHOTS):
     n = fr(z) - fr(a); path = SNAP if src == "SNAP" else f"{D}/clips/{src}"
-    vf = f"{V},{GRADE[grade]},{cap(text, k, y)},format=yuv420p"
+    speed = f"setpts=PTS*{(z - a) / span[0]:.4f}," if span else ""     # span: seconds of source squeezed into the slot
+    vf = f"{speed}{V},{GRADE[grade]},{cap(text, k, y)},format=yuv420p"
     run("ffmpeg", "-v", "error", "-y", "-ss", f"{inp}", "-i", path, "-frames:v", str(n), "-vf", vf, "-an",
         "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-r", "30", f"{W}/v{k:02d}.mp4")
 open(f"{W}/list.txt", "w").write("".join(f"file 'v{i:02d}.mp4'\n" for i in range(len(SHOTS))))
