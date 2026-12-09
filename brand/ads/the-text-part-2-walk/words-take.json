@@ -1,0 +1,942 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke \u2014 Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 823,
+ "made_at": "2026-12-09T01:22:35+00:00",
+ "text": "Most of you said: walk past them. So you walk right past their table. You don't even look. But you see it anyway. She's wearing your hoodie, the one you gave her on your anniversary. And open on their table: your notes. The notes Jake begged you for, because he'd \"fail without them.\" Then your phone buzzes. The group chat. \"Wait... you didn't know?\" Everyone knew. For weeks. And the final is tomorrow. So at midnight, you take a picture of the notes you still have, and Unspool turns them into reels and quizzes. You don't need his help. You don't need anyone. Then at two a.m., she posts a story: the two of them, smiling, with your notes. The caption: \"Thank God for Jake. He saved my grade.\" Then Jake texts you: \"lol you up? can I borrow your notes for the next unit too?\" Do you give Jake the notes... or walk away?",
+ "words": [
+  {
+   "text": "Most",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 0.32,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "said:",
+   "start": 0.72,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "walk",
+   "start": 1.28,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "past",
+   "start": 1.6,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "them.",
+   "start": 2.0,
+   "end": 2.44,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 2.64,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 2.8,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "walk",
+   "start": 3.0,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "right",
+   "start": 3.28,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "past",
+   "start": 3.6,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "their",
+   "start": 3.84,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "table.",
+   "start": 4.0,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 4.72,
+   "end": 4.8,
+   "type": "word"
+  },
+  {
+   "text": "don't",
+   "start": 4.84,
+   "end": 4.92,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 4.96,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "look.",
+   "start": 5.28,
+   "end": 5.8,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 6.0,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 6.24,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "see",
+   "start": 6.4,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 6.52,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "anyway.",
+   "start": 6.64,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "She's",
+   "start": 7.52,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "wearing",
+   "start": 7.72,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 8.08,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "hoodie,",
+   "start": 8.24,
+   "end": 8.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 8.84,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 8.96,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 9.12,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "gave",
+   "start": 9.253,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 9.44,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 9.56,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 9.68,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "anniversary.",
+   "start": 9.84,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 11.08,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "open",
+   "start": 11.6,
+   "end": 11.84,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 11.88,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "their",
+   "start": 12.0,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "table:",
+   "start": 12.36,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 12.96,
+   "end": 13.04,
+   "type": "word"
+  },
+  {
+   "text": "notes.",
+   "start": 13.12,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 13.96,
+   "end": 14.0,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 14.08,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 14.4,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "begged",
+   "start": 14.8,
+   "end": 15.04,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 15.12,
+   "end": 15.2,
+   "type": "word"
+  },
+  {
+   "text": "for,",
+   "start": 15.32,
+   "end": 15.52,
+   "type": "word"
+  },
+  {
+   "text": "because",
+   "start": 15.68,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "he'd",
+   "start": 15.88,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "\"fail",
+   "start": 16.427,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "without",
+   "start": 16.84,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "them.\"",
+   "start": 17.16,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 17.84,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 18.08,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "phone",
+   "start": 18.24,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "buzzes.",
+   "start": 18.48,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 19.32,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "group",
+   "start": 19.48,
+   "end": 19.6,
+   "type": "word"
+  },
+  {
+   "text": "chat.",
+   "start": 19.68,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "\"Wait...",
+   "start": 20.507,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 21.16,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "didn't",
+   "start": 21.28,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "know?\"",
+   "start": 21.6,
+   "end": 22.32,
+   "type": "word"
+  },
+  {
+   "text": "Everyone",
+   "start": 22.4,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "knew.",
+   "start": 22.96,
+   "end": 23.44,
+   "type": "word"
+  },
+  {
+   "text": "For",
+   "start": 23.48,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "weeks.",
+   "start": 23.68,
+   "end": 24.4,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 24.44,
+   "end": 24.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 24.56,
+   "end": 24.64,
+   "type": "word"
+  },
+  {
+   "text": "final",
+   "start": 24.8,
+   "end": 24.96,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 25.04,
+   "end": 25.12,
+   "type": "word"
+  },
+  {
+   "text": "tomorrow.",
+   "start": 25.24,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 26.16,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 26.32,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "midnight,",
+   "start": 26.52,
+   "end": 26.96,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 27.04,
+   "end": 27.12,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 27.2,
+   "end": 27.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 27.32,
+   "end": 27.36,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 27.52,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 27.72,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 27.84,
+   "end": 27.88,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 27.92,
+   "end": 28.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 28.24,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 28.44,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "have,",
+   "start": 28.64,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 29.16,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 29.36,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 30.04,
+   "end": 30.2,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 30.24,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 30.44,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 30.64,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.12,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 31.28,
+   "end": 32.08,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 32.12,
+   "end": 32.16,
+   "type": "word"
+  },
+  {
+   "text": "don't",
+   "start": 32.24,
+   "end": 32.4,
+   "type": "word"
+  },
+  {
+   "text": "need",
+   "start": 32.48,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 32.64,
+   "end": 32.72,
+   "type": "word"
+  },
+  {
+   "text": "help.",
+   "start": 32.8,
+   "end": 33.36,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 33.4,
+   "end": 33.44,
+   "type": "word"
+  },
+  {
+   "text": "don't",
+   "start": 33.48,
+   "end": 33.6,
+   "type": "word"
+  },
+  {
+   "text": "need",
+   "start": 33.72,
+   "end": 33.84,
+   "type": "word"
+  },
+  {
+   "text": "anyone.",
+   "start": 34.0,
+   "end": 34.8,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 35.0,
+   "end": 35.2,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 35.28,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 35.44,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "a.m.,",
+   "start": 35.6,
+   "end": 36.08,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 36.16,
+   "end": 36.24,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 36.32,
+   "end": 36.56,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 36.64,
+   "end": 36.72,
+   "type": "word"
+  },
+  {
+   "text": "story:",
+   "start": 36.92,
+   "end": 37.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 37.52,
+   "end": 37.6,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 37.68,
+   "end": 37.76,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 37.84,
+   "end": 37.92,
+   "type": "word"
+  },
+  {
+   "text": "them,",
+   "start": 38.04,
+   "end": 38.32,
+   "type": "word"
+  },
+  {
+   "text": "smiling,",
+   "start": 38.4,
+   "end": 39.04,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 39.12,
+   "end": 39.2,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 39.32,
+   "end": 39.44,
+   "type": "word"
+  },
+  {
+   "text": "notes.",
+   "start": 39.52,
+   "end": 40.24,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 40.28,
+   "end": 40.32,
+   "type": "word"
+  },
+  {
+   "text": "caption:",
+   "start": 40.4,
+   "end": 41.2,
+   "type": "word"
+  },
+  {
+   "text": "\"Thank",
+   "start": 41.28,
+   "end": 41.6,
+   "type": "word"
+  },
+  {
+   "text": "God",
+   "start": 41.68,
+   "end": 41.92,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 42.0,
+   "end": 42.08,
+   "type": "word"
+  },
+  {
+   "text": "Jake.",
+   "start": 42.16,
+   "end": 42.64,
+   "type": "word"
+  },
+  {
+   "text": "He",
+   "start": 42.72,
+   "end": 42.8,
+   "type": "word"
+  },
+  {
+   "text": "saved",
+   "start": 42.88,
+   "end": 43.12,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 43.2,
+   "end": 43.28,
+   "type": "word"
+  },
+  {
+   "text": "grade.\"",
+   "start": 43.48,
+   "end": 44.16,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 44.24,
+   "end": 44.48,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 44.56,
+   "end": 44.8,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 44.88,
+   "end": 45.2,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 45.28,
+   "end": 45.76,
+   "type": "word"
+  },
+  {
+   "text": "\"lol",
+   "start": 45.84,
+   "end": 46.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 46.48,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "up?",
+   "start": 46.64,
+   "end": 47.12,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 47.2,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 47.32,
+   "end": 47.36,
+   "type": "word"
+  },
+  {
+   "text": "borrow",
+   "start": 47.44,
+   "end": 47.6,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 47.68,
+   "end": 47.76,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 47.84,
+   "end": 47.92,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 48.0,
+   "end": 48.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 48.12,
+   "end": 48.16,
+   "type": "word"
+  },
+  {
+   "text": "next",
+   "start": 48.24,
+   "end": 48.4,
+   "type": "word"
+  },
+  {
+   "text": "unit",
+   "start": 48.48,
+   "end": 48.72,
+   "type": "word"
+  },
+  {
+   "text": "too?\"",
+   "start": 48.84,
+   "end": 49.44,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 49.48,
+   "end": 49.52,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 49.6,
+   "end": 49.68,
+   "type": "word"
+  },
+  {
+   "text": "give",
+   "start": 49.76,
+   "end": 49.92,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 50.0,
+   "end": 50.16,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 50.24,
+   "end": 50.28,
+   "type": "word"
+  },
+  {
+   "text": "notes...",
+   "start": 50.32,
+   "end": 51.2,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 51.24,
+   "end": 51.28,
+   "type": "word"
+  },
+  {
+   "text": "walk",
+   "start": 51.36,
+   "end": 51.52,
+   "type": "word"
+  },
+  {
+   "text": "away?",
+   "start": 51.6,
+   "end": 52.16,
+   "type": "word"
+  }
+ ]
+}
