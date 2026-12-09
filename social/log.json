@@ -86,7 +86,7 @@
     "max_per_day": 5,
     "target_per_day": 5,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-08T21:52:32.349Z",
+    "link_checked_at": "2026-12-09T03:13:50.224Z",
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -10291,10 +10291,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-06T07:46:25.484Z",
-   "command": "ignore"
-  },
-  {
    "at": "2026-12-06T07:46:25.580Z",
    "command": "ignore"
   },
@@ -11089,6 +11085,10 @@
   {
    "at": "2026-12-09T02:48:05.569Z",
    "command": "reply"
+  },
+  {
+   "at": "2026-12-09T03:13:48.618Z",
+   "command": "status"
   }
  ],
  "manual_matches": {
