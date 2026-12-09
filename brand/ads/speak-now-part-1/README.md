@@ -62,7 +62,7 @@ ends on the sign "Made with UNSPOOL.CC · take a picture → reels + quizzes" (r
 On screen only:
 - Tags: "2:50 PM · CEREMONY AT 3:00", "THE BACK HALLWAY", "LAST NIGHT · 11:40 PM", "NOW · 2:50 PM", "TELL HIM? 😬",
   "OR SAY NOTHING? 🤐", "SECURITY OFFICE · 2:56 PM", "3:00 PM".
-- Name tags: "NATE · YOUR BEST FRIEND", "YOU", "SIENNA · THE BRIDE", "COLE · NATE'S BROTHER", "SIENNA", "COLE",
+- Name tags: "NATE · YOUR BEST FRIEND", "YOU", "SIENNA · THE BRIDE", "COLE · NATE'S BROTHER", "COLE",
   "GUS · SECURITY".
 - The phone: a lock screen "Saturday, December 12 · 2:48" with "BIO FINAL · Monday · 8:00 AM" and "UNSPOOL · quiz
   ready"; the snap-a-page beat; the quiz; later the phone recording the monitor ("REC 0:0x"), "Video saved ✓" and the
@@ -200,6 +200,44 @@ node brand/ads/tools/render-fresh.mjs $D 6 --gl      # frames/ (1774)
 bash brand/ads/tools/encode.sh $D speak-now-part-1   # brand/social/unspool-ad-speak-now-part-1.mp4 + the full-frame copy
 ```
 
-## Checks
+## Checks (on the final file `brand/social/unspool-ad-speak-now-part-1.mp4`)
 
-CHECKS_PLACEHOLDER
+- **File:** 59.105 s, 720x1280, 30 fps (1773 frames), H.264 + AAC, 13.0 MB (13,035,674 bytes). The full-frame copy is
+  `brand/social/full-frame/unspool-ad-speak-now-part-1.mp4` (18,054,019 bytes).
+- **Loudness:** −14.2 LUFS integrated, true peak −2.7 dBFS, LRA 2.5 LU. Measured with ffmpeg ebur128 on the encoded mp4
+  (target −14, peak about −3).
+- **Frames looked at:**
+  - Every ~1.5 s across the whole render, plus the shot changes in previews.
+  - Fixed in previews, before the final render:
+    - guests too close to the camera in the opening wide, so the rows were moved;
+    - the camera sat inside or behind the arch flowers in the walk up and the walk out, so it was reframed;
+    - the kiss shots were far too tight, and the suite door hid Cole, so the hallway was rebuilt with the suite door at
+      the end of the corridor (the POV and the ceiling camera both see in) and the door now opens wide;
+    - the phone covered the captions in three close-ups, so it is held lower there;
+    - the camera was inside a character in four close-ups (Nate, Cole, Sienna's smile, you hurt), so whoever stood
+      between the camera and the subject is hidden from that shot;
+    - the ceiling camera showed up in its own feed, so it is hidden while the feed is drawn;
+    - the monitor shot cut off the on-screen clock, the office missed Gus, the filming shot missed the phone, your hand
+      covered the phone in the last shot, and the last shot cut off your face: all reframed;
+    - long name tags ran off the frame, so they are now kept inside it by their width.
+  - Fixed after the final render (frames 225–266, 700–745 and 1700–1773 rendered again):
+    - the lock screen's "5 questions from your notes" ran off its card, so it reads "5 questions · bio notes";
+    - the "SIENNA" tag in the bride's entrance sat on Cole's face, so it was dropped (she is already tagged "SIENNA · THE
+      BRIDE" in the kiss);
+    - "A or B? Comment 👇" touched the bottom of the sign as the camera pushes in, so it moved down.
+  - Nothing is clipped. Captions, tags, the chip and the poll card stay inside the 86% safe frame and off the phone.
+- **Transcript of the final audio** (ElevenLabs speech-to-text, scribe_v1):
+  "[continuous low background music] 10 minutes before your best friend's wedding, you catch the bride cheating. You
+  weren't even looking. You were in the back hallway, studying. Your final's Monday. Last night, you took a picture of
+  your notes, and Unspool turned them into reels and quizzes. Then you look up. That's the bride kissing the groom's
+  brother? Tell Nate and ruin his wedding, or say nothing and let him marry a cheater? Nate, I need to tell you
+  something. Babe, he's lying. He's been jealous of us for years. Right, Cole? Seriously, Eli? Today? Get out of my
+  wedding. 20 years of friendship gone, and she smiles at you. Then you remember, the hallway has a camera. Hallway cam,
+  2:50. There they are. You film the screen. Now you have proof. If anyone objects to this marriage, speak now or forever
+  hold your peace. Burst in with the tape or let it happen? [upbeat music]"
+  - It contains "Unspool", "picture of your notes" and "reels and quizzes" (rule 0, `says_snap_line: true`); "Unspool" is
+    heard at 10.98 s, while "unspool.cc" is on screen.
+  - Every scripted line is there. The only differences are numerals ("10", "20", "2:50") and the transcriber's
+    punctuation.
+  - 147 of the 150 caption words match a transcribed word. Every match starts within 0.22 s of where the transcriber
+    hears it (mean 0.04 s). The other three are the numerals.
