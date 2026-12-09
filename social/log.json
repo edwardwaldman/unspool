@@ -272,7 +272,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "x5Jf57gaJDZdiAc1FfT7"
+    },
     "why": "owner 2026-12-08: the Instagram comment \"when is part 2???\" on The Text Part 1, \"LOOK THIS FIR THE REEL THAT WEN TOOPYLSR\""
    },
    {
@@ -9647,6 +9649,46 @@
    "status": "scheduled",
    "ayrshare_id": "y4dT3kVwtZVIabndnuNx",
    "created_at": "2026-12-09T02:26:45.142Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-09T21:30:00Z",
+   "video": "the-text-part-2-walk",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/16fcaedd42a8237f04939de1a737a278bb11e2f2/brand/social/unspool-ad-the-text-part-2-walk.mp4",
+   "caption": "part 2: you walked past them... then you saw what was on their table 💔 A: give Jake the notes · B: walk away. comment A or B 👇 take a picture of your notes, get reels and quizzes at turn your notes into reels at unspool.cc (link in bio) #school #relationships #friendship #finals #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "relationships",
+    "friendship",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08: the Instagram comment \"when is part 2???\" on The Text Part 1, \"LOOK THIS FIR THE REEL THAT WEN TOOPYLSR\"",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "x5Jf57gaJDZdiAc1FfT7",
+   "created_at": "2026-12-09T02:34:28.805Z"
   }
  ],
  "comments": {
@@ -10230,10 +10272,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T07:46:25.317Z",
-   "command": "ignore"
-  },
   {
    "at": "2026-12-06T07:46:25.398Z",
    "command": "ignore"
@@ -11028,6 +11066,10 @@
   },
   {
    "at": "2026-12-09T02:26:44.403Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T02:34:26.489Z",
    "command": "plan"
   }
  ],
@@ -12766,6 +12808,11 @@
    "at": "2026-12-09T02:27:56Z",
    "what": "One Reel Before Bed scheduled Wed Dec 9 on all four: TikTok 7:00 pm, Instagram/Facebook/YouTube 7:30 pm ET. Took the cancelled Stock Market (TikTok), Hiding It (YouTube) and Still Blanked (Facebook) slots; daily counts unchanged (TikTok 3, YouTube 3). A temporary only.ads filter picked it on the guarded platforms and was removed right after.",
    "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\""
+  },
+  {
+   "at": "2026-12-09T02:34:28+00:00",
+   "what": "The Text Part 2 (walk past them) scheduled on Instagram Wed Dec 9 4:30 pm ET: bridges Instagram Part 1's poll to Part 3.",
+   "why": "owner 2026-12-08, re the \"when is part 2???\" comment"
   }
  ],
  "breakouts": [
