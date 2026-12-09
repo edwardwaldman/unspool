@@ -1,0 +1,84 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "bride",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 65,
+ "made_at": "2026-12-09T22:16:14+00:00",
+ "text": "Babe, he's lying. He's been jealous of us for years. Right, Cole?",
+ "words": [
+  {
+   "text": "Babe,",
+   "start": 0.0,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "he's",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "lying.",
+   "start": 0.96,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "He's",
+   "start": 1.84,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "been",
+   "start": 2.08,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "jealous",
+   "start": 2.24,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 2.56,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "us",
+   "start": 2.72,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 2.88,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "years.",
+   "start": 3.12,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "Right,",
+   "start": 4.0,
+   "end": 4.2,
+   "type": "word"
+  },
+  {
+   "text": "Cole?",
+   "start": 4.24,
+   "end": 4.8,
+   "type": "word"
+  }
+ ]
+}
