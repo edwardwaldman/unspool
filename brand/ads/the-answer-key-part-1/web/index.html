@@ -354,12 +354,12 @@ const SC = {
     lroom.add(lphone); lphone.position.set(0.05, 2.2, 0.95); lphone.rotation.set(-0.15, 0, 0);
     drift(lt / 1.9, v3(0.6, 2.5, 4.3), v3(0.55, 2.48, 4.1), v3(0.05, 2.22, 0.95), v3(0.05, 2.22, 0.95), 37); return lroom; },
   nerd(lt) { libSet(); ZOE.setFace("grin"); LEO.setFace("happy"); ZOE.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12], headTilt: 0.12 }); front(ZOE, 2.0, -0.45, 0.1, 32); return lib; },
-  lab(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("neutral"); lib.add(folder); const k = ease(lt / 1.2); folder.position.set(mix(-0.6, 0.0, k), 2.05, 0.7); folder.rotation.set(-0.15, 0, 0.05);
-    LEO.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); LEO.arms[0].rotation.set(-1.4, 0, mix(0.1, -0.35, k)); LEO.arms[1].rotation.set(-1.4, 0, mix(-0.1, -0.5, k));
+  lab(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("neutral"); lib.add(folder); const k = ease(lt / 1.2); folder.position.set(mix(-0.75, 0.05, k), 1.6, 1.05); folder.rotation.set(-Math.PI / 2, 0, 0.1);   // Leo slides it across the table
+    LEO.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); LEO.arms[0].rotation.set(-1.2, 0, mix(0.1, -0.35, k)); LEO.arms[1].rotation.set(-1.2, 0, mix(-0.1, -0.5, k));
     drift(lt / 1.8, v3(0.2, 3.4, 5.0), v3(0.15, 3.3, 4.5), v3(0.05, 2.65, 0.2), v3(0.05, 2.65, 0.2), 40); return lib; },
   folder(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("happy"); lib.add(folder); folder.position.set(0.0, 2.05, 0.7); folder.rotation.set(-0.15, 0, 0.05);
     LEO.arms[0].rotation.set(-1.4, 0, -0.35); LEO.arms[1].rotation.set(-1.4, 0, -0.5); ZOE.arms[0].rotation.set(-1.45, 0, 0.45);
-    drift(lt / 1.4, v3(0.25, 2.7, 3.1), v3(0.2, 2.65, 2.8), v3(0.0, 2.25, 0.6), v3(0.0, 2.25, 0.6), 36); return lib; },
+    drift(lt / 1.4, v3(0.25, 2.75, 4.1), v3(0.2, 2.7, 3.8), v3(0.0, 1.92, 0.6), v3(0.0, 1.92, 0.6), 36); return lib; },
   leoCU2(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("happy"); lib.add(folder); folder.position.set(0.55, 1.95, 0.55); folder.rotation.set(-0.25, -0.2, 0); front(LEO, mix(2.3, 2.0, ease(lt / 1.6)), 0.15, 0.05, 32); return lib; },
   zoeCU2(lt) { libSet(); ZOE.setFace("happy"); ZOE.g.add(folder); folder.position.set(-0.25, 1.95, 0.75); folder.rotation.set(-0.2, 0.2, 0); ZOE.pose({ la: [-1.4, 0.4], ra: [-1.15, -0.12] }); front(ZOE, 2.2, -0.15, 0.05, 32); return lib; },
   leave(lt) { libSet(); sit(LEO, false); const k = clamp(lt / 2.2); put(LEO, lib, mix(-1.4, -3.6, k), 0.0, -Math.PI / 2 + 0.4); walk(LEO, lt); LEO.setFace("happy");
