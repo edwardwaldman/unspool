@@ -272,7 +272,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "akYLjNUrkI2vdE1OPmU9"
+    },
     "why": "owner 2026-12-08: the Instagram comment \"when is part 2???\" on The Text Part 1, \"LOOK THIS FIR THE REEL THAT WEN TOOPYLSR\""
    },
    {
@@ -288,7 +290,8 @@
     "done": {
      "facebook": "ZD4ABhGKR501VdArpy44",
      "tiktok": "6iO1zpdOgCWc8GUATRbB",
-     "youtube": "y4dT3kVwtZVIabndnuNx"
+     "youtube": "y4dT3kVwtZVIabndnuNx",
+     "instagram": "Vw5mOUB4znP0vXDGxEvg"
     }
    },
    {
@@ -299,7 +302,9 @@
      "tiktok",
      "youtube"
     ],
-    "done": {},
+    "done": {
+     "instagram": "PKjVGbwND98fYsul817O"
+    },
     "why": "owner 2026-12-08: \"Make this an ad to find why it did well and copy it into our own thing\""
    },
    {
@@ -9919,6 +9924,128 @@
    "created_at": "2026-12-09T02:34:28.805Z",
    "deleted_at": "2026-12-09T03:55:18.618Z",
    "deleted_why": "caption bug: the call-to-action was spliced mid-sentence (\"quizzes at turn your notes into reels at unspool.cc\"); re-scheduled at the same time with the fixed caption"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-09T21:30:00Z",
+   "video": "the-text-part-2-walk",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/16fcaedd42a8237f04939de1a737a278bb11e2f2/brand/social/unspool-ad-the-text-part-2-walk.mp4",
+   "caption": "part 2: you walked past them... then you saw what was on their table 💔 A: give Jake the notes · B: walk away. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #relationships #friendship #finals #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "relationships",
+    "friendship",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08: the Instagram comment \"when is part 2???\" on The Text Part 1, \"LOOK THIS FIR THE REEL THAT WEN TOOPYLSR\"",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "akYLjNUrkI2vdE1OPmU9",
+   "created_at": "2026-12-09T03:55:38.180Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-10T00:30:00Z",
+   "video": "one-reel-before-bed",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d7205e9a47d3aa532a0163b59684d100c882e15c/brand/social/unspool-ad-one-reel-before-bed.mp4",
+   "caption": "my girlfriend moves across the world in 7 days and i only found out tonight 💔 turn your notes into reels at unspool.cc (link in bio) #storytime #relationship #chemistry #studying #finals #wholesome",
+   "title": null,
+   "tags": [
+    "storytime",
+    "relationship",
+    "chemistry",
+    "studying",
+    "finals",
+    "wholesome"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08 8:00 pm ET: \"recreate with unspool and post it for tomorrow\"",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Vw5mOUB4znP0vXDGxEvg",
+   "created_at": "2026-12-09T03:55:39.463Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-10T02:30:00Z",
+   "video": "the-answer-key-part-1",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4522fe4a6fba8d80a44728c530c7ebfdfd11b90f/brand/social/unspool-ad-the-answer-key-part-1.mp4",
+   "caption": "she's copying the final... and putting it in HIS locker 😳 what should Zoe do? A: tell Mr. Hart · B: get it out of his locker · C: your idea 👇 turn your notes into reels at unspool.cc (link in bio) #school #chemistry #finals #storytime #drama #studying",
+   "title": null,
+   "tags": [
+    "school",
+    "chemistry",
+    "finals",
+    "storytime",
+    "drama",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08: \"Make this an ad to find why it did well and copy it into our own thing\"",
+   "format": "story-series",
+   "series": "the-answer-key",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "PKjVGbwND98fYsul817O",
+   "created_at": "2026-12-09T03:55:40.989Z"
   }
  ],
  "comments": {
@@ -10509,18 +10636,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T07:46:26.150Z",
-   "command": "ignore"
-  },
-  {
-   "at": "2026-12-06T07:46:26.228Z",
-   "command": "ignore"
-  },
-  {
-   "at": "2026-12-06T07:46:26.306Z",
-   "command": "ignore"
-  },
   {
    "at": "2026-12-06T07:46:26.385Z",
    "command": "ignore"
@@ -11308,6 +11423,18 @@
   {
    "at": "2026-12-09T03:55:18.733Z",
    "command": "cancel"
+  },
+  {
+   "at": "2026-12-09T03:55:35.942Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T03:55:41.093Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T03:55:57.461Z",
+   "command": "nightly"
   }
  ],
  "manual_matches": {
@@ -13083,6 +13210,12 @@
    "kind": "post",
    "decision": "cancelled instagram one-reel-before-bed at 2026-12-10T00:30:00Z",
    "why": "caption bug: the call-to-action was spliced mid-sentence (\"quizzes at turn your notes into reels at unspool.cc\"); re-scheduled at the same time with the fixed caption"
+  },
+  {
+   "at": "2026-12-09T03:55:57.479Z",
+   "kind": "plan",
+   "decision": "planned 2026-12-09 at the end of 2026-12-08",
+   "why": "tiktok: no format left out; instagram: left out direct-pitch; youtube: no format left out; facebook: no format left out"
   }
  ],
  "breakouts": [
