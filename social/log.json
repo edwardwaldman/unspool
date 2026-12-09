@@ -10198,6 +10198,13 @@
     "action": "replied",
     "reply": "the hand holding said it all 😭",
     "at": "2026-12-08T18:12:48.418Z"
+   },
+   {
+    "platform": "instagram",
+    "comment_id": "17915659368578220",
+    "action": "replied",
+    "reply": "Part 2 drops today at 4:30 pm ET 👀 most of you said walk past them... follow so you don't miss it",
+    "at": "2026-12-09T02:48:06.918Z"
    }
   ]
  },
@@ -10283,10 +10290,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T07:46:25.398Z",
-   "command": "ignore"
-  },
   {
    "at": "2026-12-06T07:46:25.484Z",
    "command": "ignore"
@@ -11082,6 +11085,10 @@
   {
    "at": "2026-12-09T02:34:26.489Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-09T02:48:05.569Z",
+   "command": "reply"
   }
  ],
  "manual_matches": {
