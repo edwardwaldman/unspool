@@ -167,7 +167,8 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
           locked in their own document. "Keep waiting free", a tap outside or Escape close it. */}
       {usage.trialEligible ? (
         <h2 className="flex items-center gap-2 font-display text-[21px] leading-[1.1]" data-testid="drip-headline">
-          <Lock size={18} strokeWidth={2.4} className="shrink-0 text-thread" aria-hidden />
+          {/* Bold and red, like an error (owner's call): a true red, not the coral of the A+ stamp. */}
+          <Lock size={21} strokeWidth={3} className="shrink-0 text-[#ff4545]" aria-hidden />
           {locked.length > 0 ? `${locked.length} ${locked.length === 1 ? "reel" : "reels"} locked in this document` : "Unlock the rest of your reels"}
         </h2>
       ) : (
