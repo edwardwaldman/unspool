@@ -375,7 +375,7 @@ const SC = {
     ZOE.g.removeFromParent(); front(ETHAN, mix(2.3, 2.0, ease(lt / 0.8)), 0.1, 0.0, 32); return cop; },
   zoeAngry(lt) { copierAt(shot("zoeAngry") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); CHLOE.g.removeFromParent(); ETHAN.g.removeFromParent(); ZOE.setFace("angry"); ZOE.pose({ la: [-0.4, 0.3], ra: [-0.9, -0.5] }); front(ZOE, mix(2.2, 1.9, ease(lt / 1.6)), 0.15, 0.05, 32); return cop; },
   wide2(lt) { copierAt(shot("wide2") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); ZOE.setFace("angry"); CHLOE.setFace("smug"); ETHAN.setFace("neutral"); ZOE.pose({ la: [-0.6, -0.3], ra: [-0.6, 0.3] });
-    drift(lt / 1.7, v3(-3.6, 4.3, 1.2), v3(-3.3, 4.2, 0.9), v3(1.1, 2.6, -2.1), v3(1.2, 2.65, -2.1), 42); return cop; },
+    drift(lt / 1.7, v3(-1.5, 5.6, 4.4), v3(-1.3, 5.4, 4.0), v3(1.2, 2.7, -2.2), v3(1.3, 2.75, -2.2), 44); return cop; },
   chloeCU3(lt) { copierAt(shot("chloeCU3") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); ZOE.g.removeFromParent(); CHLOE.setFace("smug"); CHLOE.pose({ la: [-1.2, 0.8], ra: [-1.2, -0.8] }); front(CHLOE, mix(2.2, 1.9, ease(lt / 1.5)), -0.2, 0.05, 32); return cop; },
   locker(lt) { const k = clamp(lt / 1.5); hall.add(slipPage); slipPage.position.set(LEOX + 0.02, mix(3.75, 3.9, k), mix(-1.9, -3.05, ease(k))); slipPage.rotation.set(-0.35 * (1 - k), 0, 0.05);
     cam(v3(LEOX + 0.9, 3.55, -0.5), v3(LEOX, 3.55, -2.9), 40); return hall; },
