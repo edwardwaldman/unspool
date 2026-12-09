@@ -4,7 +4,7 @@ import { sendAlertText, textAlertsConfigured } from "@/lib/alert-text";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerEmail } from "@/lib/owner";
 import { appSettings, rememberOwnerNetwork, setOpenAccess } from "@/lib/settings";
-import { stripeAccount, wrongStripeAccount } from "@/lib/stripe";
+import { nextCharge, stripeAccount, wrongStripeAccount } from "@/lib/stripe";
 import { adminClient } from "@/lib/supabase/admin";
 import { STEP_UP_MESSAGE, markOwnerDevice, ownerAudit, ownerNeedsUnlock, ownerStepUp } from "@/lib/owner-passkey";
 import { deleteAccount } from "@/lib/account-delete";
@@ -100,7 +100,7 @@ export async function GET(req: Request) {
 
   const { data: list } = await db.auth.admin.listUsers({ page: 1, perPage: 500 });
   const users = list?.users ?? [];
-  const { data: profiles } = await db.from("profiles").select("id,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,updated_at,referred_by_share,signup_referrer,signup_landing,signup_app,signup_first_seen");
+  const { data: profiles } = await db.from("profiles").select("id,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,stripe_subscription_id,updated_at,referred_by_share,signup_referrer,signup_landing,signup_app,signup_first_seen");
   const byId = new Map((profiles ?? []).map((p) => [p.id, p]));
   const { data: docs } = await db
     .from("documents")
@@ -147,11 +147,28 @@ export async function GET(req: Request) {
 
   // Premium users: everyone on a subscription right now (comped accounts are listed separately), newest change first,
   // so a new payment shows up at the top.
-  const premium = (profiles ?? [])
-    .filter((p) => p.plan === "sub" && ["active", "trialing", "past_due"].includes(p.subscription_status ?? ""))
-    .map((p) => ({ email: emailOf.get(p.id) ?? "(no email)", tier: p.tier ?? "plus", interval: p.billing_interval ?? "week", status: p.subscription_status as string, since: (p.updated_at as string | null) ?? null, renews: (p.current_period_end as string | null) ?? null }))
-    .filter((x) => !isOwnerEmail(x.email))
-    .sort((a, b) => (b.since ?? "").localeCompare(a.since ?? ""));
+  // With each one's next payment, read live from Stripe (owner's call, Dec 9 2026: when the next charge is due, trials
+  // included). Only a handful of subscribers, so one request each; the stored period end if Stripe can't be read.
+  const premium = (
+    await Promise.all(
+      (profiles ?? [])
+        .filter((p) => p.plan === "sub" && ["active", "trialing", "past_due"].includes(p.subscription_status ?? ""))
+        .filter((p) => !isOwnerEmail(emailOf.get(p.id) ?? null))
+        .slice(0, 25)
+        .map(async (p) => {
+          const next = p.stripe_subscription_id ? await nextCharge(p.stripe_subscription_id as string) : null;
+          return {
+            email: emailOf.get(p.id) ?? "(no email)",
+            tier: p.tier ?? "plus",
+            interval: p.billing_interval ?? "week",
+            status: p.subscription_status as string,
+            since: (p.updated_at as string | null) ?? null,
+            renews: (p.current_period_end as string | null) ?? null,
+            next: next ?? { at: (p.current_period_end as string | null) ?? null, cents: null, currency: "usd", cancels: false, trial: p.subscription_status === "trialing" },
+          };
+        }),
+    )
+  ).sort((a, b) => (b.since ?? "").localeCompare(a.since ?? ""));
 
   return json({
     premium,

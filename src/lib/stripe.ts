@@ -66,6 +66,23 @@ function periodEnd(sub: Stripe.Subscription): string | null {
   return ends.length ? new Date(Math.max(...ends) * 1000).toISOString() : null;
 }
 
+/**
+ * The owner panel's "next payment" for one subscription, read live from Stripe: when the next charge is due (the end of
+ * the trial while trialing, else the end of the period), how much, and whether it is set to cancel instead. Null when
+ * the subscription can't be read.
+ */
+export async function nextCharge(subscriptionId: string): Promise<{ at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean } | null> {
+  try {
+    const sub = await getStripe().subscriptions.retrieve(subscriptionId);
+    const trial = sub.status === "trialing";
+    const at = trial && sub.trial_end ? new Date(sub.trial_end * 1000).toISOString() : periodEnd(sub);
+    const cents = sub.items.data.reduce((n, i) => n + (i.price.unit_amount ?? 0) * (i.quantity ?? 1), 0);
+    return { at, cents: cents || null, currency: sub.currency ?? "usd", cancels: Boolean(sub.cancel_at_period_end || sub.cancel_at), trial };
+  } catch {
+    return null;
+  }
+}
+
 function periodStart(sub: Stripe.Subscription): string | null {
   const starts = sub.items.data.map((i) => i.current_period_start).filter(Boolean);
   return starts.length ? new Date(Math.max(...starts) * 1000).toISOString() : null;

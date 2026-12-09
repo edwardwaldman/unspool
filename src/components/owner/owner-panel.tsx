@@ -42,7 +42,7 @@ export type Data = {
   paywall?: { stale: boolean; last24h: PaywallCount; sinceUpdate: PaywallCount & { since: string }; recent: PaywallHit[] };
   openAccess: boolean;
   stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
-  premium: { email: string; tier: string; interval: string; status: string; since: string | null; renews: string | null }[];
+  premium: { email: string; tier: string; interval: string; status: string; since: string | null; renews: string | null; next?: NextCharge }[];
   deployment: { name: string; on: boolean; hint: string }[];
   accounts: Account[];
   documents: Doc[];
@@ -68,6 +68,18 @@ const ago = (iso: string | null) => {
 const TIERS = ["free", "plus", "pro", "ultra"] as const;
 const card = "rounded-[20px] border border-line bg-surface p-5";
 type PaywallCount = { asks: number; people: number; tapped: number };
+/** A subscriber's next payment, read live from Stripe (api/owner): when, how much, and whether it cancels instead. */
+type NextCharge = { at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean };
+const money = (cents: number | null, currency: string) => (cents == null ? "" : new Intl.NumberFormat(undefined, { style: "currency", currency: currency.toUpperCase() }).format(cents / 100));
+/** "in 21h", "in 3d", "overdue". */
+const until = (iso: string | null) => {
+  if (!iso) return "";
+  const s = (Date.parse(iso) - Date.now()) / 1000;
+  if (s < 0) return "overdue";
+  if (s < 3600) return `in ${Math.max(1, Math.round(s / 60))}m`;
+  if (s < 86400) return `in ${Math.round(s / 3600)}h`;
+  return `in ${Math.round(s / 86400)}d`;
+};
 
 /**
  * Owner's call (Dec 9 2026): first thing on the panel, when someone last hit the paywall and what they did next, to
@@ -1894,7 +1906,9 @@ function HowIpsAndEmailsAreUsed() {
 
 /** Premium users at the top of the panel: how many have paid, how many are on the free trial, and who, newest first. */
 function PremiumCard({ data }: { data: Data }) {
-  const ago = (iso: string | null) => (iso ? new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "");
+  const ago = (iso: string | null) => (iso ? new Date(iso).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "");
+  // The soonest payment still coming (trials' first charges included; cancelled ones won't be charged).
+  const nextUp = data.premium.filter((p) => p.next?.at && !p.next.cancels).sort((a, b) => a.next!.at!.localeCompare(b.next!.at!))[0];
   return (
     <section className={card} data-testid="premium-card">
       <div className="label">Premium users</div>
@@ -1908,18 +1922,43 @@ function PremiumCard({ data }: { data: Data }) {
           <div className="mt-1 text-[13px] text-muted">On the free trial</div>
         </div>
       </div>
+      {!nextUp && data.premium.length > 0 && (
+        <div className="mt-3 border border-coral/50 p-3 text-[13.5px]" data-testid="next-payment">
+          <span className="text-coral">No payments coming.</span> <span className="text-muted">Everyone on a plan has cancelled; it ends when their paid time runs out.</span>
+        </div>
+      )}
+      {nextUp?.next?.at && (
+        <div className="mt-3 border border-line p-3" data-testid="next-payment">
+          <div className="text-[12.5px] text-muted">Next payment due</div>
+          <div className="mt-1 font-mono text-[20px] leading-tight">
+            {ago(nextUp.next.at)} <span className="text-[14px] text-muted">({until(nextUp.next.at)})</span>
+          </div>
+          <div className="mt-0.5 text-[13px] text-muted">
+            {money(nextUp.next.cents, nextUp.next.currency)} {nextUp.next.trial ? "first charge, when the trial ends" : "renewal"} · {nextUp.email}
+          </div>
+        </div>
+      )}
       {data.premium.length === 0 ? (
         <p className="mt-3 text-[13.5px] text-muted">No one yet. When someone starts a trial or pays, they show up here.</p>
       ) : (
         <ul className="mt-3 divide-y divide-line border-t border-line text-[13.5px]">
           {data.premium.slice(0, 25).map((p) => (
-            <li key={p.email + p.since} className="flex items-baseline justify-between gap-3 py-2">
-              <span className="min-w-0 truncate">
-                {p.email} <span className="text-muted">, {p.tier}, {p.interval === "year" ? "yearly" : "weekly"}</span>
-              </span>
-              <span className={`shrink-0 ${p.status === "trialing" ? "text-thread" : p.status === "past_due" ? "text-coral" : "text-sage"}`}>
-                {p.status === "trialing" ? "trial" : p.status === "past_due" ? "payment failed" : "paid"}, {ago(p.since)}
-              </span>
+            <li key={p.email + p.since} className="py-2">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="min-w-0 truncate">
+                  {p.email} <span className="text-muted">, {p.tier}, {p.interval === "year" ? "yearly" : "weekly"}</span>
+                </span>
+                <span className={`shrink-0 ${p.status === "trialing" ? "text-thread" : p.status === "past_due" ? "text-coral" : "text-sage"}`}>
+                  {p.status === "trialing" ? "trial" : p.status === "past_due" ? "payment failed" : "paid"}, {ago(p.since)}
+                </span>
+              </div>
+              {p.next?.at && (
+                <div className={`mt-0.5 text-[12.5px] ${p.next.cancels ? "text-coral" : "text-muted"}`}>
+                  {p.next.cancels
+                    ? `Cancelled: ends ${ago(p.next.at)}, no more charges`
+                    : `${p.next.trial ? "Trial ends, first charge" : "Next payment"} ${money(p.next.cents, p.next.currency)} ${ago(p.next.at)} (${until(p.next.at)})`}
+                </div>
+              )}
             </li>
           ))}
         </ul>
