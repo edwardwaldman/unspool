@@ -277,7 +277,12 @@
     ],
     "why": "owner 2026-12-08 8:00 pm ET: \"recreate with unspool and post it for tomorrow\"",
     "added_at": "2026-12-09T02:40:00Z",
-    "done": {}
+    "done": {
+     "instagram": "xwYb6wlTsli9f4IJYuXt",
+     "facebook": "ZD4ABhGKR501VdArpy44",
+     "tiktok": "6iO1zpdOgCWc8GUATRbB",
+     "youtube": "y4dT3kVwtZVIabndnuNx"
+    }
    },
    {
     "ad": "two-am",
@@ -8950,9 +8955,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "GTFGCmQGTr6QqzDST6v7",
-   "created_at": "2026-12-09T00:49:30.472Z"
+   "created_at": "2026-12-09T00:49:30.472Z",
+   "deleted_at": "2026-12-09T02:26:32.426Z",
+   "deleted_why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
   },
   {
    "plan_date": "2026-12-09",
@@ -9147,9 +9154,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "FJnOlyRrahR0KoADHWqp",
-   "created_at": "2026-12-09T00:49:35.687Z"
+   "created_at": "2026-12-09T00:49:35.687Z",
+   "deleted_at": "2026-12-09T02:26:32.729Z",
+   "deleted_why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
   },
   {
    "plan_date": "2026-12-09",
@@ -9461,9 +9470,175 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "B5n0D3dqr0bZmJRsn2Tv",
-   "created_at": "2026-12-09T00:49:42.904Z"
+   "created_at": "2026-12-09T00:49:42.904Z",
+   "deleted_at": "2026-12-09T02:26:32.106Z",
+   "deleted_why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-10T00:30:00Z",
+   "video": "one-reel-before-bed",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d7205e9a47d3aa532a0163b59684d100c882e15c/brand/social/unspool-ad-one-reel-before-bed.mp4",
+   "caption": "my girlfriend moves across the world in 7 days and i only found out tonight 💔 watch till the end take a picture of your notes, get reels and quizzes at turn your notes into reels at unspool.cc (link in bio) #storytime #relationship #chemistry #studying #finals #wholesome",
+   "title": null,
+   "tags": [
+    "storytime",
+    "relationship",
+    "chemistry",
+    "studying",
+    "finals",
+    "wholesome"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08 8:00 pm ET: \"recreate with unspool and post it for tomorrow\"",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "xwYb6wlTsli9f4IJYuXt",
+   "created_at": "2026-12-09T02:26:21.555Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-10T00:30:00Z",
+   "video": "one-reel-before-bed",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d7205e9a47d3aa532a0163b59684d100c882e15c/brand/social/unspool-ad-one-reel-before-bed.mp4",
+   "caption": "my girlfriend moves across the world in 7 days and i only found out tonight 💔 watch till the end take a picture of your notes, get reels and quizzes at\n\nturn your notes into study reels at unspool.cc\n\n#storytime #relationship #chemistry #studying #finals #wholesome",
+   "title": "my girlfriend moves across the world in 7 days and i only found out tonight 💔",
+   "tags": [
+    "storytime",
+    "relationship",
+    "chemistry",
+    "studying",
+    "finals",
+    "wholesome"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08 8:00 pm ET: \"recreate with unspool and post it for tomorrow\"",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "ZD4ABhGKR501VdArpy44",
+   "created_at": "2026-12-09T02:26:33.700Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "tiktok",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-10T00:00:00Z",
+   "video": "one-reel-before-bed",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d7205e9a47d3aa532a0163b59684d100c882e15c/brand/social/unspool-ad-one-reel-before-bed.mp4",
+   "caption": "my girlfriend moves across the world in 7 days and i only found out tonight 💔 watch till the end turn your notes into study reels at unspool.cc #storytime #relationship #chemistry #studying #finals #wholesome",
+   "title": null,
+   "tags": [
+    "storytime",
+    "relationship",
+    "chemistry",
+    "studying",
+    "finals",
+    "wholesome"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "6iO1zpdOgCWc8GUATRbB",
+   "created_at": "2026-12-09T02:26:44.289Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-10T00:30:00Z",
+   "video": "one-reel-before-bed",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d7205e9a47d3aa532a0163b59684d100c882e15c/brand/social/unspool-ad-one-reel-before-bed.mp4",
+   "caption": "my girlfriend moves across the world in 7 days and i only found out tonight 💔 watch till the end\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#storytime #relationship #chemistry #studying #finals #wholesome",
+   "title": "One Reel Before Bed",
+   "tags": [
+    "storytime",
+    "relationship",
+    "chemistry",
+    "studying",
+    "finals",
+    "wholesome"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "y4dT3kVwtZVIabndnuNx",
+   "created_at": "2026-12-09T02:26:45.142Z"
   }
  ],
  "comments": {
@@ -10047,34 +10222,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T07:46:15.314Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-06T07:46:16.242Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-06T07:46:17.179Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-06T07:46:24.994Z",
-   "command": "ignore"
-  },
-  {
-   "at": "2026-12-06T07:46:25.073Z",
-   "command": "ignore"
-  },
-  {
-   "at": "2026-12-06T07:46:25.154Z",
-   "command": "ignore"
-  },
-  {
-   "at": "2026-12-06T07:46:25.239Z",
-   "command": "ignore"
-  },
   {
    "at": "2026-12-06T07:46:25.317Z",
    "command": "ignore"
@@ -10845,6 +10992,34 @@
   },
   {
    "at": "2026-12-09T00:49:27.477Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T02:26:20.044Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T02:26:31.760Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-09T02:26:32.223Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-09T02:26:32.533Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-09T02:26:32.837Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T02:26:43.361Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T02:26:44.403Z",
    "command": "plan"
   }
  ],
@@ -12559,6 +12734,29 @@
    "at": "2026-12-09T02:40:00Z",
    "kind": "post",
    "decision": "new story ad One Reel Before Bed (73.8 s) added and scheduled for Wed 2026-12-09: Instagram 7:30 pm in an open slot; TikTok, Facebook and YouTube in place of their weakest post (counts unchanged)",
+   "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\""
+  },
+  {
+   "at": "2026-12-09T02:26:32.106Z",
+   "kind": "post",
+   "decision": "cancelled facebook still-blanked at 2026-12-10T00:30:00Z",
+   "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
+  },
+  {
+   "at": "2026-12-09T02:26:32.426Z",
+   "kind": "post",
+   "decision": "cancelled tiktok stock-market at 2026-12-09T14:30:00Z",
+   "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
+  },
+  {
+   "at": "2026-12-09T02:26:32.729Z",
+   "kind": "post",
+   "decision": "cancelled youtube hiding-it at 2026-12-09T14:30:00Z",
+   "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
+  },
+  {
+   "at": "2026-12-09T02:27:56Z",
+   "what": "One Reel Before Bed scheduled Wed Dec 9 on all four: TikTok 7:00 pm, Instagram/Facebook/YouTube 7:30 pm ET. Took the cancelled Stock Market (TikTok), Hiding It (YouTube) and Still Blanked (Facebook) slots; daily counts unchanged (TikTok 3, YouTube 3). A temporary only.ads filter picked it on the guarded platforms and was removed right after.",
    "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\""
   }
  ],
