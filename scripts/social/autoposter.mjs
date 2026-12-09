@@ -1377,7 +1377,14 @@ function spamGuard(log, decisions = []) {
     const zero6 = at6.filter((p) => views(p, "6h") <= heldMax).length;
     const low24 = at24.length === 3 && at24.every((p) => views(p, "24h") <= usual / 5);
     const watching = usual !== null && usual >= 50;
-    const trip = watching && (zero6 >= 2 || low24);
+    // stop_all_on_one_trip (Instagram, the owner, 2026-12-09: "If one reel trips the spam stop all"): one post held back
+    // at 6 h, or one post rejected by the platform in the last 24 h, stops the platform: it is paused until the owner
+    // lifts it and enforceGuard cancels every scheduled post there
+    const rejected24 = log.posts.filter((p) => p.platform === pl && p.status === "error" && p.created_at && hoursAgo(p.created_at) < 24 && new Date(p.created_at).getTime() > since);
+    // any post that reached its 6 h checkpoint in the last 12 h counts, not just the last 3 (at 3 posts an hour several reach it between checks)
+    const held12 = mine.filter((p) => typeof views(p, "6h") === "number" && hoursAgo(p.posted_at) < 12 && views(p, "6h") <= heldMax);
+    const oneStrike = Boolean(pc.stop_all_on_one_trip) && !pc.paused && (held12.length >= 1 || rejected24.length >= 1);
+    const trip = (watching && (zero6 >= 2 || low24)) || oneStrike;
     out[pl] = { usual_views: usual, watching, held_max: heldMax, zero_at_6h: zero6, last3_at_6h: at6.map((p) => views(p, "6h")), last3_at_24h: at24.map((p) => views(p, "24h")), tripped: trip, on_until: guardOn(pc) ? pc.spam_guard_until : null };
     if (!trip) continue;
     const was = pc.per_day;
@@ -1385,6 +1392,13 @@ function spamGuard(log, decisions = []) {
     pc.spam_guard_at = nowIso();
     pc.spam_guard_until = new Date(Date.now() + GUARD_HOURS * 3600000).toISOString();
     out[pl].on_until = pc.spam_guard_until;
+    if (oneStrike) {
+      const what = held12.length ? `${held12.length} post(s) held back at 6 h (${held12.map((p) => `${p.video} ${views(p, "6h")} views`).join(", ")}; held back is ${heldMax} or fewer)` : `${rejected24.length} post(s) rejected in the last 24 h (${rejected24.map((p) => p.video).join(", ")})`;
+      pc.paused = { until: null, stop_all: true, at: nowIso(), why: `one-strike spam stop: ${what}` };
+      out[pl].stopped_all = true;
+      decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `SPAM STOP: ${pl} paused and every scheduled ${pl} post cancelled, until the owner lifts it`, why: `${what}; owner 2026-12-09: "If one reel trips the spam stop all"`, needs_owner: true });
+      continue;
+    }
     decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `spam guard: ${pl} ${was === pc.per_day ? "held at" : `cut from ${was} to`} ${pc.per_day} a day for ${GUARD_HOURS} h`,
       why: zero6 >= 2 ? `${zero6} of the last 3 posts were held back at 6 h (${at6.map((p) => views(p, "6h")).join(", ")} views; held back is ${heldMax} or fewer, the usual is ${usual})` : `the last 3 posts had ${at24.map((p) => views(p, "24h")).join(", ")} views at 24 h, a fifth or less of the usual ${usual}`, needs_owner: true });
   }
@@ -2109,7 +2123,19 @@ async function enforceGuard(log, decisions = []) {
   const out = [];
   const today = tzParts(new Date()).date;
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
-    if (!pc.enabled || !guardOn(pc) || !pc.safe_per_day) continue;
+    if (!pc.enabled) continue;
+    // one-strike spam stop: cancel every scheduled post on the platform (never one due in the next 15 minutes)
+    if (pc.paused?.stop_all) {
+      for (const p of log.posts.filter((x) => x.platform === pl && x.status === "scheduled" && new Date(x.scheduled_for).getTime() > Date.now() + 15 * 60000)) {
+        const id = p.ayrshare_id;
+        const err = await cancelPost(p, `spam stop: ${pc.paused.why}`);
+        if (err) { out.push({ platform: pl, video: p.variant_id || p.video, at: p.scheduled_for, error: err }); continue; }
+        for (const q of log.config.queued_ads || []) if ((q.done || {})[pl] === id) delete q.done[pl];
+        out.push({ platform: pl, video: p.variant_id || p.video, at: p.scheduled_for, cancelled: true });
+      }
+      continue;
+    }
+    if (!guardOn(pc) || !pc.safe_per_day) continue;
     const days = [...new Set(log.posts.filter((p) => p.platform === pl && p.plan_date >= today && p.status === "scheduled").map((p) => p.plan_date))];
     for (const day of days) {
       const live = log.posts.filter((p) => p.platform === pl && p.plan_date === day && !DEAD.has(p.status));

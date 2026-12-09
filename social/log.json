@@ -156,7 +156,9 @@
      "since": "2026-12-09"
     },
     "min_gap_minutes": 20,
-    "volume_why": "owner 2026-12-09 6:40 pm ET: \"Post the stories 3 times an hour ... constant posting and recheck every 2 hours to see if we are spam blocked\". Instagram allows 50 API posts per rolling 24 h, so 3 an hour runs 07:00-23:20 ET (50 slots); every post a different, never-posted story (no reposts)."
+    "volume_why": "owner 2026-12-09 6:40 pm ET: \"Post the stories 3 times an hour ... constant posting and recheck every 2 hours to see if we are spam blocked\". Instagram allows 50 API posts per rolling 24 h, so 3 an hour runs 07:00-23:20 ET (50 slots); every post a different, never-posted story (no reposts).",
+    "stop_all_on_one_trip": true,
+    "stop_all_why": "owner 2026-12-09: \"If one reel trips the spam stop all\": one Instagram post held back at 6 h (10 views or fewer) or rejected stops all Instagram posting and cancels every scheduled Instagram post, until the owner lifts it"
    },
    "youtube": {
     "enabled": true,
@@ -14571,6 +14573,13 @@
    "platform": "instagram",
    "decision": "Instagram: 3 story posts an hour, 07:00-23:20 ET (50 a day, Instagram's API cap per rolling 24 h), 20 min apart; each a new story, never a repost. Spam guard still on watch (cuts to 2 a day if posts stop being seen); a check runs every 2 hours.",
    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different for the next 24h ... recheck every 2 hours to see if we are spam blocked\""
+  },
+  {
+   "at": "2026-12-09T23:44:30+00:00",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "Instagram one-strike spam stop on: one reel held back at 6 h (10 views or fewer) or rejected pauses Instagram and cancels every scheduled Instagram post, until the owner lifts it",
+   "why": "owner 2026-12-09: \"If one reel trips the spam stop all\""
   }
  ],
  "breakouts": [
