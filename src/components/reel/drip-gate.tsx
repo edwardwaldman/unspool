@@ -303,9 +303,9 @@ function UltraCard() {
       <div className="relative h-[118px] overflow-hidden" aria-hidden>
         <div className="absolute left-4 top-2.5 z-10">
           <div className="text-[11px] font-bold uppercase leading-none tracking-[0.16em] text-muted">Try <span className="text-ink"><U>free</U></span> for a day</div>
-          <div className="mt-1 font-headline text-[30px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[34px]">ULTRA</div>
-          <div className="mt-1 text-[12px] font-semibold leading-none text-muted">Our best plan</div>
-          <div className="mt-1 font-display text-[18px] leading-none text-thread min-[380px]:text-[20px]"><U>Ace</U> every test</div>
+          {/* Just a big ULTRA (owner's call, Dec 9 2026: "Our best plan" under it is gone) */}
+          <div className="mt-1.5 font-headline text-[40px] font-bold leading-[0.88] tracking-[-0.035em] text-ink min-[380px]:text-[46px]">ULTRA</div>
+          <div className="mt-1.5 font-display text-[18px] leading-none text-thread min-[380px]:text-[20px]"><U>Ace</U> every test</div>
         </div>
         {/* An A+ stamp on the reels: the grade the card is promising */}
         <div className="absolute right-3 top-2.5 z-20 flex h-10 w-10 rotate-[12deg] items-center justify-center rounded-full border-2 border-coral bg-paper font-headline text-[17px] font-bold leading-none text-coral min-[380px]:h-11 min-[380px]:w-11 min-[380px]:text-[18px]">
