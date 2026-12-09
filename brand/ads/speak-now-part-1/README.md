@@ -6,6 +6,18 @@ owner's own beats: the best friend catches the bride cheating at the wedding, ha
 the bride gets to the groom first and says the friend is lying, the groom turns on him, the friend gets the security
 recording, and the vows are about to happen: burst in with the tape, or let it happen?
 
+**Re-cut, owner 2026-12-09: SFX lower, opens on the kiss.** The owner's note: "Make the sound effect a little lower and
+start with the cheating scene". (1) Every sound effect is 5 dB lower against the voice (`SFX_DB` in `mix.py`: stings,
+hits, booms, organ clusters, the doors, the shutter, the monitor clicks, heartbeats and the pulse hits), ambience 2 dB,
+the music bed 1 dB; the voice is untouched and the mix is normalised again to −14 LUFS. In the final file the voice is
+0.8 dB louder than before and the effects about 4.2 dB quieter. (2) The ad now opens on the cheating scene: from frame 0
+the bride kisses Cole, seen from down the back hallway through the half-open BRIDAL SUITE door, under the time card
+"2:50 PM · CEREMONY AT 3:00", with a snap zoom and the sting on "cheating". The story then goes back to the hallway and
+the snap-a-page beat, and on "That's the bride. Kissing the groom's brother." the kiss comes back closer (a push in
+through the door, then the close-up). The ceremony-hall opening shot was dropped; Nate's name tag moved to "I need to
+tell you something". Only shots, captions and sound timing changed: the voice track (`vo.wav`, `web/tl.js`) is exactly
+as built, no voice was regenerated.
+
 **Originality.** The owner also sent a viral 3D wedding-drama reel as inspiration. Nothing of it is used: its file was
 not opened, and the script, every line, the characters, their names and looks, the venue, the camera work and the sound
 are our own, written from the owner's beats above. The plot is a common soap-opera trope; we tell it our way: a
@@ -29,9 +41,8 @@ ends on the sign "Made with UNSPOOL.CC · take a picture → reels + quizzes" (r
 
 ## Script (read exactly as written)
 
-> **[COLD OPEN: the ceremony hall, 2:50 PM, guests seated, Nate at the flower arch]**
+> **[COLD OPEN, 2:50 PM: down the back hallway, through the half-open bridal suite door, the bride kissing Cole]**
 > YOU (narrator): Ten minutes before your best friend's wedding, you catch the bride cheating.
-> **[a flash: through a half-open door, the bride and a man in a suit, leaning in]**
 > YOU: You weren't even looking. You were in the back hallway, studying. Your final's Monday.
 > **[LAST NIGHT · 11:40 PM: your desk, the phone over your bio notes]**
 > YOU: Last night you took a picture of your notes, and Unspool turned them into reels and quizzes.
@@ -96,8 +107,7 @@ hallway: the scene is drawn from the ceiling camera into a texture each frame an
 
 | t (s) | len | shot | voice |
 |---|---|---|---|
-| 0.00 | 2.46 | ceremony hall, high over the guests, slow push to Nate at the arch; tag 2:50 PM · CEREMONY AT 3:00 | YOU: Ten minutes before your best friend's wedding, |
-| 2.46 | 1.86 | **flash**: through the suite door, the bride and a man leaning in (warm, desaturated; sting) | you catch the bride cheating. |
+| 0.00 | 4.32 | **the kiss, from frame 0**: down the back hallway through the half-open BRIDAL SUITE door, the bride kissing Cole (one closed-mouth kiss); slow push; tag 2:50 PM · CEREMONY AT 3:00; on "cheating" (3.32) a snap zoom, a white flash, a warmer grade and the sting | YOU: Ten minutes before your best friend's wedding, you catch the bride cheating. |
 | 4.32 | 1.34 | the back hallway: you on the bench with your phone; tags THE BACK HALLWAY, YOU | You weren't even looking. |
 | 5.66 | 1.83 | you, close, focused on the phone | You were in the back hallway, studying. |
 | 7.49 | 1.37 | the phone: lock screen, "BIO FINAL · Monday · 8:00 AM" slides in | Your final's Monday. |
@@ -105,12 +115,12 @@ hallway: the scene is drawn from the ceiling camera into a texture each frame an
 | 10.27 | 2.00 | closer: "Turning your photo into reels + quizzes…" → the reel PHOTOSYNTHESIS (11.88) | …of your notes, and Unspool turned them into reels |
 | 12.27 | 1.34 | the hallway, now: the quiz, tap on Chloroplasts ✓, "Correct!"; tag NOW · 2:50 PM | and quizzes. Then you… |
 | 13.61 | 0.76 | you look up and turn your head | …look up. |
-| 14.37 | 1.01 | **POV down the hall**, through the half-open suite door: the bride; tag SIENNA · THE BRIDE | That's the bride. |
-| 15.38 | 1.58 | closer: she kisses Cole (one closed-mouth kiss); tag COLE · NATE'S BROTHER (boom) | Kissing the groom's brother. |
+| 14.37 | 1.01 | **the kiss again**: POV down the hall, pushing in through the half-open suite door, closer than the opening: the bride leaning in; tag SIENNA · THE BRIDE | That's the bride. |
+| 15.38 | 1.58 | close-up: she kisses Cole (one closed-mouth kiss); tag COLE · NATE'S BROTHER (boom) | Kissing the groom's brother. |
 | 16.96 | 1.78 | you, close, sweating; tag TELL HIM? 😬 (heartbeat) | Tell Nate and ruin his wedding? |
 | 18.74 | 2.39 | Nate at the arch, happy, no idea; tag OR SAY NOTHING? 🤐 | Or say nothing and let him marry a cheater? |
 | 21.13 | 0.70 | you walk up the aisle | Nate. |
-| 21.83 | 1.23 | you and Nate, side on, he smiles | I need to tell you something. |
+| 21.83 | 1.23 | you and Nate, side on, he smiles; tag NATE · YOUR BEST FRIEND | I need to tell you something. |
 | 23.06 | 1.68 | Sienna sweeps in and takes Nate's arm, before you can say it | SIENNA: Babe, he's lying. |
 | 24.75 | 1.94 | Sienna, close, fake-hurt, then smug | He's been jealous of us for years. |
 | 26.69 | 0.97 | Cole, close, nodding, smirking | Right, Cole? |
@@ -167,8 +177,9 @@ No line is rebuilt word by word.
 
 ## Sound (`mix.py`, all synthesised; no outside audio, no existing wedding march)
 
-- Music: a soft pipe organ (drawbar partials, a slow attack, a tremulant) in F major on our own progression F–Dm–Bb–C
-  under the cold open, then muffled through the walls in the hallway. It stops dead on "cheating".
+- Music: a soft pipe organ (drawbar partials, a slow attack, a tremulant) in F major on our own progression F–Dm–Bb–C,
+  heard through the walls under the cold open (the kiss, in the back hallway; with the guests murmuring beyond and
+  hallway room tone), then more muffled in the hallway. It stops dead on "cheating", with the sting.
 - The kiss: a low boom and a dissonant organ cluster, then a heartbeat and a low D-minor drone under the decision.
 - The confrontation: guest murmur that swells when the bride lies, a low pulse, hits on "lying" and "Get out of my
   wedding", a sad sparse organ under the walk out, the doors shutting on "Gone.", a cold high sting on her smile.
@@ -177,6 +188,8 @@ No line is rebuilt word by word.
   heartbeat sting as the voice ends, the heartbeat under the poll card, a soft unresolved chord and a chime on the sign.
 - The snap-a-page beat: the shutter on "picture" and a "correct" ding on the quiz. Under "Unspool" (10.55–11.53 s)
   everything ducks by a further 75% and no effect plays; the shutter is asserted to land before it.
+- Levels (owner 2026-12-09, "a little lower"): every effect −5 dB against the voice, ambience −2 dB, the music bed −1 dB
+  (`SFX_DB`, `AMB_DB`, `BED_DB` in `mix.py`).
 - Mastering as in the-answer-key-part-1: the bed ducks under the voice, then gain to −14 LUFS and a 4x-oversampled limiter
   at −3.3 dBFS. Short-term loudness stays between −12.5 and −16 LUFS across the ad.
 

@@ -1,8 +1,8 @@
 # Original music and sound effects for "Speak Now · Part 1". Every sound sits on a word of the takes (web/tl.js, from
 # build-vo.py), on the same shot times as the page. All synthesised here; no outside audio, no trend sound, no existing
 # wedding march (the organ chords are our own):
-# - a soft church organ in F major under the cold open (the ceremony about to start), heard muffled through the walls in
-#   the hallway; a sting on "catch the bride cheating";
+# - the cold open is the kiss, seen from the back hallway (owner 2026-12-09: "start with the cheating scene"): the ceremony
+#   organ in F major heard through the walls, hallway room tone, a sting on "catch the bride cheating" (the organ stops);
 # - hallway room tone, a night room tone for the snap-a-page beat (the shutter on "picture", a "correct" ding on the quiz);
 # - the kiss: a low boom and a dissonant organ cluster, then a heartbeat and a low drone under the decision;
 # - the confrontation: guest murmur, low hits on "lying" and "Get out of my wedding", a heavy door shut on "Gone.", a cold
@@ -11,6 +11,9 @@
 # - 3:00 PM: a full organ swell (the ceremony), which cuts to silence on "speak now," leaving the heartbeat; a heartbeat
 #   sting as the voice ends, a heartbeat under the poll card, a soft unresolved chord on the sign.
 # Nothing loud sits under the word "Unspool": the bed ducks and no effect plays.
+# Owner 2026-12-09: "Make the sound effect a little lower": every effect (stings, hits, booms, organ clusters, the door, the
+# shutter, the monitor clicks, heartbeats, the pulse hits) is SFX_DB lower, ambience AMB_DB and the music bed BED_DB; the
+# voice is untouched, so after the -14 LUFS gain the voice sits relatively louder.
 # Loudness as in the-answer-key-part-1/mix.py: -14 LUFS, then a 4x-oversampled limiter at -3.3 dBFS.
 #   brand/ads/tools/.venv/bin/python brand/ads/speak-now-part-1/mix.py   (reads vo.wav, writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
@@ -27,6 +30,8 @@ SH = {"tease": W("cold", 7) - 0.06, "hall": LB("hall")["start"] - 0.05, "snapA":
       "monitor": W("cam", 3) - 0.06, "film": LB("proof")["start"] - 0.06, "altar": LB("proof")["end"] + 0.08, "offCU": W("speak", 6) - 0.06,
       "final": LB("poll")["start"] - 0.06}
 SNAP = W("snap", 5) + 0.05; QUIZ_T = SH["quiz"]; UNSPOOL = (W("snap", 10) - 0.35, WE("snap", 10) + 0.3)
+SFX_DB, AMB_DB, BED_DB = -5.0, -2.0, -1.0                                                      # owner 2026-12-09: effects lower
+SFXG, AMBG, BEDG = (10 ** (d / 20) for d in (SFX_DB, AMB_DB, BED_DB))
 N = int(SR * DUR); bed = np.zeros(N); amb = np.zeros(N); sfx = np.zeros(N); rng = np.random.default_rng(47); tt = np.arange(N) / SR
 note = lambda m: 440 * 2 ** ((m - 69) / 12)
 def add(buf, t0, x, g):
@@ -57,7 +62,8 @@ def organbed(buf, a, z, g, full=0.5, step=2):
     i = 0; t0 = a
     while t0 < z - 0.3:
         chord(buf, t0, PROG[i % 4], min(BEAT * step + 0.3, z - t0), g, full); i += 1; t0 = a + i * BEAT * step
-organbed(bed, 0.0, SH["tease"] + 0.05, 0.05, 0.4)
+# the cold open is in the back hallway (the kiss): the organ through the walls, lightly muffled, until "cheating"
+cold = np.zeros(N); organbed(cold, 0.0, SH["tease"] + 0.05, 0.05, 0.4); bed += lp(cold, 12) * 0.95
 # muffled through the walls while you're in the hallway (low-passed, quiet)
 muff = np.zeros(N); organbed(muff, SH["hall"], SH["snapA"], 0.05, 0.3); organbed(muff, SH["quiz"], SH["kissPOV"] + 0.1, 0.05, 0.3)
 bed += lp(lp(muff, 40), 40) * 0.8
@@ -65,14 +71,14 @@ bed += lp(lp(muff, 40), 40) * 0.8
 # ---- ambiences
 air = lp(rng.standard_normal(N), 14)
 mur = lp(hp(rng.standard_normal(N), 60), 6) * (0.75 + 0.25 * np.sin(tt * 2.1) * np.sin(tt * 0.7 + 1))
-amb += mur * 0.03 * gate(0, SH["tease"] + 0.1)                                                                   # guests chatting before the ceremony
-amb += air * 0.035 * (gate(SH["hall"], SH["snapA"]) + gate(SH["quiz"], SH["walkUp"]) + gate(SH["lost"], SH["office"]))   # hallway room tone
+amb += lp(mur, 20) * 0.02 * gate(0, SH["tease"] + 0.1)                                                           # the guests, through the walls
+amb += air * 0.035 * (gate(0, SH["tease"] + 0.1) + gate(SH["hall"], SH["snapA"]) + gate(SH["quiz"], SH["walkUp"]) + gate(SH["lost"], SH["office"]))   # hallway room tone
 amb += air * 0.02 * gate(SH["snapA"], SH["quiz"])                                                                # your room, last night
 amb += mur * 0.045 * gate(SH["walkUp"], SH["doors"]) + mur * 0.07 * gate(SH["bride"] + 0.4, SH["point"] + 1.2)       # the guests, louder once the bride lies
 hum = (np.sin(2 * np.pi * 60 * tt) * 0.5 + np.sin(2 * np.pi * 120 * tt) * 0.3) + lp(rng.standard_normal(N), 30) * 0.3
 amb += hum * 0.03 * gate(SH["office"], SH["altar"])                                                              # the monitors' hum
 
-# ---- cold open: the sting on "catch the bride cheating" (the organ stops)
+# ---- cold open (the kiss): the sting on "catch the bride cheating" (the organ stops)
 r = SH["tease"]
 add(sfx, r, sub(1.4, 36), 0.7); add(sfx, r, lp(noise(0.7, 5), 10), 0.12)
 chord(sfx, r, (37, 49, 50, 56, 61), 1.6, 0.06, 0.8)
@@ -99,7 +105,7 @@ drone = np.zeros(N); chord(drone, SH["decide"] - 0.3, (38, 45, 50), SH["bride"] 
 bed += drone * 0.05
 # the confrontation: a low pulse, hits on "lying" and "Get out of my wedding"
 pulse = 0
-while SH["bride"] + pulse * BEAT < SH["walkOut"]: add(bed, SH["bride"] + pulse * BEAT, sub(0.6, 36), 0.12); pulse += 1
+while SH["bride"] + pulse * BEAT < SH["walkOut"]: add(bed, SH["bride"] + pulse * BEAT, sub(0.6, 36), 0.12 * SFXG / BEDG); pulse += 1
 chord(bed, SH["bride"], (31, 38, 43, 46), SH["walkOut"] - SH["bride"], 0.045, 0.3)
 add(sfx, W("lie", 2), sub(1.0, 40), 0.45); add(sfx, W("lie", 2), lp(noise(0.4, 8), 10), 0.06)
 add(sfx, W("lie", 10), tone(note(86), 0.4, 9, (1, .2)), 0.03)
@@ -121,7 +127,7 @@ add(sfx, o + 0.2, lp(whir, 3) * np.minimum(1, t / 0.2) * np.clip((d - 0.2 - t) /
 m0 = SH["monitor"]; add(sfx, m0, hp(noise(0.02, 200), 2), 0.25); add(sfx, m0, sub(1.2, 36), 0.6); chord(sfx, m0, (34, 41, 46, 49), 1.8, 0.05, 0.8)
 add(sfx, SH["film"] + 0.15, tone(note(81), 0.12, 20, (1, .2)), 0.06); add(sfx, SH["film"] + 0.3, tone(note(88), 0.16, 18, (1, .2)), 0.06)
 p = 0
-while SH["film"] + p * 0.5 < SH["altar"] - 0.2: add(bed, SH["film"] + p * 0.5, sub(0.4, 40), 0.1); p += 1     # pulse, faster now
+while SH["film"] + p * 0.5 < SH["altar"] - 0.2: add(bed, SH["film"] + p * 0.5, sub(0.4, 40), 0.1 * SFXG / BEDG); p += 1     # pulse, faster now
 add(sfx, W("proof", 7), sub(1.0, 40), 0.4)
 
 # ---- 3:00 PM: the organ swell (full drawbars, rising), cut to silence on "speak now,"; heartbeat from there
@@ -144,7 +150,7 @@ vw, vsr = sf.read(f"{D}/vo.wav"); vw = vw if vw.ndim == 1 else vw.mean(1); asser
 vo = np.zeros(N); vo[:min(N, len(vw))] = vw[:N]
 envv = lp(np.abs(vo), 2205); duck = 1 - 0.5 * np.clip(envv / (envv.max() * 0.3), 0, 1)
 quiet = 1 - 0.75 * gate(*UNSPOOL, 0.1)
-m = (np.tanh(bed * 1.4) / np.tanh(1.4) * duck * 0.6 + amb * duck * 0.8) * quiet + sfx * (0.6 + 0.4 * duck) * quiet + vo * 1.0
+m = (np.tanh(bed * 1.4) / np.tanh(1.4) * duck * 0.6 * BEDG + amb * duck * 0.8 * AMBG) * quiet + sfx * (0.6 + 0.4 * duck) * quiet * SFXG + vo * 1.0
 m *= np.minimum(1, tt / 0.01) * np.minimum(1, (DUR - tt) / 0.3); m /= np.abs(m).max() / 0.9
 sf.write(f"{D}/pre.wav", m.astype(np.float32), SR)
 def lufs(path):

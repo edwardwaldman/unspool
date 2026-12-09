@@ -363,7 +363,8 @@ box(0.8, 0.1, 0.8, M("#1d2027"), -1.9, 0.5, -0.5, sec); box(0.12, 0.5, 0.12, M("
 const LN = window.TL.lines, LB = (b) => LN.find((l) => l.beat === b);
 const W = (b, i) => { const w = LB(b).words; return w[i < 0 ? w.length + i : i].start; };
 const VEND = window.TL.voice_end, CHOICE_T = VEND + 0.65, SIGN_T = CHOICE_T + 4.8; window.DUR = SIGN_T + 2.6;
-const SH = [["venue", 0], ["tease", W("cold", 7) - 0.06],
+const CHEAT = W("cold", 7) - 0.06;   // "cheating": the sting and a snap zoom, inside the opening kiss shot
+const SH = [["open", 0],
   ["hallW", LB("hall").start - 0.05], ["youCU", W("hall", 4) - 0.06], ["cal", W("hall", 11) - 0.06],
   ["snapA", LB("snap").start - 0.06], ["snapB", W("snap", 8) - 0.06], ["quiz", W("snap", 15) - 0.06],
   ["lookup", W("lookup", 2) - 0.06], ["kissPOV", LB("kiss").start - 0.05], ["kiss", W("kiss", 3) - 0.06],
@@ -410,8 +411,10 @@ const altarSet = () => { cerBase(); put(NATE, cer, -0.95, -6.45, Math.PI / 2 - 0
   SIENNA.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] }); NATE.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] }); };
 const outside = () => { doors(0.6, 0); put(YOU, cer, -0.5, 9.35, Math.PI); holdUp(YOU); phoneMode(true); drawRec(0, "play"); };
 const SC = {
-  venue(lt) { preCer(); drift(lt / 2.6, v3(0.3, 6.6, 8.2), v3(0.2, 5.8, 6.4), v3(-0.2, 2.4, -6.0), v3(-0.3, 2.8, -6.2), 44); return cer; },
-  tease(lt) { hwFront.visible = false; pair(0.25 + 0.25 * clamp(lt / 1.4)); drift(lt / 1.6, v3(2.2, 3.4, DZ + 0.15), v3(2.9, 3.4, DZ + 0.1), v3(PX, 3.2, DZ), v3(PX, 3.2, DZ), 46); return hw; },
+  // the opening (owner 2026-12-09: "start with the cheating scene"): from frame 0 the bride kisses Cole, seen from down the back hallway
+  // through the half-open suite door; a slow push, and a snap zoom with the sting on "cheating"
+  open(lt) { hwFront.visible = false; pair(1); SIENNA.head.rotation.z = 0.1 + Math.sin(lt * 1.6) * 0.015; const snap = ease((lt - CHEAT) / 0.16);
+    cam(v3(mix(0.3, 1.4, clamp(lt / 4.4)), 3.3, DZ + 0.3), v3(PX, 3.15, DZ), mix(40, 30, snap)); return hw; },
   hallW(lt) { bench(); holdPhone(YOU, hw); phoneMode(false); drawQuiz(0); YOU.setFace("determined"); YOU.head.rotation.x = 0.22; drift(lt / 1.4, v3(-0.1, 3.7, 4.9), v3(-0.3, 3.6, 4.4), v3(BX + 0.5, 2.3, -1.6), v3(BX + 0.4, 2.3, -1.6), 46); return hw; },
   youCU(lt) { bench(); holdLow(YOU); phoneMode(false); drawQuiz(0); YOU.setFace("determined"); YOU.head.rotation.x = 0.22; front(YOU, mix(2.4, 2.1, ease(lt / 1.8)), 0.35, 0.1, 32, -0.25); clearView(); return hw; },
   cal(lt) { bench(); holdPhone(YOU, hw); phoneMode(false); drawLock(lt); YOU.setFace("worried"); const p = phoneWorld(); cam(v3(p.x + 0.3, p.y + 0.35, p.z + 3.7 - lt * 0.25), v3(p.x, p.y + 0.12, p.z), 38); return hw; },
@@ -420,7 +423,7 @@ const SC = {
   snapB(lt) { SC.snapA(1.4); phoneAt(shot("snapB") + lt); YOU.setFace("happy"); drift(lt / 2.0, v3(-0.55, 2.55, 4.5), v3(-0.45, 2.52, 4.25), v3(0.05, 2.22, 0.95), v3(0.05, 2.22, 0.95), 38); return room; },
   quiz(lt) { bench(); holdPhone(YOU, hw); phoneAt(shot("quiz") + lt); YOU.setFace(lt > 0.55 ? "grin" : "determined"); YOU.head.rotation.x = 0.22; const p = phoneWorld(); cam(v3(p.x - 0.35, p.y + 0.3, p.z + 3.4), v3(p.x, p.y + 0.02, p.z), 40); return hw; },
   lookup(lt) { bench(); holdLow(YOU); drawQuiz(1, 1); YOU.setFace(lt > 0.25 ? "shock" : "neutral"); YOU.head.rotation.y = 0.85 * ease(lt / 0.3); YOU.head.rotation.x = -0.05; front(YOU, 2.1, 0.5, 0.05, 32, -0.1); clearView(); return hw; },
-  kissPOV(lt) { hwFront.visible = false; pair(0.15); drift(lt / 1.0, v3(2.0, 3.4, DZ + 0.1), v3(2.4, 3.4, DZ + 0.1), v3(PX, 3.2, DZ), v3(PX, 3.2, DZ), 46); return hw; },
+  kissPOV(lt) { hwFront.visible = false; pair(0.15); drift(lt / 1.0, v3(1.7, 3.4, DZ + 0.1), v3(2.7, 3.4, DZ + 0.1), v3(PX, 3.2, DZ), v3(PX, 3.2, DZ), 38); return hw; },
   kiss(lt) { hwFront.visible = false; pair(ease(lt / 0.45)); drift(lt / 1.4, v3(3.6, 3.45, DZ + 0.05), v3(4.1, 3.45, DZ), v3(PX, 3.35, DZ), v3(PX, 3.35, DZ), 40); return hw; },
   decide(lt) { bench(); holdLow(YOU); drawQuiz(1, 1); YOU.setFace("worried"); YOU.head.rotation.x = 0.08; front(YOU, mix(2.3, 1.85, ease(lt / 1.8)), -0.15, 0.05, 32, -0.05); clearView(); return hw; },
   nateHappy(lt) { preCer(); NATE.pose({ la: [-0.6, -0.3], ra: [-0.6, 0.3] }); NATE.head.rotation.z = Math.sin(lt * 3) * 0.04; front(NATE, mix(2.4, 2.1, ease(lt / 2)), -0.2, 0.05, 32); clearView(); return cer; },
@@ -496,13 +499,13 @@ window.renderAt = (t) => {
   resetPeople(); [phone, book, signG].forEach((o) => o.removeFromParent()); hwFront.visible = false; ccLed.visible = true; doors(0, 0); phoneMode(false);
   const scene = SC[name](lt);
   const L = LN.find((l) => t >= l.start && t <= l.end); if (L) { const P = MOUTH[L.beat]; const w = L.words.find((w) => t >= w.start && t <= w.end - 0.03); if (P && P.g.parent && w && Math.floor((t - w.start) * 11) % 2 === 0) P.talk(); }
-  const tense = ["tease", "kiss", "kissPOV", "lookup", "decide", "lost", "ccam"].includes(name);
-  glc.style.filter = name === "choice" ? "blur(9px) brightness(.4) saturate(.5)" : name === "tease" ? "contrast(1.15) saturate(.8) sepia(.35) hue-rotate(-20deg)"
+  const tense = ["open", "kiss", "kissPOV", "lookup", "decide", "lost", "ccam"].includes(name);
+  glc.style.filter = name === "choice" ? "blur(9px) brightness(.4) saturate(.5)" : name === "open" && t > CHEAT ? "contrast(1.18) saturate(.85) sepia(.2) hue-rotate(-12deg)"
     : ["office", "monitor", "film", "proofCU"].includes(name) ? "contrast(1.12) saturate(1.0)" : tense ? "contrast(1.12) saturate(1.0)" : "contrast(1.08) saturate(1.12)";
   renderer.render(scene, camera);
   let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)"></div>`;
-  if (name === "venue") { h += tag("2:50 PM · CEREMONY AT 3:00", lt / 0.2, "#ffd23f", "#111", 150); h += nameTag(NATE, "NATE · YOUR BEST FRIEND", "#2c2c34", (lt - 0.35) / 0.2, 0.95); }
-  if (name === "tease") { h += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.7 * clamp(1 - lt / 0.12)}"></div>`; }
+  if (name === "open") { h += tag("2:50 PM · CEREMONY AT 3:00", 1, "#ffd23f", "#111", 150); if (lt > CHEAT && lt < CHEAT + 0.14) h += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.5 * (1 - (lt - CHEAT) / 0.14)}"></div>`; }
+  if (name === "tell2") h += nameTag(NATE, "NATE · YOUR BEST FRIEND", "#2c2c34", (lt - 0.15) / 0.2, 1.25);
   if (name === "hallW") { h += tag("THE BACK HALLWAY", lt / 0.2, "#111", "#fff", 150); h += nameTag(YOU, "YOU", "#253a66", (lt - 0.25) / 0.2, 0.9); }
   if (name === "snapA") h += tag("LAST NIGHT · 11:40 PM", lt / 0.15, "#1b1f3a", "#fff", 290, 30);
   if (name === "snapA" || name === "snapB" || name === "quiz") { const a = clamp((t - shot("snapA") - 0.1) / 0.2);
