@@ -65,7 +65,7 @@ const TEAMS_COPY: GoCopy = {
     "Complaints",
     "Lifting safely",
     "Security basics",
-  ],  ticks: ["First reel free", "No card needed", "Your files stay private"],
+  ],  ticks: ["First 2 reels free", "No card needed", "Your files stay private"],
   reels: ["/go/phish", "/go/lift", "/go/fire"],
   plus: { label: "Upload a training PDF", sub: "a handbook, SOP, policy or slides" },
   cta: { label: "Request a demo", short: "Get a demo", href: "#enterprise" },
@@ -115,7 +115,7 @@ function TeamsSections() {
         <div>
           <h2 id="inside" className="font-headline text-[28px] font-bold leading-[1.05] tracking-[-0.02em] lg:text-[36px]">Built for a phone, made from your document.</h2>
           <p className="mt-4 max-w-[460px] text-[15.5px] leading-relaxed text-muted">
-            Start with one document. The first reel is free and needs no card; plans for more reels are on the{" "}
+            Start with one document. The first 2 reels are free and need no card; plans for more reels are on the{" "}
             <Link href="/pricing" className="text-ink underline underline-offset-4">pricing page</Link>.
           </p>
           <Link href="/" className="mt-7 inline-flex min-h-[50px] items-center rounded-full bg-thread px-7 text-[16px] font-semibold text-paper hover:opacity-90">

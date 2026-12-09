@@ -89,7 +89,7 @@ export function NotesToVideoPage({ slug = "notes-to-video" }: { slug?: string })
           <PromptBox className="mt-4 lg:mt-7 lg:max-w-[520px]" />
         </div>
         <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13.5px] text-muted lg:text-[14.5px]">
-          <li>{"✓"} First reel free</li>
+          <li>{"✓"} First 2 reels free</li>
           <li>{"✓"} Free plan, no card</li>
           <li>{"✓"} Your notes stay private</li>
         </ul>
@@ -230,7 +230,7 @@ export function NotesToVideoPage({ slug = "notes-to-video" }: { slug?: string })
         <section id="start-again" className="mt-20 flex flex-col items-center rounded-[28px] border border-line bg-surface px-5 py-12 text-center lg:mt-28 lg:py-16">
           <h2 className="font-headline text-[26px] font-bold leading-[1.1] tracking-[-0.01em] lg:text-[40px]">Got notes from today&apos;s class?</h2>
           <p className="mt-3 max-w-[30em] text-[15.5px] leading-[1.5] text-muted lg:text-[17px]">Turn them into reels and review them in a few minutes tonight.</p>
-          <PlusUpload className="mt-8" label="Snap your notes" sub="Your first reel is free" />
+          <PlusUpload className="mt-8" label="Snap your notes" sub="Your first 2 reels are free" />
         </section>
 
         <div className="mt-6">

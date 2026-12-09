@@ -11,7 +11,7 @@ import { FILE_ACCEPT, useUploader } from "../upload/use-uploader";
  * `watch` is the id of the element whose visibility decides it (the hero's start controls); `until` is the id of the
  * page's last call to action, where the bar steps aside again (so it never covers that button or the footer).
  */
-export function StickyStart({ watch, until, label = "Snap your notes", sub = "First reel free" }: { watch: string; until?: string; label?: string; sub?: string }) {
+export function StickyStart({ watch, until, label = "Snap your notes", sub = "First 2 reels free" }: { watch: string; until?: string; label?: string; sub?: string }) {
   const [past, setPast] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
   const shown = past && !atEnd;

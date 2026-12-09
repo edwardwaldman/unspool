@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "The rules for using Unspool: accounts, uploads and typed topics, AI-generated reels, content rules, share links, Teams, the free plan, subscriptions, automatic renewal, trials, credits, the no-refund policy, arbitration and your rights.",
 };
 
-const EFFECTIVE = "December 8, 2026";
+const EFFECTIVE = "December 9, 2026";
 const CONTACT = "hello@unspool.cc";
 /** The fixed amount in the liability cap. */
 const CAP = "US$100";
@@ -259,7 +259,7 @@ export default function TermsPage() {
 
         <Section id="signed-out">
           <LegalSummary>You can try a few preview documents without an account. They are tied to your browser and deleted after a week unless you sign up in the same browser.</LegalSummary>
-          <p>You can try Unspool before creating an account. Signed out, you can start a small number of preview documents (currently up to 3 per browser and up to 6 per network connection in any 24 hours) and watch their first reel. To go further, you need a free account.</p>
+          <p>You can try Unspool before creating an account. Signed out, you can start a small number of preview documents (currently up to 3 per browser and up to 6 per network connection in any 24 hours) and watch their first reels. To go further, you need a free account.</p>
           <ul>
             <li><strong>How previews are linked to you.</strong> Previews are tied to your browser by a signed cookie that lasts 30 days. If you create an account or sign in in the same browser, your previews move into your account. If you open a sign-in link in a different browser, previews do not move.</li>
             <li><strong>Previews are deleted.</strong> Preview documents that are never attached to an account are deleted automatically after {LIMITS.anonymousRetentionDays} days, along with their reels.</li>
@@ -519,9 +519,9 @@ export default function TermsPage() {
           <p>After your free document, you can still upload, but each new upload joins a queue instead of starting straight away. A queued document waits until your next Free Reel is available and nothing else of yours is still being set up; then the Studio shows it under “Ready to make” with a Ready button, and it is only made when you tap Ready. Queued documents start one at a time, oldest first. The number of uploads you can queue in any rolling 24-hour period is limited (the app tells you when you reach it), and the number of queued free uploads from one network connection is also capped each day.</p>
           <LegalH3>Free Reels</LegalH3>
           <ul>
-            <li><strong>Reel 1 of each document is free.</strong> It is made as soon as a Free Reel is available and can be watched when it is ready.</li>
+            <li><strong>Reels 1 and 2 of each document are free.</strong> They are made as soon as Free Reels are available (if only one is left that day, you get reel 1 now and reel 2 later) and can be watched when they are ready.</li>
             <li><strong>Then one reel at a time.</strong> A short time after a free reel of a document is unlocked (the app shows how long), you can unlock the next one; we make it when you open it.</li>
-            <li><strong>A daily number of Free Reels.</strong> You can get a limited number of Free Reels each day across all your documents (the app shows how many you have left), and this cap includes each document’s first reel. The day resets at 12:00 AM US Eastern Time (New York time), not 24 hours after your last Free Reel.</li>
+            <li><strong>A daily number of Free Reels.</strong> You can get a limited number of Free Reels each day across all your documents (the app shows how many you have left), and this cap includes each document’s first reels. The day resets at 12:00 AM US Eastern Time (New York time), not 24 hours after your last Free Reel.</li>
             <li><strong>Network limits.</strong> To stop people multiplying the free plan with extra accounts, there is also a daily cap on Free Reels across all accounts and signed-out previews on one network connection, and on how many new free accounts’ first documents can come from one network connection each day. These are counted using a scrambled, one-way hashed version of your IP address. People sharing a network (for example, at a school, an office or on some mobile networks) share these network allowances, so you may occasionally hit a network limit you didn’t cause.</li>
             <li>You can see the title and hook of every reel, including locked ones.</li>
           </ul>
@@ -713,7 +713,7 @@ export default function TermsPage() {
           <LegalH3>9. Canceling a trial in time</LegalH3>
           <p>You start a one-day free trial at 9:00 AM on a Monday and decide that afternoon that you don’t want to continue. You open Manage subscription from your profile and cancel in the billing portal. You keep the trial’s features (within its limits) until it ends at 9:00 AM on Tuesday, and you are not charged. Reels made during the trial stay available afterwards.</p>
           <LegalH3>10. A day on the free plan</LegalH3>
-          <p>You create a free account in the evening and upload your notes. Reel 1 is made as a Free Reel. Say the free plan gives 3 Free Reels a day, a few minutes apart (the real numbers are shown in the app). A few minutes later you can unlock reel 2, and a few minutes after that, reel 3. That uses your Free Reels for the day, so reel 4 stays locked until midnight US Eastern Time, when your Free Reels reset. You upload a second document the same evening: as it isn’t your free document, it joins the queue and waits for your next Free Reel; after midnight the Studio shows it with a Ready button, and its first reel is made when you tap Ready, using one of the new day’s Free Reels.</p>
+          <p>You create a free account in the evening and upload your notes. Reels 1 and 2 are made as Free Reels. Say the free plan gives 3 Free Reels a day, a few minutes apart (the real numbers are shown in the app). A few minutes later you can unlock reel 3. That uses your Free Reels for the day, so reel 4 stays locked until midnight US Eastern Time, when your Free Reels reset. You upload a second document the same evening: as it isn’t your free document, it joins the queue and waits for your next Free Reel; after midnight the Studio shows it with a Ready button, and its first reels are made when you tap Ready, using the new day’s Free Reels.</p>
           <LegalH3>11. Canceling a yearly plan</LegalH3>
           <p>You paid for yearly Pro in March and cancel in the billing portal in July. Your plan stays active, with its weekly credits, until the end of your billing year next March, and then it does not renew. You are not refunded for the months between July and March. If you deleted your account in July instead, the subscription would end at once, also without a refund.</p>
         </Section>

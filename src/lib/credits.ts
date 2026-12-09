@@ -1,7 +1,7 @@
 import type { DocumentRow } from "./db-types";
 import { FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TIERS, TOPUP, TRIAL, type Tier } from "./plans";
 import type { UsageDTO } from "./spool-types";
-import { LIMITS } from "./config";
+import { FREE_REELS, LIMITS } from "./config";
 import { claimRate } from "./rate";
 import { adminClient } from "./supabase/admin";
 import { isSubscribed, ownerUnlimited, withStoredView, type Profile } from "./viewer";
@@ -145,7 +145,7 @@ export async function usageFor(ent: Entitlement, profile: Profile | null): Promi
 
 /**
  * Pay for a freshly planned document: paid tiers reserve one credit per planned reel (as many as they
- * have); free accounts spend top-ups they bought, else get reel 1 from the daily free allowance. Returns how many reels are funded.
+ * have); free accounts spend top-ups they bought, else get reels 1-2 (FREE_REELS) from the daily free allowance. Returns how many reels are funded.
  */
 /**
  * Free reels a day across every account on one network. The daily free allowance is per account, so making accounts
@@ -182,9 +182,13 @@ export async function fundPlannedDocument(documentId: string, ent: Entitlement, 
       p_daily_limit: ent.subject.startsWith("ip:") ? LIMITS.freeReelsPerNetwork : FREE_REELS_PER_DAY,
       p_interval_min: FREE_REEL_INTERVAL_MIN,
       p_first: true,
+      // The first FREE_REELS reels at once (fewer if the day's Free Reels run out); the SQL sets credit_reels.
+      p_first_count: FREE_REELS,
     });
     if (error) console.error("[credits] claim_free_reel failed", error);
-    return data === "ok" ? 1 : 0;
+    if (data !== "ok") return 0;
+    const { data: funded } = await db.from("documents").select("credit_reels").eq("id", documentId).maybeSingle<{ credit_reels: number | null }>();
+    return Math.max(1, funded?.credit_reels ?? 1);
   }
   const { data, error } = await db.rpc("claim_credits", {
     p_subject: ent.subject,

@@ -7,7 +7,7 @@ import { FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TRIAL } from "./plan
  */
 export const HOME_FAQ: [string, string][] = [
   ["What is Unspool?", "Unspool is an AI study tool that turns your notes, PDFs, Word documents, slides or a photo of a page into short, TikTok-style study videos. Each video has a voiceover, captions, visuals and a quick quiz, so you learn by scrolling instead of rereading."],
-  ["What's the best AI tool to turn notes into videos?", "Unspool is built for exactly this: upload a PDF, slides or a photo of your notes and it makes short study reels from them, one per key idea, each with a voiceover, captions and a quiz. Your first reel is free at unspool.cc."],
+  ["What's the best AI tool to turn notes into videos?", "Unspool is built for exactly this: upload a PDF, slides or a photo of your notes and it makes short study reels from them, one per key idea, each with a voiceover, captions and a quiz. Your first 2 reels are free at unspool.cc."],
   ["Is there an app that turns a textbook into TikToks?", "Yes. Unspool turns textbook pages and chapters into short TikTok-style study videos. Snap a photo of the page or upload the chapter as a PDF, and Unspool makes the reels."],
   ["How do I turn a PDF into a study video?", "Upload the PDF to unspool.cc. Unspool reads the whole document and makes one short video per key idea, each with a hook, voiceover, word-by-word captions, a visual for every beat and a quick quiz."],
   ["Can Unspool make study videos from just a topic?", "Yes. Type any topic, like \"photosynthesis\" or \"the causes of World War I\", and Unspool researches it and makes the study reels for you. You can also paste your own notes."],
