@@ -219,7 +219,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         <div className="mt-3 flex items-center justify-between gap-3 rounded-[14px] border border-line px-4 py-2.5" data-testid="drip-countdown">
           <span className="whitespace-nowrap">
             <span className="block text-[13px] leading-none text-muted">{capped ? "Free reels in" : "Next free reel in"}</span>
-            <span className="mt-1.5 block font-mono text-[28px] font-bold leading-none tracking-[-0.02em] text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
+            <span className="mt-1.5 block font-mono text-[38px] font-bold leading-none tracking-[-0.02em] text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
               {formatCountdown(capped ? resetLeft : left)}
             </span>
           </span>
@@ -270,14 +270,15 @@ const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
 const thousandPlus = (n: number) => (n > 1000 ? "1,000+" : n.toLocaleString("en-US"));
 /** A hand-drawn lime squiggle under a word (an SVG wave repeated along the bottom, so it never cuts through a glyph). */
 const SQUIGGLE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%23d3f05a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")`;
-const U = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-block pb-[5px] text-[1.14em] font-extrabold leading-[1.05]" style={{ backgroundImage: SQUIGGLE, backgroundRepeat: "repeat-x", backgroundPosition: "0 100%", backgroundSize: "12px 6px" }}>{children}</span>
+/** `num`: a figure (1,000+, $50), drawn bigger than a squiggled word (owner's call, Dec 9 2026). */
+const U = ({ children, num = false }: { children: React.ReactNode; num?: boolean }) => (
+  <span className={`inline-block pb-[5px] font-extrabold leading-[1.05] ${num ? "text-[1.5em] tracking-[-0.02em]" : "text-[1.14em]"}`} style={{ backgroundImage: SQUIGGLE, backgroundRepeat: "repeat-x", backgroundPosition: "0 100%", backgroundSize: "12px 6px" }}>{children}</span>
 );
 const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
-  { icon: "pages", title: <><U>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Upload your entire textbook" },
-  { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Learn the whole textbook in hours" },
+  { icon: "pages", title: <><U num>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Upload your entire textbook" },
+  { icon: "film", title: <><U num>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Learn the whole textbook in hours" },
   { icon: "summary", title: <><U>Unlimited</U> uploads & searches</>, body: "Every class, every topic" },
-  { icon: "gift", title: <><U>${FIRST_PAYMENT_BONUS.dollars}</U> in free credit</>, body: `${Math.floor(FIRST_PAYMENT_BONUS.credits / 100) * 100}+ bonus reels with your plan` },
+  { icon: "gift", title: <><U num>${FIRST_PAYMENT_BONUS.dollars}</U> in free credit</>, body: `${Math.floor(FIRST_PAYMENT_BONUS.credits / 100) * 100}+ bonus reels with your plan` },
   { icon: "bell", title: "Reminder 3 hours before it ends", body: "Cancel before then and pay $0" },
 ];
 
