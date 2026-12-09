@@ -2068,7 +2068,22 @@
     "ok": true
    },
    "posts_count": 2,
-   "results": []
+   "results": [
+    {
+     "platform": "tiktok",
+     "score": 0.048,
+     "url": "https://www.tiktok.com/@unspoolccads/video/7716616180441599245",
+     "at": "2026-12-09T18:11:15.755Z"
+    },
+    {
+     "platform": "youtube",
+     "score": 0.027,
+     "url": "https://youtu.be/gNKbuHeji0s",
+     "at": "2026-12-09T18:11:16.942Z"
+    }
+   ],
+   "avg_score": 0.037,
+   "vs_parent": null
   },
   {
    "id": "pdf-to-reels--hook-study-hack-2",
