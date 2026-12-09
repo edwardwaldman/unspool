@@ -257,10 +257,10 @@ const drawChemNotes = (g, w, h) => { const s = w / 256; g.fillStyle = "#fbf8ee";
   g.strokeStyle = "#c9dcf2"; g.lineWidth = 1.5 * s; for (let y = 54; y < 336; y += 22) { g.beginPath(); g.moveTo(0, y * s); g.lineTo(w, y * s); g.stroke(); }
   g.strokeStyle = "#f0a0a0"; g.beginPath(); g.moveTo(26 * s, 0); g.lineTo(26 * s, h); g.stroke();
   g.fillStyle = "#1d3f9a"; g.textAlign = "left"; g.font = `800 ${19 * s}px Arc`; g.fillText("7.3 Limiting reagents", 34 * s, 40 * s);
-  g.fillStyle = "#6a7aa8"; g.font = `700 ${11 * s}px Arc`; g.fillText("CHEM · textbook p. 212", 150 * s, 18 * s);
+  g.fillStyle = "#6a7aa8"; g.font = `700 ${11 * s}px Arc`; g.fillText("chem · textbook p. 212", 128 * s, 18 * s);
   g.strokeStyle = "#1d3f9a"; g.lineWidth = 2 * s; g.beginPath(); g.moveTo(34 * s, 46 * s); g.lineTo(230 * s, 46 * s); g.stroke();
   g.fillStyle = "#24314f"; g.font = `700 ${14 * s}px Arc`;
-  [["limiting reagent =", 72], ["  runs out FIRST", 94], ["  → decides how much product", 116], ["excess reagent = left over", 146], ["2H₂ + O₂ → 2H₂O", 190], ["4 mol H₂ + 1 mol O₂", 212], ["→ O₂ runs out first", 234], ["→ O₂ is limiting!", 256]].forEach(([l, y]) => g.fillText(l, 34 * s, y * s));
+  [["limiting reagent =", 72], ["  runs out FIRST", 94], ["  → sets how much you make", 116], ["excess reagent = left over", 146], ["2H₂ + O₂ → 2H₂O", 190], ["4 mol H₂ + 1 mol O₂", 212], ["→ O₂ runs out first", 234], ["→ O₂ is limiting!", 256]].forEach(([l, y]) => g.fillText(l, 34 * s, y * s));
   g.strokeStyle = "#e6402e"; g.lineWidth = 2.5 * s; g.strokeRect(30 * s, 56 * s, 212 * s, 68 * s);
   g.fillStyle = "#e6c34a"; g.globalAlpha = 0.35; g.fillRect(32 * s, 243 * s, 150 * s, 18 * s); g.globalAlpha = 1;
   g.strokeStyle = "#24314f"; g.lineWidth = 2 * s; g.beginPath(); g.ellipse(196 * s, 300 * s, 30 * s, 16 * s, 0, 0, 7); g.stroke(); g.font = `800 ${12 * s}px Arc`; g.fillText("final!", 180 * s, 304 * s); };
