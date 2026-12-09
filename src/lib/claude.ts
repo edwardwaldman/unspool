@@ -755,6 +755,18 @@ const LEAN_GUIDE = leanGuide(SCRIPT_GUIDE);
 const LEAN_READY = Boolean(LEAN_GUIDE) && LEAN_FLAT_RULES !== FLAT_RULES && !LEAN_FLAT_RULES.includes('"scene"');
 if (!LEAN_READY) console.warn("[claude] the lean writer's guide no longer fits SCRIPT_GUIDE: lean_writer is off until it's updated");
 
+/**
+ * Reel 1, the free one, is short (owner's call, Dec 9 2026): about 20-25 seconds of voice, the hook and 3-4 dense
+ * beats, so a new viewer finishes it and reaches the next (locked) reel within a minute; it also voices sooner. It ran
+ * a median 52 s with quiz and outro, and signed-in viewers took a median 93 s from its start to the paywall. Every
+ * other reel keeps its length (they're what people pay for). Not sped up: fewer, richer beats.
+ */
+function firstReelGuide(guide: string) {
+  return guide
+    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~20–25 seconds when spoken (about 55–70 words in all: the free first reel, SHORT but rich, never rushed)")
+    .replace("5–8 BODY beats", "3–4 BODY beats (only the strongest: every one teaches a concrete thing)");
+}
+
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
 const FIRST_REEL = `THIS IS REEL 1: the viewer's free first reel, their first impression of Unspool. Make it the most fun, most visual reel of the set:
 - For a STORY topic, every beat (except the quiz and outro) is a 3D scene with 3-4 objects, or a flat diagram (anatomy, cycle, flow, graph) for a beat that explains how something works; mix both. For a MOTION topic, every beat is a striking flat visual (swatch, compare, specimen, flow, list, stat, bigword) and none use unrelated 3D props.
@@ -921,7 +933,7 @@ Covers: ${reel.section}
 ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}
 ${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
 
-${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : input.quick ? guide.replace("~30–45 seconds", "~25–35 seconds (keep it SHORT)").replace("5–8 BODY beats", "4–6 BODY beats, each ONE short punchy sentence,") : guide}
+${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : input.quick ? guide.replace("~30–45 seconds", "~25–35 seconds (keep it SHORT)").replace("5–8 BODY beats", "4–6 BODY beats, each ONE short punchy sentence,") : guide}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
 ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
@@ -944,7 +956,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   const script: ReelScript = lean
     ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema }))
     : await structured({ ...call, schema: ReelScriptSchema });
-  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : input.quick ? 7 : 9 })), language);
+  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : index === 1 ? 6 : input.quick ? 7 : 9 })), language);
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
