@@ -190,6 +190,22 @@ export function cueOf(timing: WordTiming | undefined, label: string, fallback: n
 }
 
 /**
+ * The item being said now: the one whose cue passed most recently, or -1 before any. Cues follow the voice, not the
+ * item order (the line "Inside a Hollow, you meet Ethereals" over items [Ethereals, Hollows] gives about [0.74, 0.14]),
+ * so counting passed cues and lighting item count-1 lit the wrong item whenever the voice named them out of order.
+ */
+export function currentCue(cues: number[], progress: number): number {
+  let best = -1;
+  cues.forEach((t, i) => {
+    if (progress >= t - 0.01 && (best < 0 || t >= cues[best])) best = i;
+  });
+  return best;
+}
+
+/** Whether item i's own cue has passed (so it's been said), whatever order the voice named the items in. */
+export const cuePassed = (cues: number[], progress: number, i: number) => progress >= (cues[i] ?? 0) - 0.01;
+
+/**
  * When in the line (0..1 of the clip) each item is first said: "France, Britain and Russia" lights France, then
  * Britain, then Russia as the voice gets to them. With the player's word times (`timing`) that is the moment the
  * word starts; without them, a guess from the word's position in the line, which ignored the clip's lead-in, pauses

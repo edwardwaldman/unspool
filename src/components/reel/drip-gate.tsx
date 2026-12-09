@@ -31,13 +31,13 @@ function Modal({ label, onClose, children, compact = false }: { label: string; o
   if (typeof document === "undefined") return null;
   return createPortal(
     <div
-      className={`fixed inset-0 z-[80] flex justify-center overflow-y-auto ${compact ? "items-center bg-black/40 px-5 py-8" : "items-end bg-black/55 sm:items-center sm:px-4 sm:py-8"}`}
+      className={`fixed inset-0 z-[80] flex justify-center overflow-y-auto ${compact ? "items-center bg-black/40 px-4 py-3" : "items-end bg-black/55 sm:items-center sm:px-4 sm:py-8"}`}
       role="dialog"
       aria-modal
       aria-label={label}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className={`relative w-full rounded-[20px] border border-line bg-surface ${compact ? "max-w-[340px] p-5 shadow-[0_20px_60px_rgba(0,0,0,.5)]" : "max-w-[420px] p-6"}`} data-testid="unlock-sheet">
+      <div className={`relative w-full rounded-[20px] border border-line bg-surface ${compact ? "max-w-[340px] p-4 shadow-[0_20px_60px_rgba(0,0,0,.5)]" : "max-w-[420px] p-6"}`} data-testid="unlock-sheet">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
           <X size={18} strokeWidth={1.5} />
         </button>
@@ -145,10 +145,18 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   // becomes a small line with a clear "keep waiting" way out.
   return (
     <Modal label="Watch every reel" onClose={onClose} compact>
-      <h2 className="mr-10 font-display text-[24px] leading-[1.08]" data-testid="drip-headline">
+      <h2 className={`mr-10 font-display leading-[1.08] ${usage.trialEligible ? "text-[21px]" : "text-[24px]"}`} data-testid="drip-headline">
         {usage.trialEligible ? "Unlock the rest of your reels" : locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
       </h2>
-      {upNext.length > 0 && (
+      {/* With the Ultra card the whole paywall has to fit one phone screen (Dec 9 2026: it ran ~280 pt past an iPhone in
+          Safari), so the locked reels are one line there; the titles list stays for the Plus offer. */}
+      {usage.trialEligible && locked.length > 0 && (
+        <p className="mt-1 flex items-center gap-1.5 text-[13px] text-muted" data-testid="drip-up-next">
+          <Lock size={12} strokeWidth={2.2} className="text-thread" aria-hidden />
+          {locked.length} {locked.length === 1 ? "reel" : "reels"} locked in this document
+        </p>
+      )}
+      {!usage.trialEligible && upNext.length > 0 && (
         <ul className="mt-3 space-y-1.5" data-testid="drip-up-next">
           {upNext.map((r) => (
             <li key={r.id} className="flex items-center gap-2.5 rounded-[12px] border border-line bg-paper px-3 py-2">
@@ -157,7 +165,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
               <span className="min-w-0 truncate text-[14px] font-medium text-ink">{r.title || r.hook}</span>
             </li>
           ))}
-          {locked.length > upNext.length && <li className="pl-1 text-[12.5px] text-muted">and {locked.length - upNext.length} more{usage.trialEligible ? ` (${locked.length} locked)` : ""}</li>}
+          {locked.length > upNext.length && <li className="pl-1 text-[12.5px] text-muted">and {locked.length - upNext.length} more</li>}
         </ul>
       )}
 
@@ -173,30 +181,34 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         type="button"
         onClick={unlockAll}
         disabled={busy !== null}
-        className="mt-3 min-h-[52px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
+        className="mt-2.5 min-h-[50px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
         {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Start your free trial" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
       </button>
       {/* The terms, in plain text under the button (owner's call: the button sits right under the list). The free trial's
           own caps are here too: past them it says "free trial mode doesn't support". */}
-      <p className="mt-2 text-center text-[12px] leading-snug text-muted">
-        {usage.trialEligible
-          ? `$0 today, then ${PLANS[TRIAL.tier].name} at ${formatCents(PLANS[TRIAL.tier].priceCents)}/week. Card needed, cancel any time, and we email you before you're charged. Free trial: up to ${TRIAL.maxPages} pages per upload, ${TRIAL.maxReels} reels and ${LIMITS.trialUploadsPerDay} uploads a day.`
-          : "Card needed. Cancel any time in Plan & billing."}
-      </p>
-      <SeeAllPlans trialEligible={usage.trialEligible} />
+      {usage.trialEligible ? (
+        <p className="mt-1.5 text-center text-[11.5px] leading-snug text-muted">
+          $0 today, then {PLANS[TRIAL.tier].name} {formatCents(PLANS[TRIAL.tier].priceCents)}/week. Card needed, cancel any time. Trial: {TRIAL.maxPages} pages, {TRIAL.maxReels} reels, {LIMITS.trialUploadsPerDay} uploads a day. <SeeAllPlans trialEligible inline />
+        </p>
+      ) : (
+        <>
+          <p className="mt-2 text-center text-[12px] leading-snug text-muted">Card needed. Cancel any time in Plan & billing.</p>
+          <SeeAllPlans trialEligible={false} />
+        </>
+      )}
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
       {!unlocking && (capped || left > 0) && (
-        <div className="mt-2 flex items-center justify-between gap-3 rounded-[14px] border border-line px-3.5 py-2.5" data-testid="drip-countdown">
-          <span className="text-[13px] text-muted">
+        <div className="mt-2 flex items-center justify-between gap-3 rounded-[12px] border border-line px-3 py-1.5" data-testid="drip-countdown">
+          <span className="text-[12.5px] text-muted">
             {capped ? "Free reels reset in " : "Next free reel in "}
             <span className="font-mono font-semibold text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
               {formatCountdown(capped ? resetLeft : left)}
             </span>
           </span>
-          <button type="button" onClick={onClose} className="shrink-0 text-[13px] font-semibold text-ink underline underline-offset-4 hover:text-thread" data-testid="keep-waiting">
+          <button type="button" onClick={onClose} className="shrink-0 text-[12.5px] font-semibold text-ink underline underline-offset-4 hover:text-thread" data-testid="keep-waiting">
             Keep waiting free
           </button>
         </div>
@@ -263,16 +275,16 @@ const HERO_REELS = ["/go/dna.jpg", "/go/mito.jpg", "/demo/reel-2.jpg"];
  */
 function UltraCard() {
   return (
-    <div className="mt-4 overflow-hidden rounded-[20px] border border-line bg-paper" data-testid="ultra-card">
-      <div className="relative h-[146px] overflow-hidden" aria-hidden>
-        <div className="absolute left-4 top-4 z-10">
+    <div className="mt-2 overflow-hidden rounded-[18px] border border-line bg-paper" data-testid="ultra-card">
+      <div className="relative h-[110px] overflow-hidden" aria-hidden>
+        <div className="absolute left-4 top-2.5 z-10">
           <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Try free for a day</div>
-          <div className="mt-1.5 font-headline text-[32px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[36px] min-[400px]:text-[42px]">ULTRA</div>
-          <div className="mt-1.5 text-[12.5px] font-semibold text-muted">Our best plan</div>
-          <div className="mt-1 font-display text-[19px] leading-none text-thread min-[380px]:text-[22px]"><U>Ace</U> every test</div>
+          <div className="mt-1 font-headline text-[30px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[34px]">ULTRA</div>
+          <div className="mt-1 text-[12px] font-semibold leading-none text-muted">Our best plan</div>
+          <div className="mt-1 font-display text-[18px] leading-none text-thread min-[380px]:text-[20px]"><U>Ace</U> every test</div>
         </div>
         {/* An A+ stamp on the reels: the grade the card is promising */}
-        <div className="absolute right-3 top-4 z-20 flex h-11 w-11 rotate-[12deg] items-center justify-center rounded-full border-2 border-coral bg-paper font-headline text-[17px] font-bold leading-none text-coral min-[380px]:h-12 min-[380px]:w-12 min-[380px]:text-[19px]">
+        <div className="absolute right-3 top-2.5 z-20 flex h-10 w-10 rotate-[12deg] items-center justify-center rounded-full border-2 border-coral bg-paper font-headline text-[17px] font-bold leading-none text-coral min-[380px]:h-11 min-[380px]:w-11 min-[380px]:text-[18px]">
           A+
         </div>
         <div className="absolute -bottom-6 right-2 flex">
@@ -284,7 +296,7 @@ function UltraCard() {
               alt=""
               width={540}
               height={960}
-              className={`-ml-4 h-[84px] w-[47px] rounded-[8px] border-2 border-paper object-cover ${i === 0 ? "hidden min-[380px]:block" : ""}`}
+              className={`-ml-4 h-[72px] w-[40px] rounded-[7px] border-2 border-paper object-cover ${i === 0 ? "hidden min-[380px]:block" : ""}`}
               style={{ transform: `rotate(${(i - 1) * 9}deg) translateY(${i === 1 ? -10 : 4}px)`, zIndex: i === 1 ? 2 : 1 }}
             />
           ))}
@@ -292,11 +304,11 @@ function UltraCard() {
       </div>
       <ul className="divide-y divide-line border-t border-line">
         {ULTRA_PERKS.map(({ icon, title, body }) => (
-          <li key={body} className="grid grid-cols-[32px_1fr] items-center gap-x-3 px-3.5 py-3 min-[380px]:px-4">
+          <li key={body} className="grid grid-cols-[30px_1fr] items-center gap-x-3 px-3.5 py-1.5 min-[380px]:px-4">
             <UltraIcon kind={icon} />
             <span className="min-w-0">
               <span className="block text-balance text-[14px] font-bold leading-[1.2] tracking-[-0.01em] text-ink min-[380px]:text-[15px]">{title}</span>
-              <span className="mt-1 block text-balance text-[12px] leading-[1.25] text-muted min-[380px]:text-[13px]">{body}</span>
+              <span className="mt-0.5 block text-balance text-[12px] leading-[1.2] text-muted min-[380px]:text-[12.5px]">{body}</span>
             </span>
           </li>
         ))}

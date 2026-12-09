@@ -18,7 +18,7 @@ const PERKS: Record<Exclude<Tier, "free">, string> = {
  * Opened from "See all plans" next to the one-tap trial button, so the default path stays one tap.
  */
 /** The small "See all plans" link that opens the picker, for under a one-tap trial button. */
-export function SeeAllPlans({ returnTo, trialEligible }: { returnTo?: "/studio"; /** Plus weekly then starts the free trial, as the main button does. */ trialEligible?: boolean }) {
+export function SeeAllPlans({ returnTo, trialEligible, inline = false }: { returnTo?: "/studio"; /** Plus weekly then starts the free trial, as the main button does. */ trialEligible?: boolean; /** A small underlined link inside a line of text (the paywall's terms), not its own row. */ inline?: boolean }) {
   const [open, setOpen] = useState(false);
   const eligible = Boolean(trialEligible);
   return (
@@ -29,7 +29,7 @@ export function SeeAllPlans({ returnTo, trialEligible }: { returnTo?: "/studio";
           track("plans_opened");
           setOpen(true);
         }}
-        className="mt-2 w-full py-2 text-center text-[13.5px] font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
+        className={inline ? "font-medium text-ink underline underline-offset-2 hover:text-thread" : "mt-2 w-full py-2 text-center text-[13.5px] font-medium text-muted underline-offset-4 hover:text-ink hover:underline"}
         data-testid="see-all-plans"
       >
         See all plans

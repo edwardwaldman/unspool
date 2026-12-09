@@ -19,7 +19,7 @@ export function UltraIcon({ kind }: { kind: UltraIconKind }) {
   const still = useReducedMotion();
   const a = (v: object) => (still ? {} : v);
   return (
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px]" style={{ background: ULTRA_ICON_COLORS[kind] }} aria-hidden>
+    <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-[8px]" style={{ background: ULTRA_ICON_COLORS[kind] }} aria-hidden>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" overflow="hidden">
         {kind === "film" && (
           <>

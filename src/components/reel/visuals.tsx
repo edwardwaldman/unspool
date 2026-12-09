@@ -13,7 +13,7 @@ import { MarkedText } from "../ui/marked-text";
 import { CrowdCanvas } from "./crowd-canvas";
 import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
-import { countable, cueOf, cueTimes, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords, type WordTiming } from "./text";
+import { countable, cueOf, cuePassed, cueTimes, currentCue, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords, type WordTiming } from "./text";
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
@@ -311,7 +311,8 @@ function FlowVisual({ v, progress, say, timing, words }: { v: Extract<Visual, { 
   // A step lights as the voice says its title (by the word's own time), not on a fixed clock. Step 1 waits too: it
   // was forced on from the first frame, often seconds before the voice got to it.
   const cues = cueTimes(say, v.steps.map((s) => s.title), timing);
-  const shown = cues.filter((t) => progress >= t - 0.01).length;
+  // Up to the step being said now (by cue time, not by how many cues have passed: the voice may name them out of order).
+  const shown = currentCue(cues, progress) + 1;
   const big = n <= 3;
   // Measured as shown (sentence case): sizes come from letter widths, and capitals are wider.
   const title = fitWord(v.steps.map((s) => sentence(s.title)), 262 - 24 - (big ? 56 : 46) - 16, big ? 30 : 23);
@@ -406,7 +407,9 @@ function ListVisual({ v, progress, say, timing }: { v: Extract<Visual, { type: "
   // A line that names none of the rows has nothing to follow: every row is lit at once, none singled out.
   const follows = namesAny(say, labels);
   const cues = cueTimes(say, labels, timing);
-  const said = follows ? cues.filter((t) => progress >= t - 0.01).length : n;
+  // The row being said now, and which rows have been said: by each row's own cue, in whatever order the voice names them.
+  const current = follows ? currentCue(cues, progress) : -1;
+  const saidRow = (i: number) => !follows || cuePassed(cues, progress, i);
   const box = n <= 3 ? 60 : n === 4 ? 52 : 46;
   // Big, but a long word ("Stratified", "Assassination") never runs past its card: the row's text room decides.
   const size = fitWord(v.items.map((it) => sentence(splitDots(it.label)[0] ?? it.label)), 262 - (n <= 3 ? 32 : 28) - box - 16, n <= 3 ? 30 : n === 4 ? 25 : 22);
@@ -421,12 +424,12 @@ function ListVisual({ v, progress, say, timing }: { v: Extract<Visual, { type: "
           </div>
         )}
         {v.items.map((it, i) => {
-          const now = follows && i === said - 1;
+          const now = follows && i === current;
           return (
             <motion.div
               key={i}
               initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: i < said ? 1 : 0.55, x: 0 }}
+              animate={{ opacity: saidRow(i) ? 1 : 0.55, x: 0 }}
               transition={{ duration: 0.4, ease, delay: progress < 0.05 ? i * 0.08 : 0 }}
               className={`relative flex items-center gap-4 ${n <= 3 ? "px-5 py-4" : "px-4 py-3"} ${i > 0 ? "border-t border-white/[0.08]" : ""}`}
               style={{ background: now ? "color-mix(in srgb, var(--thread) 12%, transparent)" : undefined }}
@@ -448,9 +451,11 @@ function IconsVisual({ v, progress, say, timing }: { v: Extract<Visual, { type: 
   // lights as the voice says it, instead of the last one glowing as if it were the answer.
   const labels = v.items.map((it) => it.label);
   const cues = cueTimes(say, labels, timing);
-  const said = cues.filter((t) => progress >= t - 0.01).length;
+  // The item being said now, by its own cue: the voice may name items out of order ("Inside a Hollow, you meet
+  // Ethereals" over [Ethereals, Hollows] lit Ethereals on "Hollow" when this counted passed cues).
+  const current = currentCue(cues, progress);
   // Equals the line never names: none singled out (the clock lit one while the voice talked about something else).
-  const hot = (i: number) => (v.arrow ? i === v.items.length - 1 : namesAny(say, labels) && i === said - 1);
+  const hot = (i: number) => (v.arrow ? i === v.items.length - 1 : namesAny(say, labels) && i === current);
   // Words, not colour chips: one item per row, big, with the arrow pointing down. Side by side, each label got
   // 130px ("f of x near" / "7" broken over two lines at 18px) in a row a third of the stage tall.
   // Two rows get bigger type and taller cards (they sat at 28px with half the stage empty below them).
