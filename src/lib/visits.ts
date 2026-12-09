@@ -86,6 +86,53 @@ export const SEGMENTS = {
 } satisfies Record<string, (v: VisitRow, mine: boolean) => boolean>;
 export type Segment = keyof typeof SEGMENTS;
 
+/** When new uploads started getting 2 free reels (the paywall's first ask moved from reel 2 to reel 3). */
+export const TWO_FREE_REELS_AT = "2026-12-09T01:55:00Z";
+const PAYWALL_WHY: Record<string, string> = {
+  wait: "Waiting on the free-reel timer",
+  cap: "Out of free reels for today",
+  signin: "Signed out",
+  upgrade: "On a paid plan, out of credits",
+};
+export type PaywallHit = { visitId: string; at: string; why: string; reel: number | null; country: string | null; device: string | null; then: string };
+
+/**
+ * The owner panel's "Paywall hits": every time someone was asked to pay (paywall_shown), newest first, with what they
+ * did next in the same visit. "free:N" is left out: that is a free reel that was ready, not an ask.
+ */
+function paywallHits(visits: VisitRow[]) {
+  const hits: PaywallHit[] = [];
+  for (const v of visits) {
+    const device = v.user_agent ? parseDevice(v.user_agent) : null;
+    if (device?.kind === "Bot") continue;
+    v.events.forEach((e, i) => {
+      if (e.name !== "paywall_shown") return;
+      const [why, n] = (e.detail ?? "").split(":");
+      if (why === "free") return;
+      const after = v.events.slice(i + 1).filter((x) => x.t - e.t < 30 * 60_000);
+      const did = (name: string) => after.find((x) => x.name === name);
+      const tapped = did("checkout_clicked");
+      const then = tapped
+        ? did("checkout_cancelled") || did("checkout_reason")
+          ? "Tapped the trial, came back from Stripe"
+          : "Tapped the trial"
+        : did("paywall_closed")
+          ? "Closed it"
+          : "Left with it open";
+      hits.push({ visitId: v.id, at: new Date(Date.parse(v.started_at) + e.t).toISOString(), why: PAYWALL_WHY[why] ?? why ?? "?", reel: Number(n) || null, country: v.country, device: device?.label ?? null, then });
+    });
+  }
+  hits.sort((a, b) => b.at.localeCompare(a.at));
+  const day = new Date(Date.now() - 864e5).toISOString();
+  const count = (since: string) => {
+    const xs = hits.filter((h) => h.at >= since);
+    return { asks: xs.length, people: new Set(xs.map((h) => h.visitId)).size, tapped: xs.filter((h) => h.then.startsWith("Tapped")).length };
+  };
+  // Nobody asked in 12 hours: shown in red, worth a look (traffic, or something stopping people before the paywall).
+  const stale = !hits[0] || Date.now() - Date.parse(hits[0].at) > 12 * 3600_000;
+  return { stale, last24h: count(day), sinceTwoFree: { since: TWO_FREE_REELS_AT, ...count(TWO_FREE_REELS_AT) }, recent: hits.slice(0, 15) };
+}
+
 export async function visitAnalytics() {
   const since = new Date(Date.now() - 90 * 864e5).toISOString();
   const { data } = await adminClient()
@@ -179,6 +226,7 @@ export async function visitAnalytics() {
     devices: deviceSplit(visits.filter((v) => !isMine(v))),
     social: await socialAttribution(visits.filter((v) => !isMine(v))),
     arrivals: arrivalsOf(visits.filter((v) => !isMine(v))),
+    paywall: paywallHits(visits.filter((v) => !isMine(v))),
     ...(await dailyVisitors(since, ownerVisitors, ownerIps)),
     beforeSignup: {
       visits: anon.length,

@@ -178,6 +178,7 @@ export async function GET(req: Request) {
     daily: analytics.daily,
     hourly: analytics.hourly,
     arrivals: analytics.arrivals,
+    paywall: analytics.paywall,
     documents: (docs ?? []).map((d) => {
       const mine = (reelRows ?? []).filter((r) => r.document_id === d.id);
       return {

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { TerminalView } from "./terminal-view";
+import type { PaywallHit } from "@/lib/visits";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FILE_ACCEPT } from "../upload/use-uploader";
@@ -38,6 +39,7 @@ type Outcomes = {
 };
 export type Data = {
   build: string;
+  paywall?: { stale: boolean; last24h: PaywallCount; sinceTwoFree: PaywallCount & { since: string }; recent: PaywallHit[] };
   openAccess: boolean;
   stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
   premium: { email: string; tier: string; interval: string; status: string; since: string | null; renews: string | null }[];
@@ -65,6 +67,56 @@ const ago = (iso: string | null) => {
 };
 const TIERS = ["free", "plus", "pro", "ultra"] as const;
 const card = "rounded-[20px] border border-line bg-surface p-5";
+type PaywallCount = { asks: number; people: number; tapped: number };
+
+/**
+ * Owner's call (Dec 9 2026): first thing on the panel, when someone last hit the paywall and what they did next, to
+ * see straight away whether people still reach it (2 free reels since Dec 9 moved the first ask to reel 3).
+ */
+function PaywallHits({ data }: { data: NonNullable<Data["paywall"]> }) {
+  const last = data.recent[0];
+  const stale = data.stale;
+  const when = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  return (
+    <section className={card} data-testid="paywall-hits">
+      <div className="flex items-baseline justify-between gap-3">
+        <div className="label">Paywall hits</div>
+        <div className={`text-[13px] ${stale ? "text-coral" : "text-sage"}`}>Last: {last ? ago(last.at) : "none in 90 days"}</div>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="border border-line p-3">
+          <div className="font-mono text-[28px] leading-none">{data.last24h.asks}</div>
+          <div className="mt-1 text-[12.5px] text-muted">
+            Last 24 h, {data.last24h.people} {data.last24h.people === 1 ? "visit" : "visits"}, {data.last24h.tapped} tapped
+          </div>
+        </div>
+        <div className="border border-line p-3">
+          <div className="font-mono text-[28px] leading-none">{data.sinceTwoFree.asks}</div>
+          <div className="mt-1 text-[12.5px] text-muted">
+            Since 2 free reels ({when(data.sinceTwoFree.since)}), {data.sinceTwoFree.tapped} tapped
+          </div>
+        </div>
+      </div>
+      {data.recent.length > 0 && (
+        <ul className="mt-3 divide-y divide-line border-t border-line text-[13px]">
+          {data.recent.slice(0, 8).map((h, i) => (
+            <li key={h.visitId + h.at + i} className="flex items-baseline justify-between gap-3 py-2">
+              <Link href={`/owner/visit/${h.visitId}`} className="min-w-0 hover:underline">
+                <span className="font-mono text-muted">{when(h.at)}</span> {h.why}
+                {h.reel ? `, reel ${h.reel}` : ""}
+                <span className="text-muted">
+                  {" "}
+                  · {[h.country, h.device].filter(Boolean).join(", ")}
+                </span>
+              </Link>
+              <span className={`shrink-0 ${h.then.startsWith("Tapped") ? "text-thread" : "text-muted"}`}>{h.then}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 const scroll = "mt-3 overflow-y-auto rounded-[14px] border border-line bg-paper/40";
 
 /** 3m 12s / 45s / 1h 4m. */
@@ -364,6 +416,8 @@ export function OwnerPanel() {
           </button>
         </div>
       </div>
+
+      {data.paywall && <PaywallHits data={data.paywall} />}
 
       <PremiumCard data={data} />
 
