@@ -4,7 +4,7 @@
   {
    "id": "the-text-part-5",
    "file": "brand/social/unspool-ad-the-text-part-5.mp4",
-   "family": "the-text",
+   "family": "the-text-part-5",
    "title": "The Text · Part 5",
    "duration_s": 57.43,
    "size": "720x1280",
@@ -34,7 +34,8 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "voice made with ElevenLabs (README / voice-take*.mp3 in brand/ads/the-text-part-5)",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator and Jake) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator and Jake) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+   "family_why": "one family per story part (the -long/-slap/-walk cuts of one part share it), as every other part"
   },
   {
    "id": "the-answer-key-part-1",
@@ -73,7 +74,7 @@
   {
    "id": "the-text-part-2-walk",
    "file": "brand/social/unspool-ad-the-text-part-2-walk.mp4",
-   "family": "the-text",
+   "family": "the-text-part-2",
    "title": "The Text · Part 2",
    "duration_s": 47.6,
    "size": "720x1280",
@@ -102,7 +103,8 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "voice made with ElevenLabs (README / voice-take in brand/ads/the-text-part-2-walk)",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+   "family_why": "one family per story part (the -long/-slap/-walk cuts of one part share it), as every other part"
   },
   {
    "id": "one-reel-before-bed",
