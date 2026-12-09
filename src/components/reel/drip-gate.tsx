@@ -2,6 +2,7 @@
 
 import { Lock, X } from "lucide-react";
 import { UltraIcon, type UltraIconKind } from "./ultra-icons";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { approxMonthly, FIRST_PAYMENT_BONUS, formatCents, nextTier, PLANS, TRIAL, type Tier } from "@/lib/plans";
@@ -28,22 +29,38 @@ function Modal({ label, onClose, children, compact = false }: { label: string; o
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+  const reduce = useReducedMotion();
   if (typeof document === "undefined") return null;
+  // Owner's call (Dec 9 2026): it popped in abruptly. The dimmer fades in and the sheet eases up out of a slight scale,
+  // with no bounce (an ease-out curve, not a spring); just the fade for people who turned motion off.
+  const ease = [0.22, 1, 0.36, 1] as const;
   return createPortal(
-    <div
+    <motion.div
       className={`fixed inset-0 z-[80] flex justify-center overflow-y-auto ${compact ? "items-center bg-black/40 px-4 py-3" : "items-end bg-black/55 sm:items-center sm:px-4 sm:py-8"}`}
       role="dialog"
       aria-modal
       aria-label={label}
       onClick={(e) => e.target === e.currentTarget && onClose()}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3, ease }}
     >
-      <div className={`relative w-full rounded-[20px] border border-line bg-surface ${compact ? "max-w-[340px] p-4 shadow-[0_20px_60px_rgba(0,0,0,.5)]" : "max-w-[420px] p-6"}`} data-testid="unlock-sheet">
+      <motion.div
+        className={`relative w-full rounded-[20px] border border-line bg-surface will-change-transform ${compact ? "max-w-[340px] p-4 shadow-[0_20px_60px_rgba(0,0,0,.5)]" : "max-w-[420px] p-6"}`}
+        // A touch smaller as a whole (owner's call: it ran off the top of an iPhone with Safari's bars): zoom lays the
+        // sheet out again at 92%, so text stays sharp, unlike a transform scale.
+        style={compact ? { zoom: 0.92 } : undefined}
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.96 }}
+        animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.45, ease, opacity: { duration: 0.3, ease } }}
+        data-testid="unlock-sheet"
+      >
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
           <X size={18} strokeWidth={1.5} />
         </button>
         {children}
-      </div>
-    </div>,
+      </motion.div>
+    </motion.div>,
     document.body,
   );
 }
@@ -202,8 +219,8 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
       {/* The free way, kept but small: the wait and a clear way to take it. */}
       {!unlocking && (capped || left > 0) && (
         <div className="mt-2 flex items-center justify-between gap-3 rounded-[12px] border border-line px-3 py-1.5" data-testid="drip-countdown">
-          <span className="text-[12.5px] text-muted">
-            {capped ? "Free reels reset in " : "Next free reel in "}
+          <span className="whitespace-nowrap text-[12.5px] text-muted">
+            {capped ? "Free reels in " : "Next free reel in "}
             <span className="font-mono font-semibold text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
               {formatCountdown(capped ? resetLeft : left)}
             </span>
