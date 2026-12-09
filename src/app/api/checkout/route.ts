@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * kind "subscription" + tier: subscribe, or switch an existing subscription in the billing portal (upgrades charge the
- * difference at once, downgrades wait for the end of the paid period; see planSwitchConfiguration). kind "trial": the one free trial (TRIAL.days with Ultra's features, card required, then Pro).
+ * difference at once, downgrades wait for the end of the paid period; see planSwitchConfiguration). kind "trial": the one free trial (TRIAL.days with Ultra's features, card required, then Plus).
  * kind "topup": a one-time pack of reel credits that never expire.
  */
 export async function POST(req: Request) {

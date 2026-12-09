@@ -116,11 +116,12 @@ export function topupSavingsPct(pack: TopupPack) {
 
 /**
  * The free trial (owner's call, Dec 8 2026 evening): card needed, one day with Ultra's features (`features`), then it
- * becomes a paid weekly `tier` (Pro) subscription unless cancelled. Capped at `maxReels` so a day can't be farmed.
+ * becomes a paid weekly `tier` subscription unless cancelled: Plus at $3.99/week since Dec 9 2026 (owner's call; Pro at
+ * $5.99 before that). Capped at `maxReels` so a day can't be farmed.
  * History: until Dec 7 a 1-day Plus card trial (30 reels); Dec 7-8 3 days; Dec 8 for a few hours a no-card 3-reel
  * sample (lib/sample-trial.ts, which still ends any such sample once used).
  */
-export const TRIAL = { tier: "pro" as const, features: "ultra" as const, days: 1, maxReels: 30, maxPages: 150 };
+export const TRIAL = { tier: "plus" as const, features: "ultra" as const, days: 1, maxReels: 30, maxPages: 150 };
 /** What a trial upload past TRIAL.maxPages is told (it's turned down, not cut short). */
 export const TRIAL_PAGES_MESSAGE = `Free trial mode doesn't support documents this long (over ${TRIAL.maxPages} pages). Upload a shorter part, or keep going with ${PLANS.pro.name} to use longer documents.`;
 
