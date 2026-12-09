@@ -242,7 +242,7 @@ const drawLock = (k) => { const { g } = phoneTex.userData; const gr = g.createLi
   const a = clamp(k * 4), y = 300 + (1 - outBack(clamp(k * 3))) * -40; g.globalAlpha = a; g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.roundRect(18, y, 324, 150, 22); g.fill();
   g.fillStyle = "#e6402e"; g.beginPath(); g.roundRect(36, y + 22, 52, 52, 12); g.fill(); g.fillStyle = "#fff"; g.font = "800 30px Arc"; g.fillText("14", 62, y + 60);
   g.textAlign = "left"; g.fillStyle = "#111"; g.font = "800 24px Arc"; g.fillText("CALENDAR · now", 102, y + 44); g.font = "800 34px Arc"; g.fillText("BIO FINAL", 36, y + 112); g.fillStyle = "#c0392b"; g.font = "800 24px Arc"; g.fillText("Monday · 8:00 AM", 36, y + 140); g.globalAlpha = 1;
-  g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.roundRect(18, 470, 324, 92, 22); g.fill(); g.fillStyle = "#08110e"; g.font = "800 24px Arc"; g.fillText("UNSPOOL · quiz ready", 36, 508); g.fillStyle = "#3a5a2a"; g.font = "700 20px Arc"; g.fillText("5 questions from your notes", 36, 540);
+  g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.roundRect(18, 470, 324, 92, 22); g.fill(); g.fillStyle = "#08110e"; g.font = "800 22px Arc"; g.fillText("UNSPOOL · quiz ready", 34, 508); g.fillStyle = "#3a5a2a"; g.font = "700 19px Arc"; g.fillText("5 questions · bio notes", 34, 540);
   phoneTex.needsUpdate = true; };
 
 // ---------- the ceremony hall: aisle, white chairs, guests, a flower arch, the back doors (and the vestibule outside them) ----------
