@@ -70,12 +70,6 @@
       "since": "2026-12-08T04:22:22Z",
       "why": "TikTok is holding our posts back (last posts 4-6 views; guard on until 10 Dec 19:26 UTC). Held until the owner has read TikTok's Account check, then one test post (owner, 2026-12-08: \"do all\" on the research report)"
      }
-    },
-    "only": {
-     "formats": [],
-     "ai_generated": true,
-     "why": "owner 2026-12-08 4:50 pm ET: \"You never uploaded the elevenlabs skits to TikTok ? But they are getting views now\" + Two a.m. \"is most meant for insta and tik\"; 3 a day = the spam guard safe count",
-     "since": "2026-12-08"
     }
    },
    "instagram": {
@@ -123,7 +117,7 @@
    },
    "youtube": {
     "enabled": true,
-    "per_day": 1,
+    "per_day": 3,
     "default_slots": [
      "06:30",
      "09:30",
@@ -133,7 +127,7 @@
      "21:30"
     ],
     "tag_source": "youtube",
-    "max_per_day": 1,
+    "max_per_day": 3,
     "target_per_day": 6,
     "safe_per_day": 3,
     "lineup": {
@@ -171,16 +165,19 @@
    },
    "facebook": {
     "enabled": true,
-    "per_day": 5,
+    "per_day": 7,
     "default_slots": [
+     "07:00",
      "09:00",
+     "11:00",
      "12:30",
+     "14:30",
      "16:30",
      "19:30",
      "22:30"
     ],
     "tag_source": "instagram",
-    "max_per_day": 5,
+    "max_per_day": 7,
     "target_per_day": 5,
     "safe_per_day": 2,
     "lineup": {
@@ -292,7 +289,10 @@
     ],
     "why": "the owner's own video: \"Also put this in the rotation\" (owner, 2026-12-08); not TikTok, where it is already up 3 times",
     "added_at": "2026-12-08T22:10:00Z",
-    "done": {}
+    "done": {
+     "instagram": "euaVw55ycwej2LPHwrCc",
+     "facebook": "TGwwOFuyEmJvg5vwRQ9x"
+    }
    },
    {
     "ad": "every-students-problem",
@@ -476,7 +476,8 @@
     "why": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
     "added_at": "2026-12-08T14:15:00Z",
     "done": {
-     "tiktok": "leEAU2Yzo9Xlda2Xgd8a"
+     "tiktok": "leEAU2Yzo9Xlda2Xgd8a",
+     "instagram": "8nsKjfh7S2pbBMfRFp3V"
     }
    }
   ],
@@ -8861,6 +8862,596 @@
    "status": "scheduled",
    "ayrshare_id": "EeGU6ahhycYWvxYGxONb",
    "created_at": "2026-12-08T21:52:31.884Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "tiktok",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-09T12:00:00Z",
+   "video": "the-chip-crunch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-the-chip-crunch.mp4",
+   "caption": "when you'd rather send 40 emails than ask him to stop crunching 💀 snap your notes, get reels + quizzes at unspool.cc turn your notes into study reels at unspool.cc #storytime #school #realatable #3danimation",
+   "title": null,
+   "tags": [
+    "storytime",
+    "school",
+    "realatable",
+    "3danimation"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "xrNFTR2rkQ4dA7ebVKqh",
+   "created_at": "2026-12-09T00:49:29.077Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "tiktok",
+   "slot": "09:30",
+   "scheduled_for": "2026-12-09T14:30:00Z",
+   "video": "stock-market",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-stock-market.mp4",
+   "caption": "how the stock market ACTUALLY works 📈 turn your notes into study reels at unspool.cc #stockmarket #investing #stocks #finance #money",
+   "title": null,
+   "tags": [
+    "stockmarket",
+    "investing",
+    "stocks",
+    "finance",
+    "money"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "GTFGCmQGTr6QqzDST6v7",
+   "created_at": "2026-12-09T00:49:30.472Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "tiktok",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-09T17:30:00Z",
+   "video": "derby-magnet",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-derby-magnet.mp4",
+   "caption": "the 14-year-old who cheated with a magnet 🧲 turn your notes into study reels at unspool.cc #soapboxderby #cheating #history #funfacts #storytime",
+   "title": null,
+   "tags": [
+    "soapboxderby",
+    "cheating",
+    "history",
+    "funfacts",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "wKTESquSzUzSXU51ybjr",
+   "created_at": "2026-12-09T00:49:31.622Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "07:30",
+   "scheduled_for": "2026-12-09T12:30:00Z",
+   "video": "oh-you-dont-want-to-read",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9367baf084175a503d397bec2a2781ea056f4fec/brand/social/unspool-ad-oh-you-dont-want-to-read.mp4",
+   "caption": "oh you don't want to read that? 😈 say less: turn text into reels. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: \"Also put this in the rotation\" (owner, 2026-12-08); not TikTok, where it is already up 3 times",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "euaVw55ycwej2LPHwrCc",
+   "created_at": "2026-12-09T00:49:33.284Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-09T17:30:00Z",
+   "video": "hiding-it",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-hiding-it.mp4",
+   "caption": "failing a class? do these 3 things before the next progress report 📉 save this. take a picture of your notes, get reels and quizzes. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks",
+   "title": null,
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "new AI ad the owner approved: owner 2026-12-08 9:08 ET: \"Don't post any of these change it out for the ai stuff we made the last 3 and also post them to instagram and TikTok lightly\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "8nsKjfh7S2pbBMfRFp3V",
+   "created_at": "2026-12-09T00:49:34.265Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "youtube",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-09T11:30:00Z",
+   "video": "the-group-project",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/58e536eb76601d6cca0e95f5fdaa11fde4625efb/brand/social/unspool-ad-the-group-project.mp4",
+   "caption": "you made all 12 slides at 2am and still got the lower grade 💀 tag your group project's jake. take a picture of your notes and turn it into reels and quizzes at unspool.cc\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #group project #grades #relatable #studying",
+   "title": "The group project: you did all 12 slides, Jake got the A",
+   "tags": [
+    "school",
+    "group project",
+    "grades",
+    "relatable",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "ncJWo67wCHM8WiJKoliC",
+   "created_at": "2026-12-09T00:49:35.171Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "youtube",
+   "slot": "09:30",
+   "scheduled_for": "2026-12-09T14:30:00Z",
+   "video": "hiding-it",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-hiding-it.mp4",
+   "caption": "failing a class? do these 3 things before the next progress report 📉 save this. take a picture of your notes, get reels and quizzes at unspool.cc\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "You've Been Hiding It Under Your Bed",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "FJnOlyRrahR0KoADHWqp",
+   "created_at": "2026-12-09T00:49:35.687Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "youtube",
+   "slot": "12:00",
+   "scheduled_for": "2026-12-09T17:00:00Z",
+   "video": "the-chip-crunch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-the-chip-crunch.mp4",
+   "caption": "when you'd rather send 40 emails than ask him to stop crunching 💀 snap your notes, get reels + quizzes at unspool.cc\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#storytime #school #realatable #3danimation",
+   "title": "The Chip Crunch: you have social anxiety",
+   "tags": [
+    "storytime",
+    "school",
+    "realatable",
+    "3danimation"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "qOzIF42HLS9YCl3kTrgB",
+   "created_at": "2026-12-09T00:49:36.288Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-09T12:00:00Z",
+   "video": "oh-you-dont-want-to-read",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9367baf084175a503d397bec2a2781ea056f4fec/brand/social/unspool-ad-oh-you-dont-want-to-read.mp4",
+   "caption": "oh you don't want to read that? 😈 say less: turn text into reels.\n\nturn your notes into study reels at unspool.cc\n\n#studytips #study #college #collegehacks",
+   "title": "oh you don't want to read that?",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "the owner's own video: \"Also put this in the rotation\" (owner, 2026-12-08); not TikTok, where it is already up 3 times",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "TGwwOFuyEmJvg5vwRQ9x",
+   "created_at": "2026-12-09T00:49:37.059Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "09:00",
+   "scheduled_for": "2026-12-09T14:00:00Z",
+   "video": "the-chip-crunch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/004c06bbaf8e3a05734ae10e2fb6b31e3ed787f7/brand/social/unspool-ad-the-chip-crunch.mp4",
+   "caption": "40 emails instead of one \"could you stop?\" 💀 take a picture of your notes and turn them into reels and quizzes at first reel free.\n\nturn your notes into study reels at unspool.cc\n\n#storytime #school #realatable #3danimation",
+   "title": "when you'd rather send 40 emails than ask him to stop crunching 💀",
+   "tags": [
+    "storytime",
+    "school",
+    "realatable",
+    "3danimation"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "e4xdm06Yysx7x7x4VwVL",
+   "created_at": "2026-12-09T00:49:37.679Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "11:00",
+   "scheduled_for": "2026-12-09T16:00:00Z",
+   "video": "forgetting-curve",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-forgetting-curve.mp4",
+   "caption": "the forgetting curve: why you forget most of what you study within days, and how to stop it 🧠\n\nturn your notes into study reels at unspool.cc\n\n#studytips #study #college #collegehacks",
+   "title": "you forget most of what you study in days.",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "11:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "fallback",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "9Z6cOg888toDzgmrcsj6",
+   "created_at": "2026-12-09T00:49:39.442Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-09T17:30:00Z",
+   "video": "all-nighter",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-all-nighter.mp4",
+   "caption": "pulled an all-nighter and still blanked on the test 😵 sleep + quick quizzes beat it.\n\nturn your notes into study reels at unspool.cc\n\n#studytips #study #college #collegehacks",
+   "title": "pulled an all-nighter and still blanked 😵 never again",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: direct-pitch)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "ey2VNctixdAtIXrqZCLO",
+   "created_at": "2026-12-09T00:49:40.460Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "14:30",
+   "scheduled_for": "2026-12-09T19:30:00Z",
+   "video": "derby-magnet",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-derby-magnet.mp4",
+   "caption": "the 1973 Soap Box Derby winner had a magnet in his car 🧲\n\nturn your notes into study reels at unspool.cc\n\n#soapboxderby #cheating #history #funfacts #storytime",
+   "title": "the 14-year-old who cheated with a magnet 🧲",
+   "tags": [
+    "soapboxderby",
+    "cheating",
+    "history",
+    "funfacts",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "UfcVGFVeYC0RvUxOfhwN",
+   "created_at": "2026-12-09T00:49:41.110Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-09T21:30:00Z",
+   "video": "stock-market",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-stock-market.mp4",
+   "caption": "how does the stock market actually work? explained in under a minute 📈\n\nturn your notes into study reels at unspool.cc\n\n#stockmarket #investing #stocks #finance #money",
+   "title": "how the stock market ACTUALLY works 📈",
+   "tags": [
+    "stockmarket",
+    "investing",
+    "stocks",
+    "finance",
+    "money"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "fallback",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "Jv14aFwjE5waCSO00R5k",
+   "created_at": "2026-12-09T00:49:41.858Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "facebook",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-10T00:30:00Z",
+   "video": "still-blanked",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-still-blanked.mp4",
+   "caption": "rereading your notes 3 times and still blanking on the test? that's why active recall works better 🧠\n\nturn your notes into study reels at unspool.cc\n\n#studytips #study #college #collegehacks",
+   "title": "reread it 3 times and STILL blanked 💀 who else?",
+   "tags": [
+    "studytips",
+    "study",
+    "college",
+    "collegehacks"
+   ],
+   "tag_source": "instagram",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "fallback",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "B5n0D3dqr0bZmJRsn2Tv",
+   "created_at": "2026-12-09T00:49:42.904Z"
   }
  ],
  "comments": {
@@ -9444,10 +10035,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T07:46:14.408Z",
-   "command": "reply"
-  },
   {
    "at": "2026-12-06T07:46:15.314Z",
    "command": "reply"
@@ -10243,6 +10830,10 @@
   {
    "at": "2026-12-09T00:33:22.601Z",
    "command": "rank"
+  },
+  {
+   "at": "2026-12-09T00:49:27.477Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -11945,6 +12536,12 @@
    "kind": "ad",
    "decision": "future-girl-recall: middle -> bottom",
    "why": "score 0.459 over 4 post(s) on tiktok+instagram+youtube+facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-09T00:45:00Z",
+   "kind": "volume",
+   "decision": "per day from 2026-12-09: TikTok 3 (guard safe count; AI-only filter dropped so the re-voiced library can fill it), YouTube 1 -> 3 (guard safe count), Facebook 5 -> 7 (9 fresh ads; slots 07:00-22:30), Instagram 5 (only 2 fresh story/AI ads); 15 planned. 20 needs Instagram to take the re-voiced library ads (owner-only call)",
+   "why": "owner 2026-12-08 7:40 pm ET: \"Give me the 20 posts for tmrw across all platforms\""
   }
  ],
  "breakouts": [
