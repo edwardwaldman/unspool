@@ -889,7 +889,8 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       // `--at HH:MM` (owner: post this next): the first post planned on each platform goes at exactly that time
       const at = i === 0 && args.at ? String(args.at) : null;
       // `--gap M` (owner requests only) lowers the minimum gap between posts for this run
-      const gapCfg = args.gap ? { ...cfg, min_gap_minutes: Number(args.gap) } : cfg;
+      // a platform's own min_gap_minutes (Instagram 20: the owner, 2026-12-09, "Post the stories 3 times an hour") wins over the global gap
+      const gapCfg = args.gap ? { ...cfg, min_gap_minutes: Number(args.gap) } : pc.min_gap_minutes ? { ...cfg, min_gap_minutes: pc.min_gap_minutes } : cfg;
       // replan puts each new post in the slot of a post it took out
       const want = opts.slots?.[platform]?.[i];
       const slot = (want && pickSlot(gapCfg, date, want, [], slotsUsed, true)) || pickSlot(gapCfg, date, at || setting.slot, pc.default_slots, slotsUsed);
