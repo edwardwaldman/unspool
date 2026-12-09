@@ -97,8 +97,8 @@ def pop(t0, g=0.1):
 def shutter(t0, g=0.4): add(sfx, t0, hp(noise(0.05, 90), 2), g); add(sfx, t0 + 0.06, hp(noise(0.04, 120), 3), g * 0.65)
 def sub(d=1.0, f0=42): t = np.arange(int(SR * d)) / SR; return np.sin(2 * np.pi * (f0 + 50 * np.exp(-t * 14)) * t) * np.exp(-t * 3.0)
 
-add(sfx, TW[11] - 0.1, sub(1.2, 40), 0.35); add(sfx, TW[11] - 0.1, lp(noise(0.6, 6), 30), 0.05)            # "7 DAYS"
-add(sfx, TW[23], sub(0.5, 55), 0.25); add(sfx, TW[23], lp(noise(0.12, 30), 10), 0.12)                        # the F lands on the test
+add(sfx, TW[11] - 0.1, sub(1.2, 40), 0.14); add(sfx, TW[11] - 0.1, lp(noise(0.6, 6), 30), 0.03)            # "7 DAYS"
+add(sfx, TW[23], sub(0.5, 55), 0.12); add(sfx, TW[23], lp(noise(0.12, 30), 10), 0.08)                        # the F lands on the test
 add(sfx, shot(37) + 0.15, lp(hp(noise(0.16, 18), 3), 3), 0.08)                                               # the flashcard out of the pocket
 add(sfx, TW[61] - 0.05, buzz(), 0.07); add(sfx, TW[61] - 0.02, shimmer(1.4), 0.05)                           # 2 a.m.: her phone lights up her room
 pop(TW[66] - 0.32, 0.08)                                                                                     # her "go to sleep" text
@@ -119,7 +119,7 @@ for i, m in enumerate((76, 72)): add(amb, A0 + 0.25 + i * 0.42, tone(note(m), 1.
 # 2 a.m., his phone: buzz, glow and the NEW REEL chime; then a chime for each night's new reel
 add(sfx, TW[190] - 0.05, buzz(), 0.07); add(sfx, TW[190] - 0.02, shimmer(1.2), 0.04); chime(TW[190] + 0.12, 0.09, (84, 88, 91))
 chime(TW[195] - 0.1, 0.045, (86, 91)); chime(TW[197], 0.045, (88, 93))
-add(sfx, TW[210], tone(note(88), 1.2, 3.0, (1, .35, .1)), 0.12); add(sfx, TW[210] + 0.06, tone(note(95), 1.0, 3.5, (1, .2)), 0.06)   # the A
+add(sfx, TW[210], tone(note(88), 1.2, 3.0, (1, .35, .1)), 0.08); add(sfx, TW[210] + 0.06, tone(note(95), 1.0, 3.5, (1, .2)), 0.04)   # the A
 S2 = TW[215] + 0.05; shutter(S2, 0.35)                                                                        # his photo of the final
 tp = np.arange(int(0.25 * SR)) / SR; add(sfx, S2 + 0.18, np.sin(2 * np.pi * (500 + 1500 * tp / tp[-1]) * tp) * np.exp(-tp * 9) * np.minimum(1, tp / 0.01), 0.05)   # sent
 chime(CARD + 0.05, 0.08, (84, 91, 96)); add(sfx, CARD, tone(note(48), 2.0, 1.4, (1, .4, .2), 0.05), 0.05)
@@ -132,7 +132,7 @@ envv = lp(np.abs(vo), 2205); duck = 1 - 0.55 * np.clip(envv / (envv.max() * 0.3)
 # someone speaks, louder in the gaps and on the end card), with a gentle soft clip on the piano's attacks
 BED_DB = -8.0
 rms = lambda x: np.sqrt(np.mean(x ** 2)) + 1e-12
-v_rms = rms(vo[vo != 0][np.abs(lp(vo, 441)[vo != 0]) > 0] if np.any(vo) else vo); v_rms = rms(vo[:int(VEND * SR)][lp(np.abs(vo[:int(VEND * SR)]), 2205) > 0.02 * np.abs(vo).max()])
+v_rms = rms(vo[:int(VEND * SR)][lp(np.abs(vo[:int(VEND * SR)]), 2205) > 0.02 * np.abs(vo).max()])
 bed *= 10 ** (BED_DB / 20) * v_rms / rms(bed[:int(VEND * SR)]); bed = np.tanh(bed * 3) / 3
 m = bed * duck + amb * duck + sfx * (0.6 + 0.4 * duck) + vo * 1.0
 m *= np.minimum(1, tt / 0.01) * np.minimum(1, (DUR - tt) / 0.4); m /= np.abs(m).max() / 0.9
