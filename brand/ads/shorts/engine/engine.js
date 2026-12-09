@@ -186,8 +186,12 @@ const drawBoard = (lines, style) => { const { g } = boardTex.userData; const st 
   g.fillStyle = st[0]; g.fillRect(0, 0, 840, 480); if (style === "cork") { g.fillStyle = "#fffdf0"; g.fillRect(90, 50, 660, 380); }
   g.textAlign = "center"; const ls = lines && lines.length ? lines : [""]; const n = ls.length;
   ls.forEach((l, i) => { const head = n > 1 && i === 0; let f = head ? 54 : n > 2 ? 92 : 120; g.font = `800 ${f}px Arc`; while (g.measureText(l).width > 740 && f > 28) { f -= 4; g.font = `800 ${f}px Arc`; }
-    g.fillStyle = head ? st[1] : i === n - 1 && n > 1 ? st[2] : st[1]; const y = n === 1 ? 280 : 90 + (i + (head ? 0.3 : 0.6)) * (360 / n); g.fillText(l, 420, y + f * 0.3); }); boardTex.needsUpdate = true; };
-const addBoard = (s, frame = "#5a5f6a", y = 3.9, z = -3.9, w = 4.2, h = 2.4) => { box(w + 0.2, h + 0.2, 0.1, M(frame, { roughness: 0.5 }), 0, y, z - 0.06, s); const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: boardTex, color: "#e8e8e8" })); b.position.set(0, y, z); s.add(b); };
+    g.fillStyle = head ? st[1] : i === n - 1 && n > 1 ? st[2] : st[1]; const y = n === 1 ? 280 : 90 + (i + (head ? 0.3 : 0.6)) * (360 / n);
+    // ~~word~~ is drawn struck out (a name peeled off, a grade changed)
+    const parts = l.split(/(~~[^~]+~~)/).filter(Boolean), plain = parts.map((x) => x.replace(/~~/g, "")); const tw = g.measureText(plain.join("")).width; let x = 420 - tw / 2; g.textAlign = "left";
+    parts.forEach((x0, j) => { const w = g.measureText(plain[j]).width; const str = x0.startsWith("~~"); g.globalAlpha = str ? 0.7 : 1; g.fillText(plain[j], x, y + f * 0.3); g.globalAlpha = 1;
+      if (str) { g.strokeStyle = "#e01e1e"; g.lineWidth = Math.max(6, f * 0.12); g.beginPath(); g.moveTo(x - 6, y + f * 0.05); g.lineTo(x + w + 6, y - f * 0.05); g.stroke(); } x += w; }); g.textAlign = "center"; }); boardTex.needsUpdate = true; };
+let BOARDW = 4.2; const addBoard = (s, frame = "#5a5f6a", y = 3.9, z = -3.9, w = 4.2, h = 2.4) => { BOARDW = w; box(w + 0.2, h + 0.2, 0.1, M(frame, { roughness: 0.5 }), 0, y, z - 0.06, s); const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: boardTex, color: "#e8e8e8" })); b.position.set(0, y, z); s.add(b); };
 const mkScene = (bg) => { const s = new THREE.Scene(); s.background = new THREE.Color(bg); return s; };
 const floorWalls = (s, floor, wall, side = wall) => { box(40, 0.1, 40, M(floor), 0, -0.05, 0, s); box(30, 12, 0.2, M(wall), 0, 6, -4.2, s); box(0.2, 12, 30, M(side), -8, 6, 2, s); box(0.2, 12, 30, M(side), 8, 6, 2, s); };
 const desk = (s, x, z, top = "#c89a62", leg = "#555") => { box(1.3, 0.08, 0.8, M(top), x, 1.25, z, s); for (const dx of [-0.55, 0.55]) for (const dz of [-0.3, 0.3]) box(0.06, 1.25, 0.06, M(leg), x + dx, 0.62, z + dz, s); };
@@ -250,7 +254,7 @@ const SETS = {
     { const p = new THREE.PointLight("#d8e6ff", 5, 5, 1.6); p.position.set(0, 2.6, 2.0); s.add(p); }
     addBoard(s, "#222", 4.6, -3.9, 2.4, 1.6); return { s, board: "dark", extras: [], extraFace: 0 }; },
 };
-const SETC = {}; const getSet = (n) => SETC[n] || (SETC[n] = SETS[n] ? SETS[n]() : SETS.classroom());
+const SETC = {}; const getSet = (n) => { if (!SETC[n]) { SETC[n] = SETS[n] ? SETS[n]() : SETS.classroom(); SETC[n].bw = BOARDW; } return SETC[n]; };
 
 // ---------- the notes and the snap-a-page beat (rule 0 / rule 4) ----------
 const SUBJ = {
@@ -349,8 +353,8 @@ const CAM = {
   cu: (sh, lt, st) => { const P = st.who[sh.cuIdx || 0]; const z = sh.zoom ? mix(2.3, 1.45, ease(lt / 0.35)) : mix(2.15, 1.9, ease(lt / 2.2)); front(P, z, sh.off ?? (sh.cuIdx ? -0.3 : 0.3), 0.05 + shake(sh, lt) * Math.sin(lt * 80), 32, -0.05); clearView(P); },
   low: (sh, lt, st) => { const P = st.who[sh.cuIdx || 0]; const h = headPos(P); const a = P.g.rotation.y + (sh.off ?? 0.25); const d = mix(4.6, 4.0, ease(lt / 2)); cam(v3(h.x + Math.sin(a) * d, h.y - 1.6, h.z + Math.cos(a) * d), v3(h.x, h.y - 0.1, h.z), 40); clearView(P); },
   ots: (sh, lt, st) => { const A = st.who[0], B = st.who[1]; const a = headPos(A), b = headPos(B); const d = b.clone().sub(a).normalize(); const side = v3(-d.z, 0, d.x).multiplyScalar(0.75);
-    const p = a.clone().sub(d.clone().multiplyScalar(1.6 - 0.2 * ease(lt / 2))).add(side); p.y += 0.25; cam(p, b.clone().add(v3(0, -0.1, 0)), 36); },
-  board: (sh, lt, st) => { const by = st.SET.boardY || 3.9, bz = st.SET.boardZ || -3.9; const k = ease(lt / 2.5); cam(v3(0.3 - 0.2 * k, by - 0.3, bz + mix(8.6, 7.8, k)), v3(0, by - 0.55, bz), 40); },
+    const p = a.clone().sub(d.clone().multiplyScalar(2.6 - 0.25 * ease(lt / 2))).add(side.multiplyScalar(2.2)); p.y += 0.35; cam(p, b.clone().add(v3(0, -0.15, 0)), 36); },
+  board: (sh, lt, st) => { const by = st.SET.boardY || 3.9, bz = st.SET.boardZ || -3.9, d = (st.SET.bw + 0.15) / 0.41; const k = ease(lt / 2.5); cam(v3(0.3 - 0.2 * k, by - 0.6, bz + mix(d * 1.06, d, k)), v3(0, by - 0.9, bz), 40); },
   phone: (sh, lt, st) => { const P = st.who[0]; P.g.add(phone); phone.position.set(0.05, 2.15, 0.78); phone.rotation.set(-0.15, 0, 0); P.pose(POSES.phone); P.g.updateMatrixWorld(true); const p = new THREE.Vector3(); phone.getWorldPosition(p);
     const r = P.g.rotation.y; const d = mix(3.5, 3.1, ease(lt / 2)); cam(v3(p.x + Math.sin(r) * d + 0.25, p.y + 0.35, p.z + Math.cos(r) * d), v3(p.x, p.y + 0.06, p.z), 38); drawScreen(sh.screen || { kind: "text" }, lt / Math.max(0.8, sh.end - sh.t)); },
 };
@@ -371,14 +375,14 @@ const KEY = new Set([...(SPEC.key || []).map(norm), ...Object.values(SPEC.cast).
 const CHUNKS = []; LN.forEach((L) => { let cur = null; L.words.forEach((w) => { const txt = w.text.toUpperCase();
   if (cur && cur.w.length === 1 && !/[.,?!:;—]$/.test(cur.w[0].text) && (cur.w[0].text + txt).length <= 11) cur.w.push(w); else { cur = { w: [w], start: w.start, L }; CHUNKS.push(cur); } }); CHUNKS[CHUNKS.length - 1].lineEnd = L.end; });
 CHUNKS.forEach((c, i) => { c.end = c.lineEnd ? c.lineEnd + 0.15 : Math.min(CHUNKS[i + 1].start, c.w[c.w.length - 1].end + 0.6); });
-const capHtml = (t, sh) => { if (sh.type === "poll") return ""; const c = CHUNKS.find((c, i) => t >= c.start - 0.03 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.03, c.end) : c.end)); if (!c) return "";
+const capHtml = (t, sh) => { if (sh.type === "poll") return ""; if (t < CHUNKS[0].start) t = CHUNKS[0].start + 0.1; const c = CHUNKS.find((c, i) => t >= c.start - 0.03 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.03, c.end) : c.end)); if (!c) return "";
   const k = clamp((t - c.start + 0.03) / 0.1); const top = sh.capTop ?? (sh.type === "phone" || sh.type === "snap" ? 1075 : sh.type === "board" ? 1010 : 840); const isChar = c.L.who !== "n";
   const toks = c.w.map((w) => { const txt = w.text.toUpperCase().replace(/'/g, "’"); return KEY.has(norm(w.text)) ? `<span style="color:#ffd23f">${txt}</span>` : txt; });
   return `<div style="position:absolute;left:44px;right:44px;top:${top}px;text-align:center;transform:scale(${0.78 + 0.22 * outBack(k)})"><span style="color:${isChar ? "#9fe7ff" : "#fff"};font:800 76px/1.08 Arc;${STROKE}">${toks.join(" ")}</span></div>`; };
 const tag = (txt, k, bg = "#ffd23f", fg = "#111", top = 150, fs = 34) => `<div style="position:absolute;left:50px;right:50px;top:${top}px;text-align:center"><span style="background:${bg};color:${fg};font:800 ${fs}px/1.2 Arc;padding:8px 18px;border-radius:10px;opacity:${clamp(k * 4)};display:inline-block;transform:scale(${0.6 + 0.4 * outBack(k)})">${txt}</span></div>`;
 const toScreen = (obj, dy = 0) => { const p = new THREE.Vector3(); obj.getWorldPosition(p); p.y += dy; p.project(camera); return [Math.round((p.x + 1) / 2 * 720), Math.round((1 - p.y) / 2 * 1280)]; };
 const nameTag = (P, txt, k) => { const [x, y] = toScreen(P.face, 1.0); const hw2 = Math.min(300, txt.length * 10 + 30); if (y < -100 || y > 1400) return "";
-  return `<div style="position:absolute;left:${Math.min(680 - hw2, Math.max(40 + hw2, x))}px;top:${Math.max(250, Math.min(780, y))}px;transform:translate(-50%,-100%) scale(${0.5 + 0.5 * outBack(k)});opacity:${clamp(k * 3)}"><span style="display:inline-block;white-space:nowrap;background:${P.look.tagcol || "#111"};color:#fff;font:800 30px Arc;padding:7px 16px;border-radius:12px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.4)">${txt}</span></div>`; };
+  return `<div style="position:absolute;left:${Math.min(680 - hw2, Math.max(40 + hw2, x))}px;top:${Math.max(285, Math.min(780, y))}px;transform:translate(-50%,-100%) scale(${0.5 + 0.5 * outBack(k)});opacity:${clamp(k * 3)}"><span style="display:inline-block;white-space:nowrap;background:${P.look.tagcol || "#111"};color:#fff;font:800 30px Arc;padding:7px 16px;border-radius:12px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.4)">${txt}</span></div>`; };
 const row = (L, txt, col, k) => `<div style="display:flex;align-items:center;gap:22px;margin:0 0 26px;background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:${clamp(k * 3)};transform:translateX(${(1 - outBack(k)) * -60}px)"><span style="flex:none;width:84px;height:84px;border-radius:18px;background:${col};color:#fff;font:800 56px/84px Arc;text-align:center">${L}</span><span style="font:800 40px/1.12 Arc;color:#111">${txt}</span></div>`;
 let LASTSCENE = null;
 
@@ -393,9 +397,9 @@ window.renderAt = (t) => {
   renderer.render(scene, camera);
   let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)"></div>`;
   if (sh.red) h += `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(140,0,0,.45) 100%)"></div>`;
-  if ((sh.flash || sh.hit) && lt < 0.16) h += `<div style="position:absolute;inset:0;background:#fff;opacity:${(sh.flash ? 0.6 : 0.3) * (1 - lt / 0.16)}"></div>`;
-  if (sh.tag) h += tag(sh.tag, lt / 0.15, sh.tagbg || "#ffd23f", sh.tagfg || "#111", 150, sh.tagfs || 36);
-  if (sh.names && sh.type !== "phone" && sh.type !== "board") Object.entries(sh.names).forEach(([k, txt]) => { const P = CASTP[k]; if (P && P.g.parent) h += nameTag(P, txt, (lt - 0.15) / 0.2); });
+  if ((sh.flash || sh.hit) && lt < 0.16 && t > 0.3) h += `<div style="position:absolute;inset:0;background:#fff;opacity:${(sh.flash ? 0.6 : 0.3) * (1 - lt / 0.16)}"></div>`;
+  if (sh.tag) h += tag(sh.tag, t < 0.3 ? 1 : lt / 0.15, sh.tagbg || "#ffd23f", sh.tagfg || "#111", 150, sh.tagfs || 36);
+  if (sh.names && sh.type !== "phone" && sh.type !== "board") Object.entries(sh.names).forEach(([k, txt]) => { const P = CASTP[k]; if (P && P.g.parent) h += nameTag(P, txt, t < 0.3 ? 1 : (lt - 0.15) / 0.2); });
   if (sh.type === "snap") { const a = clamp(lt / 0.2); h += `<div style="position:absolute;left:0;right:0;top:110px;text-align:center;opacity:${a}"><span style="display:inline-block;background:#b6f24a;color:#08110e;font:800 54px Arc;padding:6px 28px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div>
       <div style="position:absolute;left:0;right:0;top:206px;text-align:center;opacity:${a};color:#fff;font:800 40px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill">take a picture → reels + quizzes</div>`; if (sh.tag2 || SPEC.snap_tag) h += tag(sh.tag2 || SPEC.snap_tag, (lt - 0.1) / 0.15, "#1b1f3a", "#fff", 285, 28); }
   h += capHtml(t, sh);
