@@ -241,11 +241,15 @@ const away = (...Ps) => Ps.forEach((P) => P.g.removeFromParent());
 // your chem notebook (the long cut's prop)
 const nbTex = canvasTex(256, 320, (g) => { g.fillStyle = "#2f6fd6"; g.fillRect(0, 0, 256, 320); g.fillStyle = "#fff"; g.fillRect(30, 70, 196, 90); g.fillStyle = "#111"; g.font = "800 34px Arc"; g.textAlign = "center"; g.fillText("CHEM", 128, 110); g.font = "800 26px Arc"; g.fillText("my notes", 128, 145); });
 const notebook = new THREE.Group(); { box(0.9, 1.1, 0.08, M("#2f6fd6"), 0, 0, 0, notebook); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.06), new THREE.MeshBasicMaterial({ map: nbTex })); s.position.z = 0.05; notebook.add(s); }
+const pageTx = (left) => canvasTex(256, 336, (g, w, h) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h); g.strokeStyle = "#c9dcf2"; g.lineWidth = 2; for (let y = 60; y < h; y += 24) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.fillStyle = "#1d3f9a"; g.font = "800 30px Arc"; g.textAlign = "left"; if (left) { g.fillText("CHEM", 22, 44); g.font = "800 22px Arc"; g.fillText("my notes ✎", 120, 44); } else g.fillText("7.2 Moles", 22, 44);
+  g.fillStyle = "#3a4a78"; for (let i = 0; i < 10; i++) g.fillRect(22, 74 + i * 24, 200 - ((i * 37) % 70), 7); g.strokeStyle = "#e6402e"; g.lineWidth = 3; g.strokeRect(16, left ? 186 : 114, 216, 56); });
+const openNotes = new THREE.Group(); { box(1.3, 0.02, 0.86, M("#2f6fd6"), 0, 0, 0, openNotes); [1, 0].forEach((L, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.82), new THREE.MeshStandardMaterial({ map: pageTx(L), roughness: 0.9 })); p.rotation.set(-Math.PI / 2, i ? -0.06 : 0.06, 0); p.position.set(i ? 0.32 : -0.32, 0.02 + 0.01, 0); p.receiveShadow = true; openNotes.add(p); }); }
 const libTable = new THREE.Group(); box(2.6, 0.12, 1.1, M("#b98a5e"), 0, 1.5, 2.25, libTable); for (const sx of [-1.15, 1.15]) box(0.1, 1.5, 0.1, M("#6a4a30"), sx, 0.75, 2.25, libTable);
 const library = (keep = false) => { // the classroom set dressed as the library: Mia and Jake side by side at their table, your notes open on it
   away(MS); if (!keep) away(ex1, ex2); else { cls.add(ex1.g); cls.add(ex2.g); sit(ex1, true); sit(ex2, true); } sit(GF, true); sit(JAKE, true); put(GF, cls, -0.55, 1.1, 0.15); put(JAKE, cls, 0.55, 1.1, -0.15);
   GF.pose({ la: [-0.9, 0.1], ra: [-1.0, -0.55] }); JAKE.pose({ la: [-1.0, 0.55], ra: [-0.9, -0.1] });
-  cls.add(libTable); cls.add(notebook); notebook.position.set(0, 1.62, 2.25); notebook.rotation.set(-Math.PI / 2, 0, 0.12); };
+  cls.add(libTable); cls.add(openNotes); openNotes.position.set(0, 1.57, 2.25); openNotes.rotation.set(0, 0.12, 0); };
 const walkPose = (P, t, k = 1) => { const s = Math.sin(t * 9) * k; P.pose({ ll: s * 0.5, rl: -s * 0.5, la: [-s * 0.45, 0.08], ra: [s * 0.45, -0.08] }); P.g.position.y = Math.abs(Math.cos(t * 9)) * 0.06 * k; };
 
 // ---------- your remaining notes page (handwritten, from the textbook's p. 212 "7.3 Limiting reagents") ----------
@@ -280,7 +284,7 @@ const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#0811
   PFOOT(g); phoneTex.needsUpdate = true; };
 const drawQuiz = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
   g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("QUIZ · 1 of 5", 26, 90);
-  g.fillStyle = "#f4f4ea"; g.font = "800 34px Arc"; ["The limiting reagent", "is the reactant", "that…"].forEach((l, i) => g.fillText(l, 26, 152 + i * 44));
+  g.fillStyle = "#f4f4ea"; g.font = "800 34px Arc"; ["The limiting", "reagent is the", "reactant that…"].forEach((l, i) => g.fillText(l, 26, 152 + i * 44));
   ["is left over", "runs out first", "speeds it up"].forEach((o, i) => { const right = i === 1 && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 300 + i * 100, 316, 80, 16); g.fill();
     g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 32px Arc"; g.fillText(o + (right ? "  ✓" : ""), 44, 351 + i * 100); });
   if (k > 0.5) { g.fillStyle = "#b6f24a"; g.font = "800 30px Arc"; g.fillText("Correct!", 26, 640); }
@@ -310,13 +314,14 @@ const phoneAt = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - S
   else drawQuiz(clamp((t - QUIZ_T) / 0.7)); };
 // her story: a selfie of the two of them, smiling, with your notes (rendered from the library set into its own canvas)
 const storyCv = document.createElement("canvas"); storyCv.width = 360; storyCv.height = 740;
-const selfie = () => { library(); GF.setFace("grin"); JAKE.setFace("grin"); GF.pose({ la: [-1.5, 0.1], ra: [-0.4, -0.3], headTurn: 0.15, headTilt: 0.12 }); JAKE.pose({ la: [-0.4, 0.3], ra: [-2.5, -0.3], headTurn: -0.15, headTilt: -0.1 });
-  cls.add(notebook); notebook.position.set(-0.75, 2.45, 1.8); notebook.rotation.set(0.05, 0.1, 0.05);
-  cam(v3(0, 3.0, 4.6), v3(0, 2.75, 1.1), 40); renderer.render(cls, camera);
+const selfie = () => { away(MS, ex1, ex2); sit(GF, true); sit(JAKE, true); put(GF, cls, -0.36, 1.1, 0.2); put(JAKE, cls, 0.36, 1.0, -0.2); GF.setFace("grin"); JAKE.setFace("grin");
+  GF.pose({ la: [-1.6, 0.25], ra: [-0.3, -0.2], headTilt: -0.14 }); JAKE.pose({ la: [-0.3, 0.2], ra: [-2.6, -0.25], headTilt: 0.12 });
+  cls.add(notebook); notebook.position.set(-0.62, 2.25, 1.65); notebook.rotation.set(0.1, 0.25, 0.08);
+  cam(v3(0, 3.05, 5.0), v3(0, 2.75, 1.1), 36); renderer.render(cls, camera);
   const g = storyCv.getContext("2d"); g.drawImage(glc, 360 - 300, 640 - 617, 600, 1234, 0, 0, 360, 740); };
 const inBed = (face, phoneUp = true) => { sit(YOU, true); put(YOU, room, -5.0, 0.0, 0.0); YOU.g.position.y = 0.42; YOU.setFace(face);
   YOU.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3] }); YOU.head.rotation.x = 0.25; if (phoneUp) { YOU.g.add(yphone); yphone.position.set(0, 2.05, 0.95); yphone.rotation.set(-0.75, 0, 0); }
-  lamp.intensity = 0.6; glow.intensity = 6; glow.position.set(-5.0, 2.9, 1.6); };
+  lamp.intensity = 0.8; glow.color.set("#d8e6ff"); glow.intensity = 4; glow.position.set(-5.0, 3.0, 1.7); };
 
 const SC = {
   poll(lt) { // PREVIOUSLY: the two of them at their table, blurred behind Part 1's poll
@@ -334,8 +339,8 @@ const SC = {
     cam(v3(-1.6, 3.6, 9.4 + lt * 0.9), v3(-1.3, 3.0, 4.9 + lt * 0.9), 40); return cls; },
   see(lt) { // but you see it anyway: head still, eyes slide sideways toward their table
     library(); const t = shot("see") + lt; sit(YOU, false); put(YOU, cls, -2.05, 6.4 + lt * 0.5, 0); walkPose(YOU, t, 0.5);
-    const e = ease((lt - 0.25) / 0.35); YOU.setFace(e < 0.2 ? "determined" : e < 0.5 ? "look4" : e < 0.85 ? "look7" : "look9");
-    cam(v3(-2.05, 3.45, 8.35 + lt * 0.5), v3(-2.05, 3.2, 6.4 + lt * 0.5), 30); return cls; },
+    const e = ease((lt - 0.25) / 0.35); YOU.setFace(e < 0.15 ? "determined" : e < 0.4 ? "look4" : e < 0.7 ? "look8" : "look11");
+    cam(v3(-2.05, 3.5, 9.3 + lt * 0.5), v3(-2.05, 2.95, 6.4 + lt * 0.5), 32); return cls; },
   hoodie(lt) { // she's wearing your hoodie
     library(); GF.setFace("shock"); JAKE.setFace("worried"); GF.pose({ la: [-0.5, 0.2], ra: [-0.5, -0.2], headTurn: -0.2 });
     const k = lt / 1.1; cam(v3(-0.7, 3.0, 5.0 - k * 0.6), v3(-0.55, 2.4, 1.1), 34); return cls; },
@@ -345,7 +350,7 @@ const SC = {
     drift(lt / 1.6, v3(0, 3.6, 6.4), v3(0, 3.5, 5.4), v3(0, 2.6, -1.2), v3(0, 2.7, -1.2), 40); return hall; },
   notes(lt) { // and open on their table: your notes
     library(); GF.setFace("worried"); JAKE.setFace("worried"); GF.pose({ la: [-0.5, 0.2], ra: [-0.5, -0.2], headTurn: -0.5 }); JAKE.pose({ la: [-0.5, 0.2], ra: [-0.5, -0.2], headTurn: -0.5 });
-    const k = ease(lt / 2.3); cam(v3(0.3, mix(4.6, 3.7, k), mix(6.6, 4.4, k)), v3(0, mix(2.2, 1.6, k), 2.2), 36); return cls; },
+    const k = ease(lt / 2.6); cam(v3(0.3, mix(4.8, 3.9, k), mix(7.2, 4.6, k)), v3(0, mix(2.3, 1.6, k), 2.2), 36); return cls; },
   begged(lt) { // flashback: last month at your locker, "pls bro i'll fail without them"
     away(GF); sit(YOU, false); sit(JAKE, false); put(YOU, hall, -0.7, -1.4, 0.35); put(JAKE, hall, 0.7, -1.5, -0.35); YOU.setFace("happy"); JAKE.setFace("worried");
     JAKE.pose({ la: [-1.5, -0.35], ra: [-1.5, 0.35], headTilt: 0.12 }); hall.add(notebook); notebook.position.set(-0.25, 2.25, -0.85); notebook.rotation.set(-0.2, 0.3, 0); YOU.pose({ ra: [-1.1, -0.2] });
@@ -369,21 +374,21 @@ const SC = {
     glow.intensity = 3; glow.position.set(0.45, 2.6, 1.6); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
   anyone(lt) { // you don't need anyone: you, alone at midnight, the reels on your phone
     away(JAKE, GF); sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace(lt > 0.5 ? "grin" : "determined"); YOU.pose({ la: [-1.35, 0.25], ra: [-1.35, -0.25], headTilt: -0.04 });
-    room.add(phone); phone.scale.setScalar(0.62); phone.position.set(0.45, 2.55, 0.85); phone.rotation.set(-0.35, Math.PI, 0); drawReels(0.9);
+    room.add(phone); phone.scale.setScalar(0.42); phone.position.set(0.45, 2.15, 0.8); phone.rotation.set(-1.0, Math.PI, 0); drawReels(0.9);
     glow.intensity = 6; glow.position.set(0.45, 2.8, 1.3); const k = lt / 1.4; cam(v3(1.5 - k * 0.2, 3.6, 4.6 - k * 0.5), v3(0.4, 3.0, -0.2), 38); return room; },
   twoam(lt) { // then at two a.m.: in bed, the phone lights up your face
     away(JAKE, GF); inBed("neutral"); drawLock("2:00", "Mia ❤️", "posted a story", "#e86a92", clamp((lt - 0.2) / 0.25));
     drift(lt / 1.2, v3(-3.6, 3.7, 4.6), v3(-3.9, 3.6, 4.2), v3(-5.0, 2.9, 0.2), v3(-5.0, 3.0, 0.2), 40); return room; },
-  story(lt) { selfie(); away(GF, JAKE); [notebook, libTable].forEach((o) => o.removeFromParent()); inBed("worried"); cam(v3(-3.9, 3.6, 4.0), v3(-5.0, 3.0, 0.2), 40); return room; },
+  story(lt) { selfie(); away(GF, JAKE); [notebook, openNotes, libTable].forEach((o) => o.removeFromParent()); inBed("worried"); cam(v3(-3.9, 3.6, 4.0), v3(-5.0, 3.0, 0.2), 40); return room; },
   face(lt) { // the caption: your face in the phone light
     away(JAKE, GF); inBed(lt > 0.3 ? "cry" : "shock"); cam(v3(-4.75, 3.75, 2.2 - lt * 0.15), v3(-5.0, 3.45, 0.0), 34); return room; },
   story2(lt) { return SC.story(lt); },
   texts(lt) { // then Jake texts you: the phone buzzes again
     away(JAKE, GF); inBed(lt > 0.6 ? "shock" : "cry"); yphone.rotation.z = Math.sin(lt * 60) * 0.05; drawLock("2:07", "jake", "lol you up?", "#d6453a", clamp((lt - 0.15) / 0.25));
     cam(v3(-4.2, 3.6, 3.2 - lt * 0.2), v3(-5.0, 3.2, 0.1), 36); return room; },
-  jake(lt) { away(JAKE, GF); inBed("angry"); cam(v3(-3.9, 3.6, 4.0), v3(-5.0, 3.0, 0.2), 40); return room; },
+  jake(lt) { away(JAKE, GF); inBed("angry"); drawLock("2:07", "jake", "can I borrow your notes…", "#d6453a"); cam(v3(-3.9, 3.6, 4.0), v3(-5.0, 3.0, 0.2), 40); return room; },
   choice(lt) { // do you give Jake the notes... or walk away? You, in the phone light
-    away(JAKE, GF); inBed(lt > 1.4 ? "determined" : "angry"); const k = lt / 3.0; cam(v3(-4.4, 3.7, 3.6 - k * 0.7), v3(-5.0, 3.1, 0.1), 40); return room; },
+    away(JAKE, GF); inBed(lt > 1.4 ? "determined" : "angry"); drawLock("2:07", "jake", "can I borrow your notes…", "#d6453a"); const k = lt / 3.0; cam(v3(-4.4, 3.7, 3.6 - k * 0.7), v3(-5.0, 3.1, 0.1), 40); return room; },
   end(lt) { // you hold up the sign
     away(JAKE, GF); sit(YOU, false); put(YOU, hall, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     hall.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
@@ -411,7 +416,7 @@ const CH = [[0, "MOST OF YOU SAID:"], [4, `<b style="color:${R}">WALK PAST THEM.
 const capHtml = (t, name) => { if (t < TW[0] - 0.03 || t > VEND + 0.3) return ""; let c = null; for (const x of CH) if (t >= TW[x[0]] - 0.03) c = x; if (!c) return "";
   const k = clamp((t - TW[c[0]] + 0.03) / 0.12), low = PHONE_SHOTS[name];
   return `<div style="position:absolute;left:${low ? 70 : 90}px;right:${low ? 70 : 90}px;top:${low ? 850 : 800}px;text-align:center;transform:scale(${0.75 + 0.25 * outBack(k)})"><span style="color:#fff;font:800 ${low ? 54 : 62}px/1.1 Arc;-webkit-text-stroke:${low ? 11 : 12}px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000">${c[1]}</span></div>`; };
-const card = (letter, text, col, k) => `<div style="display:flex;align-items:center;gap:18px;margin:14px 0;padding:18px 24px;border-radius:20px;background:rgba(255,255,255,.94);color:#111;font:800 38px/1.1 Arc;transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};box-shadow:0 8px 20px rgba(0,0,0,.35)"><span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;flex:none;border-radius:50%;background:${col};color:#fff">${letter}</span>${text}</div>`;
+const card = (letter, text, col, k) => `<div style="display:flex;align-items:center;gap:16px;margin:14px 0;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.94);color:#111;font:800 36px/1.1 Arc;white-space:nowrap;transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};box-shadow:0 8px 20px rgba(0,0,0,.35)"><span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;flex:none;border-radius:50%;background:${col};color:#fff">${letter}</span>${text}</div>`;
 const pick = (letter, text, col, on, k) => `<div style="display:flex;align-items:center;gap:18px;margin:14px 0;padding:18px 22px;border-radius:20px;background:${on ? col : "rgba(255,255,255,.94)"};color:${on ? "#fff" : "#111"};font:800 34px/1.1 Arc;transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};box-shadow:0 8px 20px rgba(0,0,0,.35)"><span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;flex:none;border-radius:50%;background:${on ? "rgba(255,255,255,.25)" : col};color:#fff">${letter}</span>${text}${on ? '<span style="margin-left:auto">✓</span>' : ""}</div>`;
 const groupChat = (t) => { const MS = [["Maya", "wait… you didn't know??", TW[60] - 0.05], ["Sam", "everyone knew 💀", TW[64] - 0.05], ["Priya", "for WEEKS bro", TW[66] - 0.05]], lt = t - shot("chat");
   return `<div style="position:absolute;left:100px;right:100px;top:150px;background:rgba(18,20,28,.93);border-radius:28px;padding:18px 18px 8px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:${clamp(lt * 4)}"><div style="color:#fff;font:800 26px Arc;margin:0 0 10px 6px">11th grade 🔥 <span style="color:#9aa;font-size:20px">94 members</span></div>` +
@@ -424,10 +429,10 @@ const phoneFrame = (inner, a = 1, pop = 1) => `<div id="ph" style="position:abso
 const storyUI = (t) => { const k = clamp((t - shot("story")) / 6.4), cap = t >= TW[121] - 0.08 ? clamp((t - TW[121] + 0.08) / 0.2) : 0;
   return `<div style="position:absolute;left:10px;right:10px;top:12px;display:flex;gap:5px"><div style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden"><div style="width:${k * 100}%;height:100%;background:#fff"></div></div></div>
     <div style="position:absolute;left:14px;top:26px;display:flex;align-items:center;gap:10px"><span style="width:38px;height:38px;border-radius:50%;background:#e86a92;border:3px solid #fff;display:inline-block"></span><span style="color:#fff;font:800 20px Arc;text-shadow:0 2px 4px rgba(0,0,0,.6)">mia <span style="opacity:.75;font-size:17px">2m</span></span></div>
-    ${cap ? `<div style="position:absolute;left:18px;right:18px;top:380px;text-align:center;transform:rotate(-3deg) scale(${0.6 + 0.4 * outBack(cap)});opacity:${clamp(cap * 3)}"><span style="display:inline-block;background:#fff;color:#111;font:800 25px/1.25 Arc;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.35)">Thank God for Jake 🙏<br>he saved my grade</span></div>` : ""}
+    ${cap ? `<div style="position:absolute;left:18px;right:18px;top:380px;text-align:center;transform:rotate(-3deg) scale(${0.6 + 0.4 * outBack(cap)});opacity:${clamp(cap * 3)}"><span style="display:inline-block;background:#fff;color:#111;font:800 24px/1.25 Arc;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.35);white-space:nowrap">Thank God for Jake 🙏<br>he saved my grade</span></div>` : ""}
     <div style="position:absolute;left:14px;right:14px;bottom:14px;height:40px;border-radius:20px;border:2px solid rgba(255,255,255,.7);color:rgba(255,255,255,.85);font:700 17px/36px Arc;padding-left:14px">Send message</div>`; };
 const jakeChat = (t) => { const k = clamp((t - TW[133] + 0.1) / 0.2);
-  const b = (txt, mine, kk = 1) => `<div style="display:flex;justify-content:${mine ? "flex-end" : "flex-start"};margin:8px 0;opacity:${clamp(kk * 4)};transform:scale(${0.6 + 0.4 * outBack(kk)});transform-origin:${mine ? "100%" : "0%"} 50%"><span style="max-width:205px;background:${mine ? "#2f7bf6" : "#e5e5ea"};color:${mine ? "#fff" : "#111"};font:700 21px/1.25 Arc;padding:9px 14px;border-radius:18px">${txt}</span></div>`;
+  const b = (txt, mine, kk = 1) => `<div style="display:flex;justify-content:${mine ? "flex-end" : "flex-start"};margin:8px 0;opacity:${clamp(kk * 4)};transform:scale(${0.6 + 0.4 * outBack(kk)});transform-origin:${mine ? "100%" : "0%"} 50%"><span style="max-width:205px;background:${mine ? "#2f7bf6" : "#e5e5ea"};color:${mine ? "#fff" : "#111"};font:700 22px/1.25 Arc;padding:9px 14px;border-radius:18px">${txt}</span></div>`;
   const st = (s) => `<div style="text-align:center;font:800 14px Arc;color:#999;margin:10px 0 4px">${s}</div>`;
   return `<div style="position:absolute;inset:0;background:#fff"><div style="background:#f2f2f6;padding:34px 0 10px;text-align:center;border-bottom:1px solid #ddd"><span style="display:inline-flex;width:46px;height:46px;border-radius:50%;background:#d6453a;color:#fff;font:800 24px/46px Arc;justify-content:center">J</span><div style="font:800 17px Arc;color:#111;margin-top:4px">jake</div></div>
     <div style="padding:6px 12px">${st("3 weeks ago")}${b("pls bro send ur chem notes 🙏 i'll fail without them", false)}${b("ok here. don't lose them", true)}${st("Today 2:07 AM")}${b("lol you up? can I borrow your notes for the next unit too?", false, k)}</div></div>`; };
@@ -436,7 +441,7 @@ window.renderAt = (t) => {
   let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
   const [name, t0] = SH[i], lt = t - t0;
   [YOU, JAKE, MS, GF, ex1, ex2].forEach((P) => { P.g.removeFromParent(); P.head.rotation.x = 0; P.g.rotation.z = 0; P.g.position.y = 0; });
-  [phone, yphone, sign, notebook, libTable].forEach((o) => o.removeFromParent()); phone.scale.setScalar(1); [GF, JAKE, YOU, ex1, ex2].forEach((P) => P.pose()); lamp.intensity = 9; glow.intensity = 0;
+  [phone, yphone, sign, notebook, openNotes, libTable].forEach((o) => o.removeFromParent()); phone.scale.setScalar(1); [GF, JAKE, YOU, ex1, ex2].forEach((P) => P.pose()); lamp.intensity = 9; glow.intensity = 0; glow.color.set("#9fffe0");
   const scene = SC[name](lt);
   glc.style.filter = FLASH[name] ? "sepia(.75) saturate(1.2) brightness(1.3) contrast(.95)" : PHONE_SHOTS[name] ? "blur(4px) brightness(.55)" : name === "chat" ? "blur(3px) brightness(.72)" : "contrast(1.08) saturate(1.12)";
   renderer.render(scene, camera);
@@ -460,8 +465,8 @@ window.renderAt = (t) => {
   if (name === "story" || name === "story2") h += phoneFrame(`<div id="st" style="position:absolute;inset:0"></div>${storyUI(t)}`, clamp((t - shot("story")) / 0.15), 0.85 + 0.15 * outBack(clamp((t - shot("story")) / 0.3)));
   if (name === "jake") h += phoneFrame(jakeChat(t));
   if (name === "choice") {
-    h += `<div style="position:absolute;left:84px;right:84px;top:190px">${card("A", "GIVE JAKE THE NOTES", "#2bb673", clamp((t - TW[148] + 0.1) / 0.25))}${card("B", "WALK AWAY", "#e6402e", clamp((t - TW[153] + 0.1) / 0.25))}</div>`;
-    if (t > TW[154] + 0.2) h += `<div style="position:absolute;left:0;right:0;top:440px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - TW[154] - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
+    h += `<div style="position:absolute;left:66px;right:66px;top:190px">${card("A", "GIVE JAKE THE NOTES", "#2bb673", clamp((t - TW[148] + 0.1) / 0.25))}${card("B", "WALK AWAY", "#e6402e", clamp((t - TW[153] + 0.1) / 0.25))}</div>`;
+    if (t > TW[154] + 0.2) h += `<div style="position:absolute;left:0;right:0;top:476px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - TW[154] - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
   h += capHtml(t, name);
   if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 3</div>`;
   ov.innerHTML = h;

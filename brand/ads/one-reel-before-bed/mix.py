@@ -122,13 +122,19 @@ chime(TW[195] - 0.1, 0.045, (86, 91)); chime(TW[197], 0.045, (88, 93))
 add(sfx, TW[210], tone(note(88), 1.2, 3.0, (1, .35, .1)), 0.12); add(sfx, TW[210] + 0.06, tone(note(95), 1.0, 3.5, (1, .2)), 0.06)   # the A
 S2 = TW[215] + 0.05; shutter(S2, 0.35)                                                                        # his photo of the final
 tp = np.arange(int(0.25 * SR)) / SR; add(sfx, S2 + 0.18, np.sin(2 * np.pi * (500 + 1500 * tp / tp[-1]) * tp) * np.exp(-tp * 9) * np.minimum(1, tp / 0.01), 0.05)   # sent
-chime(CARD + 0.05, 0.08, (84, 91, 96)); add(pad, CARD, tone(note(48), 2.0, 1.4, (1, .4, .2), 0.05), 0.06)
+chime(CARD + 0.05, 0.08, (84, 91, 96)); add(sfx, CARD, tone(note(48), 2.0, 1.4, (1, .4, .2), 0.05), 0.05)
 
 # ---- voices + ducking
 vw, vsr = sf.read(f"{D}/vo.wav"); vw = vw if vw.ndim == 1 else vw.mean(1); assert vsr == SR, vsr
 vo = np.zeros(N); vo[:min(N, len(vw))] = vw[:N]
 envv = lp(np.abs(vo), 2205); duck = 1 - 0.55 * np.clip(envv / (envv.max() * 0.3), 0, 1)
-m = np.tanh(bed * 1.6) / np.tanh(1.6) * duck * 0.55 + amb * duck + sfx * (0.6 + 0.4 * duck) + vo * 1.0
+# the bed's level is set from the voice's: its RMS sits BED_DB under the voice's before ducking (about 15 dB under it while
+# someone speaks, louder in the gaps and on the end card), with a gentle soft clip on the piano's attacks
+BED_DB = -8.0
+rms = lambda x: np.sqrt(np.mean(x ** 2)) + 1e-12
+v_rms = rms(vo[vo != 0][np.abs(lp(vo, 441)[vo != 0]) > 0] if np.any(vo) else vo); v_rms = rms(vo[:int(VEND * SR)][lp(np.abs(vo[:int(VEND * SR)]), 2205) > 0.02 * np.abs(vo).max()])
+bed *= 10 ** (BED_DB / 20) * v_rms / rms(bed[:int(VEND * SR)]); bed = np.tanh(bed * 3) / 3
+m = bed * duck + amb * duck + sfx * (0.6 + 0.4 * duck) + vo * 1.0
 m *= np.minimum(1, tt / 0.01) * np.minimum(1, (DUR - tt) / 0.4); m /= np.abs(m).max() / 0.9
 sf.write(f"{D}/pre.wav", m.astype(np.float32), SR)
 def lufs(path):
