@@ -205,10 +205,10 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         className="mt-2.5 min-h-[50px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Start your free trial" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock My A+ Free" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
       </button>
       {/* No terms under the trial button (owner's call, Dec 9 2026): the price after the trial and the card are spelled out on
-          Stripe's page before a card is entered, and the reminder line says they pay $0 if they cancel in time. */}
+          Stripe's page before a card is entered, and the trial emails (confirmation, reminder 3 hours before) repeat them. */}
       {usage.trialEligible ? null : (
         <>
           <p className="mt-2 text-center text-[12px] leading-snug text-muted">Card needed. Cancel any time in Plan & billing.</p>
@@ -218,17 +218,9 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
       {!unlocking && (capped || left > 0) && (
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-[14px] border border-line px-4 py-2.5" data-testid="drip-countdown">
-          <span className="whitespace-nowrap">
-            <span className="block text-[13px] leading-none text-muted">{capped ? "Free reels in" : "Next free reel in"}</span>
-            <span className="mt-1.5 block font-mono text-[38px] font-bold leading-none tracking-[-0.02em] text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
-              {formatCountdown(capped ? resetLeft : left)}
-            </span>
-          </span>
-          <button type="button" onClick={onClose} className="shrink-0 text-[14px] font-semibold text-ink underline underline-offset-4 hover:text-thread" data-testid="keep-waiting">
-            Keep waiting free
-          </button>
-        </div>
+        <button type="button" onClick={onClose} className="mt-3 block w-full text-center text-[14px] text-muted underline underline-offset-4 hover:text-ink" data-testid="keep-waiting">
+          Wait <span className="font-mono tabular-nums" data-testid={capped ? "reset-countdown" : "drip-countdown"}>{formatCountdown(capped ? resetLeft : left)}</span> for 1 reel
+        </button>
       )}
       {/* With no countdown to show (the free reel is ready, or unlocking), the trial offer still needs its one way out. */}
       {usage.trialEligible && (unlocking || !(capped || left > 0)) && (
@@ -282,12 +274,12 @@ const SQUIGGLE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 const U = ({ children, num = false }: { children: React.ReactNode; num?: boolean }) => (
   <span className={`inline-block pb-[5px] font-extrabold leading-[1.05] ${num ? "text-[1.5em] tracking-[-0.02em]" : "text-[1.14em]"}`} style={{ backgroundImage: SQUIGGLE, backgroundRepeat: "repeat-x", backgroundPosition: "0 100%", backgroundSize: "12px 6px" }}>{children}</span>
 );
-const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
-  { icon: "pages", title: <><U num>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Upload your entire textbook" },
-  { icon: "film", title: <><U num>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Learn the whole textbook in hours" },
-  { icon: "summary", title: <><U>Unlimited</U> uploads & searches</>, body: "Every class, every topic" },
-  { icon: "gift", title: <><U num>${FIRST_PAYMENT_BONUS.dollars}</U> in free credit</>, body: `${Math.floor(FIRST_PAYMENT_BONUS.credits / 100) * 100}+ bonus reels with your plan` },
-  { icon: "bell", title: "Reminder 3 hours before it ends", body: "Cancel before then and pay $0" },
+const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body?: string }[] = [
+  { icon: "pages", title: <><U num>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Entire textbooks" },
+  { icon: "film", title: <><U num>{thousandPlus(PLANS.ultra.credits)}</U> reels/week</>, body: "Learn in hours" },
+  { icon: "summary", title: <><U num>Unlimited</U> uploads & searches</> },
+  { icon: "gift", title: <><U num>${FIRST_PAYMENT_BONUS.dollars}</U> free credit</>, body: `+${Math.floor(FIRST_PAYMENT_BONUS.credits / 100) * 100} bonus reels when you stay` },
+  { icon: "unlock", title: <><U num>$0</U> to start</>, body: "Unlock your A+ streak" },
 ];
 
 /** Three real reels fanned out, the hero at the top of the Ultra card. */
@@ -300,12 +292,10 @@ const HERO_REELS = ["/go/dna.jpg", "/go/mito.jpg", "/demo/reel-2.jpg"];
 function UltraCard() {
   return (
     <div className="mt-2 overflow-hidden rounded-[18px] border border-line bg-paper" data-testid="ultra-card">
-      <div className="relative h-[118px] overflow-hidden" aria-hidden>
-        <div className="absolute left-4 top-2.5 z-10">
-          <div className="text-[11px] font-bold uppercase leading-none tracking-[0.16em] text-muted">Try <span className="text-ink"><U>free</U></span> for a day</div>
-          {/* Just a big ULTRA (owner's call, Dec 9 2026: "Our best plan" under it is gone) */}
-          <div className="mt-1.5 font-headline text-[40px] font-bold leading-[0.88] tracking-[-0.035em] text-ink min-[380px]:text-[46px]">ULTRA</div>
-          <div className="mt-1.5 font-display text-[18px] leading-none text-thread min-[380px]:text-[20px]"><U>Ace</U> every test</div>
+      <div className="relative h-[124px] overflow-hidden" aria-hidden>
+        <div className="absolute left-4 right-[60px] top-3 z-10">
+          {/* No "Ace every test": FULL / ACCESS / — $0 stacked big, filling the hero (owner's mock-up, Dec 9 2026) */}
+          <div className="font-headline text-[31px] font-bold leading-[0.98] tracking-[-0.03em] text-ink min-[380px]:text-[36px]">FULL<br />ACCESS<br /><span className="whitespace-nowrap text-thread">— $0</span></div>
         </div>
         {/* An A+ stamp on the reels: the grade the card is promising */}
         <div className="absolute right-3 top-2.5 z-20 flex h-10 w-10 rotate-[12deg] items-center justify-center rounded-full border-2 border-coral bg-paper font-headline text-[17px] font-bold leading-none text-coral min-[380px]:h-11 min-[380px]:w-11 min-[380px]:text-[18px]">
@@ -328,11 +318,11 @@ function UltraCard() {
       </div>
       <ul className="divide-y divide-line border-t border-line">
         {ULTRA_PERKS.map(({ icon, title, body }) => (
-          <li key={body} className="grid grid-cols-[30px_1fr] items-center gap-x-3 px-3.5 py-1.5 min-[380px]:px-4">
+          <li key={icon} className="grid grid-cols-[30px_1fr] items-center gap-x-3 px-3.5 py-1.5 min-[380px]:px-4">
             <UltraIcon kind={icon} />
             <span className="min-w-0">
               <span className="block text-balance text-[14px] font-bold leading-[1.2] tracking-[-0.01em] text-ink min-[380px]:text-[15px]">{title}</span>
-              <span className="mt-0.5 block text-balance text-[12px] leading-[1.2] text-muted min-[380px]:text-[12.5px]">{body}</span>
+              {body && <span className="mt-0.5 block text-balance text-[12px] leading-[1.2] text-muted min-[380px]:text-[12.5px]">{body}</span>}
             </span>
           </li>
         ))}

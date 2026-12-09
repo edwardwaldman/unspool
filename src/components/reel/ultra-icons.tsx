@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 /** Flat colours from the reel palette, one per perk (no glow, no gradient). */
-export const ULTRA_ICON_COLORS = { film: "#ff8b6c", first: "#f2d36b", pages: "#7fd3a6", clean: "#9db8ff", rocket: "#e59cff", summary: "#e59cff", longer: "#f2d36b", bell: "#9db8ff", gift: "#f2d36b" } as const;
+export const ULTRA_ICON_COLORS = { film: "#ff8b6c", first: "#f2d36b", pages: "#7fd3a6", clean: "#9db8ff", rocket: "#e59cff", summary: "#e59cff", longer: "#f2d36b", bell: "#9db8ff", gift: "#f2d36b", unlock: "#9db8ff" } as const;
 export type UltraIconKind = keyof typeof ULTRA_ICON_COLORS;
 
 const INK = "#0f1d18";
@@ -107,6 +107,13 @@ export function UltraIcon({ kind }: { kind: UltraIconKind }) {
                 {...a({ animate: { scaleX: [0, 1, 1, 0] }, transition: { duration: 2.2, delay: i * 0.25, repeat: Infinity, ease: "easeInOut", times: [0, 0.35, 0.8, 1] } })}
               />
             ))}
+          </>
+        )}
+        {kind === "unlock" && (
+          <>
+            <rect x="5" y="11" width="14" height="10" rx="2" fill={ULTRA_ICON_COLORS.unlock} />
+            <motion.path d="M8 11V7a4 4 0 0 1 7.5-1.9" {...a({ animate: { y: [0, -2.2, 0], rotate: [0, -10, 0] }, transition: loop(1.4) })} style={{ originX: "8px", originY: "11px" }} />
+            <path d="M12 15v2.2" />
           </>
         )}
         {kind === "rocket" && (
