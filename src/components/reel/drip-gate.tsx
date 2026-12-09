@@ -22,12 +22,13 @@ const reels = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "reel" : 
 /** The owner's own account has a million credits a week: that reads as "Unlimited", not 1000000. */
 const UNLIMITED = 1_000_000;
 
-function Modal({ label, onClose, children, compact = false, closeButton = true }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean; /** The round X (the trial offer has none: "Keep waiting free", a tap outside or Escape close it). */ closeButton?: boolean }) {
+function Modal({ label, onClose, children, compact = false, closeButton = true }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean; /** The round X, a tap outside and Escape. Off for the trial offer (owner's call, Dec 9 2026): only its own "Keep waiting free" closes it. */ closeButton?: boolean }) {
   useEffect(() => {
+    if (!closeButton) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, closeButton]);
   const reduce = useReducedMotion();
   if (typeof document === "undefined") return null;
   // Owner's call (Dec 9 2026): it popped in abruptly. The dimmer fades in and the sheet eases up out of a slight scale,
@@ -39,7 +40,7 @@ function Modal({ label, onClose, children, compact = false, closeButton = true }
       role="dialog"
       aria-modal
       aria-label={label}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onClick={(e) => closeButton && e.target === e.currentTarget && onClose()}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3, ease }}
@@ -164,7 +165,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   return (
     <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible}>
       {/* The trial offer (owner's call, Dec 9 2026): no X and no "Unlock the rest of your reels"; the heading is what's
-          locked in their own document. "Keep waiting free", a tap outside or Escape close it. */}
+          locked in their own document. Only "Keep waiting free" at the bottom closes it (no tap outside, no Escape). */}
       {usage.trialEligible ? (
         <h2 className="flex items-center gap-2 font-display text-[21px] leading-[1.1]" data-testid="drip-headline">
           {/* Bold and red, like an error (owner's call): a true red, not the coral of the A+ stamp. */}
@@ -228,6 +229,12 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
             Keep waiting free
           </button>
         </div>
+      )}
+      {/* With no countdown to show (the free reel is ready, or unlocking), the trial offer still needs its one way out. */}
+      {usage.trialEligible && (unlocking || !(capped || left > 0)) && (
+        <button type="button" onClick={onClose} className="mt-3 w-full rounded-[14px] border border-line py-3 text-center text-[14px] font-semibold text-ink underline underline-offset-4 hover:text-thread" data-testid="keep-waiting">
+          Keep watching free
+        </button>
       )}
       {usage.topup > 0 && (
         <button

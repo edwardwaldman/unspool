@@ -39,7 +39,7 @@ type Outcomes = {
 };
 export type Data = {
   build: string;
-  paywall?: { stale: boolean; last24h: PaywallCount; sinceRule: PaywallCount & { since: string }; recent: PaywallHit[] };
+  paywall?: { stale: boolean; last24h: PaywallCount; sinceUpdate: PaywallCount & { since: string }; recent: PaywallHit[] };
   openAccess: boolean;
   stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
   premium: { email: string; tier: string; interval: string; status: string; since: string | null; renews: string | null }[];
@@ -91,9 +91,9 @@ function PaywallHits({ data }: { data: NonNullable<Data["paywall"]> }) {
           </div>
         </div>
         <div className="border border-line p-3">
-          <div className="font-mono text-[28px] leading-none">{data.sinceRule.asks}</div>
+          <div className="font-mono text-[28px] leading-none">{data.sinceUpdate.asks}</div>
           <div className="mt-1 text-[12.5px] text-muted">
-            Since the replay paywall ({when(data.sinceRule.since)}), {data.sinceRule.tapped} tapped
+            Since the last update ({when(data.sinceUpdate.since)}), {data.sinceUpdate.tapped} tapped
           </div>
         </div>
       </div>

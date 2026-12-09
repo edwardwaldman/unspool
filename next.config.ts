@@ -32,6 +32,8 @@ const CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // When this build was made (each update to the site is a new build): the owner panel's paywall count starts from it.
+  env: { UNSPOOL_BUILT_AT: new Date().toISOString() },
   turbopack: {
     rules: {
       "*.css": {

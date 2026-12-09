@@ -86,8 +86,11 @@ export const SEGMENTS = {
 } satisfies Record<string, (v: VisitRow, mine: boolean) => boolean>;
 export type Segment = keyof typeof SEGMENTS;
 
-/** The latest change to when the paywall asks (Dec 9 2026: back to 1 free reel, and replaying a free reel asks too). */
-export const PAYWALL_RULE_AT = "2026-12-09T15:00:00Z";
+/**
+ * Where the owner panel's paywall count starts: this build of the site (next.config.ts sets UNSPOOL_BUILT_AT), so it
+ * starts again from 0 with every update (owner's call, Dec 9 2026).
+ */
+const COUNT_FROM = process.env.UNSPOOL_BUILT_AT || "2026-12-09T15:00:00Z";
 const PAYWALL_WHY: Record<string, string> = {
   wait: "Waiting on the free-reel timer",
   cap: "Out of free reels for today",
@@ -131,7 +134,7 @@ function paywallHits(visits: VisitRow[]) {
   };
   // Nobody asked in 12 hours: shown in red, worth a look (traffic, or something stopping people before the paywall).
   const stale = !hits[0] || Date.now() - Date.parse(hits[0].at) > 12 * 3600_000;
-  return { stale, last24h: count(day), sinceRule: { since: PAYWALL_RULE_AT, ...count(PAYWALL_RULE_AT) }, recent: hits.slice(0, 15) };
+  return { stale, last24h: count(day), sinceUpdate: { since: COUNT_FROM, ...count(COUNT_FROM) }, recent: hits.slice(0, 15) };
 }
 
 export async function visitAnalytics() {
