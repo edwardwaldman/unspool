@@ -268,7 +268,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "n7N1USFLNuLKKyOcH2iB"
+    },
     "why": "owner 2026-12-09: \"Only do stories on insta from now on and try to make people as angry as possible\"; follows Instagram Part 4 (votes B 8, A 0)"
    },
    {
@@ -11142,6 +11144,46 @@
    "status": "scheduled",
    "ayrshare_id": "PKjVGbwND98fYsul817O",
    "created_at": "2026-12-09T03:55:40.989Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-11T00:30:00Z",
+   "video": "the-text-part-5",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d2be0c9e126a9fb3219d0f621931f5c15003a54b/brand/social/unspool-ad-the-text-part-5.mp4",
+   "caption": "part 5: you took the hoodie and left... then Jake put HIS name on YOUR notes 😤 A: expose him in the group chat · B: tell Mr. Hale. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #friendship #relationships #finals #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "relationships",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Only do stories on insta from now on and try to make people as angry as possible\"; follows Instagram Part 4 (votes B 8, A 0)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "n7N1USFLNuLKKyOcH2iB",
+   "created_at": "2026-12-09T22:44:46.633Z"
   }
  ],
  "comments": {
@@ -11758,10 +11800,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T08:15:06.156Z",
-   "command": "backfill"
-  },
   {
    "at": "2026-12-06T08:15:50.222Z",
    "command": "rank"
@@ -12557,6 +12595,10 @@
   {
    "at": "2026-12-09T18:11:47.947Z",
    "command": "rank"
+  },
+  {
+   "at": "2026-12-09T22:44:44.871Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -14407,6 +14449,13 @@
    "kind": "schedule",
    "decision": "The Text Part 5 (57.4 s, rage story: Jake puts his name on your notes) added and queued first for Instagram; the nightly run places it on Thu Dec 10",
    "why": "owner 2026-12-09 stories-only + angry rule; Instagram had no fresh stories left"
+  },
+  {
+   "at": "2026-12-09T22:44:46+00:00",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "The Text Part 5 scheduled on Instagram Thu Dec 10 7:30 pm ET (evening, where the story parts have done best)",
+   "why": "owner 2026-12-09 stories-only + angry rule"
   }
  ],
  "breakouts": [
