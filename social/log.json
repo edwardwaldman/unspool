@@ -107,12 +107,8 @@
      "formats": [
       "story-series"
      ],
-     "ai_generated": true,
-     "why": "owner 2026-12-08: \"Yes only story + the ai stuff we made for insta\" (yes to releasing The Text Part 4 on Instagram while Part 1 is at 3.7K views)",
-     "since": "2026-12-08",
-     "ads": [
-      "oh-you-dont-want-to-read"
-     ]
+     "why": "owner 2026-12-09: \"Only do stories on insta from now on\" (story-series 2.13x avg on Instagram vs 0.22x-0.81x for every other format)",
+     "since": "2026-12-09"
     }
    },
    "youtube": {
@@ -14390,6 +14386,13 @@
    "kind": "ad",
    "decision": "pdf-to-reels: untested -> retired",
    "why": "2+ posts on 2+ platforms, all under 0.6x"
+  },
+  {
+   "at": "2026-12-09T22:06:53+00:00",
+   "kind": "format",
+   "platform": "instagram",
+   "decision": "Instagram posts story-series only from now on (the AI-ads and named-ad exceptions removed)",
+   "why": "owner 2026-12-09: \"Only do stories on insta from now on ... everything else did horrible\"; story-series median 1,989 views, avg 2.13x over 8 posts; direct-pitch 0.81x, product-demo 0.45x, trend-explainer 0.33x, relatable-rant 0.22x"
   }
  ],
  "breakouts": [

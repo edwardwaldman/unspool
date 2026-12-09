@@ -5,6 +5,12 @@ frame by frame (`index.html`), the voiceover script (`lines.json` or `tts.py`) a
 
 ## Rules for every ad
 
+**Instagram is stories only, written to make people as angry as possible (owner, 2026-12-09: "Only do stories on insta
+from now on and try to make people as angry as possible").** Every new Instagram ad is a story-series part. The anger
+comes from the story: betrayal, someone taking credit, an unfair teacher or friend, a villain who gets away with it for
+now, a cliffhanger that makes viewers argue in the comments. Within the other rules: invented characters only (never a
+real person), no slurs, no hate toward real groups, no violence or threats, nothing sexual (teen audience).
+
 0. **EVERY AD SAYS IT, INSIDE THE STORY (owner rule, 2026-12-08: "MUST ALWAYS HAVE THAT" and "NOOO PUT IT IN THE
    STORY").** The voice names Unspool and says to take a picture of your notes and turn it into reels and quizzes,
    as part of the story itself, e.g. tip 3 "Test yourself using Unspool: take a picture of your notes and turn it
