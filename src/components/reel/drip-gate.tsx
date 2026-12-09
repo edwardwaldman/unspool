@@ -241,10 +241,14 @@ const PLUS_PERKS: { icon: UltraIconKind; title: string; body: string }[] = [
 // lib/stripe.ts invoicePaid), and the trial reminder (3 hours before a one-day trial ends: SHORT_REMIND_MS in
 // lib/trial-notice.ts). The last line answers the worry about being charged.
 const thousandPlus = (n: number) => (n > 1000 ? "1,000+" : n.toLocaleString("en-US"));
-const U = ({ children }: { children: React.ReactNode }) => <span className="inline-block border-b-[1.5px] border-thread pb-px leading-[1.1]">{children}</span>;
+/** A hand-drawn lime squiggle under a word (an SVG wave repeated along the bottom, so it never cuts through a glyph). */
+const SQUIGGLE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%23d3f05a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")`;
+const U = ({ children }: { children: React.ReactNode }) => (
+  <span className="inline-block pb-[5px] leading-[1.1]" style={{ backgroundImage: SQUIGGLE, backgroundRepeat: "repeat-x", backgroundPosition: "0 100%", backgroundSize: "12px 6px" }}>{children}</span>
+);
 const ULTRA_PERKS: { icon: UltraIconKind; title: React.ReactNode; body: string }[] = [
   { icon: "pages", title: <><U>{thousandPlus(PLANS.ultra.maxPages)}</U> pages</>, body: "Upload your entire textbook" },
-  { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Scroll for hours" },
+  { icon: "film", title: <><U>{thousandPlus(PLANS.ultra.credits)}</U> reels a week</>, body: "Learn the whole textbook in hours" },
   { icon: "summary", title: <><U>Unlimited</U> uploads & searches</>, body: "Every class, every topic" },
   { icon: "gift", title: <><U>${FIRST_PAYMENT_BONUS.dollars}</U> in free credit</>, body: `${Math.floor(FIRST_PAYMENT_BONUS.credits / 100) * 100}+ bonus reels with your plan` },
   { icon: "bell", title: "Reminder 3 hours before it ends", body: "Cancel before then and pay $0" },
@@ -260,12 +264,16 @@ const HERO_REELS = ["/go/dna.jpg", "/go/mito.jpg", "/demo/reel-2.jpg"];
 function UltraCard() {
   return (
     <div className="mt-4 overflow-hidden rounded-[20px] border border-line bg-paper" data-testid="ultra-card">
-      <div className="relative h-[136px] overflow-hidden" aria-hidden>
+      <div className="relative h-[146px] overflow-hidden" aria-hidden>
         <div className="absolute left-4 top-4 z-10">
           <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Try free for a day</div>
           <div className="mt-1.5 font-headline text-[32px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[36px] min-[400px]:text-[42px]">ULTRA</div>
           <div className="mt-1.5 text-[12.5px] font-semibold text-muted">Our best plan</div>
-          <div className="mt-0.5 text-[13.5px] font-bold text-thread">Ace every test</div>
+          <div className="mt-1 font-display text-[19px] leading-none text-thread min-[380px]:text-[22px]"><U>Ace</U> every test</div>
+        </div>
+        {/* An A+ stamp on the reels: the grade the card is promising */}
+        <div className="absolute right-3 top-4 z-20 flex h-11 w-11 rotate-[12deg] items-center justify-center rounded-full border-2 border-coral bg-paper font-headline text-[17px] font-bold leading-none text-coral min-[380px]:h-12 min-[380px]:w-12 min-[380px]:text-[19px]">
+          A+
         </div>
         <div className="absolute -bottom-6 right-2 flex">
           {HERO_REELS.map((src, i) => (
@@ -276,7 +284,7 @@ function UltraCard() {
               alt=""
               width={540}
               height={960}
-              className="-ml-4 h-[80px] w-[45px] rounded-[8px] border-2 border-paper object-cover min-[380px]:h-[104px] min-[380px]:w-[58px]"
+              className={`-ml-4 h-[84px] w-[47px] rounded-[8px] border-2 border-paper object-cover ${i === 0 ? "hidden min-[380px]:block" : ""}`}
               style={{ transform: `rotate(${(i - 1) * 9}deg) translateY(${i === 1 ? -10 : 4}px)`, zIndex: i === 1 ? 2 : 1 }}
             />
           ))}
