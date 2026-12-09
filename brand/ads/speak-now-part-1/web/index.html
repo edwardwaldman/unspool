@@ -114,7 +114,8 @@ const FACEALIAS = {};
 // Cole, Nate's brother (grey suit), Gus the guard (navy uniform, cap), the officiant (black robe), twelve guests.
 // Teen-safe: one closed-mouth kiss seen from down the hall, nothing else; no violence, no threats.
 const lerpV = (a, b, k) => a.clone().lerp(b, k);
-const cam = (p, l, fov = 40) => { camera.position.copy(p); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(l); };
+let LOOK = new THREE.Vector3();
+const cam = (p, l, fov = 40) => { LOOK = l.clone(); camera.position.copy(p); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(l); };
 const drift = (k, p0, p1, l0, l1, fov = 40) => cam(lerpV(p0, p1, ease(k)), lerpV(l0, l1, ease(k)), fov);
 const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
 const put = (P, scene, x, z, ry = 0) => { scene.add(P.g); P.g.position.x = x; P.g.position.z = z; P.g.rotation.y = ry; };
@@ -122,7 +123,12 @@ const faceTo = (P, x, z) => { P.g.rotation.y = Math.atan2(x - P.g.position.x, z 
 const walk = (P, t, k = 1) => { const s = Math.sin(t * 10) * k; P.pose({ ll: s * 0.5, rl: -s * 0.5, la: [-s * 0.35, 0.06], ra: [s * 0.35, -0.06] }); };
 const mkScene = (bg) => { const s = new THREE.Scene(); s.background = new THREE.Color(bg); return s; };
 const headPos = (P) => { P.g.updateMatrixWorld(true); const p = new THREE.Vector3(); P.face.getWorldPosition(p); return p; };
-const front = (P, d, off = 0, dy = 0, fov = 34, ly = 0) => { d *= 2.8; fov += 4; const p = headPos(P), a = P.g.rotation.y + off; cam(v3(p.x + Math.sin(a) * d, p.y + dy, p.z + Math.cos(a) * d), v3(p.x, p.y + ly, p.z), fov); };
+const front = (P, d, off = 0, dy = 0, fov = 34, ly = 0, lx = 0) => { d *= 2.8; fov += 4; const p = headPos(P), a = P.g.rotation.y + off, r = P.g.rotation.y; p.x += Math.cos(r) * lx; p.z -= Math.sin(r) * lx;
+  cam(v3(p.x + Math.sin(a) * d, p.y + dy, p.z + Math.cos(a) * d), v3(p.x, p.y + ly, p.z), fov); };
+// hide anyone whose head sits between the camera and what it looks at (or right on the camera): no camera inside a character
+const clearView = (...keep) => { const c = camera.position, d = LOOK.clone().sub(c), L2 = d.lengthSq();
+  PEOPLE.forEach((P) => { if (keep.includes(P) || !P.g.parent) return; const h = headPos(P), k = clamp(h.clone().sub(c).dot(d) / L2, 0, 1); const near = c.clone().add(d.clone().multiplyScalar(k));
+    if (h.distanceTo(c) < 1.4 || (k < 0.85 && h.distanceTo(near) < 0.95)) P.g.removeFromParent(); }); };
 const sphere = (r, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 9), mat); m.position.set(x, y, z); parent.add(m); return m; };
 
 // ---------- the characters ----------
@@ -236,7 +242,7 @@ const drawLock = (k) => { const { g } = phoneTex.userData; const gr = g.createLi
   const a = clamp(k * 4), y = 300 + (1 - outBack(clamp(k * 3))) * -40; g.globalAlpha = a; g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.roundRect(18, y, 324, 150, 22); g.fill();
   g.fillStyle = "#e6402e"; g.beginPath(); g.roundRect(36, y + 22, 52, 52, 12); g.fill(); g.fillStyle = "#fff"; g.font = "800 30px Arc"; g.fillText("14", 62, y + 60);
   g.textAlign = "left"; g.fillStyle = "#111"; g.font = "800 24px Arc"; g.fillText("CALENDAR · now", 102, y + 44); g.font = "800 34px Arc"; g.fillText("BIO FINAL", 36, y + 112); g.fillStyle = "#c0392b"; g.font = "800 24px Arc"; g.fillText("Monday · 8:00 AM", 36, y + 140); g.globalAlpha = 1;
-  g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.roundRect(18, 470, 324, 92, 22); g.fill(); g.fillStyle = "#08110e"; g.font = "800 24px Arc"; g.fillText("UNSPOOL · Bio quiz ready", 36, 508); g.fillStyle = "#3a5a2a"; g.font = "700 22px Arc"; g.fillText("5 questions from your notes", 36, 540);
+  g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.roundRect(18, 470, 324, 92, 22); g.fill(); g.fillStyle = "#08110e"; g.font = "800 24px Arc"; g.fillText("UNSPOOL · quiz ready", 36, 508); g.fillStyle = "#3a5a2a"; g.font = "700 20px Arc"; g.fillText("5 questions from your notes", 36, 540);
   phoneTex.needsUpdate = true; };
 
 // ---------- the ceremony hall: aisle, white chairs, guests, a flower arch, the back doors (and the vestibule outside them) ----------
@@ -291,7 +297,7 @@ box(24, 0.2, 7, M("#e8dcc4"), -3, 7.1, 0.45, hw);                               
 const hwFront = box(24, 7, 0.2, WALLM, -3, 3.5, 3.4, hw);                       // the near wall: only seen in the ceiling-camera close-up
 for (const z of [DZ - 0.88, DZ + 0.88]) box(0.32, 4.5, 0.16, WAIN, ENDX - 0.05, 2.25, z, hw); box(0.32, 0.16, 1.92, WAIN, ENDX - 0.05, 4.46, DZ, hw);
 const DLEAF = new THREE.Group(); DLEAF.position.set(ENDX + 0.05, 0, DZ + 0.8); hw.add(DLEAF); box(0.1, 4.34, 1.56, M("#f6efe4"), 0, 2.17, -0.78, DLEAF); box(0.03, 1.6, 1.2, M("#e7dcc6"), -0.06, 3.0, -0.78, DLEAF); box(0.03, 1.3, 1.2, M("#e7dcc6"), -0.06, 1.1, -0.78, DLEAF); sphere(0.07, GOLD, -0.08, 2.1, -1.4, DLEAF);
-DLEAF.rotation.y = -1.25;                                                        // swung into the suite: half open
+DLEAF.rotation.y = -1.55;                                                        // swung into the suite: half open
 const plateTex = canvasTex(320, 120, (g) => { g.fillStyle = "#fbf6ea"; g.fillRect(0, 0, 320, 120); g.strokeStyle = "#c9a24a"; g.lineWidth = 8; g.strokeRect(6, 6, 308, 108); g.fillStyle = "#7a5a3a"; g.font = "800 46px Arc"; g.textAlign = "center"; g.fillText("BRIDAL SUITE", 160, 76); });
 { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.41), new THREE.MeshBasicMaterial({ map: plateTex, color: "#e8e0d0" })); p.position.set(ENDX - 0.11, 3.7, 2.35); p.rotation.y = -Math.PI / 2; hw.add(p); }
 const cerSignTex = canvasTex(320, 120, (g) => { g.fillStyle = "#fbf6ea"; g.fillRect(0, 0, 320, 120); g.fillStyle = "#7a5a3a"; g.font = "800 44px Arc"; g.textAlign = "center"; g.fillText("← CEREMONY", 160, 76); });
@@ -315,7 +321,7 @@ box(0.1, 0.8, 0.1, M("#d8d8d8"), 0, 0.5, 0, ccProp); const ccBody = new THREE.Gr
   const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 18), M("#111", { roughness: 0.2 })); lens.rotation.x = Math.PI / 2; lens.position.z = 0.41; ccBody.add(lens); }
 const ccLed = sphere(0.04, new THREE.MeshBasicMaterial({ color: "#ff2a2a" }), 0.12, -0.1, 0.41, ccBody);
 { const tmp = new THREE.Object3D(); tmp.position.copy(CCPOS); tmp.lookAt(CCLOOK); ccBody.quaternion.copy(tmp.quaternion); }
-const ccCam = new THREE.PerspectiveCamera(50, 4 / 3, 0.1, 100); ccCam.position.copy(CCPOS); ccCam.lookAt(CCLOOK);
+const ccCam = new THREE.PerspectiveCamera(40, 4 / 3, 0.1, 100); ccCam.position.copy(CCPOS); ccCam.lookAt(CCLOOK);
 
 // ---------- your room, last night: desk, the bio notes, the phone (the snap-a-page beat) ----------
 const room = mkScene("#141a33"); room.add(new THREE.HemisphereLight("#8090d0", "#303040", 1.3));
@@ -382,12 +388,12 @@ const phoneAt = (t) => { phoneMode(false); if (t < SNAP + 0.12) drawCamera(t > S
 const holdPhone = (P, scene, y = 2.15, z = 0.78, tilt = -0.15) => { P.g.add(phone); phone.position.set(0.05, y, z); phone.rotation.set(tilt, 0, 0); P.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3] }); };
 const phoneWorld = () => { phone.updateMatrixWorld(true); const p = new THREE.Vector3(); phone.getWorldPosition(p); return p; };
 // the hallway: you on the bench; the bride and Cole in the doorway of the suite
-const holdLow = (P) => { P.g.add(phone); phone.position.set(0.05, 1.75, 0.74); phone.rotation.set(-0.9, 0, 0); P.pose({ la: [-0.95, 0.3], ra: [-0.95, -0.3] }); };
-const holdUp = (P) => { P.g.add(phone); phone.position.set(0.95, 3.02, 0.78); phone.rotation.set(0, -0.2, 0); P.pose({ la: [-0.2, 0.1], ra: [-2.4, -0.25] }); };
+const holdLow = (P) => { P.g.add(phone); phone.position.set(0.05, 1.45, 0.72); phone.rotation.set(-1.2, 0, 0); P.pose({ la: [-0.7, 0.3], ra: [-0.7, -0.3] }); };
+const holdUp = (P) => { P.g.add(phone); phone.position.set(0.82, 3.28, 0.95); phone.rotation.set(0, -0.15, 0); P.pose({ la: [-0.2, 0.1], ra: [-2.35, 0.08] }); };
 // the hallway: you on the bench; the bride and Cole just inside the suite door, facing each other
 const bench = () => { sit(YOU, true); put(YOU, hw, BX, -1.72, 0); };
 const PX = 8.0;
-const pair = (k = 0) => { put(SIENNA, hw, PX, DZ - 0.62 + 0.05 * k, 0); put(COLE, hw, PX, DZ + 0.62 - 0.05 * k, Math.PI);
+const pair = (k = 0) => { put(SIENNA, hw, PX, DZ - 0.76 + 0.19 * k, 0); put(COLE, hw, PX, DZ + 0.76 - 0.19 * k, Math.PI);
   SIENNA.setFace(k > 0.5 ? "kiss" : "happy"); COLE.setFace(k > 0.5 ? "kiss" : "smug"); SIENNA.head.rotation.x = -0.14 * k; SIENNA.head.rotation.z = 0.1 * k; COLE.head.rotation.x = 0.1 * k;
   SIENNA.pose({ la: [-0.5, 0.2], ra: [-1.2, -0.3] }); COLE.pose({ la: [-1.2, 0.3], ra: [-0.4, -0.2] }); };
 const resetPeople = () => PEOPLE.forEach((P) => { P.g.removeFromParent(); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.set(0, 0, 0); sit(P, false); P.pose(); P.setFace("neutral"); });
@@ -402,55 +408,55 @@ const confront = (k = 1) => { preCer(); put(YOU, cer, YX, YZ); faceTo(YOU, NX, N
 const altarSet = () => { cerBase(); put(NATE, cer, -0.95, -6.45, Math.PI / 2 - 0.25); put(SIENNA, cer, 0.95, -6.45, -Math.PI / 2 + 0.25); put(OFFI, cer, 0, -7.55, 0); put(COLE, cer, -2.55, -6.1, 0.6);
   NATE.setFace("happy"); SIENNA.setFace("happy"); OFFI.setFace("neutral"); COLE.setFace("smug"); OFFI.g.add(book); book.position.set(0, 1.95, 0.72); book.rotation.set(-0.5, 0, 0); OFFI.pose({ la: [-1.1, 0.35], ra: [-1.1, -0.35] });
   SIENNA.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] }); NATE.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] }); };
-const outside = () => { doors(0.6, 0); put(YOU, cer, -0.8, 9.35, Math.PI); holdUp(YOU); phoneMode(true); drawRec(0, "play"); };
+const outside = () => { doors(0.6, 0); put(YOU, cer, -0.5, 9.35, Math.PI); holdUp(YOU); phoneMode(true); drawRec(0, "play"); };
 const SC = {
   venue(lt) { preCer(); drift(lt / 2.6, v3(0.3, 6.6, 8.2), v3(0.2, 5.8, 6.4), v3(-0.2, 2.4, -6.0), v3(-0.3, 2.8, -6.2), 44); return cer; },
-  tease(lt) { hwFront.visible = false; pair(0.25 + 0.25 * clamp(lt / 1.4)); drift(lt / 1.6, v3(-0.4, 3.4, DZ + 0.2), v3(0.8, 3.38, DZ + 0.1), v3(PX, 3.25, DZ), v3(PX, 3.25, DZ), 30); return hw; },
-  hallW(lt) { bench(); holdPhone(YOU, hw); phoneMode(false); drawQuiz(0); YOU.setFace("determined"); YOU.head.rotation.x = 0.22; drift(lt / 1.4, v3(-3.6, 4.2, 7.6), v3(-3.4, 4.0, 7.0), v3(1.8, 2.5, -0.4), v3(1.7, 2.5, -0.5), 48); return hw; },
-  youCU(lt) { bench(); holdLow(YOU); phoneMode(false); drawQuiz(0); YOU.setFace("determined"); YOU.head.rotation.x = 0.22; front(YOU, mix(2.4, 2.1, ease(lt / 1.8)), 0.35, 0.1, 32, -0.25); return hw; },
+  tease(lt) { hwFront.visible = false; pair(0.25 + 0.25 * clamp(lt / 1.4)); drift(lt / 1.6, v3(2.2, 3.4, DZ + 0.15), v3(2.9, 3.4, DZ + 0.1), v3(PX, 3.2, DZ), v3(PX, 3.2, DZ), 46); return hw; },
+  hallW(lt) { bench(); holdPhone(YOU, hw); phoneMode(false); drawQuiz(0); YOU.setFace("determined"); YOU.head.rotation.x = 0.22; drift(lt / 1.4, v3(-0.1, 3.7, 4.9), v3(-0.3, 3.6, 4.4), v3(BX + 0.5, 2.3, -1.6), v3(BX + 0.4, 2.3, -1.6), 46); return hw; },
+  youCU(lt) { bench(); holdLow(YOU); phoneMode(false); drawQuiz(0); YOU.setFace("determined"); YOU.head.rotation.x = 0.22; front(YOU, mix(2.4, 2.1, ease(lt / 1.8)), 0.35, 0.1, 32, -0.25); clearView(); return hw; },
   cal(lt) { bench(); holdPhone(YOU, hw); phoneMode(false); drawLock(lt); YOU.setFace("worried"); const p = phoneWorld(); cam(v3(p.x + 0.3, p.y + 0.35, p.z + 3.7 - lt * 0.25), v3(p.x, p.y + 0.12, p.z), 38); return hw; },
   snapA(lt) { phoneAt(shot("snapA") + lt); sit(YOU, true); put(YOU, room, 0, -0.25, 0); YOU.setFace("determined"); room.add(phone); phone.position.set(0.05, 2.2, 0.95); phone.rotation.set(-0.15, 0, 0); YOU.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3] }); YOU.head.rotation.x = 0.15;
     drift(lt / 1.4, v3(0.6, 3.1, 5.6), v3(0.45, 3.0, 5.1), v3(0.05, 2.45, 0.9), v3(0.05, 2.45, 0.9), 40); return room; },
   snapB(lt) { SC.snapA(1.4); phoneAt(shot("snapB") + lt); YOU.setFace("happy"); drift(lt / 2.0, v3(-0.55, 2.55, 4.5), v3(-0.45, 2.52, 4.25), v3(0.05, 2.22, 0.95), v3(0.05, 2.22, 0.95), 38); return room; },
   quiz(lt) { bench(); holdPhone(YOU, hw); phoneAt(shot("quiz") + lt); YOU.setFace(lt > 0.55 ? "grin" : "determined"); YOU.head.rotation.x = 0.22; const p = phoneWorld(); cam(v3(p.x - 0.35, p.y + 0.3, p.z + 3.4), v3(p.x, p.y + 0.02, p.z), 40); return hw; },
-  lookup(lt) { bench(); holdLow(YOU); drawQuiz(1, 1); YOU.setFace(lt > 0.25 ? "shock" : "neutral"); YOU.head.rotation.y = 0.85 * ease(lt / 0.3); YOU.head.rotation.x = -0.05; front(YOU, 2.1, 0.5, 0.05, 32, -0.1); return hw; },
-  kissPOV(lt) { hwFront.visible = false; pair(0.15); drift(lt / 1.0, v3(-0.8, 3.38, DZ + 0.1), v3(-0.3, 3.38, DZ + 0.1), v3(PX, 3.25, DZ), v3(PX, 3.25, DZ), 30); return hw; },
-  kiss(lt) { hwFront.visible = false; pair(ease(lt / 0.45)); drift(lt / 1.4, v3(1.6, 3.4, DZ + 0.05), v3(2.3, 3.4, DZ), v3(PX, 3.3, DZ), v3(PX, 3.3, DZ), 30); return hw; },
-  decide(lt) { bench(); holdLow(YOU); drawQuiz(1, 1); YOU.setFace("worried"); YOU.head.rotation.x = 0.08; front(YOU, mix(2.3, 1.85, ease(lt / 1.8)), -0.15, 0.05, 32, -0.05); return hw; },
-  nateHappy(lt) { preCer(); NATE.pose({ la: [-0.6, -0.3], ra: [-0.6, 0.3] }); NATE.head.rotation.z = Math.sin(lt * 3) * 0.04; front(NATE, mix(2.4, 2.1, ease(lt / 2)), -0.2, 0.05, 32); return cer; },
+  lookup(lt) { bench(); holdLow(YOU); drawQuiz(1, 1); YOU.setFace(lt > 0.25 ? "shock" : "neutral"); YOU.head.rotation.y = 0.85 * ease(lt / 0.3); YOU.head.rotation.x = -0.05; front(YOU, 2.1, 0.5, 0.05, 32, -0.1); clearView(); return hw; },
+  kissPOV(lt) { hwFront.visible = false; pair(0.15); drift(lt / 1.0, v3(2.0, 3.4, DZ + 0.1), v3(2.4, 3.4, DZ + 0.1), v3(PX, 3.2, DZ), v3(PX, 3.2, DZ), 46); return hw; },
+  kiss(lt) { hwFront.visible = false; pair(ease(lt / 0.45)); drift(lt / 1.4, v3(3.6, 3.45, DZ + 0.05), v3(4.1, 3.45, DZ), v3(PX, 3.35, DZ), v3(PX, 3.35, DZ), 40); return hw; },
+  decide(lt) { bench(); holdLow(YOU); drawQuiz(1, 1); YOU.setFace("worried"); YOU.head.rotation.x = 0.08; front(YOU, mix(2.3, 1.85, ease(lt / 1.8)), -0.15, 0.05, 32, -0.05); clearView(); return hw; },
+  nateHappy(lt) { preCer(); NATE.pose({ la: [-0.6, -0.3], ra: [-0.6, 0.3] }); NATE.head.rotation.z = Math.sin(lt * 3) * 0.04; front(NATE, mix(2.4, 2.1, ease(lt / 2)), -0.2, 0.05, 32); clearView(); return cer; },
   walkUp(lt) { preCer(); const k = clamp(lt / 0.95); put(YOU, cer, mix(0.3, YX, k), mix(-1.2, YZ, k), Math.PI); if (k < 1) walk(YOU, lt); YOU.setFace("determined"); faceTo(NATE, YX, YZ); NATE.setFace("happy");
-    drift(lt / 1.2, v3(2.0, 4.4, -8.6), v3(1.9, 4.3, -8.5), v3(0.0, 2.6, -2.6), v3(0.1, 2.7, -3.6), 44); return cer; },
+    drift(lt / 1.2, v3(4.3, 4.6, -8.6), v3(4.2, 4.5, -8.5), v3(0.2, 2.6, -2.6), v3(0.4, 2.7, -3.6), 44); return cer; },
   tell2(lt) { preCer(); put(YOU, cer, YX, YZ); faceTo(YOU, NX, NZ); faceTo(NATE, YX, YZ); YOU.setFace("worried"); YOU.pose({ la: [-0.3, 0.2], ra: [-0.9, -0.3] }); NATE.setFace("happy");
-    drift(lt / 1.4, v3(4.6, 3.7, -4.4), v3(4.2, 3.6, -4.6), v3(0.15, 3.0, -5.25), v3(0.15, 3.0, -5.25), 38); return cer; },
-  bride(lt) { confront(ease(lt / 0.6)); cam(v3(2.3 - lt * 0.05, 5.0, -0.7), v3(-0.5, 2.9, -5.1), 44); return cer; },
-  brideCU(lt) { confront(1); YOU.g.removeFromParent(); SIENNA.setFace(lt < 1.3 ? "hurt" : "smug"); SIENNA.head.rotation.z = 0.08; front(SIENNA, mix(1.85, 1.65, ease(lt / 1.8)), 0.05, 0.1, 32); return cer; },
-  cole(lt) { confront(1); YOU.g.removeFromParent(); COLE.setFace("smug"); COLE.head.rotation.x = Math.max(0, Math.sin(lt * 9)) * 0.18; COLE.pose({ la: [-0.2, 0.1], ra: [-0.2, -0.1] }); front(COLE, mix(1.9, 1.7, ease(lt)), 0.1, 0.1, 32); return cer; },
-  nateCU(lt) { confront(1); YOU.g.removeFromParent(); NATE.setFace("angry"); SIENNA.setFace("hurt"); front(NATE, mix(1.9, 1.7, ease(lt / 1.4)), -0.15, 0.08, 32); return cer; },
-  youHurt(lt) { confront(1); NATE.g.removeFromParent(); SIENNA.g.removeFromParent(); COLE.g.removeFromParent(); YOU.setFace("hurt"); YOU.head.rotation.x = 0.06; front(YOU, mix(1.9, 1.7, ease(lt / 0.9)), 0.1, 0.05, 32); return cer; },
-  point(lt) { confront(1); YOU.g.removeFromParent(); NATE.setFace("angry"); SIENNA.setFace("smug"); const k = ease(lt / 0.3); NATE.pose({ la: [-0.1, 0.1], ra: [mix(-0.3, -1.5, k), mix(-0.1, -0.2, k)] }); faceTo(NATE, 1.6, -2.0);
-    cam(v3(1.2, 2.0, -3.4), v3(-0.6, 3.4, -5.9), 46); return cer; },
+    drift(lt / 1.4, v3(5.9, 3.9, -3.5), v3(5.6, 3.8, -3.7), v3(0.15, 3.0, -5.25), v3(0.15, 3.0, -5.25), 36); return cer; },
+  bride(lt) { confront(ease(lt / 0.6)); cam(v3(2.3 - lt * 0.05, 5.7, -0.5), v3(-0.6, 2.8, -5.2), 44); return cer; },
+  brideCU(lt) { confront(1); YOU.g.removeFromParent(); SIENNA.setFace(lt < 1.3 ? "hurt" : "smug"); SIENNA.head.rotation.z = 0.08; front(SIENNA, mix(1.85, 1.65, ease(lt / 1.8)), 0.05, 0.1, 32); clearView(); return cer; },
+  cole(lt) { confront(1); YOU.g.removeFromParent(); NATE.g.removeFromParent(); SIENNA.g.removeFromParent(); COLE.setFace("smug"); COLE.head.rotation.x = Math.max(0, Math.sin(lt * 9)) * 0.18; COLE.pose({ la: [-0.2, 0.1], ra: [-0.2, -0.1] }); front(COLE, mix(1.9, 1.7, ease(lt)), 0.1, 0.1, 32); clearView(); return cer; },
+  nateCU(lt) { confront(1); YOU.g.removeFromParent(); SIENNA.g.removeFromParent(); NATE.setFace("angry"); front(NATE, mix(1.9, 1.7, ease(lt / 1.4)), -0.15, 0.08, 32); clearView(); return cer; },
+  youHurt(lt) { confront(1); NATE.g.removeFromParent(); SIENNA.g.removeFromParent(); COLE.g.removeFromParent(); YOU.setFace("hurt"); YOU.head.rotation.x = 0.06; front(YOU, mix(1.7, 1.55, ease(lt / 0.9)), 0.6, 0.05, 32); clearView(); return cer; },
+  point(lt) { confront(1); YOU.g.removeFromParent(); NATE.setFace("angry"); SIENNA.setFace("smug"); const k = ease(lt / 0.3); NATE.pose({ la: [-0.1, 0.1], ra: [mix(-0.3, -1.5, k), mix(-0.1, 0.35, k)] }); faceTo(NATE, 1.6, -2.0);
+    cam(v3(2.3, 2.0, -3.4), v3(-0.1, 3.35, -5.8), 46); clearView(NATE, SIENNA); return cer; },
   walkOut(lt) { preCer(1); NATE.g.removeFromParent(); COLE.g.removeFromParent(); const k = clamp(lt / 1.5); put(YOU, cer, 0.2, mix(-3.4, 1.6, k), 0); walk(YOU, lt, 0.7); YOU.setFace("hurt"); YOU.head.rotation.x = 0.2;
     drift(lt / 1.4, v3(0.6, 6.4, -6.9), v3(0.5, 6.1, -6.8), v3(0.0, 2.0, -0.5), v3(0.0, 2.0, 1.2), 44); return cer; },
   doors(lt) { cerBase(1); const k = ease(lt / 0.35); doors(1.1 * (1 - k), 1.1 * (1 - k)); put(YOU, cer, 0.2, 10.0 + lt * 0.25, 0); walk(YOU, lt, 0.4); YOU.setFace("hurt"); YOU.head.rotation.x = 0.25;
     cam(v3(1.2, 3.4, 14.8), v3(0.0, 2.7, 8.6), 42); return cer; },
-  smile(lt) { confront(1); YOU.g.removeFromParent(); NATE.g.removeFromParent(); SIENNA.setFace("smug"); faceTo(SIENNA, 0.0, -0.4); SIENNA.pose({ la: [-0.4, 0.2], ra: [-2.6 + Math.sin(lt * 12) * 0.12, -0.6] }); SIENNA.head.rotation.z = -0.1;
-    front(SIENNA, mix(1.75, 1.6, ease(lt)), 0.0, 0.1, 32); return cer; },
+  smile(lt) { confront(1); YOU.g.removeFromParent(); NATE.g.removeFromParent(); COLE.g.removeFromParent(); SIENNA.setFace("smug"); faceTo(SIENNA, 0.0, -0.4); SIENNA.pose({ la: [-0.4, 0.2], ra: [-2.5 + Math.sin(lt * 12) * 0.12, 0.55] }); SIENNA.head.rotation.z = -0.1;
+    front(SIENNA, mix(1.75, 1.6, ease(lt)), 0.0, 0.1, 32); clearView(); return cer; },
   lost(lt) { bench(); YOU.setFace("hurt"); const up = ease((lt - 0.5) / 0.4); YOU.head.rotation.x = mix(0.4, -0.25, up); YOU.pose({ la: [-0.9, 0.4], ra: [-0.9, -0.4] }); if (up > 0.5) YOU.setFace("shock");
     drift(lt / 1.2, v3(BX + 1.3, 3.4, 4.6), v3(BX + 1.0, 3.3, 3.9), v3(BX, 2.4, -1.8), v3(BX, 2.5, -1.8), 40); return hw; },
-  ccam(lt) { hwFront.visible = true; ccLed.visible = Math.floor(lt * 3) % 2 === 0; cam(v3(-2.1, 5.0, 0.9), v3(CCPOS.x - 0.2, CCPOS.y - 0.1, CCPOS.z), 32); return hw; },
+  ccam(lt) { hwFront.visible = true; ccLed.visible = Math.floor(lt * 3) % 2 === 0; cam(v3(CCPOS.x + 2.2, CCPOS.y - 0.75, CCPOS.z - 0.15), v3(CCPOS.x, CCPOS.y + 0.1, CCPOS.z), 34); return hw; },
   office(lt) { const t = shot("office") + lt; feed("rew", t); const s10 = Math.max(12, Math.round(400 - lt * 200)); drawOSD(`14:${String(50 + Math.floor(s10 / 60)).padStart(2, "0")}:${String(s10 % 60).padStart(2, "0")}`, "rew");
-    sit(GUS, true); put(GUS, sec, -1.9, -0.25); faceTo(GUS, 3.4, 4.4); GUS.setFace("neutral"); GUS.pose({ la: [-1.1, 0.2], ra: [-1.0, -0.1] }); put(YOU, sec, 2.5, -0.5); faceTo(YOU, 0.2, -1.9); YOU.setFace("determined");
-    drift(lt / 2, v3(3.4, 4.2, 5.6), v3(3.2, 4.0, 5.1), v3(-0.3, 2.7, -1.3), v3(-0.2, 2.7, -1.4), 44); return sec; },
-  monitor(lt) { const t = shot("monitor") + lt; feed("kiss", t); drawOSD(`14:50:${String(12 + Math.floor(lt)).padStart(2, "0")}`, "play"); drift(lt / 1.2, v3(0.2, 2.62, 1.75), v3(0.2, 2.62, 1.45), v3(0.2, 2.62, -1.9), v3(0.2, 2.62, -1.9), 40); return sec; },
+    sit(GUS, true); put(GUS, sec, -0.6, 0.3); faceTo(GUS, 0.9, 4.4); GUS.setFace("neutral"); GUS.pose({ la: [-1.1, 0.2], ra: [-1.0, -0.1] }); put(YOU, sec, 1.35, 0.9); faceTo(YOU, 0.2, -1.9); YOU.setFace("determined");
+    front(GUS, mix(2.1, 1.9, ease(lt / 2)), 0.3, 0.35, 34, 0.05); clearView(GUS); return sec; },
+  monitor(lt) { const t = shot("monitor") + lt; feed("kiss", t); drawOSD(`14:50:${String(12 + Math.floor(lt)).padStart(2, "0")}`, "play"); drift(lt / 1.2, v3(0.2, 2.7, 4.5), v3(0.2, 2.7, 4.15), v3(0.2, 2.75, -1.9), v3(0.2, 2.75, -1.9), 40); return sec; },
   film(lt) { const t = shot("film") + lt; feed("kiss", t); drawOSD(`14:50:${String(14 + Math.floor(lt)).padStart(2, "0")}`, "play"); put(YOU, sec, -0.3, 0.4); faceTo(YOU, 0.2, -1.9); YOU.setFace("determined");
-    YOU.g.add(phone); phone.position.set(0.0, 2.95, 0.95); phone.rotation.set(0, Math.PI, 0); phoneMode(true); drawRec(lt + 1); YOU.pose({ la: [-1.55, 0.25], ra: [-1.55, -0.25] });
-    cam(v3(2.3, 3.6, 3.0), v3(0.3, 2.75, -1.8), 40); return sec; },
+    YOU.g.add(phone); phone.position.set(-0.4, 2.95, 0.95); phone.rotation.set(0, Math.PI, 0); phoneMode(true); drawRec(lt + 1); YOU.pose({ la: [-1.55, 0.25], ra: [0, -0.06] });
+    cam(v3(1.1, 3.5, 2.3), v3(0.25, 2.8, -1.2), 40); return sec; },
   proofCU(lt) { const t = shot("proofCU") + lt; feed("kiss", t); drawOSD("14:50:17", "play"); put(YOU, sec, 0.9, 0.6); faceTo(YOU, 2.6, 4.4); YOU.setFace("determined"); holdUp(YOU); phoneMode(true); drawRec(0, "saved");
-    front(YOU, mix(2.3, 2.05, ease(lt)), -0.1, 0.0, 34, -0.1); return sec; },
+    front(YOU, mix(2.5, 2.3, ease(lt)), 0.0, 0.0, 34, -0.05, 0.42); return sec; },
   altar(lt) { altarSet(); drift(lt / 2.6, v3(0.0, 5.6, 7.9), v3(0.0, 5.1, 6.6), v3(0.0, 2.8, -6.6), v3(0.0, 2.9, -6.8), 40); return cer; },
-  offCU(lt) { altarSet(); OFFI.setFace("neutral"); front(OFFI, mix(2.3, 2.05, ease(lt)), 0.0, 0.05, 32, -0.05); return cer; },
-  door2(lt) { altarSet(); outside(); YOU.setFace("worried"); drift(lt / 2.2, v3(0.4, 3.45, 0.9), v3(0.3, 3.4, 1.6), v3(-0.75, 3.05, 8.6), v3(-0.75, 3.05, 8.6), 30); return cer; },
-  final(lt) { altarSet(); outside(); YOU.setFace(lt > 1.0 ? "determined" : "worried"); const k = ease(lt / 2.9); cam(v3(mix(-0.4, -0.7, k), 3.3, mix(3.8, 6.2, k)), v3(-0.6, 3.15, 9.35), 30); return cer; },
+  offCU(lt) { altarSet(); OFFI.setFace("neutral"); front(OFFI, mix(2.3, 2.05, ease(lt)), 0.0, 0.05, 32, -0.05); clearView(); return cer; },
+  door2(lt) { feed("kiss", shot("door2") + lt); altarSet(); outside(); YOU.setFace("worried"); drift(lt / 2.2, v3(0.4, 3.45, 0.9), v3(0.3, 3.4, 1.6), v3(-0.85, 3.1, 8.6), v3(-0.85, 3.1, 8.6), 30); return cer; },
+  final(lt) { feed("kiss", shot("final") + lt); altarSet(); outside(); YOU.setFace(lt > 1.0 ? "determined" : "worried"); const k = ease(lt / 2.9); cam(v3(mix(-0.75, -0.85, k), 3.35, mix(3.0, 3.8, k)), v3(-0.85, 3.3, 9.35), 34); return cer; },
   choice(lt) { SC.final(2.9); return cer; },
   sign(lt) { hwFront.visible = false; put(YOU, hw, 0.6, -1.2, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     hw.add(signG); signG.position.set(0.6, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.15); signG.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
@@ -471,14 +477,14 @@ const CHUNKS = []; LN.forEach((L) => { let cur = null; L.words.forEach((w) => { 
   CHUNKS[CHUNKS.length - 1].lineEnd = L.end; });
 CHUNKS.forEach((c, i) => { c.end = c.lineEnd ? c.lineEnd + 0.15 : Math.min(CHUNKS[i + 1].start, c.w[c.w.length - 1].end + 0.6); });
 // where the captions sit: lower while a phone or a face fills the middle
-const CAPTOP = { cal: 1060, quiz: 1060, snapA: 1035, snapB: 1035, film: 1070, proofCU: 1050, monitor: 1125, final: 1050, door2: 1050, ccam: 900 };
+const CAPTOP = { office: 960, cal: 1060, quiz: 1060, snapA: 1035, snapB: 1035, film: 1070, proofCU: 1050, monitor: 1125, final: 1050, door2: 1050, ccam: 900 };
 const capHtml = (t, name) => { if (["choice", "sign"].includes(name)) return ""; const c = CHUNKS.find((c, i) => t >= c.start - 0.03 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.03, c.end) : c.end)); if (!c) return "";
   const k = clamp((t - c.start + 0.03) / 0.1);
   const toks = c.w.map((w) => { const txt = w.text.toUpperCase().replace(/'/g, "’"); return KEY.has(norm(w.text)) ? `<span style="color:#ffd23f">${txt}</span>` : txt; });
   return `<div style="position:absolute;left:44px;right:44px;top:${CAPTOP[name] ?? 830}px;text-align:center;transform:scale(${0.78 + 0.22 * outBack(k)})"><span style="color:#fff;font:800 74px/1.08 Arc;${STROKE}">${toks.join(" ")}</span></div>`; };
 const tag = (txt, k, bg = "#ffd23f", fg = "#111", top = 150, fs = 34) => `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><span style="background:${bg};color:${fg};font:800 ${fs}px Arc;padding:8px 18px;border-radius:10px;opacity:${clamp(k * 4)};display:inline-block;transform:scale(${0.7 + 0.3 * outBack(k)})">${txt}</span></div>`;
 const toScreen = (obj, dy = 0) => { const p = new THREE.Vector3(); obj.getWorldPosition(p); p.y += dy; p.project(camera); return [Math.round((p.x + 1) / 2 * 720), Math.round((1 - p.y) / 2 * 1280)]; };
-const nameTag = (P, txt, col, k, dy = 1.0) => { const [x, y] = toScreen(P.face, dy); return `<div style="position:absolute;left:${Math.min(600, Math.max(120, x))}px;top:${Math.max(250, y)}px;transform:translate(-50%,-100%) scale(${0.5 + 0.5 * outBack(k)});opacity:${clamp(k * 3)}"><span style="background:${col};color:#fff;font:800 28px Arc;padding:6px 14px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.35);white-space:nowrap">${txt}</span></div>`; };
+const nameTag = (P, txt, col, k, dy = 1.0) => { const [x, y] = toScreen(P.face, dy), hw2 = txt.length * 9.5 + 30; return `<div style="position:absolute;left:${Math.min(680 - hw2, Math.max(40 + hw2, x))}px;top:${Math.max(250, y)}px;transform:translate(-50%,-100%) scale(${0.5 + 0.5 * outBack(k)});opacity:${clamp(k * 3)}"><span style="background:${col};color:#fff;font:800 28px Arc;padding:6px 14px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.35);white-space:nowrap">${txt}</span></div>`; };
 const row = (L, txt, col, k) => `<div style="display:flex;align-items:center;gap:22px;margin:0 0 26px;background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:${clamp(k * 3)};transform:translateX(${(1 - outBack(k)) * -60}px)">
   <span style="flex:none;width:84px;height:84px;border-radius:18px;background:${col};color:#fff;font:800 56px/84px Arc;text-align:center">${L}</span><span style="font:800 42px/1.12 Arc;color:#111">${txt}</span></div>`;
 // who is speaking on screen (the narrator's lines move nobody's mouth, except your line to Nate)
@@ -520,7 +526,7 @@ window.renderAt = (t) => {
     h += `<div style="position:absolute;left:64px;right:64px;top:520px">${row("A", "Burst in with the tape", "#e6402e", k(0.35))}${row("B", "Let it happen", "#2f6fd6", k(0.75))}</div>`;
     h += `<div style="position:absolute;left:0;right:0;top:900px;text-align:center;color:#fff;font:800 58px Arc;${STROKE};opacity:${clamp(k(1.3) * 3)};transform:scale(${0.7 + 0.3 * outBack(k(1.3))})">COMMENT <span style="color:#ffd23f">A</span> OR <span style="color:#ffd23f">B</span> 👇</div>`; }
   if (name === "sign") { h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center;color:#fff;font:800 56px Arc;${STROKE};opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR <span style="color:#ffd23f">PART 2</span></div>`;
-    h += `<div style="position:absolute;left:0;right:0;top:1040px;text-align:center;color:#fff;font:800 44px Arc;${STROKE};opacity:${clamp((lt - 0.35) * 4)}">A or B? Comment 👇</div>`; }
+    h += `<div style="position:absolute;left:0;right:0;top:1085px;text-align:center;color:#fff;font:800 44px Arc;${STROKE};opacity:${clamp((lt - 0.35) * 4)}">A or B? Comment 👇</div>`; }
   ov.innerHTML = h;
 };
 window.renderAt(0); setTimeout(() => (window.ready = true), 80);
