@@ -276,9 +276,9 @@ const HERO_REELS = ["/go/dna.jpg", "/go/mito.jpg", "/demo/reel-2.jpg"];
 function UltraCard() {
   return (
     <div className="mt-2 overflow-hidden rounded-[18px] border border-line bg-paper" data-testid="ultra-card">
-      <div className="relative h-[110px] overflow-hidden" aria-hidden>
+      <div className="relative h-[118px] overflow-hidden" aria-hidden>
         <div className="absolute left-4 top-2.5 z-10">
-          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Try free for a day</div>
+          <div className="text-[11px] font-bold uppercase leading-none tracking-[0.16em] text-muted">Try <span className="text-ink"><U>free</U></span> for a day</div>
           <div className="mt-1 font-headline text-[30px] font-bold leading-[0.9] tracking-[-0.03em] text-ink min-[380px]:text-[34px]">ULTRA</div>
           <div className="mt-1 text-[12px] font-semibold leading-none text-muted">Our best plan</div>
           <div className="mt-1 font-display text-[18px] leading-none text-thread min-[380px]:text-[20px]"><U>Ace</U> every test</div>
