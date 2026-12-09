@@ -455,12 +455,12 @@ export function UpgradeSheet({ open, onClose, spool, usage, reel }: { open: bool
 }
 
 /** What a locked reel opens: sign-in (signed out or demo), the free drip gate, or the upgrade sheet. */
-export function UnlockSheet({ open, onClose, spool, viewer, reel }: { open: boolean; onClose: () => void; spool: SpoolDTO; viewer: ViewerDTO | null; reel: number }) {
+export function UnlockSheet({ open, onClose, spool, viewer, reel, reason }: { open: boolean; onClose: () => void; spool: SpoolDTO; viewer: ViewerDTO | null; reel: number; /** "replay": opened by playing a free reel again (logged as such). */ reason?: "replay" }) {
   const usage = viewer?.usage;
   // Visit log: when the offer is shown and closed, and why it showed (so the owner panel can see where people stop).
   const shownWhy = useRef<string | null>(null);
   useEffect(() => {
-    const why = spool.demo || !viewer?.signedIn || !usage ? "signin" : usage.tier !== "free" ? "upgrade" : usage.freeUsedToday >= usage.freePerDay ? "cap" : spool.nextFreeUnlockAt && Date.parse(spool.nextFreeUnlockAt) > Date.now() ? "wait" : "free";
+    const why = reason ?? (spool.demo || !viewer?.signedIn || !usage ? "signin" : usage.tier !== "free" ? "upgrade" : usage.freeUsedToday >= usage.freePerDay ? "cap" : spool.nextFreeUnlockAt && Date.parse(spool.nextFreeUnlockAt) > Date.now() ? "wait" : "free");
     if (open && !shownWhy.current) {
       shownWhy.current = why;
       track("paywall_shown", `${why}:${reel}`);
@@ -468,7 +468,7 @@ export function UnlockSheet({ open, onClose, spool, viewer, reel }: { open: bool
       track("paywall_closed", `${shownWhy.current}:${reel}`);
       shownWhy.current = null;
     }
-  }, [open, reel, spool.demo, spool.nextFreeUnlockAt, viewer?.signedIn, usage]);
+  }, [open, reel, reason, spool.demo, spool.nextFreeUnlockAt, viewer?.signedIn, usage]);
   if (spool.demo || !viewer?.signedIn || !usage) return <PaywallSheet open={open} onClose={onClose} spool={spool} viewer={viewer} reel={reel} />;
   if (usage.tier === "free") return <DripGate key={`${spool.nextFreeUnlockAt}-${reel}`} open={open} onClose={onClose} spool={spool} usage={usage} reel={reel} />;
   return <UpgradeSheet open={open} onClose={onClose} spool={spool} usage={usage} reel={reel} />;

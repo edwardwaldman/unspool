@@ -43,6 +43,7 @@ export function ReelSlot({
   onPlayGate,
   trialEligible = false,
   unlockAll,
+  replayGate,
   held = false,
   visible = false,
 }: {
@@ -67,6 +68,8 @@ export function ReelSlot({
   onEnded: () => void;
   onShare?: () => void;
   unlockAll?: () => void;
+  /** Free plan: playing a finished free reel again opens the paywall (ReelView). */
+  replayGate?: () => void;
   /** Signed-out preview: hold the first frame under a play button; pressing it calls this (the sign-up). */
   onPlayGate?: () => void;
   trialEligible?: boolean;
@@ -80,7 +83,7 @@ export function ReelSlot({
     const s = item.spool;
     return <LockedReel reel={r} total={total} bottomInset={bottomInset} topInset={topInset} onUnlock={onUnlock} gateOpen={onScreen && (!active || held)} trialEligible={trialEligible} freeAt={s ? freeAtFor(r.index, s.freeReels, s.nextFreeUnlockAt) : null} />;
   }
-  return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen || visible} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={onPlayGate ? <PlayGate onPlay={onPlayGate} /> : undefined} poster={Boolean(onPlayGate)} unlockAll={unlockAll} />;
+  return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen || visible} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={onPlayGate ? <PlayGate onPlay={onPlayGate} /> : undefined} poster={Boolean(onPlayGate)} unlockAll={unlockAll} replayGate={replayGate} />;
 }
 
 /** The "more" sheet for a spool's reel (mute, speed, delete the document). */
@@ -150,6 +153,8 @@ export function Feed({
   const [moreOpen, setMoreOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const dismissedPaywall = useRef<Set<string>>(new Set());
+  // Why the offer is open when it isn't the locked reel itself: "replay" (a free reel played again), for the visit log.
+  const [paywallReason, setPaywallReason] = useState<"replay" | undefined>();
   // The paywall slides up on its own once per document per tab (swiping through locked reels 2, 3, 4... showed it
   // again for every one, up to six times a minute, which read as nagging). After that a locked reel shows its own
   // unlock card, and tapping it still opens the paywall. Kept for the tab (sessionStorage) so a reload doesn't reset it.
@@ -347,6 +352,9 @@ export function Feed({
           const sheet = paywallFor !== null || moreOpen || shareOpen || Boolean(leaving);
           // Playing, or paused on its last frame while it slides out (see `live`). Locked reels have nothing to play.
           const locked = Boolean(it.reel?.locked);
+          // Free plan (owner's call, Dec 9 2026): a free reel plays once; playing it again opens the offer on this
+          // document's first locked reel. Nothing to unlock (every reel free already): no gate.
+          const firstLocked = viewer?.usage?.tier === "free" && !onPlayGate && it.spool && !it.spool.unlocked && !it.spool.demo && !locked ? items.findIndex((x) => x.spool?.id === it.spool?.id && x.reel?.locked) : -1;
           const playing = locked ? isActive : i === live || (i === prevLive && visible);
           const content = !near ? (
             <div className="h-full w-full bg-paper" />
@@ -370,6 +378,15 @@ export function Feed({
                 dismissedPaywall.current.delete(it.reel!.id);
                 setPaywallFor(i);
               }}
+              replayGate={
+                firstLocked >= 0
+                  ? () => {
+                      dismissedPaywall.current.delete(items[firstLocked].reel!.id);
+                      setPaywallReason("replay");
+                      setPaywallFor(firstLocked);
+                    }
+                  : undefined
+              }
               unlockAll={
                 unlockAt !== null && it.spool?.id === active?.spool?.id
                   ? () => {
@@ -502,8 +519,10 @@ export function Feed({
           open={paywallFor !== null}
           onClose={() => {
             dismissedPaywall.current.add(paywallItem.reel!.id);
+            setPaywallReason(undefined);
             setPaywallFor(null);
           }}
+          reason={paywallReason}
           spool={paywallItem.spool}
           viewer={viewer}
           reel={paywallItem.reel.index}

@@ -26,6 +26,7 @@ import { MarkedText } from "../ui/marked-text";
 import { sentenceCase } from "./text";
 import { useReelSound } from "./sfx";
 import { track } from "../analytics/track";
+import { markEnded, markLeft, useWatchedOnce } from "./watched-once";
 
 export type ReelChrome = {
   /** Extra bottom inset (keeps overlays clear of the phone's home indicator). */
@@ -79,6 +80,7 @@ export function ReelView({
   record = false,
   poster = false,
   unlockAll,
+  replayGate,
 }: {
   spool: SpoolDTO;
   reel: ReelDTO;
@@ -105,6 +107,8 @@ export function ReelView({
   poster?: boolean;
   /** Free accounts with locked reels: an "Unlock all" pill beside the counter, in the chip row (nothing floats over it). */
   unlockAll?: () => void;
+  /** Free plan: a free reel plays once, and playing it again (replay, coming back to it) calls this: the paywall. */
+  replayGate?: () => void;
 }) {
   // Old reels get today's visual repairs too (nothing said or timed changes).
   const script = useMemo(() => repairVisuals(reel.script!), [reel.script]);
@@ -118,11 +122,27 @@ export function ReelView({
   const [summaryOpen, setSummaryOpen] = useState(false);
   // Where this reel was when the phone closed the tab (or the page reloaded): it picks up from that beat.
   const [resumeSeg] = useState(() => (preview || record ? undefined : readResume(reel.id)));
-  const pb = usePlayback({ script, audio: reel.audio, active, hold: summaryOpen || held, onEnded, silent: preview, video, record, onVideoError: () => setVideoBroken(true), resumeSeg });
+  // Watched to its end and left: it waits on its opening frame under a "Watch again" button (the paywall), not playing.
+  const watchedOnce = useWatchedOnce(reel.id);
+  const gated = Boolean(replayGate) && watchedOnce && !preview && !record;
+  const pb = usePlayback({ script, audio: reel.audio, active: active && !gated, hold: summaryOpen || held, onEnded, silent: preview, video, record, onVideoError: () => setVideoBroken(true), resumeSeg });
   useEffect(() => {
     if (!active || preview || record) return;
     writeResume(pb.ended || pb.seg === 0 ? null : { id: reel.id, seg: pb.seg });
   }, [active, preview, record, pb.seg, pb.ended, reel.id]);
+  // Free reels play once: finished here, remembered (watched-once.ts); gated once it leaves the screen.
+  const endedHere = useRef(false);
+  useEffect(() => {
+    if (!replayGate || !pb.ended || preview || record) return;
+    endedHere.current = true;
+    markEnded(reel.id);
+  }, [replayGate, pb.ended, preview, record, reel.id]);
+  useEffect(() => {
+    if (!active && endedHere.current) markLeft(reel.id);
+  }, [active, reel.id]);
+  useEffect(() => () => void (endedHere.current && markLeft(reel.id)), [reel.id]);
+  /** The replay button, a tap on the last frame, Space at the end: the paywall on the free plan. */
+  const replay = () => (replayGate ? replayGate() : pb.replay());
   // On to the next reel after a moment on the end; replaying, leaving or opening a sheet in that moment cancels it.
   const advance = useRef(onAdvance);
   useEffect(() => {
@@ -171,7 +191,7 @@ export function ReelView({
   const opening0 = pb.seg === 0;
   // The first frame a new user sees before it plays (the signed-out preview, or a phone waiting on "Tap to play with
   // sound") is the built, rich moment of the opening beat, held completely still, never its empty first instant.
-  const still = (poster || pb.blocked) && opening0 && !pb.playing && pb.elapsed < 0.05;
+  const still = (poster || gated || pb.blocked) && opening0 && !pb.playing && pb.elapsed < 0.05;
   const fraction = still ? 0.92 : pb.duration > 0 ? pb.t / pb.duration : 0;
   // The still's caption: the hook's first phrase fully lit ("A chef never eats"), which makes people want the rest.
   // While a line's voice hasn't started (loading, the clip's lead-in), no word is "being said" yet.
@@ -294,7 +314,7 @@ export function ReelView({
   // M mutes / unmutes the reel that's playing; Space plays / pauses it.
   const keys = useRef({ toggle: pb.toggle, held: false });
   useEffect(() => {
-    keys.current = { toggle: pb.toggle, held: held || summaryOpen };
+    keys.current = { toggle: (pb.ended || gated) && replayGate ? replayGate : pb.toggle, held: held || summaryOpen };
   });
   useEffect(() => {
     if (!active || preview || record) return;
@@ -352,7 +372,7 @@ export function ReelView({
         tapTimer.current = window.setTimeout(() => {
           tapTimer.current = 0;
           tapWant.current = null;
-          if (want === "replay") pb.replay();
+          if (want === "replay") replay();
           else pb.setPlaying(want === "play");
         }, SINGLE_TAP_MS);
       }}
@@ -529,7 +549,7 @@ export function ReelView({
       {!record && (<>
       {/* Steps aside while the quiz card takes the whole width (back for the outro). */}
       <div className={`absolute right-2 z-20 origin-bottom-right transition-opacity duration-300 @min-[560px]:right-5 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 96 }} aria-hidden={isQuiz || undefined}>
-        <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={pb.replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} liked={liked} onLike={(on) => setLikedId(on ? reel.id : null)} />
+        <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} liked={liked} onLike={(on) => setLikedId(on ? reel.id : null)} />
       </div>
 
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
@@ -658,6 +678,26 @@ export function ReelView({
           {active && <BeatPop seg={pb.seg} />}
           {heart.layer}
         </>
+      )}
+      {gated && onScreen && replayGate && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            replayGate();
+          }}
+          aria-label="Watch again with the free trial"
+          className="absolute inset-0 z-40 cursor-pointer bg-black/25"
+          data-no-press
+          data-testid="replay-gate"
+        >
+          <span className="absolute left-1/2 top-[59%] flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-black/70 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,.35)] backdrop-blur-[2px]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-thread pl-0.5 text-[#08110e]">
+              <PlayIcon size={20} />
+            </span>
+            Watch again
+          </span>
+        </button>
       )}
       {overlay}
     </div>

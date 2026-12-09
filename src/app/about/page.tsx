@@ -125,7 +125,7 @@ export default function AboutPage() {
         <div>
           <div className="label">Pricing</div>
           <p className="mt-2 font-display text-[30px] leading-tight">
-            Your first 2 reels are free, then 1 every {FREE_REEL_INTERVAL_MIN} min. Plus from {formatCents(PLANS.plus.priceCents)}/week
+            Your first reel is free, then 1 every {FREE_REEL_INTERVAL_MIN} min. Plus from {formatCents(PLANS.plus.priceCents)}/week
           </p>
         </div>
         <Link href="/pricing" className="text-[14px] text-thread underline underline-offset-4">

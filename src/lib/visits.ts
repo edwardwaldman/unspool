@@ -86,13 +86,14 @@ export const SEGMENTS = {
 } satisfies Record<string, (v: VisitRow, mine: boolean) => boolean>;
 export type Segment = keyof typeof SEGMENTS;
 
-/** When new uploads started getting 2 free reels (the paywall's first ask moved from reel 2 to reel 3). */
-export const TWO_FREE_REELS_AT = "2026-12-09T01:55:00Z";
+/** The latest change to when the paywall asks (Dec 9 2026: back to 1 free reel, and replaying a free reel asks too). */
+export const PAYWALL_RULE_AT = "2026-12-09T15:00:00Z";
 const PAYWALL_WHY: Record<string, string> = {
   wait: "Waiting on the free-reel timer",
   cap: "Out of free reels for today",
   signin: "Signed out",
   upgrade: "On a paid plan, out of credits",
+  replay: "Tried to watch a free reel again",
 };
 export type PaywallHit = { visitId: string; at: string; why: string; reel: number | null; country: string | null; device: string | null; then: string };
 
@@ -130,7 +131,7 @@ function paywallHits(visits: VisitRow[]) {
   };
   // Nobody asked in 12 hours: shown in red, worth a look (traffic, or something stopping people before the paywall).
   const stale = !hits[0] || Date.now() - Date.parse(hits[0].at) > 12 * 3600_000;
-  return { stale, last24h: count(day), sinceTwoFree: { since: TWO_FREE_REELS_AT, ...count(TWO_FREE_REELS_AT) }, recent: hits.slice(0, 15) };
+  return { stale, last24h: count(day), sinceRule: { since: PAYWALL_RULE_AT, ...count(PAYWALL_RULE_AT) }, recent: hits.slice(0, 15) };
 }
 
 export async function visitAnalytics() {

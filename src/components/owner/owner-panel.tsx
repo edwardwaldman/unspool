@@ -39,7 +39,7 @@ type Outcomes = {
 };
 export type Data = {
   build: string;
-  paywall?: { stale: boolean; last24h: PaywallCount; sinceTwoFree: PaywallCount & { since: string }; recent: PaywallHit[] };
+  paywall?: { stale: boolean; last24h: PaywallCount; sinceRule: PaywallCount & { since: string }; recent: PaywallHit[] };
   openAccess: boolean;
   stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
   premium: { email: string; tier: string; interval: string; status: string; since: string | null; renews: string | null }[];
@@ -71,7 +71,7 @@ type PaywallCount = { asks: number; people: number; tapped: number };
 
 /**
  * Owner's call (Dec 9 2026): first thing on the panel, when someone last hit the paywall and what they did next, to
- * see straight away whether people still reach it (2 free reels since Dec 9 moved the first ask to reel 3).
+ * see straight away whether people still reach it (Dec 9: back to 1 free reel, and a replay of a free reel asks too).
  */
 function PaywallHits({ data }: { data: NonNullable<Data["paywall"]> }) {
   const last = data.recent[0];
@@ -91,9 +91,9 @@ function PaywallHits({ data }: { data: NonNullable<Data["paywall"]> }) {
           </div>
         </div>
         <div className="border border-line p-3">
-          <div className="font-mono text-[28px] leading-none">{data.sinceTwoFree.asks}</div>
+          <div className="font-mono text-[28px] leading-none">{data.sinceRule.asks}</div>
           <div className="mt-1 text-[12.5px] text-muted">
-            Since 2 free reels ({when(data.sinceTwoFree.since)}), {data.sinceTwoFree.tapped} tapped
+            Since the replay paywall ({when(data.sinceRule.since)}), {data.sinceRule.tapped} tapped
           </div>
         </div>
       </div>

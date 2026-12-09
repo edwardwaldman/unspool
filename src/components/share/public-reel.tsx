@@ -17,7 +17,7 @@ const ctaHref = (slug: string) => `/?upload=1&ref=share&s=${encodeURIComponent(s
 // picker as the page loads, which a viewer who only tapped the tag (or wanted to look first) backed out of, and
 // went round again. Only the buttons that say "Unspool your own doc" open it.
 const homeHref = (slug: string) => `/?ref=share&s=${encodeURIComponent(slug)}`;
-const CTA = "Unspool your own doc. First 2 reels free";
+const CTA = "Unspool your own doc. First reel free";
 
 function Promo({ slug, compact = false }: { slug: string; compact?: boolean }) {
   return (
