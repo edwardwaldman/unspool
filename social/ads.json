@@ -2,6 +2,44 @@
  "note": "Ad catalogue for the autoposter. Captions come from brand/social/captions.md with every hashtag removed: hashtags are only ever added from social/tag-bank.json.",
  "ads": [
   {
+   "id": "one-reel-before-bed",
+   "file": "brand/social/unspool-ad-one-reel-before-bed.mp4",
+   "family": "one-reel-before-bed",
+   "title": "One Reel Before Bed",
+   "duration_s": 73.791,
+   "size": "720x1280",
+   "caption_short_form": "my girlfriend moves across the world in 7 days and i only found out tonight 💔 watch till the end",
+   "caption_instagram": "my girlfriend moves across the world in 7 days and i only found out tonight 💔 watch till the end take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "story-series",
+   "format_why": "standalone first-person love story (7-day countdown hook, a 2 a.m. mystery, a twist that flips who was taking care of whom, a repeated motif line, a bittersweet ending), in the format of an owner-supplied reference reel (format only)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "ElevenLabs voiceover in brand/ads/one-reel-before-bed: one take per voice, ME (Toby) reads all his lines and MIA (Jessica) all hers, each read once (voice-take-me.mp3, voice-take-mia.mp3); pauses shortened inside silence, ME 1.12x and MIA 1.05x with pitch kept, her lines laid in the gaps; no word-by-word edit",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1): \"Every night, she'd been taking a picture of my notes, and Unspool turned them into reels and quizzes for me\", said inside the story (the twist: what Mia was doing at 2 a.m.), with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen for 4.8 s over the snap-a-page beat on her phone",
+   "topic_tags": [
+    "storytime",
+    "relationship",
+    "chemistry",
+    "studying",
+    "finals",
+    "wholesome"
+   ],
+   "topic_tags_why": "a wholesome first-person story: the girlfriend who secretly turned his chemistry notes into Unspool reels before she moved away, and the A on his final",
+   "reference_format_note": "format borrowed from an owner-supplied reference reel (a first-person love story, about 100K likes): a shock hook with a 7-day countdown, a mystery, a twist that flips who was taking care of whom, a repeated motif line that pays off at the end, a bittersweet ending, and one-or-two-word white captions. Format only: none of its words, characters, art, audio or story beats are reused, and its file was not opened (brand/ads/one-reel-before-bed/README.md)",
+   "elevenlabs_characters": 1164,
+   "elevenlabs_characters_why": "977 for ME's take (voice-take-me.mp3, Toby) + 187 for MIA's take (voice-take-mia.mp3, Jessica); one take per voice, never regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "voice made with ElevenLabs eleven_v4 (README / voice-take-*.mp3 in brand/ads/one-reel-before-bed)",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (two ElevenLabs voices) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation: every frame is our own three.js scene with our low-poly cast.",
+   "owner_approved_as_is": {
+    "date": "2026-12-08",
+    "quote": "Make this an ad too find why it got 100k likes and recreate with unspool and post it for tomorrow"
+   }
+  },
+  {
    "id": "active-recall-explainer",
    "file": "brand/social/unspool-ad-active-recall-explainer.mp4",
    "family": "active-recall-explainer",

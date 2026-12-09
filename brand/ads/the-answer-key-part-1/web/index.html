@@ -1,0 +1,461 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #000; }
+canvas { position: absolute; left: 0; top: 0; }
+#ov { position: absolute; inset: 0; font-family: Arc; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><div id="ov"></div>
+<script src="tl.js"></script>
+<script type="module">
+import * as THREE from "./three/three.module.js";
+const DUR = 62; window.DUR = DUR;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const outBack = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const mix = (a, b, k) => a + (b - a) * k;
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+await document.fonts.load("40px Arc");
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const camera = new THREE.PerspectiveCamera(42, 720 / 1280, 0.1, 300);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { c, g }; return t; };
+const lights = (scene, warm = false) => { scene.add(new THREE.HemisphereLight("#ffffff", warm ? "#b08a6a" : "#8090a8", 1.5)); const d = new THREE.DirectionalLight(warm ? "#ffe2b8" : "#ffffff", 2.2); d.position.set(4, 9, 7); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); Object.assign(d.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(d); };
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---------------- rounded people (the look of the reference videos) ----------------
+// Egg-shaped heads with the face painted onto the sphere, big eyes with whites and highlights, brows, a small nose and ears,
+// capsule bodies, round hands and shoes. Same interface as the old cube people: { g, head, face, arms, legs, hip, torso,
+// setFace, pose }, so every shot keeps working. arms[i].children[0] = sleeve, [1] = forearm; legs[i].children[0] = trouser leg.
+const FACECACHE = {};
+const drawExpr = (g, kind0, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round"; const talk = kind0.endsWith("_t"), kind = talk ? kind0.slice(0, -2) : kind0;
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (talk) { const dx = k === "smirk" ? 10 : 0, h = k === "o" ? 20 : k === "grin" ? 16 : 12; g.beginPath(); g.ellipse(128 + dx, 190, 17, h, 0, 0, 7); g.fill(); g.fillStyle = "#e07a80"; g.beginPath(); g.ellipse(128 + dx, 190 + h * 0.45, 10, h * 0.4, 0, 0, 7); g.fill(); return; }
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "ponytail") { cap(0.635, -0.35, 0.45); mesh(new THREE.SphereGeometry(0.17, 14, 10), mHair, 0, 0.82, -0.5, head); const pt = mesh(new THREE.CapsuleGeometry(0.15, 0.62, 6, 12), mHair, 0, 0.42, -0.66, head); pt.rotation.x = 0.28; }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+
+
+// ================= "The Answer Key · Part 1" (about 62 s) =================
+// Format only (an owner-supplied reel, see README.md): cold open on the climax (the copier room, caught), "12 HOURS EARLIER",
+// no narrator (four voice-acted characters), a villain you love to hate (Chloe), a loyal best friend nobody will believe (Zoe),
+// a ticking clock (the final at 8:00), and a full-screen choice card. Unspool is inside the story: Leo snapped his chem notes
+// last night and Unspool turned them into reels and quizzes (the snap-a-page beat on his phone, rule 0 / rule 4).
+// Cast (our low-poly 3D cast): Zoe (green hoodie, curly hair), Leo (glasses, blue sweater), Chloe (ponytail, pink cardigan),
+// Ethan (black hoodie), Mr. Hart (grey hair, tie; seen, not voiced). Teen-safe: friendship, a test, a locker.
+const lerpV = (a, b, k) => a.clone().lerp(b, k);
+const cam = (p, l, fov = 40) => { camera.position.copy(p); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(l); };
+const drift = (k, p0, p1, l0, l1, fov = 40) => cam(lerpV(p0, p1, ease(k)), lerpV(l0, l1, ease(k)), fov);
+const hood = (P, c, str = "#ffffff") => { box(1.12, 0.42, 0.5, M(c), 0, 2.42, -0.36, P.g); box(0.16, 0.5, 0.04, M(str), -0.2, 1.95, 0.34, P.g); box(0.16, 0.5, 0.04, M(str), 0.2, 1.95, 0.34, P.g); };
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+const put = (P, scene, x, z, ry = 0) => { scene.add(P.g); P.g.position.x = x; P.g.position.z = z; P.g.rotation.y = ry; };
+const faceTo = (P, x, z) => { P.g.rotation.y = Math.atan2(x - P.g.position.x, z - P.g.position.z); };
+const walk = (P, t, k = 1) => { const s = Math.sin(t * 10) * k; P.pose({ ll: s * 0.5, rl: -s * 0.5, la: [-s * 0.35, 0.06], ra: [s * 0.35, -0.06] }); };
+const mkScene = (bg) => { const s = new THREE.Scene(); s.background = new THREE.Color(bg); return s; };
+const headPos = (P) => { P.g.updateMatrixWorld(true); const p = new THREE.Vector3(); P.face.getWorldPosition(p); return p; };
+// a close-up from in front of a character: d = distance, off = yaw offset from where they face, dy = camera height offset
+const front = (P, d, off = 0, dy = 0, fov = 34, ly = 0) => { d *= 1.65; const p = headPos(P), a = P.g.rotation.y + off; cam(v3(p.x + Math.sin(a) * d, p.y + dy, p.z + Math.cos(a) * d), v3(p.x, p.y + ly, p.z), fov); };
+
+// ---------- the characters ----------
+const ZOE = blocky({ shirt: "#2f9a5a", pants: "#2a2f3a", hair: "#2a1a12", style: "curly", skin: "#c58c62", iris: "#3a2410" }); hood(ZOE, "#2a8a50");
+const LEO = blocky({ shirt: "#3a68c8", pants: "#3a3f4a", hair: "#5a3a22", style: "short", glasses: true });
+box(0.2, 0.08, 0.06, M("#ffffff"), -0.13, 2.33, 0.25, LEO.g); box(0.2, 0.08, 0.06, M("#ffffff"), 0.13, 2.33, 0.25, LEO.g); // shirt collar under the sweater
+const CHLOE = blocky({ shirt: "#f08cb4", pants: "#3a3550", hair: "#d8b26a", style: "ponytail", skin: "#f0c7a2", iris: "#2f5f8f" });
+box(0.32, 0.62, 0.03, M("#fbf7f2"), 0, 1.78, 0.345, CHLOE.g); for (let i = 0; i < 3; i++) box(0.05, 0.05, 0.02, M("#c0507a"), 0.2, 1.62 + i * 0.16, 0.36, CHLOE.g); // cardigan: top under it, buttons
+const ETHAN = blocky({ shirt: "#24262c", pants: "#1c1d22", hair: "#151515", style: "short", skin: "#d9a27a" }); hood(ETHAN, "#1b1c21", "#8a8d94");
+const HART = blocky({ shirt: "#e4ebf3", pants: "#3a3a3a", hair: "#a9a9a9", style: "short", skin: "#e8c09a" });
+box(0.13, 0.6, 0.03, M("#a8323a"), 0, 1.86, 0.36, HART.g); box(0.17, 0.12, 0.04, M("#a8323a"), 0, 2.2, 0.35, HART.g); // tie
+const ex1 = blocky({ shirt: "#f0b429", hair: "#2a1a12", style: "short", skin: "#8d5a3b" });
+const ex2 = blocky({ shirt: "#8e5bd6", hair: "#6b4a2a", style: "bun", skin: "#d9a27a" });
+const ex3 = blocky({ shirt: "#e67e22", hair: "#151515", style: "long", skin: "#f1c9a0" });
+const ex4 = blocky({ shirt: "#16a085", hair: "#4a2c1a", style: "spiky", skin: "#e2b08a" });
+const PEOPLE = [ZOE, LEO, CHLOE, ETHAN, HART, ex1, ex2, ex3, ex4];
+PEOPLE.forEach((P) => { const sf = P.setFace; P.setFace = (n) => { P.cur = n; sf(n); }; P.talk = () => sf(P.cur + "_t"); });
+const WHO = { zoe: ZOE, leo: LEO, chloe: CHLOE, ethan: ETHAN };
+
+// ---------- clock (hour, minute and a second hand for the ticking at 7:55) ----------
+const clockTex = canvasTex(256, 256, () => {});
+function drawClock(h, m, s = -1) { const { g } = clockTex.userData; g.clearRect(0, 0, 256, 256); g.fillStyle = "#e6402e"; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill();
+  g.strokeStyle = "#222"; g.lineWidth = 7; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.beginPath(); g.moveTo(128 + Math.sin(a) * 84, 128 - Math.cos(a) * 84); g.lineTo(128 + Math.sin(a) * 98, 128 - Math.cos(a) * 98); g.stroke(); }
+  const hand = (a, len, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(a) * len, 128 - Math.cos(a) * len); g.stroke(); };
+  hand((h % 12 + m / 60) / 12 * Math.PI * 2, 54, 12, "#222"); hand(m / 60 * Math.PI * 2, 80, 8, "#222"); if (s >= 0) hand(s / 60 * Math.PI * 2, 88, 4, "#e6402e");
+  g.fillStyle = "#e6402e"; g.beginPath(); g.arc(128, 128, 11, 0, 7); g.fill(); clockTex.needsUpdate = true; }
+const makeClock = (parent, x, y, z, s = 1) => { const c = new THREE.Group(); c.position.set(x, y, z); c.scale.setScalar(s); parent.add(c); const body = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.2, 28), M("#e6402e")); body.rotation.x = Math.PI / 2; c.add(body);
+  const f = new THREE.Mesh(new THREE.CircleGeometry(0.47, 28), new THREE.MeshBasicMaterial({ map: clockTex })); f.position.z = 0.105; c.add(f); return c; };
+
+// ---------- paper props: the exam copies, the extra-credit lab folder, the sealed envelope ----------
+const examTex = canvasTex(256, 330, (g) => { g.fillStyle = "#fbfaf4"; g.fillRect(0, 0, 256, 330); g.fillStyle = "#111"; g.textAlign = "center"; g.font = "800 26px Arc"; g.fillText("CHEM FINAL", 128, 44);
+  g.font = "700 14px Arc"; g.fillText("Mr. Hart · Period 2", 128, 66); g.textAlign = "left"; for (let i = 0; i < 6; i++) { g.fillStyle = "#111"; g.font = "800 15px Arc"; g.fillText(`${i + 1}.`, 18, 100 + i * 36); g.fillStyle = "#bbb"; g.fillRect(44, 92 + i * 36, 170 - (i * 37) % 60, 7); } });
+const examMat = new THREE.MeshStandardMaterial({ map: examTex, roughness: 0.9 });
+const folderTex = canvasTex(256, 330, (g) => { g.fillStyle = "#f2c94c"; g.fillRect(0, 0, 256, 330); g.fillStyle = "#fffdf2"; g.fillRect(26, 70, 204, 130); g.fillStyle = "#111"; g.textAlign = "center";
+  g.font = "800 30px Arc"; g.fillText("EXTRA", 128, 112); g.fillText("CREDIT LAB", 128, 146); g.font = "700 20px Arc"; g.fillStyle = "#555"; g.fillText("Leo · Chem · P2", 128, 182); g.fillStyle = "#2f6fd6"; g.font = "800 22px Arc"; g.fillText("for Mr. Hart", 128, 260); });
+const folder = new THREE.Group(); { box(0.66, 0.84, 0.04, M("#e0b43a"), 0, 0, 0, folder); const f = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 0.82), new THREE.MeshStandardMaterial({ map: folderTex, roughness: 0.8 })); f.position.z = 0.025; folder.add(f); }
+const envTex = canvasTex(320, 220, (g) => { g.fillStyle = "#d9b98a"; g.fillRect(0, 0, 320, 220); g.strokeStyle = "#b8935e"; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(160, 100); g.lineTo(320, 0); g.stroke();
+  g.fillStyle = "#c0392b"; g.beginPath(); g.arc(160, 100, 22, 0, 7); g.fill(); g.fillStyle = "#111"; g.textAlign = "center"; g.font = "800 30px Arc"; g.fillText("CHEM FINAL", 160, 170); g.fillStyle = "#c0392b"; g.font = "800 22px Arc"; g.fillText("SEALED", 160, 202); });
+const envelope = new THREE.Group(); { box(0.8, 0.55, 0.03, M("#d9b98a"), 0, 0, 0, envelope); const e = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.53), new THREE.MeshStandardMaterial({ map: envTex, roughness: 0.8 })); e.position.z = 0.02; envelope.add(e); }
+const stack = new THREE.Group(); box(0.5, 0.18, 0.66, M("#fbfaf4"), 0, 0, 0, stack); { const top = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.66), examMat); top.rotation.x = -Math.PI / 2; top.position.y = 0.092; stack.add(top); }
+
+// ---------- the copier room, at night: a glowing copier, a lit doorway ----------
+const cop = mkScene("#07090f"); cop.add(new THREE.HemisphereLight("#6a7aaa", "#151820", 0.75));
+box(30, 0.1, 30, M("#2b2f38"), 0, -0.05, 0, cop); box(30, 14, 0.2, M("#283044"), 0, 7, -4.2, cop); box(0.2, 14, 30, M("#232a3a"), -5.2, 7, 0, cop); box(0.2, 14, 30, M("#232a3a"), 5.6, 7, 0, cop);
+for (let r = 0; r < 3; r++) { box(0.9, 0.08, 3.6, M("#5a5f6a"), -4.7, 1.2 + r * 1.3, -1.4, cop); for (let i = 0; i < 5; i++) box(0.62, 0.42, 0.6, M(i % 2 ? "#f2f2ee" : "#cfe0f5"), -4.65, 1.46 + r * 1.3, -2.9 + i * 0.72, cop); }
+const copier = new THREE.Group(); copier.position.set(-1.1, 0, -3.05); cop.add(copier);
+box(2.2, 1.45, 1.3, M("#d9dce2", { roughness: 0.5 }), 0, 0.83, 0, copier); box(2.2, 0.2, 1.3, M("#8a909a"), 0, 0.1, 0, copier);
+for (const y of [0.55, 0.95]) box(2.1, 0.03, 0.02, M("#8a9098"), 0, y, 0.66, copier);
+const glassTex = canvasTex(256, 128, () => {});
+const drawGlass = (k) => { const { g } = glassTex.userData; g.fillStyle = "#10241e"; g.fillRect(0, 0, 256, 128); const x = (k % 1) * 300 - 22; const gr = g.createLinearGradient(x - 46, 0, x + 46, 0);
+  gr.addColorStop(0, "rgba(170,255,215,0)"); gr.addColorStop(0.5, "rgba(230,255,245,1)"); gr.addColorStop(1, "rgba(170,255,215,0)"); g.fillStyle = gr; g.fillRect(x - 46, 0, 92, 128); glassTex.needsUpdate = true; };
+{ const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.0), new THREE.MeshBasicMaterial({ map: glassTex })); gl.rotation.x = -Math.PI / 2; gl.position.set(-0.15, 1.565, 0); copier.add(gl); }
+const lid = new THREE.Group(); lid.position.set(-0.15, 1.58, -0.58); lid.rotation.x = -1.15; copier.add(lid); box(1.7, 0.08, 1.1, M("#c4c8cf"), 0, 0, 0.55, lid);
+const panelTex = canvasTex(256, 128, () => {});
+const drawPanel = (n) => { const { g } = panelTex.userData; g.fillStyle = "#0f2a22"; g.fillRect(0, 0, 256, 128); g.fillStyle = "#b6f24a"; g.font = "800 34px Arc"; g.textAlign = "center"; g.fillText("COPYING", 128, 52); g.font = "800 40px Arc"; g.fillText(`${n} / 120`, 128, 104); panelTex.needsUpdate = true; };
+{ const pn = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.25), new THREE.MeshBasicMaterial({ map: panelTex })); pn.rotation.x = -0.9; pn.position.set(0.82, 1.62, 0.42); copier.add(pn); }
+box(0.6, 0.05, 0.85, M("#a8aeb8"), -1.38, 1.05, 0, copier); // output tray
+const outStack = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1, 0.62), M("#fbfaf4")); outStack.position.set(-1.38, 1.1, 0); copier.add(outStack);
+const outPage = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.62), examMat); outPage.rotation.x = -Math.PI / 2; copier.add(outPage);
+const cglow = new THREE.PointLight("#b8ffe0", 7, 10, 1.3); cglow.position.set(-1.1, 2.7, -1.9); cop.add(cglow); { const fill = new THREE.PointLight("#9fb4ff", 3, 9, 1.2); fill.position.set(1.2, 3.6, 1.2); cop.add(fill); }
+const DOORX = 3.0;
+{ box(0.2, 4.0, 0.3, M("#141820"), DOORX - 0.95, 2.0, -4.05, cop); box(0.2, 4.0, 0.3, M("#141820"), DOORX + 0.95, 2.0, -4.05, cop); box(2.1, 0.25, 0.3, M("#141820"), DOORX, 4.05, -4.05, cop);
+  const op = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 3.9), new THREE.MeshBasicMaterial({ color: "#ffe2a8" })); op.position.set(DOORX, 1.95, -4.08); cop.add(op); }
+const dlight = new THREE.PointLight("#ffd89a", 6, 9, 1.4); dlight.position.set(DOORX, 3.0, -2.9); cop.add(dlight);
+const copSignTex = canvasTex(320, 120, (g) => { g.fillStyle = "#e9edf2"; g.fillRect(0, 0, 320, 120); g.fillStyle = "#111"; g.font = "800 40px Arc"; g.textAlign = "center"; g.fillText("COPY ROOM", 160, 56); g.fillStyle = "#c0392b"; g.font = "800 28px Arc"; g.fillText("STAFF ONLY", 160, 96); });
+{ const s = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.49), new THREE.MeshBasicMaterial({ map: copSignTex, color: "#9aa0b0" })); s.position.set(DOORX - 2.0, 4.4, -4.08); cop.add(s); }
+makeClock(cop, -1.1, 5.0, -4.05, 0.7);
+
+// ---------- the library, by day ----------
+const lib = mkScene("#e9dcc4"); lights(lib, true);
+box(40, 0.1, 40, M("#9a6a44"), 0, -0.05, 0, lib); box(40, 14, 0.2, M("#efe4cc"), 0, 7, -6, lib); box(0.2, 14, 40, M("#e6d9bd"), -9, 7, 0, lib);
+const SPINE = ["#c0392b", "#2f6fd6", "#27ae60", "#f0b429", "#8e5bd6", "#e67e22", "#16a085", "#7f4f24", "#d35400", "#34495e"];
+const shelfTex = canvasTex(512, 512, (g) => { g.fillStyle = "#6a4428"; g.fillRect(0, 0, 512, 512);
+  for (let r = 0; r < 4; r++) { g.fillStyle = "#3e2716"; g.fillRect(0, r * 128 + 116, 512, 12); let x = 8, i = r * 37;
+    while (x < 496) { const w = 14 + rnd(i) * 20, h = 72 + rnd(i + 3) * 38; g.fillStyle = SPINE[Math.floor(rnd(i + 5) * SPINE.length)]; g.fillRect(x, r * 128 + 116 - h, w, h);
+      g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(x + 3, r * 128 + 126 - h, w - 6, 4); x += w + 2; i++; } } });
+for (const x of [-7.4, -2.5, 2.5, 7.4]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 5.2), new THREE.MeshStandardMaterial({ map: shelfTex, roughness: 0.85 })); s.position.set(x, 2.6, -5.86); lib.add(s); box(4.8, 0.25, 0.7, M("#4a2e1a"), x, 5.3, -5.6, lib); }
+for (const z of [-2.5, 2.5]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.6), new THREE.MeshBasicMaterial({ color: "#d6efff" })); w.position.set(-8.88, 4.6, z); w.rotation.y = Math.PI / 2; lib.add(w); }
+const libDesk = (x, z, w = 3.0) => { box(w, 0.12, 1.3, M("#b98a5e"), x, 1.5, z, lib); for (const sx of [-w / 2 + 0.15, w / 2 - 0.15]) for (const sz of [-0.5, 0.5]) box(0.1, 1.5, 0.1, M("#6a4a30"), x + sx, 0.75, z + sz, lib); };
+libDesk(0, 1.0); libDesk(3.8, 1.0); libDesk(-4.2, 1.0); libDesk(-1.8, -3.0); libDesk(2.6, -3.0);
+makeClock(lib, 0, 6.4, -5.74, 0.8);
+const NOTES_LINES = ["= runs out first", "→ limits the product", "2H₂ + O₂ → 2H₂O", "4 mol H₂ + 3 mol O₂", "4 H₂ only needs 2 O₂", "→ H₂ is limiting!", "excess: 1 mol O₂"];
+const drawNotes = (g, w, h, s = 1) => { g.fillStyle = "#fdfcf6"; g.fillRect(0, 0, w, h); g.strokeStyle = "#a9c8ec"; g.lineWidth = 2 * s; for (let y = 64 * s; y < h; y += 30 * s) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.strokeStyle = "#f08a8a"; g.beginPath(); g.moveTo(30 * s, 0); g.lineTo(30 * s, h); g.stroke();
+  g.fillStyle = "#1d3f9a"; g.textAlign = "left"; g.font = `800 ${24 * s}px Arc`; g.fillText("Limiting reagents", 38 * s, 50 * s); g.fillRect(38 * s, 56 * s, 200 * s, 3 * s);
+  g.font = `700 ${16 * s}px Arc`; NOTES_LINES.forEach((l, i) => { g.fillStyle = i === 5 ? "#c0392b" : "#1d3f9a"; g.fillText(l, 40 * s, (88 + i * 30) * s); }); };
+const notesTex = canvasTex(256, 336, (g, w, h) => drawNotes(g, w, h));
+const notesMat = new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 });
+{ const n = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.94), notesMat); n.rotation.set(-Math.PI / 2, 0, 0.12); n.position.set(-0.7, 1.565, 1.15); lib.add(n); }
+const cards = new THREE.Group(); box(0.42, 0.28, 0.04, M("#fffdf2"), 0, 0, 0, cards); box(0.42, 0.04, 0.045, M("#e6402e"), 0, 0.1, 0, cards);
+const signTex = canvasTex(640, 400, (g) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, 640, 400); g.strokeStyle = "#08110e"; g.lineWidth = 14; g.strokeRect(7, 7, 626, 386); g.textAlign = "center"; g.fillStyle = "#3a3a3a"; g.font = "800 44px Arc"; g.fillText("Made with", 320, 100);
+  g.fillStyle = "#08110e"; g.font = "800 78px Arc"; g.fillText("UNSPOOL.CC", 320, 215); g.fillStyle = "#2a8a4a"; g.font = "800 36px Arc"; g.fillText("take a picture → reels + quizzes", 320, 300); });
+const sign = new THREE.Group(); { box(2.7, 1.7, 0.06, M("#ffffff"), 0, 0, 0, sign); const s = new THREE.Mesh(new THREE.PlaneGeometry(2.62, 1.64), new THREE.MeshBasicMaterial({ map: signTex })); s.position.z = 0.04; sign.add(s); }
+
+// ---------- Leo's room, last night: his desk, his chem notes, his phone (the snap-a-page beat) ----------
+const lroom = mkScene("#141a33"); lroom.add(new THREE.HemisphereLight("#8090d0", "#303040", 1.3));
+box(30, 0.1, 30, M("#4a3a52"), 0, -0.05, 0, lroom); box(30, 14, 0.2, M("#2c3358"), 0, 7, -4, lroom);
+const ptTex = canvasTex(320, 200, (g) => { g.fillStyle = "#f4f1e6"; g.fillRect(0, 0, 320, 200); const C = ["#e67e22", "#f0b429", "#3bb273", "#2f6fd6", "#8e5bd6", "#e6402e"];
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 18; c++) { if (r === 0 && c > 0 && c < 17) continue; if ((r === 1 || r === 2) && c > 1 && c < 12) continue; g.fillStyle = C[(c + r) % 6]; g.fillRect(8 + c * 17, 30 + r * 23, 15, 20); }
+  g.fillStyle = "#111"; g.font = "800 20px Arc"; g.textAlign = "center"; g.fillText("PERIODIC TABLE", 160, 22); });
+{ const w = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.0), new THREE.MeshBasicMaterial({ map: ptTex, color: "#b8b8d0" })); w.position.set(1.2, 5.0, -3.88); lroom.add(w); }
+box(3.6, 0.12, 1.6, M("#7a5232"), 0, 1.5, 1.0, lroom); for (const sx of [-1.6, 1.6]) box(0.12, 1.5, 1.4, M("#5a3a22"), sx, 0.75, 1.0, lroom);
+const lamp = new THREE.PointLight("#ffcf8a", 9, 9, 1.6); lamp.position.set(-1.2, 3.4, 1.3); lamp.castShadow = true; lroom.add(lamp);
+{ const sh = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.5, 18, 1, true), M("#e6c34a", { side: THREE.DoubleSide })); sh.position.set(-1.2, 3.5, 1.0); lroom.add(sh); box(0.08, 1.9, 0.08, M("#333"), -1.2, 2.5, 0.8, lroom); }
+{ const n = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.94), notesMat); n.rotation.set(-Math.PI / 2, 0, -0.08); n.position.set(0.15, 1.565, 1.25); lroom.add(n); }
+const pglow = new THREE.PointLight("#d8e6ff", 5, 5, 1.6); pglow.position.set(0, 2.6, 2.0); lroom.add(pglow);
+
+// the phone screen: viewfinder over Leo's notes, the flash, the upload, the reels, the quiz
+const phoneTex = canvasTex(360, 740, () => {});
+const PFOOT = (g) => { g.fillStyle = "rgba(255,255,255,.75)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); };
+const REELS = [["LIMITING REAGENTS", "The reactant that runs out first. It limits the product."], ["EXAMPLE", "4 mol H₂ only needs 2 mol O₂. H₂ runs out first."], ["EXCESS REAGENT", "What's left over: here, 1 mol of O₂."]];
+const wrap = (g, text, x, y, w, lh) => { let line = "", ly = y; for (const wd of text.split(" ")) { if (g.measureText(line + wd).width > w) { g.fillText(line, x, ly); line = ""; ly += lh; } line += wd + " "; } g.fillText(line, x, ly); return ly; };
+const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
+  const n = Math.min(2, Math.floor(k * 3)), f = k * 3 - n, slide = n < 2 && f > 0.82 ? ease((f - 0.82) / 0.18) : 0;
+  for (let j = 0; j < 2; j++) { const idx = Math.min(2, n + j), y = (j - slide) * 740; if (y > 740) continue; const [hd, body] = REELS[idx];
+    g.save(); g.translate(0, y); g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
+    for (let q = 0; q < 3; q++) { g.fillStyle = q <= idx ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+    g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.textAlign = "left"; g.fillText(hd, 26, 110);
+    g.fillStyle = "#f4f4ea"; g.font = "800 40px Arc"; const ly = wrap(g, body, 26, 186, 300, 52);
+    if (idx === 0) { g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.roundRect(22, ly + 50, 316, 120, 16); g.fill(); g.fillStyle = "#f4f4ea"; g.font = "800 30px Arc"; g.fillText("2H₂ + O₂ → 2H₂O", 40, ly + 120); }
+    g.strokeStyle = "#b6f24a"; g.lineWidth = 6; g.beginPath(); g.moveTo(26, 650); g.lineTo(26 + 300 * clamp(f * 1.4), 650); g.stroke(); g.restore(); }
+  PFOOT(g); phoneTex.needsUpdate = true; };
+const drawQuiz = (k, done = 0) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
+  g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("QUIZ · 1 of 5", 26, 90);
+  g.fillStyle = "#f4f4ea"; g.font = "800 36px Arc"; ["Which reactant", "runs out first?"].forEach((l, i) => g.fillText(l, 26, 160 + i * 46));
+  ["The excess reagent", "The limiting reagent", "The catalyst"].forEach((o, i) => { const right = i === 1 && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 100, 316, 80, 16); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 26px Arc"; g.fillText(o + (right ? " ✓" : ""), 40, 319 + i * 100); });
+  if (k > 0.35 && k < 0.95) { const r = 20 + (k - 0.35) * 120; g.strokeStyle = `rgba(255,255,255,${1 - (k - 0.35) / 0.6})`; g.lineWidth = 6; g.beginPath(); g.arc(250, 410, r, 0, 7); g.stroke(); }
+  if (done > 0) { g.globalAlpha = clamp(done * 3); g.fillStyle = "#b6f24a"; g.beginPath(); g.roundRect(40, 580, 280, 70, 18); g.fill(); g.fillStyle = "#08110e"; g.font = "800 30px Arc"; g.textAlign = "center"; g.fillText("5 of 5 done ✓", 180, 626); g.globalAlpha = 1; }
+  PFOOT(g); phoneTex.needsUpdate = true; };
+const camNotes = canvasTex(264, 346, (g, w, h) => drawNotes(g, w, h, 1.03));
+const drawCamera = (flash = 0, press = 0) => { const { g } = phoneTex.userData; g.fillStyle = "#121212"; g.fillRect(0, 0, 360, 740);
+  g.save(); g.translate(180, 332); g.rotate(-0.04); g.drawImage(camNotes.userData.c, -132, -173, 264, 346); g.restore();
+  g.strokeStyle = "#d3f05a"; g.lineWidth = 6; g.lineCap = "round"; const c = (x, y, dx, dy) => { g.beginPath(); g.moveTo(x, y + dy * 36); g.lineTo(x, y); g.lineTo(x + dx * 36, y); g.stroke(); };
+  c(30, 130, 1, 1); c(330, 130, -1, 1); c(30, 534, 1, -1); c(330, 534, -1, -1);
+  g.fillStyle = "rgba(255,255,255,.92)"; g.font = "800 26px Arc"; g.textAlign = "center"; g.fillText("Take a picture", 180, 80);
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(180, 640, 40, 0, 7); g.fill(); g.fillStyle = "#121212"; g.beginPath(); g.arc(180, 640, 33, 0, 7); g.fill();
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(180, 640, 29 - press * 6, 0, 7); g.fill(); g.textAlign = "left";
+  if (flash > 0) { g.fillStyle = `rgba(255,255,255,${flash})`; g.fillRect(0, 0, 360, 740); }
+  phoneTex.needsUpdate = true; };
+const drawUpload = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
+  g.fillStyle = "#b6f24a"; g.font = "800 34px Arc"; g.fillText("unspool.cc", 26, 76); g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.roundRect(22, 120, 316, 150, 18); g.fill();
+  g.drawImage(camNotes.userData.c, 44, 146, 61, 80); g.fillStyle = "#f4f4ea"; g.font = "700 26px Arc"; g.fillText("Photo · 1 page", 118, 180); g.fillStyle = "#9aa"; g.font = "700 22px Arc"; g.fillText("chem notes", 118, 214);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(22, 320, 316, 14); g.fillStyle = "#b6f24a"; g.fillRect(22, 320, 316 * clamp(k * 1.25), 14);
+  g.fillStyle = "#f4f4ea"; g.font = "800 32px Arc"; if (k > 0.8) { g.fillText("Reels + quizzes", 22, 392); g.fillText("ready ✓", 22, 434); } else { g.fillText("Turning your photo", 22, 392); g.fillText("into reels + quizzes…", 22, 434); }
+  phoneTex.needsUpdate = true; };
+const lphone = new THREE.Group(); { box(0.62, 1.26, 0.06, M("#111", { roughness: 0.3 }), 0, 0, 0, lphone); const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 1.16), new THREE.MeshBasicMaterial({ map: phoneTex })); sc.position.z = 0.035; lphone.add(sc); }
+
+// ---------- the hallway, with Leo's locker ----------
+const hall = mkScene("#cfe0ea"); lights(hall, false);
+const tileTex = canvasTex(256, 256, (g) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? "#e9e6dc" : "#d4cfc0"; g.fillRect(i * 64, j * 64, 64, 64); } }); tileTex.wrapS = tileTex.wrapT = THREE.RepeatWrapping; tileTex.repeat.set(10, 10);
+{ const f = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.4 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; hall.add(f); }
+box(40, 14, 0.2, M("#f1ead8"), 0, 7, -3.6, hall);
+const lockTex = canvasTex(128, 512, (g) => { g.fillStyle = "#2f6db0"; g.fillRect(0, 0, 128, 512); g.fillStyle = "#1a3a60"; for (let i = 0; i < 6; i++) g.fillRect(30, 40 + i * 14, 68, 6); g.fillStyle = "#c9d2da"; g.fillRect(96, 240, 10, 40); g.strokeStyle = "#1d4672"; g.lineWidth = 6; g.strokeRect(0, 0, 128, 512); });
+const lockMat = new THREE.MeshStandardMaterial({ map: lockTex, roughness: 0.5 });
+for (let i = -10; i <= 10; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(1.0, 4.4, 0.6), lockMat); l.position.set(i * 1.02, 2.2, -3.2); l.castShadow = l.receiveShadow = true; hall.add(l); }
+const LEOX = 1.02;
+const plateTex = canvasTex(160, 64, (g) => { g.fillStyle = "#f4f4ea"; g.fillRect(0, 0, 160, 64); g.fillStyle = "#111"; g.font = "800 40px Arc"; g.textAlign = "center"; g.fillText("LEO", 80, 47); });
+{ const p = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.2), new THREE.MeshBasicMaterial({ map: plateTex })); p.position.set(LEOX, 3.2, -2.895); hall.add(p); }
+const slipPage = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.55), new THREE.MeshStandardMaterial({ map: examTex, roughness: 0.9, side: THREE.DoubleSide }));
+
+// ---------- the exam room, next morning: CHEM FINAL on the board, the clock at 7:55 ----------
+const cls = mkScene("#d9dfe3"); lights(cls, true);
+box(40, 0.1, 40, M("#b98a5e"), 0, -0.05, 0, cls); box(40, 14, 0.2, M("#ece4cf"), 0, 7, -6, cls); box(0.2, 14, 40, M("#e3dac2"), -9, 7, 0, cls); box(0.2, 14, 40, M("#e3dac2"), 9, 7, 0, cls);
+for (const z of [-2, 3]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.4), new THREE.MeshBasicMaterial({ color: "#bfe6ff" })); w.position.set(-8.88, 5.2, z); w.rotation.y = Math.PI / 2; cls.add(w); }
+const boardTex = canvasTex(1024, 560, (g) => { g.fillStyle = "#24493a"; g.fillRect(0, 0, 1024, 560); g.strokeStyle = "#8a6a3a"; g.lineWidth = 22; g.strokeRect(0, 0, 1024, 560); g.textAlign = "center";
+  g.fillStyle = "#f4f4ea"; g.font = "800 112px Arc"; g.fillText("CHEM FINAL", 512, 200); g.font = "800 64px Arc"; g.fillText("starts 8:00 AM", 512, 320); g.fillText("phones away", 512, 420); });
+{ const b = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 2.95), new THREE.MeshBasicMaterial({ map: boardTex })); b.position.set(-0.6, 4.95, -5.88); cls.add(b); }
+makeClock(cls, 4.6, 6.0, -5.84, 0.9);
+box(2.2, 4.8, 0.3, M("#8a5a32"), 8.86, 2.4, 1.5, cls).rotation.y = Math.PI / 2;
+const cdesk = (x, z, w = 1.6) => { box(w, 0.1, 0.95, M("#c8a070"), x, 1.5, z, cls); for (const sx of [-w / 2 + 0.09, w / 2 - 0.09]) for (const sz of [-0.38, 0.38]) box(0.07, 1.45, 0.07, M("#555"), x + sx, 0.72, z + sz, cls); };
+const SEATS = [[-3.4, -1.6], [0, -1.6], [3.4, -1.6], [-3.4, 1.8], [0, 1.8], [3.4, 1.8]];
+SEATS.forEach(([x, z]) => cdesk(x, z)); box(2.6, 1.4, 1.0, M("#9a6a44"), 2.2, 0.7, -4.4, cls); // teacher's desk
+const tpapers = []; SEATS.forEach(([x, z], i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.66), examMat); p.rotation.set(-Math.PI / 2, 0, Math.PI + (rnd(i) - 0.5) * 0.3); p.position.set(x, 1.56, z); cls.add(p); tpapers.push(p); });
+const seat = (P, i, ry = Math.PI) => { const [x, z] = SEATS[i]; sit(P, true); put(P, cls, x, z + 0.75, ry); P.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); };
+
+// ---------------- timing: every cut and caption sits on a word of the takes (web/tl.js, written by build-vo.py) ----------------
+const LN = window.TL.lines, LB = (b) => LN.find((l) => l.beat === b);
+const W = (b, i) => { const w = LB(b).words; return w[i < 0 ? w.length + i : i].start; };
+const VEND = window.TL.voice_end, CHOICE_T = VEND + 0.65, SIGN_T = CHOICE_T + 4.8; window.DUR = SIGN_T + 2.6;
+const TITLE_T = LB("cold2").end + 0.55;
+const SH = [["copier", 0], ["chloeCU", W("cold1", 3) - 0.05], ["door", LB("cold2").start - 0.03], ["caught", W("cold2", 4) - 0.06], ["title", TITLE_T],
+  ["lib", LB("lib1").start - 0.1], ["leoCU", W("lib1", 6) - 0.06], ["zoeCU", LB("lib2").start - 0.05], ["two", W("lib2", 3) - 0.06],
+  ["snapA", LB("snap").start - 0.06], ["snapB", W("snap", 8) - 0.06], ["quiz", W("snap", 16) - 0.06], ["nerd", LB("nerd").start - 0.65],
+  ["lab", LB("lab").start - 0.06], ["folder", W("lab", 9) - 0.06], ["leoCU2", W("lab", 13) - 0.06], ["zoeCU2", LB("ofcourse").start - 0.06], ["leave", W("ofcourse", 2) - 0.06],
+  ["hall", LB("hall").start - 0.25], ["chloeCU2", W("hall", 1) - 0.06], ["chloeXCU", W("hall", 8) - 0.06], ["zoeHurt", LB("hall").end - 0.17],
+  ["back", LB("back1").start - 0.12], ["zoeAngry", W("back1", 1) - 0.06], ["wide2", W("back1", 5) - 0.06],
+  ["chloeCU3", LB("back2").start - 0.06], ["locker", W("back2", 5) - 0.06], ["chloeCU4", W("back2", 11) - 0.06],
+  ["ethanCU", LB("back3").start - 0.06], ["zoeXCU", W("back3", 10) - 0.06],
+  ["exam", LB("exam").start - 1.15], ["leoWave", W("exam", 4) - 0.06], ["chloeSmirk", W("exam", 6) - 0.06], ["zoeFinal", W("exam", 10) - 0.06],
+  ["choice", CHOICE_T], ["sign", SIGN_T]];
+const shot = (n) => SH.find((s) => s[0] === n)[1];
+// the snap-a-page beat (rule 0 / rule 4): shutter on "picture", upload, a reel, then the quiz answered right on "quizzes"
+const SNAP = W("snap", 5) + 0.05, REEL_T = W("snap", 11) + 0.05, QUIZ_T = shot("quiz"), DONE_T = W("snap", 19);
+const phoneAt = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14));
+  else if (t < SNAP + 0.3) { drawUpload(0); const { g } = phoneTex.userData; g.fillStyle = `rgba(255,255,255,${1 - (t - SNAP - 0.12) / 0.18})`; g.fillRect(0, 0, 360, 740); phoneTex.needsUpdate = true; }
+  else if (t < REEL_T) drawUpload(clamp((t - SNAP - 0.3) / (REEL_T - SNAP - 0.5)));
+  else if (t < QUIZ_T) drawReels(0.62 * clamp((t - REEL_T) / (QUIZ_T - REEL_T)));
+  else drawQuiz(clamp((t - QUIZ_T) / 0.7), t > DONE_T ? (t - DONE_T) : 0); };
+const COPY_T0 = 0; const copierAt = (t) => { drawGlass(t / 1.3); const n = Math.min(120, 37 + Math.floor((t < 20 ? t : t - 28) * 2.2)); drawPanel(n);
+  const k = (t * 1.1) % 1; outPage.position.set(mix(-0.9, -1.38, ease(k / 0.5)), 0, 0); outStack.scale.y = 0.3 + 0.04 * (Math.floor(t * 1.1) % 6); outStack.position.y = 1.08 + outStack.scale.y / 2; outPage.position.y = 1.09 + outStack.scale.y;
+  cglow.intensity = 6 + 3 * Math.max(0, Math.sin(t / 1.3 * Math.PI * 2)); drawClock(9, 14); };
+// copier room positions: before (cold open) and after Zoe steps in
+const copSet = (later) => { put(CHLOE, cop, 0.45, -1.55); put(ETHAN, cop, -1.25, -1.6); if (later) { put(ZOE, cop, 2.2, -2.5); } else put(ZOE, cop, DOORX, -3.75);
+  faceTo(ZOE, -0.3, -1.6); CHLOE.setFace("smug"); ETHAN.setFace("neutral"); ETHAN.pose({ la: [-1.0, 0.25], ra: [-1.0, -0.25] }); ETHAN.g.add(stack); stack.position.set(0, 1.62, 0.8); stack.rotation.set(0.2, 0, 0); };
+const libSet = () => { sit(LEO, true); put(LEO, lib, -0.75, -0.05, 0.12); sit(ZOE, true); put(ZOE, lib, 0.8, -0.05, -0.28); LEO.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); ZOE.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); };
+const SC = {
+  copier(lt) { const t = lt; copierAt(t); copSet(false); ZOE.g.removeFromParent(); CHLOE.g.rotation.y = -0.45; ETHAN.g.rotation.y = 0.35; CHLOE.pose({ la: [-0.3, 0.5], ra: [0, -0.1] });
+    drift(lt / 1.4, v3(3.6, 6.4, 5.6), v3(3.2, 6.0, 4.9), v3(-0.7, 1.7, -2.5), v3(-0.6, 1.8, -2.5), 42); return cop; },
+  chloeCU(lt) { copierAt(shot("chloeCU") + lt); copSet(false); ZOE.g.removeFromParent(); CHLOE.g.rotation.y = -0.45; ETHAN.g.rotation.y = 0.35; CHLOE.pose({ la: [-0.3, 0.5], ra: [0, -0.1], headTilt: -0.08 });
+    front(CHLOE, mix(2.3, 2.0, ease(lt / 1.8)), 0.25, 0.1, 34, -0.05); return cop; },
+  door(lt) { copierAt(shot("door") + lt); copSet(false); CHLOE.g.removeFromParent(); ETHAN.g.removeFromParent(); ZOE.setFace("shock"); ZOE.pose({ la: [-0.25, 0.15], ra: [-0.25, -0.15] });
+    front(ZOE, mix(3.4, 2.6, ease(lt / 1.4)), 0.1, -0.1, 34, -0.25); return cop; },
+  caught(lt) { copierAt(shot("caught") + lt); copSet(false); const k = ease(lt / 0.25); CHLOE.g.rotation.y = mix(-0.45, 0.85, k); ETHAN.g.rotation.y = mix(0.35, 1.2, k); CHLOE.setFace("shock"); ETHAN.setFace("worried");
+    CHLOE.pose({ la: [-0.5, 0.3], ra: [-0.5, -0.3] }); cam(v3(2.3, 3.25, mix(-0.4, -0.7, ease(lt / 1.2))), v3(-0.45, 2.95, -1.7), 36); return cop; },
+  title(lt) { return SC.caught(1.2); },
+  lib(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("happy"); ZOE.g.add(cards); cards.position.set(-0.7, 1.95, 0.75); cards.rotation.set(-0.3, 0.4, 0); ZOE.pose({ la: [-1.3, -0.1], ra: [-1.15, -0.12] }); drawClock(9, 14);
+    drift(lt / 2.2, v3(0.5, 4.0, 8.4), v3(0.3, 3.8, 7.4), v3(0, 2.6, 0.2), v3(0, 2.6, 0.2), 40); return lib; },
+  leoCU(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("happy"); front(LEO, mix(2.5, 2.2, ease(lt / 2)), 0.25, 0.05, 32); return lib; },
+  zoeCU(lt) { libSet(); ZOE.setFace("grin"); ZOE.g.add(cards); cards.position.set(-0.7, 1.95, 0.75); cards.rotation.set(-0.3, 0.4, 0); ZOE.pose({ la: [-1.3, -0.1], ra: [-1.15, -0.12] }); front(ZOE, mix(2.4, 2.15, ease(lt / 1.2)), -0.2, 0.05, 32); return lib; },
+  two(lt) { libSet(); ZOE.setFace("happy"); LEO.setFace(lt > 0.8 ? "worried" : "happy"); ZOE.pose({ la: [-1.35, -0.45], ra: [-1.15, -0.12], headTurn: -0.3 }); LEO.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12], headTurn: 0.3 });
+    drift(lt / 2.1, v3(0.0, 3.4, 5.2), v3(0.0, 3.3, 4.6), v3(0.05, 2.75, 0), v3(0.05, 2.75, 0), 40); return lib; },
+  snapA(lt) { const t = shot("snapA") + lt; phoneAt(t); sit(LEO, true); put(LEO, lroom, 0, -0.25, 0); LEO.setFace("happy"); LEO.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3] }); LEO.head.rotation.x = 0.15;
+    lroom.add(lphone); lphone.position.set(0.05, 2.2, 0.95); lphone.rotation.set(-0.15, 0, 0);
+    drift(lt / 1.4, v3(0.6, 3.1, 5.6), v3(0.45, 3.0, 5.1), v3(0.05, 2.45, 0.9), v3(0.05, 2.45, 0.9), 40); return lroom; },
+  snapB(lt) { const t = shot("snapB") + lt; phoneAt(t); sit(LEO, true); put(LEO, lroom, 0, -0.25, 0); LEO.setFace("happy"); LEO.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3] }); LEO.head.rotation.x = 0.15;
+    lroom.add(lphone); lphone.position.set(0.05, 2.2, 0.95); lphone.rotation.set(-0.15, 0, 0);
+    drift(lt / 2.4, v3(-0.55, 2.55, 4.5), v3(-0.45, 2.52, 4.25), v3(0.05, 2.22, 0.95), v3(0.05, 2.22, 0.95), 38); return lroom; },
+  quiz(lt) { const t = shot("quiz") + lt; phoneAt(t); sit(LEO, true); put(LEO, lroom, 0, -0.25, 0); LEO.setFace(t > DONE_T ? "grin" : "happy"); LEO.pose({ la: [-1.3, 0.3], ra: [-1.3, -0.3] }); LEO.head.rotation.x = 0.15;
+    lroom.add(lphone); lphone.position.set(0.05, 2.2, 0.95); lphone.rotation.set(-0.15, 0, 0);
+    drift(lt / 1.9, v3(0.6, 2.5, 4.3), v3(0.55, 2.48, 4.1), v3(0.05, 2.22, 0.95), v3(0.05, 2.22, 0.95), 37); return lroom; },
+  nerd(lt) { libSet(); ZOE.setFace("grin"); LEO.setFace("happy"); ZOE.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12], headTilt: 0.12 }); front(ZOE, 2.0, -0.45, 0.1, 32); return lib; },
+  lab(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("neutral"); lib.add(folder); const k = ease(lt / 1.2); folder.position.set(mix(-0.6, 0.0, k), 2.05, 0.7); folder.rotation.set(-0.15, 0, 0.05);
+    LEO.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12] }); LEO.arms[0].rotation.set(-1.4, 0, mix(0.1, -0.35, k)); LEO.arms[1].rotation.set(-1.4, 0, mix(-0.1, -0.5, k));
+    drift(lt / 1.8, v3(0.2, 3.4, 5.0), v3(0.15, 3.3, 4.5), v3(0.05, 2.65, 0.2), v3(0.05, 2.65, 0.2), 40); return lib; },
+  folder(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("happy"); lib.add(folder); folder.position.set(0.0, 2.05, 0.7); folder.rotation.set(-0.15, 0, 0.05);
+    LEO.arms[0].rotation.set(-1.4, 0, -0.35); LEO.arms[1].rotation.set(-1.4, 0, -0.5); ZOE.arms[0].rotation.set(-1.45, 0, 0.45);
+    drift(lt / 1.4, v3(0.25, 2.7, 3.1), v3(0.2, 2.65, 2.8), v3(0.0, 2.25, 0.6), v3(0.0, 2.25, 0.6), 36); return lib; },
+  leoCU2(lt) { libSet(); LEO.setFace("happy"); ZOE.setFace("happy"); lib.add(folder); folder.position.set(0.55, 1.95, 0.55); folder.rotation.set(-0.25, -0.2, 0); front(LEO, mix(2.3, 2.0, ease(lt / 1.6)), 0.15, 0.05, 32); return lib; },
+  zoeCU2(lt) { libSet(); ZOE.setFace("happy"); ZOE.g.add(folder); folder.position.set(-0.25, 1.95, 0.75); folder.rotation.set(-0.2, 0.2, 0); ZOE.pose({ la: [-1.4, 0.4], ra: [-1.15, -0.12] }); front(ZOE, 2.2, -0.15, 0.05, 32); return lib; },
+  leave(lt) { libSet(); sit(LEO, false); const k = clamp(lt / 2.2); put(LEO, lib, mix(-1.4, -3.6, k), 0.0, -Math.PI / 2 + 0.4); walk(LEO, lt); LEO.setFace("happy");
+    ZOE.setFace("grin"); ZOE.g.add(folder); folder.position.set(-0.25, 1.95, 0.75); folder.rotation.set(-0.2, 0.2, 0); ZOE.pose({ la: [-1.4, 0.4], ra: [-2.7, -0.3], headTurn: -0.4 });
+    drift(lt / 2.2, v3(-0.6, 3.6, 6.4), v3(-0.9, 3.5, 6.0), v3(-0.6, 2.5, 0), v3(-0.9, 2.5, 0), 40); return lib; },
+  hall(lt) { const k = ease(lt / 0.8); put(ZOE, hall, mix(3.2, 1.7, k), -1.3, -1.0); if (lt < 0.8) walk(ZOE, lt); ZOE.g.add(folder); folder.position.set(0.0, 1.85, 0.45); folder.rotation.set(0, 0, 0); ZOE.arms.forEach((a) => a.rotation.set(-1.2, 0, 0));
+    ZOE.setFace(lt > 0.6 ? "worried" : "neutral"); put(CHLOE, hall, mix(-0.6, 0.15, ease(lt / 0.5)), -1.3, 1.0); CHLOE.setFace("smug"); CHLOE.pose({ la: [-1.2, 0.8], ra: [-1.2, -0.8] });
+    cam(v3(0.9, 3.5, 6.6 - lt * 0.25), v3(0.9, 2.7, -1.3), 40); return hall; },
+  chloeCU2(lt) { SC.hall(0.9); CHLOE.setFace("smug"); front(CHLOE, mix(2.2, 1.95, ease(lt / 1.5)), -0.3, 0.05, 32); return hall; },
+  chloeXCU(lt) { SC.hall(0.9); CHLOE.setFace("smug"); CHLOE.head.rotation.z = -0.1; front(CHLOE, 1.45, -0.35, -0.25, 32, -0.05); return hall; },
+  zoeHurt(lt) { SC.hall(0.9); ZOE.setFace("sad"); ZOE.head.rotation.x = 0.12; front(ZOE, mix(2.0, 1.8, ease(lt)), 0.35, 0.05, 32); return hall; },
+  back(lt) { copierAt(shot("back") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); CHLOE.setFace("smug"); ETHAN.setFace("neutral"); ZOE.setFace("angry");
+    ZOE.g.removeFromParent(); front(ETHAN, mix(2.3, 2.0, ease(lt / 0.8)), 0.1, 0.0, 32); return cop; },
+  zoeAngry(lt) { copierAt(shot("zoeAngry") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); CHLOE.g.removeFromParent(); ETHAN.g.removeFromParent(); ZOE.setFace("angry"); ZOE.pose({ la: [-0.4, 0.3], ra: [-0.9, -0.5] }); front(ZOE, mix(2.2, 1.9, ease(lt / 1.6)), 0.15, 0.05, 32); return cop; },
+  wide2(lt) { copierAt(shot("wide2") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); ZOE.setFace("angry"); CHLOE.setFace("smug"); ETHAN.setFace("neutral"); ZOE.pose({ la: [-0.6, -0.3], ra: [-0.6, 0.3] });
+    drift(lt / 1.7, v3(3.9, 3.9, -3.35), v3(3.75, 3.85, -3.2), v3(-0.2, 2.7, -1.55), v3(-0.2, 2.7, -1.55), 42); return cop; },
+  chloeCU3(lt) { copierAt(shot("chloeCU3") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); ZOE.g.removeFromParent(); CHLOE.setFace("smug"); CHLOE.pose({ la: [-1.2, 0.8], ra: [-1.2, -0.8] }); front(CHLOE, mix(2.2, 1.9, ease(lt / 1.5)), -0.2, 0.05, 32); return cop; },
+  locker(lt) { const k = clamp(lt / 1.5); hall.add(slipPage); slipPage.position.set(LEOX + 0.02, mix(3.75, 3.9, k), mix(-1.9, -3.05, ease(k))); slipPage.rotation.set(-0.35 * (1 - k), 0, 0.05);
+    cam(v3(LEOX + 0.9, 3.55, -0.5), v3(LEOX, 3.55, -2.9), 40); return hall; },
+  chloeCU4(lt) { copierAt(shot("chloeCU4") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); ZOE.g.removeFromParent(); CHLOE.setFace(lt > 1.3 ? "grin" : "smug"); CHLOE.pose({ la: [-1.2, 0.8], ra: [-1.2, -0.8] }); front(CHLOE, mix(1.9, 1.55, ease(lt / 2)), -0.45, -0.1, 32); return cop; },
+  ethanCU(lt) { copierAt(shot("ethanCU") + lt); copSet(true); faceTo(CHLOE, 2.2, -2.5); faceTo(ETHAN, 2.2, -2.5); const k = ease(lt / 1.2); ETHAN.g.position.x += 0.5 * k; ETHAN.g.position.z -= 0.25 * k; ETHAN.setFace("determined"); stack.removeFromParent(); ZOE.g.removeFromParent(); ETHAN.pose();
+    front(ETHAN, mix(2.2, 1.7, ease(lt / 2.8)), -0.1, -0.45, 34, -0.1); return cop; },
+  zoeXCU(lt) { copierAt(shot("zoeXCU") + lt); copSet(true); CHLOE.g.removeFromParent(); ETHAN.g.removeFromParent(); ZOE.setFace(lt > 0.3 ? "shock" : "worried"); front(ZOE, mix(1.6, 1.25, ease(lt / 1.2)), 0.05, 0, 30); return cop; },
+  exam(lt) { examSet(lt); cam(v3(5.4 - lt * 0.15, 6.2, 8.6), v3(0.2, 2.6, -2.6), 44); return cls; },
+  leoWave(lt) { examSet(2); faceTo(LEO, 0, 2.55); LEO.setFace("happy"); LEO.pose({ la: [-1.15, 0.12], ra: [-2.6 + Math.sin(lt * 14) * 0.15, -0.5], headTurn: 0.2 }); front(LEO, 2.3, -0.1, 0.1, 34); return cls; },
+  chloeSmirk(lt) { examSet(2); faceTo(CHLOE, 0, 2.55); CHLOE.setFace("smug"); CHLOE.pose({ la: [-1.15, 0.12], ra: [-1.15, -0.12], headTilt: 0.1 }); front(CHLOE, mix(2.3, 2.0, ease(lt)), 0.1, 0.05, 32); return cls; },
+  zoeFinal(lt) { examSet(2); ZOE.setFace("worried"); ZOE.head.rotation.x = 0.05; front(ZOE, mix(2.5, 1.35, ease(lt / 2.2)), 0, 0.02, 32); return cls; },
+  choice(lt) { SC.zoeFinal(2.2); ZOE.setFace("worried"); return cls; },
+  sign(lt) { put(ZOE, lib, 0, 2.6, 0); ZOE.setFace("happy"); ZOE.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
+    lib.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 3.95); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
+    cam(v3(0, 3.1, 11.6 - lt * 0.3), v3(0, 3.25, 2.4), 40); return lib; },
+};
+// the exam room: the clock at 7:55 (second hand ticking), students filing in, Mr. Hart with the sealed envelope
+function examSet(lt) { const t = shot("exam") + lt; drawClock(7, 55, Math.floor(t - shot("exam")) + 12);
+  seat(LEO, 0); seat(CHLOE, 2); seat(ZOE, 4); seat(ex3, 3); LEO.setFace("happy"); CHLOE.setFace("smug"); ZOE.setFace("worried");
+  put(HART, cls, -0.3, -3.8, 0.1); HART.setFace("neutral"); HART.pose({ la: [-1.2, 0.1], ra: [-1.2, -0.1] }); HART.g.add(envelope); envelope.position.set(0, 1.75, 0.75); envelope.rotation.set(-0.15, 0, 0);
+  const k = clamp(lt / 2.4); put(ex1, cls, mix(8.2, 4.6, k), 0.2, -Math.PI / 2); walk(ex1, lt); put(ex4, cls, mix(9.6, 6.4, k), 0.9, -Math.PI / 2); walk(ex4, lt + 0.3); ex1.setFace("neutral"); ex4.setFace("happy"); }
+
+// ---------------- overlay ----------------
+const ov = document.getElementById("ov"), glc = document.getElementById("gl");
+const STROKE = "-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000";
+// captions: 1-2 words at a time, big, bold, white, all caps; the key word in yellow (word times from the takes)
+const KEY = new Set(["copier", "final", "tonight", "ten", "quiz", "valedictorian", "picture", "notes", "unspool", "reels", "quizzes", "single", "nerd", "hart", "extra-credit", "thanks",
+  "study", "cute", "way", "sidekick", "ethan", "partner", "him", "copying", "copy", "locker", "done", "anyone", "first", "best", "friend", "five", "minutes", "search", "six", "nobody", "somebody"]);
+const norm = (w) => w.toLowerCase().replace(/[^a-z'\-.]/g, "").replace(/\.$/, "").replace(/'s$/, "");
+const CHUNKS = []; LN.forEach((L) => { let cur = null; L.words.forEach((w, i) => { const txt = w.text.toUpperCase();
+  if (cur && cur.w.length === 1 && !/[.,?!]$/.test(cur.w[0].text) && (cur.w[0].text + txt).length <= 12) cur.w.push(w); else { cur = { w: [w], start: w.start }; CHUNKS.push(cur); } });
+  CHUNKS[CHUNKS.length - 1].lineEnd = L.end; });
+CHUNKS.forEach((c, i) => { c.end = c.lineEnd ? c.lineEnd + 0.15 : Math.min(CHUNKS[i + 1].start, c.w[c.w.length - 1].end + 0.6); });
+const capHtml = (t, name) => { if (["title", "choice", "sign"].includes(name)) return ""; const c = CHUNKS.find((c, i) => t >= c.start - 0.03 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.03, c.end) : c.end)); if (!c) return "";
+  const k = clamp((t - c.start + 0.03) / 0.1); const low = ["snapA", "snapB", "quiz"].includes(name);
+  const toks = c.w.map((w) => { const txt = w.text.toUpperCase().replace(/'/g, "’"); return KEY.has(norm(w.text)) ? `<span style="color:#ffd23f">${txt}</span>` : txt; });
+  return `<div style="position:absolute;left:44px;right:44px;top:${low ? 1035 : 830}px;text-align:center;transform:scale(${0.78 + 0.22 * outBack(k)})"><span style="color:#fff;font:800 74px/1.08 Arc;${STROKE}">${toks.join(" ")}</span></div>`; };
+const tag = (txt, k, bg = "#ffd23f", fg = "#111", top = 150, fs = 34) => `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><span style="background:${bg};color:${fg};font:800 ${fs}px Arc;padding:8px 18px;border-radius:10px;opacity:${clamp(k * 4)};display:inline-block;transform:scale(${0.7 + 0.3 * outBack(k)})">${txt}</span></div>`;
+const toScreen = (obj, dy = 0) => { const p = new THREE.Vector3(); obj.getWorldPosition(p); p.y += dy; p.project(camera); return [Math.round((p.x + 1) / 2 * 720), Math.round((1 - p.y) / 2 * 1280)]; };
+const nameTag = (P, txt, col, k, dy = 1.0) => { const [x, y] = toScreen(P.face, dy); return `<div style="position:absolute;left:${Math.min(640, Math.max(80, x))}px;top:${y}px;transform:translate(-50%,-100%) scale(${0.5 + 0.5 * outBack(k)});opacity:${clamp(k * 3)}"><span style="background:${col};color:#fff;font:800 28px Arc;padding:6px 14px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.35);white-space:nowrap">${txt}</span></div>`; };
+const row = (L, txt, col, k) => `<div style="display:flex;align-items:center;gap:22px;margin:0 0 22px;background:#fff;border-radius:22px;padding:16px 22px;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:${clamp(k * 3)};transform:translateX(${(1 - outBack(k)) * -60}px)">
+  <span style="flex:none;width:76px;height:76px;border-radius:18px;background:${col};color:#fff;font:800 50px/76px Arc;text-align:center">${L}</span><span style="font:800 38px/1.12 Arc;color:#111">${txt}</span></div>`;
+
+window.renderAt = (t) => {
+  let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
+  const [name, t0] = SH[i], lt = t - t0;
+  PEOPLE.forEach((P) => { P.g.removeFromParent(); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.set(0, 0, 0); sit(P, false); P.pose(); P.setFace("neutral"); });
+  [folder, cards, stack, envelope, lphone, sign, slipPage].forEach((o) => o.removeFromParent()); drawClock(10, 10);
+  const scene = SC[name](lt);
+  // lip flap: the character speaking opens their mouth on each word
+  const L = LN.find((l) => t >= l.start && t <= l.end); if (L) { const P = WHO[L.speaker]; const w = L.words.find((w) => t >= w.start && t <= w.end - 0.03); if (P && P.g.parent && w && Math.floor((t - w.start) * 11) % 2 === 0) P.talk(); }
+  const cold = ["copier", "chloeCU", "door", "caught", "back", "zoeAngry", "wide2", "chloeCU3", "chloeCU4", "ethanCU", "zoeXCU"].includes(name);
+  glc.style.filter = name === "title" ? "blur(7px) brightness(.45) saturate(.6)" : name === "choice" ? "blur(9px) brightness(.4) saturate(.5)" : name === "locker" ? "contrast(1.1) saturate(.35) brightness(.9) sepia(.25)"
+    : cold ? "contrast(1.12) saturate(1.05)" : name.startsWith("snap") || name === "quiz" ? "contrast(1.08) saturate(1.1)" : "contrast(1.08) saturate(1.12)";
+  renderer.render(scene, camera);
+  let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)"></div>`;
+  if (name === "copier") { h += tag("9:14 PM", lt / 0.2, "#111", "#fff", 150); h += nameTag(CHLOE, "CHLOE", "#d6578e", (lt - 0.2) / 0.2); h += nameTag(ETHAN, "ETHAN", "#3a3d46", (lt - 0.32) / 0.2); }
+  if (name === "door") h += nameTag(ZOE, "ZOE", "#2f9a5a", (lt - 0.1) / 0.2);
+  if (name === "title") { const k = clamp(lt / 0.2), out = clamp((lt - 1.25) / 0.2);
+    for (let s = 0; s < 6; s++) h += `<div style="position:absolute;left:0;right:0;top:${(s * 211 + lt * 1900) % 1280}px;height:${6 + s * 3}px;background:rgba(255,255,255,${0.08 + 0.04 * s});opacity:${1 - out}"></div>`;
+    h += `<div style="position:absolute;left:0;right:0;top:520px;text-align:center;opacity:${k * (1 - out)};transform:scale(${1.25 - 0.25 * outBack(k)})"><div style="color:#fff;font:800 112px/1 Arc;${STROKE}">12 HOURS</div><div style="color:#ffd23f;font:800 112px/1.1 Arc;${STROKE}">EARLIER</div><div style="margin-top:22px;color:#fff;font:800 38px Arc">⏪</div></div>`; }
+  if (name === "lib") { h += tag("THE LIBRARY · 9:14 AM", lt / 0.2, "#ffd23f", "#111", 150); if (lt > 0.25) { h += nameTag(LEO, "LEO", "#2f62c0", (lt - 0.25) / 0.2); h += nameTag(ZOE, "ZOE", "#2f9a5a", (lt - 0.35) / 0.2); } }
+  if (name === "snapA") h += tag("LAST NIGHT · 11:02 PM", lt / 0.15, "#1b1f3a", "#fff", 290, 30);
+  if (name === "snapA" || name === "snapB" || name === "quiz") { const a = clamp((t - shot("snapA") - 0.1) / 0.2);
+    h += `<div style="position:absolute;left:0;right:0;top:100px;text-align:center;opacity:${a}"><span style="display:inline-block;background:#b6f24a;color:#08110e;font:800 54px Arc;padding:6px 28px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div>
+      <div style="position:absolute;left:0;right:0;top:196px;text-align:center;opacity:${a};color:#fff;font:800 38px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill">take a picture → reels + quizzes</div>`; }
+  if (name === "hall") { h += tag("THE HALLWAY · 2:40 PM", lt / 0.2, "#ffd23f", "#111", 150); if (lt > 0.3) h += nameTag(CHLOE, "CHLOE", "#d6578e", (lt - 0.3) / 0.2); }
+  if (name === "back") { h += tag("BACK TO TONIGHT · 9:16 PM", lt / 0.15, "#111", "#fff", 150); h += nameTag(ETHAN, "ETHAN · LEO’S LAB PARTNER", "#3a3d46", (lt - 0.15) / 0.2, 0.85); }
+  if (name === "locker") h += tag("LEO’S LOCKER", lt / 0.2, "#e6402e", "#fff", 150);
+  if (name === "exam") { h += tag("NEXT MORNING · 7:55 AM", lt / 0.15, "#e6402e", "#fff", 150, 38); if (lt > 0.5) h += nameTag(HART, "MR. HART", "#5d6b7a", (lt - 0.5) / 0.2, 0.9); }
+  h += capHtml(t, name);
+  if (name === "zoeFinal" && t > VEND + 0.05) h += `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 30%,rgba(120,0,0,${0.55 * clamp((t - VEND) / 0.3)}) 100%)"></div>`;
+  if (name === "choice") { const k = (d) => clamp((lt - d) / 0.25);
+    h += `<div style="position:absolute;inset:0;background:rgba(8,10,16,${0.55 * clamp(lt / 0.2)})"></div>`;
+    if (lt < 0.15) h += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.75 * (1 - lt / 0.15)}"></div>`;
+    h += `<div style="position:absolute;left:56px;right:56px;top:190px;text-align:center;transform:scale(${0.75 + 0.25 * outBack(k(0))});opacity:${clamp(k(0) * 3)}"><div style="color:#fff;font:800 86px/1.04 Arc;${STROKE}">WHAT SHOULD</div><div style="color:#ffd23f;font:800 98px/1.1 Arc;${STROKE}">ZOE DO?</div></div>`;
+    h += `<div style="position:absolute;left:60px;right:60px;top:500px">${row("A", "Tell Mr. Hart now", "#2bb673", k(0.35))}${row("B", "Get the copy out of Leo’s locker", "#e6402e", k(0.7))}${row("C", "Your idea", "#2f6fd6", k(1.05))}</div>`;
+    h += `<div style="position:absolute;left:0;right:0;top:1000px;text-align:center;color:#fff;font:800 50px Arc;${STROKE};opacity:${clamp(k(1.5) * 3)};transform:scale(${0.7 + 0.3 * outBack(k(1.5))})">comment below 👇</div>`; }
+  if (name === "sign") h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center;color:#fff;font:800 56px Arc;${STROKE};opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR <span style="color:#ffd23f">PART 2</span></div>`;
+  ov.innerHTML = h;
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 80);
+</script></body></html>
