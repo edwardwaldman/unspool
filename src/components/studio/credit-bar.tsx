@@ -54,6 +54,40 @@ export function CreditBar({ size = "md", recharge = true }: { size?: "md" | "lg"
   const [usageOpen, setUsageOpen] = useState(false);
   const c = usage ? counts(usage) : null;
   const big = size === "lg";
+  // Free accounts (owner's call, Dec 9 2026): today's free reels as the usage sheet shows them, "Free reels today ·
+  // 0 of 3 used", a bar and when they come back, instead of "0 credits left".
+  if (usage && c?.free && !usage.trialing) {
+    const pct = usage.freePerDay ? Math.min(100, Math.round((usage.freeUsedToday / usage.freePerDay) * 100)) : 0;
+    return (
+      <>
+        <div className="rounded-[16px] border border-line bg-surface px-4 py-3" data-testid="credit-bar" data-tour="credit-bar">
+          <button type="button" onClick={() => setUsageOpen(true)} className="block w-full text-left" aria-live="polite" aria-label="See your credit usage" data-testid="credit-usage-open">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[15px] font-semibold text-ink">Free reels today</span>
+              <span className="font-mono text-[15px] tabular-nums text-ink" data-testid="credit-count">
+                {usage.freeUsedToday} of {usage.freePerDay} used
+              </span>
+            </div>
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>
+              <div className="h-full rounded-full bg-thread transition-[width] duration-500" style={{ width: `${pct}%` }} />
+            </div>
+          </button>
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <span className="text-[12.5px] text-muted">
+              One every {usage.freeIntervalMin} minutes, resets at 12:00 AM Eastern{usage.topup ? ` · ${usage.topup} top-up` : ""}
+            </span>
+            {recharge && (
+              <button type="button" onClick={() => setOpen(true)} className="shrink-0 rounded-full bg-thread px-3.5 py-1.5 text-[13px] font-semibold text-paper transition-opacity hover:opacity-90" data-testid="recharge">
+                Recharge
+              </button>
+            )}
+          </div>
+        </div>
+        <RechargePopup open={open} onClose={() => setOpen(false)} />
+        <UsageSheet usage={usage} open={usageOpen} onClose={() => setUsageOpen(false)} onRecharge={() => { setUsageOpen(false); setOpen(true); }} />
+      </>
+    );
+  }
   return (
     <>
       <div className={`flex items-center gap-3 rounded-[16px] border border-line bg-surface ${big ? "px-4 py-2.5" : "px-3.5 py-2.5"}`} data-testid="credit-bar" data-tour="credit-bar">
