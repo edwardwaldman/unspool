@@ -12,7 +12,6 @@ import { SeeAllPlans } from "../billing/plan-picker";
 import { shortDate } from "../billing/usage-meter";
 import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { nextEasternMidnight } from "@/lib/eastern";
-import { LIMITS } from "@/lib/config";
 import { PaywallSheet } from "./paywall-sheet";
 import { track } from "../analytics/track";
 
@@ -23,7 +22,7 @@ const reels = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "reel" : 
 /** The owner's own account has a million credits a week: that reads as "Unlimited", not 1000000. */
 const UNLIMITED = 1_000_000;
 
-function Modal({ label, onClose, children, compact = false }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean }) {
+function Modal({ label, onClose, children, compact = false, closeButton = true }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean; /** The round X (the trial offer has none: "Keep waiting free", a tap outside or Escape close it). */ closeButton?: boolean }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -55,9 +54,11 @@ function Modal({ label, onClose, children, compact = false }: { label: string; o
         transition={{ duration: 0.45, ease, opacity: { duration: 0.3, ease } }}
         data-testid="unlock-sheet"
       >
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
-          <X size={18} strokeWidth={1.5} />
-        </button>
+        {closeButton && (
+          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
+            <X size={18} strokeWidth={1.5} />
+          </button>
+        )}
         {children}
       </motion.div>
     </motion.div>,
@@ -161,17 +162,18 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   // their own document), spells out the trial (card needed, $0 today, the dates, the reminder), and the free wait
   // becomes a small line with a clear "keep waiting" way out.
   return (
-    <Modal label="Watch every reel" onClose={onClose} compact>
-      <h2 className={`mr-10 font-display leading-[1.08] ${usage.trialEligible ? "text-[21px]" : "text-[24px]"}`} data-testid="drip-headline">
-        {usage.trialEligible ? "Unlock the rest of your reels" : locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
-      </h2>
-      {/* With the Ultra card the whole paywall has to fit one phone screen (Dec 9 2026: it ran ~280 pt past an iPhone in
-          Safari), so the locked reels are one line there; the titles list stays for the Plus offer. */}
-      {usage.trialEligible && locked.length > 0 && (
-        <p className="mt-1 flex items-center gap-1.5 text-[13px] text-muted" data-testid="drip-up-next">
-          <Lock size={12} strokeWidth={2.2} className="text-thread" aria-hidden />
-          {locked.length} {locked.length === 1 ? "reel" : "reels"} locked in this document
-        </p>
+    <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible}>
+      {/* The trial offer (owner's call, Dec 9 2026): no X and no "Unlock the rest of your reels"; the heading is what's
+          locked in their own document. "Keep waiting free", a tap outside or Escape close it. */}
+      {usage.trialEligible ? (
+        <h2 className="flex items-center gap-2 font-display text-[21px] leading-[1.1]" data-testid="drip-headline">
+          <Lock size={18} strokeWidth={2.4} className="shrink-0 text-thread" aria-hidden />
+          {locked.length > 0 ? `${locked.length} ${locked.length === 1 ? "reel" : "reels"} locked in this document` : "Unlock the rest of your reels"}
+        </h2>
+      ) : (
+        <h2 className="mr-10 font-display text-[24px] leading-[1.08]" data-testid="drip-headline">
+          {locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
+        </h2>
       )}
       {!usage.trialEligible && upNext.length > 0 && (
         <ul className="mt-3 space-y-1.5" data-testid="drip-up-next">
@@ -203,13 +205,9 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
       >
         {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Start your free trial" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
       </button>
-      {/* The terms, in plain text under the button (owner's call: the button sits right under the list). The free trial's
-          own caps are here too: past them it says "free trial mode doesn't support". */}
-      {usage.trialEligible ? (
-        <p className="mt-1.5 text-center text-[11.5px] leading-snug text-muted">
-          $0 today, then {PLANS[TRIAL.tier].name} {formatCents(PLANS[TRIAL.tier].priceCents)}/week. Card needed, cancel any time. Trial: {TRIAL.maxPages} pages, {TRIAL.maxReels} reels, {LIMITS.trialUploadsPerDay} uploads a day. <SeeAllPlans trialEligible inline />
-        </p>
-      ) : (
+      {/* No terms under the trial button (owner's call, Dec 9 2026): the price after the trial and the card are spelled out on
+          Stripe's page before a card is entered, and the reminder line says they pay $0 if they cancel in time. */}
+      {usage.trialEligible ? null : (
         <>
           <p className="mt-2 text-center text-[12px] leading-snug text-muted">Card needed. Cancel any time in Plan & billing.</p>
           <SeeAllPlans trialEligible={false} />
@@ -218,14 +216,14 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
       {!unlocking && (capped || left > 0) && (
-        <div className="mt-2 flex items-center justify-between gap-3 rounded-[12px] border border-line px-3 py-1.5" data-testid="drip-countdown">
-          <span className="whitespace-nowrap text-[12.5px] text-muted">
-            {capped ? "Free reels in " : "Next free reel in "}
-            <span className="font-mono font-semibold text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-[14px] border border-line px-4 py-2.5" data-testid="drip-countdown">
+          <span className="whitespace-nowrap">
+            <span className="block text-[13px] leading-none text-muted">{capped ? "Free reels in" : "Next free reel in"}</span>
+            <span className="mt-1.5 block font-mono text-[28px] font-bold leading-none tracking-[-0.02em] text-ink" aria-live="off" data-testid={capped ? "reset-countdown" : undefined}>
               {formatCountdown(capped ? resetLeft : left)}
             </span>
           </span>
-          <button type="button" onClick={onClose} className="shrink-0 text-[12.5px] font-semibold text-ink underline underline-offset-4 hover:text-thread" data-testid="keep-waiting">
+          <button type="button" onClick={onClose} className="shrink-0 text-[14px] font-semibold text-ink underline underline-offset-4 hover:text-thread" data-testid="keep-waiting">
             Keep waiting free
           </button>
         </div>
