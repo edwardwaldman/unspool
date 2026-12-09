@@ -295,7 +295,8 @@ const firstSentence = (s) => {
 function stripCta(s) {
   return s
     .replace(/\s*turn your notes into reels at unspool\.cc \(link in bio\)\.?/i, "")
-    .replace(/\s*unspool\.cc \(link in bio\)\.?/i, "")
+    // the whole sentence that ends in the link, not just the link (else "...quizzes at" is left dangling)
+    .replace(/(^|[.!?…]|\p{Extended_Pictographic})\s*[^.!?…\n\p{Extended_Pictographic}]*?unspool\.cc \(link in bio\)\.?/iu, "$1")
     .trim();
 }
 

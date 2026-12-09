@@ -1625,7 +1625,16 @@
     "ok": true
    },
    "posts_count": 1,
-   "results": []
+   "results": [
+    {
+     "platform": "tiktok",
+     "score": 1.744,
+     "url": "https://www.tiktok.com/@unspoolccads/video/7716383910782962957",
+     "at": "2026-12-09T03:50:56.348Z"
+    }
+   ],
+   "avg_score": 1.744,
+   "vs_parent": null
   },
   {
    "id": "first-day-at-unspool--hook-how-one-slip",
