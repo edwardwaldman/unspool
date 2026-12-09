@@ -1,0 +1,288 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "zoe",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica - Playful, Bright, Warm",
+ "model": "eleven_v4",
+ "characters": 289,
+ "made_at": "2026-12-09T01:27:31+00:00",
+ "text": "You're copying the final? Tonight?\n\nSomebody has to. You're getting valedictorian, Leo.\n\nNerd.\n\nOf course. Go study, future valedictorian.\n\nEthan? You're Leo's lab partner. How could you do this to him?\n\nThe final starts in five minutes. If I say something, they search Leo's locker first.",
+ "words": [
+  {
+   "text": "You're",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "copying",
+   "start": 0.24,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.68,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "final?",
+   "start": 0.88,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "Tonight?",
+   "start": 1.68,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "Somebody",
+   "start": 2.8,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "has",
+   "start": 3.28,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "to.",
+   "start": 3.64,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 4.32,
+   "end": 4.4,
+   "type": "word"
+  },
+  {
+   "text": "getting",
+   "start": 4.48,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "valedictorian,",
+   "start": 4.76,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "Leo.",
+   "start": 5.96,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "Nerd.",
+   "start": 6.72,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "Of",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "course.",
+   "start": 7.84,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "Go",
+   "start": 8.64,
+   "end": 8.8,
+   "type": "word"
+  },
+  {
+   "text": "study,",
+   "start": 8.96,
+   "end": 9.44,
+   "type": "word"
+  },
+  {
+   "text": "future",
+   "start": 9.6,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "valedictorian.",
+   "start": 9.84,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "Ethan?",
+   "start": 11.2,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 12.16,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "Leo's",
+   "start": 12.44,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "lab",
+   "start": 12.8,
+   "end": 13.04,
+   "type": "word"
+  },
+  {
+   "text": "partner.",
+   "start": 13.12,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "How",
+   "start": 13.92,
+   "end": 14.0,
+   "type": "word"
+  },
+  {
+   "text": "could",
+   "start": 14.08,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 14.24,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 14.4,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 14.64,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 14.8,
+   "end": 14.88,
+   "type": "word"
+  },
+  {
+   "text": "him?",
+   "start": 14.96,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 15.68,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "final",
+   "start": 15.84,
+   "end": 16.08,
+   "type": "word"
+  },
+  {
+   "text": "starts",
+   "start": 16.16,
+   "end": 16.48,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 16.6,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 16.8,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "minutes.",
+   "start": 17.2,
+   "end": 17.68,
+   "type": "word"
+  },
+  {
+   "text": "If",
+   "start": 17.92,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 18.08,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "say",
+   "start": 18.24,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "something,",
+   "start": 18.48,
+   "end": 19.04,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 19.12,
+   "end": 19.2,
+   "type": "word"
+  },
+  {
+   "text": "search",
+   "start": 19.32,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "Leo's",
+   "start": 19.52,
+   "end": 19.76,
+   "type": "word"
+  },
+  {
+   "text": "locker",
+   "start": 19.84,
+   "end": 20.08,
+   "type": "word"
+  },
+  {
+   "text": "first.",
+   "start": 20.16,
+   "end": 20.96,
+   "type": "word"
+  }
+ ]
+}

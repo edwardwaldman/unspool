@@ -1,0 +1,228 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "chloe",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura - Enthusiast, Quirky Attitude",
+ "model": "eleven_v4",
+ "characters": 194,
+ "made_at": "2026-12-09T01:27:38+00:00",
+ "text": "Nobody checks the copier room after six.\n\nCute. Stay out of my way tomorrow, Zoe. You're just his sidekick.\n\nWe're not just copying it. A copy goes in Leo's locker. When they find it, he's done.",
+ "words": [
+  {
+   "text": "Nobody",
+   "start": 0.0,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "checks",
+   "start": 0.6,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.8,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "copier",
+   "start": 1.0,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "room",
+   "start": 1.36,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "after",
+   "start": 1.6,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "six.",
+   "start": 2.0,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "Cute.",
+   "start": 2.96,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "Stay",
+   "start": 4.0,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 4.24,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 4.36,
+   "end": 4.4,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 4.48,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "way",
+   "start": 4.64,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "tomorrow,",
+   "start": 4.8,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "Zoe.",
+   "start": 5.16,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 5.88,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 6.08,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 6.32,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "sidekick.",
+   "start": 6.48,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "We're",
+   "start": 7.68,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "not",
+   "start": 7.92,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 8.08,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "copying",
+   "start": 8.44,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 8.8,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 9.36,
+   "end": 9.44,
+   "type": "word"
+  },
+  {
+   "text": "copy",
+   "start": 9.6,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 9.84,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 10.04,
+   "end": 10.08,
+   "type": "word"
+  },
+  {
+   "text": "Leo's",
+   "start": 10.16,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "locker.",
+   "start": 10.72,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "When",
+   "start": 11.36,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 11.52,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "find",
+   "start": 11.68,
+   "end": 11.84,
+   "type": "word"
+  },
+  {
+   "text": "it,",
+   "start": 11.92,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "he's",
+   "start": 12.44,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "done.",
+   "start": 13.0,
+   "end": 13.52,
+   "type": "word"
+  }
+ ]
+}
