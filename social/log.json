@@ -271,7 +271,9 @@
      "tiktok",
      "youtube"
     ],
-    "done": {},
+    "done": {
+     "instagram": "MZyfEAdgf0eAEpjD5HpX"
+    },
     "why": "owner 2026-12-09: the wedding cheating story, \"make people even worse\""
    },
    {
@@ -11195,6 +11197,47 @@
    "status": "scheduled",
    "ayrshare_id": "n7N1USFLNuLKKyOcH2iB",
    "created_at": "2026-12-09T22:44:46.633Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-11T02:30:00Z",
+   "video": "speak-now-part-1",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/05478a05117d97aa286829f7253b4b08f1b92579/brand/social/unspool-ad-speak-now-part-1.mp4",
+   "caption": "she kissed his BROTHER 10 minutes before the wedding... then told him YOU were the liar 😡 and he believed her. burst in with the tape or let it happen? A or B 👇 turn your notes into reels at unspool.cc (link in bio) #storytime #drama #wedding #finals #biology #studying",
+   "title": null,
+   "tags": [
+    "storytime",
+    "drama",
+    "wedding",
+    "finals",
+    "biology",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: the wedding cheating story, \"make people even worse\"",
+   "format": "story-series",
+   "series": "speak-now",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "MZyfEAdgf0eAEpjD5HpX",
+   "created_at": "2026-12-09T23:01:37.858Z"
   }
  ],
  "comments": {
@@ -11811,10 +11854,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T08:15:50.222Z",
-   "command": "rank"
-  },
   {
    "at": "2026-12-06T08:16:11.861Z",
    "command": "backfill"
@@ -12609,6 +12648,10 @@
   },
   {
    "at": "2026-12-09T22:44:44.871Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-09T23:01:27.402Z",
    "command": "plan"
   }
  ],
@@ -14467,6 +14510,13 @@
    "platform": "instagram",
    "decision": "The Text Part 5 scheduled on Instagram Thu Dec 10 7:30 pm ET (evening, where the story parts have done best)",
    "why": "owner 2026-12-09 stories-only + angry rule"
+  },
+  {
+   "at": "2026-12-09T23:01:45+00:00",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "Speak Now Part 1 (59.1 s wedding cheating story) scheduled on Instagram Thu Dec 10 9:30 pm ET; queued for Facebook (nightly run) and TikTok/YouTube (once their spam guard lifts Dec 10)",
+   "why": "owner 2026-12-09 wedding story request"
   }
  ],
  "breakouts": [
