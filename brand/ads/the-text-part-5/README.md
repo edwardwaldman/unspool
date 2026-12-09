@@ -1,4 +1,4 @@
-# The Text · Part 5, path B: Jake takes the credit ({{DUR}} s)
+# The Text · Part 5, path B: Jake takes the credit (57.4 s)
 
 **Instagram story ad for Thu Dec 10, 2026.** It follows The Text · Part 4 (`the-text-part-4`), which ends on the poll "A: ask Jake
 what she said / B: take the hoodie and go".
@@ -169,11 +169,39 @@ D=brand/ads/the-text-part-5
 brand/ads/tools/.venv/bin/python $D/gen-take.py ...   # done once per voice; refuses to run again (the takes exist)
 brand/ads/tools/.venv/bin/python $D/build-vo.py       # vo.wav + web/tl.js
 brand/ads/tools/.venv/bin/python $D/mix.py            # mix.wav
-node brand/ads/tools/render-fresh.mjs $D 6 --gl       # frames/ ({{FRAMES}})
+node brand/ads/tools/render-fresh.mjs $D 6 --gl       # frames/ (1723)
 bash brand/ads/tools/encode.sh $D the-text-part-5     # brand/social/unspool-ad-the-text-part-5.mp4 + brand/social/full-frame/ copy
 ```
 
 ## Checks
 
 Run on the final file `brand/social/unspool-ad-the-text-part-5.mp4`:
-{{CHECKS}}
+- **File:** 57.433 s, 720x1280, 30 fps (1723 frames), H.264 + AAC, 9.04 MB (9,039,496 bytes). The full-frame copy is
+  `brand/social/full-frame/unspool-ad-the-text-part-5.mp4` (9,780,321 bytes).
+- **Loudness:** −14.1 LUFS integrated, true peak −2.7 dBFS, LRA 1.7 LU (ffmpeg ebur128 on the encoded mp4; `mix.wav` measured
+  −14.1 LUFS and −3.2 dBFS before the AAC encode).
+- **Frames looked at,** about every 1.5–2 s from 0 to 57.3, plus every shot start, the shutter (36.9–37.1), the upload, the reels
+  and the quiz.
+  - The posted (86% safe-zone) file was checked at 1.0, 10.9, 25.0, 37.0 and 52.5 s.
+- **Fixed after looking:**
+  - You walked out of the grab shot at once and Jake was off-frame, so the shot is now wider and the walk slower. The desk in front
+    of the library table is hidden in library shots.
+  - The poll cards faded in, so frame 0 had no poll; they now show from frame 0. "GO" wrapped onto its own line, and the board text
+    showed through behind PREVIOUSLY.
+  - The announcement on the board ran off both sides of the portrait frame; it is shortened and fitted.
+  - The caption sat on Mr. Hale in the announce shot, and on the notebook in "these are incredible".
+  - The claps shot missed Jake; it is now diagonal from the front corner.
+  - The close-ups of you, Jake and Mia were too tight or sat too low.
+  - The notebook hid Jake's face in Mia's story selfie.
+  - The leaderboard title wrapped, and the +10 sticker covered "JAKE" on the grade card.
+  - The blurred phone in your hand sat under the captions in the phone shots and in the choice shot. You hold no phone there now.
+- **Now:** nothing is clipped or overlapping, and the captions stay clear of every phone.
+- **Transcript of the final audio** (ElevenLabs speech-to-text, scribe_v1, on the encoded mp4's audio): "Most of you said, "Take the hoodie and go." So, you grab it and walk out. No questions. But something crinkles in the pocket, a note from Mia. "Jake said you laughed when I said sorry. You never laughed. You never even answered." Then Mr. Hale announces, "The best bio notes get copied for the whole class, plus 10 points extra credit." You open your bag. Your notebook's gone. You left it on the library table. Thursday, there it is, on Mr. Hale's desk, your name scribbled out, Jake's name on top. "Jake, these are incredible." Thanks. I stayed up all week on these. The whole class claps, even Mia. But here's what Jake doesn't know. Every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. So, on Friday, you crush the bio final, 94. Jake gets 86, plus your 10 points, top of the class. Then Mia posts, "So proud of him." And Jake texts you, "Thanks for the notes, bro." Do you expose him in the group chat or tell Mr. Hale? [music]"
+  - It contains "Unspool" (heard at 37.96–38.36 s), "take a picture of your notes" (picture at 36.84 s) and "reels and quizzes"
+    (39.02–39.90 s), inside the story (rule 0, `says_snap_line: true`).
+  - Every word of both scripts is there. The only differences are punctuation, numerals ("10", "94", "86") and the transcript's
+    quote marks running Mia's note into the next two sentences.
+- **AI label:** a realistic AI voiceover and AI-built 3D animation, so `ai_generated` is true (see `ads-entry.json`). There is no AI
+  video or image generation.
+- **Not done here** (by request): no entry was added to `social/ads.json` (the entry to add is `ads-entry.json`), `social/log.json`
+  is untouched, and nothing is committed.

@@ -264,6 +264,14 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "the-text-part-5",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Only do stories on insta from now on and try to make people as angry as possible\"; follows Instagram Part 4 (votes B 8, A 0)"
+   },
+   {
     "ad": "the-text-part-2-walk",
     "platforms": [
      "instagram"
@@ -14393,6 +14401,12 @@
    "platform": "instagram",
    "decision": "Instagram posts story-series only from now on (the AI-ads and named-ad exceptions removed)",
    "why": "owner 2026-12-09: \"Only do stories on insta from now on ... everything else did horrible\"; story-series median 1,989 views, avg 2.13x over 8 posts; direct-pitch 0.81x, product-demo 0.45x, trend-explainer 0.33x, relatable-rant 0.22x"
+  },
+  {
+   "at": "2026-12-09T22:43:58+00:00",
+   "kind": "schedule",
+   "decision": "The Text Part 5 (57.4 s, rage story: Jake puts his name on your notes) added and queued first for Instagram; the nightly run places it on Thu Dec 10",
+   "why": "owner 2026-12-09 stories-only + angry rule; Instagram had no fresh stories left"
   }
  ],
  "breakouts": [
