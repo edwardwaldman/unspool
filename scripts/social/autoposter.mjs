@@ -1942,6 +1942,10 @@ function trendsCheck() {
   const live = (cur.trends || []).filter((t) => t.is_trend);
   const lines = live.map((t) => `${t.format || t.key}: ${t.youtube_videos} organic Shorts from ${t.channels} channels, median ${fmtViews(t.median_views || 0)} views, newest ${t.newest || "?"}${t.format_kind ? ` · ${t.format_kind}${t.format_kind === "animated" ? " (can become one of our ads)" : " (goes to the filming ideas)"}` : " · not looked at yet"}${prev && !was.has(t.key) ? " · NEW since the last check" : ""}`);
   if (prev) for (const t of (prev.trends || []).filter((x) => x.is_trend && !live.some((y) => y.key === x.key))) lines.push(`${t.format || t.key}: no longer a trend`);
+  // the animated set (`trends --set animated`): the only trends that can become our ads (owner rule, 2026-12-06)
+  const aFiles = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}-animated\.json$/.test(f)).sort() : [];
+  const aCur = aFiles.length ? readJson(path.join(dir, aFiles[aFiles.length - 1]), {}) : null;
+  for (const t of (aCur?.trends || []).filter((x) => x.is_trend)) lines.push(`${t.format || t.key} (animated set, checked ${aCur.checked_on || aFiles[aFiles.length - 1].slice(0, 10)}): ${t.youtube_videos} organic Shorts from ${t.channels} channels, median ${fmtViews(t.median_views || 0)} views, newest ${t.newest || "?"}${t.format_kind ? ` · ${t.format_kind}${t.format_kind === "animated" ? " (can become one of our ads)" : " (goes to the filming ideas)"}` : " · not looked at yet"}`);
   const date = cur.checked_on || files[files.length - 1].slice(0, 10);
   const age = Math.floor(daysAgo(date + "T12:00:00Z"));
   lines.unshift(`Checked ${date}${age >= 1 ? ` (${age} day${age > 1 ? "s" : ""} ago)` : ""}; ${cur.quota_units ? `${cur.quota_units} YouTube API units; ` : ""}${live.length} trends (3+ organic videos from 2+ channels, last 30 days).`);
