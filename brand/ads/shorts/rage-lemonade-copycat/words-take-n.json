@@ -1,0 +1,307 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 329,
+ "made_at": "2026-12-10T04:31:31+00:00",
+ "text": "You guys chose: open the stand.\n\nPia's lemonade stand made three hundred dollars in a week.\n\nThen Wes opened a stand next door. Her recipe. Half the price.\n\nHis mom told everyone Pia copied him.\n\nPia studied anyway: she took a picture of her notes. Unspool turned them into reels and quizzes.\n\nThen Wes asked her for more lemons.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "open",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "the",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "stand.",
+   "start": 1.92,
+   "end": 2.68
+  },
+  {
+   "text": "Pia's",
+   "start": 2.96,
+   "end": 3.28
+  },
+  {
+   "text": "lemonade",
+   "start": 3.32,
+   "end": 3.68
+  },
+  {
+   "text": "stand",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "text": "made",
+   "start": 4.16,
+   "end": 4.4
+  },
+  {
+   "text": "three",
+   "start": 4.56,
+   "end": 4.88
+  },
+  {
+   "text": "hundred",
+   "start": 5.04,
+   "end": 5.36
+  },
+  {
+   "text": "dollars",
+   "start": 5.52,
+   "end": 6.0
+  },
+  {
+   "text": "in",
+   "start": 6.08,
+   "end": 6.12
+  },
+  {
+   "text": "a",
+   "start": 6.16,
+   "end": 6.24
+  },
+  {
+   "text": "week.",
+   "start": 6.32,
+   "end": 6.96
+  },
+  {
+   "text": "Then",
+   "start": 7.2,
+   "end": 7.44
+  },
+  {
+   "text": "Wes",
+   "start": 7.68,
+   "end": 7.92
+  },
+  {
+   "text": "opened",
+   "start": 8.04,
+   "end": 8.16
+  },
+  {
+   "text": "a",
+   "start": 8.24,
+   "end": 8.28
+  },
+  {
+   "text": "stand",
+   "start": 8.32,
+   "end": 8.56
+  },
+  {
+   "text": "next",
+   "start": 8.64,
+   "end": 8.8
+  },
+  {
+   "text": "door.",
+   "start": 8.88,
+   "end": 9.4
+  },
+  {
+   "text": "Her",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "recipe.",
+   "start": 9.76,
+   "end": 10.52
+  },
+  {
+   "text": "Half",
+   "start": 10.72,
+   "end": 10.88
+  },
+  {
+   "text": "the",
+   "start": 10.96,
+   "end": 11.04
+  },
+  {
+   "text": "price.",
+   "start": 11.12,
+   "end": 11.84
+  },
+  {
+   "text": "His",
+   "start": 12.08,
+   "end": 12.24
+  },
+  {
+   "text": "mom",
+   "start": 12.32,
+   "end": 12.48
+  },
+  {
+   "text": "told",
+   "start": 12.56,
+   "end": 12.72
+  },
+  {
+   "text": "everyone",
+   "start": 12.96,
+   "end": 13.44
+  },
+  {
+   "text": "Pia",
+   "start": 13.52,
+   "end": 13.84
+  },
+  {
+   "text": "copied",
+   "start": 13.96,
+   "end": 14.24
+  },
+  {
+   "text": "him.",
+   "start": 14.32,
+   "end": 14.8
+  },
+  {
+   "text": "Pia",
+   "start": 15.04,
+   "end": 15.28
+  },
+  {
+   "text": "studied",
+   "start": 15.36,
+   "end": 15.68
+  },
+  {
+   "text": "anyway:",
+   "start": 15.8,
+   "end": 16.56
+  },
+  {
+   "text": "she",
+   "start": 16.64,
+   "end": 16.72
+  },
+  {
+   "text": "took",
+   "start": 16.76,
+   "end": 16.8
+  },
+  {
+   "text": "a",
+   "start": 16.88,
+   "end": 16.92
+  },
+  {
+   "text": "picture",
+   "start": 16.96,
+   "end": 17.28
+  },
+  {
+   "text": "of",
+   "start": 17.32,
+   "end": 17.36
+  },
+  {
+   "text": "her",
+   "start": 17.44,
+   "end": 17.52
+  },
+  {
+   "text": "notes.",
+   "start": 17.6,
+   "end": 18.08
+  },
+  {
+   "text": "Unspool",
+   "start": 18.48,
+   "end": 19.12
+  },
+  {
+   "text": "turned",
+   "start": 19.24,
+   "end": 19.36
+  },
+  {
+   "text": "them",
+   "start": 19.4,
+   "end": 19.44
+  },
+  {
+   "text": "into",
+   "start": 19.52,
+   "end": 19.76
+  },
+  {
+   "text": "reels",
+   "start": 19.84,
+   "end": 20.24
+  },
+  {
+   "text": "and",
+   "start": 20.32,
+   "end": 20.4
+  },
+  {
+   "text": "quizzes.",
+   "start": 20.48,
+   "end": 21.28
+  },
+  {
+   "text": "Then",
+   "start": 21.52,
+   "end": 21.84
+  },
+  {
+   "text": "Wes",
+   "start": 22.0,
+   "end": 22.24
+  },
+  {
+   "text": "asked",
+   "start": 22.32,
+   "end": 22.56
+  },
+  {
+   "text": "her",
+   "start": 22.64,
+   "end": 22.72
+  },
+  {
+   "text": "for",
+   "start": 22.8,
+   "end": 22.88
+  },
+  {
+   "text": "more",
+   "start": 22.96,
+   "end": 23.04
+  },
+  {
+   "text": "lemons.",
+   "start": 23.12,
+   "end": 23.92
+  }
+ ]
+}
