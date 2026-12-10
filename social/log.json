@@ -10727,8 +10727,72 @@
       "follows": 0
      },
      "baseline": "rolling: our last 10 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-10T18:10:34.147Z",
+     "age_h": 48.2,
+     "metrics": {
+      "views": 285,
+      "watch": 0.1323,
+      "avg_watch_s": 11.27,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 27.934
+     },
+     "score": 1.39,
+     "ratios": {
+      "views": 1.89,
+      "watch": 2.52,
+      "likes": 0.8,
+      "comments": 0.38,
+      "shares": 0,
+      "saves": 2,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 10 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 285,
+    "watch": 0.1323,
+    "avg_watch_s": 11.27,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1,
+    "follows": 0,
+    "reach": 0,
+    "duration_s": 27.934
+   },
+   "stats_age_hours": 48.2,
+   "not_measured": [],
+   "score": 1.39,
+   "score_ratios": {
+    "views": 1.89,
+    "watch": 2.52,
+    "likes": 0.8,
+    "comments": 0.38,
+    "shares": 0,
+    "saves": 2,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 10 posts at 48h",
+    "avg": {
+     "views": 150.6,
+     "watch": 0.05,
+     "likes": 2.5,
+     "comments": 2.6,
+     "shares": 0.3,
+     "saves": 0.5,
+     "follows": 0.2
+    }
+   },
+   "scored_at": "2026-12-10T18:10:34.147Z"
   },
   {
    "plan_date": "2026-12-08",
@@ -14708,7 +14772,32 @@
    "posted_at": "2026-12-10T12:00:00Z",
    "social_id": "18135513193819408",
    "url": "https://www.instagram.com/reel/DgxHHrYzm3s/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T18:10:38.858Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 1071,
+      "watch": 5.248,
+      "avg_watch_s": 5.248,
+      "likes": 4,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "reach": 858
+     },
+     "score": 0.31,
+     "ratios": {
+      "views": 0.35,
+      "watch": 0.67,
+      "likes": 0.13,
+      "comments": 0.09,
+      "shares": 0,
+      "saves": 0.19
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-09",
@@ -16405,7 +16494,35 @@
    "posted_at": "2026-12-10T12:00:00Z",
    "social_id": "7717645046832581901",
    "url": "https://www.tiktok.com/@unspoolccads/video/7717645046832581901",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T18:10:40.831Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 282,
+      "watch": 0.127,
+      "avg_watch_s": 10.79,
+      "likes": 2,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 24.567
+     },
+     "score": 1.039,
+     "ratios": {
+      "views": 1.64,
+      "watch": 1.76,
+      "likes": 0.5,
+      "comments": 1.45,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 16 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -16692,7 +16809,29 @@
    "posted_at": "2026-12-10T12:00:00Z",
    "social_id": "1699340321856935",
    "url": "https://www.facebook.com/reel/1699340321856935",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T18:10:42.037Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 16,
+      "watch": 9.846428571428572,
+      "avg_watch_s": 9.846428571428572,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 15
+     },
+     "score": 0.38,
+     "ratios": {
+      "views": 0.18,
+      "watch": 0.57,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 21 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -16860,9 +16999,12 @@
    "series": "rage-bake-sale",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "eerHgagJ9mj5Uw5kQ2QV",
-   "created_at": "2026-12-10T03:54:21.565Z"
+   "created_at": "2026-12-10T03:54:21.565Z",
+   "deleted_at": "2026-12-10T18:11:29.883Z",
+   "deleted_why": "replan: story-series is weak on facebook (0.36x the account average over its 3 posts in the last 36 h; weak is under 0.7x)",
+   "replaced_by": "XN3YyL6VR542Q6AUU7gC"
   },
   {
    "plan_date": "2026-12-10",
@@ -17810,9 +17952,13 @@
    "series": "rage-dance-solo",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "Y6H5p5ACuk93bxXMa9Df",
-   "created_at": "2026-12-10T14:18:45.300Z"
+   "created_at": "2026-12-10T14:18:45.300Z",
+   "posted_at": "2026-12-10T18:00:00Z",
+   "social_id": "18241941142323600",
+   "url": "https://www.instagram.com/reel/DgxwJfPtXIm/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -18164,6 +18310,48 @@
    "status": "scheduled",
    "ayrshare_id": "8YB72booXV7iIWQ1BAMT",
    "created_at": "2026-12-10T15:13:15.481Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "facebook",
+   "slot": "14:30",
+   "scheduled_for": "2026-12-10T19:30:00Z",
+   "video": "the-text-part-5",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/473b70d513626890931740b1830385c8e9018dac/brand/social/unspool-ad-the-text-part-5.mp4",
+   "caption": "part 5: you took the hoodie and left... then Jake put HIS name on YOUR notes 😤 A: expose him in the group chat · B: tell Mr. Hale. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#school #friendship #relationships #finals #storytime",
+   "title": "part 5: you took the hoodie and left...",
+   "tags": [
+    "school",
+    "friendship",
+    "relationships",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "replan": "story-series is weak on facebook (0.36x the account average over its 3 posts in the last 36 h; weak is under 0.7x); story-series is weak on facebook (0.36x the account average over its 3 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "XN3YyL6VR542Q6AUU7gC",
+   "created_at": "2026-12-10T18:11:29.251Z",
+   "replaces": "eerHgagJ9mj5Uw5kQ2QV"
   }
  ],
  "comments": {
@@ -18780,52 +18968,32 @@
   },
   "2026-12-10": {
    "tiktok": {
-    "followers": 18,
+    "followers": 19,
     "total_views": 18184,
-    "total_likes": 561,
-    "posts": 41
+    "total_likes": 568,
+    "posts": 44
    },
    "instagram": {
-    "followers": 149,
+    "followers": 195,
     "total_views": null,
-    "total_likes": 2151,
-    "posts": 46
+    "total_likes": 2956,
+    "posts": 54
    },
    "youtube": {
-    "followers": 4,
+    "followers": 5,
     "total_views": 9383,
     "total_likes": 68,
-    "posts": 16
+    "posts": 19
    },
    "facebook": {
-    "followers": 0,
-    "total_views": 2067,
+    "followers": 1,
+    "total_views": 2100,
     "total_likes": null,
     "posts": null
    }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T16:47:46.098Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-08T16:47:47.130Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-08T16:47:48.038Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-08T16:47:49.097Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-08T16:47:49.551Z",
-   "command": "reply"
-  },
   {
    "at": "2026-12-08T16:48:01.108Z",
    "command": "reply"
@@ -19605,6 +19773,26 @@
   {
    "at": "2026-12-10T17:37:39.598Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-10T18:10:27.936Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-10T18:10:32.924Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-10T18:10:42.149Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-10T18:11:09.454Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-10T18:11:26.545Z",
+   "command": "replan"
   }
  ],
  "manual_matches": {
@@ -20624,17 +20812,17 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-10T10:06:42.998Z",
-  "tested": 19,
-  "untested": 135,
+  "at": "2026-12-10T18:11:09.459Z",
+  "tested": 21,
+  "untested": 148,
   "top": [
    "the-text-part-2-slap",
    "hypergamy",
    "type-a-topic",
    "the-text-part-3",
+   "the-group-project",
    "the-text-part-1",
-   "oh-you-dont-want-to-read",
-   "the-essay-part-3b"
+   "oh-you-dont-want-to-read"
   ],
   "retired": [
    "pdf-to-reels"
@@ -22082,6 +22270,31 @@
    "kind": "post",
    "decision": "cancelled instagram speak-now-part-1 at 2026-12-11T02:30:00Z",
    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": the 9:30 pm wedding story sat between the 9 and 10 pm follow-up parts; moved to tomorrow, unposted"
+  },
+  {
+   "at": "2026-12-10T18:11:09.462Z",
+   "kind": "ad",
+   "decision": "the-group-project: untested -> top",
+   "why": "score 1.465 over 3 post(s) on instagram+tiktok+facebook; more top slots"
+  },
+  {
+   "at": "2026-12-10T18:11:09.462Z",
+   "kind": "ad",
+   "decision": "the-essay-part-3b: top -> middle",
+   "why": "score 1.067 over 4 post(s) on tiktok+youtube+instagram+facebook; normal rotation"
+  },
+  {
+   "at": "2026-12-10T18:11:09.462Z",
+   "kind": "ad",
+   "decision": "burger-barn: untested -> middle",
+   "why": "score 0.709 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-10T18:11:29.883Z",
+   "kind": "replan",
+   "platform": "facebook",
+   "decision": "facebook 14:30: rage-bake-sale [story-series] swapped for the-text-part-5 [story-series]",
+   "why": "story-series is weak on facebook (0.36x the account average over its 3 posts in the last 36 h; weak is under 0.7x)"
   }
  ],
  "breakouts": [
@@ -22229,7 +22442,9 @@
    "checkpoint": "6h",
    "score": 4.642,
    "views_ratio": 5,
-   "pushed": []
+   "pushed": [
+    "facebook"
+   ]
   }
  ],
  "snapshot_series": [
@@ -22576,6 +22791,35 @@
     "facebook": {
      "followers": 0,
      "total_views": 2067,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-10T18:11:09.340Z",
+   "snap": {
+    "tiktok": {
+     "followers": 19,
+     "total_views": 18184,
+     "total_likes": 568,
+     "posts": 44
+    },
+    "instagram": {
+     "followers": 195,
+     "total_views": null,
+     "total_likes": 2956,
+     "posts": 54
+    },
+    "youtube": {
+     "followers": 5,
+     "total_views": 9383,
+     "total_likes": 68,
+     "posts": 19
+    },
+    "facebook": {
+     "followers": 1,
+     "total_views": 2100,
      "total_likes": null,
      "posts": null
     }
