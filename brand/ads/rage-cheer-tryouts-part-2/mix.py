@@ -1,6 +1,6 @@
 # Original tense bed for "The Note · Part 2" (path A, show Coach the notebook), the mix of the-text-part-5/6 re-timed to this take:
-# D minor drone, a low heartbeat (quicker as it gets worse, silent for the Unspool beat, fastest from the winner post),
-# sub hits + reverse swells on each twist, quick footsteps as you run, a page flip and a thud for the empty notebook, a sob-
+# D minor drone, a low heartbeat (quicker as it gets worse, silent for the Unspool beat, fastest from the torn page),
+# sub hits + reverse swells on each twist, quick footsteps as you run, a page flip and a thud for the empty notebook, a
 # sour chord for Skyler's tears, pops for her video and your squad's comment, a stamp for the D, the shutter on "picture", a reel swipe and a quiz "correct"
 # ding, a bright chime for the 94 and a cheer swell, a paper rustle for the torn page, phone buzz + ding for Skyler's text, a held suspense
 # chord on the choice and a chime on the sign. Every sound sits on a word of the takes (web/tl.js, from build-vo.py).

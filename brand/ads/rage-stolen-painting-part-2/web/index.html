@@ -374,7 +374,7 @@ const drawNotes = (g, w, h) => { const s = w / 256; g.fillStyle = "#fbf8ee"; g.f
 const notesTex = canvasTex(256, 336, drawNotes); const camNotes = canvasTex(264, 346, drawNotes);
 const notesPage = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.13), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 })); notesPage.rotation.set(-Math.PI / 2, 0, 0.08); notesPage.position.set(0.45, 1.575, 1.25); room.add(notesPage);
 const PFOOT = (g) => { g.fillStyle = "rgba(255,255,255,.75)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); g.textAlign = "left"; };
-const REELS = [["THE STARRY NIGHT", "Vincent van Gogh painted it in 1889, from memory, at night."], ["IMPRESSIONISM", "Named after Monet's Impression, Sunrise (1872): light over detail."], ["THE GREAT WAVE", "Hokusai's woodblock print, about 1831. Warm vs cool colors."]];
+const REELS = [["THE STARRY NIGHT", "Vincent van Gogh painted it in 1889: the view from his window."], ["IMPRESSIONISM", "Named after Monet's Impression, Sunrise (1872): light over detail."], ["THE GREAT WAVE", "Hokusai's woodblock print, about 1831. Warm vs cool colors."]];
 const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
   const n = Math.min(2, Math.floor(k * 3)), f = k * 3 - n, slide = n < 2 && f > 0.82 ? ease((f - 0.82) / 0.18) : 0;
   for (let j = 0; j < 2; j++) { const idx = Math.min(2, n + j), y = (j - slide) * 740; if (y > 740) continue; const [hd, body] = REELS[idx];

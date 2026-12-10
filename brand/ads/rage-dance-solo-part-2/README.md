@@ -122,12 +122,13 @@ Unspool turns them into reels and quizzes.
 
 ## Music and sound
 
-`mix.py`, everything synthesised: a D minor drone; a light stage beat under your solo that dies with a tape-stop on "cuts out";
-a heartbeat at 92 → 100 (the texts) → 112 (Maddie cries), silent for the Unspool beat, 96 after the test, 120 from the back row,
-126 on the choice; sub hits with reverse swells on the twists; a fader slide, pops for the texts, the video and the post, a sepia
-shimmer, a sour chord when the team turns, Coach's whistle, the shutter on "picture", the quiz ding, chimes for the 96, sour chords
-on the back row and "again", a buzz and ding for her text; a held suspense chord under the choice and a chime on the sign. No effect
-plays over "Unspool", and the bed dips there. −14 LUFS, 4x-oversampled limiter.
+`mix.py`, everything synthesised (the mix of the-text-part-5/6, re-timed to this take): a D minor drone and a low heartbeat
+that quickens as Maddie turns it around, silent for the Unspool beat, fastest from the back row; a stage beat under your solo that
+cuts dead with a tape-stop on "cuts out", a fader slide, pops for the texts, a video blip, a sepia shimmer for the flashback, sub
+hits with reverse swells on each twist, a sour chord when the team turns on you, the post pop and the "shared" pop, a whistle for
+Coach Lee, the shutter on "picture", a reel swipe and the quiz "correct" ding, a brighter lift after "Unspool", a chime for the 96,
+a sour chord on "again", a buzz and ding for her text; a held suspense chord under the choice and a chime on the sign. No effect
+plays over "Unspool", and the bed dips there. No outside audio, no trend sound. −14 LUFS, 4x-oversampled limiter.
 
 ## Build
 
