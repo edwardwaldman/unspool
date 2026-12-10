@@ -115,7 +115,7 @@ const sphere = (r, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE
 // and the shot list; window.TL (tl.js, from the voice build) says when every word is said. Each shot starts on a word.
 // Sets and people are built lazily, so a fresh page per frame (render-fresh.mjs) only builds what that frame shows.
 const SPEC = window.SPEC, TL = window.TL, LN = TL.lines;
-const VEND = TL.voice_end, POLL_T = VEND + 0.45, DUR_ALL = POLL_T + (SPEC.poll_hold || 3.4); window.DUR = DUR_ALL;
+const VEND = TL.voice_end, POLL_T = VEND + 0.45, DUR_ALL = POLL_T + (SPEC.poll_hold || 3.0); window.DUR = DUR_ALL;
 const PEOPLE = [];
 
 // ---------- looks: build a person from a look (skin, hair, style, shirt, pants, outfit, acc) ----------
