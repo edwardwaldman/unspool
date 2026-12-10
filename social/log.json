@@ -685,7 +685,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "yrl8lIfdatmIUYcQTWAd"
+     "instagram": "q8no4wwd87zuNF8YboYP"
     },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
@@ -12956,9 +12956,11 @@
    "series": "rage-stolen-pitch",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "yrl8lIfdatmIUYcQTWAd",
-   "created_at": "2026-12-10T01:39:49.986Z"
+   "created_at": "2026-12-10T01:39:49.986Z",
+   "deleted_at": "2026-12-10T03:03:09.595Z",
+   "deleted_why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   },
   {
    "plan_date": "2026-12-10",
@@ -13234,6 +13236,45 @@
    "status": "scheduled",
    "ayrshare_id": "N7i1fmy03fgrlhpYnUP2",
    "created_at": "2026-12-10T03:02:06.171Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "07:20",
+   "scheduled_for": "2026-12-10T12:20:00Z",
+   "video": "rage-stolen-pitch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ffddec387ba03380df4eb27bd24184281b321bf6/brand/social/unspool-ad-rage-stolen-pitch.mp4",
+   "caption": "your boss pitched YOUR idea to the whole company... with HIS name on it 😡 he got a bonus. you got coffee duty. A: Email the CEO your drafts · B: Quit and take the idea with you. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #jobs #internship #work #storytime",
+   "title": null,
+   "tags": [
+    "jobs",
+    "internship",
+    "work",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-stolen-pitch",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "q8no4wwd87zuNF8YboYP",
+   "created_at": "2026-12-10T03:03:11.572Z"
   }
  ],
  "comments": {
@@ -13850,14 +13891,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T14:46:57.485Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-06T14:48:05.938Z",
-   "command": "reply"
-  },
   {
    "at": "2026-12-06T14:48:06.754Z",
    "command": "reply"
@@ -14648,6 +14681,14 @@
   },
   {
    "at": "2026-12-10T03:02:03.643Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T03:03:08.562Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T03:03:10.012Z",
    "command": "plan"
   }
  ],
@@ -16700,6 +16741,12 @@
    "at": "2026-12-10T03:02:03.340Z",
    "kind": "post",
    "decision": "cancelled instagram rage-cheer-tryouts at 2026-12-10T04:20:00Z",
+   "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
+  },
+  {
+   "at": "2026-12-10T03:03:09.595Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-stolen-pitch at 2026-12-10T12:40:00Z",
    "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   }
  ],
