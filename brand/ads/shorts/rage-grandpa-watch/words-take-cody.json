@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "cody",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 28,
+ "made_at": "2026-12-10T01:49:43+00:00",
+ "text": "It's just an old watch, bro.",
+ "words": [
+  {
+   "text": "It's",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "just",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "text": "an",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "text": "old",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "text": "watch,",
+   "start": 0.88,
+   "end": 1.28
+  },
+  {
+   "text": "bro.",
+   "start": 1.44,
+   "end": 1.92
+  }
+ ]
+}

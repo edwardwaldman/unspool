@@ -1,0 +1,282 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 289,
+ "made_at": "2026-12-10T01:49:42+00:00",
+ "text": "You guys chose: let Cody hold it.\n\nGrandpa promised you his watch. Cody got it.\n\nTwo days later, it was for sale online.\n\nYou spent the weekend studying: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nThen Cody told Grandpa you were the one who lost it.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "let",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "Cody",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "hold",
+   "start": 2.0,
+   "end": 2.16
+  },
+  {
+   "text": "it.",
+   "start": 2.24,
+   "end": 2.56
+  },
+  {
+   "text": "Grandpa",
+   "start": 2.88,
+   "end": 3.28
+  },
+  {
+   "text": "promised",
+   "start": 3.36,
+   "end": 3.76
+  },
+  {
+   "text": "you",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "text": "his",
+   "start": 4.0,
+   "end": 4.08
+  },
+  {
+   "text": "watch.",
+   "start": 4.16,
+   "end": 4.64
+  },
+  {
+   "text": "Cody",
+   "start": 5.04,
+   "end": 5.36
+  },
+  {
+   "text": "got",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "text": "it.",
+   "start": 5.6,
+   "end": 5.96
+  },
+  {
+   "text": "Two",
+   "start": 6.16,
+   "end": 6.24
+  },
+  {
+   "text": "days",
+   "start": 6.36,
+   "end": 6.48
+  },
+  {
+   "text": "later,",
+   "start": 6.64,
+   "end": 7.12
+  },
+  {
+   "text": "it",
+   "start": 7.16,
+   "end": 7.2
+  },
+  {
+   "text": "was",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "for",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "sale",
+   "start": 7.6,
+   "end": 7.84
+  },
+  {
+   "text": "online.",
+   "start": 8.12,
+   "end": 8.72
+  },
+  {
+   "text": "You",
+   "start": 9.04,
+   "end": 9.12
+  },
+  {
+   "text": "spent",
+   "start": 9.24,
+   "end": 9.36
+  },
+  {
+   "text": "the",
+   "start": 9.4,
+   "end": 9.44
+  },
+  {
+   "text": "weekend",
+   "start": 9.52,
+   "end": 9.84
+  },
+  {
+   "text": "studying:",
+   "start": 9.92,
+   "end": 10.8
+  },
+  {
+   "text": "you",
+   "start": 10.88,
+   "end": 10.96
+  },
+  {
+   "text": "took",
+   "start": 11.04,
+   "end": 11.12
+  },
+  {
+   "text": "a",
+   "start": 11.173,
+   "end": 11.227
+  },
+  {
+   "text": "picture",
+   "start": 11.28,
+   "end": 11.52
+  },
+  {
+   "text": "of",
+   "start": 11.56,
+   "end": 11.6
+  },
+  {
+   "text": "your",
+   "start": 11.68,
+   "end": 11.76
+  },
+  {
+   "text": "notes,",
+   "start": 11.84,
+   "end": 12.24
+  },
+  {
+   "text": "and",
+   "start": 12.36,
+   "end": 12.48
+  },
+  {
+   "text": "Unspool",
+   "start": 12.56,
+   "end": 13.2
+  },
+  {
+   "text": "turned",
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "text": "them",
+   "start": 13.52,
+   "end": 13.6
+  },
+  {
+   "text": "into",
+   "start": 13.72,
+   "end": 13.84
+  },
+  {
+   "text": "reels",
+   "start": 13.92,
+   "end": 14.24
+  },
+  {
+   "text": "and",
+   "start": 14.28,
+   "end": 14.32
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.4,
+   "end": 14.96
+  },
+  {
+   "text": "Then",
+   "start": 15.44,
+   "end": 15.68
+  },
+  {
+   "text": "Cody",
+   "start": 15.92,
+   "end": 16.16
+  },
+  {
+   "text": "told",
+   "start": 16.24,
+   "end": 16.4
+  },
+  {
+   "text": "Grandpa",
+   "start": 16.48,
+   "end": 17.04
+  },
+  {
+   "text": "you",
+   "start": 17.28,
+   "end": 17.44
+  },
+  {
+   "text": "were",
+   "start": 17.52,
+   "end": 17.6
+  },
+  {
+   "text": "the",
+   "start": 17.64,
+   "end": 17.68
+  },
+  {
+   "text": "one",
+   "start": 17.76,
+   "end": 17.84
+  },
+  {
+   "text": "who",
+   "start": 17.92,
+   "end": 18.0
+  },
+  {
+   "text": "lost",
+   "start": 18.08,
+   "end": 18.32
+  },
+  {
+   "text": "it.",
+   "start": 18.4,
+   "end": 18.8
+  }
+ ]
+}
