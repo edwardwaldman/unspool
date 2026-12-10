@@ -1,0 +1,302 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 333,
+ "made_at": "2026-12-10T02:41:51+00:00",
+ "text": "You guys chose: show him your notes.\n\nYour partner just read your closing argument. Word for word.\n\nHe took your pages during the break.\n\nThe judges gave him best attorney.\n\nYou'd prepped for weeks: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nIt comes with a scholarship. He's posting about it.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "show",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "him",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "your",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "notes.",
+   "start": 2.0,
+   "end": 2.76
+  },
+  {
+   "text": "Your",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "partner",
+   "start": 3.2,
+   "end": 3.52
+  },
+  {
+   "text": "just",
+   "start": 3.76,
+   "end": 4.0
+  },
+  {
+   "text": "read",
+   "start": 4.08,
+   "end": 4.24
+  },
+  {
+   "text": "your",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "text": "closing",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "text": "argument.",
+   "start": 4.8,
+   "end": 5.48
+  },
+  {
+   "text": "Word",
+   "start": 5.68,
+   "end": 6.0
+  },
+  {
+   "text": "for",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "word.",
+   "start": 6.48,
+   "end": 7.08
+  },
+  {
+   "text": "He",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "took",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "your",
+   "start": 7.6,
+   "end": 7.68
+  },
+  {
+   "text": "pages",
+   "start": 7.76,
+   "end": 8.16
+  },
+  {
+   "text": "during",
+   "start": 8.28,
+   "end": 8.4
+  },
+  {
+   "text": "the",
+   "start": 8.44,
+   "end": 8.48
+  },
+  {
+   "text": "break.",
+   "start": 8.56,
+   "end": 9.08
+  },
+  {
+   "text": "The",
+   "start": 9.28,
+   "end": 9.36
+  },
+  {
+   "text": "judges",
+   "start": 9.44,
+   "end": 9.76
+  },
+  {
+   "text": "gave",
+   "start": 9.8,
+   "end": 9.92
+  },
+  {
+   "text": "him",
+   "start": 10.0,
+   "end": 10.16
+  },
+  {
+   "text": "best",
+   "start": 10.4,
+   "end": 10.64
+  },
+  {
+   "text": "attorney.",
+   "start": 10.76,
+   "end": 11.44
+  },
+  {
+   "text": "You'd",
+   "start": 11.68,
+   "end": 11.84
+  },
+  {
+   "text": "prepped",
+   "start": 11.92,
+   "end": 12.24
+  },
+  {
+   "text": "for",
+   "start": 12.32,
+   "end": 12.4
+  },
+  {
+   "text": "weeks:",
+   "start": 12.56,
+   "end": 13.36
+  },
+  {
+   "text": "you",
+   "start": 13.4,
+   "end": 13.44
+  },
+  {
+   "text": "took",
+   "start": 13.52,
+   "end": 13.6
+  },
+  {
+   "text": "a",
+   "start": 13.68,
+   "end": 13.72
+  },
+  {
+   "text": "picture",
+   "start": 13.76,
+   "end": 14.0
+  },
+  {
+   "text": "of",
+   "start": 14.08,
+   "end": 14.16
+  },
+  {
+   "text": "your",
+   "start": 14.2,
+   "end": 14.24
+  },
+  {
+   "text": "notes,",
+   "start": 14.32,
+   "end": 14.76
+  },
+  {
+   "text": "and",
+   "start": 14.8,
+   "end": 14.96
+  },
+  {
+   "text": "Unspool",
+   "start": 15.12,
+   "end": 15.76
+  },
+  {
+   "text": "turned",
+   "start": 15.88,
+   "end": 16.0
+  },
+  {
+   "text": "them",
+   "start": 16.04,
+   "end": 16.08
+  },
+  {
+   "text": "into",
+   "start": 16.16,
+   "end": 16.32
+  },
+  {
+   "text": "reels",
+   "start": 16.48,
+   "end": 16.8
+  },
+  {
+   "text": "and",
+   "start": 16.88,
+   "end": 16.96
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.04,
+   "end": 17.72
+  },
+  {
+   "text": "It",
+   "start": 17.92,
+   "end": 18.0
+  },
+  {
+   "text": "comes",
+   "start": 18.08,
+   "end": 18.24
+  },
+  {
+   "text": "with",
+   "start": 18.28,
+   "end": 18.32
+  },
+  {
+   "text": "a",
+   "start": 18.4,
+   "end": 18.44
+  },
+  {
+   "text": "scholarship.",
+   "start": 18.48,
+   "end": 19.28
+  },
+  {
+   "text": "He's",
+   "start": 19.44,
+   "end": 19.6
+  },
+  {
+   "text": "posting",
+   "start": 19.8,
+   "end": 20.0
+  },
+  {
+   "text": "about",
+   "start": 20.12,
+   "end": 20.24
+  },
+  {
+   "text": "it.",
+   "start": 20.32,
+   "end": 20.64
+  }
+ ]
+}
