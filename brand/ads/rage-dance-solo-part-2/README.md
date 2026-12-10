@@ -143,4 +143,14 @@ bash brand/ads/tools/encode.sh $D rage-dance-solo-part-2
 
 ## Checks
 
-@@CHECKS@@
+- **`ffprobe`:** H.264 720x1280, 30 fps, AAC 44.1 kHz, 55.80 s, 6.75 MB (`brand/social/unspool-ad-rage-dance-solo-part-2.mp4`; the
+  full-frame copy is in `brand/social/full-frame/`).
+- **Loudness (ebur128):** −14.1 LUFS integrated, LRA 1.5 LU, true peak −3.0 dBFS (no clipping).
+- **Frames** at 0.0, 0.5, 1, 2, 3 s, every 5 s and the poll (52 s), set beside The Text Part 5's: frame 0 has the compact
+  PREVIOUSLY card in the top third with you and Maddie's faces readable under it; A and B tick on "do both" by 2 s; you are on stage
+  dancing at 3 s; the stage is dark with 🔇 MUSIC CUT at 5 s; the unspool.cc lime chip and "take a picture → reels + quizzes" sit
+  above the phone through the snap beat; the A/B poll is on screen at 52 s; the sign and FOLLOW FOR PART 3 at the end.
+- **Timing:** "You guys chose" at 0.10 s; you walk on stage from 2.02 s and dance from about 3.3 s; "But halfway through" at 4.44 s.
+- **ElevenLabs scribe_v1** transcript of the final mp4 (2026-12-10T13:56:57+00:00, `scribe.json`), says_snap_line **true**:
+
+  > You guys chose do both. So you walk on stage and dance your solo, but halfway through, the music cuts out. Maddie's at the soundboard, smiling. So you show Coach Lee her texts. "Tell Coach she quit, LOL. Solo's yours." Coach scrolls up. Three weeks ago, Maddie sent Jada a video of you rehearsing. "Learn this. She'll never know." She planned it for weeks, but Maddie just starts crying. She faked those. She's failing bio anyway. And the whole team believes her. Then someone posts your music cutting out. "Quitter crashes the showcase." Even Jada shares it. So Coach says, "Team rule, pass Friday's bio test or you're off the team." So every night, you take a picture of your notes and Unspool turns them into reels and quizzes. Friday, you get a 96. Coach keeps you on the team, in the back row, because the captain picks the solos, and Maddie picks Jada again. Then Maddie texts you, "Back row suits you." Do you challenge Maddie to a dance-off or post your rehearsal video? [ding]
