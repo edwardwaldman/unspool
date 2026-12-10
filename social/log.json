@@ -320,9 +320,7 @@
      "tiktok",
      "youtube"
     ],
-    "done": {
-     "instagram": "MZyfEAdgf0eAEpjD5HpX"
-    },
+    "done": {},
     "why": "owner 2026-12-09: the wedding cheating story, \"make people even worse\""
    },
    {
@@ -11294,9 +11292,11 @@
    "series": "speak-now",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "MZyfEAdgf0eAEpjD5HpX",
-   "created_at": "2026-12-09T23:01:37.858Z"
+   "created_at": "2026-12-09T23:01:37.858Z",
+   "deleted_at": "2026-12-10T00:01:20.266Z",
+   "deleted_why": "owner 2026-12-09 \"Make the sound effect a little lower and start with the cheating scene\": re-cut, re-scheduled at the same time"
   },
   {
    "plan_date": "2026-12-09",
@@ -11336,6 +11336,48 @@
    "status": "scheduled",
    "ayrshare_id": "i6VgMNCqAKvojHzznW5N",
    "created_at": "2026-12-10T00:00:39.525Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-11T02:30:00Z",
+   "video": "speak-now-part-1",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4fcb5ad1c51b11ab9297f4afd1a35033ef612005/brand/social/unspool-ad-speak-now-part-1.mp4",
+   "caption": "she kissed his BROTHER 10 minutes before the wedding... then told him YOU were the liar 😡 and he believed her. burst in with the tape or let it happen? A or B 👇 turn your notes into reels at unspool.cc (link in bio) #storytime #drama #wedding #finals #biology #studying",
+   "title": null,
+   "tags": [
+    "storytime",
+    "drama",
+    "wedding",
+    "finals",
+    "biology",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: the wedding cheating story, \"make people even worse\"",
+   "format": "story-series",
+   "series": "speak-now",
+   "utm_source": null,
+   "link": null,
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-10T00:01:21.368Z"
   }
  ],
  "comments": {
@@ -11952,14 +11994,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T08:16:31.476Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-06T08:17:07.832Z",
-   "command": "rank"
-  },
   {
    "at": "2026-12-06T08:17:22.859Z",
    "command": "report"
@@ -12750,6 +12784,14 @@
   },
   {
    "at": "2026-12-10T00:00:37.453Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T00:01:19.616Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T00:01:20.589Z",
    "command": "plan"
   }
  ],
@@ -14636,6 +14678,12 @@
    "platform": "instagram",
    "decision": "added 1 new rage-story short(s) to the library and the Instagram queue: rage-science-fair",
    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
+  },
+  {
+   "at": "2026-12-10T00:01:20.266Z",
+   "kind": "post",
+   "decision": "cancelled instagram speak-now-part-1 at 2026-12-11T02:30:00Z",
+   "why": "owner 2026-12-09 \"Make the sound effect a little lower and start with the cheating scene\": re-cut, re-scheduled at the same time"
   }
  ],
  "breakouts": [
