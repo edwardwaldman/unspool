@@ -1,0 +1,223 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "c",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#1f5fbf",
+   "outfit": "hoodie",
+   "tagcol": "#1f5fbf"
+  },
+  "ray": {
+   "name": "Uncle Ray",
+   "skin": "c",
+   "hair": "#4a4a4a",
+   "style": "short",
+   "shirt": "#c0392b",
+   "outfit": "cardigan",
+   "acc": "cap",
+   "capcol": "#2c2c34",
+   "tagcol": "#c0392b"
+  },
+  "grandma": {
+   "name": "Grandma",
+   "skin": "c",
+   "hair": "#e8e8e8",
+   "style": "white",
+   "shirt": "#8e44ad",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#8e44ad"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: play Uncle Ray."
+  },
+  {
+   "who": "n",
+   "text": "Family game night. Loser does dishes for a month.",
+   "shots": [
+    {
+     "who": [
+      "ray",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "ray": "grin",
+      "you": "happy"
+     },
+     "pose": {
+      "ray": "hold"
+     },
+     "crowd": "laugh",
+     "tag": "FAMILY GAME NIGHT",
+     "names": {
+      "ray": "UNCLE RAY"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "You were winning. Then Uncle Ray's pile of cash doubled.",
+   "shots": [
+    {
+     "who": [
+      "ray"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "ray": "smug"
+     },
+     "pose": {
+      "ray": "hold"
+     },
+     "prop": {
+      "ray": "cash"
+     },
+     "crowd": "none",
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 3,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "ray",
+   "text": "Beginner's luck, kiddo.",
+   "shots": [
+    {
+     "who": [
+      "ray"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "ray": "smug"
+     },
+     "pose": {
+      "ray": "shrug"
+     },
+     "crowd": "laugh"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Grandma said, don't be a sore loser.",
+   "shots": [
+    {
+     "who": [
+      "grandma"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "grandma": "angry"
+     },
+     "pose": {
+      "grandma": "point"
+     },
+     "crowd": "none",
+     "names": {
+      "grandma": "GRANDMA"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Between dishes, you studied: you took a picture of your notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then you saw the extra money in his sleeve.",
+   "shots": [
+    {
+     "who": [
+      "ray"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "ray": "shock"
+     },
+     "pose": {
+      "ray": "hold"
+     },
+     "prop": {
+      "ray": "cash"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-game-night",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Play Uncle Ray",
+  "b": "Watch instead",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: play Uncle Ray.",
+ "title": "Game Night",
+ "hook": "your uncle cheated at family game night... and you got stuck with a month of dishes 😡",
+ "tags": [
+  "family",
+  "game night",
+  "uncles",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Bill",
+ "set": "dinner",
+ "subject": "math",
+ "snapper": "you",
+ "boards": {
+  "dinner": [
+   "FAMILY GAME NIGHT",
+   "LOSER: DISHES ALL MONTH"
+  ]
+ },
+ "key": [
+  "dishes",
+  "ray",
+  "cash",
+  "sleeve",
+  "grandma"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Call him out at the table",
+  "b": "Demand a rematch, no sleeves"
+ }
+}

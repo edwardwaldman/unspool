@@ -1,0 +1,307 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 320,
+ "made_at": "2026-12-10T03:51:58+00:00",
+ "text": "You guys chose: plan my own party.\n\nMy sixteenth birthday. My sister booked her party that same night.\n\nMy parents went to hers. Three friends came to mine.\n\nShe used my cake. Her name on it.\n\nI studied instead. I took a picture of my notes. Unspool turned them into reels and quizzes.\n\nNext day, Mom called me dramatic.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "plan",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "text": "my",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "text": "own",
+   "start": 2.0,
+   "end": 2.16
+  },
+  {
+   "text": "party.",
+   "start": 2.24,
+   "end": 2.72
+  },
+  {
+   "text": "My",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "text": "sixteenth",
+   "start": 3.44,
+   "end": 3.84
+  },
+  {
+   "text": "birthday.",
+   "start": 3.92,
+   "end": 4.48
+  },
+  {
+   "text": "My",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "text": "sister",
+   "start": 5.04,
+   "end": 5.28
+  },
+  {
+   "text": "booked",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "her",
+   "start": 5.68,
+   "end": 5.76
+  },
+  {
+   "text": "party",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "that",
+   "start": 6.2,
+   "end": 6.32
+  },
+  {
+   "text": "same",
+   "start": 6.48,
+   "end": 6.72
+  },
+  {
+   "text": "night.",
+   "start": 6.8,
+   "end": 7.2
+  },
+  {
+   "text": "My",
+   "start": 7.52,
+   "end": 7.68
+  },
+  {
+   "text": "parents",
+   "start": 7.88,
+   "end": 8.08
+  },
+  {
+   "text": "went",
+   "start": 8.16,
+   "end": 8.24
+  },
+  {
+   "text": "to",
+   "start": 8.28,
+   "end": 8.32
+  },
+  {
+   "text": "hers.",
+   "start": 8.4,
+   "end": 8.88
+  },
+  {
+   "text": "Three",
+   "start": 9.2,
+   "end": 9.36
+  },
+  {
+   "text": "friends",
+   "start": 9.44,
+   "end": 9.76
+  },
+  {
+   "text": "came",
+   "start": 9.84,
+   "end": 10.0
+  },
+  {
+   "text": "to",
+   "start": 10.08,
+   "end": 10.12
+  },
+  {
+   "text": "mine.",
+   "start": 10.16,
+   "end": 10.56
+  },
+  {
+   "text": "She",
+   "start": 10.96,
+   "end": 11.12
+  },
+  {
+   "text": "used",
+   "start": 11.2,
+   "end": 11.44
+  },
+  {
+   "text": "my",
+   "start": 11.52,
+   "end": 11.68
+  },
+  {
+   "text": "cake.",
+   "start": 11.76,
+   "end": 12.24
+  },
+  {
+   "text": "Her",
+   "start": 12.4,
+   "end": 12.56
+  },
+  {
+   "text": "name",
+   "start": 12.64,
+   "end": 12.88
+  },
+  {
+   "text": "on",
+   "start": 12.96,
+   "end": 13.04
+  },
+  {
+   "text": "it.",
+   "start": 13.12,
+   "end": 13.28
+  },
+  {
+   "text": "I",
+   "start": 13.6,
+   "end": 13.68
+  },
+  {
+   "text": "studied",
+   "start": 13.84,
+   "end": 14.16
+  },
+  {
+   "text": "instead.",
+   "start": 14.4,
+   "end": 14.8
+  },
+  {
+   "text": "I",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "took",
+   "start": 15.28,
+   "end": 15.36
+  },
+  {
+   "text": "a",
+   "start": 15.413,
+   "end": 15.467
+  },
+  {
+   "text": "picture",
+   "start": 15.52,
+   "end": 15.76
+  },
+  {
+   "text": "of",
+   "start": 15.8,
+   "end": 15.84
+  },
+  {
+   "text": "my",
+   "start": 15.92,
+   "end": 16.0
+  },
+  {
+   "text": "notes.",
+   "start": 16.08,
+   "end": 16.56
+  },
+  {
+   "text": "Unspool",
+   "start": 16.8,
+   "end": 17.44
+  },
+  {
+   "text": "turned",
+   "start": 17.56,
+   "end": 17.68
+  },
+  {
+   "text": "them",
+   "start": 17.72,
+   "end": 17.76
+  },
+  {
+   "text": "into",
+   "start": 17.84,
+   "end": 18.08
+  },
+  {
+   "text": "reels",
+   "start": 18.16,
+   "end": 18.56
+  },
+  {
+   "text": "and",
+   "start": 18.64,
+   "end": 18.72
+  },
+  {
+   "text": "quizzes.",
+   "start": 18.88,
+   "end": 19.44
+  },
+  {
+   "text": "Next",
+   "start": 19.84,
+   "end": 20.08
+  },
+  {
+   "text": "day,",
+   "start": 20.16,
+   "end": 20.64
+  },
+  {
+   "text": "Mom",
+   "start": 20.72,
+   "end": 20.96
+  },
+  {
+   "text": "called",
+   "start": 21.04,
+   "end": 21.2
+  },
+  {
+   "text": "me",
+   "start": 21.28,
+   "end": 21.36
+  },
+  {
+   "text": "dramatic.",
+   "start": 21.4,
+   "end": 22.48
+  }
+ ]
+}

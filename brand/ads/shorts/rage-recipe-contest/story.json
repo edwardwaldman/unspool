@@ -1,0 +1,202 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "b",
+   "hair": "#2a1a12",
+   "style": "bun",
+   "shirt": "#ffffff",
+   "outfit": "apron",
+   "tagcol": "#c0392b"
+  },
+  "drew": {
+   "name": "Drew",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "apron",
+   "tagcol": "#1f5fbf"
+  },
+  "chef": {
+   "name": "Chef Rae",
+   "skin": "d",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#2c2c34",
+   "outfit": "blazer",
+   "inner": "#ffffff",
+   "badge": "true",
+   "tagcol": "#2c2c34"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: enter the cook-off."
+  },
+  {
+   "who": "n",
+   "text": "The judge tasted your soup and spat it out. Pure salt.",
+   "shots": [
+    {
+     "who": [
+      "chef"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "chef": "angry"
+     },
+     "pose": {
+      "chef": "hold"
+     },
+     "prop": {
+      "chef": "paper:SALT"
+     },
+     "crowd": "shock",
+     "tag": "SCHOOL COOK-OFF · FINALS",
+     "names": {
+      "chef": "CHEF RAE · JUDGE"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Drew was at your station two minutes before.",
+   "shots": [
+    {
+     "who": [
+      "drew"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "drew": "smug"
+     },
+     "pose": {
+      "drew": "hold"
+     },
+     "crowd": "none",
+     "names": {
+      "drew": "DREW"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "He won. With your grandma's recipe.",
+   "shots": [
+    {
+     "who": [
+      "chef",
+      "drew"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "chef": "happy",
+      "drew": "grin"
+     },
+     "pose": {
+      "chef": "hold"
+     },
+     "prop": {
+      "chef": "trophy"
+     },
+     "crowd": "clap",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You studied that night: you took a picture of your notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Drew asked if your grandma has more recipes.",
+   "shots": [
+    {
+     "who": [
+      "drew"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "drew": "grin"
+     },
+     "pose": {
+      "drew": "point"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-recipe-contest",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Enter the cook-off",
+  "b": "Just watch",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: enter the cook-off.",
+ "title": "The Cook-Off",
+ "hook": "someone dumped salt in your cook-off soup... then won with YOUR grandma's recipe 😡",
+ "tags": [
+  "cooking",
+  "school",
+  "contest",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "cafeteria",
+ "subject": "chem",
+ "snapper": "you",
+ "boards": {
+  "cafeteria": [
+   "SCHOOL COOK-OFF",
+   "GRAND PRIZE $200"
+  ]
+ },
+ "key": [
+  "salt",
+  "drew",
+  "recipe",
+  "grandma",
+  "soup"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Make him cook it live",
+  "b": "Show the judge grandma's recipe card"
+ }
+}

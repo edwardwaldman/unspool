@@ -1,0 +1,206 @@
+{
+ "cast": {
+  "pia": {
+   "name": "Pia",
+   "skin": "h",
+   "hair": "#151515",
+   "style": "ponytail",
+   "shirt": "#f2c94c",
+   "outfit": "apron",
+   "tagcol": "#c99a1a"
+  },
+  "wes": {
+   "name": "Wes",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#2f8f6a",
+   "outfit": "hoodie",
+   "acc": "cap",
+   "capcol": "#ffffff",
+   "tagcol": "#2f8f6a"
+  },
+  "mom2": {
+   "name": "Wes's Mom",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "long",
+   "shirt": "#8e44ad",
+   "outfit": "blazer",
+   "inner": "#ffffff",
+   "tagcol": "#8e44ad"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: open the stand."
+  },
+  {
+   "who": "n",
+   "text": "Pia's lemonade stand made three hundred dollars in a week.",
+   "shots": [
+    {
+     "who": [
+      "pia"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "pia": "happy"
+     },
+     "pose": {
+      "pia": "hold"
+     },
+     "prop": {
+      "pia": "cash"
+     },
+     "crowd": "happy",
+     "tag": "SUMMER",
+     "names": {
+      "pia": "PIA"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Then Wes opened a stand next door. Her recipe. Half the price.",
+   "shots": [
+    {
+     "who": [
+      "wes"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "wes": "smug"
+     },
+     "pose": {
+      "wes": "hold"
+     },
+     "prop": {
+      "wes": "paper:50¢"
+     },
+     "crowd": "none",
+     "names": {
+      "wes": "WES · NEIGHBOR"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "pia"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "pia": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "His mom told everyone Pia copied him.",
+   "shots": [
+    {
+     "who": [
+      "mom2",
+      "pia"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mom2": "angry",
+      "pia": "hurt"
+     },
+     "pose": {
+      "mom2": "point"
+     },
+     "crowd": "whisper",
+     "names": {
+      "mom2": "WES'S MOM"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Pia studied anyway: she took a picture of her notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Wes asked her for more lemons.",
+   "shots": [
+    {
+     "who": [
+      "wes"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "wes": "grin"
+     },
+     "pose": {
+      "wes": "point"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-lemonade-copycat",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "PIA DO?"
+  ],
+  "a": "Open the stand",
+  "b": "Sell online",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: open the stand.",
+ "title": "The Lemonade Stand",
+ "hook": "Pia's lemonade stand made $300... then the neighbor copied her recipe right next door 😡",
+ "tags": [
+  "business",
+  "neighbors",
+  "summer",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "garden",
+ "subject": "spanish",
+ "snapper": "pia",
+ "boards": {
+  "garden": [
+   "PIA'S LEMONADE",
+   "$1 A CUP"
+  ]
+ },
+ "key": [
+  "lemonade",
+  "wes",
+  "recipe",
+  "price",
+  "lemons"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "PIA DO?"
+  ],
+  "a": "Show everyone her recipe card",
+  "b": "Drop her price to 25 cents"
+ }
+}

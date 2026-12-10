@@ -1,0 +1,202 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "d",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#f2c94c",
+   "outfit": "hoodie",
+   "tagcol": "#c99a1a"
+  },
+  "mrd": {
+   "name": "Mr. Dunn",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "blazer",
+   "inner": "#2c2c34",
+   "glasses": "true",
+   "tagcol": "#2c2c34"
+  },
+  "cole": {
+   "name": "Cole",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "spiky",
+   "shirt": "#c0392b",
+   "outfit": "jersey",
+   "num": "21",
+   "tagcol": "#c0392b"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: use the calculator app."
+  },
+  {
+   "who": "n",
+   "text": "Mr. Dunn took my phone. I was using the calculator.",
+   "shots": [
+    {
+     "who": [
+      "mrd"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "mrd": "angry"
+     },
+     "pose": {
+      "mrd": "holdup"
+     },
+     "prop": {
+      "mrd": "phone"
+     },
+     "crowd": "stare",
+     "tag": "CHEMISTRY · QUIZ",
+     "names": {
+      "mrd": "MR. DUNN"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "mrd",
+   "text": "Detention. Phones are cheating.",
+   "shots": [
+    {
+     "who": [
+      "mrd"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "mrd": "angry"
+     },
+     "pose": {
+      "mrd": "point"
+     },
+     "crowd": "whisper"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Cole texted all class. Mr. Dunn laughed at his jokes.",
+   "shots": [
+    {
+     "who": [
+      "cole"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "cole": "grin"
+     },
+     "pose": {
+      "cole": "hold"
+     },
+     "prop": {
+      "cole": "phone"
+     },
+     "crowd": "laugh",
+     "names": {
+      "cole": "COLE · STAR PLAYER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I studied in detention: I took a picture of my notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then I saw Cole's phone. Quiz answers. From Mr. Dunn.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "text",
+      "time": "2:47",
+      "app": "MESSAGES",
+      "from": "Coach Dunn",
+      "msg": "answers for tmrw: B, D, A, A, C 👍"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "me": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-phone-confiscated",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Use the calculator app",
+  "b": "Borrow a calculator",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: use the calculator app.",
+ "title": "The Phone",
+ "hook": "the teacher took my phone for using the calculator... while his favorite texted all class 😡",
+ "tags": [
+  "school",
+  "phones",
+  "teachers",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Will",
+ "set": "classroom",
+ "subject": "chem",
+ "snapper": "me",
+ "boards": {
+  "classroom": [
+   "CHEM QUIZ",
+   "NO PHONES"
+  ]
+ },
+ "key": [
+  "phone",
+  "calculator",
+  "cole",
+  "answers",
+  "dunn"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Show the principal Cole's texts",
+  "b": "Ask Mr. Dunn about it in front of class"
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "cast": {
+  "asha": {
+   "name": "Asha",
+   "skin": "g",
+   "hair": "#151515",
+   "style": "long",
+   "shirt": "#2f8f6a",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#2f8f6a"
+  },
+  "bianca": {
+   "name": "Bianca",
+   "skin": "a",
+   "hair": "#f0d080",
+   "style": "long",
+   "shirt": "#e84a7a",
+   "outfit": "blazer",
+   "inner": "#ffffff",
+   "tagcol": "#e84a7a"
+  },
+  "lib": {
+   "name": "Mr. Webb",
+   "skin": "e",
+   "hair": "#e8e8e8",
+   "style": "white",
+   "shirt": "#6a4628",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#6a4628"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: book the study room."
+  },
+  {
+   "who": "n",
+   "text": "Asha booked study room B for finals week.",
+   "shots": [
+    {
+     "who": [
+      "asha"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "asha": "happy"
+     },
+     "pose": {
+      "asha": "hold"
+     },
+     "prop": {
+      "asha": "paper:ROOM_B"
+     },
+     "crowd": "none",
+     "tag": "FINALS WEEK",
+     "names": {
+      "asha": "ASHA"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Bianca's group walked in and took it. Threw her stuff in the hall.",
+   "shots": [
+    {
+     "who": [
+      "bianca"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "bianca": "smug"
+     },
+     "pose": {
+      "bianca": "point"
+     },
+     "crowd": "laugh",
+     "names": {
+      "bianca": "BIANCA"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "asha"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "asha": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "lib",
+   "text": "They need it more, dear.",
+   "shots": [
+    {
+     "who": [
+      "lib",
+      "asha"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "lib": "smug",
+      "asha": "hurt"
+     },
+     "pose": {
+      "lib": "shrug"
+     },
+     "crowd": "none",
+     "names": {
+      "lib": "MR. WEBB · LIBRARIAN"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Asha studied on the floor: she took a picture of her notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Bianca's group asked to copy her notes.",
+   "shots": [
+    {
+     "who": [
+      "bianca"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "bianca": "grin"
+     },
+     "pose": {
+      "bianca": "point"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-study-room",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "ASHA DO?"
+  ],
+  "a": "Book the study room",
+  "b": "Study at home",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: book the study room.",
+ "title": "The Study Room",
+ "hook": "Asha booked the study room for finals... and the popular group threw her stuff in the hall 😡",
+ "tags": [
+  "school",
+  "library",
+  "finals",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Bill",
+ "set": "library",
+ "subject": "english",
+ "snapper": "asha",
+ "boards": {
+  "library": [
+   "STUDY ROOM B",
+   "BOOKED: ASHA 3–5 PM"
+  ]
+ },
+ "key": [
+  "room",
+  "bianca",
+  "finals",
+  "notes",
+  "asha"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "ASHA DO?"
+  ],
+  "a": "Show Mr. Webb her booking",
+  "b": "Say no to the notes"
+ }
+}

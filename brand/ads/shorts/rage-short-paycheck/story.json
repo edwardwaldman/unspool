@@ -1,0 +1,171 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "g",
+   "hair": "#151515",
+   "style": "ponytail",
+   "shirt": "#ffffff",
+   "outfit": "blazer",
+   "inner": "#e84a7a",
+   "tagcol": "#e84a7a"
+  },
+  "mgr": {
+   "name": "Mr. Pratt",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "suit",
+   "tie": "#2f8f6a",
+   "tagcol": "#2f8f6a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: work the summer."
+  },
+  {
+   "who": "n",
+   "text": "Your first paycheck. Eighty hours worked. Paid for forty.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "screen": {
+      "kind": "bank",
+      "title": "YOUR PAYCHECK",
+      "from": 960,
+      "to": 480,
+      "line": "Hours paid: 40 of 80",
+      "who": "approved by: Mr. Pratt"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "you": "shock"
+     },
+     "tag": "FIRST JOB · PAYDAY",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Mr. Pratt said you clocked out early. You never did.",
+   "shots": [
+    {
+     "who": [
+      "mgr"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "mgr": "smug"
+     },
+     "pose": {
+      "mgr": "shrug"
+     },
+     "crowd": "none",
+     "names": {
+      "mgr": "MR. PRATT · MANAGER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "mgr",
+   "text": "Read the fine print, kid.",
+   "shots": [
+    {
+     "who": [
+      "mgr"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "mgr": "smug"
+     },
+     "pose": {
+      "mgr": "point"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You still had finals: you took a picture of your notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then you saw the timesheet. His nephew was paid for your shifts.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-short-paycheck",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Work the summer",
+  "b": "Relax all summer",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: work the summer.",
+ "title": "The Paycheck",
+ "hook": "you worked 80 hours at your first job... and your manager paid you for 40 😡",
+ "tags": [
+  "jobs",
+  "first job",
+  "money",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Will",
+ "set": "office",
+ "subject": "spanish",
+ "snapper": "you",
+ "boards": {
+  "office": [
+   "PAYDAY",
+   "FRIDAY"
+  ]
+ },
+ "key": [
+  "paycheck",
+  "eighty",
+  "forty",
+  "pratt",
+  "nephew"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Report him to the labor board",
+  "b": "Quit on the busiest day"
+ }
+}

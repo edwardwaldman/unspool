@@ -393,7 +393,7 @@ let LASTSCENE = null;
 
 window.renderAt = (t) => {
   if (SPEC.prev && t < OPEN) { const sh = SHOTS[0]; resetAll(); phone.removeFromParent(); let scene;     // the PREVIOUSLY card over the first shot, blurred
-    if (sh.type === "snap") scene = snapShot(sh, sh.t, 0); else { const st = stage(sh, 0); (CAM[sh.type] || CAM.two)(sh, 0, st); scene = st.s; }
+    if (sh.type === "snap") scene = snapShot(sh, sh.t + 0.6, 0.6); else { const st = stage(sh, 0.6); (CAM[sh.type] || CAM.two)(sh, 0.6, st); scene = st.s; }
     scene.traverse((o) => { if (o.userData.board) o.visible = false; });              // no board text behind the card text
     glc.style.filter = "contrast(1.08) saturate(1.12) brightness(.85)"; renderer.render(scene, camera); scene.traverse((o) => { if (o.userData.board) o.visible = true; });     // the owner, 2026-12-09: the card sits over the actual first frame, clearly visible
     ov.innerHTML = prevCard(t, OPEN, SPEC.prev) + `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)"></div>`; return; }

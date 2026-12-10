@@ -12,11 +12,19 @@ OLD = 'glc.style.filter = "blur(9px) brightness(.4) saturate(.5)"; renderer.rend
 NEW = 'glc.style.filter = "contrast(1.08) saturate(1.12) brightness(.85)"; renderer.render(scene, camera);\n    ov.innerHTML = prevCard('
 
 
+FIX = [('if (sh.type === "snap") scene = snapShot(sh, sh.t, 0); else { const st = stage(sh, 0); (CAM[sh.type] || CAM.two)(sh, 0, st); scene = st.s; }\n    glc', 'if (sh.type === "snap") scene = snapShot(sh, sh.t + 0.6, 0.6); else { const st = stage(sh, 0.6); (CAM[sh.type] || CAM.two)(sh, 0.6, st); scene = st.s; }\n    scene.traverse((o) => { if (o.userData.board) o.visible = false; });\n    glc'),
+       ('glc.style.filter = "contrast(1.08) saturate(1.12) brightness(.85)"; renderer.render(scene, camera); scene.traverse', 'camera.setViewOffset(720, 1280, 0, -300, 720, 1280); glc.style.filter = "contrast(1.08) saturate(1.12) brightness(.85)"; renderer.render(scene, camera); camera.clearViewOffset(); scene.traverse'),
+       ('b.position.set(0, y, z); s.add(b); };', 'b.position.set(0, y, z); b.userData.board = true; s.add(b); };'),
+       ('if (sh.type === "snap") scene = snapShot(sh, sh.t, 0); else { const st = stage(sh, 0); (CAM[sh.type] || CAM.two)(sh, 0, st); scene = st.s; }\n    scene.traverse', 'if (sh.type === "snap") scene = snapShot(sh, sh.t + 0.6, 0.6); else { const st = stage(sh, 0.6); (CAM[sh.type] || CAM.two)(sh, 0.6, st); scene = st.s; }\n    scene.traverse')]
+
+
 def native(D, st):
     """the opener is in the story take: patch the short's frozen page, re-render only the frames under the card"""
     W = f"{D}/web"; js = open(f"{W}/engine.js").read()
-    if OLD in js: open(f"{W}/engine.js", "w").write(js.replace(OLD, NEW))
-    assert NEW in open(f"{W}/engine.js").read(), "opener branch not found"
+    if OLD in js: js = js.replace(OLD, NEW)
+    for a, b in FIX: js = js.replace(a, b)
+    open(f"{W}/engine.js", "w").write(js)
+    js = open(f"{W}/engine.js").read(); assert 'brightness(.85)"; renderer.render' in js and "stage(sh, 0.6)" in js and "setViewOffset(720, 1280, 0, -300" in js, "opener branch not patched"
     shutil.copy(f"{HERE}/engine/card.js", f"{W}/card.js")
     TL = json.loads(open(f"{W}/tl.js").read().split("=", 1)[1].strip().rstrip(";"))
     n = math.ceil((TL["lines"][1]["start"] - 0.06) * 30) + 1

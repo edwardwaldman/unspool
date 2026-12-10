@@ -1,0 +1,219 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "g",
+   "hair": "#151515",
+   "style": "ponytail",
+   "shirt": "#7fd0ff",
+   "outfit": "hoodie",
+   "tagcol": "#2a6ab0"
+  },
+  "kendall": {
+   "name": "Kendall",
+   "skin": "a",
+   "hair": "#f0d080",
+   "style": "long",
+   "shirt": "#e84a7a",
+   "outfit": "blazer",
+   "inner": "#ffffff",
+   "tagcol": "#e84a7a"
+  },
+  "waiter": {
+   "name": "Waiter",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "apron",
+   "tagcol": "#444444"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: treat your friends."
+  },
+  {
+   "who": "n",
+   "text": "Your friends ordered steak, shakes, and desserts.",
+   "shots": [
+    {
+     "who": [
+      "kendall",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "kendall": "grin",
+      "you": "worried"
+     },
+     "pose": {
+      "kendall": "hold"
+     },
+     "prop": {
+      "kendall": "cake"
+     },
+     "crowd": "laugh",
+     "tag": "FRIDAY · TONY'S DINER",
+     "names": {
+      "kendall": "KENDALL"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "They went to the bathroom. All of them. Never came back.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "screen": {
+      "kind": "chat",
+      "title": "girls night 💅",
+      "sub": "4 members",
+      "msgs": [
+       [
+        "Kendall",
+        "lol she's paying right?? 💀"
+       ],
+       [
+        "Ava",
+        "RUN 🏃‍♀️"
+       ]
+      ],
+      "colors": {
+       "Kendall": "#ff7ab0",
+       "Ava": "#7fd0ff"
+      }
+     },
+     "w": 8,
+     "type": "phone",
+     "face": {
+      "you": "shock"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "The bill: one hundred forty dollars.",
+   "shots": [
+    {
+     "who": [
+      "waiter",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "waiter": "smug",
+      "you": "hurt"
+     },
+     "pose": {
+      "waiter": "hold"
+     },
+     "prop": {
+      "waiter": "paper:$140"
+     },
+     "crowd": "none",
+     "names": {
+      "waiter": "THE WAITER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You studied that night: you took a picture of your notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Monday, Kendall said you owed her gas money.",
+   "shots": [
+    {
+     "who": [
+      "kendall"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "kendall": "smug"
+     },
+     "pose": {
+      "kendall": "shrug"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-diner-bill",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Treat your friends",
+  "b": "Split the bill",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: treat your friends.",
+ "title": "The Bill",
+ "hook": "your friends ordered steak and dessert... then ran and left you with a $140 bill 😡",
+ "tags": [
+  "friendship",
+  "money",
+  "diner",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "dinner",
+ "subject": "spanish",
+ "snapper": "you",
+ "boards": {
+  "dinner": [
+   "TONY'S DINER",
+   "TODAY · STEAK $32"
+  ]
+ },
+ "key": [
+  "steak",
+  "bill",
+  "kendall",
+  "paycheck",
+  "gas"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Post the group chat",
+  "b": "Make them pay you back"
+ }
+}

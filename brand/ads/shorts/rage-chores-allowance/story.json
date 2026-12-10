@@ -1,0 +1,200 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "f",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#c0392b",
+   "outfit": "hoodie",
+   "tagcol": "#c0392b"
+  },
+  "ethan": {
+   "name": "Ethan",
+   "skin": "f",
+   "hair": "#151515",
+   "style": "spiky",
+   "shirt": "#2c2c34",
+   "outfit": "hoodie",
+   "acc": "headphones",
+   "tagcol": "#2c2c34"
+  },
+  "dad": {
+   "name": "Dad",
+   "skin": "f",
+   "hair": "#2a1a12",
+   "style": "short",
+   "shirt": "#6a8a3a",
+   "outfit": "cardigan",
+   "tagcol": "#4a6a2a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: do all the chores."
+  },
+  {
+   "who": "n",
+   "text": "I did every chore for a month. Ethan put his name on the chart.",
+   "shots": [
+    {
+     "who": [
+      "ethan"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "ethan": "smug"
+     },
+     "pose": {
+      "ethan": "hold"
+     },
+     "prop": {
+      "ethan": "paper:CHORE_CHART"
+     },
+     "crowd": "none",
+     "tag": "FAMILY DINNER",
+     "names": {
+      "ethan": "ETHAN · MY BROTHER"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Dad gave him two hundred dollars. Cash.",
+   "shots": [
+    {
+     "who": [
+      "dad",
+      "ethan"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "dad": "happy",
+      "ethan": "grin"
+     },
+     "pose": {
+      "dad": "hold"
+     },
+     "prop": {
+      "dad": "cash"
+     },
+     "crowd": "none",
+     "names": {
+      "dad": "DAD"
+     }
+    }
+   ]
+  },
+  {
+   "who": "dad",
+   "text": "Learn from your brother.",
+   "shots": [
+    {
+     "who": [
+      "dad"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "dad": "smug"
+     },
+     "pose": {
+      "dad": "point"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I studied while doing dishes: I took a picture of my notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Ethan bought headphones. With my money.",
+   "shots": [
+    {
+     "who": [
+      "ethan"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "ethan": "grin"
+     },
+     "pose": {
+      "ethan": "hold"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-chores-allowance",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Do all the chores",
+  "b": "Split them",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: do all the chores.",
+ "title": "The Allowance",
+ "hook": "I did every chore for a month... and my brother got the $200 allowance 😡",
+ "tags": [
+  "family",
+  "siblings",
+  "chores",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Will",
+ "set": "dinner",
+ "subject": "math",
+ "snapper": "me",
+ "boards": {
+  "dinner": [
+   "CHORE CHART",
+   "ETHAN ⭐⭐⭐"
+  ]
+ },
+ "key": [
+  "chore",
+  "ethan",
+  "two",
+  "headphones",
+  "money"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Show Dad my chore photos",
+  "b": "Stop doing chores"
+ }
+}

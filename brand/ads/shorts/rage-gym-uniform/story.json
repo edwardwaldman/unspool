@@ -1,0 +1,196 @@
+{
+ "cast": {
+  "kira": {
+   "name": "Kira",
+   "skin": "d",
+   "hair": "#151515",
+   "style": "ponytail",
+   "shirt": "#c0392b",
+   "outfit": "jersey",
+   "num": "5",
+   "tagcol": "#c0392b"
+  },
+  "brynn": {
+   "name": "Brynn",
+   "skin": "a",
+   "hair": "#f0d080",
+   "style": "long",
+   "shirt": "#1f5fbf",
+   "outfit": "jersey",
+   "num": "8",
+   "tagcol": "#1f5fbf"
+  },
+  "coach": {
+   "name": "Coach Fox",
+   "skin": "b",
+   "hair": "#4a4a4a",
+   "style": "short",
+   "shirt": "#2c2c34",
+   "outfit": "hoodie",
+   "whistle": "true",
+   "tagcol": "#2c2c34"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: change early."
+  },
+  {
+   "who": "n",
+   "text": "Kira's gym uniform vanished from her locker. On test day.",
+   "shots": [
+    {
+     "who": [
+      "kira"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "kira": "shock"
+     },
+     "crowd": "none",
+     "tag": "PE · FITNESS TEST",
+     "names": {
+      "kira": "KIRA"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "coach",
+   "text": "No uniform, no grade. Zero.",
+   "shots": [
+    {
+     "who": [
+      "coach"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "coach": "angry"
+     },
+     "pose": {
+      "coach": "point"
+     },
+     "crowd": "stare",
+     "names": {
+      "coach": "COACH FOX"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Brynn laughed the whole class.",
+   "shots": [
+    {
+     "who": [
+      "brynn"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "brynn": "grin"
+     },
+     "pose": {
+      "brynn": "point"
+     },
+     "crowd": "laugh",
+     "names": {
+      "brynn": "BRYNN"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Kira studied for her other finals: she took a picture of her notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Brynn's bag tipped over. Kira's uniform fell out.",
+   "shots": [
+    {
+     "who": [
+      "brynn"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "brynn": "shock"
+     },
+     "pose": {
+      "brynn": "hold"
+     },
+     "prop": {
+      "brynn": "paper:KIRA"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "kira"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "kira": "angry"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-gym-uniform",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "KIRA DO?"
+  ],
+  "a": "Change early",
+  "b": "Skip warmups",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: change early.",
+ "title": "The Gym Uniform",
+ "hook": "someone hid Kira's gym uniform on test day... and the coach gave her a zero 😡",
+ "tags": [
+  "school",
+  "gym",
+  "PE",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Bill",
+ "set": "gym",
+ "subject": "physics",
+ "snapper": "kira",
+ "boards": {
+  "gym": [
+   "PE · FITNESS TEST",
+   "NO UNIFORM = ZERO"
+  ]
+ },
+ "key": [
+  "uniform",
+  "zero",
+  "brynn",
+  "locker",
+  "kira"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "KIRA DO?"
+  ],
+  "a": "Show Coach Fox right now",
+  "b": "Ask for a retest"
+ }
+}

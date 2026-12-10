@@ -1,0 +1,197 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "b",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#f2a65a",
+   "outfit": "hoodie",
+   "tagcol": "#b5651d"
+  },
+  "mrsg": {
+   "name": "Mrs. Grant",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "bun",
+   "shirt": "#2f8f6a",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#2f8f6a"
+  },
+  "owen": {
+   "name": "Owen",
+   "skin": "c",
+   "hair": "#2a1a12",
+   "style": "spiky",
+   "shirt": "#3a68c8",
+   "outfit": "hoodie",
+   "tagcol": "#3a68c8"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: pay in cash."
+  },
+  {
+   "who": "n",
+   "text": "I handed Mrs. Grant ninety dollars for the trip. In cash.",
+   "shots": [
+    {
+     "who": [
+      "mrsg"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "mrsg": "smug"
+     },
+     "pose": {
+      "mrsg": "hold"
+     },
+     "prop": {
+      "mrsg": "envelope"
+     },
+     "crowd": "none",
+     "tag": "MUSEUM TRIP · FRIDAY",
+     "names": {
+      "mrsg": "MRS. GRANT"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Friday, my name wasn't on the bus list.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "stare"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "She said I never paid. Everyone left without me.",
+   "shots": [
+    {
+     "who": [
+      "mrsg",
+      "me"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mrsg": "angry",
+      "me": "hurt"
+     },
+     "pose": {
+      "mrsg": "point"
+     },
+     "crowd": "whisper"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I spent the day in the library: I took a picture of my notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Monday, Owen found my envelope. In her desk drawer.",
+   "shots": [
+    {
+     "who": [
+      "owen"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "owen": "shock"
+     },
+     "pose": {
+      "owen": "hold"
+     },
+     "prop": {
+      "owen": "envelope"
+     },
+     "crowd": "none",
+     "names": {
+      "owen": "OWEN"
+     }
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 4,
+     "type": "cu",
+     "face": {
+      "me": "angry"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-trip-money",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Pay in cash",
+  "b": "Pay online",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: pay in cash.",
+ "title": "The Trip Money",
+ "hook": "I paid $90 cash for the class trip... and the teacher said I never paid 😡",
+ "tags": [
+  "school",
+  "field trip",
+  "teachers",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Liam",
+ "set": "classroom",
+ "subject": "history",
+ "snapper": "me",
+ "boards": {
+  "classroom": [
+   "MUSEUM TRIP",
+   "PAID: 27 OF 28"
+  ]
+ },
+ "key": [
+  "ninety",
+  "trip",
+  "envelope",
+  "paid",
+  "owen"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Take the envelope to the principal",
+  "b": "Ask her in front of the class"
+ }
+}
