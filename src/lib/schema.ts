@@ -238,6 +238,11 @@ export type ReelScript = Omit<z.infer<typeof ReelScriptSchema>, "beats"> & {
   beats: Beat[];
   /** Written in a language other than English: the quiz line is read without the English "Quick check:" and "or". */
   plain_quiz?: boolean;
+  /**
+   * A short reel (Dec 10 2026): the quiz line reads only the question; the options are on screen, not read out (reading
+   * "A, ...; B, ...; or C, ...?" took 5-8 s of a 20-second reel). Reels voiced before this keep the line their clip says.
+   */
+  quiet_options?: boolean;
   /** Rewritten on its owner's request: that person's version, never handed on to someone else's topic. */
   edited?: boolean;
 };

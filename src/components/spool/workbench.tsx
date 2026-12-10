@@ -474,6 +474,10 @@ function ReelTrack({
   const onPointerMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
+    // The button is no longer held: the release happened somewhere this frame never heard (outside it before the drag
+    // took hold, or on a pop-up that opened on the press). A drag left over like that made the whole stack follow the
+    // mouse up and down, the reel and the next one sliding over each other (owner's video, Dec 10 2026).
+    if (e.pointerType === "mouse" && e.buttons === 0) return endDrag();
     const dy = e.clientY - d.y0;
     if (!d.moved) {
       if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(e.clientX - d.x0)) return;
@@ -485,6 +489,33 @@ function ReelTrack({
     }
     pos.set(rubber(Math.max(index - 1, Math.min(index + 1, d.p0 - (e.clientY - d.y0) / d.h)), last));
   };
+  /** A drag that lost its release: drop it and settle back on the reel on screen. */
+  const endDrag = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d?.moved) glide(latest.current.index);
+  };
+  const endDragRef = useRef(endDrag);
+  useEffect(() => {
+    endDragRef.current = endDrag;
+  });
+  // Any release, anywhere on the page (or the window losing focus), ends a drag that the frame's own handlers missed.
+  useEffect(() => {
+    const end = (e: PointerEvent) => {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId || (frame.current && e.target instanceof Node && frame.current.contains(e.target))) return;
+      endDragRef.current();
+    };
+    const blur = () => drag.current && endDragRef.current();
+    window.addEventListener("pointerup", end, true);
+    window.addEventListener("pointercancel", end, true);
+    window.addEventListener("blur", blur);
+    return () => {
+      window.removeEventListener("pointerup", end, true);
+      window.removeEventListener("pointercancel", end, true);
+      window.removeEventListener("blur", blur);
+    };
+  }, []);
   const onPointerEnd = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;

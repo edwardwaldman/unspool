@@ -40,12 +40,13 @@ export function buildSegments(script: ReelScript): Segment[] {
   // Non-English reels (marked by the writer step) have no English lead-in; older reels keep the line their clip says.
   const english = !script.plain_quiz;
   const lead = english ? "Quick check: " : "";
-  const options = joinOptions(script.quiz.options, english);
+  // A short reel's quiz line is just the question (quiet_options): the options are on screen.
+  const options = script.quiet_options ? "" : joinOptions(script.quiz.options, english);
   segs.push({
     key: "quiz_q",
     kind: "quiz",
-    text: `${lead}${script.quiz.question} ${options}`,
-    speech: `${lead}${stripMarkup(script.quiz.question)} ${options}`,
+    text: `${lead}${script.quiz.question}${options ? ` ${options}` : ""}`,
+    speech: `${lead}${stripMarkup(script.quiz.question)}${options ? ` ${options}` : ""}`,
     visual: { type: "quiz" },
     beatIndex: quizBeat,
   });

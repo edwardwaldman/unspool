@@ -756,22 +756,23 @@ const LEAN_READY = Boolean(LEAN_GUIDE) && LEAN_FLAT_RULES !== FLAT_RULES && !LEA
 if (!LEAN_READY) console.warn("[claude] the lean writer's guide no longer fits SCRIPT_GUIDE: lean_writer is off until it's updated");
 
 /**
- * Reel 1, the free one, is short (owner's call, Dec 9 2026): about 20-25 seconds of voice, the hook and 3-4 dense
- * beats, so a new viewer finishes it and reaches the next (locked) reel within a minute; it also voices sooner. It ran
- * a median 52 s with quiz and outro, and signed-in viewers took a median 93 s from its start to the paywall. Every
- * other reel keeps its length (they're what people pay for). Not sped up: fewer, richer beats.
+ * Every standard reel is short (owner's call, Dec 10 2026: "reels are supposed to be 20 seconds"): about 20 seconds of
+ * voice, the hook and 2-3 one-sentence beats, a quiz read as just its question, a short answer and outro. Asked
+ * politely, the writer still ran 52-86 s (82 words over 5 long beats, a 16 s quiz line), so the beats are also capped in
+ * code (writeReelScript) and the options are no longer read out (quiet_options, segments.ts). Pro and Ultra's longer
+ * reels keep their own length. Not sped up: fewer, richer beats.
  */
-function firstReelGuide(guide: string) {
-  // The first try (Dec 9) still ran 48-72 s: the writer kept 5 body beats and up to 106 words, and the quiz (read out
-  // with its options) and the outro took 20-28 s on their own. So the words are a hard cap, the beats are cut to 5 in
-  // code (writeReelScript), and the quiz and outro get shorter limits too.
+function shortReelGuide(guide: string) {
   return guide
-    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~20–25 seconds when spoken. HARD LIMIT: at most 65 words across all beats, count them (the free first reel: SHORT but rich, never rushed)")
-    .replace("5–8 BODY beats", "3–4 BODY beats, never more (only the strongest: every one teaches a concrete thing)")
+    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~20 seconds when spoken. HARD LIMIT: at most 50 words across all beats, count them before you answer (SHORT but rich, never rushed)")
+    .replace("a beat = one or two short spoken sentences (at most 25 words) + one visual", "a beat = ONE short spoken sentence (at most 14 words) + one visual")
+    .replace("5–8 BODY beats", "2–3 BODY beats, never more (only the strongest: every one teaches a concrete thing)")
+    .replace("A thin section gets fewer (3 at least)", "A thin section gets 2")
     .replace("one multiple-choice question (3 options, at most 4)", "one multiple-choice question (exactly 3 options)")
     .replace("(about 14 words at most: the case and the ask in one sentence)", "(about 9 words at most: the case and the ask in one sentence)")
     .replace("each option is plain text of at most 8 words", "each option is plain text of at most 4 words")
-    .replace("At most 20 words, only what the document and the plan say", "At most 12 words, only what the document and the plan say");
+    .replace("then one short sentence why", "then at most 6 more words why")
+    .replace("At most 20 words, only what the document and the plan say", "At most 10 words, only what the document and the plan say");
 }
 
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
@@ -940,7 +941,7 @@ Covers: ${reel.section}
 ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}
 ${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
 
-${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : input.quick ? guide.replace("~30–45 seconds", "~25–35 seconds (keep it SHORT)").replace("5–8 BODY beats", "4–6 BODY beats, each ONE short punchy sentence,") : guide}
+${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
 ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
@@ -963,7 +964,9 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   const script: ReelScript = lean
     ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema }))
     : await structured({ ...call, schema: ReelScriptSchema });
-  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : index === 1 ? 5 : input.quick ? 7 : 9 })), language);
+  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : 4 })), language);
+  // A short reel's quiz line is only its question (segments.ts): the options are on screen.
+  if (!input.long) out.quiet_options = true;
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
