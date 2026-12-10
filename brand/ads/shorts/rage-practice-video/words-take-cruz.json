@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "cruz",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 25,
+ "made_at": "2026-12-10T05:33:35+00:00",
+ "text": "Some of us actually work.",
+ "words": [
+  {
+   "text": "Some",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "of",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "text": "us",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "actually",
+   "start": 0.8,
+   "end": 1.2
+  },
+  {
+   "text": "work.",
+   "start": 1.28,
+   "end": 2.0
+  }
+ ]
+}
