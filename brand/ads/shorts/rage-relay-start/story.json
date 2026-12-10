@@ -1,0 +1,205 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "g",
+   "hair": "#151515",
+   "style": "ponytail",
+   "shirt": "#2f8f6a",
+   "outfit": "jersey",
+   "num": "3",
+   "pants": "#2f8f6a",
+   "tagcol": "#2f8f6a"
+  },
+  "tasha": {
+   "name": "Tasha",
+   "skin": "b",
+   "hair": "#8a3a1e",
+   "style": "ponytail",
+   "shirt": "#2f8f6a",
+   "outfit": "jersey",
+   "num": "1",
+   "pants": "#2f8f6a",
+   "tagcol": "#c0392b"
+  },
+  "coach": {
+   "name": "Coach Reyes",
+   "skin": "d",
+   "hair": "#2a1a12",
+   "style": "short",
+   "shirt": "#ffffff",
+   "acc": "cap",
+   "capcol": "#2f8f6a",
+   "whistle": "true",
+   "tagcol": "#2a6a4a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Tasha false-started the relay. Our team got disqualified.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "shock",
+     "tag": "REGIONAL FINAL · 4×100",
+     "hit": true
+    },
+    {
+     "who": [
+      "tasha"
+     ],
+     "w": 3,
+     "type": "low",
+     "face": {
+      "tasha": "smug"
+     },
+     "crowd": "none",
+     "names": {
+      "tasha": "TASHA"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Then she told Coach it was me.",
+   "shots": [
+    {
+     "who": [
+      "tasha",
+      "coach"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "tasha": "cry",
+      "coach": "angry"
+     },
+     "pose": {
+      "tasha": "point"
+     },
+     "crowd": "none",
+     "names": {
+      "coach": "COACH REYES"
+     }
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Coach benched me for the season.",
+   "shots": [
+    {
+     "who": [
+      "coach"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "coach": "angry"
+     },
+     "pose": {
+      "coach": "point"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Benched, I studied in the stands: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then my mom sent me her video of the start. It was Tasha.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "video",
+      "title": "relay start 🎥",
+      "views": "Mom · 0:12",
+      "emoji": "🏃‍♀️",
+      "c1": "#2f6a3a",
+      "c2": "#9fd0f0"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "me": "shock"
+     },
+     "flash": true
+    },
+    {
+     "who": [
+      "tasha"
+     ],
+     "w": 9,
+     "type": "cu",
+     "face": {
+      "tasha": "smug"
+     },
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-relay-start",
+ "title": "The False Start",
+ "hook": "she false-started the relay... then told the coach it was ME 😡 our team got disqualified.",
+ "tags": [
+  "track",
+  "sports",
+  "team",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "field",
+ "subject": "physics",
+ "snapper": "me",
+ "boards": {
+  "field": [
+   "4×100 RELAY",
+   "DISQUALIFIED"
+  ]
+ },
+ "key": [
+  "false",
+  "start",
+  "me",
+  "disqualified",
+  "bench",
+  "video",
+  "tasha"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Show Coach the video at practice",
+  "b": "Post it to the team chat"
+ }
+}

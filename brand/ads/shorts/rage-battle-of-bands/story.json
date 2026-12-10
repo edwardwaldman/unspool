@@ -1,0 +1,227 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "c",
+   "hair": "#151515",
+   "style": "spiky",
+   "shirt": "#2c2c34",
+   "outfit": "hoodie",
+   "acc": "headphones",
+   "tagcol": "#2c2c34"
+  },
+  "rhett": {
+   "name": "Rhett",
+   "skin": "b",
+   "hair": "#6a4628",
+   "style": "long",
+   "shirt": "#c0392b",
+   "tagcol": "#c0392b"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "My band kicked me out. The night before Battle of the Bands.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "chat",
+      "title": "STATIC 🎸",
+      "sub": "4 members",
+      "msgs": [
+       [
+        "Rhett",
+        "hey man we're going a different direction"
+       ],
+       [
+        "Rhett",
+        "you're out"
+       ],
+       [
+        "Jules",
+        "sorry 😬"
+       ]
+      ],
+      "colors": {
+       "Rhett": "#ff6a5a",
+       "Jules": "#7fd0ff"
+      }
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "me": "shock"
+     },
+     "tag": "FRIDAY · 11:58 PM",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Then they played my song. And won.",
+   "shots": [
+    {
+     "who": [
+      "rhett"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "rhett": "grin"
+     },
+     "pose": {
+      "rhett": "holdup"
+     },
+     "prop": {
+      "rhett": "mic"
+     },
+     "crowd": "clap",
+     "names": {
+      "rhett": "RHETT · LEAD SINGER"
+     }
+    },
+    {
+     "who": [
+      "rhett"
+     ],
+     "w": 5,
+     "type": "low",
+     "face": {
+      "rhett": "grin"
+     },
+     "pose": {
+      "rhett": "holdup"
+     },
+     "prop": {
+      "rhett": "trophy"
+     },
+     "crowd": "clap",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "rhett",
+   "text": "Wrote this one myself!",
+   "shots": [
+    {
+     "who": [
+      "rhett"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "rhett": "smug"
+     },
+     "pose": {
+      "rhett": "holdup"
+     },
+     "prop": {
+      "rhett": "mic"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "I wrote it in eighth grade.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "me": "angry"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I was home studying: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Now a label wants to sign them. Over my song.",
+   "shots": [
+    {
+     "who": [
+      "rhett"
+     ],
+     "screen": {
+      "kind": "notif",
+      "app": "EMAIL",
+      "from": "Northside Records",
+      "msg": "Loved your winning song. Can we talk about a deal?"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "rhett": "grin"
+     }
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "me": "angry"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-battle-of-bands",
+ "title": "The Band",
+ "hook": "my band kicked me out the night before Battle of the Bands... then played MY song and won 😡",
+ "tags": [
+  "music",
+  "bands",
+  "friendship",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Will",
+ "set": "party",
+ "subject": "physics",
+ "snapper": "me",
+ "boards": {
+  "party": [
+   "BATTLE OF THE BANDS",
+   "WINNER: STATIC"
+  ]
+ },
+ "key": [
+  "kicked",
+  "my",
+  "song",
+  "won",
+  "cole",
+  "credit"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Post my old voice memo of it",
+  "b": "Ask a lawyer about the song"
+ }
+}

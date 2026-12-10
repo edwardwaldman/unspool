@@ -1,0 +1,206 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "c",
+   "hair": "#3a2416",
+   "style": "short",
+   "shirt": "#5a6a8a",
+   "outfit": "hoodie",
+   "tagcol": "#3a4a6a"
+  },
+  "cody": {
+   "name": "Cody",
+   "skin": "c",
+   "hair": "#c89a4a",
+   "style": "spiky",
+   "shirt": "#f0b429",
+   "tagcol": "#c0392b"
+  },
+  "gpa": {
+   "name": "Grandpa",
+   "skin": "c",
+   "hair": "#eeeeee",
+   "style": "white",
+   "shirt": "#8a6a4a",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#6a4a2a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Grandpa promised you his watch. Cody got it.",
+   "shots": [
+    {
+     "who": [
+      "gpa"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "gpa": "happy"
+     },
+     "pose": {
+      "gpa": "hold"
+     },
+     "prop": {
+      "gpa": "keys"
+     },
+     "crowd": "none",
+     "tag": "GRANDPA'S 90TH",
+     "names": {
+      "gpa": "GRANDPA"
+     }
+    },
+    {
+     "who": [
+      "cody"
+     ],
+     "w": 5,
+     "type": "low",
+     "face": {
+      "cody": "smug"
+     },
+     "pose": {
+      "cody": "holdup"
+     },
+     "prop": {
+      "cody": "keys"
+     },
+     "crowd": "none",
+     "names": {
+      "cody": "CODY · YOUR COUSIN"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Two days later, it was for sale online.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "screen": {
+      "kind": "post",
+      "user": "@cody_flips",
+      "caption": "vintage gold watch, works perfect, $900 OBO 💰",
+      "likes": 41,
+      "emoji": "⌚",
+      "art": "",
+      "c1": "#3a2a1a",
+      "c2": "#c89a4a"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "you": "shock"
+     },
+     "flash": true
+    }
+   ]
+  },
+  {
+   "who": "cody",
+   "text": "It's just an old watch, bro.",
+   "shots": [
+    {
+     "who": [
+      "cody"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "cody": "smug"
+     },
+     "pose": {
+      "cody": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You spent the weekend studying: you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Cody told Grandpa you were the one who lost it.",
+   "shots": [
+    {
+     "who": [
+      "cody",
+      "gpa"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "cody": "worried",
+      "gpa": "hurt"
+     },
+     "pose": {
+      "cody": "point"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 9,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-grandpa-watch",
+ "title": "The Watch",
+ "hook": "Grandpa promised YOU his watch... your cousin got it and sold it online two days later 😡",
+ "tags": [
+  "family",
+  "cousins",
+  "grandparents",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Will",
+ "set": "dinner",
+ "subject": "history",
+ "snapper": "you",
+ "boards": {
+  "dinner": [
+   "WELCOME HOME GRANDPA",
+   "90 YEARS"
+  ]
+ },
+ "key": [
+  "watch",
+  "promised",
+  "you",
+  "sold",
+  "online",
+  "cody"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Show Grandpa the listing",
+  "b": "Buy it back and say nothing"
+ }
+}

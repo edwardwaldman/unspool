@@ -1,0 +1,210 @@
+{
+ "cast": {
+  "hana": {
+   "name": "Hana",
+   "skin": "c",
+   "hair": "#151515",
+   "style": "bun",
+   "shirt": "#7fb2a0",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#3a8a6a"
+  },
+  "ryder": {
+   "name": "Ryder",
+   "skin": "b",
+   "hair": "#c89a4a",
+   "style": "spiky",
+   "shirt": "#2c3e50",
+   "outfit": "hoodie",
+   "tagcol": "#c0392b"
+  },
+  "pr": {
+   "name": "Principal Crane",
+   "skin": "b",
+   "hair": "#9a9a9a",
+   "style": "short",
+   "shirt": "#2a2f3a",
+   "outfit": "suit",
+   "tie": "#8a1f2e",
+   "tagcol": "#2a2f3a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Someone painted the principal's parking spot pink. He suspended Hana.",
+   "shots": [
+    {
+     "who": [
+      "pr"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "pr": "angry"
+     },
+     "pose": {
+      "pr": "point"
+     },
+     "crowd": "stare",
+     "tag": "MONDAY · 7:50 AM",
+     "names": {
+      "pr": "PRINCIPAL CRANE"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "hana"
+     ],
+     "w": 8,
+     "type": "cu",
+     "face": {
+      "hana": "shock"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "names": {
+      "hana": "HANA"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "She asked him to check the camera.",
+   "shots": [
+    {
+     "who": [
+      "hana",
+      "pr"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "hana": "worried",
+      "pr": "angry"
+     },
+     "pose": {
+      "hana": "point"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "pr",
+   "text": "I don't need a camera.",
+   "shots": [
+    {
+     "who": [
+      "pr"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "pr": "angry"
+     },
+     "pose": {
+      "pr": "point"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Ryder bragged about it at lunch. Everyone heard.",
+   "shots": [
+    {
+     "who": [
+      "ryder"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "ryder": "grin"
+     },
+     "crowd": "laugh",
+     "set": "cafeteria",
+     "names": {
+      "ryder": "RYDER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Suspended at home, Hana took a picture of her notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Ryder just got student of the month.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "board": [
+      "STUDENT OF THE MONTH",
+      "RYDER"
+     ],
+     "crowd": "clap"
+    },
+    {
+     "who": [
+      "hana"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "hana": "angry"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-parking-spot",
+ "title": "The Parking Spot",
+ "hook": "someone painted the principal's parking spot... he blamed Hana and REFUSED to check the camera 😡",
+ "tags": [
+  "school",
+  "principals",
+  "unfair",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Bill",
+ "set": "hallway",
+ "subject": "history",
+ "snapper": "hana",
+ "boards": {
+  "hallway": [
+   "ZERO TOLERANCE",
+   "VANDALS WILL BE SUSPENDED"
+  ]
+ },
+ "key": [
+  "hana",
+  "suspended",
+  "camera",
+  "ryder",
+  "refused",
+  "laughed"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "HANA DO?"
+  ],
+  "a": "Get the camera footage herself",
+  "b": "Have her parents go to the school board"
+ }
+}

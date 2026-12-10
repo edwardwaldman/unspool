@@ -1,0 +1,217 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "g",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#3a5a3a",
+   "outfit": "apron",
+   "apron": "#c89a62",
+   "tagcol": "#3a5a3a"
+  },
+  "trent": {
+   "name": "Trent",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "spiky",
+   "shirt": "#3a5a3a",
+   "outfit": "apron",
+   "apron": "#c89a62",
+   "tagcol": "#c0392b"
+  },
+  "mgr": {
+   "name": "Manager",
+   "skin": "d",
+   "hair": "#2a1a12",
+   "style": "bun",
+   "shirt": "#2c2c34",
+   "outfit": "blazer",
+   "badge": "true",
+   "tagcol": "#2c2c34"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "For three weeks, the tip jar was empty every night.",
+   "shots": [
+    {
+     "who": [
+      "trent"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "trent": "smug"
+     },
+     "pose": {
+      "trent": "hold"
+     },
+     "prop": {
+      "trent": "cash"
+     },
+     "crowd": "none",
+     "tag": "YOUR FIRST JOB",
+     "names": {
+      "trent": "TRENT · COWORKER"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Trent told the manager it was you.",
+   "shots": [
+    {
+     "who": [
+      "trent",
+      "mgr"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "trent": "worried",
+      "mgr": "angry"
+     },
+     "pose": {
+      "trent": "point"
+     },
+     "crowd": "none",
+     "names": {
+      "mgr": "YOUR MANAGER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "trent",
+   "text": "He's always near the register.",
+   "shots": [
+    {
+     "who": [
+      "trent"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "trent": "smug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "She fired you on the spot.",
+   "shots": [
+    {
+     "who": [
+      "mgr"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "mgr": "angry"
+     },
+     "pose": {
+      "mgr": "point"
+     },
+     "crowd": "shock"
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 4,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You'd been studying on every break: you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then you saw it: a camera, right above the tip jar.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "you": "determined"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "trent"
+     ],
+     "w": 4,
+     "type": "low",
+     "face": {
+      "trent": "grin"
+     },
+     "pose": {
+      "trent": "hold"
+     },
+     "prop": {
+      "trent": "cash"
+     },
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-tip-jar",
+ "title": "The Tip Jar",
+ "hook": "your coworker emptied the tip jar every night... and told the manager it was YOU 😡 you got fired.",
+ "tags": [
+  "jobs",
+  "work",
+  "coworkers",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Liam",
+ "set": "cafeteria",
+ "subject": "history",
+ "snapper": "you",
+ "boards": {
+  "cafeteria": [
+   "CORNER CAFE ☕",
+   "TIPS = THANK YOU!"
+  ]
+ },
+ "key": [
+  "tip",
+  "jar",
+  "empty",
+  "you",
+  "fired",
+  "trent",
+  "camera"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Ask the owner for the footage",
+  "b": "Post about it and tag the cafe"
+ }
+}

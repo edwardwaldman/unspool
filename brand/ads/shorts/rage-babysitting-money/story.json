@@ -1,0 +1,203 @@
+{
+ "cast": {
+  "rosa": {
+   "name": "Rosa",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "ponytail",
+   "shirt": "#f0b429",
+   "tagcol": "#c08a10"
+  },
+  "gabi": {
+   "name": "Gabi",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#e84a7a",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#e84a7a"
+  },
+  "mrsm": {
+   "name": "Mrs. Miller",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "bun",
+   "shirt": "#3a68c8",
+   "tagcol": "#3a68c8"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Rosa babysat the Miller twins for ten Saturdays.",
+   "shots": [
+    {
+     "who": [
+      "rosa"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "rosa": "happy"
+     },
+     "pose": {
+      "rosa": "wave"
+     },
+     "crowd": "none",
+     "tag": "TEN SATURDAYS",
+     "names": {
+      "rosa": "ROSA"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Mrs. Miller just paid her sister instead.",
+   "shots": [
+    {
+     "who": [
+      "mrsm",
+      "gabi"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mrsm": "happy",
+      "gabi": "grin"
+     },
+     "pose": {
+      "mrsm": "hold",
+      "gabi": "holdup"
+     },
+     "prop": {
+      "mrsm": "envelope",
+      "gabi": "cash"
+     },
+     "crowd": "none",
+     "names": {
+      "mrsm": "MRS. MILLER"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "rosa"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "rosa": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Gabi said thanks. And kept it.",
+   "shots": [
+    {
+     "who": [
+      "gabi"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "gabi": "smug"
+     },
+     "pose": {
+      "gabi": "holdup"
+     },
+     "prop": {
+      "gabi": "cash"
+     },
+     "crowd": "none",
+     "names": {
+      "gabi": "GABI · HER SISTER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Between naps, Rosa took a picture of her notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Now Mrs. Miller wants Gabi every Saturday. Same price.",
+   "shots": [
+    {
+     "who": [
+      "mrsm",
+      "gabi"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mrsm": "happy",
+      "gabi": "grin"
+     },
+     "pose": {
+      "mrsm": "point"
+     },
+     "crowd": "happy"
+    },
+    {
+     "who": [
+      "rosa"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "rosa": "angry"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-babysitting-money",
+ "title": "The Babysitter",
+ "hook": "Rosa babysat the neighbors' twins for 10 Saturdays... and they paid her SISTER 😡 her sister kept it.",
+ "tags": [
+  "family",
+  "siblings",
+  "jobs",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "garden",
+ "subject": "spanish",
+ "snapper": "rosa",
+ "boards": {
+  "garden": [
+   "THE MILLERS' BBQ"
+  ]
+ },
+ "key": [
+  "ten",
+  "saturdays",
+  "sister",
+  "paid",
+  "kept",
+  "rosa",
+  "gabi"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "ROSA DO?"
+  ],
+  "a": "Tell Mrs. Miller the truth",
+  "b": "Make Gabi split the money"
+ }
+}

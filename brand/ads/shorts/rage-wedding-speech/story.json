@@ -1,0 +1,208 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "c",
+   "hair": "#3a2416",
+   "style": "long",
+   "shirt": "#7fb2a0",
+   "outfit": "dress",
+   "tagcol": "#3a8a6a"
+  },
+  "tess": {
+   "name": "Tess",
+   "skin": "c",
+   "hair": "#c89a4a",
+   "style": "bun",
+   "shirt": "#d35d7a",
+   "outfit": "dress",
+   "tagcol": "#d35d7a"
+  },
+  "lila": {
+   "name": "Lila",
+   "skin": "c",
+   "hair": "#3a2416",
+   "style": "long",
+   "shirt": "#fbf8f2",
+   "outfit": "gown",
+   "acc": "headband",
+   "capcol": "#ffffff",
+   "tagcol": "#b0506e"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "My cousin just gave my maid of honor speech. Word for word.",
+   "shots": [
+    {
+     "who": [
+      "tess"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "tess": "happy"
+     },
+     "pose": {
+      "tess": "hold"
+     },
+     "prop": {
+      "tess": "mic"
+     },
+     "crowd": "happy",
+     "tag": "MY SISTER'S WEDDING",
+     "names": {
+      "tess": "TESS · MY COUSIN"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 8,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "She read it off my phone this morning.",
+   "shots": [
+    {
+     "who": [
+      "tess"
+     ],
+     "screen": {
+      "kind": "letter",
+      "from": "NOTES",
+      "col": "#d9a020",
+      "title": "Speech for Lila 💛",
+      "body": "Lila, you were my first best friend, my first roommate, and my first fight..."
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "tess": "smug"
+     },
+     "flash": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "My sister cried. Everyone clapped.",
+   "shots": [
+    {
+     "who": [
+      "tess",
+      "lila"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "tess": "grin",
+      "lila": "cry"
+     },
+     "pose": {
+      "tess": "holdup"
+     },
+     "prop": {
+      "tess": "mic"
+     },
+     "crowd": "clap"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I'd learned it the way I study: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Now it's my turn. And Tess tells everyone I copied her.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "me": "worried"
+     },
+     "pose": {
+      "me": "hold"
+     },
+     "prop": {
+      "me": "mic"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "tess",
+      "me"
+     ],
+     "w": 5,
+     "type": "two",
+     "face": {
+      "tess": "smug",
+      "me": "hurt"
+     },
+     "pose": {
+      "tess": "point"
+     },
+     "crowd": "whisper",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-wedding-speech",
+ "title": "The Speech",
+ "hook": "my cousin read MY maid of honor speech word for word... then said I copied HER 😡",
+ "tags": [
+  "family",
+  "wedding",
+  "cousins",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "garden",
+ "subject": "english",
+ "snapper": "me",
+ "boards": {
+  "garden": [
+   "LILA & OMAR",
+   "12 · 19"
+  ]
+ },
+ "key": [
+  "my",
+  "speech",
+  "word",
+  "phone",
+  "nothing",
+  "copied",
+  "her"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Say it anyway, word for word",
+  "b": "Show everyone my notes history"
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "cast": {
+  "theo": {
+   "name": "Theo",
+   "skin": "h",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#1b1b20",
+   "outfit": "tux",
+   "tagcol": "#3a3a44"
+  },
+  "grant": {
+   "name": "Grant",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "short",
+   "shirt": "#1b1b20",
+   "outfit": "tux",
+   "tagcol": "#c0392b"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Theo walked on stage. Every string on his violin was loose.",
+   "shots": [
+    {
+     "who": [
+      "theo"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "theo": "worried"
+     },
+     "pose": {
+      "theo": "hold"
+     },
+     "prop": {
+      "theo": "paper:♪"
+     },
+     "crowd": "neutral",
+     "tag": "WINTER RECITAL · SCHOLARSHIP SOLO",
+     "names": {
+      "theo": "THEO"
+     }
+    },
+    {
+     "who": [
+      "theo"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "theo": "shock"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "The solo was ruined. People laughed.",
+   "shots": [
+    {
+     "who": [
+      "theo"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "theo": "cry"
+     },
+     "crowd": "laugh"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Grant was backstage with his case.",
+   "shots": [
+    {
+     "who": [
+      "grant"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "grant": "smug"
+     },
+     "crowd": "none",
+     "names": {
+      "grant": "GRANT"
+     }
+    }
+   ]
+  },
+  {
+   "who": "grant",
+   "text": "Tough luck, Theo. Seriously.",
+   "shots": [
+    {
+     "who": [
+      "grant"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "grant": "smug"
+     },
+     "pose": {
+      "grant": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Theo had studied all semester: he took a picture of his notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Grant played next. He won the scholarship.",
+   "shots": [
+    {
+     "who": [
+      "grant"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "grant": "grin"
+     },
+     "pose": {
+      "grant": "holdup"
+     },
+     "prop": {
+      "grant": "trophy"
+     },
+     "crowd": "clap",
+     "red": true,
+     "hit": true
+    },
+    {
+     "who": [
+      "theo"
+     ],
+     "w": 4,
+     "type": "cu",
+     "face": {
+      "theo": "angry"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-violin-sabotage",
+ "title": "The Recital",
+ "hook": "someone loosened every string on Theo's violin right before his solo... the kid who did it got the scholarship 😡",
+ "tags": [
+  "music",
+  "competition",
+  "school",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Will",
+ "set": "stage",
+ "subject": "english",
+ "snapper": "theo",
+ "boards": {
+  "stage": [
+   "WINTER RECITAL",
+   "SCHOLARSHIP SOLO"
+  ]
+ },
+ "key": [
+  "strings",
+  "theo",
+  "ruined",
+  "scholarship",
+  "grant",
+  "sorry"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "THEO DO?"
+  ],
+  "a": "Ask to see the backstage camera",
+  "b": "Play again right now"
+ }
+}

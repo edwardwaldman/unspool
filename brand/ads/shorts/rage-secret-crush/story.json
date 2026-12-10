@@ -1,0 +1,194 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "c",
+   "hair": "#6a3a1a",
+   "style": "ponytail",
+   "shirt": "#16a085",
+   "tagcol": "#16a085"
+  },
+  "ella": {
+   "name": "Ella",
+   "skin": "b",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#ffd23f",
+   "outfit": "dress",
+   "acc": "crown",
+   "tagcol": "#c08a10"
+  },
+  "marcus": {
+   "name": "Marcus",
+   "skin": "f",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#3a68c8",
+   "outfit": "hoodie",
+   "tagcol": "#3a68c8"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "I told my best friend one secret. She told the whole party.",
+   "shots": [
+    {
+     "who": [
+      "ella"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "ella": "grin"
+     },
+     "pose": {
+      "ella": "hold"
+     },
+     "prop": {
+      "ella": "mic"
+     },
+     "crowd": "laugh",
+     "tag": "ELLA'S 16TH · 10:40 PM",
+     "names": {
+      "ella": "ELLA · MY BEST FRIEND"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Everyone looked at Marcus. Then at me.",
+   "shots": [
+    {
+     "who": [
+      "marcus",
+      "me"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "marcus": "shock",
+      "me": "hurt"
+     },
+     "crowd": "stare",
+     "names": {
+      "marcus": "MARCUS"
+     }
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 4,
+     "type": "cu",
+     "face": {
+      "me": "cry"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Then Ella said I made it up for attention.",
+   "shots": [
+    {
+     "who": [
+      "ella"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "ella": "smug"
+     },
+     "pose": {
+      "ella": "shrug"
+     },
+     "crowd": "none",
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I went home and studied anyway: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Monday, Ella was holding hands with Marcus.",
+   "shots": [
+    {
+     "who": [
+      "ella",
+      "marcus"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "ella": "grin",
+      "marcus": "happy"
+     },
+     "pose": {
+      "ella": "wave"
+     },
+     "set": "hallway",
+     "crowd": "whisper",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-secret-crush",
+ "title": "The Secret",
+ "hook": "I told my best friend ONE secret... she announced it at the party, then said I made it up 😡",
+ "tags": [
+  "friendship",
+  "parties",
+  "secrets",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "party",
+ "subject": "chem",
+ "snapper": "me",
+ "boards": {
+  "party": [
+   "🎉 ELLA'S 16TH 🎉"
+  ]
+ },
+ "key": [
+  "one",
+  "secret",
+  "everyone",
+  "made",
+  "liar",
+  "ella",
+  "marcus"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Show everyone her texts",
+  "b": "Never speak to her again"
+ }
+}

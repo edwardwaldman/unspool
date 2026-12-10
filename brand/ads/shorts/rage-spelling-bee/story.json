@@ -1,0 +1,225 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "g",
+   "hair": "#151515",
+   "style": "curly",
+   "shirt": "#3a68c8",
+   "glasses": "true",
+   "tagcol": "#3a68c8"
+  },
+  "ivy": {
+   "name": "Ivy",
+   "skin": "a",
+   "hair": "#e0b050",
+   "style": "long",
+   "shirt": "#f2a7c0",
+   "acc": "bow",
+   "capcol": "#e84a7a",
+   "tagcol": "#e84a7a"
+  },
+  "mrsv": {
+   "name": "Mrs. Vance",
+   "skin": "a",
+   "hair": "#e0b050",
+   "style": "bun",
+   "shirt": "#8e5bd6",
+   "outfit": "blazer",
+   "glasses": "true",
+   "badge": "true",
+   "tagcol": "#6a3aa6"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Final round. The pronouncer is Ivy's mom.",
+   "shots": [
+    {
+     "who": [
+      "me",
+      "ivy"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "me": "worried",
+      "ivy": "smug"
+     },
+     "crowd": "neutral",
+     "tag": "DISTRICT SPELLING BEE · FINAL",
+     "hit": true
+    },
+    {
+     "who": [
+      "mrsv"
+     ],
+     "w": 4,
+     "type": "cu",
+     "face": {
+      "mrsv": "smug"
+     },
+     "pose": {
+      "mrsv": "hold"
+     },
+     "prop": {
+      "mrsv": "paper:WORDS"
+     },
+     "crowd": "none",
+     "names": {
+      "mrsv": "MRS. VANCE · IVY'S MOM"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Ivy got cat.",
+   "shots": [
+    {
+     "who": [
+      "ivy"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "ivy": "grin"
+     },
+     "crowd": "none",
+     "names": {
+      "ivy": "IVY"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "I got a word with forty-five letters.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "When I complained, they took a point off. From me.",
+   "shots": [
+    {
+     "who": [
+      "mrsv",
+      "me"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mrsv": "angry",
+      "me": "hurt"
+     },
+     "pose": {
+      "mrsv": "point"
+     },
+     "crowd": "whisper"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I'd studied every list: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Ivy is district champion. Her mom handed her the trophy.",
+   "shots": [
+    {
+     "who": [
+      "ivy"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "ivy": "grin"
+     },
+     "pose": {
+      "ivy": "holdup"
+     },
+     "prop": {
+      "ivy": "trophy"
+     },
+     "crowd": "clap",
+     "red": true,
+     "hit": true
+    },
+    {
+     "who": [
+      "mrsv",
+      "ivy"
+     ],
+     "w": 5,
+     "type": "two",
+     "face": {
+      "mrsv": "happy",
+      "ivy": "grin"
+     },
+     "pose": {
+      "mrsv": "hands",
+      "ivy": "hold"
+     },
+     "prop": {
+      "ivy": "trophy"
+     },
+     "crowd": "clap"
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-spelling-bee",
+ "title": "The Spelling Bee",
+ "hook": "the pronouncer was her MOM... she got 'cat', I got 'pneumonoultramicroscopic' 😡",
+ "tags": [
+  "spelling bee",
+  "competition",
+  "school",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "stage",
+ "subject": "english",
+ "snapper": "me",
+ "boards": {
+  "stage": [
+   "DISTRICT SPELLING BEE",
+   "FINAL ROUND"
+  ]
+ },
+ "key": [
+  "mom",
+  "cat",
+  "easy",
+  "champion",
+  "ivy",
+  "impossible"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Ask for a re-spell with a new judge",
+  "b": "Report it to the state bee"
+ }
+}

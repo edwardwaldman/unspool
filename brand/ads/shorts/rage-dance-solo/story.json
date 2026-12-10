@@ -1,0 +1,211 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "e",
+   "hair": "#151515",
+   "style": "bun",
+   "shirt": "#3a68c8",
+   "outfit": "dress",
+   "tagcol": "#3a68c8"
+  },
+  "maddie": {
+   "name": "Maddie",
+   "skin": "b",
+   "hair": "#f0d080",
+   "style": "ponytail",
+   "shirt": "#c0392b",
+   "outfit": "dress",
+   "tagcol": "#c0392b"
+  },
+  "jada": {
+   "name": "Jada",
+   "skin": "b",
+   "hair": "#3a2416",
+   "style": "bun",
+   "shirt": "#e84a7a",
+   "outfit": "dress",
+   "tagcol": "#e84a7a"
+  },
+  "coach": {
+   "name": "Coach Lee",
+   "skin": "c",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#2c2c34",
+   "whistle": "true",
+   "tagcol": "#2c2c34"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "I made up this solo. Our captain gave it to her best friend.",
+   "shots": [
+    {
+     "who": [
+      "maddie"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "maddie": "smug"
+     },
+     "pose": {
+      "maddie": "point"
+     },
+     "crowd": "none",
+     "tag": "DANCE SHOWCASE · TONIGHT",
+     "names": {
+      "maddie": "MADDIE · CAPTAIN"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "She told the coach I quit. I never quit.",
+   "shots": [
+    {
+     "who": [
+      "maddie",
+      "coach"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "maddie": "cry",
+      "coach": "worried"
+     },
+     "crowd": "none",
+     "names": {
+      "coach": "COACH LEE"
+     }
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "me": "hurt"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Now Jada's on stage doing my moves.",
+   "shots": [
+    {
+     "who": [
+      "jada"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "jada": "happy"
+     },
+     "pose": {
+      "jada": "cheer"
+     },
+     "crowd": "clap",
+     "names": {
+      "jada": "JADA"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I studied between rehearsals: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "The crowd went wild. Maddie mouthed: thank you.",
+   "shots": [
+    {
+     "who": [
+      "jada"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "jada": "grin"
+     },
+     "pose": {
+      "jada": "wave"
+     },
+     "crowd": "clap"
+    },
+    {
+     "who": [
+      "maddie"
+     ],
+     "w": 4,
+     "type": "cu",
+     "face": {
+      "maddie": "smug"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-dance-solo",
+ "title": "The Solo",
+ "hook": "I made up this solo... and our captain gave it to her best friend 😡 she told the coach I QUIT.",
+ "tags": [
+  "dance",
+  "team",
+  "friendship",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "stage",
+ "subject": "bio",
+ "snapper": "me",
+ "boards": {
+  "stage": [
+   "SPRING SHOWCASE",
+   "TONIGHT"
+  ]
+ },
+ "key": [
+  "solo",
+  "captain",
+  "quit",
+  "never",
+  "jada",
+  "my",
+  "thank"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Walk on stage and finish my solo",
+  "b": "Show the coach Maddie's texts"
+ }
+}

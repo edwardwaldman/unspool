@@ -1,0 +1,178 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "c",
+   "hair": "#6a3a1a",
+   "style": "short",
+   "shirt": "#16a085",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#16a085"
+  },
+  "paige": {
+   "name": "Paige",
+   "skin": "b",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#f2a7c0",
+   "outfit": "blazer",
+   "inner": "#ffffff",
+   "tagcol": "#d35d7a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "The class voted you most likely to succeed.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "screen": {
+      "kind": "notif",
+      "app": "YEARBOOK CLUB",
+      "from": "Senior superlatives",
+      "msg": "Most likely to succeed: YOU (147 votes) 🎉"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "you": "happy"
+     },
+     "tag": "SENIOR SUPERLATIVES"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Then the yearbook came out.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "shock",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Paige, the editor, put herself there instead.",
+   "shots": [
+    {
+     "who": [
+      "paige"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "paige": "smug"
+     },
+     "pose": {
+      "paige": "hold"
+     },
+     "prop": {
+      "paige": "paper:EDITOR"
+     },
+     "crowd": "none",
+     "names": {
+      "paige": "PAIGE · EDITOR"
+     }
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 4,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You earned it, too: you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Paige says it's a typo. Five hundred copies already printed.",
+   "shots": [
+    {
+     "who": [
+      "paige",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "paige": "grin",
+      "you": "angry"
+     },
+     "pose": {
+      "paige": "shrug"
+     },
+     "crowd": "whisper"
+    },
+    {
+     "who": [
+      "paige"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "paige": "smug"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-yearbook",
+ "title": "The Yearbook",
+ "hook": "the yearbook editor gave HERSELF your 'most likely to succeed'... and photoshopped you out 😡",
+ "tags": [
+  "yearbook",
+  "school",
+  "friendship",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Liam",
+ "set": "library",
+ "subject": "history",
+ "snapper": "you",
+ "boards": {
+  "library": [
+   "MOST LIKELY TO SUCCEED",
+   "~~YOU~~ PAIGE"
+  ]
+ },
+ "key": [
+  "most",
+  "likely",
+  "succeed",
+  "herself",
+  "paige",
+  "votes",
+  "printed"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Post the real vote count",
+  "b": "Make her reprint all 500"
+ }
+}

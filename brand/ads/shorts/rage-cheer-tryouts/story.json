@@ -1,0 +1,222 @@
+{
+ "cast": {
+  "mila": {
+   "name": "Mila",
+   "skin": "d",
+   "hair": "#2a1a12",
+   "style": "ponytail",
+   "shirt": "#c0392b",
+   "outfit": "dress",
+   "acc": "bow",
+   "capcol": "#ffffff",
+   "tagcol": "#c0392b"
+  },
+  "skyler": {
+   "name": "Skyler",
+   "skin": "a",
+   "hair": "#f0d080",
+   "style": "ponytail",
+   "shirt": "#c0392b",
+   "outfit": "dress",
+   "acc": "bow",
+   "capcol": "#ffd23f",
+   "tagcol": "#8a1f2e"
+  },
+  "coach": {
+   "name": "Coach Dana",
+   "skin": "b",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#1f2a44",
+   "whistle": "true",
+   "tagcol": "#1f2a44"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Mila made varsity. Then a note appeared on her locker.",
+   "shots": [
+    {
+     "who": [
+      "mila"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "mila": "cheer"
+     },
+     "crowd": "clap",
+     "tag": "VARSITY CHEER · TRYOUTS",
+     "names": {
+      "mila": "MILA"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "mila"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "mila": "happy"
+     },
+     "pose": {
+      "mila": "hold"
+     },
+     "prop": {
+      "mila": "paper:I_QUIT"
+     },
+     "set": "hallway",
+     "crowd": "none",
+     "flash": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "It said, I quit. She never wrote it.",
+   "shots": [
+    {
+     "who": [
+      "mila"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "mila": "shock"
+     },
+     "zoom": true,
+     "set": "hallway",
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Coach believed it. She gave the spot to Skyler.",
+   "shots": [
+    {
+     "who": [
+      "coach",
+      "skyler"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "coach": "angry",
+      "skyler": "grin"
+     },
+     "pose": {
+      "coach": "hold"
+     },
+     "prop": {
+      "coach": "paper:I_QUIT"
+     },
+     "crowd": "none",
+     "names": {
+      "coach": "COACH DANA"
+     }
+    },
+    {
+     "who": [
+      "skyler"
+     ],
+     "w": 6,
+     "type": "low",
+     "face": {
+      "skyler": "smug"
+     },
+     "pose": {
+      "skyler": "cheer"
+     },
+     "crowd": "none",
+     "names": {
+      "skyler": "SKYLER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Mila spent that week studying: she took a picture of her notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then she saw Skyler's notebook. Same handwriting.",
+   "shots": [
+    {
+     "who": [
+      "skyler"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "skyler": "smug"
+     },
+     "pose": {
+      "skyler": "hold"
+     },
+     "prop": {
+      "skyler": "paper:I_QUIT"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "mila"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "mila": "angry"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-cheer-tryouts",
+ "title": "The Note",
+ "hook": "someone taped a fake 'I QUIT' note to Mila's locker... and the coach gave her spot away 😡",
+ "tags": [
+  "cheer",
+  "sports",
+  "high school",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "gym",
+ "subject": "spanish",
+ "snapper": "mila",
+ "boards": {
+  "gym": [
+   "VARSITY CHEER",
+   "FINAL LIST"
+  ]
+ },
+ "key": [
+  "quit",
+  "note",
+  "locker",
+  "spot",
+  "mila",
+  "skyler",
+  "handwriting"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "MILA DO?"
+  ],
+  "a": "Show Coach the notebook",
+  "b": "Try out again and beat her"
+ }
+}

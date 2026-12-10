@@ -1,0 +1,150 @@
+id: rage-spelling-bee
+title: The Spelling Bee
+hook: the pronouncer was her MOM... she got 'cat', I got 'pneumonoultramicroscopic' 😡
+tags: spelling bee, competition, school, storytime
+voice: Laura
+set: stage | subject: english | snapper: me
+board: stage = DISTRICT SPELLING BEE | FINAL ROUND
+key: mom, cat, easy, champion, ivy, impossible
+cast: me = Me | skin g | hair #151515 | style curly | shirt #3a68c8 | glasses true | tagcol #3a68c8
+cast: ivy = Ivy | skin a | hair #e0b050 | style long | shirt #f2a7c0 | acc bow | capcol #e84a7a | tagcol #e84a7a
+cast: mrsv = Mrs. Vance | skin a | hair #e0b050 | style bun | shirt #8e5bd6 | outfit blazer | glasses true | badge true | tagcol #6a3aa6
+n: Final round. The pronouncer is Ivy's mom.
+  @0 wide me:worried ivy:smug crowd=neutral tag="DISTRICT SPELLING BEE · FINAL" hit
+  @4 cu mrsv:smug:hold:paper:WORDS crowd=none name=mrsv:"MRS. VANCE · IVY'S MOM"
+n: Ivy got cat.
+  @0 low ivy:grin crowd=none name=ivy:"IVY"
+n: I got a word with forty-five letters.
+  @0 cu me:shock zoom crowd=none hit
+n: When I complained, they took a point off. From me.
+  @0 two mrsv:angry:point me:hurt crowd=whisper
+snap: I'd studied every list: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Ivy is district champion. Her mom handed her the trophy.
+  @0 low ivy:grin:holdup:trophy crowd=clap red hit
+  @5 two mrsv:happy:hands ivy:grin:hold:trophy crowd=clap
+poll: WHAT DO | I DO? | A: Ask for a re-spell with a new judge | B: Report it to the state bee
+---
+id: rage-volunteer-hours
+title: The Hours
+hook: you did 120 volunteer hours... she logged them under HER name and won $1,000 😡
+tags: volunteering, friendship, awards, storytime
+voice: Teke
+set: office | subject: bio | snapper: you
+board: office = COMMUNITY HERO AWARD | MADISON · 120 HOURS
+key: hundred, twenty, hours, her, name, thousand, madison
+cast: you = You | skin e | hair #2a1a12 | style ponytail | shirt #f0b429 | badge true | tagcol #c08a10
+cast: madison = Madison | skin b | hair #8a3a1e | style long | shirt #ffffff | outfit blazer | inner #e84a7a | tagcol #e84a7a
+cast: dir = Director | skin c | hair #6a4628 | style short | shirt #2c3e50 | outfit suit | tie #3a68c8 | tagcol #2c3e50
+n: You gave the food bank one hundred twenty hours.
+  @0 wide you:happy:hold:envelope crowd=none tag="EVERY SATURDAY · ALL YEAR"
+n: Madison signed the log sheet. Every week. With her name.
+  @0 cu madison:smug:hold:paper:LOG crowd=none name=madison:"MADISON" hit
+  @7 cu you:shock zoom crowd=none
+n: She won the community award. And a thousand dollars.
+  @0 board crowd=clap
+  @5 low madison:grin:holdup:cash crowd=clap hit
+snap: You studied there too: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: The director asked you to clap louder.
+  @0 two dir:happy:point you:angry crowd=clap red hit
+poll: WHAT DO | YOU DO? | A: Show the director your photos | B: Ask the food bank to check the log
+---
+id: rage-new-girl-rumor
+title: The New Girl
+hook: Imani's been here 3 days and Brooke told the whole school she got EXPELLED 😡 even the teacher believed it.
+tags: new school, rumors, friendship, storytime
+voice: Jessica
+set: hallway | subject: chem | snapper: imani
+board: hallway = WELCOME NEW STUDENTS
+key: three, days, expelled, brooke, imani, teacher, lie
+cast: imani = Imani | skin h | hair #151515 | style curly | shirt #e67e22 | outfit hoodie | tagcol #e67e22
+cast: brooke = Brooke | skin a | hair #f0d080 | style long | shirt #e84a7a | outfit cardigan | inner #ffffff | tagcol #e84a7a
+cast: tch = Mr. Grant | skin d | hair #9a9a9a | style short | shirt #5a6a8a | outfit cardigan | glasses true | tagcol #3a4a6a
+n: Imani's been here three days. Brooke says she got expelled.
+  @0 cu imani:happy crowd=none tag="DAY 3 AT A NEW SCHOOL" name=imani:"IMANI"
+  @5 low brooke:smug:hold:phone crowd=whisper name=brooke:"BROOKE" hit
+n: For fighting. Made up.
+  @0 phone brooke:grin screen={"kind":"chat","title":"juniors 🔒","sub":"88 members","msgs":[["Brooke","the new girl got EXPELLED from her old school"],["Brooke","for fighting 😳"],["Liv","omg stay away from her"]],"colors":{"Brooke":"#ff7ab0","Liv":"#7fd0ff"}}
+n: Now people move when she walks by.
+  @0 wide imani:hurt crowd=stare
+n: Even Mr. Grant moved her to the back.
+  @0 two tch:worried:point imani:hurt crowd=none name=tch:"MR. GRANT"
+snap: In the back row, Imani took a picture of her notes, and Unspool turned them into reels and quizzes.
+n: She got the top grade. Brooke said she cheated.
+  @0 cu imani:happy:hold:paper:A+ crowd=none
+  @5 low brooke:smug:point crowd=whisper red hit
+poll: WHAT SHOULD | IMANI DO? | A: Confront Brooke in front of everyone | B: Show Mr. Grant the group chat
+---
+id: rage-battle-of-bands
+title: The Band
+hook: my band kicked me out the night before Battle of the Bands... then played MY song and won 😡
+tags: music, bands, friendship, storytime
+voice: Toby / Will
+set: party | subject: physics | snapper: me
+board: party = BATTLE OF THE BANDS | WINNER: STATIC
+key: kicked, my, song, won, cole, credit
+cast: me = Me | skin c | hair #151515 | style spiky | shirt #2c2c34 | outfit hoodie | acc headphones | tagcol #2c2c34
+cast: rhett = Rhett | skin b | hair #6a4628 | style long | shirt #c0392b | tagcol #c0392b
+n: My band kicked me out. The night before Battle of the Bands.
+  @0 phone me:shock screen={"kind":"chat","title":"STATIC 🎸","sub":"4 members","msgs":[["Rhett","hey man we're going a different direction"],["Rhett","you're out"],["Jules","sorry 😬"]],"colors":{"Rhett":"#ff6a5a","Jules":"#7fd0ff"}} tag="FRIDAY · 11:58 PM" hit
+n: Then they played my song. And won.
+  @0 wide rhett:grin:holdup:mic crowd=clap name=rhett:"RHETT · LEAD SINGER"
+  @5 low rhett:grin:holdup:trophy crowd=clap hit
+rhett: Wrote this one myself!
+  @0 cu rhett:smug:holdup:mic crowd=none
+n: I wrote it in eighth grade.
+  @0 cu me:angry zoom crowd=none
+snap: I was home studying: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Now a label wants to sign them. Over my song.
+  @0 phone rhett:grin screen={"kind":"notif","app":"EMAIL","from":"Northside Records","msg":"Loved your winning song. Can we talk about a deal?"}
+  @6 cu me:angry zoom red hit
+poll: WHAT DO | I DO? | A: Post my old voice memo of it | B: Ask a lawyer about the song
+---
+id: rage-parking-spot
+title: The Parking Spot
+hook: someone painted the principal's parking spot... he blamed Hana and REFUSED to check the camera 😡
+tags: school, principals, unfair, storytime
+voice: Laura / Bill
+set: hallway | subject: history | snapper: hana
+board: hallway = ZERO TOLERANCE | VANDALS WILL BE SUSPENDED
+key: hana, suspended, camera, ryder, refused, laughed
+cast: hana = Hana | skin c | hair #151515 | style bun | shirt #7fb2a0 | outfit cardigan | inner #ffffff | tagcol #3a8a6a
+cast: ryder = Ryder | skin b | hair #c89a4a | style spiky | shirt #2c3e50 | outfit hoodie | tagcol #c0392b
+cast: pr = Principal Crane | skin b | hair #9a9a9a | style short | shirt #2a2f3a | outfit suit | tie #8a1f2e | tagcol #2a2f3a
+n: Someone painted the principal's parking spot pink. He suspended Hana.
+  @0 low pr:angry:point crowd=stare tag="MONDAY · 7:50 AM" name=pr:"PRINCIPAL CRANE" hit
+  @8 cu hana:shock zoom crowd=none name=hana:"HANA"
+n: She asked him to check the camera.
+  @0 two hana:worried:point pr:angry crowd=none
+pr: I don't need a camera.
+  @0 cu pr:angry:point crowd=none
+n: Ryder bragged about it at lunch. Everyone heard.
+  @0 low ryder:grin crowd=laugh set=cafeteria name=ryder:"RYDER"
+snap: Suspended at home, Hana took a picture of her notes, and Unspool turned them into reels and quizzes.
+n: Ryder just got student of the month.
+  @0 board board="STUDENT OF THE MONTH|RYDER" crowd=clap
+  @5 cu hana:angry zoom crowd=none red hit
+poll: WHAT SHOULD | HANA DO? | A: Get the camera footage herself | B: Have her parents go to the school board
+---
+id: rage-anniversary-gift
+title: The Gift
+hook: I spent 3 months making my parents' anniversary photo book... my sister signed ONLY her name 😡 and they cried.
+tags: family, siblings, gifts, storytime
+voice: Jessica
+set: dinner | subject: spanish | snapper: me
+board: dinner = HAPPY 20TH ANNIVERSARY 💕
+key: three, months, only, her, name, cried, best
+cast: me = Me | skin d | hair #3a2416 | style long | shirt #3a68c8 | tagcol #3a68c8
+cast: sis = Ruby | skin d | hair #3a2416 | style ponytail | shirt #e84a7a | tagcol #e84a7a
+cast: mom = Mom | skin d | hair #3a2416 | style bun | shirt #c0392b | tagcol #8a2a2a
+n: I spent three months on my parents' anniversary book.
+  @0 cu me:happy:hold:envelope crowd=none tag="THREE MONTHS OF WORK"
+n: My sister signed the card. Only her name.
+  @0 cu sis:smug:hold:paper:LOVE,_RUBY crowd=none name=sis:"RUBY · MY SISTER" hit
+  @6 cu me:shock zoom crowd=none
+n: Mom cried and called her the best daughter.
+  @0 two mom:cry:hands sis:grin crowd=happy name=mom:"MOM"
+snap: I made it between study sessions: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: When I said I made it, Ruby said I ruined the night.
+  @0 cu me:angry crowd=none
+  @6 two sis:cry:point mom:angry crowd=angry red hit
+poll: WHAT DO | I DO? | A: Show Mom the drafts on my laptop | B: Let it go for their anniversary

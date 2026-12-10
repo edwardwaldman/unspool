@@ -1,0 +1,194 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#f0b429",
+   "tagcol": "#c08a10"
+  },
+  "bri": {
+   "name": "Brianna",
+   "skin": "a",
+   "hair": "#e0b050",
+   "style": "long",
+   "shirt": "#e84a7a",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#e84a7a"
+  },
+  "mom": {
+   "name": "Mom",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "bun",
+   "shirt": "#5a6a8a",
+   "tagcol": "#3a4a6a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "You got home from camp. Your room was gone.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "none",
+     "tag": "YOU GOT HOME FROM CAMP",
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Your new stepsister moved in. Your stuff is in the garage.",
+   "shots": [
+    {
+     "who": [
+      "bri"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "bri": "smug"
+     },
+     "pose": {
+      "bri": "wave"
+     },
+     "crowd": "none",
+     "names": {
+      "bri": "BRIANNA · STEPSISTER"
+     }
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "you": "hurt"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Mom says you're the guest now.",
+   "shots": [
+    {
+     "who": [
+      "mom",
+      "bri"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mom": "happy",
+      "bri": "grin"
+     },
+     "pose": {
+      "mom": "hands"
+     },
+     "crowd": "none",
+     "names": {
+      "mom": "MOM"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Out in the garage, you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Brianna wore your hoodie to school and told everyone it's hers.",
+   "shots": [
+    {
+     "who": [
+      "bri"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "bri": "smug"
+     },
+     "pose": {
+      "bri": "shrug"
+     },
+     "set": "hallway",
+     "crowd": "laugh"
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "set": "hallway",
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-stepsister-room",
+ "title": "The Room",
+ "hook": "you came home from camp and your parents gave YOUR room to your new stepsister 😡 your stuff is in the garage.",
+ "tags": [
+  "family",
+  "siblings",
+  "stepfamily",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Liam",
+ "set": "bedroom",
+ "subject": "bio",
+ "snapper": "you",
+ "boards": {
+  "bedroom": [
+   "~~YOUR~~ BRIANNA'S ROOM"
+  ]
+ },
+ "key": [
+  "room",
+  "your",
+  "garage",
+  "stepsister",
+  "guest",
+  "brianna"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Take your room back tonight",
+  "b": "Move in with Dad"
+ }
+}
