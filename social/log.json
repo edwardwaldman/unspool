@@ -1285,6 +1285,30 @@
     ],
     "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-dance-dj",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-lost-earbuds",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-stolen-bike",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
   "no_repeats": {
@@ -19912,6 +19936,13 @@
    "kind": "schedule",
    "platform": "instagram",
    "decision": "added 27 new rage-story short(s) to the library and the Instagram queue: rage-birthday-party, rage-borrowed-dress, rage-bought-captain, rage-broken-trophy, rage-chores-allowance, rage-class-hamster, rage-dented-car, rage-diner-bill, rage-dog-reward, rage-election-posters, rage-game-night, rage-garage-sale, rage-group-project, rage-gym-uniform, rage-hall-pass, rage-homecoming-ask, rage-lemonade-copycat, rage-lunch-thief, rage-phone-confiscated, rage-practice-video, rage-pumpkin-fair, rage-recipe-contest, rage-retake-favorite, rage-short-paycheck, rage-stage-lights, rage-study-room, rage-trip-money",
+   "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
+  },
+  {
+   "at": "2026-12-10T05:51:49.232Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added 3 new rage-story short(s) to the library and the Instagram queue: rage-dance-dj, rage-lost-earbuds, rage-stolen-bike",
    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
   }
  ],
