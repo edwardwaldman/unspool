@@ -1381,7 +1381,9 @@ function spamGuard(log, decisions = []) {
     // stop_all_on_one_trip (Instagram, the owner, 2026-12-09: "If one reel trips the spam stop all"): one post held back
     // at 6 h, or one post rejected by the platform in the last 24 h, stops the platform: it is paused until the owner
     // lifts it and enforceGuard cancels every scheduled post there
-    const rejected24 = log.posts.filter((p) => p.platform === pl && p.status === "error" && p.created_at && hoursAgo(p.created_at) < 24 && new Date(p.created_at).getTime() > since);
+    // our own request errors (a reused idempotency key, a bad file link) are not the platform rejecting a post
+    const ownErr = (p) => /idempotency|mediaUrls|not on the pushed branch|404/i.test(String(p.error || ""));
+    const rejected24 = log.posts.filter((p) => p.platform === pl && p.status === "error" && !ownErr(p) && p.created_at && hoursAgo(p.created_at) < 24 && new Date(p.created_at).getTime() > since);
     // any post that reached its 6 h checkpoint in the last 12 h counts, not just the last 3 (at 3 posts an hour several reach it between checks)
     const held12 = mine.filter((p) => typeof views(p, "6h") === "number" && hoursAgo(p.posted_at) < 12 && views(p, "6h") <= heldMax);
     const oneStrike = Boolean(pc.stop_all_on_one_trip) && !pc.paused && (held12.length >= 1 || rejected24.length >= 1);

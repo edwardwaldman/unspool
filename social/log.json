@@ -74,7 +74,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 2,
+    "per_day": 50,
     "default_slots": [
      "07:00",
      "07:20",
@@ -160,13 +160,7 @@
     "stop_all_on_one_trip": true,
     "stop_all_why": "owner 2026-12-09: \"If one reel trips the spam stop all\": one Instagram post held back at 6 h (10 views or fewer) or rejected stops all Instagram posting and cancels every scheduled Instagram post, until the owner lifts it",
     "spam_guard_at": "2026-12-10T00:01:48.698Z",
-    "spam_guard_until": "2026-12-13T00:01:48.698Z",
-    "paused": {
-     "until": null,
-     "stop_all": true,
-     "at": "2026-12-10T00:01:48.698Z",
-     "why": "one-strike spam stop: 1 post(s) rejected in the last 24 h (speak-now-part-1)"
-    }
+    "spam_guard_until": null
    },
    "youtube": {
     "enabled": true,
@@ -328,7 +322,9 @@
      "tiktok",
      "youtube"
     ],
-    "done": {},
+    "done": {
+     "instagram": "6BdVAdIRmayl1sShVbpP"
+    },
     "why": "owner 2026-12-09: the wedding cheating story, \"make people even worse\""
    },
    {
@@ -601,6 +597,36 @@
     ],
     "done": {
      "instagram": "i6VgMNCqAKvojHzznW5N"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-college-fund",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "95B4xUfFpGaFpu57AKJl"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-prom-queen",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "MuLfjBvqocq0cqJDYaKt"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-wrong-kid",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "eyPJLM6NHbTucwCcSvAx"
     },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
@@ -11386,6 +11412,164 @@
    "ayrshare_id": null,
    "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
    "created_at": "2026-12-10T00:01:21.368Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-11T02:30:00Z",
+   "video": "speak-now-part-1",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4fcb5ad1c51b11ab9297f4afd1a35033ef612005/brand/social/unspool-ad-speak-now-part-1.mp4",
+   "caption": "she kissed his BROTHER 10 minutes before the wedding... then told him YOU were the liar 😡 and he believed her. burst in with the tape or let it happen? A or B 👇 turn your notes into reels at unspool.cc (link in bio) #storytime #drama #wedding #finals #biology #studying",
+   "title": null,
+   "tags": [
+    "storytime",
+    "drama",
+    "wedding",
+    "finals",
+    "biology",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: the wedding cheating story, \"make people even worse\"",
+   "format": "story-series",
+   "series": "speak-now",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "6BdVAdIRmayl1sShVbpP",
+   "created_at": "2026-12-10T00:08:54.961Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "20:20",
+   "scheduled_for": "2026-12-10T01:20:00Z",
+   "video": "rage-college-fund",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2948b632b1ea9671740ff56aaf74f9139dabe94c/brand/social/unspool-ad-rage-college-fund.mp4",
+   "caption": "your brother spent your WHOLE college fund on a car... and your parents said yes 😡 A: Hide the letter and move out · B: Tell Grandma everything. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #college #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "college",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-college-fund",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "95B4xUfFpGaFpu57AKJl",
+   "created_at": "2026-12-10T00:09:06.165Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "20:40",
+   "scheduled_for": "2026-12-10T01:40:00Z",
+   "video": "rage-prom-queen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6fa60cbef18fb10cb805db02accb1166b7130b1c/brand/social/unspool-ad-rage-prom-queen.mp4",
+   "caption": "she counted the votes herself... and took MY crown 👑😡 the principal saw the real count and did NOTHING. A: Grab the mic and read the count · B: Let her have the night. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #prom #friendship #school #storytime",
+   "title": null,
+   "tags": [
+    "prom",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-prom-queen",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "MuLfjBvqocq0cqJDYaKt",
+   "created_at": "2026-12-10T00:09:07.349Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-10T02:00:00Z",
+   "video": "rage-wrong-kid",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1d64621941c142aeb34ad7d4a4014b1210f5660a/brand/social/unspool-ad-rage-wrong-kid.mp4",
+   "caption": "Brandon planted his cheat sheet in Eli's desk 😡 Eli got suspended. Brandon got the A. A: Call Brandon out in front of class · B: Make Mr. Dorsey check the camera. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #cheating #teachers #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "cheating",
+    "teachers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-wrong-kid",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "eyPJLM6NHbTucwCcSvAx",
+   "created_at": "2026-12-10T00:09:08.555Z"
   }
  ],
  "comments": {
@@ -12002,14 +12186,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T08:45:50.635Z",
-   "command": "status"
-  },
-  {
-   "at": "2026-12-06T08:46:10.314Z",
-   "command": "backfill"
-  },
   {
    "at": "2026-12-06T08:46:27.226Z",
    "command": "rank"
@@ -12800,6 +12976,14 @@
   },
   {
    "at": "2026-12-10T00:01:48.682Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T00:08:53.329Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T00:09:04.779Z",
    "command": "plan"
   }
  ],
@@ -14700,6 +14884,21 @@
    "decision": "SPAM STOP: instagram paused and every scheduled instagram post cancelled, until the owner lifts it",
    "why": "1 post(s) rejected in the last 24 h (speak-now-part-1); owner 2026-12-09: \"If one reel trips the spam stop all\"",
    "needs_owner": true
+  },
+  {
+   "at": "2026-12-10T00:08:47+00:00",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "Instagram unpaused by the owner; the one-strike stop now ignores our own request errors (reused idempotency key, bad file link)",
+   "why": "owner 2026-12-10: \"Unpause bro holy\" (the stop was tripped by our duplicate-request error, not Instagram)",
+   "by_owner": true
+  },
+  {
+   "at": "2026-12-10T00:09:04.595Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added 3 new rage-story short(s) to the library and the Instagram queue: rage-college-fund, rage-prom-queen, rage-wrong-kid",
+   "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
   }
  ],
  "breakouts": [
