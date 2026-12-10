@@ -1,0 +1,47 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "logan",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 27,
+ "made_at": "2026-12-10T01:05:12+00:00",
+ "text": "I saw him. By the cash box.",
+ "words": [
+  {
+   "text": "I",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "saw",
+   "start": 0.2,
+   "end": 0.4
+  },
+  {
+   "text": "him.",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "text": "By",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "text": "the",
+   "start": 1.2,
+   "end": 1.24
+  },
+  {
+   "text": "cash",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "text": "box.",
+   "start": 1.6,
+   "end": 2.24
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 301,
+ "made_at": "2026-12-10T01:05:11+00:00",
+ "text": "Six hundred dollars of fundraiser money just vanished.\n\nLogan told the principal you took it.\n\nYou were in class. All day.\n\nYou were studying for your math final: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nToday Logan wore brand-new six hundred dollar sneakers.",
+ "words": [
+  {
+   "text": "Six",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "hundred",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "dollars",
+   "start": 0.72,
+   "end": 1.04
+  },
+  {
+   "text": "of",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "text": "fundraiser",
+   "start": 1.4,
+   "end": 1.84
+  },
+  {
+   "text": "money",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "text": "just",
+   "start": 2.16,
+   "end": 2.4
+  },
+  {
+   "text": "vanished.",
+   "start": 2.64,
+   "end": 3.48
+  },
+  {
+   "text": "Logan",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "text": "told",
+   "start": 4.133,
+   "end": 4.24
+  },
+  {
+   "text": "the",
+   "start": 4.28,
+   "end": 4.32
+  },
+  {
+   "text": "principal",
+   "start": 4.4,
+   "end": 4.8
+  },
+  {
+   "text": "you",
+   "start": 4.96,
+   "end": 5.2
+  },
+  {
+   "text": "took",
+   "start": 5.28,
+   "end": 5.36
+  },
+  {
+   "text": "it.",
+   "start": 5.44,
+   "end": 5.92
+  },
+  {
+   "text": "You",
+   "start": 6.0,
+   "end": 6.08
+  },
+  {
+   "text": "were",
+   "start": 6.12,
+   "end": 6.16
+  },
+  {
+   "text": "in",
+   "start": 6.24,
+   "end": 6.32
+  },
+  {
+   "text": "class.",
+   "start": 6.4,
+   "end": 7.2
+  },
+  {
+   "text": "All",
+   "start": 7.32,
+   "end": 7.44
+  },
+  {
+   "text": "day.",
+   "start": 7.6,
+   "end": 8.4
+  },
+  {
+   "text": "You",
+   "start": 8.44,
+   "end": 8.48
+  },
+  {
+   "text": "were",
+   "start": 8.56,
+   "end": 8.64
+  },
+  {
+   "text": "studying",
+   "start": 8.76,
+   "end": 9.04
+  },
+  {
+   "text": "for",
+   "start": 9.12,
+   "end": 9.2
+  },
+  {
+   "text": "your",
+   "start": 9.28,
+   "end": 9.36
+  },
+  {
+   "text": "math",
+   "start": 9.44,
+   "end": 9.68
+  },
+  {
+   "text": "final:",
+   "start": 9.76,
+   "end": 10.4
+  },
+  {
+   "text": "you",
+   "start": 10.48,
+   "end": 10.56
+  },
+  {
+   "text": "took",
+   "start": 10.6,
+   "end": 10.64
+  },
+  {
+   "text": "a",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "picture",
+   "start": 10.92,
+   "end": 11.04
+  },
+  {
+   "text": "of",
+   "start": 11.12,
+   "end": 11.2
+  },
+  {
+   "text": "your",
+   "start": 11.28,
+   "end": 11.36
+  },
+  {
+   "text": "notes,",
+   "start": 11.56,
+   "end": 11.84
+  },
+  {
+   "text": "and",
+   "start": 11.92,
+   "end": 12.16
+  },
+  {
+   "text": "Unspool",
+   "start": 12.24,
+   "end": 12.8
+  },
+  {
+   "text": "turned",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "them",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "into",
+   "start": 13.24,
+   "end": 13.36
+  },
+  {
+   "text": "reels",
+   "start": 13.44,
+   "end": 13.76
+  },
+  {
+   "text": "and",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "quizzes.",
+   "start": 13.96,
+   "end": 14.8
+  },
+  {
+   "text": "Today",
+   "start": 15.04,
+   "end": 15.28
+  },
+  {
+   "text": "Logan",
+   "start": 15.6,
+   "end": 15.84
+  },
+  {
+   "text": "wore",
+   "start": 15.92,
+   "end": 16.16
+  },
+  {
+   "text": "brand-new",
+   "start": 16.36,
+   "end": 16.88
+  },
+  {
+   "text": "six",
+   "start": 16.96,
+   "end": 17.12
+  },
+  {
+   "text": "hundred",
+   "start": 17.2,
+   "end": 17.36
+  },
+  {
+   "text": "dollar",
+   "start": 17.52,
+   "end": 17.68
+  },
+  {
+   "text": "sneakers.",
+   "start": 17.84,
+   "end": 18.64
+  }
+ ]
+}
