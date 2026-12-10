@@ -3,7 +3,7 @@
 import { Lock, X } from "lucide-react";
 import { UltraIcon, type UltraIconKind } from "./ultra-icons";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { approxMonthly, FIRST_PAYMENT_BONUS, formatCents, nextTier, PLANS, TRIAL, type Tier } from "@/lib/plans";
 import type { SpoolDTO, UsageDTO, ViewerDTO } from "@/lib/spool-types";
@@ -30,6 +30,27 @@ function Modal({ label, onClose, children, compact = false, closeButton = true }
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, closeButton]);
   const reduce = useReducedMotion();
+  // Owner's call (Dec 10 2026, a photo of the desktop page: "Center this"): on a wide screen the reel sits between the
+  // sidebar and the side panel, not in the middle of the window, so the small pop-up is centred on the reel itself.
+  // Padding moves the flex centre onto the reel's centre; on a phone (under 640 px) it stays centred in the window.
+  const [pad, setPad] = useState<React.CSSProperties | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (!compact) return;
+    const place = () => {
+      const el = document.querySelector<HTMLElement>('[data-testid="reel-track"]');
+      const r = el?.getBoundingClientRect();
+      const W = window.innerWidth, H = window.innerHeight;
+      if (!r || !r.width || W < 640) return setPad(undefined);
+      const x = r.left + r.width / 2, y = r.top + r.height / 2, px = 16, py = 12;
+      setPad({
+        paddingLeft: Math.max(px, 2 * x - W + px), paddingRight: Math.max(px, W - 2 * x + px),
+        paddingTop: Math.max(py, 2 * y - H + py), paddingBottom: Math.max(py, H - 2 * y + py),
+      });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [compact]);
   if (typeof document === "undefined") return null;
   // Owner's call (Dec 9 2026): it popped in abruptly. The dimmer fades in and the sheet eases up out of a slight scale,
   // with no bounce (an ease-out curve, not a spring); just the fade for people who turned motion off.
@@ -37,6 +58,7 @@ function Modal({ label, onClose, children, compact = false, closeButton = true }
   return createPortal(
     <motion.div
       className={`fixed inset-0 z-[80] flex justify-center overflow-y-auto ${compact ? "items-center bg-black/40 px-4 py-3" : "items-end bg-black/55 sm:items-center sm:px-4 sm:py-8"}`}
+      style={pad}
       role="dialog"
       aria-modal
       aria-label={label}
