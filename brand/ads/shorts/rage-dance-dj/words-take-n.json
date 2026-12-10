@@ -1,0 +1,312 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 330,
+ "made_at": "2026-12-10T05:46:18+00:00",
+ "text": "You guys chose: DJ the dance.\n\nYou spent a month on the playlist for the winter dance.\n\nThe night before, Avery gave the job to her cousin Trey.\n\nTrey played your playlist. Song for song.\n\nYou studied at home: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nAvery thanked Trey for the amazing music.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "DJ",
+   "start": 1.44,
+   "end": 2.32
+  },
+  {
+   "text": "the",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "text": "dance.",
+   "start": 2.56,
+   "end": 3.28
+  },
+  {
+   "text": "You",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "text": "spent",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "text": "a",
+   "start": 4.0,
+   "end": 4.08
+  },
+  {
+   "text": "month",
+   "start": 4.16,
+   "end": 4.4
+  },
+  {
+   "text": "on",
+   "start": 4.44,
+   "end": 4.48
+  },
+  {
+   "text": "the",
+   "start": 4.56,
+   "end": 4.6
+  },
+  {
+   "text": "playlist",
+   "start": 4.64,
+   "end": 5.12
+  },
+  {
+   "text": "for",
+   "start": 5.16,
+   "end": 5.2
+  },
+  {
+   "text": "the",
+   "start": 5.28,
+   "end": 5.32
+  },
+  {
+   "text": "winter",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "dance.",
+   "start": 5.68,
+   "end": 6.32
+  },
+  {
+   "text": "The",
+   "start": 6.48,
+   "end": 6.56
+  },
+  {
+   "text": "night",
+   "start": 6.64,
+   "end": 6.8
+  },
+  {
+   "text": "before,",
+   "start": 7.04,
+   "end": 7.52
+  },
+  {
+   "text": "Avery",
+   "start": 7.6,
+   "end": 7.92
+  },
+  {
+   "text": "gave",
+   "start": 7.973,
+   "end": 8.08
+  },
+  {
+   "text": "the",
+   "start": 8.16,
+   "end": 8.24
+  },
+  {
+   "text": "job",
+   "start": 8.32,
+   "end": 8.48
+  },
+  {
+   "text": "to",
+   "start": 8.56,
+   "end": 8.64
+  },
+  {
+   "text": "her",
+   "start": 8.72,
+   "end": 8.8
+  },
+  {
+   "text": "cousin",
+   "start": 8.88,
+   "end": 9.12
+  },
+  {
+   "text": "Trey.",
+   "start": 9.2,
+   "end": 9.8
+  },
+  {
+   "text": "Trey",
+   "start": 10.0,
+   "end": 10.32
+  },
+  {
+   "text": "played",
+   "start": 10.4,
+   "end": 10.64
+  },
+  {
+   "text": "your",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "playlist.",
+   "start": 11.12,
+   "end": 11.6
+  },
+  {
+   "text": "Song",
+   "start": 11.76,
+   "end": 12.16
+  },
+  {
+   "text": "for",
+   "start": 12.32,
+   "end": 12.48
+  },
+  {
+   "text": "song.",
+   "start": 12.64,
+   "end": 13.12
+  },
+  {
+   "text": "You",
+   "start": 13.68,
+   "end": 13.76
+  },
+  {
+   "text": "studied",
+   "start": 13.84,
+   "end": 14.16
+  },
+  {
+   "text": "at",
+   "start": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "home:",
+   "start": 14.4,
+   "end": 15.04
+  },
+  {
+   "text": "you",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "took",
+   "start": 15.28,
+   "end": 15.36
+  },
+  {
+   "text": "a",
+   "start": 15.413,
+   "end": 15.467
+  },
+  {
+   "text": "picture",
+   "start": 15.52,
+   "end": 15.84
+  },
+  {
+   "text": "of",
+   "start": 15.88,
+   "end": 15.92
+  },
+  {
+   "text": "your",
+   "start": 16.0,
+   "end": 16.08
+  },
+  {
+   "text": "notes.",
+   "start": 16.16,
+   "end": 16.76
+  },
+  {
+   "text": "Unspool",
+   "start": 16.96,
+   "end": 17.6
+  },
+  {
+   "text": "turned",
+   "start": 17.68,
+   "end": 17.84
+  },
+  {
+   "text": "them",
+   "start": 17.92,
+   "end": 18.0
+  },
+  {
+   "text": "into",
+   "start": 18.12,
+   "end": 18.24
+  },
+  {
+   "text": "reels",
+   "start": 18.32,
+   "end": 18.72
+  },
+  {
+   "text": "and",
+   "start": 18.8,
+   "end": 18.88
+  },
+  {
+   "text": "quizzes.",
+   "start": 18.96,
+   "end": 19.72
+  },
+  {
+   "text": "Avery",
+   "start": 19.92,
+   "end": 20.4
+  },
+  {
+   "text": "thanked",
+   "start": 20.44,
+   "end": 20.72
+  },
+  {
+   "text": "Trey",
+   "start": 20.76,
+   "end": 21.04
+  },
+  {
+   "text": "for",
+   "start": 21.12,
+   "end": 21.2
+  },
+  {
+   "text": "the",
+   "start": 21.24,
+   "end": 21.28
+  },
+  {
+   "text": "amazing",
+   "start": 21.36,
+   "end": 22.0
+  },
+  {
+   "text": "music.",
+   "start": 22.08,
+   "end": 22.88
+  }
+ ]
+}
