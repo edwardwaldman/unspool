@@ -639,7 +639,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "7ly1tYG8l8pnCD1PjxEh"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -767,7 +769,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "VXr1QyEpsmZX8SAZ2mgq"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -775,7 +779,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "wIVydnYhYT5ehcIPf9jX"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -933,7 +939,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "m2HFFrDMfmUuNsso0ts7"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -941,7 +949,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "lk30WXD8xjtovk8duDvj"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -949,7 +959,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "4hsBK09acTgFH1Hh1JTT"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -957,7 +969,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "VGJiFRApPiIL5Bp7ZtRV"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -965,7 +979,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "avMAlP0DHr3iraTecDvG"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -973,7 +989,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "Ua0i389DpykvAkMXlQWa"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -991,7 +1009,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "h7KnZy5o9g3kKPhtLfWb"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -999,7 +1019,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "eJIXGzOpXgBZycb7u2bE"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1007,7 +1029,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "5J7Lz50zBEuDKJqqJKWW"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1015,7 +1039,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "jWQOPyqXB155Zg7RKwnh"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
@@ -14569,6 +14595,513 @@
    "status": "scheduled",
    "ayrshare_id": "F3YQLHrGJAo5u9RfYrZZ",
    "created_at": "2026-12-10T03:28:02.247Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "05:00",
+   "scheduled_for": "2026-12-10T10:00:00Z",
+   "video": "rage-wrong-kid",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/14350c6035fee53ddff79a0cab57d7c2a5884980/brand/social/unspool-ad-rage-wrong-kid.mp4",
+   "caption": "Brandon planted his cheat sheet in Eli's desk 😡 Eli got suspended. Brandon got the A. A: Call Brandon out in front of class · B: Make Mr. Dorsey check the camera. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #cheating #teachers #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "cheating",
+    "teachers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "05:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-wrong-kid",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "7ly1tYG8l8pnCD1PjxEh",
+   "created_at": "2026-12-10T03:38:52.135Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "14:20",
+   "scheduled_for": "2026-12-10T19:20:00Z",
+   "video": "rage-stepsister-room",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/72be2ee30b0ac1f170eb5756f4aff81b17f2b619/brand/social/unspool-ad-rage-stepsister-room.mp4",
+   "caption": "you came home from camp and your parents gave YOUR room to your new stepsister 😡 your stuff is in the garage. A: Take your room back tonight · B: Move in with Dad. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #stepfamily #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "stepfamily",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-stepsister-room",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "VXr1QyEpsmZX8SAZ2mgq",
+   "created_at": "2026-12-10T03:38:53.338Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "14:40",
+   "scheduled_for": "2026-12-10T19:40:00Z",
+   "video": "rage-thanksgiving-essay",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b1034c12ceff5e34cf9ab1e5b53fcbf0c2e98bd8/brand/social/unspool-ad-rage-thanksgiving-essay.mp4",
+   "caption": "your aunt bragged your cousin got into Harvard... with YOUR college essay 😡 at Thanksgiving dinner. A: Read your email out loud at the table · B: Report it to Harvard. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #college #thanksgiving #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "college",
+    "thanksgiving",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-thanksgiving-essay",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "wIVydnYhYT5ehcIPf9jX",
+   "created_at": "2026-12-10T03:38:54.737Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-10T20:00:00Z",
+   "video": "rage-secret-crush",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9b1f06262a9145f016c04c7eb98c3b8b0b8b4372/brand/social/unspool-ad-rage-secret-crush.mp4",
+   "caption": "I told my best friend ONE secret... she announced it at the party, then said I made it up 😡 A: Show everyone her texts · B: Never speak to her again. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #parties #secrets #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "parties",
+    "secrets",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-secret-crush",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "m2HFFrDMfmUuNsso0ts7",
+   "created_at": "2026-12-10T03:38:57.078Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "15:20",
+   "scheduled_for": "2026-12-10T20:20:00Z",
+   "video": "rage-sick-note",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/880639f483d4f92566f24478aa5cb37ba880779d/brand/social/unspool-ad-rage-sick-note.mp4",
+   "caption": "Caleb had the flu AND a doctor's note... no retake. the teacher's favorite 'forgot'... she got one 😡 A: Take the note to the principal · B: Call it out in front of the class. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #teachers #unfair #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "teachers",
+    "unfair",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-sick-note",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "lk30WXD8xjtovk8duDvj",
+   "created_at": "2026-12-10T03:38:59.298Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "15:40",
+   "scheduled_for": "2026-12-10T20:40:00Z",
+   "video": "rage-spelling-bee",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/017dd2dcc23ab7ab19463780c971e2fd3cf45434/brand/social/unspool-ad-rage-spelling-bee.mp4",
+   "caption": "the pronouncer was her MOM... she got 'cat', I got 'pneumonoultramicroscopic' 😡 A: Ask for a re-spell with a new judge · B: Report it to the state bee. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #spelling bee #competition #school #storytime",
+   "title": null,
+   "tags": [
+    "spelling bee",
+    "competition",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-spelling-bee",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "4hsBK09acTgFH1Hh1JTT",
+   "created_at": "2026-12-10T03:39:01.679Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-10T21:00:00Z",
+   "video": "rage-tip-jar",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bfdf8f564280e6385efbe57d985d88796bf5d238/brand/social/unspool-ad-rage-tip-jar.mp4",
+   "caption": "your coworker emptied the tip jar every night... and told the manager it was YOU 😡 you got fired. A: Ask the owner for the footage · B: Post about it and tag the cafe. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #jobs #work #coworkers #storytime",
+   "title": null,
+   "tags": [
+    "jobs",
+    "work",
+    "coworkers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-tip-jar",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "VGJiFRApPiIL5Bp7ZtRV",
+   "created_at": "2026-12-10T03:39:03.987Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "16:20",
+   "scheduled_for": "2026-12-10T21:20:00Z",
+   "video": "rage-tutor-lie",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0c947a859accdb400fc7dc1be4add095bbe3b832/brand/social/unspool-ad-rage-tutor-lie.mp4",
+   "caption": "you tutored him for FREE for 3 months... then he told everyone you cheat off HIM 😡 the teacher moved YOUR seat. A: Raise your hand and tell Ms. Park · B: Stop tutoring him forever. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #friendship #tutoring #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "tutoring",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-tutor-lie",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "avMAlP0DHr3iraTecDvG",
+   "created_at": "2026-12-10T03:39:05.616Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "16:40",
+   "scheduled_for": "2026-12-10T21:40:00Z",
+   "video": "rage-violin-sabotage",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/e9aa3d2bc474dc771f69c8f35df580196fcbae34/brand/social/unspool-ad-rage-violin-sabotage.mp4",
+   "caption": "someone loosened every string on Theo's violin right before his solo... the kid who did it got the scholarship 😡 A: Ask to see the backstage camera · B: Play again right now. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #music #competition #school #storytime",
+   "title": null,
+   "tags": [
+    "music",
+    "competition",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-violin-sabotage",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Ua0i389DpykvAkMXlQWa",
+   "created_at": "2026-12-10T03:39:07.385Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "17:00",
+   "scheduled_for": "2026-12-10T22:00:00Z",
+   "video": "rage-yearbook",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/acd8d127fe51f74b55335ff0844f61780761d296/brand/social/unspool-ad-rage-yearbook.mp4",
+   "caption": "the yearbook editor gave HERSELF your 'most likely to succeed'... and photoshopped you out 😡 A: Post the real vote count · B: Make her reprint all 500. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #yearbook #school #friendship #storytime",
+   "title": null,
+   "tags": [
+    "yearbook",
+    "school",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-yearbook",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "h7KnZy5o9g3kKPhtLfWb",
+   "created_at": "2026-12-10T03:39:08.694Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "17:20",
+   "scheduled_for": "2026-12-10T22:20:00Z",
+   "video": "rage-copied-resume",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/53b1b1b3ccc4ae74b7184ac03e92ba72fe482c96/brand/social/unspool-ad-rage-copied-resume.mp4",
+   "caption": "my best friend copied MY resume for the same job... and got hired before my interview 😡 A: Tell the manager the truth · B: Never show her anything again. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #jobs #friendship #resumes #storytime",
+   "title": null,
+   "tags": [
+    "jobs",
+    "friendship",
+    "resumes",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-copied-resume",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "eJIXGzOpXgBZycb7u2bE",
+   "created_at": "2026-12-10T03:39:09.851Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "17:40",
+   "scheduled_for": "2026-12-10T22:40:00Z",
+   "video": "rage-relay-start",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dbff0dd5f7d0b3774d27fc00c03cf2ea962fd86a/brand/social/unspool-ad-rage-relay-start.mp4",
+   "caption": "she false-started the relay... then told the coach it was ME 😡 our team got disqualified. A: Show Coach the video at practice · B: Post it to the team chat. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #track #sports #team #storytime",
+   "title": null,
+   "tags": [
+    "track",
+    "sports",
+    "team",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-relay-start",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "5J7Lz50zBEuDKJqqJKWW",
+   "created_at": "2026-12-10T03:39:11.788Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "18:00",
+   "scheduled_for": "2026-12-10T23:00:00Z",
+   "video": "rage-robotics",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/fbc46c7ffafa7e7fdc7ecea5f6079a81933a6459/brand/social/unspool-ad-rage-robotics.mp4",
+   "caption": "I coded our robot for 6 months... the captain cut me out of the team photo and took the award 😡 A: Ask him to explain the code on stage · B: Email the company my commits. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #robotics #coding #team #storytime",
+   "title": null,
+   "tags": [
+    "robotics",
+    "coding",
+    "team",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-robotics",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "jWQOPyqXB155Zg7RKwnh",
+   "created_at": "2026-12-10T03:39:14.833Z"
   }
  ],
  "comments": {
@@ -15185,10 +15718,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T19:15:03.782Z",
-   "command": "sync"
-  },
   {
    "at": "2026-12-06T22:23:34.822Z",
    "command": "collect"
@@ -15984,6 +16513,10 @@
   {
    "at": "2026-12-10T03:37:45.188Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-10T03:38:49.025Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
