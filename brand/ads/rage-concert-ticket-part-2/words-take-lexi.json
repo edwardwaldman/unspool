@@ -1,0 +1,48 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "lexi",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 38,
+ "made_at": "2026-12-10T15:06:31+00:00",
+ "text": "Faking screenshots now? That's so sad.",
+ "words": [
+  {
+   "text": "Faking",
+   "start": 0.0,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "screenshots",
+   "start": 0.56,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "now?",
+   "start": 1.36,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "That's",
+   "start": 2.08,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "so",
+   "start": 2.48,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "sad.",
+   "start": 2.72,
+   "end": 3.52,
+   "type": "word"
+  }
+ ]
+}
