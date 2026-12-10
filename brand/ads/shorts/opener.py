@@ -57,7 +57,7 @@ def intro_audio(v, L):
 def card_frames(D, cfg, L):
     W = f"{D}/open/web"; os.makedirs(W, exist_ok=True)
     if os.path.isdir(f"{D}/open/frames"): shutil.rmtree(f"{D}/open/frames")
-    shutil.copy(f"{HERE}/engine/card.js", f"{W}/card.js"); shutil.copy(f"{D}/frames/f00000.jpg", f"{W}/bg.jpg")
+    shutil.copy(f"{HERE}/engine/card.js", f"{W}/card.js"); subprocess.run(["node", f"{HERE}/firstframe.mjs", D, f"{W}/bg.jpg"], check=True)   # the first frame, without its captions and tags
     if not os.path.lexists(f"{W}/Archivo-ExtraBold.ttf"): os.symlink("../../../engine/Archivo-ExtraBold.ttf", f"{W}/Archivo-ExtraBold.ttf")
     P = {"q": cfg["q"], "a": cfg["a"], "b": cfg["b"], "pick": cfg["pick"]}
     open(f"{W}/index.html", "w").write(f"""<!doctype html><html><head><meta charset="utf-8"><style>
