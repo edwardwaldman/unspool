@@ -43,7 +43,7 @@ const SC = {
     drawBoard(["VARSITY CHEER", "MILA ✓"], "score"); const t = shot("back") + lt; crowd("happy", t); put(YOU, gym, 0, 0.8, 0); YOU.setFace("grin"); YOU.pose({ la: [-2.9, -0.3], ra: [-2.9, 0.3] }); YOU.g.position.y = 0.25 * Math.abs(Math.sin(t * 6));
     drift(lt / 1.4, v3(0, 3.6, 8.4), v3(0, 3.6, 7.6), v3(0, 3.4, 0), v3(0, 3.5, 0), 42); return gym; },
   trash(lt) { // then, in the trash, you find a torn page
-    drawBoard(["GO EAGLES!"], "cork"); put(YOU, hall, 1.0, -2.2, 0.5); YOU.setFace(lt > 1.2 ? "shock" : "neutral"); YOU.pose(lt > 0.8 ? { ra: [-1.3, 0.2] } : { ra: [-0.6, 0.3] }); if (lt > 0.8) { hold(YOU, "page"); uprightProp(YOU); } else YOU.head.rotation.x = 0.35;
+    drawBoard([""], "cork"); put(YOU, hall, 1.0, -2.2, 0.5); YOU.setFace(lt > 1.2 ? "shock" : "neutral"); YOU.pose(lt > 0.8 ? { ra: [-1.3, 0.2] } : { ra: [-0.6, 0.3] }); if (lt > 0.8) { hold(YOU, "page"); uprightProp(YOU); } else YOU.head.rotation.x = 0.35;
     drift(lt / 3, v3(-0.4, 3.6, 5.2), v3(-0.3, 3.5, 4.6), v3(1.2, 2.5, -2.4), v3(1.1, 2.7, -2.4), 42); return hall; },
   showcoach(lt) { // you show Coach. And Coach just shrugs: "Skyler's my captain now."
     drawBoard([""], "score"); crowd("neutral"); const sh = lt > S(124) - shot("showcoach") - 0.1;
