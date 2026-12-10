@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "greg",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T00:23:56+00:00",
+ "text": "Great team effort. Mostly mine.",
+ "words": [
+  {
+   "text": "Great",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "text": "team",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "text": "effort.",
+   "start": 0.8,
+   "end": 1.4
+  },
+  {
+   "text": "Mostly",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "mine.",
+   "start": 2.0,
+   "end": 2.56
+  }
+ ]
+}
