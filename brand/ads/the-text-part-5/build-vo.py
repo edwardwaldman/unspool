@@ -1,8 +1,14 @@
-# The Text · Part 5 voice: the narrator's one take (voice-take.mp3) with only its long pauses shortened (cut inside
-# silence, 10 ms fades) and the whole take sped up 1.12x with rubberband (pitch kept); then a gap opened after
-# "Jake, these are incredible." for Jake's one take (voice-take-jake.mp3, Liam), played at its own speed.
+# The Text · Part 5 voice. Opens with the owner's 2026-12-09 rule: the narrator's first words are "You guys chose: take the
+# hoodie." That line is its own one take (voice-take-open.mp3, the same Teke voice, model and settings, made once by
+# gen-take.py). The story take (voice-take.mp3) loses only its first sentence ("Most of you said: take the hoodie and go."),
+# cut between sentences at the quietest 10 ms of the silence before "So you grab it"; the opener goes first (level-matched
+# to the story take), then the rest of the story take as read. Then, as before: only the long pauses shortened (cut inside
+# silence, 10 ms fades), everything sped up 1.12x with rubberband (pitch kept), and a gap opened after "Jake, these are
+# incredible." for Jake's one take (voice-take-jake.mp3, Liam), played at its own speed.
 # brand/ads/README.md rule 6: one take per voice, never rebuilt word by word, at most 1.15x. A slightly longer beat is
 # kept before the turns of the story.
+# web/tl.js keeps the story take's word numbers: words 0-5 are the opener, 6-8 are empty placeholders (the cut sentence
+# had nine words), and word 9 is still "So", so every TW[n] in web/index.html and mix.py from 9 on is unchanged.
 #   brand/ads/tools/.venv/bin/python build-vo.py   (reads voice-take*.mp3 + words-take*.json; writes vo.wav and web/tl.js)
 import json, os, subprocess, tempfile
 import numpy as np, soundfile as sf
@@ -20,8 +26,20 @@ def rubber(x, tempo):
         sf.write(f"{td}/in.wav", x, SR)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{td}/in.wav", "-af", f"rubberband=tempo={tempo}:formant=preserved", "-ar", str(SR), "-ac", "1", f"{td}/out.wav"], check=True)
         y, _ = sf.read(f"{td}/out.wav"); return y
-a = load(os.path.join(HERE, "voice-take.mp3")); words = json.load(open(os.path.join(HERE, "words-take.json")))["words"]
 hop = SR // 100
+OPEN_GAIN_DB = -0.9                       # the opener take reads 0.9 dB hotter (voiced RMS) than the story take
+KEEP_FROM = 9                             # story take word 9 = "So" ("So you grab it, and walk out.")
+op = load(os.path.join(HERE, "voice-take-open.mp3")) * 10 ** (OPEN_GAIN_DB / 20); ow = json.load(open(os.path.join(HERE, "words-take-open.json")))["words"]
+st = load(os.path.join(HERE, "voice-take.mp3")); sw = json.load(open(os.path.join(HERE, "words-take.json")))["words"]
+# cut the story take between sentences: the quietest 10 ms between "go." and "So"
+g0, g1 = int(sw[KEEP_FROM - 1]["end"] * SR), int(sw[KEEP_FROM]["start"] * SR)
+cut = g0 + hop * int(np.argmin([np.mean(st[i:i + hop] ** 2) for i in range(g0, g1 - hop, hop)]))
+fade0 = int(0.01 * SR); op = op.copy(); op[-fade0:] *= np.linspace(1, 0, fade0); rest = st[cut:].copy(); rest[:fade0] *= np.linspace(0, 1, fade0)
+JOIN = 0.40                               # silence at the join; the pause rule below trims it to the "So you" beat
+a = np.concatenate([op, np.zeros(int(JOIN * SR)), rest])
+off = len(op) / SR + JOIN - cut / SR
+words = [dict(w) for w in ow] + [dict(w, start=w["start"] + off, end=w["end"] + off) for w in sw[KEEP_FROM:]]
+NO = len(ow)
 rms = np.sqrt(np.array([np.mean(a[i:i + hop] ** 2) for i in range(0, len(a) - hop, hop)]) + 1e-12); silent = 20 * np.log10(rms / rms.max()) < SIL
 runs, i = [], 0
 while i < len(silent):
@@ -61,10 +79,12 @@ jstart = LEAD + split + JAKE_PRE
 vo[int(jstart * SR):int(jstart * SR) + len(jk)] += jk * 0.95
 sf.write(os.path.join(HERE, "vo.wav"), vo.astype(np.float32), SR)
 fin = lambda x: LEAD + tf(x) + (gap / SR if tf(x) >= split else 0)
-tl = {"words": [{"text": w["text"], "start": round(fin(w["start"]), 3), "end": round(fin(w["end"]), 3)} for w in words],
+tw = [{"text": w["text"], "start": round(fin(w["start"]), 3), "end": round(fin(w["end"]), 3)} for w in words]
+pad = [{"text": "", "start": tw[NO - 1]["end"], "end": tw[NO - 1]["end"], "pad": True} for _ in range(KEEP_FROM - NO)]
+tl = {"words": tw[:NO] + pad + tw[NO:], "open_words": NO, "open_line": " ".join(w["text"] for w in ow),
       "jake": {"start": round(jstart, 3), "end": round(jstart + len(jk) / SR, 3), "words": [{"text": w["text"], "start": round(jstart + w["start"], 3), "end": round(jstart + w["end"], 3)} for w in jw]},
       "voice_end": round(len(vo) / SR, 3)}
 os.makedirs(os.path.join(HERE, "web"), exist_ok=True)
 open(os.path.join(HERE, "web", "tl.js"), "w").write("window.TL = " + json.dumps(tl) + ";\n")
-print(f"take {len(a)/SR:.2f}s, {len(cuts)} pauses shortened, tempo {TEMPO}; Jake {jstart:.2f}-{tl['jake']['end']:.2f}s; voice ends {len(vo)/SR:.2f}s")
+print(f"opener {len(op)/SR:.2f}s + story take from {cut/SR:.3f}s = {len(a)/SR:.2f}s, {len(cuts)} pauses shortened, tempo {TEMPO}; Jake {jstart:.2f}-{tl['jake']['end']:.2f}s; voice ends {len(vo)/SR:.2f}s")
 print(" ".join(f"{k}:{w['text']}@{w['start']}" for k, w in enumerate(tl["words"])))

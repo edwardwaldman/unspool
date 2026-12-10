@@ -33,6 +33,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: join Ryan's table."
+  },
+  {
+   "who": "n",
    "text": "Ryan threw the first tray. Then shoved it into Dev's hands.",
    "shots": [
     {
@@ -169,6 +174,16 @@
  ],
  "tempo": "auto",
  "id": "rage-food-fight",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "DEV DO?"
+  ],
+  "a": "Join Ryan's table",
+  "b": "Eat outside",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: join Ryan's table.",
  "title": "The Food Fight",
  "hook": "Ryan started the food fight and shoved his tray into Dev's hands... Dev got banned from the class trip 😡",
  "tags": [

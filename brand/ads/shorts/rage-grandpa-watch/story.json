@@ -31,6 +31,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: let Cody hold it."
+  },
+  {
+   "who": "n",
    "text": "Grandpa promised you his watch. Cody got it.",
    "shots": [
     {
@@ -168,6 +173,16 @@
  ],
  "tempo": "auto",
  "id": "rage-grandpa-watch",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Let Cody hold it",
+  "b": "Keep it yourself",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: let Cody hold it.",
  "title": "The Watch",
  "hook": "Grandpa promised YOU his watch... your cousin got it and sold it online two days later 😡",
  "tags": [

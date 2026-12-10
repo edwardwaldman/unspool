@@ -34,6 +34,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: save for Paris."
+  },
+  {
+   "who": "n",
    "text": "Elena saved for two years for the Paris trip.",
    "shots": [
     {
@@ -150,6 +155,16 @@
  ],
  "tempo": "auto",
  "id": "rage-paris-trip",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "ELENA DO?"
+  ],
+  "a": "Save for Paris",
+  "b": "Spend the money",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: save for Paris.",
  "title": "The Paris Trip",
  "hook": "Elena paid for the Paris trip herself... and the teacher gave her seat to HER NIECE 😡",
  "tags": [

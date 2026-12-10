@@ -30,6 +30,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: take the job."
+  },
+  {
+   "who": "n",
    "text": "Rosa babysat the Miller twins for ten Saturdays.",
    "shots": [
     {
@@ -165,6 +170,16 @@
  ],
  "tempo": "auto",
  "id": "rage-babysitting-money",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "ROSA DO?"
+  ],
+  "a": "Take the job",
+  "b": "Turn it down",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: take the job.",
  "title": "The Babysitter",
  "hook": "Rosa babysat the neighbors' twins for 10 Saturdays... and they paid her SISTER 😡 her sister kept it.",
  "tags": [

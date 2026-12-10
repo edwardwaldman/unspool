@@ -24,6 +24,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: let Paige edit."
+  },
+  {
+   "who": "n",
    "text": "The class voted you most likely to succeed.",
    "shots": [
     {
@@ -139,6 +144,16 @@
  ],
  "tempo": "auto",
  "id": "rage-yearbook",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Let Paige edit",
+  "b": "Edit it yourself",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: let Paige edit.",
  "title": "The Yearbook",
  "hook": "the yearbook editor gave HERSELF your 'most likely to succeed'... and photoshopped you out 😡",
  "tags": [

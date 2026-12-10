@@ -34,6 +34,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: stay home sick."
+  },
+  {
+   "who": "n",
    "text": "Caleb had the flu. A doctor's note. Mr. Barnes gave him a zero.",
    "shots": [
     {
@@ -180,6 +185,16 @@
  ],
  "tempo": "auto",
  "id": "rage-sick-note",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "CALEB DO?"
+  ],
+  "a": "Stay home sick",
+  "b": "Go in anyway",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: stay home sick.",
  "title": "The Retake",
  "hook": "Caleb had the flu AND a doctor's note... no retake. the teacher's favorite 'forgot'... she got one 😡",
  "tags": [

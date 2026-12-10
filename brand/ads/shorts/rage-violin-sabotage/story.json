@@ -22,6 +22,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: leave it backstage."
+  },
+  {
+   "who": "n",
    "text": "Theo walked on stage. Every string on his violin was loose.",
    "shots": [
     {
@@ -162,6 +167,16 @@
  ],
  "tempo": "auto",
  "id": "rage-violin-sabotage",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "THEO DO?"
+  ],
+  "a": "Leave it backstage",
+  "b": "Keep it with him",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: leave it backstage.",
  "title": "The Recital",
  "hook": "someone loosened every string on Theo's violin right before his solo... the kid who did it got the scholarship 😡",
  "tags": [

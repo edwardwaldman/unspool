@@ -34,6 +34,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: watch the tip jar."
+  },
+  {
+   "who": "n",
    "text": "For three weeks, the tip jar was empty every night.",
    "shots": [
     {
@@ -178,6 +183,16 @@
  ],
  "tempo": "auto",
  "id": "rage-tip-jar",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Watch the tip jar",
+  "b": "Tell the manager",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: watch the tip jar.",
  "title": "The Tip Jar",
  "hook": "your coworker emptied the tip jar every night... and told the manager it was YOU 😡 you got fired.",
  "tags": [

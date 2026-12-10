@@ -33,6 +33,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: stay after school."
+  },
+  {
+   "who": "n",
    "text": "Someone painted the principal's parking spot pink. He suspended Hana.",
    "shots": [
     {
@@ -172,6 +177,16 @@
  ],
  "tempo": "auto",
  "id": "rage-parking-spot",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "HANA DO?"
+  ],
+  "a": "Stay after school",
+  "b": "Go home early",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: stay after school.",
  "title": "The Parking Spot",
  "hook": "someone painted the principal's parking spot... he blamed Hana and REFUSED to check the camera 😡",
  "tags": [

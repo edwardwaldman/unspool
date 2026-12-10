@@ -33,6 +33,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: keep volunteering."
+  },
+  {
+   "who": "n",
    "text": "You gave the food bank one hundred twenty hours.",
    "shots": [
     {
@@ -156,6 +161,16 @@
  ],
  "tempo": "auto",
  "id": "rage-volunteer-hours",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Keep volunteering",
+  "b": "Quit the food bank",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: keep volunteering.",
  "title": "The Hours",
  "hook": "you did 120 volunteer hours... she logged them under HER name and won $1,000 😡",
  "tags": [

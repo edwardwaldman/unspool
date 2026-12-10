@@ -33,6 +33,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: sit with Brooke."
+  },
+  {
+   "who": "n",
    "text": "Imani's been here three days. Brooke says she got expelled.",
    "shots": [
     {
@@ -201,6 +206,16 @@
  ],
  "tempo": "auto",
  "id": "rage-new-girl-rumor",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "IMANI DO?"
+  ],
+  "a": "Sit with Brooke",
+  "b": "Sit alone",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: sit with Brooke.",
  "title": "The New Girl",
  "hook": "Imani's been here 3 days and Brooke told the whole school she got EXPELLED 😡 even the teacher believed it.",
  "tags": [

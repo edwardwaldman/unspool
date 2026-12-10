@@ -37,6 +37,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: let Tasha start."
+  },
+  {
+   "who": "n",
    "text": "Tasha false-started the relay. Our team got disqualified.",
    "shots": [
     {
@@ -166,6 +171,16 @@
  ],
  "tempo": "auto",
  "id": "rage-relay-start",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Let Tasha start",
+  "b": "Take first leg",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: let Tasha start.",
  "title": "The False Start",
  "hook": "she false-started the relay... then told the coach it was ME 😡 our team got disqualified.",
  "tags": [

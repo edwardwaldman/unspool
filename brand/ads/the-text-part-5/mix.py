@@ -53,7 +53,7 @@ while st < TW[16] - 0.1:
 # the note crinkles out of the pocket: a short paper rustle
 for k in range(6): add(sfx, SHOT["pocket"] + 0.5 + k * 0.12 + rng.random() * 0.04, np.diff(lp(noise(0.09, 30), 3), prepend=0) * 3, 0.05)
 # sub hits + reverse swells on the twists
-HITS = [TW[4], TW[20], TW[31], TW[42], TW[58], TW[68], TW[86], TW[88], JK["end"] - 0.1, TW[100], TW[136], TW[137], TW[141], TW[148], TW[156], TW[161]]
+HITS = [TW[3], TW[20], TW[31], TW[42], TW[58], TW[68], TW[86], TW[88], JK["end"] - 0.1, TW[100], TW[136], TW[137], TW[141], TW[148], TW[156], TW[161]]
 for th in HITS:
     L = int(0.6 * SR); sw = rng.standard_normal(L); sw = np.convolve(sw, np.ones(40) / 40, "same") * np.linspace(0, 1, L) ** 2; add(sfx, th - 0.6, sw, 0.1)
     tt = np.arange(int(1.0 * SR)) / SR; add(sfx, th, np.sin(2 * np.pi * (40 + 50 * np.exp(-tt * 10)) * tt) * np.exp(-tt * 4), 0.4)

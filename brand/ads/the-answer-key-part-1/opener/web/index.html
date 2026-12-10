@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #000; }
+#bg { position: absolute; inset: -30px; background: url(bg.jpg) center / 780px 1340px no-repeat; }
+#ov { position: absolute; inset: 0; font-family: Arc; }
+</style></head>
+<body><div id="bg"></div><div id="ov"></div>
+<script src="tl.js"></script>
+<script>
+// The "You guys chose" opener of The Answer Key · Part 1 (brand/ads/README.md, Keys: the owner's 2026-12-09 rule). A
+// PREVIOUSLY poll card in the ad's own style (the choice card's rows, the caption font and stroke) over the blurred first
+// frame of the copier room (bg.jpg = frames/f00000.jpg). Zoe says "You guys chose: follow Chloe." and B is ticked on
+// "follow". No vote counts or percentages: there was no real vote. Then the story cut plays as it is (opener.py assemble).
+const W = window.TL.words; window.DUR = window.TL.dur;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const outBack = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const STROKE = "-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000";
+const TICK = W.find((w) => /^follow/i.test(w.text)).start - 0.03;
+const row = (L, txt, col, on, k) => `<div style="display:flex;align-items:center;gap:22px;margin:0 0 22px;background:${on ? col : "#fff"};border-radius:22px;padding:16px 22px;box-shadow:0 10px 26px rgba(0,0,0,.45);transform:scale(${on ? 1 + 0.06 * Math.sin(clamp(k / 0.3) * Math.PI) : 1})">
+  <span style="flex:none;width:76px;height:76px;border-radius:18px;background:${on ? "rgba(255,255,255,.25)" : col};color:#fff;font:800 50px/76px Arc;text-align:center">${L}</span><span style="font:800 40px/1.12 Arc;color:${on ? "#fff" : "#111"}">${txt}</span>${on ? `<span style="margin-left:auto;font:800 54px Arc;color:#fff;transform:scale(${0.4 + 0.6 * outBack(k / 0.2)});display:inline-block">✓</span>` : ""}</div>`;
+// captions: the ad's 1-2 word chunks, all caps, key words in yellow
+const CH = [[0, "YOU GUYS"], [2, "CHOSE:"], [3, `<span style="color:#ffd23f">FOLLOW CHLOE.</span>`]];
+const cap = (t) => { let c = null; for (const x of CH) if (t >= W[x[0]].start - 0.03) c = x; if (!c || t > window.TL.voice_end + 0.15) return "";
+  const k = clamp((t - W[c[0]].start + 0.03) / 0.1);
+  return `<div style="position:absolute;left:44px;right:44px;top:830px;text-align:center;transform:scale(${0.78 + 0.22 * outBack(k)})"><span style="color:#fff;font:800 74px/1.08 Arc;${STROKE}">${c[1]}</span></div>`; };
+window.renderAt = (t) => {
+  document.getElementById("bg").style.filter = `blur(${7 - 3 * clamp(t / window.DUR)}px) brightness(.5) saturate(.7)`;
+  let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%)"></div>`;
+  h += `<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="background:#111;color:#fff;font:800 36px Arc;letter-spacing:4px;padding:10px 24px;border-radius:10px">PREVIOUSLY</span></div>`;
+  h += `<div style="position:absolute;left:56px;right:56px;top:240px;text-align:center"><div style="color:#fff;font:800 78px/1.04 Arc;${STROKE}">WHAT SHOULD</div><div style="color:#ffd23f;font:800 90px/1.1 Arc;${STROKE}">ZOE DO?</div></div>`;
+  h += `<div style="position:absolute;left:60px;right:60px;top:500px">${row("A", "Go home", "#2bb673", false, 0)}${row("B", "Follow Chloe", "#e6402e", t >= TICK, t - TICK)}</div>`;
+  h += cap(t);
+  document.getElementById("ov").innerHTML = h;
+};
+document.fonts.load("40px Arc").then(() => { window.renderAt(0); setTimeout(() => (window.ready = true), 80); });
+</script></body></html>

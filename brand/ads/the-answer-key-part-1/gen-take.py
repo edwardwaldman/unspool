@@ -11,7 +11,7 @@ take, wj = os.path.join(HERE, f"voice-take-{name}.mp3"), os.path.join(HERE, f"wo
 if os.path.exists(take) or os.path.exists(wj): raise SystemExit(f"{take} already exists: not generating it twice")
 body = {"text": text, "model_id": "eleven_v4", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3}}
 req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128", data=json.dumps(body).encode(),
-                             headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "placeholder-the-proxy-adds-the-real-key"), "Content-Type": "application/json"})
+                             headers={"xi-api-key": "placeholder", "Content-Type": "application/json"})
 with urllib.request.urlopen(req, context=ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE")), timeout=180) as r: res = json.loads(r.read())
 open(take, "wb").write(base64.b64decode(res["audio_base64"]))
 al = res["alignment"]; words, cur = [], None

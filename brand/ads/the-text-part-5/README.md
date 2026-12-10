@@ -1,4 +1,4 @@
-# The Text · Part 5, path B: Jake takes the credit (57.4 s)
+# The Text · Part 5, path B: Jake takes the credit (57.2 s)
 
 **Instagram story ad for Thu Dec 10, 2026.** It follows The Text · Part 4 (`the-text-part-4`), which ends on the poll "A: ask Jake
 what she said / B: take the hoodie and go".
@@ -49,7 +49,16 @@ people as angry as possible"):
 
 ## Script
 
-**Narrator** (Teke, one take, read exactly):
+**Opener** (Teke, its own one take, 2026-12-10, `voice-take-open.mp3`): the owner's 2026-12-09 rule (`brand/ads/README.md`,
+Keys) is that every Instagram story opens with the narrator saying "You guys chose: <short direct action>." So the posted cut
+opens:
+
+> You guys chose: take the hoodie.
+
+and the story take below follows it from its second sentence, "So you grab it, and walk out." Its first sentence ("Most of
+you said: take the hoodie and go.") is cut out, between sentences, inside the silence; nothing else of it changed.
+
+**Narrator** (Teke, one take, read exactly; the first sentence is no longer used):
 
 > Most of you said: take the hoodie and go. So you grab it, and walk out. No questions. But something crinkles in the pocket.
 > A note from Mia: "Jake said you laughed when I said sorry." You never laughed. You never even answered. Then Mr. Hale
@@ -76,32 +85,32 @@ The scripts are in `script.txt` (946 characters, 173 words) and `script-jake.txt
 
 | t (s) | shot | voice (start) |
 |---|---|---|
-| 0.00 | PREVIOUSLY · THE TEXT · PART 4 card over the library, blurred (you at the table, Jake standing, your hoodie between you): A ASK JAKE WHAT SHE SAID / B TAKE THE HOODIE AND GO; B turns red and ticks ✓ on "take" (0.94) | (0.10) Most of you said: take the hoodie and go. |
-| 2.39 | you stand, grab the hoodie and walk out of frame; Jake watches; your green BIO notebook stays on the table | (2.45) So you grab it, and walk out. |
-| 4.10 | Jake, smug, looks down at the notebook you left; tag YOUR NOTEBOOK | (4.16) No questions. |
-| 5.20 | hallway: the note comes up out of the hoodie's pocket | (5.26) But something crinkles in the pocket. |
-| 6.97 | Mia's note over your face, each word appearing as it's read: "Jake said you laughed when I said sorry. — Mia 💔" | (7.03) A note from Mia: "Jake said you laughed when I said sorry." |
-| 9.86 | close on your face, shock → angry | (9.92) You never laughed. |
-| 10.69 | the phone: her text "can we talk? i made a mistake 💔", "Read 9:14 PM", stamp NO REPLY. EVER.; tag SO JAKE LIED. | (10.75) You never even answered. |
-| 11.98 | bio class: Mr. Hale points at the board, which turns to "BEST NOTES = CLASS COPY / +10 EXTRA CREDIT" | (12.05) Then Mr. Hale announces: the best bio notes get copied for the whole class, |
-| 16.13 | Jake perks up, grinning; tag +10 PTS EXTRA CREDIT | (16.19) plus ten points extra credit. |
-| 17.73 | you open your backpack; tag GONE. on "gone" | (17.79) You open your bag. Your notebook's gone. |
-| 19.92 | sepia flashback, RIGHT AFTER YOU LEFT: Jake looks around, takes your notebook off the library table and tucks it under his arm | (19.98) You left it on the library table. |
-| 21.76 | THURSDAY: the notebook on Mr. Hale's desk | (21.82) Thursday, there it is, on Mr. Hale's desk. |
-| 24.26 | close on the cover: BIO notes, your name scribbled out, JAKE in red marker on top | (24.32) Your name, scribbled out. Jake's name on top. |
-| 26.66 | Mr. Hale holds the notebook up, grinning | (26.72) "Jake, these are incredible." |
-| 28.69 | Jake stands, hand on his chest, smug (caption tagged JAKE); tag HE DIDN'T. as he finishes | Jake (28.81): "Thanks. I stayed up all week on these." |
-| 32.09 | the class claps, Jake takes a bow, you don't clap (HE DIDN'T. stays 0.75 s) | (32.15) The whole class claps. |
-| 33.48 | Mia, clapping and smiling at Jake | (33.54) Even Mia. |
-| 34.34 | close on you, the only one not clapping, the start of a smile | (34.40) But here's what Jake doesn't know: |
-| 35.77 | the phone fills the screen at night: viewfinder "Take a picture" over your Photosynthesis notes, shutter and flash on "picture" (36.98), "Turning your photo into reels + quizzes…" → "ready ✓", reels (PHOTOSYNTHESIS, swipe to LIGHT REACTIONS, 38.42), then QUIZ · 1 of 5 "Which stage builds the sugar?" → Calvin cycle ✓ Correct! (39.46, tap 39.81). The lime "unspool.cc" chip and "take a picture → reels + quizzes" are above the phone the whole time (35.77–41.15, 5.4 s). | (35.86) every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. So on Friday, |
-| 41.15 | BIO FINAL · FRIDAY: you write fast; grade card "BIO FINAL · YOU 94 great work!" on "Ninety-four" | (41.21) you crush the bio final. Ninety-four. |
-| 43.34 | Jake: card "BIO FINAL · JAKE 86", then a "+10 YOUR NOTES" sticker slaps on, then it reads 96 ("86 + 10 extra credit") | (43.41) Jake gets eighty-six... plus your ten points. |
-| 45.86 | Jake fist up; leaderboard "BIO FINAL · TOP OF THE CLASS: 🥇 Jake 96 / 🥈 you 94" | (45.92) Top of the class. |
-| 47.00 | Mia's story on the phone (mia · 1m): a selfie of Mia and Jake holding "his" BIO notebook; sticker "so proud of him 🥹" lands on "So" | (47.07) Then Mia posts: "So proud of him." |
-| 49.14 | the chat with jake, Today 3:41 PM: a photo of the notebook with JAKE on it, then "thanks for the notes bro 😂" | (49.20) And Jake texts you: "thanks for the notes, bro." |
-| 51.37 | you at the lockers, arms crossed, angry → determined: A EXPOSE HIM IN THE GROUP CHAT (51.51), B TELL MR. HALE (53.32), COMMENT A OR B 👇 (54.01) | (51.43) Do you expose him in the group chat... or tell Mr. Hale? |
-| 55.14 | the series sign: "Made with UNSPOOL.CC · turn your notes into reels", FOLLOW FOR PART 6 | (none) |
+| 0.00 | PREVIOUSLY · THE TEXT · PART 4 card over the library, blurred (you at the table, Jake standing, your hoodie between you): A ASK JAKE WHAT SHE SAID / B TAKE THE HOODIE AND GO; B turns red and ticks ✓ on "take" (1.23) | (0.10) You guys chose: take the hoodie. (the opener take) |
+| 2.11 | you stand, grab the hoodie and walk out of frame; Jake watches; your green BIO notebook stays on the table | (2.17) So you grab it, and walk out. |
+| 3.81 | Jake, smug, looks down at the notebook you left; tag YOUR NOTEBOOK | (3.87) No questions. |
+| 4.91 | hallway: the note comes up out of the hoodie's pocket | (4.97) But something crinkles in the pocket. |
+| 6.68 | Mia's note over your face, each word appearing as it's read: "Jake said you laughed when I said sorry. — Mia 💔" | (6.75) A note from Mia: "Jake said you laughed when I said sorry." |
+| 9.57 | close on your face, shock → angry | (9.63) You never laughed. |
+| 10.40 | the phone: her text "can we talk? i made a mistake 💔", "Read 9:14 PM", stamp NO REPLY. EVER.; tag SO JAKE LIED. | (10.46) You never even answered. |
+| 11.70 | bio class: Mr. Hale points at the board, which turns to "BEST NOTES = CLASS COPY / +10 EXTRA CREDIT" | (11.76) Then Mr. Hale announces: the best bio notes get copied for the whole class, |
+| 15.85 | Jake perks up, grinning; tag +10 PTS EXTRA CREDIT | (15.90) plus ten points extra credit. |
+| 17.44 | you open your backpack; tag GONE. on "gone" | (17.50) You open your bag. Your notebook's gone. |
+| 19.64 | sepia flashback, RIGHT AFTER YOU LEFT: Jake looks around, takes your notebook off the library table and tucks it under his arm | (19.69) You left it on the library table. |
+| 21.47 | THURSDAY: the notebook on Mr. Hale's desk | (21.53) Thursday, there it is, on Mr. Hale's desk. |
+| 23.97 | close on the cover: BIO notes, your name scribbled out, JAKE in red marker on top | (24.03) Your name, scribbled out. Jake's name on top. |
+| 26.37 | Mr. Hale holds the notebook up, grinning | (26.43) "Jake, these are incredible." |
+| 28.41 | Jake stands, hand on his chest, smug (caption tagged JAKE); tag HE DIDN'T. as he finishes | Jake (28.53): "Thanks. I stayed up all week on these." |
+| 31.80 | the class claps, Jake takes a bow, you don't clap (HE DIDN'T. stays 0.75 s) | (31.86) The whole class claps. |
+| 33.20 | Mia, clapping and smiling at Jake | (33.26) Even Mia. |
+| 34.05 | close on you, the only one not clapping, the start of a smile | (34.11) But here's what Jake doesn't know: |
+| 35.48 | the phone fills the screen at night: viewfinder "Take a picture" over your Photosynthesis notes, shutter and flash on "picture" (36.70), "Turning your photo into reels + quizzes…" → "ready ✓", reels (PHOTOSYNTHESIS, swipe to LIGHT REACTIONS, 38.14), then QUIZ · 1 of 5 "Which stage builds the sugar?" → Calvin cycle ✓ Correct! (39.17, tap 39.53). The lime "unspool.cc" chip and "take a picture → reels + quizzes" are above the phone the whole time (35.48–40.87, 5.4 s). | (35.58) every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. So on Friday, |
+| 40.87 | BIO FINAL · FRIDAY: you write fast; grade card "BIO FINAL · YOU 94 great work!" on "Ninety-four" | (40.93) you crush the bio final. Ninety-four. |
+| 43.06 | Jake: card "BIO FINAL · JAKE 86", then a "+10 YOUR NOTES" sticker slaps on, then it reads 96 ("86 + 10 extra credit") | (43.13) Jake gets eighty-six... plus your ten points. |
+| 45.58 | Jake fist up; leaderboard "BIO FINAL · TOP OF THE CLASS: 🥇 Jake 96 / 🥈 you 94" | (45.64) Top of the class. |
+| 46.72 | Mia's story on the phone (mia · 1m): a selfie of Mia and Jake holding "his" BIO notebook; sticker "so proud of him 🥹" lands on "So" | (46.79) Then Mia posts: "So proud of him." |
+| 48.85 | the chat with jake, Today 3:41 PM: a photo of the notebook with JAKE on it, then "thanks for the notes bro 😂" | (48.92) And Jake texts you: "thanks for the notes, bro." |
+| 51.08 | you at the lockers, arms crossed, angry → determined: A EXPOSE HIM IN THE GROUP CHAT (51.22), B TELL MR. HALE (53.03), COMMENT A OR B 👇 (53.73) | (51.14) Do you expose him in the group chat... or tell Mr. Hale? |
+| 54.85 | the series sign: "Made with UNSPOOL.CC · turn your notes into reels", FOLLOW FOR PART 6 | (none) |
 
 **Captions:**
 - Big white all-caps with a black outline, key words coloured, 1–4 words per chunk, each starting on its word of the take.
@@ -129,18 +138,24 @@ unfairness: a lie, a stolen notebook, stolen credit, a reward for someone else's
 
 ## Voice
 
-- **ElevenLabs `eleven_v4`, two takes, each made once by `gen-take.py`.** It refuses to make a take twice, and sends
+- **ElevenLabs `eleven_v4`, three takes, each made once by `gen-take.py`.** It refuses to make a take twice, and sends
   `xi-api-key: placeholder`; the proxy adds the real key and no key is stored.
   - **Narrator:** "Teke — Documentary Narrator" (`QlCjkPJUp6HlitA0KpSD`), stability 0.5, similarity 0.8, style 0.3.
     `voice-take.mp3`, 61.04 s as read, word times in `words-take.json`.
   - **Jake:** "Liam" (`TX3LPaxmHKxFdv7VOQHJ`), same settings. `voice-take-jake.mp3`, 3.04 s, word times in `words-take-jake.json`.
-- **ElevenLabs characters spent: 984** (946 + 38). No other takes were made.
-- **`build-vo.py` keeps every sentence as read (rule 6):**
+  - **Opener** (2026-12-10): the narrator's voice and the same model and settings, "You guys chose: take the hoodie."
+    `voice-take-open.mp3`, 2.43 s, word times in `words-take-open.json`.
+- **ElevenLabs characters spent: 1,016** (946 + 38, + 32 for the opener). No other takes were made.
+- **`build-vo.py` keeps every sentence it uses as read (rule 6):**
+  - It puts the opener take first (0.9 dB quieter, to match the story take's level), then the story take from "So you grab
+    it", cut at the quietest 10 ms of the silence after "go." (2.69 s into the take). The cut sentence's nine word slots stay
+    in `web/tl.js` (the opener's six words, then three empty ones), so every word number in the page and `mix.py` from "So"
+    on is unchanged.
   - It cuts only inside silence (−33 dB, 10 ms fades), shortening 24 pauses to 0.24 s. A slightly longer beat is kept before the
     turns ("But something", "Then Mr.", "Thursday,", "But here's", "So on", "Do you", …).
   - It speeds the narrator up 1.12x with rubberband (pitch kept; the cap is 1.15x).
-  - It opens a gap after "incredible." and puts Jake's take in it at its own speed (28.81–31.77 s).
-  - It writes `vo.wav` (voice ends at 54.24 s) and `web/tl.js`.
+  - It opens a gap after "incredible." and puts Jake's take in it at its own speed (28.53–31.49 s).
+  - It writes `vo.wav` (voice ends at 53.95 s) and `web/tl.js`.
 
 ## Music and sound
 
@@ -159,7 +174,7 @@ unfairness: a lie, a stolen notebook, stolen credit, a reward for someone else's
 - **Lift:** a brighter triad and arpeggio, which start only after the word "Unspool".
 - **Grades:** a bright chime on your 94, a dull pop on Jake's 86, a slap for the +10 sticker and a sour two-note on his 96.
 - **Ending:** a held suspense chord under the choice, card pops, and a chime on the sign.
-- **Kept clean:** no effect plays from "and" to "turns" (37.68–38.41 s), and the bed dips there, so "Unspool" stays clear.
+- **Kept clean:** no effect plays from "and" to "turns" (37.40–38.13 s), and the bed dips there, so "Unspool" stays clear.
 - **Levels:** the bed ducks under the voice. Loudness comes from measuring, applying gain, then a 4x-oversampled limiter at −3.3 dBFS.
 
 ## Build
@@ -169,13 +184,25 @@ D=brand/ads/the-text-part-5
 brand/ads/tools/.venv/bin/python $D/gen-take.py ...   # done once per voice; refuses to run again (the takes exist)
 brand/ads/tools/.venv/bin/python $D/build-vo.py       # vo.wav + web/tl.js
 brand/ads/tools/.venv/bin/python $D/mix.py            # mix.wav
-node brand/ads/tools/render-fresh.mjs $D 6 --gl       # frames/ (1723)
+node brand/ads/tools/render-fresh.mjs $D 6 --gl       # frames/ (1715; empty frames/ first: it skips frames that exist)
 bash brand/ads/tools/encode.sh $D the-text-part-5     # brand/social/unspool-ad-the-text-part-5.mp4 + brand/social/full-frame/ copy
 ```
 
 ## Checks
 
-Run on the final file `brand/social/unspool-ad-the-text-part-5.mp4`:
+**Re-cut with the "You guys chose" opener (2026-12-10),** on the final file `brand/social/unspool-ad-the-text-part-5.mp4`:
+- **File:** 57.167 s, 720x1280, 30 fps (1715 frames), H.264 + AAC, 8,980,358 bytes. Full-frame copy 9,706,628 bytes. Every
+  frame was rendered again (all shots after the opener sit 0.28 s earlier).
+- **Loudness:** −14.1 LUFS integrated, true peak −3.0 dBFS, LRA 1.8 LU (ffmpeg ebur128 on the encoded mp4).
+- **Frames looked at** (posted 86% copy): 0.05, 0.9, 1.6, 2.3, 3.9, 36.8, 37.6, 39.4, 52.5 and 55.5 s. The PREVIOUSLY card
+  shows from frame 0, captions "YOU GUYS CHOSE:" then "TAKE THE HOODIE." (red) as B ticks; the grab shot starts at 2.11 s;
+  the snap beat, the choice and the sign are as before. Nothing is clipped.
+- **Transcript of the final audio** (ElevenLabs scribe_v1): "You guys chose take the hoodie. So, you grab it and walk out. No
+  questions. But something crinkles in the pocket, …" then the story as below ("picture" at 36.56 s, "Unspool" at 37.68 s,
+  "reels" at 38.74 s: "Every night, you take a picture of your notes, and Unspool turns them into reels and quizzes"). This
+  pass heard "You never laugh" for "You never laughed" (the same take, unedited; the previous pass heard "laughed").
+
+**The first cut (2026-12-09, opening "Most of you said: take the hoodie and go."):**
 - **File:** 57.433 s, 720x1280, 30 fps (1723 frames), H.264 + AAC, 9.04 MB (9,039,496 bytes). The full-frame copy is
   `brand/social/full-frame/unspool-ad-the-text-part-5.mp4` (9,780,321 bytes).
 - **Loudness:** −14.1 LUFS integrated, true peak −2.7 dBFS, LRA 1.7 LU (ffmpeg ebur128 on the encoded mp4; `mix.wav` measured

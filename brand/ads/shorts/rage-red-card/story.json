@@ -37,6 +37,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: play the final."
+  },
+  {
+   "who": "n",
    "text": "The ref just gave me a red card. For nothing.",
    "shots": [
     {
@@ -162,6 +167,16 @@
  ],
  "tempo": "auto",
  "id": "rage-red-card",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Play the final",
+  "b": "Sit it out",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: play the final.",
  "title": "The Red Card",
  "hook": "the ref's daughter was on the other team... and I got a red card for NOTHING 😡 we lost the final.",
  "tags": [

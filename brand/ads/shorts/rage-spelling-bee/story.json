@@ -34,6 +34,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: enter the bee."
+  },
+  {
+   "who": "n",
    "text": "Final round. The pronouncer is Ivy's mom.",
    "shots": [
     {
@@ -187,6 +192,16 @@
  ],
  "tempo": "auto",
  "id": "rage-spelling-bee",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Enter the bee",
+  "b": "Skip the bee",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: enter the bee.",
  "title": "The Spelling Bee",
  "hook": "the pronouncer was her MOM... she got 'cat', I got 'pneumonoultramicroscopic' 😡",
  "tags": [

@@ -34,6 +34,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: show her my resume."
+  },
+  {
+   "who": "n",
    "text": "I showed my best friend my resume. She copied every word.",
    "shots": [
     {
@@ -154,6 +159,16 @@
  ],
  "tempo": "auto",
  "id": "rage-copied-resume",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Show her my resume",
+  "b": "Keep it private",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: show her my resume.",
  "title": "The Resume",
  "hook": "my best friend copied MY resume for the same job... and got hired before my interview 😡",
  "tags": [

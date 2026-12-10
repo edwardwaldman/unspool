@@ -30,6 +30,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: lend him your login."
+  },
+  {
+   "who": "n",
    "text": "Your little brother just sold your gaming account.",
    "shots": [
     {
@@ -173,6 +178,16 @@
  ],
  "tempo": "auto",
  "id": "rage-gaming-account",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Lend him your login",
+  "b": "Change your password",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: lend him your login.",
  "title": "The Account",
  "hook": "your little brother SOLD your gaming account you built for 4 years... and your parents said share 😡",
  "tags": [

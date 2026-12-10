@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 27,
+ "made_at": "2026-12-10T01:20:40+00:00",
+ "text": "You guys chose: stay quiet.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.28
+  },
+  {
+   "text": "stay",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "quiet.",
+   "start": 1.92,
+   "end": 2.72
+  }
+ ]
+}

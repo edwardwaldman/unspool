@@ -1,6 +1,26 @@
-# The Answer Key · Part 1 (62.6 s)
+# The Answer Key · Part 1 (65.1 s)
 
 Part 1 of a new story series, `the-answer-key`: a voice-acted 3D school drama with no narrator.
+
+**Opens with "You guys chose: follow Chloe."** (re-cut 2026-12-10 for the owner's 2026-12-09 rule in `brand/ads/README.md`,
+Keys: every Instagram story opens with the narrator saying "You guys chose: <short direct action>."). This ad has no narrator,
+so the line is Zoe's: one new ElevenLabs take in her voice (Jessica, eleven_v4, the same settings), `voice-take-open.mp3`. It
+plays over a 2.5 s PREVIOUSLY poll card: "WHAT SHOULD ZOE DO?", A "Go home" / B "Follow Chloe", B turning red with a ✓ on
+"follow". No vote counts or percentages: there was no real vote. Then the cut below plays unchanged, so every time in the
+shot list is 2.50 s later in the posted file. It fits the first scene: Zoe followed Chloe, and the cold open is her finding
+Chloe and Ethan at the copier.
+- The card is its own small page, `opener/web/index.html`: the ad's choice-card rows, caption font and stroke, over the
+  blurred first frame of the copier room (`opener/web/bg.jpg` = `frames/f00000.jpg`). Captions "YOU GUYS / CHOSE: /
+  FOLLOW CHLOE." (yellow) sit where the story's captions sit.
+- `opener.py` keeps every word of the take as read: it shortens only the pause after "chose:" (inside the silence, to
+  0.30 s) and speeds it up 1.10x with rubberband, pitch kept, like Zoe's story lines. The voice comes in at 0.12 s and ends
+  at 2.36 s.
+- Under the card: the cold open's soft D minor felt piano (a low D and a slow arpeggio), the copier hum fading in, and the
+  quiz's quiet "correct" ding when B is ticked. The voice sits at the level it has in `mix.wav` (the voice's gain in
+  `mix.wav`, fitted against `vo.wav`). The bed and hum fade out over the last 0.25 s, under the cut.
+- `opener.py assemble` puts the 75 card frames in front of the 1877 story frames (`cut/frames`, symlinks), joins
+  `opener/open.wav` and the story's `mix.wav` as they are, and runs the same gain + 4x-oversampled −3.3 dBFS limiter over
+  the whole (the gain came out at +0.00 dB).
 
 **Format note: format only, from an owner-supplied reel.** The owner sent a 72 s voice-acted cartoon 3D drama. We
 borrowed only its format:
@@ -124,8 +144,10 @@ credits spent):
 | Leo (gentle, nerdy) | Toby – Young & Friendly, Storytelling (mellowest timbre, very unlike Will's) | `9rsicjjKdYCqJToSadMQ` | `voice-take-leo.mp3`, 3 lines | 267 |
 | Chloe (cold, smug) | Laura – Enthusiast, Quirky Attitude (sassy) | `FGY2WhTYpPnrIDTdsKH5` | `voice-take-chloe.mp3`, 3 lines | 194 |
 | Ethan (low, flat) | Will – Relaxed Optimist (the flattest young male voice, 2.3 semitones of spread) | `bIHbv24MWmeRgasZH58o` | `voice-take-ethan.mp3`, 1 line | 68 |
+| Zoe, the opener (2026-12-10) | Jessica (as above) | `cgSgspJ2msm6clMCkdW9` | `voice-take-open.mp3`, "You guys chose: follow Chloe." | 29 |
 
-**ElevenLabs characters spent: 818** (289 + 267 + 194 + 68), plus the final transcription.
+**ElevenLabs characters spent: 847** (289 + 267 + 194 + 68 for the story, + 29 for the opener take), plus the final
+transcriptions.
 
 `build-vo.py` copies the-text-part-4's pattern and keeps every sentence as it was read (rule 6):
 - In each take it shortens pauses longer than 0.22 s, cutting only inside silence (−33 dB, 10 ms fades).
@@ -180,15 +202,27 @@ D=brand/ads/the-answer-key-part-1
 brand/ads/tools/.venv/bin/python $D/build-vo.py      # vo.wav + web/tl.js (from the four takes; never regenerate a take)
 brand/ads/tools/.venv/bin/python $D/mix.py           # mix.wav
 node brand/ads/tools/render-fresh.mjs $D 6 --gl      # frames/ (1877)
+brand/ads/tools/.venv/bin/python $D/opener.py           # opener/web/tl.js + opener/open.wav (from voice-take-open.mp3)
+node brand/ads/tools/render-fresh.mjs $D/opener 6       # opener/frames/ (75)
+brand/ads/tools/.venv/bin/python $D/opener.py assemble  # cut/frames (75 + 1877) + cut/mix.wav
+bash brand/ads/tools/encode.sh $D/cut the-answer-key-part-1   # brand/social/unspool-ad-the-answer-key-part-1.mp4 + the full-frame copy
 ```
 
-Then encode with the same two ffmpeg passes as `brand/ads/tools/encode.sh`, as the-group-project README describes: the
-full-frame copy went to a temporary folder (it is outside this build's write scope).
-`bash brand/ads/tools/encode.sh $D the-answer-key-part-1` gives the identical result plus that copy in
-`brand/social/full-frame/`.
+The story cut alone (before the opener) was encoded with the same two ffmpeg passes as `brand/ads/tools/encode.sh`.
 
 ## Checks (on the final file `brand/social/unspool-ad-the-answer-key-part-1.mp4`)
 
+**Re-cut with the opener (2026-12-10):**
+- **File:** 65.058 s, 720x1280, 30 fps (1952 frames: 75 card + 1877 story), H.264 + AAC, 11,676,586 bytes. The full-frame
+  copy is `brand/social/full-frame/unspool-ad-the-answer-key-part-1.mp4`.
+- **Loudness:** −14.1 LUFS integrated, true peak −2.9 dBFS, LRA 2.9 LU (ffmpeg ebur128 on the encoded mp4).
+- **Frames looked at** (posted 86% copy): 0.3, 1.9, 2.45, 2.6 and 3.6 s. The card reads PREVIOUSLY / WHAT SHOULD ZOE DO? /
+  A Go home / B Follow Chloe ✓ with the caption under it; it cuts to the copier room at 2.50 s. Nothing is clipped.
+- **Transcript of the final audio** (ElevenLabs scribe_v1): "You guys chose Follow Chloe. Nobody checks the copier room
+  after 6:00. You're copying the final tonight? …" and then the story exactly as below, including "Last night, I took a
+  picture of my notes and Unspool turned them into reels and quizzes."
+
+**The story cut before the opener (2026-12-09):**
 - **File:** 62.558 s, 720x1280, 30 fps (1877 frames), H.264 + AAC, 11.5 MB (11,472,033 bytes).
 - **Loudness:** −14.1 LUFS integrated, true peak −2.7 dBFS, LRA 2.9 LU. Measured with ffmpeg ebur128 on the encoded mp4
   (target −14, under −1).

@@ -21,6 +21,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: let her film."
+  },
+  {
+   "who": "n",
    "text": "My best friend filmed me tripping. Two million views.",
    "shots": [
     {
@@ -147,6 +152,16 @@
  ],
  "tempo": "auto",
  "id": "rage-viral-trip",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Let her film",
+  "b": "Take the phone",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: let her film.",
  "title": "The Video",
  "hook": "my best friend filmed me tripping, it got 2 MILLION views... then she said I staged it for clout 😡",
  "tags": [

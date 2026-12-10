@@ -30,6 +30,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: give them the keys."
+  },
+  {
+   "who": "n",
    "text": "My friends planned spring break at my family's beach house.",
    "shots": [
     {
@@ -176,6 +181,16 @@
  ],
  "tempo": "auto",
  "id": "rage-beach-house",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Give them the keys",
+  "b": "Keep the keys",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: give them the keys.",
  "title": "The Beach House",
  "hook": "my friends planned spring break at MY family's beach house... and didn't invite me 😡 they asked my mom for the keys.",
  "tags": [

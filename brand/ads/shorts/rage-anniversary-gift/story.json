@@ -28,6 +28,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: make the book."
+  },
+  {
+   "who": "n",
    "text": "I spent three months on my parents' anniversary book.",
    "shots": [
     {
@@ -157,6 +162,16 @@
  ],
  "tempo": "auto",
  "id": "rage-anniversary-gift",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Make the book",
+  "b": "Buy a card",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: make the book.",
  "title": "The Gift",
  "hook": "I spent 3 months making my parents' anniversary photo book... my sister signed ONLY her name 😡 and they cried.",
  "tags": [

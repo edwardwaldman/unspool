@@ -33,6 +33,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: write it myself."
+  },
+  {
+   "who": "n",
    "text": "Mr. Holt just gave me a zero for using AI. I wrote it myself.",
    "shots": [
     {
@@ -190,6 +195,16 @@
  ],
  "tempo": "auto",
  "id": "rage-ai-essay",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Write it myself",
+  "b": "Skip the essay",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: write it myself.",
  "title": "The AI Essay",
  "hook": "my teacher gave me a ZERO for 'using AI' on an essay I wrote myself... and the kid who DID use it got an A+ 😡",
  "tags": [

@@ -22,6 +22,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: share my song."
+  },
+  {
+   "who": "n",
    "text": "My band kicked me out. The night before Battle of the Bands.",
    "shots": [
     {
@@ -189,6 +194,16 @@
  ],
  "tempo": "auto",
  "id": "rage-battle-of-bands",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Share my song",
+  "b": "Keep it mine",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: share my song.",
  "title": "The Band",
  "hook": "my band kicked me out the night before Battle of the Bands... then played MY song and won 😡",
  "tags": [

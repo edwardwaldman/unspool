@@ -31,6 +31,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: tell my best friend."
+  },
+  {
+   "who": "n",
    "text": "I told my best friend one secret. She told the whole party.",
    "shots": [
     {
@@ -156,6 +161,16 @@
  ],
  "tempo": "auto",
  "id": "rage-secret-crush",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Tell my best friend",
+  "b": "Keep it to myself",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: tell my best friend.",
  "title": "The Secret",
  "hook": "I told my best friend ONE secret... she announced it at the party, then said I made it up 😡",
  "tags": [

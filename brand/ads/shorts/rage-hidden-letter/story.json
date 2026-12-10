@@ -23,6 +23,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: trust your best friend."
+  },
+  {
+   "who": "n",
    "text": "Your best friend hid your scholarship letter. For two weeks.",
    "shots": [
     {
@@ -142,6 +147,16 @@
  ],
  "tempo": "auto",
  "id": "rage-hidden-letter",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Trust your best friend",
+  "b": "Check the mail yourself",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: trust your best friend.",
  "title": "The Letter",
  "hook": "your best friend HID your scholarship letter until the deadline passed... then she got the scholarship 😡",
  "tags": [

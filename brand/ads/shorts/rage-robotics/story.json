@@ -24,6 +24,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: code the robot."
+  },
+  {
+   "who": "n",
    "text": "I coded our robot for six months. We just won regionals.",
    "shots": [
     {
@@ -165,6 +170,16 @@
  ],
  "tempo": "auto",
  "id": "rage-robotics",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Code the robot",
+  "b": "Let the captain code",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: code the robot.",
  "title": "The Robot",
  "hook": "I coded our robot for 6 months... the captain cut me out of the team photo and took the award 😡",
  "tags": [

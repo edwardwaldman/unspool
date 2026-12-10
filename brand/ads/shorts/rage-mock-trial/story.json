@@ -33,6 +33,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: show him your notes."
+  },
+  {
+   "who": "n",
    "text": "Your partner just read your closing argument. Word for word.",
    "shots": [
     {
@@ -168,6 +173,16 @@
  ],
  "tempo": "auto",
  "id": "rage-mock-trial",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Show him your notes",
+  "b": "Keep them hidden",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: show him your notes.",
  "title": "The Closing Argument",
  "hook": "your partner read YOUR closing argument word for word... and won best attorney 😡 plus a scholarship.",
  "tags": [

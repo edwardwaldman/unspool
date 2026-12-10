@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 29,
+ "made_at": "2026-12-10T01:37:29+00:00",
+ "text": "You guys chose: sit by Mason.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "guys",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "chose:",
+   "start": 0.64,
+   "end": 1.2
+  },
+  {
+   "text": "sit",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "text": "by",
+   "start": 2.0,
+   "end": 2.16
+  },
+  {
+   "text": "Mason.",
+   "start": 2.24,
+   "end": 3.04
+  }
+ ]
+}
