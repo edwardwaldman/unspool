@@ -1,0 +1,297 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 299,
+ "made_at": "2026-12-10T02:09:19+00:00",
+ "text": "You guys chose: play the final.\n\nThe ref just gave me a red card. For nothing.\n\nSloane fell on her own. Then she winked at him.\n\nHe's her dad.\n\nI'd studied on the drive there: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nThey scored twice without me. Final whistle.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "play",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "the",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "text": "final.",
+   "start": 1.92,
+   "end": 2.48
+  },
+  {
+   "text": "The",
+   "start": 2.96,
+   "end": 3.0
+  },
+  {
+   "text": "ref",
+   "start": 3.04,
+   "end": 3.28
+  },
+  {
+   "text": "just",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "text": "gave",
+   "start": 3.56,
+   "end": 3.68
+  },
+  {
+   "text": "me",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "text": "a",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "text": "red",
+   "start": 4.0,
+   "end": 4.16
+  },
+  {
+   "text": "card.",
+   "start": 4.24,
+   "end": 4.8
+  },
+  {
+   "text": "For",
+   "start": 4.96,
+   "end": 5.04
+  },
+  {
+   "text": "nothing.",
+   "start": 5.2,
+   "end": 5.92
+  },
+  {
+   "text": "Sloane",
+   "start": 6.08,
+   "end": 6.4
+  },
+  {
+   "text": "fell",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "text": "on",
+   "start": 6.72,
+   "end": 6.8
+  },
+  {
+   "text": "her",
+   "start": 6.88,
+   "end": 6.96
+  },
+  {
+   "text": "own.",
+   "start": 7.04,
+   "end": 7.44
+  },
+  {
+   "text": "Then",
+   "start": 7.84,
+   "end": 8.0
+  },
+  {
+   "text": "she",
+   "start": 8.08,
+   "end": 8.24
+  },
+  {
+   "text": "winked",
+   "start": 8.4,
+   "end": 8.64
+  },
+  {
+   "text": "at",
+   "start": 8.72,
+   "end": 8.8
+  },
+  {
+   "text": "him.",
+   "start": 8.88,
+   "end": 9.12
+  },
+  {
+   "text": "He's",
+   "start": 9.52,
+   "end": 9.76
+  },
+  {
+   "text": "her",
+   "start": 9.88,
+   "end": 10.0
+  },
+  {
+   "text": "dad.",
+   "start": 10.08,
+   "end": 10.64
+  },
+  {
+   "text": "I'd",
+   "start": 11.2,
+   "end": 11.44
+  },
+  {
+   "text": "studied",
+   "start": 11.56,
+   "end": 11.76
+  },
+  {
+   "text": "on",
+   "start": 11.84,
+   "end": 11.92
+  },
+  {
+   "text": "the",
+   "start": 11.96,
+   "end": 12.0
+  },
+  {
+   "text": "drive",
+   "start": 12.16,
+   "end": 12.32
+  },
+  {
+   "text": "there:",
+   "start": 12.48,
+   "end": 13.12
+  },
+  {
+   "text": "I",
+   "start": 13.16,
+   "end": 13.2
+  },
+  {
+   "text": "took",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "a",
+   "start": 13.44,
+   "end": 13.48
+  },
+  {
+   "text": "picture",
+   "start": 13.52,
+   "end": 13.76
+  },
+  {
+   "text": "of",
+   "start": 13.8,
+   "end": 13.84
+  },
+  {
+   "text": "my",
+   "start": 13.92,
+   "end": 14.0
+  },
+  {
+   "text": "notes,",
+   "start": 14.08,
+   "end": 14.48
+  },
+  {
+   "text": "and",
+   "start": 14.56,
+   "end": 14.64
+  },
+  {
+   "text": "Unspool",
+   "start": 14.72,
+   "end": 15.36
+  },
+  {
+   "text": "turned",
+   "start": 15.44,
+   "end": 15.6
+  },
+  {
+   "text": "them",
+   "start": 15.64,
+   "end": 15.68
+  },
+  {
+   "text": "into",
+   "start": 15.76,
+   "end": 15.92
+  },
+  {
+   "text": "reels",
+   "start": 16.0,
+   "end": 16.32
+  },
+  {
+   "text": "and",
+   "start": 16.4,
+   "end": 16.48
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.56,
+   "end": 17.12
+  },
+  {
+   "text": "They",
+   "start": 17.52,
+   "end": 17.68
+  },
+  {
+   "text": "scored",
+   "start": 17.84,
+   "end": 18.08
+  },
+  {
+   "text": "twice",
+   "start": 18.2,
+   "end": 18.56
+  },
+  {
+   "text": "without",
+   "start": 18.76,
+   "end": 18.96
+  },
+  {
+   "text": "me.",
+   "start": 19.08,
+   "end": 19.28
+  },
+  {
+   "text": "Final",
+   "start": 19.84,
+   "end": 20.16
+  },
+  {
+   "text": "whistle.",
+   "start": 20.2,
+   "end": 20.96
+  }
+ ]
+}
