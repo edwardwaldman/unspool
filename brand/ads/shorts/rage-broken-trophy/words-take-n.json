@@ -1,0 +1,302 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 314,
+ "made_at": "2026-12-10T04:07:49+00:00",
+ "text": "You guys chose: lend Max your room.\n\nYour cousin Max stayed in your room. Your state trophy broke in half.\n\nMom believed him. You lost your phone for a week.\n\nNo phone, so you studied: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nThen Max texted you a photo. The trophy, mid-fall.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.16
+  },
+  {
+   "text": "lend",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "Max",
+   "start": 1.68,
+   "end": 2.0
+  },
+  {
+   "text": "your",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "room.",
+   "start": 2.24,
+   "end": 2.96
+  },
+  {
+   "text": "Your",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "cousin",
+   "start": 3.16,
+   "end": 3.44
+  },
+  {
+   "text": "Max",
+   "start": 3.52,
+   "end": 3.84
+  },
+  {
+   "text": "stayed",
+   "start": 3.92,
+   "end": 4.24
+  },
+  {
+   "text": "in",
+   "start": 4.28,
+   "end": 4.32
+  },
+  {
+   "text": "your",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "room.",
+   "start": 4.56,
+   "end": 5.28
+  },
+  {
+   "text": "Your",
+   "start": 5.36,
+   "end": 5.44
+  },
+  {
+   "text": "state",
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "text": "trophy",
+   "start": 5.84,
+   "end": 6.24
+  },
+  {
+   "text": "broke",
+   "start": 6.4,
+   "end": 6.64
+  },
+  {
+   "text": "in",
+   "start": 6.68,
+   "end": 6.72
+  },
+  {
+   "text": "half.",
+   "start": 6.8,
+   "end": 7.48
+  },
+  {
+   "text": "Mom",
+   "start": 7.68,
+   "end": 7.92
+  },
+  {
+   "text": "believed",
+   "start": 8.0,
+   "end": 8.4
+  },
+  {
+   "text": "him.",
+   "start": 8.52,
+   "end": 8.72
+  },
+  {
+   "text": "You",
+   "start": 9.12,
+   "end": 9.2
+  },
+  {
+   "text": "lost",
+   "start": 9.28,
+   "end": 9.52
+  },
+  {
+   "text": "your",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "phone",
+   "start": 9.76,
+   "end": 10.0
+  },
+  {
+   "text": "for",
+   "start": 10.08,
+   "end": 10.24
+  },
+  {
+   "text": "a",
+   "start": 10.32,
+   "end": 10.36
+  },
+  {
+   "text": "week.",
+   "start": 10.4,
+   "end": 11.2
+  },
+  {
+   "text": "No",
+   "start": 11.28,
+   "end": 11.44
+  },
+  {
+   "text": "phone,",
+   "start": 11.52,
+   "end": 12.08
+  },
+  {
+   "text": "so",
+   "start": 12.16,
+   "end": 12.4
+  },
+  {
+   "text": "you",
+   "start": 12.48,
+   "end": 12.56
+  },
+  {
+   "text": "studied:",
+   "start": 12.64,
+   "end": 13.44
+  },
+  {
+   "text": "you",
+   "start": 13.48,
+   "end": 13.52
+  },
+  {
+   "text": "took",
+   "start": 13.6,
+   "end": 13.68
+  },
+  {
+   "text": "a",
+   "start": 13.76,
+   "end": 13.84
+  },
+  {
+   "text": "picture",
+   "start": 13.92,
+   "end": 14.24
+  },
+  {
+   "text": "of",
+   "start": 14.32,
+   "end": 14.4
+  },
+  {
+   "text": "your",
+   "start": 14.48,
+   "end": 14.56
+  },
+  {
+   "text": "notes.",
+   "start": 14.8,
+   "end": 15.24
+  },
+  {
+   "text": "Unspool",
+   "start": 15.44,
+   "end": 16.08
+  },
+  {
+   "text": "turned",
+   "start": 16.16,
+   "end": 16.4
+  },
+  {
+   "text": "them",
+   "start": 16.48,
+   "end": 16.56
+  },
+  {
+   "text": "into",
+   "start": 16.64,
+   "end": 16.88
+  },
+  {
+   "text": "reels",
+   "start": 16.96,
+   "end": 17.36
+  },
+  {
+   "text": "and",
+   "start": 17.44,
+   "end": 17.52
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.6,
+   "end": 18.28
+  },
+  {
+   "text": "Then",
+   "start": 18.48,
+   "end": 18.72
+  },
+  {
+   "text": "Max",
+   "start": 18.8,
+   "end": 19.12
+  },
+  {
+   "text": "texted",
+   "start": 19.2,
+   "end": 19.6
+  },
+  {
+   "text": "you",
+   "start": 19.64,
+   "end": 19.68
+  },
+  {
+   "text": "a",
+   "start": 19.72,
+   "end": 19.76
+  },
+  {
+   "text": "photo.",
+   "start": 19.84,
+   "end": 20.32
+  },
+  {
+   "text": "The",
+   "start": 20.64,
+   "end": 20.72
+  },
+  {
+   "text": "trophy,",
+   "start": 20.84,
+   "end": 21.52
+  },
+  {
+   "text": "mid-fall.",
+   "start": 21.6,
+   "end": 22.48
+  }
+ ]
+}
