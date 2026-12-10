@@ -11,7 +11,10 @@ beat; rule 6 one ElevenLabs take per voice, never rebuilt word by word).
 
 Every story opens with the narrator saying **"You guys chose: <direct action, 2-4 words>."** over a ~2 s PREVIOUSLY poll
 card (styled like the end poll, the chosen option ticked, no vote counts; `engine/card.js`). Instagram plans no story whose
-ready entry lacks `"opens_you_chose": true`. Only Speak Now is exempt.
+ready entry lacks `"opens_you_chose": true`. Only Speak Now is exempt. The card sits over the reel's actual first frame,
+clearly visible (the owner, 2026-12-09 21:54 ET: no blur, no near-black; a light dim, brightness .85), with the first shot's
+captions and tags hidden under it; ready entries carry `"opener_bg": "first-frame"`. `redo-open.py <id>...` re-renders only
+the opener of a finished short in that look (voice and audio unchanged), checks, commits and pushes each one.
 
 - New shorts: a `chose: <action> | <other option> | <question line 1> | <question line 2>` line in the sheet (`new.py`)
   makes the opener the first sentence of the narrator's single take and adds `prev` to story.json; the engine shows the
