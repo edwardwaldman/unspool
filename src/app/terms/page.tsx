@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "The rules for using Unspool: accounts, uploads and typed topics, AI-generated reels, content rules, share links, Teams, the free plan, subscriptions, automatic renewal, trials, credits, the no-refund policy, arbitration and your rights.",
 };
 
-const EFFECTIVE = "December 9, 2026";
+const EFFECTIVE = "December 10, 2026";
 const CONTACT = "hello@unspool.cc";
 /** The fixed amount in the liability cap. */
 const CAP = "US$100";
@@ -574,7 +574,7 @@ export default function TermsPage() {
           <ul>
             <li>When you cancel, your subscription stays active until the end of the Billing Period you have already paid for (or until the end of your trial) and then does not renew. You keep your plan and its credits until then. No further charges are made after you cancel, unless you subscribe again.</li>
             <li>Canceling stops future charges only. Nothing already paid is refunded or credited, including for the rest of the current Billing Period (<See id="refunds" />).</li>
-            <li>Deleting your account cancels any active subscription immediately, without a refund for the rest of the period (<See id="leaving" />).</li>
+            <li>Deleting your account does not cancel a subscription or trial. While one is active you need to cancel it in the billing portal first; until you do, the app won’t let you delete your account (<See id="leaving" />).</li>
             <li>Deleting the app or a bookmark from your phone, not using the Service, signing out or deleting a document does not cancel a subscription.</li>
           </ul>
           <LegalH3>Receipts and reminders</LegalH3>
@@ -860,13 +860,13 @@ export default function TermsPage() {
         </Section>
 
         <Section id="leaving">
-          <LegalSummary>You can delete documents and your whole account at any time. Deletion is permanent, cancels your subscription and forfeits credits; a few records are kept as the Privacy Policy explains.</LegalSummary>
+          <LegalSummary>You can delete documents and your whole account at any time. Deletion is permanent and forfeits credits. Cancel any subscription or trial first: deleting doesn’t cancel it, and you can’t delete the account while one is active; a few records are kept as the Privacy Policy explains.</LegalSummary>
           <LegalH3>Deleting documents</LegalH3>
           <p>You can delete any document from your library at any time. Deleting a document permanently deletes its original file, extracted text, reels, scripts, voiceover audio, videos, any downloaded copies we made, its Share Links, its place on any Team’s training list and the progress recorded for it. It does not give back a free document or an upload you used.</p>
           <LegalH3>Deleting your account</LegalH3>
           <p>You can delete your whole account from Manage account, by choosing “Delete account” and typing DELETE (you may need to sign in again first). Deleting your account:</p>
           <ul>
-            <li>cancels any active subscription immediately, with no refund for the rest of the period;</li>
+            <li>can only be done once no subscription or trial is active: cancel it first in “Manage subscription” (a subscription set to end at the end of its period counts as canceled, and still runs to that date with no refund for the rest of it);</li>
             <li>permanently deletes your documents, files, reels and Share Links, the Teams you created, your Team memberships and progress, and your push-notification subscriptions;</li>
             <li>forfeits any remaining credits, including top-up credits;</li>
             <li>deletes your login and profile; and</li>

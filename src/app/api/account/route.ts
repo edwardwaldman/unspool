@@ -34,7 +34,7 @@ export async function GET() {
   });
 }
 
-/** Permanently delete the signed-in account: cancel any subscription, remove files, then the auth user. */
+/** Permanently delete the signed-in account (refused while a subscription or trial can still charge): files, then the auth user. */
 export async function DELETE(req: Request) {
   if (!supabaseConfigured) return notConfigured();
   const viewer = await getViewer();
@@ -53,7 +53,7 @@ export async function DELETE(req: Request) {
     return error(401, "For your safety, log out and log back in, then delete your account.", { code: "reauth" });
   }
   const done = await deleteAccount(viewer.userId, viewer.realEmail ?? viewer.email);
-  if (!done.ok) return error(done.status, done.message);
+  if (!done.ok) return error(done.status, done.message, done.code ? { code: done.code } : undefined);
   await supabase.auth.signOut().catch(() => undefined);
   return json({ ok: true });
 }

@@ -341,7 +341,7 @@ export async function POST(req: Request) {
     if (body.userId === me.realUserId) return error(400, "The owner account can't be deleted from here");
     // The same full deletion as the account's own "Delete account" (visit log scrub, account_deleted flag included).
     const { data: target } = await db.auth.admin.getUserById(body.userId);
-    const done = await deleteAccount(body.userId, target?.user?.email ?? null);
+    const done = await deleteAccount(body.userId, target?.user?.email ?? null, { cancelSubscription: true });
     if (!done.ok) return error(done.status, done.message);
     return json({ ok: true });
   }

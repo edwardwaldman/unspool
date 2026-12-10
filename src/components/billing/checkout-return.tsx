@@ -1,6 +1,5 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PLANS, TRIAL, formatCents } from "@/lib/plans";
@@ -14,12 +13,11 @@ const FRESH_MS = 30 * 60_000;
 
 type Out = { kind: string; at: number };
 
+/** Three one-tap answers, and one is required before the sheet goes away (Dec 2026: 4 of 4 skipped the old five). */
 const REASONS = [
-  ["card", "I don't want to add a card"],
-  ["nocard", "I don't have a card"],
-  ["price", "It costs too much"],
+  ["nocard", "No card"],
+  ["price", "Too expensive"],
   ["looking", "Just looking"],
-  ["broken", "Something didn't work"],
 ] as const;
 
 function readOut(): Out | null {
@@ -78,10 +76,8 @@ export function CheckoutReturn() {
 
   if (!kind || typeof document === "undefined") return null;
   const trial = kind === "trial";
-  const close = () => {
-    if (!answered) track("checkout_reason", "skipped");
-    setKind(null);
-  };
+  // Closing waits for an answer: no close button, tap-outside or Escape until one of the three is picked.
+  const close = () => answered && setKind(null);
   const retry = async () => {
     setBusy(true);
     setErr(null);
@@ -99,12 +95,9 @@ export function CheckoutReturn() {
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[85] flex items-end justify-center bg-black/55 sm:items-center sm:px-4" role="dialog" aria-modal aria-label="No charge was made" onClick={(e) => e.target === e.currentTarget && close()} data-testid="checkout-return">
+    <div className="fixed inset-0 z-[85] flex items-end justify-center bg-black/55 sm:items-center sm:px-4" role="dialog" aria-modal aria-label="No charge was made" data-testid="checkout-return">
       <div className="relative w-full max-w-[400px] rounded-t-[22px] border border-line bg-surface p-6 pb-[max(24px,env(safe-area-inset-bottom))] sm:rounded-[20px]">
-        <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
-          <X size={18} strokeWidth={1.5} />
-        </button>
-        <h2 className="mr-10 font-display text-[24px] leading-[1.1]">No charge was made</h2>
+        <h2 className="font-display text-[24px] leading-[1.1]">No charge was made</h2>
         <p className="mt-2 text-[14.5px] leading-snug text-muted">
           {trial
             ? `Your free reels are still here. The Ultra trial is $0 today: Stripe asks for a card only so ${PLANS[TRIAL.tier].name} can carry on after ${TRIAL.days === 1 ? "a day" : `${TRIAL.days} days`}, at ${formatCents(PLANS[TRIAL.tier].priceCents)}/week, if you don't cancel. We email you before you're charged.`
@@ -114,7 +107,7 @@ export function CheckoutReturn() {
         {!answered ? (
           <div className="mt-5">
             <div className="text-[13px] font-semibold text-ink">What stopped you?</div>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 grid grid-cols-3 gap-2">
               {REASONS.map(([id, label]) => (
                 <button
                   key={id}
@@ -123,7 +116,7 @@ export function CheckoutReturn() {
                     track("checkout_reason", id);
                     setAnswered(true);
                   }}
-                  className="rounded-full border border-line px-3 py-1.5 text-[13px] text-ink/90 hover:border-thread"
+                  className="min-h-[44px] rounded-full border border-line px-2 text-[13.5px] font-medium text-ink hover:border-thread"
                   data-testid={`reason-${id}`}
                 >
                   {label}
@@ -138,9 +131,11 @@ export function CheckoutReturn() {
         <button type="button" onClick={retry} disabled={busy} className="mt-5 min-h-[50px] w-full rounded-full bg-thread px-4 text-[15.5px] font-semibold text-paper hover:opacity-90 disabled:opacity-60" data-testid="checkout-retry">
           {busy ? "Loading..." : trial ? "Try Ultra free" : "Try again"}
         </button>
-        <button type="button" onClick={close} className="mt-2 w-full py-2 text-center text-[14px] font-medium text-muted hover:text-ink">
-          Not now, keep it free
-        </button>
+        {answered && (
+          <button type="button" onClick={close} className="mt-2 w-full py-2 text-center text-[14px] font-medium text-muted hover:text-ink" data-testid="checkout-return-close">
+            Not now, keep it free
+          </button>
+        )}
         {err && (
           <p role="alert" className="mt-1 text-center text-[13px] text-coral">
             {err}

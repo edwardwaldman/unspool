@@ -458,7 +458,20 @@ function DangerZone() {
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  // Refused because a trial or plan can still charge: cancel in Stripe first.
+  const [mustCancel, setMustCancel] = useState(false);
+  const [opening, setOpening] = useState(false);
   const armed = typed.trim().toUpperCase() === "DELETE";
+
+  const openBilling = async () => {
+    setOpening(true);
+    setErr(null);
+    const res = await fetch("/api/billing/portal", { method: "POST" }).catch(() => null);
+    const b = res ? await res.json().catch(() => ({})) : {};
+    if (res?.ok && b.url) return void (window.location.href = b.url);
+    setErr(b.error ?? UNREACHABLE);
+    setOpening(false);
+  };
 
   const remove = async () => {
     setBusy(true);
@@ -472,6 +485,7 @@ function DangerZone() {
       return;
     }
     const b = res ? await res.json().catch(() => ({})) : {};
+    setMustCancel(b.code === "subscription_active");
     setErr(b.error ?? "Couldn't delete your account.");
     setBusy(false);
   };
@@ -498,8 +512,17 @@ function DangerZone() {
               className="field mt-1.5 !border-line !bg-surface text-ink w-full px-3.5 py-3 font-mono text-[15px] focus:!border-coral"
             />
           </label>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-muted">Any subscription is cancelled first. Every document, reel and audio file is removed.</p>
-          {err && <p className="mt-2 text-[13px] text-coral">{err}</p>}
+          <p className="mt-2.5 text-[13px] leading-relaxed text-muted">Have a subscription or trial? Cancel it in Stripe first: deleting your account doesn&apos;t cancel it. Every document, reel and audio file is removed.</p>
+          {err && (
+            <p className="mt-2 text-[13px] text-coral" data-testid="delete-error">
+              {err}
+            </p>
+          )}
+          {mustCancel && (
+            <button type="button" onClick={openBilling} disabled={opening} className="mt-3 w-full rounded-full bg-thread py-3 text-[14.5px] font-semibold text-paper transition-opacity hover:opacity-90 disabled:opacity-60" data-testid="delete-cancel-stripe">
+              {opening ? "Opening Stripe" : "Cancel in Stripe"}
+            </button>
+          )}
           <div className="mt-4 flex gap-3">
             <button
               type="button"
