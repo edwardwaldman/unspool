@@ -12732,6 +12732,27 @@
       "comments": 1
      },
      "baseline": "rolling: our last 15 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-10T19:37:45.303Z",
+     "age_h": 24.1,
+     "metrics": {
+      "views": 100,
+      "watch": 16.590837837837835,
+      "avg_watch_s": 16.590837837837835,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 98
+     },
+     "score": 0.784,
+     "ratios": {
+      "views": 1.02,
+      "watch": 0.71,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 18 posts at 24h"
     }
    }
   },
@@ -15167,7 +15188,32 @@
    "posted_at": "2026-12-10T13:00:00Z",
    "social_id": "18033157961921325",
    "url": "https://www.instagram.com/reel/DgxN2G0zVlg/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T19:37:46.277Z",
+     "age_h": 6.6,
+     "metrics": {
+      "views": 1897,
+      "watch": 6.985,
+      "avg_watch_s": 6.985,
+      "likes": 15,
+      "comments": 14,
+      "shares": 0,
+      "saves": 0,
+      "reach": 1472
+     },
+     "score": 0.59,
+     "ratios": {
+      "views": 0.62,
+      "watch": 0.88,
+      "likes": 0.48,
+      "comments": 1.22,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -17995,9 +18041,13 @@
    "series": "rage-stolen-painting",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "wiQg7Yv5SvNelYcaouMK",
-   "created_at": "2026-12-10T14:18:51.017Z"
+   "created_at": "2026-12-10T14:18:51.017Z",
+   "posted_at": "2026-12-10T19:00:00Z",
+   "social_id": "18148709566594241",
+   "url": "https://www.instagram.com/reel/Dgx272wB-XD/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -18347,11 +18397,15 @@
    "series": "the-text",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "replan": "story-series is weak on facebook (0.36x the account average over its 3 posts in the last 36 h; weak is under 0.7x); story-series is weak on facebook (0.36x the account average over its 3 posts in the last 36 h; weak is under 0.7x)",
    "ayrshare_id": "XN3YyL6VR542Q6AUU7gC",
    "created_at": "2026-12-10T18:11:29.251Z",
-   "replaces": "eerHgagJ9mj5Uw5kQ2QV"
+   "replaces": "eerHgagJ9mj5Uw5kQ2QV",
+   "posted_at": "2026-12-10T19:30:00Z",
+   "social_id": "2149007662390157",
+   "url": "https://www.facebook.com/reel/2149007662390157",
+   "checkpoints": {}
   }
  ],
  "comments": {
@@ -18994,14 +19048,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T16:48:01.108Z",
-   "command": "reply"
-  },
-  {
-   "at": "2026-12-08T16:48:02.828Z",
-   "command": "ignore"
-  },
   {
    "at": "2026-12-08T16:48:02.929Z",
    "command": "ignore"
@@ -19793,6 +19839,14 @@
   {
    "at": "2026-12-10T18:11:26.545Z",
    "command": "replan"
+  },
+  {
+   "at": "2026-12-10T19:37:41.926Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-10T19:37:43.004Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
