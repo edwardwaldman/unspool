@@ -1,0 +1,954 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 882,
+ "made_at": "2026-12-10T13:15:44+00:00",
+ "text": "So you show Mom Rick's listing, and ask for the difference. But Mom just laughs. Then her phone lights up. Rick: \"first box sold! sending your half.\" Her half. Rick isn't a stranger. He's her coworker. She was in on it, from the start. That night, Mom posts in the family chat: \"my daughter wants four thousand dollars from me lol.\" Twelve laughing faces. Even Grandma: \"ungrateful.\" So you'll earn it yourself. The history bowl, Saturday. Five hundred dollars to the winner. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Saturday, you win. Five hundred dollars. But Mom shows up in a new jacket. Two thousand dollars. Your comics. And she holds out her hand: \"I'll keep your prize safe.\" Then Rick texts you: \"your mom says thanks for the comics.\" Do you sell Mom's new jacket at your own garage sale... or show Grandma her texts?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.4,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 0.56,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "Mom",
+   "start": 0.8,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "Rick's",
+   "start": 1.16,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "listing,",
+   "start": 1.6,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 2.0,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "ask",
+   "start": 2.16,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 2.44,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.56,
+   "end": 2.6,
+   "type": "word"
+  },
+  {
+   "text": "difference.",
+   "start": 2.64,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 3.52,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "Mom",
+   "start": 3.68,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 4.0,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "laughs.",
+   "start": 4.24,
+   "end": 4.8,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 5.12,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 5.52,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "phone",
+   "start": 5.76,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "lights",
+   "start": 6.12,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "up.",
+   "start": 6.32,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "Rick:",
+   "start": 6.88,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "\"first",
+   "start": 7.52,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "box",
+   "start": 7.88,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "sold!",
+   "start": 8.08,
+   "end": 8.6,
+   "type": "word"
+  },
+  {
+   "text": "sending",
+   "start": 8.72,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 9.12,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "half.\"",
+   "start": 9.4,
+   "end": 9.8,
+   "type": "word"
+  },
+  {
+   "text": "Her",
+   "start": 10.0,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "half.",
+   "start": 10.4,
+   "end": 11.16,
+   "type": "word"
+  },
+  {
+   "text": "Rick",
+   "start": 11.36,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "isn't",
+   "start": 11.68,
+   "end": 11.88,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 11.92,
+   "end": 11.96,
+   "type": "word"
+  },
+  {
+   "text": "stranger.",
+   "start": 12.0,
+   "end": 12.68,
+   "type": "word"
+  },
+  {
+   "text": "He's",
+   "start": 12.8,
+   "end": 12.96,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 13.04,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "coworker.",
+   "start": 13.2,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 14.08,
+   "end": 14.24,
+   "type": "word"
+  },
+  {
+   "text": "was",
+   "start": 14.32,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 14.48,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 14.64,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "it,",
+   "start": 14.8,
+   "end": 15.04,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 15.12,
+   "end": 15.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 15.24,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "start.",
+   "start": 15.44,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "That",
+   "start": 16.24,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 16.48,
+   "end": 16.88,
+   "type": "word"
+  },
+  {
+   "text": "Mom",
+   "start": 16.96,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 17.28,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 17.64,
+   "end": 17.68,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 17.72,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "family",
+   "start": 17.84,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "chat:",
+   "start": 18.24,
+   "end": 18.72,
+   "type": "word"
+  },
+  {
+   "text": "\"my",
+   "start": 18.76,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "daughter",
+   "start": 19.12,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "wants",
+   "start": 19.36,
+   "end": 19.6,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 19.76,
+   "end": 19.92,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 20.08,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "dollars",
+   "start": 20.56,
+   "end": 20.88,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 20.96,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 21.2,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "lol.\"",
+   "start": 21.6,
+   "end": 22.36,
+   "type": "word"
+  },
+  {
+   "text": "Twelve",
+   "start": 22.48,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "laughing",
+   "start": 22.88,
+   "end": 23.2,
+   "type": "word"
+  },
+  {
+   "text": "faces.",
+   "start": 23.28,
+   "end": 23.92,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 24.08,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "Grandma:",
+   "start": 24.4,
+   "end": 25.2,
+   "type": "word"
+  },
+  {
+   "text": "\"ungrateful.\"",
+   "start": 25.24,
+   "end": 26.44,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 26.64,
+   "end": 26.8,
+   "type": "word"
+  },
+  {
+   "text": "you'll",
+   "start": 27.04,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "earn",
+   "start": 27.28,
+   "end": 27.36,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 27.4,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "yourself.",
+   "start": 27.52,
+   "end": 28.16,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 28.32,
+   "end": 28.36,
+   "type": "word"
+  },
+  {
+   "text": "history",
+   "start": 28.4,
+   "end": 28.72,
+   "type": "word"
+  },
+  {
+   "text": "bowl,",
+   "start": 28.8,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "Saturday.",
+   "start": 29.36,
+   "end": 30.0,
+   "type": "word"
+  },
+  {
+   "text": "Five",
+   "start": 30.16,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 30.4,
+   "end": 30.64,
+   "type": "word"
+  },
+  {
+   "text": "dollars",
+   "start": 30.72,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 31.12,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 31.28,
+   "end": 31.32,
+   "type": "word"
+  },
+  {
+   "text": "winner.",
+   "start": 31.36,
+   "end": 31.92,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 32.16,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 32.48,
+   "end": 32.72,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 32.8,
+   "end": 33.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 33.2,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 33.36,
+   "end": 33.44,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 33.52,
+   "end": 33.56,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 33.6,
+   "end": 33.84,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 33.92,
+   "end": 34.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 34.04,
+   "end": 34.08,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 34.16,
+   "end": 34.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 34.72,
+   "end": 34.8,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 34.88,
+   "end": 35.44,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 35.52,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 35.84,
+   "end": 35.92,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 36.04,
+   "end": 36.16,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 36.24,
+   "end": 36.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 36.68,
+   "end": 36.72,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 36.88,
+   "end": 37.56,
+   "type": "word"
+  },
+  {
+   "text": "Saturday,",
+   "start": 37.76,
+   "end": 38.4,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 38.48,
+   "end": 38.56,
+   "type": "word"
+  },
+  {
+   "text": "win.",
+   "start": 38.64,
+   "end": 39.12,
+   "type": "word"
+  },
+  {
+   "text": "Five",
+   "start": 39.28,
+   "end": 39.52,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 39.6,
+   "end": 39.76,
+   "type": "word"
+  },
+  {
+   "text": "dollars.",
+   "start": 39.92,
+   "end": 40.48,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 40.64,
+   "end": 40.72,
+   "type": "word"
+  },
+  {
+   "text": "Mom",
+   "start": 40.8,
+   "end": 41.04,
+   "type": "word"
+  },
+  {
+   "text": "shows",
+   "start": 41.12,
+   "end": 41.28,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 41.36,
+   "end": 41.52,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 41.56,
+   "end": 41.6,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 41.68,
+   "end": 41.72,
+   "type": "word"
+  },
+  {
+   "text": "new",
+   "start": 41.76,
+   "end": 41.92,
+   "type": "word"
+  },
+  {
+   "text": "jacket.",
+   "start": 42.0,
+   "end": 42.56,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 42.72,
+   "end": 42.8,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 42.96,
+   "end": 43.28,
+   "type": "word"
+  },
+  {
+   "text": "dollars.",
+   "start": 43.36,
+   "end": 43.96,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 44.08,
+   "end": 44.24,
+   "type": "word"
+  },
+  {
+   "text": "comics.",
+   "start": 44.36,
+   "end": 44.96,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 45.12,
+   "end": 45.2,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 45.28,
+   "end": 45.36,
+   "type": "word"
+  },
+  {
+   "text": "holds",
+   "start": 45.44,
+   "end": 45.6,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 45.68,
+   "end": 45.76,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 45.84,
+   "end": 45.92,
+   "type": "word"
+  },
+  {
+   "text": "hand:",
+   "start": 46.0,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "\"I'll",
+   "start": 46.6,
+   "end": 46.72,
+   "type": "word"
+  },
+  {
+   "text": "keep",
+   "start": 46.8,
+   "end": 46.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 46.96,
+   "end": 47.04,
+   "type": "word"
+  },
+  {
+   "text": "prize",
+   "start": 47.12,
+   "end": 47.36,
+   "type": "word"
+  },
+  {
+   "text": "safe.\"",
+   "start": 47.44,
+   "end": 48.08,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 48.2,
+   "end": 48.32,
+   "type": "word"
+  },
+  {
+   "text": "Rick",
+   "start": 48.4,
+   "end": 48.64,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 48.84,
+   "end": 49.04,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 49.12,
+   "end": 49.52,
+   "type": "word"
+  },
+  {
+   "text": "\"your",
+   "start": 49.547,
+   "end": 49.6,
+   "type": "word"
+  },
+  {
+   "text": "mom",
+   "start": 49.68,
+   "end": 49.84,
+   "type": "word"
+  },
+  {
+   "text": "says",
+   "start": 49.92,
+   "end": 50.08,
+   "type": "word"
+  },
+  {
+   "text": "thanks",
+   "start": 50.16,
+   "end": 50.4,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 50.44,
+   "end": 50.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 50.52,
+   "end": 50.56,
+   "type": "word"
+  },
+  {
+   "text": "comics.\"",
+   "start": 50.64,
+   "end": 51.32,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 51.52,
+   "end": 51.6,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 51.68,
+   "end": 51.76,
+   "type": "word"
+  },
+  {
+   "text": "sell",
+   "start": 51.84,
+   "end": 52.08,
+   "type": "word"
+  },
+  {
+   "text": "Mom's",
+   "start": 52.16,
+   "end": 52.4,
+   "type": "word"
+  },
+  {
+   "text": "new",
+   "start": 52.48,
+   "end": 52.56,
+   "type": "word"
+  },
+  {
+   "text": "jacket",
+   "start": 52.72,
+   "end": 53.04,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 53.12,
+   "end": 53.2,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 53.28,
+   "end": 53.36,
+   "type": "word"
+  },
+  {
+   "text": "own",
+   "start": 53.44,
+   "end": 53.52,
+   "type": "word"
+  },
+  {
+   "text": "garage",
+   "start": 53.6,
+   "end": 53.92,
+   "type": "word"
+  },
+  {
+   "text": "sale...",
+   "start": 54.0,
+   "end": 54.64,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 54.76,
+   "end": 54.88,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 55.2,
+   "end": 55.36,
+   "type": "word"
+  },
+  {
+   "text": "Grandma",
+   "start": 55.44,
+   "end": 55.76,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 55.84,
+   "end": 56.0,
+   "type": "word"
+  },
+  {
+   "text": "texts?",
+   "start": 56.24,
+   "end": 56.8,
+   "type": "word"
+  }
+ ]
+}

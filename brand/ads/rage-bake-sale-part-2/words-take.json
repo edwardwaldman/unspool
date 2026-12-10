@@ -1,0 +1,936 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 850,
+ "made_at": "2026-12-10T13:26:22+00:00",
+ "text": "So you ask Mr. Kent to check Harper's bag. But it's empty. So you show him your baking videos. Three a.m., two hundred cupcakes. He barely looks: \"Anyone can film cupcakes.\" Then Harper says: \"Check her locker.\" And there it is. The cash box. In your locker. She planted it. The whole cafeteria saw it. Harper posts: \"found the thief.\" Two hundred likes. And Mr. Kent says: \"You're off the trip. Unless you ace Friday's chem test.\" So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you get a hundred. You're back on the trip. But on the bus, Mr. Kent gives Harper an award: \"Student of the Month. For finding the trip money.\" Everyone claps. Even your lab partner. Then Harper texts you: \"thanks for the cupcakes. and the award.\" Do you ask for the hallway camera... or expose Harper on the bus?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "ask",
+   "start": 0.64,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 0.88,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "Kent",
+   "start": 1.2,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 1.48,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "check",
+   "start": 1.6,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "Harper's",
+   "start": 1.84,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "bag.",
+   "start": 2.24,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 2.96,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "it's",
+   "start": 3.08,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "empty.",
+   "start": 3.28,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 4.2,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 4.4,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 4.64,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 4.8,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 4.96,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "baking",
+   "start": 5.147,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "videos.",
+   "start": 5.6,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "Three",
+   "start": 6.32,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "a.m.,",
+   "start": 6.56,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 7.36,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 7.68,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "cupcakes.",
+   "start": 8.16,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "He",
+   "start": 9.16,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "barely",
+   "start": 9.4,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "looks:",
+   "start": 9.84,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "\"Anyone",
+   "start": 10.453,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 10.8,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "film",
+   "start": 11.04,
+   "end": 11.12,
+   "type": "word"
+  },
+  {
+   "text": "cupcakes.\"",
+   "start": 11.28,
+   "end": 12.24,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 12.36,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
+   "text": "Harper",
+   "start": 12.56,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 13.04,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "\"Check",
+   "start": 13.52,
+   "end": 13.68,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 13.76,
+   "end": 13.84,
+   "type": "word"
+  },
+  {
+   "text": "locker.\"",
+   "start": 14.04,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 14.68,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "there",
+   "start": 14.88,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 15.04,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "is.",
+   "start": 15.2,
+   "end": 15.68,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 15.72,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "cash",
+   "start": 15.84,
+   "end": 16.08,
+   "type": "word"
+  },
+  {
+   "text": "box.",
+   "start": 16.16,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "In",
+   "start": 16.88,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 17.04,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "locker.",
+   "start": 17.44,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 18.12,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "planted",
+   "start": 18.28,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 18.72,
+   "end": 19.093,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 19.147,
+   "end": 19.2,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 19.32,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "cafeteria",
+   "start": 19.52,
+   "end": 20.16,
+   "type": "word"
+  },
+  {
+   "text": "saw",
+   "start": 20.24,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 20.48,
+   "end": 20.88,
+   "type": "word"
+  },
+  {
+   "text": "Harper",
+   "start": 20.96,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "posts:",
+   "start": 21.28,
+   "end": 21.92,
+   "type": "word"
+  },
+  {
+   "text": "\"found",
+   "start": 21.96,
+   "end": 22.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 22.28,
+   "end": 22.32,
+   "type": "word"
+  },
+  {
+   "text": "thief.\"",
+   "start": 22.4,
+   "end": 23.04,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 23.12,
+   "end": 23.36,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 23.52,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "likes.",
+   "start": 23.92,
+   "end": 24.64,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 24.68,
+   "end": 24.72,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 24.8,
+   "end": 24.96,
+   "type": "word"
+  },
+  {
+   "text": "Kent",
+   "start": 25.12,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 25.36,
+   "end": 25.92,
+   "type": "word"
+  },
+  {
+   "text": "\"You're",
+   "start": 25.96,
+   "end": 26.16,
+   "type": "word"
+  },
+  {
+   "text": "off",
+   "start": 26.24,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 26.44,
+   "end": 26.48,
+   "type": "word"
+  },
+  {
+   "text": "trip.",
+   "start": 26.56,
+   "end": 27.12,
+   "type": "word"
+  },
+  {
+   "text": "Unless",
+   "start": 27.32,
+   "end": 27.52,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 27.6,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "ace",
+   "start": 27.8,
+   "end": 27.92,
+   "type": "word"
+  },
+  {
+   "text": "Friday's",
+   "start": 28.08,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "chem",
+   "start": 28.44,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "test.\"",
+   "start": 28.76,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 29.4,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 29.6,
+   "end": 29.76,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 29.84,
+   "end": 30.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 30.24,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 30.4,
+   "end": 30.48,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 30.52,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 30.72,
+   "end": 30.88,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 30.92,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 31.04,
+   "end": 31.12,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 31.32,
+   "end": 31.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.64,
+   "end": 31.68,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 31.76,
+   "end": 32.24,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 32.32,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 32.6,
+   "end": 32.64,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 32.72,
+   "end": 32.96,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 33.04,
+   "end": 33.36,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.4,
+   "end": 33.44,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 33.6,
+   "end": 34.4,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 34.6,
+   "end": 34.96,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 35.0,
+   "end": 35.04,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 35.12,
+   "end": 35.2,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 35.28,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "hundred.",
+   "start": 35.4,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 36.04,
+   "end": 36.24,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 36.32,
+   "end": 36.4,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 36.48,
+   "end": 36.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 36.6,
+   "end": 36.64,
+   "type": "word"
+  },
+  {
+   "text": "trip.",
+   "start": 36.72,
+   "end": 37.28,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 37.32,
+   "end": 37.36,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 37.44,
+   "end": 37.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 37.56,
+   "end": 37.6,
+   "type": "word"
+  },
+  {
+   "text": "bus,",
+   "start": 37.68,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 38.2,
+   "end": 38.4,
+   "type": "word"
+  },
+  {
+   "text": "Kent",
+   "start": 38.48,
+   "end": 38.72,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 38.8,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "Harper",
+   "start": 39.04,
+   "end": 39.28,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 39.36,
+   "end": 39.4,
+   "type": "word"
+  },
+  {
+   "text": "award:",
+   "start": 39.44,
+   "end": 40.16,
+   "type": "word"
+  },
+  {
+   "text": "\"Student",
+   "start": 40.2,
+   "end": 40.56,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 40.64,
+   "end": 40.72,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 40.76,
+   "end": 40.8,
+   "type": "word"
+  },
+  {
+   "text": "Month.",
+   "start": 40.88,
+   "end": 41.36,
+   "type": "word"
+  },
+  {
+   "text": "For",
+   "start": 41.44,
+   "end": 41.52,
+   "type": "word"
+  },
+  {
+   "text": "finding",
+   "start": 41.6,
+   "end": 41.92,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 41.96,
+   "end": 42.0,
+   "type": "word"
+  },
+  {
+   "text": "trip",
+   "start": 42.08,
+   "end": 42.24,
+   "type": "word"
+  },
+  {
+   "text": "money.\"",
+   "start": 42.32,
+   "end": 42.88,
+   "type": "word"
+  },
+  {
+   "text": "Everyone",
+   "start": 42.96,
+   "end": 43.36,
+   "type": "word"
+  },
+  {
+   "text": "claps.",
+   "start": 43.44,
+   "end": 44.08,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 44.2,
+   "end": 44.32,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 44.4,
+   "end": 44.48,
+   "type": "word"
+  },
+  {
+   "text": "lab",
+   "start": 44.6,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "partner.",
+   "start": 44.92,
+   "end": 45.44,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 45.56,
+   "end": 45.68,
+   "type": "word"
+  },
+  {
+   "text": "Harper",
+   "start": 45.76,
+   "end": 46.0,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 46.08,
+   "end": 46.4,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 46.48,
+   "end": 46.88,
+   "type": "word"
+  },
+  {
+   "text": "\"thanks",
+   "start": 46.96,
+   "end": 47.12,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 47.16,
+   "end": 47.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 47.24,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "cupcakes.",
+   "start": 47.36,
+   "end": 48.16,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 48.24,
+   "end": 48.32,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 48.4,
+   "end": 48.44,
+   "type": "word"
+  },
+  {
+   "text": "award.\"",
+   "start": 48.48,
+   "end": 49.28,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 49.32,
+   "end": 49.36,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 49.44,
+   "end": 49.6,
+   "type": "word"
+  },
+  {
+   "text": "ask",
+   "start": 49.72,
+   "end": 49.84,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 49.92,
+   "end": 50.0,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 50.04,
+   "end": 50.08,
+   "type": "word"
+  },
+  {
+   "text": "hallway",
+   "start": 50.16,
+   "end": 50.48,
+   "type": "word"
+  },
+  {
+   "text": "camera...",
+   "start": 50.56,
+   "end": 51.28,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 51.44,
+   "end": 51.6,
+   "type": "word"
+  },
+  {
+   "text": "expose",
+   "start": 51.84,
+   "end": 52.32,
+   "type": "word"
+  },
+  {
+   "text": "Harper",
+   "start": 52.4,
+   "end": 52.72,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 52.8,
+   "end": 52.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 52.88,
+   "end": 52.96,
+   "type": "word"
+  },
+  {
+   "text": "bus?",
+   "start": 53.04,
+   "end": 53.68,
+   "type": "word"
+  }
+ ]
+}

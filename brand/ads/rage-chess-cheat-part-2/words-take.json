@@ -1,0 +1,924 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 815,
+ "made_at": "2026-12-10T13:21:35+00:00",
+ "text": "So you walk up to Viktor, in front of the whole club, and challenge him to a rematch. But he just grins. Saturday, noon. Then the club posts it: \"Viktor versus the excuse kid.\" Two hundred people sign up to watch. Even the referee shares it, with a laughing face. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Saturday, the club streams it live. And you're winning. Up a whole rook. The room goes quiet. But then you see his phone, lit up under the table. His cousin, in the front row, typing. Feeding him moves. You tell the referee. And he says: \"Quit stalling.\" Ten moves later: checkmate. You lose. And you're out of the club. Then Viktor texts you: \"good game, excuse kid.\" Do you send the stream to the state chess board... or play him again, with no phones?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "walk",
+   "start": 0.44,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 0.64,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 0.76,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "Viktor,",
+   "start": 0.88,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 1.56,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "front",
+   "start": 1.68,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 1.88,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.0,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 2.28,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "club,",
+   "start": 2.48,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 3.04,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "challenge",
+   "start": 3.2,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 3.64,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 3.8,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 3.92,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "rematch.",
+   "start": 4.12,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 4.92,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 5.04,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 5.2,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "grins.",
+   "start": 5.44,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "Saturday,",
+   "start": 6.4,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "noon.",
+   "start": 7.28,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 8.12,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 8.32,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "club",
+   "start": 8.56,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 8.92,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "it:",
+   "start": 9.16,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "\"Viktor",
+   "start": 9.64,
+   "end": 10.08,
+   "type": "word"
+  },
+  {
+   "text": "versus",
+   "start": 10.24,
+   "end": 10.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 10.56,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "excuse",
+   "start": 10.72,
+   "end": 11.2,
+   "type": "word"
+  },
+  {
+   "text": "kid.\"",
+   "start": 11.32,
+   "end": 11.84,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 11.92,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 12.24,
+   "end": 12.56,
+   "type": "word"
+  },
+  {
+   "text": "people",
+   "start": 12.64,
+   "end": 12.96,
+   "type": "word"
+  },
+  {
+   "text": "sign",
+   "start": 13.04,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 13.36,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 13.48,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "watch.",
+   "start": 13.6,
+   "end": 14.24,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 14.36,
+   "end": 14.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 14.52,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "referee",
+   "start": 14.68,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "shares",
+   "start": 15.24,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "it,",
+   "start": 15.44,
+   "end": 15.707,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 15.733,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 15.84,
+   "end": 15.88,
+   "type": "word"
+  },
+  {
+   "text": "laughing",
+   "start": 15.92,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "face.",
+   "start": 16.48,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 17.16,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 17.4,
+   "end": 17.52,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 17.6,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 18.08,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 18.24,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 18.373,
+   "end": 18.427,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 18.48,
+   "end": 18.72,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 18.8,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 18.92,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 19.04,
+   "end": 19.52,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 19.6,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 19.76,
+   "end": 20.24,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 20.36,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 20.64,
+   "end": 20.72,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 20.84,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 21.04,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 21.44,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 21.6,
+   "end": 22.48,
+   "type": "word"
+  },
+  {
+   "text": "Saturday,",
+   "start": 22.72,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 23.36,
+   "end": 23.44,
+   "type": "word"
+  },
+  {
+   "text": "club",
+   "start": 23.6,
+   "end": 23.76,
+   "type": "word"
+  },
+  {
+   "text": "streams",
+   "start": 23.84,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 24.2,
+   "end": 24.24,
+   "type": "word"
+  },
+  {
+   "text": "live.",
+   "start": 24.4,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 25.12,
+   "end": 25.2,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 25.28,
+   "end": 25.44,
+   "type": "word"
+  },
+  {
+   "text": "winning.",
+   "start": 25.52,
+   "end": 26.16,
+   "type": "word"
+  },
+  {
+   "text": "Up",
+   "start": 26.24,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 26.4,
+   "end": 26.48,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 26.56,
+   "end": 26.8,
+   "type": "word"
+  },
+  {
+   "text": "rook.",
+   "start": 26.88,
+   "end": 27.6,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 27.64,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "room",
+   "start": 27.76,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 28.08,
+   "end": 28.24,
+   "type": "word"
+  },
+  {
+   "text": "quiet.",
+   "start": 28.4,
+   "end": 29.12,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 29.2,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "then",
+   "start": 29.36,
+   "end": 29.6,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 29.76,
+   "end": 29.84,
+   "type": "word"
+  },
+  {
+   "text": "see",
+   "start": 29.92,
+   "end": 30.0,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 30.08,
+   "end": 30.16,
+   "type": "word"
+  },
+  {
+   "text": "phone,",
+   "start": 30.24,
+   "end": 30.8,
+   "type": "word"
+  },
+  {
+   "text": "lit",
+   "start": 30.88,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 31.12,
+   "end": 31.28,
+   "type": "word"
+  },
+  {
+   "text": "under",
+   "start": 31.4,
+   "end": 31.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 31.56,
+   "end": 31.6,
+   "type": "word"
+  },
+  {
+   "text": "table.",
+   "start": 31.68,
+   "end": 32.4,
+   "type": "word"
+  },
+  {
+   "text": "His",
+   "start": 32.48,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "cousin,",
+   "start": 32.64,
+   "end": 33.12,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 33.16,
+   "end": 33.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 33.24,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "front",
+   "start": 33.36,
+   "end": 33.52,
+   "type": "word"
+  },
+  {
+   "text": "row,",
+   "start": 33.6,
+   "end": 34.0,
+   "type": "word"
+  },
+  {
+   "text": "typing.",
+   "start": 34.24,
+   "end": 34.88,
+   "type": "word"
+  },
+  {
+   "text": "Feeding",
+   "start": 34.96,
+   "end": 35.28,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 35.4,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "moves.",
+   "start": 35.72,
+   "end": 36.32,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 36.36,
+   "end": 36.4,
+   "type": "word"
+  },
+  {
+   "text": "tell",
+   "start": 36.48,
+   "end": 36.64,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 36.68,
+   "end": 36.72,
+   "type": "word"
+  },
+  {
+   "text": "referee.",
+   "start": 36.84,
+   "end": 37.4,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 37.52,
+   "end": 37.6,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 37.68,
+   "end": 37.76,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 37.84,
+   "end": 38.2,
+   "type": "word"
+  },
+  {
+   "text": "\"Quit",
+   "start": 38.32,
+   "end": 38.56,
+   "type": "word"
+  },
+  {
+   "text": "stalling.\"",
+   "start": 38.64,
+   "end": 39.6,
+   "type": "word"
+  },
+  {
+   "text": "Ten",
+   "start": 39.68,
+   "end": 39.76,
+   "type": "word"
+  },
+  {
+   "text": "moves",
+   "start": 39.84,
+   "end": 40.08,
+   "type": "word"
+  },
+  {
+   "text": "later:",
+   "start": 40.28,
+   "end": 40.88,
+   "type": "word"
+  },
+  {
+   "text": "checkmate.",
+   "start": 41.04,
+   "end": 41.76,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 41.84,
+   "end": 41.92,
+   "type": "word"
+  },
+  {
+   "text": "lose.",
+   "start": 42.0,
+   "end": 42.56,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 42.72,
+   "end": 42.8,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 42.88,
+   "end": 43.04,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 43.12,
+   "end": 43.2,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 43.28,
+   "end": 43.36,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 43.4,
+   "end": 43.44,
+   "type": "word"
+  },
+  {
+   "text": "club.",
+   "start": 43.52,
+   "end": 44.16,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 44.28,
+   "end": 44.4,
+   "type": "word"
+  },
+  {
+   "text": "Viktor",
+   "start": 44.48,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 44.8,
+   "end": 45.12,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 45.2,
+   "end": 45.68,
+   "type": "word"
+  },
+  {
+   "text": "\"good",
+   "start": 45.733,
+   "end": 45.84,
+   "type": "word"
+  },
+  {
+   "text": "game,",
+   "start": 45.92,
+   "end": 46.32,
+   "type": "word"
+  },
+  {
+   "text": "excuse",
+   "start": 46.44,
+   "end": 46.72,
+   "type": "word"
+  },
+  {
+   "text": "kid.\"",
+   "start": 46.8,
+   "end": 47.44,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 47.48,
+   "end": 47.52,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 47.6,
+   "end": 47.68,
+   "type": "word"
+  },
+  {
+   "text": "send",
+   "start": 47.76,
+   "end": 47.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 47.92,
+   "end": 48.0,
+   "type": "word"
+  },
+  {
+   "text": "stream",
+   "start": 48.08,
+   "end": 48.4,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 48.48,
+   "end": 48.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 48.6,
+   "end": 48.64,
+   "type": "word"
+  },
+  {
+   "text": "state",
+   "start": 48.72,
+   "end": 48.96,
+   "type": "word"
+  },
+  {
+   "text": "chess",
+   "start": 49.04,
+   "end": 49.2,
+   "type": "word"
+  },
+  {
+   "text": "board...",
+   "start": 49.28,
+   "end": 50.0,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 50.04,
+   "end": 50.08,
+   "type": "word"
+  },
+  {
+   "text": "play",
+   "start": 50.16,
+   "end": 50.32,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 50.4,
+   "end": 50.48,
+   "type": "word"
+  },
+  {
+   "text": "again,",
+   "start": 50.68,
+   "end": 51.2,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 51.28,
+   "end": 51.36,
+   "type": "word"
+  },
+  {
+   "text": "no",
+   "start": 51.44,
+   "end": 51.6,
+   "type": "word"
+  },
+  {
+   "text": "phones?",
+   "start": 51.68,
+   "end": 52.4,
+   "type": "word"
+  }
+ ]
+}

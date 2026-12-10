@@ -1,0 +1,900 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 818,
+ "made_at": "2026-12-10T13:21:51+00:00",
+ "text": "So you walk into Mr. Dorsey's room, and ask him to check the camera. But he says it's been broken for weeks. Then you see it: the red light is on. The office pulls the footage. That day is gone. Deleted. By the student aide. Brandon. By lunch, the whole school knows: \"Eli's a cheater.\" Someone tapes a sign to your locker: \"CHEAT SHEET ELI.\" Even your lab partner moves seats. But Mr. Dorsey gives you one chance: retake the bio test, alone, Friday. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you retake it. Ninety-eight. But Mr. Dorsey still writes you up: \"Nobody gets a ninety-eight.\" And Brandon? Student of the month. Then Brandon texts you: \"nice try with the camera lol.\" Do you show the principal your notes... or find out who else Brandon framed?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "walk",
+   "start": 0.44,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 0.64,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 0.8,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "Dorsey's",
+   "start": 1.12,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "room,",
+   "start": 1.6,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 2.0,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "ask",
+   "start": 2.16,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 2.44,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 2.56,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "check",
+   "start": 2.72,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.88,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "camera.",
+   "start": 3.16,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 3.72,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 3.84,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "says",
+   "start": 4.0,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "it's",
+   "start": 4.2,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "been",
+   "start": 4.4,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "broken",
+   "start": 4.56,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 4.96,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "weeks.",
+   "start": 5.12,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 6.0,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 6.16,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "see",
+   "start": 6.32,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "it:",
+   "start": 6.56,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.0,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "red",
+   "start": 7.12,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "light",
+   "start": 7.36,
+   "end": 7.6,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 7.68,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "on.",
+   "start": 7.92,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 8.68,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "office",
+   "start": 8.8,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "pulls",
+   "start": 9.2,
+   "end": 9.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 9.52,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "footage.",
+   "start": 9.68,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "That",
+   "start": 10.4,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "day",
+   "start": 10.56,
+   "end": 10.8,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 10.88,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "gone.",
+   "start": 11.12,
+   "end": 11.68,
+   "type": "word"
+  },
+  {
+   "text": "Deleted.",
+   "start": 12.16,
+   "end": 12.667,
+   "type": "word"
+  },
+  {
+   "text": "By",
+   "start": 12.693,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 12.8,
+   "end": 12.84,
+   "type": "word"
+  },
+  {
+   "text": "student",
+   "start": 12.88,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "aide.",
+   "start": 13.36,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "Brandon.",
+   "start": 14.16,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "By",
+   "start": 14.88,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "lunch,",
+   "start": 15.0,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 15.52,
+   "end": 15.6,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 15.72,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "school",
+   "start": 15.92,
+   "end": 16.16,
+   "type": "word"
+  },
+  {
+   "text": "knows:",
+   "start": 16.24,
+   "end": 16.88,
+   "type": "word"
+  },
+  {
+   "text": "\"Eli's",
+   "start": 16.96,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 17.36,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "cheater.\"",
+   "start": 17.52,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "Someone",
+   "start": 18.4,
+   "end": 18.56,
+   "type": "word"
+  },
+  {
+   "text": "tapes",
+   "start": 18.6,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 18.88,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "sign",
+   "start": 19.12,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 19.32,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 19.44,
+   "end": 19.52,
+   "type": "word"
+  },
+  {
+   "text": "locker:",
+   "start": 19.6,
+   "end": 20.24,
+   "type": "word"
+  },
+  {
+   "text": "\"CHEAT",
+   "start": 20.293,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "SHEET",
+   "start": 20.64,
+   "end": 20.88,
+   "type": "word"
+  },
+  {
+   "text": "ELI.\"",
+   "start": 21.04,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 21.88,
+   "end": 22.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 22.08,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "lab",
+   "start": 22.24,
+   "end": 22.48,
+   "type": "word"
+  },
+  {
+   "text": "partner",
+   "start": 22.64,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "moves",
+   "start": 22.88,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "seats.",
+   "start": 23.16,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 23.88,
+   "end": 23.92,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 23.96,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "Dorsey",
+   "start": 24.24,
+   "end": 24.64,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 24.693,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 24.88,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 25.12,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
+   "text": "chance:",
+   "start": 25.36,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "retake",
+   "start": 26.2,
+   "end": 26.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 26.52,
+   "end": 26.56,
+   "type": "word"
+  },
+  {
+   "text": "bio",
+   "start": 26.64,
+   "end": 26.88,
+   "type": "word"
+  },
+  {
+   "text": "test,",
+   "start": 26.96,
+   "end": 27.52,
+   "type": "word"
+  },
+  {
+   "text": "alone,",
+   "start": 27.76,
+   "end": 28.24,
+   "type": "word"
+  },
+  {
+   "text": "Friday.",
+   "start": 28.32,
+   "end": 29.12,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 29.2,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 29.4,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 29.6,
+   "end": 29.88,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 29.92,
+   "end": 30.0,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 30.08,
+   "end": 30.16,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 30.24,
+   "end": 30.28,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 30.32,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 30.64,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 30.8,
+   "end": 30.88,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 31.08,
+   "end": 31.36,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.44,
+   "end": 31.52,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 31.6,
+   "end": 32.08,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 32.2,
+   "end": 32.36,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 32.4,
+   "end": 32.48,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 32.6,
+   "end": 32.72,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 32.8,
+   "end": 33.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.2,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 33.36,
+   "end": 34.16,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 34.4,
+   "end": 34.8,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 34.88,
+   "end": 34.96,
+   "type": "word"
+  },
+  {
+   "text": "retake",
+   "start": 35.04,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 35.44,
+   "end": 35.92,
+   "type": "word"
+  },
+  {
+   "text": "Ninety-eight.",
+   "start": 35.96,
+   "end": 36.88,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 36.92,
+   "end": 36.96,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 37.04,
+   "end": 37.28,
+   "type": "word"
+  },
+  {
+   "text": "Dorsey",
+   "start": 37.36,
+   "end": 37.76,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 37.84,
+   "end": 38.08,
+   "type": "word"
+  },
+  {
+   "text": "writes",
+   "start": 38.16,
+   "end": 38.4,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 38.44,
+   "end": 38.48,
+   "type": "word"
+  },
+  {
+   "text": "up:",
+   "start": 38.56,
+   "end": 39.04,
+   "type": "word"
+  },
+  {
+   "text": "\"Nobody",
+   "start": 39.08,
+   "end": 39.52,
+   "type": "word"
+  },
+  {
+   "text": "gets",
+   "start": 39.6,
+   "end": 39.76,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 39.8,
+   "end": 39.84,
+   "type": "word"
+  },
+  {
+   "text": "ninety-eight.\"",
+   "start": 39.92,
+   "end": 40.72,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 40.76,
+   "end": 40.8,
+   "type": "word"
+  },
+  {
+   "text": "Brandon?",
+   "start": 40.88,
+   "end": 41.6,
+   "type": "word"
+  },
+  {
+   "text": "Student",
+   "start": 41.8,
+   "end": 42.0,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 42.04,
+   "end": 42.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 42.16,
+   "end": 42.2,
+   "type": "word"
+  },
+  {
+   "text": "month.",
+   "start": 42.24,
+   "end": 42.64,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 42.88,
+   "end": 43.04,
+   "type": "word"
+  },
+  {
+   "text": "Brandon",
+   "start": 43.24,
+   "end": 43.44,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 43.6,
+   "end": 43.76,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 43.84,
+   "end": 44.24,
+   "type": "word"
+  },
+  {
+   "text": "\"nice",
+   "start": 44.32,
+   "end": 44.48,
+   "type": "word"
+  },
+  {
+   "text": "try",
+   "start": 44.56,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 44.8,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 44.92,
+   "end": 44.96,
+   "type": "word"
+  },
+  {
+   "text": "camera",
+   "start": 45.04,
+   "end": 45.44,
+   "type": "word"
+  },
+  {
+   "text": "lol.\"",
+   "start": 45.6,
+   "end": 46.16,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 46.4,
+   "end": 46.48,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 46.52,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 46.64,
+   "end": 46.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 46.84,
+   "end": 46.88,
+   "type": "word"
+  },
+  {
+   "text": "principal",
+   "start": 46.96,
+   "end": 47.36,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 47.44,
+   "end": 47.52,
+   "type": "word"
+  },
+  {
+   "text": "notes...",
+   "start": 47.6,
+   "end": 48.32,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 48.44,
+   "end": 48.56,
+   "type": "word"
+  },
+  {
+   "text": "find",
+   "start": 48.72,
+   "end": 48.96,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 49.04,
+   "end": 49.2,
+   "type": "word"
+  },
+  {
+   "text": "who",
+   "start": 49.28,
+   "end": 49.36,
+   "type": "word"
+  },
+  {
+   "text": "else",
+   "start": 49.44,
+   "end": 49.68,
+   "type": "word"
+  },
+  {
+   "text": "Brandon",
+   "start": 49.76,
+   "end": 50.08,
+   "type": "word"
+  },
+  {
+   "text": "framed?",
+   "start": 50.16,
+   "end": 50.8,
+   "type": "word"
+  }
+ ]
+}

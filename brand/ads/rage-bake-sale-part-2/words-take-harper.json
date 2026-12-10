@@ -1,0 +1,54 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "harper",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 37,
+ "made_at": "2026-12-10T13:26:23+00:00",
+ "text": "Wow. Guess your videos were fake too.",
+ "words": [
+  {
+   "text": "Wow.",
+   "start": 0.0,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "Guess",
+   "start": 1.04,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 1.36,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "videos",
+   "start": 1.52,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "were",
+   "start": 1.96,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "fake",
+   "start": 2.2,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "too.",
+   "start": 2.4,
+   "end": 3.12,
+   "type": "word"
+  }
+ ]
+}

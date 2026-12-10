@@ -1,0 +1,60 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "mom",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 44,
+ "made_at": "2026-12-10T13:15:45+00:00",
+ "text": "I raised you. That's worth more than comics.",
+ "words": [
+  {
+   "text": "I",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "raised",
+   "start": 0.32,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 0.8,
+   "end": 1.24,
+   "type": "word"
+  },
+  {
+   "text": "That's",
+   "start": 1.44,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "worth",
+   "start": 1.8,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "more",
+   "start": 2.08,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "than",
+   "start": 2.32,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "comics.",
+   "start": 2.48,
+   "end": 3.36,
+   "type": "word"
+  }
+ ]
+}

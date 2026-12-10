@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "viktor",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 27,
+ "made_at": "2026-12-10T13:21:37+00:00",
+ "text": "Fine. Loser quits the club.",
+ "words": [
+  {
+   "text": "Fine.",
+   "start": 0.0,
+   "end": 0.68,
+   "type": "word"
+  },
+  {
+   "text": "Loser",
+   "start": 0.88,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "quits",
+   "start": 1.28,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.56,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "club.",
+   "start": 1.68,
+   "end": 2.32,
+   "type": "word"
+  }
+ ]
+}
