@@ -42,7 +42,7 @@ const chessT = new THREE.Group(); { box(1.9, 0.1, 1.3, M("#5a3a22"), 0, 1.15, 0,
 chessT.position.set(0, 0, 0.6); club.add(chessT);
 const trophy = PROPS.trophy(); trophy.position.set(0.75, 1.2, 0.55); club.add(trophy);
 const camLight = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshBasicMaterial({ color: "#ff2020" }));
-const clubBoard = (live = false) => drawBoard(live ? ["CHESS CLUB", "● LIVE · REMATCH"] : ["CHESS CLUB FINAL", "WINNER → STATE"], "white");
+const clubBoard = (live = false) => drawBoard([""], "white");
 const front3 = [[-2.6, -1.0, 0], [-1.3, -1.9, 0], [1.3, -1.9, 0], [2.6, -1.0, 0], [-3.4, 0.6, 0], [3.4, 0.6, 0]];   // the club watches from behind Viktor's seat and the sides
 const crowd = (face = "neutral", phones = false, n = 6) => front3.slice(0, n).forEach(([x, z, ry], i) => { const P = extra(i + 1); put(P, club, x, z, ry); faceTo(P, 0, 0.6); P.setFace(typeof face === "function" ? face(i) : face); if (phones && i % 2 === 0) { P.pose({ ra: [-1.4, -0.2] }); } });
 const seat = (P, side) => { sit(P, true); put(P, club, 0, side > 0 ? 1.55 : -0.35, side > 0 ? Math.PI : 0); };   // side > 0: the near seat (back to camera)

@@ -35,7 +35,7 @@ const SC = {
   snap(lt) { sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace("determined"); YOU.pose({ la: [-1.0, 0.3], ra: [-1.25, -0.3] }); YOU.head.rotation.x = 0.45; phoneAt(shot("snap") + lt);
     glow.intensity = 3; glow.position.set(0.45, 2.6, 1.6); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
   retake(lt) { // Friday, you retake it. Ninety-eight.
-    drawBoard(["BIO TEST", "RETAKE"], "white"); put(YOU, cls, 0, 1.0, 0); YOU.setFace(lt > 1.0 ? "happy" : "determined"); YOU.pose(lt > 1.2 ? { la: [-2.9, -0.3], ra: [-2.9, 0.3] } : {});
+    drawBoard([""], "white"); put(YOU, cls, 0, 1.0, 0); YOU.setFace(lt > 1.0 ? "happy" : "determined"); YOU.pose(lt > 1.2 ? { la: [-2.9, -0.3], ra: [-2.9, 0.3] } : {});
     drift(lt / 1.6, v3(0.3, 4.2, 7.0), v3(0.2, 4.1, 6.4), v3(0, 3.0, 0.4), v3(0, 3.0, 0.4), 42); return cls; },
   writeup(lt) { // but Mr. Dorsey still writes you up: "Nobody gets a ninety-eight."
     bioBoard(); put(DORSEY, cls, -0.6, -1.6, 0.2); DORSEY.setFace("angry"); DORSEY.pose({ ra: [-1.3 + Math.sin(lt * 14) * 0.05, -0.3] }); hold(DORSEY, "paper", "F"); uprightProp(DORSEY);

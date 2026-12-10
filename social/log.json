@@ -299,6 +299,26 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "rage-stolen-painting-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "wiQg7Yv5SvNelYcaouMK"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
+    "ad": "rage-dance-solo-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "Y6H5p5ACuk93bxXMa9Df"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
     "ad": "rage-fake-screenshot-part-2",
     "platforms": [
      "instagram"
@@ -895,9 +915,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "DsnABQR9hUN2oBd0IDbC"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1085,9 +1103,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "UAMXksg5U6N9RvPH5ejH"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -15305,9 +15321,11 @@
    "series": "rage-parking-spot",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "DsnABQR9hUN2oBd0IDbC",
-   "created_at": "2026-12-10T03:27:59.928Z"
+   "created_at": "2026-12-10T03:27:59.928Z",
+   "deleted_at": "2026-12-10T14:18:42.468Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-dance-solo-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -16844,9 +16862,11 @@
    "series": "rage-election-posters",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "UAMXksg5U6N9RvPH5ejH",
-   "created_at": "2026-12-10T05:38:47.377Z"
+   "created_at": "2026-12-10T05:38:47.377Z",
+   "deleted_at": "2026-12-10T14:18:47.950Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-stolen-painting-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -17227,6 +17247,84 @@
    "status": "scheduled",
    "ayrshare_id": "E54wvuYuvUO356VkMbkm",
    "created_at": "2026-12-10T13:11:00.559Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "13:00",
+   "scheduled_for": "2026-12-10T18:00:00Z",
+   "video": "rage-dance-solo-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1e74e44323a03fc27b1e2f5461ec80064ebf046b/brand/social/unspool-ad-rage-dance-solo-part-2.mp4",
+   "caption": "part 2: you danced your solo AND showed Coach the texts... then the music cut out 😡 Maddie cried and the whole team believed her. A: challenge Maddie to a dance-off · B: post your rehearsal video. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #dance #team #friendship #storytime",
+   "title": null,
+   "tags": [
+    "dance",
+    "team",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "13:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-dance-solo",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Y6H5p5ACuk93bxXMa9Df",
+   "created_at": "2026-12-10T14:18:45.300Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "14:00",
+   "scheduled_for": "2026-12-10T19:00:00Z",
+   "video": "rage-stolen-painting-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/caecc997ce2a64277a9a46621c1346ec459e5c74/brand/social/unspool-ad-rage-stolen-painting-part-2.mp4",
+   "caption": "part 2: you dumped him... and he posted YOU as the jealous ex 😤 then the art school picked HIM, with the sunset from YOUR sketchbook. A: send Rhodes your sketchbook · B: call him out at the award show. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #relationships #art #school #storytime",
+   "title": null,
+   "tags": [
+    "relationships",
+    "art",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-stolen-painting",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "wiQg7Yv5SvNelYcaouMK",
+   "created_at": "2026-12-10T14:18:51.017Z"
   }
  ],
  "comments": {
@@ -17869,22 +17967,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T10:06:29.251Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-08T10:06:43.460Z",
-   "command": "backfill"
-  },
-  {
-   "at": "2026-12-08T10:07:23.714Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-08T10:08:55.350Z",
-   "command": "daily"
-  },
   {
    "at": "2026-12-08T10:09:05.718Z",
    "command": "daily"
@@ -18668,6 +18750,22 @@
   {
    "at": "2026-12-10T13:37:57.560Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-10T14:18:41.784Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T14:18:43.170Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T14:18:47.702Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T14:18:48.659Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -21085,6 +21183,18 @@
    "kind": "post",
    "decision": "cancelled instagram rage-planted-phone at 2026-12-10T17:00:00Z",
    "why": "picked by mistake in place of a follow-up part (its family label blocked the part); owner 2026-12-10: one new part every hour"
+  },
+  {
+   "at": "2026-12-10T14:18:42.468Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-parking-spot at 2026-12-10T18:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-dance-solo-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T14:18:47.950Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-election-posters at 2026-12-10T19:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-stolen-painting-part-2; this story goes back in the queue unposted"
   }
  ],
  "breakouts": [

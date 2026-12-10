@@ -30,7 +30,7 @@ const hold = (P, kind, txt) => giveProp(P, txt ? `${kind}:${txt}` : kind);
 
 // ---------- sets: the bio classroom (Part 1's), the wall camera; the office, the cafeteria, the lockers ----------
 const CLASS = getSet("classroom"); const cls = CLASS.s;
-const bioBoard = () => drawBoard(["BIO TEST", "NO PHONES · NO NOTES"], "white");
+const bioBoard = () => drawBoard([""], "white");
 const wallCam = new THREE.Group(); { box(0.7, 0.4, 0.4, M("#e8e8e8"), 0, 0, 0, wallCam); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.2, 16), M("#222")); l.rotation.x = Math.PI / 2; l.position.set(0, 0, 0.28); wallCam.add(l);
   box(0.1, 0.5, 0.1, M("#bbb"), 0, 0.4, -0.1, wallCam); }
 const recLed = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: "#ff2020" })); recLed.position.set(0.24, 0.1, 0.21); wallCam.add(recLed);
