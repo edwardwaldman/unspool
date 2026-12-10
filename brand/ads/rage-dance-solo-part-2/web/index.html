@@ -285,102 +285,83 @@ const signTex = canvasTex(640, 400, (g) => { g.fillStyle = "#ffffff"; g.fillRect
 const sign = new THREE.Group(); { box(2.7, 1.7, 0.06, M("#ffffff"), 0, 0, 0, sign); const s = new THREE.Mesh(new THREE.PlaneGeometry(2.62, 1.64), new THREE.MeshBasicMaterial({ map: signTex })); s.position.z = 0.04; sign.add(s); }
 
 
-// ================= "The College Fund · Part 2" (path B): you tell Grandma =================
-// Follows The College Fund (Part 1, brand/ads/shorts/rage-college-fund): your brother Max spent your college fund on a car,
-// your parents knew, you won a scholarship anyway and Dad wanted it for Max's insurance. Its poll ("A: Hide the letter and move
-// out · B: Tell Grandma everything") went B in the Instagram comments (15 to 1). Same family, same looks: you (blue shirt),
-// Max (spiky hair, dark hoodie), Dad (grey hair, glasses), Mom (bun, red top), the dinner room with the "HAPPY 18TH · MAX 🚗"
-// banner; plus Grandma (invented). The twist ladder of brand/ads/STORY-RULES.md: the empty account, Grandma's money, Dad's lie,
-// Max's post and Mom's comment, the family laughing at your scholarship, your comeback with Unspool (the state exam), the check
-// back... and Max crashes the car and Dad wants your check. Max's taunt, then the poll. Teen audience: no swearing, nothing
-// sexual, no violence (the crash: Max walks away fine); the anger is the unfairness.
-// words 0-4: the opener "You guys chose: tell Grandma." (its own take); word O + k = word k of the story take = S(k)
+
+
+// ================= "The Solo · Part 2" (path "both"): you finish your solo AND show Coach Lee Maddie's texts =================
+// Follows The Solo (Part 1, brand/ads/shorts/rage-dance-solo): you made up a solo, the captain Maddie gave it to her best friend
+// Jada and told Coach Lee you quit; Jada danced your moves at the Spring Showcase and Maddie mouthed "thank you". Its poll
+// ("A: Walk on stage and finish my solo · B: Show the coach Maddie's texts") went "both" in the Instagram comments. Same cast,
+// same looks: you (black bun, blue dress), Maddie (blonde ponytail, red dress), Jada (brown bun, pink dress), Coach Lee (dark
+// shirt, whistle), the showcase stage with its SPRING SHOWCASE banner. The ladder of brand/ads/STORY-RULES.md: the music cut,
+// her texts and the video she sent Jada three weeks ago, her tears and the team believing her, the post, your comeback with
+// Unspool (the bio test), and still the back row while Maddie gives Jada the regionals solo. Her taunt, then the poll.
+// Teen audience: no swearing, nothing sexual, no violence; the anger is the unfairness.
+// words 0-4: the opener "You guys chose: do both." (its own take); word O + k = word k of the story take = S(k)
 const TW = window.TL.words.map((w) => w.start), WE = window.TL.words.map((w) => w.end), VL = window.TL.villain, O = window.TL.open_words;
 const S = (k) => TW[O + k], SE = (k) => WE[O + k];
 const VEND = window.TL.voice_end, END_T = VEND + 0.9; window.DUR = Math.round((END_T + 2.0) * 30) / 30;
-const SH = [["poll", 0], ["bus", S(0) - 0.06], ["bank", S(7) - 0.06], ["quiet", S(14) - 0.06], ["money", S(17) - 0.06], ["bdays", S(22) - 0.06], ["speaker", S(28) - 0.06],
-  ["dadsays", S(33) - 0.06], ["never", S(44) - 0.06], ["post", S(48) - 0.06], ["dinner", S(66) - 0.06], ["five", S(75) - 0.06], ["maxsays", VL.start - 0.12], ["laughs", S(78) - 0.06],
-  ["slides", S(83) - 0.06], ["snap", S(97) - 0.08], ["pass", S(115) - 0.06], ["check", S(118) - 0.06], ["crash", S(132) - 0.06], ["dadlooks", S(138) - 0.06], ["momnods", S(147) - 0.06],
-  ["texts", S(149) - 0.06], ["choice", S(159) - 0.06], ["end", END_T]];
+const SH = [["poll", 0], ["walk", S(0) - 0.06], ["cut", S(9) - 0.06], ["board", S(16) - 0.06], ["show", S(22) - 0.06], ["texts", S(28) - 0.06], ["scroll", S(36) - 0.06],
+  ["planned", S(55) - 0.06], ["cries", S(60) - 0.06], ["maddiesays", VL.start - 0.12], ["believes", S(65) - 0.06], ["posts", S(71) - 0.06], ["coach", S(86) - 0.06],
+  ["snap", S(100) - 0.08], ["test", S(118) - 0.06], ["backrow", S(123) - 0.06], ["picks", S(133) - 0.06], ["texts2", S(144) - 0.06], ["choice", S(152) - 0.06], ["end", END_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1]; window.SH = SH;
-const BLUR = { bank: 1, post: 1, snap: 1, texts: 1 };
-const LOW = { bank: 1, post: 1, snap: 1, texts: 1 };
+const BLUR = { texts: 1, scroll: 1, posts: 1, snap: 1, texts2: 1 };
+const LOW = { texts: 1, scroll: 1, posts: 1, snap: 1, texts2: 1 };
 
-// ---------- the family (looks from Part 1's story.json) + Grandma ----------
-const YOU = person({ skin: "e", hair: "#1a120c", style: "short", shirt: "#3a68c8" });
-const MAX = person({ skin: "e", hair: "#1a120c", style: "spiky", shirt: "#2c2c34", outfit: "hoodie" });
-const DAD = person({ skin: "e", hair: "#555555", style: "short", shirt: "#6a7a8a", glasses: true });
-const MOM = person({ skin: "e", hair: "#2a1a12", style: "bun", shirt: "#c0392b" });
-const GMA = person({ skin: "e", hair: "#eeeeee", style: "white", shirt: "#8e5bd6", glasses: true });
-const ALL = [YOU, MAX, DAD, MOM, GMA];
+// ---------- the cast (looks from Part 1's story.json) + three teammates ----------
+const YOU = person({ skin: "e", hair: "#151515", style: "bun", shirt: "#3a68c8", outfit: "dress" });
+const MAD = person({ skin: "b", hair: "#f0d080", style: "ponytail", shirt: "#c0392b", outfit: "dress" });
+const JADA = person({ skin: "b", hair: "#3a2416", style: "bun", shirt: "#e84a7a", outfit: "dress" });
+const COACH = person({ skin: "c", hair: "#151515", style: "short", shirt: "#2c2c34", whistle: "true" });
+const T1 = person({ skin: "d", hair: "#2a1a12", style: "long", shirt: "#8e5bd6", outfit: "dress" });
+const T2 = person({ skin: "a", hair: "#6a4628", style: "ponytail", shirt: "#16a085", outfit: "dress" });
+const T3 = person({ skin: "g", hair: "#151515", style: "curly", shirt: "#f0b429", outfit: "dress" });
+const ALL = [YOU, MAD, JADA, COACH, T1, T2, T3];
 const away = (...Ps) => Ps.forEach((P) => P.g.removeFromParent());
 const hold = (P, kind, txt) => giveProp(P, txt ? `${kind}:${txt}` : kind);
+const dance = (P, t, k = 1, ry = 0) => { const a = Math.sin(t * 6.5), b = Math.cos(t * 6.5);
+  P.pose({ la: [-2.3 + a * 0.7 * k, -0.5 - b * 0.35 * k], ra: [-1.0 - a * 0.9 * k, 0.6 + b * 0.3 * k], headTilt: a * 0.14 * k }); P.g.rotation.y = ry + Math.sin(t * 3.2) * 0.45 * k; P.g.position.y += Math.abs(a) * 0.08 * k; };
 
 // ---------- sets ----------
-// the driveway: the house, the garage, Max's new red car; day or night
-const drive = mkScene("#9fd0f0"); lightsOf(drive, false, 1.05);
-box(60, 0.1, 60, M("#7cae5a"), 0, -0.06, 0, drive); box(7, 0.02, 30, M("#8a8f96"), 1.4, 0.0, 3, drive);
-box(30, 9, 0.3, M("#e8dcc4"), 0, 4.5, -4.4, drive); { const r = box(30, 0.5, 3.4, M("#7a3a2a"), 0, 9.1, -3.4, drive); r.rotation.x = 0.35; }
-{ const gd = canvasTex(256, 200, (g) => { g.fillStyle = "#f6f4ee"; g.fillRect(0, 0, 256, 200); g.strokeStyle = "#cfc9bc"; g.lineWidth = 6; for (let y = 40; y < 200; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); } });
-  const d = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.0), new THREE.MeshStandardMaterial({ map: gd, roughness: 0.6 })); d.position.set(1.4, 2.0, -4.24); drive.add(d); }
-box(1.4, 3.0, 0.2, M("#3a5a8a"), -4.6, 1.5, -4.22, drive); for (const x of [-7.6, 6.4]) box(1.8, 1.6, 0.1, M("#bfe6ff"), x, 4.2, -4.22, drive);
-for (let i = 0; i < 9; i++) sphere(0.7, M("#4f8a3a"), -9 + i * 0.9 + (i > 4 ? 9.6 : 0), 0.6, -3.6, drive);
-const carTex = canvasTex(256, 64, (g) => { g.fillStyle = "#f4d23a"; g.fillRect(0, 0, 256, 64); g.fillStyle = "#111"; g.font = "800 44px Arc"; g.textAlign = "center"; g.fillText("MAX 18", 128, 48); });
-const car = new THREE.Group(); const carBody = new THREE.Group(); car.add(carBody);
-{ const red = M("#d0281e", { roughness: 0.35, metalness: 0.3 }); box(3.8, 0.85, 1.8, red, 0, 0.85, 0, carBody); const cab = box(2.1, 0.75, 1.6, red, -0.25, 1.62, 0, carBody);
-  for (const s of [-1, 1]) box(1.8, 0.55, 0.02, M("#9fd8ff", { roughness: 0.1 }), -0.25, 1.64, s * 0.81, carBody); box(0.02, 0.55, 1.4, M("#9fd8ff", { roughness: 0.1 }), 0.81, 1.64, 0, carBody); box(0.02, 0.55, 1.4, M("#9fd8ff", { roughness: 0.1 }), -1.31, 1.64, 0, carBody);
-  for (const [x, z] of [[1.25, 0.9], [-1.25, 0.9], [1.25, -0.9], [-1.25, -0.9]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 18), M("#1a1a1a")); w.rotation.x = Math.PI / 2; w.position.set(x, 0.42, z); carBody.add(w); }
-  for (const z of [-0.6, 0.6]) box(0.04, 0.2, 0.36, M("#fff6c0", { emissive: "#fff2a0", emissiveIntensity: 0.6 }), 1.91, 0.95, z, carBody);
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.15), new THREE.MeshBasicMaterial({ map: carTex })); pl.position.set(1.92, 0.62, 0); pl.rotation.y = Math.PI / 2; carBody.add(pl);
-  box(0.1, 0.2, 1.8, M("#bbbbbb", { metalness: 0.6, roughness: 0.3 }), 1.95, 0.5, 0, carBody); }   // the bumper
-const bumper = carBody.children[carBody.children.length - 1];
-const hazard = []; for (const z of [-0.75, 0.75]) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffb020" })); h.position.set(1.9, 1.12, z); carBody.add(h); hazard.push(h); }
-car.position.set(2.1, 0, -1.9); car.rotation.y = 0.18; drive.add(car);
-const smoke = new THREE.Group(); for (let i = 0; i < 6; i++) sphere(0.28 + i * 0.05, M("#9aa0a8", { transparent: true, opacity: 0.55 }), 2.1 + (i % 2) * 0.2, 1.3 + i * 0.32, (i % 3 - 1) * 0.25, smoke); carBody.add(smoke);
-const sun = drive.children.find((c) => c.isDirectionalLight), hemi = drive.children.find((c) => c.isHemisphereLight);
-const streetLamp = new THREE.PointLight("#ffd9a0", 0, 12, 1.6); streetLamp.position.set(0.8, 5.5, 3.2); drive.add(streetLamp);
-const night = (on) => { drive.background.set(on ? "#0e1328" : "#9fd0f0"); sun.intensity = on ? 0.15 : 2.1; hemi.intensity = on ? 0.35 : 1.47; streetLamp.intensity = on ? 11 : 0; smoke.visible = false; };
-// Grandma's living room
-const gma = mkScene("#e8dcc8"); lightsOf(gma, true, 0.95);
-const wallTex = canvasTex(128, 128, (g) => { g.fillStyle = "#c9d6b8"; g.fillRect(0, 0, 128, 128); g.fillStyle = "#b8c8a4"; for (let x = 0; x < 128; x += 32) g.fillRect(x, 0, 12, 128); g.fillStyle = "#e8a0a8"; for (let y = 16; y < 128; y += 64) for (let x = 22; x < 128; x += 64) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } });
-wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(12, 5);
-box(40, 0.1, 40, M("#8a6a4a"), 0, -0.05, 0, gma); { const w = new THREE.Mesh(new THREE.PlaneGeometry(30, 12), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.9 })); w.position.set(0, 6, -4.1); gma.add(w); }
-{ const rug = new THREE.Mesh(new THREE.CircleGeometry(2.8, 32), M("#a8423a")); rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.01, 0.6); gma.add(rug); }
-const sofa = new THREE.Group(); box(4.2, 0.8, 1.4, M("#5a7a9a"), 0, 0.6, 0, sofa); box(4.2, 1.2, 0.4, M("#4e6c8a"), 0, 1.4, -0.55, sofa); for (const s of [-1, 1]) box(0.4, 1.1, 1.4, M("#4e6c8a"), s * 2.0, 0.85, 0, sofa); sofa.position.set(0, 0, -2.9); gma.add(sofa);
-for (const [x, y, c] of [[-2.6, 4.6, "#e6c34a"], [-0.6, 5.2, "#7aa0c0"], [1.6, 4.7, "#c08ab0"], [3.4, 5.1, "#8ab07a"]]) { box(1.1, 0.85, 0.06, M("#6a4a2a"), x, y, -4.04, gma); box(0.9, 0.65, 0.02, M(c), x, y, -4.0, gma); }
-{ box(0.08, 3.4, 0.08, M("#333"), 3.4, 1.7, -3.0, gma); const sh = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.7, 18, 1, true), M("#f2e2b0", { side: THREE.DoubleSide })); sh.position.set(3.4, 3.6, -3.0); gma.add(sh); const l = new THREE.PointLight("#ffd9a0", 5, 8, 1.5); l.position.set(3.4, 3.4, -2.6); gma.add(l); }
-box(1.6, 0.7, 0.9, M("#7a5232"), -0.2, 0.35, -0.6, gma);   // coffee table
-// the dinner room (Part 1's set, its banner)
-const DIN = getSet("dinner"); const dinner = DIN.s;
-const banner = (lines) => drawBoard(lines, "banner");
-// your room at night (snap) and the exam room
+// the showcase stage (Part 1's set): the banner, the red curtains, the spotlight; the lectern taken off; a sound board in the wing
+const ST = getSet("stage"); const stage = ST.s; const SY = 0.9;
+{ const lec = stage.children.find((c) => c.isMesh && Math.abs(c.position.x - 2.0) < 0.01 && Math.abs(c.position.z + 0.6) < 0.01); if (lec) lec.removeFromParent(); }
+const spot = stage.children.find((c) => c.isSpotLight); const hemiS = stage.children.find((c) => c.isHemisphereLight);
+const showBanner = () => drawBoard(["SPRING SHOWCASE", "TONIGHT"], "banner");
+const onStage = (P, x, z, ry = 0) => { put(P, stage, x, z, ry); P.g.position.y = SY; };
+const mixer = new THREE.Group(); { box(1.6, 0.08, 0.9, M("#2a2a30"), 0, 1.25, 0, mixer); for (const dx of [-0.7, 0.7]) box(0.08, 1.25, 0.08, M("#555"), dx, 0.62, 0, mixer);
+  box(1.3, 0.12, 0.7, M("#16161a"), 0, 1.35, 0, mixer);
+  for (let i = 0; i < 8; i++) { box(0.03, 0.02, 0.4, M("#444"), -0.52 + i * 0.15, 1.42, 0.05, mixer); box(0.08, 0.05, 0.06, M(i === 3 ? "#e6402e" : "#d8d8d8"), -0.52 + i * 0.15, 1.45, 0.05 + ((i * 37) % 7 - 3) * 0.04, mixer);
+    sphere(0.025, new THREE.MeshBasicMaterial({ color: i % 3 ? "#3df07a" : "#ffb020" }), -0.52 + i * 0.15, 1.43, -0.24, mixer); } }
+const fader = mixer.children.find((c) => c.isMesh && c.material.color.getHexString() === "e6402e");
+mixer.position.set(5.2, SY, 0.7); mixer.rotation.y = -0.35; stage.add(mixer);
+// the dance studio: mirror wall, barre, wood floor
+const studio = mkScene("#d8d4cc"); lightsOf(studio, true, 1.0);
+box(40, 0.1, 40, M("#c89a62", { roughness: 0.6 }), 0, -0.05, 0, studio); box(30, 12, 0.2, M("#e8e2d8"), 0, 6, -4.2, studio);
+{ const mir = new THREE.Mesh(new THREE.PlaneGeometry(14, 4.2), new THREE.MeshStandardMaterial({ color: "#b8c8d4", roughness: 0.08, metalness: 0.7 })); mir.position.set(0, 2.6, -4.08); studio.add(mir);
+  for (const x of [-7, -3.5, 0, 3.5, 7]) box(0.08, 4.2, 0.06, M("#9aa4ac"), x, 2.6, -4.04, studio); box(14, 0.08, 0.08, M("#8a6a4a"), 0, 2.2, -3.7, studio);
+  for (const x of [-6, -2, 2, 6]) box(0.06, 0.4, 0.3, M("#777"), x, 2.0, -3.85, studio); }
+{ const t = canvasTex(512, 128, (g) => { g.fillStyle = "#1d1d22"; g.fillRect(0, 0, 512, 128); g.fillStyle = "#ffd23f"; g.font = "800 60px Arc"; g.textAlign = "center"; g.fillText("DANCE TEAM", 256, 86); });
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.9), new THREE.MeshBasicMaterial({ map: t })); p.position.set(0, 5.6, -4.06); studio.add(p); }
 const exam = getSet("classroom").s;
 
-// ---------- props ----------
-const letterTex = canvasTex(256, 330, (g) => { g.fillStyle = "#fdfcf6"; g.fillRect(0, 0, 256, 330); g.fillStyle = "#1d3f9a"; g.fillRect(0, 0, 256, 40); g.fillStyle = "#fff"; g.font = "800 20px Arc"; g.textAlign = "center"; g.fillText("SCHOLARSHIP", 128, 28);
-  g.fillStyle = "#222"; g.font = "700 18px Arc"; g.fillText("Congratulations!", 128, 90); g.font = "800 46px Arc"; g.fillStyle = "#2bb673"; g.fillText("$5,000", 128, 170); g.fillStyle = "#999"; for (let y = 210; y < 300; y += 18) g.fillRect(30, y, 196, 4); });
-const letterP = new THREE.Group(); { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.8), new THREE.MeshStandardMaterial({ map: letterTex })); letterP.add(p); const q = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.8), M("#fdfcf6")); q.rotation.y = Math.PI; letterP.add(q); }
-const flyerTex = canvasTex(256, 330, (g) => { g.fillStyle = "#fffaf0"; g.fillRect(0, 0, 256, 330); g.fillStyle = "#c0392b"; g.font = "800 30px Arc"; g.textAlign = "center"; g.fillText("STATE", 128, 60); g.fillText("SCHOLARSHIP", 128, 96); g.fillText("EXAM", 128, 132);
-  g.fillStyle = "#222"; g.font = "800 24px Arc"; g.fillText("SATURDAY", 128, 190); g.fillStyle = "#2bb673"; g.font = "800 34px Arc"; g.fillText("FULL RIDE", 128, 250); });
-const flyer = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9), new THREE.MeshStandardMaterial({ map: flyerTex, side: THREE.DoubleSide }));
-const checkTex = canvasTex(400, 180, (g) => { g.fillStyle = "#eaf4ea"; g.fillRect(0, 0, 400, 180); g.strokeStyle = "#7aa07a"; g.lineWidth = 4; g.strokeRect(6, 6, 388, 168); g.fillStyle = "#333"; g.font = "700 18px Arc"; g.fillText("PAY TO: YOU", 22, 60);
-  g.font = "800 34px Arc"; g.fillStyle = "#1d3f9a"; g.fillText("$18,400.00", 200, 64); g.fillStyle = "#555"; g.font = "700 16px Arc"; g.fillText("memo: your college fund", 22, 140); g.fillText("— Grandma", 280, 140); });
-const checkP = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.45), new THREE.MeshStandardMaterial({ map: checkTex, side: THREE.DoubleSide }));
-const backpack = new THREE.Group(); box(0.7, 0.85, 0.32, M("#2a4a7a"), 0, 0, 0, backpack);
-
-// ---------- the snap-a-page beat: your math notes (Part 1's subject) → reels + quizzes ----------
-const drawMath = (g, w, h) => { const s = w / 256; g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h);
+// ---------- the snap-a-page beat: your bio notes (Part 1's subject) → reels + quizzes ----------
+const NOTES = { title: "Cell Respiration", box: 70, circle: "test FRI!", label: "your bio notes",
+  lines: [["C₆H₁₂O₆ + 6O₂ →", 64], ["6CO₂ + 6H₂O + ATP", 86], ["1. glycolysis → cytoplasm", 124], ["2. Krebs cycle → mitochondria", 150], ["3. electron transport chain", 176], ["   → most of the ATP", 198], ["glucose → 2 pyruvate", 232], ["net: 2 ATP", 254]] };
+const REELS = [["GLYCOLYSIS", "Glucose splits into two pyruvate in the cytoplasm. Net: 2 ATP."], ["KREBS CYCLE", "In the mitochondria, pyruvate is broken down and CO₂ is released."], ["ELECTRON TRANSPORT", "On the inner membrane of the mitochondria: most of the ATP is made here."]];
+const QUIZ = { q: ["Where does", "glycolysis happen?"], opts: ["Mitochondria", "Cytoplasm", "Nucleus"], right: 1 };
+const SNAP = S(106) + 0.05, REEL_T = S(110) - 0.04, QUIZ_T = S(114) - 0.04;
+// ---------- the snap-a-page beat: your notes page (NOTES) → reels + quizzes (REELS, QUIZ) ----------
+const drawNotes = (g, w, h) => { const s = w / 256; g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h);
   g.strokeStyle = "#c9dcf2"; g.lineWidth = 1.5 * s; for (let y = 54; y < 336; y += 22) { g.beginPath(); g.moveTo(0, y * s); g.lineTo(w, y * s); g.stroke(); }
   g.strokeStyle = "#f0a0a0"; g.beginPath(); g.moveTo(26 * s, 0); g.lineTo(26 * s, h); g.stroke();
-  g.fillStyle = "#1d3f9a"; g.textAlign = "left"; g.font = `800 ${21 * s}px Arc`; g.fillText("Quadratics", 34 * s, 40 * s);
+  g.fillStyle = "#1d3f9a"; g.textAlign = "left"; g.font = `800 ${21 * s}px Arc`; g.fillText(NOTES.title, 34 * s, 40 * s);
   g.fillStyle = "#24314f"; g.font = `700 ${14 * s}px Arc`;
-  [["ax² + bx + c = 0", 76], ["x = (−b ± √(b²−4ac)) / 2a", 108], ["b² − 4ac > 0 → 2 roots", 142], ["b² − 4ac = 0 → 1 root", 164], ["b² − 4ac < 0 → none (real)", 186], ["x² − 5x + 6 = 0", 222], ["(x − 2)(x − 3) = 0", 244], ["x = 2 or x = 3 ✓", 266]].forEach(([l, y]) => g.fillText(l, 34 * s, y * s));
-  g.strokeStyle = "#e6402e"; g.lineWidth = 2.5 * s; g.strokeRect(30 * s, 90 * s, 206 * s, 26 * s);
-  g.strokeStyle = "#24314f"; g.lineWidth = 2 * s; g.beginPath(); g.ellipse(190 * s, 304 * s, 40 * s, 16 * s, 0, 0, 7); g.stroke(); g.font = `800 ${12 * s}px Arc`; g.fillText("exam SAT!", 162 * s, 308 * s); };
-const notesTex = canvasTex(256, 336, drawMath); const camNotes = canvasTex(264, 346, drawMath);
+  NOTES.lines.forEach(([l, y]) => g.fillText(l, 34 * s, y * s));
+  g.strokeStyle = "#e6402e"; g.lineWidth = 2.5 * s; g.strokeRect(30 * s, NOTES.box * s, 206 * s, 26 * s);
+  g.strokeStyle = "#24314f"; g.lineWidth = 2 * s; g.beginPath(); g.ellipse(190 * s, 304 * s, 40 * s, 16 * s, 0, 0, 7); g.stroke(); g.font = `800 ${12 * s}px Arc`; g.fillText(NOTES.circle, 162 * s, 308 * s); };
+const notesTex = canvasTex(256, 336, drawNotes); const camNotes = canvasTex(264, 346, drawNotes);
 const notesPage = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.13), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 })); notesPage.rotation.set(-Math.PI / 2, 0, 0.08); notesPage.position.set(0.45, 1.575, 1.25); room.add(notesPage);
 const PFOOT = (g) => { g.fillStyle = "rgba(255,255,255,.75)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); g.textAlign = "left"; };
-const REELS = [["QUADRATIC FORMULA", "x = (−b ± √(b² − 4ac)) / 2a solves any ax² + bx + c = 0."], ["THE DISCRIMINANT", "b² − 4ac: positive, two roots. Zero, one. Negative, no real roots."], ["FACTORING", "x² − 5x + 6 = (x − 2)(x − 3), so x = 2 or 3."]];
 const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
   const n = Math.min(2, Math.floor(k * 3)), f = k * 3 - n, slide = n < 2 && f > 0.82 ? ease((f - 0.82) / 0.18) : 0;
   for (let j = 0; j < 2; j++) { const idx = Math.min(2, n + j), y = (j - slide) * 740; if (y > 740) continue; const [hd, body] = REELS[idx];
@@ -392,8 +373,8 @@ const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#0811
   PFOOT(g); phoneTex.needsUpdate = true; };
 const drawQuiz = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
   g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("QUIZ · 1 of 5", 26, 90);
-  g.fillStyle = "#f4f4ea"; g.font = "800 34px Arc"; ["Solve:", "x² − 5x + 6 = 0"].forEach((l, i) => g.fillText(l, 26, 156 + i * 46));
-  ["x = 1 or 6", "x = 2 or 3", "x = −2 or −3"].forEach((o, i) => { const right = i === 1 && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 100, 316, 80, 16); g.fill();
+  g.fillStyle = "#f4f4ea"; g.font = "800 34px Arc"; QUIZ.q.forEach((l, i) => g.fillText(l, 26, 156 + i * 46));
+  QUIZ.opts.forEach((o, i) => { const right = i === QUIZ.right && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 100, 316, 80, 16); g.fill();
     g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 30px Arc"; g.fillText(o + (right ? "  ✓" : ""), 44, 320 + i * 100); });
   if (k > 0.5) { g.fillStyle = "#b6f24a"; g.font = "800 30px Arc"; g.fillText("Correct!", 26, 600); }
   if (k > 0.35 && k < 0.95) { const r = 20 + (k - 0.35) * 120; g.strokeStyle = `rgba(255,255,255,${1 - (k - 0.35) / 0.6})`; g.lineWidth = 6; g.beginPath(); g.arc(200, 410, r, 0, 7); g.stroke(); }
@@ -409,121 +390,101 @@ const drawCamera = (flash = 0, press = 0) => { const { g } = phoneTex.userData; 
   phoneTex.needsUpdate = true; };
 const drawUpload = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
   g.fillStyle = "#b6f24a"; g.font = "800 34px Arc"; g.fillText("unspool.cc", 26, 76); g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.roundRect(22, 120, 316, 150, 18); g.fill();
-  g.drawImage(camNotes.userData.c, 44, 146, 60, 80); g.fillStyle = "#f4f4ea"; g.font = "700 26px Arc"; g.fillText("Photo · 1 page", 118, 180); g.fillStyle = "#9aa"; g.font = "700 22px Arc"; g.fillText("your math notes", 118, 214);
+  g.drawImage(camNotes.userData.c, 44, 146, 60, 80); g.fillStyle = "#f4f4ea"; g.font = "700 26px Arc"; g.fillText("Photo · 1 page", 118, 180); g.fillStyle = "#9aa"; g.font = "700 22px Arc"; g.fillText(NOTES.label, 118, 214);
   g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(22, 320, 316, 14); g.fillStyle = "#b6f24a"; g.fillRect(22, 320, 316 * clamp(k * 1.25), 14);
   g.fillStyle = "#f4f4ea"; g.font = "800 32px Arc"; if (k > 0.8) { g.fillText("Reels + quizzes", 22, 392); g.fillText("ready ✓", 22, 434); } else { g.fillText("Turning your photo", 22, 392); g.fillText("into reels + quizzes…", 22, 434); }
   PFOOT(g); phoneTex.needsUpdate = true; };
-const SNAP = S(103) + 0.05, REEL_T = S(107) - 0.04, QUIZ_T = S(111) - 0.04;
 const phoneAt = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14));
   else if (t < SNAP + 0.3) { drawUpload(0); const { g } = phoneTex.userData; g.fillStyle = `rgba(255,255,255,${1 - (t - SNAP - 0.12) / 0.18})`; g.fillRect(0, 0, 360, 740); phoneTex.needsUpdate = true; }
   else if (t < REEL_T) drawUpload(clamp((t - SNAP - 0.3) / (REEL_T - SNAP - 0.45)));
   else if (t < QUIZ_T) drawReels(0.62 * clamp((t - REEL_T) / (QUIZ_T - REEL_T)));
   else drawQuiz(clamp((t - QUIZ_T) / 0.7)); };
-// Max's post: a photo of Max with the car (rendered from the driveway into its own canvas)
-const postCv = document.createElement("canvas"); postCv.width = 300; postCv.height = 300;
+
+
+// ---------- photos for the phone: you rehearsing in the studio; you frozen on stage when the music cut ----------
 const glc = document.getElementById("gl");
-let POST_URL = null;
-const postPhoto = () => { if (POST_URL) return; night(false); put(MAX, drive, 0.2, 1.4, 0.3); MAX.setFace("grin"); MAX.pose({ ra: [-2.6, -0.3], la: [-0.2, 0.1] }); hold(MAX, "keys"); uprightProp(MAX);
-  cam(v3(-0.6, 3.0, 8.4), v3(0.6, 1.8, 0.2), 40); renderer.render(drive, camera); postCv.getContext("2d").drawImage(glc, 0, 380, 720, 720, 0, 0, 300, 300); away(MAX); if (MAX.propObj) { MAX.propObj.removeFromParent(); MAX.propObj = null; } POST_URL = postCv.toDataURL(); };
+const snapCv = (draw) => { const cv = document.createElement("canvas"); cv.width = 300; cv.height = 300; draw(); cv.getContext("2d").drawImage(glc, 0, 330, 720, 720, 0, 0, 300, 300); return cv.toDataURL(); };
+let REH_URL = null, FROZE_URL = null;
+const rehPhoto = () => { if (REH_URL) return; put(YOU, studio, 0, 0.4, 0); YOU.setFace("happy"); dance(YOU, 1.3); cam(v3(0.2, 3.0, 7.6), v3(0, 2.3, 0), 40);
+  REH_URL = snapCv(() => renderer.render(studio, camera)); away(YOU); YOU.g.position.y = 0; YOU.g.rotation.y = 0; YOU.pose(); };
+const frozePhoto = () => { if (FROZE_URL) return; showBanner(); onStage(YOU, 0, -0.6, 0); YOU.setFace("shock"); YOU.pose({ la: [-2.6, -0.4], ra: [-1.2, 0.7] }); spot.intensity = 14; hemiS.intensity = 0.35;
+  cam(v3(0, 4.2, 8.6), v3(0, 3.5, -0.6), 40); FROZE_URL = snapCv(() => renderer.render(stage, camera)); away(YOU); YOU.g.position.y = 0; YOU.pose(); };
 
 // ---------- placement helpers ----------
-const atTable = (P, x, z, ry) => { sit(P, true); put(P, dinner, x, z, ry); };
-const familyDinner = () => { banner(["HAPPY 18TH", "MAX 🚗"]); atTable(DAD, -1.6, -2.7, 0); atTable(MOM, 0, -2.7, 0); atTable(MAX, 1.6, -2.7, 0); atTable(GMA, -3.0, -1.6, Math.PI / 2);
-  [DAD, MOM, MAX, GMA].forEach((P) => P.pose({ la: [-0.9, 0.12], ra: [-0.9, -0.12] })); };
-const onSofa = (P, x) => { sit(P, true); put(P, gma, x, -2.5, 0); P.g.position.y = -0.1; };
+const wing = () => { showBanner(); };
+const team = (P, x, z, ry, face) => { put(P, studio, x, z, ry); if (face) P.setFace(face); };
 
 const SC = {
-  bus(lt) { // so you take the bus to Grandma's: down the driveway, past Max polishing his new car
-    night(false); const t = shot("bus") + lt, k = clamp(lt / 1.7);
-    put(MAX, drive, 1.05, -0.2, -0.45); MAX.setFace("grin"); MAX.pose({ ra: [-1.15, -0.35], la: [-0.2, 0.1], headTurn: -0.35 }); hold(MAX, "keys"); MAX.propObj.rotation.z = Math.sin(t * 9) * 0.6;
-    put(YOU, drive, mix(-0.85, -1.9, ease(k)), mix(0.5, 2.4, ease(k)), 0.4); if (lt > 0.05 && k < 1) walk(YOU, t, 0.9); YOU.setFace(lt > 0.6 ? "determined" : "angry"); YOU.pose(lt > 0.05 && k < 1 ? undefined : { headTurn: 0.5 }); if (!(lt > 0.05 && k < 1)) YOU.head.rotation.y = 0.5; YOU.g.add(backpack); backpack.position.set(0, 1.8, -0.5);
-    drift(lt / 1.8, v3(0.35, 3.5, 9.2), v3(0.1, 3.45, 8.8), v3(0.35, 3.0, 0), v3(0.0, 3.0, 0.4), 40); return drive; },
-  bank(lt) { onSofa(GMA, -0.4); GMA.setFace("neutral"); put(YOU, gma, 1.6, -1.0, -0.6); YOU.setFace("angry"); cam(v3(0.6, 3.6, 5.6), v3(0.4, 2.4, -1.6), 40); return gma; },
-  quiet(lt) { // she goes quiet
-    onSofa(GMA, -0.4); GMA.setFace(lt > 0.4 ? "worried" : "neutral"); GMA.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] }); hold(GMA, "phone"); uprightProp(GMA);
-    drift(lt / 1.2, v3(-0.3, 3.4, 3.8), v3(-0.32, 3.35, 3.3), v3(-0.4, 2.5, -2.5), v3(-0.4, 2.5, -2.5), 38); return gma; },
-  money(lt) { // "That was my money."
-    put(GMA, gma, -0.35, -1.6, 0.3); GMA.setFace("angry"); GMA.pose({ ra: [-1.3, 0.2], la: [-0.2, 0.1] }); put(YOU, gma, 1.05, -0.9, -0.7); YOU.setFace("shock");
-    drift(lt / 1.5, v3(0.5, 3.7, 6.6), v3(0.45, 3.6, 6.0), v3(0.35, 2.9, -1.2), v3(0.35, 2.9, -1.2), 40); return gma; },
-  bdays(lt) { put(GMA, gma, -0.4, -1.6, 0.15); GMA.setFace("cry"); cam(v3(0.2, 3.6, 3.6), v3(-0.3, 3.1, -1.6), 40); return gma; },   // sepia, birthday cards over it
-  speaker(lt) { // she calls Dad, on speaker
-    put(GMA, gma, -0.35, -1.6, 0.3); GMA.setFace("angry"); GMA.pose({ ra: [-1.2, -0.35], la: [-0.2, 0.1] }); hold(GMA, "phone"); uprightProp(GMA); put(YOU, gma, 1.05, -0.9, -0.7); YOU.setFace("worried");
-    drift(lt / 1.6, v3(0.9, 3.7, 6.2), v3(0.7, 3.6, 5.7), v3(0.35, 2.9, -1.2), v3(0.3, 2.9, -1.2), 40); return gma; },
-  dadsays(lt) { // "She knew. She said Max could have it." Dad on the phone at home; Max grinning behind him
-    banner(["HAPPY 18TH", "MAX 🚗"]); put(DAD, dinner, -0.6, -0.4, 0.2); DAD.setFace(lt > 0.6 ? "smug" : "happy"); DAD.pose({ ra: [-1.25, -0.25], la: [-0.2, 0.1] }); hold(DAD, "phone"); uprightProp(DAD);
-    put(MAX, dinner, 1.2, -2.9, -0.3); MAX.setFace("grin"); MAX.pose({ ra: [-1.7, -0.3] }); hold(MAX, "keys"); MAX.propObj.rotation.z = Math.sin(lt * 9) * 0.6;
-    drift(lt / 2.6, v3(0.3, 3.7, 6.4), v3(0.25, 3.6, 5.8), v3(0.3, 2.9, -1.2), v3(0.3, 2.9, -1.2), 40); return dinner; },
-  never(lt) { // you never said that
-    put(YOU, gma, 1.5, -0.6, -0.7); YOU.setFace(lt > 0.3 ? "angry" : "shock"); front(YOU, 2.1, 0, 0, 34); return gma; },
-  post(lt) { postPhoto(); put(YOU, gma, 1.5, -0.6, -0.7); YOU.setFace("angry"); cam(v3(0.6, 3.6, 5.6), v3(0.4, 2.4, -1.6), 40); return gma; },
-  dinner(lt) { // at Sunday dinner, you show them your scholarship letter
-    familyDinner(); put(YOU, dinner, 2.75, -0.5, -Math.PI / 2 - 0.5); YOU.setFace("determined"); YOU.pose({ ra: [-1.5, 0.1] }); YOU.arms[1].add(letterP); letterP.position.set(0, -1.2, 0.35); letterP.rotation.set(-Math.PI / 2, 0, 0);
-    DAD.setFace("neutral"); MOM.setFace("neutral"); MAX.setFace("smug"); GMA.setFace("happy");
-    drift(lt / 2.6, v3(1.7, 4.3, 5.8), v3(1.55, 4.2, 5.3), v3(1.3, 2.5, -1.6), v3(1.3, 2.5, -1.6), 42); return dinner; },
-  five(lt) { familyDinner(); MAX.setFace("smug"); cam(v3(1.5, 3.4, 3.6), v3(1.5, 2.5, -2.7), 38); return dinner; },
-  maxsays(lt) { // Max (Will): "Five grand? I spent eighteen."
-    familyDinner(); MAX.setFace(lt > 0.5 ? "grin" : "smug"); MAX.pose({ ra: [-1.5, -0.45], la: [-0.9, 0.12] }); hold(MAX, "keys"); MAX.propObj.rotation.z = Math.sin(lt * 9) * 0.6;
-    drift(lt / 2.8, v3(1.6, 3.35, 3.4), v3(1.6, 3.3, 2.9), v3(1.6, 2.55, -2.7), v3(1.6, 2.55, -2.7), 38); return dinner; },
-  laughs(lt) { // and everyone laughs. Even Dad.
-    familyDinner(); const t = shot("laughs") + lt; MAX.setFace("grin"); MOM.setFace("grin"); DAD.setFace(t > S(81) - 0.05 ? "grin" : "neutral"); GMA.setFace("angry");
-    [MAX, MOM, DAD].forEach((P, i) => { if (P !== DAD || t > S(81) - 0.05) P.g.rotation.x = -0.12 * Math.abs(Math.sin(t * 8 + i)); });
-    drift(lt / 2.0, v3(0.2, 3.9, 5.0), v3(0.0, 3.8, 4.5), v3(0, 2.5, -2.7), v3(-0.2, 2.5, -2.7), 46); return dinner; },
-  slides(lt) { // but Grandma slides a paper across the table: the state exam
-    familyDinner(); GMA.setFace("determined"); GMA.pose({ ra: [-1.2, -0.6], la: [-0.9, 0.12] }); const k = ease((lt - 0.25) / 1.0);
-    dinner.add(flyer); flyer.rotation.set(-Math.PI / 2, 0, 0.3 - 0.3 * k); flyer.position.set(mix(-2.3, -0.1, k), 1.43, -1.4);
-    [DAD, MOM, MAX].forEach((P) => P.setFace(lt > 1.2 ? "shock" : "neutral"));
-    drift(lt / 3.0, v3(-1.3, 4.3, 2.8), v3(-1.1, 4.1, 2.3), v3(-1.0, 2.0, -1.7), v3(-0.5, 2.0, -1.7), 44); return dinner; },
+  walk(lt) { // so you walk on stage, and dance your solo: from the wing to the spotlight, Maddie watching from the wing
+    wing(); const t = shot("walk") + lt, k = clamp(lt / 1.15), dk = clamp((t - S(5) + 0.1) / 0.3);
+    onStage(MAD, 4.5, -0.9, -0.5); MAD.setFace(lt > 0.8 ? "shock" : "smug"); MAD.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] });
+    onStage(YOU, mix(3.1, 0.2, ease(k)), mix(-0.5, -0.2, ease(k)), k < 1 ? -1.25 * (1 - dk) : 0); YOU.setFace(dk > 0 ? "determined" : "angry");
+    if (lt > 0.02 && dk <= 0) walk(YOU, t, 0.9); if (dk > 0) dance(YOU, t, dk, 0);
+    spot.intensity = 60; drift(lt / 2.4, v3(3.2, 4.6, 7.8), v3(0.9, 4.5, 8.4), v3(3.2, 3.7, -0.6), v3(1.0, 3.6, -0.6), 40); clearView(YOU, MAD); return stage; },
+  cut(lt) { // but halfway through, the music cuts out: you freeze in a dark stage; the audience stares
+    wing(); onStage(YOU, 0.2, -0.2, 0); YOU.setFace(lt > 0.25 ? "shock" : "determined"); YOU.pose(lt > 0.25 ? { la: [-2.6, -0.4], ra: [-1.2, 0.7] } : { la: [-2.3, -0.5], ra: [-1.0, 0.6] });
+    spot.intensity = lt > 0.25 ? 14 : 60; hemiS.intensity = lt > 0.25 ? 0.35 : 0.9;
+    for (let i = 0; i < 5; i++) { const P = extra(i); put(P, stage, -3.2 + i * 1.6, 5.6 + (i % 2) * 0.5, Math.PI); P.setFace("shock"); }
+    drift(lt / 2.0, v3(0.4, 4.0, 9.6), v3(0.3, 4.1, 8.6), v3(0.2, 3.4, -0.4), v3(0.2, 3.6, -0.4), 40); return stage; },
+  board(lt) { // Maddie's at the sound board, smiling
+    wing(); onStage(MAD, 5.2, -0.15, -0.35); MAD.setFace(lt > 0.5 ? "smug" : "happy"); MAD.pose({ la: [-0.9, 0.2], ra: [-0.95, -0.15] }); fader.position.z = 0.05 + 0.16 - 0.32 * ease(clamp(lt / 0.5));
+    spot.intensity = 14; hemiS.intensity = 0.55;
+    drift(lt / 2.1, v3(3.4, 5.0, 4.6), v3(3.6, 4.9, 4.0), v3(5.1, 3.6, -0.1), v3(5.1, 3.7, -0.1), 40); return stage; },
+  show(lt) { // so you show Coach Lee her texts (backstage, in the wing)
+    wing(); onStage(COACH, 3.0, -1.4, -0.9); COACH.setFace("neutral"); onStage(YOU, 1.3, -0.6, 1.0); YOU.setFace("angry"); YOU.pose({ ra: [-1.45, -0.2] }); hold(YOU, "phone"); uprightProp(YOU);
+    spot.intensity = 30; hemiS.intensity = 0.8;
+    drift(lt / 1.2, v3(1.7, 4.6, 5.6), v3(1.9, 4.5, 5.0), v3(2.2, 3.7, -1.0), v3(2.2, 3.7, -1.0), 40); return stage; },
+  texts(lt) { return SC.show(lt + 1.0); },
+  scroll(lt) { rehPhoto(); return SC.show(lt + 2.0); },
+  planned(lt) { // sepia, three weeks ago: Jada copies your moves off Maddie's phone in the studio
+    const t = shot("planned") + lt; team(MAD, 1.0, 0.2, -0.5, "smug"); MAD.pose({ ra: [-1.2, -0.25], la: [-0.2, 0.1] }); hold(MAD, "phone"); uprightProp(MAD);
+    team(JADA, -0.6, 0.6, 0.4, "happy"); dance(JADA, t, 0.7, 0.4);
+    drift(lt / 2.0, v3(0.3, 3.5, 6.4), v3(0.2, 3.4, 5.8), v3(0.2, 2.8, 0.2), v3(0.2, 2.8, 0.2), 40); return studio; },
+  cries(lt) { // but Maddie just starts crying
+    wing(); onStage(MAD, 2.4, -1.0, 0.25); MAD.setFace("cry"); MAD.pose({ la: [-2.2, 0.5], ra: [-2.2, -0.5] }); onStage(COACH, 3.8, -1.6, -0.6); COACH.setFace("worried");
+    onStage(YOU, 0.6, -0.4, 0.9); YOU.setFace("shock"); spot.intensity = 30; hemiS.intensity = 0.8;
+    drift(lt / 1.6, v3(2.2, 4.6, 5.8), v3(2.3, 4.5, 5.2), v3(2.4, 3.8, -1.0), v3(2.4, 3.8, -1.0), 40); return stage; },
+  maddiesays(lt) { // Maddie (Laura): "She faked those. She's failing bio anyway."
+    wing(); onStage(MAD, 2.4, -1.0, -0.2); MAD.setFace("cry"); if (Math.sin(lt * 22) > 0 && lt < VL.end - VL.start + 0.1) MAD.talk(); MAD.pose({ ra: [-1.5, 0.35], la: [-0.4, 0.2] });
+    spot.intensity = 30; hemiS.intensity = 0.8; front(MAD, 2.0, -0.25, 0, 34); return stage; },
+  believes(lt) { // and the whole team believes her: they hug Maddie and glare at you
+    wing(); onStage(MAD, 1.6, -1.6, 0.1); MAD.setFace(lt > 0.8 ? "smug" : "cry"); onStage(JADA, 0.4, -1.4, 0.4); JADA.setFace("angry"); JADA.pose({ ra: [-1.2, 0.9] });
+    onStage(T1, 2.9, -1.3, -0.3); T1.setFace("angry"); T1.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] }); onStage(T2, -0.8, -2.0, 0.3); T2.setFace("angry"); onStage(T3, 3.9, -2.2, -0.4); T3.setFace("angry");
+    T3.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] }); onStage(YOU, 1.6, 2.4, Math.PI); spot.intensity = 30; hemiS.intensity = 0.8;
+    drift(lt / 1.9, v3(1.0, 4.9, 6.8), v3(1.2, 4.8, 6.2), v3(1.5, 3.6, -1.4), v3(1.5, 3.6, -1.4), 42); return stage; },
+  posts(lt) { frozePhoto(); return SC.believes(1.5); },
+  coach(lt) { // so Coach says: "Team rule. Pass Friday's bio test, or you're off the team."
+    wing(); onStage(COACH, 1.2, -1.0, -0.3); COACH.setFace(lt > 0.9 ? "angry" : "neutral"); COACH.pose(lt > 0.6 ? { ra: [-1.5, 0.3] } : {}); onStage(YOU, -0.6, 0.2, 0.9); YOU.setFace("worried");
+    spot.intensity = 30; hemiS.intensity = 0.8;
+    drift(lt / 2.6, v3(0.6, 4.6, 6.0), v3(0.8, 4.5, 5.3), v3(0.7, 3.8, -0.6), v3(0.8, 3.8, -0.6), 40); return stage; },
   snap(lt) { sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace("determined"); YOU.pose({ la: [-1.0, 0.3], ra: [-1.25, -0.3] }); YOU.head.rotation.x = 0.45; phoneAt(shot("snap") + lt);
     glow.intensity = 3; glow.position.set(0.45, 2.6, 1.6); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
-  pass(lt) { // Saturday, you pass
-    drawBoard(["STATE EXAM"], "white"); put(YOU, exam, 0, 1.6, 0); YOU.setFace(lt > 0.5 ? "happy" : "determined"); YOU.pose(lt > 0.5 ? { la: [-2.9, -0.3], ra: [-2.9, 0.3] } : {});
-    drift(lt / 1.4, v3(0.3, 4.4, 7.4), v3(0.2, 4.3, 6.8), v3(0, 3.0, 0.2), v3(0, 3.0, 0.2), 42); return exam; },
-  check(lt) { // Grandma cries, and writes you a check
-    onSofa(GMA, -0.4); GMA.setFace("cry"); GMA.pose({ la: [-1.0, 0.25], ra: [-1.1 + Math.sin(lt * 14) * 0.06, -0.25] }); put(YOU, gma, 1.4, -1.2, -0.6); YOU.setFace("happy");
-    drift(lt / 3.0, v3(0.6, 3.7, 4.4), v3(0.5, 3.6, 3.9), v3(0.4, 2.85, -2.0), v3(0.4, 2.85, -2.0), 40); return gma; },
-  crash(lt) { // that night, Max crashes the car (he's fine: he stands by it, scratching his head)
-    night(true); const t = shot("crash") + lt; car.rotation.y = -Math.PI / 2 + 0.55; carBody.scale.set(0.86, 1, 1); carBody.position.x = 0.25; carBody.rotation.z = 0.06; carBody.rotation.x = 0.05; bumper.rotation.y = 0.5; bumper.position.y = 0.3;
-    hazard.forEach((h) => (h.visible = Math.sin(t * 9) > 0)); smoke.visible = true; smoke.children.forEach((m, i) => (m.position.y = 1.3 + ((i * 0.32 + lt * 0.5) % 1.9))); put(MAX, drive, 0.45, 0.7, 0.45); MAX.head.rotation.y = 0.45; MAX.setFace("worried"); MAX.pose({ ra: [-2.6, 0.7], la: [-0.2, 0.1] });
-    drift(lt / 1.8, v3(1.5, 3.5, 8.6), v3(1.6, 3.4, 8.0), v3(1.75, 2.0, -0.6), v3(1.75, 2.0, -0.6), 42); return drive; },
-  dadlooks(lt) { // and Dad looks at your check: "Family helps family."
-    familyDinner(); dinner.add(checkP); checkP.rotation.set(-Math.PI / 2, 0, 0.1); checkP.position.set(-0.8, 1.44, -1.3); DAD.setFace(lt > 1.0 ? "happy" : "smug"); DAD.head.rotation.x = 0.35;
-    DAD.pose({ ra: [-1.2 - 0.3 * ease((lt - 0.6) / 0.6), -0.3], la: [-0.9, 0.12] });
-    drift(lt / 2.4, v3(-1.2, 3.9, 3.7), v3(-1.2, 3.8, 3.2), v3(-1.3, 2.3, -2.2), v3(-1.3, 2.3, -2.2), 40); return dinner; },
-  momnods(lt) { familyDinner(); MOM.setFace("neutral"); MOM.head.rotation.x = 0.25 * Math.abs(Math.sin(lt * 6)); cam(v3(0.05, 3.4, 3.4), v3(0, 2.6, -2.7), 38); return dinner; },
-  texts(lt) { put(YOU, gma, 1.5, -0.6, -0.7); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(0.6, 3.6, 5.6), v3(0.4, 2.4, -1.6), 40); return gma; },
-  choice(lt) { // pay for Max's car... or move in with Grandma? You, the check in your hand; Grandma behind you
-    put(YOU, gma, 0.6, -0.4, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.2, 0.1] }); YOU.arms[1].add(checkP); checkP.position.set(0, -1.25, 0.3); checkP.rotation.set(0, 0, 0);
-    onSofa(GMA, -1.4); GMA.setFace("worried"); const k = lt / 3.7;
-    cam(v3(0.6 - k * 0.2, 3.7, 5.6 - k * 0.8), v3(0.1, 3.45, -1.0), 40); return gma; },
-  end(lt) { put(YOU, drive, 0, -0.6, 0); night(false); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] }); car.visible = false;
-    drive.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
-    cam(v3(0, 3.0, 8.4 - lt * 0.3), v3(0, 3.2, -0.2), 40); return drive; },
+  test(lt) { // Friday, you get a ninety-six
+    drawBoard(["BIO TEST"], "white"); sit(YOU, true); put(YOU, exam, 2.6, 2.6, Math.PI); YOU.g.rotation.y = Math.PI + 0.25; YOU.setFace(lt > 0.4 ? "happy" : "determined"); YOU.pose(lt > 0.4 ? { la: [-2.9, -0.3], ra: [-2.9, 0.3] } : { la: [-0.9, 0.2], ra: [-0.9, -0.2] });
+    YOU.g.rotation.y = 0.15; drift(lt / 1.6, v3(1.4, 3.9, 8.2), v3(1.6, 3.8, 7.6), v3(2.6, 2.6, 2.4), v3(2.6, 2.6, 2.4), 40); return exam; },
+  backrow(lt) { // Coach keeps you on the team. In the back row.
+    const t = shot("backrow") + lt; team(JADA, 0, 1.6, 0); team(T1, -1.8, 0.4, 0); team(T2, 1.8, 0.4, 0); team(T3, -3.0, -0.8, 0); team(YOU, 3.0, -1.4, 0, lt > 1.2 ? "hurt" : "neutral");
+    [JADA, T1, T2, T3].forEach((P, i) => { P.setFace(i === 0 ? "grin" : "happy"); dance(P, t + i * 0.05, 0.8, 0); }); dance(YOU, t, 0.55, 0);
+    drift(lt / 3.0, v3(0.0, 4.2, 9.2), v3(1.6, 4.0, 7.0), v3(0.0, 2.6, 0.0), v3(2.4, 2.8, -1.2), 42); clearView(YOU, JADA); return studio; },
+  picks(lt) { // because the captain picks the solos. And Maddie picks Jada. Again.
+    const t = shot("picks") + lt; team(MAD, -0.9, 0.6, 0.55, "smug"); MAD.pose({ ra: [-1.55, 0.2] }); team(JADA, 1.2, 0.9, -0.35, t > S(141) - 0.1 ? "grin" : "happy");
+    if (t > S(141) - 0.1) JADA.pose({ la: [-2.9, -0.3], ra: [-2.9, 0.3] }); team(YOU, 3.2, -1.8, -0.5, "hurt");
+    drift(lt / 3.0, v3(0.4, 3.9, 7.4), v3(0.6, 3.8, 6.8), v3(0.6, 2.9, 0.2), v3(0.7, 2.9, 0.2), 40); return studio; },
+  texts2(lt) { return SC.backrow(3.5 + lt * 0.2); },
+  choice(lt) { // challenge Maddie to a dance-off... or post your rehearsal video? You, alone in the spotlight
+    wing(); onStage(YOU, 0.2, -0.2, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ la: [-0.3, 0.25], ra: [-0.3, -0.25] }); spot.intensity = 60; hemiS.intensity = 0.55;
+    const k = lt / 3.7; cam(v3(0.2, 4.5, 6.6 - k * 0.8), v3(0.2, 4.15, -0.2), 40); return stage; },
+  end(lt) { put(YOU, studio, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
+    studio.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
+    cam(v3(0, 3.0, 8.4 - lt * 0.3), v3(0, 3.2, -0.2), 40); return studio; },
 };
-SC.poll = () => SC.bus(0);   // the PREVIOUSLY card sits on the reel's actual first frame (opener_bg "first-frame")
+SC.poll = () => SC.walk(0);   // the PREVIOUSLY card sits on the reel's actual first frame (opener_bg "first-frame")
 
 // ---------------- overlay ----------------
 const ov = document.getElementById("ov");
 const R = "#ff5a4a", Y = "#ffd23f", P = "#ff7ac8", B = "#5fb8ff", G = "#3df07a";
 const c = (col, s) => `<b style="color:${col}">${s}</b>`;
-const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, c(R, "TELL GRANDMA.")], [0, "SO YOU TAKE"], [3, "THE BUS TO"], [6, `${c(Y, "GRANDMA'S,")}`], [7, "AND SHOW HER"], [10, "THE BANK APP."], [13, c(R, "ZERO.")],
-  [14, "SHE GOES QUIET."], [17, "THEN:"], [18, "“THAT WAS"], [20, c(Y, "MY MONEY.")], [22, "EVERY BIRTHDAY"], [24, "SINCE YOU WERE BORN.”"], [28, "SHE CALLS DAD,"], [31, c(Y, "ON SPEAKER.")],
-  [33, "AND DAD SAYS:"], [36, `“SHE ${c(R, "KNEW.")}`], [38, "SHE SAID"], [40, `${c(R, "MAX")} COULD HAVE IT.”`], [44, "YOU NEVER"], [46, c(R, "SAID THAT.")], [48, `THEN ${c(R, "MAX")}`],
-  [50, "POSTS THE CAR:"], [53, "“FIRST CAR,"], [55, c(Y, "ALL MINE.")], [57, "HARD WORK"], [59, "PAYS OFF.”"], [61, `EVEN ${c(P, "MOM")}`], [63, "COMMENTS:"], [64, c(R, "“SO PROUD.”")],
-  [66, `AT ${c(Y, "SUNDAY DINNER,")}`], [69, "YOU SHOW THEM YOUR"], [73, c(G, "SCHOLARSHIP LETTER.")], [75, c(G, "FIVE THOUSAND")], [77, c(G, "DOLLARS.")], [78, "AND EVERYONE"], [80, c(R, "LAUGHS.")],
-  [81, `EVEN ${c(R, "DAD.")}`], [83, `BUT ${c(Y, "GRANDMA")}`], [85, "SLIDES A PAPER"], [88, "ACROSS THE TABLE:"], [91, `THE ${c(Y, "STATE EXAM,")}`], [94, "SATURDAY."], [95, c(G, "FULL RIDE.")],
-  [97, "SO EVERY NIGHT,"], [100, `YOU TAKE A ${c(G, "PICTURE")}`], [104, "OF YOUR NOTES,"], [107, `AND ${c(G, "UNSPOOL")}`], [109, "TURNS THEM INTO"], [112, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`],
-  [115, "SATURDAY,"], [116, `YOU ${c(G, "PASS.")}`], [118, `${c(Y, "GRANDMA")} CRIES,`], [120, "AND WRITES YOU"], [123, "A CHECK:"], [125, c(G, "EIGHTEEN THOUSAND,")], [127, c(G, "FOUR HUNDRED.")],
-  [129, "YOUR FUND,"], [131, c(G, "BACK.")], [132, "THAT NIGHT,"], [134, `${c(R, "MAX")} CRASHES`], [136, "THE CAR."], [138, `AND ${c(Y, "DAD")} LOOKS`], [141, "AT YOUR CHECK:"], [144, c(R, "“FAMILY")],
-  [145, `${c(R, "HELPS FAMILY.")}”`], [147, `${c(P, "MOM")} ${c(R, "NODS.")}`], [149, `THEN ${c(R, "MAX")} TEXTS YOU:`], [153, "“THANKS FOR"], [155, "THE NEW BUMPER"], [158, `${c(R, "LOL.")}”`],
-  [159, "DO YOU PAY FOR"], [163, c(R, "MAX'S CAR...")], [165, "OR MOVE IN"], [168, `WITH ${c(G, "GRANDMA?")}`]];
-const CH = CHS.map(([k, h]) => [O + k, h]);
-const VCH = [[0, "“FIVE GRAND?"], [2, "I SPENT"], [4, `${c(R, "EIGHTEEN.")}”`]];
 const capBox = (html, k, low, label = "") => `<div style="position:absolute;left:${low ? 70 : 90}px;right:${low ? 70 : 90}px;top:${low ? 850 : 800}px;text-align:center;transform:scale(${0.75 + 0.25 * outBack(k)})">${label}<span style="color:#fff;font:800 ${low ? 54 : 62}px/1.1 Arc;-webkit-text-stroke:${low ? 11 : 12}px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000">${html}</span></div>`;
-const capHtml = (t, name) => { if (t < TW[0] - 0.03 || t > VEND + 0.3) return "";
-  if (t >= VL.start - 0.05 && t < shot("laughs")) { let cv = null; for (const x of VCH) if (t >= VL.words[x[0]].start - 0.03) cv = x; if (!cv) cv = VCH[0];
-    return capBox(cv[1], clamp((t - VL.words[cv[0]].start + 0.03) / 0.12), false, `<div style="margin-bottom:8px"><span style="background:#2c2c34;color:#fff;font:800 30px Arc;padding:4px 16px;border-radius:10px">MAX</span></div>`); }
-  let ch = null; for (const x of CH) if (t >= TW[x[0]] - 0.03) ch = x; if (!ch) return "";
-  return capBox(ch[1], clamp((t - TW[ch[0]] + 0.03) / 0.12), LOW[name]); };
 const card = (letter, text, col, k) => `<div style="display:flex;align-items:center;gap:16px;margin:14px 0;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.94);color:#111;font:800 34px/1.12 Arc;transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};box-shadow:0 8px 20px rgba(0,0,0,.35)"><span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;flex:none;border-radius:50%;background:${col};color:#fff">${letter}</span><span>${text}</span></div>`;
 const pick = (letter, text, col, on, k) => `<div style="display:flex;align-items:center;gap:18px;margin:14px 0;padding:18px 22px;border-radius:20px;background:${on ? col : "rgba(255,255,255,.94)"};color:${on ? "#fff" : "#111"};font:800 30px/1.1 Arc;transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};box-shadow:0 8px 20px rgba(0,0,0,.35)"><span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;flex:none;border-radius:50%;background:${on ? "rgba(255,255,255,.25)" : col};color:#fff">${letter}</span><span>${text}</span>${on ? '<span style="margin-left:auto;padding-left:10px">✓</span>' : ""}</div>`;
 const tag = (txt, lt, bg = "#ffd23f", fg = "#111", top = 170, fs = 34) => `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><span style="display:inline-block;background:${bg};color:${fg};font:800 ${fs}px Arc;padding:8px 18px;border-radius:10px;opacity:${clamp(lt * 4)};transform:scale(${0.7 + 0.3 * outBack(clamp(lt / 0.25))})">${txt}</span></div>`;
@@ -532,67 +493,83 @@ const phoneFrame = (inner, a = 1, pop = 1) => `<div id="ph" style="position:abso
 const bub = (txt, mine, kk = 1) => `<div style="display:flex;justify-content:${mine ? "flex-end" : "flex-start"};margin:8px 0;opacity:${clamp(kk * 4)};transform:scale(${0.6 + 0.4 * outBack(kk)});transform-origin:${mine ? "100%" : "0%"} 50%"><span style="max-width:205px;background:${mine ? "#2f7bf6" : "#e5e5ea"};color:${mine ? "#fff" : "#111"};font:700 22px/1.25 Arc;padding:9px 14px;border-radius:18px">${txt}</span></div>`;
 const stamp = (s) => `<div style="text-align:center;font:800 14px Arc;color:#999;margin:10px 0 4px">${s}</div>`;
 const chatHead = (letter, col, who) => `<div style="background:#f2f2f6;padding:34px 0 10px;text-align:center;border-bottom:1px solid #ddd"><span style="display:inline-flex;width:46px;height:46px;border-radius:50%;background:${col};color:#fff;font:800 24px/46px Arc;justify-content:center">${letter}</span><div style="font:800 17px Arc;color:#111;margin-top:4px">${who}</div></div>`;
-const money = (n) => "$" + Math.round(n).toLocaleString("en-US") + ".00";
-// the bank app: the college fund drains to $0.00 on "Zero"; the withdrawal says who approved it (Part 1)
-const bankApp = (t) => { const z = S(13) - 0.05, k = clamp((t - shot("bank") - 0.25) / (z - shot("bank") - 0.25)), bal = t >= z ? 0 : 18400 * (1 - ease(k));
-  return `<div style="position:absolute;inset:0;background:#f4f6fa;font-family:Arc"><div style="background:#1d3f9a;color:#fff;padding:40px 22px 18px;font:800 26px Arc">MY BANK</div>
-    <div style="margin:18px 16px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.12)"><div style="font:800 18px Arc;color:#667">COLLEGE FUND ···· 4821</div>
-    <div style="font:800 ${t >= z ? 58 : 50}px Arc;color:${t >= z ? "#e6402e" : "#111"};margin-top:8px">${money(bal)}</div></div>
-    <div style="margin:4px 16px;font:800 16px Arc;color:#889">RECENT</div>
-    <div style="margin:8px 16px;background:#fff;border-radius:14px;padding:14px 16px;opacity:${clamp((t - z + 0.1) * 5)}"><div style="display:flex;justify-content:space-between;font:800 20px Arc;color:#111"><span>Withdrawal</span><span style="color:#e6402e">−$18,400.00</span></div>
-    <div style="font:700 17px Arc;color:#667;margin-top:6px">to: Max · approved by: <b style="color:#e6402e">Dad</b></div></div></div>`; };
-// Max's post, with Mom's comment landing on "so proud"
-const maxPost = (t) => { const km = clamp((t - S(64) + 0.08) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff;font-family:Arc"><div style="display:flex;align-items:center;gap:10px;padding:38px 14px 10px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#f9a825,#e1306c);color:#fff;font:800 20px/40px Arc;justify-content:center">M</span><span style="font:800 19px Arc;color:#111">max_18</span></div>
-    <img src="${POST_URL}" style="width:100%;display:block">
-    <div style="padding:10px 14px;font:800 18px Arc;color:#111">❤️ 💬 ↗</div><div style="padding:0 14px;font:700 19px/1.3 Arc;color:#111"><b>max_18</b> first car, all mine. hard work pays off 💪🚗</div>
-    <div style="margin:12px 14px;padding:10px 12px;background:#fdf0f4;border-radius:12px;font:700 19px Arc;color:#111;opacity:${clamp(km * 3)};transform:scale(${0.7 + 0.3 * outBack(km)});transform-origin:0 50%"><b style="color:#c0392b">mom</b> so proud ❤️❤️</div></div>`; };
-const maxChat = (t) => { const k = clamp((t - S(153) + 0.1) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#2c2c34", "max")}<div style="padding:6px 12px">${stamp("Sunday 11:48 PM")}
-    ${bub("👀", false)}${bub("thanks for the new bumper lol 🚗💥", false, k)}</div></div>`; };
 const paperCard = (inner, k, rot = -3, top = 170, w = 360) => `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><div style="display:inline-block;width:${w}px;background:#fffdf6;border-radius:12px;padding:20px 18px;box-shadow:0 16px 36px rgba(0,0,0,.5);transform:rotate(${rot}deg) scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}">${inner}</div></div>`;
-const bdayCard = (n, rot, dx, k) => `<div style="position:absolute;left:50%;top:180px;width:250px;margin-left:${-125 + dx}px;background:#fff8ec;border-radius:10px;padding:18px 14px;box-shadow:0 12px 26px rgba(0,0,0,.45);transform:rotate(${rot}deg) scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};text-align:center;font-family:Arc"><div style="font:800 26px Arc;color:#c0392b">HAPPY ${n}</div><div style="font:800 24px Arc;color:#c0392b">BIRTHDAY! 🎂</div><div style="font:700 19px/1.3 Arc;color:#444;margin-top:10px">for your college fund ❤️</div><div style="font:700 19px Arc;color:#666;margin-top:6px">— Grandma</div></div>`;
+
+const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, c(R, "DO BOTH.")], [0, "SO YOU WALK"], [3, `${c(Y, "ON STAGE,")}`], [5, "AND DANCE"], [7, `${c(Y, "YOUR SOLO.")}`], [9, "BUT HALFWAY THROUGH,"],
+  [12, "THE MUSIC"], [14, c(R, "CUTS OUT.")], [16, `${c(R, "MADDIE'S")} AT`], [18, "THE SOUND BOARD,"], [21, c(R, "SMILING.")], [22, "SO YOU SHOW"], [25, `${c(Y, "COACH LEE")}`], [27, "HER TEXTS:"],
+  [29, "“TELL COACH"], [31, `SHE ${c(R, "QUIT")} LOL.`], [34, `${c(R, "SOLO'S YOURS.")}”`], [36, "COACH SCROLLS UP."], [39, c(Y, "THREE WEEKS AGO,")], [42, `${c(R, "MADDIE")} SENT ${c(P, "JADA")}`],
+  [45, "A VIDEO OF YOU"], [49, c(Y, "REHEARSING:")], [50, "“LEARN THIS."], [52, `SHE'LL ${c(R, "NEVER KNOW.")}”`], [55, `SHE ${c(R, "PLANNED")} IT.`], [58, c(R, "FOR WEEKS.")],
+  [60, `BUT ${c(R, "MADDIE")}`], [62, `JUST STARTS ${c(B, "CRYING.")}`], [65, "AND THE WHOLE TEAM"], [69, c(R, "BELIEVES HER.")], [71, "THEN SOMEONE POSTS"], [74, "YOUR MUSIC"], [76, "CUTTING OUT:"],
+  [78, `“${c(R, "QUITTER")}`], [79, "CRASHES THE SHOWCASE.”"], [82, `EVEN ${c(P, "JADA")}`], [84, c(R, "SHARES IT.")], [86, "SO COACH SAYS:"], [89, "“TEAM RULE."], [91, `PASS FRIDAY'S ${c(Y, "BIO TEST,")}`],
+  [95, `OR YOU'RE ${c(R, "OFF THE TEAM.")}”`], [100, "SO EVERY NIGHT,"], [103, `YOU TAKE A ${c(G, "PICTURE")}`], [107, "OF YOUR NOTES,"], [110, `AND ${c(G, "UNSPOOL")}`], [112, "TURNS THEM INTO"],
+  [115, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`], [118, "FRIDAY,"], [119, `YOU GET A ${c(G, "NINETY-SIX.")}`], [123, "COACH KEEPS YOU"], [126, "ON THE TEAM."], [129, `IN THE ${c(R, "BACK ROW.")}`],
+  [133, "BECAUSE THE CAPTAIN"], [136, "PICKS THE SOLOS."], [139, `AND ${c(R, "MADDIE")}`], [141, `PICKS ${c(P, "JADA.")}`], [143, c(R, "AGAIN.")], [144, `THEN ${c(R, "MADDIE")} TEXTS YOU:`],
+  [148, "“BACK ROW"], [150, `${c(R, "SUITS YOU.")}”`], [152, "DO YOU CHALLENGE"], [155, "MADDIE TO A"], [158, c(R, "DANCE-OFF...")], [159, "OR POST YOUR"], [162, `${c(G, "REHEARSAL VIDEO?")}`]];
+const CH = CHS.map(([k, h]) => [O + k, h]);
+const VCH = [[0, "“SHE FAKED THOSE."], [3, "SHE'S FAILING"], [5, `${c(R, "BIO ANYWAY.")}”`]];
+const capHtml = (t, name) => { if (t < TW[0] - 0.03 || t > VEND + 0.3) return "";
+  if (t >= VL.start - 0.05 && t < shot("believes")) { let cv = null; for (const x of VCH) if (t >= VL.words[x[0]].start - 0.03) cv = x; if (!cv) cv = VCH[0];
+    return capBox(cv[1], clamp((t - VL.words[cv[0]].start + 0.03) / 0.12), false, `<div style="margin-bottom:8px"><span style="background:#c0392b;color:#fff;font:800 30px Arc;padding:4px 16px;border-radius:10px">MADDIE</span></div>`); }
+  let ch = null; for (const x of CH) if (t >= TW[x[0]] - 0.03) ch = x; if (!ch) return "";
+  return capBox(ch[1], clamp((t - TW[ch[0]] + 0.03) / 0.12), LOW[name]); };
+// the screenshot of Maddie's texts to Jada; it scrolls up to the video she sent three weeks ago
+const madChat = (t) => { const k1 = clamp((t - S(29) + 0.1) / 0.2), k2 = clamp((t - S(34) + 0.1) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#c0392b", "maddie 👑 → jada")}<div style="padding:6px 12px">${stamp("Today 6:12 PM")}
+    ${bub("tell coach she quit lol", false, k1)}${bub("solo's yours 💃", false, k2)}${bub("omg ok 😭", true, k2 > 0.99 ? clamp((t - S(34) - 0.3) / 0.2) : 0)}</div></div>`; };
+const vidBub = (k) => `<div style="display:flex;justify-content:flex-start;margin:8px 0;opacity:${clamp(k * 4)};transform:scale(${0.6 + 0.4 * outBack(k)});transform-origin:0 50%"><div style="position:relative;width:190px;height:190px;border-radius:16px;overflow:hidden;background:#333"><img src="${REH_URL}" style="width:100%;height:100%;display:block"><span style="position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:800 28px/58px Arc;text-align:center">▶</span><span style="position:absolute;right:8px;bottom:6px;color:#fff;font:800 16px Arc;text-shadow:0 1px 3px #000">0:48</span></div></div>`;
+const oldChat = (t) => { const sc = 1 - ease(clamp((t - shot("scroll")) / 0.5)), kv = clamp((t - S(45) + 0.1) / 0.22), kl = clamp((t - S(50) + 0.1) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#c0392b", "maddie 👑 → jada")}<div style="padding:6px 12px;transform:translateY(${-sc * 260}px)">${stamp("3 WEEKS AGO")}
+    ${vidBub(Math.max(kv, sc > 0 ? 1 : 0))}${bub("learn this. she'll never know 🤫", false, kl)}${stamp("Today 6:12 PM")}${bub("tell coach she quit lol", false)}</div></div>`; };
+// the post of your music cutting out; "jada shared this" lands on "shares"
+const gossipPost = (t) => { const ks = clamp((t - S(84) + 0.08) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff;font-family:Arc"><div style="display:flex;align-items:center;gap:10px;padding:38px 14px 10px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#f9a825,#e1306c);color:#fff;font:800 20px/40px Arc;justify-content:center">?</span><span style="font:800 19px Arc;color:#111">showcase.tea</span></div>
+    <div style="position:relative"><img src="${FROZE_URL}" style="width:100%;display:block"><span style="position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font:800 16px Arc;padding:4px 10px;border-radius:8px">🔇 0:07</span></div>
+    <div style="padding:10px 14px;font:800 18px Arc;color:#111">❤️ 💬 ↗</div><div style="padding:0 14px;font:700 19px/1.3 Arc;color:#111"><b>showcase.tea</b> quitter crashes the showcase 💀</div>
+    <div style="margin:12px 14px;padding:10px 12px;background:#fdf0f4;border-radius:12px;font:700 19px Arc;color:#111;opacity:${clamp(ks * 3)};transform:scale(${0.7 + 0.3 * outBack(ks)});transform-origin:0 50%">↻ <b style="color:#e84a7a">jada</b> shared this</div></div>`; };
+const madChat2 = (t) => { const k = clamp((t - S(148) + 0.1) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#c0392b", "maddie 👑")}<div style="padding:6px 12px">${stamp("Friday 9:41 PM")}
+    ${bub("congrats on the bio test 🙄", false)}${bub("back row suits you 💅", false, k)}</div></div>`; };
 
 window.renderAt = (t) => {
   let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
   const [name, t0] = SH[i], lt = t - t0;
   ALL.forEach((P) => { P.g.removeFromParent(); if (P.propObj) { P.propObj.removeFromParent(); P.propObj = null; } sit(P, false); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; P.pose(); });
-  [backpack, letterP, flyer, checkP, sign, phone].forEach((o) => o.removeFromParent());
-  car.visible = true; car.rotation.y = 0.18; carBody.scale.set(1, 1, 1); carBody.position.set(0, 0, 0); carBody.rotation.set(0, 0, 0); bumper.rotation.set(0, 0, 0); bumper.position.set(1.95, 0.5, 0); hazard.forEach((h) => (h.visible = false));
-  night(false); lamp.intensity = 9; glow.intensity = 0;
-  const FLASH = name === "bdays";
+  EXTRAS.forEach((P) => P && P.g.removeFromParent()); [sign, phone].forEach((o) => o.removeFromParent());
+  spot.intensity = 60; hemiS.intensity = 0.9; lamp.intensity = 9; glow.intensity = 0;
+  const FLASH = name === "planned";
   const scene = SC[name](lt);
-  glc.style.filter = name === "crash" ? "brightness(.82) contrast(1.12) saturate(.95)" : FLASH ? "sepia(.75) saturate(1.2) brightness(1.3) contrast(.95)" : BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
+  glc.style.filter = FLASH ? "sepia(.75) saturate(1.2) brightness(1.25) contrast(.95)" : BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
   renderer.render(scene, camera);
   let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) ${FLASH ? 40 : 55}%,rgba(0,0,0,${FLASH ? 0.6 : name === "poll" ? 0.3 : 0.4}) 100%)"></div>`;
-  if (name === "poll") { const b = t > TW[3] - 0.03;
+  if (name === "poll") { const a = t > TW[3] - 0.03, b = t > TW[4] - 0.03;
     h += `<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="background:#111;color:#fff;font:800 34px Arc;letter-spacing:4px;padding:10px 22px;border-radius:10px">PREVIOUSLY</span></div>`;
-    h += `<div style="position:absolute;left:64px;right:64px;top:250px"><div style="text-align:center;color:#fff;font:800 38px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:6px">THE COLLEGE FUND · PART 1</div>${pick("A", "HIDE THE LETTER AND MOVE OUT", "#2bb673", false, 1)}${pick("B", "TELL GRANDMA EVERYTHING", "#e6402e", b, 1)}</div>`; }
-  if (name === "bank") { h += tag("GRANDMA'S", lt, "#5a3a7a", "#fff", 120, 40); h += phoneFrame(bankApp(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3))); }
-  if (name === "bdays") { h += tag("EVERY BIRTHDAY", lt, "#f4e6c8", "#5a4020", 110, 36); [["1ST", -8, -120, 0], ["10TH", 4, 10, 0.35], ["16TH", -2, 120, 0.7]].forEach(([n, r, dx, d]) => (h += bdayCard(n, r, dx, (lt - d) / 0.25))); }
-  if ((name === "speaker" && t > S(29) - 0.05) || name === "dadsays") { const who = name === "speaker" ? "Dad" : "Grandma", sec = Math.floor(t - S(29));
-    h += `<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="display:inline-flex;align-items:center;gap:14px;background:rgba(20,22,30,.92);color:#fff;font:800 32px Arc;padding:12px 26px;border-radius:40px;box-shadow:0 8px 22px rgba(0,0,0,.45)"><span style="width:18px;height:18px;border-radius:50%;background:#3df07a"></span>📞 ${who} · on speaker 🔊 <span style="color:#9aa;font-size:26px">0:${String(Math.max(0, sec)).padStart(2, "0")}</span></span></div>`; }
-  if (name === "never" && t > S(46) - 0.05) h += tag("LIE.", t - S(46) + 0.05, "#e6402e", "#fff", 170, 60);
-  if (name === "post") h += phoneFrame(maxPost(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
-  if (name === "dinner") h += tag("SUNDAY DINNER", lt, "#7a1f3a", "#ffe9b0", 120, 40);
-  if (name === "five") { const k = clamp(lt / 0.22); h += paperCard(`<div style="background:#1d3f9a;color:#fff;font:800 26px Arc;padding:8px;border-radius:6px">SCHOLARSHIP</div><div style="font:800 28px Arc;color:#222;margin-top:16px">Congratulations!</div><div style="font:800 96px/1.1 Arc;color:#2bb673;margin-top:8px">$5,000</div>`, k); }
-  if (name === "laughs" && t > S(81) - 0.05) h += tag("EVEN DAD 😂", t - S(81) + 0.05, "#e6402e", "#fff", 170, 50);
-  if (name === "slides" && t > S(91) - 0.1) { const k = clamp((t - S(91) + 0.1) / 0.25), fr = t > S(95) - 0.05;
-    h += paperCard(`<div style="font:800 40px/1.15 Arc;color:#c0392b">STATE<br>SCHOLARSHIP<br>EXAM</div><div style="font:800 40px Arc;color:#222;margin-top:16px">SATURDAY</div><div style="display:inline-block;font:800 54px Arc;color:${fr ? "#fff" : "#2bb673"};background:${fr ? "#2bb673" : "transparent"};padding:4px 16px;border-radius:12px;margin-top:12px;transform:scale(${fr ? 0.85 + 0.15 * outBack((t - S(95) + 0.05) / 0.25) : 1})">FULL RIDE</div>`, k, 3, 150); }
-  if (name === "pass") { h += tag("SATURDAY · STATE EXAM", lt, "#1b1f3a", "#fff", 120, 36); if (t > S(117) - 0.08) { const k = clamp((t - S(117) + 0.08) / 0.25); h += paperCard(`<div style="font:800 26px Arc;color:#667">RESULT</div><div style="font:800 76px/1.1 Arc;color:#2bb673">PASSED ✓</div><div style="font:800 34px Arc;color:#1d3f9a;margin-top:6px">FULL RIDE</div>`, k, -2, 200); } }
-  if (name === "check" && t > S(123) - 0.1) { const k = clamp((t - S(123) + 0.1) / 0.25), amt = t > S(125) - 0.05 ? 18400 * ease((t - S(125) + 0.05) / 1.1) : 0;
-    h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center"><div style="display:inline-block;width:560px;background:#eaf4ea;border:5px solid #7aa07a;border-radius:10px;padding:22px 26px;text-align:left;box-shadow:0 16px 36px rgba(0,0,0,.5);transform:rotate(-2deg) scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};font-family:Arc"><div style="display:flex;justify-content:space-between;font:800 26px Arc;color:#333"><span>PAY TO: YOU</span><span style="color:#1d3f9a;font-size:46px">${t > S(125) - 0.05 ? money(amt) : "$ ______"}</span></div><div style="display:flex;justify-content:space-between;font:700 22px Arc;color:#555;margin-top:26px"><span>memo: your college fund</span><span>— Grandma</span></div></div></div>`; }
-  if (name === "crash") h += tag("THAT NIGHT", lt, "#1b1f3a", "#fff", 120, 40);
-  if (name === "dadlooks" && t > S(144) - 0.05) h += tag("“FAMILY HELPS FAMILY.”", t - S(144) + 0.05, "#e6402e", "#fff", 170, 44);
+    h += `<div style="position:absolute;left:64px;right:64px;top:250px"><div style="text-align:center;color:#fff;font:800 38px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:6px">THE SOLO · PART 1</div>${pick("A", "WALK ON STAGE AND FINISH MY SOLO", "#2bb673", a, 1)}${pick("B", "SHOW THE COACH MADDIE'S TEXTS", "#e6402e", b, 1)}</div>`; }
+  if (name === "walk" && lt < 1.6) h += tag("SPRING SHOWCASE · TONIGHT", lt, "#7a1f3a", "#ffe9b0", 120, 36);
+  if (name === "cut" && lt > 0.25) h += tag("🔇 MUSIC CUT", lt - 0.25, "#e6402e", "#fff", 140, 48);
+  if (name === "board" && t > S(21) - 0.05) h += tag("SHE CUT IT.", t - S(21) + 0.05, "#e6402e", "#fff", 140, 54);
+  if (name === "show") h += tag("BACKSTAGE", lt, "#1b1f3a", "#fff", 120, 40);
+  if (name === "texts") h += phoneFrame(madChat(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
+  if (name === "scroll") { h += tag("3 WEEKS AGO", t - S(39) + 0.05 > 0 ? t - S(39) + 0.05 : 0, "#ffd23f", "#111", 130, 40); h += phoneFrame(oldChat(t)); }
+  if (name === "planned") h += tag("3 WEEKS AGO", lt, "#f4e6c8", "#5a4020", 120, 40);
+  if (name === "believes" && t > S(69) - 0.05) h += tag("EVEN JADA.", t - S(69) + 0.05, "#e6402e", "#fff", 150, 50);
+  if (name === "posts") h += phoneFrame(gossipPost(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
+  if (name === "coach") { h += tag("COACH LEE", lt, "#2c2c34", "#fff", 120, 40); if (t > S(91) - 0.1) { const k = clamp((t - S(91) + 0.1) / 0.25);
+    h += paperCard(`<div style="font:800 30px Arc;color:#667">TEAM RULE</div><div style="font:800 54px/1.1 Arc;color:#c0392b;margin-top:8px">BIO TEST</div><div style="font:800 40px Arc;color:#222">FRIDAY</div><div style="font:800 26px Arc;color:#2bb673;margin-top:10px">PASS = STAY ON THE TEAM</div>`, k, 3, 200, 420); } }
+  if (name === "test") { h += tag("FRIDAY · BIO TEST", lt, "#1b1f3a", "#fff", 120, 40); if (t > S(122) - 0.1) { const k = clamp((t - S(122) + 0.1) / 0.25);
+    h += paperCard(`<div style="font:800 26px Arc;color:#667">CELL RESPIRATION · TEST</div><div style="font:800 130px/1.05 Arc;color:#2bb673">96</div><div style="font:800 30px Arc;color:#c0392b">great work! ✓</div>`, k, -3, 200, 380); } }
+  if (name === "backrow" && t > S(129) - 0.05) h += tag("BACK ROW.", t - S(129) + 0.05, "#e6402e", "#fff", 140, 54);
+  if (name === "picks") { if (t > S(139) - 0.1) { const k = clamp((t - S(139) + 0.1) / 0.25);
+    h += paperCard(`<div style="font:800 30px Arc;color:#667">REGIONALS</div><div style="font:800 46px/1.15 Arc;color:#222;margin-top:6px">SOLO:</div><div style="font:800 64px/1.1 Arc;color:#e84a7a">JADA</div><div style="font:700 22px Arc;color:#888;margin-top:8px">— Maddie, captain</div>`, k, -3, 150, 360); }
+    if (t > S(143) - 0.05) h += `<div style="position:absolute;left:0;right:0;top:600px;text-align:center"><span style="display:inline-block;background:#e6402e;color:#fff;font:800 56px Arc;padding:8px 22px;border-radius:12px;transform:rotate(-4deg) scale(${0.7 + 0.3 * outBack(clamp((t - S(143) + 0.05) / 0.25))})">AGAIN.</span></div>`; }
   // the Unspool beat: the phone over your notes page, unspool.cc in a lime chip, "take a picture → reels + quizzes"
-  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(108) - 0.05 && t < SE(108) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(108) + 0.05) / 0.6) * Math.PI) : 1;
+  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(111) - 0.05 && t < SE(111) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(111) + 0.05) / 0.6) * Math.PI) : 1;
     h += `<div style="position:absolute;left:0;right:0;top:92px;text-align:center;opacity:${a}"><span style="display:inline-block;transform:scale(${lg});background:#b6f24a;color:#08110e;font:800 46px Arc;padding:4px 26px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div>
       <div style="position:absolute;left:0;right:0;top:166px;text-align:center;opacity:${a};color:#fff;font:800 32px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill">take a picture → reels + quizzes</div>`;
     h += phoneFrame("", a, pop); }
-  if (name === "texts") h += phoneFrame(maxChat(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
+  if (name === "texts2") h += phoneFrame(madChat2(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
   if (name === "choice") {
-    h += `<div style="position:absolute;left:66px;right:66px;top:180px">${card("A", "PAY FOR MAX'S CAR", "#2bb673", clamp((t - S(161) + 0.1) / 0.25))}${card("B", "MOVE IN WITH GRANDMA", "#e6402e", clamp((t - S(166) + 0.1) / 0.25))}</div>`;
-    if (t > S(169) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:500px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(169) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
+    h += `<div style="position:absolute;left:60px;right:60px;top:170px">${card("A", "CHALLENGE MADDIE TO A DANCE-OFF", "#2bb673", clamp((t - S(154) + 0.1) / 0.25))}${card("B", "POST YOUR REHEARSAL VIDEO", "#e6402e", clamp((t - S(160) + 0.1) / 0.25))}</div>`;
+    if (t > S(163) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(163) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
   h += capHtml(t, name);
   if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 3</div>`;
   ov.innerHTML = h;
