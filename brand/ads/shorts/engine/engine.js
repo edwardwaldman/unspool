@@ -170,13 +170,15 @@ const PROPS = {
   crown: () => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.22, 8, 1, true), M("#f2c230", { metalness: 0.7, roughness: 0.3, side: THREE.DoubleSide })); c.position.y = 0.2; g.add(c); for (let i = 0; i < 8; i++) sphere(0.035, M("#ffffff"), Math.cos(i * 0.785) * 0.25, 0.33, Math.sin(i * 0.785) * 0.25, g); return g; },
   paper: (txt) => { const g = new THREE.Group(); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.65), new THREE.MeshStandardMaterial({ map: paperTex(txt || "A+"), side: THREE.DoubleSide })); p.position.y = 0.3; g.add(p); return g; },
 };
-const giveProp = (P, spec) => { const [kind, txt0] = spec.split(":"), txt = txt0 && txt0.replace(/_/g, " "); const p = (PROPS[kind] || PROPS.phone)(txt); const holder = new THREE.Group(); holder.position.set(0, -1.25, 0.12); holder.rotation.x = Math.PI / 2; P.arms[1].add(holder);
-  holder.add(p); p.rotation.x = -Math.PI / 2; P.propObj = holder; };
+const giveProp = (P, spec) => { const [kind, txt0] = spec.split(":"), txt = txt0 && txt0.replace(/_/g, " "); const p = (PROPS[kind] || PROPS.phone)(txt); const holder = new THREE.Group(); holder.position.set(0, -1.22, 0.12); P.arms[1].add(holder);
+  holder.add(p); P.propObj = holder; uprightProp(P); };
+// keep a held prop upright in the world (facing where the body faces), whatever the arm does
+const uprightProp = (P) => { if (!P.propObj) return; P.g.updateMatrixWorld(true); const qa = new THREE.Quaternion(), qg = new THREE.Quaternion(); P.arms[1].getWorldQuaternion(qa); P.g.getWorldQuaternion(qg); P.propObj.quaternion.copy(qa.invert().multiply(qg)); };
 
 // ---------- poses ----------
 const POSES = {
   stand: { la: [0, 0.06], ra: [0, -0.06] }, point: { la: [0, 0.06], ra: [-1.55, 0.25] }, cheer: { la: [-2.9, -0.3], ra: [-2.9, 0.3] }, cross: { la: [-1.2, -0.9], ra: [-1.2, 0.9] },
-  hold: { la: [0, 0.06], ra: [-1.0, -0.1] }, holdup: { la: [0, 0.06], ra: [-2.15, -0.12] }, phone: { la: [-1.25, 0.3], ra: [-1.25, -0.3] }, shrug: { la: [-0.4, 0.9], ra: [-0.4, -0.9] },
+  hold: { la: [0, 0.06], ra: [-1.0, -0.1] }, holdup: { la: [0, 0.06], ra: [-2.5, 0.3] }, phone: { la: [-1.25, 0.3], ra: [-1.25, -0.3] }, shrug: { la: [-0.4, 0.9], ra: [-0.4, -0.9] },
   hands: { la: [-0.9, 0.3], ra: [-0.9, -0.3] }, wave: { la: [0, 0.06], ra: [-2.7, -0.5] }, facepalm: { la: [0, 0.06], ra: [-2.3, 0.6] }, fists: { la: [-0.3, 0.25], ra: [-0.3, -0.25] },
   clap: { la: [-1.2, -0.5], ra: [-1.2, 0.5] }, present: { la: [0, 0.06], ra: [-1.2, -1.0] },
 };
@@ -341,7 +343,7 @@ function stage(sh, lt) {
   drawBoard(sh.board || SPEC.boards?.[setName] || SPEC.board || [""], SET.board);
   const who = (sh.who || []).map(actor); const pos = layout(who.length);
   who.forEach((P, i) => { const k = sh.who[i]; const p = sh.pos?.[k] || pos[i]; put(P, s, p[0], p[1], p[2]); P.g.position.y = y0; if (sh.sit?.includes(k)) { sit(P, true); P.g.position.y = y0 - 0.42; }
-    P.setFace(sh.face?.[k] || "neutral"); P.pose(POSES[sh.pose?.[k] || "stand"]); if (sh.prop?.[k]) giveProp(P, sh.prop[k]); if (sh.turn?.[k] !== undefined) P.head.rotation.y = sh.turn[k]; });
+    P.setFace(sh.face?.[k] || "neutral"); P.pose(POSES[sh.pose?.[k] || "stand"]); if (sh.prop?.[k]) giveProp(P, sh.prop[k]); if (sh.turn?.[k] !== undefined) P.head.rotation.y = sh.turn[k]; uprightProp(P); });
   // the extras: seated or standing, reacting to the shot
   const nx = sh.crowd === "none" ? 0 : SET.extras.length; for (let i = 0; i < nx; i++) { const [x, z, ry, st, yy] = SET.extras[i]; const E = extra(i + (SPEC.extra_seed || 0)); put(E, s, x, z, ry); if (st) sit(E, true); E.g.position.y += (yy || 0) + (st ? 0 : 0);
     const c = sh.crowd || "neutral"; E.setFace({ shock: i % 2 ? "shock" : "worried", laugh: "grin", happy: "happy", angry: "angry", stare: i % 2 ? "shock" : "neutral", clap: "happy", whisper: "whisper", neutral: i % 3 ? "neutral" : "happy" }[c] || "neutral");
@@ -352,12 +354,12 @@ const CAM = {
   wide: (sh, lt, st) => { const k = ease(lt / 3); const sx = shake(sh, lt) * Math.sin(lt * 90); cam(v3(sx + mix(0.6, 0.2, k), 4.6 + st.y0, mix(10.4, 9.4, k)), v3(0, 2.4 + st.y0, -1.2), 44); },
   two: (sh, lt, st) => { const k = ease(lt / 2.5); const sx = shake(sh, lt) * Math.sin(lt * 90); cam(v3(sx + mix(0.5, 0.2, k), 3.4 + st.y0, mix(6.4, 5.7, k)), v3(0, 2.85 + st.y0, 0), 38); },
   cu: (sh, lt, st) => { const P = st.who[sh.cuIdx || 0]; const z = sh.zoom ? mix(2.3, 1.45, ease(lt / 0.35)) : mix(2.15, 1.9, ease(lt / 2.2)); front(P, z, sh.off ?? (sh.cuIdx ? -0.3 : 0.3), 0.05 + shake(sh, lt) * Math.sin(lt * 80), 32, -0.05); clearView(P); },
-  low: (sh, lt, st) => { const P = st.who[sh.cuIdx || 0]; const h = headPos(P); const a = P.g.rotation.y + (sh.off ?? 0.25); const d = mix(4.6, 4.0, ease(lt / 2)); cam(v3(h.x + Math.sin(a) * d, h.y - 1.6, h.z + Math.cos(a) * d), v3(h.x, h.y - 0.1, h.z), 40); clearView(P); },
+  low: (sh, lt, st) => { const P = st.who[sh.cuIdx || 0]; const h = headPos(P); const a = P.g.rotation.y + (sh.off ?? 0.25); const d = mix(5.6, 5.0, ease(lt / 2)); cam(v3(h.x + Math.sin(a) * d, h.y - 1.7, h.z + Math.cos(a) * d), v3(h.x, h.y + 0.15, h.z), 40); clearView(P); },
   ots: (sh, lt, st) => { const A = st.who[0], B = st.who[1]; const a = headPos(A), b = headPos(B); const d = b.clone().sub(a).normalize(); const side = v3(-d.z, 0, d.x).multiplyScalar(0.75);
     const p = a.clone().sub(d.clone().multiplyScalar(2.6 - 0.25 * ease(lt / 2))).add(side.multiplyScalar(2.2)); p.y += 0.35; cam(p, b.clone().add(v3(0, -0.15, 0)), 36); },
   board: (sh, lt, st) => { const by = st.SET.boardY || 3.9, bz = st.SET.boardZ || -3.9, d = (st.SET.bw + 0.15) / 0.41; const k = ease(lt / 2.5); cam(v3(0.3 - 0.2 * k, by - 0.6, bz + mix(d * 1.06, d, k)), v3(0, by - 0.9, bz), 40); },
   phone: (sh, lt, st) => { const P = st.who[0]; P.g.add(phone); phone.position.set(0.05, 2.15, 0.78); phone.rotation.set(-0.15, 0, 0); P.pose(POSES.phone); P.g.updateMatrixWorld(true); const p = new THREE.Vector3(); phone.getWorldPosition(p);
-    const r = P.g.rotation.y; const d = mix(3.5, 3.1, ease(lt / 2)); cam(v3(p.x + Math.sin(r) * d + 0.25, p.y + 0.35, p.z + Math.cos(r) * d), v3(p.x, p.y + 0.06, p.z), 38); drawScreen(sh.screen || { kind: "text" }, lt / Math.max(0.8, sh.end - sh.t)); },
+    const r = P.g.rotation.y; const d = mix(3.0, 2.8, ease(lt / 2)); cam(v3(p.x + Math.sin(r) * d + 0.2, p.y + 0.3, p.z + Math.cos(r) * d), v3(p.x, p.y + 0.02, p.z), 38); drawScreen(sh.screen || { kind: "text" }, lt / Math.max(0.8, sh.end - sh.t)); },
 };
 // the snap-a-page beat: the snapper at the desk, the phone's camera on the page, the shutter on "picture", reels on "reels", the quiz on "quizzes"
 const LIX = (li, re) => { const L = LN.find((l) => l.i === li); const i = L.words.findIndex((w) => re.test(w.text.toLowerCase())); return i < 0 ? null : L.words[i]; };
