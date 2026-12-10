@@ -18,7 +18,7 @@ FIX = [('if (sh.type === "snap") scene = snapShot(sh, sh.t, 0); else { const st 
        ('if (sh.type === "snap") scene = snapShot(sh, sh.t, 0); else { const st = stage(sh, 0); (CAM[sh.type] || CAM.two)(sh, 0, st); scene = st.s; }\n    scene.traverse', 'if (sh.type === "snap") scene = snapShot(sh, sh.t + 0.6, 0.6); else { const st = stage(sh, 0.6); (CAM[sh.type] || CAM.two)(sh, 0.6, st); scene = st.s; }\n    scene.traverse')]
 
 
-def native(D, st):
+def rerender(D, st):
     """the opener is in the story take: patch the short's frozen page, re-render only the frames under the card"""
     W = f"{D}/web"; js = open(f"{W}/engine.js").read()
     if OLD in js: js = js.replace(OLD, NEW)
@@ -32,6 +32,14 @@ def native(D, st):
     subprocess.run(["node", f"{ROOT}/brand/ads/tools/render-fresh.mjs", D, "4", "--gl"], check=True, stdout=subprocess.DEVNULL)
     log(f"render: {n} opener frames again")
     make.encode(D, st["id"]); make.check(D, st["id"])
+
+
+def current(D):
+    js = open(f"{D}/web/engine.js").read(); return "setViewOffset(720, 1280, 0, -300" in js and open(f"{D}/web/card.js").read() == open(f"{HERE}/engine/card.js").read()
+
+
+def native(D, st):
+    rerender(D, st)
     sid = st["id"]; rj = f"{HERE}/ready/{sid}.json"; e = json.load(open(rj))
     e["opener_bg"] = "first-frame"; e["duration_s"] = round(opener.dur(f"{ROOT}/brand/social/unspool-ad-{sid}.mp4"), 2)
     e["opens_you_chose_note"] = e["opens_you_chose_note"].replace("over a PREVIOUSLY poll card", "over a PREVIOUSLY poll card laid over the reel's actual first frame (no blur)")
@@ -43,6 +51,12 @@ def native(D, st):
 
 
 def main():
+    if sys.argv[1] == "--ship":                         # a fresh build: bring its opener up to date if the engine moved on, then ship it
+        for sid in sys.argv[2:]:
+            D = f"{HERE}/{sid}"; st = json.load(open(f"{D}/story.json"))
+            if not current(D): rerender(D, st)
+            make.ship(D, st)
+        return
     for sid in sys.argv[1:]:
         D = f"{HERE}/{sid}"; st = json.load(open(f"{D}/story.json"))
         if st.get("prev"): native(D, st)
