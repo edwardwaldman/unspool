@@ -468,9 +468,10 @@ const SC = {
     const t = shot("award") + lt; [[-3.6, 4.6], [-1.8, 4.9], [1.8, 4.9], [3.6, 4.6]].forEach(([x, z], i) => { const P = CROWD[i]; put(P, stage, x, z, Math.PI); const s = Math.sin(t * 14 + i) * 0.25; P.pose({ la: [-1.2, -0.5 - s], ra: [-1.2, 0.5 + s] }); });
     drift(lt / 3.6, v3(0.4, 4.0, 11.6), v3(0.2, 3.9, 10.4), v3(0, 3.6, -0.5), v3(0, 3.7, -0.5), 40); return stage; },
   texts(lt) { quiet(); put(YOU, lib, 0, 1.2, 0); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(0, 3.6, 7.4), v3(0, 3.0, 0.5), 40); return lib; },
-  choice(lt) { quiet(); put(YOU, lib, 0.3, 1.4, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.3, 0.1] }); hold(YOU, "phone"); uprightProp(YOU);
+  choice(lt) { drawBoard([""], "cork"); put(YOU, lib, 0.3, 1.4, 0);   // blank board: no cut-off sign text behind the A/B cards
+    YOU.setFace(lt > 1.6 ? "determined" : "angry");
     const k = lt / 3.0; cam(v3(0.4 - k * 0.2, 3.7, 7.0 - k * 0.8), v3(0.2, 3.4, 1.0), 40); return lib; },
-  end(lt) { quiet(); put(YOU, lib, 0, 0.8, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
+  end(lt) { drawBoard([""], "cork"); put(YOU, lib, 0, 0.8, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     lib.add(sign); sign.position.set(0, 1.7 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 2.15); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
     cam(v3(0, 3.0, 9.8 - lt * 0.3), v3(0, 3.2, 1.0), 40); return lib; },
 };
