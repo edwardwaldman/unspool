@@ -363,7 +363,7 @@ box(0.8, 0.1, 0.8, M("#1d2027"), -1.9, 0.5, -0.5, sec); box(0.12, 0.5, 0.12, M("
 const LN = window.TL.lines, LB = (b) => LN.find((l) => l.beat === b);
 const W = (b, i) => { const w = LB(b).words; return w[i < 0 ? w.length + i : i].start; };
 const VEND = window.TL.voice_end, CHOICE_T = VEND + 0.65, SIGN_T = CHOICE_T + 4.8; window.DUR = SIGN_T + 2.6;
-const CHEAT = W("cold", 7) - 0.06;   // "cheating": the sting and a snap zoom, inside the opening kiss shot
+const CHEAT = W("cold", 11) - 0.06;   // "cheating": the sting and a snap zoom, inside the opening kiss shot
 const SH = [["open", 0],
   ["hallW", LB("hall").start - 0.05], ["youCU", W("hall", 4) - 0.06], ["cal", W("hall", 11) - 0.06],
   ["snapA", LB("snap").start - 0.06], ["snapB", W("snap", 8) - 0.06], ["quiz", W("snap", 15) - 0.06],

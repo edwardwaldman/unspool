@@ -14,7 +14,8 @@
 # Owner 2026-12-09: "Make the sound effect a little lower": every effect (stings, hits, booms, organ clusters, the door, the
 # shutter, the monitor clicks, heartbeats, the pulse hits) is SFX_DB lower, ambience AMB_DB and the music bed BED_DB; the
 # voice is untouched, so after the -14 LUFS gain the voice sits relatively louder.
-# Loudness as in the-answer-key-part-1/mix.py: -14 LUFS, then a 4x-oversampled limiter at -3.3 dBFS.
+# Loudness as in the-answer-key-part-1/mix.py: -14 LUFS, then a 4x-oversampled limiter at -3.7 dBFS (the AAC encode adds
+# about 1 dB, so the mp4 peaks near -3 dBFS).
 #   brand/ads/tools/.venv/bin/python brand/ads/speak-now-part-1/mix.py   (reads vo.wav, writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
 D = os.path.dirname(os.path.abspath(__file__)); SR = 44100
@@ -23,7 +24,7 @@ LN = TL["lines"]; LB = lambda b: next(l for l in LN if l["beat"] == b)
 def W(b, i): w = LB(b)["words"]; return w[i]["start"]
 def WE(b, i): w = LB(b)["words"]; return w[i]["end"]
 VEND = TL["voice_end"]; CHOICE_T = VEND + 0.65; SIGN_T = CHOICE_T + 4.8; DUR = SIGN_T + 2.6          # same as the page
-SH = {"tease": W("cold", 7) - 0.06, "hall": LB("hall")["start"] - 0.05, "snapA": LB("snap")["start"] - 0.06, "quiz": W("snap", 15) - 0.06,
+SH = {"tease": W("cold", 11) - 0.06, "hall": LB("hall")["start"] - 0.05, "snapA": LB("snap")["start"] - 0.06, "quiz": W("snap", 15) - 0.06,
       "kissPOV": LB("kiss")["start"] - 0.05, "kiss": W("kiss", 3) - 0.06, "decide": LB("decide")["start"] - 0.12, "walkUp": LB("tell")["start"] - 0.12,
       "bride": LB("lie")["start"] - 0.04, "point": W("out", 3) - 0.06, "walkOut": LB("gone")["start"] - 0.12, "doors": W("gone", 4) - 0.06,
       "smile": W("gone", 5) - 0.06, "lost": LB("remember")["start"] - 0.1, "ccam": W("remember", 3) - 0.06, "office": LB("cam")["start"] - 0.1,
@@ -158,7 +159,7 @@ def lufs(path):
     return float(r.rsplit("I:", 1)[1].split("LUFS")[0])
 g = -14 - lufs(f"{D}/pre.wav")
 for _ in range(6):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{D}/pre.wav", "-af", f"volume={g:.2f}dB,aresample=176400,alimiter=limit=0.68:attack=1:release=60:level=disabled,aresample=44100", "-ar", str(SR), f"{D}/mix.wav"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{D}/pre.wav", "-af", f"volume={g:.2f}dB,aresample=176400,alimiter=limit=0.65:attack=1:release=60:level=disabled,aresample=44100", "-ar", str(SR), f"{D}/mix.wav"], check=True)
     e = -14 - lufs(f"{D}/mix.wav")
     if abs(e) < 0.1: break
     g += e

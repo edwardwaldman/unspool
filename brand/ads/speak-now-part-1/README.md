@@ -191,7 +191,7 @@ No line is rebuilt word by word.
 - Levels (owner 2026-12-09, "a little lower"): every effect −5 dB against the voice, ambience −2 dB, the music bed −1 dB
   (`SFX_DB`, `AMB_DB`, `BED_DB` in `mix.py`).
 - Mastering as in the-answer-key-part-1: the bed ducks under the voice, then gain to −14 LUFS and a 4x-oversampled limiter
-  at −3.3 dBFS. Short-term loudness stays between −12.5 and −16 LUFS across the ad.
+  at −3.7 dBFS (the AAC encode adds about 0.3–1 dB). Short-term loudness stays between −12.3 and −15.9 LUFS across the ad.
 
 ## Facts
 
@@ -215,10 +215,17 @@ bash brand/ads/tools/encode.sh $D speak-now-part-1   # brand/social/unspool-ad-s
 
 ## Checks (on the final file `brand/social/unspool-ad-speak-now-part-1.mp4`)
 
-- **File:** 59.105 s, 720x1280, 30 fps (1773 frames), H.264 + AAC, 13.0 MB (13,035,674 bytes). The full-frame copy is
-  `brand/social/full-frame/unspool-ad-speak-now-part-1.mp4` (18,054,019 bytes).
-- **Loudness:** −14.2 LUFS integrated, true peak −2.7 dBFS, LRA 2.5 LU. Measured with ffmpeg ebur128 on the encoded mp4
-  (target −14, peak about −3).
+- **File (re-cut, owner 2026-12-09: SFX lower, opens on the kiss):** 59.105 s, 720x1280, 30 fps (1773 frames), H.264 +
+  AAC, 13.0 MB (12,954,770 bytes). The full-frame copy is `brand/social/full-frame/unspool-ad-speak-now-part-1.mp4`
+  (17,828,477 bytes). The duration did not change.
+- **Loudness:** −14.2 LUFS integrated, true peak −3.4 dBFS, LRA 2.5 LU. Measured with ffmpeg ebur128 on the encoded mp4
+  (target −14, peak about −3). Against the first cut (−14.2 LUFS, true peak −2.7): the voice is 0.8 dB louder and
+  everything that is not voice 1.2 dB quieter overall, the effects about 4.2 dB quieter (5 dB against the voice).
+- **Re-cut checks (owner 2026-12-09):** all 1774 frames rendered fresh; frames looked at every 1.5 s across the whole ad
+  and every 0.5 s through the opening. Frame 0 is the kiss through the half-open suite door with the 2:50 PM card; the
+  snap zoom and the sting land on "cheating" (3.32 s); the kiss comes back on "That's the bride" closer than the
+  opening; Nate's tag sits clear of the frame edge in "I need to tell you something". The voice track is byte-identical
+  to the first cut (`vo.wav` unchanged), so the transcript and word-time checks below still hold.
 - **Frames looked at:**
   - Every ~1.5 s across the whole render, plus the shot changes in previews.
   - Fixed in previews, before the final render:
