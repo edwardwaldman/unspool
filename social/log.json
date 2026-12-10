@@ -299,6 +299,26 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "rage-garage-sale-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "RsMMg7TFH4BRPPDp32QC"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
+    "ad": "rage-prom-queen-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "I0lvhEwqnnUwU6XUBYhi"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
     "ad": "rage-stolen-painting-part-2",
     "platforms": [
      "instagram"
@@ -931,9 +951,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "m2HFFrDMfmUuNsso0ts7"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -957,9 +975,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "VGJiFRApPiIL5Bp7ZtRV"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -15569,9 +15585,11 @@
    "series": "rage-secret-crush",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "m2HFFrDMfmUuNsso0ts7",
-   "created_at": "2026-12-10T03:38:57.078Z"
+   "created_at": "2026-12-10T03:38:57.078Z",
+   "deleted_at": "2026-12-10T14:50:37.148Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-prom-queen-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -15690,9 +15708,11 @@
    "series": "rage-tip-jar",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "VGJiFRApPiIL5Bp7ZtRV",
-   "created_at": "2026-12-10T03:39:03.987Z"
+   "created_at": "2026-12-10T03:39:03.987Z",
+   "deleted_at": "2026-12-10T14:50:41.862Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-garage-sale-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -17325,6 +17345,84 @@
    "status": "scheduled",
    "ayrshare_id": "wiQg7Yv5SvNelYcaouMK",
    "created_at": "2026-12-10T14:18:51.017Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-10T20:00:00Z",
+   "video": "rage-prom-queen-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/064c115d966ac3fe4e4a0e230b8c2f4869f973aa/brand/social/unspool-ad-rage-prom-queen-part-2.mp4",
+   "caption": "part 2: you grabbed the mic... and Brielle pulled the plug 😤 the whole gym laughed, you got the only 100, and she STILL gets the graduation speech. A: post the real count online · B: take it to the school board. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #prom #friendship #school #storytime",
+   "title": null,
+   "tags": [
+    "prom",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-prom-queen",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "I0lvhEwqnnUwU6XUBYhi",
+   "created_at": "2026-12-10T14:50:39.779Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "16:00",
+   "scheduled_for": "2026-12-10T21:00:00Z",
+   "video": "rage-garage-sale-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d03467a35e994bb97d1a6c71d2ca3dc53bf80cbf/brand/social/unspool-ad-rage-garage-sale-part-2.mp4",
+   "caption": "part 2: you asked Mom to pay for your comics... and Rick is her COWORKER 😡 then she took your prize money too. A: sell Mom's new jacket · B: show Grandma her texts. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #collecting #garage sale #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "collecting",
+    "garage sale",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-garage-sale",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "RsMMg7TFH4BRPPDp32QC",
+   "created_at": "2026-12-10T14:50:45.063Z"
   }
  ],
  "comments": {
@@ -17967,22 +18065,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T10:09:05.718Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-08T10:09:13.255Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-08T14:10:45.263Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-08T14:10:46.505Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-08T14:10:46.853Z",
    "command": "cancel"
@@ -18765,6 +18847,22 @@
   },
   {
    "at": "2026-12-10T14:18:48.659Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T14:50:36.667Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T14:50:37.764Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T14:50:41.500Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T14:50:42.411Z",
    "command": "plan"
   }
  ],
@@ -21195,6 +21293,18 @@
    "kind": "post",
    "decision": "cancelled instagram rage-election-posters at 2026-12-10T19:00:00Z",
    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-stolen-painting-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T14:50:37.148Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-secret-crush at 2026-12-10T20:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-prom-queen-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T14:50:41.862Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-tip-jar at 2026-12-10T21:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-garage-sale-part-2; this story goes back in the queue unposted"
   }
  ],
  "breakouts": [
