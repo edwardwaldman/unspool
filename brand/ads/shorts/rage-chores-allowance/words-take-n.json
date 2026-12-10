@@ -1,0 +1,277 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 286,
+ "made_at": "2026-12-10T05:00:37+00:00",
+ "text": "You guys chose: do all the chores.\n\nI did every chore for a month. Ethan put his name on the chart.\n\nDad gave him two hundred dollars. Cash.\n\nI studied while doing dishes: I took a picture of my notes. Unspool turned them into reels and quizzes.\n\nEthan bought headphones. With my money.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "do",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "all",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "text": "the",
+   "start": 1.92,
+   "end": 2.0
+  },
+  {
+   "text": "chores.",
+   "start": 2.08,
+   "end": 2.64
+  },
+  {
+   "text": "I",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "did",
+   "start": 3.12,
+   "end": 3.36
+  },
+  {
+   "text": "every",
+   "start": 3.44,
+   "end": 3.68
+  },
+  {
+   "text": "chore",
+   "start": 3.84,
+   "end": 4.16
+  },
+  {
+   "text": "for",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "text": "a",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "month.",
+   "start": 4.64,
+   "end": 5.24
+  },
+  {
+   "text": "Ethan",
+   "start": 5.44,
+   "end": 5.76
+  },
+  {
+   "text": "put",
+   "start": 5.84,
+   "end": 5.92
+  },
+  {
+   "text": "his",
+   "start": 6.0,
+   "end": 6.08
+  },
+  {
+   "text": "name",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "on",
+   "start": 6.4,
+   "end": 6.48
+  },
+  {
+   "text": "the",
+   "start": 6.52,
+   "end": 6.56
+  },
+  {
+   "text": "chart.",
+   "start": 6.64,
+   "end": 7.24
+  },
+  {
+   "text": "Dad",
+   "start": 7.44,
+   "end": 7.68
+  },
+  {
+   "text": "gave",
+   "start": 7.76,
+   "end": 7.92
+  },
+  {
+   "text": "him",
+   "start": 8.04,
+   "end": 8.16
+  },
+  {
+   "text": "two",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "hundred",
+   "start": 8.48,
+   "end": 8.64
+  },
+  {
+   "text": "dollars.",
+   "start": 8.8,
+   "end": 9.44
+  },
+  {
+   "text": "Cash.",
+   "start": 9.6,
+   "end": 10.28
+  },
+  {
+   "text": "I",
+   "start": 10.48,
+   "end": 10.64
+  },
+  {
+   "text": "studied",
+   "start": 10.72,
+   "end": 11.12
+  },
+  {
+   "text": "while",
+   "start": 11.24,
+   "end": 11.36
+  },
+  {
+   "text": "doing",
+   "start": 11.48,
+   "end": 11.6
+  },
+  {
+   "text": "dishes:",
+   "start": 11.68,
+   "end": 12.48
+  },
+  {
+   "text": "I",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "took",
+   "start": 12.72,
+   "end": 12.8
+  },
+  {
+   "text": "a",
+   "start": 12.853,
+   "end": 12.907
+  },
+  {
+   "text": "picture",
+   "start": 12.96,
+   "end": 13.2
+  },
+  {
+   "text": "of",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "my",
+   "start": 13.44,
+   "end": 13.52
+  },
+  {
+   "text": "notes.",
+   "start": 13.6,
+   "end": 14.16
+  },
+  {
+   "text": "Unspool",
+   "start": 14.32,
+   "end": 14.96
+  },
+  {
+   "text": "turned",
+   "start": 15.08,
+   "end": 15.2
+  },
+  {
+   "text": "them",
+   "start": 15.24,
+   "end": 15.28
+  },
+  {
+   "text": "into",
+   "start": 15.36,
+   "end": 15.6
+  },
+  {
+   "text": "reels",
+   "start": 15.68,
+   "end": 16.08
+  },
+  {
+   "text": "and",
+   "start": 16.16,
+   "end": 16.24
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.32,
+   "end": 17.0
+  },
+  {
+   "text": "Ethan",
+   "start": 17.2,
+   "end": 17.44
+  },
+  {
+   "text": "bought",
+   "start": 17.52,
+   "end": 17.68
+  },
+  {
+   "text": "headphones.",
+   "start": 17.76,
+   "end": 18.64
+  },
+  {
+   "text": "With",
+   "start": 18.76,
+   "end": 18.88
+  },
+  {
+   "text": "my",
+   "start": 19.04,
+   "end": 19.28
+  },
+  {
+   "text": "money.",
+   "start": 19.36,
+   "end": 19.92
+  }
+ ]
+}
