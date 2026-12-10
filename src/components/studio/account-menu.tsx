@@ -11,6 +11,7 @@ import { track } from "../analytics/track";
 import { NotifyToggle } from "../push/notify-ui";
 import { getPrefs, setPrefs, usePrefs } from "../reel/prefs";
 import { AnimatePresence, motion } from "motion/react";
+import { useLooksLikeOwner } from "@/lib/owner-client";
 
 const SPEEDS = [1, 1.25, 1.5, 2] as const;
 
@@ -21,6 +22,9 @@ const SPEEDS = [1, 1.25, 1.5, 2] as const;
 export function AccountMenu({ email, name, onReelStyle }: { email?: string | null; /** First name from the account, shown at the top. */ name?: string | null; /** Opens the Reel style sheet. */ onReelStyle?: () => void }) {
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  // The owner's way in on a phone or iPad, where Studio has no top bar (owner's call, Dec 10 2026). Only a hint for
+  // showing the row; /owner itself checks for real (lib/viewer.ts).
+  const owner = useLooksLikeOwner(email);
   const prefs = usePrefs();
   const close = () => setOpen(false);
   const row = "mx-2 flex w-[calc(100%-1rem)] items-center justify-between rounded-[14px] px-3 py-3.5 text-left text-[15px] text-ink transition-colors hover:bg-white/[0.04]";
@@ -78,6 +82,11 @@ export function AccountMenu({ email, name, onReelStyle }: { email?: string | nul
         <div className="flex-1 overflow-y-auto pb-2">
           <div className="mx-3 rounded-[20px] bg-surface/70 py-1">
             {label("Account")}
+            {owner && (
+              <Link href="/owner" className={row} onClick={close} data-testid="menu-owner">
+                <span className="text-thread">Owner panel</span> <span aria-hidden className="text-muted">›</span>
+              </Link>
+            )}
             <button type="button" className={row} onClick={() => (close(), openAccount())}>
               <span>
                 <span className="block">Manage account</span>

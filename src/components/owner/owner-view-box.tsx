@@ -96,6 +96,9 @@ export function OwnerViewBox() {
           </button>
         ))}
       </div>
+      <a href="/owner" className="mt-2.5 block rounded-full border border-[#ff9f43]/60 py-1.5 text-center text-[12px] font-semibold text-[#ff9f43] hover:bg-[#ff9f43]/10" data-testid="owner-box-panel">
+        Open owner panel
+      </a>
       <button type="button" disabled={busy} onClick={() => void resetFree()} className="mt-2.5 text-[11.5px] text-white/60 underline underline-offset-2 hover:text-white">
         Reset the free document
       </button>
