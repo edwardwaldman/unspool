@@ -1,0 +1,312 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 304,
+ "made_at": "2026-12-10T02:28:57+00:00",
+ "text": "You guys chose: share my song.\n\nMy band kicked me out. The night before Battle of the Bands.\n\nThen they played my song. And won.\n\nI wrote it in eighth grade.\n\nI was home studying: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nNow a label wants to sign them. Over my song.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.16
+  },
+  {
+   "text": "share",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "my",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "text": "song.",
+   "start": 2.04,
+   "end": 2.32
+  },
+  {
+   "text": "My",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "band",
+   "start": 2.96,
+   "end": 3.28
+  },
+  {
+   "text": "kicked",
+   "start": 3.32,
+   "end": 3.52
+  },
+  {
+   "text": "me",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "out.",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "text": "The",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "text": "night",
+   "start": 4.64,
+   "end": 4.8
+  },
+  {
+   "text": "before",
+   "start": 4.96,
+   "end": 5.12
+  },
+  {
+   "text": "Battle",
+   "start": 5.2,
+   "end": 5.44
+  },
+  {
+   "text": "of",
+   "start": 5.48,
+   "end": 5.52
+  },
+  {
+   "text": "the",
+   "start": 5.6,
+   "end": 5.64
+  },
+  {
+   "text": "Bands.",
+   "start": 5.68,
+   "end": 6.4
+  },
+  {
+   "text": "Then",
+   "start": 6.64,
+   "end": 6.88
+  },
+  {
+   "text": "they",
+   "start": 7.12,
+   "end": 7.2
+  },
+  {
+   "text": "played",
+   "start": 7.28,
+   "end": 7.44
+  },
+  {
+   "text": "my",
+   "start": 7.52,
+   "end": 7.68
+  },
+  {
+   "text": "song.",
+   "start": 7.88,
+   "end": 8.4
+  },
+  {
+   "text": "And",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "won.",
+   "start": 8.72,
+   "end": 9.28
+  },
+  {
+   "text": "I",
+   "start": 9.52,
+   "end": 9.68
+  },
+  {
+   "text": "wrote",
+   "start": 9.733,
+   "end": 9.84
+  },
+  {
+   "text": "it",
+   "start": 9.92,
+   "end": 10.0
+  },
+  {
+   "text": "in",
+   "start": 10.04,
+   "end": 10.08
+  },
+  {
+   "text": "eighth",
+   "start": 10.16,
+   "end": 10.32
+  },
+  {
+   "text": "grade.",
+   "start": 10.4,
+   "end": 11.12
+  },
+  {
+   "text": "I",
+   "start": 11.16,
+   "end": 11.2
+  },
+  {
+   "text": "was",
+   "start": 11.28,
+   "end": 11.44
+  },
+  {
+   "text": "home",
+   "start": 11.56,
+   "end": 11.68
+  },
+  {
+   "text": "studying:",
+   "start": 11.76,
+   "end": 12.64
+  },
+  {
+   "text": "I",
+   "start": 12.72,
+   "end": 12.8
+  },
+  {
+   "text": "took",
+   "start": 12.84,
+   "end": 12.88
+  },
+  {
+   "text": "a",
+   "start": 12.96,
+   "end": 13.04
+  },
+  {
+   "text": "picture",
+   "start": 13.2,
+   "end": 13.36
+  },
+  {
+   "text": "of",
+   "start": 13.4,
+   "end": 13.44
+  },
+  {
+   "text": "my",
+   "start": 13.52,
+   "end": 13.68
+  },
+  {
+   "text": "notes,",
+   "start": 13.88,
+   "end": 14.16
+  },
+  {
+   "text": "and",
+   "start": 14.24,
+   "end": 14.48
+  },
+  {
+   "text": "Unspool",
+   "start": 14.56,
+   "end": 15.2
+  },
+  {
+   "text": "turned",
+   "start": 15.28,
+   "end": 15.44
+  },
+  {
+   "text": "them",
+   "start": 15.52,
+   "end": 15.6
+  },
+  {
+   "text": "into",
+   "start": 15.72,
+   "end": 15.84
+  },
+  {
+   "text": "reels",
+   "start": 15.92,
+   "end": 16.24
+  },
+  {
+   "text": "and",
+   "start": 16.32,
+   "end": 16.4
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.48,
+   "end": 17.28
+  },
+  {
+   "text": "Now",
+   "start": 17.36,
+   "end": 17.6
+  },
+  {
+   "text": "a",
+   "start": 17.76,
+   "end": 17.84
+  },
+  {
+   "text": "label",
+   "start": 17.92,
+   "end": 18.16
+  },
+  {
+   "text": "wants",
+   "start": 18.24,
+   "end": 18.4
+  },
+  {
+   "text": "to",
+   "start": 18.48,
+   "end": 18.64
+  },
+  {
+   "text": "sign",
+   "start": 18.76,
+   "end": 18.88
+  },
+  {
+   "text": "them.",
+   "start": 18.96,
+   "end": 19.44
+  },
+  {
+   "text": "Over",
+   "start": 19.56,
+   "end": 19.68
+  },
+  {
+   "text": "my",
+   "start": 19.84,
+   "end": 20.08
+  },
+  {
+   "text": "song.",
+   "start": 20.32,
+   "end": 20.88
+  }
+ ]
+}
