@@ -1,0 +1,312 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 315,
+ "made_at": "2026-12-10T02:45:43+00:00",
+ "text": "You guys chose: give them the keys.\n\nMy friends planned spring break at my family's beach house.\n\nWithout me.\n\nTori asked my mom for the keys. Mom said yes.\n\nI stayed home and studied: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nNow Tori is telling everyone I said I was too busy.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "give",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "them",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "text": "the",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "text": "keys.",
+   "start": 1.84,
+   "end": 2.6
+  },
+  {
+   "text": "My",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "text": "friends",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "text": "planned",
+   "start": 3.4,
+   "end": 3.68
+  },
+  {
+   "text": "spring",
+   "start": 3.8,
+   "end": 3.92
+  },
+  {
+   "text": "break",
+   "start": 4.0,
+   "end": 4.24
+  },
+  {
+   "text": "at",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "text": "my",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "text": "family's",
+   "start": 4.72,
+   "end": 4.96
+  },
+  {
+   "text": "beach",
+   "start": 5.04,
+   "end": 5.28
+  },
+  {
+   "text": "house.",
+   "start": 5.48,
+   "end": 5.88
+  },
+  {
+   "text": "Without",
+   "start": 6.08,
+   "end": 6.56
+  },
+  {
+   "text": "me.",
+   "start": 6.68,
+   "end": 6.88
+  },
+  {
+   "text": "Tori",
+   "start": 7.36,
+   "end": 7.68
+  },
+  {
+   "text": "asked",
+   "start": 7.76,
+   "end": 8.0
+  },
+  {
+   "text": "my",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "mom",
+   "start": 8.28,
+   "end": 8.4
+  },
+  {
+   "text": "for",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "the",
+   "start": 8.6,
+   "end": 8.64
+  },
+  {
+   "text": "keys.",
+   "start": 8.72,
+   "end": 9.36
+  },
+  {
+   "text": "Mom",
+   "start": 9.52,
+   "end": 9.76
+  },
+  {
+   "text": "said",
+   "start": 9.84,
+   "end": 10.0
+  },
+  {
+   "text": "yes.",
+   "start": 10.08,
+   "end": 10.76
+  },
+  {
+   "text": "I",
+   "start": 11.04,
+   "end": 11.12
+  },
+  {
+   "text": "stayed",
+   "start": 11.2,
+   "end": 11.44
+  },
+  {
+   "text": "home",
+   "start": 11.56,
+   "end": 11.68
+  },
+  {
+   "text": "and",
+   "start": 11.76,
+   "end": 11.84
+  },
+  {
+   "text": "studied:",
+   "start": 11.92,
+   "end": 12.8
+  },
+  {
+   "text": "I",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "took",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "a",
+   "start": 13.147,
+   "end": 13.173
+  },
+  {
+   "text": "picture",
+   "start": 13.2,
+   "end": 13.52
+  },
+  {
+   "text": "of",
+   "start": 13.56,
+   "end": 13.6
+  },
+  {
+   "text": "my",
+   "start": 13.68,
+   "end": 13.76
+  },
+  {
+   "text": "notes,",
+   "start": 13.84,
+   "end": 14.32
+  },
+  {
+   "text": "and",
+   "start": 14.36,
+   "end": 14.4
+  },
+  {
+   "text": "Unspool",
+   "start": 14.56,
+   "end": 15.12
+  },
+  {
+   "text": "turned",
+   "start": 15.2,
+   "end": 15.44
+  },
+  {
+   "text": "them",
+   "start": 15.48,
+   "end": 15.52
+  },
+  {
+   "text": "into",
+   "start": 15.6,
+   "end": 15.76
+  },
+  {
+   "text": "reels",
+   "start": 15.84,
+   "end": 16.16
+  },
+  {
+   "text": "and",
+   "start": 16.2,
+   "end": 16.24
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.4,
+   "end": 17.08
+  },
+  {
+   "text": "Now",
+   "start": 17.28,
+   "end": 17.52
+  },
+  {
+   "text": "Tori",
+   "start": 17.6,
+   "end": 17.92
+  },
+  {
+   "text": "is",
+   "start": 18.0,
+   "end": 18.08
+  },
+  {
+   "text": "telling",
+   "start": 18.12,
+   "end": 18.4
+  },
+  {
+   "text": "everyone",
+   "start": 18.48,
+   "end": 18.88
+  },
+  {
+   "text": "I",
+   "start": 18.96,
+   "end": 19.04
+  },
+  {
+   "text": "said",
+   "start": 19.12,
+   "end": 19.2
+  },
+  {
+   "text": "I",
+   "start": 19.28,
+   "end": 19.32
+  },
+  {
+   "text": "was",
+   "start": 19.36,
+   "end": 19.52
+  },
+  {
+   "text": "too",
+   "start": 19.6,
+   "end": 19.68
+  },
+  {
+   "text": "busy.",
+   "start": 19.84,
+   "end": 20.56
+  }
+ ]
+}
