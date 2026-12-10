@@ -1,0 +1,322 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 347,
+ "made_at": "2026-12-10T03:28:21+00:00",
+ "text": "You guys chose: show her my resume.\n\nI showed my best friend my resume. She copied every word.\n\nSame job. She applied first.\n\nAt my interview, the manager said, we already hired someone just like you.\n\nI'd prepped for that interview: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nKenzie said I should be flattered.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.36
+  },
+  {
+   "text": "show",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "her",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "my",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "resume.",
+   "start": 2.0,
+   "end": 2.56
+  },
+  {
+   "text": "I",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "showed",
+   "start": 3.2,
+   "end": 3.4
+  },
+  {
+   "text": "my",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "text": "best",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "text": "friend",
+   "start": 4.04,
+   "end": 4.16
+  },
+  {
+   "text": "my",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "text": "resume.",
+   "start": 4.6,
+   "end": 5.04
+  },
+  {
+   "text": "She",
+   "start": 5.2,
+   "end": 5.36
+  },
+  {
+   "text": "copied",
+   "start": 5.44,
+   "end": 5.92
+  },
+  {
+   "text": "every",
+   "start": 6.0,
+   "end": 6.32
+  },
+  {
+   "text": "word.",
+   "start": 6.4,
+   "end": 7.04
+  },
+  {
+   "text": "Same",
+   "start": 7.28,
+   "end": 7.52
+  },
+  {
+   "text": "job.",
+   "start": 7.6,
+   "end": 8.2
+  },
+  {
+   "text": "She",
+   "start": 8.4,
+   "end": 8.56
+  },
+  {
+   "text": "applied",
+   "start": 8.6,
+   "end": 8.96
+  },
+  {
+   "text": "first.",
+   "start": 9.2,
+   "end": 9.84
+  },
+  {
+   "text": "At",
+   "start": 9.92,
+   "end": 10.0
+  },
+  {
+   "text": "my",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "interview,",
+   "start": 10.24,
+   "end": 10.8
+  },
+  {
+   "text": "the",
+   "start": 10.84,
+   "end": 10.88
+  },
+  {
+   "text": "manager",
+   "start": 10.96,
+   "end": 11.28
+  },
+  {
+   "text": "said,",
+   "start": 11.36,
+   "end": 11.84
+  },
+  {
+   "text": "we",
+   "start": 12.0,
+   "end": 12.16
+  },
+  {
+   "text": "already",
+   "start": 12.24,
+   "end": 12.56
+  },
+  {
+   "text": "hired",
+   "start": 12.667,
+   "end": 12.88
+  },
+  {
+   "text": "someone",
+   "start": 12.96,
+   "end": 13.2
+  },
+  {
+   "text": "just",
+   "start": 13.36,
+   "end": 13.52
+  },
+  {
+   "text": "like",
+   "start": 13.6,
+   "end": 13.84
+  },
+  {
+   "text": "you.",
+   "start": 13.96,
+   "end": 14.56
+  },
+  {
+   "text": "I'd",
+   "start": 14.6,
+   "end": 14.88
+  },
+  {
+   "text": "prepped",
+   "start": 14.96,
+   "end": 15.2
+  },
+  {
+   "text": "for",
+   "start": 15.28,
+   "end": 15.36
+  },
+  {
+   "text": "that",
+   "start": 15.44,
+   "end": 15.52
+  },
+  {
+   "text": "interview:",
+   "start": 15.6,
+   "end": 16.48
+  },
+  {
+   "text": "I",
+   "start": 16.52,
+   "end": 16.56
+  },
+  {
+   "text": "took",
+   "start": 16.64,
+   "end": 16.72
+  },
+  {
+   "text": "a",
+   "start": 16.8,
+   "end": 16.84
+  },
+  {
+   "text": "picture",
+   "start": 16.88,
+   "end": 17.12
+  },
+  {
+   "text": "of",
+   "start": 17.2,
+   "end": 17.28
+  },
+  {
+   "text": "my",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "notes,",
+   "start": 17.52,
+   "end": 18.0
+  },
+  {
+   "text": "and",
+   "start": 18.08,
+   "end": 18.16
+  },
+  {
+   "text": "Unspool",
+   "start": 18.28,
+   "end": 18.8
+  },
+  {
+   "text": "turned",
+   "start": 18.92,
+   "end": 19.04
+  },
+  {
+   "text": "them",
+   "start": 19.08,
+   "end": 19.12
+  },
+  {
+   "text": "into",
+   "start": 19.2,
+   "end": 19.44
+  },
+  {
+   "text": "reels",
+   "start": 19.48,
+   "end": 19.76
+  },
+  {
+   "text": "and",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "quizzes.",
+   "start": 19.96,
+   "end": 20.8
+  },
+  {
+   "text": "Kenzie",
+   "start": 20.92,
+   "end": 21.2
+  },
+  {
+   "text": "said",
+   "start": 21.28,
+   "end": 21.44
+  },
+  {
+   "text": "I",
+   "start": 21.48,
+   "end": 21.52
+  },
+  {
+   "text": "should",
+   "start": 21.6,
+   "end": 21.68
+  },
+  {
+   "text": "be",
+   "start": 21.76,
+   "end": 21.84
+  },
+  {
+   "text": "flattered.",
+   "start": 21.88,
+   "end": 22.72
+  }
+ ]
+}
