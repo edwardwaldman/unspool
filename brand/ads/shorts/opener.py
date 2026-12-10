@@ -108,7 +108,7 @@ def dur(p): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entrie
 def check(D, sid, cfg):
     """scribe_v1 on the final file: the opener must be the first words, and the snap line must still be there"""
     make.check(D, sid)                                                            # the snap line (raises on a fail)
-    txt = json.load(open(f"{D}/scribe.json"))["text"]; first = re.sub(r"[^a-z ]", " ", txt.lower()).split()[:3]
+    txt = json.load(open(f"{D}/scribe.json"))["text"]; first = re.sub(r"[^a-z ]", " ", re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", txt.lower())).split()[:3]
     ok = first == ["you", "guys", "chose"]; log(f"check opener: {'PASS' if ok else 'FAIL'}: first words {first}")
     j = json.load(open(f"{D}/scribe.json")); j["opener_first"] = ok; j["opener_line"] = cfg["line"]; json.dump(j, open(f"{D}/scribe.json", "w"), indent=1)
     if not ok: raise SystemExit(f"opener check failed for {sid}")

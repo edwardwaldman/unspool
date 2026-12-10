@@ -260,7 +260,7 @@ def check(D, sid):
     os.remove(a); res = json.loads(r.stdout); txt = res.get("text", "")
     json.dump({"model": "scribe_v1", "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "file": f"brand/social/unspool-ad-{sid}.mp4", "text": txt}, open(f"{D}/scribe.json", "w"), indent=1)
     low = txt.lower(); ok = all(re.search(p, low) for p in [r"unspool", r"(picture|photo)", r"notes", r"reels", r"quiz"])
-    if json.load(open(f"{D}/story.json")).get("prev"): ok = ok and re.sub(r"[^a-z ]", " ", low).split()[:3] == ["you", "guys", "chose"]   # the opener comes first
+    if json.load(open(f"{D}/story.json")).get("prev"): ok = ok and re.sub(r"[^a-z ]", " ", re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", low)).split()[:3] == ["you", "guys", "chose"]   # the opener comes first
     log(f"check: {'PASS' if ok else 'FAIL'}: {txt}")
     if not ok: raise SystemExit(f"scribe check failed for {sid}")
 
@@ -312,7 +312,7 @@ def ship(D, st):
         "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
     }
     if st.get("prev"):                                  # the owner, 2026-12-09: Instagram plans no story without it
-        p = st["prev"]; first = re.sub(r"[^a-z ]", " ", scr.lower()).split()[:3]; assert first == ["you", "guys", "chose"], f"{sid}: the transcript does not open with the opener"
+        p = st["prev"]; first = re.sub(r"[^a-z ]", " ", re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", scr.lower())).split()[:3]; assert first == ["you", "guys", "chose"], f"{sid}: the transcript does not open with the opener"
         entry["opens_you_chose"] = True; entry["opens_you_chose_line"] = st["opener_line"]
         entry["opens_you_chose_note"] = (f"the first sentence of the narrator's single take, the first words of the final transcript (ElevenLabs scribe_v1, {sid}/scribe.json), over a PREVIOUSLY poll card "
                                          f"(\"{' '.join(p['q'])}\" A: {p['a']} · B: {p['b']}, A ticked, no vote counts)")
