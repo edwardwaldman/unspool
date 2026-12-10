@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "preston",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 29,
+ "made_at": "2026-12-10T00:44:55+00:00",
+ "text": "Some of us just write better.",
+ "words": [
+  {
+   "text": "Some",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "of",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "text": "us",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "text": "just",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "text": "write",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "text": "better.",
+   "start": 1.56,
+   "end": 2.08
+  }
+ ]
+}
