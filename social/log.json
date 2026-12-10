@@ -629,6 +629,46 @@
      "instagram": "eyPJLM6NHbTucwCcSvAx"
     },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-fake-screenshot",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-library-ban",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-mvp",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-stolen-painting",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-stolen-pitch",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
   "no_repeats": {
@@ -14898,6 +14938,13 @@
    "kind": "schedule",
    "platform": "instagram",
    "decision": "added 3 new rage-story short(s) to the library and the Instagram queue: rage-college-fund, rage-prom-queen, rage-wrong-kid",
+   "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
+  },
+  {
+   "at": "2026-12-10T00:41:06.821Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added 5 new rage-story short(s) to the library and the Instagram queue: rage-fake-screenshot, rage-library-ban, rage-mvp, rage-stolen-painting, rage-stolen-pitch",
    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
   }
  ],
