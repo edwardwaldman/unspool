@@ -703,7 +703,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "vZWw50ie9roPqnqMScpo"
+     "instagram": "N7i1fmy03fgrlhpYnUP2"
     },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
@@ -12832,9 +12832,11 @@
    "series": "rage-cheer-tryouts",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "vZWw50ie9roPqnqMScpo",
-   "created_at": "2026-12-10T01:37:04.532Z"
+   "created_at": "2026-12-10T01:37:04.532Z",
+   "deleted_at": "2026-12-10T03:02:03.340Z",
+   "deleted_why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   },
   {
    "plan_date": "2026-12-09",
@@ -13193,6 +13195,45 @@
    "status": "scheduled",
    "ayrshare_id": "DcLo2R6YmKgtTazaw4Jv",
    "created_at": "2026-12-10T03:00:47.441Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "23:20",
+   "scheduled_for": "2026-12-10T04:20:00Z",
+   "video": "rage-cheer-tryouts",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a389ab5c1e0abc26c778ae328ca7427b358f89b5/brand/social/unspool-ad-rage-cheer-tryouts.mp4",
+   "caption": "someone taped a fake 'I QUIT' note to Mila's locker... and the coach gave her spot away 😡 A: Show Coach the notebook · B: Try out again and beat her. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #cheer #sports #high school #storytime",
+   "title": null,
+   "tags": [
+    "cheer",
+    "sports",
+    "high school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-cheer-tryouts",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "N7i1fmy03fgrlhpYnUP2",
+   "created_at": "2026-12-10T03:02:06.171Z"
   }
  ],
  "comments": {
@@ -13809,14 +13850,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T14:46:56.855Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-06T14:46:57.139Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-06T14:46:57.485Z",
    "command": "cancel"
@@ -14607,6 +14640,14 @@
   },
   {
    "at": "2026-12-10T03:00:41.955Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T03:02:02.141Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T03:02:03.643Z",
    "command": "plan"
   }
  ],
@@ -16653,6 +16694,12 @@
    "at": "2026-12-10T03:00:41.530Z",
    "kind": "post",
    "decision": "cancelled instagram the-answer-key-part-1 at 2026-12-10T12:20:00Z",
+   "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
+  },
+  {
+   "at": "2026-12-10T03:02:03.340Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-cheer-tryouts at 2026-12-10T04:20:00Z",
    "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   }
  ],
