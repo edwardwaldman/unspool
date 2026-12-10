@@ -299,6 +299,16 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "the-text-part-6",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "ARetgMoOLyPbC25mPZLy"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
     "ad": "speak-now-part-1",
     "platforms": [
      "instagram",
@@ -759,9 +769,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "ouXsdbiQqIAIK0qtf4QZ"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -14617,9 +14625,11 @@
    "series": "rage-ai-essay",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "ouXsdbiQqIAIK0qtf4QZ",
-   "created_at": "2026-12-10T03:27:40.977Z"
+   "created_at": "2026-12-10T03:27:40.977Z",
+   "deleted_at": "2026-12-10T13:03:12.696Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part the-text-part-6; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -16735,6 +16745,45 @@
    "status": "scheduled",
    "created_at": "2026-12-10T08:39:57Z",
    "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "09:00",
+   "scheduled_for": "2026-12-10T14:00:00Z",
+   "video": "the-text-part-6",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7646adb0ca28754b41392e90b9699af983f1d88b/brand/social/unspool-ad-the-text-part-6.mp4",
+   "caption": "part 6: you exposed him AND told Mr. Hale... then Jake said YOU copied HIM \ud83d\ude24 A: ask for a new partner \u00b7 B: give Jake fake notes. comment A or B \ud83d\udc47 turn your notes into reels at unspool.cc (link in bio) #school #friendship #finals #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "ARetgMoOLyPbC25mPZLy",
+   "created_at": "2026-12-10T13:05:25.597Z"
   }
  ],
  "comments": {
@@ -17377,22 +17426,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T01:10:43.112Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-08T04:13:51.317Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-08T04:13:52.110Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-08T04:14:06.338Z",
-   "command": "snapshot"
-  },
   {
    "at": "2026-12-08T04:14:16.445Z",
    "command": "rank"
@@ -18176,6 +18209,22 @@
   {
    "at": "2026-12-10T11:53:05.239Z",
    "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T13:03:12.159Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T13:03:13.093Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T13:03:17.271Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T13:05:22.747Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -20543,6 +20592,19 @@
    "kind": "content",
    "decision": "Instagram: the stories already made keep posting once an hour; new reels are follow-up parts of stories that worked (The Text Part 6, then Part 2s of the best short stories by their comment votes), in The Text Part 5 format, one swapped into the schedule about every 2 hours as each is finished",
    "why": "owner 2026-12-10: \"release the other good parts at normal times once an hour but keep it the exact same format or build off and just do parts off ones that already worked every 2 hours but make it as good as the last ones\"",
+   "needs_owner": false
+  },
+  {
+   "at": "2026-12-10T13:03:12.696Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-ai-essay at 2026-12-10T14:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part the-text-part-6; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T13:05:36Z",
+   "kind": "override",
+   "decision": "Instagram 2026-12-10: each new follow-up part is swapped into an hourly slot in place of the story there (one out, one in), past the new 20-a-day cap, which today's earlier 3-an-hour posts already filled. The Text Part 6 went into 09:00.",
+   "why": "owner 2026-12-10 8:05 am ET: \"make one of these every hour 8 am to 11 pm\"; asked whether to override today's cap so each new part replaces the story in its slot: \"Yes, swap them in\"",
    "needs_owner": false
   }
  ],
