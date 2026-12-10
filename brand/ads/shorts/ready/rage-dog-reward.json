@@ -33,6 +33,6 @@
   "opens_you_chose": true,
   "opens_you_chose_line": "You guys chose: chase the dog.",
   "opener_bg": "first-frame",
-  "opens_you_chose_note": "the first sentence of the narrator's single take, the first words of the final transcript (ElevenLabs scribe_v1, rage-dog-reward/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD YOU DO?\" A: Chase the dog · B: Call animal control, A ticked, no vote counts)",
+  "opens_you_chose_note": "the first sentence of the narrator's single take, the first words of the final transcript (ElevenLabs scribe_v1, rage-dog-reward/scribe.json), over a PREVIOUSLY poll card laid over the reel's actual first frame (no blur) (\"WHAT SHOULD YOU DO?\" A: Chase the dog · B: Call animal control, A ticked, no vote counts)",
   "previously_poll": "A: Chase the dog · B: Call animal control · chosen: A"
 }
