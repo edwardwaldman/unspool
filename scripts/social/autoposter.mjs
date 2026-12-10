@@ -1369,7 +1369,8 @@ function spamGuard(log, decisions = []) {
   const out = {};
   const med = (a) => { if (!a.length) return null; const x = [...a].sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
-    if (!pc.enabled || !pc.safe_per_day) continue;
+    // spam_guard_off: the owner turned the guard off for this platform (Instagram, 2026-12-09: "just remove the spam block")
+    if (!pc.enabled || !pc.safe_per_day || pc.spam_guard_off) continue;
     const views = (p, cp) => p.checkpoints?.[cp]?.metrics?.views;
     const since = pc.spam_guard_at ? new Date(pc.spam_guard_at).getTime() : 0;
     const mine = log.posts.filter((p) => p.platform === pl && p.status === "posted" && p.posted_at && new Date(p.posted_at).getTime() > since)
