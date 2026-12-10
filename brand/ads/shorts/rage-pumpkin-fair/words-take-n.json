@@ -1,0 +1,307 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 310,
+ "made_at": "2026-12-10T04:19:18+00:00",
+ "text": "You guys chose: enter the fair.\n\nYou grew a six hundred pound pumpkin. Mr. Hank entered it. Under his name.\n\nThe judges gave him the blue ribbon. And a thousand dollars.\n\nYou had a bio exam that week: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nThen he asked you to water it.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "enter",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "the",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "fair.",
+   "start": 2.04,
+   "end": 2.48
+  },
+  {
+   "text": "You",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "grew",
+   "start": 2.96,
+   "end": 3.2
+  },
+  {
+   "text": "a",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "text": "six",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "hundred",
+   "start": 3.84,
+   "end": 4.16
+  },
+  {
+   "text": "pound",
+   "start": 4.32,
+   "end": 4.56
+  },
+  {
+   "text": "pumpkin.",
+   "start": 4.64,
+   "end": 5.52
+  },
+  {
+   "text": "Mr.",
+   "start": 5.6,
+   "end": 5.84
+  },
+  {
+   "text": "Hank",
+   "start": 5.92,
+   "end": 6.24
+  },
+  {
+   "text": "entered",
+   "start": 6.32,
+   "end": 6.64
+  },
+  {
+   "text": "it.",
+   "start": 6.76,
+   "end": 7.04
+  },
+  {
+   "text": "Under",
+   "start": 7.2,
+   "end": 7.44
+  },
+  {
+   "text": "his",
+   "start": 7.52,
+   "end": 7.6
+  },
+  {
+   "text": "name.",
+   "start": 7.68,
+   "end": 8.32
+  },
+  {
+   "text": "The",
+   "start": 8.4,
+   "end": 8.48
+  },
+  {
+   "text": "judges",
+   "start": 8.56,
+   "end": 8.88
+  },
+  {
+   "text": "gave",
+   "start": 8.96,
+   "end": 9.12
+  },
+  {
+   "text": "him",
+   "start": 9.24,
+   "end": 9.36
+  },
+  {
+   "text": "the",
+   "start": 9.44,
+   "end": 9.52
+  },
+  {
+   "text": "blue",
+   "start": 9.64,
+   "end": 9.76
+  },
+  {
+   "text": "ribbon.",
+   "start": 9.84,
+   "end": 10.56
+  },
+  {
+   "text": "And",
+   "start": 10.72,
+   "end": 10.88
+  },
+  {
+   "text": "a",
+   "start": 11.04,
+   "end": 11.16
+  },
+  {
+   "text": "thousand",
+   "start": 11.28,
+   "end": 11.68
+  },
+  {
+   "text": "dollars.",
+   "start": 11.8,
+   "end": 12.8
+  },
+  {
+   "text": "You",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "had",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "a",
+   "start": 13.2,
+   "end": 13.28
+  },
+  {
+   "text": "bio",
+   "start": 13.44,
+   "end": 13.6
+  },
+  {
+   "text": "exam",
+   "start": 13.8,
+   "end": 14.0
+  },
+  {
+   "text": "that",
+   "start": 14.08,
+   "end": 14.16
+  },
+  {
+   "text": "week:",
+   "start": 14.32,
+   "end": 14.88
+  },
+  {
+   "text": "you",
+   "start": 14.96,
+   "end": 15.04
+  },
+  {
+   "text": "took",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "a",
+   "start": 15.227,
+   "end": 15.253
+  },
+  {
+   "text": "picture",
+   "start": 15.28,
+   "end": 15.6
+  },
+  {
+   "text": "of",
+   "start": 15.68,
+   "end": 15.76
+  },
+  {
+   "text": "your",
+   "start": 15.84,
+   "end": 15.92
+  },
+  {
+   "text": "notes.",
+   "start": 16.16,
+   "end": 16.72
+  },
+  {
+   "text": "Unspool",
+   "start": 16.8,
+   "end": 17.44
+  },
+  {
+   "text": "turned",
+   "start": 17.52,
+   "end": 17.68
+  },
+  {
+   "text": "them",
+   "start": 17.76,
+   "end": 17.84
+  },
+  {
+   "text": "into",
+   "start": 17.96,
+   "end": 18.08
+  },
+  {
+   "text": "reels",
+   "start": 18.16,
+   "end": 18.56
+  },
+  {
+   "text": "and",
+   "start": 18.64,
+   "end": 18.8
+  },
+  {
+   "text": "quizzes.",
+   "start": 18.88,
+   "end": 19.76
+  },
+  {
+   "text": "Then",
+   "start": 19.92,
+   "end": 20.08
+  },
+  {
+   "text": "he",
+   "start": 20.16,
+   "end": 20.32
+  },
+  {
+   "text": "asked",
+   "start": 20.44,
+   "end": 20.6
+  },
+  {
+   "text": "you",
+   "start": 20.64,
+   "end": 20.72
+  },
+  {
+   "text": "to",
+   "start": 20.76,
+   "end": 20.8
+  },
+  {
+   "text": "water",
+   "start": 20.88,
+   "end": 21.12
+  },
+  {
+   "text": "it.",
+   "start": 21.24,
+   "end": 21.6
+  }
+ ]
+}

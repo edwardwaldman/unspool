@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "hank",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 27,
+ "made_at": "2026-12-10T04:19:19+00:00",
+ "text": "Grew it myself, all summer.",
+ "words": [
+  {
+   "text": "Grew",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "it",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "text": "myself,",
+   "start": 0.4,
+   "end": 1.28
+  },
+  {
+   "text": "all",
+   "start": 1.4,
+   "end": 1.52
+  },
+  {
+   "text": "summer.",
+   "start": 1.6,
+   "end": 2.24
+  }
+ ]
+}
