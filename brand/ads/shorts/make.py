@@ -313,7 +313,7 @@ def ship(D, st):
     }
     if st.get("prev"):                                  # the owner, 2026-12-09: Instagram plans no story without it
         p = st["prev"]; first = re.sub(r"[^a-z ]", " ", re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", scr.lower())).split()[:3]; assert first == ["you", "guys", "chose"], f"{sid}: the transcript does not open with the opener"
-        entry["opens_you_chose"] = True; entry["opens_you_chose_line"] = st["opener_line"]
+        entry["opens_you_chose"] = True; entry["opens_you_chose_line"] = st["opener_line"]; entry["opener_bg"] = "first-frame"
         entry["opens_you_chose_note"] = (f"the first sentence of the narrator's single take, the first words of the final transcript (ElevenLabs scribe_v1, {sid}/scribe.json), over a PREVIOUSLY poll card "
                                          f"(\"{' '.join(p['q'])}\" A: {p['a']} · B: {p['b']}, A ticked, no vote counts)")
         entry["previously_poll"] = f"A: {p['a']} · B: {p['b']} · chosen: A"

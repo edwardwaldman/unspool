@@ -63,7 +63,7 @@ def card_frames(D, cfg, L):
     open(f"{W}/index.html", "w").write(f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: Arc; src: url(Archivo-ExtraBold.ttf); }}
 html, body {{ margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #000; }}
-#bg {{ position: absolute; inset: 0; width: 720px; height: 1280px; filter: blur(9px) brightness(.4) saturate(.5); transform: scale(1.04); }}
+#bg {{ position: absolute; inset: 0; width: 720px; height: 1280px; filter: brightness(.85); }}
 #ov {{ position: absolute; inset: 0; font-family: Arc; }}
 </style></head><body><img id="bg" src="bg.jpg"><div id="ov"></div><script src="card.js"></script><script>
 const P = {json.dumps(P, ensure_ascii=False)}, L = {L};
@@ -122,8 +122,8 @@ def ship(D, st, cfg):
         e["elevenlabs_characters_why"] = e["elevenlabs_characters_why"].replace("; no other takes were made", f", and one take of the {n}-character opener line in the same narrator voice; no other takes were made")
         e["voice_why"] += f"; the opener \"{cfg['line']}\" is one separate take in the same voice ({meta['voice_name']}, voice-take-open.mp3), laid before the story take, which was not regenerated"
     e["duration_s"] = round(dur(f"{ROOT}/{mp4}"), 2)
-    e["opens_you_chose"] = True; e["opens_you_chose_line"] = cfg["line"]
-    e["opens_you_chose_note"] = (f"the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, {sid}/scribe.json), over a PREVIOUSLY poll card "
+    e["opens_you_chose"] = True; e["opens_you_chose_line"] = cfg["line"]; e["opener_bg"] = "first-frame"
+    e["opens_you_chose_note"] = (f"the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, {sid}/scribe.json), over a PREVIOUSLY poll card laid over the reel's actual first frame (no blur) "
                                  f"(\"{' '.join(cfg['q'])}\" A: {cfg['a']} · B: {cfg['b']}, {cfg['pick'].upper()} ticked, no vote counts)")
     e["previously_poll"] = f"A: {cfg['a']} · B: {cfg['b']} · chosen: {cfg['pick'].upper()}"
     json.dump(e, open(rj, "w"), indent=2, ensure_ascii=False); open(rj, "a").write("\n")
