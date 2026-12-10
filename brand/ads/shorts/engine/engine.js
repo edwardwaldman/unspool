@@ -194,7 +194,7 @@ const drawBoard = (lines, style) => { const { g } = boardTex.userData; const st 
     const parts = l.split(/(~~[^~]+~~)/).filter(Boolean), plain = parts.map((x) => x.replace(/~~/g, "")); const tw = g.measureText(plain.join("")).width; let x = 420 - tw / 2; g.textAlign = "left";
     parts.forEach((x0, j) => { const w = g.measureText(plain[j]).width; const str = x0.startsWith("~~"); g.globalAlpha = str ? 0.7 : 1; g.fillText(plain[j], x, y + f * 0.3); g.globalAlpha = 1;
       if (str) { g.strokeStyle = "#e01e1e"; g.lineWidth = Math.max(6, f * 0.12); g.beginPath(); g.moveTo(x - 6, y + f * 0.05); g.lineTo(x + w + 6, y - f * 0.05); g.stroke(); } x += w; }); g.textAlign = "center"; }); boardTex.needsUpdate = true; };
-let BOARDW = 4.2; const addBoard = (s, frame = "#5a5f6a", y = 3.9, z = -3.9, w = 4.2, h = 2.4) => { BOARDW = w; box(w + 0.2, h + 0.2, 0.1, M(frame, { roughness: 0.5 }), 0, y, z - 0.06, s); const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: boardTex, color: "#e8e8e8" })); b.position.set(0, y, z); s.add(b); };
+let BOARDW = 4.2, BOARDY = 3.9, BOARDZ = -3.9; const addBoard = (s, frame = "#5a5f6a", y = 3.9, z = -3.9, w = 4.2, h = 2.4) => { BOARDW = w; BOARDY = y; BOARDZ = z; box(w + 0.2, h + 0.2, 0.1, M(frame, { roughness: 0.5 }), 0, y, z - 0.06, s); const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: boardTex, color: "#e8e8e8" })); b.position.set(0, y, z); s.add(b); };
 const mkScene = (bg) => { const s = new THREE.Scene(); s.background = new THREE.Color(bg); return s; };
 const floorWalls = (s, floor, wall, side = wall) => { box(40, 0.1, 40, M(floor), 0, -0.05, 0, s); box(30, 12, 0.2, M(wall), 0, 6, -4.2, s); box(0.2, 12, 30, M(side), -8, 6, 2, s); box(0.2, 12, 30, M(side), 8, 6, 2, s); };
 const desk = (s, x, z, top = "#c89a62", leg = "#555") => { box(1.3, 0.08, 0.8, M(top), x, 1.25, z, s); for (const dx of [-0.55, 0.55]) for (const dz of [-0.3, 0.3]) box(0.06, 1.25, 0.06, M(leg), x + dx, 0.62, z + dz, s); };
@@ -257,7 +257,7 @@ const SETS = {
     { const p = new THREE.PointLight("#d8e6ff", 5, 5, 1.6); p.position.set(0, 2.6, 2.0); s.add(p); }
     addBoard(s, "#222", 4.6, -3.9, 2.4, 1.6); return { s, board: "dark", extras: [], extraFace: 0 }; },
 };
-const SETC = {}; const getSet = (n) => { if (!SETC[n]) { SETC[n] = SETS[n] ? SETS[n]() : SETS.classroom(); SETC[n].bw = BOARDW; } return SETC[n]; };
+const SETC = {}; const getSet = (n) => { if (!SETC[n]) { SETC[n] = SETS[n] ? SETS[n]() : SETS.classroom(); SETC[n].bw = BOARDW; SETC[n].boardY = BOARDY; SETC[n].boardZ = BOARDZ; } return SETC[n]; };
 
 // ---------- the notes and the snap-a-page beat (rule 0 / rule 4) ----------
 const SUBJ = {
@@ -297,7 +297,7 @@ const drawQuiz = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110
 // ---------- story screens on the phone: a chat, a post, a grade, a text, a letter, a bank app, a notification ----------
 const drawScreen = (sc, k) => { const { g } = phoneTex.userData; g.textAlign = "left"; const kind = sc.kind;
   if (kind === "chat") { g.fillStyle = "#0f1115"; g.fillRect(0, 0, 360, 740); g.fillStyle = "#1c1f26"; g.fillRect(0, 0, 360, 96); g.fillStyle = "#fff"; g.font = "800 26px Arc"; g.textAlign = "center"; g.fillText(sc.title || "Group chat", 180, 60);
-    g.font = "700 18px Arc"; g.fillStyle = "#9aa"; g.fillText(sc.sub || "", 180, 84); let y = 130; const n = Math.max(1, Math.ceil(clamp(k * 1.25 + 0.2) * sc.msgs.length));
+    g.font = "700 18px Arc"; g.fillStyle = "#9aa"; g.fillText(sc.sub || "", 180, 84); let y = 130; const n = Math.max(2, Math.ceil(clamp(k * 1.6 + 0.45) * sc.msgs.length));
     sc.msgs.slice(0, n).forEach(([who, txt]) => { const me = who === "me"; g.font = "700 25px Arc"; const lines = []; let line = ""; for (const wd of txt.split(" ")) { if (line && g.measureText(line + wd).width > 230) { lines.push(line.trim()); line = ""; } line += wd + " "; } lines.push(line.trim());
       const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 28, h = lines.length * 31 + 18 + (me ? 0 : 22), x = me ? 340 - w : 20;
       g.fillStyle = me ? "#2f7cf6" : "#2a2e37"; g.beginPath(); g.roundRect(x, y, w, h, 18); g.fill(); g.textAlign = "left";

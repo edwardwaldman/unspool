@@ -107,10 +107,10 @@ cast: you = You | skin e | hair #2a1a12 | style long | shirt #f0b429 | tagcol #c
 cast: bri = Brianna | skin a | hair #e0b050 | style long | shirt #e84a7a | outfit cardigan | inner #ffffff | tagcol #e84a7a
 cast: mom = Mom | skin e | hair #2a1a12 | style bun | shirt #5a6a8a | tagcol #3a4a6a
 n: You got home from camp. Your room was gone.
-  @0 board crowd=none tag="YOU GOT HOME FROM CAMP" hit
+  @0 low bri:smug:wave crowd=none tag="YOU GOT HOME FROM CAMP" name=bri:"BRIANNA · STEPSISTER" hit
   @5 cu you:shock zoom crowd=none
 n: Your new stepsister moved in. Your stuff is in the garage.
-  @0 low bri:smug:wave crowd=none name=bri:"BRIANNA · STEPSISTER"
+  @0 two bri:grin:point you:hurt crowd=none
   @7 cu you:hurt crowd=none
 n: Mom says you're the guest now.
   @0 two mom:happy:hands bri:grin crowd=none name=mom:"MOM"
