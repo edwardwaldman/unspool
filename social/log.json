@@ -665,7 +665,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "WVkSTzczWn4y7PbRN0y8"
+     "instagram": "HcFo8E2f3o6ngxn3GJ3D"
     },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
@@ -12750,9 +12750,11 @@
    "series": "rage-mvp",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "WVkSTzczWn4y7PbRN0y8",
-   "created_at": "2026-12-10T01:37:02.084Z"
+   "created_at": "2026-12-10T01:37:02.084Z",
+   "deleted_at": "2026-12-10T02:59:24.776Z",
+   "deleted_why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   },
   {
    "plan_date": "2026-12-09",
@@ -13068,6 +13070,45 @@
    "status": "scheduled",
    "ayrshare_id": "0ahdOR1vIhZODXIKkim4",
    "created_at": "2026-12-10T02:57:54.355Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "22:40",
+   "scheduled_for": "2026-12-10T03:40:00Z",
+   "video": "rage-mvp",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/77e1f49c5e20467e3368cd3ea7a0b11e80baee93/brand/social/unspool-ad-rage-mvp.mp4",
+   "caption": "I hit the game-winner... and the coach gave HIS SON the MVP 🏀😡 then the scout shook Derek's hand. A: Show the scout the game tape · B: Transfer to our rival school. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #basketball #sports #high school #storytime",
+   "title": null,
+   "tags": [
+    "basketball",
+    "sports",
+    "high school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-mvp",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "HcFo8E2f3o6ngxn3GJ3D",
+   "created_at": "2026-12-10T02:59:26.783Z"
   }
  ],
  "comments": {
@@ -13684,14 +13725,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T10:24:53.439Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-06T10:24:53.800Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-06T10:25:01.328Z",
    "command": "plan"
@@ -14482,6 +14515,14 @@
   },
   {
    "at": "2026-12-10T02:57:52.876Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T02:59:22.889Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T02:59:24.986Z",
    "command": "plan"
   }
  ],
@@ -16510,6 +16551,12 @@
    "at": "2026-12-10T02:57:52.370Z",
    "kind": "post",
    "decision": "cancelled instagram rage-library-ban at 2026-12-10T03:20:00Z",
+   "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
+  },
+  {
+   "at": "2026-12-10T02:59:24.776Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-mvp at 2026-12-10T03:40:00Z",
    "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   }
  ],
