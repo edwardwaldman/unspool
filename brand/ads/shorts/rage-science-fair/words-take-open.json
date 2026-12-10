@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 35,
+ "made_at": "2026-12-10T01:17:56+00:00",
+ "text": "You guys chose: partner with Tyler.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "guys",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "chose:",
+   "start": 0.64,
+   "end": 1.2
+  },
+  {
+   "text": "partner",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "with",
+   "start": 2.0,
+   "end": 2.16
+  },
+  {
+   "text": "Tyler.",
+   "start": 2.24,
+   "end": 3.04
+  }
+ ]
+}

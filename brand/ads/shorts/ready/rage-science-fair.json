@@ -3,7 +3,7 @@
   "file": "brand/social/unspool-ad-rage-science-fair.mp4",
   "family": "rage-science-fair",
   "title": "The Science Fair",
-  "duration_s": 21.73,
+  "duration_s": 24.33,
   "size": "720x1280",
   "caption_short_form": "he peeled MY name off MY project... and won first place with it 😡 the judges laughed at me. A: Grab the mic and expose him · B: Report it to the principal. comment A or B 👇",
   "caption_instagram": "he peeled MY name off MY project... and won first place with it 😡 the judges laughed at me. A: Grab the mic and expose him · B: Report it to the principal. comment A or B 👇 take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
@@ -14,7 +14,7 @@
   "series_part": 1,
   "poll": "A: Grab the mic and expose him · B: Report it to the principal",
   "voice": "narrated",
-  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-science-fair: one narrator take (Jessica, eleven_v4, voice-take-n.mp3) and one take of Tyler's line (Liam, voice-take-tyler.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit",
+  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-science-fair: one narrator take (Jessica, eleven_v4, voice-take-n.mp3) and one take of Tyler's line (Liam, voice-take-tyler.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit; the opener \"You guys chose: partner with Tyler.\" is one separate take in the same voice (Jessica, voice-take-open.mp3), laid before the story take, which was not regenerated",
   "says_snap_line": true,
   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1, rage-science-fair/scribe.json): \"But I took a picture of my notes and Unspool turned them into reels and quizzes.\", said inside the story, with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen over the snap-a-page beat (viewfinder, shutter flash, reels, a quiz answered right)",
   "topic_tags": [
@@ -24,10 +24,14 @@
     "storytime"
   ],
   "topic_tags_why": "a school science fair, a chemistry project, a lab partner who steals the credit",
-  "elevenlabs_characters": 295,
-  "elevenlabs_characters_why": "one take of the 276-character narrator script and one take of the 19-character line of Tyler; no other takes were made",
+  "elevenlabs_characters": 330,
+  "elevenlabs_characters_why": "one take of the 276-character narrator script and one take of the 19-character line of Tyler, and one take of the 35-character opener line in the same narrator voice; no other takes were made",
   "voice_engine": "elevenlabs",
   "voice_engine_why": "voice made with ElevenLabs (voice-take*.mp3 in brand/ads/shorts/rage-science-fair)",
   "ai_generated": true,
-  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+  "opens_you_chose": true,
+  "opens_you_chose_line": "You guys chose: partner with Tyler.",
+  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-science-fair/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD YOU DO?\" A: Partner with Tyler · B: Work alone, A ticked, no vote counts)",
+  "previously_poll": "A: Partner with Tyler · B: Work alone · chosen: A"
 }
