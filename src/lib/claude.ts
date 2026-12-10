@@ -762,9 +762,16 @@ if (!LEAN_READY) console.warn("[claude] the lean writer's guide no longer fits S
  * other reel keeps its length (they're what people pay for). Not sped up: fewer, richer beats.
  */
 function firstReelGuide(guide: string) {
+  // The first try (Dec 9) still ran 48-72 s: the writer kept 5 body beats and up to 106 words, and the quiz (read out
+  // with its options) and the outro took 20-28 s on their own. So the words are a hard cap, the beats are cut to 5 in
+  // code (writeReelScript), and the quiz and outro get shorter limits too.
   return guide
-    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~20–25 seconds when spoken (about 55–70 words in all: the free first reel, SHORT but rich, never rushed)")
-    .replace("5–8 BODY beats", "3–4 BODY beats (only the strongest: every one teaches a concrete thing)");
+    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~20–25 seconds when spoken. HARD LIMIT: at most 65 words across all beats, count them (the free first reel: SHORT but rich, never rushed)")
+    .replace("5–8 BODY beats", "3–4 BODY beats, never more (only the strongest: every one teaches a concrete thing)")
+    .replace("one multiple-choice question (3 options, at most 4)", "one multiple-choice question (exactly 3 options)")
+    .replace("(about 14 words at most: the case and the ask in one sentence)", "(about 9 words at most: the case and the ask in one sentence)")
+    .replace("each option is plain text of at most 8 words", "each option is plain text of at most 4 words")
+    .replace("At most 20 words, only what the document and the plan say", "At most 12 words, only what the document and the plan say");
 }
 
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
@@ -956,7 +963,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   const script: ReelScript = lean
     ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema }))
     : await structured({ ...call, schema: ReelScriptSchema });
-  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : index === 1 ? 6 : input.quick ? 7 : 9 })), language);
+  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : index === 1 ? 5 : input.quick ? 7 : 9 })), language);
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
