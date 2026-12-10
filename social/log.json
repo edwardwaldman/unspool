@@ -587,6 +587,14 @@
      "tiktok": "leEAU2Yzo9Xlda2Xgd8a",
      "instagram": "8nsKjfh7S2pbBMfRFp3V"
     }
+   },
+   {
+    "ad": "rage-science-fair",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
   "no_repeats": {
@@ -14580,6 +14588,13 @@
    "platform": "instagram",
    "decision": "Instagram one-strike spam stop on: one reel held back at 6 h (10 views or fewer) or rejected pauses Instagram and cancels every scheduled Instagram post, until the owner lifts it",
    "why": "owner 2026-12-09: \"If one reel trips the spam stop all\""
+  },
+  {
+   "at": "2026-12-10T00:00:34.123Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added 1 new rage-story short(s) to the library and the Instagram queue: rage-science-fair",
+   "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
   }
  ],
  "breakouts": [
