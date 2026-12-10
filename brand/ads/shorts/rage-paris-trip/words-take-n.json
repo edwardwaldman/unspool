@@ -1,0 +1,307 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 337,
+ "made_at": "2026-12-10T03:11:28+00:00",
+ "text": "You guys chose: save for Paris.\n\nElena saved for two years for the Paris trip.\n\nToday her seat went to the teacher's niece.\n\nMadame Laurent called it a paperwork mistake.\n\nElena still studied every night: she took a picture of her notes, and Unspool turned them into reels and quizzes.\n\nNow Claire is posting from Paris. In Elena's room.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24
+  },
+  {
+   "text": "save",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "for",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "Paris.",
+   "start": 2.2,
+   "end": 2.76
+  },
+  {
+   "text": "Elena",
+   "start": 3.04,
+   "end": 3.36
+  },
+  {
+   "text": "saved",
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "for",
+   "start": 3.88,
+   "end": 4.0
+  },
+  {
+   "text": "two",
+   "start": 4.16,
+   "end": 4.32
+  },
+  {
+   "text": "years",
+   "start": 4.48,
+   "end": 4.8
+  },
+  {
+   "text": "for",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "text": "the",
+   "start": 5.0,
+   "end": 5.04
+  },
+  {
+   "text": "Paris",
+   "start": 5.12,
+   "end": 5.44
+  },
+  {
+   "text": "trip.",
+   "start": 5.52,
+   "end": 6.16
+  },
+  {
+   "text": "Today",
+   "start": 6.4,
+   "end": 6.64
+  },
+  {
+   "text": "her",
+   "start": 6.8,
+   "end": 6.96
+  },
+  {
+   "text": "seat",
+   "start": 7.08,
+   "end": 7.2
+  },
+  {
+   "text": "went",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "to",
+   "start": 7.4,
+   "end": 7.44
+  },
+  {
+   "text": "the",
+   "start": 7.52,
+   "end": 7.6
+  },
+  {
+   "text": "teacher's",
+   "start": 7.76,
+   "end": 8.0
+  },
+  {
+   "text": "niece.",
+   "start": 8.08,
+   "end": 8.88
+  },
+  {
+   "text": "Madame",
+   "start": 8.96,
+   "end": 9.2
+  },
+  {
+   "text": "Laurent",
+   "start": 9.24,
+   "end": 9.6
+  },
+  {
+   "text": "called",
+   "start": 9.72,
+   "end": 9.84
+  },
+  {
+   "text": "it",
+   "start": 9.92,
+   "end": 10.0
+  },
+  {
+   "text": "a",
+   "start": 10.08,
+   "end": 10.16
+  },
+  {
+   "text": "paperwork",
+   "start": 10.36,
+   "end": 10.72
+  },
+  {
+   "text": "mistake.",
+   "start": 10.8,
+   "end": 11.76
+  },
+  {
+   "text": "Elena",
+   "start": 11.8,
+   "end": 12.16
+  },
+  {
+   "text": "still",
+   "start": 12.24,
+   "end": 12.48
+  },
+  {
+   "text": "studied",
+   "start": 12.56,
+   "end": 13.04
+  },
+  {
+   "text": "every",
+   "start": 13.2,
+   "end": 13.36
+  },
+  {
+   "text": "night:",
+   "start": 13.44,
+   "end": 14.0
+  },
+  {
+   "text": "she",
+   "start": 14.08,
+   "end": 14.16
+  },
+  {
+   "text": "took",
+   "start": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "a",
+   "start": 14.4,
+   "end": 14.48
+  },
+  {
+   "text": "picture",
+   "start": 14.64,
+   "end": 14.8
+  },
+  {
+   "text": "of",
+   "start": 14.84,
+   "end": 14.88
+  },
+  {
+   "text": "her",
+   "start": 14.96,
+   "end": 15.04
+  },
+  {
+   "text": "notes,",
+   "start": 15.12,
+   "end": 15.6
+  },
+  {
+   "text": "and",
+   "start": 15.72,
+   "end": 15.84
+  },
+  {
+   "text": "Unspool",
+   "start": 15.92,
+   "end": 16.48
+  },
+  {
+   "text": "turned",
+   "start": 16.56,
+   "end": 16.72
+  },
+  {
+   "text": "them",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "into",
+   "start": 17.0,
+   "end": 17.12
+  },
+  {
+   "text": "reels",
+   "start": 17.2,
+   "end": 17.52
+  },
+  {
+   "text": "and",
+   "start": 17.6,
+   "end": 17.68
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.72,
+   "end": 18.56
+  },
+  {
+   "text": "Now",
+   "start": 18.64,
+   "end": 18.96
+  },
+  {
+   "text": "Claire",
+   "start": 19.2,
+   "end": 19.52
+  },
+  {
+   "text": "is",
+   "start": 19.6,
+   "end": 19.68
+  },
+  {
+   "text": "posting",
+   "start": 19.88,
+   "end": 20.08
+  },
+  {
+   "text": "from",
+   "start": 20.16,
+   "end": 20.24
+  },
+  {
+   "text": "Paris.",
+   "start": 20.32,
+   "end": 21.36
+  },
+  {
+   "text": "In",
+   "start": 21.44,
+   "end": 21.52
+  },
+  {
+   "text": "Elena's",
+   "start": 21.56,
+   "end": 22.0
+  },
+  {
+   "text": "room.",
+   "start": 22.16,
+   "end": 22.64
+  }
+ ]
+}
