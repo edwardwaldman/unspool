@@ -1,0 +1,332 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 338,
+ "made_at": "2026-12-10T04:39:26+00:00",
+ "text": "You guys chose: pay in cash.\n\nI handed Mrs. Grant ninety dollars for the trip. In cash.\n\nFriday, my name wasn't on the bus list.\n\nShe said I never paid. Everyone left without me.\n\nI spent the day in the library: I took a picture of my notes. Unspool turned them into reels and quizzes.\n\nMonday, Owen found my envelope. In her desk drawer.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.6,
+   "end": 0.96
+  },
+  {
+   "text": "pay",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "in",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "cash.",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "text": "I",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "text": "handed",
+   "start": 2.8,
+   "end": 3.04
+  },
+  {
+   "text": "Mrs.",
+   "start": 3.16,
+   "end": 3.36
+  },
+  {
+   "text": "Grant",
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "ninety",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "dollars",
+   "start": 4.24,
+   "end": 4.64
+  },
+  {
+   "text": "for",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "text": "the",
+   "start": 4.84,
+   "end": 4.88
+  },
+  {
+   "text": "trip.",
+   "start": 4.96,
+   "end": 5.48
+  },
+  {
+   "text": "In",
+   "start": 5.68,
+   "end": 5.76
+  },
+  {
+   "text": "cash.",
+   "start": 5.84,
+   "end": 6.4
+  },
+  {
+   "text": "Friday,",
+   "start": 6.8,
+   "end": 7.6
+  },
+  {
+   "text": "my",
+   "start": 7.68,
+   "end": 7.84
+  },
+  {
+   "text": "name",
+   "start": 7.96,
+   "end": 8.08
+  },
+  {
+   "text": "wasn't",
+   "start": 8.16,
+   "end": 8.32
+  },
+  {
+   "text": "on",
+   "start": 8.36,
+   "end": 8.4
+  },
+  {
+   "text": "the",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "bus",
+   "start": 8.64,
+   "end": 8.88
+  },
+  {
+   "text": "list.",
+   "start": 8.96,
+   "end": 9.44
+  },
+  {
+   "text": "She",
+   "start": 9.6,
+   "end": 9.76
+  },
+  {
+   "text": "said",
+   "start": 9.84,
+   "end": 9.92
+  },
+  {
+   "text": "I",
+   "start": 9.96,
+   "end": 10.0
+  },
+  {
+   "text": "never",
+   "start": 10.08,
+   "end": 10.24
+  },
+  {
+   "text": "paid.",
+   "start": 10.4,
+   "end": 10.88
+  },
+  {
+   "text": "Everyone",
+   "start": 11.28,
+   "end": 11.6
+  },
+  {
+   "text": "left",
+   "start": 11.68,
+   "end": 11.92
+  },
+  {
+   "text": "without",
+   "start": 12.12,
+   "end": 12.32
+  },
+  {
+   "text": "me.",
+   "start": 12.44,
+   "end": 12.84
+  },
+  {
+   "text": "I",
+   "start": 13.12,
+   "end": 13.2
+  },
+  {
+   "text": "spent",
+   "start": 13.32,
+   "end": 13.44
+  },
+  {
+   "text": "the",
+   "start": 13.48,
+   "end": 13.52
+  },
+  {
+   "text": "day",
+   "start": 13.6,
+   "end": 13.76
+  },
+  {
+   "text": "in",
+   "start": 13.8,
+   "end": 13.84
+  },
+  {
+   "text": "the",
+   "start": 13.88,
+   "end": 13.92
+  },
+  {
+   "text": "library:",
+   "start": 14.0,
+   "end": 14.96
+  },
+  {
+   "text": "I",
+   "start": 15.0,
+   "end": 15.04
+  },
+  {
+   "text": "took",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "a",
+   "start": 15.28,
+   "end": 15.32
+  },
+  {
+   "text": "picture",
+   "start": 15.36,
+   "end": 15.68
+  },
+  {
+   "text": "of",
+   "start": 15.72,
+   "end": 15.76
+  },
+  {
+   "text": "my",
+   "start": 15.84,
+   "end": 15.92
+  },
+  {
+   "text": "notes.",
+   "start": 16.0,
+   "end": 16.6
+  },
+  {
+   "text": "Unspool",
+   "start": 16.8,
+   "end": 17.44
+  },
+  {
+   "text": "turned",
+   "start": 17.52,
+   "end": 17.76
+  },
+  {
+   "text": "them",
+   "start": 17.8,
+   "end": 17.84
+  },
+  {
+   "text": "into",
+   "start": 17.92,
+   "end": 18.16
+  },
+  {
+   "text": "reels",
+   "start": 18.24,
+   "end": 18.64
+  },
+  {
+   "text": "and",
+   "start": 18.72,
+   "end": 18.8
+  },
+  {
+   "text": "quizzes.",
+   "start": 18.88,
+   "end": 19.68
+  },
+  {
+   "text": "Monday,",
+   "start": 19.92,
+   "end": 20.72
+  },
+  {
+   "text": "Owen",
+   "start": 20.8,
+   "end": 21.04
+  },
+  {
+   "text": "found",
+   "start": 21.12,
+   "end": 21.36
+  },
+  {
+   "text": "my",
+   "start": 21.44,
+   "end": 21.52
+  },
+  {
+   "text": "envelope.",
+   "start": 21.6,
+   "end": 22.16
+  },
+  {
+   "text": "In",
+   "start": 22.4,
+   "end": 22.48
+  },
+  {
+   "text": "her",
+   "start": 22.56,
+   "end": 22.64
+  },
+  {
+   "text": "desk",
+   "start": 22.72,
+   "end": 22.96
+  },
+  {
+   "text": "drawer.",
+   "start": 23.16,
+   "end": 23.68
+  }
+ ]
+}
