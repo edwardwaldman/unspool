@@ -130,4 +130,17 @@ bash brand/ads/tools/encode.sh $D rage-cheer-tryouts-part-2
 
 ## Checks
 
-CHECKS_TBD
+On the final file `brand/social/unspool-ad-rage-cheer-tryouts-part-2.mp4`:
+- **File:** 53.47 s, 720x1280, 30 fps (1604 frames), H.264 + AAC, 6,238,083 bytes (ffprobe opens it). Full-frame copy in
+  `brand/social/full-frame/`.
+- **Loudness:** −14.1 LUFS integrated, true peak −2.6 dBFS (no clipping), LRA 2.3 LU (ffmpeg ebur128 on the mp4).
+- **Frames looked at:** 0, 0.5, 1, 2, 3, then every 5 s to 50, plus 36, 38.5, 42.5, 49.5 (the poll) and 53.2 (the sign), and
+  compared with the same frames of The Text Part 5: the same PREVIOUSLY card, captions and pacing, over an unblurred first frame
+  as STORY-RULES asks. Frame 0 has you, Skyler and the squad with faces readable under the card; THE NOTEBOOK. is red as A ticks;
+  the empty notebook lands on "empty"; the snap beat shows the chip, the line, the reels and the quiz; the poll and the sign are
+  clean. Fixed on the way: Coach's office board ("COACH DANA") and the hallway corkboard ("GO EAGLES!") were cut off behind heads
+  and the frame edge, so both are blank now.
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose the notebook. So you grab Skyler's notebook and run to Coach Dana, but the notebook is empty, every page torn out, and Skyler's already there, crying. She's been bullying me, Coach. Coach believes her again. She looks at you like she doesn't even know you. Then Skyler posts a video, "Stay strong, girls." 2,000 comments. Even your own squad, "We stand with Sky." Then Coach checks grades. Your Spanish is a D. You're off the team unless you pass the final. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you get a 94. You're back. Then, in the trash, you find a torn page. Skyler practicing your handwriting, "I quit. I quit. I quit." You show Coach, and Coach just shrugs, "Skyler's my captain now." Then Skyler texts you, "Cute handwriting, BTW." Do you take the page to the principal or show the whole team? [music]"
+  It opens with "you guys chose" and says the snap line: "So every night, you take a picture of your notes, and Unspool turns them
+  into reels and quizzes."
+- **First "But":** 4.93 s ("But the notebook is empty"), inside the 5 s rule.
