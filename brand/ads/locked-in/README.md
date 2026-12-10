@@ -10,8 +10,12 @@ three.js cast from `the-text-part-5`.
 ## The loop
 
 - **Top line:** "pause it when you're / actually **locked in**" ("locked in" in lime).
-- **Meter** under it: yellow "zoned out" → a narrow lime 🔒 zone → orange/red "caught". The pointer jumps to a new random spot every
-  1–2 frames (seeded, so every render is identical). It is in the lime zone on exactly **one** frame.
+- **Meter** under it: yellow "zoned out" → a narrow lime 🔒 zone (0.6125–0.6475 of the bar) → orange/red "caught". **The pointer
+  slides left to right and back** (owner's ask, 2026-12-10): a constant-speed bounce, 5 round trips in the loop (0.64 s per
+  sweep), so the last frame runs straight into the first. It moves ~0.049 of the bar per frame, wider than the zone, so each pass
+  puts at most one frame in the zone; the one frame that would land there on the other 9 passes is nudged to the nearer edge.
+  It is in the lime zone on exactly **one** frame. The state (and the teacher and caption) follows the pointer: yellow = his back
+  is turned, orange = he's turning, red = caught; a new caption each time the colour changes.
 - **Status pill** under the meter (one per frame, coloured by how close the teacher is to catching you).
 - **Classroom** (three.js, over your shoulder): You in the blue hoodie at your desk, three classmates, and the teacher (the same
   low-poly teacher model as Mr. Hale in `the-text-part-5`: grey hair, glasses, purple tie) at the board with **3x + 5 = 20 /
@@ -28,7 +32,7 @@ three.js cast from `the-text-part-5`.
     "QUIZ · 3x + 5 = 20. x = ?" with 3 / **5 ✓** / 15 and "Correct!". Your left hand is gone from the phone (it is in the air).
   - **"unspool.cc"** in the lime chip, with **"take a picture of your notes → reels + quizzes"** under it, and lime frames round
     both panels.
-- **Near misses:** frame 44 "1 frame early 😩" (pointer just left of the zone), frame 46 "1 frame late 💀" (just right of it,
+- **Near misses:** frame 44 "1 frame early 😩" (pointer one step left of the zone, sliding right), frame 46 "1 frame late 💀" (one step right of it,
   teacher: "too late.").
 - No fade or freeze anywhere, so the end runs straight back into the start; people replay it to catch the frame.
 
@@ -65,7 +69,8 @@ three.js cast from `the-text-part-5`.
 `mix.py` makes everything in code (no outside audio, no song, nothing modelled on any track). The loop is exactly 12 beats at
 112.5 bpm, and every sound is added circularly (tails wrap to the start), so the audio loops seamlessly with the picture.
 - a light kick + clap groove, a ticking 16th hat and a plucked A minor → F → C → G bass with soft pads;
-- a tiny tick each time the meter's pointer jumps, pitched by where it lands; a low thud on each caught stretch;
+- a tiny tick each time the sliding pointer turns round at an end or crosses into a new colour, pitched by where it is; a low
+  thud on each caught stretch;
 - a bright chime on the one locked-in frame;
 - nothing on "Unspool" (the bed dips there), the bed ducks under the voice;
 - −14 LUFS with a 4x-oversampled limiter at −3.3 dBFS.

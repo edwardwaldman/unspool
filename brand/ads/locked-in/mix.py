@@ -30,12 +30,15 @@ for b in range(12):
 for i, root in enumerate([45, 41, 48, 43]):
     for s in range(6): add(bed, (i * 3 + s * 0.5) * BEAT, tone(note(root + (12 if s % 3 == 2 else 0)), 0.3, 11, (1, .55, .2)), 0.13)
     for m in [root + 24, root + 27 + (1 if i in (1, 2) else 0), root + 31]: add(bed, i * 3 * BEAT, tone(note(m), 1.4, 2.4, (1, .2), 0.06), 0.022)
-# the meter: a tick every time the pointer jumps, higher the further right it lands; a low thud on each caught stretch
+# the meter: the pointer slides, so a soft tick each time it turns round at an end and each time it crosses into a new
+# colour (higher the further right); a low thud on each caught stretch
 fr = PL["frames"]; FPS = PL["fps"]; WIN = PL["win"]
 for f, x in enumerate(fr):
     prev = fr[f - 1]
     if f == WIN: continue
-    if x["p"] != prev["p"]: add(sfx, f / FPS, tone(900 + 900 * x["p"], 0.035, 90, (1,)), 0.05)
+    nxt = fr[(f + 1) % len(fr)]
+    turned = (x["p"] - prev["p"]) * (nxt["p"] - x["p"]) < 0
+    if turned or x["st"] != prev["st"]: add(sfx, f / FPS, tone(900 + 900 * x["p"], 0.035, 90, (1,)), 0.05)
     if x["st"] == "caught" and prev["st"] != "caught": add(sfx, f / FPS, tone(note(38), 0.12, 30, (1, .5)), 0.18)
 # the one frame: a bright chime (and the lime frame's own tick)
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, WIN / FPS + j * 0.035, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)

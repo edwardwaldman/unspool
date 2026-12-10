@@ -11,6 +11,6 @@ const p = await b.newPage({ viewport: { width: 720, height: 1280 } });
 await p.goto(`http://localhost:${server.address().port}/index.html`); await p.waitForFunction(() => window.ready, null, { timeout: 60000 });
 const out = await p.evaluate(() => ({ fps: 30, dur: window.DUR, win: window.WIN, frames: window.PLAN }));
 fs.writeFileSync(path.join(HERE, "plan.json"), JSON.stringify(out));
-const inZone = out.frames.filter((x) => x.p >= 0.58 && x.p <= 0.68).length;
+const inZone = out.frames.filter((x) => x.p >= 0.6125 && x.p <= 0.6475).length;
 console.log(`plan: ${out.frames.length} frames, win frame ${out.win} (${(out.win / 30).toFixed(3)} s), frames in the lime zone: ${inZone}`);
 await b.close(); server.close();

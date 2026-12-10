@@ -9,7 +9,7 @@ canvas { position: absolute; left: 0; top: 0; }
 <script src="tl.js"></script>
 <script type="module">
 // "Locked In" (locked-in): a pause-it-on-the-frame challenge (a common format), with our own words, look and cast.
-// Top: the challenge line, a meter whose pointer jumps every frame or two, and a status pill. Middle: a low-poly classroom
+// Top: the challenge line, a meter whose pointer slides left to right and back, and a status pill. Middle: a low-poly classroom
 // (our three.js cast: You in the blue hoodie, the teacher at the board with 3x + 5 = 20). Bottom: your phone under the desk,
 // seen from your seat, showing a different random reel on every frame. On exactly ONE frame (WIN, on the word "locked") the
 // pointer sits in the lime zone, the pill says "LOCKED IN ✓", your hand is up with "x = 5!", the board shows x = 5 ✓ and the
@@ -105,7 +105,7 @@ const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0));
 
 // ---------------- layout (px, from the top) ----------------
 const CL = { y: 318, h: 400 }, BAND = { y: 718, h: 100 }, PV = { y: 818, h: 462 };
-const ZA = 0.58, ZB = 0.68;   // the lime "locked in" zone on the meter
+const ZA = 0.6125, ZB = 0.6475;   // the lime "locked in" zone on the meter (narrow: the pointer slides through it)
 
 // ---------------- the plan: a state per frame, seeded so every render is identical ----------------
 let seed = 20261210;
@@ -118,20 +118,33 @@ const CAPS = {
            ["the whole class turned around", "something funny?"], ["you said “wait what” out loud", "x equals…?"], ["email home: loading…", "see me after class."]],
 };
 const REELS_N = 12, PLAN = [];
-{ const last = {}; let f = 0;
-  while (f < NF) {
-    const len = rand() < 0.6 ? 1 : 2, r = rand(), st = r < 0.4 ? "back" : r < 0.65 ? "turn" : "caught";
-    const p = st === "back" ? U(0.04, 0.42) : st === "turn" ? U(0.44, 0.56) : U(0.72, 0.96);
-    let c; do c = Math.floor(rand() * CAPS[st].length); while (c === last[st]); last[st] = c;
-    for (let k = 0; k < len && f < NF; k++, f++) PLAN[f] = { st, p, cap: c };
+// The pointer SLIDES left to right and back (a constant-speed bounce, 5 round trips per loop, so frame 191 runs into frame 0).
+// It moves about 0.049 of the meter per frame and the lime zone is 0.035 wide, so each pass puts at most one frame in the zone.
+// The phase puts frame WIN in the middle of the zone on a rightward pass; on every other pass the one frame that would land in
+// the zone is nudged to the nearer edge (at most ~0.02 of the meter), so the pointer is in the zone on exactly ONE frame.
+{ const LO = 0.03, HI = 0.97, TRIPS = 5, P = NF / TRIPS, MID = (ZA + ZB) / 2;
+  const tri = (s) => { const q = ((s % 1) + 1) % 1; return 1 - Math.abs(2 * q - 1); };
+  const f0 = WIN - P * ((MID - LO) / (HI - LO)) / 2;           // tri rises 0 -> 1 over half a trip
+  const pos = (f) => LO + (HI - LO) * tri((f - f0) / P);
+  const BA = ZA - 0.005, BB = ZB + 0.005;
+  for (let f = 0; f < NF; f++) {
+    let p = pos(f);
+    if (f !== WIN && p >= BA && p <= BB) p = p - BA < BB - p ? BA - 0.003 : BB + 0.003;
+    const st = f === WIN ? "win" : p < 0.43 ? "back" : p < ZA ? "turn" : "caught";
+    PLAN[f] = { st, p };
   }
-  // the one frame, and a near miss on each side of it
-  PLAN[WIN - 1] = { st: "turn", p: 0.565, near: "1 frame early 😩" };
-  PLAN[WIN] = { st: "win", p: (ZA + ZB) / 2 };
-  PLAN[WIN + 1] = { st: "caught", p: 0.705, near: "1 frame late 💀", bubble: "too late." };
+  // a caption per stretch: a new one each time the state changes (never the same one twice in a row for a state)
+  const last = {}; let c = 0;
+  for (let f = 0; f < NF; f++) { const S = PLAN[f].st; if (S === "win") continue;
+    if (f === 0 || PLAN[f - 1].st !== S) { do c = Math.floor(rand() * CAPS[S].length); while (c === last[S] && CAPS[S].length > 1); last[S] = c; }
+    PLAN[f].cap = last[S]; }
+  // the near misses either side of the one frame
+  PLAN[WIN - 1].near = "1 frame early 😩";
+  Object.assign(PLAN[WIN + 1], { near: "1 frame late 💀", bubble: "too late." });
   // a different reel on every frame (and across the loop point)
   let prev = -1; for (let i = 0; i < NF; i++) { let k; do k = Math.floor(rand() * REELS_N); while (k === prev || (i === NF - 1 && k === PLAN[0].reel)); PLAN[i].reel = prev = k; }
-  for (let i = 0; i < NF; i++) if (i !== WIN && PLAN[i].p >= ZA - 0.005 && PLAN[i].p <= ZB + 0.005) throw new Error("pointer in the zone off the win frame");
+  for (let i = 0; i < NF; i++) if (i !== WIN && PLAN[i].p >= BA && PLAN[i].p <= BB) throw new Error("pointer in the zone off the win frame");
+  if (PLAN[WIN].p < ZA || PLAN[WIN].p > ZB) throw new Error("win frame is not in the zone");
 }
 window.PLAN = PLAN;
 
