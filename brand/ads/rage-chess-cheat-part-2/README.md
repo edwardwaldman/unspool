@@ -131,4 +131,20 @@ bash brand/ads/tools/encode.sh $D rage-chess-cheat-part-2
 
 ## Checks
 
-CHECKS_TBD
+On the final file `brand/social/unspool-ad-rage-chess-cheat-part-2.mp4`:
+- **File:** 49.50 s, 720x1280, 30 fps (1485 frames), H.264 + AAC, 5,936,823 bytes (ffprobe opens it). Full-frame copy in
+  `brand/social/full-frame/`.
+- **Loudness:** −14.1 LUFS integrated, true peak −3.1 dBFS (no clipping), LRA 1.5 LU (ffmpeg ebur128 on the mp4).
+- **Frames looked at:** 0, 0.5, 1, 2, 3, then every 5 s to 45, plus 5.5, 26, 27.6, 29.5, 35.5, 37.5, 44.5 (the poll) and 49.2 (the
+  sign), and compared with the same frames of The Text Part 5: the same PREVIOUSLY card, captions and pacing, over an unblurred
+  first frame as STORY-RULES asks. Frame 0 has your face (three-quarter, glasses) and Viktor's readable under the card; A REMATCH.
+  is red as B ticks; the snap beat shows the chip, the line, the reels and the quiz; the poll and the sign are clean. Fixed on the
+  way: frame 0 first showed you from behind (turned to three-quarter), and the club whiteboard's "CHESS CLUB FINAL / WINNER →
+  STATE" and "● LIVE · REMATCH" were cut off behind heads and the frame edge, so the board is blank now (the scene signs and the
+  LIVE chip carry that).
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose a rematch. So you walk up to Victor in front of the whole club and challenge him to a rematch, but he just grins. Fine. Loser quits the club. Saturday, noon. Then the club posts it. Victor versus the excuse kid. 200 people sign up to watch. Even the referee shares it with a laughing face. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Saturday, the club streams it live, and you're winning, up a whole rook. The room goes quiet, but then you see his phone lit up under the table. His cousin in the front row typing, feeding him moves. You tell the referee, and he says, "Quit stalling." 10 moves later, checkmate. You lose, and you're out of the club. Then Victor texts you, "Good game, excuse kid." Do you send the stream to the state chessboard or play him again with no phones?" (scribe spells Viktor "Victor").
+  It opens with "you guys chose" and says the snap line: "So every night, you take a picture of your notes, and Unspool turns them
+  into reels and quizzes."
+- **First "But": 5.996 s**, about 1 s past STORY-RULES' 5 s. The take's first sentence is long ("So you walk up to Viktor, in front
+  of the whole club, and challenge him to a rematch."), its pauses are already cut to 0.1 s, and a take can't be regenerated or
+  rebuilt word by word, so the turn is carried on screen: Viktor's grin cuts in at 5.08 s, inside 5 s.
