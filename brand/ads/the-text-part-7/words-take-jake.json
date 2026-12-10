@@ -1,0 +1,66 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "jake",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 42,
+ "made_at": "2026-12-10T19:34:04+00:00",
+ "text": "Don't look at me. I just shared his notes.",
+ "words": [
+  {
+   "text": "Don't",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "look",
+   "start": 0.32,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "me.",
+   "start": 0.72,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 1.2,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 1.48,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "shared",
+   "start": 1.72,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 1.92,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "notes.",
+   "start": 2.08,
+   "end": 2.8,
+   "type": "word"
+  }
+ ]
+}

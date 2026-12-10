@@ -1,0 +1,972 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 914,
+ "made_at": "2026-12-10T19:34:00+00:00",
+ "text": "So you slip fake notes into Jake's binder. But Jake doesn't just copy them. He sells them. Five dollars a copy. Twenty-eight copies. Even Mia buys one. Friday's quiz: mitosis. The whole class writes your fake answers. Twenty-eight zeros. The lowest quiz average in school history. Then Mr. Hale holds up the page. Your handwriting. Now the whole class hates you. Even Mia won't look at you. So Mr. Hale says: \"Monday, you reteach mitosis to everyone. Or you fail bio.\" So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Monday, you teach it. Every single phase. The retest: everyone passes. Even Mia smiles at you. But Mr. Hale gives the extra credit to Jake: \"For bringing me the mistake.\" And Jake keeps the hundred and forty dollars. Then Jake texts you: \"thanks for the business, partner.\" Do you show the class Jake's sales list... or switch lab partners, to Mia?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "slip",
+   "start": 0.4,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "fake",
+   "start": 0.72,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 1.04,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 1.36,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "Jake's",
+   "start": 1.6,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "binder.",
+   "start": 1.92,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 2.72,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 2.88,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "doesn't",
+   "start": 3.12,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 3.44,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "copy",
+   "start": 3.6,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "them.",
+   "start": 4.0,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "He",
+   "start": 4.48,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "sells",
+   "start": 4.72,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "them.",
+   "start": 5.12,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "Five",
+   "start": 5.68,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "dollars",
+   "start": 6.0,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.32,
+   "end": 6.36,
+   "type": "word"
+  },
+  {
+   "text": "copy.",
+   "start": 6.4,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "Twenty-eight",
+   "start": 7.12,
+   "end": 7.6,
+   "type": "word"
+  },
+  {
+   "text": "copies.",
+   "start": 7.68,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 8.56,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "Mia",
+   "start": 8.8,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "buys",
+   "start": 9.12,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 9.44,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "Friday's",
+   "start": 10.08,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "quiz:",
+   "start": 10.56,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "mitosis.",
+   "start": 11.28,
+   "end": 12.24,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 12.4,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 12.56,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "class",
+   "start": 12.88,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "writes",
+   "start": 13.4,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 13.6,
+   "end": 13.68,
+   "type": "word"
+  },
+  {
+   "text": "fake",
+   "start": 13.8,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "answers.",
+   "start": 14.0,
+   "end": 14.64,
+   "type": "word"
+  },
+  {
+   "text": "Twenty-eight",
+   "start": 14.8,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "zeros.",
+   "start": 15.6,
+   "end": 16.16,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 16.32,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "lowest",
+   "start": 16.56,
+   "end": 16.88,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 16.96,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "average",
+   "start": 17.28,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 17.68,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "school",
+   "start": 17.84,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "history.",
+   "start": 18.24,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 19.12,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 19.44,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "Hale",
+   "start": 19.76,
+   "end": 20.08,
+   "type": "word"
+  },
+  {
+   "text": "holds",
+   "start": 20.16,
+   "end": 20.32,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 20.4,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 20.52,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "page.",
+   "start": 20.64,
+   "end": 21.24,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 21.44,
+   "end": 21.68,
+   "type": "word"
+  },
+  {
+   "text": "handwriting.",
+   "start": 21.76,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "Now",
+   "start": 22.72,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 22.96,
+   "end": 23.04,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 23.12,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "class",
+   "start": 23.36,
+   "end": 23.68,
+   "type": "word"
+  },
+  {
+   "text": "hates",
+   "start": 23.76,
+   "end": 24.08,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 24.16,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 24.56,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "Mia",
+   "start": 24.88,
+   "end": 25.12,
+   "type": "word"
+  },
+  {
+   "text": "won't",
+   "start": 25.16,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
+   "text": "look",
+   "start": 25.36,
+   "end": 25.44,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 25.52,
+   "end": 25.6,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 25.68,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 26.16,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 26.32,
+   "end": 26.48,
+   "type": "word"
+  },
+  {
+   "text": "Hale",
+   "start": 26.56,
+   "end": 26.8,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 26.88,
+   "end": 27.36,
+   "type": "word"
+  },
+  {
+   "text": "\"Monday,",
+   "start": 27.52,
+   "end": 28.04,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 28.16,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "reteach",
+   "start": 28.48,
+   "end": 28.8,
+   "type": "word"
+  },
+  {
+   "text": "mitosis",
+   "start": 28.92,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 29.44,
+   "end": 29.6,
+   "type": "word"
+  },
+  {
+   "text": "everyone.",
+   "start": 29.68,
+   "end": 30.28,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 30.4,
+   "end": 30.64,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 30.88,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "fail",
+   "start": 31.12,
+   "end": 31.36,
+   "type": "word"
+  },
+  {
+   "text": "bio.\"",
+   "start": 31.44,
+   "end": 32.16,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 32.24,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 32.4,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 32.64,
+   "end": 32.96,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 33.04,
+   "end": 33.12,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 33.2,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 33.32,
+   "end": 33.36,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 33.44,
+   "end": 33.68,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 33.72,
+   "end": 33.76,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 33.84,
+   "end": 33.92,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 34.0,
+   "end": 34.4,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 34.48,
+   "end": 34.56,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 34.64,
+   "end": 35.12,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 35.24,
+   "end": 35.4,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 35.44,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 35.6,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 35.84,
+   "end": 36.16,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 36.24,
+   "end": 36.32,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 36.4,
+   "end": 37.04,
+   "type": "word"
+  },
+  {
+   "text": "Monday,",
+   "start": 37.2,
+   "end": 37.76,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 37.84,
+   "end": 37.92,
+   "type": "word"
+  },
+  {
+   "text": "teach",
+   "start": 37.96,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 38.24,
+   "end": 38.64,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 38.8,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "single",
+   "start": 39.12,
+   "end": 39.36,
+   "type": "word"
+  },
+  {
+   "text": "phase.",
+   "start": 39.52,
+   "end": 40.08,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 40.24,
+   "end": 40.32,
+   "type": "word"
+  },
+  {
+   "text": "retest:",
+   "start": 40.4,
+   "end": 41.2,
+   "type": "word"
+  },
+  {
+   "text": "everyone",
+   "start": 41.4,
+   "end": 41.6,
+   "type": "word"
+  },
+  {
+   "text": "passes.",
+   "start": 41.68,
+   "end": 42.36,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 42.48,
+   "end": 42.72,
+   "type": "word"
+  },
+  {
+   "text": "Mia",
+   "start": 42.8,
+   "end": 43.04,
+   "type": "word"
+  },
+  {
+   "text": "smiles",
+   "start": 43.12,
+   "end": 43.36,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 43.44,
+   "end": 43.52,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 43.6,
+   "end": 44.0,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 44.04,
+   "end": 44.08,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 44.12,
+   "end": 44.32,
+   "type": "word"
+  },
+  {
+   "text": "Hale",
+   "start": 44.48,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 44.8,
+   "end": 44.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 45.0,
+   "end": 45.04,
+   "type": "word"
+  },
+  {
+   "text": "extra",
+   "start": 45.12,
+   "end": 45.36,
+   "type": "word"
+  },
+  {
+   "text": "credit",
+   "start": 45.44,
+   "end": 45.68,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 45.72,
+   "end": 45.76,
+   "type": "word"
+  },
+  {
+   "text": "Jake:",
+   "start": 45.92,
+   "end": 46.4,
+   "type": "word"
+  },
+  {
+   "text": "\"For",
+   "start": 46.48,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "bringing",
+   "start": 46.64,
+   "end": 46.88,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 46.96,
+   "end": 47.04,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 47.08,
+   "end": 47.12,
+   "type": "word"
+  },
+  {
+   "text": "mistake.\"",
+   "start": 47.28,
+   "end": 47.92,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 47.96,
+   "end": 48.0,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 48.16,
+   "end": 48.4,
+   "type": "word"
+  },
+  {
+   "text": "keeps",
+   "start": 48.48,
+   "end": 48.72,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 48.8,
+   "end": 48.84,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 48.88,
+   "end": 49.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 49.2,
+   "end": 49.28,
+   "type": "word"
+  },
+  {
+   "text": "forty",
+   "start": 49.36,
+   "end": 49.52,
+   "type": "word"
+  },
+  {
+   "text": "dollars.",
+   "start": 49.6,
+   "end": 50.32,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 50.4,
+   "end": 50.48,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 50.56,
+   "end": 50.8,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 50.96,
+   "end": 51.12,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 51.2,
+   "end": 51.6,
+   "type": "word"
+  },
+  {
+   "text": "\"thanks",
+   "start": 51.653,
+   "end": 51.76,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 51.84,
+   "end": 51.92,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 51.96,
+   "end": 52.0,
+   "type": "word"
+  },
+  {
+   "text": "business,",
+   "start": 52.2,
+   "end": 52.44,
+   "type": "word"
+  },
+  {
+   "text": "partner.\"",
+   "start": 52.48,
+   "end": 53.2,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 53.24,
+   "end": 53.28,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 53.36,
+   "end": 53.44,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 53.52,
+   "end": 53.6,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 53.68,
+   "end": 53.76,
+   "type": "word"
+  },
+  {
+   "text": "class",
+   "start": 53.92,
+   "end": 54.08,
+   "type": "word"
+  },
+  {
+   "text": "Jake's",
+   "start": 54.16,
+   "end": 54.48,
+   "type": "word"
+  },
+  {
+   "text": "sales",
+   "start": 54.64,
+   "end": 54.8,
+   "type": "word"
+  },
+  {
+   "text": "list...",
+   "start": 54.88,
+   "end": 55.6,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 55.76,
+   "end": 55.92,
+   "type": "word"
+  },
+  {
+   "text": "switch",
+   "start": 56.16,
+   "end": 56.4,
+   "type": "word"
+  },
+  {
+   "text": "lab",
+   "start": 56.48,
+   "end": 56.72,
+   "type": "word"
+  },
+  {
+   "text": "partners,",
+   "start": 56.96,
+   "end": 57.44,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 57.52,
+   "end": 57.6,
+   "type": "word"
+  },
+  {
+   "text": "Mia?",
+   "start": 57.64,
+   "end": 58.24,
+   "type": "word"
+  }
+ ]
+}
