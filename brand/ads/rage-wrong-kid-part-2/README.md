@@ -34,7 +34,7 @@ same captions, cards and Unspool beat, with the shorts engine's `blocky` people 
 - Classmates and your lab partner (background extras).
 
 **Props:** the wall camera with its red ● REC light; the office security screen ("FILE DELETED · deleted by: student aide · B.
-(#12)"); the aide badge; the CHEAT SHEET ELI locker sign; the RETAKE card; your bio notes; the retake (98); the DISCIPLINE
+(#12)"); the CHEAT SHEET ELI locker sign; the RETAKE card; your bio notes; the retake (98); the DISCIPLINE
 REFERRAL; the STUDENT OF THE MONTH board with BRANDON ⭐; Brandon's text.
 
 **Sets:** BIO · ROOM 114, THE OFFICE, LUNCH (the cafeteria), the hallway with the lockers, your room at night. Scene signs: BIO ·
@@ -75,7 +75,7 @@ D."); you didn't need it; Brandon got the A and you got suspended. Here the same
 | 5.00 | Mr. Dorsey shrugs | But he says it's been broken for weeks. |
 | 6.98 | the camera, close: ● REC, the red light on | Then you see it: the red light is on. |
 | 9.07 | THE OFFICE: the security screen, FILE DELETED, then "deleted by: student aide · B. (#12)" | The office pulls the footage… Brandon. |
-| 14.23 | STUDENT AIDE: Brandon at the office desk, badge on (BRANDON label) | Brandon (14.35): "Oops. My finger slipped." |
+| 14.23 | STUDENT AIDE: Brandon at the office desk (BRANDON label) | Brandon (14.35): "Oops. My finger slipped." |
 | 16.50 | LUNCH: the cafeteria whispers and points | By lunch, the whole school knows: "Eli's a cheater." |
 | 19.44 | the CHEAT SHEET ELI sign on your locker | Someone tapes a sign to your locker… |
 | 22.37 | LAB PARTNER: your partner walks away from you | Even your lab partner moves seats. |
@@ -131,4 +131,20 @@ bash brand/ads/tools/encode.sh $D rage-wrong-kid-part-2
 
 ## Checks
 
-CHECKS_TBD
+On the final file `brand/social/unspool-ad-rage-wrong-kid-part-2.mp4`:
+- **File:** 49.87 s, 720x1280, 30 fps (1496 frames), H.264 + AAC, 6,345,608 bytes (ffprobe opens it). Full-frame copy in
+  `brand/social/full-frame/`.
+- **Loudness:** −14.1 LUFS integrated, true peak −2.8 dBFS (no clipping), LRA 1.7 LU (ffmpeg ebur128 on the mp4).
+- **Frames looked at:** 0, 0.5, 1, 2, 3, then every 5 s to 45, plus 4, 6, 14.8, 23, 24.8, 33.8, 36.5, 39.5, 44.5 (the poll) and
+  49.6 (the sign), and compared with the same frames of The Text Part 5: the same PREVIOUSLY card, captions and pacing, over an
+  unblurred first frame as STORY-RULES asks. Frame 0 has your face and Mr. Dorsey's readable under the card; CHECK THE CAMERA. is
+  red as B ticks; the red light and the deleted footage land on their words; the snap beat shows the chip, the line, the reels and
+  the quiz; the poll and the sign are clean. Fixed on the way: the lab-partner shot was recomposed (the first camera showed an
+  empty wall), the bio whiteboard's "BIO TEST / NO PHONES · NO NOTES" and "RETAKE" were cut off behind heads and captions (blank
+  now), the student-of-the-month board was reframed so BRANDON ⭐ reads, more students fill the lunch shot, and your notes (not an
+  "A+" paper) are in your hand on the poll.
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose check the camera. So you walk into Mr. Dorsey's room and ask him to check the camera, but he says it's been broken for weeks. Then you see it, the red light is on. The office pulls the footage. That day is gone, deleted by the student aide, Brandon. Oops, my finger slipped. By lunch, the whole school knows. Eli's a cheater. Someone tapes a sign to your locker, "Cheat sheet Eli." Even your lab partner moves seats. But Mr. Dorsey gives you one chance, retake the bio test alone Friday. So every night, you take a picture of your notes and Unspool turns them into reels and quizzes. Friday, you retake it, 98. But Mr. Dorsey still writes you up. Nobody gets a 98. And Brandon, student of the month. Then Brandon texts you, "Nice try with the camera, LOL." Do you show the principal your notes or find out who else Brandon framed?"
+  It opens with "you guys chose" and says the snap line: "So every night, you take a picture of your notes and Unspool turns them
+  into reels and quizzes."
+- **First "But":** 5.06 s ("But he says it's been broken for weeks"), right at STORY-RULES' 5 s (the take's first sentence is long;
+  its pauses are cut to the minimum); Mr. Dorsey's shrug cuts in at 5.00 s.
