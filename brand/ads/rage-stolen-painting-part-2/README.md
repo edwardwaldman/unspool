@@ -127,4 +127,17 @@ bash brand/ads/tools/encode.sh $D rage-stolen-painting-part-2
 
 ## Checks
 
-CHECKS_TBD
+On the final file `brand/social/unspool-ad-rage-stolen-painting-part-2.mp4`:
+- **File:** 49.30 s, 720x1280, 30 fps (1479 frames), H.264 + AAC, 5,678,004 bytes (ffprobe opens it). Full-frame copy in
+  `brand/social/full-frame/`.
+- **Loudness:** −14.2 LUFS integrated, true peak −2.0 dBFS (no clipping), LRA 2.0 LU (ffmpeg ebur128 on the mp4).
+- **Frames looked at:** 0, 0.5, 1, 2, 3, then every 5 s to 45, 27.4 (the quiz), 44.5 (the poll) and 49.0 (the sign), and compared
+  with the same frames of The Text Part 5: the same PREVIOUSLY card, captions and pacing, over an unblurred first frame as
+  STORY-RULES asks. Frame 0 has both faces readable under the card; DUMP HIM. is red as B ticks; the snap beat shows the chip, the
+  line, the reels and the quiz; the poll and the sign are clean. Fixed on the way: the party screen's "48K LIKES" peeked between
+  heads behind the captions in the laugh and Noah shots (now blank there), Part 1's characters were moved so frame 0 shows both
+  faces, and the Starry Night reel was corrected to a true line ("the view from his window").
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose dump him. So you walk up to Noah and say, "We're done." But he just laughs. Nobody even knows your name. That night, he posts, "Had to cut off a jealous ex." 40,000 likes. Even your art teacher likes it. Then Rhodes Art Institute shares his wave painting, your wave, with his name on it. So you start a better one, bigger, brighter, all yours. But Rhodes wants it by Friday, and you still have an art history exam. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you hand in the painting and ace the exam, 96. But Monday, Rhodes posts its scholarship winner, Noah, with a sunset painting, your sunset, from your sketchbook, the one that went missing the night you dumped him. Then Noah texts you, "Thanks for the portfolio, babe." Do you send Rhodes your sketchbook or call him out at the award show?"
+  It opens with "you guys chose" and says the snap line: "So every night, you take a picture of your notes, and Unspool turns them
+  into reels and quizzes."
+- **First "But":** 4.56 s ("But he just laughs."), inside the 5 s rule.
