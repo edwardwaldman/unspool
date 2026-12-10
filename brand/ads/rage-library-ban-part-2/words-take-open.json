@@ -1,0 +1,48 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "open",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 30,
+ "made_at": "2026-12-10T13:07:49+00:00",
+ "text": "You guys chose: empty her bag.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24,
+   "type": "word"
+  },
+  {
+   "text": "empty",
+   "start": 1.44,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 1.88,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "bag.",
+   "start": 2.24,
+   "end": 2.72,
+   "type": "word"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "brielle",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 52,
+ "made_at": "2026-12-10T13:07:27+00:00",
+ "text": "She's just jealous. She didn't even get forty votes.",
+ "words": [
+  {
+   "text": "She's",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 0.44,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "jealous.",
+   "start": 0.64,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 1.6,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "didn't",
+   "start": 1.76,
+   "end": 1.96,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 2.0,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 2.24,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "forty",
+   "start": 2.56,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "votes.",
+   "start": 2.96,
+   "end": 3.68,
+   "type": "word"
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 838,
+ "made_at": "2026-12-10T13:06:53+00:00",
+ "text": "So you walk up to Noah and say: \"We're done.\" But he just laughs. That night, he posts: \"had to cut off a jealous ex.\" Forty thousand likes. Even your art teacher likes it. Then Rhodes Art Institute shares his wave painting. Your wave. With his name on it. So you start a better one: bigger, brighter, all yours. But Rhodes wants it by Friday, and you still have an art history exam. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you hand in the painting, and ace the exam. Ninety-six. But Monday, Rhodes posts its scholarship winner. Noah. With a sunset painting. Your sunset, from your sketchbook. The one that went missing the night you dumped him. Then Noah texts you: \"thanks for the portfolio, babe.\" Do you send Rhodes your sketchbook... or call him out at the award show?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "walk",
+   "start": 0.4,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 0.56,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 0.72,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "Noah",
+   "start": 0.88,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.2,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "say:",
+   "start": 1.36,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "\"We're",
+   "start": 2.0,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "done.\"",
+   "start": 2.4,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 2.96,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 3.12,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 3.28,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "laughs.",
+   "start": 3.44,
+   "end": 4.12,
+   "type": "word"
+  },
+  {
+   "text": "That",
+   "start": 4.32,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 4.68,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 5.04,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "posts:",
+   "start": 5.36,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "\"had",
+   "start": 6.0,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 6.24,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "cut",
+   "start": 6.4,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "off",
+   "start": 6.56,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.68,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "jealous",
+   "start": 6.88,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "ex.\"",
+   "start": 7.28,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "Forty",
+   "start": 8.08,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 8.64,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "likes.",
+   "start": 9.12,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 9.84,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 10.08,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "art",
+   "start": 10.36,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "teacher",
+   "start": 10.64,
+   "end": 10.8,
+   "type": "word"
+  },
+  {
+   "text": "likes",
+   "start": 10.92,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 11.12,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 11.68,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "Rhodes",
+   "start": 12.16,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
+   "text": "Art",
+   "start": 12.56,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "Institute",
+   "start": 12.72,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "shares",
+   "start": 13.28,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 13.6,
+   "end": 13.68,
+   "type": "word"
+  },
+  {
+   "text": "wave",
+   "start": 13.84,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "painting.",
+   "start": 14.24,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 15.04,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "wave.",
+   "start": 15.36,
+   "end": 15.88,
+   "type": "word"
+  },
+  {
+   "text": "With",
+   "start": 16.0,
+   "end": 16.08,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 16.24,
+   "end": 16.48,
+   "type": "word"
+  },
+  {
+   "text": "name",
+   "start": 16.56,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 16.8,
+   "end": 16.88,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 16.96,
+   "end": 17.12,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 17.44,
+   "end": 17.52,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 17.6,
+   "end": 17.68,
+   "type": "word"
+  },
+  {
+   "text": "start",
+   "start": 17.8,
+   "end": 17.92,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 17.947,
+   "end": 17.973,
+   "type": "word"
+  },
+  {
+   "text": "better",
+   "start": 18.0,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "one:",
+   "start": 18.24,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "bigger,",
+   "start": 18.88,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "brighter,",
+   "start": 19.56,
+   "end": 20.08,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 20.2,
+   "end": 20.32,
+   "type": "word"
+  },
+  {
+   "text": "yours.",
+   "start": 20.4,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 21.12,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "Rhodes",
+   "start": 21.28,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "wants",
+   "start": 21.6,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 21.8,
+   "end": 21.84,
+   "type": "word"
+  },
+  {
+   "text": "by",
+   "start": 21.92,
+   "end": 22.0,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 22.08,
+   "end": 22.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 22.68,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 22.8,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 22.96,
+   "end": 23.04,
+   "type": "word"
+  },
+  {
+   "text": "have",
+   "start": 23.12,
+   "end": 23.2,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 23.24,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "art",
+   "start": 23.36,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "history",
+   "start": 23.68,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "exam.",
+   "start": 23.92,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 24.64,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 24.88,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 25.12,
+   "end": 25.44,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 25.48,
+   "end": 25.52,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 25.6,
+   "end": 25.68,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 25.76,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 25.96,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 26.16,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 26.28,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 26.4,
+   "end": 26.8,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 26.84,
+   "end": 26.88,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 26.96,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 27.52,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 27.8,
+   "end": 27.84,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 27.92,
+   "end": 28.08,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 28.16,
+   "end": 28.48,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 28.56,
+   "end": 28.64,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 28.72,
+   "end": 29.4,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 29.6,
+   "end": 30.08,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 30.16,
+   "end": 30.24,
+   "type": "word"
+  },
+  {
+   "text": "hand",
+   "start": 30.32,
+   "end": 30.48,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 30.52,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 30.6,
+   "end": 30.64,
+   "type": "word"
+  },
+  {
+   "text": "painting,",
+   "start": 30.72,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.24,
+   "end": 31.28,
+   "type": "word"
+  },
+  {
+   "text": "ace",
+   "start": 31.44,
+   "end": 31.68,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 31.72,
+   "end": 31.76,
+   "type": "word"
+  },
+  {
+   "text": "exam.",
+   "start": 31.84,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "Ninety-six.",
+   "start": 32.72,
+   "end": 33.64,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 33.84,
+   "end": 33.92,
+   "type": "word"
+  },
+  {
+   "text": "Monday,",
+   "start": 34.0,
+   "end": 34.64,
+   "type": "word"
+  },
+  {
+   "text": "Rhodes",
+   "start": 34.72,
+   "end": 34.96,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 35.04,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "its",
+   "start": 35.44,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "scholarship",
+   "start": 35.6,
+   "end": 36.08,
+   "type": "word"
+  },
+  {
+   "text": "winner.",
+   "start": 36.24,
+   "end": 36.64,
+   "type": "word"
+  },
+  {
+   "text": "Noah.",
+   "start": 36.88,
+   "end": 37.4,
+   "type": "word"
+  },
+  {
+   "text": "With",
+   "start": 37.52,
+   "end": 37.6,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 37.64,
+   "end": 37.68,
+   "type": "word"
+  },
+  {
+   "text": "sunset",
+   "start": 37.76,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "painting.",
+   "start": 38.24,
+   "end": 38.72,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 39.04,
+   "end": 39.28,
+   "type": "word"
+  },
+  {
+   "text": "sunset,",
+   "start": 39.36,
+   "end": 39.92,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 40.04,
+   "end": 40.16,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 40.24,
+   "end": 40.4,
+   "type": "word"
+  },
+  {
+   "text": "sketchbook.",
+   "start": 40.48,
+   "end": 41.12,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 41.36,
+   "end": 41.44,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 41.48,
+   "end": 41.52,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 41.6,
+   "end": 41.68,
+   "type": "word"
+  },
+  {
+   "text": "went",
+   "start": 41.76,
+   "end": 41.84,
+   "type": "word"
+  },
+  {
+   "text": "missing",
+   "start": 41.92,
+   "end": 42.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 42.28,
+   "end": 42.32,
+   "type": "word"
+  },
+  {
+   "text": "night",
+   "start": 42.4,
+   "end": 42.48,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 42.56,
+   "end": 42.64,
+   "type": "word"
+  },
+  {
+   "text": "dumped",
+   "start": 42.72,
+   "end": 42.96,
+   "type": "word"
+  },
+  {
+   "text": "him.",
+   "start": 43.04,
+   "end": 43.2,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 43.6,
+   "end": 43.76,
+   "type": "word"
+  },
+  {
+   "text": "Noah",
+   "start": 43.84,
+   "end": 44.08,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 44.28,
+   "end": 44.48,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 44.52,
+   "end": 44.96,
+   "type": "word"
+  },
+  {
+   "text": "\"thanks",
+   "start": 45.013,
+   "end": 45.12,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 45.2,
+   "end": 45.28,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 45.32,
+   "end": 45.36,
+   "type": "word"
+  },
+  {
+   "text": "portfolio,",
+   "start": 45.64,
+   "end": 45.96,
+   "type": "word"
+  },
+  {
+   "text": "babe.\"",
+   "start": 46.0,
+   "end": 46.32,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 46.72,
+   "end": 46.8,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 46.84,
+   "end": 46.88,
+   "type": "word"
+  },
+  {
+   "text": "send",
+   "start": 47.04,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "Rhodes",
+   "start": 47.32,
+   "end": 47.6,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 47.64,
+   "end": 47.68,
+   "type": "word"
+  },
+  {
+   "text": "sketchbook...",
+   "start": 47.76,
+   "end": 48.72,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 48.76,
+   "end": 48.8,
+   "type": "word"
+  },
+  {
+   "text": "call",
+   "start": 48.88,
+   "end": 49.04,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 49.12,
+   "end": 49.2,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 49.28,
+   "end": 49.36,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 49.4,
+   "end": 49.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 49.48,
+   "end": 49.52,
+   "type": "word"
+  },
+  {
+   "text": "award",
+   "start": 49.6,
+   "end": 49.84,
+   "type": "word"
+  },
+  {
+   "text": "show?",
+   "start": 49.92,
+   "end": 50.48,
+   "type": "word"
+  }
+ ]
+}

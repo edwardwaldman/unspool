@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "chloe",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 24,
+ "made_at": "2026-12-10T13:08:04+00:00",
+ "text": "Told you. She's a thief.",
+ "words": [
+  {
+   "text": "Told",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 0.4,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "She's",
+   "start": 0.96,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 1.2,
+   "end": 1.32,
+   "type": "word"
+  },
+  {
+   "text": "thief.",
+   "start": 1.44,
+   "end": 2.08,
+   "type": "word"
+  }
+ ]
+}

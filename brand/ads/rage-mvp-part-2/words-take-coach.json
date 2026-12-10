@@ -1,0 +1,60 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "coach",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 37,
+ "made_at": "2026-12-10T13:07:48+00:00",
+ "text": "That kid quit on his team. Bench him.",
+ "words": [
+  {
+   "text": "That",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "kid",
+   "start": 0.32,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "quit",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 0.96,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 1.16,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "team.",
+   "start": 1.36,
+   "end": 1.96,
+   "type": "word"
+  },
+  {
+   "text": "Bench",
+   "start": 2.16,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "him.",
+   "start": 2.6,
+   "end": 2.96,
+   "type": "word"
+  }
+ ]
+}
