@@ -147,4 +147,16 @@ bash brand/ads/tools/encode.sh $D rage-fake-screenshot-part-2
 ## Checks
 
 On the final file `brand/social/unspool-ad-rage-fake-screenshot-part-2.mp4`:
-CHECKS_TBD
+- **File:** 53.60 s, 720x1280, 30 fps (1608 frames), H.264 + AAC, 6,829,288 bytes. Full-frame copy 7,804,936 bytes.
+- **Loudness:** −14.1 LUFS integrated, true peak −3.1 dBFS, LRA 2.0 LU (ffmpeg ebur128 on the mp4).
+- **Frames looked at:** 0, 1.5, 3, 5, then every 5 s to 45, 37, 49, 51, 53 (and the rendered frames at 6.7, 8.5, 10, 14, 16, 20.7,
+  23.3, 26.7 s). Frame 0 has both faces readable under the card; DO BOTH. is red as A and B tick; the group chat, the detention
+  slip, the selfie post and the texts are on screen for 1.9-4 s each; the snap beat shows the chip and the line; the poll and the
+  sign are clean; nothing clipped. Compared with The Text Part 5's frame 0 and first 3 s: the same card, captions and pacing,
+  over an unblurred first frame as STORY-RULES asks. Before the render every shot was previewed and fixed: cameras pulled back
+  (the first pass was too tight and cut faces), Kayla's selfie phone moved off her face, the walk turned side-on, Mom's text moved
+  to the daytime hallway.
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose do both. So you post the original to the
+  whole grade and walk it to the principal, but your post vanishes. … So every night, you take a picture of your notes and Unspool
+  turns them into reels and quizzes. … Do you skip the trip or tell Ms. Ruiz everything?" It opens with "you guys chose" and says
+  the snap line.
