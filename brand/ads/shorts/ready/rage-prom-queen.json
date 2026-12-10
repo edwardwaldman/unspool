@@ -3,7 +3,7 @@
   "file": "brand/social/unspool-ad-rage-prom-queen.mp4",
   "family": "rage-prom-queen",
   "title": "Prom Queen",
-  "duration_s": 19.69,
+  "duration_s": 21.87,
   "size": "720x1280",
   "caption_short_form": "she counted the votes herself... and took MY crown 👑😡 the principal saw the real count and did NOTHING. A: Grab the mic and read the count · B: Let her have the night. comment A or B 👇",
   "caption_instagram": "she counted the votes herself... and took MY crown 👑😡 the principal saw the real count and did NOTHING. A: Grab the mic and read the count · B: Let her have the night. comment A or B 👇 take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
@@ -14,7 +14,7 @@
   "series_part": 1,
   "poll": "A: Grab the mic and read the count · B: Let her have the night",
   "voice": "narrated",
-  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-prom-queen: one narrator take (Laura, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit",
+  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-prom-queen: one narrator take (Laura, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit; the opener \"You guys chose: vote for her.\" is one separate take in the same voice (Laura, voice-take-open.mp3), laid before the story take, which was not regenerated",
   "says_snap_line": true,
   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1, rage-prom-queen/scribe.json): \"While she campaigned, I took a picture of my notes and Unspool turned them into reels and quizzes.\", said inside the story, with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen over the snap-a-page beat (viewfinder, shutter flash, reels, a quiz answered right)",
   "topic_tags": [
@@ -24,10 +24,14 @@
     "storytime"
   ],
   "topic_tags_why": "the story's setting and conflict",
-  "elevenlabs_characters": 288,
-  "elevenlabs_characters_why": "one take of the 288-character narrator script; no other takes were made",
+  "elevenlabs_characters": 317,
+  "elevenlabs_characters_why": "one take of the 288-character narrator script, and one take of the 29-character opener line in the same narrator voice; no other takes were made",
   "voice_engine": "elevenlabs",
   "voice_engine_why": "voice made with ElevenLabs (voice-take*.mp3 in brand/ads/shorts/rage-prom-queen)",
   "ai_generated": true,
-  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+  "opens_you_chose": true,
+  "opens_you_chose_line": "You guys chose: vote for her.",
+  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-prom-queen/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD YOU DO?\" A: Vote for her · B: Run against her, A ticked, no vote counts)",
+  "previously_poll": "A: Vote for her · B: Run against her · chosen: A"
 }
