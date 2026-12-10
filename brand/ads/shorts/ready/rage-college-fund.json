@@ -3,7 +3,7 @@
   "file": "brand/social/unspool-ad-rage-college-fund.mp4",
   "family": "rage-college-fund",
   "title": "The College Fund",
-  "duration_s": 18.89,
+  "duration_s": 21.13,
   "size": "720x1280",
   "caption_short_form": "your brother spent your WHOLE college fund on a car... and your parents said yes 😡 A: Hide the letter and move out · B: Tell Grandma everything. comment A or B 👇",
   "caption_instagram": "your brother spent your WHOLE college fund on a car... and your parents said yes 😡 A: Hide the letter and move out · B: Tell Grandma everything. comment A or B 👇 take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
@@ -14,7 +14,7 @@
   "series_part": 1,
   "poll": "A: Hide the letter and move out · B: Tell Grandma everything",
   "voice": "narrated",
-  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-college-fund: one narrator take (Teke, eleven_v4, voice-take-n.mp3) and one take of Max's line (Will, voice-take-max.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit",
+  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-college-fund: one narrator take (Teke, eleven_v4, voice-take-n.mp3) and one take of Max's line (Will, voice-take-max.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit; the opener \"You guys chose: check the account.\" is one separate take in the same voice (Teke, voice-take-open.mp3), laid before the story take, which was not regenerated",
   "says_snap_line": true,
   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1, rage-college-fund/scribe.json): \"You took a picture of your notes, and Unspool turned them into reels and quizzes.\", said inside the story, with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen over the snap-a-page beat (viewfinder, shutter flash, reels, a quiz answered right)",
   "topic_tags": [
@@ -24,10 +24,14 @@
     "storytime"
   ],
   "topic_tags_why": "the story's setting and conflict",
-  "elevenlabs_characters": 280,
-  "elevenlabs_characters_why": "one take of the 248-character narrator script and one take of the 32-character line of Max; no other takes were made",
+  "elevenlabs_characters": 314,
+  "elevenlabs_characters_why": "one take of the 248-character narrator script and one take of the 32-character line of Max, and one take of the 34-character opener line in the same narrator voice; no other takes were made",
   "voice_engine": "elevenlabs",
   "voice_engine_why": "voice made with ElevenLabs (voice-take*.mp3 in brand/ads/shorts/rage-college-fund)",
   "ai_generated": true,
-  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+  "opens_you_chose": true,
+  "opens_you_chose_line": "You guys chose: check the account.",
+  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-college-fund/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD YOU DO?\" A: Check the account · B: Ask your parents, A ticked, no vote counts)",
+  "previously_poll": "A: Check the account · B: Ask your parents · chosen: A"
 }
