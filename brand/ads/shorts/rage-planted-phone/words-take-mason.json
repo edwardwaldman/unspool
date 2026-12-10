@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "mason",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 24,
+ "made_at": "2026-12-10T00:33:46+00:00",
+ "text": "Not mine. Never seen it.",
+ "words": [
+  {
+   "text": "Not",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "mine.",
+   "start": 0.44,
+   "end": 0.84
+  },
+  {
+   "text": "Never",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "text": "seen",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "it.",
+   "start": 1.52,
+   "end": 1.92
+  }
+ ]
+}
