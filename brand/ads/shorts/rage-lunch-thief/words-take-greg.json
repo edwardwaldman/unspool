@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "greg",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T04:11:56+00:00",
+ "text": "Kid's been stealing all summer.",
+ "words": [
+  {
+   "text": "Kid's",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "been",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "text": "stealing",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "text": "all",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "text": "summer.",
+   "start": 1.6,
+   "end": 2.32
+  }
+ ]
+}
