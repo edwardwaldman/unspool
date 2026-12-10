@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "coach",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T00:14:36+00:00",
+ "text": "Derek had the assist. Sit down.",
+ "words": [
+  {
+   "text": "Derek",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "text": "had",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "text": "the",
+   "start": 0.68,
+   "end": 0.72
+  },
+  {
+   "text": "assist.",
+   "start": 0.8,
+   "end": 1.36
+  },
+  {
+   "text": "Sit",
+   "start": 1.92,
+   "end": 2.0
+  },
+  {
+   "text": "down.",
+   "start": 2.08,
+   "end": 2.72
+  }
+ ]
+}
