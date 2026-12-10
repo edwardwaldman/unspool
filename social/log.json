@@ -299,6 +299,26 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "rage-library-ban-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "8YB72booXV7iIWQ1BAMT"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
+    "ad": "rage-mvp-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "Qv2gomBrblpkP5GrMH9L"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
     "ad": "rage-bake-sale-part-2",
     "platforms": [
      "instagram"
@@ -427,7 +447,6 @@
      "youtube"
     ],
     "done": {
-     "instagram": "6BdVAdIRmayl1sShVbpP",
      "facebook": "clT9rMgPHEvzlxGsIFX1"
     },
     "why": "owner 2026-12-09: the wedding cheating story, \"make people even worse\""
@@ -1119,9 +1138,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "52wzHYpHOsGTXih4YA9P"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -13161,9 +13178,11 @@
    "series": "speak-now",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "6BdVAdIRmayl1sShVbpP",
-   "created_at": "2026-12-10T00:08:54.961Z"
+   "created_at": "2026-12-10T00:08:54.961Z",
+   "deleted_at": "2026-12-10T15:13:12.938Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": the 9:30 pm wedding story sat between the 9 and 10 pm follow-up parts; moved to tomorrow, unposted"
   },
   {
    "plan_date": "2026-12-09",
@@ -16758,9 +16777,11 @@
    "series": "rage-class-hamster",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "52wzHYpHOsGTXih4YA9P",
-   "created_at": "2026-12-10T05:38:42.402Z"
+   "created_at": "2026-12-10T05:38:42.402Z",
+   "deleted_at": "2026-12-10T15:12:59.530Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-mvp-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -17619,6 +17640,84 @@
    "status": "scheduled",
    "ayrshare_id": "DSpPXdl1ZtzFj9AcZJo7",
    "created_at": "2026-12-10T15:04:42.794Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "20:00",
+   "scheduled_for": "2026-12-11T01:00:00Z",
+   "video": "rage-mvp-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ddcf7764eb086ce36619d8244c4f847718bb2b00/brand/social/unspool-ad-rage-mvp-part-2.mp4",
+   "caption": "part 2: you showed the scout the tape... it was TRIMMED 😤 then you transferred, aced the final, made starting five, and Coach Harlow got you benched against your old school. A: post the full tape online · B: challenge Derek one on one. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #basketball #sports #high school #storytime",
+   "title": null,
+   "tags": [
+    "basketball",
+    "sports",
+    "high school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-mvp",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Qv2gomBrblpkP5GrMH9L",
+   "created_at": "2026-12-10T15:13:01.252Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "22:00",
+   "scheduled_for": "2026-12-11T03:00:00Z",
+   "video": "rage-library-ban-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/31c1daa6f5652a60d1d7eb56041b20f77f74d8a9/brand/social/unspool-ad-rage-library-ban-part-2.mp4",
+   "caption": "part 2: you made Chloe empty her bag... and the torn pages were in YOURS 😤 banned, your best friend shared it, you got a 98 and your teacher gave you a ZERO. A: get the library's camera footage · B: retake the test in front of everyone. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #library #school #friendship #storytime",
+   "title": null,
+   "tags": [
+    "library",
+    "school",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-library-ban",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "8YB72booXV7iIWQ1BAMT",
+   "created_at": "2026-12-10T15:13:15.481Z"
   }
  ],
  "comments": {
@@ -18261,26 +18360,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T14:10:49.525Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-08T14:11:11.240Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-08T14:11:13.929Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-08T14:11:23.921Z",
-   "command": "status"
-  },
-  {
-   "at": "2026-12-08T16:36:13.841Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-08T16:40:51.842Z",
    "command": "status"
@@ -19059,6 +19138,26 @@
   },
   {
    "at": "2026-12-10T15:04:40.839Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T15:12:59.048Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T15:12:59.670Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T15:13:02.617Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T15:13:12.357Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T15:13:13.217Z",
    "command": "plan"
   }
  ],
@@ -21525,6 +21624,18 @@
    "kind": "post",
    "decision": "cancelled instagram rage-game-night at 2026-12-11T04:00:00Z",
    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-bake-sale-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T15:12:59.530Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-class-hamster at 2026-12-11T01:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-mvp-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T15:13:12.938Z",
+   "kind": "post",
+   "decision": "cancelled instagram speak-now-part-1 at 2026-12-11T02:30:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": the 9:30 pm wedding story sat between the 9 and 10 pm follow-up parts; moved to tomorrow, unposted"
   }
  ],
  "breakouts": [
