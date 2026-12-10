@@ -13419,7 +13419,32 @@
    "posted_at": "2026-12-10T02:20:00Z",
    "social_id": "17980221639220622",
    "url": "https://www.instagram.com/reel/DgwEdevp1Pc/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T09:38:00.989Z",
+     "age_h": 7.3,
+     "metrics": {
+      "views": 5895,
+      "watch": 5.847,
+      "avg_watch_s": 5.847,
+      "likes": 23,
+      "comments": 31,
+      "shares": 0,
+      "saves": 5,
+      "reach": 4409
+     },
+     "score": 1.661,
+     "ratios": {
+      "views": 2.89,
+      "watch": 0.64,
+      "likes": 0.83,
+      "comments": 3.18,
+      "shares": 0,
+      "saves": 0.98
+     },
+     "baseline": "rolling: our last 19 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-09",
@@ -13462,7 +13487,32 @@
    "posted_at": "2026-12-10T02:40:00Z",
    "social_id": "17951751534071851",
    "url": "https://www.instagram.com/reel/DgwGwXTPGi3/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T09:38:01.809Z",
+     "age_h": 7,
+     "metrics": {
+      "views": 5284,
+      "watch": 4.53,
+      "avg_watch_s": 4.53,
+      "likes": 15,
+      "comments": 5,
+      "shares": 0,
+      "saves": 2,
+      "reach": 4133
+     },
+     "score": 1.135,
+     "ratios": {
+      "views": 2.59,
+      "watch": 0.49,
+      "likes": 0.54,
+      "comments": 0.51,
+      "shares": 0,
+      "saves": 0.39
+     },
+     "baseline": "rolling: our last 19 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-09",
@@ -13505,7 +13555,32 @@
    "posted_at": "2026-12-10T03:00:00Z",
    "social_id": "17868126228692076",
    "url": "https://www.instagram.com/reel/DgwJByAqV-_/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T09:38:02.668Z",
+     "age_h": 6.6,
+     "metrics": {
+      "views": 5201,
+      "watch": 4.945,
+      "avg_watch_s": 4.945,
+      "likes": 15,
+      "comments": 11,
+      "shares": 1,
+      "saves": 1,
+      "reach": 4243
+     },
+     "score": 1.246,
+     "ratios": {
+      "views": 2.55,
+      "watch": 0.54,
+      "likes": 0.54,
+      "comments": 1.13,
+      "shares": 0.61,
+      "saves": 0.2
+     },
+     "baseline": "rolling: our last 19 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-09",
@@ -13713,7 +13788,32 @@
    "posted_at": "2026-12-10T02:00:00Z",
    "social_id": "18476572984140879",
    "url": "https://www.instagram.com/reel/DgwCUnmh-R7/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T09:38:03.668Z",
+     "age_h": 7.6,
+     "metrics": {
+      "views": 12619,
+      "watch": 31.197,
+      "avg_watch_s": 31.197,
+      "likes": 282,
+      "comments": 90,
+      "shares": 9,
+      "saves": 45,
+      "reach": 7229
+     },
+     "score": 4.642,
+     "ratios": {
+      "views": 5,
+      "watch": 3.39,
+      "likes": 5,
+      "comments": 5,
+      "shares": 5,
+      "saves": 5
+     },
+     "baseline": "rolling: our last 19 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -13922,7 +14022,32 @@
    "posted_at": "2026-12-10T03:20:00Z",
    "social_id": "17870017266695274",
    "url": "https://www.instagram.com/reel/DgwLW7NJT0n/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T09:38:04.807Z",
+     "age_h": 6.3,
+     "metrics": {
+      "views": 4660,
+      "watch": 4.231,
+      "avg_watch_s": 4.231,
+      "likes": 15,
+      "comments": 10,
+      "shares": 0,
+      "saves": 1,
+      "reach": 3708
+     },
+     "score": 1.061,
+     "ratios": {
+      "views": 2.29,
+      "watch": 0.46,
+      "likes": 0.54,
+      "comments": 1.03,
+      "shares": 0,
+      "saves": 0.2
+     },
+     "baseline": "rolling: our last 19 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-09",
@@ -14371,9 +14496,13 @@
    "series": "rage-dance-solo",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "nX9lT4GMWbfKXi6tYy26",
-   "created_at": "2026-12-10T03:27:35.199Z"
+   "created_at": "2026-12-10T03:27:35.199Z",
+   "posted_at": "2026-12-10T08:30:00Z",
+   "social_id": "18654304639020099",
+   "url": "https://www.instagram.com/reel/DgwuwAKtsq9/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -16484,6 +16613,25 @@
    "status": "scheduled",
    "ayrshare_id": "lAnxO60A0vneWRiF9bsJ",
    "created_at": "2026-12-10T05:38:50.643Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "facebook",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-11T03:30:00Z",
+   "video": "rage-science-fair",
+   "variant_id": null,
+   "format": "story-series",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ce2342f2f980a9f5471a6e80b2c5e6cc4c5a6d64/brand/social/unspool-ad-rage-science-fair.mp4",
+   "caption": "he peeled MY name off MY project... and won first place with it 😡 the judges laughed at me. A: Grab the mic and expose him · B: Report it to the principal. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#school #science fair #chemistry #storytime",
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": null,
+   "ayrshare_id": "M063hyTFcSQegb4UyGce",
+   "status": "scheduled",
+   "created_at": "2026-12-10T08:39:57Z",
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
   }
  ],
  "comments": {
@@ -17100,14 +17248,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-07T05:13:12.875Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-07T06:01:02.558Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-07T06:02:06.314Z",
    "command": "sync"
@@ -17898,6 +18038,14 @@
   },
   {
    "at": "2026-12-10T07:38:27.899Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-10T09:37:59.063Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-10T09:38:00.091Z",
    "command": "collect"
   }
  ],
@@ -20065,6 +20213,12 @@
    "platform": "instagram",
    "decision": "added 3 new rage-story short(s) to the library and the Instagram queue: rage-dance-dj, rage-lost-earbuds, rage-stolen-bike",
    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
+  },
+  {
+   "at": "2026-12-10T09:37:59.767Z",
+   "kind": "post",
+   "decision": "added 1 post(s) found on Ayrshare but missing from the log: facebook 2026-12-10 22:30 rage-science-fair",
+   "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
   }
  ],
  "breakouts": [
@@ -20198,6 +20352,20 @@
    "checkpoint": "6h",
    "score": 1.625,
    "views_ratio": 3.92,
+   "pushed": [
+    "facebook"
+   ]
+  },
+  {
+   "at": "2026-12-10T09:38:03.668Z",
+   "ad": "the-text-part-5",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "tpm8RfxMrpsqsJGE81GH",
+   "url": "https://www.instagram.com/reel/DgwCUnmh-R7/",
+   "checkpoint": "6h",
+   "score": 4.642,
+   "views_ratio": 5,
    "pushed": []
   }
  ],
