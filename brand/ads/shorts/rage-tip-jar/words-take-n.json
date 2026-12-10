@@ -1,0 +1,322 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 323,
+ "made_at": "2026-12-10T01:57:53+00:00",
+ "text": "You guys chose: watch the tip jar.\n\nFor three weeks, the tip jar was empty every night.\n\nTrent told the manager it was you.\n\nShe fired you on the spot.\n\nYou'd been studying on every break: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nThen you saw it: a camera, right above the tip jar.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "text": "chose:",
+   "start": 0.48,
+   "end": 1.16
+  },
+  {
+   "text": "watch",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "tip",
+   "start": 1.84,
+   "end": 2.0
+  },
+  {
+   "text": "jar.",
+   "start": 2.08,
+   "end": 2.56
+  },
+  {
+   "text": "For",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "text": "three",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "text": "weeks,",
+   "start": 3.36,
+   "end": 3.84
+  },
+  {
+   "text": "the",
+   "start": 3.92,
+   "end": 4.0
+  },
+  {
+   "text": "tip",
+   "start": 4.08,
+   "end": 4.24
+  },
+  {
+   "text": "jar",
+   "start": 4.32,
+   "end": 4.48
+  },
+  {
+   "text": "was",
+   "start": 4.6,
+   "end": 4.72
+  },
+  {
+   "text": "empty",
+   "start": 4.8,
+   "end": 5.12
+  },
+  {
+   "text": "every",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "night.",
+   "start": 5.68,
+   "end": 6.08
+  },
+  {
+   "text": "Trent",
+   "start": 6.56,
+   "end": 6.88
+  },
+  {
+   "text": "told",
+   "start": 6.92,
+   "end": 7.12
+  },
+  {
+   "text": "the",
+   "start": 7.16,
+   "end": 7.2
+  },
+  {
+   "text": "manager",
+   "start": 7.28,
+   "end": 7.68
+  },
+  {
+   "text": "it",
+   "start": 7.76,
+   "end": 7.84
+  },
+  {
+   "text": "was",
+   "start": 7.92,
+   "end": 8.0
+  },
+  {
+   "text": "you.",
+   "start": 8.08,
+   "end": 8.56
+  },
+  {
+   "text": "She",
+   "start": 8.72,
+   "end": 8.96
+  },
+  {
+   "text": "fired",
+   "start": 9.04,
+   "end": 9.36
+  },
+  {
+   "text": "you",
+   "start": 9.48,
+   "end": 9.6
+  },
+  {
+   "text": "on",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "text": "the",
+   "start": 9.8,
+   "end": 9.84
+  },
+  {
+   "text": "spot.",
+   "start": 9.92,
+   "end": 10.4
+  },
+  {
+   "text": "You'd",
+   "start": 10.88,
+   "end": 10.96
+  },
+  {
+   "text": "been",
+   "start": 11.08,
+   "end": 11.2
+  },
+  {
+   "text": "studying",
+   "start": 11.32,
+   "end": 11.6
+  },
+  {
+   "text": "on",
+   "start": 11.72,
+   "end": 11.84
+  },
+  {
+   "text": "every",
+   "start": 11.92,
+   "end": 12.16
+  },
+  {
+   "text": "break:",
+   "start": 12.24,
+   "end": 12.96
+  },
+  {
+   "text": "you",
+   "start": 13.0,
+   "end": 13.04
+  },
+  {
+   "text": "took",
+   "start": 13.12,
+   "end": 13.2
+  },
+  {
+   "text": "a",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "picture",
+   "start": 13.48,
+   "end": 13.6
+  },
+  {
+   "text": "of",
+   "start": 13.68,
+   "end": 13.76
+  },
+  {
+   "text": "your",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "notes,",
+   "start": 14.12,
+   "end": 14.4
+  },
+  {
+   "text": "and",
+   "start": 14.48,
+   "end": 14.56
+  },
+  {
+   "text": "Unspool",
+   "start": 14.64,
+   "end": 15.2
+  },
+  {
+   "text": "turned",
+   "start": 15.32,
+   "end": 15.44
+  },
+  {
+   "text": "them",
+   "start": 15.48,
+   "end": 15.52
+  },
+  {
+   "text": "into",
+   "start": 15.64,
+   "end": 15.76
+  },
+  {
+   "text": "reels",
+   "start": 15.84,
+   "end": 16.16
+  },
+  {
+   "text": "and",
+   "start": 16.24,
+   "end": 16.32
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.36,
+   "end": 17.2
+  },
+  {
+   "text": "Then",
+   "start": 17.28,
+   "end": 17.36
+  },
+  {
+   "text": "you",
+   "start": 17.44,
+   "end": 17.6
+  },
+  {
+   "text": "saw",
+   "start": 17.64,
+   "end": 17.84
+  },
+  {
+   "text": "it:",
+   "start": 17.96,
+   "end": 18.4
+  },
+  {
+   "text": "a",
+   "start": 18.48,
+   "end": 18.56
+  },
+  {
+   "text": "camera,",
+   "start": 18.8,
+   "end": 19.36
+  },
+  {
+   "text": "right",
+   "start": 19.48,
+   "end": 19.6
+  },
+  {
+   "text": "above",
+   "start": 19.68,
+   "end": 19.92
+  },
+  {
+   "text": "the",
+   "start": 20.0,
+   "end": 20.08
+  },
+  {
+   "text": "tip",
+   "start": 20.16,
+   "end": 20.24
+  },
+  {
+   "text": "jar.",
+   "start": 20.32,
+   "end": 20.88
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "trent",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 30,
+ "made_at": "2026-12-10T01:57:53+00:00",
+ "text": "He's always near the register.",
+ "words": [
+  {
+   "text": "He's",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "always",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "text": "near",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "text": "the",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "text": "register.",
+   "start": 1.2,
+   "end": 2.08
+  }
+ ]
+}
