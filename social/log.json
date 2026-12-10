@@ -299,6 +299,36 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "rage-chess-cheat-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "G0ymjp2wK4A05QCWH3lF"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
+    "ad": "rage-wrong-kid-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "yuf49tctrNEPqsVg9X3j"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
+    "ad": "rage-cheer-tryouts-part-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "mKVghsqiQMVayw3J3pPe"
+    },
+    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
+   },
+   {
     "ad": "rage-garage-sale-part-2",
     "platforms": [
      "instagram"
@@ -1007,9 +1037,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "h7KnZy5o9g3kKPhtLfWb"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1033,9 +1061,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "jWQOPyqXB155Zg7RKwnh"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1059,9 +1085,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "mcRrlaSSQDGSUnb9Etox"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -15831,9 +15855,11 @@
    "series": "rage-yearbook",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "h7KnZy5o9g3kKPhtLfWb",
-   "created_at": "2026-12-10T03:39:08.694Z"
+   "created_at": "2026-12-10T03:39:08.694Z",
+   "deleted_at": "2026-12-10T15:03:43.786Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-cheer-tryouts-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -15952,9 +15978,11 @@
    "series": "rage-robotics",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "jWQOPyqXB155Zg7RKwnh",
-   "created_at": "2026-12-10T03:39:14.833Z"
+   "created_at": "2026-12-10T03:39:14.833Z",
+   "deleted_at": "2026-12-10T15:03:47.487Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-wrong-kid-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -16599,9 +16627,11 @@
    "series": "rage-bought-captain",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "mcRrlaSSQDGSUnb9Etox",
-   "created_at": "2026-12-10T05:38:37.553Z"
+   "created_at": "2026-12-10T05:38:37.553Z",
+   "deleted_at": "2026-12-10T15:03:52.120Z",
+   "deleted_why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-chess-cheat-part-2; this story goes back in the queue unposted"
   },
   {
    "plan_date": "2026-12-10",
@@ -17423,6 +17453,123 @@
    "status": "scheduled",
    "ayrshare_id": "RsMMg7TFH4BRPPDp32QC",
    "created_at": "2026-12-10T14:50:45.063Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "17:00",
+   "scheduled_for": "2026-12-10T22:00:00Z",
+   "video": "rage-cheer-tryouts-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9d545f8b98a3fd27a57af1f310c3611668cb5724/brand/social/unspool-ad-rage-cheer-tryouts-part-2.mp4",
+   "caption": "part 2: you took Skyler's notebook to Coach... and every page was torn out 😤 then she cried 'bullying' and Coach made HER captain. A: take the page to the principal · B: show the whole team. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #cheer #sports #school #storytime",
+   "title": null,
+   "tags": [
+    "cheer",
+    "sports",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-cheer-tryouts",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "mKVghsqiQMVayw3J3pPe",
+   "created_at": "2026-12-10T15:03:46.024Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "18:00",
+   "scheduled_for": "2026-12-10T23:00:00Z",
+   "video": "rage-wrong-kid-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/e7a6992598eeaaa4d95170a310e8265c83a0b0f0/brand/social/unspool-ad-rage-wrong-kid-part-2.mp4",
+   "caption": "part 2: you made Mr. Dorsey check the camera... and the footage was DELETED by the student aide, Brandon 😤 you got a 98 on the retake and STILL got written up. A: show the principal your notes · B: find who else Brandon framed. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #cheating #teachers #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "cheating",
+    "teachers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-wrong-kid",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "yuf49tctrNEPqsVg9X3j",
+   "created_at": "2026-12-10T15:03:49.665Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-11T00:00:00Z",
+   "video": "rage-chess-cheat-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4f001d42f9243f49399f407f02edd0f4f0e5b699/brand/social/unspool-ad-rage-chess-cheat-part-2.mp4",
+   "caption": "part 2: you challenged him to a rematch... and the club posted 'Viktor vs. the excuse kid' 😤 you were winning, then his cousin fed him moves and the ref said 'quit stalling'. A: send the stream to the state board · B: play him again, no phones. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #chess #competition #school #storytime",
+   "title": null,
+   "tags": [
+    "chess",
+    "competition",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-chess-cheat",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "G0ymjp2wK4A05QCWH3lF",
+   "created_at": "2026-12-10T15:03:54.306Z"
   }
  ],
  "comments": {
@@ -18065,30 +18212,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T14:10:46.853Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-08T14:10:47.160Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-08T14:10:47.522Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-08T14:10:47.878Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-08T14:10:48.209Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-08T14:10:48.510Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-08T14:10:48.846Z",
    "command": "cancel"
@@ -18863,6 +18986,30 @@
   },
   {
    "at": "2026-12-10T14:50:42.411Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T15:03:43.279Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T15:03:44.009Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T15:03:47.018Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T15:03:47.692Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T15:03:51.862Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T15:03:52.347Z",
    "command": "plan"
   }
  ],
@@ -21305,6 +21452,24 @@
    "kind": "post",
    "decision": "cancelled instagram rage-tip-jar at 2026-12-10T21:00:00Z",
    "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-garage-sale-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T15:03:43.786Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-yearbook at 2026-12-10T22:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-cheer-tryouts-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T15:03:47.488Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-robotics at 2026-12-10T23:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-wrong-kid-part-2; this story goes back in the queue unposted"
+  },
+  {
+   "at": "2026-12-10T15:03:52.120Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-bought-captain at 2026-12-11T00:00:00Z",
+   "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\": replaced by the follow-up part rage-chess-cheat-part-2; this story goes back in the queue unposted"
   }
  ],
  "breakouts": [
