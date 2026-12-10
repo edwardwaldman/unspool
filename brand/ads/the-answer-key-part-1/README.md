@@ -10,7 +10,10 @@ plays over a 2.5 s PREVIOUSLY poll card: "WHAT SHOULD ZOE DO?", A "Go home" / B 
 shot list is 2.50 s later in the posted file. It fits the first scene: Zoe followed Chloe, and the cold open is her finding
 Chloe and Ethan at the copier.
 - The card is its own small page, `opener/web/index.html`: the ad's choice-card rows, caption font and stroke, over the
-  blurred first frame of the copier room (`opener/web/bg.jpg` = `frames/f00000.jpg`). Captions "YOU GUYS / CHOSE: /
+  actual first frame of the reel, unblurred, only dimmed a little (brightness 0.92 and a light vignette), so the card cuts
+  straight into the same shot (`opener/web/bg.jpg` = `frames/f00000.jpg`; the owner, 2026-12-10: "just over the actual
+  first frame of the reel rather than black ... it would help with the hook"; `opener_bg: "first-frame"` in the entry).
+  The first version sat on a blurred, darkened copy. Captions "YOU GUYS / CHOSE: /
   FOLLOW CHLOE." (yellow) sit where the story's captions sit.
 - `opener.py` keeps every word of the take as read: it shortens only the pause after "chose:" (inside the silence, to
   0.30 s) and speeds it up 1.10x with rubberband, pitch kept, like Zoe's story lines. The voice comes in at 0.12 s and ends
@@ -213,10 +216,10 @@ The story cut alone (before the opener) was encoded with the same two ffmpeg pas
 ## Checks (on the final file `brand/social/unspool-ad-the-answer-key-part-1.mp4`)
 
 **Re-cut with the opener (2026-12-10):**
-- **File:** 65.058 s, 720x1280, 30 fps (1952 frames: 75 card + 1877 story), H.264 + AAC, 11,676,586 bytes. The full-frame
+- **File:** 65.058 s, 720x1280, 30 fps (1952 frames: 75 card + 1877 story), H.264 + AAC, 11,698,644 bytes (first-frame card). The full-frame
   copy is `brand/social/full-frame/unspool-ad-the-answer-key-part-1.mp4`.
 - **Loudness:** −14.1 LUFS integrated, true peak −2.9 dBFS, LRA 2.9 LU (ffmpeg ebur128 on the encoded mp4).
-- **Frames looked at** (posted 86% copy): 0.3, 1.9, 2.45, 2.6 and 3.6 s. The card reads PREVIOUSLY / WHAT SHOULD ZOE DO? /
+- **Frames looked at** (posted 86% copy): 0.1, 1.9 and 2.6 s (first-frame card), and 0.3, 1.9, 2.45, 2.6 and 3.6 s before. The card reads PREVIOUSLY / WHAT SHOULD ZOE DO? /
   A Go home / B Follow Chloe ✓ with the caption under it; it cuts to the copier room at 2.50 s. Nothing is clipped.
 - **Transcript of the final audio** (ElevenLabs scribe_v1): "You guys chose Follow Chloe. Nobody checks the copier room
   after 6:00. You're copying the final tonight? …" and then the story exactly as below, including "Last night, I took a

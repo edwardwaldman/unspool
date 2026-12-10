@@ -746,6 +746,7 @@
    "voice_why": "ElevenLabs, no narrator: opens with one new take of Zoe (Jessica, eleven_v4, same settings) saying \"You guys chose: follow Chloe.\" over a 2.5 s PREVIOUSLY poll card (A: Go home / B: Follow Chloe, B ticked; no vote counts), only its pause after \"chose:\" shortened inside silence and 1.10x with pitch kept (opener.py); then the story cut unchanged: four character takes (Zoe, Leo, Chloe, Ethan), each read once (eleven_v4), pauses shortened inside silence, 1.10x (Ethan 1.05x), cut into lines in the silence between them and laid out in story order; no sentence cut, no take regenerated, no word-by-word edit (brand/ads/the-answer-key-part-1/build-vo.py)",
    "opens_you_chose": true,
    "opens_you_chose_line": "You guys chose: follow Chloe.",
+   "opener_bg": "first-frame",
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1): \"Last night, I took a picture of my notes, and Unspool turned them into reels and quizzes\", said by Leo inside the story (how he studied), with \"unspool.cc\" and \"take a picture → reels + quizzes\" on screen for 5.7 s (17.58-23.30 s in the re-cut with the opener) over the snap-a-page beat",
    "topic_tags": [
