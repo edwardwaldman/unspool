@@ -78,6 +78,18 @@ export type PipelineFlags = {
    * document and the rest of the plan follow the full research. Default off.
    */
   early_reel_one?: boolean | "quick";
+  /**
+   * early_reel_one for reel 1 written from the plan as it streams in (a file, a paste, or a typed topic whose quick pass
+   * missed): the free reel 1 is saved, paid for and made as soon as its script is written, while the rest of the plan is
+   * still streaming, instead of once the whole plan is saved. Same script, same voice, same plan entries (reels 1 and 2
+   * are what it was written from), same funding; only the order changes. Measured before (Dec 8-10): on 7 of 25 free
+   * files the whole plan (12-15 reels) was still streaming after reel 1 was written, holding it back 0.3-10 s (a plan sent
+   * back for its reel count: 10 s), and reel 1's shorter script (Dec 10) makes that more common. As with early_reel_one,
+   * the document stays "planning" until the whole plan is saved, a plan sent again keeps reels 1 and 2, and if the plan
+   * fails after reel 1 was paid for, the reels planned so far stand (the document isn't failed under a playing reel 1).
+   * Only for the free reel and owner test mode. Default off.
+   */
+  early_reel_one_files?: boolean;
   /** The planner runs without thinking (Haiku-class planner only): its first reels stream in sooner. Default off. */
   planner_no_thinking?: boolean;
   /**

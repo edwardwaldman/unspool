@@ -448,6 +448,8 @@ type EarlyReelOne = {
   signal: AbortSignal;
   /** Save the rest of the plan beside reel 1, wait for reel 1, and settle the document. Never throws. */
   finish(plan: Plan): Promise<void>;
+  /** Reels 1 and 2 as saved with reel 1 (for a plan sent again to keep), once it was paid for; else undefined. */
+  keptReels(): KeptReels | undefined;
 };
 
 /**
@@ -483,6 +485,11 @@ function earlyReelOne(ctx: {
    * paid for until it has passed; if it fails, nothing is.
    */
   checked?: Promise<unknown>;
+  /**
+   * early_reel_one_files: reel 1 came from the plan streaming in, not from reels the planner was told to keep. The rest
+   * of the plan keeps the reel 2 saved with it (its outro promises that one), even if a plan sent again renamed it.
+   */
+  holdCommitted?: boolean;
 }): EarlyReelOne {
   const db = adminClient();
   const { documentId, doc } = ctx;
@@ -547,7 +554,7 @@ function earlyReelOne(ctx: {
     const { data: first } = funded > 0 ? await db.from("reels").select("id").eq("document_id", documentId).eq("index", 1).maybeSingle<{ id: string }>() : { data: null };
     if (first) reel = generateReel(first.id, { draft, deadline: ctx.deadline }).catch((err) => console.error("[pipeline] early reel 1 failed", documentId, err));
     else draft.drop();
-    logTiming(documentId, "early_commit", Date.now() - ctx.planStart, `funded=${funded} reels=${p.reels.length}${fromQuick ? " from=quick" : ""}`);
+    logTiming(documentId, "early_commit", Date.now() - ctx.planStart, `funded=${funded} reels=${p.reels.length}${fromQuick ? " from=quick" : ctx.holdCommitted ? " from=stream" : ""}`);
     return true;
   };
 
@@ -588,8 +595,20 @@ function earlyReelOne(ctx: {
       logTiming(documentId, "plan_cut_short", Date.now() - ctx.planStart, `reels=${p.reels.length}`);
       return p;
     },
+    keptReels() {
+      const [first, next] = saved?.reels ?? [];
+      if (!saved || !first) return undefined;
+      return { language: saved.language, first: { title: first.title, hook: first.hook, section: first.section }, ...(next ? { next: { title: next.title, hook: next.hook } } : {}) };
+    },
     async finish(plan) {
       clearTimeout(cutoff);
+      if (ctx.holdCommitted && saved) {
+        const held = holdReelTwo(plan, saved);
+        // Reel 1 and 2 are kept word for word by a plan sent again (keptReels), so this should never be logged.
+        const firstMoved = plan.reels[0]?.title !== saved.reels[0]?.title;
+        if (held !== plan || firstMoved) logTiming(documentId, "early_plan_changed", Date.now() - ctx.planStart, `${firstMoved ? "reel=1 " : ""}${held !== plan ? "reel=2" : ""}`.trim());
+        plan = held;
+      }
       try {
         // Reel 1 is saved (and maybe being made right now): only the reels after it are written.
         const stored = await withRetry(async () => {
@@ -627,6 +646,20 @@ function earlyReelOne(ctx: {
   };
 }
 
+/**
+ * early_reel_one_files: the finished plan with the reel 2 that was saved beside reel 1 (title and hook, as the planner's
+ * own kept reels are), when a plan sent again changed it. Reel 1's row is never rewritten after it's saved. The same
+ * plan object when nothing differs.
+ */
+function holdReelTwo(plan: Plan, saved: Plan): Plan {
+  const want = saved.reels[1];
+  const got = plan.reels[1];
+  if (!want || !got || (got.title === want.title && got.hook === want.hook)) return plan;
+  const reels = [...plan.reels];
+  reels[1] = { ...got, title: want.title, hook: want.hook };
+  return { ...plan, reels };
+}
+
 export async function processDocument(documentId: string) {
   const processStart = Date.now();
   const db = adminClient();
@@ -636,8 +669,8 @@ export async function processDocument(documentId: string) {
     .eq("id", documentId)
     .in("status", ["uploaded", "failed"])
     .eq("no_retry", false)
-    .select("id,user_id,ip_hash,file_name,file_path,unlocked,test_mode,process_attempts")
-    .maybeSingle<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "file_path" | "unlocked" | "test_mode" | "process_attempts">>();
+    .select("id,user_id,ip_hash,file_name,file_path,unlocked,test_mode,process_attempts,created_at")
+    .maybeSingle<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "file_path" | "unlocked" | "test_mode" | "process_attempts" | "created_at">>();
   if (!doc) return; // already being processed (or can't be: see no_retry)
   // Every start reads the file again (OCR, research and planning are paid per run). A document that keeps dying
   // part way (the job timing out on a huge scan, say) used to be reset and re-run by the self-healer forever.
@@ -646,27 +679,38 @@ export async function processDocument(documentId: string) {
     await db.from("documents").update({ status: "failed", error: "This one took too long to make. Try a shorter document.", no_retry: true }).eq("id", documentId);
     return;
   }
-  await db.from("documents").update({ process_attempts: runs }).eq("id", documentId);
+  // From the document's row to this job starting: the upload (a file), the start request, the job's dispatch and spin-up.
+  // Unmeasured before; it was 2-13 s of every reel 1's wait (worked out from the other stages' rows).
+  const createdMs = Date.parse(doc.created_at);
+  if (Number.isFinite(createdMs)) logTiming(documentId, "start", processStart - createdMs, `runs=${runs}`);
+  // The file's download, the attempt count, the switches and the owner's tier don't depend on each other: started
+  // together instead of one round trip after another. The same steps and the same failures as before (the tier and the
+  // download are still awaited inside the try below, where a failure was always handled).
+  const downloadStart = Date.now();
+  const downloading = withRetry(async () => {
+    const { data, error } = await db.storage.from("documents").download(doc.file_path!);
+    if (error) throw error;
+    return data;
+  }).catch(() => null);
+  const entitled = ownerEntitlement(doc);
+  entitled.catch(() => undefined);
+  const [, flags] = await Promise.all([db.from("documents").update({ process_attempts: runs }).eq("id", documentId), pipelineFlags()]);
 
   // Reel 1 written ahead (from the plan's first entries, or a typed topic's quick research): dropped on any failure.
   const lead: { draft: ReelOneDraft | null; quick: QuickStart | null } = { draft: null, quick: null };
-  const flags = await pipelineFlags();
   // Reel 1 saved and paid for before the whole plan (early_reel_one): a failure after that keeps what's planned.
   let anyEarly: EarlyReelOne | null = null;
   // The text's content check and save (content_check_alongside: still running while the plan is made).
   let ready: Promise<void> | null = null;
   try {
     // The owner's tier sets the page limit, and is frozen onto the document at plan time.
-    const ent = await ownerEntitlement(doc);
+    const ent = await entitled;
     const plan_ = PLANS[ent.tier];
     // Reel 1's `quick` as generateReel will work it out from the saved document (a free account's short reel 1).
     const quickFirst = Boolean(plan_.watermark && !doc.unlocked && !plan_.longReels);
-    let t0 = Date.now();
-    const file = await withRetry(async () => {
-      const { data, error } = await db.storage.from("documents").download(doc.file_path!);
-      if (error) throw error;
-      return data;
-    }).catch(() => null);
+    // A file's read is timed from its download, as before.
+    let t0 = downloadStart;
+    const file = await downloading;
     if (!file) throw new ExtractionError("We couldn't read the uploaded file. Try uploading it again.");
     const fromPrompt = isPromptDocument(doc.file_path);
     // Content rules first: a typed topic or paste is checked before it's researched; a file once its text is read.
@@ -773,8 +817,12 @@ export async function processDocument(documentId: string) {
 
     // Reel 1 starts as soon as the plan's first two entries are in (its outro teases reel 2), not when the whole plan
     // is: same plan, same reel 1. generateReel only adopts it if the saved plan's reels 1 and 2 match it.
+    // At most one draft from the streaming plan. Only matters once reel 1 is saved early from it (early_reel_one_files):
+    // that hands the draft on (lead.draft goes back to null), and a plan sent again must not write and voice another.
+    let streamedDraft = false;
     const streamFirst = (p: Plan) => {
-      if (lead.draft || p.reels.length < 2 || blocked.signal.aborted) return;
+      if (lead.draft || streamedDraft || p.reels.length < 2 || blocked.signal.aborted) return;
+      streamedDraft = true;
       const wf = writerFlags(flags);
       lead.draft = startReelOne({ fileName: doc.file_name, text, plan: p, quick: quickFirst, partial: true, ...wf, voice: prevoiceFor(documentId, p.language, flags, alongside ? checked : undefined), report: callTiming(documentId, "call_write", { note: `reel=1 ahead=plan${writerNote(wf)}` }) });
       logTiming(documentId, "plan_first", Date.now() - t0, `reels=${p.reels.length}`);
@@ -792,10 +840,18 @@ export async function processDocument(documentId: string) {
     // Pipeline flag plan_retry_keeps_reel_one: a plan sent back for its reel count keeps the reels 1 and 2 reel 1 is
     // being written from.
     const planner = { ...plannerFlags(flags), ...(flags.plan_retry_keeps_reel_one === true ? { keepOnRetry: true } : {}) };
+    // Pipeline flag early_reel_one_files: reel 1 written ahead from the streaming plan (a file, a paste, or a typed topic
+    // whose quick pass missed) is saved, paid for and made as soon as its script is written, while the rest of the plan
+    // streams in, instead of once the whole plan is saved. Only for the free reel or owner test mode (funding that doesn't
+    // depend on the plan's reel count; a free account with top-up credits is turned down inside, as early_reel_one is).
+    const fromStream =
+      !head && !quickEarly && quickFirst && flags.early_reel_one_files === true && (doc.test_mode || (ent.tier === "free" && !doc.unlocked))
+        ? earlyReelOne({ documentId, doc, ent, plan_, text, lead, quick: quickFirst, looseQuick: false, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS, holdCommitted: true, ...(alongside ? { checked } : {}) })
+        : null;
     // Pipeline flag early_reel_one: the kept reel 1 is saved and paid for once the plan's first two entries are in.
     const early = quickEarly ?? (head && quickFirst && (flags.early_reel_one === true || flags.early_reel_one === "quick")
       ? earlyReelOne({ documentId, doc, ent, plan_, text, lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS, ...(alongside ? { checked } : {}) })
-      : null);
+      : null) ?? fromStream;
     anyEarly = early;
     // The plan, while the content check may still be running (alongside): a blocked text stops it, and the block is
     // what's thrown (afterCheck), exactly as when the check ran first.
@@ -813,7 +869,28 @@ export async function processDocument(documentId: string) {
           kept = false;
           return withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner, signal: blocked.signal }), 2);
         })
-      : withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner, signal: blocked.signal }), 2);
+      : fromStream
+        ? withRetry(() => {
+            // A plan sent again after reel 1 was saved early keeps that reel 1 and the reel 2 its outro promises.
+            const keep = fromStream.keptReels();
+            return planSpool(doc.file_name, text, {
+              // Each streamed entry starts reel 1's draft (as before), then offers reel 1 to be saved early.
+              onProgress: (p) => {
+                streamFirst(p);
+                fromStream.onPlan(p);
+              },
+              report,
+              ...planner,
+              ...(keep ? { keep } : {}),
+              signal: AbortSignal.any([fromStream.signal, blocked.signal]),
+            });
+          }, 2).catch(async (err) => {
+            if (blocked.signal.aborted) throw err;
+            // Reel 1 is already saved and paid for: the reels planned so far are kept, never re-planned (as early_reel_one).
+            if (await fromStream.committed()) return fromStream.planSoFar(err);
+            throw err;
+          })
+        : withRetry(() => planSpool(doc.file_name, text, { onProgress: streamFirst, report, ...planner, signal: blocked.signal }), 2);
     const plan = await afterCheck(checked, planning);
     const planMs = Date.now() - t0;
     const earlyDone = early ? await early.committed() : false;
