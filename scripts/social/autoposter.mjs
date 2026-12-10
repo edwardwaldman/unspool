@@ -1839,7 +1839,7 @@ function cmdReport(log) {
   for (const [pl, c] of Object.entries(log.config.platforms)) if (c.enabled && c.paused) needs.push(`${pl} is paused${c.paused.until ? ` through ${c.paused.until}` : " until you lift it"}: ${c.paused.why}`);
   if (String(log.config.platforms.instagram.link_type || "").startsWith("Instagram Login"))
     needs.push("Instagram is still linked with Instagram Login (Ayrshare code 514 on the music check; hashtag search answers 380), so the Instagram tag bank can't be built from real Reels. Fix: in Ayrshare > Social Accounts, unlink Instagram, open the gear on the Instagram card and turn Instagram Login OFF, then link again and pick the Unspool Facebook Page (the Page must be linked to @unspoolcc in Meta Business Suite).");
-  for (const d of (log.decisions || []).filter((x) => x.needs_owner && new Date(x.at) >= start)) needs.push(`${d.decision}: ${d.why}`);
+  for (const d of (log.decisions || []).filter((x) => x.needs_owner && !x.resolved && new Date(x.at) >= start)) needs.push(`${d.decision}: ${d.why}`); // resolved: the owner already acted on it
   const ta = readJson(TREND_ADS, { ads: [] }).ads || [];
   if (ta.some((t) => !t.approved && t.batch === 1)) needs.push(`New trend ads waiting for your approval: ${ta.filter((t) => !t.approved && t.batch === 1).map((t) => t.ad).join(", ")} (reply "approve" in the session or in the scheduled task's prompt).`);
   for (const p of failed) needs.push(`Failed post ${p.platform} ${p.video}: ${JSON.stringify(p.error).slice(0, 200)}`);
@@ -2031,7 +2031,7 @@ function cmdDaily(log, ads) {
     ...errors.map((p) => `Failed post ${p.platform} ${name(p)}: ${JSON.stringify(p.error).slice(0, 200)}`),
     ...stuck.map((p) => `TikTok hasn't published ${name(p)} (${p.slot} ${p.plan_date}) after 2+ hours: check the TikTok app's inbox and drafts`),
     ...(log.escalations || []).filter((e) => !e.resolved).map((e) => `Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url || ""}`),
-    ...(log.decisions || []).filter((d) => d.needs_owner && new Date(d.at) >= since).map((d) => `${d.decision}: ${d.why}`),
+    ...(log.decisions || []).filter((d) => d.needs_owner && !d.resolved && new Date(d.at) >= since).map((d) => `${d.decision}: ${d.why}`),
     ...runwayNeeds(log, ads),
   ];
   const sections = [
