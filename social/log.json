@@ -382,7 +382,7 @@
      "youtube"
     ],
     "done": {
-     "instagram": "KHPwiROSb3iLN3xwyujb"
+     "instagram": "DcLo2R6YmKgtTazaw4Jv"
     },
     "why": "owner 2026-12-08: \"Make this an ad to find why it did well and copy it into our own thing\""
    },
@@ -12913,9 +12913,11 @@
    "series": "the-answer-key",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "KHPwiROSb3iLN3xwyujb",
-   "created_at": "2026-12-10T01:39:48.871Z"
+   "created_at": "2026-12-10T01:39:48.871Z",
+   "deleted_at": "2026-12-10T03:00:41.530Z",
+   "deleted_why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   },
   {
    "plan_date": "2026-12-10",
@@ -13150,6 +13152,47 @@
    "status": "scheduled",
    "ayrshare_id": "mfpMGIXgElQHxvSZpKt0",
    "created_at": "2026-12-10T03:00:27.640Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-10T12:00:00Z",
+   "video": "the-answer-key-part-1",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2392fc00b5a9db324e7c2fb37140143361ade039/brand/social/unspool-ad-the-answer-key-part-1.mp4",
+   "caption": "she's copying the final... and putting it in HIS locker 😳 what should Zoe do? A: tell Mr. Hart · B: get it out of his locker · C: your idea 👇 turn your notes into reels at unspool.cc (link in bio) #school #chemistry #finals #storytime #drama #studying",
+   "title": null,
+   "tags": [
+    "school",
+    "chemistry",
+    "finals",
+    "storytime",
+    "drama",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-08: \"Make this an ad to find why it did well and copy it into our own thing\"",
+   "format": "story-series",
+   "series": "the-answer-key",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "DcLo2R6YmKgtTazaw4Jv",
+   "created_at": "2026-12-10T03:00:47.441Z"
   }
  ],
  "comments": {
@@ -13766,14 +13809,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T10:53:08.830Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-06T14:46:56.175Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-06T14:46:56.855Z",
    "command": "cancel"
@@ -14564,6 +14599,14 @@
   },
   {
    "at": "2026-12-10T03:00:23.795Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T03:00:41.134Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T03:00:41.955Z",
    "command": "plan"
   }
  ],
@@ -16604,6 +16647,12 @@
    "at": "2026-12-10T03:00:22.988Z",
    "kind": "post",
    "decision": "cancelled instagram rage-stolen-painting at 2026-12-10T04:00:00Z",
+   "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
+  },
+  {
+   "at": "2026-12-10T03:00:41.530Z",
+   "kind": "post",
+   "decision": "cancelled instagram the-answer-key-part-1 at 2026-12-10T12:20:00Z",
    "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   }
  ],
