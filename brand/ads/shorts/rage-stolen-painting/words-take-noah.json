@@ -1,0 +1,32 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "noah",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 26,
+ "made_at": "2026-12-10T00:10:58+00:00",
+ "text": "Babe, it's basically ours.",
+ "words": [
+  {
+   "text": "Babe,",
+   "start": 0.0,
+   "end": 0.72
+  },
+  {
+   "text": "it's",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "text": "basically",
+   "start": 1.16,
+   "end": 1.6
+  },
+  {
+   "text": "ours.",
+   "start": 1.68,
+   "end": 2.48
+  }
+ ]
+}
