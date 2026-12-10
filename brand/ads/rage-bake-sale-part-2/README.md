@@ -4,7 +4,7 @@
 `brand/ads/shorts/rage-bake-sale`), which ends on the poll "A: Ask to check Harper's bag / B: Show the baking videos she filmed".
 
 **The vote.** The Instagram Part 1 post (https://www.instagram.com/reel/DgwaMUyuEgE/, Ayrshare id `dTb0nat42A20kfoDnSvK`),
-comments read on 2026-12-10 with the read-only Ayrshare call (`GET /api/comments/<id>`):
+comments read on 2026-12-10 (last at 15:00 UTC) with the read-only Ayrshare call (`GET /api/comments/<id>`):
 - **"both": 1** ("Both.")
 - **A: 0**
 - **B: 0**
@@ -14,9 +14,10 @@ comments read on 2026-12-10 with the read-only Ayrshare call (`GET /api/comments
 Built like `the-text-part-5`, `the-text-part-6` and `rage-college-fund-part-2`: the same pipeline (`gen-take.py`, `build-vo.py`,
 `mix.py`, `web/`), the same captions, cards and Unspool beat. Part 1 was told about Nia; Part 2 is told to her as "you", per
 STORY-RULES. It follows STORY-RULES:
-- frame 0 shows you, Harper and Mr. Kent at the bake sale table in the cafeteria, faces readable, under a compact PREVIOUSLY ·
+- frame 0 shows you and Harper at the bake sale table under her banner, both faces readable (Mr. Kent at the edge of frame),
+  under a compact PREVIOUSLY ·
   THE BAKE SALE · PART 1 card in the top third;
-- "You guys chose:" then DO BOTH. in red; you point at Harper's bag and Mr. Kent reaches in from 2.0 s; "But it's empty" lands at
+- "You guys chose:" then DO BOTH. in red; you point Mr. Kent to Harper's bag from 2.0 s; "But it's empty" lands at
   4.4 s;
 - the ladder: carry out the choice (her bag, then your videos) → the bag is empty, he barely looks at your videos → Harper sends
   him to your locker and the cash box is in it → she planted it, the cafeteria saw, she posts "found the thief" → Mr. Kent's chem
@@ -69,8 +70,8 @@ the same three people and the same numbers (two hundred cupcakes, three a.m.); c
 
 | t (s) | shot | voice (start) |
 |---|---|---|
-| 0.00 | the cafeteria: you, Harper and Mr. Kent at the bake sale table under Harper's banner, unblurred; PREVIOUSLY · THE BAKE SALE · PART 1 card in the top third, A and B tick on "do" / "both" | (0.10) You guys chose: do both. |
-| 1.95 | you point at Harper's bag, Mr. Kent reaches in | So you ask Mr. Kent to check Harper's bag. |
+| 0.00 | the cafeteria: you and Harper at the bake sale table under her banner (Mr. Kent at the edge), unblurred; PREVIOUSLY · THE BAKE SALE · PART 1 card in the top third, A and B tick on "do" / "both" | (0.10) You guys chose: do both. |
+| 1.95 | you point Mr. Kent to Harper's bag | So you ask Mr. Kent to check Harper's bag. |
 | 4.33 | Mr. Kent looks into the open bag; tag EMPTY. | (4.39) But it's empty. |
 | 5.30 | the phone: your video, the kitchen at 3:02 AM, the cupcake counter ticking to 200 | So you show him your baking videos… |
 | 9.33 | Mr. Kent waves it off, Harper smirks | He barely looks: "Anyone can film cupcakes." |
@@ -133,4 +134,14 @@ bash brand/ads/tools/encode.sh $D rage-bake-sale-part-2
 
 ## Checks
 
-@@CHECKS@@
+- **`ffprobe`:** H.264 720x1280, 30 fps, AAC 44.1 kHz, 53.27 s, 6.85 MB (`brand/social/unspool-ad-rage-bake-sale-part-2.mp4`; the
+  full-frame copy is in `brand/social/full-frame/`).
+- **Loudness (ebur128):** −14.1 LUFS integrated, LRA 1.7 LU, true peak −3.2 dBFS (no clipping).
+- **Frames** at 0.0, 0.5, 1, 1.75, 2, 3 s, every 5 s and the poll (49 s), set beside The Text Part 5's: frame 0 has the compact
+  PREVIOUSLY card in the top third with your and Harper's faces readable under it; A and B are both ticked at 1.75 s; you point
+  at her bag at 3 s; EMPTY. over the open bag at 5 s; the unspool.cc lime chip and "take a picture → reels + quizzes" sit above the
+  phone through the snap beat; the A/B poll is on screen at 49 s; the sign and FOLLOW FOR PART 3 at the end.
+- **Timing:** "You guys chose" at 0.10 s; the ask in motion from 1.95 s; "But it's empty" at 4.39 s.
+- **ElevenLabs scribe_v1** transcript of the final mp4 (2026-12-10T15:00:40+00:00, `scribe.json`), says_snap_line **true**:
+
+  > You guys chose do both. So you ask Mr. Kent to check Harper's bag, but it's empty. So you show him your baking videos. 3:00 a.m., 200 cupcakes. He barely looks. Anyone can film cupcakes. Then Harper says, "Check her locker." And there it is, the cash box in your locker. Wow. Guess your videos were fake too. She planted it. The whole cafeteria saw it. Harper posts, "Found the thief." 200 likes. And Mr. Kent says, "You're off the trip unless you ace Friday's chem test." So every night, you take a picture of your notes and Unspool turns them into reels and quizzes. Friday, you get 100. You're back on the trip. But on the bus, Mr. Kent gives Harper an award, Student of the Month for finding the trip money. Everyone claps, even your lab partner. Then Harper texts you, "Thanks for the cupcakes and the award." Do you ask for the hallway camera or expose Harper on the bus? [music]
