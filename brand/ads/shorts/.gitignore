@@ -1,5 +1,5 @@
 frames/
 *.wav
 __pycache__/
-sheets/queue.log
+sheets/*.log
 */FAILED
