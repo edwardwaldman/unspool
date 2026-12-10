@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T01:30:11+00:00",
+ "text": "You guys chose: show him first.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.28
+  },
+  {
+   "text": "show",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "him",
+   "start": 1.76,
+   "end": 2.0
+  },
+  {
+   "text": "first.",
+   "start": 2.24,
+   "end": 2.8
+  }
+ ]
+}
