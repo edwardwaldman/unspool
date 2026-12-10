@@ -1,0 +1,272 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 295,
+ "made_at": "2026-12-10T01:11:19+00:00",
+ "text": "You tutored Jordan for free. Three months.\n\nToday he told the teacher you cheat off him.\n\nMs. Park moved your seat. Everyone stared.\n\nYou don't even need him: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nThen Jordan copied your answers from across the room.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "tutored",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "text": "Jordan",
+   "start": 0.64,
+   "end": 1.04
+  },
+  {
+   "text": "for",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "free.",
+   "start": 1.44,
+   "end": 2.04
+  },
+  {
+   "text": "Three",
+   "start": 2.24,
+   "end": 2.48
+  },
+  {
+   "text": "months.",
+   "start": 2.56,
+   "end": 3.24
+  },
+  {
+   "text": "Today",
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "he",
+   "start": 3.92,
+   "end": 4.08
+  },
+  {
+   "text": "told",
+   "start": 4.133,
+   "end": 4.24
+  },
+  {
+   "text": "the",
+   "start": 4.28,
+   "end": 4.32
+  },
+  {
+   "text": "teacher",
+   "start": 4.4,
+   "end": 4.72
+  },
+  {
+   "text": "you",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "text": "cheat",
+   "start": 5.04,
+   "end": 5.28
+  },
+  {
+   "text": "off",
+   "start": 5.36,
+   "end": 5.44
+  },
+  {
+   "text": "him.",
+   "start": 5.52,
+   "end": 6.0
+  },
+  {
+   "text": "Ms.",
+   "start": 6.24,
+   "end": 6.48
+  },
+  {
+   "text": "Park",
+   "start": 6.56,
+   "end": 6.8
+  },
+  {
+   "text": "moved",
+   "start": 6.88,
+   "end": 7.12
+  },
+  {
+   "text": "your",
+   "start": 7.2,
+   "end": 7.28
+  },
+  {
+   "text": "seat.",
+   "start": 7.36,
+   "end": 7.76
+  },
+  {
+   "text": "Everyone",
+   "start": 8.08,
+   "end": 8.64
+  },
+  {
+   "text": "stared.",
+   "start": 8.72,
+   "end": 9.68
+  },
+  {
+   "text": "You",
+   "start": 9.72,
+   "end": 9.76
+  },
+  {
+   "text": "don't",
+   "start": 9.84,
+   "end": 9.96
+  },
+  {
+   "text": "even",
+   "start": 10.0,
+   "end": 10.16
+  },
+  {
+   "text": "need",
+   "start": 10.32,
+   "end": 10.48
+  },
+  {
+   "text": "him:",
+   "start": 10.56,
+   "end": 11.12
+  },
+  {
+   "text": "you",
+   "start": 11.16,
+   "end": 11.2
+  },
+  {
+   "text": "took",
+   "start": 11.28,
+   "end": 11.36
+  },
+  {
+   "text": "a",
+   "start": 11.44,
+   "end": 11.48
+  },
+  {
+   "text": "picture",
+   "start": 11.52,
+   "end": 11.84
+  },
+  {
+   "text": "of",
+   "start": 11.88,
+   "end": 11.92
+  },
+  {
+   "text": "your",
+   "start": 12.0,
+   "end": 12.08
+  },
+  {
+   "text": "notes,",
+   "start": 12.16,
+   "end": 12.52
+  },
+  {
+   "text": "and",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "Unspool",
+   "start": 12.72,
+   "end": 13.2
+  },
+  {
+   "text": "turned",
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "text": "them",
+   "start": 13.48,
+   "end": 13.52
+  },
+  {
+   "text": "into",
+   "start": 13.6,
+   "end": 13.76
+  },
+  {
+   "text": "reels",
+   "start": 13.92,
+   "end": 14.24
+  },
+  {
+   "text": "and",
+   "start": 14.28,
+   "end": 14.32
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.48,
+   "end": 15.28
+  },
+  {
+   "text": "Then",
+   "start": 15.52,
+   "end": 15.76
+  },
+  {
+   "text": "Jordan",
+   "start": 16.0,
+   "end": 16.32
+  },
+  {
+   "text": "copied",
+   "start": 16.4,
+   "end": 16.72
+  },
+  {
+   "text": "your",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "answers",
+   "start": 17.08,
+   "end": 17.28
+  },
+  {
+   "text": "from",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "across",
+   "start": 17.52,
+   "end": 17.84
+  },
+  {
+   "text": "the",
+   "start": 17.88,
+   "end": 17.92
+  },
+  {
+   "text": "room.",
+   "start": 18.0,
+   "end": 18.64
+  }
+ ]
+}

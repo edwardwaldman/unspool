@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "jordan",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T01:11:20+00:00",
+ "text": "She's been copying me all year.",
+ "words": [
+  {
+   "text": "She's",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "been",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "text": "copying",
+   "start": 0.48,
+   "end": 0.96
+  },
+  {
+   "text": "me",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "text": "all",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "text": "year.",
+   "start": 1.68,
+   "end": 2.4
+  }
+ ]
+}

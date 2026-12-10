@@ -124,6 +124,7 @@ Use art you own or have commercial rights to.
 
 ## Keys
 
+- **Every Instagram story opens with "You guys chose ___"** (the owner, 2026-12-09). The very first words are the narrator saying the choice the audience picked, short and direct: "You guys chose: slap him." "You guys chose: shove his desk." It drops the viewer into the middle of the story, with a PREVIOUSLY poll card on screen showing that option ticked. It is part of the narrator's single take, not a separate clip glued on (re-cuts of older ads may add a short one-take host line instead, never a regenerated story take). The only exception is the cheating story (Speak Now), which opens cold on the kiss. The ad entry carries `opens_you_chose: true`; Instagram won't plan a story without it.
 - **ElevenLabs** (better voices): cloud environment settings, network secret for `api.elevenlabs.io`, header
   `xi-api-key`; or an environment variable `ELEVENLABS_API_KEY`.
 - **Anthropic** (the reel-critic agent generating fresh reels with the real writer, `scripts/reel-lab/gen.ts`): an
