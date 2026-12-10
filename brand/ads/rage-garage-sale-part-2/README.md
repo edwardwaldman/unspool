@@ -6,7 +6,7 @@ difference".
 
 **The vote.** The Instagram Part 1 post (https://www.instagram.com/reel/DgxDOinT9PC/, posted 2026-12-10 11:30 UTC, Ayrshare id
 `lAnxO60A0vneWRiF9bsJ`), comments read with the read-only Ayrshare call (`GET /api/comments/<id>`) several times between about
-12:50 and @@LASTCHECK@@ UTC on 2026-12-10:
+12:50 and 14:35 UTC on 2026-12-10:
 - **A: 0**
 - **B: 0**
 - **"both": 0**
@@ -137,10 +137,25 @@ bash brand/ads/tools/encode.sh $D rage-garage-sale-part-2
 
 ## Checks
 
-@@CHECKS@@
+- **`ffprobe`:** H.264 720x1280, 30 fps, AAC 44.1 kHz, 55.30 s, 6.52 MB (`brand/social/unspool-ad-rage-garage-sale-part-2.mp4`; the
+  full-frame copy is in `brand/social/full-frame/`).
+- **Loudness (ebur128):** −14.1 LUFS integrated, LRA 2.2 LU, true peak −3.2 dBFS (no clipping).
+- **Frames** at 0.0, 0.5, 1, 2, 3 s, every 5 s and the poll (51 s), set beside The Text Part 5's: frame 0 has the compact
+  PREVIOUSLY card in the top third with your and Mom's faces readable under it; B ticks on "make Mom pay" by 2 s; you are walking up
+  to Mom with your phone at 3 s; Mom is laughing (😂) at 5 s; the unspool.cc lime chip and "take a picture → reels + quizzes" sit
+  above the phone through the snap beat; the A/B poll is on screen at 51 s; the sign and FOLLOW FOR PART 3 at the end.
+- **Timing:** "You guys chose" at 0.10 s; you walk to Mom from 2.19 s; Mom's laugh on screen at 4.74 s; "But" at 5.18 s.
+- **ElevenLabs scribe_v1** transcript of the final mp4 (2026-12-10T14:35:29+00:00, `scribe.json`), says_snap_line **true**:
+
+  > You guys chose, "Make Mom pay." So you show Mom Rick's listing and ask for the difference. Mom just laughs. I raised you. That's worth more than comics. Then her phone lights up. Rick, "First box sold. Sending your half." Her half? Rick isn't a stranger. He's her coworker. She was in on it from the start. That night, Mom posts in the family chat, "My daughter wants 4,000 dollars from me, LOL." 12 laughing faces. Even Grandma, "Ungrateful." So you'll earn it yourself. The History Bowl, Saturday, 500 dollars to the winner. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Saturday, you win 500 dollars, but Mom shows up in a new jacket, 2,000 dollars, your comics, and she holds out her hand. "I'll keep your prize safe." Then Rick texts you, "Your mom says thanks for the comics." Do you sell Mom's new jacket at your own garage sale or show Grandma her texts? [music]
+
+  The transcript leaves out the "But" before "Mom just laughs": in the take it is a short, soft word (70 ms, about 10 dB under
+  "Mom"); it is in the audio, and the caption shows BUT MOM.
 
 ## Doubts
 
 - "But Mom just laughs" is said at 5.18 s, 0.18 s past the 5 s mark: the take's own pacing, with the pause before it already at its
   minimum. The twist is on screen earlier: Mom's laughing face cuts in at 4.74 s.
 - No votes on Part 1 when this was made, so B was picked as the more dramatic option.
+- That "But" is soft in the take, and the scribe transcript drops it ("…ask for the difference. Mom just laughs."). The snap line
+  and the opener are both in the transcript, so the check passes.
