@@ -1,0 +1,237 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 248,
+ "made_at": "2026-12-10T00:04:22+00:00",
+ "text": "Your brother just spent your college fund on a car.\n\nYour parents knew.\n\nSo you did. You took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nThen Dad read your scholarship letter and said it could pay for Max's insurance.",
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "brother",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "just",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "text": "spent",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "text": "your",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "text": "college",
+   "start": 1.2,
+   "end": 1.52
+  },
+  {
+   "text": "fund",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "text": "on",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "text": "a",
+   "start": 2.0,
+   "end": 2.08
+  },
+  {
+   "text": "car.",
+   "start": 2.16,
+   "end": 2.8
+  },
+  {
+   "text": "Your",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "parents",
+   "start": 3.2,
+   "end": 3.52
+  },
+  {
+   "text": "knew.",
+   "start": 3.6,
+   "end": 4.16
+  },
+  {
+   "text": "So",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "you",
+   "start": 4.64,
+   "end": 4.72
+  },
+  {
+   "text": "did.",
+   "start": 4.8,
+   "end": 5.24
+  },
+  {
+   "text": "You",
+   "start": 5.44,
+   "end": 5.6
+  },
+  {
+   "text": "took",
+   "start": 5.68,
+   "end": 5.76
+  },
+  {
+   "text": "a",
+   "start": 5.813,
+   "end": 5.867
+  },
+  {
+   "text": "picture",
+   "start": 5.92,
+   "end": 6.16
+  },
+  {
+   "text": "of",
+   "start": 6.2,
+   "end": 6.24
+  },
+  {
+   "text": "your",
+   "start": 6.32,
+   "end": 6.4
+  },
+  {
+   "text": "notes,",
+   "start": 6.48,
+   "end": 6.96
+  },
+  {
+   "text": "and",
+   "start": 7.0,
+   "end": 7.04
+  },
+  {
+   "text": "Unspool",
+   "start": 7.2,
+   "end": 7.68
+  },
+  {
+   "text": "turned",
+   "start": 7.76,
+   "end": 7.92
+  },
+  {
+   "text": "them",
+   "start": 8.0,
+   "end": 8.08
+  },
+  {
+   "text": "into",
+   "start": 8.2,
+   "end": 8.32
+  },
+  {
+   "text": "reels",
+   "start": 8.4,
+   "end": 8.72
+  },
+  {
+   "text": "and",
+   "start": 8.8,
+   "end": 8.88
+  },
+  {
+   "text": "quizzes.",
+   "start": 8.96,
+   "end": 9.84
+  },
+  {
+   "text": "Then",
+   "start": 9.96,
+   "end": 10.08
+  },
+  {
+   "text": "Dad",
+   "start": 10.32,
+   "end": 10.48
+  },
+  {
+   "text": "read",
+   "start": 10.56,
+   "end": 10.72
+  },
+  {
+   "text": "your",
+   "start": 10.8,
+   "end": 10.88
+  },
+  {
+   "text": "scholarship",
+   "start": 10.96,
+   "end": 11.36
+  },
+  {
+   "text": "letter",
+   "start": 11.44,
+   "end": 11.68
+  },
+  {
+   "text": "and",
+   "start": 11.76,
+   "end": 11.92
+  },
+  {
+   "text": "said",
+   "start": 12.0,
+   "end": 12.08
+  },
+  {
+   "text": "it",
+   "start": 12.12,
+   "end": 12.16
+  },
+  {
+   "text": "could",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "pay",
+   "start": 12.4,
+   "end": 12.48
+  },
+  {
+   "text": "for",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "Max's",
+   "start": 12.72,
+   "end": 13.04
+  },
+  {
+   "text": "insurance.",
+   "start": 13.36,
+   "end": 14.0
+  }
+ ]
+}
