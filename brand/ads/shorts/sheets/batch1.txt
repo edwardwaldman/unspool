@@ -1,0 +1,125 @@
+id: rage-prom-queen
+title: Prom Queen
+hook: she counted the votes herself... and took MY crown 👑😡 the principal saw the real count and did NOTHING.
+tags: prom, friendship, school, storytime
+voice: Laura
+set: prom | subject: history | snapper: me
+board: prom = PROM NIGHT | QUEEN: BRIELLE
+key: queen, votes, herself, two, crown, principal
+cast: me = Me | skin d | hair #2a1a12 | style long | shirt #8e5bd6 | outfit gown | tagcol #8e5bd6
+cast: brielle = Brielle | skin b | hair #e0b050 | style ponytail | shirt #e84a7a | outfit gown | tagcol #e84a7a
+cast: principal = Principal | skin g | hair #bdbdbd | style short | shirt #2a2f3a | outfit suit | glasses true | tagcol #2a2f3a
+n: My best friend just won prom queen.
+  @0 low brielle:smug:holdup:crown crowd=clap tag="PROM NIGHT" name=brielle:"BRIELLE · MY BEST FRIEND" hit
+  @4 cu me:shock crowd=none zoom
+n: She counted the votes herself.
+  @0 two brielle:smug:hold:paper:VOTES me:angry crowd=none
+n: The real count: two hundred twelve for me. Forty-one for her.
+  @0 phone me:shock screen={"kind":"notif","app":"STUDENT COUNCIL","from":"Final vote count","msg":"You: 212 · Brielle: 41"} flash
+  @9 cu brielle:smug crowd=none
+snap: While she campaigned, I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: The principal saw the count. He let her keep the crown.
+  @0 ots me:determined:hold:phone principal:neutral crowd=none
+  @5 wide principal:happy brielle:grin:holdup:crown crowd=clap red hit
+poll: WHAT WOULD | YOU DO? | A: Grab the mic and read the count | B: Let her have the night
+---
+id: rage-wrong-kid
+title: The Wrong Kid
+hook: Brandon planted his cheat sheet in Eli's desk 😡 Eli got suspended. Brandon got the A.
+tags: school, cheating, teachers, storytime
+voice: Toby / Liam
+set: classroom | subject: bio | snapper: eli
+board: classroom = BIO TEST | NO PHONES · NO NOTES
+key: zero, cheat, sheet, brandon, eli, everyone, suspended
+cast: eli = Eli | skin g | hair #151515 | style curly | shirt #f0b429 | outfit hoodie | tagcol #c08a10
+cast: brandon = Brandon | skin c | hair #6a4628 | style spiky | shirt #c0392b | outfit jersey | num 12 | tagcol #c0392b
+cast: dorsey = Mr. Dorsey | skin b | hair #9a9a9a | style short | shirt #7a8a6a | outfit cardigan | glasses true | pants #3a3a44 | tagcol #5a6a4a
+n: Mr. Dorsey just tore up Eli's test.
+  @0 two dorsey:angry:holdup:paper:F eli:shock crowd=shock tag="BIO TEST · 3RD PERIOD" name=eli:"ELI" hit
+  @5 cu eli:hurt zoom crowd=none
+n: He found a cheat sheet in Eli's desk.
+  @0 cu dorsey:angry:hold:paper:CHEAT crowd=none name=dorsey:"MR. DORSEY"
+n: Brandon put it there. Everyone saw.
+  @0 low brandon:smug crowd=none name=brandon:"BRANDON"
+  @3 wide eli:hurt brandon:smug crowd=stare
+brandon: Wasn't me, Mr. D.
+  @0 cu brandon:smug:shrug crowd=none
+snap: Eli didn't even need it. He took a picture of his notes, and Unspool turned them into reels and quizzes.
+n: Brandon got the A. Eli got suspended.
+  @0 low brandon:grin:holdup:paper:A+ crowd=none red hit
+  @4 cu eli:cry crowd=none
+poll: WHAT SHOULD | ELI DO? | A: Call Brandon out in front of class | B: Make Mr. Dorsey check the camera
+---
+id: rage-college-fund
+title: The College Fund
+hook: your brother spent your WHOLE college fund on a car... and your parents said yes 😡
+tags: family, siblings, college, storytime
+voice: Teke / Will
+set: dinner | subject: math | snapper: you
+board: dinner = HAPPY 18TH | MAX 🚗
+key: college, fund, car, knew, scholarship, max
+cast: you = You | skin e | hair #1a120c | style short | shirt #3a68c8 | tagcol #3a68c8
+cast: max = Max | skin e | hair #1a120c | style spiky | shirt #2c2c34 | outfit hoodie | tagcol #c0392b
+cast: dad = Dad | skin e | hair #555555 | style short | shirt #6a7a8a | glasses true | tagcol #4a5a6a
+cast: mom = Mom | skin e | hair #2a1a12 | style bun | shirt #c0392b | tagcol #8a2a2a
+n: Your brother just spent your college fund on a car.
+  @0 phone you:shock screen={"kind":"bank","title":"YOUR COLLEGE FUND","from":18400,"to":0,"line":"Withdrawal · Max","who":"approved by: Dad"} tag="SUNDAY DINNER" hit
+  @8 low max:grin:holdup:keys crowd=none name=max:"MAX · YOUR BROTHER"
+n: Your parents knew.
+  @0 wide dad:happy mom:happy max:grin:holdup:keys crowd=none
+max: Relax. You'll get a scholarship.
+  @0 cu max:smug:shrug crowd=none
+snap: So you did. You took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Then Dad read your scholarship letter and said it could pay for Max's insurance.
+  @0 cu dad:happy:hold:envelope crowd=none name=dad:"DAD"
+  @8 cu you:angry zoom red hit
+poll: WHAT DO | YOU DO? | A: Hide the letter and move out | B: Tell Grandma everything
+---
+id: rage-fake-screenshot
+title: The Fake Screenshot
+hook: she faked a screenshot and sent it to the WHOLE grade 😡 now nobody sits with Zoe.
+tags: friendship, group chat, school, storytime
+voice: Jessica
+set: cafeteria | subject: spanish | snapper: zoe
+board: cafeteria = SPIRIT WEEK | GO HAWKS
+key: fake, screenshot, whole, never, nobody, her, wrote
+cast: zoe = Zoe | skin c | hair #6a3a1a | style bun | shirt #16a085 | tagcol #16a085
+cast: kayla = Kayla | skin b | hair #f0d080 | style long | shirt #f2a7c0 | outfit cardigan | inner #ffffff | tagcol #d35d7a
+cast: ms = Ms. Ruiz | skin e | hair #2a1a12 | style bun | shirt #5a6a8a | outfit blazer | glasses true | tagcol #3a4a6a
+n: Kayla faked a screenshot and sent it to the whole grade.
+  @0 phone zoe:shock screen={"kind":"chat","title":"class of '28 🔥","sub":"214 members","msgs":[["Kayla","look what Zoe said about all of you 💀"],["Kayla","“you're all fake and boring” - Zoe"],["Jordan","wow zoe"],["Mia","unfollowing"]],"colors":{"Kayla":"#ff7ab0","Jordan":"#7fd0ff","Mia":"#b6f24a"}} tag="11:48 PM" hit
+n: Zoe never said any of it.
+  @0 cu zoe:hurt crowd=none name=zoe:"ZOE"
+n: By lunch, nobody sat with her.
+  @0 wide zoe:cry crowd=whisper sit=zoe pos=zoe:0,-0.4,0
+n: Then Kayla told the teacher Zoe bullied HER.
+  @0 two kayla:cry ms:worried crowd=none name=kayla:"KAYLA"
+  @5 cu kayla:smug crowd=none zoom
+snap: Alone at lunch, Zoe took a picture of her notes, and Unspool turned them into reels and quizzes.
+n: Then Zoe found the original. Kayla wrote it.
+  @0 phone zoe:angry screen={"kind":"chat","title":"Kayla & Bri","sub":"2 members","msgs":[["Kayla","ok i made the fake one 😂"],["Kayla","send it to everyone lol"],["Bri","ur evil 💀"]],"colors":{"Kayla":"#ff7ab0","Bri":"#ffd23f"}} red hit
+poll: WHAT SHOULD | ZOE DO? | A: Post the proof to the whole grade | B: Take it to the principal
+---
+id: rage-stolen-painting
+title: The Painting
+hook: my boyfriend posted MY painting as HIS 😡 48,000 likes and an art school DMed him.
+tags: relationships, art, social media, storytime
+voice: Laura / Will
+set: party | subject: english | snapper: me
+board: party = 🎨 48K LIKES
+key: my, his, forty-eight, thousand, art, school, portfolio
+cast: me = Me | skin f | hair #2a1a12 | style curly | shirt #e67e22 | tagcol #e67e22
+cast: noah = Noah | skin b | hair #3a2416 | style short | shirt #2c3e50 | outfit hoodie | tagcol #c0392b
+n: My boyfriend just posted my painting. As his.
+  @0 phone me:shock screen={"kind":"post","user":"@noah.creates","caption":"made this in one night 🎨🔥","likes":48210,"emoji":"🌊","art":"","c1":"#1e5aa8","c2":"#f2a65a"} tag="9:14 PM" hit
+  @6 low noah:smug:hold:phone crowd=none name=noah:"NOAH · MY BOYFRIEND"
+n: Forty-eight thousand likes. Then an art school messaged him.
+  @0 wide noah:grin:holdup:phone me:angry crowd=clap
+  @4 phone noah:happy screen={"kind":"notif","app":"INSTAGRAM","from":"Rhodes Art Institute","msg":"We love your work. Apply for our scholarship?"} flash
+noah: Babe, it's basically ours.
+  @0 cu noah:smug:shrug crowd=none
+snap: That week I was buried in finals: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Now he wants me to paint his portfolio.
+  @0 two noah:grin:point me:angry crowd=none red hit
+  @6 cu me:angry zoom
+poll: WHAT SHOULD | I DO? | A: Post my time-lapse of painting it | B: Dump him and paint a better one

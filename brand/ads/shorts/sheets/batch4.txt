@@ -1,0 +1,147 @@
+id: rage-tutor-lie
+title: The Tutor
+hook: you tutored him for FREE for 3 months... then he told everyone you cheat off HIM 😡 the teacher moved YOUR seat.
+tags: school, friendship, tutoring, storytime
+voice: Jessica / Liam
+set: classroom | subject: math | snapper: you
+board: classroom = MATH TEST · TODAY | SEATS: AS ASSIGNED
+key: free, three, months, cheat, him, seat, jordan
+cast: you = You | skin e | hair #2a1a12 | style ponytail | shirt #8e5bd6 | glasses true | tagcol #6a3aa6
+cast: jordan = Jordan | skin f | hair #151515 | style curly | shirt #e67e22 | outfit jersey | num 9 | tagcol #c0392b
+cast: tch = Ms. Park | skin c | hair #151515 | style bun | shirt #3a5a7a | outfit blazer | glasses true | tagcol #2a4a6a
+n: You tutored Jordan for free. Three months.
+  @0 wide you:happy:point jordan:worried crowd=none set=library tag="THREE MONTHS AGO" name=jordan:"JORDAN"
+n: Today he told the teacher you cheat off him.
+  @0 low jordan:smug:point crowd=whisper tag="TODAY · MATH TEST" hit
+  @7 cu you:shock zoom crowd=none
+jordan: She's been copying me all year.
+  @0 cu jordan:smug:shrug crowd=none
+n: Ms. Park moved your seat. Everyone stared.
+  @0 two tch:angry:point you:hurt crowd=stare name=tch:"MS. PARK"
+snap: You don't even need him: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Then Jordan copied your answers from across the room.
+  @0 cu jordan:grin crowd=none
+  @6 cu you:angry zoom crowd=none red hit
+poll: WHAT DO | YOU DO? | A: Raise your hand and tell Ms. Park | B: Stop tutoring him forever
+---
+id: rage-cheer-tryouts
+title: The Note
+hook: someone taped a fake 'I QUIT' note to Mila's locker... and the coach gave her spot away 😡
+tags: cheer, sports, high school, storytime
+voice: Laura
+set: gym | subject: spanish | snapper: mila
+board: gym = VARSITY CHEER | FINAL LIST
+key: quit, note, locker, spot, mila, skyler, handwriting
+cast: mila = Mila | skin d | hair #2a1a12 | style ponytail | shirt #c0392b | outfit dress | acc bow | capcol #ffffff | tagcol #c0392b
+cast: skyler = Skyler | skin a | hair #f0d080 | style ponytail | shirt #c0392b | outfit dress | acc bow | capcol #ffd23f | tagcol #8a1f2e
+cast: coach = Coach Dana | skin b | hair #6a4628 | style short | shirt #1f2a44 | whistle true | tagcol #1f2a44
+n: Mila made varsity. Then a note appeared on her locker.
+  @0 wide mila:cheer crowd=clap tag="VARSITY CHEER · TRYOUTS" name=mila:"MILA" hit
+  @7 cu mila:happy:hold:paper:I_QUIT set=hallway crowd=none flash
+n: It said, I quit. She never wrote it.
+  @0 cu mila:shock zoom set=hallway crowd=none
+n: Coach believed it. She gave the spot to Skyler.
+  @0 two coach:angry:hold:paper:I_QUIT skyler:grin crowd=none name=coach:"COACH DANA"
+  @6 low skyler:smug:cheer crowd=none name=skyler:"SKYLER"
+snap: Mila spent that week studying: she took a picture of her notes, and Unspool turned them into reels and quizzes.
+n: Then she saw Skyler's notebook. Same handwriting.
+  @0 cu skyler:smug:hold:paper:I_QUIT crowd=none
+  @5 cu mila:angry zoom crowd=none red hit
+poll: WHAT SHOULD | MILA DO? | A: Show Coach the notebook | B: Try out again and beat her
+---
+id: rage-yearbook
+title: The Yearbook
+hook: the yearbook editor gave HERSELF your 'most likely to succeed'... and photoshopped you out 😡
+tags: yearbook, school, friendship, storytime
+voice: Teke
+set: library | subject: history | snapper: you
+board: library = MOST LIKELY TO SUCCEED | ~~YOU~~ PAIGE
+key: most, likely, succeed, herself, paige, votes, printed
+cast: you = You | skin c | hair #6a3a1a | style short | shirt #16a085 | outfit cardigan | inner #ffffff | tagcol #16a085
+cast: paige = Paige | skin b | hair #2a1a12 | style long | shirt #f2a7c0 | outfit blazer | inner #ffffff | tagcol #d35d7a
+n: The class voted you most likely to succeed.
+  @0 phone you:happy screen={"kind":"notif","app":"YEARBOOK CLUB","from":"Senior superlatives","msg":"Most likely to succeed: YOU (147 votes) 🎉"} tag="SENIOR SUPERLATIVES"
+n: Then the yearbook came out.
+  @0 board crowd=shock hit
+n: Paige, the editor, put herself there instead.
+  @0 low paige:smug:hold:paper:EDITOR crowd=none name=paige:"PAIGE · EDITOR"
+  @4 cu you:shock zoom crowd=none
+snap: You earned it, too: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Paige says it's a typo. Five hundred copies already printed.
+  @0 two paige:grin:shrug you:angry crowd=whisper
+  @5 cu paige:smug zoom red hit
+poll: WHAT DO | YOU DO? | A: Post the real vote count | B: Make her reprint all 500
+---
+id: rage-ai-essay
+title: The AI Essay
+hook: my teacher gave me a ZERO for 'using AI' on an essay I wrote myself... and the kid who DID use it got an A+ 😡
+tags: school, essays, teachers, storytime
+voice: Toby / Bill
+set: classroom | subject: english | snapper: me
+board: classroom = ESSAY GRADES | AI = AUTOMATIC ZERO
+key: zero, ai, myself, a-plus, kyle, chatbot
+cast: me = Me | skin f | hair #151515 | style short | shirt #ffffff | outfit hoodie | tagcol #2a6ab0
+cast: kyle = Kyle | skin b | hair #c89a4a | style spiky | shirt #c0392b | acc cap | capcol #1f2a44 | tagcol #c0392b
+cast: holt = Mr. Holt | skin b | hair #bdbdbd | style short | shirt #8a7a6a | outfit cardigan | glasses true | tagcol #5a4a3a
+n: Mr. Holt just gave me a zero for using AI. I wrote it myself.
+  @0 two holt:angry:holdup:paper:0 me:shock crowd=shock tag="ENGLISH · 1ST PERIOD" name=holt:"MR. HOLT" hit
+  @9 cu me:hurt zoom crowd=none
+holt: Nobody your age writes like this.
+  @0 cu holt:angry:point crowd=none
+n: Kyle used a chatbot for his whole essay. He got an A-plus.
+  @0 low kyle:smug:holdup:paper:A+ crowd=none name=kyle:"KYLE"
+  @6 phone kyle:grin screen={"kind":"chat","title":"AI Chat","sub":"","msgs":[["me","write my macbeth essay, 5 pages"],["AI","Sure! Here's your essay on ambition in Macbeth..."]],"colors":{"AI":"#7fd0ff"}}
+snap: I wrote mine for real: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Now Mr. Holt wants me to rewrite it. In front of him. While Kyle laughs.
+  @0 two holt:angry:point me:angry crowd=none
+  @9 low kyle:grin crowd=laugh red hit
+poll: WHAT DO | I DO? | A: Rewrite it better in front of him | B: Show him Kyle's chat history
+---
+id: rage-relay-start
+title: The False Start
+hook: she false-started the relay... then told the coach it was ME 😡 our team got disqualified.
+tags: track, sports, team, storytime
+voice: Laura
+set: field | subject: physics | snapper: me
+board: field = 4×100 RELAY | DISQUALIFIED
+key: false, start, me, disqualified, bench, video, tasha
+cast: me = Me | skin g | hair #151515 | style ponytail | shirt #2f8f6a | outfit jersey | num 3 | pants #2f8f6a | tagcol #2f8f6a
+cast: tasha = Tasha | skin b | hair #8a3a1e | style ponytail | shirt #2f8f6a | outfit jersey | num 1 | pants #2f8f6a | tagcol #c0392b
+cast: coach = Coach Reyes | skin d | hair #2a1a12 | style short | shirt #ffffff | acc cap | capcol #2f8f6a | whistle true | tagcol #2a6a4a
+n: Tasha false-started the relay. Our team got disqualified.
+  @0 board crowd=shock tag="REGIONAL FINAL · 4×100" hit
+  @3 low tasha:smug crowd=none name=tasha:"TASHA"
+n: Then she told Coach it was me.
+  @0 two tasha:cry:point coach:angry crowd=none name=coach:"COACH REYES"
+  @5 cu me:shock zoom crowd=none
+n: Coach benched me for the season.
+  @0 cu coach:angry:point crowd=none
+snap: Benched, I studied in the stands: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Then my mom sent me her video of the start. It was Tasha.
+  @0 phone me:shock screen={"kind":"video","title":"relay start 🎥","views":"Mom · 0:12","emoji":"🏃‍♀️","c1":"#2f6a3a","c2":"#9fd0f0"} flash
+  @9 cu tasha:smug crowd=none red hit
+poll: WHAT DO | I DO? | A: Show Coach the video at practice | B: Post it to the team chat
+---
+id: rage-grandpa-watch
+title: The Watch
+hook: Grandpa promised YOU his watch... your cousin got it and sold it online two days later 😡
+tags: family, cousins, grandparents, storytime
+voice: Toby / Will
+set: dinner | subject: history | snapper: you
+board: dinner = WELCOME HOME GRANDPA | 90 YEARS
+key: watch, promised, you, sold, online, cody
+cast: you = You | skin c | hair #3a2416 | style short | shirt #5a6a8a | outfit hoodie | tagcol #3a4a6a
+cast: cody = Cody | skin c | hair #c89a4a | style spiky | shirt #f0b429 | tagcol #c0392b
+cast: gpa = Grandpa | skin c | hair #eeeeee | style white | shirt #8a6a4a | outfit cardigan | glasses true | tagcol #6a4a2a
+n: Grandpa promised you his watch. Cody got it.
+  @0 cu gpa:happy:hold:keys crowd=none tag="GRANDPA'S 90TH" name=gpa:"GRANDPA"
+  @5 low cody:smug:holdup:keys crowd=none name=cody:"CODY · YOUR COUSIN" hit
+n: Two days later, it was for sale online.
+  @0 phone you:shock screen={"kind":"post","user":"@cody_flips","caption":"vintage gold watch, works perfect, $900 OBO 💰","likes":41,"emoji":"⌚","art":"","c1":"#3a2a1a","c2":"#c89a4a"} flash
+cody: It's just an old watch, bro.
+  @0 cu cody:smug:shrug crowd=none
+snap: You spent the weekend studying: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Then Cody told Grandpa you were the one who lost it.
+  @0 two cody:worried:point gpa:hurt crowd=none
+  @9 cu you:angry zoom crowd=none red hit
+poll: WHAT DO | YOU DO? | A: Show Grandpa the listing | B: Buy it back and say nothing

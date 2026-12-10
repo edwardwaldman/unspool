@@ -1,0 +1,148 @@
+id: rage-secret-crush
+title: The Secret
+hook: I told my best friend ONE secret... she announced it at the party, then said I made it up 😡
+tags: friendship, parties, secrets, storytime
+voice: Jessica
+set: party | subject: chem | snapper: me
+board: party = 🎉 ELLA'S 16TH 🎉
+key: one, secret, everyone, made, liar, ella, marcus
+cast: me = Me | skin c | hair #6a3a1a | style ponytail | shirt #16a085 | tagcol #16a085
+cast: ella = Ella | skin b | hair #2a1a12 | style long | shirt #ffd23f | outfit dress | acc crown | tagcol #c08a10
+cast: marcus = Marcus | skin f | hair #151515 | style short | shirt #3a68c8 | outfit hoodie | tagcol #3a68c8
+n: I told my best friend one secret. She told the whole party.
+  @0 low ella:grin:hold:mic crowd=laugh tag="ELLA'S 16TH · 10:40 PM" name=ella:"ELLA · MY BEST FRIEND" hit
+  @7 cu me:shock zoom crowd=none
+n: Everyone looked at Marcus. Then at me.
+  @0 wide marcus:shock me:hurt crowd=stare name=marcus:"MARCUS"
+  @4 cu me:cry crowd=none
+n: Then Ella said I made it up for attention.
+  @0 cu ella:smug:shrug crowd=none zoom
+snap: I went home and studied anyway: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Monday, Ella was holding hands with Marcus.
+  @0 two ella:grin:wave marcus:happy set=hallway crowd=whisper red hit
+poll: WHAT DO | I DO? | A: Show everyone her texts | B: Never speak to her again
+---
+id: rage-tip-jar
+title: The Tip Jar
+hook: your coworker emptied the tip jar every night... and told the manager it was YOU 😡 you got fired.
+tags: jobs, work, coworkers, storytime
+voice: Teke / Liam
+set: cafeteria | subject: history | snapper: you
+board: cafeteria = CORNER CAFE ☕ | TIPS = THANK YOU!
+key: tip, jar, empty, you, fired, trent, camera
+cast: you = You | skin g | hair #151515 | style short | shirt #3a5a3a | outfit apron | apron #c89a62 | tagcol #3a5a3a
+cast: trent = Trent | skin a | hair #c89a4a | style spiky | shirt #3a5a3a | outfit apron | apron #c89a62 | tagcol #c0392b
+cast: mgr = Manager | skin d | hair #2a1a12 | style bun | shirt #2c2c34 | outfit blazer | badge true | tagcol #2c2c34
+n: For three weeks, the tip jar was empty every night.
+  @0 cu trent:smug:hold:cash crowd=none tag="YOUR FIRST JOB" name=trent:"TRENT · COWORKER" hit
+n: Trent told the manager it was you.
+  @0 two trent:worried:point mgr:angry crowd=none name=mgr:"YOUR MANAGER"
+trent: He's always near the register.
+  @0 cu trent:smug crowd=none
+n: She fired you on the spot.
+  @0 cu mgr:angry:point crowd=shock
+  @4 cu you:shock zoom crowd=none
+snap: You'd been studying on every break: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Then you saw it: a camera, right above the tip jar.
+  @0 cu you:determined crowd=none
+  @4 low trent:grin:hold:cash crowd=none red hit
+poll: WHAT DO | YOU DO? | A: Ask the owner for the footage | B: Post about it and tag the cafe
+---
+id: rage-gaming-account
+title: The Account
+hook: your little brother SOLD your gaming account you built for 4 years... and your parents said share 😡
+tags: gaming, siblings, family, storytime
+voice: Teke
+set: bedroom | subject: physics | snapper: you
+board: bedroom = ACCOUNT SOLD · $250
+key: four, years, sold, share, two, fifty, brother
+cast: you = You | skin b | hair #6a4628 | style short | shirt #2c3e50 | acc headphones | tagcol #2c3e50
+cast: leo = Leo | skin b | hair #6a4628 | style spiky | shirt #f0b429 | scale 0.82 | tagcol #c0392b
+cast: mom = Mom | skin b | hair #6a4628 | style long | shirt #7fb2a0 | tagcol #3a8a6a
+n: Your little brother just sold your gaming account.
+  @0 phone you:shock screen={"kind":"notif","app":"GAME ACCOUNT","from":"Login from new device","msg":"Your account email was changed. If this wasn't you..."} tag="SATURDAY · 9:02 AM" hit
+  @1 low leo:grin:holdup:cash crowd=none name=leo:"LEO · LITTLE BROTHER"
+n: Two hundred fifty dollars. He bought a new bike.
+  @0 cu leo:smug:hold:cash crowd=none
+n: Mom says you have to learn to share.
+  @0 two mom:happy:hands leo:grin crowd=none name=mom:"MOM"
+  @5 cu you:angry zoom crowd=none
+snap: You quit gaming and studied instead: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Now Leo wants your headphones. Mom says share.
+  @0 cu leo:grin:point crowd=none
+  @5 cu you:angry zoom red hit
+poll: WHAT DO | YOU DO? | A: Make Leo pay back every dollar | B: Lock your door forever
+---
+id: rage-babysitting-money
+title: The Babysitter
+hook: Rosa babysat the neighbors' twins for 10 Saturdays... and they paid her SISTER 😡 her sister kept it.
+tags: family, siblings, jobs, storytime
+voice: Laura
+set: garden | subject: spanish | snapper: rosa
+board: garden = THE MILLERS' BBQ
+key: ten, saturdays, sister, paid, kept, rosa, gabi
+cast: rosa = Rosa | skin e | hair #2a1a12 | style ponytail | shirt #f0b429 | tagcol #c08a10
+cast: gabi = Gabi | skin e | hair #2a1a12 | style long | shirt #e84a7a | outfit cardigan | inner #ffffff | tagcol #e84a7a
+cast: mrsm = Mrs. Miller | skin a | hair #c89a4a | style bun | shirt #3a68c8 | tagcol #3a68c8
+n: Rosa babysat the Miller twins for ten Saturdays.
+  @0 wide rosa:happy:wave crowd=none tag="TEN SATURDAYS" name=rosa:"ROSA"
+n: Mrs. Miller just paid her sister instead.
+  @0 two mrsm:happy:hold:envelope gabi:grin:holdup:cash crowd=none name=mrsm:"MRS. MILLER" hit
+  @5 cu rosa:shock zoom crowd=none
+n: Gabi said thanks. And kept it.
+  @0 low gabi:smug:holdup:cash crowd=none name=gabi:"GABI · HER SISTER"
+snap: Between naps, Rosa took a picture of her notes, and Unspool turned them into reels and quizzes.
+n: Now Mrs. Miller wants Gabi every Saturday. Same price.
+  @0 two mrsm:happy:point gabi:grin crowd=happy
+  @6 cu rosa:angry zoom crowd=none red hit
+poll: WHAT SHOULD | ROSA DO? | A: Tell Mrs. Miller the truth | B: Make Gabi split the money
+---
+id: rage-red-card
+title: The Red Card
+hook: the ref's daughter was on the other team... and I got a red card for NOTHING 😡 we lost the final.
+tags: soccer, sports, referees, storytime
+voice: Jessica
+set: field | subject: math | snapper: me
+board: field = HOME 1 · AWAY 2 | FINAL
+key: red, card, nothing, daughter, final, ref
+cast: me = Me | skin f | hair #151515 | style ponytail | shirt #f0b429 | outfit jersey | num 10 | numcol #111111 | pants #111111 | tagcol #c08a10
+cast: sloane = Sloane | skin a | hair #e0b050 | style ponytail | shirt #3a68c8 | outfit jersey | num 7 | pants #ffffff | tagcol #3a68c8
+cast: ref = The Ref | skin b | hair #6a4628 | style short | shirt #111111 | whistle true | pants #111111 | tagcol #111111
+n: The ref just gave me a red card. For nothing.
+  @0 low ref:angry:holdup:paper:RED crowd=shock tag="CHAMPIONSHIP · 78TH MINUTE" name=ref:"THE REF" hit
+  @6 cu me:shock zoom crowd=none
+n: Sloane fell on her own. Then she winked at him.
+  @0 two sloane:cry me:worried crowd=none name=sloane:"SLOANE · #7"
+  @5 cu sloane:smug zoom crowd=none
+n: He's her dad.
+  @0 cu ref:smug crowd=none hit
+snap: I'd studied on the drive there: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: They scored twice without me. Final whistle.
+  @0 board crowd=angry
+  @4 wide sloane:cheer ref:happy crowd=clap red hit
+poll: WHAT DO | I DO? | A: Report him to the league | B: Show everyone the replay
+---
+id: rage-violin-sabotage
+title: The Recital
+hook: someone loosened every string on Theo's violin right before his solo... the kid who did it got the scholarship 😡
+tags: music, competition, school, storytime
+voice: Toby / Will
+set: stage | subject: english | snapper: theo
+board: stage = WINTER RECITAL | SCHOLARSHIP SOLO
+key: strings, theo, ruined, scholarship, grant, sorry
+cast: theo = Theo | skin h | hair #151515 | style short | shirt #1b1b20 | outfit tux | tagcol #3a3a44
+cast: grant = Grant | skin a | hair #c89a4a | style short | shirt #1b1b20 | outfit tux | tagcol #c0392b
+n: Theo walked on stage. Every string on his violin was loose.
+  @0 wide theo:worried:hold:paper:♪ crowd=neutral tag="WINTER RECITAL · SCHOLARSHIP SOLO" name=theo:"THEO"
+  @5 cu theo:shock zoom crowd=none hit
+n: The solo was ruined. People laughed.
+  @0 wide theo:cry crowd=laugh
+n: Grant was backstage with his case.
+  @0 low grant:smug crowd=none name=grant:"GRANT"
+grant: Tough luck, Theo. Seriously.
+  @0 cu grant:smug:shrug crowd=none
+snap: Theo had studied all semester: he took a picture of his notes, and Unspool turned them into reels and quizzes.
+n: Grant played next. He won the scholarship.
+  @0 low grant:grin:holdup:trophy crowd=clap red hit
+  @4 cu theo:angry zoom crowd=none
+poll: WHAT SHOULD | THEO DO? | A: Ask to see the backstage camera | B: Play again right now

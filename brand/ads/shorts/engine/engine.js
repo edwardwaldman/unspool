@@ -167,9 +167,10 @@ const PROPS = {
   cake: () => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.26, 20), M("#f7d6e0")); c.position.y = 0.16; g.add(c); for (let i = 0; i < 4; i++) box(0.03, 0.14, 0.03, M("#5aa0e0"), Math.cos(i * 1.6) * 0.15, 0.36, Math.sin(i * 1.6) * 0.15, g); return g; },
   keys: () => { const g = new THREE.Group(); box(0.08, 0.2, 0.02, M("#c8c8c8", { metalness: 0.6 }), 0, 0.1, 0, g); box(0.2, 0.12, 0.05, M("#222"), 0, 0.24, 0, g); return g; },
   ring: () => { const g = new THREE.Group(); box(0.24, 0.18, 0.24, M("#5a1a2a"), 0, 0.1, 0, g); sphere(0.06, M("#ffffff", { metalness: 0.4, roughness: 0.1 }), 0, 0.24, 0, g); return g; },
+  crown: () => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.22, 8, 1, true), M("#f2c230", { metalness: 0.7, roughness: 0.3, side: THREE.DoubleSide })); c.position.y = 0.2; g.add(c); for (let i = 0; i < 8; i++) sphere(0.035, M("#ffffff"), Math.cos(i * 0.785) * 0.25, 0.33, Math.sin(i * 0.785) * 0.25, g); return g; },
   paper: (txt) => { const g = new THREE.Group(); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.65), new THREE.MeshStandardMaterial({ map: paperTex(txt || "A+"), side: THREE.DoubleSide })); p.position.y = 0.3; g.add(p); return g; },
 };
-const giveProp = (P, spec) => { const [kind, txt] = spec.split(":"); const p = (PROPS[kind] || PROPS.phone)(txt); const holder = new THREE.Group(); holder.position.set(0, -1.25, 0.12); holder.rotation.x = Math.PI / 2; P.arms[1].add(holder);
+const giveProp = (P, spec) => { const [kind, txt0] = spec.split(":"), txt = txt0 && txt0.replace(/_/g, " "); const p = (PROPS[kind] || PROPS.phone)(txt); const holder = new THREE.Group(); holder.position.set(0, -1.25, 0.12); holder.rotation.x = Math.PI / 2; P.arms[1].add(holder);
   holder.add(p); p.rotation.x = -Math.PI / 2; P.propObj = holder; };
 
 // ---------- poses ----------
