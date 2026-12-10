@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 33,
+ "made_at": "2026-12-10T01:38:41+00:00",
+ "text": "You guys chose: show the captain.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "show",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "the",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "captain.",
+   "start": 2.08,
+   "end": 2.8
+  }
+ ]
+}
