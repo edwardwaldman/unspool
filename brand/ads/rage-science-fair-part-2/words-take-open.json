@@ -1,0 +1,48 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "open",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke \u2014 Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 29,
+ "made_at": "2026-12-10T12:35:28+00:00",
+ "text": "You guys chose: grab the mic.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24,
+   "type": "word"
+  },
+  {
+   "text": "grab",
+   "start": 1.44,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.76,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "mic.",
+   "start": 1.92,
+   "end": 2.56,
+   "type": "word"
+  }
+ ]
+}

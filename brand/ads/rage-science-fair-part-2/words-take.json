@@ -1,0 +1,942 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke \u2014 Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 895,
+ "made_at": "2026-12-10T12:35:27+00:00",
+ "text": "So you march on stage, and grab the mic. Dead. Tyler's holding the cable, smiling. So you shout it: \"That's my project! He stole it!\" The whole gym goes silent. The judge asks: \"Proof?\" You open your notebook. Every page... torn out. Then Tyler plugs the mic back in. The gym boos. At you. By lunch, the video's everywhere: \"science fair meltdown.\" Even Maya, your best friend, reposts it: \"yikes.\" But the judge says: regionals, Friday. Live questions. And every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. So Friday, the judge asks Tyler: \"Why are noble gases so stable?\" He freezes. You answer: a full outer shell. Then every question after. And the judge smiles: \"Great teamwork. You're both going to state.\" Both. Tyler's name first. Then Tyler texts you: \"thanks for carrying me, partner.\" Do you quit the team... or show the judges your photos?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.16,
+   "end": 0.293,
+   "type": "word"
+  },
+  {
+   "text": "march",
+   "start": 0.32,
+   "end": 0.54,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 0.56,
+   "end": 0.68,
+   "type": "word"
+  },
+  {
+   "text": "stage,",
+   "start": 0.72,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.32,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "grab",
+   "start": 1.52,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.8,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "mic.",
+   "start": 1.92,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "Dead.",
+   "start": 2.72,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "Tyler's",
+   "start": 3.44,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "holding",
+   "start": 3.92,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 4.2,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "cable,",
+   "start": 4.32,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "smiling.",
+   "start": 4.96,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 5.84,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 6.0,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "shout",
+   "start": 6.2,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "it:",
+   "start": 6.48,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "\"That's",
+   "start": 6.88,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 7.32,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "project!",
+   "start": 7.52,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "He",
+   "start": 8.08,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "stole",
+   "start": 8.24,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "it!\"",
+   "start": 8.64,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 9.2,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 9.36,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "gym",
+   "start": 9.68,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 10.08,
+   "end": 10.4,
+   "type": "word"
+  },
+  {
+   "text": "silent.",
+   "start": 10.68,
+   "end": 11.12,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 11.28,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "judge",
+   "start": 11.44,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "asks:",
+   "start": 11.76,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "\"Proof?\"",
+   "start": 12.48,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 13.28,
+   "end": 13.36,
+   "type": "word"
+  },
+  {
+   "text": "open",
+   "start": 13.48,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 13.68,
+   "end": 13.76,
+   "type": "word"
+  },
+  {
+   "text": "notebook.",
+   "start": 13.88,
+   "end": 14.64,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 14.8,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "page...",
+   "start": 15.12,
+   "end": 15.92,
+   "type": "word"
+  },
+  {
+   "text": "torn",
+   "start": 15.96,
+   "end": 16.24,
+   "type": "word"
+  },
+  {
+   "text": "out.",
+   "start": 16.36,
+   "end": 16.88,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 16.96,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "Tyler",
+   "start": 17.12,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "plugs",
+   "start": 17.52,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 17.8,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "mic",
+   "start": 17.92,
+   "end": 18.08,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 18.16,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "in.",
+   "start": 18.4,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 18.92,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "gym",
+   "start": 19.12,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "boos.",
+   "start": 19.6,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "At",
+   "start": 20.48,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 20.8,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "By",
+   "start": 21.52,
+   "end": 21.6,
+   "type": "word"
+  },
+  {
+   "text": "lunch,",
+   "start": 21.68,
+   "end": 22.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 22.12,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "video's",
+   "start": 22.24,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "everywhere:",
+   "start": 22.88,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "\"science",
+   "start": 23.56,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "fair",
+   "start": 24.08,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "meltdown.\"",
+   "start": 24.4,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 25.4,
+   "end": 25.52,
+   "type": "word"
+  },
+  {
+   "text": "Maya,",
+   "start": 25.6,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 26.2,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 26.44,
+   "end": 26.56,
+   "type": "word"
+  },
+  {
+   "text": "friend,",
+   "start": 26.64,
+   "end": 26.92,
+   "type": "word"
+  },
+  {
+   "text": "reposts",
+   "start": 26.96,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "it:",
+   "start": 27.52,
+   "end": 27.92,
+   "type": "word"
+  },
+  {
+   "text": "\"yikes.\"",
+   "start": 27.96,
+   "end": 28.72,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 28.88,
+   "end": 28.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 29.0,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "judge",
+   "start": 29.12,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 29.44,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "regionals,",
+   "start": 30.08,
+   "end": 30.8,
+   "type": "word"
+  },
+  {
+   "text": "Friday.",
+   "start": 30.88,
+   "end": 31.52,
+   "type": "word"
+  },
+  {
+   "text": "Live",
+   "start": 31.6,
+   "end": 31.84,
+   "type": "word"
+  },
+  {
+   "text": "questions.",
+   "start": 31.92,
+   "end": 32.8,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 32.88,
+   "end": 32.96,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 33.04,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 33.36,
+   "end": 33.68,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 33.72,
+   "end": 33.76,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 33.84,
+   "end": 33.92,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 34.0,
+   "end": 34.08,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 34.2,
+   "end": 34.32,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 34.4,
+   "end": 34.48,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 34.56,
+   "end": 34.64,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 34.84,
+   "end": 35.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 35.2,
+   "end": 35.28,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 35.36,
+   "end": 35.84,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 35.96,
+   "end": 36.12,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 36.16,
+   "end": 36.24,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 36.36,
+   "end": 36.48,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 36.56,
+   "end": 36.96,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 37.0,
+   "end": 37.04,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 37.2,
+   "end": 38.0,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 38.08,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 38.4,
+   "end": 38.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 38.84,
+   "end": 38.88,
+   "type": "word"
+  },
+  {
+   "text": "judge",
+   "start": 38.96,
+   "end": 39.2,
+   "type": "word"
+  },
+  {
+   "text": "asks",
+   "start": 39.28,
+   "end": 39.52,
+   "type": "word"
+  },
+  {
+   "text": "Tyler:",
+   "start": 39.6,
+   "end": 40.24,
+   "type": "word"
+  },
+  {
+   "text": "\"Why",
+   "start": 40.32,
+   "end": 40.4,
+   "type": "word"
+  },
+  {
+   "text": "are",
+   "start": 40.48,
+   "end": 40.56,
+   "type": "word"
+  },
+  {
+   "text": "noble",
+   "start": 40.6,
+   "end": 40.8,
+   "type": "word"
+  },
+  {
+   "text": "gases",
+   "start": 40.88,
+   "end": 41.28,
+   "type": "word"
+  },
+  {
+   "text": "so",
+   "start": 41.36,
+   "end": 41.44,
+   "type": "word"
+  },
+  {
+   "text": "stable?\"",
+   "start": 41.52,
+   "end": 42.24,
+   "type": "word"
+  },
+  {
+   "text": "He",
+   "start": 42.32,
+   "end": 42.4,
+   "type": "word"
+  },
+  {
+   "text": "freezes.",
+   "start": 42.48,
+   "end": 43.2,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 43.36,
+   "end": 43.52,
+   "type": "word"
+  },
+  {
+   "text": "answer:",
+   "start": 43.72,
+   "end": 44.08,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 44.24,
+   "end": 44.32,
+   "type": "word"
+  },
+  {
+   "text": "full",
+   "start": 44.4,
+   "end": 44.64,
+   "type": "word"
+  },
+  {
+   "text": "outer",
+   "start": 44.72,
+   "end": 44.96,
+   "type": "word"
+  },
+  {
+   "text": "shell.",
+   "start": 45.04,
+   "end": 45.6,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 45.72,
+   "end": 45.84,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 45.92,
+   "end": 46.16,
+   "type": "word"
+  },
+  {
+   "text": "question",
+   "start": 46.32,
+   "end": 46.64,
+   "type": "word"
+  },
+  {
+   "text": "after.",
+   "start": 46.72,
+   "end": 47.44,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 47.48,
+   "end": 47.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 47.56,
+   "end": 47.6,
+   "type": "word"
+  },
+  {
+   "text": "judge",
+   "start": 47.68,
+   "end": 47.92,
+   "type": "word"
+  },
+  {
+   "text": "smiles:",
+   "start": 48.0,
+   "end": 48.72,
+   "type": "word"
+  },
+  {
+   "text": "\"Great",
+   "start": 48.827,
+   "end": 49.04,
+   "type": "word"
+  },
+  {
+   "text": "teamwork.",
+   "start": 49.16,
+   "end": 49.76,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 49.813,
+   "end": 49.92,
+   "type": "word"
+  },
+  {
+   "text": "both",
+   "start": 50.04,
+   "end": 50.16,
+   "type": "word"
+  },
+  {
+   "text": "going",
+   "start": 50.24,
+   "end": 50.4,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 50.44,
+   "end": 50.48,
+   "type": "word"
+  },
+  {
+   "text": "state.\"",
+   "start": 50.56,
+   "end": 50.96,
+   "type": "word"
+  },
+  {
+   "text": "Both.",
+   "start": 51.2,
+   "end": 51.76,
+   "type": "word"
+  },
+  {
+   "text": "Tyler's",
+   "start": 51.92,
+   "end": 52.32,
+   "type": "word"
+  },
+  {
+   "text": "name",
+   "start": 52.4,
+   "end": 52.56,
+   "type": "word"
+  },
+  {
+   "text": "first.",
+   "start": 52.64,
+   "end": 53.2,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 53.36,
+   "end": 53.44,
+   "type": "word"
+  },
+  {
+   "text": "Tyler",
+   "start": 53.52,
+   "end": 53.76,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 53.84,
+   "end": 54.16,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 54.24,
+   "end": 54.64,
+   "type": "word"
+  },
+  {
+   "text": "\"thanks",
+   "start": 54.72,
+   "end": 54.88,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 54.92,
+   "end": 54.96,
+   "type": "word"
+  },
+  {
+   "text": "carrying",
+   "start": 55.04,
+   "end": 55.36,
+   "type": "word"
+  },
+  {
+   "text": "me,",
+   "start": 55.4,
+   "end": 55.52,
+   "type": "word"
+  },
+  {
+   "text": "partner.\"",
+   "start": 55.72,
+   "end": 56.08,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 56.24,
+   "end": 56.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 56.36,
+   "end": 56.4,
+   "type": "word"
+  },
+  {
+   "text": "quit",
+   "start": 56.56,
+   "end": 56.72,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 56.76,
+   "end": 56.8,
+   "type": "word"
+  },
+  {
+   "text": "team...",
+   "start": 56.88,
+   "end": 57.52,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 57.56,
+   "end": 57.6,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 57.68,
+   "end": 57.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 57.92,
+   "end": 58.0,
+   "type": "word"
+  },
+  {
+   "text": "judges",
+   "start": 58.08,
+   "end": 58.4,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 58.48,
+   "end": 58.56,
+   "type": "word"
+  },
+  {
+   "text": "photos?",
+   "start": 58.8,
+   "end": 59.36,
+   "type": "word"
+  }
+ ]
+}
