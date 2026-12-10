@@ -517,6 +517,7 @@ window.renderAt = (t) => {
   const [name, t0] = SH[i], lt = t - t0;
   resetAll(ALL, [sign, plugObj]); standMic.visible = true; stand.visible = true; PR.extras && 0;
   const scene = SC[name](lt);
+  if (name === "poll") drawBoard([""], "banner");   // no sign text under the PREVIOUSLY card
   glc.style.filter = BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
   renderer.render(scene, camera);
   let h = vignette(name, false);
