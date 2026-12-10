@@ -1,0 +1,199 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "c",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#3a68c8",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#3a68c8"
+  },
+  "jake": {
+   "name": "Jake",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "spiky",
+   "shirt": "#2f8f6a",
+   "outfit": "hoodie",
+   "tagcol": "#2f8f6a"
+  },
+  "reed": {
+   "name": "Ms. Reed",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "bun",
+   "shirt": "#7a1f2e",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#7a1f2e"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: do my part early."
+  },
+  {
+   "who": "n",
+   "text": "I made all twelve slides. Jake presented them.",
+   "shots": [
+    {
+     "who": [
+      "jake"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "jake": "smug"
+     },
+     "pose": {
+      "jake": "point"
+     },
+     "crowd": "clap",
+     "tag": "HISTORY · GROUP PROJECT",
+     "names": {
+      "jake": "JAKE"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "jake",
+   "text": "Honestly, she didn't help at all.",
+   "shots": [
+    {
+     "who": [
+      "jake"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "jake": "smug"
+     },
+     "pose": {
+      "jake": "shrug"
+     },
+     "crowd": "whisper"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Ms. Reed gave him an A. Me, a D.",
+   "shots": [
+    {
+     "who": [
+      "reed",
+      "me"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "reed": "angry",
+      "me": "hurt"
+     },
+     "pose": {
+      "reed": "hold"
+     },
+     "prop": {
+      "reed": "paper:D"
+     },
+     "crowd": "none",
+     "names": {
+      "reed": "MS. REED"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "The final was all mine: I took a picture of my notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Jake asked to copy my answers.",
+   "shots": [
+    {
+     "who": [
+      "jake"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "jake": "grin"
+     },
+     "pose": {
+      "jake": "point"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-group-project",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "I DO?"
+  ],
+  "a": "Do my part early",
+  "b": "Wait for the group",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: do my part early.",
+ "title": "The Group Project",
+ "hook": "I made the WHOLE group project... and Jake told the teacher I did nothing 😡",
+ "tags": [
+  "school",
+  "group project",
+  "history",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Liam",
+ "set": "classroom",
+ "subject": "history",
+ "snapper": "me",
+ "boards": {
+  "classroom": [
+   "HISTORY · GROUP PROJECTS",
+   "GRADES POSTED"
+  ]
+ },
+ "key": [
+  "slides",
+  "jake",
+  "nothing",
+  "final",
+  "answers"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Show Ms. Reed my edit history",
+  "b": "Let Jake fail the final alone"
+ }
+}
