@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 30,
+ "made_at": "2026-12-10T01:41:20+00:00",
+ "text": "You guys chose: bake them all.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "bake",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "them",
+   "start": 1.84,
+   "end": 2.0
+  },
+  {
+   "text": "all.",
+   "start": 2.16,
+   "end": 2.64
+  }
+ ]
+}

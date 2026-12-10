@@ -3,7 +3,7 @@
   "file": "brand/social/unspool-ad-rage-bake-sale.mp4",
   "family": "rage-bake-sale",
   "title": "The Bake Sale",
-  "duration_s": 21.79,
+  "duration_s": 24.1,
   "size": "720x1280",
   "caption_short_form": "Nia baked 200 cupcakes... and Harper put HER name on the sign 😡 then took the trip money. A: Ask to check Harper's bag · B: Show the baking videos she filmed. comment A or B 👇",
   "caption_instagram": "Nia baked 200 cupcakes... and Harper put HER name on the sign 😡 then took the trip money. A: Ask to check Harper's bag · B: Show the baking videos she filmed. comment A or B 👇 take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
@@ -14,7 +14,7 @@
   "series_part": 1,
   "poll": "A: Ask to check Harper's bag · B: Show the baking videos she filmed",
   "voice": "narrated",
-  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-bake-sale: one narrator take (Jessica, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit",
+  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-bake-sale: one narrator take (Jessica, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit; the opener \"You guys chose: bake them all.\" is one separate take in the same voice (Jessica, voice-take-open.mp3), laid before the story take, which was not regenerated",
   "says_snap_line": true,
   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1, rage-bake-sale/scribe.json): \"Between batches, she took a picture of her notes and Unspool turned them into reels and quizzes.\", said inside the story, with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen over the snap-a-page beat (viewfinder, shutter flash, reels, a quiz answered right)",
   "topic_tags": [
@@ -24,10 +24,14 @@
     "storytime"
   ],
   "topic_tags_why": "the story's setting and conflict",
-  "elevenlabs_characters": 301,
-  "elevenlabs_characters_why": "one take of the 301-character narrator script; no other takes were made",
+  "elevenlabs_characters": 331,
+  "elevenlabs_characters_why": "one take of the 301-character narrator script, and one take of the 30-character opener line in the same narrator voice; no other takes were made",
   "voice_engine": "elevenlabs",
   "voice_engine_why": "voice made with ElevenLabs (voice-take*.mp3 in brand/ads/shorts/rage-bake-sale)",
   "ai_generated": true,
-  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+  "opens_you_chose": true,
+  "opens_you_chose_line": "You guys chose: bake them all.",
+  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-bake-sale/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD NIA DO?\" A: Bake them all · B: Skip the bake sale, A ticked, no vote counts)",
+  "previously_poll": "A: Bake them all · B: Skip the bake sale · chosen: A"
 }

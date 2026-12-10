@@ -1,0 +1,10 @@
+{
+ "line": "You guys chose: bake them all.",
+ "q": [
+  "WHAT SHOULD",
+  "NIA DO?"
+ ],
+ "pick": "a",
+ "a": "Bake them all",
+ "b": "Skip the bake sale"
+}
