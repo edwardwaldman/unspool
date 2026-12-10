@@ -32,6 +32,7 @@
   "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
   "opens_you_chose": true,
   "opens_you_chose_line": "You guys chose: partner with Tyler.",
-  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-science-fair/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD YOU DO?\" A: Partner with Tyler · B: Work alone, A ticked, no vote counts)",
-  "previously_poll": "A: Partner with Tyler · B: Work alone · chosen: A"
+  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-science-fair/scribe.json), over a PREVIOUSLY poll card laid over the reel's actual first frame (no blur) (\"WHAT SHOULD YOU DO?\" A: Partner with Tyler · B: Work alone, A ticked, no vote counts)",
+  "previously_poll": "A: Partner with Tyler · B: Work alone · chosen: A",
+  "opener_bg": "first-frame"
 }
