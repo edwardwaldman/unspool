@@ -242,13 +242,13 @@ const sign = new THREE.Group(); { box(2.7, 1.7, 0.06, M("#ffffff"), 0, 0, 0, sig
 const TW = window.TL.words.map((w) => w.start), WE = window.TL.words.map((w) => w.end), JK = window.TL.jake, O = window.TL.open_words;
 const S = (k) => TW[O + k], SE = (k) => WE[O + k];
 const VEND = window.TL.voice_end, END_T = VEND + 0.9; window.DUR = Math.round((END_T + 2.0) * 30) / 30;
-const SH = [["poll", 0], ["so", S(0) - 0.06], ["drop", S(5) - 0.06], ["walk", S(12) - 0.06], ["explodes", S(20) - 0.06], ["mia", S(25) - 0.06], ["checks", S(30) - 0.06],
+const SH = [["poll", 0], ["so", S(0) - 0.06], ["drop", S(5) - 0.06], ["walk", S(12) - 0.06], ["smirk", S(16) - 0.06], ["explodes", S(20) - 0.06], ["mia", S(25) - 0.06], ["checks", S(30) - 0.06],
   ["mydesk", S(39) - 0.06], ["smiles", S(43) - 0.06], ["yournotes", S(51) - 0.06], ["copied", S(53) - 0.06], ["weekend", S(61) - 0.06], ["jakesays", JK.start - 0.12],
   ["word", S(67) - 0.06], ["tomorrow", S(73) - 0.06], ["front", S(83) - 0.06], ["snap", S(88) - 0.08], ["showdown", S(108) - 0.06], ["freezes", S(114) - 0.06],
   ["sees", S(120) - 0.06], ["split", S(125) - 0.06], ["partners", S(134) - 0.06], ["labp", S(143) - 0.06], ["withjake", S(145) - 0.06], ["allyear", S(147) - 0.06],
   ["texts", S(149) - 0.06], ["choice", S(157) - 0.06], ["end", END_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1]; window.SH = SH;
-const BLUR = { drop: 1, explodes: 1, copied: 1, snap: 1, texts: 1 };   // a 2D card / the big phone fills the middle: the scene behind is blurred
+const BLUR = { drop: 1, explodes: 1, copied: 1, word: 1, snap: 1, texts: 1 };   // a 2D card / the big phone fills the middle: the scene behind is blurred
 const LOW = { snap: 1, texts: 1 };                                      // the big phone: captions go under it
 
 const GF = blocky({ shirt: "#e86a92", pants: "#3a3550", hair: "#5a3420", style: "long", skin: "#f0c7a2" }); // Mia
@@ -270,6 +270,7 @@ const drawCover = (mine = true) => { if (nbKey === mine) return; nbKey = mine; c
   nbCv.needsUpdate = true; };
 drawCover(false);
 const bioNb = new THREE.Group(); { box(0.9, 1.1, 0.08, M("#3a9a5a"), 0, 0, 0, bioNb); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.06), new THREE.MeshBasicMaterial({ map: nbCv })); s.position.z = 0.05; bioNb.add(s); }
+const paper = new THREE.Group(); box(0.75, 0.95, 0.02, M("#ffffff"), 0, 0, 0, paper); box(0.4, 0.06, 0.025, M("#2bb673"), -0.1, 0.3, 0, paper);
 const bag = new THREE.Group(); box(0.8, 0.62, 0.4, M("#3a3a44"), 0, 0, 0, bag); box(0.66, 0.05, 0.3, M("#151518"), 0, 0.32, 0, bag); const bagFlap = box(0.8, 0.05, 0.4, M("#3a3a44"), 0, 0.33, 0, bag);
 
 // ---------- your photosynthesis notes page, and Jake's copy of it (same words, his handwriting: red, slanted, messier) ----------
@@ -346,18 +347,23 @@ const drawChatTex = () => { const { g } = phoneTex.userData; g.fillStyle = "#fff
   g.fillStyle = "#e5e5ea"; g.beginPath(); g.roundRect(24, 390, 300, 96, 24); g.fill(); g.fillStyle = "#111"; g.font = "700 28px Arc"; g.textAlign = "left"; g.fillText("thanks for the", 44, 428); g.fillText("notes bro 😂", 44, 466);
   phoneTex.needsUpdate = true; };
 
+const drawGroupTex = () => { const { g } = phoneTex.userData; g.fillStyle = "#12141c"; g.fillRect(0, 0, 360, 740); g.fillStyle = "#fff"; g.font = "800 28px Arc"; g.textAlign = "left"; g.fillText("11th grade 🔥", 24, 70);
+  [["Sam", "JAKE??? 💀"], ["Priya", "bro WHAT"], ["Leo", "no way he did that"], ["Ava", "the screenshot 😭"]].forEach(([w, m], i) => { g.fillStyle = "#2a2d3a"; g.beginPath(); g.roundRect(18, 110 + i * 130, 324, 110, 20); g.fill();
+    g.fillStyle = "#7fb8ff"; g.font = "800 22px Arc"; g.fillText(w, 36, 146 + i * 130); g.fillStyle = "#fff"; g.font = "700 28px Arc"; g.fillText(m, 36, 192 + i * 130); });
+  g.fillStyle = "#e6402e"; g.beginPath(); g.roundRect(220, 40, 120, 44, 22); g.fill(); g.fillStyle = "#fff"; g.font = "800 24px Arc"; g.fillText("40 new", 238, 70); phoneTex.needsUpdate = true; };
 const SEATS = [[GF, -4, 1.1], [YOU, 0, 1.1], [JAKE, 4, 1.1], [ex1, -4, 4.7], [ex3, 0, 4.7], [ex2, 4, 4.7]];
 const classroom = (board, mr = [-1.7, -3.7], bw = 930) => { drawBoard(board, bw); away(MS); DESKS["0,3.6"].visible = true;
   for (const [P, x, z] of SEATS) { sit(P, true); put(P, cls, x, z, Math.PI); P.setFace("neutral"); P.pose({ la: [-0.9, 0.12], ra: [-0.9, -0.12] }); }
   if (mr) { sit(MR, false); put(MR, cls, mr[0], mr[1], 0); MR.setFace("neutral"); } };
 const atLockers = (P, face, phoneUp = true, x = 0.4) => { sit(P, false); put(P, hall, x, -0.8, 0.15); P.setFace(face); P.pose(phoneUp ? { ra: [-1.4, -0.35], headTilt: 0.2 } : { la: [-1.6, -0.9], ra: [-1.6, 0.9], headTilt: 0.06 });
-  if (phoneUp) { P.arms[1].rotation.set(-2.0, 0, -0.45); P.g.add(yphone); yphone.position.set(-0.35, 2.85, 0.85); yphone.rotation.set(-0.15, 0.15, 0); } };
+  if (phoneUp) { P.arms[1].rotation.set(-1.75, 0, -0.2); P.g.add(yphone); yphone.position.set(-0.62, 2.62, 0.82); yphone.rotation.set(-0.25, 0.35, 0); } };
 const standFront = (P, x, z, ry = 0) => { sit(P, false); put(P, cls, x, z, ry); };
 
 const SC = {
-  so(lt) { // so you screenshot his text: at the lockers, Jake's chat on your phone; the flash on "screenshot"
-    drawChatTex(); atLockers(YOU, "determined", true); YOU.head.rotation.x = 0.25;
-    drift(lt / 2.6, v3(1.3, 3.5, 5.6), v3(1.15, 3.4, 4.9), v3(0.2, 2.45, -0.8), v3(0.2, 2.42, -0.8), 40); return hall; },
+  so(lt) { // so you screenshot his text: you at the lockers, Jake's chat on your phone; Jake down the hall, smug; the flash on "screenshot"
+    drawChatTex(); atLockers(YOU, "angry", true, 0.6); YOU.g.rotation.y = -0.25; YOU.head.rotation.x = 0.15;
+    sit(JAKE, false); put(JAKE, hall, -1.15, -1.9, 0.35); JAKE.setFace("smug"); JAKE.pose({ la: [-0.15, 0.1], ra: [-0.5, -0.4], headTilt: 0.08 }); JAKE.g.rotation.z = 0.05;
+    drift(lt / 2.6, v3(-0.2, 3.75, 7.6), v3(-0.15, 3.7, 7.1), v3(-0.25, 3.15, -1.0), v3(-0.25, 3.15, -1.0), 40); return hall; },
   drop(lt) { atLockers(YOU, "determined", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   walk(lt) { // then you walk it straight to Mr. Hale: through the classroom, phone out, to his desk
     classroom("BIO · MR. HALE", [2.6, -4.7]); const t = shot("walk") + lt, k = clamp(lt / 2.0); away(YOU);
@@ -365,12 +371,16 @@ const SC = {
     YOU.arms[1].rotation.set(-1.45, 0, -0.2); YOU.g.add(yphone); yphone.position.set(0.55, 2.2, 0.95); yphone.rotation.set(-0.2, 0, 0); drawChatTex();
     MR.setFace(lt > 1.4 ? "worried" : "neutral"); MR.pose({ headTurn: -0.5 }); MR.g.position.x = 3.6;
     drift(lt / 2.2, v3(2.0, 4.3, -5.5), v3(2.1, 4.1, -5.3), v3(0.6, 2.6, 0.8), v3(1.4, 2.7, -0.8), 48); return cls; },
+  smirk(lt) { // ...and Jake, at his desk, reads the chat and smiles
+    classroom("BIO · MR. HALE", null); JAKE.setFace(lt > 0.35 ? "smug" : "neutral"); JAKE.pose({ ra: [-1.75, -0.2], la: [-0.9, 0.12], headTilt: 0.06 });
+    JAKE.g.add(yphone); yphone.position.set(-0.62, 2.62, 0.82); yphone.rotation.set(-0.25, 0.35, 0); drawGroupTex();
+    drift(lt / 1.2, v3(4.6, 3.3, -3.3), v3(4.55, 3.25, -3.0), v3(4.0, 2.7, 1.1), v3(4.0, 2.7, 1.1), 40); return cls; },
   explodes(lt) { atLockers(YOU, "shock", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   mia(lt) { // even Mia: "is this real?"
     atLockers(GF, lt > 0.5 ? "shock" : "worried", true, 0.0); GF.head.rotation.x = 0.2; drawChatTex();
     drift(lt / 1.8, v3(0.6, 3.6, 4.6), v3(0.5, 3.5, 4.0), v3(-0.1, 2.6, -0.8), v3(-0.1, 2.6, -0.8), 40); return hall; },
   checks(lt) { // Mr. Hale checks the final: you 94, Jake 86
-    classroom("BIO · MR. HALE", [2.6, -4.7]); MR.setFace(lt > 2.4 ? "angry" : "neutral"); MR.pose({ la: [-1.3, 0.25], ra: [-1.3, -0.25] }); MR.head.rotation.x = 0.35;
+    classroom("BIO · MR. HALE", [2.6, -4.7]); MR.setFace(lt > 2.4 ? "angry" : "neutral"); MR.pose({ la: [-1.3, 0.25], ra: [-1.3, -0.25] }); MR.head.rotation.x = 0.35; MR.g.add(paper); paper.position.set(0, 2.05, 1.05); paper.rotation.set(-0.9, 0, 0);
     drift(lt / 3.6, v3(1.9, 3.9, 0.4), v3(2.1, 3.75, -0.2), v3(2.6, 2.6, -4.4), v3(2.6, 2.55, -4.4), 44); return cls; },
   mydesk(lt) { // "Jake. My desk. Now."
     classroom("BIO · MR. HALE", [2.6, -4.7]); MR.setFace("angry"); MR.pose({ ra: [-1.15, 0.0], la: [-0.1, 0.1], headTurn: 0.2 }); const t = shot("mydesk") + lt;
@@ -394,10 +404,7 @@ const SC = {
     classroom("BIO · MR. HALE", [2.6, -4.7]); standFront(JAKE, 1.9, -1.9, Math.PI + 0.35); JAKE.setFace(lt > 1.2 ? "smug" : "worried");
     JAKE.pose({ la: [-1.35, -0.75], ra: [-0.5, -0.1], headTilt: Math.sin(lt * 5) * 0.04 }); MR.setFace("worried"); MR.pose({ headTurn: -0.3 });
     drift(lt / 3.0, v3(0.2, 3.7, -5.6), v3(0.35, 3.6, -5.4), v3(1.9, 2.8, -1.9), v3(1.9, 2.85, -1.9), 42); return cls; },
-  word(lt) { // now it's your word against his: you and Jake face each other at Mr. Hale's desk
-    classroom("BIO · MR. HALE", [2.6, -4.7]); standFront(JAKE, 3.7, -1.9, -Math.PI / 2 + 0.4); standFront(YOU, 1.5, -1.9, Math.PI / 2 - 0.4);
-    JAKE.setFace("smug"); YOU.setFace("angry"); MR.setFace("worried"); YOU.pose({ la: [-0.2, 0.3], ra: [-0.2, -0.3] });
-    drift(lt / 2.0, v3(2.6, 3.5, 1.4), v3(2.6, 3.45, 1.0), v3(2.6, 2.8, -2.4), v3(2.6, 2.8, -2.4), 50); return cls; },
+  word(lt) { atLockers(YOU, "shock", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },   // the group chat turns on you (overlay)
   tomorrow(lt) { // "Tomorrow, you both explain these notes."
     const t = shot("tomorrow") + lt; classroom(t < S(77) - 0.05 ? "BIO · MR. HALE" : "TOMORROW:\nEXPLAIN THE NOTES", [-1.4, -3.7], 560);
     MR.pose({ la: [-2.1 + Math.sin(t * 3) * 0.08, 0.95], ra: [-0.2, -0.1], headTurn: 0.25 }); MR.setFace("neutral");
@@ -413,11 +420,11 @@ const SC = {
     YOU.setFace(t > S(111) ? "happy" : "determined"); YOU.pose({ la: [-2.0 + Math.sin(t * 4) * 0.1, 0.6], ra: [-0.3, -0.1], headTurn: 0.3 }); MR.setFace("happy"); MR.pose({ headTurn: -0.6 });
     drift(lt / 2.2, v3(0.8, 3.7, 3.4), v3(0.5, 3.6, 2.6), v3(-0.6, 3.1, -4.2), v3(-0.8, 3.1, -4.2), 44); return cls; },
   freezes(lt) { // Jake freezes on the Calvin cycle
-    classroom("CALVIN CYCLE = ?", [3.4, -3.0]); away(JAKE); standFront(JAKE, -0.6, -4.3, 0.2); JAKE.setFace(lt > 0.3 ? "worried" : "shock"); JAKE.pose({ la: [-0.2, 0.15], ra: [-0.2, -0.15] });
+    classroom("CALVIN CYCLE?", [3.4, -3.0], 520); away(JAKE); standFront(JAKE, -0.6, -4.3, 0.2); JAKE.setFace(lt > 0.3 ? "worried" : "shock"); JAKE.pose({ la: [-0.2, 0.15], ra: [-0.2, -0.15] });
     JAKE.g.position.x = -0.6 + Math.sin(lt * 30) * 0.01;
-    drift(lt / 2.0, v3(0.5, 3.9, 0.6), v3(0.4, 3.85, 0.1), v3(-0.5, 3.4, -5.2), v3(-0.5, 3.45, -5.2), 46); return cls; },
+    drift(lt / 2.0, v3(0.1, 4.1, 3.6), v3(0.05, 4.05, 3.1), v3(0.05, 3.6, -5.2), v3(0.05, 3.65, -5.2), 50); return cls; },
   sees(lt) { // the whole class sees it
-    classroom("CALVIN CYCLE = ?", null); away(JAKE); [GF, ex1, ex2, ex3].forEach((P, i) => { P.setFace(i % 2 ? "shock" : "smug"); }); GF.setFace("shock"); YOU.setFace("smug"); ex3.head.rotation.y = 0.4;
+    classroom("CALVIN CYCLE?", null, 520); away(JAKE); [GF, ex1, ex2, ex3].forEach((P, i) => { P.setFace(i % 2 ? "shock" : "smug"); }); GF.setFace("shock"); YOU.setFace("smug"); ex3.head.rotation.y = 0.4;
     drift(lt / 1.8, v3(-5.6, 4.6, -4.6), v3(-5.4, 4.5, -4.3), v3(-2.3, 2.5, 2.6), v3(-2.2, 2.6, 2.6), 56); return cls; },
   split(lt) { // "You'll split the extra credit."
     classroom("BIO · MR. HALE", [0.4, -3.6]); MR.setFace("neutral"); const t = shot("split") + lt; MR.pose({ la: [-1.2 - (t > S(130) ? 0.5 : 0), 0.9], ra: [-1.2 - (t > S(130) ? 0.5 : 0), -0.9] });
@@ -434,9 +441,9 @@ const SC = {
     classroom("LAB PARTNERS:\nYOU + JAKE", null, 640); away(YOU, JAKE); standFront(JAKE, 0.55, -2.6, -0.12); JAKE.setFace("grin"); JAKE.pose({ ra: [-2.6 + Math.sin(lt * 12) * 0.3, -0.5] });
     cam(v3(0.45, 3.55, 0.1 - lt * 0.2), v3(0.55, 3.25, -2.6), 34); return cls; },
   allyear(lt) { // all year: you two at one lab desk; Jake leans on you, copying
-    classroom("LAB PARTNERS:\nYOU + JAKE", null, 640); away(YOU, JAKE, GF); sit(YOU, true); sit(JAKE, true); put(YOU, cls, -0.45, 1.1, Math.PI); put(JAKE, cls, 0.45, 1.1, Math.PI);
-    YOU.setFace("angry"); JAKE.setFace("grin"); JAKE.g.rotation.z = -0.12; JAKE.head.rotation.y = -0.4; JAKE.pose({ ra: [-1.0, 0.6], la: [-0.9, 0.12], headTurn: -0.4 });
-    drift(lt / 1.3, v3(0.1, 3.7, -3.6), v3(0.05, 3.6, -3.2), v3(0, 2.6, 1.1), v3(0, 2.6, 1.1), 44); return cls; },
+    classroom("LAB PARTNERS:\nYOU + JAKE", null, 640); away(YOU, JAKE, GF); sit(YOU, true); sit(JAKE, true); put(YOU, cls, -0.45, 1.1, Math.PI); put(JAKE, cls, 0.8, 1.1, Math.PI);
+    YOU.setFace("angry"); JAKE.setFace("grin"); JAKE.g.rotation.z = -0.07; JAKE.head.rotation.y = -0.4; JAKE.pose({ ra: [-1.0, 0.6], la: [-0.9, 0.12], headTurn: -0.4 });
+    drift(lt / 1.3, v3(0.25, 3.75, -4.0), v3(0.2, 3.7, -3.6), v3(0.2, 2.6, 1.1), v3(0.2, 2.6, 1.1), 48); return cls; },
   texts(lt) { atLockers(YOU, lt > 1.2 ? "angry" : "shock", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   choice(lt) { // ask for a new partner... or give Jake fake notes? You at the lockers
     atLockers(YOU, lt > 1.6 ? "determined" : "angry", false); const k = lt / 3.7;
@@ -452,7 +459,7 @@ SC.poll = () => SC.so(0);   // the PREVIOUSLY card sits on the reel's actual fir
 const ov = document.getElementById("ov"), glc = document.getElementById("gl");
 const R = "#ff5a4a", Y = "#ffd23f", P = "#ff7ac8", B = "#5fb8ff", G = "#3df07a";
 const c = (col, s) => `<b style="color:${col}">${s}</b>`;
-const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, `DO ${c(Y, "BOTH.")}`], [0, "SO YOU"], [2, `${c(Y, "SCREENSHOT")} HIS TEXT,`], [5, "AND DROP IT IN"], [9, `THE ${c(G, "GROUP CHAT.")}`],
+const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, c(R, "DO BOTH.")], [0, "SO YOU"], [2, `${c(Y, "SCREENSHOT")} HIS TEXT,`], [5, "AND DROP IT IN"], [9, `THE ${c(G, "GROUP CHAT.")}`],
   [12, "THEN YOU WALK IT"], [16, `STRAIGHT TO ${c(Y, "MR. HALE.")}`], [20, `THE CHAT ${c(R, "EXPLODES.")}`], [23, `${c(Y, "40")} REPLIES.`], [25, `EVEN ${c(P, "MIA:")}`], [27, "“IS THIS REAL?”"],
   [30, `${c(Y, "MR. HALE")} CHECKS`], [33, "THE FINAL:"], [35, `YOU, ${c(G, "94.")}`], [37, `JAKE, ${c(Y, "86.")}`], [39, "“JAKE."], [40, "MY DESK."], [42, `${c(R, "NOW.")}”`],
   [43, `BUT JAKE JUST ${c(R, "SMILES,")}`], [47, "AND OPENS HIS BAG."], [51, c(R, "YOUR NOTES.")], [53, "EVERY SINGLE PAGE,"], [56, "COPIED OUT IN"], [59, c(R, "HIS HANDWRITING.")],
@@ -492,6 +499,12 @@ const gchat = (t, a) => { const lt = t - shot("drop"), sent = S(9) - 0.05; let h
   h += ms.slice(-4).map((m) => `<div style="background:#2a2d3a;border-radius:18px;padding:10px 16px;margin:0 0 10px;transform:scale(${0.8 + 0.2 * outBack((t - S(m[2]) - m[3]) / 0.2)});transform-origin:left"><div style="color:#7fb8ff;font:800 19px Arc">${m[0]}</div><div style="color:#fff;font:700 28px Arc">${m[1]}</div></div>`).join("");
   if (t > S(23) - 0.05) { const cnt = Math.round(40 * clamp((t - S(23) + 0.05) / 0.6)); h += `<div style="position:absolute;right:-14px;top:-18px;background:#e6402e;color:#fff;font:800 28px Arc;padding:6px 16px;border-radius:24px;box-shadow:0 4px 12px rgba(0,0,0,.4)">${cnt} new</div>`; }
   return h + `</div>`; };
+const GROUP2 = [["Max", "wait it's in JAKE's handwriting", 68, 0], ["Ava", "so YOU copied HIM?? 💀", 70, 0], ["Sam", "imagine snitching on your best friend", 71, 0.1], ["Priya", "jake's right lol", 72, 0]];
+const gchat2 = (t) => { const ms = GROUP2.filter((m) => t >= S(m[2]) + m[3] - 0.05), a = clamp((t - shot("word")) / 0.15);
+  return `<div style="position:absolute;left:96px;right:96px;top:150px;background:rgba(18,20,28,.94);border-radius:28px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:${a}">
+    <div style="color:#fff;font:800 26px Arc;margin:0 0 10px 6px">11th grade 🔥 <span style="color:#9aa;font-size:20px">94 members</span></div>
+    <div style="background:#3a2a2a;border-radius:18px;padding:10px 16px;margin:0 0 10px"><div style="color:#ff8a80;font:800 19px Arc">jake</div><div style="color:#fff;font:700 26px Arc">📸 my notes. my handwriting. he copied ME 🤷</div></div>` +
+    ms.map((m) => `<div style="background:#2a2d3a;border-radius:18px;padding:10px 16px;margin:0 0 10px;transform:scale(${0.8 + 0.2 * outBack((t - S(m[2]) - m[3]) / 0.2)});transform-origin:left"><div style="color:#7fb8ff;font:800 19px Arc">${m[0]}</div><div style="color:#fff;font:700 26px Arc">${m[1]}</div></div>`).join("") + `</div>`; };
 const jakeChat = (t) => { const k = clamp((t - S(153) + 0.1) / 0.2);
   return `<div style="position:absolute;inset:0;background:#fff">${chatHead("J", "#d6453a", "jake")}<div style="padding:6px 12px">${stamp("Monday 3:41 PM")}
     <div style="display:flex;margin:8px 0"><span style="background:#e5e5ea;padding:8px;border-radius:18px">${miniCover(90)}</span></div>
@@ -510,7 +523,7 @@ window.renderAt = (t) => {
   let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
   const [name, t0] = SH[i], lt = t - t0;
   [YOU, JAKE, MS, GF, MR, ex1, ex2, ex3].forEach((P) => { P.g.removeFromParent(); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; });
-  [phone, yphone, sign, bioNb, bag, jakeNb, pen].forEach((o) => o.removeFromParent()); phone.scale.setScalar(1); jakeNb.scale.setScalar(1); [GF, JAKE, YOU, MR, ex1, ex2, ex3].forEach((P) => P.pose());
+  [phone, yphone, sign, bioNb, bag, jakeNb, pen, paper].forEach((o) => o.removeFromParent()); phone.scale.setScalar(1); jakeNb.scale.setScalar(1); [GF, JAKE, YOU, MR, ex1, ex2, ex3].forEach((P) => P.pose());
   lamp.intensity = 9; glow.intensity = 0; glow.color.set("#9fffe0"); drawCover(false);
   const FLASH = name === "weekend";
   const scene = SC[name](lt);
@@ -523,6 +536,9 @@ window.renderAt = (t) => {
   if (name === "so" && t > S(2) - 0.02) { const k = t - S(2) + 0.02; h += `<div style="position:absolute;inset:0;background:#fff;opacity:${clamp(1 - k / 0.18)}"></div>`;
     const s = mix(1, 0.6, ease((k - 0.15) / 0.35)); h += `<div style="position:absolute;left:${mix(210, 440, ease((k - 0.15) / 0.35))}px;top:${mix(200, 120, ease((k - 0.15) / 0.35))}px;transform:scale(${s}) rotate(-3deg);transform-origin:0 0;opacity:${clamp(k * 6)}">${shotImg(300)}</div>`; }
   if (name === "drop" || name === "explodes") h += gchat(t, name === "drop" ? clamp(lt / 0.15) : 1);
+  if (name === "walk") h += tag("BIO · MR. HALE", lt, "#24493a", "#f4f4ea", 292, 34);
+  if (name === "smirk" && lt > 0.35) h += tag("WHY IS HE SMILING?", lt - 0.35, "#ffd23f", "#111", 170, 44);
+  if (name === "word") h += gchat2(t);
   if (name === "mia" && t > S(27) - 0.06) h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center"><span style="display:inline-block;background:#fff;border-radius:22px;padding:12px 22px;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:scale(${0.7 + 0.3 * outBack((t - S(27) + 0.06) / 0.2)})"><span style="display:block;text-align:left;color:#e86a92;font:800 22px Arc">Mia ❤️ · 11th grade 🔥</span><span style="color:#111;font:700 40px Arc">is this real?</span></span></div>`;
   if (name === "checks") { if (t > S(35) - 0.08) h += grade2("YOU", "94", "#2bb673", (t - S(35) + 0.08) / 0.25, true); if (t > S(37) - 0.08) h += grade2("JAKE", "86", "#e8902a", (t - S(37) + 0.08) / 0.25, false); }
   if (name === "copied") { const k = clamp(lt / 0.25); h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center;white-space:nowrap;transform:scale(${0.8 + 0.2 * outBack(k)});opacity:${clamp(k * 3)}">${pageImg(NOTES_URL, 300, -3, "YOURS", "#1d3f9a")}${pageImg(COPY_URL, 300, 3, "HIS “COPY”", "#c0281e")}</div>`; }
