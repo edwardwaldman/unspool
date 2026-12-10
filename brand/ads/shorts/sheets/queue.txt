@@ -42,3 +42,16 @@ rage-paris-trip
 rage-hidden-letter
 rage-robotics
 rage-copied-resume
+rage-group-project
+rage-dog-reward
+rage-birthday-party
+rage-election-posters
+rage-diner-bill
+rage-broken-trophy
+rage-lunch-thief
+rage-hall-pass
+rage-pumpkin-fair
+rage-retake-favorite
+rage-bought-captain
+rage-lemonade-copycat
+rage-recipe-contest

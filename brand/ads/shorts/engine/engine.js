@@ -194,7 +194,7 @@ const drawBoard = (lines, style) => { const { g } = boardTex.userData; const st 
     const parts = l.split(/(~~[^~]+~~)/).filter(Boolean), plain = parts.map((x) => x.replace(/~~/g, "")); const tw = g.measureText(plain.join("")).width; let x = 420 - tw / 2; g.textAlign = "left";
     parts.forEach((x0, j) => { const w = g.measureText(plain[j]).width; const str = x0.startsWith("~~"); g.globalAlpha = str ? 0.7 : 1; g.fillText(plain[j], x, y + f * 0.3); g.globalAlpha = 1;
       if (str) { g.strokeStyle = "#e01e1e"; g.lineWidth = Math.max(6, f * 0.12); g.beginPath(); g.moveTo(x - 6, y + f * 0.05); g.lineTo(x + w + 6, y - f * 0.05); g.stroke(); } x += w; }); g.textAlign = "center"; }); boardTex.needsUpdate = true; };
-let BOARDW = 4.2, BOARDY = 3.9, BOARDZ = -3.9; const addBoard = (s, frame = "#5a5f6a", y = 3.9, z = -3.9, w = 4.2, h = 2.4) => { BOARDW = w; BOARDY = y; BOARDZ = z; box(w + 0.2, h + 0.2, 0.1, M(frame, { roughness: 0.5 }), 0, y, z - 0.06, s); const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: boardTex, color: "#e8e8e8" })); b.position.set(0, y, z); s.add(b); };
+let BOARDW = 4.2, BOARDY = 3.9, BOARDZ = -3.9; const addBoard = (s, frame = "#5a5f6a", y = 3.9, z = -3.9, w = 4.2, h = 2.4) => { BOARDW = w; BOARDY = y; BOARDZ = z; box(w + 0.2, h + 0.2, 0.1, M(frame, { roughness: 0.5 }), 0, y, z - 0.06, s); const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: boardTex, color: "#e8e8e8" })); b.position.set(0, y, z); b.userData.board = true; s.add(b); };
 const mkScene = (bg) => { const s = new THREE.Scene(); s.background = new THREE.Color(bg); return s; };
 const floorWalls = (s, floor, wall, side = wall) => { box(40, 0.1, 40, M(floor), 0, -0.05, 0, s); box(30, 12, 0.2, M(wall), 0, 6, -4.2, s); box(0.2, 12, 30, M(side), -8, 6, 2, s); box(0.2, 12, 30, M(side), 8, 6, 2, s); };
 const desk = (s, x, z, top = "#c89a62", leg = "#555") => { box(1.3, 0.08, 0.8, M(top), x, 1.25, z, s); for (const dx of [-0.55, 0.55]) for (const dz of [-0.3, 0.3]) box(0.06, 1.25, 0.06, M(leg), x + dx, 0.62, z + dz, s); };
@@ -394,7 +394,8 @@ let LASTSCENE = null;
 window.renderAt = (t) => {
   if (SPEC.prev && t < OPEN) { const sh = SHOTS[0]; resetAll(); phone.removeFromParent(); let scene;     // the PREVIOUSLY card over the first shot, blurred
     if (sh.type === "snap") scene = snapShot(sh, sh.t, 0); else { const st = stage(sh, 0); (CAM[sh.type] || CAM.two)(sh, 0, st); scene = st.s; }
-    glc.style.filter = "contrast(1.08) saturate(1.12) brightness(.85)"; renderer.render(scene, camera);     // the owner, 2026-12-09: the card sits over the actual first frame, clearly visible
+    scene.traverse((o) => { if (o.userData.board) o.visible = false; });              // no board text behind the card text
+    glc.style.filter = "contrast(1.08) saturate(1.12) brightness(.85)"; renderer.render(scene, camera); scene.traverse((o) => { if (o.userData.board) o.visible = true; });     // the owner, 2026-12-09: the card sits over the actual first frame, clearly visible
     ov.innerHTML = prevCard(t, OPEN, SPEC.prev) + `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)"></div>`; return; }
   let sh = SHOTS[0]; for (const s of SHOTS) if (t >= s.t) sh = s; const lt = t - sh.t;
   resetAll(); phone.removeFromParent(); let scene;

@@ -1,0 +1,311 @@
+id: rage-group-project
+chose: do my part early | wait for the group | WHAT SHOULD | I DO?
+title: The Group Project
+hook: I made the WHOLE group project... and Jake told the teacher I did nothing 😡
+tags: school, group project, history, storytime
+voice: Teke / Liam
+set: classroom | subject: history | snapper: me
+board: classroom = HISTORY · GROUP PROJECTS | GRADES POSTED
+key: slides, jake, nothing, final, answers
+cast: me = Me | skin c | hair #2a1a12 | style long | shirt #3a68c8 | outfit cardigan | inner #ffffff | tagcol #3a68c8
+cast: jake = Jake | skin a | hair #c89a4a | style spiky | shirt #2f8f6a | outfit hoodie | tagcol #2f8f6a
+cast: reed = Ms. Reed | skin e | hair #2a1a12 | style bun | shirt #7a1f2e | outfit cardigan | glasses true | tagcol #7a1f2e
+n: I made all twelve slides. Jake presented them.
+  @0 low jake:smug:point crowd=clap tag="HISTORY · GROUP PROJECT" name=jake:"JAKE" hit
+  @5 cu me:shock zoom crowd=none
+jake: Honestly, she didn't help at all.
+  @0 cu jake:smug:shrug crowd=whisper
+n: Ms. Reed gave him an A. Me, a D.
+  @0 two reed:angry:hold:paper:D me:hurt crowd=none name=reed:"MS. REED"
+snap: The final was all mine: I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: Then Jake asked to copy my answers.
+  @0 cu jake:grin:point crowd=none zoom red hit
+poll: WHAT DO | I DO? | A: Show Ms. Reed my edit history | B: Let Jake fail the final alone
+---
+id: rage-dog-reward
+chose: chase the dog | call animal control | WHAT SHOULD | YOU DO?
+title: The Reward
+hook: you found the lost dog in the rain... and Blake took the $500 reward 😡
+tags: dogs, neighbors, reward, storytime
+voice: Laura
+set: garden | subject: bio | snapper: you
+board: garden = LOST DOG · BISCUIT | REWARD $500
+key: dog, reward, blake, liar, hero
+cast: you = You | skin f | hair #2a1a12 | style long | shirt #c0392b | outfit hoodie | tagcol #c0392b
+cast: blake = Blake | skin a | hair #6a4628 | style short | shirt #1f2a44 | outfit hoodie | acc cap | capcol #ffd23f | tagcol #1f2a44
+cast: owner = Mrs. Lane | skin h | hair #e8e8e8 | style white | shirt #8e44ad | outfit cardigan | glasses true | tagcol #8e44ad
+n: You found Mrs. Lane's lost dog in the rain.
+  @0 cu you:happy crowd=none tag="SATURDAY · 7 PM" name=you:"YOU" hit
+n: Blake walked him the last block. And took the five hundred dollar reward.
+  @0 low blake:smug:hold:cash crowd=none name=blake:"BLAKE · NEIGHBOR" hit
+  @7 cu you:shock zoom
+n: Mrs. Lane hugged him. Called you a liar.
+  @0 two owner:angry:point you:hurt crowd=none name=owner:"MRS. LANE"
+snap: You still had a bio test Monday. You took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then Blake posted the dog. Hashtag hero.
+  @0 phone you:angry screen={"kind":"post","user":"@blake.irl","caption":"saved a life today 🐶🦸","likes":3120,"emoji":"🐶","art":"","c1":"#2f8f6a","c2":"#f2c94c"} red hit
+poll: WHAT DO | YOU DO? | A: Show Mrs. Lane your photos | B: Post the real story
+---
+id: rage-birthday-party
+chose: plan my own party | skip the party | WHAT SHOULD | I DO?
+title: The Birthday
+hook: my sister threw HER party on MY sixteenth birthday... and my parents went to hers 😡
+tags: family, birthday, siblings, storytime
+voice: Toby
+set: party | subject: chem | snapper: me
+board: party = HAPPY BIRTHDAY | SIENNA ✨
+key: birthday, sister, cake, dramatic, sienna
+cast: me = Me | skin d | hair #151515 | style short | shirt #2f8f6a | outfit hoodie | tagcol #2f8f6a
+cast: sienna = Sienna | skin d | hair #151515 | style long | shirt #e84a7a | outfit dress | acc crown | tagcol #e84a7a
+cast: mom = Mom | skin d | hair #2a1a12 | style bun | shirt #f2a65a | outfit cardigan | tagcol #b5651d
+n: My sixteenth birthday. My sister booked her party that same night.
+  @0 low sienna:smug:wave crowd=clap tag="MY 16TH BIRTHDAY" name=sienna:"SIENNA · MY SISTER" hit
+  @5 cu me:shock zoom crowd=none
+n: My parents went to hers. Three friends came to mine.
+  @0 two mom:happy:hold:cake sienna:grin crowd=clap name=mom:"MOM"
+  @6 cu me:hurt crowd=none
+n: She used my cake. Her name on it.
+  @0 cu sienna:grin:hold:cake crowd=laugh hit
+snap: I studied instead. I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: Next day, Mom called me dramatic.
+  @0 cu mom:angry:point crowd=none zoom red hit
+poll: WHAT DO | I DO? | A: Tell them how it felt | B: Skip her birthday next month
+---
+id: rage-election-posters
+chose: run for president | stay out of it | WHAT SHOULD | MAYA DO?
+title: The Posters
+hook: someone ripped down all of Maya's election posters... and SHE got disqualified for it 😡
+tags: school, election, student council, storytime
+voice: Jessica / Bill
+set: hallway | subject: english | snapper: maya
+board: hallway = VOTE CHASE | ELECTION FRIDAY
+key: posters, chase, disqualified, backpack, maya
+cast: maya = Maya | skin b | hair #2a1a12 | style curly | shirt #f2c94c | outfit cardigan | inner #ffffff | tagcol #c99a1a
+cast: chase = Chase | skin a | hair #c89a4a | style short | shirt #ffffff | outfit blazer | inner #1f5fbf | tagcol #1f5fbf
+cast: vp = Mr. Ortiz | skin e | hair #4a4a4a | style short | shirt #2c2c34 | outfit suit | tie #c0392b | glasses true | tagcol #2c2c34
+n: Maya's posters were torn down overnight. All forty.
+  @0 cu maya:shock crowd=none tag="ELECTION WEEK" name=maya:"MAYA" hit
+n: Chase told the principal she did it for attention.
+  @0 low chase:smug:point crowd=whisper name=chase:"CHASE · RUNNING TOO"
+vp: You're disqualified, Maya.
+  @0 two vp:angry:point maya:hurt crowd=stare name=vp:"MR. ORTIZ"
+snap: She still had a quiz Friday: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Then Maya saw Chase's backpack. Full of torn posters.
+  @0 cu chase:grin:hold:paper:VOTE_MAYA crowd=none
+  @5 cu maya:angry zoom red hit
+poll: WHAT SHOULD | MAYA DO? | A: Open his backpack in front of Mr. Ortiz | B: Run a write-in campaign
+---
+id: rage-diner-bill
+chose: treat your friends | split the bill | WHAT SHOULD | YOU DO?
+title: The Bill
+hook: your friends ordered steak and dessert... then ran and left you with a $140 bill 😡
+tags: friendship, money, diner, storytime
+voice: Laura
+set: dinner | subject: spanish | snapper: you
+board: dinner = TONY'S DINER | TODAY · STEAK $32
+key: steak, bill, kendall, paycheck, gas
+cast: you = You | skin g | hair #151515 | style ponytail | shirt #7fd0ff | outfit hoodie | tagcol #2a6ab0
+cast: kendall = Kendall | skin a | hair #f0d080 | style long | shirt #e84a7a | outfit blazer | inner #ffffff | tagcol #e84a7a
+cast: waiter = Waiter | skin e | hair #2a1a12 | style short | shirt #ffffff | outfit apron | tagcol #444444
+n: Your friends ordered steak, shakes, and desserts.
+  @0 two kendall:grin:hold:cake you:worried crowd=laugh tag="FRIDAY · TONY'S DINER" name=kendall:"KENDALL" hit
+n: They went to the bathroom. All of them. Never came back.
+  @0 cu you:shock zoom crowd=none
+  @8 phone you:shock screen={"kind":"chat","title":"girls night 💅","sub":"4 members","msgs":[["Kendall","lol she's paying right?? 💀"],["Ava","RUN 🏃‍♀️"]],"colors":{"Kendall":"#ff7ab0","Ava":"#7fd0ff"}} hit
+n: The bill: one hundred forty dollars.
+  @0 two waiter:smug:hold:paper:$140 you:hurt crowd=none name=waiter:"THE WAITER"
+snap: You studied that night: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Monday, Kendall said you owed her gas money.
+  @0 cu kendall:smug:shrug crowd=none zoom red hit
+poll: WHAT DO | YOU DO? | A: Post the group chat | B: Make them pay you back
+---
+id: rage-broken-trophy
+chose: lend Max your room | lock your door | WHAT SHOULD | YOU DO?
+title: The Trophy
+hook: your cousin broke your state trophy... and told your mom YOU did it for attention 😡
+tags: family, cousins, sports, storytime
+voice: Teke / Liam
+set: bedroom | subject: physics | snapper: you
+board: bedroom = STATE CHAMPS | YOU · 1ST PLACE
+key: trophy, max, phone, photo, broke
+cast: you = You | skin c | hair #2a1a12 | style short | shirt #1f5fbf | outfit hoodie | tagcol #1f5fbf
+cast: max = Max | skin c | hair #6a4628 | style spiky | shirt #f2a65a | outfit hoodie | tagcol #b5651d
+cast: mom = Mom | skin c | hair #2a1a12 | style long | shirt #8e44ad | outfit cardigan | tagcol #8e44ad
+n: Your cousin Max stayed in your room. Your state trophy broke in half.
+  @0 low max:smug:hold:trophy crowd=none tag="FAMILY VISIT" name=max:"MAX · YOUR COUSIN" hit
+  @7 cu you:shock zoom
+max: He knocked it over himself.
+  @0 cu max:smug:shrug crowd=none
+n: Mom believed him. You lost your phone for a week.
+  @0 two mom:angry:point you:hurt crowd=none name=mom:"MOM"
+snap: No phone, so you studied: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then Max texted you a photo. The trophy, mid-fall.
+  @0 phone you:angry screen={"kind":"text","time":"9:14","app":"MESSAGES","from":"Max","msg":"oops 😂 [photo]"} red hit
+poll: WHAT DO | YOU DO? | A: Show Mom the photo | B: Make Max pay for a new one
+---
+id: rage-lunch-thief
+chose: label my lunch | eat out | WHAT SHOULD | I DO?
+title: The Lunch
+hook: my coworker ate my lunch every day for a month... then reported ME for stealing 😡
+tags: jobs, coworkers, internship, storytime
+voice: Toby / Will
+set: office | subject: math | snapper: me
+board: office = BREAK ROOM | LABEL YOUR FOOD
+key: lunch, greg, stealing, fridge, name
+cast: me = Me | skin e | hair #151515 | style short | shirt #ffffff | outfit blazer | inner #2f8f6a | tagcol #2f8f6a
+cast: greg = Greg | skin b | hair #6a4628 | style short | shirt #ffffff | outfit suit | tie #1f5fbf | tagcol #1f5fbf
+cast: boss = The Boss | skin h | hair #2a1a12 | style bun | shirt #2c2c34 | outfit blazer | inner #ffffff | tagcol #2c2c34
+n: Every day, my lunch vanished from the work fridge.
+  @0 cu me:shock crowd=none tag="SUMMER INTERNSHIP" name=me:"ME · INTERN" hit
+n: I caught Greg eating it. He said it was his.
+  @0 low greg:smug:hold:paper:MY_LUNCH crowd=none name=greg:"GREG"
+greg: Kid's been stealing all summer.
+  @0 two greg:smug:point boss:angry crowd=stare name=boss:"THE BOSS"
+snap: I had a certification test, so I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: Next day, my lunch had his name on it.
+  @0 cu greg:grin:hold:paper:GREG crowd=none zoom red hit
+poll: WHAT DO | I DO? | A: Show the boss my grocery receipts | B: Leave a decoy lunch in the fridge
+---
+id: rage-hall-pass
+chose: ask for the pass | wait till lunch | WHAT SHOULD | NADIA DO?
+title: The Hall Pass
+hook: the hall monitor tore up Nadia's pass... then wrote HER up for skipping 😡
+tags: school, hall pass, detention, storytime
+voice: Jessica
+set: hallway | subject: chem | snapper: nadia
+board: hallway = HALL PASSES REQUIRED | NO EXCEPTIONS
+key: pass, tess, skipping, detention, nadia
+cast: nadia = Nadia | skin f | hair #151515 | style long | shirt #2f8f6a | outfit cardigan | inner #ffffff | tagcol #2f8f6a
+cast: tess = Tess | skin a | hair #c89a4a | style ponytail | shirt #ffffff | outfit blazer | inner #c0392b | badge true | tagcol #c0392b
+cast: prin = Mrs. Hall | skin d | hair #2a1a12 | style bun | shirt #1f2a44 | outfit suit | glasses true | tagcol #1f2a44
+n: Nadia had a signed pass. The hall monitor tore it up.
+  @0 low tess:smug:hold:paper:HALL_PASS crowd=none tag="3RD PERIOD" name=tess:"TESS · HALL MONITOR" hit
+  @8 cu nadia:shock zoom
+n: Then Tess reported her for skipping class.
+  @0 cu tess:grin:point crowd=whisper
+n: Detention. And she missed the chemistry lab.
+  @0 two prin:angry:point nadia:hurt crowd=none name=prin:"MRS. HALL"
+snap: Nadia caught up at home: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Then Nadia saw Tess sign her own passes.
+  @0 cu tess:smug:hold:paper:HALL_PASS crowd=none zoom red hit
+poll: WHAT SHOULD | NADIA DO? | A: Ask the teacher to confirm her pass | B: Report Tess to the principal
+---
+id: rage-pumpkin-fair
+chose: enter the fair | keep it home | WHAT SHOULD | YOU DO?
+title: The Pumpkin
+hook: you grew the biggest pumpkin in the county... and your neighbor entered it under HIS name 😡
+tags: county fair, neighbors, farming, storytime
+voice: Laura / Bill
+set: garden | subject: bio | snapper: you
+board: garden = COUNTY FAIR | BIGGEST PUMPKIN
+key: pumpkin, hank, ribbon, water, judges
+cast: you = You | skin d | hair #2a1a12 | style ponytail | shirt #f2a65a | outfit hoodie | tagcol #b5651d
+cast: hank = Mr. Hank | skin a | hair #e8e8e8 | style white | shirt #6a8a3a | outfit apron | acc cap | capcol #c0392b | tagcol #4a6a2a
+cast: judge = Judge | skin e | hair #2a1a12 | style short | shirt #ffffff | outfit blazer | inner #1f5fbf | badge true | tagcol #1f5fbf
+n: You grew a six hundred pound pumpkin. Mr. Hank entered it. Under his name.
+  @0 low hank:smug:holdup:trophy crowd=clap tag="COUNTY FAIR" name=hank:"MR. HANK · NEIGHBOR" hit
+  @7 cu you:shock zoom
+hank: Grew it myself, all summer.
+  @0 cu hank:grin:hold:trophy crowd=clap
+n: The judges gave him the blue ribbon. And a thousand dollars.
+  @0 two judge:happy:hold:cash hank:grin crowd=clap name=judge:"THE JUDGE"
+snap: You had a bio exam that week: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then he asked you to water it.
+  @0 cu hank:smug:point crowd=none zoom red hit
+poll: WHAT DO | YOU DO? | A: Show the judges your growth photos | B: Grow a bigger one next year
+---
+id: rage-retake-favorite
+chose: study all weekend | skip the review | WHAT SHOULD | YOU DO?
+title: The Retake
+hook: the teacher let his favorite retake the test... and told YOU "no retakes, ever" 😡
+tags: school, math, teachers, storytime
+voice: Teke / Will
+set: classroom | subject: math | snapper: you
+board: classroom = MATH TEST | NO RETAKES
+key: retake, lily, cheated, hundred, kim
+cast: you = You | skin e | hair #151515 | style short | shirt #c0392b | outfit hoodie | tagcol #c0392b
+cast: lily = Lily | skin a | hair #f0d080 | style long | shirt #f2a7c0 | outfit cardigan | acc bow | tagcol #d35d7a
+cast: mrk = Mr. Kim | skin b | hair #151515 | style short | shirt #ffffff | outfit blazer | inner #3a68c8 | glasses true | tagcol #3a68c8
+n: You failed by one point. Mr. Kim said no retakes. Ever.
+  @0 cu mrk:angry:hold:paper:69 crowd=none tag="MATH · 2ND PERIOD" name=mrk:"MR. KIM" hit
+mrk: No exceptions. Sit down.
+  @0 cu mrk:smug:point crowd=whisper
+n: Lily failed by twenty. He let her retake it. At lunch.
+  @0 two mrk:happy:hold:paper:RETAKE lily:grin crowd=none name=lily:"LILY"
+  @6 cu you:shock zoom
+snap: Next unit, you were ready: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: You got a hundred. He said you must have cheated.
+  @0 cu mrk:angry:point crowd=stare zoom red hit
+poll: WHAT DO | YOU DO? | A: Ask to retake it in front of him | B: Show the principal the retake policy
+---
+id: rage-bought-captain
+chose: try out for captain | let someone else | WHAT SHOULD | I DO?
+title: The Captain
+hook: I led the team all season... then the new kid's dad bought uniforms and HE became captain 😡
+tags: soccer, sports, coaches, storytime
+voice: Toby / Bill
+set: field | subject: history | snapper: me
+board: field = VARSITY SOCCER | NEW UNIFORMS
+key: captain, tanner, uniforms, plays, coach
+cast: me = Me | skin g | hair #151515 | style short | shirt #1f5fbf | outfit jersey | num 10 | tagcol #1f5fbf
+cast: tanner = Tanner | skin a | hair #c89a4a | style spiky | shirt #1f5fbf | outfit jersey | num 7 | tagcol #c99a1a
+cast: coach = Coach | skin e | hair #4a4a4a | style short | shirt #2c2c34 | outfit hoodie | whistle true | tagcol #2c2c34
+n: I led the team all season. Then Tanner's dad bought new uniforms.
+  @0 low tanner:smug:holdup:paper:CAPTAIN crowd=clap tag="VARSITY SOCCER" name=tanner:"TANNER" hit
+  @7 cu me:shock zoom crowd=none
+n: Coach made Tanner captain the same day.
+  @0 two coach:happy:point tanner:grin crowd=clap name=coach:"COACH"
+coach: Leadership comes in many forms.
+  @0 cu coach:smug:shrug crowd=none
+snap: I studied on the bench: I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: First game, Tanner didn't know the plays. He blamed me.
+  @0 cu tanner:angry:point crowd=stare zoom red hit
+poll: WHAT DO | I DO? | A: Tell Coach in front of the team | B: Quit and join another club
+---
+id: rage-lemonade-copycat
+chose: open the stand | sell online | WHAT SHOULD | PIA DO?
+title: The Lemonade Stand
+hook: Pia's lemonade stand made $300... then the neighbor copied her recipe right next door 😡
+tags: business, neighbors, summer, storytime
+voice: Jessica
+set: garden | subject: spanish | snapper: pia
+board: garden = PIA'S LEMONADE | $1 A CUP
+key: lemonade, wes, recipe, price, lemons
+cast: pia = Pia | skin h | hair #151515 | style ponytail | shirt #f2c94c | outfit apron | tagcol #c99a1a
+cast: wes = Wes | skin a | hair #6a4628 | style short | shirt #2f8f6a | outfit hoodie | acc cap | capcol #ffffff | tagcol #2f8f6a
+cast: mom2 = Wes's Mom | skin a | hair #c89a4a | style long | shirt #8e44ad | outfit blazer | inner #ffffff | tagcol #8e44ad
+n: Pia's lemonade stand made three hundred dollars in a week.
+  @0 low pia:happy:hold:cash crowd=happy tag="SUMMER" name=pia:"PIA" hit
+n: Then Wes opened a stand next door. Her recipe. Half the price.
+  @0 cu wes:smug:hold:paper:50¢ crowd=none name=wes:"WES · NEIGHBOR" hit
+  @7 cu pia:shock zoom
+n: His mom told everyone Pia copied him.
+  @0 two mom2:angry:point pia:hurt crowd=whisper name=mom2:"WES'S MOM"
+snap: Pia studied anyway: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Then Wes asked her for more lemons.
+  @0 cu wes:grin:point crowd=none zoom red hit
+poll: WHAT SHOULD | PIA DO? | A: Show everyone her recipe card | B: Drop her price to 25 cents
+---
+id: rage-recipe-contest
+chose: enter the cook-off | just watch | WHAT SHOULD | YOU DO?
+title: The Cook-Off
+hook: someone dumped salt in your cook-off soup... then won with YOUR grandma's recipe 😡
+tags: cooking, school, contest, storytime
+voice: Laura
+set: cafeteria | subject: chem | snapper: you
+board: cafeteria = SCHOOL COOK-OFF | GRAND PRIZE $200
+key: salt, drew, recipe, grandma, soup
+cast: you = You | skin b | hair #2a1a12 | style bun | shirt #ffffff | outfit apron | tagcol #c0392b
+cast: drew = Drew | skin a | hair #c89a4a | style short | shirt #ffffff | outfit apron | tagcol #1f5fbf
+cast: chef = Chef Rae | skin d | hair #151515 | style short | shirt #2c2c34 | outfit blazer | inner #ffffff | badge true | tagcol #2c2c34
+n: The judge tasted your soup and spat it out. Pure salt.
+  @0 cu chef:angry:hold:paper:SALT crowd=shock tag="SCHOOL COOK-OFF · FINALS" name=chef:"CHEF RAE · JUDGE" hit
+  @6 cu you:shock zoom
+n: Drew was at your station two minutes before.
+  @0 low drew:smug:hold crowd=none name=drew:"DREW"
+n: He won. With your grandma's recipe.
+  @0 two chef:happy:hold:trophy drew:grin crowd=clap hit
+snap: You studied that night: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then Drew asked if your grandma has more recipes.
+  @0 cu drew:grin:point crowd=none zoom red hit
+poll: WHAT DO | YOU DO? | A: Make him cook it live | B: Show the judge grandma's recipe card
