@@ -10,9 +10,9 @@
 import json, os, subprocess, tempfile
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 44100
-TEMPO, MAXP, LEAD, SIL = 1.15, 0.20, 0.10, -33
+TEMPO, MAXP, LEAD, SIL = 1.15, 0.20, 0.05, -33
 JAKE_PRE, JAKE_POST = 0.24, 0.28          # silence around Jake's line
-BEAT = {"So you": 0.12, "But Jake": 0.10, "Friday's quiz:": 0.30, "Twenty-eight zeros.": 0.24, "Then Mr.": 0.28,
+BEAT = {"So you": 0.06, "But Jake": 0.06, "Friday's quiz:": 0.30, "Twenty-eight zeros.": 0.24, "Then Mr.": 0.28,
         "Your handwriting.": 0.22, "So Mr.": 0.28, "So every": 0.34, "Monday, you": 0.30, "The retest:": 0.24, "But Mr.": 0.34,
         "And Jake": 0.26, "Then Jake": 0.30, "Do you": 0.40}   # pause kept before these
 def load(mp3):

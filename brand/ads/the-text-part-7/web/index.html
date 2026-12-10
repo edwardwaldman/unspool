@@ -230,77 +230,74 @@ const signTex = canvasTex(640, 400, (g) => { g.fillStyle = "#ffffff"; g.fillRect
 const sign = new THREE.Group(); { box(2.7, 1.7, 0.06, M("#ffffff"), 0, 0, 0, sign); const s = new THREE.Mesh(new THREE.PlaneGeometry(2.62, 1.64), new THREE.MeshBasicMaterial({ map: signTex })); s.position.z = 0.04; sign.add(s); }
 
 
-// ================= "The Text · Part 6" (path "both"): you exposed him AND told Mr. Hale =================
-// Follows The Text · Part 5's poll ("A: expose him in the group chat / B: tell Mr. Hale"); the Instagram comments said
-// "both" (35, against B 13 and A 11). Same characters and sets: you (blue hoodie), Mia (long hair, pink top), Jake (red
-// hoodie, spiky hair), Mr. Hale (the bio teacher), the bio classroom, the hallway with the lockers, your room at night.
-// Jake escalates again: he copied your whole notebook out in his own handwriting, says YOU copied HIM, freezes on the
-// Calvin cycle in front of everyone... and still gets half the extra credit, plus you as his lab partner for the year.
-// Unspool is why you can explain every page (rule 0, rule 4). Every cut, caption and phone beat sits on a word of the takes
-// (web/tl.js, written by build-vo.py). Teen audience: no swearing, nothing sexual, no violence; the anger is the unfairness.
-// words 0-4: the opener "You guys chose: do both." (its own take); word O + k = word k of the story take = S(k)
+
+// ================= "The Text · Part 7" (path B): you gave Jake fake notes =================
+// Follows The Text · Part 6's poll ("A: ask for a new partner / B: give Jake fake notes"); the Instagram comments said B
+// (31, against "both" 13 and A 2). Same characters and sets: you (blue hoodie), Jake (red hoodie, spiky hair), Mia (long hair,
+// pink top), Mr. Hale (the bio teacher), the bio classroom, the hallway with the lockers, your room at night.
+// Jake escalates again: he doesn't copy the fake notes, he SELLS them (28 copies at $5), the whole class fails the mitosis quiz,
+// the page is in YOUR handwriting, Jake says he "just shared" them... you reteach mitosis and everyone passes, and Mr. Hale still
+// gives Jake the extra credit, and Jake keeps the $140. Unspool is how you learn mitosis well enough to teach it (rule 0, rule 4).
+// Every cut, caption and phone beat sits on a word of the takes (web/tl.js, written by build-vo.py).
+// Teen audience: no swearing, nothing sexual, no violence; the anger is the unfairness.
+// words 0-6: the opener "You guys chose: give Jake fake notes." (its own take); word O + k = word k of the story take = S(k)
 const TW = window.TL.words.map((w) => w.start), WE = window.TL.words.map((w) => w.end), JK = window.TL.jake, O = window.TL.open_words;
 const S = (k) => TW[O + k], SE = (k) => WE[O + k];
 const VEND = window.TL.voice_end, END_T = VEND + 0.9; window.DUR = Math.round((END_T + 2.0) * 30) / 30;
-const SH = [["poll", 0], ["so", S(0) - 0.06], ["drop", S(5) - 0.06], ["walk", S(12) - 0.06], ["smirk", S(16) - 0.06], ["explodes", S(20) - 0.06], ["mia", S(25) - 0.06], ["checks", S(30) - 0.06],
-  ["mydesk", S(39) - 0.06], ["smiles", S(43) - 0.06], ["yournotes", S(51) - 0.06], ["copied", S(53) - 0.06], ["weekend", S(61) - 0.06], ["jakesays", JK.start - 0.12],
-  ["word", S(67) - 0.06], ["tomorrow", S(73) - 0.06], ["front", S(83) - 0.06], ["snap", S(88) - 0.08], ["showdown", S(108) - 0.06], ["freezes", S(114) - 0.06],
-  ["sees", S(120) - 0.06], ["split", S(125) - 0.06], ["partners", S(134) - 0.06], ["labp", S(143) - 0.06], ["withjake", S(145) - 0.06], ["allyear", S(147) - 0.06],
-  ["texts", S(149) - 0.06], ["choice", S(157) - 0.06], ["end", END_T]];
+const SH = [["poll", 0], ["so", S(0) - 0.06], ["but", S(8) - 0.06], ["sells", S(14) - 0.06], ["list", S(17) - 0.06], ["mia", S(23) - 0.06], ["quiz", S(27) - 0.06],
+  ["writes", S(30) - 0.06], ["zeros", S(37) - 0.06], ["lowest", S(39) - 0.06], ["holds", S(46) - 0.06], ["handwriting", S(53) - 0.06], ["jakesays", JK.start - 0.12],
+  ["hates", S(55) - 0.06], ["lookaway", S(61) - 0.06], ["monday", S(67) - 0.06], ["fail", S(77) - 0.06], ["snap", S(81) - 0.08], ["teach", S(99) - 0.06],
+  ["retest", S(106) - 0.06], ["miasmile", S(110) - 0.06], ["credit", S(115) - 0.06], ["mistake", S(124) - 0.06], ["keeps", S(129) - 0.06], ["texts", S(137) - 0.06],
+  ["choice", S(146) - 0.06], ["end", END_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1]; window.SH = SH;
-const BLUR = { drop: 1, explodes: 1, copied: 1, word: 1, snap: 1, texts: 1 };   // a 2D card / the big phone fills the middle: the scene behind is blurred
-const LOW = { snap: 1, texts: 1 };                                      // the big phone: captions go under it
+const BLUR = { list: 1, zeros: 1, handwriting: 1, snap: 1, texts: 1 };   // a 2D card / the big phone fills the middle: the scene behind is blurred
+const LOW = { list: 1, snap: 1, texts: 1 };                              // the big phone: captions go under it
 
 const GF = blocky({ shirt: "#e86a92", pants: "#3a3550", hair: "#5a3420", style: "long", skin: "#f0c7a2" }); // Mia
 const MR = blocky({ shirt: "#f2efe6", pants: "#3a3a48", hair: "#9a9a9a", style: "short", glasses: true, skin: "#e8bc96", scale: 1.06 }); box(0.14, 0.62, 0.04, M("#7a2bd6"), 0, 1.86, 0.37, MR.g); // Mr. Hale
 const ex3 = blocky({ shirt: "#2bb6a3", hair: "#1a1a1a", style: "short", skin: "#c58c62" });
+const ex4 = blocky({ shirt: "#f08a3a", hair: "#3a2a1a", style: "short", skin: "#f0c7a2" });
+{ const po = cls.children.find((m) => m.isMesh && Math.abs(m.position.z - 10.88) < 0.01 && Math.abs(m.position.x + 3) < 0.01); if (po) po.visible = false; }   // the THE CELL poster: hidden, its text sat behind the top cards
 const away = (...Ps) => Ps.forEach((P) => P.g.removeFromParent());
-const walkPose = (P, t, k = 1) => { const s = Math.sin(t * 9) * k; P.pose({ ll: s * 0.5, rl: -s * 0.5, la: [-s * 0.45, 0.08], ra: [s * 0.45, -0.08] }); P.g.position.y = Math.abs(Math.cos(t * 9)) * 0.06 * k; };
 
 // ---------- props ----------
-// your green bio notebook (Jake's name over yours since Part 5)
-const nbCv = canvasTex(256, 320, () => {}); let nbKey = null;
-const drawCover = (mine = true) => { if (nbKey === mine) return; nbKey = mine; const { g } = nbCv.userData;
-  g.fillStyle = "#3a9a5a"; g.fillRect(0, 0, 256, 320); g.fillStyle = "#2f8550"; g.fillRect(0, 0, 22, 320);
-  g.fillStyle = "#fff"; g.fillRect(44, 44, 176, 96); g.fillStyle = "#111"; g.textAlign = "center"; g.font = "800 46px Arc"; g.fillText("BIO", 132, 96); g.font = "800 24px Arc"; g.fillText("notes", 132, 128);
-  g.fillStyle = "#fff"; g.fillRect(44, 196, 176, 84); g.fillStyle = "#666"; g.textAlign = "left"; g.font = "700 16px Arc"; g.fillText("name:", 52, 216);
-  g.strokeStyle = "#1d3f9a"; g.lineWidth = 3; g.beginPath(); for (let x = 0; x <= 120; x += 2) { const y = 252 + Math.sin(x * 0.33) * (x % 40 < 28 ? 8 : 3); x ? g.lineTo(70 + x, y) : g.moveTo(70, y); } g.stroke();
-  if (!mine) { g.strokeStyle = "#111"; g.lineWidth = 6; g.beginPath(); for (let i = 0; i <= 26; i++) { const x = 60 + i * 5.2, y = i % 2 ? 236 : 268; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
-    g.save(); g.fillStyle = "#e6402e"; g.font = "800 58px Arc"; g.translate(132, 186); g.rotate(-0.1); g.textAlign = "center"; g.fillText("JAKE", 0, 0); g.restore(); }
-  nbCv.needsUpdate = true; };
-drawCover(false);
-const bioNb = new THREE.Group(); { box(0.9, 1.1, 0.08, M("#3a9a5a"), 0, 0, 0, bioNb); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.06), new THREE.MeshBasicMaterial({ map: nbCv })); s.position.z = 0.05; bioNb.add(s); }
 const paper = new THREE.Group(); box(0.75, 0.95, 0.02, M("#ffffff"), 0, 0, 0, paper); box(0.4, 0.06, 0.025, M("#2bb673"), -0.1, 0.3, 0, paper);
-const bag = new THREE.Group(); box(0.8, 0.62, 0.4, M("#3a3a44"), 0, 0, 0, bag); box(0.66, 0.05, 0.3, M("#151518"), 0, 0.32, 0, bag); const bagFlap = box(0.8, 0.05, 0.4, M("#3a3a44"), 0, 0.33, 0, bag);
+// Jake's red binder on the lab desk
+const binder = new THREE.Group(); { box(0.95, 0.14, 1.15, M("#c0281e"), 0, 0, 0, binder); box(0.88, 0.1, 1.08, M("#f6f3ea"), 0.03, 0.02, 0, binder); box(0.06, 0.16, 1.15, M("#8a1c14"), -0.46, 0, 0, binder); }
+// a stack of copies, and cash
+const stack = new THREE.Group(); for (let i = 0; i < 9; i++) { const p = box(0.62, 0.03, 0.8, M(i % 2 ? "#ffffff" : "#f1eee2"), (rnd(i) - 0.5) * 0.06, i * 0.035, (rnd(i + 3) - 0.5) * 0.05, stack); p.rotation.y = (rnd(i + 9) - 0.5) * 0.12; }
+const bill = () => { const b = new THREE.Group(); box(0.46, 0.22, 0.012, M("#5fae6a"), 0, 0, 0, b); box(0.16, 0.12, 0.016, M("#3e8a4c"), 0, 0, 0, b); return b; };
+const cash = bill(), cash2 = bill();
+const fan = new THREE.Group(); for (let i = 0; i < 6; i++) { const b = bill(); b.rotation.z = -0.5 + i * 0.2; b.position.set(0, 0.12, i * 0.004); b.children.forEach((m) => (m.position.y += 0.1)); fan.add(b); }
+const copyOne = new THREE.Group(); box(0.5, 0.64, 0.015, M("#ffffff"), 0, 0, 0, copyOne);
 
-// ---------- your photosynthesis notes page, and Jake's copy of it (same words, his handwriting: red, slanted, messier) ----------
-const drawBioNotes = (g, w, h, copy = false) => { const s = w / 256; g.fillStyle = copy ? "#fffdf6" : "#fbf8ee"; g.fillRect(0, 0, w, h);
+// ---------- your mitosis notes (blue ink), and the fake page you wrote for Jake (same hand, wrong facts) ----------
+const drawMitosis = (g, w, h, fake = false, marked = false) => { const s = w / 256; g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h);
   g.strokeStyle = "#c9dcf2"; g.lineWidth = 1.5 * s; for (let y = 54; y < 336; y += 22) { g.beginPath(); g.moveTo(0, y * s); g.lineTo(w, y * s); g.stroke(); }
   g.strokeStyle = "#f0a0a0"; g.beginPath(); g.moveTo(26 * s, 0); g.lineTo(26 * s, h); g.stroke();
-  const ink = copy ? "#c0281e" : "#1d3f9a", ink2 = copy ? "#b0281e" : "#24314f";
-  g.save(); if (copy) { g.translate(6 * s, 0); g.transform(1, 0, -0.18, 1, 30 * s, 0); }
-  g.fillStyle = ink; g.textAlign = "left"; g.font = `800 ${21 * s}px Arc`; g.fillText("Photosynthesis", 34 * s, 40 * s);
-  if (!copy) { g.fillStyle = "#6a7aa8"; g.font = `700 ${11 * s}px Arc`; g.fillText("bio notes", 178 * s, 18 * s); }
-  g.strokeStyle = ink; g.lineWidth = 2 * s; g.beginPath(); g.moveTo(34 * s, 46 * s); g.lineTo(228 * s, 46 * s); g.stroke();
-  g.fillStyle = ink2; g.font = `700 ${copy ? 15 : 14}px Arc`.replace(/\d+px/, `${(copy ? 15 : 14) * s}px`);
-  [["light + H₂O + CO₂", 72], ["  → glucose + O₂", 94], ["light reactions:", 132], ["  in the thylakoids", 154], ["  make ATP + NADPH", 176], ["Calvin cycle:", 212], ["  uses ATP + NADPH", 234], ["  → builds sugar!", 256]].forEach(([l, y], i) => g.fillText(l, (34 + (copy ? (i % 3) * 3 : 0)) * s, (y + (copy ? (i % 2) * 2 : 0)) * s));
-  g.restore();
-  if (!copy) { g.strokeStyle = "#e6402e"; g.lineWidth = 2.5 * s; g.strokeRect(30 * s, 56 * s, 196 * s, 46 * s); g.fillStyle = "#e6c34a"; g.globalAlpha = 0.35; g.fillRect(32 * s, 199 * s, 110 * s, 18 * s); g.globalAlpha = 1; }
-  g.strokeStyle = copy ? ink : "#24314f"; g.lineWidth = 2 * s; g.beginPath(); g.ellipse(190 * s, 300 * s, 36 * s, 16 * s, 0, 0, 7); g.stroke(); g.fillStyle = copy ? ink : "#24314f"; g.font = `800 ${12 * s}px Arc`; g.fillText("final FRI!", 164 * s, 304 * s); };
-const notesTex = canvasTex(256, 336, (g, w, h) => drawBioNotes(g, w, h));
-const copyTex = canvasTex(256, 336, (g, w, h) => drawBioNotes(g, w, h, true));
+  g.fillStyle = "#1d3f9a"; g.textAlign = "left"; g.font = `800 ${23 * s}px Arc`; g.fillText("Mitosis", 34 * s, 40 * s);
+  g.fillStyle = "#6a7aa8"; g.font = `700 ${11 * s}px Arc`; g.fillText("bio notes", 178 * s, 18 * s);
+  g.strokeStyle = "#1d3f9a"; g.lineWidth = 2 * s; g.beginPath(); g.moveTo(34 * s, 46 * s); g.lineTo(228 * s, 46 * s); g.stroke();
+  g.fillStyle = "#24314f"; g.font = `700 ${14 * s}px Arc`;
+  const L = fake ? [["3 phases (easy!)", 72], ["prophase:", 104], ["  the cell splits", 126], ["metaphase:", 156], ["  the DNA vanishes", 178], ["anaphase:", 208], ["  line up in the middle", 230], ["→ makes 4 cells", 262]]
+    : [["PMAT = 4 phases", 72], ["prophase:", 104], ["  chromosomes condense", 126], ["metaphase:", 156], ["  line up in the middle", 178], ["anaphase:", 208], ["  pulled apart", 230], ["→ 2 identical cells", 262]];
+  L.forEach(([l, y]) => g.fillText(l, 34 * s, y * s));
+  if (!fake) { g.strokeStyle = "#e6402e"; g.lineWidth = 2.5 * s; g.strokeRect(30 * s, 56 * s, 150 * s, 24 * s); g.fillStyle = "#e6c34a"; g.globalAlpha = 0.35; g.fillRect(32 * s, 164 * s, 170 * s, 18 * s); g.globalAlpha = 1; }
+  g.strokeStyle = "#24314f"; g.lineWidth = 2 * s; g.beginPath(); g.ellipse(190 * s, 304 * s, 40 * s, 16 * s, 0, 0, 7); g.stroke(); g.fillStyle = "#24314f"; g.font = `800 ${12 * s}px Arc`; g.fillText("quiz FRI!", 164 * s, 308 * s);
+  if (marked) { g.strokeStyle = "#e6402e"; g.lineWidth = 5 * s; g.lineCap = "round"; for (const y of [72, 126, 178, 230, 262]) { g.beginPath(); g.moveTo(206 * s, (y - 14) * s); g.lineTo(226 * s, (y + 2) * s); g.moveTo(226 * s, (y - 14) * s); g.lineTo(206 * s, (y + 2) * s); g.stroke(); }
+    g.save(); g.translate(60 * s, 300 * s); g.rotate(-0.12); g.fillStyle = "#e6402e"; g.font = `800 ${30 * s}px Arc`; g.fillText("0/10", 0, 0); g.restore(); } };
+const fakeTex = canvasTex(256, 336, (g, w, h) => drawMitosis(g, w, h, true));
+const markedTex = canvasTex(512, 672, (g, w, h) => drawMitosis(g, w, h, true, true));
+const camNotes = canvasTex(264, 346, (g, w, h) => drawMitosis(g, w, h));
+const notesTex = canvasTex(256, 336, (g, w, h) => drawMitosis(g, w, h));
 const notesPage = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.13), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 })); notesPage.rotation.set(-Math.PI / 2, 0, 0.08); notesPage.position.set(0.45, 1.575, 1.25); room.add(notesPage);
 { const p2 = box(0.86, 0.01, 1.13, M("#f1eee2"), 0.62, 1.565, 1.18, room); p2.rotation.y = -0.18; }
-// Jake's red notebook, open on his copy of your page
-const jakeNb = new THREE.Group(); { box(1.9, 0.05, 1.2, M("#c0281e"), 0, 0, 0, jakeNb); const l = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.13), new THREE.MeshStandardMaterial({ map: copyTex, roughness: 0.9 })); l.rotation.x = -Math.PI / 2; l.position.set(0.46, 0.03, 0); jakeNb.add(l);
-  const r = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.13), new THREE.MeshStandardMaterial({ map: copyTex, roughness: 0.9 })); r.rotation.x = -Math.PI / 2; r.position.set(-0.46, 0.03, 0); jakeNb.add(r); }
-const pen = new THREE.Group(); { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.55, 10), M("#c0281e")); c.rotation.z = Math.PI / 2; pen.add(c); }
-const camNotes = canvasTex(264, 346, (g, w, h) => drawBioNotes(g, w, h));
+const fakePage = new THREE.Group(); { box(0.62, 0.8, 0.01, M("#fbf8ee"), 0, 0, 0, fakePage); const f = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.78), new THREE.MeshBasicMaterial({ map: fakeTex })); f.position.z = 0.008; fakePage.add(f); }
 const yphone = new THREE.Group(); { box(0.42, 0.84, 0.05, M("#111", { roughness: 0.3 }), 0, 0, 0, yphone); const s = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.78), new THREE.MeshBasicMaterial({ map: phoneTex })); s.position.z = 0.03; yphone.add(s); }
 
 // ---------- the phone screens (snap a page → reels + quizzes) ----------
 const PFOOT = (g) => { g.fillStyle = "rgba(255,255,255,.75)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); g.textAlign = "left"; };
-const REELS = [["CALVIN CYCLE", "Uses ATP and NADPH from the light reactions."], ["CALVIN CYCLE", "Fixes CO₂ from the air and builds it into sugar."], ["LIGHT REACTIONS", "In the thylakoids: they make ATP and NADPH."]];
+const REELS = [["PROPHASE", "Chromosomes condense and become visible."], ["METAPHASE", "Chromosomes line up in the middle of the cell."], ["ANAPHASE", "Sister chromatids are pulled to opposite ends."]];
 const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740);
   const n = Math.min(2, Math.floor(k * 3)), f = k * 3 - n, slide = n < 2 && f > 0.82 ? ease((f - 0.82) / 0.18) : 0;
   for (let j = 0; j < 2; j++) { const idx = Math.min(2, n + j), y = (j - slide) * 740; if (y > 740) continue; const [hd, body] = REELS[idx];
@@ -312,8 +309,8 @@ const drawReels = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#0811
   PFOOT(g); phoneTex.needsUpdate = true; };
 const drawQuiz = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
   g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("QUIZ · 1 of 5", 26, 90);
-  g.fillStyle = "#f4f4ea"; g.font = "800 36px Arc"; ["What does the", "Calvin cycle build?"].forEach((l, i) => g.fillText(l, 26, 156 + i * 46));
-  ["Oxygen", "Sugar", "ATP"].forEach((o, i) => { const right = i === 1 && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 100, 316, 80, 16); g.fill();
+  g.fillStyle = "#f4f4ea"; ["Chromosomes line up", "in the middle during:"].forEach((l, i) => { let fs = 34; g.font = `800 ${fs}px Arc`; while (g.measureText(l).width > 312 && fs > 22) { fs -= 1; g.font = `800 ${fs}px Arc`; } g.fillText(l, 26, 156 + i * 46); });
+  ["Anaphase", "Metaphase", "Telophase"].forEach((o, i) => { const right = i === 1 && k > 0.5; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(22, 270 + i * 100, 316, 80, 16); g.fill();
     g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 30px Arc"; g.fillText(o + (right ? "  ✓" : ""), 44, 320 + i * 100); });
   if (k > 0.5) { g.fillStyle = "#b6f24a"; g.font = "800 30px Arc"; g.fillText("Correct!", 26, 600); }
   if (k > 0.35 && k < 0.95) { const r = 20 + (k - 0.35) * 120; g.strokeStyle = `rgba(255,255,255,${1 - (k - 0.35) / 0.6})`; g.lineWidth = 6; g.beginPath(); g.arc(200, 410, r, 0, 7); g.stroke(); } // the tap
@@ -329,152 +326,154 @@ const drawCamera = (flash = 0, press = 0) => { const { g } = phoneTex.userData; 
   phoneTex.needsUpdate = true; };
 const drawUpload = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#08110e"; g.fillRect(0, 0, 360, 740); g.textAlign = "left";
   g.fillStyle = "#b6f24a"; g.font = "800 34px Arc"; g.fillText("unspool.cc", 26, 76); g.fillStyle = "rgba(255,255,255,.08)"; g.beginPath(); g.roundRect(22, 120, 316, 150, 18); g.fill();
-  g.drawImage(camNotes.userData.c, 44, 146, 60, 80); g.fillStyle = "#f4f4ea"; g.font = "700 26px Arc"; g.fillText("Photo · 1 page", 118, 180); g.fillStyle = "#9aa"; g.font = "700 22px Arc"; g.fillText("your bio notes", 118, 214);
+  g.drawImage(camNotes.userData.c, 44, 146, 60, 80); g.fillStyle = "#f4f4ea"; g.font = "700 26px Arc"; g.fillText("Photo · 1 page", 118, 180); g.fillStyle = "#9aa"; g.font = "700 22px Arc"; g.fillText("your mitosis notes", 118, 214);
   g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(22, 320, 316, 14); g.fillStyle = "#b6f24a"; g.fillRect(22, 320, 316 * clamp(k * 1.25), 14);
   g.fillStyle = "#f4f4ea"; g.font = "800 32px Arc"; if (k > 0.8) { g.fillText("Reels + quizzes", 22, 392); g.fillText("ready ✓", 22, 434); } else { g.fillText("Turning your photo", 22, 392); g.fillText("into reels + quizzes…", 22, 434); }
   PFOOT(g); phoneTex.needsUpdate = true; };
 // the beat, on the words: viewfinder on "take a picture", shutter + flash on "picture", the upload, reels on "turns them into reels", the quiz on "quizzes"
-const SNAP = S(96) + 0.05, REEL_T = S(102) - 0.04, QUIZ_T = S(107) - 0.04;
+const SNAP = S(87) + 0.05, REEL_T = S(93) - 0.04, QUIZ_T = S(98) - 0.04;
 const phoneAt = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14));
   else if (t < SNAP + 0.3) { drawUpload(0); const { g } = phoneTex.userData; g.fillStyle = `rgba(255,255,255,${1 - (t - SNAP - 0.12) / 0.18})`; g.fillRect(0, 0, 360, 740); phoneTex.needsUpdate = true; }
   else if (t < REEL_T) drawUpload(clamp((t - SNAP - 0.3) / (REEL_T - SNAP - 0.45)));
   else if (t < QUIZ_T) drawReels(0.62 * clamp((t - REEL_T) / (QUIZ_T - REEL_T)));
   else drawQuiz(clamp((t - QUIZ_T) / 0.7)); };
-// the small phone in your hand: Jake's chat ("thanks for the notes bro 😂")
-const drawChatTex = () => { const { g } = phoneTex.userData; g.fillStyle = "#fff"; g.fillRect(0, 0, 360, 740); g.fillStyle = "#f2f2f6"; g.fillRect(0, 0, 360, 130);
-  g.fillStyle = "#d6453a"; g.beginPath(); g.arc(180, 62, 30, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "800 30px Arc"; g.textAlign = "center"; g.fillText("J", 180, 73); g.fillStyle = "#111"; g.font = "800 20px Arc"; g.fillText("jake", 180, 118);
-  g.fillStyle = "#3a9a5a"; g.beginPath(); g.roundRect(24, 170, 150, 190, 16); g.fill(); g.fillStyle = "#e6402e"; g.font = "800 34px Arc"; g.fillText("JAKE", 99, 280);
-  g.fillStyle = "#e5e5ea"; g.beginPath(); g.roundRect(24, 390, 300, 96, 24); g.fill(); g.fillStyle = "#111"; g.font = "700 28px Arc"; g.textAlign = "left"; g.fillText("thanks for the", 44, 428); g.fillText("notes bro 😂", 44, 466);
-  phoneTex.needsUpdate = true; };
+// the small phone in Jake's hand: his sales list
+const drawListTex = () => { const { g } = phoneTex.userData; g.fillStyle = "#fffbea"; g.fillRect(0, 0, 360, 740); g.fillStyle = "#111"; g.font = "800 34px Arc"; g.textAlign = "left"; g.fillText("SALES $$", 24, 80);
+  g.font = "700 28px Arc"; ["Sam  $5", "Priya  $5", "Leo  $5", "Ava  $5", "Max  $5", "Noah  $5", "Zoe  $5"].forEach((l, i) => g.fillText("✓ " + l, 24, 150 + i * 70)); phoneTex.needsUpdate = true; };
 
-const drawGroupTex = () => { const { g } = phoneTex.userData; g.fillStyle = "#12141c"; g.fillRect(0, 0, 360, 740); g.fillStyle = "#fff"; g.font = "800 28px Arc"; g.textAlign = "left"; g.fillText("11th grade 🔥", 24, 70);
-  [["Sam", "JAKE??? 💀"], ["Priya", "bro WHAT"], ["Leo", "no way he did that"], ["Ava", "the screenshot 😭"]].forEach(([w, m], i) => { g.fillStyle = "#2a2d3a"; g.beginPath(); g.roundRect(18, 110 + i * 130, 324, 110, 20); g.fill();
-    g.fillStyle = "#7fb8ff"; g.font = "800 22px Arc"; g.fillText(w, 36, 146 + i * 130); g.fillStyle = "#fff"; g.font = "700 28px Arc"; g.fillText(m, 36, 192 + i * 130); });
-  g.fillStyle = "#e6402e"; g.beginPath(); g.roundRect(220, 40, 120, 44, 22); g.fill(); g.fillStyle = "#fff"; g.font = "800 24px Arc"; g.fillText("40 new", 238, 70); phoneTex.needsUpdate = true; };
-const SEATS = [[GF, -4, 1.1], [YOU, 0, 1.1], [JAKE, 4, 1.1], [ex1, -4, 4.7], [ex3, 0, 4.7], [ex2, 4, 4.7]];
+// ---------- sets for this part ----------
+// the bio classroom, lab partners: you and Jake share the middle desk
+const SEATS = [[GF, -4, 1.1], [YOU, -0.45, 1.1], [JAKE, 0.8, 1.1], [ex4, 4, 1.1], [ex1, -4, 4.7], [ex3, 0, 4.7], [ex2, 4, 4.7]];
 const classroom = (board, mr = [-1.7, -3.7], bw = 930) => { drawBoard(board, bw); away(MS); DESKS["0,3.6"].visible = true;
   for (const [P, x, z] of SEATS) { sit(P, true); put(P, cls, x, z, Math.PI); P.setFace("neutral"); P.pose({ la: [-0.9, 0.12], ra: [-0.9, -0.12] }); }
   if (mr) { sit(MR, false); put(MR, cls, mr[0], mr[1], 0); MR.setFace("neutral"); } };
-const atLockers = (P, face, phoneUp = true, x = 0.4) => { sit(P, false); put(P, hall, x, -0.8, 0.15); P.setFace(face); P.pose(phoneUp ? { ra: [-1.4, -0.35], headTilt: 0.2 } : { la: [-1.6, -0.9], ra: [-1.6, 0.9], headTilt: 0.06 });
-  if (phoneUp) { P.arms[1].rotation.set(-1.75, 0, -0.2); P.g.add(yphone); yphone.position.set(-0.62, 2.62, 0.82); yphone.rotation.set(-0.25, 0.35, 0); } };
+const atLockers = (P, face, x = 0.4, z = -0.8, ry = 0.15) => { sit(P, false); put(P, hall, x, z, ry); P.setFace(face); P.pose({ la: [-1.6, -0.9], ra: [-1.6, 0.9], headTilt: 0.06 }); };
 const standFront = (P, x, z, ry = 0) => { sit(P, false); put(P, cls, x, z, ry); };
+const writing = (P, t, ph = 0) => { P.pose({ la: [-1.0, 0.3], ra: [-1.25 + Math.sin(t * 16 + ph) * 0.07, -0.3] }); P.head.rotation.x = 0.5; };
 
 const SC = {
-  so(lt) { // so you screenshot his text: you at the lockers, Jake's chat on your phone; Jake down the hall, smug; the flash on "screenshot"
-    drawChatTex(); atLockers(YOU, "angry", true, 0.6); YOU.g.rotation.y = -0.25; YOU.head.rotation.x = 0.15;
-    sit(JAKE, false); put(JAKE, hall, -1.15, -1.9, 0.35); JAKE.setFace("smug"); JAKE.pose({ la: [-0.15, 0.1], ra: [-0.5, -0.4], headTilt: 0.08 }); JAKE.g.rotation.z = 0.05;
-    drift(lt / 2.6, v3(-0.2, 3.75, 7.6), v3(-0.15, 3.7, 7.1), v3(-0.25, 3.15, -1.0), v3(-0.25, 3.15, -1.0), 40); return hall; },
-  drop(lt) { atLockers(YOU, "determined", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
-  walk(lt) { // then you walk it straight to Mr. Hale: through the classroom, phone out, to his desk
-    classroom("BIO · MR. HALE", [2.6, -4.7]); const t = shot("walk") + lt, k = clamp(lt / 2.0); away(YOU);
-    standFront(YOU, mix(-0.6, 1.9, ease(k)), mix(2.2, -1.7, ease(k)), Math.PI - 0.55); if (k < 1) walkPose(YOU, t, 0.9); YOU.setFace("determined");
-    YOU.arms[1].rotation.set(-1.45, 0, -0.2); YOU.g.add(yphone); yphone.position.set(0.55, 2.2, 0.95); yphone.rotation.set(-0.2, 0, 0); drawChatTex();
-    MR.setFace(lt > 1.4 ? "worried" : "neutral"); MR.pose({ headTurn: -0.5 }); MR.g.position.x = 3.6;
-    drift(lt / 2.2, v3(2.0, 4.3, -5.5), v3(2.1, 4.1, -5.3), v3(0.6, 2.6, 0.8), v3(1.4, 2.7, -0.8), 48); return cls; },
-  smirk(lt) { // ...and Jake, at his desk, reads the chat and smiles
-    classroom("BIO · MR. HALE", null); JAKE.setFace(lt > 0.35 ? "smug" : "neutral"); JAKE.pose({ ra: [-1.75, -0.2], la: [-0.9, 0.12], headTilt: 0.06 });
-    JAKE.g.add(yphone); yphone.position.set(-0.62, 2.62, 0.82); yphone.rotation.set(-0.25, 0.35, 0); drawGroupTex();
-    drift(lt / 1.2, v3(4.6, 3.3, -3.3), v3(4.55, 3.25, -3.0), v3(4.0, 2.7, 1.1), v3(4.0, 2.7, 1.1), 40); return cls; },
-  explodes(lt) { atLockers(YOU, "shock", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
-  mia(lt) { // even Mia: "is this real?"
-    atLockers(GF, lt > 0.5 ? "shock" : "worried", true, 0.0); GF.head.rotation.x = 0.2; drawChatTex();
-    drift(lt / 1.8, v3(0.6, 3.6, 4.6), v3(0.5, 3.5, 4.0), v3(-0.1, 2.6, -0.8), v3(-0.1, 2.6, -0.8), 40); return hall; },
-  checks(lt) { // Mr. Hale checks the final: you 94, Jake 86
-    classroom("BIO · MR. HALE", [2.6, -4.7]); MR.setFace(lt > 2.4 ? "angry" : "neutral"); MR.pose({ la: [-1.3, 0.25], ra: [-1.3, -0.25] }); MR.head.rotation.x = 0.35; MR.g.add(paper); paper.position.set(0, 2.05, 1.05); paper.rotation.set(-0.9, 0, 0);
-    drift(lt / 3.6, v3(1.9, 3.9, 0.4), v3(2.1, 3.75, -0.2), v3(2.6, 2.6, -4.4), v3(2.6, 2.55, -4.4), 44); return cls; },
-  mydesk(lt) { // "Jake. My desk. Now."
-    classroom("BIO · MR. HALE", [2.6, -4.7]); MR.setFace("angry"); MR.pose({ ra: [-1.15, 0.0], la: [-0.1, 0.1], headTurn: 0.2 }); const t = shot("mydesk") + lt;
-    if (t > S(42) - 0.1) MR.arms[1].rotation.set(-0.7, 0, -0.1);
-    drift(lt / 1.6, v3(1.7, 3.6, -0.4), v3(1.8, 3.55, -0.8), v3(2.6, 2.6, -4.4), v3(2.6, 2.65, -4.4), 44); return cls; },
-  smiles(lt) { // but Jake just smiles, and opens his bag
-    classroom("BIO · MR. HALE", null); const t = shot("smiles") + lt; JAKE.setFace(t > S(45) ? "smug" : "neutral"); JAKE.pose({ la: [-1.1, 0.2], ra: [-1.1, -0.2] });
-    cls.add(bag); bag.position.set(4.1, 1.83, 0.05); bag.rotation.set(0, Math.PI, 0); bagFlap.rotation.x = t > S(48) ? -1.6 * ease((t - S(48)) / 0.3) : 0; bagFlap.position.set(0, 0.33 + (t > S(48) ? 0.15 : 0), t > S(48) ? -0.18 : 0);
-    drift(lt / 2.0, v3(4.9, 3.5, -3.6), v3(4.8, 3.4, -3.2), v3(4, 2.6, 1.0), v3(4, 2.6, 1.0), 40); return cls; },
-  yournotes(lt) { // your notes: Jake's red notebook open on his desk
-    classroom("BIO · MR. HALE", null); cls.add(jakeNb); jakeNb.position.set(4, 1.56, 0.05); jakeNb.rotation.set(0, Math.PI + 0.06, 0);
-    drift(lt / 0.9, v3(4.05, 4.3, -1.0), v3(4.05, 4.0, -0.85), v3(4, 1.56, 0.08), v3(4, 1.56, 0.08), 40); return cls; },
-  copied(lt) { classroom("BIO · MR. HALE", null); cls.add(jakeNb); jakeNb.position.set(4, 1.56, 0.05); jakeNb.rotation.set(0, Math.PI + 0.06, 0); cam(v3(4.05, 4.0, -0.85), v3(4, 1.56, 0.08), 40); return cls; },
-  weekend(lt) { // flashback, this weekend: Jake at a desk at night, copying your notebook page by page
-    sit(JAKE, true); put(JAKE, room, 0.45, -0.25, 0); JAKE.setFace(lt > 0.6 ? "smug" : "neutral"); const t = shot("weekend") + lt;
-    JAKE.pose({ la: [-1.0, 0.3], ra: [-1.25 + Math.sin(t * 16) * 0.07, -0.3] }); JAKE.head.rotation.x = 0.5;
-    room.add(bioNb); bioNb.position.set(-0.35, 1.6, 1.2); bioNb.rotation.set(-Math.PI / 2, 0, -0.2);
-    room.add(jakeNb); jakeNb.scale.setScalar(0.6); jakeNb.position.set(1.05, 1.6, 1.25); jakeNb.rotation.set(0, 0.1, 0);
-    lamp.intensity = 12; drift(lt / 2.0, v3(2.6, 4.0, 4.4), v3(2.3, 3.8, 3.8), v3(0.4, 2.2, 0.8), v3(0.4, 2.25, 0.8), 42); return room; },
-  jakesays(lt) { // Jake (Liam): "Mr. Hale, he's the one who copied me." At Mr. Hale's desk, his red notebook in hand
-    classroom("BIO · MR. HALE", [2.6, -4.7]); standFront(JAKE, 1.9, -1.9, Math.PI + 0.35); JAKE.setFace(lt > 1.2 ? "smug" : "worried");
-    JAKE.pose({ la: [-1.35, -0.75], ra: [-0.5, -0.1], headTilt: Math.sin(lt * 5) * 0.04 }); MR.setFace("worried"); MR.pose({ headTurn: -0.3 });
-    drift(lt / 3.0, v3(0.2, 3.7, -5.6), v3(0.35, 3.6, -5.4), v3(1.9, 2.8, -1.9), v3(1.9, 2.85, -1.9), 42); return cls; },
-  word(lt) { atLockers(YOU, "shock", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },   // the group chat turns on you (overlay)
-  tomorrow(lt) { // "Tomorrow, you both explain these notes."
-    const t = shot("tomorrow") + lt; classroom(t < S(77) - 0.05 ? "BIO · MR. HALE" : "TOMORROW:\nEXPLAIN THE NOTES", [-1.4, -3.7], 560);
-    MR.pose({ la: [-2.1 + Math.sin(t * 3) * 0.08, 0.95], ra: [-0.2, -0.1], headTurn: 0.25 }); MR.setFace("neutral");
+  so(lt) { // so you slip fake notes into Jake's binder: the lab desk; Jake on his phone, smug; the page goes from your hand into his binder
+    classroom("BIO · MR. HALE", null); const t = shot("so") + lt;
+    YOU.setFace(t > S(3) ? "smug" : "determined"); JAKE.setFace("smug");
+    JAKE.pose({ ra: [-0.9, -0.12], la: [-0.9, 0.12], headTilt: 0.08 });
+    YOU.pose({ la: [-1.3, -0.2], ra: [-0.9, -0.12], headTurn: -0.35 });
+    cls.add(binder); binder.position.set(0.85, 1.6, 0.15); binder.rotation.set(0, 0.08, 0);
+    const k = ease((t - S(2)) / (S(7) - S(2) + 0.2));
+    cls.add(fakePage); fakePage.position.set(mix(-0.25, 0.85, k), mix(2.1, 1.7, k), mix(0.25, 0.15, k)); fakePage.rotation.set(mix(-0.35, Math.PI / 2, k), mix(Math.PI, Math.PI, k), mix(0.15, 0.08, k));
+    drift(lt / 2.4, v3(0.2, 3.9, -5.3), v3(0.25, 3.8, -4.7), v3(0.2, 3.25, 1.1), v3(0.25, 3.1, 1.0), 44); return cls; },
+  but(lt) { // but Jake doesn't just copy them: at the lockers with a fat stack of copies
+    atLockers(JAKE, lt > 0.4 ? "grin" : "smug", 0.3); JAKE.pose({ la: [-1.3, -0.3], ra: [-1.3, 0.3], headTilt: 0.08 });
+    JAKE.g.add(stack); stack.position.set(0, 1.85, 0.75); stack.rotation.set(0, 0.1, 0);
+    drift(lt / 1.8, v3(0.9, 3.8, 4.6), v3(0.8, 3.6, 3.9), v3(0.25, 2.8, -0.8), v3(0.25, 2.75, -0.8), 40); return hall; },
+  sells(lt) { // he sells them: a copy for a five
+    atLockers(JAKE, "grin", 0.9, -0.9, -0.6); JAKE.pose({ la: [-1.3, 0.1], ra: [-0.2, -0.1] }); JAKE.g.add(stack); stack.position.set(-0.7, 1.7, 0.5);
+    sit(ex1, false); put(ex1, hall, -0.9, -0.2, 0.9); ex1.setFace("happy"); ex1.pose({ ra: [-1.4, -0.1] });
+    const k = ease(lt / 0.6); hall.add(copyOne); copyOne.position.set(mix(0.4, -0.1, k), 2.15, mix(-0.4, 0.15, k)); copyOne.rotation.set(-0.3, 0.6, 0);
+    hall.add(cash); cash.position.set(mix(-0.3, 0.3, k), 2.0, mix(0.35, -0.2, k)); cash.rotation.set(0, -0.8, 0.1);
+    drift(lt / 1.0, v3(0.3, 3.7, 4.3), v3(0.2, 3.6, 3.9), v3(0, 2.6, -0.5), v3(0, 2.6, -0.5), 42); return hall; },
+  list(lt) { atLockers(JAKE, "grin", 0.3); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },   // his sales list (overlay)
+  mia(lt) { // even Mia buys one
+    atLockers(JAKE, "grin", 0.95, -0.9, -0.55); JAKE.pose({ la: [-1.2, 0.1], ra: [-0.2, -0.1] }); JAKE.g.add(stack); stack.position.set(-0.7, 1.7, 0.5); stack.scale.setScalar(0.7);
+    atLockers(GF, "happy", -0.85, -0.3, 0.75); GF.pose({ ra: [-1.35, -0.1], la: [-0.1, 0.1] });
+    const k = ease((lt - 0.2) / 0.6); hall.add(cash2); cash2.position.set(mix(-0.25, 0.3, k), 2.0, mix(0.45, -0.1, k)); cash2.rotation.set(0, -0.8, 0.1);
+    drift(lt / 1.4, v3(0.2, 3.6, 4.4), v3(0.15, 3.5, 3.8), v3(0.05, 2.75, -0.5), v3(0.05, 2.75, -0.5), 40); return hall; },
+  quiz(lt) { // Friday's quiz: mitosis
+    classroom("FRIDAY QUIZ:\nMITOSIS", [-1.4, -3.7], 620); MR.setFace("neutral"); MR.pose({ la: [-2.0, 0.9], headTurn: 0.2 });
+    drift(lt / 1.9, v3(0.9, 5.7, 9.4), v3(0.7, 5.4, 8.6), v3(-0.1, 2.9, -4), v3(0, 3.1, -4), 44); return cls; },
+  writes(lt) { // the whole class writes your fake answers
+    classroom("FRIDAY QUIZ:\nMITOSIS", null, 620); const t = shot("writes") + lt; [GF, YOU, JAKE, ex4, ex1, ex3, ex2].forEach((P, i) => { writing(P, t, i); P.setFace("neutral"); }); JAKE.setFace("smug"); YOU.setFace("worried"); YOU.head.rotation.x = 0.2;
+    drift(lt / 2.1, v3(0.2, 4.6, -3.6), v3(0.15, 4.4, -3.1), v3(0, 2.4, 2.4), v3(0, 2.45, 2.4), 54); return cls; },
+  zeros(lt) { classroom("FRIDAY QUIZ:\nMITOSIS", null, 620); cam(v3(0.2, 4.6, -3.6), v3(0, 2.4, 2.4), 54); return cls; },   // 28 zeros (overlay)
+  lowest(lt) { // the lowest quiz average in school history: Mr. Hale at his desk, the papers in his hands
+    classroom("LOWEST\nEVER", [0, -4.3], 640); MR.setFace(lt > 0.5 ? "shock" : "worried"); MR.pose({ la: [-1.3, 0.25], ra: [-1.3, -0.25] }); MR.head.rotation.x = lt > 0.5 ? 0 : 0.3;
+    MR.g.add(paper); paper.position.set(0, 2.05, 1.05); paper.rotation.set(-0.9, 0, 0);
+    drift(lt / 2.4, v3(0.3, 5.2, 4.4), v3(0.2, 5.0, 3.6), v3(0, 3.6, -4.6), v3(0, 3.6, -4.6), 46); return cls; },
+  holds(lt) { // then Mr. Hale holds up the page
+    classroom("LOWEST\nEVER", [-1.2, -3.6], 640); MR.setFace("angry"); const up = ease(lt / 0.45);
+    MR.pose({ la: [-0.1, 0.1], ra: [mix(-0.3, -2.75, up), mix(-0.1, 0.2, up)] }); MR.g.add(paper); paper.position.set(mix(0.75, 0.62, up), mix(1.4, 3.55, up), mix(0.3, 0.42, up)); paper.rotation.set(0, 0, 0);
+    [GF, ex4, ex1, ex3, ex2].forEach((P) => P.setFace("shock"));
+    drift(lt / 2.0, v3(-0.4, 5.6, 5.6), v3(-0.5, 5.5, 4.9), v3(-0.8, 3.7, -3.6), v3(-0.9, 3.8, -3.6), 44); return cls; },
+  handwriting(lt) { classroom("LOWEST\nEVER", [-1.2, -3.6], 640); cam(v3(-0.5, 5.5, 4.9), v3(-0.9, 3.8, -3.6), 44); return cls; },   // your handwriting (overlay)
+  jakesays(lt) { // Jake (Liam): "Don't look at me. I just shared his notes." Hands up at the lab desk
+    classroom("LOWEST\nEVER", null, 640); const t = shot("jakesays") + lt, sh = t > JK.words[4].start - 0.05;
+    JAKE.setFace(sh ? "smug" : "worried"); JAKE.pose({ la: [-1.5, 1.05], ra: [-1.5, -1.05], headTilt: Math.sin(lt * 5) * 0.05, headTurn: sh ? 0.4 : 0 });
+    YOU.setFace(sh ? "shock" : "worried"); YOU.pose({ la: [-0.9, 0.12], ra: [-0.9, -0.12], headTurn: -0.45 });
+    drift(lt / 3.0, v3(0.35, 3.75, -3.9), v3(0.4, 3.7, -3.5), v3(0.3, 3.15, 1.1), v3(0.35, 3.15, 1.1), 44); return cls; },
+  hates(lt) { // now the whole class hates you: every face turns on you
+    classroom("LOWEST\nEVER", null, 640); YOU.setFace("shock"); JAKE.setFace("smug"); JAKE.pose({ la: [-0.4, 0.2], ra: [-0.4, -0.2] });
+    const turn = ease(lt / 0.3); GF.pose({ headTurn: -0.8 * turn, la: [-0.9, 0.12], ra: [-0.9, -0.12] }); ex4.pose({ headTurn: 0.8 * turn, la: [-0.9, 0.12], ra: [-0.9, -0.12] });
+    ex1.pose({ headTurn: -0.5 * turn }); ex2.pose({ headTurn: 0.5 * turn }); [GF, ex4, ex1, ex3, ex2].forEach((P) => P.setFace("angry"));
+    drift(lt / 1.6, v3(-0.3, 4.0, -3.6), v3(-0.3, 3.9, -3.2), v3(-0.1, 2.8, 2.6), v3(-0.15, 2.8, 2.6), 56); return cls; },
+  lookaway(lt) { // even Mia won't look at you
+    classroom("LOWEST\nEVER", null, 640); const turn = ease((lt - 0.25) / 0.35); GF.setFace(turn > 0.5 ? "angry" : "worried"); GF.pose({ headTurn: 0.9 * turn, la: [-1.5, -0.8], ra: [-1.5, 0.8] });
+    drift(lt / 1.4, v3(-3.1, 3.75, -2.9), v3(-3.2, 3.7, -2.5), v3(-3.9, 3.2, 1.1), v3(-3.9, 3.2, 1.1), 42); return cls; },
+  monday(lt) { // "Monday, you reteach mitosis to everyone."
+    const t = shot("monday") + lt; classroom(t < S(71) - 0.05 ? "QUIZ AVERAGE:\nLOWEST EVER" : "MONDAY:\nYOU TEACH MITOSIS", [-1.4, -3.7], 640);
+    MR.setFace("angry"); MR.pose({ ra: [-1.5, 0.15], la: [-0.1, 0.1], headTurn: 0.15 });
     drift(lt / 3.4, v3(0.9, 5.7, 9.4), v3(0.6, 5.4, 8.2), v3(-0.1, 2.9, -4), v3(0, 3.1, -4), 44); return cls; },
-  front(lt) { // in front of the class: Jake goes pale; everyone turns
-    classroom("TOMORROW:\nEXPLAIN THE NOTES", [-1.4, -3.7], 560); JAKE.setFace("worried"); [GF, ex1, ex2, ex3].forEach((P) => P.setFace("happy")); YOU.setFace("smug");
-    drift(lt / 1.6, v3(3.2, 3.6, -3.4), v3(3.4, 3.4, -2.8), v3(3.6, 2.8, 1.2), v3(3.7, 2.85, 1.2), 44); return cls; },
-  snap(lt) { // that night: the phone fills the screen (overlay); behind it, you at your desk
+  fail(lt) { // "Or you fail bio."
+    classroom("MONDAY:\nYOU TEACH MITOSIS", null, 640); YOU.setFace(lt > 0.3 ? "shock" : "worried"); YOU.pose({ la: [-1.5, -0.8], ra: [-1.5, 0.8] });
+    cam(v3(-0.35, 3.7, -3.0 + lt * 0.15), v3(-0.45, 3.15, 1.1), 40); return cls; },
+  snap(lt) { // every night: the phone fills the screen (overlay); behind it, you at your desk
     sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace("determined"); YOU.pose({ la: [-1.0, 0.3], ra: [-1.25, -0.3] }); YOU.head.rotation.x = 0.45; phoneAt(shot("snap") + lt);
     glow.intensity = 3; glow.position.set(0.45, 2.6, 1.6); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
-  showdown(lt) { // next day: you, at the board, answer every question
-    classroom("", [3.4, -3.0]); away(YOU); standFront(YOU, -1.3, -4.2, 0.35); const t = shot("showdown") + lt;
-    YOU.setFace(t > S(111) ? "happy" : "determined"); YOU.pose({ la: [-2.0 + Math.sin(t * 4) * 0.1, 0.6], ra: [-0.3, -0.1], headTurn: 0.3 }); MR.setFace("happy"); MR.pose({ headTurn: -0.6 });
-    drift(lt / 2.2, v3(0.8, 3.7, 3.4), v3(0.5, 3.6, 2.6), v3(-0.6, 3.1, -4.2), v3(-0.8, 3.1, -4.2), 44); return cls; },
-  freezes(lt) { // Jake freezes on the Calvin cycle
-    classroom("CALVIN CYCLE?", [3.4, -3.0], 520); away(JAKE); standFront(JAKE, -0.6, -4.3, 0.2); JAKE.setFace(lt > 0.3 ? "worried" : "shock"); JAKE.pose({ la: [-0.2, 0.15], ra: [-0.2, -0.15] });
-    JAKE.g.position.x = -0.6 + Math.sin(lt * 30) * 0.01;
-    drift(lt / 2.0, v3(0.1, 4.1, 3.6), v3(0.05, 4.05, 3.1), v3(0.05, 3.6, -5.2), v3(0.05, 3.65, -5.2), 50); return cls; },
-  sees(lt) { // the whole class sees it
-    classroom("CALVIN CYCLE?", null, 520); away(JAKE); [GF, ex1, ex2, ex3].forEach((P, i) => { P.setFace(i % 2 ? "shock" : "smug"); }); GF.setFace("shock"); YOU.setFace("smug"); ex3.head.rotation.y = 0.4;
-    drift(lt / 1.8, v3(-5.6, 4.6, -4.6), v3(-5.4, 4.5, -4.3), v3(-2.3, 2.5, 2.6), v3(-2.2, 2.6, 2.6), 56); return cls; },
-  split(lt) { // "You'll split the extra credit."
-    classroom("BIO · MR. HALE", [0.4, -3.6]); MR.setFace("neutral"); const t = shot("split") + lt; MR.pose({ la: [-1.2 - (t > S(130) ? 0.5 : 0), 0.9], ra: [-1.2 - (t > S(130) ? 0.5 : 0), -0.9] });
-    drift(lt / 3.2, v3(0.6, 3.6, 1.6), v3(0.55, 3.55, 1.0), v3(0.4, 2.7, -3.6), v3(0.4, 2.75, -3.6), 44); return cls; },
-  partners(lt) { // "And from now on, you two are lab partners."
-    const t = shot("partners") + lt; classroom(t < S(141) - 0.05 ? "BIO · MR. HALE" : "LAB PARTNERS:\nYOU + JAKE", null, 640); away(YOU, JAKE);
-    standFront(YOU, -0.9, -2.6, 0.12); standFront(JAKE, 0.55, -2.6, -0.12); YOU.setFace("angry"); JAKE.setFace("grin");
-    const up = ease((t - S(141)) / 0.3); JAKE.pose({ ra: [-0.2, -0.1], la: [mix(-0.1, -2.6, up), mix(0.1, -0.9, up)] }); YOU.pose({ la: [-1.6, -0.9], ra: [-1.6, 0.9] });
-    drift(lt / 3.0, v3(-0.1, 3.7, 3.4), v3(-0.15, 3.6, 2.4), v3(-0.15, 3.3, -3.0), v3(-0.15, 3.3, -3.0), 44); return cls; },
-  labp(lt) { // lab partners.
-    classroom("LAB PARTNERS:\nYOU + JAKE", null, 640); away(YOU, JAKE); standFront(YOU, -0.9, -2.6, 0.12); YOU.setFace(lt > 0.25 ? "shock" : "angry");
-    cam(v3(-0.75, 3.55, 0.1 - lt * 0.2), v3(-0.9, 3.25, -2.6), 34); return cls; },
-  withjake(lt) { // with Jake.
-    classroom("LAB PARTNERS:\nYOU + JAKE", null, 640); away(YOU, JAKE); standFront(JAKE, 0.55, -2.6, -0.12); JAKE.setFace("grin"); JAKE.pose({ ra: [-2.6 + Math.sin(lt * 12) * 0.3, -0.5] });
-    cam(v3(0.45, 3.55, 0.1 - lt * 0.2), v3(0.55, 3.25, -2.6), 34); return cls; },
-  allyear(lt) { // all year: you two at one lab desk; Jake leans on you, copying
-    classroom("LAB PARTNERS:\nYOU + JAKE", null, 640); away(YOU, JAKE, GF); sit(YOU, true); sit(JAKE, true); put(YOU, cls, -0.45, 1.1, Math.PI); put(JAKE, cls, 0.8, 1.1, Math.PI);
-    YOU.setFace("angry"); JAKE.setFace("grin"); JAKE.g.rotation.z = -0.07; JAKE.head.rotation.y = -0.4; JAKE.pose({ ra: [-1.0, 0.6], la: [-0.9, 0.12], headTurn: -0.4 });
-    drift(lt / 1.3, v3(0.25, 3.75, -4.0), v3(0.2, 3.7, -3.6), v3(0.2, 2.6, 1.1), v3(0.2, 2.6, 1.1), 48); return cls; },
-  texts(lt) { atLockers(YOU, lt > 1.2 ? "angry" : "shock", false); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
-  choice(lt) { // ask for a new partner... or give Jake fake notes? You at the lockers
-    atLockers(YOU, lt > 1.6 ? "determined" : "angry", false); const k = lt / 3.7;
-    cam(v3(0.8 - k * 0.2, 3.75, 3.6 - k * 0.8), v3(0.35, 3.1, -0.8), 40); return hall; },
+  teach(lt) { // Monday, you teach it. Every single phase.
+    classroom("MITOSIS", [3.4, -3.0], 600); away(YOU); standFront(YOU, -1.3, -4.2, 0.35); const t = shot("teach") + lt;
+    YOU.setFace(t > S(103) ? "happy" : "determined"); YOU.pose({ la: [-2.0 + Math.sin(t * 4) * 0.1, 0.6], ra: [-0.3, -0.1], headTurn: 0.3 }); MR.setFace("neutral"); MR.pose({ headTurn: -0.6 });
+    drift(lt / 2.3, v3(-0.1, 4.9, 4.6), v3(-0.3, 4.8, 3.9), v3(-0.6, 3.5, -4.2), v3(-0.8, 3.5, -4.2), 46); return cls; },
+  retest(lt) { // the retest: everyone passes
+    classroom("RETEST:\nMITOSIS", null, 620); [GF, ex4, ex1, ex3, ex2, YOU].forEach((P) => P.setFace("happy")); JAKE.setFace("grin");
+    ex1.pose({ la: [-2.7, 0.3], ra: [-2.7, -0.3] }); ex4.pose({ ra: [-2.8, -0.2], la: [-0.9, 0.12] });
+    drift(lt / 1.8, v3(0.0, 4.4, -3.7), v3(0.0, 4.3, -3.3), v3(0, 2.6, 2.6), v3(0, 2.65, 2.6), 58); return cls; },
+  miasmile(lt) { // even Mia smiles at you
+    classroom("RETEST:\nMITOSIS", null, 620); GF.setFace(lt > 0.2 ? "happy" : "neutral"); GF.pose({ headTurn: -0.5 * ease(lt / 0.3), la: [-0.9, 0.12], ra: [-0.9, -0.12] });
+    drift(lt / 1.4, v3(-3.1, 3.75, -2.9), v3(-3.2, 3.7, -2.5), v3(-3.9, 3.2, 1.1), v3(-3.9, 3.2, 1.1), 42); return cls; },
+  credit(lt) { // but Mr. Hale gives the extra credit to Jake
+    classroom("", [0.2, -3.6]); away(JAKE); standFront(JAKE, 1.5, -3.3, -0.25); JAKE.setFace("grin"); const t = shot("credit") + lt;
+    MR.setFace("happy"); MR.pose({ la: [-0.1, 0.1], ra: [-1.0, -0.9] }); JAKE.pose({ la: [-0.2, 0.1], ra: t > S(123) ? [-2.7, -0.3] : [-0.2, -0.1] });
+    drift(lt / 2.0, v3(0.8, 3.6, 1.6), v3(0.85, 3.55, 1.0), v3(0.85, 2.9, -3.5), v3(0.85, 2.95, -3.5), 44); return cls; },
+  mistake(lt) { // "For bringing me the mistake."
+    classroom("", [0.2, -3.6]); away(JAKE); standFront(JAKE, 1.5, -3.3, -0.25); JAKE.setFace("grin"); MR.setFace("happy"); MR.pose({ la: [-0.1, 0.1], ra: [-1.0, -0.9] });
+    JAKE.pose({ ra: [-2.7, -0.3], la: [-0.2, 0.1], headTilt: Math.sin(lt * 6) * 0.05 });
+    cam(v3(1.1, 3.7, -0.2 + lt * 0.1), v3(1.3, 3.2, -3.3), 40); return cls; },
+  keeps(lt) { // and Jake keeps the $140: at the lockers, fanning the cash
+    atLockers(JAKE, "grin", 0.3); JAKE.pose({ ra: [-1.9, -0.2], la: [-0.2, 0.1], headTilt: 0.08 }); JAKE.g.add(fan); fan.position.set(0.72, 2.75, 1.1); fan.rotation.set(-0.1, 0, Math.sin(lt * 3) * 0.08);
+    drift(lt / 2.0, v3(1.0, 3.8, 4.4), v3(0.9, 3.6, 3.6), v3(0.6, 2.9, -0.8), v3(0.6, 2.9, -0.8), 40); return hall; },
+  texts(lt) { atLockers(YOU, lt > 1.2 ? "angry" : "shock"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
+  choice(lt) { // show the class Jake's sales list... or switch lab partners, to Mia? You at the lockers
+    atLockers(YOU, lt > 1.6 ? "determined" : "angry"); const k = lt / 4.0;
+    cam(v3(0.8 - k * 0.2, 3.85, 3.6 - k * 0.8), v3(0.3, 3.55, -0.8), 40); return hall; },
   end(lt) { // you hold up the sign
     sit(YOU, false); put(YOU, hall, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     hall.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
     cam(v3(0, 3.0, 8.4 - lt * 0.3), v3(0, 3.2, -0.2), 40); return hall; },
 };
 SC.poll = () => SC.so(0);   // the PREVIOUSLY card sits on the reel's actual first frame (opener_bg "first-frame")
+function drawGroupTex() { const { g } = phoneTex.userData; g.fillStyle = "#12141c"; g.fillRect(0, 0, 360, 740); g.fillStyle = "#fff"; g.font = "800 28px Arc"; g.textAlign = "left"; g.fillText("11th grade", 24, 70);
+  [["Sam", "lol"], ["Priya", "jake 😂"], ["Leo", "who has the notes"], ["Ava", "pls"]].forEach(([w, m], i) => { g.fillStyle = "#2a2d3a"; g.beginPath(); g.roundRect(18, 110 + i * 130, 324, 110, 20); g.fill();
+    g.fillStyle = "#7fb8ff"; g.font = "800 22px Arc"; g.fillText(w, 36, 146 + i * 130); g.fillStyle = "#fff"; g.font = "700 28px Arc"; g.fillText(m, 36, 192 + i * 130); }); phoneTex.needsUpdate = true; }
 
 // ---------------- overlay ----------------
 const ov = document.getElementById("ov"), glc = document.getElementById("gl");
 const R = "#ff5a4a", Y = "#ffd23f", P = "#ff7ac8", B = "#5fb8ff", G = "#3df07a";
 const c = (col, s) => `<b style="color:${col}">${s}</b>`;
-const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, c(R, "DO BOTH.")], [0, "SO YOU"], [2, `${c(Y, "SCREENSHOT")} HIS TEXT,`], [5, "AND DROP IT IN"], [9, `THE ${c(G, "GROUP CHAT.")}`],
-  [12, "THEN YOU WALK IT"], [16, `STRAIGHT TO ${c(Y, "MR. HALE.")}`], [20, `THE CHAT ${c(R, "EXPLODES.")}`], [23, `${c(Y, "40")} REPLIES.`], [25, `EVEN ${c(P, "MIA:")}`], [27, "“IS THIS REAL?”"],
-  [30, `${c(Y, "MR. HALE")} CHECKS`], [33, "THE FINAL:"], [35, `YOU, ${c(G, "94.")}`], [37, `JAKE, ${c(Y, "86.")}`], [39, "“JAKE."], [40, "MY DESK."], [42, `${c(R, "NOW.")}”`],
-  [43, `BUT JAKE JUST ${c(R, "SMILES,")}`], [47, "AND OPENS HIS BAG."], [51, c(R, "YOUR NOTES.")], [53, "EVERY SINGLE PAGE,"], [56, "COPIED OUT IN"], [59, c(R, "HIS HANDWRITING.")],
-  [61, "HE SPENT"], [63, `${c(Y, "ALL WEEKEND")} ON IT.`], [67, "NOW IT'S YOUR WORD"], [71, c(R, "AGAINST HIS.")], [73, `SO ${c(Y, "MR. HALE")} SAYS:`], [77, `“${c(Y, "TOMORROW,")}`],
-  [78, "YOU BOTH EXPLAIN"], [81, "THESE NOTES."], [83, `IN FRONT OF ${c(R, "THE CLASS.")}”`], [88, "THAT NIGHT,"], [90, "LIKE EVERY NIGHT,"], [93, `YOU TAKE A ${c(G, "PICTURE")}`],
-  [97, "OF YOUR NOTES,"], [100, `AND ${c(G, "UNSPOOL")}`], [102, "TURNS THEM INTO"], [105, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`], [108, "NEXT DAY,"], [110, `YOU ${c(G, "ANSWER")}`],
-  [112, `${c(G, "EVERY")} QUESTION.`], [114, `JAKE ${c(R, "FREEZES")}`], [116, "ON THE CALVIN CYCLE."], [120, "THE WHOLE CLASS"], [123, c(Y, "SEES IT.")], [125, `AND ${c(Y, "MR. HALE")} SAYS:`],
-  [129, `“YOU'LL ${c(R, "SPLIT")}`], [131, "THE EXTRA CREDIT."], [134, "AND FROM NOW ON,"], [138, "YOU TWO ARE"], [141, `${c(R, "LAB PARTNERS.")}”`], [143, c(R, "LAB PARTNERS.")],
-  [145, `WITH ${c(R, "JAKE.")}`], [147, c(Y, "ALL YEAR.")], [149, `THEN ${c(R, "JAKE")} TEXTS YOU:`], [153, "“SEE YOU TOMORROW,"], [156, `${c(R, "PARTNER.")}”`],
-  [157, "DO YOU ASK FOR"], [161, `A ${c(G, "NEW PARTNER...")}`], [164, "OR GIVE JAKE"], [167, c(R, "FAKE NOTES?")]];
+const CHS = [[-7, "YOU GUYS CHOSE:"], [-4, c(R, "GIVE JAKE FAKE NOTES.")], [0, "SO YOU SLIP"], [3, c(R, "FAKE NOTES")], [5, "INTO JAKE'S BINDER."],
+  [8, "BUT JAKE DOESN'T"], [11, "JUST COPY THEM."], [14, `HE ${c(Y, "SELLS")} THEM.`], [17, `${c(G, "$5")} A COPY.`], [21, `${c(Y, "28")} COPIES.`], [23, `EVEN ${c(P, "MIA")}`], [25, "BUYS ONE."],
+  [27, "FRIDAY'S QUIZ:"], [29, c(Y, "MITOSIS.")], [30, "THE WHOLE CLASS"], [33, "WRITES YOUR"], [35, c(R, "FAKE ANSWERS.")], [37, c(R, "28 ZEROS.")], [39, `THE ${c(R, "LOWEST")}`], [41, "QUIZ AVERAGE"], [43, "IN SCHOOL HISTORY."],
+  [46, `THEN ${c(Y, "MR. HALE")}`], [49, "HOLDS UP THE PAGE."], [53, c(R, "YOUR HANDWRITING.")],
+  [55, "NOW THE WHOLE CLASS"], [59, `${c(R, "HATES")} YOU.`], [61, `EVEN ${c(P, "MIA")}`], [63, "WON'T LOOK AT YOU."],
+  [67, `SO ${c(Y, "MR. HALE")} SAYS:`], [71, `“${c(Y, "MONDAY,")}`], [72, "YOU RETEACH MITOSIS"], [75, "TO EVERYONE."], [77, `OR YOU ${c(R, "FAIL BIO.")}”`],
+  [81, "SO EVERY NIGHT,"], [84, `YOU TAKE A ${c(G, "PICTURE")}`], [88, "OF YOUR NOTES,"], [91, `AND ${c(G, "UNSPOOL")}`], [93, "TURNS THEM INTO"], [96, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`],
+  [99, "MONDAY,"], [100, `YOU ${c(G, "TEACH")} IT.`], [103, `EVERY SINGLE ${c(G, "PHASE.")}`], [106, "THE RETEST:"], [108, `EVERYONE ${c(G, "PASSES.")}`], [110, `EVEN ${c(P, "MIA")}`], [112, `${c(G, "SMILES")} AT YOU.`],
+  [115, `BUT ${c(Y, "MR. HALE")} GIVES`], [119, "THE EXTRA CREDIT"], [122, `TO ${c(R, "JAKE:")}`], [124, "“FOR BRINGING ME"], [127, `THE ${c(R, "MISTAKE.")}”`],
+  [129, `AND ${c(R, "JAKE")} KEEPS`], [132, "THE HUNDRED AND"], [135, c(G, "FORTY DOLLARS.")],
+  [137, `THEN ${c(R, "JAKE")} TEXTS YOU:`], [141, "“THANKS FOR"], [143, `THE ${c(Y, "BUSINESS,")}`], [145, `${c(R, "PARTNER.")}”`],
+  [146, "DO YOU SHOW"], [149, "THE CLASS"], [151, c(G, "JAKE'S SALES LIST...")], [154, "OR SWITCH"], [156, "LAB PARTNERS,"], [158, `TO ${c(P, "MIA?")}`]];
 const CH = CHS.map(([k, h]) => [O + k, h]);
-const JCH = [[0, "“MR. HALE,"], [2, "HE'S THE ONE"], [5, `WHO ${c(R, "COPIED")} ME.”`]];
+const JCH = [[0, "“DON'T LOOK AT ME."], [4, "I JUST SHARED"], [7, `${c(R, "HIS")} NOTES.”`]];
 const capBox = (html, k, low, label = "") => `<div style="position:absolute;left:${low ? 70 : 90}px;right:${low ? 70 : 90}px;top:${low ? 850 : 800}px;text-align:center;transform:scale(${0.75 + 0.25 * outBack(k)})">${label}<span style="color:#fff;font:800 ${low ? 54 : 62}px/1.1 Arc;-webkit-text-stroke:${low ? 11 : 12}px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000">${html}</span></div>`;
 const capHtml = (t, name) => { if (t < TW[0] - 0.03 || t > VEND + 0.3) return "";
-  if (t >= JK.start - 0.05 && t < shot("word")) { let cj = null; for (const x of JCH) if (t >= JK.words[x[0]].start - 0.03) cj = x; if (!cj) cj = JCH[0];
+  if (t >= JK.start - 0.05 && t < shot("hates")) { let cj = null; for (const x of JCH) if (t >= JK.words[x[0]].start - 0.03) cj = x; if (!cj) cj = JCH[0];
     return capBox(cj[1], clamp((t - JK.words[cj[0]].start + 0.03) / 0.12), false, `<div style="margin-bottom:8px"><span style="background:#d6453a;color:#fff;font:800 30px Arc;padding:4px 16px;border-radius:10px">JAKE</span></div>`); }
   let ch = null; for (const x of CH) if (t >= TW[x[0]] - 0.03) ch = x; if (!ch) return "";
   return capBox(ch[1], clamp((t - TW[ch[0]] + 0.03) / 0.12), LOW[name]); };
@@ -486,80 +485,81 @@ const phoneFrame = (inner, a = 1, pop = 1) => `<div id="ph" style="position:abso
 const bub = (txt, mine, kk = 1) => `<div style="display:flex;justify-content:${mine ? "flex-end" : "flex-start"};margin:8px 0;opacity:${clamp(kk * 4)};transform:scale(${0.6 + 0.4 * outBack(kk)});transform-origin:${mine ? "100%" : "0%"} 50%"><span style="max-width:205px;background:${mine ? "#2f7bf6" : "#e5e5ea"};color:${mine ? "#fff" : "#111"};font:700 22px/1.25 Arc;padding:9px 14px;border-radius:18px">${txt}</span></div>`;
 const stamp = (s) => `<div style="text-align:center;font:800 14px Arc;color:#999;margin:10px 0 4px">${s}</div>`;
 const chatHead = (letter, col, who) => `<div style="background:#f2f2f6;padding:34px 0 10px;text-align:center;border-bottom:1px solid #ddd"><span style="display:inline-flex;width:46px;height:46px;border-radius:50%;background:${col};color:#fff;font:800 24px/46px Arc;justify-content:center">${letter}</span><div style="font:800 17px Arc;color:#111;margin-top:4px">${who}</div></div>`;
-const miniCover = (w = 120) => `<div style="width:${w}px;height:${w * 1.25}px;border-radius:8px;background:#3a9a5a;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.3)"><div style="position:absolute;left:15%;right:10%;top:12%;background:#fff;font:800 ${w * 0.22}px/1.1 Arc;color:#111;text-align:center;padding:4px 0">BIO</div><div style="position:absolute;left:0;right:0;top:57%;text-align:center;font:800 ${w * 0.25}px Arc;color:#e6402e;transform:rotate(-6deg)">JAKE</div></div>`;
-// the screenshot you post: Jake's chat, as a picture
-const shotImg = (w) => `<div style="width:${w}px;background:#fff;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.4)"><div style="background:#f2f2f6;text-align:center;font:800 ${w * 0.075}px Arc;color:#111;padding:${w * 0.03}px 0">jake</div><div style="padding:${w * 0.05}px">${miniCover(w * 0.36)}<div style="margin-top:${w * 0.04}px;display:inline-block;background:#e5e5ea;color:#111;font:700 ${w * 0.08}px/1.2 Arc;padding:${w * 0.03}px ${w * 0.05}px;border-radius:${w * 0.06}px">thanks for the notes bro 😂</div></div></div>`;
-// the class group chat (as in Part 2: "11th grade 🔥")
-const GROUP = [["Sam", "JAKE??? 💀", 21, 0], ["Priya", "bro WHAT", 21, 0.3], ["Leo", "no way he did that", 22, 0], ["Ava", "the screenshot 😭😭", 22, 0.35], ["Max", "jake explain. now.", 23, 0], ["Noah", "EXPOSED", 24, 0]];
-const gchat = (t, a) => { const lt = t - shot("drop"), sent = S(9) - 0.05; let h = `<div style="position:absolute;left:96px;right:96px;top:150px;background:rgba(18,20,28,.94);border-radius:28px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:${a}">
-    <div style="color:#fff;font:800 26px Arc;margin:0 0 10px 6px">11th grade 🔥 <span style="color:#9aa;font-size:20px">94 members</span></div>`;
-  const ms = GROUP.filter((m) => t >= S(m[2]) + m[3] - 0.05), n = ms.length;
-  if (n < 3) { const k = clamp((t - sent) / 0.25); const k0 = clamp((lt - 0.1) / 0.25); h += `<div style="display:flex;justify-content:flex-end;margin:0 0 10px;opacity:${clamp(k0 * 3)};transform:scale(${0.7 + 0.3 * outBack(k0)});transform-origin:right">${shotImg(230)}</div>`;
-    h += `<div style="text-align:right;color:${t >= sent ? "#7fe08a" : "#9aa"};font:700 18px Arc;margin:-4px 4px 8px;opacity:${clamp(k0 * 3)}">${t >= sent ? "you · sent ✓" : "you · sending…"}</div>`; }
-  h += ms.slice(-4).map((m) => `<div style="background:#2a2d3a;border-radius:18px;padding:10px 16px;margin:0 0 10px;transform:scale(${0.8 + 0.2 * outBack((t - S(m[2]) - m[3]) / 0.2)});transform-origin:left"><div style="color:#7fb8ff;font:800 19px Arc">${m[0]}</div><div style="color:#fff;font:700 28px Arc">${m[1]}</div></div>`).join("");
-  if (t > S(23) - 0.05) { const cnt = Math.round(40 * clamp((t - S(23) + 0.05) / 0.6)); h += `<div style="position:absolute;right:-14px;top:-18px;background:#e6402e;color:#fff;font:800 28px Arc;padding:6px 16px;border-radius:24px;box-shadow:0 4px 12px rgba(0,0,0,.4)">${cnt} new</div>`; }
+const FAKE_URL = fakeTex.userData.c.toDataURL(), MARKED_URL = markedTex.userData.c.toDataURL();
+// the fake page, small, as you slip it in
+const fakeCard = (k) => `<div style="position:absolute;left:446px;top:186px;transform:rotate(5deg) scale(${0.7 + 0.3 * outBack(k)});opacity:${clamp(k * 3)}"><div style="text-align:center;margin-bottom:8px"><span style="background:#e6402e;color:#fff;font:800 24px Arc;padding:5px 12px;border-radius:10px">FAKE NOTES</span></div><img src="${FAKE_URL}" style="width:206px;display:block;border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.5)"></div>`;
+// Jake's sales list (a notes app on his phone)
+const SALES = ["Sam", "Priya", "Leo", "Ava", "Max", "Noah", "Zoe", "Eli"];
+const salesList = (t) => { const t0 = shot("list"), t1 = S(21) - 0.05, n = Math.min(SALES.length, Math.floor(1 + (t - t0) / ((t1 - t0) / SALES.length)));
+  let h = `<div style="position:absolute;inset:0;background:#fffbea;padding:34px 18px 0"><div style="font:800 30px Arc;color:#111">bio notes 💸</div><div style="font:700 18px Arc;color:#8a7a50;margin:2px 0 12px">$5 a copy · cash only</div>`;
+  h += SALES.slice(0, n).map((s, i) => `<div style="display:flex;justify-content:space-between;font:700 25px/1.75 Arc;color:#222;border-bottom:1px solid #eadfb8;opacity:${i === n - 1 ? clamp((t - t0 - i * (t1 - t0) / SALES.length) / 0.1 + 0.3) : 1}"><span>✓ ${s}</span><span style="color:#2a8a4a">$5</span></div>`).join("");
+  if (t >= t1) h += `<div style="font:700 25px/1.75 Arc;color:#222">✓ +20 more</div>`;
+  h += `</div>`;
+  if (t >= t1) { const k = clamp((t - t1) / 0.25); h += `<div style="position:absolute;left:0;right:0;bottom:22px;text-align:center"><span style="display:inline-block;background:#e6402e;color:#fff;font:800 44px Arc;padding:8px 22px;border-radius:16px;transform:scale(${0.6 + 0.4 * outBack(k)})">28 SOLD</span></div>`; }
+  return h; };
+// the quiz sheet: your fake answers, written by everyone
+const quizSheet = (t) => { const rows = [["How many phases?", "3", 33], ["Where do they line up?", "anaphase", 34], ["Mitosis makes...", "4 cells", 35]];
+  return `<div style="position:absolute;left:130px;right:130px;top:150px;background:#fbf8ee;border-radius:14px;padding:16px 22px;transform:rotate(-2deg);box-shadow:0 12px 30px rgba(0,0,0,.45)"><div style="font:800 24px Arc;color:#111;border-bottom:3px solid #222;padding-bottom:6px;margin-bottom:6px">QUIZ · MITOSIS</div>` +
+    rows.map(([q, a, k], i) => `<div style="font:700 22px/1.3 Arc;color:#333;margin-top:6px">${i + 1}. ${q}</div><div style="font:800 30px/1.2 Arc;color:#1d3f9a;margin-left:24px;opacity:${t >= S(k) - 0.05 ? 1 : 0};transform:translateX(${t >= S(k) - 0.05 ? 0 : -10}px)">${a}</div>`).join("") + `</div>`; };
+// 28 zeros
+const zerosCards = (t) => { const lt = t - shot("zeros"); let h = `<div style="position:absolute;left:0;right:0;top:150px;height:440px">`;
+  for (let i = 0; i < 5; i++) { const k = clamp((lt - i * 0.12) / 0.2); h += `<div style="position:absolute;left:${60 + i * 80}px;top:${30 + (i % 2) * 34}px;width:260px;background:#fbf8ee;border-radius:12px;padding:12px 14px;transform:rotate(${(i - 2) * 6}deg) scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};box-shadow:0 10px 24px rgba(0,0,0,.45)"><div style="font:800 18px Arc;color:#555">QUIZ · MITOSIS</div><div style="font:800 96px/1 Arc;color:#e6402e;margin-top:6px">0<span style="font-size:40px">/10</span></div></div>`; }
+  const k = clamp((lt - 0.7) / 0.25); h += `<div style="position:absolute;left:0;right:0;top:330px;text-align:center"><span style="display:inline-block;background:#e6402e;color:#fff;font:800 64px Arc;padding:8px 26px;border-radius:18px;transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)};box-shadow:0 10px 26px rgba(0,0,0,.45)">× 28</span></div>`;
   return h + `</div>`; };
-const GROUP2 = [["Max", "wait it's in JAKE's handwriting", 68, 0], ["Ava", "so YOU copied HIM?? 💀", 70, 0], ["Sam", "imagine snitching on your best friend", 71, 0.1], ["Priya", "jake's right lol", 72, 0]];
-const gchat2 = (t) => { const ms = GROUP2.filter((m) => t >= S(m[2]) + m[3] - 0.05), a = clamp((t - shot("word")) / 0.15);
-  return `<div style="position:absolute;left:96px;right:96px;top:150px;background:rgba(18,20,28,.94);border-radius:28px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:${a}">
-    <div style="color:#fff;font:800 26px Arc;margin:0 0 10px 6px">11th grade 🔥 <span style="color:#9aa;font-size:20px">94 members</span></div>
-    <div style="background:#3a2a2a;border-radius:18px;padding:10px 16px;margin:0 0 10px"><div style="color:#ff8a80;font:800 19px Arc">jake</div><div style="color:#fff;font:700 26px Arc">📸 my notes. my handwriting. he copied ME 🤷</div></div>` +
-    ms.map((m) => `<div style="background:#2a2d3a;border-radius:18px;padding:10px 16px;margin:0 0 10px;transform:scale(${0.8 + 0.2 * outBack((t - S(m[2]) - m[3]) / 0.2)});transform-origin:left"><div style="color:#7fb8ff;font:800 19px Arc">${m[0]}</div><div style="color:#fff;font:700 26px Arc">${m[1]}</div></div>`).join("") + `</div>`; };
-const jakeChat = (t) => { const k = clamp((t - S(153) + 0.1) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("J", "#d6453a", "jake")}<div style="padding:6px 12px">${stamp("Monday 3:41 PM")}
-    <div style="display:flex;margin:8px 0"><span style="background:#e5e5ea;padding:8px;border-radius:18px">${miniCover(90)}</span></div>
-    ${bub("thanks for the notes bro 😂", false)}${stamp("Today 4:02 PM")}${bub("see you tomorrow, partner 🤝😂", false, k)}</div></div>`; };
-const grade2 = (who, score, col, k, left) => `<div style="position:absolute;${left ? "left:90px" : "right:90px"};top:170px;width:240px;background:#fff;border-radius:24px;padding:16px 10px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:rotate(${left ? -3 : 3}deg) scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}"><div style="font:800 22px Arc;color:#666;letter-spacing:1px">BIO FINAL · ${who}</div><div style="font:800 120px/1 Arc;color:${col};margin:6px 0 0">${score}</div></div>`;
-const pageImg = (cv, w, rot, label, col) => `<div style="display:inline-block;margin:0 12px;transform:rotate(${rot}deg)"><div style="text-align:center;margin-bottom:10px"><span style="background:${col};color:#fff;font:800 26px Arc;padding:6px 14px;border-radius:10px">${label}</span></div><img src="${cv.toDataURL()}" style="width:${w}px;display:block;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.5)"></div>`;
-const NOTES_URL = notesTex.userData.c, COPY_URL = copyTex.userData.c;
-const credit = (t) => { const k = clamp((t - S(129) + 0.1) / 0.25), sp = ease((t - S(130) + 0.05) / 0.35);
-  if (t < S(130) - 0.05) return `<div style="position:absolute;left:0;right:0;top:190px;text-align:center"><span style="display:inline-block;background:#ffd23f;color:#111;font:800 54px Arc;padding:16px 30px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.4);transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}">+10 EXTRA CREDIT</span></div>`;
-  const chip = (txt, bg, fg, dx) => `<span style="position:absolute;left:50%;top:0;transform:translateX(calc(-50% + ${dx * sp}px)) rotate(${dx > 0 ? 4 : -4}deg);background:${bg};color:${fg};font:800 50px Arc;padding:14px 26px;border-radius:20px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.4)">${txt}</span>`;
-  return `<div style="position:absolute;left:0;right:0;top:190px;height:120px">${chip("+5 YOU", "#2bb673", "#fff", -150)}${chip("+5 JAKE", "#d6453a", "#fff", 150)}</div>`; };
-const checks = (t) => { const rows = [["light reactions", 110], ["ATP + NADPH", 111], ["Calvin cycle", 113]];
-  return `<div style="position:absolute;left:150px;right:150px;top:170px;background:rgba(255,255,255,.96);border-radius:22px;padding:14px 22px;box-shadow:0 12px 30px rgba(0,0,0,.4)">` +
-    rows.map(([l, k]) => `<div style="display:flex;align-items:center;justify-content:space-between;font:800 32px/1.6 Arc;color:#222">${l}<span style="color:#2bb673;opacity:${t >= S(k) - 0.05 ? 1 : 0};transform:scale(${t >= S(k) - 0.05 ? 0.7 + 0.3 * outBack((t - S(k) + 0.05) / 0.2) : 1});display:inline-block">✓</span></div>`).join("") + `</div>`; };
+// the page Mr. Hale holds up: your handwriting, his red marks
+const bigPage = (k) => `<div style="position:absolute;left:0;right:0;top:140px;text-align:center;transform:scale(${0.8 + 0.2 * outBack(k)});opacity:${clamp(k * 3)}"><div style="margin-bottom:12px"><span style="background:#1d3f9a;color:#fff;font:800 34px Arc;padding:8px 18px;border-radius:12px">YOUR HANDWRITING</span></div><img src="${MARKED_URL}" style="width:420px;transform:rotate(-2deg);border-radius:8px;box-shadow:0 16px 36px rgba(0,0,0,.55)"></div>`;
+const phases = (t) => { const rows = [["prophase", 101], ["metaphase", 103], ["anaphase", 104], ["telophase", 105]];
+  return `<div style="position:absolute;left:24px;width:250px;top:196px;background:rgba(255,255,255,.96);border-radius:22px;padding:10px 18px;box-shadow:0 12px 30px rgba(0,0,0,.4)">` +
+    rows.map(([l, k]) => `<div style="display:flex;align-items:center;justify-content:space-between;font:800 29px/1.5 Arc;color:#222">${l}<span style="color:#2bb673;opacity:${t >= S(k) - 0.05 ? 1 : 0};transform:scale(${t >= S(k) - 0.05 ? 0.7 + 0.3 * outBack((t - S(k) + 0.05) / 0.2) : 1});display:inline-block">✓</span></div>`).join("") + `</div>`; };
+const credit = (t) => { const k = clamp((t - S(119) + 0.1) / 0.25), sp = ease((t - S(123) + 0.05) / 0.35);
+  if (t < S(123) - 0.05) return `<div style="position:absolute;left:0;right:0;top:190px;text-align:center"><span style="display:inline-block;background:#ffd23f;color:#111;font:800 54px Arc;padding:16px 30px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.4);transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}">+10 EXTRA CREDIT</span></div>`;
+  return `<div style="position:absolute;left:0;right:0;top:190px;text-align:center"><span style="display:inline-block;background:#d6453a;color:#fff;font:800 54px Arc;padding:16px 30px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.4);transform:rotate(${-3 * sp}deg) scale(${1 + 0.08 * Math.sin(sp * Math.PI)})">+10 → JAKE</span></div>`; };
+const money = (t) => { const k = clamp((t - shot("keeps") - 0.15) / (S(136) - shot("keeps") - 0.05)), v = Math.round(140 * ease(k)), a = clamp((t - shot("keeps")) / 0.2);
+  return `<div style="position:absolute;left:0;right:0;top:160px;text-align:center;opacity:${a}"><span style="display:inline-block;background:#2a8a4a;color:#fff;font:800 88px/1 Arc;padding:14px 34px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.45)">$${v}</span><div style="margin-top:12px;color:#fff;font:800 34px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill">28 × $5</div></div>`; };
+const jakeChat = (t) => { const k = clamp((t - S(141) + 0.1) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("J", "#d6453a", "jake")}<div style="padding:6px 12px">${stamp("Monday 4:02 PM")}
+    ${bub("see you tomorrow, partner 🤝😂", false)}${stamp("Today 3:15 PM")}${bub("thanks for the business, partner 🤝💸", false, k)}</div></div>`; };
 window.renderAt = (t) => {
   let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
   const [name, t0] = SH[i], lt = t - t0;
-  [YOU, JAKE, MS, GF, MR, ex1, ex2, ex3].forEach((P) => { P.g.removeFromParent(); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; });
-  [phone, yphone, sign, bioNb, bag, jakeNb, pen, paper].forEach((o) => o.removeFromParent()); phone.scale.setScalar(1); jakeNb.scale.setScalar(1); [GF, JAKE, YOU, MR, ex1, ex2, ex3].forEach((P) => P.pose());
-  lamp.intensity = 9; glow.intensity = 0; glow.color.set("#9fffe0"); drawCover(false);
-  const FLASH = name === "weekend";
+  [YOU, JAKE, MS, GF, MR, ex1, ex2, ex3, ex4].forEach((P) => { P.g.removeFromParent(); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; });
+  [phone, yphone, sign, paper, binder, stack, cash, cash2, fan, copyOne, fakePage].forEach((o) => o.removeFromParent()); stack.scale.setScalar(1); [GF, JAKE, YOU, MR, ex1, ex2, ex3, ex4].forEach((P) => P.pose());
+  lamp.intensity = 9; glow.intensity = 0; glow.color.set("#9fffe0");
   const scene = SC[name](lt);
-  glc.style.filter = FLASH ? "sepia(.75) saturate(1.2) brightness(1.3) contrast(.95)" : BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
+  glc.style.filter = BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
   renderer.render(scene, camera);
-  let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) ${FLASH ? 40 : 55}%,rgba(0,0,0,${FLASH ? 0.6 : name === "poll" ? 0.3 : 0.4}) 100%)"></div>`;
-  if (name === "poll") { const a = t > TW[3] - 0.03, b = t > TW[4] - 0.03;
+  let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,${name === "poll" ? 0.3 : 0.4}) 100%)"></div>`;
+  if (name === "poll") { const b = t > TW[3] - 0.03;
     h += `<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="background:#111;color:#fff;font:800 34px Arc;letter-spacing:4px;padding:10px 22px;border-radius:10px">PREVIOUSLY</span></div>`;
-    h += `<div style="position:absolute;left:64px;right:64px;top:250px"><div style="text-align:center;color:#fff;font:800 38px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:6px">THE TEXT · PART 5</div>${pick("A", "EXPOSE HIM IN THE GROUP CHAT", "#2bb673", a, 1)}${pick("B", "TELL MR. HALE", "#e6402e", b, 1)}</div>`; }
-  if (name === "so" && t > S(2) - 0.02) { const k = t - S(2) + 0.02; h += `<div style="position:absolute;inset:0;background:#fff;opacity:${clamp(1 - k / 0.18)}"></div>`;
-    const s = mix(1, 0.6, ease((k - 0.15) / 0.35)); h += `<div style="position:absolute;left:${mix(210, 440, ease((k - 0.15) / 0.35))}px;top:${mix(200, 120, ease((k - 0.15) / 0.35))}px;transform:scale(${s}) rotate(-3deg);transform-origin:0 0;opacity:${clamp(k * 6)}">${shotImg(300)}</div>`; }
-  if (name === "drop" || name === "explodes") h += gchat(t, name === "drop" ? clamp(lt / 0.15) : 1);
-  if (name === "walk") h += tag("BIO · MR. HALE", lt, "#24493a", "#f4f4ea", 292, 34);
-  if (name === "smirk" && lt > 0.35) h += tag("WHY IS HE SMILING?", lt - 0.35, "#ffd23f", "#111", 170, 44);
-  if (name === "word") h += gchat2(t);
-  if (name === "mia" && t > S(27) - 0.06) h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center"><span style="display:inline-block;background:#fff;border-radius:22px;padding:12px 22px;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:scale(${0.7 + 0.3 * outBack((t - S(27) + 0.06) / 0.2)})"><span style="display:block;text-align:left;color:#e86a92;font:800 22px Arc">Mia ❤️ · 11th grade 🔥</span><span style="color:#111;font:700 40px Arc">is this real?</span></span></div>`;
-  if (name === "checks") { if (t > S(35) - 0.08) h += grade2("YOU", "94", "#2bb673", (t - S(35) + 0.08) / 0.25, true); if (t > S(37) - 0.08) h += grade2("JAKE", "86", "#e8902a", (t - S(37) + 0.08) / 0.25, false); }
-  if (name === "copied") { const k = clamp(lt / 0.25); h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center;white-space:nowrap;transform:scale(${0.8 + 0.2 * outBack(k)});opacity:${clamp(k * 3)}">${pageImg(NOTES_URL, 300, -3, "YOURS", "#1d3f9a")}${pageImg(COPY_URL, 300, 3, "HIS “COPY”", "#c0281e")}</div>`; }
-  if (name === "weekend") h += tag("THIS WEEKEND", lt, "#f4e6c8", "#5a4020");
-  if (name === "jakesays" && t > JK.end - 0.15) h += tag("LIAR.", t - JK.end + 0.15, "#e6402e", "#fff", 170, 56);
-  if (name === "word" && lt < 0.6) h += tag("LIAR.", 1, "#e6402e", "#fff", 170, 56);
-  if (name === "showdown") { h += tag("NEXT DAY", lt, "#1b1f3a", "#fff", 120, 40); if (t > S(110) - 0.1) h += checks(t).replace("top:170px", "top:196px"); }
-  if (name === "freezes" && t > S(115) - 0.05) h += tag("FROZE.", t - S(115) + 0.05, "#e6402e", "#fff", 170, 60);
-  if (name === "split" && t > S(129) - 0.1) h += credit(t);
-  if (name === "allyear") h += tag("SEPTEMBER → JUNE", lt, "#e6402e", "#fff", 170, 46);
+    h += `<div style="position:absolute;left:64px;right:64px;top:250px"><div style="text-align:center;color:#fff;font:800 38px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:6px">THE TEXT · PART 6</div>${pick("A", "ASK FOR A NEW PARTNER", "#2bb673", false, 1)}${pick("B", "GIVE JAKE FAKE NOTES", "#e6402e", b, 1)}</div>`; }
+  if (name === "so") { h += tag("BIO · LAB PARTNERS", lt, "#24493a", "#f4f4ea", 110, 34); if (t > S(3) - 0.05) h += fakeCard(clamp((t - S(3) + 0.05) / 0.25)); }
+  if (name === "but" && lt > 0.5) h += tag("HE'S NOT COPYING.", lt - 0.5, "#ffd23f", "#111", 170, 44);
+  if (name === "sells") h += tag("$5", lt - 0.2, "#2a8a4a", "#fff", 170, 64);
+  if (name === "list") h += phoneFrame(salesList(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
+  if (name === "mia" && lt > 0.5) h += tag("EVEN MIA.", lt - 0.5, "#ff7ac8", "#fff", 170, 50);
+  if (name === "quiz") h += tag("FRIDAY", lt, "#1b1f3a", "#fff", 120, 40);
+  if (name === "writes") h += quizSheet(t);
+  if (name === "zeros") h += zerosCards(t);
+  if (name === "lowest" && lt > 0.4) h += tag("SCHOOL RECORD 📉", lt - 0.4, "#e6402e", "#fff", 150, 44);
+  if (name === "handwriting") h += bigPage(clamp(lt / 0.25));
+  if (name === "jakesays" && t > JK.end - 0.15) h += tag("HE SOLD THEM.", t - JK.end + 0.15, "#e6402e", "#fff", 170, 52);
+  if (name === "fail" && t > S(77) - 0.05) h += tag("OR YOU FAIL BIO.", t - S(77) + 0.05, "#e6402e", "#fff", 170, 52);
+  if (name === "teach") { h += tag("MONDAY", lt, "#1b1f3a", "#fff", 120, 40); if (t > S(101) - 0.1) h += phases(t); }
+  if (name === "retest") { h += tag("RETEST", lt, "#1b1f3a", "#fff", 120, 40); if (t > S(108) - 0.05) h += tag("EVERYONE PASSES ✓", t - S(108) + 0.05, "#2bb673", "#fff", 200, 50); }
+  if (name === "credit" && t > S(119) - 0.1) h += credit(t);
+  if (name === "mistake") h += credit(t + 10);
+  if (name === "keeps") h += money(t);
   // the Unspool beat (rule 0 + rule 4): the phone over your notes page, unspool.cc in a lime chip, "take a picture → reels + quizzes"
-  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(101) - 0.05 && t < SE(101) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(101) + 0.05) / 0.6) * Math.PI) : 1;
+  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(92) - 0.05 && t < SE(92) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(92) + 0.05) / 0.6) * Math.PI) : 1;
     h += `<div style="position:absolute;left:0;right:0;top:92px;text-align:center;opacity:${a}"><span style="display:inline-block;transform:scale(${lg});background:#b6f24a;color:#08110e;font:800 46px Arc;padding:4px 26px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div>
       <div style="position:absolute;left:0;right:0;top:166px;text-align:center;opacity:${a};color:#fff;font:800 32px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill">take a picture → reels + quizzes</div>`;
     h += phoneFrame("", a, pop); }
   if (name === "texts") h += phoneFrame(jakeChat(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
   if (name === "choice") {
-    h += `<div style="position:absolute;left:66px;right:66px;top:180px">${card("A", "ASK FOR A NEW PARTNER", "#2bb673", clamp((t - S(159) + 0.1) / 0.25))}${card("B", "GIVE JAKE FAKE NOTES", "#e6402e", clamp((t - S(165) + 0.1) / 0.25))}</div>`;
-    if (t > S(168) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:500px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(168) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
+    h += `<div style="position:absolute;left:66px;right:66px;top:170px">${card("A", "SHOW THE CLASS JAKE'S SALES LIST", "#2bb673", clamp((t - S(148) + 0.1) / 0.25))}${card("B", "SWITCH LAB PARTNERS, TO MIA", "#e6402e", clamp((t - S(155) + 0.1) / 0.25))}</div>`;
+    if (t > S(159) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:470px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(159) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
   h += capHtml(t, name);
-  if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 7</div>`;
+  if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 8</div>`;
   ov.innerHTML = h;
   if (name === "snap") { const cv = phoneTex.userData.c; cv.style.cssText = "width:100%;height:100%;display:block"; document.getElementById("ph").appendChild(cv); }
 };
