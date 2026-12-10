@@ -33,11 +33,22 @@
    "text": "You got home from camp. Your room was gone.",
    "shots": [
     {
-     "who": [],
+     "who": [
+      "bri"
+     ],
      "w": 0,
-     "type": "board",
+     "type": "low",
+     "face": {
+      "bri": "smug"
+     },
+     "pose": {
+      "bri": "wave"
+     },
      "crowd": "none",
      "tag": "YOU GOT HOME FROM CAMP",
+     "names": {
+      "bri": "BRIANNA · STEPSISTER"
+     },
      "hit": true
     },
     {
@@ -60,20 +71,19 @@
    "shots": [
     {
      "who": [
-      "bri"
+      "bri",
+      "you"
      ],
      "w": 0,
-     "type": "low",
+     "type": "two",
      "face": {
-      "bri": "smug"
+      "bri": "grin",
+      "you": "hurt"
      },
      "pose": {
-      "bri": "wave"
+      "bri": "point"
      },
-     "crowd": "none",
-     "names": {
-      "bri": "BRIANNA · STEPSISTER"
-     }
+     "crowd": "none"
     },
     {
      "who": [
