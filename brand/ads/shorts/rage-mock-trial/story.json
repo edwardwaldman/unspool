@@ -1,0 +1,206 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "f",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#1f2a44",
+   "outfit": "suit",
+   "tie": "#c0392b",
+   "tagcol": "#1f2a44"
+  },
+  "hunter": {
+   "name": "Hunter",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#3a3f48",
+   "outfit": "suit",
+   "tie": "#2f8f6a",
+   "tagcol": "#c0392b"
+  },
+  "judge": {
+   "name": "Judge",
+   "skin": "g",
+   "hair": "#eeeeee",
+   "style": "white",
+   "shirt": "#111111",
+   "glasses": "true",
+   "tagcol": "#111111"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Your partner just read your closing argument. Word for word.",
+   "shots": [
+    {
+     "who": [
+      "hunter"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "hunter": "smug"
+     },
+     "pose": {
+      "hunter": "present"
+     },
+     "crowd": "stare",
+     "tag": "MOCK TRIAL · STATE FINAL",
+     "names": {
+      "hunter": "HUNTER · YOUR PARTNER"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 8,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "He took your pages during the break.",
+   "shots": [
+    {
+     "who": [
+      "hunter"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "hunter": "grin"
+     },
+     "pose": {
+      "hunter": "hold"
+     },
+     "prop": {
+      "hunter": "paper:CLOSING"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "The judges gave him best attorney.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "clap"
+    }
+   ]
+  },
+  {
+   "who": "hunter",
+   "text": "Thanks. I wrote it last night.",
+   "shots": [
+    {
+     "who": [
+      "hunter"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "hunter": "smug"
+     },
+     "pose": {
+      "hunter": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You'd prepped for weeks: you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "It comes with a scholarship. He's posting about it.",
+   "shots": [
+    {
+     "who": [
+      "hunter"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "hunter": "grin"
+     },
+     "pose": {
+      "hunter": "holdup"
+     },
+     "prop": {
+      "hunter": "trophy"
+     },
+     "crowd": "clap",
+     "red": true,
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-mock-trial",
+ "title": "The Closing Argument",
+ "hook": "your partner read YOUR closing argument word for word... and won best attorney 😡 plus a scholarship.",
+ "tags": [
+  "mock trial",
+  "debate",
+  "school",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Liam",
+ "set": "office",
+ "subject": "history",
+ "snapper": "you",
+ "boards": {
+  "office": [
+   "MOCK TRIAL STATE FINAL",
+   "BEST ATTORNEY: HUNTER"
+  ]
+ },
+ "key": [
+  "your",
+  "closing",
+  "best",
+  "attorney",
+  "scholarship",
+  "hunter"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Show the judges your drafts",
+  "b": "Object right now, in front of everyone"
+ }
+}

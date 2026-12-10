@@ -1,0 +1,94 @@
+id: rage-paris-trip
+title: The Paris Trip
+hook: Elena paid for the Paris trip herself... and the teacher gave her seat to HER NIECE 😡
+tags: school trips, teachers, unfair, storytime
+voice: Laura
+set: classroom | subject: spanish | snapper: elena
+board: classroom = FRENCH CLUB · PARIS TRIP | 12 SEATS · FULL
+key: paris, seat, niece, two, years, refund, elena
+cast: elena = Elena | skin d | hair #2a1a12 | style ponytail | shirt #c0392b | outfit cardigan | inner #ffffff | tagcol #c0392b
+cast: mme = Mme. Laurent | skin a | hair #8a3a1e | style bun | shirt #2c3e50 | outfit blazer | glasses true | tagcol #2c3e50
+cast: niece = Claire | skin a | hair #8a3a1e | style long | shirt #f2a7c0 | acc bow | capcol #ffffff | tagcol #e84a7a
+n: Elena saved for two years for the Paris trip.
+  @0 cu elena:happy:hold:envelope crowd=none tag="FRENCH CLUB" name=elena:"ELENA"
+n: Today her seat went to the teacher's niece.
+  @0 board crowd=whisper hit
+  @5 low niece:smug:wave crowd=none name=niece:"CLAIRE · THE NIECE"
+n: Madame Laurent called it a paperwork mistake.
+  @0 two mme:smug:shrug elena:shock crowd=none name=mme:"MME. LAURENT"
+snap: Elena still studied every night: she took a picture of her notes, and Unspool turned them into reels and quizzes.
+n: Now Claire is posting from Paris. In Elena's room.
+  @0 phone elena:angry screen={"kind":"post","user":"@claire.in.paris","caption":"merci tata 💕 best trip ever","likes":204,"emoji":"🗼","art":"","c1":"#3a6ad8","c2":"#f2a7c0"} red hit
+poll: WHAT SHOULD | ELENA DO? | A: Go to the principal with her receipts | B: Post the receipts online
+---
+id: rage-hidden-letter
+title: The Letter
+hook: your best friend HID your scholarship letter until the deadline passed... then she got the scholarship 😡
+tags: friendship, college, scholarships, storytime
+voice: Teke
+set: hallway | subject: bio | snapper: you
+board: hallway = SCHOLARSHIP WINNER | ASHLEY M.
+key: hid, letter, deadline, scholarship, ashley, two, weeks
+cast: you = You | skin g | hair #151515 | style curly | shirt #2f8f6a | outfit hoodie | tagcol #2f8f6a
+cast: ashley = Ashley | skin b | hair #6a4628 | style long | shirt #ffd23f | outfit cardigan | inner #ffffff | tagcol #c08a10
+n: Your best friend hid your scholarship letter. For two weeks.
+  @0 cu ashley:smug:hold:envelope crowd=none tag="TWO WEEKS AGO" name=ashley:"ASHLEY · BEST FRIEND" hit
+  @8 cu you:shock zoom crowd=none
+n: You found it in her locker. The deadline was yesterday.
+  @0 phone you:shock screen={"kind":"letter","from":"Hayes Foundation","col":"#2a6a4a","title":"You're a finalist!","body":"Confirm your interview by December 8.","stamp":"EXPIRED"} flash
+n: Today Ashley won it.
+  @0 board crowd=clap hit
+snap: You'd earned that interview: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: She hugged you and said, I knew you'd be happy for me.
+  @0 two ashley:happy:hands you:angry crowd=happy
+  @4 cu ashley:smug zoom red hit
+poll: WHAT DO | YOU DO? | A: Call the foundation and tell them | B: Show the letter to everyone
+---
+id: rage-robotics
+title: The Robot
+hook: I coded our robot for 6 months... the captain cut me out of the team photo and took the award 😡
+tags: robotics, coding, team, storytime
+voice: Toby / Liam
+set: gym | subject: physics | snapper: me
+board: gym = ROBOTICS REGIONALS | 1ST: TEAM BOLT
+key: coded, six, months, photo, award, nate, captain
+cast: me = Me | skin c | hair #151515 | style short | shirt #3a68c8 | glasses true | acc headphones | tagcol #3a68c8
+cast: nate = Nate | skin b | hair #e0b050 | style short | shirt #3a68c8 | outfit blazer | inner #ffffff | tagcol #c0392b
+n: I coded our robot for six months. We just won regionals.
+  @0 board crowd=clap tag="ROBOTICS REGIONALS" hit
+  @7 cu me:happy crowd=none name=me:"ME · THE CODER"
+n: Our captain cut me out of the team photo.
+  @0 phone me:shock screen={"kind":"post","user":"@team.bolt","caption":"we did it 🏆🤖 led by our captain Nate","likes":889,"emoji":"🤖","art":"","c1":"#2a4a8a","c2":"#7fd0ff"} flash
+nate: I built the whole thing, honestly.
+  @0 low nate:smug:holdup:trophy crowd=clap name=nate:"NATE · CAPTAIN"
+n: He can't even turn it on.
+  @0 cu me:angry zoom crowd=none
+snap: I'd learned it all myself: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Now a tech company wants to interview him. About my code.
+  @0 cu nate:grin:hold:phone crowd=none
+  @6 cu me:angry zoom red hit
+poll: WHAT DO | I DO? | A: Ask him to explain the code on stage | B: Email the company my commits
+---
+id: rage-copied-resume
+title: The Resume
+hook: my best friend copied MY resume for the same job... and got hired before my interview 😡
+tags: jobs, friendship, resumes, storytime
+voice: Jessica
+set: office | subject: math | snapper: me
+board: office = SUMMER JOBS · HIRING | WELCOME, KENZIE!
+key: my, resume, hired, interview, kenzie, word
+cast: me = Me | skin f | hair #2a1a12 | style long | shirt #ffffff | outfit blazer | inner #3a68c8 | tagcol #3a68c8
+cast: kenzie = Kenzie | skin b | hair #c89a4a | style ponytail | shirt #ffffff | outfit blazer | inner #e84a7a | tagcol #e84a7a
+cast: boss = Manager | skin e | hair #2a1a12 | style short | shirt #2c2c34 | outfit suit | tie #c0392b | tagcol #2c2c34
+n: I showed my best friend my resume. She copied every word.
+  @0 cu kenzie:smug:hold:paper:RESUME crowd=none tag="MY DREAM SUMMER JOB" name=kenzie:"KENZIE · BEST FRIEND" hit
+  @7 cu me:shock zoom crowd=none
+n: Same job. She applied first.
+  @0 two boss:happy:hands kenzie:grin crowd=none name=boss:"THE MANAGER"
+n: At my interview, the manager said, we already hired someone just like you.
+  @0 ots me:worried boss:smug crowd=none
+  @6 board crowd=none hit
+snap: I'd prepped for that interview: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Kenzie said I should be flattered.
+  @0 cu kenzie:smug:shrug crowd=none zoom red hit
+poll: WHAT DO | I DO? | A: Tell the manager the truth | B: Never show her anything again

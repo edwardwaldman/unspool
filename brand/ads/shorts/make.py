@@ -136,7 +136,8 @@ def page(D, st):
     for f in ["index.html", "engine.js", "three", "Archivo-ExtraBold.ttf"]:
         p = f"{W}/{f}"
         if os.path.lexists(p): os.remove(p) if not os.path.isdir(p) or os.path.islink(p) else shutil.rmtree(p)
-        os.symlink(f"../../engine/{f}", p)
+        if f in ("index.html", "engine.js"): shutil.copy(f"{HERE}/engine/{f}", p)     # frozen per short: later engine edits never change a finished short
+        else: os.symlink(f"../../engine/{f}", p)
     spec = {k: st[k] for k in ["cast", "lines", "poll", "set", "subject", "snapper", "key", "boards", "board", "snap_tag", "extra_seed", "poll_hold"] if k in st}
     open(f"{W}/spec.js", "w").write("window.SPEC = " + json.dumps(spec, ensure_ascii=False) + ";\n")
 

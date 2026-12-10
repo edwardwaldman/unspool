@@ -1,0 +1,189 @@
+{
+ "cast": {
+  "elena": {
+   "name": "Elena",
+   "skin": "d",
+   "hair": "#2a1a12",
+   "style": "ponytail",
+   "shirt": "#c0392b",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#c0392b"
+  },
+  "mme": {
+   "name": "Mme. Laurent",
+   "skin": "a",
+   "hair": "#8a3a1e",
+   "style": "bun",
+   "shirt": "#2c3e50",
+   "outfit": "blazer",
+   "glasses": "true",
+   "tagcol": "#2c3e50"
+  },
+  "niece": {
+   "name": "Claire",
+   "skin": "a",
+   "hair": "#8a3a1e",
+   "style": "long",
+   "shirt": "#f2a7c0",
+   "acc": "bow",
+   "capcol": "#ffffff",
+   "tagcol": "#e84a7a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Elena saved for two years for the Paris trip.",
+   "shots": [
+    {
+     "who": [
+      "elena"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "elena": "happy"
+     },
+     "pose": {
+      "elena": "hold"
+     },
+     "prop": {
+      "elena": "envelope"
+     },
+     "crowd": "none",
+     "tag": "FRENCH CLUB",
+     "names": {
+      "elena": "ELENA"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Today her seat went to the teacher's niece.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "whisper",
+     "hit": true
+    },
+    {
+     "who": [
+      "niece"
+     ],
+     "w": 5,
+     "type": "low",
+     "face": {
+      "niece": "smug"
+     },
+     "pose": {
+      "niece": "wave"
+     },
+     "crowd": "none",
+     "names": {
+      "niece": "CLAIRE · THE NIECE"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Madame Laurent called it a paperwork mistake.",
+   "shots": [
+    {
+     "who": [
+      "mme",
+      "elena"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mme": "smug",
+      "elena": "shock"
+     },
+     "pose": {
+      "mme": "shrug"
+     },
+     "crowd": "none",
+     "names": {
+      "mme": "MME. LAURENT"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Elena still studied every night: she took a picture of her notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Now Claire is posting from Paris. In Elena's room.",
+   "shots": [
+    {
+     "who": [
+      "elena"
+     ],
+     "screen": {
+      "kind": "post",
+      "user": "@claire.in.paris",
+      "caption": "merci tata 💕 best trip ever",
+      "likes": 204,
+      "emoji": "🗼",
+      "art": "",
+      "c1": "#3a6ad8",
+      "c2": "#f2a7c0"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "elena": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-paris-trip",
+ "title": "The Paris Trip",
+ "hook": "Elena paid for the Paris trip herself... and the teacher gave her seat to HER NIECE 😡",
+ "tags": [
+  "school trips",
+  "teachers",
+  "unfair",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "classroom",
+ "subject": "spanish",
+ "snapper": "elena",
+ "boards": {
+  "classroom": [
+   "FRENCH CLUB · PARIS TRIP",
+   "12 SEATS · FULL"
+  ]
+ },
+ "key": [
+  "paris",
+  "seat",
+  "niece",
+  "two",
+  "years",
+  "refund",
+  "elena"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "ELENA DO?"
+  ],
+  "a": "Go to the principal with her receipts",
+  "b": "Post the receipts online"
+ }
+}

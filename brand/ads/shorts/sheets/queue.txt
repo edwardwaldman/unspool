@@ -33,3 +33,12 @@ rage-new-girl-rumor
 rage-battle-of-bands
 rage-parking-spot
 rage-anniversary-gift
+rage-mock-trial
+rage-beach-house
+rage-sick-note
+rage-food-fight
+rage-viral-trip
+rage-paris-trip
+rage-hidden-letter
+rage-robotics
+rage-copied-resume

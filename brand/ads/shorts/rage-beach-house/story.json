@@ -1,0 +1,214 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "b",
+   "hair": "#8a3a1e",
+   "style": "curly",
+   "shirt": "#f0b429",
+   "tagcol": "#c08a10"
+  },
+  "tori": {
+   "name": "Tori",
+   "skin": "d",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#16a085",
+   "acc": "headband",
+   "capcol": "#ffffff",
+   "tagcol": "#16a085"
+  },
+  "mom": {
+   "name": "Mom",
+   "skin": "b",
+   "hair": "#8a3a1e",
+   "style": "bun",
+   "shirt": "#3a68c8",
+   "tagcol": "#3a68c8"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "My friends planned spring break at my family's beach house.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "chat",
+      "title": "spring break 🌴 (no Sam)",
+      "sub": "5 members",
+      "msgs": [
+       [
+        "Tori",
+        "her mom said yes to the keys!!"
+       ],
+       [
+        "Jess",
+        "wait does sam know 😂"
+       ],
+       [
+        "Tori",
+        "no lol she'd ruin it"
+       ]
+      ],
+      "colors": {
+       "Tori": "#5ad0b0",
+       "Jess": "#ffd23f"
+      }
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "me": "shock"
+     },
+     "tag": "ADDED BY ACCIDENT",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Without me.",
+   "shots": [
+    {
+     "who": [
+      "me"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "me": "hurt"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Tori asked my mom for the keys. Mom said yes.",
+   "shots": [
+    {
+     "who": [
+      "tori",
+      "mom"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "tori": "happy",
+      "mom": "happy"
+     },
+     "pose": {
+      "tori": "hands",
+      "mom": "hold"
+     },
+     "prop": {
+      "mom": "keys"
+     },
+     "crowd": "none",
+     "names": {
+      "tori": "TORI"
+     }
+    },
+    {
+     "who": [
+      "tori"
+     ],
+     "w": 6,
+     "type": "low",
+     "face": {
+      "tori": "grin"
+     },
+     "pose": {
+      "tori": "holdup"
+     },
+     "prop": {
+      "tori": "keys"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I stayed home and studied: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Now Tori is telling everyone I said I was too busy.",
+   "shots": [
+    {
+     "who": [
+      "tori",
+      "me"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "tori": "grin",
+      "me": "angry"
+     },
+     "pose": {
+      "tori": "point"
+     },
+     "crowd": "laugh"
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "me": "angry"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-beach-house",
+ "title": "The Beach House",
+ "hook": "my friends planned spring break at MY family's beach house... and didn't invite me 😡 they asked my mom for the keys.",
+ "tags": [
+  "friendship",
+  "group chat",
+  "spring break",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "party",
+ "subject": "bio",
+ "snapper": "me",
+ "boards": {
+  "party": [
+   "SPRING BREAK 🌴"
+  ]
+ },
+ "key": [
+  "my",
+  "beach",
+  "house",
+  "invite",
+  "keys",
+  "mom",
+  "liar"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Tell Mom and take the keys back",
+  "b": "Show up at the beach house"
+ }
+}

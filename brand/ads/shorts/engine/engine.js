@@ -176,7 +176,7 @@ const giveProp = (P, spec) => { const [kind, txt0] = spec.split(":"), txt = txt0
 // ---------- poses ----------
 const POSES = {
   stand: { la: [0, 0.06], ra: [0, -0.06] }, point: { la: [0, 0.06], ra: [-1.55, 0.25] }, cheer: { la: [-2.9, -0.3], ra: [-2.9, 0.3] }, cross: { la: [-1.2, -0.9], ra: [-1.2, 0.9] },
-  hold: { la: [0, 0.06], ra: [-1.0, -0.1] }, holdup: { la: [0, 0.06], ra: [-2.6, 0.1] }, phone: { la: [-1.25, 0.3], ra: [-1.25, -0.3] }, shrug: { la: [-0.4, 0.9], ra: [-0.4, -0.9] },
+  hold: { la: [0, 0.06], ra: [-1.0, -0.1] }, holdup: { la: [0, 0.06], ra: [-2.15, -0.12] }, phone: { la: [-1.25, 0.3], ra: [-1.25, -0.3] }, shrug: { la: [-0.4, 0.9], ra: [-0.4, -0.9] },
   hands: { la: [-0.9, 0.3], ra: [-0.9, -0.3] }, wave: { la: [0, 0.06], ra: [-2.7, -0.5] }, facepalm: { la: [0, 0.06], ra: [-2.3, 0.6] }, fists: { la: [-0.3, 0.25], ra: [-0.3, -0.25] },
   clap: { la: [-1.2, -0.5], ra: [-1.2, 0.5] }, present: { la: [0, 0.06], ra: [-1.2, -1.0] },
 };
@@ -377,7 +377,7 @@ const CHUNKS = []; LN.forEach((L) => { let cur = null; L.words.forEach((w) => { 
   if (cur && cur.w.length === 1 && !/[.,?!:;—]$/.test(cur.w[0].text) && (cur.w[0].text + txt).length <= 11) cur.w.push(w); else { cur = { w: [w], start: w.start, L }; CHUNKS.push(cur); } }); CHUNKS[CHUNKS.length - 1].lineEnd = L.end; });
 CHUNKS.forEach((c, i) => { c.end = c.lineEnd ? c.lineEnd + 0.15 : Math.min(CHUNKS[i + 1].start, c.w[c.w.length - 1].end + 0.6); });
 const capHtml = (t, sh) => { if (sh.type === "poll") return ""; if (t < CHUNKS[0].start) t = CHUNKS[0].start + 0.1; const c = CHUNKS.find((c, i) => t >= c.start - 0.03 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.03, c.end) : c.end)); if (!c) return "";
-  const k = clamp((t - c.start + 0.03) / 0.1); const top = sh.capTop ?? (sh.type === "phone" || sh.type === "snap" ? 1075 : sh.type === "board" ? 1010 : 840); const isChar = c.L.who !== "n";
+  const k = clamp((t - c.start + 0.03) / 0.1); const top = sh.capTop ?? (sh.type === "phone" || sh.type === "snap" ? 1050 : sh.type === "board" ? 1010 : 840); const isChar = c.L.who !== "n";
   const toks = c.w.map((w) => { const txt = w.text.toUpperCase().replace(/'/g, "’"); return KEY.has(norm(w.text)) ? `<span style="color:#ffd23f">${txt}</span>` : txt; });
   return `<div style="position:absolute;left:44px;right:44px;top:${top}px;text-align:center;transform:scale(${0.78 + 0.22 * outBack(k)})"><span style="color:${isChar ? "#9fe7ff" : "#fff"};font:800 76px/1.08 Arc;${STROKE}">${toks.join(" ")}</span></div>`; };
 const tag = (txt, k, bg = "#ffd23f", fg = "#111", top = 150, fs = 34) => `<div style="position:absolute;left:50px;right:50px;top:${top}px;text-align:center"><span style="background:${bg};color:${fg};font:800 ${fs}px/1.2 Arc;padding:8px 18px;border-radius:10px;opacity:${clamp(k * 4)};display:inline-block;transform:scale(${0.6 + 0.4 * outBack(k)})">${txt}</span></div>`;

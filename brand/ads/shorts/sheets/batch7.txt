@@ -1,0 +1,121 @@
+id: rage-mock-trial
+title: The Closing Argument
+hook: your partner read YOUR closing argument word for word... and won best attorney 😡 plus a scholarship.
+tags: mock trial, debate, school, storytime
+voice: Toby / Liam
+set: office | subject: history | snapper: you
+board: office = MOCK TRIAL STATE FINAL | BEST ATTORNEY: HUNTER
+key: your, closing, best, attorney, scholarship, hunter
+cast: you = You | skin f | hair #151515 | style short | shirt #1f2a44 | outfit suit | tie #c0392b | tagcol #1f2a44
+cast: hunter = Hunter | skin a | hair #6a4628 | style short | shirt #3a3f48 | outfit suit | tie #2f8f6a | tagcol #c0392b
+cast: judge = Judge | skin g | hair #eeeeee | style white | shirt #111111 | glasses true | tagcol #111111
+n: Your partner just read your closing argument. Word for word.
+  @0 low hunter:smug:present crowd=stare tag="MOCK TRIAL · STATE FINAL" name=hunter:"HUNTER · YOUR PARTNER" hit
+  @8 cu you:shock zoom crowd=none
+n: He took your pages during the break.
+  @0 cu hunter:grin:hold:paper:CLOSING crowd=none
+n: The judges gave him best attorney.
+  @0 board crowd=clap
+hunter: Thanks. I wrote it last night.
+  @0 cu hunter:smug:shrug crowd=none
+snap: You'd prepped for weeks: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: It comes with a scholarship. He's posting about it.
+  @0 low hunter:grin:holdup:trophy crowd=clap red hit
+  @5 cu you:angry zoom crowd=none
+poll: WHAT DO | YOU DO? | A: Show the judges your drafts | B: Object right now, in front of everyone
+---
+id: rage-beach-house
+title: The Beach House
+hook: my friends planned spring break at MY family's beach house... and didn't invite me 😡 they asked my mom for the keys.
+tags: friendship, group chat, spring break, storytime
+voice: Laura
+set: party | subject: bio | snapper: me
+board: party = SPRING BREAK 🌴
+key: my, beach, house, invite, keys, mom, liar
+cast: me = Me | skin b | hair #8a3a1e | style curly | shirt #f0b429 | tagcol #c08a10
+cast: tori = Tori | skin d | hair #2a1a12 | style long | shirt #16a085 | acc headband | capcol #ffffff | tagcol #16a085
+cast: mom = Mom | skin b | hair #8a3a1e | style bun | shirt #3a68c8 | tagcol #3a68c8
+n: My friends planned spring break at my family's beach house.
+  @0 phone me:shock screen={"kind":"chat","title":"spring break 🌴 (no Sam)","sub":"5 members","msgs":[["Tori","her mom said yes to the keys!!"],["Jess","wait does sam know 😂"],["Tori","no lol she'd ruin it"]],"colors":{"Tori":"#5ad0b0","Jess":"#ffd23f"}} tag="ADDED BY ACCIDENT" hit
+n: Without me.
+  @0 cu me:hurt zoom crowd=none
+n: Tori asked my mom for the keys. Mom said yes.
+  @0 two tori:happy:hands mom:happy:hold:keys crowd=none name=tori:"TORI"
+  @6 low tori:grin:holdup:keys crowd=none
+snap: I stayed home and studied: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Now Tori is telling everyone I said I was too busy.
+  @0 wide tori:grin:point me:angry crowd=laugh
+  @6 cu me:angry zoom red hit
+poll: WHAT DO | I DO? | A: Tell Mom and take the keys back | B: Show up at the beach house
+---
+id: rage-sick-note
+title: The Retake
+hook: Caleb had the flu AND a doctor's note... no retake. the teacher's favorite 'forgot'... she got one 😡
+tags: school, teachers, unfair, storytime
+voice: Teke / Bill
+set: classroom | subject: chem | snapper: caleb
+board: classroom = NO RETAKES | NO EXCEPTIONS
+key: doctor's, note, retake, zero, sophie, forgot, rules
+cast: caleb = Caleb | skin e | hair #2a1a12 | style curly | shirt #3a5a7a | outfit hoodie | tagcol #3a5a7a
+cast: sophie = Sophie | skin a | hair #f0d080 | style ponytail | shirt #f2a7c0 | outfit cardigan | inner #ffffff | tagcol #e84a7a
+cast: mrb = Mr. Barnes | skin b | hair #9a9a9a | style short | shirt #6a5a4a | outfit suit | tie #2a3a5a | glasses true | tagcol #4a3a2a
+n: Caleb had the flu. A doctor's note. Mr. Barnes gave him a zero.
+  @0 two mrb:angry:holdup:paper:0 caleb:shock crowd=stare tag="CHEM TEST · MAKE-UP DAY" name=mrb:"MR. BARNES" hit
+  @9 cu caleb:hurt zoom crowd=none name=caleb:"CALEB"
+mrb: Rules are rules, Caleb.
+  @0 cu mrb:angry:point crowd=none
+n: Then Sophie said she forgot to study. He let her retake it.
+  @0 two sophie:happy mrb:happy:hold:paper:RETAKE crowd=whisper name=sophie:"SOPHIE"
+  @6 low sophie:smug:hold:paper:A crowd=none
+snap: Sick in bed, Caleb took a picture of his notes, and Unspool turned them into reels and quizzes.
+n: Sophie's dad coaches Mr. Barnes's softball team.
+  @0 cu caleb:angry crowd=none
+  @3 low mrb:smug crowd=none red hit
+poll: WHAT SHOULD | CALEB DO? | A: Take the note to the principal | B: Call it out in front of the class
+---
+id: rage-food-fight
+title: The Food Fight
+hook: Ryan started the food fight and shoved his tray into Dev's hands... Dev got banned from the class trip 😡
+tags: school, cafeteria, unfair, storytime
+voice: Toby
+set: cafeteria | subject: math | snapper: dev
+board: cafeteria = CLASS TRIP · FRIDAY | NO DETENTIONS = YOU GO
+key: tray, dev, ryan, banned, trip, laughing
+cast: dev = Dev | skin f | hair #151515 | style short | shirt #f0b429 | glasses true | tagcol #c08a10
+cast: ryan = Ryan | skin b | hair #c89a4a | style spiky | shirt #2f8f6a | outfit jersey | num 88 | tagcol #c0392b
+cast: mon = Lunch Monitor | skin e | hair #2a1a12 | style bun | shirt #8e5bd6 | badge true | whistle true | tagcol #6a3aa6
+n: Ryan threw the first tray. Then shoved it into Dev's hands.
+  @0 low ryan:grin:cheer crowd=laugh tag="LUNCH · 12:10 PM" name=ryan:"RYAN" hit
+  @6 cu dev:shock:hold:cake crowd=none zoom name=dev:"DEV"
+n: That's when the lunch monitor turned around.
+  @0 two mon:angry:point dev:shock:hold:cake crowd=stare name=mon:"LUNCH MONITOR"
+n: Dev got banned from the trip. Ryan's still going.
+  @0 cu dev:hurt crowd=none
+  @6 low ryan:smug crowd=none hit
+snap: Dev spent the trip day studying: he took a picture of his notes, and Unspool turned them into reels and quizzes.
+n: Ryan posted the whole fight. Laughing.
+  @0 phone dev:angry screen={"kind":"video","title":"FOOD FIGHT 😂😂 dev took the fall","views":"12.4K views","emoji":"🍕","c1":"#6a3a1a","c2":"#c0392b"} red hit
+poll: WHAT SHOULD | DEV DO? | A: Show the principal Ryan's video | B: Let it go and forget the trip
+---
+id: rage-viral-trip
+title: The Video
+hook: my best friend filmed me tripping, it got 2 MILLION views... then she said I staged it for clout 😡
+tags: friendship, social media, viral, storytime
+voice: Jessica
+set: hallway | subject: history | snapper: me
+board: hallway = GO HAWKS
+key: two, million, staged, clout, fake, laughing, me
+cast: me = Me | skin e | hair #2a1a12 | style long | shirt #8e5bd6 | tagcol #6a3aa6
+cast: jen = Jen | skin b | hair #e0b050 | style bun | shirt #ffd23f | outfit hoodie | tagcol #c08a10
+n: My best friend filmed me tripping. Two million views.
+  @0 phone me:shock screen={"kind":"video","title":"she ATE the floor 💀💀","views":"2,104,330 views","emoji":"🤸","c1":"#3a3a6a","c2":"#8e5bd6"} tag="ONE VIDEO LATER" hit
+  @5 low jen:grin:hold:phone crowd=laugh name=jen:"JEN · MY BEST FRIEND"
+n: Now the whole hallway copies the fall.
+  @0 wide me:hurt crowd=laugh
+n: I asked her to delete it. She said I staged it. For clout.
+  @0 cu jen:smug:shrug crowd=none
+  @9 cu me:shock zoom crowd=none
+snap: I hid in the library and studied: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Now she sells shirts of my fall.
+  @0 low jen:grin:holdup:cash crowd=laugh red hit
+poll: WHAT DO | I DO? | A: Report the video | B: Post the real story
