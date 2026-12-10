@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "coach",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 27,
+ "made_at": "2026-12-10T04:43:23+00:00",
+ "text": "No uniform, no grade. Zero.",
+ "words": [
+  {
+   "text": "No",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "uniform,",
+   "start": 0.32,
+   "end": 1.2
+  },
+  {
+   "text": "no",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "grade.",
+   "start": 1.52,
+   "end": 2.4
+  },
+  {
+   "text": "Zero.",
+   "start": 2.56,
+   "end": 3.28
+  }
+ ]
+}
