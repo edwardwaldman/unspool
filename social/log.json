@@ -9549,8 +9549,67 @@
       "saves": 0
      },
      "baseline": "rolling: our last 9 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-10T13:37:57.957Z",
+     "age_h": 49.1,
+     "metrics": {
+      "views": 1263,
+      "watch": 5.828,
+      "avg_watch_s": 5.828,
+      "likes": 4,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 964
+     },
+     "score": 0.526,
+     "ratios": {
+      "views": 0.89,
+      "watch": 0.76,
+      "likes": 0.4,
+      "comments": 0.16,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 9 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 1263,
+    "watch": 5.828,
+    "avg_watch_s": 5.828,
+    "likes": 4,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0,
+    "reach": 964
+   },
+   "stats_age_hours": 49.1,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.526,
+   "score_ratios": {
+    "views": 0.89,
+    "watch": 0.76,
+    "likes": 0.4,
+    "comments": 0.16,
+    "shares": 0,
+    "saves": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 9 posts at 48h",
+    "avg": {
+     "views": 1426.22,
+     "watch": 7.67,
+     "likes": 10,
+     "comments": 6.44,
+     "shares": 0.89,
+     "saves": 1.78
+    }
+   },
+   "scored_at": "2026-12-10T13:37:57.957Z"
   },
   {
    "plan_date": "2026-12-08",
@@ -11389,6 +11448,33 @@
       "follows": 0
      },
      "baseline": "rolling: our last 13 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-10T13:37:58.293Z",
+     "age_h": 25.6,
+     "metrics": {
+      "views": 293,
+      "watch": 0.1707,
+      "avg_watch_s": 15.38,
+      "likes": 7,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 27.795
+     },
+     "score": 1.528,
+     "ratios": {
+      "views": 1.79,
+      "watch": 2.97,
+      "likes": 2.33,
+      "comments": 0.45,
+      "shares": 0,
+      "saves": 1.18,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 13 posts at 24h"
     }
    }
   },
@@ -11571,6 +11657,30 @@
       "saves": 5
      },
      "baseline": "rolling: our last 14 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-10T13:37:58.525Z",
+     "age_h": 25.1,
+     "metrics": {
+      "views": 3365,
+      "watch": 2.592,
+      "avg_watch_s": 2.592,
+      "likes": 18,
+      "comments": 7,
+      "shares": 7,
+      "saves": 7,
+      "reach": 2511
+     },
+     "score": 2.019,
+     "ratios": {
+      "views": 2.14,
+      "watch": 0.32,
+      "likes": 1.64,
+      "comments": 1.22,
+      "shares": 5,
+      "saves": 3.27
+     },
+     "baseline": "rolling: our last 14 posts at 24h"
     }
    }
   },
@@ -11895,6 +12005,27 @@
       "comments": 1
      },
      "baseline": "rolling: our last 14 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-10T13:38:00.177Z",
+     "age_h": 25.6,
+     "metrics": {
+      "views": 42,
+      "watch": 28.5063,
+      "avg_watch_s": 28.5063,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 33
+     },
+     "score": 0.659,
+     "ratios": {
+      "views": 0.36,
+      "watch": 1.27,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 14 posts at 24h"
     }
    }
   },
@@ -14185,9 +14316,13 @@
    "series": "the-answer-key",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "DcLo2R6YmKgtTazaw4Jv",
-   "created_at": "2026-12-10T03:00:47.441Z"
+   "created_at": "2026-12-10T03:00:47.441Z",
+   "posted_at": "2026-12-10T12:00:00Z",
+   "social_id": "18135513193819408",
+   "url": "https://www.instagram.com/reel/DgxHHrYzm3s/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-09",
@@ -14489,7 +14624,32 @@
    "posted_at": "2026-12-10T07:00:00Z",
    "social_id": "18105171518077412",
    "url": "https://www.instagram.com/reel/DgwkjahBIGm/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T13:38:01.477Z",
+     "age_h": 6.6,
+     "metrics": {
+      "views": 2169,
+      "watch": 3.925,
+      "avg_watch_s": 3.925,
+      "likes": 11,
+      "comments": 3,
+      "shares": 0,
+      "saves": 1,
+      "reach": 1773
+     },
+     "score": 0.413,
+     "ratios": {
+      "views": 0.69,
+      "watch": 0.44,
+      "likes": 0.33,
+      "comments": 0.24,
+      "shares": 0,
+      "saves": 0.18
+     },
+     "baseline": "rolling: our last 28 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -14526,9 +14686,13 @@
    "series": "rage-concert-ticket",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "QhWn6WqMCrb46TRRJJx7",
-   "created_at": "2026-12-10T03:27:32.587Z"
+   "created_at": "2026-12-10T03:27:32.587Z",
+   "posted_at": "2026-12-10T13:00:00Z",
+   "social_id": "18033157961921325",
+   "url": "https://www.instagram.com/reel/DgxN2G0zVlg/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -15789,9 +15953,13 @@
    "series": "rage-stolen-painting",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "DShiKi9vtEcXcWYse8GF",
-   "created_at": "2026-12-10T03:54:08.482Z"
+   "created_at": "2026-12-10T03:54:08.482Z",
+   "posted_at": "2026-12-10T12:00:00Z",
+   "social_id": "7717645046832581901",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7717645046832581901",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -15880,7 +16048,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c2c6fbf1f35064703c6cb91672e93a96ece8d26c/brand/social/unspool-ad-rage-planted-phone.mp4",
-   "caption": "Mason dropped HIS phone in your backpack... and YOU got detention during the final 😡 A: Call his number right there · B: Take detention and fight it later. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #teachers #detention #storytime",
+   "caption": "Mason dropped HIS phone in your backpack... and YOU got detention during the final 😡 A: Call his number right there · B: Take detention and fight it later. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-dgqy30xv\n\n#school #teachers #detention #storytime",
    "title": "The Phone",
    "tags": [
     "school",
@@ -15904,17 +16072,18 @@
    "bucket_pool": "story (story-series)",
    "format": "story-series",
    "series": "rage-planted-phone",
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
+   "utm_source": "youtube-dgqy30xv",
+   "link": "https://unspool.cc/go?utm_source=youtube-dgqy30xv",
    "status": "posted",
    "ayrshare_id": "dgqY30xvAyopHqmDJKeu",
    "created_at": "2026-12-10T03:54:12.317Z",
    "posted_at": "2026-12-10T11:30:00Z",
    "social_id": "o0ZR3sdXYsg",
    "url": "https://youtu.be/o0ZR3sdXYsg",
-   "link_tries": 1,
+   "link_tries": 2,
    "link_note": "description not re-tagged yet (YouTube still shows the old description); utm_source=youtube",
-   "checkpoints": {}
+   "checkpoints": {},
+   "link_tagged_at": "2026-12-10T13:37:57.153Z"
   },
   {
    "plan_date": "2026-12-10",
@@ -16031,9 +16200,13 @@
    "series": "speak-now",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "clT9rMgPHEvzlxGsIFX1",
-   "created_at": "2026-12-10T03:54:16.221Z"
+   "created_at": "2026-12-10T03:54:16.221Z",
+   "posted_at": "2026-12-10T12:00:00Z",
+   "social_id": "1699340321856935",
+   "url": "https://www.facebook.com/reel/1699340321856935",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -17697,14 +17870,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-08T10:06:19.233Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-08T10:06:20.134Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-08T10:06:29.251Z",
    "command": "snapshot"
   },
@@ -18495,6 +18660,14 @@
   {
    "at": "2026-12-10T13:10:56.889Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-10T13:37:55.013Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-10T13:37:57.560Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
