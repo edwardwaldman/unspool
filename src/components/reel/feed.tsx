@@ -155,26 +155,11 @@ export function Feed({
   const dismissedPaywall = useRef<Set<string>>(new Set());
   // Why the offer is open when it isn't the locked reel itself: "replay" (a free reel played again), for the visit log.
   const [paywallReason, setPaywallReason] = useState<"replay" | undefined>();
-  // The paywall slides up on its own once per document per tab (swiping through locked reels 2, 3, 4... showed it
-  // again for every one, up to six times a minute, which read as nagging). After that a locked reel shows its own
-  // unlock card, and tapping it still opens the paywall. Kept for the tab (sessionStorage) so a reload doesn't reset it.
-  const autoPaywalled = useRef<Set<string>>(new Set());
-  const paywalledBefore = (spoolId: string) => {
-    if (autoPaywalled.current.has(spoolId)) return true;
-    try {
-      return window.sessionStorage.getItem(`unspool_paywalled_${spoolId}`) === "1";
-    } catch {
-      return false;
-    }
-  };
-  const markPaywalled = (spoolId: string) => {
-    autoPaywalled.current.add(spoolId);
-    try {
-      window.sessionStorage.setItem(`unspool_paywalled_${spoolId}`, "1");
-    } catch {
-      // storage blocked: the in-memory set still covers this page
-    }
-  };
+  // Every locked reel opens the full paywall when it comes on screen (owner's call, Dec 10 2026: "instead of this put the
+  // full access pop up", over the locked reel's own card). It replaced "once per document per tab" (Dec 2026, which left
+  // the plain locked card on every later locked reel). Closed with "Wait", it stays closed until they move to another
+  // reel and back.
+  const lastLockedId = useRef<string | null>(null);
   const isDesktop = useIsDesktop();
   // No floating nav sits over the feed any more; just keep the overlays off the home indicator. Added to the phone's
   // own safe area (home-screen mode, landscape), where the mute button sat inside the swipe-home strip.
@@ -306,15 +291,16 @@ export function Feed({
   }, [viewedId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const r = active?.reel;
-    const sid = active?.spool?.id ?? "";
     // Never for reel 1 while its document is still being made: a locked reel 1 there is the moment before it's paid
     // for, not someone swiping onto a reel they haven't unlocked.
     const stillMaking = r?.index === 1 && active?.spool?.status !== "ready" && active?.spool?.status !== "failed";
-    if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id) && !paywalledBefore(sid)) {
-      const t = setTimeout(() => {
-        markPaywalled(sid);
-        setPaywallFor(index);
-      }, 350);
+    // A different reel than last time: a "Wait" on an earlier locked reel no longer holds.
+    if (r?.id !== lastLockedId.current) {
+      dismissedPaywall.current.clear();
+      lastLockedId.current = r?.id ?? null;
+    }
+    if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id)) {
+      const t = setTimeout(() => setPaywallFor(index), 350);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => setPaywallFor(null), 0);
