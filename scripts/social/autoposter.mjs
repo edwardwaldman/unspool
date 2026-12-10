@@ -770,7 +770,9 @@ const notElevenLabs = (a) => ["kokoro", "unknown"].includes(a.voice_engine);
 const onlyOk = (pc, a) => !pc?.only || (((pc.only.formats || []).includes(a.format) || Boolean(pc.only.ai_generated && a.ai_generated) || (pc.only.ads || []).includes(a.id)) && requireOk(pc.only.require, a)); // only.ads: single ads the owner let through by name
 // only.require {flag, except}: every ad on that platform must carry the flag (the owner, 2026-12-09: every Instagram
 // story opens "You guys chose ___", except the cheating one), else it is not planned there at all
-const requireOk = (req, a) => !req || Boolean(a[req.flag]) || (req.except || []).includes(a.id);
+// only.require.equals {field: value}: also required (the owner, 2026-12-09: the opener card sits over the reel's clear first
+// frame, opener_bg "first-frame")
+const requireOk = (req, a) => !req || (req.except || []).includes(a.id) || (Boolean(a[req.flag]) && Object.entries(req.equals || {}).every(([k, v]) => a[k] === v));
 // The voice and snap-line rules (both above and in cmdPlan) are the owner's, so the owner can pass one ad as it is:
 // ads.json owner_approved_as_is {date, quote} (only ever set from the owner's own words, never by the agent alone).
 const voiceRulesOk = (a) => (!VOICELESS.has(a.voice) && a.says_snap_line === true) || Boolean(a.owner_approved_as_is?.quote);

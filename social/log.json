@@ -76,6 +76,10 @@
     "enabled": true,
     "per_day": 50,
     "default_slots": [
+     "00:30",
+     "02:00",
+     "03:30",
+     "05:00",
      "07:00",
      "07:20",
      "07:40",
@@ -121,11 +125,7 @@
      "21:00",
      "21:20",
      "21:40",
-     "22:00",
-     "22:20",
-     "22:40",
-     "23:00",
-     "23:20"
+     "23:00"
     ],
     "tag_source": "instagram",
     "max_per_day": 50,
@@ -159,7 +159,11 @@
       "except": [
        "speak-now-part-1"
       ],
-      "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\""
+      "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
+      "equals": {
+       "opener_bg": "first-frame"
+      },
+      "equals_why": "owner 2026-12-09 21:53: the PREVIOUSLY card sits over the actual first frame of the reel, not a dark blur"
      }
     },
     "min_gap_minutes": 20,
@@ -169,7 +173,8 @@
     "spam_guard_at": "2026-12-10T00:01:48.698Z",
     "spam_guard_until": null,
     "spam_guard_off": true,
-    "spam_guard_off_why": "owner 2026-12-09 21:03 ET: \"just remove the spam block I think that's messing things up\""
+    "spam_guard_off_why": "owner 2026-12-09 21:03 ET: \"just remove the spam block I think that's messing things up\"",
+    "slots_why": "owner 2026-12-09 22:26: \"Go throughout the night with posts but slow them down so you can go throughout the day with heavier during the day\". Night every 90 min (23:00, 00:30, 02:00, 03:30, 05:00), day 3 an hour 07:00-21:40; 50 in all = Instagram's API cap per rolling 24 h"
    },
    "youtube": {
     "enabled": true,
@@ -634,9 +639,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "eyPJLM6NHbTucwCcSvAx"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -773,6 +776,182 @@
     "done": {
      "instagram": "6SHpuHH8xSVOAMrqEUmc"
     },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-ai-essay",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-anniversary-gift",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-babysitting-money",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-battle-of-bands",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-beach-house",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-food-fight",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-gaming-account",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-grandpa-watch",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-hidden-letter",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-mock-trial",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-new-girl-rumor",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-paris-trip",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-parking-spot",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-red-card",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-secret-crush",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-sick-note",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-spelling-bee",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-tip-jar",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-tutor-lie",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-violin-sabotage",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-viral-trip",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "rage-yearbook",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
@@ -16842,6 +17021,27 @@
    "kind": "post",
    "decision": "cancelled instagram rage-wedding-speech at 2026-12-10T13:20:00Z",
    "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
+  },
+  {
+   "at": "2026-12-10T03:26:59Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "Instagram slots: night every 90 min (23:00, 00:30, 02:00, 03:30, 05:00), day every 20 min 07:00-21:40, 50 a day; only stories whose opener card is over the clear first frame",
+   "why": "owner 2026-12-09 22:26: \"Go throughout the night with posts but slow them down so you can go throughout the day with heavier during the day\". Night every 90 min (23:00, 00:30, 02:00, 03:30, 05:00), day 3 an hour 07:00-21:40; 50 in all = Instagram's API cap per rolling 24 h"
+  },
+  {
+   "at": "2026-12-10T03:27:02.925Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "re-cut with the \"You guys chose\" opener, back in the Instagram queue: rage-bake-sale, rage-cheer-tryouts, rage-chess-cheat, rage-concert-ticket, rage-dance-solo, rage-fundraiser-cash, rage-library-ban, rage-mvp, rage-planted-phone, rage-stepsister-room, rage-stolen-painting, rage-stolen-pitch, rage-thanksgiving-essay, rage-wedding-speech, rage-wrong-kid",
+   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\""
+  },
+  {
+   "at": "2026-12-10T03:27:02.925Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added 22 new rage-story short(s) to the library and the Instagram queue: rage-ai-essay, rage-anniversary-gift, rage-babysitting-money, rage-battle-of-bands, rage-beach-house, rage-food-fight, rage-gaming-account, rage-grandpa-watch, rage-hidden-letter, rage-mock-trial, rage-new-girl-rumor, rage-paris-trip, rage-parking-spot, rage-red-card, rage-secret-crush, rage-sick-note, rage-spelling-bee, rage-tip-jar, rage-tutor-lie, rage-violin-sabotage, rage-viral-trip, rage-yearbook",
+   "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
   }
  ],
  "breakouts": [

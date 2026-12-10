@@ -1,0 +1,327 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 324,
+ "made_at": "2026-12-10T03:22:04+00:00",
+ "text": "You guys chose: code the robot.\n\nI coded our robot for six months. We just won regionals.\n\nOur captain cut me out of the team photo.\n\nHe can't even turn it on.\n\nI'd learned it all myself: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nNow a tech company wants to interview him. About my code.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "code",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "robot.",
+   "start": 1.84,
+   "end": 2.52
+  },
+  {
+   "text": "I",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "text": "coded",
+   "start": 2.88,
+   "end": 3.2
+  },
+  {
+   "text": "our",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "text": "robot",
+   "start": 3.56,
+   "end": 3.76
+  },
+  {
+   "text": "for",
+   "start": 3.84,
+   "end": 4.08
+  },
+  {
+   "text": "six",
+   "start": 4.16,
+   "end": 4.48
+  },
+  {
+   "text": "months.",
+   "start": 4.64,
+   "end": 5.2
+  },
+  {
+   "text": "We",
+   "start": 5.36,
+   "end": 5.52
+  },
+  {
+   "text": "just",
+   "start": 5.6,
+   "end": 5.84
+  },
+  {
+   "text": "won",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "regionals.",
+   "start": 6.16,
+   "end": 6.96
+  },
+  {
+   "text": "Our",
+   "start": 7.12,
+   "end": 7.28
+  },
+  {
+   "text": "captain",
+   "start": 7.36,
+   "end": 7.84
+  },
+  {
+   "text": "cut",
+   "start": 7.92,
+   "end": 8.08
+  },
+  {
+   "text": "me",
+   "start": 8.16,
+   "end": 8.24
+  },
+  {
+   "text": "out",
+   "start": 8.28,
+   "end": 8.32
+  },
+  {
+   "text": "of",
+   "start": 8.36,
+   "end": 8.4
+  },
+  {
+   "text": "the",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "team",
+   "start": 8.64,
+   "end": 8.88
+  },
+  {
+   "text": "photo.",
+   "start": 8.96,
+   "end": 9.36
+  },
+  {
+   "text": "He",
+   "start": 9.68,
+   "end": 9.84
+  },
+  {
+   "text": "can't",
+   "start": 9.92,
+   "end": 10.08
+  },
+  {
+   "text": "even",
+   "start": 10.2,
+   "end": 10.32
+  },
+  {
+   "text": "turn",
+   "start": 10.4,
+   "end": 10.48
+  },
+  {
+   "text": "it",
+   "start": 10.56,
+   "end": 10.72
+  },
+  {
+   "text": "on.",
+   "start": 10.8,
+   "end": 11.32
+  },
+  {
+   "text": "I'd",
+   "start": 11.52,
+   "end": 11.68
+  },
+  {
+   "text": "learned",
+   "start": 11.76,
+   "end": 11.92
+  },
+  {
+   "text": "it",
+   "start": 12.0,
+   "end": 12.08
+  },
+  {
+   "text": "all",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "myself:",
+   "start": 12.32,
+   "end": 13.28
+  },
+  {
+   "text": "I",
+   "start": 13.32,
+   "end": 13.36
+  },
+  {
+   "text": "took",
+   "start": 13.44,
+   "end": 13.52
+  },
+  {
+   "text": "a",
+   "start": 13.6,
+   "end": 13.64
+  },
+  {
+   "text": "picture",
+   "start": 13.68,
+   "end": 13.92
+  },
+  {
+   "text": "of",
+   "start": 13.96,
+   "end": 14.0
+  },
+  {
+   "text": "my",
+   "start": 14.08,
+   "end": 14.16
+  },
+  {
+   "text": "notes,",
+   "start": 14.24,
+   "end": 14.68
+  },
+  {
+   "text": "and",
+   "start": 14.72,
+   "end": 14.8
+  },
+  {
+   "text": "Unspool",
+   "start": 14.88,
+   "end": 15.44
+  },
+  {
+   "text": "turned",
+   "start": 15.56,
+   "end": 15.68
+  },
+  {
+   "text": "them",
+   "start": 15.72,
+   "end": 15.76
+  },
+  {
+   "text": "into",
+   "start": 15.84,
+   "end": 16.0
+  },
+  {
+   "text": "reels",
+   "start": 16.08,
+   "end": 16.48
+  },
+  {
+   "text": "and",
+   "start": 16.52,
+   "end": 16.56
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.72,
+   "end": 17.4
+  },
+  {
+   "text": "Now",
+   "start": 17.6,
+   "end": 17.76
+  },
+  {
+   "text": "a",
+   "start": 17.84,
+   "end": 17.92
+  },
+  {
+   "text": "tech",
+   "start": 18.04,
+   "end": 18.16
+  },
+  {
+   "text": "company",
+   "start": 18.24,
+   "end": 18.56
+  },
+  {
+   "text": "wants",
+   "start": 18.6,
+   "end": 18.8
+  },
+  {
+   "text": "to",
+   "start": 18.84,
+   "end": 18.88
+  },
+  {
+   "text": "interview",
+   "start": 18.96,
+   "end": 19.28
+  },
+  {
+   "text": "him.",
+   "start": 19.4,
+   "end": 19.76
+  },
+  {
+   "text": "About",
+   "start": 20.0,
+   "end": 20.32
+  },
+  {
+   "text": "my",
+   "start": 20.4,
+   "end": 20.48
+  },
+  {
+   "text": "code.",
+   "start": 20.56,
+   "end": 21.2
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "nate",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 34,
+ "made_at": "2026-12-10T03:22:05+00:00",
+ "text": "I built the whole thing, honestly.",
+ "words": [
+  {
+   "text": "I",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "built",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "the",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "text": "whole",
+   "start": 0.76,
+   "end": 0.88
+  },
+  {
+   "text": "thing,",
+   "start": 0.96,
+   "end": 1.6
+  },
+  {
+   "text": "honestly.",
+   "start": 1.68,
+   "end": 2.56
+  }
+ ]
+}
