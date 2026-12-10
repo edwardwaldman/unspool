@@ -1,0 +1,27 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "ray",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 23,
+ "made_at": "2026-12-10T05:16:42+00:00",
+ "text": "Beginner's luck, kiddo.",
+ "words": [
+  {
+   "text": "Beginner's",
+   "start": 0.0,
+   "end": 0.56
+  },
+  {
+   "text": "luck,",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "text": "kiddo.",
+   "start": 1.04,
+   "end": 1.84
+  }
+ ]
+}
