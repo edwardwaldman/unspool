@@ -116,7 +116,7 @@ def build_vo(D, st):
         s, e = T["bounds"][li], T["bounds"][li + 1]; a0, a1 = T["lines"][li]; ws = T["ws"]
         s = max(s, ws[a0]["start"] - 0.05); e = min(e, ws[a1 - 1]["end"] + 0.08)
         seg = T["fast"][int(s * SR):int(e * SR)].copy(); seg[:fade] *= np.linspace(0, 1, fade); seg[-fade:] *= np.linspace(1, 0, fade)
-        t += L.get("gap", 0.15 if i == 0 else (0.22 if L["who"] != st["lines"][i - 1]["who"] else 0.1)); start = t
+        t += L.get("gap", 0.15 if i == 0 else 0.45 if st["lines"][i - 1].get("snap") else (0.22 if L["who"] != st["lines"][i - 1]["who"] else 0.1)); start = t   # a beat after the snap line for "Correct ✓"
         out.append((start, seg))
         tl.append({"i": i, "who": L["who"], "start": round(start, 3), "end": round(start + len(seg) / SR, 3),
                    "words": [{"text": w["text"], "start": round(start + w["start"] - s, 3), "end": round(start + w["end"] - s, 3)} for w in ws[a0:a1]]})

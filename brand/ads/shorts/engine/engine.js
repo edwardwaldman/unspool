@@ -367,7 +367,7 @@ function snapShot(sh, t, lt) { const L = LN.find((l) => l.i === sh.li); const SE
   const pic = LIX(sh.li, /^pic|^photo|^snap/)?.start ?? L.start + 1.2, reel = LIX(sh.li, /^reel/)?.start ?? pic + 1.2, quiz = LIX(sh.li, /^quiz/)?.start ?? reel + 0.8;
   sit(P, true); put(P, s, 0, -0.25, 0); P.g.position.y = -0.42; P.setFace(t > reel ? "happy" : "determined"); s.add(phone); phone.position.set(0.05, 2.2, 0.95); phone.rotation.set(-0.15, 0, 0); P.pose(POSES.phone); P.head.rotation.x = 0.15;
   const SN = pic + 0.12; if (t < SN + 0.1) drawCamera(t > SN ? clamp((t - SN) / 0.08) : 0); else if (t < reel - 0.05) { drawReels(0); const { g } = phoneTex.userData; g.fillStyle = `rgba(255,255,255,${clamp(1 - (t - SN - 0.1) / 0.2)})`; g.fillRect(0, 0, 360, 740); phoneTex.needsUpdate = true; }
-  else if (t < quiz - 0.05) drawReels(clamp((t - reel) / Math.max(0.4, quiz - reel))); else drawQuiz(clamp((t - quiz) / 0.9));
+  else if (t < quiz - 0.05) drawReels(clamp((t - reel) / Math.max(0.4, quiz - reel))); else drawQuiz(clamp((t - quiz + 0.2) / 0.55));
   const k = ease(clamp((t - (SN - 0.3)) / 0.6)); drift(k, v3(0.6, 3.1, 5.4), v3(-0.35, 2.55, 4.05), v3(0.05, 2.4, 0.9), v3(0.05, 2.25, 0.95), 40); clearView(P); return s; }
 
 // ---------------- overlay: captions, tags, name tags, the poll ----------------
