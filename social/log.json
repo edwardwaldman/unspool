@@ -1051,7 +1051,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "OAPHC6FiDkH9x0WpEoGg"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1059,7 +1061,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "mxnD5yvjiJJZHl72tXVQ"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1067,7 +1071,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "mcRrlaSSQDGSUnb9Etox"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1075,7 +1081,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "k6zhRsfeCoIYVkmK7V8v"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1083,7 +1091,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "EpDGCHW2xV3NPg9G1i9L"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1091,7 +1101,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "52wzHYpHOsGTXih4YA9P"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1099,7 +1111,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "Nji4h4TNx2d0sDWk6IZp"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1107,7 +1121,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "KBIcZBeNNTM5YvT9j0KB"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1115,7 +1131,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "cVMF5hh0cmg0NHvqwfDl"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1123,7 +1141,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "UAMXksg5U6N9RvPH5ejH"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1131,7 +1151,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "LtSQBS8cEthgkJmqwupA"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -1139,7 +1161,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "lAnxO60A0vneWRiF9bsJ"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -15847,6 +15871,474 @@
    "status": "scheduled",
    "ayrshare_id": "wDzUZxsUpkEjnqCJ1Iff",
    "created_at": "2026-12-10T03:54:24.250Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "18:20",
+   "scheduled_for": "2026-12-10T23:20:00Z",
+   "video": "rage-birthday-party",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d9210917e6e29ebff4b4257a7d921eb35210fba4/brand/social/unspool-ad-rage-birthday-party.mp4",
+   "caption": "my sister threw HER party on MY sixteenth birthday... and my parents went to hers 😡 A: Tell them how it felt · B: Skip her birthday next month. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #birthday #siblings #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "birthday",
+    "siblings",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-birthday-party",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "OAPHC6FiDkH9x0WpEoGg",
+   "created_at": "2026-12-10T05:38:35.067Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "18:40",
+   "scheduled_for": "2026-12-10T23:40:00Z",
+   "video": "rage-borrowed-dress",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a5b5d46c5d0aaf1853daec310e54b891f95721e5/brand/social/unspool-ad-rage-borrowed-dress.mp4",
+   "caption": "your sister wore YOUR prom dress to her prom... and ruined it a week before yours 😡 A: Make her pay for a new dress · B: Wear it anyway, stain and all. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #prom #siblings #family #storytime",
+   "title": null,
+   "tags": [
+    "prom",
+    "siblings",
+    "family",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-borrowed-dress",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "mxnD5yvjiJJZHl72tXVQ",
+   "created_at": "2026-12-10T05:38:36.371Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-11T00:00:00Z",
+   "video": "rage-bought-captain",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1aa5447732034803bf271c6a4673eab860163277/brand/social/unspool-ad-rage-bought-captain.mp4",
+   "caption": "I led the team all season... then the new kid's dad bought uniforms and HE became captain 😡 A: Tell Coach in front of the team · B: Quit and join another club. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #soccer #sports #coaches #storytime",
+   "title": null,
+   "tags": [
+    "soccer",
+    "sports",
+    "coaches",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-bought-captain",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "mcRrlaSSQDGSUnb9Etox",
+   "created_at": "2026-12-10T05:38:37.553Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "19:20",
+   "scheduled_for": "2026-12-11T00:20:00Z",
+   "video": "rage-broken-trophy",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2273baec7a277b3895e3310694177efc81087eb6/brand/social/unspool-ad-rage-broken-trophy.mp4",
+   "caption": "your cousin broke your state trophy... and told your mom YOU did it for attention 😡 A: Show Mom the photo · B: Make Max pay for a new one. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #cousins #sports #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "cousins",
+    "sports",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-broken-trophy",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "k6zhRsfeCoIYVkmK7V8v",
+   "created_at": "2026-12-10T05:38:38.899Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "19:40",
+   "scheduled_for": "2026-12-11T00:40:00Z",
+   "video": "rage-chores-allowance",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a47b3c37db1510f2317ff233f8e4654f037dbbca/brand/social/unspool-ad-rage-chores-allowance.mp4",
+   "caption": "I did every chore for a month... and my brother got the $200 allowance 😡 A: Show Dad my chore photos · B: Stop doing chores. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #chores #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "chores",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-chores-allowance",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "EpDGCHW2xV3NPg9G1i9L",
+   "created_at": "2026-12-10T05:38:40.933Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "20:00",
+   "scheduled_for": "2026-12-11T01:00:00Z",
+   "video": "rage-class-hamster",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2b57342c479e52dae4ca350d769183f3c43d61d7/brand/social/unspool-ad-rage-class-hamster.mp4",
+   "caption": "you kept the class hamster alive all summer... and Harlow got the award for it 😡 A: Tell Ms. Price the truth · B: Let Harlow take care of Peanut. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #pets #awards #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "pets",
+    "awards",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-class-hamster",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "52wzHYpHOsGTXih4YA9P",
+   "created_at": "2026-12-10T05:38:42.402Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "20:20",
+   "scheduled_for": "2026-12-11T01:20:00Z",
+   "video": "rage-dented-car",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d2f30a486829abf5b8f159103b02a1ad68c34ef7/brand/social/unspool-ad-rage-dented-car.mp4",
+   "caption": "your brother dented Dad's car... and told him YOU were driving 😡 A: Show Dad the clip · B: Make Kai pay for the dent. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #cars #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "cars",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-dented-car",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Nji4h4TNx2d0sDWk6IZp",
+   "created_at": "2026-12-10T05:38:43.469Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "20:40",
+   "scheduled_for": "2026-12-11T01:40:00Z",
+   "video": "rage-diner-bill",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/cea479020fc6b5c3958777152263ef53b572c758/brand/social/unspool-ad-rage-diner-bill.mp4",
+   "caption": "your friends ordered steak and dessert... then ran and left you with a $140 bill 😡 A: Post the group chat · B: Make them pay you back. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #money #diner #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "money",
+    "diner",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-diner-bill",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "KBIcZBeNNTM5YvT9j0KB",
+   "created_at": "2026-12-10T05:38:44.643Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-11T02:00:00Z",
+   "video": "rage-dog-reward",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/fbc368fe822e8ca32dc6e65cd6bbe2286206e3eb/brand/social/unspool-ad-rage-dog-reward.mp4",
+   "caption": "you found the lost dog in the rain... and Blake took the $500 reward 😡 A: Show Mrs. Lane your photos · B: Post the real story. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #dogs #neighbors #reward #storytime",
+   "title": null,
+   "tags": [
+    "dogs",
+    "neighbors",
+    "reward",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-dog-reward",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "cVMF5hh0cmg0NHvqwfDl",
+   "created_at": "2026-12-10T05:38:46.057Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "14:00",
+   "scheduled_for": "2026-12-10T19:00:00Z",
+   "video": "rage-election-posters",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b38675e629f09ad1a4afa2ef00374813062016b9/brand/social/unspool-ad-rage-election-posters.mp4",
+   "caption": "someone ripped down all of Maya's election posters... and SHE got disqualified for it 😡 A: Open his backpack in front of Mr. Ortiz · B: Run a write-in campaign. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #election #student council #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "election",
+    "student council",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-election-posters",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "UAMXksg5U6N9RvPH5ejH",
+   "created_at": "2026-12-10T05:38:47.377Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-11T04:00:00Z",
+   "video": "rage-game-night",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d75a3dca9bd9f75ed7131a76a7c77a962af5b84b/brand/social/unspool-ad-rage-game-night.mp4",
+   "caption": "your uncle cheated at family game night... and you got stuck with a month of dishes 😡 A: Call him out at the table · B: Demand a rematch, no sleeves. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #game night #uncles #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "game night",
+    "uncles",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-game-night",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "LtSQBS8cEthgkJmqwupA",
+   "created_at": "2026-12-10T05:38:48.614Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-10T11:30:00Z",
+   "video": "rage-garage-sale",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/15ae2eeac64fe59304d2bc210b550a05d142bfc9/brand/social/unspool-ad-rage-garage-sale.mp4",
+   "caption": "Noor's mom sold her whole comic collection at a garage sale... for $20 😡 A: Message Rick and ask for them back · B: Make Mom pay the difference. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #collecting #garage sale #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "collecting",
+    "garage sale",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-garage-sale",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "lAnxO60A0vneWRiF9bsJ",
+   "created_at": "2026-12-10T05:38:50.643Z"
   }
  ],
  "comments": {
@@ -16463,10 +16955,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-07T03:31:31.892Z",
-   "command": "backfill"
-  },
   {
    "at": "2026-12-07T03:31:48.312Z",
    "command": "rank"
@@ -17262,6 +17750,10 @@
   {
    "at": "2026-12-10T05:37:53.008Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-10T05:38:33.715Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
