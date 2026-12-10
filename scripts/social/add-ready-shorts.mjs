@@ -21,7 +21,7 @@ const adsDoc = readJson(ADS);
 const ads = Array.isArray(adsDoc) ? adsDoc : adsDoc.ads;
 const log = readJson(LOG);
 const have = new Set(ads.map((a) => a.id));
-const out = { added: [], skipped: [] };
+const out = { added: [], recut: [], skipped: [] };
 
 const files = existsSync(READY) ? readdirSync(READY).filter((f) => f.endsWith(".json")).sort() : [];
 for (const f of files) {
@@ -33,7 +33,22 @@ for (const f of files) {
     : e.says_snap_line !== true ? "says_snap_line is not true (rule 0)"
     : e.voice_engine !== "elevenlabs" ? "voice is not ElevenLabs"
     : null;
-  if (have.has(e.id)) continue;
+  if (have.has(e.id)) {
+    // a re-cut with the "You guys chose ___" opener (the owner, 2026-12-09): copy the opener fields onto the library
+    // entry, and free its Instagram queue slot if the old cut's post was cancelled, so the re-cut gets scheduled
+    const cur = ads.find((a) => a.id === e.id);
+    if (e.opens_you_chose === true && !cur.opens_you_chose && e.says_snap_line === true && existsSync(path.join(ROOT, e.file || ""))) {
+      for (const k of ["opens_you_chose", "opens_you_chose_line", "duration_s", "elevenlabs_characters", "elevenlabs_characters_why", "says_snap_line_note", "voice_why"]) if (e[k] !== undefined) cur[k] = e[k];
+      cur.eligible = true;
+      for (const q of (log.config.queued_ads || []).filter((x) => x.ad === e.id)) {
+        const id = (q.done || {}).instagram;
+        const post = id && log.posts.find((x) => x.ayrshare_id === id);
+        if (id && post && post.status === "deleted") delete q.done.instagram;
+      }
+      out.recut.push({ id: e.id, line: e.opens_you_chose_line, duration_s: e.duration_s });
+    }
+    continue;
+  }
   if (why) { out.skipped.push({ id: e.id || f, why }); continue; }
   e.family = e.family || e.id;
   e.eligible = true;
@@ -45,8 +60,10 @@ for (const f of files) {
   }
   out.added.push({ id: e.id, duration_s: e.duration_s });
 }
-if (out.added.length && !dry) {
+if ((out.added.length || out.recut.length) && !dry) {
   log.decisions = log.decisions || [];
+  if (out.recut.length) log.decisions.push({ at: new Date().toISOString(), kind: "schedule", platform: "instagram", decision: `re-cut with the "You guys chose" opener, back in the Instagram queue: ${out.recut.map((a) => a.id).join(", ")}`, why: 'owner 2026-12-09: "every story must start with you guys chose ___"' });
+  if (out.added.length)
   log.decisions.push({ at: new Date().toISOString(), kind: "schedule", platform: "instagram", decision: `added ${out.added.length} new rage-story short(s) to the library and the Instagram queue: ${out.added.map((a) => a.id).join(", ")}`, why: 'owner 2026-12-09: "Post the stories 3 times an hour make new stories and make sure they are always different"' });
   writeJson(ADS, adsDoc);
   writeJson(LOG, log);
