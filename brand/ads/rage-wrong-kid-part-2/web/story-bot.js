@@ -3,9 +3,9 @@ const SC = {
   walkin(lt) { // so you walk into Mr. Dorsey's room
     bioBoard(); const t = shot("walkin") + lt, k = clamp(lt / 1.5);
     put(DORSEY, cls, -0.9, -1.6, 0.35); DORSEY.setFace("angry"); DORSEY.pose(POSES.cross);
-    put(BRANDON, cls, 2.3, -1.9, -0.4); BRANDON.setFace("smug"); BRANDON.pose(POSES.cross);
-    put(YOU, cls, mix(1.2, 0.55, ease(k)), mix(1.6, 0.0, ease(k)), Math.PI + 0.6); if (lt > 0.03 && k < 1) walk(YOU, t, 0.9); YOU.setFace(lt > 0.8 ? "determined" : "angry"); if (k >= 1 || lt < 0.03) { faceTo(YOU, -0.9, -1.6); YOU.g.rotation.y += 0.5; }
-    drift(lt / 2.6, v3(0.2, 3.5, 9.0), v3(0.1, 3.45, 8.0), v3(0.4, 2.9, -0.6), v3(0.1, 2.9, -0.6), 40); return cls; },
+    put(BRANDON, cls, 2.0, -2.3, -0.3); BRANDON.setFace("smug"); BRANDON.pose(POSES.cross);
+    put(YOU, cls, mix(1.75, 0.6, ease(k)), mix(0.7, 0.0, ease(k)), -1.05); if (lt > 0.03 && k < 1) walk(YOU, t, 0.9); YOU.setFace(lt > 0.8 ? "determined" : "angry");
+    drift(lt / 2.6, v3(0.5, 3.5, 9.4), v3(0.2, 3.45, 8.2), v3(0.5, 2.9, -0.6), v3(0.1, 2.9, -0.6), 40); return cls; },
   point(lt) { // ...and ask him to check the camera (you point at it, up in the corner)
     bioBoard(); put(DORSEY, cls, -0.9, -1.6, 0.35); DORSEY.setFace("neutral"); DORSEY.pose(POSES.cross); put(BRANDON, cls, 2.3, -1.9, -0.4); BRANDON.setFace(lt > 0.6 ? "worried" : "smug");
     put(YOU, cls, 0.55, 0.0, 0); faceTo(YOU, 3.6, -3.6); YOU.setFace("determined"); YOU.pose({ ra: [-2.4, -0.2] }); YOU.head.rotation.x = -0.25;
@@ -20,14 +20,15 @@ const SC = {
     drawBoard([""], "screen"); put(BRANDON, office, 0.2, -2.6, 0); BRANDON.setFace(lt > 0.5 ? "grin" : "smug"); BRANDON.pose(POSES.shrug); if (Math.floor(lt * 7) % 2) BRANDON.talk();
     front(BRANDON, 2.2, 0.2, 0, 34); clearView(BRANDON); return office; },
   lunch(lt) { // by lunch, the whole school knows: "Eli's a cheater."
-    drawBoard(["LUNCH"], "banner"); crowdAt(CAF, caf, (i) => (i % 2 ? "whisper" : "smug"), [0, 1.4]); put(YOU, caf, 0, 1.4, 0); YOU.setFace(lt > 1.0 ? "hurt" : "worried"); YOU.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] });
+    drawBoard(["LUNCH"], "banner"); crowdAt(CAF, caf, (i) => (i % 2 ? "whisper" : "smug"), [0, 1.4]); [[-1.7, 0.4], [1.7, 0.2], [-2.3, -1.2], [2.3, -1.4]].forEach(([x, z], i) => { const P = extra(6 + i); put(P, caf, x, z, 0); faceTo(P, 0, 1.4); P.setFace(i % 2 ? "smug" : "whisper"); if (i % 2) P.pose(POSES.point); }); put(YOU, caf, 0, 1.4, 0); YOU.setFace(lt > 1.0 ? "hurt" : "worried"); YOU.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] });
     drift(lt / 3.0, v3(0.3, 4.4, 8.6), v3(0.2, 4.2, 7.8), v3(0, 2.6, 0.4), v3(0, 2.7, 0.6), 44); return caf; },
   locker(lt) { // someone tapes a sign to your locker: "CHEAT SHEET ELI."
     drawBoard([""], "cork"); put(YOU, hall, -1.2, -1.6, -0.5); YOU.setFace(lt > 0.6 ? "shock" : "neutral");
     drift(lt / 3.0, v3(0.4, 3.4, 4.8), v3(0.2, 3.35, 4.3), v3(-1.9, 2.6, -3.0), v3(-2.0, 2.6, -3.0), 40); return hall; },
   partner(lt) { // even your lab partner moves seats
-    drawBoard([""], "white"); sit(YOU, true); put(YOU, cls, -2.6, 2.2, Math.PI); YOU.setFace("hurt"); const P = extra(5); const k = clamp((lt - 0.3) / 1.4); put(P, cls, mix(-1.6, 1.6, ease(k)), mix(2.4, 1.4, ease(k)), Math.PI / 2); if (k > 0 && k < 1) walk(P, lt, 0.9); P.setFace("smug"); P.head.rotation.y = -0.5;
-    drift(lt / 2.0, v3(-1.4, 3.6, -2.6), v3(-1.3, 3.5, -2.2), v3(-1.4, 2.6, 2.2), v3(-1.2, 2.6, 2.2), 44); return cls; },
+    drawBoard([""], "white"); put(YOU, cls, -0.45, 0.6, 0.3); YOU.setFace(lt > 0.6 ? "hurt" : "neutral"); YOU.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] }); const P = extra(5); const k = clamp((lt - 0.2) / 1.3);
+    put(P, cls, mix(0.55, 1.75, ease(k)), mix(0.6, 1.3, ease(k)), k > 0 ? Math.PI / 2 : -Math.PI / 2); if (k > 0 && k < 1) walk(P, lt, 0.9); P.setFace("smug"); P.head.rotation.y = k > 0 ? -1.0 : 0; P.pose({ la: [-1.0, 0.2], ra: k > 0 && k < 1 ? [0.3, -0.06] : [-1.0, -0.2] });
+    drift(lt / 2.0, v3(0.5, 3.5, 7.4), v3(0.6, 3.45, 6.9), v3(0.5, 2.9, 0.5), v3(0.6, 2.9, 0.5), 40); return cls; },
   chance(lt) { // but Mr. Dorsey gives you one chance
     bioBoard(); put(DORSEY, cls, -0.9, -1.6, 0.35); DORSEY.setFace("neutral"); DORSEY.pose({ ra: [-1.3, -0.4] }); put(YOU, cls, 0.55, 0.0, 0); faceTo(YOU, -0.9, -1.6); YOU.setFace("determined");
     drift(lt / 3.0, v3(0.3, 3.6, 7.4), v3(0.2, 3.55, 6.8), v3(-0.2, 2.9, -0.8), v3(-0.2, 2.9, -0.8), 40); return cls; },
@@ -41,11 +42,11 @@ const SC = {
     put(YOU, cls, 1.0, 0.2, 0); faceTo(YOU, -0.6, -1.6); YOU.setFace(lt > 1.0 ? "angry" : "shock");
     drift(lt / 3.4, v3(0.6, 3.6, 6.4), v3(0.5, 3.55, 5.8), v3(0.1, 2.9, -0.8), v3(0.1, 2.9, -0.8), 40); return cls; },
   som(lt) { // and Brandon? Student of the month.
-    drawBoard(["STUDENT OF THE MONTH", "BRANDON ⭐"], "cork"); put(BRANDON, hall, 0.9, -2.4, -0.2); BRANDON.setFace("grin"); BRANDON.pose(lt > 0.6 ? { ra: [-2.5, 0.3] } : POSES.cross);
-    drift(lt / 2.6, v3(0.2, 3.7, 5.6), v3(0.2, 3.6, 5.0), v3(0.4, 3.2, -3.0), v3(0.4, 3.2, -3.0), 42); return hall; },
+    drawBoard(["STUDENT OF THE MONTH", "BRANDON ⭐"], "cork"); put(BRANDON, hall, 1.55, -2.0, -0.35); BRANDON.setFace("grin"); BRANDON.pose(lt > 0.6 ? { ra: [-2.5, 0.3] } : POSES.cross);
+    drift(lt / 2.6, v3(0.3, 3.7, 7.6), v3(0.3, 3.6, 7.0), v3(0.3, 3.2, -3.0), v3(0.3, 3.2, -3.0), 42); return hall; },
   texts(lt) { put(YOU, room, 0.45, -0.25, 0); sit(YOU, true); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
   choice(lt) { // show the principal your notes... or find out who else Brandon framed? You by your locker, your notes in hand
-    drawBoard([""], "cork"); put(YOU, hall, -0.4, -1.4, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.25, 0.1] }); hold(YOU, "paper", "A+"); uprightProp(YOU); const k = lt / 3.7;
+    drawBoard([""], "cork"); put(YOU, hall, -0.4, -1.4, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.25, 0.1] }); hold(YOU, "paper", "NOTES"); uprightProp(YOU); const k = lt / 3.7;
     cam(v3(-0.3 - k * 0.2, 3.5, 4.8 - k * 0.6), v3(-0.4, 3.0, -1.4), 40); return hall; },
   end(lt) { drawBoard([""], "white"); put(YOU, cls, 0, 1.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     cls.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 2.95); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
