@@ -6,5 +6,5 @@ while true; do
   while read -r id; do [ -z "$id" ] && continue; [ -f "../../social/unspool-ad-$id.mp4" ] || [ -f "$id/FAILED" ] || { next=$id; break; }; done < sheets/queue.txt
   [ -z "$next" ] && { sleep 20; continue; }
   echo "=== $next $(date +%T)" >> sheets/queue.log
-  $PY make.py "$next" >> sheets/queue.log 2>&1 || { echo "FAILED $next" >> sheets/queue.log; touch "$next/FAILED"; }
+  $PY make.py "$next" </dev/null >> sheets/queue.log 2>&1 || { echo "FAILED $next" >> sheets/queue.log; touch "$next/FAILED"; }
 done

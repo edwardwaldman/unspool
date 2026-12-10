@@ -1,4 +1,5 @@
 id: rage-mock-trial
+chose: show him your notes | keep them hidden | WHAT SHOULD | YOU DO?
 title: The Closing Argument
 hook: your partner read YOUR closing argument word for word... and won best attorney 😡 plus a scholarship.
 tags: mock trial, debate, school, storytime
@@ -25,6 +26,7 @@ n: It comes with a scholarship. He's posting about it.
 poll: WHAT DO | YOU DO? | A: Show the judges your drafts | B: Object right now, in front of everyone
 ---
 id: rage-beach-house
+chose: give them the keys | keep the keys | WHAT SHOULD | I DO?
 title: The Beach House
 hook: my friends planned spring break at MY family's beach house... and didn't invite me 😡 they asked my mom for the keys.
 tags: friendship, group chat, spring break, storytime
@@ -49,6 +51,7 @@ n: Now Tori is telling everyone I said I was too busy.
 poll: WHAT DO | I DO? | A: Tell Mom and take the keys back | B: Show up at the beach house
 ---
 id: rage-sick-note
+chose: stay home sick | go in anyway | WHAT SHOULD | CALEB DO?
 title: The Retake
 hook: Caleb had the flu AND a doctor's note... no retake. the teacher's favorite 'forgot'... she got one 😡
 tags: school, teachers, unfair, storytime
@@ -74,6 +77,7 @@ n: Sophie's dad coaches Mr. Barnes's softball team.
 poll: WHAT SHOULD | CALEB DO? | A: Take the note to the principal | B: Call it out in front of the class
 ---
 id: rage-food-fight
+chose: join Ryan's table | eat outside | WHAT SHOULD | DEV DO?
 title: The Food Fight
 hook: Ryan started the food fight and shoved his tray into Dev's hands... Dev got banned from the class trip 😡
 tags: school, cafeteria, unfair, storytime
@@ -98,6 +102,7 @@ n: Ryan posted the whole fight. Laughing.
 poll: WHAT SHOULD | DEV DO? | A: Show the principal Ryan's video | B: Let it go and forget the trip
 ---
 id: rage-viral-trip
+chose: let her film | take the phone | WHAT SHOULD | I DO?
 title: The Video
 hook: my best friend filmed me tripping, it got 2 MILLION views... then she said I staged it for clout 😡
 tags: friendship, social media, viral, storytime

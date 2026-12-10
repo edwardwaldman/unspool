@@ -7,6 +7,27 @@ weigh down on elevenlabs credits"). Every short is one `story.json`; one command
 All the rules in `brand/ads/README.md` apply (stories only, as angry as possible; rule 0 inside the story; rule 4 snap-a-page
 beat; rule 6 one ElevenLabs take per voice, never rebuilt word by word).
 
+## The opener (the owner, 2026-12-09)
+
+Every story opens with the narrator saying **"You guys chose: <direct action, 2-4 words>."** over a ~2 s PREVIOUSLY poll
+card (styled like the end poll, the chosen option ticked, no vote counts; `engine/card.js`). Instagram plans no story whose
+ready entry lacks `"opens_you_chose": true`. Only Speak Now is exempt.
+
+- New shorts: a `chose: <action> | <other option> | <question line 1> | <question line 2>` line in the sheet (`new.py`)
+  makes the opener the first sentence of the narrator's single take and adds `prev` to story.json; the engine shows the
+  card until the story's first line starts. `make.py` refuses to voice a story without it; `check` wants "you guys chose"
+  as the first words of the transcript; `--ship` writes `opens_you_chose`, `opens_you_chose_line`, `previously_poll`.
+- Shorts voiced before the rule: `opener.py` makes ONE extra take of just the opener line in the same narrator voice
+  (the story take is never touched), lays it over the card (rendered over the short's blurred first frame), prepends it
+  to the original cut (`frames/` + `mix.wav`), re-runs loudness (-14 LUFS, true peak about -3), overwrites the mp4s, and
+  checks with scribe_v1 that the opener comes first and the snap line is still there. `sheets/openers.txt` lists them;
+  `run-openers.sh` builds each one that has no opener yet.
+
+```bash
+$PY brand/ads/shorts/opener.py rage-<slug> --action "call him out" --other "let it slide" --q "WHAT SHOULD|YOU DO?"
+$PY brand/ads/shorts/opener.py rage-<slug> --ship     # updates ready/<id>.json (duration, characters, opens_you_chose), commit, push
+```
+
 ## Make one
 
 ```bash

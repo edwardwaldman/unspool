@@ -1,4 +1,5 @@
 id: rage-paris-trip
+chose: save for Paris | spend the money | WHAT SHOULD | ELENA DO?
 title: The Paris Trip
 hook: Elena paid for the Paris trip herself... and the teacher gave her seat to HER NIECE 😡
 tags: school trips, teachers, unfair, storytime
@@ -22,6 +23,7 @@ n: Now Claire is posting from Paris. In Elena's room.
 poll: WHAT SHOULD | ELENA DO? | A: Go to the principal with her receipts | B: Post the receipts online
 ---
 id: rage-hidden-letter
+chose: trust your best friend | check the mail yourself | WHAT SHOULD | YOU DO?
 title: The Letter
 hook: your best friend HID your scholarship letter until the deadline passed... then she got the scholarship 😡
 tags: friendship, college, scholarships, storytime
@@ -45,6 +47,7 @@ n: She hugged you and said, I knew you'd be happy for me.
 poll: WHAT DO | YOU DO? | A: Call the foundation and tell them | B: Show the letter to everyone
 ---
 id: rage-robotics
+chose: code the robot | let the captain code | WHAT SHOULD | I DO?
 title: The Robot
 hook: I coded our robot for 6 months... the captain cut me out of the team photo and took the award 😡
 tags: robotics, coding, team, storytime
@@ -70,6 +73,7 @@ n: Now a tech company wants to interview him. About my code.
 poll: WHAT DO | I DO? | A: Ask him to explain the code on stage | B: Email the company my commits
 ---
 id: rage-copied-resume
+chose: show her my resume | keep it private | WHAT SHOULD | I DO?
 title: The Resume
 hook: my best friend copied MY resume for the same job... and got hired before my interview 😡
 tags: jobs, friendship, resumes, storytime

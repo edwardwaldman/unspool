@@ -86,8 +86,13 @@ def parse(block):
         elif k == "snap": cur = {"who": "n", "snap": True, "text": v}; st["lines"].append(cur)
         elif k == "poll":
             p = [x.strip() for x in v.split("|")]; st["poll"] = {"q": [p[0], p[1]], "a": p[2].removeprefix("A:").strip(), "b": p[3].removeprefix("B:").strip()}
+        elif k == "chose":                         # chose: <action> | <other option> | Q line 1 | Q line 2  (the owner, 2026-12-09: every story opens "You guys chose: <action>.")
+            p = [x.strip() for x in v.split("|")]; cap = lambda x: x[0].upper() + x[1:]
+            st["prev"] = {"q": [p[2], p[3]] if len(p) > 3 else ["WHAT WOULD", "YOU DO?"], "a": cap(p[0]), "b": cap(p[1]), "pick": "a"}
+            st["opener_line"] = f"You guys chose: {p[0].rstrip('.')}."
         elif k == "n" or k in st["cast"]: cur = {"who": k, "text": v}; st["lines"].append(cur)
         else: raise SystemExit(f"unknown key {k!r} in {st.get('id')}")
+    if "prev" in st: st["lines"].insert(0, {"who": "n", "opener": True, "text": st["opener_line"]})
     for L in st["lines"]:
         n = len(L["text"].split())
         for s in L.get("shots", []): assert s.get("w", 0) < n, f"{st['id']}: shot @{s.get('w')} past the end of: {L['text']}"

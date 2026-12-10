@@ -1,4 +1,5 @@
 id: rage-spelling-bee
+chose: enter the bee | skip the bee | WHAT SHOULD | I DO?
 title: The Spelling Bee
 hook: the pronouncer was her MOM... she got 'cat', I got 'pneumonoultramicroscopic' 😡
 tags: spelling bee, competition, school, storytime
@@ -25,6 +26,7 @@ n: Ivy is district champion. Her mom handed her the trophy.
 poll: WHAT DO | I DO? | A: Ask for a re-spell with a new judge | B: Report it to the state bee
 ---
 id: rage-volunteer-hours
+chose: keep volunteering | quit the food bank | WHAT SHOULD | YOU DO?
 title: The Hours
 hook: you did 120 volunteer hours... she logged them under HER name and won $1,000 😡
 tags: volunteering, friendship, awards, storytime
@@ -49,6 +51,7 @@ n: The director asked you to clap louder.
 poll: WHAT DO | YOU DO? | A: Show the director your photos | B: Ask the food bank to check the log
 ---
 id: rage-new-girl-rumor
+chose: sit with Brooke | sit alone | WHAT SHOULD | IMANI DO?
 title: The New Girl
 hook: Imani's been here 3 days and Brooke told the whole school she got EXPELLED 😡 even the teacher believed it.
 tags: new school, rumors, friendship, storytime
@@ -75,6 +78,7 @@ n: She got the top grade. Brooke said she cheated.
 poll: WHAT SHOULD | IMANI DO? | A: Confront Brooke in front of everyone | B: Show Mr. Grant the group chat
 ---
 id: rage-battle-of-bands
+chose: share my song | keep it mine | WHAT SHOULD | I DO?
 title: The Band
 hook: my band kicked me out the night before Battle of the Bands... then played MY song and won 😡
 tags: music, bands, friendship, storytime
@@ -100,6 +104,7 @@ n: Now a label wants to sign them. Over my song.
 poll: WHAT DO | I DO? | A: Post my old voice memo of it | B: Ask a lawyer about the song
 ---
 id: rage-parking-spot
+chose: stay after school | go home early | WHAT SHOULD | HANA DO?
 title: The Parking Spot
 hook: someone painted the principal's parking spot... he blamed Hana and REFUSED to check the camera 😡
 tags: school, principals, unfair, storytime
@@ -126,6 +131,7 @@ n: Ryder just got student of the month.
 poll: WHAT SHOULD | HANA DO? | A: Get the camera footage herself | B: Have her parents go to the school board
 ---
 id: rage-anniversary-gift
+chose: make the book | buy a card | WHAT SHOULD | I DO?
 title: The Gift
 hook: I spent 3 months making my parents' anniversary photo book... my sister signed ONLY her name 😡 and they cried.
 tags: family, siblings, gifts, storytime

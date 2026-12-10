@@ -326,7 +326,9 @@ const drawScreen = (sc, k) => { const { g } = phoneTex.userData; g.textAlign = "
 // ---------- the timeline ----------
 const W = (li, wi) => { const L = LN.find((l) => l.i === li); const w = L.words; return w[Math.max(0, Math.min(w.length - 1, wi < 0 ? w.length + wi : wi))]; };
 const SHOTS = [];
-SPEC.lines.forEach((sl, li) => { const L = LN.find((l) => l.i === li);
+// the opener (the owner, 2026-12-09): line 0 is "You guys chose: <action>." over the PREVIOUSLY card; the story's first shot starts as line 1 does
+const OPEN = SPEC.prev ? LN.find((l) => l.i === 1).start - 0.06 : 0;
+SPEC.lines.forEach((sl, li) => { const L = LN.find((l) => l.i === li); if (sl.opener) return;
   if (sl.snap) { SHOTS.push({ t: li === 0 ? 0 : L.start - 0.08, type: "snap", li, ...(sl.snapshot || {}) }); return; }
   (sl.shots || [{}]).forEach((sh, k) => SHOTS.push({ ...sh, t: li === 0 && k === 0 ? 0 : W(li, sh.w || 0).start - 0.06, li })); });
 SHOTS.push({ t: POLL_T, type: "poll" }); SHOTS.sort((a, b) => a.t - b.t);
@@ -375,7 +377,7 @@ const ov = document.getElementById("ov"), glc = document.getElementById("gl");
 const STROKE = "-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000";
 const norm = (w) => w.toLowerCase().replace(/[^a-z0-9'\-]/g, "").replace(/'s$/, "");
 const KEY = new Set([...(SPEC.key || []).map(norm), ...Object.values(SPEC.cast).map((c) => norm(c.name || "")), "unspool", "picture", "reels", "quizzes", "notes"].filter(Boolean));
-const CHUNKS = []; LN.forEach((L) => { let cur = null; L.words.forEach((w) => { const txt = w.text.toUpperCase();
+const CHUNKS = []; LN.filter((L) => !(SPEC.prev && L.i === 0)).forEach((L) => { let cur = null; L.words.forEach((w) => { const txt = w.text.toUpperCase();
   if (cur && cur.w.length === 1 && !/[.,?!:;—]$/.test(cur.w[0].text) && (cur.w[0].text + txt).length <= 11) cur.w.push(w); else { cur = { w: [w], start: w.start, L }; CHUNKS.push(cur); } }); CHUNKS[CHUNKS.length - 1].lineEnd = L.end; });
 CHUNKS.forEach((c, i) => { c.end = c.lineEnd ? c.lineEnd + 0.15 : Math.min(CHUNKS[i + 1].start, c.w[c.w.length - 1].end + 0.6); });
 const capHtml = (t, sh) => { if (sh.type === "poll") return ""; if (t < CHUNKS[0].start) t = CHUNKS[0].start + 0.1; const c = CHUNKS.find((c, i) => t >= c.start - 0.03 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.03, c.end) : c.end)); if (!c) return "";
@@ -390,6 +392,10 @@ const row = (L, txt, col, k) => `<div style="display:flex;align-items:center;gap
 let LASTSCENE = null;
 
 window.renderAt = (t) => {
+  if (SPEC.prev && t < OPEN) { const sh = SHOTS[0]; resetAll(); phone.removeFromParent(); let scene;     // the PREVIOUSLY card over the first shot, blurred
+    if (sh.type === "snap") scene = snapShot(sh, sh.t, 0); else { const st = stage(sh, 0); (CAM[sh.type] || CAM.two)(sh, 0, st); scene = st.s; }
+    glc.style.filter = "blur(9px) brightness(.4) saturate(.5)"; renderer.render(scene, camera);
+    ov.innerHTML = prevCard(t, OPEN, SPEC.prev) + `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)"></div>`; return; }
   let sh = SHOTS[0]; for (const s of SHOTS) if (t >= s.t) sh = s; const lt = t - sh.t;
   resetAll(); phone.removeFromParent(); let scene;
   if (sh.type === "poll") { const prev = SHOTS[sh.idx - 1]; const plt = Math.min(prev.end - prev.t, 2.5); if (prev.type === "snap") scene = snapShot(prev, prev.end, plt); else { const st = stage(prev, plt); (CAM[prev.type] || CAM.two)(prev, plt, st); scene = st.s; } }

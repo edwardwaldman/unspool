@@ -1,4 +1,5 @@
 id: rage-secret-crush
+chose: tell my best friend | keep it to myself | WHAT SHOULD | I DO?
 title: The Secret
 hook: I told my best friend ONE secret... she announced it at the party, then said I made it up 😡
 tags: friendship, parties, secrets, storytime
@@ -23,6 +24,7 @@ n: Monday, Ella was holding hands with Marcus.
 poll: WHAT DO | I DO? | A: Show everyone her texts | B: Never speak to her again
 ---
 id: rage-tip-jar
+chose: watch the tip jar | tell the manager | WHAT SHOULD | YOU DO?
 title: The Tip Jar
 hook: your coworker emptied the tip jar every night... and told the manager it was YOU 😡 you got fired.
 tags: jobs, work, coworkers, storytime
@@ -49,6 +51,7 @@ n: Then you saw it: a camera, right above the tip jar.
 poll: WHAT DO | YOU DO? | A: Ask the owner for the footage | B: Post about it and tag the cafe
 ---
 id: rage-gaming-account
+chose: lend him your login | change your password | WHAT SHOULD | YOU DO?
 title: The Account
 hook: your little brother SOLD your gaming account you built for 4 years... and your parents said share 😡
 tags: gaming, siblings, family, storytime
@@ -74,6 +77,7 @@ n: Now Leo wants your headphones. Mom says share.
 poll: WHAT DO | YOU DO? | A: Make Leo pay back every dollar | B: Lock your door forever
 ---
 id: rage-babysitting-money
+chose: take the job | turn it down | WHAT SHOULD | ROSA DO?
 title: The Babysitter
 hook: Rosa babysat the neighbors' twins for 10 Saturdays... and they paid her SISTER 😡 her sister kept it.
 tags: family, siblings, jobs, storytime
@@ -98,6 +102,7 @@ n: Now Mrs. Miller wants Gabi every Saturday. Same price.
 poll: WHAT SHOULD | ROSA DO? | A: Tell Mrs. Miller the truth | B: Make Gabi split the money
 ---
 id: rage-red-card
+chose: play the final | sit it out | WHAT SHOULD | I DO?
 title: The Red Card
 hook: the ref's daughter was on the other team... and I got a red card for NOTHING 😡 we lost the final.
 tags: soccer, sports, referees, storytime
@@ -123,6 +128,7 @@ n: They scored twice without me. Final whistle.
 poll: WHAT DO | I DO? | A: Report him to the league | B: Show everyone the replay
 ---
 id: rage-violin-sabotage
+chose: leave it backstage | keep it with him | WHAT SHOULD | THEO DO?
 title: The Recital
 hook: someone loosened every string on Theo's violin right before his solo... the kid who did it got the scholarship 😡
 tags: music, competition, school, storytime

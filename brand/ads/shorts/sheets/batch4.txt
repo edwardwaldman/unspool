@@ -25,6 +25,7 @@ n: Then Jordan copied your answers from across the room.
 poll: WHAT DO | YOU DO? | A: Raise your hand and tell Ms. Park | B: Stop tutoring him forever
 ---
 id: rage-cheer-tryouts
+chose: try out for varsity | skip tryouts | WHAT SHOULD | MILA DO?
 title: The Note
 hook: someone taped a fake 'I QUIT' note to Mila's locker... and the coach gave her spot away 😡
 tags: cheer, sports, high school, storytime
@@ -50,6 +51,7 @@ n: Then she saw Skyler's notebook. Same handwriting.
 poll: WHAT SHOULD | MILA DO? | A: Show Coach the notebook | B: Try out again and beat her
 ---
 id: rage-yearbook
+chose: let Paige edit | edit it yourself | WHAT SHOULD | YOU DO?
 title: The Yearbook
 hook: the yearbook editor gave HERSELF your 'most likely to succeed'... and photoshopped you out 😡
 tags: yearbook, school, friendship, storytime
@@ -73,6 +75,7 @@ n: Paige says it's a typo. Five hundred copies already printed.
 poll: WHAT DO | YOU DO? | A: Post the real vote count | B: Make her reprint all 500
 ---
 id: rage-ai-essay
+chose: write it myself | skip the essay | WHAT SHOULD | I DO?
 title: The AI Essay
 hook: my teacher gave me a ZERO for 'using AI' on an essay I wrote myself... and the kid who DID use it got an A+ 😡
 tags: school, essays, teachers, storytime
@@ -98,6 +101,7 @@ n: Now Mr. Holt wants me to rewrite it. In front of him. While Kyle laughs.
 poll: WHAT DO | I DO? | A: Rewrite it better in front of him | B: Show him Kyle's chat history
 ---
 id: rage-relay-start
+chose: let Tasha start | take first leg | WHAT SHOULD | I DO?
 title: The False Start
 hook: she false-started the relay... then told the coach it was ME 😡 our team got disqualified.
 tags: track, sports, team, storytime
@@ -123,6 +127,7 @@ n: Then my mom sent me her video of the start. It was Tasha.
 poll: WHAT DO | I DO? | A: Show Coach the video at practice | B: Post it to the team chat
 ---
 id: rage-grandpa-watch
+chose: let Cody hold it | keep it yourself | WHAT SHOULD | YOU DO?
 title: The Watch
 hook: Grandpa promised YOU his watch... your cousin got it and sold it online two days later 😡
 tags: family, cousins, grandparents, storytime

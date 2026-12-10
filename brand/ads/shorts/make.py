@@ -45,6 +45,7 @@ def gen_take(D, who, voice, text):
 
 
 def takes(D, st):
+    if not os.path.exists(f"{D}/words-take-n.json"): assert st.get("prev"), f"{st['id']}: no 'chose:' line; every story opens \"You guys chose: <action>.\" (the owner, 2026-12-09)"
     nar = [l["text"] for l in st["lines"] if l["who"] == "n"]
     gen_take(D, "n", st["narrator"], "\n\n".join(nar))
     chars = sorted({l["who"] for l in st["lines"] if l["who"] != "n"})
@@ -116,7 +117,7 @@ def build_vo(D, st):
         s, e = T["bounds"][li], T["bounds"][li + 1]; a0, a1 = T["lines"][li]; ws = T["ws"]
         s = max(s, ws[a0]["start"] - 0.05); e = min(e, ws[a1 - 1]["end"] + 0.08)
         seg = T["fast"][int(s * SR):int(e * SR)].copy(); seg[:fade] *= np.linspace(0, 1, fade); seg[-fade:] *= np.linspace(1, 0, fade)
-        t += L.get("gap", 0.15 if i == 0 else 0.45 if st["lines"][i - 1].get("snap") else (0.22 if L["who"] != st["lines"][i - 1]["who"] else 0.1)); start = t   # a beat after the snap line for "Correct ✓"
+        t += L.get("gap", 0.12 if i == 0 else 0.3 if st["lines"][i - 1].get("opener") else 0.45 if st["lines"][i - 1].get("snap") else (0.22 if L["who"] != st["lines"][i - 1]["who"] else 0.1)); start = t   # a beat after the snap line for "Correct ✓"
         out.append((start, seg))
         tl.append({"i": i, "who": L["who"], "start": round(start, 3), "end": round(start + len(seg) / SR, 3),
                    "words": [{"text": w["text"], "start": round(start + w["start"] - s, 3), "end": round(start + w["end"] - s, 3)} for w in ws[a0:a1]]})
@@ -133,12 +134,12 @@ def build_vo(D, st):
 # ---------------------------------------------------------------- page: the shared engine (symlinks) + spec.js
 def page(D, st):
     W = f"{D}/web"; os.makedirs(W, exist_ok=True)
-    for f in ["index.html", "engine.js", "three", "Archivo-ExtraBold.ttf"]:
+    for f in ["index.html", "engine.js", "card.js", "three", "Archivo-ExtraBold.ttf"]:
         p = f"{W}/{f}"
         if os.path.lexists(p): os.remove(p) if not os.path.isdir(p) or os.path.islink(p) else shutil.rmtree(p)
-        if f in ("index.html", "engine.js"): shutil.copy(f"{HERE}/engine/{f}", p)     # frozen per short: later engine edits never change a finished short
+        if f in ("index.html", "engine.js", "card.js"): shutil.copy(f"{HERE}/engine/{f}", p)     # frozen per short: later engine edits never change a finished short
         else: os.symlink(f"../../engine/{f}", p)
-    spec = {k: st[k] for k in ["cast", "lines", "poll", "set", "subject", "snapper", "key", "boards", "board", "snap_tag", "extra_seed", "poll_hold"] if k in st}
+    spec = {k: st[k] for k in ["cast", "lines", "poll", "set", "subject", "snapper", "key", "boards", "board", "snap_tag", "extra_seed", "poll_hold", "prev"] if k in st}
     open(f"{W}/spec.js", "w").write("window.SPEC = " + json.dumps(spec, ensure_ascii=False) + ";\n")
 
 
@@ -259,6 +260,7 @@ def check(D, sid):
     os.remove(a); res = json.loads(r.stdout); txt = res.get("text", "")
     json.dump({"model": "scribe_v1", "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "file": f"brand/social/unspool-ad-{sid}.mp4", "text": txt}, open(f"{D}/scribe.json", "w"), indent=1)
     low = txt.lower(); ok = all(re.search(p, low) for p in [r"unspool", r"(picture|photo)", r"notes", r"reels", r"quiz"])
+    if json.load(open(f"{D}/story.json")).get("prev"): ok = ok and re.sub(r"[^a-z ]", " ", low).split()[:3] == ["you", "guys", "chose"]   # the opener comes first
     log(f"check: {'PASS' if ok else 'FAIL'}: {txt}")
     if not ok: raise SystemExit(f"scribe check failed for {sid}")
 
@@ -309,6 +311,12 @@ def ship(D, st):
         "ai_generated": True,
         "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
     }
+    if st.get("prev"):                                  # the owner, 2026-12-09: Instagram plans no story without it
+        p = st["prev"]; first = re.sub(r"[^a-z ]", " ", scr.lower()).split()[:3]; assert first == ["you", "guys", "chose"], f"{sid}: the transcript does not open with the opener"
+        entry["opens_you_chose"] = True; entry["opens_you_chose_line"] = st["opener_line"]
+        entry["opens_you_chose_note"] = (f"the first sentence of the narrator's single take, the first words of the final transcript (ElevenLabs scribe_v1, {sid}/scribe.json), over a PREVIOUSLY poll card "
+                                         f"(\"{' '.join(p['q'])}\" A: {p['a']} · B: {p['b']}, A ticked, no vote counts)")
+        entry["previously_poll"] = f"A: {p['a']} · B: {p['b']} · chosen: A"
     os.makedirs(f"{HERE}/ready", exist_ok=True); rj = f"{HERE}/ready/{sid}.json"
     json.dump(entry, open(rj, "w"), indent=2, ensure_ascii=False); open(rj, "a").write("\n")
     git = lambda *a, ok=False: subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, check=not ok)
