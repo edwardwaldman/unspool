@@ -142,4 +142,16 @@ bash brand/ads/tools/encode.sh $D rage-concert-ticket-part-2
 
 ## Checks
 
-CHECKS_TBD
+- `ffprobe`: H.264 720x1280 30 fps, 1734 frames, AAC, 57.80 s (the full-frame copy in `brand/social/full-frame/` the same). Every
+  frame ends in FFD9.
+- Loudness −14.1 LUFS integrated, LRA 2.0 LU, true peak −3.1 dBFS (no clipping).
+- **ElevenLabs scribe_v1** on the final mp4 (`scribe.json`): it opens with "You guys chose post her texts." and says "So every
+  night, you take a picture of your notes and Unspool turns them into reels and quizzes." (says_snap_line true). Lexi's line is
+  heard as "Faking screenshots now? That's so sad."
+- Timing: the group chat is on screen at 2.2 s and your screenshot lands at 2.8 s; the first "But" at 4.48 s.
+- Frames checked at 0, 0.5, 1, 2, 3 s, then every 5 s, plus 4.6, 9, 11, 19.5, 26, 35, 41, 43.5, 52 and 57.5 s (the poll), next to
+  `unspool-ad-the-text-part-5.mp4`. Fixed before the final render: the party screen blanked (no text between heads); Lexi's
+  phone taken out of the laugh and her close-up; the seven-years camera pulled back; the claim shot recomposed so Lexi and Señora
+  Ruiz face the camera; after the first render, the choice camera moved right so the NOTES paper in your hand is not cut off at
+  the frame edge (frames 1495–1678 re-rendered).
+- Votes recounted twice before the takes were made (no change: 0 for A, 0 for B).

@@ -464,7 +464,7 @@ const SC = {
   texts(lt) { put(YOU, room, 0.45, -0.25, 0); sit(YOU, true); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
   choice(lt) { // show Señora Ruiz your notes... or make Lexi present it, in Spanish? You in the hallway, your notes in hand
     drawBoard([""], "cork"); put(YOU, hall, -0.4, -1.4, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.25, 0.1] }); hold(YOU, "paper", "NOTES"); uprightProp(YOU); const k = lt / 4.3;
-    cam(v3(-0.3 - k * 0.2, 3.5, 4.8 - k * 0.6), v3(-0.4, 3.0, -1.4), 40); return hall; },
+    cam(v3(0.1 - k * 0.15, 3.5, 4.8 - k * 0.6), v3(0.0, 3.0, -1.4), 40); return hall; },
   end(lt) { partyOn(false); put(YOU, party, 0, 1.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     party.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 2.95); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
     cam(v3(0, 3.0, 10.6 - lt * 0.3), v3(0, 3.2, 2.0), 40); return party; },
