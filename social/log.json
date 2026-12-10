@@ -16893,7 +16893,35 @@
    "posted_at": "2026-12-10T17:30:00Z",
    "social_id": "7717729061618928910",
    "url": "https://www.tiktok.com/@unspoolccads/video/7717729061618928910",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T23:45:59.774Z",
+     "age_h": 6.3,
+     "metrics": {
+      "views": 160,
+      "watch": 0.0805,
+      "avg_watch_s": 4.92,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 23.4
+     },
+     "score": 0.568,
+     "ratios": {
+      "views": 0.9,
+      "watch": 1.12,
+      "likes": 0.26,
+      "comments": 0.49,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 18 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -17069,7 +17097,27 @@
    "url": "https://youtu.be/3j88tljfXRQ",
    "link_tries": 1,
    "link_tagged_at": "2026-12-10T17:37:39.502Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T23:46:00.925Z",
+     "age_h": 6.8,
+     "metrics": {
+      "views": 1232,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.264,
+     "ratios": {
+      "views": 1.55,
+      "comments": 0.41
+     },
+     "baseline": "rolling: our last 16 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -17246,7 +17294,29 @@
    "posted_at": "2026-12-10T16:00:00Z",
    "social_id": "1511978840831622",
    "url": "https://www.facebook.com/reel/1511978840831622",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T23:46:01.693Z",
+     "age_h": 7.8,
+     "metrics": {
+      "views": 87,
+      "watch": 17.9415,
+      "avg_watch_s": 17.9415,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 73
+     },
+     "score": 0.894,
+     "ratios": {
+      "views": 1.02,
+      "watch": 1.09,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 23 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -17289,7 +17359,29 @@
    "posted_at": "2026-12-10T17:30:00Z",
    "social_id": "1704943897950935",
    "url": "https://www.facebook.com/reel/1704943897950935",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T23:46:03.250Z",
+     "age_h": 6.3,
+     "metrics": {
+      "views": 17,
+      "watch": 10.5474,
+      "avg_watch_s": 10.5474,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 16
+     },
+     "score": 0.412,
+     "ratios": {
+      "views": 0.2,
+      "watch": 0.64,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 23 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -18253,7 +18345,32 @@
    "posted_at": "2026-12-10T16:00:00Z",
    "social_id": "18119599952165872",
    "url": "https://www.instagram.com/reel/DgxiVS5B150/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T23:46:04.013Z",
+     "age_h": 7.8,
+     "metrics": {
+      "views": 1592,
+      "watch": 10.719,
+      "avg_watch_s": 10.719,
+      "likes": 19,
+      "comments": 6,
+      "shares": 1,
+      "saves": 6,
+      "reach": 1281
+     },
+     "score": 0.675,
+     "ratios": {
+      "views": 0.46,
+      "watch": 1.17,
+      "likes": 0.44,
+      "comments": 0.41,
+      "shares": 0.61,
+      "saves": 0.89
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -18296,7 +18413,32 @@
    "posted_at": "2026-12-10T17:00:00Z",
    "social_id": "18137387270509220",
    "url": "https://www.instagram.com/reel/DgxpTV7ueiT/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-10T23:46:04.953Z",
+     "age_h": 6.8,
+     "metrics": {
+      "views": 2781,
+      "watch": 18.368,
+      "avg_watch_s": 18.368,
+      "likes": 55,
+      "comments": 26,
+      "shares": 0,
+      "saves": 7,
+      "reach": 2064
+     },
+     "score": 1.168,
+     "ratios": {
+      "views": 0.81,
+      "watch": 2,
+      "likes": 1.27,
+      "comments": 1.78,
+      "shares": 0,
+      "saves": 1.04
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -18503,9 +18645,13 @@
    "series": "rage-cheer-tryouts",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "mKVghsqiQMVayw3J3pPe",
-   "created_at": "2026-12-10T15:03:46.024Z"
+   "created_at": "2026-12-10T15:03:46.024Z",
+   "posted_at": "2026-12-10T22:00:00Z",
+   "social_id": "17982973359138873",
+   "url": "https://www.instagram.com/reel/DgyLdd0IPzp/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -19458,14 +19604,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-08T18:11:01.572Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-08T18:11:14.109Z",
-   "command": "rank"
-  },
-  {
    "at": "2026-12-08T18:12:46.382Z",
    "command": "reply"
   },
@@ -20255,6 +20393,14 @@
   },
   {
    "at": "2026-12-10T21:37:48.762Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-10T23:45:56.989Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-10T23:45:58.265Z",
    "command": "collect"
   }
  ],
