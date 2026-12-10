@@ -1,0 +1,282 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 292,
+ "made_at": "2026-12-10T00:18:19+00:00",
+ "text": "The librarian just banned Ava for a ripped book.\n\nAva didn't rip it. Chloe did.\n\nShe tore out the answer key so nobody else could study.\n\nSo Ava took a picture of her notes instead, and Unspool turned them into reels and quizzes.\n\nNow Chloe tells everyone Ava's a thief. And they believe her.",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "librarian",
+   "start": 0.28,
+   "end": 0.8
+  },
+  {
+   "text": "just",
+   "start": 0.88,
+   "end": 1.12
+  },
+  {
+   "text": "banned",
+   "start": 1.2,
+   "end": 1.52
+  },
+  {
+   "text": "Ava",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "for",
+   "start": 2.0,
+   "end": 2.08
+  },
+  {
+   "text": "a",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "text": "ripped",
+   "start": 2.32,
+   "end": 2.56
+  },
+  {
+   "text": "book.",
+   "start": 2.72,
+   "end": 3.36
+  },
+  {
+   "text": "Ava",
+   "start": 3.6,
+   "end": 3.84
+  },
+  {
+   "text": "didn't",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "rip",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "text": "it.",
+   "start": 4.4,
+   "end": 4.64
+  },
+  {
+   "text": "Chloe",
+   "start": 4.96,
+   "end": 5.36
+  },
+  {
+   "text": "did.",
+   "start": 5.44,
+   "end": 6.08
+  },
+  {
+   "text": "She",
+   "start": 6.16,
+   "end": 6.24
+  },
+  {
+   "text": "tore",
+   "start": 6.28,
+   "end": 6.48
+  },
+  {
+   "text": "out",
+   "start": 6.52,
+   "end": 6.56
+  },
+  {
+   "text": "the",
+   "start": 6.64,
+   "end": 6.72
+  },
+  {
+   "text": "answer",
+   "start": 6.8,
+   "end": 7.04
+  },
+  {
+   "text": "key",
+   "start": 7.12,
+   "end": 7.36
+  },
+  {
+   "text": "so",
+   "start": 7.48,
+   "end": 7.6
+  },
+  {
+   "text": "nobody",
+   "start": 7.64,
+   "end": 8.0
+  },
+  {
+   "text": "else",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "could",
+   "start": 8.24,
+   "end": 8.4
+  },
+  {
+   "text": "study.",
+   "start": 8.6,
+   "end": 9.28
+  },
+  {
+   "text": "So",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "text": "Ava",
+   "start": 9.84,
+   "end": 10.08
+  },
+  {
+   "text": "took",
+   "start": 10.12,
+   "end": 10.16
+  },
+  {
+   "text": "a",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "picture",
+   "start": 10.44,
+   "end": 10.56
+  },
+  {
+   "text": "of",
+   "start": 10.6,
+   "end": 10.64
+  },
+  {
+   "text": "her",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "notes",
+   "start": 10.92,
+   "end": 11.04
+  },
+  {
+   "text": "instead,",
+   "start": 11.32,
+   "end": 11.76
+  },
+  {
+   "text": "and",
+   "start": 11.88,
+   "end": 12.0
+  },
+  {
+   "text": "Unspool",
+   "start": 12.12,
+   "end": 12.64
+  },
+  {
+   "text": "turned",
+   "start": 12.76,
+   "end": 12.88
+  },
+  {
+   "text": "them",
+   "start": 12.92,
+   "end": 12.96
+  },
+  {
+   "text": "into",
+   "start": 13.04,
+   "end": 13.28
+  },
+  {
+   "text": "reels",
+   "start": 13.32,
+   "end": 13.68
+  },
+  {
+   "text": "and",
+   "start": 13.76,
+   "end": 13.84
+  },
+  {
+   "text": "quizzes.",
+   "start": 13.92,
+   "end": 14.8
+  },
+  {
+   "text": "Now",
+   "start": 14.88,
+   "end": 15.12
+  },
+  {
+   "text": "Chloe",
+   "start": 15.16,
+   "end": 15.44
+  },
+  {
+   "text": "tells",
+   "start": 15.48,
+   "end": 15.76
+  },
+  {
+   "text": "everyone",
+   "start": 15.84,
+   "end": 16.32
+  },
+  {
+   "text": "Ava's",
+   "start": 16.4,
+   "end": 16.64
+  },
+  {
+   "text": "a",
+   "start": 16.72,
+   "end": 16.88
+  },
+  {
+   "text": "thief.",
+   "start": 16.92,
+   "end": 17.733
+  },
+  {
+   "text": "And",
+   "start": 17.787,
+   "end": 17.84
+  },
+  {
+   "text": "they",
+   "start": 17.92,
+   "end": 18.0
+  },
+  {
+   "text": "believe",
+   "start": 18.08,
+   "end": 18.4
+  },
+  {
+   "text": "her.",
+   "start": 18.56,
+   "end": 19.04
+  }
+ ]
+}
