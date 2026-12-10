@@ -35,6 +35,11 @@
  "lines": [
   {
    "who": "n",
+   "opener": true,
+   "text": "You guys chose: try out for varsity."
+  },
+  {
+   "who": "n",
    "text": "Mila made varsity. Then a note appeared on her locker.",
    "shots": [
     {
@@ -183,6 +188,16 @@
  ],
  "tempo": "auto",
  "id": "rage-cheer-tryouts",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "MILA DO?"
+  ],
+  "a": "Try out for varsity",
+  "b": "Skip tryouts",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: try out for varsity.",
  "title": "The Note",
  "hook": "someone taped a fake 'I QUIT' note to Mila's locker... and the coach gave her spot away 😡",
  "tags": [
