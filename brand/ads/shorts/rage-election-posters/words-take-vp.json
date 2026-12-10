@@ -1,0 +1,27 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "vp",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 26,
+ "made_at": "2026-12-10T03:58:44+00:00",
+ "text": "You're disqualified, Maya.",
+ "words": [
+  {
+   "text": "You're",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "disqualified,",
+   "start": 0.4,
+   "end": 1.28
+  },
+  {
+   "text": "Maya.",
+   "start": 1.4,
+   "end": 2.0
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 301,
+ "made_at": "2026-12-10T03:58:43+00:00",
+ "text": "You guys chose: run for president.\n\nMaya's posters were torn down overnight. All forty.\n\nChase told the principal she did it for attention.\n\nShe still had a quiz Friday: she took a picture of her notes. Unspool turned them into reels and quizzes.\n\nThen Maya saw Chase's backpack. Full of torn posters.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "guys",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "chose:",
+   "start": 0.64,
+   "end": 1.36
+  },
+  {
+   "text": "run",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "text": "for",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "text": "president.",
+   "start": 2.24,
+   "end": 2.8
+  },
+  {
+   "text": "Maya's",
+   "start": 3.44,
+   "end": 3.76
+  },
+  {
+   "text": "posters",
+   "start": 3.84,
+   "end": 4.24
+  },
+  {
+   "text": "were",
+   "start": 4.32,
+   "end": 4.48
+  },
+  {
+   "text": "torn",
+   "start": 4.52,
+   "end": 4.8
+  },
+  {
+   "text": "down",
+   "start": 4.88,
+   "end": 5.12
+  },
+  {
+   "text": "overnight.",
+   "start": 5.2,
+   "end": 6.16
+  },
+  {
+   "text": "All",
+   "start": 6.4,
+   "end": 6.64
+  },
+  {
+   "text": "forty.",
+   "start": 6.8,
+   "end": 7.84
+  },
+  {
+   "text": "Chase",
+   "start": 7.92,
+   "end": 8.16
+  },
+  {
+   "text": "told",
+   "start": 8.213,
+   "end": 8.32
+  },
+  {
+   "text": "the",
+   "start": 8.4,
+   "end": 8.48
+  },
+  {
+   "text": "principal",
+   "start": 8.72,
+   "end": 8.96
+  },
+  {
+   "text": "she",
+   "start": 9.04,
+   "end": 9.2
+  },
+  {
+   "text": "did",
+   "start": 9.28,
+   "end": 9.36
+  },
+  {
+   "text": "it",
+   "start": 9.4,
+   "end": 9.44
+  },
+  {
+   "text": "for",
+   "start": 9.52,
+   "end": 9.56
+  },
+  {
+   "text": "attention.",
+   "start": 9.6,
+   "end": 10.72
+  },
+  {
+   "text": "She",
+   "start": 10.8,
+   "end": 10.88
+  },
+  {
+   "text": "still",
+   "start": 10.96,
+   "end": 11.12
+  },
+  {
+   "text": "had",
+   "start": 11.2,
+   "end": 11.28
+  },
+  {
+   "text": "a",
+   "start": 11.32,
+   "end": 11.36
+  },
+  {
+   "text": "quiz",
+   "start": 11.44,
+   "end": 11.68
+  },
+  {
+   "text": "Friday:",
+   "start": 11.92,
+   "end": 12.48
+  },
+  {
+   "text": "she",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "took",
+   "start": 12.68,
+   "end": 12.72
+  },
+  {
+   "text": "a",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "picture",
+   "start": 13.04,
+   "end": 13.2
+  },
+  {
+   "text": "of",
+   "start": 13.24,
+   "end": 13.28
+  },
+  {
+   "text": "her",
+   "start": 13.36,
+   "end": 13.44
+  },
+  {
+   "text": "notes.",
+   "start": 13.52,
+   "end": 14.32
+  },
+  {
+   "text": "Unspool",
+   "start": 14.44,
+   "end": 14.88
+  },
+  {
+   "text": "turned",
+   "start": 14.96,
+   "end": 15.12
+  },
+  {
+   "text": "them",
+   "start": 15.16,
+   "end": 15.2
+  },
+  {
+   "text": "into",
+   "start": 15.28,
+   "end": 15.52
+  },
+  {
+   "text": "reels",
+   "start": 15.6,
+   "end": 15.92
+  },
+  {
+   "text": "and",
+   "start": 16.0,
+   "end": 16.16
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.2,
+   "end": 17.2
+  },
+  {
+   "text": "Then",
+   "start": 17.4,
+   "end": 17.6
+  },
+  {
+   "text": "Maya",
+   "start": 17.84,
+   "end": 18.08
+  },
+  {
+   "text": "saw",
+   "start": 18.16,
+   "end": 18.32
+  },
+  {
+   "text": "Chase's",
+   "start": 18.4,
+   "end": 18.8
+  },
+  {
+   "text": "backpack.",
+   "start": 18.96,
+   "end": 19.84
+  },
+  {
+   "text": "Full",
+   "start": 19.92,
+   "end": 20.24
+  },
+  {
+   "text": "of",
+   "start": 20.32,
+   "end": 20.48
+  },
+  {
+   "text": "torn",
+   "start": 20.56,
+   "end": 20.72
+  },
+  {
+   "text": "posters.",
+   "start": 20.8,
+   "end": 21.76
+  }
+ ]
+}
