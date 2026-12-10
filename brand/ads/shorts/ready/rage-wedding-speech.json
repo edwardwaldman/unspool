@@ -1,0 +1,33 @@
+{
+  "id": "rage-wedding-speech",
+  "file": "brand/social/unspool-ad-rage-wedding-speech.mp4",
+  "family": "rage-wedding-speech",
+  "title": "The Speech",
+  "duration_s": 21.2,
+  "size": "720x1280",
+  "caption_short_form": "my cousin read MY maid of honor speech word for word... then said I copied HER 😡 A: Say it anyway, word for word · B: Show everyone my notes history. comment A or B 👇",
+  "caption_instagram": "my cousin read MY maid of honor speech word for word... then said I copied HER 😡 A: Say it anyway, word for word · B: Show everyone my notes history. comment A or B 👇 take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
+  "eligible": true,
+  "format": "story-series",
+  "format_why": "rage short (the owner, 2026-12-09: Instagram is stories only, as angry as possible; posts every 20 min, always different, shorter but more intense): a cold open on the most enraging moment, a twist every ~1.5-2 s, Unspool inside the story, an unresolved A/B poll",
+  "series": "rage-wedding-speech",
+  "series_part": 1,
+  "poll": "A: Say it anyway, word for word · B: Show everyone my notes history",
+  "voice": "narrated",
+  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-wedding-speech: one narrator take (Laura, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit",
+  "says_snap_line": true,
+  "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1, rage-wedding-speech/scribe.json): \"I took a picture of my notes and Unspool turned them into reels and quizzes.\", said inside the story, with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen over the snap-a-page beat (viewfinder, shutter flash, reels, a quiz answered right)",
+  "topic_tags": [
+    "family",
+    "wedding",
+    "cousins",
+    "storytime"
+  ],
+  "topic_tags_why": "the story's setting and conflict",
+  "elevenlabs_characters": 303,
+  "elevenlabs_characters_why": "one take of the 303-character narrator script; no other takes were made",
+  "voice_engine": "elevenlabs",
+  "voice_engine_why": "voice made with ElevenLabs (voice-take*.mp3 in brand/ads/shorts/rage-wedding-speech)",
+  "ai_generated": true,
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+}
