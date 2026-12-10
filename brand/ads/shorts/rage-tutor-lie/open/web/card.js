@@ -11,7 +11,7 @@
   window.prevCard = (t, end, P) => {
     const out = clamp((t - (end - 0.16)) / 0.16), pulse = Math.sin(Math.PI * clamp((t - 0.45) / 0.35)), lab = clamp((t - 0.35) / 0.2);
     const q = P.q || ["WHAT WOULD", "YOU DO?"], pick = (P.pick || "a").toLowerCase();
-    let h = `<div style="position:absolute;inset:0;background:rgba(8,10,16,.55)"></div>`;
+    let h = `<div style="position:absolute;inset:0;background:rgba(8,10,16,.18)"></div>`;
     h += `<div style="position:absolute;inset:0;opacity:${1 - out};transform:scale(${1 + 0.08 * out})">`;
     h += `<div style="position:absolute;left:0;right:0;top:118px;text-align:center"><span style="display:inline-block;background:#1b1f3a;color:#fff;font:800 38px/1.2 Arc;padding:8px 22px;border-radius:12px;border:3px solid #fff;letter-spacing:2px">⏪ PREVIOUSLY</span></div>`;
     h += `<div style="position:absolute;left:50px;right:50px;top:228px;text-align:center"><div style="color:#fff;font:800 70px/1.06 Arc;${STROKE}">${q[0]}</div><div style="color:#ffd23f;font:800 80px/1.1 Arc;${STROKE}">${q[1]}</div></div>`;
