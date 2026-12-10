@@ -1,0 +1,47 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 36,
+ "made_at": "2026-12-10T01:32:34+00:00",
+ "text": "You guys chose: lend Chloe the book.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "guys",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "chose:",
+   "start": 0.64,
+   "end": 1.36
+  },
+  {
+   "text": "lend",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "Chloe",
+   "start": 2.0,
+   "end": 2.32
+  },
+  {
+   "text": "the",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "text": "book.",
+   "start": 2.48,
+   "end": 3.12
+  }
+ ]
+}

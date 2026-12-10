@@ -3,7 +3,7 @@
   "file": "brand/social/unspool-ad-rage-library-ban.mp4",
   "family": "rage-library-ban",
   "title": "The Ripped Book",
-  "duration_s": 20.49,
+  "duration_s": 23.23,
   "size": "720x1280",
   "caption_short_form": "Chloe ripped the answers out of the library book... and Ava got BANNED for it 😡 A: Make Chloe empty her bag · B: Let it go and ace the test. comment A or B 👇",
   "caption_instagram": "Chloe ripped the answers out of the library book... and Ava got BANNED for it 😡 A: Make Chloe empty her bag · B: Let it go and ace the test. comment A or B 👇 take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
@@ -14,7 +14,7 @@
   "series_part": 1,
   "poll": "A: Make Chloe empty her bag · B: Let it go and ace the test",
   "voice": "narrated",
-  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-library-ban: one narrator take (Jessica, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit",
+  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-library-ban: one narrator take (Jessica, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit; the opener \"You guys chose: lend Chloe the book.\" is one separate take in the same voice (Jessica, voice-take-open.mp3), laid before the story take, which was not regenerated",
   "says_snap_line": true,
   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1, rage-library-ban/scribe.json): \"So, Ava took a picture of her notes instead, and Unspool turned them into reels and quizzes.\", said inside the story, with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen over the snap-a-page beat (viewfinder, shutter flash, reels, a quiz answered right)",
   "topic_tags": [
@@ -24,10 +24,14 @@
     "storytime"
   ],
   "topic_tags_why": "the story's setting and conflict",
-  "elevenlabs_characters": 292,
-  "elevenlabs_characters_why": "one take of the 292-character narrator script; no other takes were made",
+  "elevenlabs_characters": 328,
+  "elevenlabs_characters_why": "one take of the 292-character narrator script, and one take of the 36-character opener line in the same narrator voice; no other takes were made",
   "voice_engine": "elevenlabs",
   "voice_engine_why": "voice made with ElevenLabs (voice-take*.mp3 in brand/ads/shorts/rage-library-ban)",
   "ai_generated": true,
-  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+  "opens_you_chose": true,
+  "opens_you_chose_line": "You guys chose: lend Chloe the book.",
+  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-library-ban/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD AVA DO?\" A: Lend Chloe the book · B: Keep the book, A ticked, no vote counts)",
+  "previously_poll": "A: Lend Chloe the book · B: Keep the book · chosen: A"
 }
