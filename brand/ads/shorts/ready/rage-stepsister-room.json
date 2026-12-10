@@ -3,7 +3,7 @@
   "file": "brand/social/unspool-ad-rage-stepsister-room.mp4",
   "family": "rage-stepsister-room",
   "title": "The Room",
-  "duration_s": 19.56,
+  "duration_s": 21.67,
   "size": "720x1280",
   "caption_short_form": "you came home from camp and your parents gave YOUR room to your new stepsister 😡 your stuff is in the garage. A: Take your room back tonight · B: Move in with Dad. comment A or B 👇",
   "caption_instagram": "you came home from camp and your parents gave YOUR room to your new stepsister 😡 your stuff is in the garage. A: Take your room back tonight · B: Move in with Dad. comment A or B 👇 take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
@@ -14,7 +14,7 @@
   "series_part": 1,
   "poll": "A: Take your room back tonight · B: Move in with Dad",
   "voice": "narrated",
-  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-stepsister-room: one narrator take (Teke, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit",
+  "voice_why": "ElevenLabs voiceover in brand/ads/shorts/rage-stepsister-room: one narrator take (Teke, eleven_v4, voice-take-n.mp3); pauses shortened inside silence, the narrator 1.08x with pitch kept, no word-by-word edit; the opener \"You guys chose: go to camp.\" is one separate take in the same voice (Teke, voice-take-open.mp3), laid before the story take, which was not regenerated",
   "says_snap_line": true,
   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1, rage-stepsister-room/scribe.json): \"Out in the garage, you took a picture of your notes, and Unspool turned them into reels and quizzes.\", said inside the story, with \"unspool.cc\" in a lime chip and \"take a picture → reels + quizzes\" on screen over the snap-a-page beat (viewfinder, shutter flash, reels, a quiz answered right)",
   "topic_tags": [
@@ -24,10 +24,14 @@
     "storytime"
   ],
   "topic_tags_why": "the story's setting and conflict",
-  "elevenlabs_characters": 307,
-  "elevenlabs_characters_why": "one take of the 307-character narrator script; no other takes were made",
+  "elevenlabs_characters": 334,
+  "elevenlabs_characters_why": "one take of the 307-character narrator script, and one take of the 27-character opener line in the same narrator voice; no other takes were made",
   "voice_engine": "elevenlabs",
   "voice_engine_why": "voice made with ElevenLabs (voice-take*.mp3 in brand/ads/shorts/rage-stepsister-room)",
   "ai_generated": true,
-  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation."
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs) and AI-built 3D animation: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio (social/research/2026-12-07-next-upload.md). No AI video or image generation.",
+  "opens_you_chose": true,
+  "opens_you_chose_line": "You guys chose: go to camp.",
+  "opens_you_chose_note": "the narrator's first words, checked in the final transcript (ElevenLabs scribe_v1, rage-stepsister-room/scribe.json), over a PREVIOUSLY poll card (\"WHAT SHOULD YOU DO?\" A: Go to camp · B: Stay home, A ticked, no vote counts)",
+  "previously_poll": "A: Go to camp · B: Stay home · chosen: A"
 }

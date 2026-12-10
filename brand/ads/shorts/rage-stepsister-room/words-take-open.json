@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 27,
+ "made_at": "2026-12-10T01:44:11+00:00",
+ "text": "You guys chose: go to camp.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24
+  },
+  {
+   "text": "go",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "to",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "camp.",
+   "start": 1.84,
+   "end": 2.56
+  }
+ ]
+}
