@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "jay",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 28,
+ "made_at": "2026-12-10T05:37:49+00:00",
+ "text": "Bro, I've had these forever.",
+ "words": [
+  {
+   "text": "Bro,",
+   "start": 0.0,
+   "end": 0.72
+  },
+  {
+   "text": "I've",
+   "start": 0.76,
+   "end": 0.96
+  },
+  {
+   "text": "had",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "text": "these",
+   "start": 1.24,
+   "end": 1.36
+  },
+  {
+   "text": "forever.",
+   "start": 1.56,
+   "end": 2.4
+  }
+ ]
+}
