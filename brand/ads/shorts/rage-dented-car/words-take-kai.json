@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "kai",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 24,
+ "made_at": "2026-12-10T04:47:39+00:00",
+ "text": "She was driving, not me.",
+ "words": [
+  {
+   "text": "She",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "was",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "text": "driving,",
+   "start": 0.48,
+   "end": 1.12
+  },
+  {
+   "text": "not",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "text": "me.",
+   "start": 1.44,
+   "end": 2.0
+  }
+ ]
+}
