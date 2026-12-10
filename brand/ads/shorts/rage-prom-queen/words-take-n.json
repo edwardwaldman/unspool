@@ -1,0 +1,272 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 288,
+ "made_at": "2026-12-09T23:56:49+00:00",
+ "text": "My best friend just won prom queen.\n\nShe counted the votes herself.\n\nThe real count: two hundred twelve for me. Forty-one for her.\n\nWhile she campaigned, I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nThe principal saw the count. He let her keep the crown.",
+ "words": [
+  {
+   "text": "My",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "best",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "friend",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "text": "just",
+   "start": 1.2,
+   "end": 1.44
+  },
+  {
+   "text": "won",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "prom",
+   "start": 1.76,
+   "end": 2.08
+  },
+  {
+   "text": "queen.",
+   "start": 2.16,
+   "end": 2.56
+  },
+  {
+   "text": "She",
+   "start": 2.88,
+   "end": 3.04
+  },
+  {
+   "text": "counted",
+   "start": 3.16,
+   "end": 3.36
+  },
+  {
+   "text": "the",
+   "start": 3.4,
+   "end": 3.44
+  },
+  {
+   "text": "votes",
+   "start": 3.56,
+   "end": 3.68
+  },
+  {
+   "text": "herself.",
+   "start": 3.72,
+   "end": 4.6
+  },
+  {
+   "text": "The",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "text": "real",
+   "start": 4.96,
+   "end": 5.12
+  },
+  {
+   "text": "count:",
+   "start": 5.2,
+   "end": 5.92
+  },
+  {
+   "text": "two",
+   "start": 6.0,
+   "end": 6.08
+  },
+  {
+   "text": "hundred",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "twelve",
+   "start": 6.48,
+   "end": 6.72
+  },
+  {
+   "text": "for",
+   "start": 6.8,
+   "end": 6.96
+  },
+  {
+   "text": "me.",
+   "start": 7.12,
+   "end": 7.6
+  },
+  {
+   "text": "Forty-one",
+   "start": 7.72,
+   "end": 8.24
+  },
+  {
+   "text": "for",
+   "start": 8.32,
+   "end": 8.4
+  },
+  {
+   "text": "her.",
+   "start": 8.48,
+   "end": 9.0
+  },
+  {
+   "text": "While",
+   "start": 9.2,
+   "end": 9.36
+  },
+  {
+   "text": "she",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "text": "campaigned,",
+   "start": 9.707,
+   "end": 10.4
+  },
+  {
+   "text": "I",
+   "start": 10.48,
+   "end": 10.56
+  },
+  {
+   "text": "took",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "text": "a",
+   "start": 10.773,
+   "end": 10.827
+  },
+  {
+   "text": "picture",
+   "start": 10.88,
+   "end": 11.12
+  },
+  {
+   "text": "of",
+   "start": 11.2,
+   "end": 11.28
+  },
+  {
+   "text": "my",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "notes,",
+   "start": 11.64,
+   "end": 12.0
+  },
+  {
+   "text": "and",
+   "start": 12.08,
+   "end": 12.16
+  },
+  {
+   "text": "Unspool",
+   "start": 12.24,
+   "end": 12.8
+  },
+  {
+   "text": "turned",
+   "start": 12.92,
+   "end": 13.04
+  },
+  {
+   "text": "them",
+   "start": 13.08,
+   "end": 13.12
+  },
+  {
+   "text": "into",
+   "start": 13.2,
+   "end": 13.36
+  },
+  {
+   "text": "reels",
+   "start": 13.44,
+   "end": 13.84
+  },
+  {
+   "text": "and",
+   "start": 13.92,
+   "end": 14.0
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.08,
+   "end": 14.96
+  },
+  {
+   "text": "The",
+   "start": 15.04,
+   "end": 15.12
+  },
+  {
+   "text": "principal",
+   "start": 15.36,
+   "end": 15.6
+  },
+  {
+   "text": "saw",
+   "start": 15.76,
+   "end": 15.92
+  },
+  {
+   "text": "the",
+   "start": 15.96,
+   "end": 16.0
+  },
+  {
+   "text": "count.",
+   "start": 16.08,
+   "end": 16.88
+  },
+  {
+   "text": "He",
+   "start": 16.96,
+   "end": 17.04
+  },
+  {
+   "text": "let",
+   "start": 17.12,
+   "end": 17.2
+  },
+  {
+   "text": "her",
+   "start": 17.28,
+   "end": 17.36
+  },
+  {
+   "text": "keep",
+   "start": 17.44,
+   "end": 17.52
+  },
+  {
+   "text": "the",
+   "start": 17.56,
+   "end": 17.6
+  },
+  {
+   "text": "crown.",
+   "start": 17.68,
+   "end": 18.4
+  }
+ ]
+}
