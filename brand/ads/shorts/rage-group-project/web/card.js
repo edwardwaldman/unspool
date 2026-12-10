@@ -16,7 +16,7 @@
     h += `<div style="position:absolute;left:0;right:0;top:96px;text-align:center"><span style="display:inline-block;background:#1b1f3a;color:#fff;font:800 38px/1.2 Arc;padding:8px 22px;border-radius:12px;border:3px solid #fff;letter-spacing:2px">⏪ PREVIOUSLY</span></div>`;
     h += `<div style="position:absolute;left:50px;right:50px;top:178px;text-align:center"><div style="color:#fff;font:800 64px/1.06 Arc;${STROKE}">${q[0]}</div><div style="color:#ffd23f;font:800 72px/1.1 Arc;${STROKE}">${q[1]}</div></div>`;
     h += `<div style="position:absolute;left:60px;right:60px;top:370px">${row("A", P.a, "#e6402e", pick === "a", pulse)}${row("B", P.b, "#2f6fd6", pick === "b", pulse)}</div>`;
-    h += `<div style="position:absolute;left:0;right:0;top:612px;text-align:center;color:#fff;font:800 58px Arc;${STROKE};opacity:${lab};transform:scale(${0.7 + 0.3 * outBack(lab)})">YOU GUYS CHOSE <span style="color:#b6f24a">${pick.toUpperCase()}</span></div>`;
+    h += `<div style="position:absolute;left:0;right:0;top:676px;text-align:center;color:#fff;font:800 58px Arc;${STROKE};opacity:${lab};transform:scale(${0.7 + 0.3 * outBack(lab)})">YOU GUYS CHOSE <span style="color:#b6f24a">${pick.toUpperCase()}</span></div>`;
     return h + `</div>`;
   };
 })();
