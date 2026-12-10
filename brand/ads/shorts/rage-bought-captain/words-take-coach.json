@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "coach",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T04:27:14+00:00",
+ "text": "Leadership comes in many forms.",
+ "words": [
+  {
+   "text": "Leadership",
+   "start": 0.0,
+   "end": 0.56
+  },
+  {
+   "text": "comes",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "text": "in",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "text": "many",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "text": "forms.",
+   "start": 1.6,
+   "end": 2.56
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 300,
+ "made_at": "2026-12-10T04:27:14+00:00",
+ "text": "You guys chose: try out for captain.\n\nI led the team all season. Then Tanner's dad bought new uniforms.\n\nCoach made Tanner captain the same day.\n\nI studied on the bench: I took a picture of my notes. Unspool turned them into reels and quizzes.\n\nFirst game, Tanner didn't know the plays. He blamed me.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "try",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "text": "out",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "text": "for",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "captain.",
+   "start": 1.92,
+   "end": 2.6
+  },
+  {
+   "text": "I",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "led",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "the",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "team",
+   "start": 3.4,
+   "end": 3.6
+  },
+  {
+   "text": "all",
+   "start": 3.72,
+   "end": 3.84
+  },
+  {
+   "text": "season.",
+   "start": 4.0,
+   "end": 4.68
+  },
+  {
+   "text": "Then",
+   "start": 4.88,
+   "end": 5.12
+  },
+  {
+   "text": "Tanner's",
+   "start": 5.36,
+   "end": 5.76
+  },
+  {
+   "text": "dad",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "bought",
+   "start": 6.12,
+   "end": 6.24
+  },
+  {
+   "text": "new",
+   "start": 6.32,
+   "end": 6.48
+  },
+  {
+   "text": "uniforms.",
+   "start": 6.56,
+   "end": 7.4
+  },
+  {
+   "text": "Coach",
+   "start": 7.6,
+   "end": 7.92
+  },
+  {
+   "text": "made",
+   "start": 8.0,
+   "end": 8.08
+  },
+  {
+   "text": "Tanner",
+   "start": 8.16,
+   "end": 8.4
+  },
+  {
+   "text": "captain",
+   "start": 8.48,
+   "end": 8.88
+  },
+  {
+   "text": "the",
+   "start": 8.96,
+   "end": 9.12
+  },
+  {
+   "text": "same",
+   "start": 9.28,
+   "end": 9.52
+  },
+  {
+   "text": "day.",
+   "start": 9.68,
+   "end": 10.0
+  },
+  {
+   "text": "I",
+   "start": 10.4,
+   "end": 10.56
+  },
+  {
+   "text": "studied",
+   "start": 10.68,
+   "end": 10.88
+  },
+  {
+   "text": "on",
+   "start": 10.96,
+   "end": 11.04
+  },
+  {
+   "text": "the",
+   "start": 11.08,
+   "end": 11.12
+  },
+  {
+   "text": "bench:",
+   "start": 11.2,
+   "end": 12.0
+  },
+  {
+   "text": "I",
+   "start": 12.08,
+   "end": 12.16
+  },
+  {
+   "text": "took",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "a",
+   "start": 12.373,
+   "end": 12.427
+  },
+  {
+   "text": "picture",
+   "start": 12.48,
+   "end": 12.72
+  },
+  {
+   "text": "of",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "my",
+   "start": 12.96,
+   "end": 13.04
+  },
+  {
+   "text": "notes.",
+   "start": 13.12,
+   "end": 13.72
+  },
+  {
+   "text": "Unspool",
+   "start": 13.92,
+   "end": 14.56
+  },
+  {
+   "text": "turned",
+   "start": 14.64,
+   "end": 14.88
+  },
+  {
+   "text": "them",
+   "start": 14.92,
+   "end": 14.96
+  },
+  {
+   "text": "into",
+   "start": 15.04,
+   "end": 15.28
+  },
+  {
+   "text": "reels",
+   "start": 15.36,
+   "end": 15.68
+  },
+  {
+   "text": "and",
+   "start": 15.76,
+   "end": 15.84
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.0,
+   "end": 16.68
+  },
+  {
+   "text": "First",
+   "start": 16.88,
+   "end": 17.12
+  },
+  {
+   "text": "game,",
+   "start": 17.2,
+   "end": 17.68
+  },
+  {
+   "text": "Tanner",
+   "start": 17.76,
+   "end": 18.08
+  },
+  {
+   "text": "didn't",
+   "start": 18.16,
+   "end": 18.32
+  },
+  {
+   "text": "know",
+   "start": 18.36,
+   "end": 18.4
+  },
+  {
+   "text": "the",
+   "start": 18.48,
+   "end": 18.56
+  },
+  {
+   "text": "plays.",
+   "start": 18.64,
+   "end": 19.28
+  },
+  {
+   "text": "He",
+   "start": 19.44,
+   "end": 19.6
+  },
+  {
+   "text": "blamed",
+   "start": 19.64,
+   "end": 19.92
+  },
+  {
+   "text": "me.",
+   "start": 20.0,
+   "end": 20.56
+  }
+ ]
+}
