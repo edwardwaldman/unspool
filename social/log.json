@@ -593,7 +593,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "i6VgMNCqAKvojHzznW5N"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
@@ -11295,6 +11297,45 @@
    "status": "scheduled",
    "ayrshare_id": "MZyfEAdgf0eAEpjD5HpX",
    "created_at": "2026-12-09T23:01:37.858Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "20:00",
+   "scheduled_for": "2026-12-10T01:00:00Z",
+   "video": "rage-science-fair",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/fe2b6109ef344e320aabde3df8d466e5833721e2/brand/social/unspool-ad-rage-science-fair.mp4",
+   "caption": "he peeled MY name off MY project... and won first place with it 😡 the judges laughed at me. A: Grab the mic and expose him · B: Report it to the principal. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #science fair #chemistry #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "science fair",
+    "chemistry",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-science-fair",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "i6VgMNCqAKvojHzznW5N",
+   "created_at": "2026-12-10T00:00:39.525Z"
   }
  ],
  "comments": {
@@ -11911,10 +11952,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T08:16:11.861Z",
-   "command": "backfill"
-  },
   {
    "at": "2026-12-06T08:16:31.476Z",
    "command": "rank"
@@ -12709,6 +12746,10 @@
   },
   {
    "at": "2026-12-09T23:01:27.402Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T00:00:37.453Z",
    "command": "plan"
   }
  ],
