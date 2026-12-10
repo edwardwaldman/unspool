@@ -771,7 +771,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "FcuHdMKUpnJceTT0p3Vq"
+     "instagram": "6SHpuHH8xSVOAMrqEUmc"
     },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
@@ -13038,9 +13038,11 @@
    "series": "rage-wedding-speech",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "FcuHdMKUpnJceTT0p3Vq",
-   "created_at": "2026-12-10T01:39:52.550Z"
+   "created_at": "2026-12-10T01:39:52.550Z",
+   "deleted_at": "2026-12-10T03:05:04.080Z",
+   "deleted_why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   },
   {
    "plan_date": "2026-12-09",
@@ -13316,6 +13318,45 @@
    "status": "scheduled",
    "ayrshare_id": "Q9fYOj94VM1EVm9hcanv",
    "created_at": "2026-12-10T03:04:09.828Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "08:20",
+   "scheduled_for": "2026-12-10T13:20:00Z",
+   "video": "rage-wedding-speech",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/945fb7fcd69340b18ac97a13bbee96cf40450321/brand/social/unspool-ad-rage-wedding-speech.mp4",
+   "caption": "my cousin read MY maid of honor speech word for word... then said I copied HER 😡 A: Say it anyway, word for word · B: Show everyone my notes history. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #wedding #cousins #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "wedding",
+    "cousins",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "08:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-wedding-speech",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "6SHpuHH8xSVOAMrqEUmc",
+   "created_at": "2026-12-10T03:05:05.769Z"
   }
  ],
  "comments": {
@@ -13932,14 +13973,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T15:07:02.962Z",
-   "command": "refile"
-  },
-  {
-   "at": "2026-12-06T15:11:36.840Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-06T15:21:57.306Z",
    "command": "refile"
@@ -14730,6 +14763,14 @@
   },
   {
    "at": "2026-12-10T03:04:03.932Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T03:05:03.612Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-10T03:05:04.369Z",
    "command": "plan"
   }
  ],
@@ -16794,6 +16835,12 @@
    "at": "2026-12-10T03:04:03.324Z",
    "kind": "post",
    "decision": "cancelled instagram rage-planted-phone at 2026-12-10T13:00:00Z",
+   "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
+  },
+  {
+   "at": "2026-12-10T03:05:04.080Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-wedding-speech at 2026-12-10T13:20:00Z",
    "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
   }
  ],
