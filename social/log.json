@@ -74,7 +74,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 50,
+    "per_day": 2,
     "default_slots": [
      "07:00",
      "07:20",
@@ -158,7 +158,15 @@
     "min_gap_minutes": 20,
     "volume_why": "owner 2026-12-09 6:40 pm ET: \"Post the stories 3 times an hour ... constant posting and recheck every 2 hours to see if we are spam blocked\". Instagram allows 50 API posts per rolling 24 h, so 3 an hour runs 07:00-23:20 ET (50 slots); every post a different, never-posted story (no reposts).",
     "stop_all_on_one_trip": true,
-    "stop_all_why": "owner 2026-12-09: \"If one reel trips the spam stop all\": one Instagram post held back at 6 h (10 views or fewer) or rejected stops all Instagram posting and cancels every scheduled Instagram post, until the owner lifts it"
+    "stop_all_why": "owner 2026-12-09: \"If one reel trips the spam stop all\": one Instagram post held back at 6 h (10 views or fewer) or rejected stops all Instagram posting and cancels every scheduled Instagram post, until the owner lifts it",
+    "spam_guard_at": "2026-12-10T00:01:48.698Z",
+    "spam_guard_until": "2026-12-13T00:01:48.698Z",
+    "paused": {
+     "until": null,
+     "stop_all": true,
+     "at": "2026-12-10T00:01:48.698Z",
+     "why": "one-strike spam stop: 1 post(s) rejected in the last 24 h (speak-now-part-1)"
+    }
    },
    "youtube": {
     "enabled": true,
@@ -11995,10 +12003,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-06T08:17:22.859Z",
-   "command": "report"
-  },
-  {
    "at": "2026-12-06T08:45:50.635Z",
    "command": "status"
   },
@@ -12792,6 +12796,10 @@
   },
   {
    "at": "2026-12-10T00:01:20.589Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T00:01:48.682Z",
    "command": "plan"
   }
  ],
@@ -14684,6 +14692,14 @@
    "kind": "post",
    "decision": "cancelled instagram speak-now-part-1 at 2026-12-11T02:30:00Z",
    "why": "owner 2026-12-09 \"Make the sound effect a little lower and start with the cheating scene\": re-cut, re-scheduled at the same time"
+  },
+  {
+   "at": "2026-12-10T00:01:48.698Z",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "SPAM STOP: instagram paused and every scheduled instagram post cancelled, until the owner lifts it",
+   "why": "1 post(s) rejected in the last 24 h (speak-now-part-1); owner 2026-12-09: \"If one reel trips the spam stop all\"",
+   "needs_owner": true
   }
  ],
  "breakouts": [
