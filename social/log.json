@@ -635,7 +635,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "vHiS0f0STSYMb5Zwxr0b"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -643,7 +645,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "48YW7vnxrglKGWqjJdFp"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -651,7 +655,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "O2iFVWKJDbDH1M269HCN"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -659,7 +665,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "gruN5sthesz69MLBhKR3"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -667,7 +675,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "DQs8KMD9w8soreHtVYTt"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
@@ -11610,6 +11620,201 @@
    "status": "scheduled",
    "ayrshare_id": "eyPJLM6NHbTucwCcSvAx",
    "created_at": "2026-12-10T00:09:08.555Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "22:00",
+   "scheduled_for": "2026-12-10T03:00:00Z",
+   "video": "rage-fake-screenshot",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/71a12c8754bcb1848d8d25cbb3996cb8e15db9e1/brand/social/unspool-ad-rage-fake-screenshot.mp4",
+   "caption": "she faked a screenshot and sent it to the WHOLE grade 😡 now nobody sits with Zoe. A: Post the proof to the whole grade · B: Take it to the principal. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #group chat #school #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "group chat",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-fake-screenshot",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "vHiS0f0STSYMb5Zwxr0b",
+   "created_at": "2026-12-10T00:41:22.411Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "22:20",
+   "scheduled_for": "2026-12-10T03:20:00Z",
+   "video": "rage-library-ban",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/35d2f4fa03bcf2a1c3abb42e09663788e66ac001/brand/social/unspool-ad-rage-library-ban.mp4",
+   "caption": "Chloe ripped the answers out of the library book... and Ava got BANNED for it 😡 A: Make Chloe empty her bag · B: Let it go and ace the test. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #library #school #friendship #storytime",
+   "title": null,
+   "tags": [
+    "library",
+    "school",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-library-ban",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "48YW7vnxrglKGWqjJdFp",
+   "created_at": "2026-12-10T00:41:24.000Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "22:40",
+   "scheduled_for": "2026-12-10T03:40:00Z",
+   "video": "rage-mvp",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1f566c4db729c8544300dbfb1cf5e70658ec72ee/brand/social/unspool-ad-rage-mvp.mp4",
+   "caption": "I hit the game-winner... and the coach gave HIS SON the MVP 🏀😡 then the scout shook Derek's hand. A: Show the scout the game tape · B: Transfer to our rival school. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #basketball #sports #high school #storytime",
+   "title": null,
+   "tags": [
+    "basketball",
+    "sports",
+    "high school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-mvp",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "O2iFVWKJDbDH1M269HCN",
+   "created_at": "2026-12-10T00:41:26.048Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-10T04:00:00Z",
+   "video": "rage-stolen-painting",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/fdd4b71f5fe96e5e633a0a4508698d24a611f51a/brand/social/unspool-ad-rage-stolen-painting.mp4",
+   "caption": "my boyfriend posted MY painting as HIS 😡 48,000 likes and an art school DMed him. A: Post my time-lapse of painting it · B: Dump him and paint a better one. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #relationships #art #social media #storytime",
+   "title": null,
+   "tags": [
+    "relationships",
+    "art",
+    "social media",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-stolen-painting",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "gruN5sthesz69MLBhKR3",
+   "created_at": "2026-12-10T00:41:27.647Z"
+  },
+  {
+   "plan_date": "2026-12-09",
+   "platform": "instagram",
+   "slot": "23:20",
+   "scheduled_for": "2026-12-10T04:20:00Z",
+   "video": "rage-stolen-pitch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/294e5ec32648ca545307bfa00fdac0671f87ad4c/brand/social/unspool-ad-rage-stolen-pitch.mp4",
+   "caption": "your boss pitched YOUR idea to the whole company... with HIS name on it 😡 he got a bonus. you got coffee duty. A: Email the CEO your drafts · B: Quit and take the idea with you. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #jobs #internship #work #storytime",
+   "title": null,
+   "tags": [
+    "jobs",
+    "internship",
+    "work",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-stolen-pitch",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "DQs8KMD9w8soreHtVYTt",
+   "created_at": "2026-12-10T00:41:28.932Z"
   }
  ],
  "comments": {
@@ -12226,10 +12431,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-06T08:46:27.226Z",
-   "command": "rank"
-  },
   {
    "at": "2026-12-06T08:47:26.498Z",
    "command": "backfill"
@@ -13024,6 +13225,10 @@
   },
   {
    "at": "2026-12-10T00:09:04.779Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-10T00:41:20.752Z",
    "command": "plan"
   }
  ],
