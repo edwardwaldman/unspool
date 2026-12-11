@@ -764,24 +764,24 @@ if (!LEAN_READY) console.warn("[claude] the lean writer's guide no longer fits S
  */
 function shortReelGuide(guide: string) {
   return guide
-    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~15 seconds when spoken. HARD LIMIT: at most 34 words across all beats, count them before you answer (SHORT but rich, never rushed)")
-    .replace("a beat = one or two short spoken sentences (at most 25 words) + one visual", "a beat = ONE short spoken sentence (at most 11 words) + one visual")
+    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 22 words across all beats, count them before you answer (SHORT but rich, never rushed)")
+    .replace("a beat = one or two short spoken sentences (at most 25 words) + one visual", "a beat = ONE short spoken sentence (at most 9 words) + one visual")
     .replace("5–8 BODY beats", "exactly 2 BODY beats, never more (only the strongest: every one teaches a concrete thing)")
     .replace("A thin section gets fewer (3 at least)", "A thin section still gets 2")
     .replace("one multiple-choice question (3 options, at most 4)", "one multiple-choice question (exactly 3 options)")
-    .replace("(about 14 words at most: the case and the ask in one sentence)", "(about 8 words at most: the case and the ask in one sentence)")
+    .replace("(about 14 words at most: the case and the ask in one sentence)", "(about 7 words at most: the case and the ask in one sentence)")
     .replace("each option is plain text of at most 8 words", "each option is plain text of at most 4 words")
-    .replace("then one short sentence why", "then at most 4 more words why")
-    .replace("At most 20 words, only what the document and the plan say", "At most 6 words, only what the document and the plan say");
+    .replace("then one short sentence why", "then at most 6 more words why (shown on screen, not read out)")
+    .replace("At most 20 words, only what the document and the plan say", "At most 4 words, only what the document and the plan say");
 }
 
 /**
- * Reel 1 is the only free reel, so it gets more room than the ~15 s reels after it (owner's call, Dec 11): ~25 s,
+ * Reel 1 is the only free reel, so it gets more room than the ~15 s reels after it (owner's call, Dec 11): ~22 s with the quiz,
  * three body beats instead of two, every one a strong visual. Still short: no filler, one sentence a beat.
  */
 function firstReelGuide(guide: string) {
   return shortReelGuide(guide)
-    .replace("~15 seconds when spoken. HARD LIMIT: at most 34 words across all beats", "~25 seconds when spoken. HARD LIMIT: at most 55 words across all beats")
+    .replace("~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 22 words across all beats", "~22 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 36 words across all beats")
     .replace("exactly 2 BODY beats, never more", "exactly 3 BODY beats, never more")
     .replace("A thin section still gets 2", "A thin section still gets 3");
 }
@@ -977,7 +977,10 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
     : await structured({ ...call, schema: ReelScriptSchema });
   const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : index === 1 ? 4 : 3 })), language);
   // A short reel's quiz line is only its question (segments.ts): the options are on screen.
-  if (!input.long) out.quiet_options = true;
+  if (!input.long) {
+    out.quiet_options = true;
+    out.answer_only = true;
+  }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;

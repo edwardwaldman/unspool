@@ -27,7 +27,8 @@ import {
 import { getPrefs, rateOf, setPrefs, usePrefs } from "./prefs";
 import { awaitLine, holdBeforeNext } from "./stream-wait";
 
-export const QUIZ_WAIT_MS = 7000;
+/** How long the quiz waits for a tap before revealing the answer (7 s made ~15 s reels run ~20 s; Dec 11). */
+export const QUIZ_WAIT_MS = 4000;
 /** Recording: how long the quiz question shows before the right answer is picked. */
 const RECORD_QUIZ_MS = 2200;
 /** Seconds of a clip kept before its first word (voice clips open with ~0.2-0.4 s of silence). */
