@@ -775,6 +775,17 @@ function shortReelGuide(guide: string) {
     .replace("At most 20 words, only what the document and the plan say", "At most 6 words, only what the document and the plan say");
 }
 
+/**
+ * Reel 1 is the only free reel, so it gets more room than the ~15 s reels after it (owner's call, Dec 11): ~25 s,
+ * three body beats instead of two, every one a strong visual. Still short: no filler, one sentence a beat.
+ */
+function firstReelGuide(guide: string) {
+  return shortReelGuide(guide)
+    .replace("~15 seconds when spoken. HARD LIMIT: at most 34 words across all beats", "~25 seconds when spoken. HARD LIMIT: at most 55 words across all beats")
+    .replace("exactly 2 BODY beats, never more", "exactly 3 BODY beats, never more")
+    .replace("A thin section still gets 2", "A thin section still gets 3");
+}
+
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
 const FIRST_REEL = `THIS IS REEL 1: the viewer's free first reel, their first impression of Unspool. Make it the most fun, most visual reel of the set:
 - For a STORY topic, every beat (except the quiz and outro) is a 3D scene with 3-4 objects, or a flat diagram (anatomy, cycle, flow, graph) for a beat that explains how something works; mix both. For a MOTION topic, every beat is a striking flat visual (swatch, compare, specimen, flow, list, stat, bigword) and none use unrelated 3D props.
@@ -941,7 +952,7 @@ Covers: ${reel.section}
 ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}
 ${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
 
-${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : shortReelGuide(guide)}
+${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
 ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
@@ -964,7 +975,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   const script: ReelScript = lean
     ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema }))
     : await structured({ ...call, schema: ReelScriptSchema });
-  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : 3 })), language);
+  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : index === 1 ? 4 : 3 })), language);
   // A short reel's quiz line is only its question (segments.ts): the options are on screen.
   if (!input.long) out.quiet_options = true;
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
