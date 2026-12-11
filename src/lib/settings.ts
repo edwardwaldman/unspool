@@ -172,6 +172,31 @@ export type PipelineFlags = {
    * "start" timing (note inline=1). Default off.
    */
   inline_process_start?: boolean;
+  /**
+   * The model for a free typed topic's quick research pass only (reel 1's notes): "haiku", "sonnet" or "opus". Unset
+   * keeps research_model's (else the default). The full research is unchanged. Haiku writes about twice as fast as
+   * Sonnet (Dec 11: reel 1's writer ~4.5 ms per output token; the Sonnet quick pass ~8 ms), and the quick pass was 4.5-8.7 s
+   * of every typed reel 1's wait. Untested on the web search tool's lean settings: a refused request makes the quick pass
+   * fail, and reel 1 then waits for the full research (about 30 s), so try it on a few topics first. Default off.
+   */
+  quick_research_model?: string;
+  /**
+   * A free typed topic's quick notes (reel 1's) are written from what the model already knows, with no web search, in
+   * the lean quick pass's length (200-300 words): true = the script model (Haiku-class), or "sonnet" / "opus". A topic it
+   * doesn't know well (recent, niche, local, a particular site, app, product, company or person) comes back asking for a
+   * search, and the web quick pass, started alongside, is used as before; when it isn't needed it's stopped (its search
+   * and input are usually paid for by then: about $0.03 a topic). Reel 1's facts then rest on the model's knowledge, not
+   * on sources it read, so the owner's A/B decides (scripts/reel-lab/ab-quick-notes.ts). The full research, the plan and
+   * every later reel are unchanged. Expected: reel 1 about 5 s sooner for typed topics. Default off.
+   */
+  quick_notes_from_knowledge?: boolean | string;
+  /**
+   * The writer and the planner are asked for their JSON on one line (no indentation or line breaks): the same fields in
+   * fewer output tokens, and both are on reel 1's path (the writer is ~4.5 ms per output token, 690-1000 tokens). Only
+   * the layout of the JSON is asked for, but it is a prompt change, so the owner's A/B decides (scripts/reel-lab/ab.ts).
+   * Timing notes say compact=1. Default off.
+   */
+  compact_json?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

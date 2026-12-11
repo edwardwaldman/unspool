@@ -139,6 +139,13 @@ function systemBlocks(fileName: string, text: string): Anthropic.Beta.BetaTextBl
 
 class InvalidOutput extends Error {}
 
+/**
+ * Pipeline flag compact_json. Prompted JSON comes back laid out over many indented lines; written on one line it is the
+ * same fields in fewer tokens, and the writer's time is almost all output (Dec 11: ~4.5 ms per output token on reel 1,
+ * 690-1000 tokens). Only how the JSON is laid out is asked for: nothing about what goes in it.
+ */
+const COMPACT_JSON = "Write the JSON compactly on a single line: no indentation, no line breaks and no spaces between keys and values.";
+
 type JsonSchema = Record<string, unknown>;
 
 /**
@@ -289,6 +296,11 @@ type StructuredOpts<T extends z.ZodType> = {
   /** The effort of a last try moved to MODEL (EFFORT by default). */
   lastEffort?: Effort;
   /**
+   * Pipeline flag compact_json: the reply asked for on one line, without indentation or line breaks (COMPACT_JSON), so
+   * fewer tokens are written for the same fields. Same schema, same checks.
+   */
+  compact?: boolean;
+  /**
    * A reply that parsed but broke `validate`'s rules: more to say in the retry, after the problems (`text`), with a
    * code for the timing log. Kept for every later retry of this call. Nothing (undefined) changes nothing.
    */
@@ -340,9 +352,11 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
     // Last try: a stronger model, which follows the format far more reliably.
     if (attempt === tries - 1 && model !== MODEL) { model = MODEL; effort = opts.lastEffort ?? EFFORT; }
     track.prompted = prompted;
-    const prompt = lastProblem
+    const asked = lastProblem
       ? `${opts.prompt}\n\nYour previous answer was invalid (${lastProblem}). Return corrected output.${amend ? `\n\n${amend}` : ""}`
       : opts.prompt;
+    // compact_json: after the schema when prompted (the schema is the last thing said), else at the end of the ask.
+    const prompt = opts.compact && !prompted ? `${asked}\n\n${COMPACT_JSON}` : asked;
     let res: Anthropic.Beta.BetaMessage;
     const params: Anthropic.Beta.Messages.MessageCreateParamsNonStreaming = {
       model,
@@ -355,7 +369,7 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
         {
           role: "user",
           content: prompted
-            ? `${prompt}\n\nRespond with only a single JSON object matching this JSON schema, no prose and no code fences:\n${JSON.stringify(jsonSchema)}`
+            ? `${prompt}\n\nRespond with only a single JSON object matching this JSON schema, no prose and no code fences:\n${JSON.stringify(jsonSchema)}${opts.compact ? `\n\n${COMPACT_JSON}` : ""}`
             : prompt,
         },
       ],
@@ -484,6 +498,8 @@ export async function planSpool(
     report?: (r: CallReport) => void;
     /** Plan without thinking (pipeline flag planner_no_thinking; Haiku-class planner only). */
     noThinking?: boolean;
+    /** Pipeline flag compact_json: the plan written as one line of JSON (see COMPACT_JSON). */
+    compact?: boolean;
     /**
      * Pipeline flag plan_retry_keeps_reel_one: a plan sent back only for its reel count is asked again with its own
      * reels 1 and 2 kept (as `keep` keeps them), since reel 1 may already be being written from them. No effect with `keep`.
@@ -534,6 +550,7 @@ Rules:
     signal: opts.signal,
     report: opts.report,
     ...(opts.noThinking ? { noThinking: true } : {}),
+    ...(opts.compact ? { compact: true } : {}),
     validate: (p) => {
       const count = countProblem(p.reels.length);
       const problems = count ? [count] : [];
@@ -925,6 +942,8 @@ export async function writeReelScript(input: {
    * prompted request that followed is the one sent now, byte for byte, so the reply and its checks are unchanged.
    */
   structuredJson?: boolean;
+  /** Pipeline flag compact_json: the script written as one line of JSON (see COMPACT_JSON). */
+  compactJson?: boolean;
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
 }): Promise<ReelScript> {
@@ -967,6 +986,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
     signal: input.signal,
     ...(input.structuredJson ? {} : { prompted: true }),
     ...(input.noThinking ? { noThinking: true } : {}),
+    ...(input.compactJson ? { compact: true } : {}),
     ...(input.report ? { report: input.report } : {}),
     ...(input.quizRepair ? { repair: quizRepair({ system, index, title: reel.title, language, validate, plausibleDistractors: input.plausibleDistractors, noThinking: input.noThinking, signal: input.signal }) } : {}),
   };
@@ -1267,6 +1287,72 @@ async function research(request: string, opts: { quick?: boolean; lean?: boolean
     .trim();
   if (/^NOT_A_TOPIC/.test(notes)) return { notes: null, notATopic: true };
   return { notes: notes || null, notATopic: false };
+}
+
+/**
+ * Pipeline flag quick_notes_from_knowledge: reel 1's quick notes written from what the model already knows, with no web
+ * search (a search and reading its results was most of the quick pass: 4.5-8.7 s, Dec 11). The lean quick pass's own
+ * rules and length, with the search rule swapped for "only what you're sure of", and a way out: a topic it doesn't know
+ * well (recent, niche, local, a particular site, app, product, company or person) comes back NEED_SEARCH, and the web
+ * quick pass (started alongside) is used as before. Null (the flag does nothing) if the lean prompt no longer fits.
+ */
+const KNOWN_NOTES_SYSTEM = ((): string | null => {
+  if (!LEAN_QUICK_RESEARCH_SYSTEM) return null;
+  const search = LEAN_QUICK_RESEARCH_SYSTEM.split("\n").find((l) => l.startsWith("- Use web search to check facts:"));
+  const intro = "Run one web search with one well-chosen query, then write the study notes Unspool will turn into short study reels from its results.";
+  if (!search || !LEAN_QUICK_RESEARCH_SYSTEM.includes(intro)) return null;
+  return LEAN_QUICK_RESEARCH_SYSTEM.replace(intro, "You have no web search: write the study notes Unspool will turn into short study reels from what you already know.").replace(
+    search,
+    "- Only well-established facts you are certain of, as a textbook states them. Never state a number, date, name or rule you are not sure of: leave it out. If you don't know this topic well, or it is recent, niche or local, or about a particular website, app, product, company or person, or it depends on current facts, output exactly: NEED_SEARCH",
+  );
+})();
+if (!KNOWN_NOTES_SYSTEM) console.warn("[claude] the known-notes prompt no longer fits: quick_notes_from_knowledge is off until it's updated");
+
+/**
+ * quick_notes_from_knowledge: a typed topic's quick notes without searching (see KNOWN_NOTES_SYSTEM). `notes` null when
+ * the model asked for a search, said it isn't a topic, or the prompt couldn't be built (the caller then uses the web
+ * quick pass). One request, no retries of its own: anything that goes wrong means the web quick pass, as before.
+ */
+export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void } = {}): Promise<{ notes: string | null; why: string }> {
+  if (!KNOWN_NOTES_SYSTEM) return { notes: null, why: "no_prompt" };
+  const model = opts.model ?? SCRIPT_MODEL;
+  const started = Date.now();
+  const usage = noUsage();
+  let ok = false;
+  let why = "";
+  try {
+    const msg = await anthropic().beta.messages.create(
+      {
+        model,
+        max_tokens: 1500,
+        ...fallbackFor(model),
+        output_config: { effort: "low" },
+        // A Haiku-class model writes without thinking (the notes are short and plain); others keep their default.
+        ...(/haiku/i.test(model) && !thinkingRefusedFor(`${model}:known`) ? { thinking: { type: "disabled" as const } } : {}),
+        system: KNOWN_NOTES_SYSTEM,
+        messages: [{ role: "user", content: `<request>${request.replace(/[<>]/g, "")}</request>` }],
+      },
+      { ...(opts.signal ? { signal: opts.signal } : {}), maxRetries: 0 },
+    ).catch((err) => {
+      // Thinking off refused for this model: remembered, so the next one is sent without it.
+      if (err instanceof Anthropic.BadRequestError && /thinking/i.test(err.message)) refusedThinking.set(`${model}:known`, Date.now());
+      throw err;
+    });
+    addUsage(usage, msg.usage);
+    const text = replyText(msg).trim();
+    if (msg.stop_reason === "refusal") why = "refusal";
+    else if (msg.stop_reason === "max_tokens") why = "max_tokens";
+    else if (/NEED_SEARCH/.test(text)) why = "need_search";
+    else if (/^NOT_A_TOPIC/.test(text)) why = "not_a_topic";
+    else if (!text) why = "empty";
+    ok = !why;
+    return { notes: ok ? text : null, why: why || "ok" };
+  } catch (err) {
+    why = `end:${endCode(err, opts.signal)}`;
+    throw err;
+  } finally {
+    sendReport(opts.report, { model, tries: 1, ms: Date.now() - started, ok, ...usage, ...(why ? { why } : {}) });
+  }
 }
 
 /**

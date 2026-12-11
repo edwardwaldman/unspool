@@ -1,5 +1,5 @@
 import { ContentBlockedError, enforceContentRules } from "./moderation";
-import { modelFor, researchTopic, writeReelScript, planSpool, type CallReport, type KeptReels } from "./claude";
+import { knownTopicNotes, modelFor, researchTopic, writeReelScript, planSpool, type CallReport, type KeptReels } from "./claude";
 import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel, topupBalance } from "./credits";
 import { PLANS, TRIAL, TRIAL_PAGES_MESSAGE, maxWordsFor } from "./plans";
@@ -163,17 +163,18 @@ function writerFlags(flags: PipelineFlags) {
     ...(flags.quiz_plausible_distractors === true ? { plausibleDistractors: true } : {}),
     ...(flags.quiz_repair === true ? { quizRepair: true } : {}),
     ...(flags.writer_structured_json === true ? { structuredJson: true } : {}),
+    ...(flags.compact_json === true ? { compactJson: true } : {}),
   };
 }
 
 /** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
 function writerNote(w: ReturnType<typeof writerFlags>) {
-  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}`;
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}`;
 }
 
-/** The planner settings the pipeline flags ask for (planner_no_thinking). */
-const plannerFlags = (flags: PipelineFlags) => (flags.planner_no_thinking === true ? { noThinking: true } : {});
-const plannerNote = (flags: PipelineFlags) => (flags.planner_no_thinking === true ? "nothink=1" : "");
+/** The planner settings the pipeline flags ask for (planner_no_thinking, compact_json). */
+const plannerFlags = (flags: PipelineFlags) => ({ ...(flags.planner_no_thinking === true ? { noThinking: true } : {}), ...(flags.compact_json === true ? { compact: true } : {}) });
+const plannerNote = (flags: PipelineFlags) => [flags.planner_no_thinking === true ? "nothink=1" : "", flags.compact_json === true ? "compact=1" : ""].filter(Boolean).join(" ");
 
 /**
  * Pipeline flag voice_split_take: the line reel 1's second voice take starts at. true: the quiz question (the reel's
@@ -205,6 +206,16 @@ function voiceModel(flags: PipelineFlags): { model?: string } {
 }
 /** The voice model in a timing note (" tts=eleven_v4_turbo", while ElevenLabs is the voice), so timings can be compared with the flag on and off. */
 const voiceModelNote = (m: { model?: string }) => (m.model && ttsProvider() === "elevenlabs" ? ` tts=${m.model}` : "");
+
+/**
+ * Pipeline flag quick_notes_from_knowledge: false (off), true (the script model, Haiku-class) or the model a name asks
+ * for ("haiku", "sonnet", "opus").
+ */
+function knownNotesModel(flags: PipelineFlags): string | true | false {
+  const v = flags.quick_notes_from_knowledge;
+  if (v === true) return true;
+  return (typeof v === "string" && modelFor(v, "")) || false;
+}
 
 /** The research model a pipeline flag asks for; undefined keeps the default. */
 const researchModelFrom = (flags: PipelineFlags) => modelFor(flags.research_model, "") || undefined;
@@ -347,15 +358,34 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
   const run = async () => {
     const ask = request.trim();
     const t0 = Date.now();
-    const model = researchModelFrom(flags);
+    // Pipeline flag quick_research_model: the quick pass on its own model (else research_model's, else the default).
+    const model = modelFor(flags.quick_research_model, "") || researchModelFrom(flags);
     const lean = flags.quick_research_lean === true || flags.quick_research_lean === "no_thinking" ? flags.quick_research_lean : undefined;
-    const { notes } = await researchTopic(ask, { quick: true, signal: stop.signal, ...(model ? { model } : {}), ...(lean ? { lean } : {}), report: callTiming(doc.id, "call_research_quick", lean ? { note: `lean=${lean === true ? 1 : lean}` } : {}) });
+    const leanNote = lean ? `lean=${lean === true ? 1 : lean}` : "";
+    // Pipeline flag quick_notes_from_knowledge: notes written without a search first; the web quick pass runs alongside
+    // and is used (as before) when those come back asking for a search, thin or failed, and stopped when they don't.
+    const known = knownNotesModel(flags);
+    const web = new AbortController();
+    const fromWeb = researchTopic(ask, { quick: true, signal: AbortSignal.any([stop.signal, web.signal]), ...(model ? { model } : {}), ...(lean ? { lean } : {}), report: callTiming(doc.id, "call_research_quick", leanNote ? { note: leanNote } : {}) });
+    fromWeb.catch(() => undefined);
+    let notes: string | null = null;
+    let from = "";
+    if (known) {
+      const k = await knownTopicNotes(ask, { ...(known === true ? {} : { model: known }), signal: stop.signal, report: callTiming(doc.id, "call_research_known") }).catch(() => null);
+      if (stop.signal.aborted) return;
+      if (k?.notes && k.notes.split(/\s+/).length >= 120) {
+        notes = k.notes;
+        from = "known";
+        web.abort();
+      } else from = `web(known=${k?.why ?? "failed"})`;
+    }
+    if (notes === null) ({ notes } = await fromWeb);
     if (stop.signal.aborted) return;
     if (!notes || notes.split(/\s+/).length < 120) {
       stage = "thin";
       return;
     }
-    logTiming(doc.id, "research_quick", Date.now() - t0, lean ? `lean=${lean === true ? 1 : lean}` : "");
+    logTiming(doc.id, "research_quick", Date.now() - t0, [leanNote, from ? `from=${from}` : ""].filter(Boolean).join(" "));
     stage = "check";
     const text = cleanText(`Topic requested: ${ask}\n\n${notes}`);
     const planning = new AbortController();
