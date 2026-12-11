@@ -93,3 +93,34 @@ Weak shorts stop around step 3-4 and end on the poll; there is no humiliation, n
 - Recurring cast with fixed looks (You: blue hoodie; Jake: red hoodie, spiky hair; Mia: long hair).
 - Each part opens on the last part's real poll and real winner, counted from the comments, and keeps every fact from before.
 - Each part ends on a new open question, so viewers ask for the next part.
+
+## More anger (owner, 2026-12-10 7:20 pm ET: "make it more angering reels using the data you have from the last reels you posted by engagement")
+
+Instagram, every reel posted since 2026-12-07 with 1,000+ views (Ayrshare analytics, pulled 2026-12-10 7:30 pm ET).
+Engagement = (likes + comments + shares) / views; comments per 1,000 views is the best sign that people got angry enough to type.
+
+| Reel | Views | Likes | Comments | Engagement | Comments / 1k |
+|---|---:|---:|---:|---:|---:|
+| The Text · Part 6 | 7,708 | 316 | 82 | 5.27% | 10.6 |
+| The Text · Part 2 walk | 49,363 | 1,369 | 407 | 3.78% | 8.2 |
+| The Text · Part 5 | 19,248 | 487 | 163 | 3.49% | 8.5 |
+| College Fund · Part 2 | 2,854 | 58 | 26 | 2.94% | 9.1 |
+| Fake Screenshot · Part 2 | 3,644 | 80 | 15 | 2.72% | 4.1 |
+| Dance Solo · Part 2 | 1,797 | 43 | 2 | 2.50% | 1.1 |
+| Prom Queen · Part 2 | 2,440 | 45 | 10 | 2.30% | 4.1 |
+| Cheer Tryouts · Part 2 | 1,169 | 23 | 2 | 2.22% | 1.7 |
+| The Text · Part 1 | 22,937 | 261 | 189 | 2.17% | 8.2 |
+| Concert Ticket (Part 1) | 2,162 | 17 | 16 | 1.53% | 7.4 |
+| Science Fair · Part 2 / Stolen Painting · Part 2 | 1,643 / 2,079 | 20 / 28 | 6 / 5 | 1.64% | 3.7 / 2.4 |
+| the ~21 s rage Part 1s (13 of them) | 1,136-9,187 | 1-34 | 1-39 | 0.18-0.94% | 0.7-5.0 |
+| study / product / ASMR reels | 1,373-9,893 | 1-80 | 1-7 | 0.12-0.95% | 0.1-2.1 |
+
+What the numbers and the comments say:
+1. **Parts beat Part 1s 3-5x on engagement.** People who already hate the villain come back angrier. Keep making Part 3s, 4s... of the stories at the top of this table.
+2. **The betrayer is family or your closest friend.** The top two by comments are your best friend (Jake, The Text) and your own parents giving your college fund to your brother (Max). A stranger or a rival scores a third as much. Make the betrayal personal: someone who should be on your side.
+3. **The adults side with the villain.** Every high-comment part has a parent, teacher or coach who believes the villain, punishes you, or rewards them. Make it unfair *on purpose* and on screen (the villain gets the prize, the trip, the money; you get detention, grounded, the blame).
+4. **The villain gloats.** The taunt text (step 7) is what people quote back in anger ("fuck max", "jest kill max", "make her suffer", "I hate you"). Make it smug and specific, with an emoji, and hold it on screen for 1.5 s+.
+5. **One more injustice than they expect.** Just when you're winning, the villain gets one more reward (step 6). The comeback is never complete in the same part, so they need the next one.
+6. **Revenge polls get votes.** Both options must be payback the viewer wants to see (expose them / take back what's yours), not "forgive" vs "ignore". "Both" is a popular vote ("W author" when we did both): if "both" wins, do both.
+7. **Start on their anger.** Frame 0 shows the villain's smug face and the PREVIOUSLY card; the first line after "You guys chose:" names what the villain did to you in one breath.
+8. **Never cruel to real people, never sexual, no swearing in our own lines.** The anger is about unfairness, not gore or slurs.
