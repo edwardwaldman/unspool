@@ -21,6 +21,7 @@ const SPEEDS = [1, 1.25, 1.5, 2] as const;
  */
 export function AccountMenu({ email, name, onReelStyle }: { email?: string | null; /** First name from the account, shown at the top. */ name?: string | null; /** Opens the Reel style sheet. */ onReelStyle?: () => void }) {
   const [open, setOpen] = useState(false);
+  const [confirmOut, setConfirmOut] = useState(false);
   const [leaving, setLeaving] = useState(false);
   // The owner's way in on a phone or iPad, where Studio has no top bar (owner's call, Dec 10 2026). Only a hint for
   // showing the row; /owner itself checks for real (lib/viewer.ts).
@@ -170,15 +171,28 @@ export function AccountMenu({ email, name, onReelStyle }: { email?: string | nul
           </div>
 
           <div className="mt-4 px-5 pt-1">
-            <button
-              type="button"
-              onClick={logOut}
-              disabled={leaving}
-              className="min-h-[50px] w-full rounded-full bg-coral/[0.1] text-[15px] font-semibold text-coral transition-colors hover:bg-coral/[0.16] disabled:opacity-60"
-              data-testid="log-out"
-            >
-              {leaving ? "Logging out…" : "Log out"}
-            </button>
+            {!confirmOut ? (
+              <button
+                type="button"
+                onClick={() => setConfirmOut(true)}
+                className="min-h-[50px] w-full rounded-full bg-coral/[0.1] text-[15px] font-semibold text-coral transition-colors hover:bg-coral/[0.16]"
+                data-testid="log-out"
+              >
+                Log out
+              </button>
+            ) : (
+              <div className="rounded-[18px] bg-coral/[0.06] p-3" data-testid="log-out-confirm">
+                <p className="text-center text-[14.5px] font-semibold text-ink">Are you sure you want to log out?</p>
+                <div className="mt-3 flex gap-2">
+                  <button type="button" onClick={() => setConfirmOut(false)} disabled={leaving} className="min-h-[46px] flex-1 rounded-full bg-surface text-[14.5px] font-semibold text-ink hover:bg-white/[0.06] disabled:opacity-60" data-testid="log-out-cancel">
+                    Cancel
+                  </button>
+                  <button type="button" onClick={logOut} disabled={leaving} className="min-h-[46px] flex-1 rounded-full bg-coral text-[14.5px] font-semibold text-paper disabled:opacity-60" data-testid="log-out-yes">
+                    {leaving ? "Logging out…" : "Log out"}
+                  </button>
+                </div>
+              </div>
+            )}
             {email && <p className="mt-2 truncate text-center text-[12px] text-muted">Signed in as {email}</p>}
           </div>
 
