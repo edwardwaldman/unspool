@@ -74,24 +74,36 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 12,
+    "per_day": 24,
     "default_slots": [
-     "15:04",
-     "16:09",
-     "17:14",
-     "18:21",
-     "19:28",
-     "20:36",
-     "21:43",
-     "22:51",
-     "23:52",
-     "00:54",
-     "01:57",
-     "02:58"
+     "15:07",
+     "15:30",
+     "16:07",
+     "16:33",
+     "17:07",
+     "17:36",
+     "17:58",
+     "18:36",
+     "19:07",
+     "19:32",
+     "20:08",
+     "20:35",
+     "21:08",
+     "21:32",
+     "22:07",
+     "22:35",
+     "23:07",
+     "23:33",
+     "00:10",
+     "00:33",
+     "01:07",
+     "01:37",
+     "02:02",
+     "02:38"
     ],
     "tag_source": "instagram",
-    "max_per_day": 12,
-    "target_per_day": 12,
+    "max_per_day": 24,
+    "target_per_day": 24,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
     "link_checked_at": "2026-12-10T10:05:40.908Z",
     "safe_per_day": 2,
@@ -141,7 +153,7 @@
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series"
     },
-    "min_gap_minutes": 60,
+    "min_gap_minutes": 22,
     "volume_why": "owner 2026-12-10 2:38 pm ET: \"Only make videos on extra parts on already successful stories look at what's successful and post once every 2 hrs\". One every 2 hours on the odd hours ET (12 a day). Earlier the same day: one an hour; 2026-12-09: 3 an hour.",
     "stop_all_on_one_trip": false,
     "stop_all_why": "owner 2026-12-09: \"If one reel trips the spam stop all\": one Instagram post held back at 6 h (10 views or fewer) or rejected stops all Instagram posting and cancels every scheduled Instagram post, until the owner lifts it",
@@ -308,7 +320,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "vSE6MhAvYhLxcNACS162"
+    },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
    {
@@ -23733,6 +23747,45 @@
    "social_id": "2880867855646718",
    "url": "https://www.facebook.com/reel/2880867855646718",
    "checkpoints": {}
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "21:32",
+   "scheduled_for": "2026-12-12T02:32:00Z",
+   "video": "egg-crack",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/70315060aeb64c1efbda994b079fd2cf3db5d55d/brand/social/unspool-ad-egg-crack.mp4",
+   "caption": "pause it right before the egg cracks 🥚 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:32"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "vSE6MhAvYhLxcNACS162",
+   "created_at": "2026-12-11T23:05:38.007Z"
   }
  ],
  "comments": {
@@ -24401,10 +24454,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T18:11:47.947Z",
-   "command": "rank"
-  },
   {
    "at": "2026-12-09T22:44:44.871Z",
    "command": "plan"
@@ -25200,6 +25249,10 @@
   {
    "at": "2026-12-11T22:43:17.651Z",
    "command": "cancel"
+  },
+  {
+   "at": "2026-12-11T23:05:36.132Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -27932,6 +27985,13 @@
    "by": "owner",
    "what": "Instagram: timing challenges + The Text Part 8 only; tonight's 6 story posts cancelled",
    "why": "owner 2026-12-11: \"Keep publishing these they are doing really well drop the stories for now ... only post those\"; Splat Drop 24.4K views 325 likes"
+  },
+  {
+   "at": "2026-12-11T23:05:29.115Z",
+   "by": "owner",
+   "what": "Instagram: 2 an hour, 24 a day, 3 pm-3 am ET at uneven times (gaps 22-38 min)",
+   "why": "owner 2026-12-11: \"Post 2x an hour\"",
+   "was": "{\"slots\":[\"15:04\",\"16:09\",\"17:14\",\"18:21\",\"19:28\",\"20:36\",\"21:43\",\"22:51\",\"23:52\",\"00:54\",\"01:57\",\"02:58\"],\"gap\":60}"
   }
  ],
  "breakouts": [
