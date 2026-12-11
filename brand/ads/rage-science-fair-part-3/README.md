@@ -109,4 +109,11 @@ bash brand/ads/tools/encode.sh $D rage-science-fair-part-3
 
 ## Checks
 
-CHECKS_PLACEHOLDER
+On `brand/social/unspool-ad-rage-science-fair-part-3.mp4`:
+- **File:** 52.10 s, 720x1280, 30 fps (1563 frames), H.264 + AAC, 7,348,927 bytes.
+- **Loudness:** −14.1 LUFS integrated, true peak −3.0 dBFS (no clipping).
+- **Frames looked at:** 0.0, 0.5, 1, 2, 3, then every 5 s, and the poll, next to The Text Part 5. Frame 0 has the compact card in the
+  top third with Tyler's and your faces readable below it (banner blank); you are walking to the judge from 1.9 s; "But the judge"
+  at 3.6 s. Known soft spot: in the "says she saw you copy him" shot Tyler's head sits beside Maya's, both faces readable.
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): opens "You guys chose do both." and says the snap line:
+  "So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes." (says_snap_line: true).
