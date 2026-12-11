@@ -112,7 +112,7 @@
     "per_day_why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\": one an hour 07:00-23:00 ET plus 01:00, 03:00, 05:00 overnight (20 a day), as on the morning of 2026-12-10",
     "only": {
      "formats": [
-      "story-series"
+      "timing-challenge"
      ],
      "why": "owner 2026-12-09: \"Only do stories on insta from now on\" (story-series 2.13x avg on Instagram vs 0.22x-0.81x for every other format)",
      "since": "2026-12-09",
@@ -125,7 +125,8 @@
        "locked-in-2",
        "phone-catch",
        "pen-click",
-       "egg-crack"
+       "egg-crack",
+       "the-text-part-8"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -134,14 +135,11 @@
       "equals_why": "owner 2026-12-09 21:53: the PREVIOUSLY card sits over the actual first frame of the reel, not a dark blur"
      },
      "ads": [
-      "locked-in",
-      "splat-drop",
-      "locked-in-2",
-      "phone-catch",
-      "pen-click",
-      "egg-crack"
+      "egg-crack",
+      "the-text-part-8"
      ],
-     "ads_why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\""
+     "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
+     "formats_was": "story-series"
     },
     "min_gap_minutes": 60,
     "volume_why": "owner 2026-12-10 2:38 pm ET: \"Only make videos on extra parts on already successful stories look at what's successful and post once every 2 hrs\". One every 2 hours on the odd hours ET (12 a day). Earlier the same day: one an hour; 2026-12-09: 3 an hour.",
@@ -319,7 +317,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-science-fair-part-3",
@@ -327,7 +326,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-lab-report",
@@ -335,67 +335,62 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-fake-screenshot-part-3",
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "YN0z9SXNgo7cwtqeA9Ik"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "done": {},
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
    },
    {
     "ad": "rage-cheer-tryouts-part-3",
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "PW399SlwgCOpetvk7HYw"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "done": {},
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
    },
    {
     "ad": "rage-chess-cheat-part-3",
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "FMvK2THp28ERoW5oa76A"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "done": {},
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
    },
    {
     "ad": "rage-stolen-painting-part-3",
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "o3zJOu3ChPXBQT7KyoF2"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "done": {},
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
    },
    {
     "ad": "rage-college-fund-part-3",
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "censLG81GvIaSbw2fcJf"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "done": {},
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
    },
    {
     "ad": "rage-dance-solo-part-3",
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "rtK8x2a3IgNwIPTz1aTi"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+    "done": {},
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
    },
    {
     "ad": "pen-click",
@@ -1053,7 +1048,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-thanksgiving-essay",
@@ -1061,7 +1057,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-wedding-speech",
@@ -1069,7 +1066,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-ai-essay",
@@ -1077,7 +1075,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-anniversary-gift",
@@ -1085,7 +1084,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-babysitting-money",
@@ -1093,7 +1093,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-battle-of-bands",
@@ -1101,7 +1102,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-beach-house",
@@ -1109,7 +1111,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-food-fight",
@@ -1117,7 +1120,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-gaming-account",
@@ -1125,7 +1129,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-grandpa-watch",
@@ -1133,7 +1138,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-hidden-letter",
@@ -1141,7 +1147,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-mock-trial",
@@ -1149,7 +1156,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-new-girl-rumor",
@@ -1157,7 +1165,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-paris-trip",
@@ -1165,7 +1174,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-parking-spot",
@@ -1173,7 +1183,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-red-card",
@@ -1181,7 +1192,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-secret-crush",
@@ -1189,7 +1201,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-sick-note",
@@ -1197,7 +1210,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-spelling-bee",
@@ -1205,7 +1219,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-tip-jar",
@@ -1213,7 +1228,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-tutor-lie",
@@ -1231,7 +1247,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-viral-trip",
@@ -1239,7 +1256,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-yearbook",
@@ -1247,7 +1265,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-copied-resume",
@@ -1255,7 +1274,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-relay-start",
@@ -1263,7 +1283,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-robotics",
@@ -1271,7 +1292,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-birthday-party",
@@ -1279,7 +1301,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-borrowed-dress",
@@ -1287,7 +1310,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-bought-captain",
@@ -1295,7 +1319,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-broken-trophy",
@@ -1303,7 +1328,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-chores-allowance",
@@ -1311,7 +1337,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-class-hamster",
@@ -1319,7 +1346,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-dented-car",
@@ -1327,7 +1355,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-diner-bill",
@@ -1335,7 +1364,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-dog-reward",
@@ -1343,7 +1373,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-election-posters",
@@ -1351,7 +1382,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-game-night",
@@ -1359,7 +1391,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-garage-sale",
@@ -1377,7 +1410,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-gym-uniform",
@@ -1385,7 +1419,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-hall-pass",
@@ -1393,7 +1428,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-homecoming-ask",
@@ -1401,7 +1437,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-lemonade-copycat",
@@ -1409,7 +1446,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-lunch-thief",
@@ -1417,7 +1455,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-phone-confiscated",
@@ -1425,7 +1464,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-practice-video",
@@ -1433,7 +1473,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-pumpkin-fair",
@@ -1441,7 +1482,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-recipe-contest",
@@ -1449,7 +1491,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-retake-favorite",
@@ -1457,7 +1500,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-short-paycheck",
@@ -1465,7 +1509,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-stage-lights",
@@ -1473,7 +1518,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-study-room",
@@ -1481,7 +1527,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-trip-money",
@@ -1489,7 +1536,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-dance-dj",
@@ -1497,7 +1545,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-lost-earbuds",
@@ -1505,7 +1554,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    },
    {
     "ad": "rage-stolen-bike",
@@ -1513,7 +1563,8 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+    "hold_instagram": "owner 2026-12-11: stories dropped for now"
    }
   ],
   "no_repeats": {
@@ -23427,9 +23478,11 @@
    "series": "rage-college-fund",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "censLG81GvIaSbw2fcJf",
-   "created_at": "2026-12-11T16:40:06.466Z"
+   "created_at": "2026-12-11T16:40:06.466Z",
+   "deleted_at": "2026-12-11T22:43:16.137Z",
+   "deleted_why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
   },
   {
    "plan_date": "2026-12-11",
@@ -23466,9 +23519,11 @@
    "series": "rage-dance-solo",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "rtK8x2a3IgNwIPTz1aTi",
-   "created_at": "2026-12-11T16:40:08.643Z"
+   "created_at": "2026-12-11T16:40:08.643Z",
+   "deleted_at": "2026-12-11T22:43:16.488Z",
+   "deleted_why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
   },
   {
    "plan_date": "2026-12-11",
@@ -23505,9 +23560,11 @@
    "series": "rage-chess-cheat",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "FMvK2THp28ERoW5oa76A",
-   "created_at": "2026-12-11T16:48:22.758Z"
+   "created_at": "2026-12-11T16:48:22.758Z",
+   "deleted_at": "2026-12-11T22:43:16.917Z",
+   "deleted_why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
   },
   {
    "plan_date": "2026-12-11",
@@ -23544,9 +23601,11 @@
    "series": "rage-stolen-painting",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "o3zJOu3ChPXBQT7KyoF2",
-   "created_at": "2026-12-11T16:48:24.123Z"
+   "created_at": "2026-12-11T16:48:24.123Z",
+   "deleted_at": "2026-12-11T22:43:17.230Z",
+   "deleted_why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
   },
   {
    "plan_date": "2026-12-11",
@@ -23583,9 +23642,11 @@
    "series": "rage-fake-screenshot",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "YN0z9SXNgo7cwtqeA9Ik",
-   "created_at": "2026-12-11T16:50:57.670Z"
+   "created_at": "2026-12-11T16:50:57.670Z",
+   "deleted_at": "2026-12-11T22:43:17.519Z",
+   "deleted_why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
   },
   {
    "plan_date": "2026-12-11",
@@ -23622,9 +23683,11 @@
    "series": "rage-cheer-tryouts",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "PW399SlwgCOpetvk7HYw",
-   "created_at": "2026-12-11T16:50:59.883Z"
+   "created_at": "2026-12-11T16:50:59.883Z",
+   "deleted_at": "2026-12-11T22:43:17.893Z",
+   "deleted_why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
   },
   {
    "plan_date": "2026-12-11",
@@ -24338,30 +24401,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T10:08:25.506Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-09T10:09:08.091Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-09T10:09:14.188Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-09T18:11:02.495Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-09T18:11:09.617Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-09T18:11:26.958Z",
-   "command": "snapshot"
-  },
   {
    "at": "2026-12-09T18:11:47.947Z",
    "command": "rank"
@@ -25137,6 +25176,30 @@
   {
    "at": "2026-12-11T21:37:43.134Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-11T22:43:15.537Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-11T22:43:16.285Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-11T22:43:16.643Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-11T22:43:17.056Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-11T22:43:17.359Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-11T22:43:17.651Z",
+   "command": "cancel"
   }
  ],
  "manual_matches": {
@@ -27827,6 +27890,48 @@
    "what": "Instagram window 3 pm-3 am ET, 12 a day at uneven times, timing + stories only",
    "why": "owner 2026-12-11: \"No 3pm to 3am with the stories and timings stuff\"",
    "was": "[\"15:04\",\"16:09\",\"17:14\",\"18:21\",\"19:28\",\"20:36\",\"21:43\",\"22:51\",\"23:56\",\"01:00\"]"
+  },
+  {
+   "at": "2026-12-11T22:43:16.137Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-college-fund-part-3 at 2026-12-11T23:00:00Z",
+   "why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
+  },
+  {
+   "at": "2026-12-11T22:43:16.488Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-dance-solo-part-3 at 2026-12-12T00:00:00Z",
+   "why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
+  },
+  {
+   "at": "2026-12-11T22:43:16.917Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-chess-cheat-part-3 at 2026-12-12T01:00:00Z",
+   "why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
+  },
+  {
+   "at": "2026-12-11T22:43:17.230Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-stolen-painting-part-3 at 2026-12-12T02:00:00Z",
+   "why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
+  },
+  {
+   "at": "2026-12-11T22:43:17.519Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-fake-screenshot-part-3 at 2026-12-12T03:00:00Z",
+   "why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
+  },
+  {
+   "at": "2026-12-11T22:43:17.893Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-cheer-tryouts-part-3 at 2026-12-12T04:00:00Z",
+   "why": "owner 2026-12-11: drop the stories for now, only post timing challenges (Splat Drop 24.4K views)"
+  },
+  {
+   "at": "2026-12-11T22:43:17.964Z",
+   "by": "owner",
+   "what": "Instagram: timing challenges + The Text Part 8 only; tonight's 6 story posts cancelled",
+   "why": "owner 2026-12-11: \"Keep publishing these they are doing really well drop the stories for now ... only post those\"; Splat Drop 24.4K views 325 likes"
   }
  ],
  "breakouts": [
