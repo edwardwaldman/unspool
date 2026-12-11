@@ -56,7 +56,11 @@ function linked(s: string) {
 // in one after another and the button breathes. Elements are fully visible without it: only the keyframes ever start
 // below full opacity, so an app that drops the animation shows the finished email. Nothing moves for people who ask for
 // less motion.
+// Gmail's iPhone/iPad app forces its own dark mode and turns light text dark (the welcome email read dim grey on
+// dark green, Dec 11). Only Gmail matches "u + .body": these two blend layers flip its inverted text back to light.
 const STYLE = `:root{color-scheme:dark;supported-color-schemes:dark}
+u + .body .gs{background:#000;mix-blend-mode:screen}
+u + .body .gd{background:#000;mix-blend-mode:difference}
 body{margin:0;padding:0;background:${C.bg};-webkit-text-size-adjust:100%}
 a{color:${C.lime}}
 @keyframes u-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -72,6 +76,9 @@ a{color:${C.lime}}
 }
 @media (max-width:600px){.u-pad{padding-left:22px!important;padding-right:22px!important}.u-h1{font-size:25px!important}.u-outer{padding:14px 8px!important}}`;
 
+/** Text wrapped in the Gmail blend layers (inert in every other mail app). */
+const gm = (html: string) => `<span class="gs" style="display:inline"><span class="gd" style="display:inline">${html}</span></span>`;
+
 /** HTML and plain text for one email, in Unspool's layout: logo, animated banner, headline, text, button, footer. */
 export function letter(l: Letter): Omit<Mail, "to"> {
   const accent = l.tone === "alert" ? C.coral : C.lime;
@@ -79,7 +86,7 @@ export function letter(l: Letter): Omit<Mail, "to"> {
   let step = 1;
   const delay = () => `u-r u-${Math.min(6, step++)}`;
   const para = (p: string, size = 16, color = C.text) =>
-    `<p class="${delay()}" style="margin:0 0 14px;font-family:${UI};font-size:${size}px;line-height:1.6;color:${color}">${linked(p)}</p>`;
+    `<p class="${delay()}" style="margin:0 0 14px;font-family:${UI};font-size:${size}px;line-height:1.6;color:${color}">${gm(linked(p))}</p>`;
 
   // Built in reading order, so each part rises in after the one above it.
   const body = l.body.map((p) => para(p)).join("\n");
@@ -91,7 +98,7 @@ export function letter(l: Letter): Omit<Mail, "to"> {
     ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:4px 0 18px">${l.list
         .map(
           (item, i) => `<tr><td width="30" valign="top" style="padding:3px 0 9px"><span class="u-tick" style="animation-delay:${(0.5 + i * 0.12).toFixed(2)}s;display:inline-block;width:20px;height:20px;line-height:20px;background:${accent};color:${C.bg};font-family:${UI};font-size:13px;font-weight:700;text-align:center">&#10003;</span></td>
-<td valign="top" style="padding:2px 0 9px;font-family:${UI};font-size:16px;line-height:1.5;color:${C.ink}">${linked(item)}</td></tr>`,
+<td valign="top" style="padding:2px 0 9px;font-family:${UI};font-size:16px;line-height:1.5;color:${C.ink}">${gm(linked(item))}</td></tr>`,
         )
         .join("")}</table>`
     : "";
@@ -115,7 +122,7 @@ export function letter(l: Letter): Omit<Mail, "to"> {
 <meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${esc(l.subject)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&amp;family=Instrument+Sans:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>${STYLE}</style></head>
-<body style="margin:0;padding:0;background:${C.bg}">
+<body class="body" style="margin:0;padding:0;background:${C.bg}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">${esc(preview)}${"&#8199;&#65279;&#847; ".repeat(40)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="background:${C.bg}"><tr><td align="center" class="u-outer" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">
@@ -123,12 +130,12 @@ export function letter(l: Letter): Omit<Mail, "to"> {
 <tr><td bgcolor="${C.surf}" style="background:${C.surf};border:1px solid ${C.line};border-top:3px solid ${accent}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${hero}
 <tr><td class="u-pad" style="padding:30px 32px 12px">
-<h1 class="u-r u-h1" style="margin:0 0 16px;font-family:${HEAD};font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-0.3px;color:${C.ink}">${esc(l.headline)}</h1>
+<h1 class="u-r u-h1" style="margin:0 0 16px;font-family:${HEAD};font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-0.3px;color:${C.ink}">${gm(esc(l.headline))}</h1>
 ${body}
 ${code}${list}${button}
 ${after}
 </td></tr></table></td></tr>
-<tr><td style="padding:20px 6px 8px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center">${linked(l.footer)}${unsub}</td></tr>
+<tr><td style="padding:20px 6px 8px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center">${gm(linked(l.footer) + unsub)}</td></tr>
 <tr><td style="padding:0 6px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center"><a href="${ASSETS}" style="color:${C.muted};text-decoration:none">Unspool &middot; turn any document into reels</a></td></tr>
 </table></td></tr></table></body></html>`;
 
