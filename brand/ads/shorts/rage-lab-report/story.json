@@ -1,0 +1,39 @@
+{
+ "id": "rage-lab-report",
+ "title": "The Lab Report",
+ "hook": "my best friend copied my lab report word for word... then told the teacher I copied HIM 😡",
+ "tags": ["school", "chemistry", "best friend", "storytime"],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "classroom",
+ "subject": "chem",
+ "snapper": "you",
+ "tempo": "auto",
+ "key": ["zero", "copied", "captain", "lab", "report"],
+ "boards": {"classroom": ["CHEM LAB REPORTS", "YOU: 0 · MARCUS: A"]},
+ "cast": {
+  "you": {"name": "You", "skin": "c", "hair": "#1e140e", "style": "short", "shirt": "#3a68c8", "outfit": "hoodie", "tagcol": "#3a68c8"},
+  "marcus": {"name": "Marcus", "skin": "e", "hair": "#151515", "style": "spiky", "shirt": "#d6402e", "outfit": "hoodie", "tagcol": "#d6402e"},
+  "dorsey": {"name": "Mr. Dorsey", "skin": "b", "hair": "#8a8a8a", "style": "short", "shirt": "#6a5a3a", "outfit": "cardigan", "glasses": true, "tagcol": "#6a5a3a"}
+ },
+ "prev": {"q": ["WHO'S YOUR", "LAB PARTNER?"], "a": "Partner with Marcus", "b": "Work alone", "pick": "a"},
+ "opener_line": "You guys chose: partner with Marcus.",
+ "lines": [
+  {"who": "n", "opener": true, "text": "You guys chose: partner with Marcus."},
+  {"who": "n", "text": "Your best friend Marcus copied your whole lab report. Word for word.", "shots": [
+   {"w": 0, "type": "low", "who": ["marcus"], "face": {"marcus": "smug"}, "pose": {"marcus": "holdup"}, "prop": {"marcus": "paper:LAB REPORT"}, "crowd": "none", "tag": "CHEM LAB", "names": {"marcus": "MARCUS · YOUR BEST FRIEND"}, "hit": true},
+   {"w": 8, "type": "cu", "who": ["you"], "face": {"you": "shock"}, "crowd": "none", "names": {"you": "YOU"}}]},
+  {"who": "n", "text": "Then he told Mr. Dorsey that you copied him.", "shots": [
+   {"w": 0, "type": "two", "who": ["marcus", "dorsey"], "face": {"marcus": "worried", "dorsey": "angry"}, "pose": {"marcus": "point"}, "crowd": "stare", "names": {"dorsey": "MR. DORSEY"}, "hit": true}]},
+  {"who": "n", "text": "Mr. Dorsey gave you a zero. Marcus got an A.", "shots": [
+   {"w": 0, "type": "board", "who": ["dorsey"], "face": {"dorsey": "angry"}, "crowd": "laugh", "hit": true},
+   {"w": 6, "type": "cu", "who": ["marcus"], "face": {"marcus": "grin"}, "crowd": "laugh", "zoom": true}]},
+  {"who": "n", "snap": true, "text": "So that night, you take a picture of your notes, and Unspool turns them into reels and quizzes."},
+  {"who": "n", "text": "You ace the retest. Mr. Dorsey still makes Marcus lab captain.", "shots": [
+   {"w": 0, "type": "cu", "who": ["you"], "face": {"you": "determined"}, "crowd": "none"},
+   {"w": 4, "type": "two", "who": ["dorsey", "marcus"], "face": {"dorsey": "happy", "marcus": "grin"}, "prop": {"marcus": "medal"}, "pose": {"dorsey": "clap"}, "crowd": "clap", "red": true, "hit": true}]},
+  {"who": "marcus", "text": "Thanks for the A, bro.", "shots": [
+   {"w": 0, "type": "phone", "who": ["you"], "screen": {"kind": "text", "time": "10:42", "app": "MESSAGES", "from": "Marcus", "msg": "thanks for the A bro 😂🧪"}, "face": {"you": "angry"}, "red": true, "hit": true}]}
+ ],
+ "poll": {"q": ["WHAT DO", "YOU DO?"], "a": "Show Mr. Dorsey your dated drafts", "b": "Make Marcus explain his report to the class"}
+}
