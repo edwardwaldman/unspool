@@ -123,7 +123,7 @@ for (let f = 0; f < NF; f++) {
   PLAN[f] = { f, r, o, ms, dt, st: f === WIN ? "win" : ms < 0 ? "early" : "late" };
 }
 { const last = {}; for (let f = 0; f < NF; f++) { const P = PLAN[f]; if (P.st === "win") continue;
-    if (P.o === 0 || PLAN[(f + NF - 1) % NF].st !== P.st) { let c; do c = Math.floor(rand() * CAPS[P.st].length); while (c === last[P.st]); last[P.st] = c; }
+    if (f === 0 || P.o === 0 || PLAN[(f + NF - 1) % NF].st !== P.st) { let c; do c = Math.floor(rand() * CAPS[P.st].length); while (c === last[P.st]); last[P.st] = c; }
     P.cap = last[P.st]; if (Math.abs(P.ms) < 34 && P.r !== WINR) P.close = true; } }
 PLAN[WIN - 1].near = "1 frame early 😩"; PLAN[WIN + 1].near = "1 frame late 💀";
 for (const P of PLAN) if (P.st !== "win" && Math.abs(P.ms) < 6) throw new Error("0 ms off the win frame");
