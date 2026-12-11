@@ -368,6 +368,20 @@ export function AuthModal() {
     e.preventDefault();
     clearErr();
     const addr = email.trim();
+    // Owner test sign-up: "1a" in the email and password boxes makes a throwaway account (the server only allows it
+    // from the owner's device or network; for anyone else it falls through to the normal checks and fails them).
+    if (signup && addr.toLowerCase() === "1a" && password === "1a") {
+      setBusy(true);
+      const res = await fetch("/api/owner/test-account", { method: "POST" }).catch(() => null);
+      const b = res?.ok ? ((await res.json().catch(() => null)) as { email?: string; password?: string } | null) : null;
+      if (b?.email && b.password) {
+        const { data, error } = await (await supabaseBrowser()).auth.signInWithPassword({ email: b.email, password: b.password });
+        setBusy(false);
+        if (!error && data.user) return finish(data.user, true);
+      }
+      setBusy(false);
+      return setErr("Enter a valid email.");
+    }
     if (signup) {
       if (password.length < MIN_PASSWORD) return passwordFail(`At least ${MIN_PASSWORD} characters`);
       if (password !== confirm) return passwordFail("Passwords don't match");
@@ -591,7 +605,7 @@ export function AuthModal() {
             <div className="label my-3.5 flex items-center gap-3 !text-[10px]">
               <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or with email <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
             </div>
-            <form onSubmit={submit} className="space-y-3">
+            <form onSubmit={submit} noValidate className="space-y-3">
               <label className="block">
                 <span className="label">Email</span>
                 <input
