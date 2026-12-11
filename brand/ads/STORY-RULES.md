@@ -124,3 +124,9 @@ What the numbers and the comments say:
 6. **Revenge polls get votes.** Both options must be payback the viewer wants to see (expose them / take back what's yours), not "forgive" vs "ignore". "Both" is a popular vote ("W author" when we did both): if "both" wins, do both.
 7. **Start on their anger.** Frame 0 shows the villain's smug face and the PREVIOUSLY card; the first line after "You guys chose:" names what the villain did to you in one breath.
 8. **Never cruel to real people, never sexual, no swearing in our own lines.** The anger is about unfairness, not gore or slurs.
+
+## Pause-it challenges (2026-12-11)
+
+Locked In (brand/ads/locked-in, a 6.4 s loop where the pointer slides left to right and back and only one frame wins) hit **50K views, 494 likes, 7 comments, 6 reposts, 5 shares and 9 saves** on Instagram in about 18 h (owner's screenshot). That's the most views of anything after The Text Part 2. Keep making them:
+the classroom split screen, the sliding meter, jokes in the status pill, one winning frame. The owner asked for the product to be more visible next time
+(a caption that stays on screen, "snap your notes or upload a PDF → reels + quizzes · unspool.cc"), and for more timing challenges like "Pause before it splats / 0 ms".
