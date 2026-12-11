@@ -437,12 +437,11 @@ const SC = {
   noahsays(lt) { // Noah (Will): "She's still jealous, guys."
     banner(["RHODES ART AWARDS", "🏆 NOAH 🏆"]); yourEasel.visible = false; onStage(NOAH, 1.4, -0.4, -0.2); NOAH.setFace(lt > 0.4 ? "smug" : "grin"); NOAH.pose({ la: [-0.4, 0.9], ra: [-2.5, 0.3] }); hold(NOAH, "trophy"); uprightProp(NOAH);
     if (Math.floor(lt * 7) % 2) NOAH.talk(); onStage(YOU, -0.6, 0.1, 0.4); YOU.setFace("hurt"); front(NOAH, 2.2, 0.15, 0, 34); clearView(NOAH); return stage; },
-  security(lt) { // security walks you out, and your mom grounds you for a month
-    banner(["RHODES ART AWARDS", "🏆 NOAH 🏆"]); audOn("smug"); yourEasel.visible = false; const t = shot("security") + lt, k = clamp(lt / 2.4);
-    put(YOU, stage, mix(1.2, -2.0, k), 2.0, -Math.PI / 2); walk(YOU, t, 0.7); YOU.setFace("cry");
-    put(MOM, stage, -3.6, 2.1, Math.PI / 2); MOM.setFace("angry"); MOM.pose(lt > 1.0 ? POSES.point : POSES.cross);
-    onStage(NOAH, 1.4, -0.4, 0.6); NOAH.setFace("grin"); NOAH.pose({ ra: [-2.7, -0.5] });
-    drift(lt / 2.4, v3(5.6, 3.6, 3.4), v3(5.0, 3.5, 3.0), v3(-1.2, 2.7, 1.6), v3(-1.8, 2.7, 1.8), 42); clearView(YOU, MOM, NOAH); return stage; },
+  security(lt) { // security walks you out, and your mom grounds you for a month (the hallway outside the hall)
+    const hall = getSet("hallway").s; drawBoard([""], "cork"); const t = shot("security") + lt, k = clamp(lt / 2.0);
+    put(YOU, hall, -0.4, mix(-2.0, 0.6, k), 0); if (k < 1) walk(YOU, t, 0.7); YOU.setFace("cry");
+    put(MOM, hall, 1.3, mix(-2.6, -0.6, k), -0.5); if (k < 1) walk(MOM, t + 0.3, 0.6); MOM.setFace("angry"); if (lt > 1.2) MOM.pose(POSES.point);
+    drift(lt / 2.4, v3(0.2, 3.7, 8.6), v3(0.2, 3.6, 7.8), v3(0.3, 2.9, -0.6), v3(0.3, 2.9, -0.4), 40); return hall; },
   final(lt) { // then Rhodes adds a final round: paint live Saturday + an art history quiz on stage
     put(YOU, room, 0.45, -0.25, 0.25); sit(YOU, true); YOU.setFace(lt > 1.2 ? "determined" : "worried"); front(YOU, 2.3, 0.1, 0.1, 34); return room; },
   snap(lt) { sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace("determined"); YOU.pose({ la: [-1.0, 0.3], ra: [-1.25, -0.3] }); YOU.head.rotation.x = 0.45; phoneAt(shot("snap") + lt);
@@ -530,7 +529,7 @@ window.renderAt = (t) => {
   if (name === "mom") { h += tag("HOME", lt, "#6a4224", "#fff", 110, 36); h += label("YOUR MOM", "#8e5bd6", 420, 380, lt - 0.3); }
   if (name === "award") h += tag("THE AWARD SHOW", lt, "#8a1424", "#ffe9b0", 110, 36);
   if (name === "boo") { for (let k = 0; k < 5; k++) { const tk = lt - 0.9 - k * 0.18; if (tk > 0) h += `<div style="position:absolute;left:${[70, 420, 220, 500, 40][k]}px;top:${[260, 230, 380, 430, 470][k]}px;transform:rotate(${[-8, 6, -3, 9, -5][k]}deg) scale(${0.6 + 0.4 * outBack(clamp(tk / 0.2))});color:#ff5a4a;font:800 ${[60, 54, 70, 48, 52][k]}px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill">BOOO!</div>`; } }
-  if (name === "security") { h += label("YOUR MOM", "#8e5bd6", 60, 300, lt - 0.4); if (t > S(58) - 0.05) { const k = clamp((t - S(58) + 0.05) / 0.2); h += paperCard(`<div style="font:800 64px/1.05 Arc;color:#e6402e">GROUNDED</div><div style="font:800 34px Arc;color:#222">for a month</div>`, k, -6, 170, 380); } }
+  if (name === "security") { h += label("YOUR MOM", "#8e5bd6", 430, 360, lt - 0.4); if (t > S(58) - 0.05) { const k = clamp((t - S(58) + 0.05) / 0.2); h += paperCard(`<div style="font:800 64px/1.05 Arc;color:#e6402e">GROUNDED</div><div style="font:800 34px Arc;color:#222">for a month</div>`, k, -6, 170, 380); } }
   if (name === "final") { const k1 = clamp(lt / 0.25), k2 = clamp((t - S(73) + 0.1) / 0.25);
     h += paperCard(`<div style="background:#8a1f2e;color:#ffe9b0;font:800 26px Arc;padding:8px;border-radius:6px">RHODES · FINAL ROUND</div><div style="font:800 30px Arc;color:#222;margin-top:14px">paint live</div><div style="font:800 60px/1.1 Arc;color:#e6402e">SATURDAY</div><div style="font:800 30px Arc;color:#1d3f9a;margin-top:12px;opacity:${clamp(k2 * 3)};transform:scale(${0.6 + 0.4 * outBack(k2)})">+ ART HISTORY QUIZ ON STAGE</div>`, k1, -2, 150, 420); }
   if (name === "quiz") h += tag("SATURDAY · FINAL ROUND", lt, "#1b1f3a", "#fff", 110, 34);
