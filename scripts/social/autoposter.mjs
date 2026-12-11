@@ -5,7 +5,7 @@
 //   node scripts/social/autoposter.mjs <command> [--flags]
 //
 //   status                 linked accounts, how Instagram is linked, tag-bank age, what's scheduled
-//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM] [--over-max] [--gap M]
+//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM] [--over-max] [--gap M] [--max N]
 //                          pick today's videos (originals and variants) and schedule them (default: today,
 //                          America/New_York); --breakouts only pushes breakout ads to the platforms they're not on
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
@@ -829,7 +829,9 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     if (firstDayBack(pc, date)) cap = Math.min(cap, pc.paused.first_day_posts);
     // the spam guard is on (posts stopped being seen): nothing over safe_per_day, not even breakouts; only an owner --over-max
     if (guardOn(pc) && !args["over-max"]) cap = Math.min(cap, pc.safe_per_day || pc.per_day);
-    const need = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
+    // `--max N`: plan at most N posts on this run (the rest of the day's slots stay open for parts still being made); never more than the cap
+    const need0 = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
+    const need = args.max != null ? Math.max(0, Math.min(need0, Number(args.max) || 0)) : need0;
     if (need <= 0) {
       results.push({ platform, skipped: "already planned for " + date });
       continue;

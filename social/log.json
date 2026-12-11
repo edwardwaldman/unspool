@@ -338,7 +338,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "znIqBtSzjdk1JAQoQBiV"
+    },
     "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
    },
    {
@@ -346,7 +348,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "zthONPHviWyOLnW6Hmxl"
+    },
     "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
    },
    {
@@ -374,7 +378,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "9xxy0PMb5cLI7ECs2zd9"
+    },
     "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
    },
    {
@@ -392,7 +398,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "LzjafhYtrzdecvI1Hap3"
+    },
     "why": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)"
    },
    {
@@ -474,7 +482,8 @@
      "youtube"
     ],
     "done": {
-     "facebook": "clT9rMgPHEvzlxGsIFX1"
+     "facebook": "clT9rMgPHEvzlxGsIFX1",
+     "instagram": "yEXMlCBbE7Ff8BxpMw6e"
     },
     "why": "owner 2026-12-09: the wedding cheating story, \"make people even worse\""
    },
@@ -19064,6 +19073,203 @@
    "status": "scheduled",
    "ayrshare_id": "4rpmZ2WwGak5pynUyPiS",
    "created_at": "2026-12-11T00:22:19.118Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "01:00",
+   "scheduled_for": "2026-12-11T06:00:00Z",
+   "video": "rage-library-ban-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/31c1daa6f5652a60d1d7eb56041b20f77f74d8a9/brand/social/unspool-ad-rage-library-ban-part-2.mp4",
+   "caption": "part 2: you made Chloe empty her bag... and the torn pages were in YOURS 😤 banned, your best friend shared it, you got a 98 and your teacher gave you a ZERO. A: get the library's camera footage · B: retake the test in front of everyone. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #library #school #friendship #storytime",
+   "title": null,
+   "tags": [
+    "library",
+    "school",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "01:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-library-ban",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "znIqBtSzjdk1JAQoQBiV",
+   "created_at": "2026-12-11T01:37:49.551Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "03:00",
+   "scheduled_for": "2026-12-11T08:00:00Z",
+   "video": "rage-mvp-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ddcf7764eb086ce36619d8244c4f847718bb2b00/brand/social/unspool-ad-rage-mvp-part-2.mp4",
+   "caption": "part 2: you showed the scout the tape... it was TRIMMED 😤 then you transferred, aced the final, made starting five, and Coach Harlow got you benched against your old school. A: post the full tape online · B: challenge Derek one on one. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #basketball #sports #high school #storytime",
+   "title": null,
+   "tags": [
+    "basketball",
+    "sports",
+    "high school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "03:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-mvp",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "zthONPHviWyOLnW6Hmxl",
+   "created_at": "2026-12-11T01:37:52.501Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "05:00",
+   "scheduled_for": "2026-12-11T10:00:00Z",
+   "video": "rage-wrong-kid-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/e7a6992598eeaaa4d95170a310e8265c83a0b0f0/brand/social/unspool-ad-rage-wrong-kid-part-2.mp4",
+   "caption": "part 2: you made Mr. Dorsey check the camera... and the footage was DELETED by the student aide, Brandon 😤 you got a 98 on the retake and STILL got written up. A: show the principal your notes · B: find who else Brandon framed. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #cheating #teachers #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "cheating",
+    "teachers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "05:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-wrong-kid",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "9xxy0PMb5cLI7ECs2zd9",
+   "created_at": "2026-12-11T01:37:53.836Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-11T12:00:00Z",
+   "video": "rage-garage-sale-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d03467a35e994bb97d1a6c71d2ca3dc53bf80cbf/brand/social/unspool-ad-rage-garage-sale-part-2.mp4",
+   "caption": "part 2: you asked Mom to pay for your comics... and Rick is her COWORKER 😡 then she took your prize money too. A: sell Mom's new jacket · B: show Grandma her texts. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #collecting #garage sale #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "collecting",
+    "garage sale",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: \"make one of these every hour 8 am to 11 pm\" (follow-up part of a story that worked, built to brand/ads/STORY-RULES.md)",
+   "format": "story-series",
+   "series": "rage-garage-sale",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "LzjafhYtrzdecvI1Hap3",
+   "created_at": "2026-12-11T01:37:55.592Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "08:00",
+   "scheduled_for": "2026-12-11T13:00:00Z",
+   "video": "speak-now-part-1",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4fcb5ad1c51b11ab9297f4afd1a35033ef612005/brand/social/unspool-ad-speak-now-part-1.mp4",
+   "caption": "she kissed his BROTHER 10 minutes before the wedding... then told him YOU were the liar 😡 and he believed her. burst in with the tape or let it happen? A or B 👇 turn your notes into reels at unspool.cc (link in bio) #storytime #drama #wedding #finals #biology #studying",
+   "title": null,
+   "tags": [
+    "storytime",
+    "drama",
+    "wedding",
+    "finals",
+    "biology",
+    "studying"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "08:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: the wedding cheating story, \"make people even worse\"",
+   "format": "story-series",
+   "series": "speak-now",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "yEXMlCBbE7Ff8BxpMw6e",
+   "created_at": "2026-12-11T01:38:18.731Z"
   }
  ],
  "comments": {
@@ -19706,10 +19912,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T21:50:55.776Z",
-   "command": "status"
-  },
   {
    "at": "2026-12-08T21:52:15.014Z",
    "command": "plan"
@@ -20504,6 +20706,10 @@
   },
   {
    "at": "2026-12-11T00:22:15.900Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-11T01:37:44.541Z",
    "command": "plan"
   }
  ],
