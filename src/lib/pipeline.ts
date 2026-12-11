@@ -660,7 +660,8 @@ function holdReelTwo(plan: Plan, saved: Plan): Plan {
   return { ...plan, reels };
 }
 
-export async function processDocument(documentId: string) {
+/** `opts.inline`: started in the request that started the document (pipeline flag inline_process_start), not a job of its own. */
+export async function processDocument(documentId: string, opts: { inline?: boolean } = {}) {
   const processStart = Date.now();
   const db = adminClient();
   const { data: doc } = await db
@@ -682,7 +683,7 @@ export async function processDocument(documentId: string) {
   // From the document's row to this job starting: the upload (a file), the start request, the job's dispatch and spin-up.
   // Unmeasured before; it was 2-13 s of every reel 1's wait (worked out from the other stages' rows).
   const createdMs = Date.parse(doc.created_at);
-  if (Number.isFinite(createdMs)) logTiming(documentId, "start", processStart - createdMs, `runs=${runs}`);
+  if (Number.isFinite(createdMs)) logTiming(documentId, "start", processStart - createdMs, `runs=${runs}${opts.inline ? " inline=1" : ""}`);
   // The file's download, the attempt count, the switches and the owner's tier don't depend on each other: started
   // together instead of one round trip after another. The same steps and the same failures as before (the tier and the
   // download are still awaited inside the try below, where a failure was always handled).

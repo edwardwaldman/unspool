@@ -2,10 +2,13 @@ import { loadDocument } from "@/lib/access";
 import { MAX_FILE_BYTES, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { dispatch } from "@/lib/jobs";
+import { pipelineFlags } from "@/lib/settings";
 import { adminClient } from "@/lib/supabase/admin";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
+// Pipeline flag inline_process_start: the document is processed after this response, with the job route's time.
+export const maxDuration = 300;
 
 /** Called by the browser once the file is in storage: start unspooling. */
 export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]/start">) {
@@ -17,6 +20,7 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
   if (doc.status !== "uploading") return json({ ok: true });
 
   const db = adminClient();
+  const flagsRead = pipelineFlags();
   const folder = await db.storage.from("documents").list(id);
   const stored = folder.data?.find((f) => `${id}/${f.name}` === doc.file_path);
   if (!stored) return error(400, "Upload not found. Try again.");
@@ -27,14 +31,15 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
     await db.from("documents").update({ status: "failed", error: "Files must be under 50 MB.", no_retry: true }).eq("id", id);
     return error(400, "Files must be under 50 MB.");
   }
-  if (size) await db.from("documents").update({ file_size: size }).eq("id", id);
+  // The arrived size is saved with the status change below (one round trip instead of two).
+  const sized = size ? { file_size: size } : {};
 
   // A queued upload (free account past its free document) waits its turn instead of starting (src/lib/queue.ts).
   if (doc.queued) {
-    await db.from("documents").update({ status: "queued" }).eq("id", id).eq("status", "uploading");
+    await db.from("documents").update({ status: "queued", ...sized }).eq("id", id).eq("status", "uploading");
     return json({ ok: true, queued: true });
   }
-  await db.from("documents").update({ status: "uploaded" }).eq("id", id).eq("status", "uploading");
-  await dispatch({ name: "process", documentId: id });
+  await db.from("documents").update({ status: "uploaded", ...sized }).eq("id", id).eq("status", "uploading");
+  await dispatch({ name: "process", documentId: id }, { inline: (await flagsRead).inline_process_start === true });
   return json({ ok: true });
 }

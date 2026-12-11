@@ -164,6 +164,14 @@ export type PipelineFlags = {
    * again (e.g. once the API accepts the schema). Default off.
    */
   writer_structured_json?: boolean;
+  /**
+   * A document's processing (reading, research, planning, reel 1) runs after the response of the request that started
+   * it (the upload's start, or a typed topic's upload), instead of in a job invocation of its own reached by a second
+   * HTTP request: the job's dispatch round trip and the new invocation's start-up are skipped. Same work, same code,
+   * same 300 s limit (those routes allow it); later reels are still dispatched as jobs of their own. Measured in the
+   * "start" timing (note inline=1). Default off.
+   */
+  inline_process_start?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

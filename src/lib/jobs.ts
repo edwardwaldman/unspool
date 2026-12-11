@@ -40,19 +40,28 @@ function jobBaseUrl() {
   return siteUrl();
 }
 
-async function runInline(job: Job) {
+async function runInline(job: Job, opts: { inline?: boolean } = {}) {
   if (job.name === "revoice") {
     const { repairVoiceless } = await import("./voice-repair");
     await repairVoiceless(20, 240_000);
     return;
   }
   const { processDocument, generateReel } = await import("./pipeline");
-  if (job.name === "process") await processDocument(job.documentId);
+  if (job.name === "process") await processDocument(job.documentId, opts);
   else await generateReel(job.reelId);
 }
 
-/** Kick off a job in a separate invocation. Falls back to running it after this response. */
-export async function dispatch(job: Job) {
+/**
+ * Kick off a job in a separate invocation. Falls back to running it after this response.
+ * `opts.inline` (pipeline flag inline_process_start, for a document's start only): run it after this response straight
+ * away, skipping the request to the job endpoint and that invocation's start-up. The calling route must allow the job's
+ * time (maxDuration 300, as the job route does).
+ */
+export async function dispatch(job: Job, opts: { inline?: boolean } = {}) {
+  if (opts.inline) {
+    after(() => runInline(job, { inline: true }));
+    return;
+  }
   const secret = jobSecret();
   if (!secret) {
     after(() => runInline(job));

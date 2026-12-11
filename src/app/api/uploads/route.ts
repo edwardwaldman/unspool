@@ -19,6 +19,8 @@ const ANON_PREVIEWS_PER_BROWSER = 3;
 const ANON_PREVIEWS_PER_NETWORK = 6;
 
 export const dynamic = "force-dynamic";
+// Pipeline flag inline_process_start: a typed topic is processed after this response, with the job route's time.
+export const maxDuration = 300;
 
 /** Create a document row and a signed upload URL; the browser uploads straight to Supabase Storage. */
 export async function POST(req: Request) {
@@ -220,7 +222,7 @@ async function createDocument(
       if (keyErr) console.error("[uploads] saving the topic keys failed", keyErr.message);
     }
     if (queued) return json({ documentId: doc.id, queued: true });
-    await dispatch({ name: "process", documentId: doc.id });
+    await dispatch({ name: "process", documentId: doc.id }, { inline: (await pipelineFlags()).inline_process_start === true });
     return json({ documentId: doc.id, started: true });
   }
 
