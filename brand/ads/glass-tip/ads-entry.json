@@ -1,0 +1,33 @@
+{
+  "id": "glass-tip",
+  "file": "brand/social/unspool-ad-glass-tip.mp4",
+  "family": "glass-tip",
+  "title": "Pause Before It Spills! Can You Actually Stop at 0 ms?",
+  "duration_s": 9.6,
+  "size": "720x1280",
+  "caption_short_form": "pause it right before the glass tips onto the notebook 💦 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+  "caption_instagram": "pause it right before the glass tips onto the notebook 💦 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+  "eligible": true,
+  "format": "trend-explainer",
+  "format_why": "a 0 ms timing challenge (\"Pause Before It Spills! Can you actually stop at 0 ms?\") in the splat-drop layout: 8 rounds (TIP 1/8 … 8/8) of our student Ivy clipping her glass of water so it tips over onto her physics notes (tipping and centre of mass), a bottom panel with the verdict, a signed ms readout and an Early → 0 ms → Late bar on every frame, and a product band (\"snap your notes or upload a PDF → reels + quizzes · unspool.cc\") on every frame; on exactly one frame (204 of 288, 6.8 s, on \"Unspool\") it reads 0 ms ✓ PERFECT, the glass rests on the page without spilling and her phone shows the same notes as an Unspool reel + quiz (it tips once its centre of mass passes its base); near misses −33 / +33 ms 😩; a seamless 9.6 s loop (brand/ads/glass-tip/README.md)",
+  "format_source_note": "a common 0 ms pause challenge, in the same pipeline and layout as splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+  "series": null,
+  "voice": "narrated",
+  "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4, stability 0.5 / similarity 0.8 / style 0.3, as splat-drop), kept whole: a 0.586 s lead-in, sped up 1.12x with rubberband (pitch kept), no word moved, no take regenerated",
+  "voice_engine": "elevenlabs",
+  "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/glass-tip",
+  "says_snap_line": true,
+  "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the glass tips onto the notebook, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
+  "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+  ],
+  "topic_tags_why": "a timing challenge over physics notes, using brand/ads/README.md's picks: #learnontiktok + #highschool always, #studytok as the niche label, #challenge for challenges",
+  "elevenlabs_characters": 157,
+  "elevenlabs_characters_why": "one take of the 157-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
+  "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per tip), kick + snap, plucked E minor bass and pads, a glass clink and a rising wobble per tip, a clunk + water splash + drips on each late landing and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
+  "ai_generated": true,
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation."
+}
