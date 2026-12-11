@@ -74,24 +74,22 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 12,
+    "per_day": 10,
     "default_slots": [
-     "07:12",
-     "08:47",
-     "10:05",
-     "11:38",
-     "13:21",
-     "14:54",
+     "15:04",
      "16:09",
-     "17:43",
-     "19:16",
-     "20:31",
-     "21:58",
-     "23:07"
+     "17:14",
+     "18:21",
+     "19:28",
+     "20:36",
+     "21:43",
+     "22:51",
+     "23:56",
+     "01:00"
     ],
     "tag_source": "instagram",
-    "max_per_day": 12,
-    "target_per_day": 12,
+    "max_per_day": 10,
+    "target_per_day": 10,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
     "link_checked_at": "2026-12-10T10:05:40.908Z",
     "safe_per_day": 2,
@@ -27424,6 +27422,13 @@
    "what": "Instagram: 12 a day at uneven times (gaps 65-103 min) instead of 20 on the hour",
    "why": "owner 2026-12-11: \"post more irregularly instead of timed so it doesnt look botted\"; data: Dec 9 13 posts median 6,722 views, Dec 10 20 posts median 2,914",
    "was": "{\"slots\":[\"01:00\",\"03:00\",\"05:00\",\"07:00\",\"08:00\",\"09:00\",\"10:00\",\"11:00\",\"12:00\",\"13:00\",\"14:00\",\"15:00\",\"16:00\",\"17:00\",\"18:00\",\"19:00\",\"20:00\",\"21:00\",\"22:00\",\"23:00\"],\"per_day\":20,\"gap\":60}"
+  },
+  {
+   "at": "2026-12-11T18:23:58.771Z",
+   "by": "owner",
+   "what": "Instagram: only 3 pm-1 am ET, 10 a day at uneven times; only timing challenges and stories",
+   "why": "owner 2026-12-11: \"concentrate 3pm to 1 am with posts timing + stories ... thats all we do\"; data: 6-9 pm median 9,295 views, 5-9 am 2,407",
+   "was": "[\"07:12\",\"08:47\",\"10:05\",\"11:38\",\"13:21\",\"14:54\",\"16:09\",\"17:43\",\"19:16\",\"20:31\",\"21:58\",\"23:07\"]"
   }
  ],
  "breakouts": [
