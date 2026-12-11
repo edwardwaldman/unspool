@@ -15504,6 +15504,30 @@
       "saves": 0.32
      },
      "baseline": "rolling: our last 24 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-11T05:37:40.873Z",
+     "age_h": 26,
+     "metrics": {
+      "views": 6425,
+      "watch": 5.381,
+      "avg_watch_s": 5.381,
+      "likes": 28,
+      "comments": 9,
+      "shares": 0,
+      "saves": 2,
+      "reach": 5048
+     },
+     "score": 0.564,
+     "ratios": {
+      "views": 1.06,
+      "watch": 0.58,
+      "likes": 0.3,
+      "comments": 0.28,
+      "shares": 0,
+      "saves": 0.14
+     },
+     "baseline": "rolling: our last 24 posts at 24h"
     }
    }
   },
@@ -15572,6 +15596,30 @@
       "saves": 0.32
      },
      "baseline": "rolling: our last 24 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-11T05:37:41.712Z",
+     "age_h": 25.6,
+     "metrics": {
+      "views": 5571,
+      "watch": 5.408,
+      "avg_watch_s": 5.408,
+      "likes": 11,
+      "comments": 8,
+      "shares": 0,
+      "saves": 3,
+      "reach": 4382
+     },
+     "score": 0.501,
+     "ratios": {
+      "views": 0.92,
+      "watch": 0.59,
+      "likes": 0.12,
+      "comments": 0.25,
+      "shares": 0,
+      "saves": 0.21
+     },
+     "baseline": "rolling: our last 24 posts at 24h"
     }
    }
   },
@@ -15710,6 +15758,30 @@
       "saves": 0.17
      },
      "baseline": "rolling: our last 26 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-11T05:37:42.700Z",
+     "age_h": 25.3,
+     "metrics": {
+      "views": 4953,
+      "watch": 5.837,
+      "avg_watch_s": 5.837,
+      "likes": 18,
+      "comments": 9,
+      "shares": 0,
+      "saves": 1,
+      "reach": 4081
+     },
+     "score": 0.474,
+     "ratios": {
+      "views": 0.82,
+      "watch": 0.63,
+      "likes": 0.19,
+      "comments": 0.28,
+      "shares": 0,
+      "saves": 0.07
+     },
+     "baseline": "rolling: our last 24 posts at 24h"
     }
    }
   },
@@ -15901,6 +15973,30 @@
       "saves": 0.17
      },
      "baseline": "rolling: our last 26 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-11T05:37:43.776Z",
+     "age_h": 24.1,
+     "metrics": {
+      "views": 3144,
+      "watch": 2.33,
+      "avg_watch_s": 2.33,
+      "likes": 8,
+      "comments": 3,
+      "shares": 0,
+      "saves": 1,
+      "reach": 2666
+     },
+     "score": 0.257,
+     "ratios": {
+      "views": 0.52,
+      "watch": 0.25,
+      "likes": 0.09,
+      "comments": 0.09,
+      "shares": 0,
+      "saves": 0.07
+     },
+     "baseline": "rolling: our last 24 posts at 24h"
     }
    }
   },
@@ -19370,7 +19466,32 @@
    "posted_at": "2026-12-10T22:00:00Z",
    "social_id": "17982973359138873",
    "url": "https://www.instagram.com/reel/DgyLdd0IPzp/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-11T05:37:44.606Z",
+     "age_h": 7.6,
+     "metrics": {
+      "views": 1570,
+      "watch": 13.399,
+      "avg_watch_s": 13.399,
+      "likes": 33,
+      "comments": 2,
+      "shares": 1,
+      "saves": 5,
+      "reach": 1280
+     },
+     "score": 0.648,
+     "ratios": {
+      "views": 0.42,
+      "watch": 1.27,
+      "likes": 0.67,
+      "comments": 0.12,
+      "shares": 0.58,
+      "saves": 0.66
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-10",
@@ -19491,9 +19612,13 @@
    "series": "rage-bake-sale",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "DSpPXdl1ZtzFj9AcZJo7",
-   "created_at": "2026-12-10T15:04:42.794Z"
+   "created_at": "2026-12-10T15:04:42.794Z",
+   "posted_at": "2026-12-11T04:00:00Z",
+   "social_id": "18108491972375804",
+   "url": "https://www.instagram.com/reel/Dgy0iG8BdvQ/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-10",
@@ -20048,6 +20173,515 @@
    "link": "https://unspool.cc/go?utm_source=youtube-gxrymm06",
    "link_tagged_at": "2026-12-11T03:37:44.842Z",
    "checkpoints": {}
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "tiktok",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-12T12:00:00Z",
+   "video": "the-text-part-5",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/473b70d513626890931740b1830385c8e9018dac/brand/social/unspool-ad-the-text-part-5.mp4",
+   "caption": "part 5: you took the hoodie and left... then Jake put HIS name on YOUR notes 😤 A: expose him in the group chat · B: tell Mr. Hale. comment A or B 👇 turn your notes into study reels at unspool.cc #school #friendship #relationships #finals #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "relationships",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "76sHXevt6dbgJhEx9sGF",
+   "created_at": "2026-12-11T05:38:10.849Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "tiktok",
+   "slot": "09:30",
+   "scheduled_for": "2026-12-12T14:30:00Z",
+   "video": "the-text-part-6",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7646adb0ca28754b41392e90b9699af983f1d88b/brand/social/unspool-ad-the-text-part-6.mp4",
+   "caption": "part 6: you exposed him AND told Mr. Hale... then Jake said YOU copied HIM 😤 A: ask for a new partner · B: give Jake fake notes. comment A or B 👇 turn your notes into study reels at unspool.cc #school #friendship #finals #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "gq5iL4oUOhMBcwPsXarE",
+   "created_at": "2026-12-11T05:38:12.044Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "tiktok",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-12T17:30:00Z",
+   "video": "rage-tutor-lie",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0c947a859accdb400fc7dc1be4add095bbe3b832/brand/social/unspool-ad-rage-tutor-lie.mp4",
+   "caption": "you tutored him for FREE for 3 months... then he told everyone you cheat off HIM 😡 the teacher moved YOUR seat. A: Raise your hand and tell Ms. Park · B: Stop tutoring him forever. comment A or B 👇 turn your notes into study reels at unspool.cc #school #friendship #tutoring #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "tutoring",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from facebook",
+   "format": "story-series",
+   "series": "rage-tutor-lie",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "dC6Jz5uDEEYgqzeESM2j",
+   "created_at": "2026-12-11T05:38:13.159Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "youtube",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-12T11:30:00Z",
+   "video": "the-text-part-5",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/473b70d513626890931740b1830385c8e9018dac/brand/social/unspool-ad-the-text-part-5.mp4",
+   "caption": "part 5: you took the hoodie and left... then Jake put HIS name on YOUR notes 😤 A: expose him in the group chat · B: tell Mr. Hale. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #friendship #relationships #finals #storytime",
+   "title": "The Text · Part 5",
+   "tags": [
+    "school",
+    "friendship",
+    "relationships",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "80ZvxA8TRVCCHNasLBM2",
+   "created_at": "2026-12-11T05:38:13.708Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "youtube",
+   "slot": "09:30",
+   "scheduled_for": "2026-12-12T14:30:00Z",
+   "video": "the-text-part-6",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7646adb0ca28754b41392e90b9699af983f1d88b/brand/social/unspool-ad-the-text-part-6.mp4",
+   "caption": "part 6: you exposed him AND told Mr. Hale... then Jake said YOU copied HIM 😤 A: ask for a new partner · B: give Jake fake notes. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #friendship #finals #storytime",
+   "title": "The Text · Part 6",
+   "tags": [
+    "school",
+    "friendship",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "p4BTumqblXrLEplp443s",
+   "created_at": "2026-12-11T05:38:14.240Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "youtube",
+   "slot": "12:00",
+   "scheduled_for": "2026-12-12T17:00:00Z",
+   "video": "rage-tutor-lie",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0c947a859accdb400fc7dc1be4add095bbe3b832/brand/social/unspool-ad-rage-tutor-lie.mp4",
+   "caption": "you tutored him for FREE for 3 months... then he told everyone you cheat off HIM 😡 the teacher moved YOUR seat. A: Raise your hand and tell Ms. Park · B: Stop tutoring him forever. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #friendship #tutoring #storytime",
+   "title": "The Tutor",
+   "tags": [
+    "school",
+    "friendship",
+    "tutoring",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from facebook",
+   "format": "story-series",
+   "series": "rage-tutor-lie",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "Fn4l6DQlcPjssaHb0DSf",
+   "created_at": "2026-12-11T05:38:15.266Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "facebook",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-12T12:00:00Z",
+   "video": "the-text-part-6",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7646adb0ca28754b41392e90b9699af983f1d88b/brand/social/unspool-ad-the-text-part-6.mp4",
+   "caption": "part 6: you exposed him AND told Mr. Hale... then Jake said YOU copied HIM 😤 A: ask for a new partner · B: give Jake fake notes. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#school #friendship #finals #storytime",
+   "title": "part 6: you exposed him AND told Mr.",
+   "tags": [
+    "school",
+    "friendship",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "d5p5ShL48QZ8Q1gOkQDh",
+   "created_at": "2026-12-11T05:38:15.952Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "facebook",
+   "slot": "09:00",
+   "scheduled_for": "2026-12-12T14:00:00Z",
+   "video": "rage-thanksgiving-essay",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b1034c12ceff5e34cf9ab1e5b53fcbf0c2e98bd8/brand/social/unspool-ad-rage-thanksgiving-essay.mp4",
+   "caption": "your aunt bragged your cousin got into Harvard... with YOUR college essay 😡 at Thanksgiving dinner. A: Read your email out loud at the table · B: Report it to Harvard. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#family #college #thanksgiving #storytime",
+   "title": "your aunt bragged your cousin got into Harvard...",
+   "tags": [
+    "family",
+    "college",
+    "thanksgiving",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-thanksgiving-essay",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "v37FxPK9kRyxHqK17iJT",
+   "created_at": "2026-12-11T05:38:17.172Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "facebook",
+   "slot": "11:00",
+   "scheduled_for": "2026-12-12T16:00:00Z",
+   "video": "locked-in",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a6f9d47de17dd07b3e523d273e2183a24547318c/brand/social/unspool-ad-locked-in.mp4",
+   "caption": "pause it on the one frame you're actually locked in 🔒 what did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it on the one frame you're actually locked in 🔒 what did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "11:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "BZpfyX7vkNSPWFjzRFYz",
+   "created_at": "2026-12-11T05:38:17.953Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "facebook",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-12T17:30:00Z",
+   "video": "rage-tip-jar",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bfdf8f564280e6385efbe57d985d88796bf5d238/brand/social/unspool-ad-rage-tip-jar.mp4",
+   "caption": "your coworker emptied the tip jar every night... and told the manager it was YOU 😡 you got fired. A: Ask the owner for the footage · B: Post about it and tag the cafe. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#jobs #work #coworkers #storytime",
+   "title": "your coworker emptied the tip jar every night...",
+   "tags": [
+    "jobs",
+    "work",
+    "coworkers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: story-series)",
+   "format": "story-series",
+   "series": "rage-tip-jar",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "U2LNXblfG391c4PlCxPV",
+   "created_at": "2026-12-11T05:38:18.856Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "facebook",
+   "slot": "14:30",
+   "scheduled_for": "2026-12-12T19:30:00Z",
+   "video": "rage-hall-pass",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ab2efbd04ec3cb7b9b1fc07a4ebebafa2a054777/brand/social/unspool-ad-rage-hall-pass.mp4",
+   "caption": "the hall monitor tore up Nadia's pass... then wrote HER up for skipping 😡 A: Ask the teacher to confirm her pass · B: Report Tess to the principal. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#school #hall pass #detention #storytime",
+   "title": "the hall monitor tore up Nadia's pass...",
+   "tags": [
+    "school",
+    "hall pass",
+    "detention",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "story-series",
+   "series": "rage-hall-pass",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "3rE82eJC0BizppPI2WxT",
+   "created_at": "2026-12-11T05:38:19.786Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-12T21:30:00Z",
+   "video": "rage-lost-earbuds",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/86083d662057d7323dbcf94d46f3601542ddd155/brand/social/unspool-ad-rage-lost-earbuds.mp4",
+   "caption": "my friend borrowed my earbuds... and now swears they're HIS 😡 A: Show Ms. Ruiz the Bluetooth name · B: Buy new ones and never lend again. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#friendship #school #earbuds #storytime",
+   "title": "my friend borrowed my earbuds...",
+   "tags": [
+    "friendship",
+    "school",
+    "earbuds",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-lost-earbuds",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "fZXBU5gGH0Dha5kuKGQc",
+   "created_at": "2026-12-11T05:38:20.556Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "facebook",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-13T00:30:00Z",
+   "video": "rage-stage-lights",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b0d1597e39033cdfb77dcd959eb7f733c3276fe4/brand/social/unspool-ad-rage-stage-lights.mp4",
+   "caption": "the lead forgot her lines on opening night... and blamed YOU, the light tech 😡 A: Show Mr. Vance the video · B: Let her try the next show without you. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#theater #school play #drama #storytime",
+   "title": "the lead forgot her lines on opening night...",
+   "tags": [
+    "theater",
+    "school play",
+    "drama",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-stage-lights",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "hXyJQbarmKk5tcujDqVW",
+   "created_at": "2026-12-11T05:38:21.545Z"
   }
  ],
  "comments": {
@@ -20687,29 +21321,35 @@
     "total_likes": null,
     "posts": null
    }
+  },
+  "2026-12-11": {
+   "tiktok": {
+    "followers": 19,
+    "total_views": 19709,
+    "total_likes": 575,
+    "posts": 45
+   },
+   "instagram": {
+    "followers": 232,
+    "total_views": null,
+    "total_likes": 3810,
+    "posts": 62
+   },
+   "youtube": {
+    "followers": 6,
+    "total_views": 12561,
+    "total_likes": 98,
+    "posts": 20
+   },
+   "facebook": {
+    "followers": 1,
+    "total_views": 2822,
+    "total_likes": null,
+    "posts": null
+   }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T00:32:58.806Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-09T00:33:02.171Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-09T00:33:13.571Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-09T00:33:22.601Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-09T00:49:27.477Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-09T02:26:20.044Z",
    "command": "plan"
@@ -21489,6 +22129,26 @@
   {
    "at": "2026-12-11T03:37:44.932Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-11T05:37:39.003Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-11T05:37:39.843Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-11T05:37:44.719Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-11T05:37:56.544Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-11T05:38:09.217Z",
+   "command": "nightly"
   }
  ],
  "manual_matches": {
@@ -22508,16 +23168,18 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-10T18:11:09.459Z",
-  "tested": 21,
-  "untested": 148,
+  "at": "2026-12-11T05:37:56.546Z",
+  "tested": 26,
+  "untested": 145,
   "top": [
+   "the-text-part-4",
    "the-text-part-2-slap",
    "hypergamy",
+   "the-chip-crunch",
    "type-a-topic",
    "the-text-part-3",
-   "the-group-project",
    "the-text-part-1",
+   "the-group-project",
    "oh-you-dont-want-to-read"
   ],
   "retired": [
@@ -24043,6 +24705,54 @@
    "kind": "post",
    "decision": "added 1 post(s) found on Ayrshare but missing from the log: youtube 2026-12-10 22:30 rage-science-fair",
    "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
+  },
+  {
+   "at": "2026-12-11T05:37:56.549Z",
+   "kind": "ad",
+   "decision": "the-text-part-4: untested -> top",
+   "why": "score 2.724 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-11T05:37:56.549Z",
+   "kind": "ad",
+   "decision": "the-chip-crunch: untested -> top",
+   "why": "score 2.073 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-11T05:37:56.549Z",
+   "kind": "ad",
+   "decision": "two-am: untested -> middle",
+   "why": "score 0.747 over 4 post(s) on youtube+facebook+tiktok+instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-11T05:37:56.549Z",
+   "kind": "ad",
+   "decision": "hiding-it: untested -> middle",
+   "why": "score 0.621 over 2 post(s) on facebook+tiktok; normal rotation"
+  },
+  {
+   "at": "2026-12-11T05:37:56.549Z",
+   "kind": "ad",
+   "decision": "first-day-at-unspool: middle -> bottom",
+   "why": "score 0.555 over 3 post(s) on instagram+tiktok; fewer slots"
+  },
+  {
+   "at": "2026-12-11T05:37:56.549Z",
+   "kind": "ad",
+   "decision": "snap-a-page: untested -> bottom",
+   "why": "score 0.309 over 1 post(s) on facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-11T05:38:21.548Z",
+   "kind": "plan",
+   "decision": "planned 2026-12-12 at the end of 2026-12-11",
+   "why": "tiktok: no format left out; youtube: no format left out; facebook: left out direct-pitch"
+  },
+  {
+   "at": "2026-12-11T05:38:21.585Z",
+   "kind": "plan",
+   "decision": "nightly ran for tiktok/youtube/facebook only; Instagram slots for the next day are filled one at a time from new angrier parts (plan --max), not the old rage Part 1s",
+   "why": "owner 2026-12-10 7:20 pm ET: hourly, more angering reels by engagement; Part 1s had 0.2-0.9% engagement vs 2-5% for parts"
   }
  ],
  "breakouts": [
@@ -24193,7 +24903,9 @@
    "score": 4.642,
    "views_ratio": 5,
    "pushed": [
-    "facebook"
+    "facebook",
+    "tiktok",
+    "youtube"
    ]
   },
   {
@@ -24206,7 +24918,11 @@
    "checkpoint": "6h",
    "score": 3.849,
    "views_ratio": 2.17,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "youtube",
+    "facebook"
+   ]
   },
   {
    "at": "2026-12-11T03:37:52.874Z",
@@ -24218,7 +24934,10 @@
    "checkpoint": "6h",
    "score": 2.475,
    "views_ratio": 3.15,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "youtube"
+   ]
   }
  ],
  "snapshot_series": [
@@ -24594,6 +25313,35 @@
     "facebook": {
      "followers": 1,
      "total_views": 2100,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-11T05:37:56.429Z",
+   "snap": {
+    "tiktok": {
+     "followers": 19,
+     "total_views": 19709,
+     "total_likes": 575,
+     "posts": 45
+    },
+    "instagram": {
+     "followers": 232,
+     "total_views": null,
+     "total_likes": 3810,
+     "posts": 62
+    },
+    "youtube": {
+     "followers": 6,
+     "total_views": 12561,
+     "total_likes": 98,
+     "posts": 20
+    },
+    "facebook": {
+     "followers": 1,
+     "total_views": 2822,
      "total_likes": null,
      "posts": null
     }
