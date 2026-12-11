@@ -74,24 +74,32 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 12,
+    "per_day": 20,
     "default_slots": [
      "01:00",
      "03:00",
      "05:00",
      "07:00",
+     "08:00",
      "09:00",
+     "10:00",
      "11:00",
+     "12:00",
      "13:00",
+     "14:00",
      "15:00",
+     "16:00",
      "17:00",
+     "18:00",
      "19:00",
+     "20:00",
      "21:00",
+     "22:00",
      "23:00"
     ],
     "tag_source": "instagram",
-    "max_per_day": 12,
-    "target_per_day": 12,
+    "max_per_day": 20,
+    "target_per_day": 20,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
     "link_checked_at": "2026-12-10T10:05:40.908Z",
     "safe_per_day": 2,
@@ -109,7 +117,7 @@
      "set_on": "2026-12-07",
      "why": "Instagram, 2026-12-06: our two story-series reels had 1,795 and 1,871 views (The Essay Part 3b in 15 h, The Text Part 3 in 3 h) against 151-168 for the two trend explainers and 151 for the product demo; the owner's hand-posted story reels (What If..., the respect meter) reached 1,464-1,801 against 65-218 for study posts. Two story-series parts a day."
     },
-    "per_day_why": "owner 2026-12-08 12:06 ET: \"there should be more ads everywhere\": back to 5 a day (only story ads and AI-made ads)",
+    "per_day_why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\": one an hour 07:00-23:00 ET plus 01:00, 03:00, 05:00 overnight (20 a day), as on the morning of 2026-12-10",
     "only": {
      "formats": [
       "story-series"
@@ -119,16 +127,21 @@
      "require": {
       "flag": "opens_you_chose",
       "except": [
-       "speak-now-part-1"
+       "speak-now-part-1",
+       "locked-in"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
        "opener_bg": "first-frame"
       },
       "equals_why": "owner 2026-12-09 21:53: the PREVIOUSLY card sits over the actual first frame of the reel, not a dark blur"
-     }
+     },
+     "ads": [
+      "locked-in"
+     ],
+     "ads_why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\""
     },
-    "min_gap_minutes": 120,
+    "min_gap_minutes": 60,
     "volume_why": "owner 2026-12-10 2:38 pm ET: \"Only make videos on extra parts on already successful stories look at what's successful and post once every 2 hrs\". One every 2 hours on the odd hours ET (12 a day). Earlier the same day: one an hour; 2026-12-09: 3 an hour.",
     "stop_all_on_one_trip": false,
     "stop_all_why": "owner 2026-12-09: \"If one reel trips the spam stop all\": one Instagram post held back at 6 h (10 views or fewer) or rejected stops all Instagram posting and cancels every scheduled Instagram post, until the owner lifts it",
@@ -291,6 +304,16 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "locked-in",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "3WyP807leSnV0OyME1GX"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\""
+   },
+   {
     "ad": "the-text-part-7",
     "platforms": [
      "instagram"
@@ -305,7 +328,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "4rpmZ2WwGak5pynUyPiS"
+    },
     "why": "owner 2026-12-10: follow-up parts of stories that worked, built to brand/ads/STORY-RULES.md (for 2026-12-11)"
    },
    {
@@ -18961,6 +18986,84 @@
    "social_id": "7717783541022510349",
    "url": "https://www.tiktok.com/@unspoolccads/video/7717783541022510349",
    "checkpoints": {}
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "20:00",
+   "scheduled_for": "2026-12-11T01:00:00Z",
+   "video": "locked-in",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a6f9d47de17dd07b3e523d273e2183a24547318c/brand/social/unspool-ad-locked-in.mp4",
+   "caption": "pause it on the one frame you're actually locked in 🔒 what did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "3WyP807leSnV0OyME1GX",
+   "created_at": "2026-12-11T00:22:17.801Z"
+  },
+  {
+   "plan_date": "2026-12-10",
+   "platform": "instagram",
+   "slot": "22:00",
+   "scheduled_for": "2026-12-11T03:00:00Z",
+   "video": "rage-concert-ticket-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c604b21fef2e5099dcb6c51ae6cefb39be99ac73/brand/social/unspool-ad-rage-concert-ticket-part-2.mp4",
+   "caption": "part 2: you posted Lexi's texts in the group chat... but she UNSENT every one and called you a faker 😤 then she did zero slides on your Spanish project and still got your 97. A: show Señora Ruiz your notes · B: make Lexi present it in Spanish. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #school #group chat #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "school",
+    "group chat",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10: follow-up parts of stories that worked, built to brand/ads/STORY-RULES.md (for 2026-12-11)",
+   "format": "story-series",
+   "series": "rage-concert-ticket",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "4rpmZ2WwGak5pynUyPiS",
+   "created_at": "2026-12-11T00:22:19.118Z"
   }
  ],
  "comments": {
@@ -19603,10 +19706,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-08T18:12:46.382Z",
-   "command": "reply"
-  },
   {
    "at": "2026-12-08T21:50:55.776Z",
    "command": "status"
@@ -20402,6 +20501,10 @@
   {
    "at": "2026-12-10T23:45:58.265Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-11T00:22:15.900Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -22941,6 +23044,15 @@
    "kind": "post",
    "decision": "added 1 post(s) found on Ayrshare but missing from the log: tiktok 2026-12-10 16:00 rage-science-fair",
    "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
+  },
+  {
+   "at": "2026-12-11T00:21:41.322Z",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "Instagram back to one post an hour (07:00-23:00 ET plus 01:00, 03:00, 05:00: 20 a day); Locked In goes out as the next reel (8 pm); new reels are more angering follow-up parts of the stories with the highest engagement",
+   "why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\"",
+   "by_owner": true,
+   "needs_owner": false
   }
  ],
  "breakouts": [

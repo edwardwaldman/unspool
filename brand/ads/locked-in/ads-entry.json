@@ -9,7 +9,7 @@
   "caption_instagram": "pause it on the one frame you're actually locked in 🔒 what did you get? take a picture of your notes, get reels and quizzes at unspool.cc (link in bio)",
   "eligible": true,
   "format": "trend-explainer",
-  "format_why": "a common pause-it-on-the-frame challenge: the line \"pause it when you're actually locked in\", a yellow/lime/red meter whose pointer jumps every 1-2 frames and a status pill of near-miss jokes (\"he heard your audio 😬\", \"your phone lives in his drawer now\", \"email home: loading…\") over our low-poly classroom (You in the blue hoodie, the teacher at the board with 3x + 5 = 20) and your phone under the desk showing a different made-up reel every frame; on exactly one frame (45 of 192, 1.5 s) the pill says LOCKED IN ✓, your hand is up with \"x = 5!\", the board shows x = 5 ✓ and the phone shows an Unspool reel + quiz of the same equation with unspool.cc in the lime chip; a seamless 6.4 s loop built to be replayed (brand/ads/locked-in/README.md)",
+  "format_why": "a common pause-it-on-the-frame challenge: the line \"pause it when you're actually locked in\", a yellow/lime/red meter whose pointer slides left to right and back (5 round trips in the loop) and a status pill of near-miss jokes (\"he heard your audio 😬\", \"your phone lives in his drawer now\", \"email home: loading…\") over our low-poly classroom (You in the blue hoodie, the teacher at the board with 3x + 5 = 20) and your phone under the desk showing a different made-up reel every frame; on exactly one frame (45 of 192, 1.5 s) the pill says LOCKED IN ✓, your hand is up with \"x = 5!\", the board shows x = 5 ✓ and the phone shows an Unspool reel + quiz of the same equation with unspool.cc in the lime chip; a seamless 6.4 s loop built to be replayed (brand/ads/locked-in/README.md)",
   "format_source_note": "a common pause-it-on-the-frame challenge, from a reference video the owner supplied (\"Make this an ad too\"); only the mechanic was used, none of its art, words, music, characters or shots",
   "series": null,
   "voice": "narrated",
@@ -27,8 +27,8 @@
   "topic_tags_why": "a pause challenge set in a maths class, using brand/ads/README.md's picks: #learnontiktok + #highschool always, #studytok as the niche label, #challenge for challenges (not #pausechallenge, which the README lists as dead)",
   "elevenlabs_characters": 120,
   "elevenlabs_characters_why": "one take of the 120-character narrator line (voice-take.mp3); no other takes were made (the two scribe_v1 transcripts are speech-to-text, not TTS characters)",
-  "music": "original, made in code (mix.py): a 12-beat 112.5 bpm loop (kick + clap, ticking hat, plucked A minor bass and pads), a tick on each meter jump, a thud when you get caught and a chime on the locked-in frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
+  "music": "original, made in code (mix.py): a 12-beat 112.5 bpm loop (kick + clap, ticking hat, plucked A minor bass and pads), a tick each time the sliding pointer bounces or changes colour, a thud when you get caught and a chime on the locked-in frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
   "ai_generated": true,
   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-  "instagram_note": "not a story-series part, so by the owner's 2026-12-09 rule (Instagram is stories only) it's for TikTok / YouTube Shorts / Facebook unless the owner says otherwise"
+  "instagram_note": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels\", so it goes on Instagram by name (config.platforms.instagram.only.ads) even though it is not a story-series part"
 }
