@@ -39,6 +39,7 @@ type Outcomes = {
 };
 export type Data = {
   build: string;
+  funnel?: { since: string; signups: number; signupsPaywall: number; signupsTapped: number; sawPaywall: number; tapped: number; byProof: Record<"one" | "two" | "three", { people: number; tapped: number }> };
   paywall?: { stale: boolean; last24h: PaywallCount; sinceUpdate: PaywallCount & { since: string }; recent: PaywallHit[] };
   openAccess: boolean;
   stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
@@ -85,6 +86,47 @@ const until = (iso: string | null) => {
  * Owner's call (Dec 9 2026): first thing on the panel, when someone last hit the paywall and what they did next, to
  * see straight away whether people still reach it (Dec 9: back to 1 free reel, and a replay of a free reel asks too).
  */
+const pct = (n: number, d: number) => (d ? `${Math.round((n / d) * 100)}%` : "–");
+
+/**
+ * Owner's call (Dec 11 2026): what share of sign-ups reach the paywall, what share of those tap "Unlock", and whether
+ * people who watched more reels before the paywall tap more often (more proof) or less.
+ */
+function PaywallFunnel({ data }: { data: NonNullable<Data["funnel"]> }) {
+  const rows: [string, { people: number; tapped: number }][] = [
+    ["Watched 1 reel first", data.byProof.one],
+    ["Watched 2 reels first", data.byProof.two],
+    ["Watched 3+ reels first", data.byProof.three],
+  ];
+  return (
+    <section className={card} data-testid="paywall-funnel">
+      <div className="label">Sign-up → paywall → unlock</div>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="border border-line p-3">
+          <div className="font-mono text-[28px] leading-none">{pct(data.signupsPaywall, data.signups)}</div>
+          <div className="mt-1 text-[12.5px] text-muted">of sign-ups reached the paywall ({data.signupsPaywall} of {data.signups})</div>
+        </div>
+        <div className="border border-line p-3">
+          <div className="font-mono text-[28px] leading-none">{pct(data.tapped, data.sawPaywall)}</div>
+          <div className="mt-1 text-[12.5px] text-muted">of people at the paywall tapped Unlock ({data.tapped} of {data.sawPaywall}); sign-ups only: {pct(data.signupsTapped, data.signupsPaywall)}</div>
+        </div>
+      </div>
+      <div className="mt-4 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-muted">Does more proof help?</div>
+      <div className="mt-2 divide-y divide-line">
+        {rows.map(([label, g]) => (
+          <div key={label} className="flex items-baseline justify-between py-2 text-[14px]">
+            <span>{label}</span>
+            <span className="font-mono">
+              {pct(g.tapped, g.people)} <span className="text-muted">({g.tapped} of {g.people})</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[12px] text-muted">People (one per browser) since {new Date(data.since).toLocaleDateString(undefined, { month: "short", day: "numeric" })}. Under ~20 people in a row, treat it as a hint, not a result.</p>
+    </section>
+  );
+}
+
 function PaywallHits({ data }: { data: NonNullable<Data["paywall"]> }) {
   const last = data.recent[0];
   const stale = data.stale;
@@ -430,6 +472,7 @@ export function OwnerPanel() {
       </div>
 
       {data.paywall && <PaywallHits data={data.paywall} />}
+      {data.funnel && <PaywallFunnel data={data.funnel} />}
 
       <PremiumCard data={data} />
 

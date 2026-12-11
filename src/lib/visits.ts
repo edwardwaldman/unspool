@@ -150,6 +150,45 @@ function paywallHits(visits: VisitRow[]) {
   return { stale, last24h: count(day), sinceUpdate: { since: COUNT_FROM, ...count(COUNT_FROM) }, recent: hits.slice(0, 15) };
 }
 
+export type FunnelGroup = { people: number; tapped: number };
+/**
+ * Sign-up to paywall to "Unlock" funnel, per person (visitor cookie) since COUNT_FROM, plus the acceptance rate split by
+ * how many reels a person watched before their first paywall: tells whether seeing more proof makes people pay.
+ */
+function paywallFunnel(visits: VisitRow[]) {
+  const people = new Map<string, VisitRow[]>();
+  for (const v of visits) {
+    if (v.started_at < COUNT_FROM) continue;
+    if (v.user_agent && parseDevice(v.user_agent).kind === "Bot") continue;
+    const list = people.get(v.visitor_id) ?? [];
+    list.push(v);
+    people.set(v.visitor_id, list);
+  }
+  let signups = 0, signupsPaywall = 0, signupsTapped = 0, sawPaywall = 0, tapped = 0;
+  const byProof: Record<"one" | "two" | "three", FunnelGroup> = { one: { people: 0, tapped: 0 }, two: { people: 0, tapped: 0 }, three: { people: 0, tapped: 0 } };
+  for (const vs of people.values()) {
+    const evs = vs
+      .sort((a, b) => a.started_at.localeCompare(b.started_at))
+      .flatMap((v) => v.events.map((e) => ({ ...e, at: Date.parse(v.started_at) + e.t })));
+    const firstWall = evs.find((e) => e.name === "paywall_shown" && !(e.detail ?? "").startsWith("free"));
+    const didTap = evs.some((e) => e.name === "checkout_clicked");
+    const signed = vs.some((v) => v.signed_up);
+    if (signed) {
+      signups++;
+      if (firstWall) signupsPaywall++;
+      if (firstWall && didTap) signupsTapped++;
+    }
+    if (!firstWall) continue;
+    sawPaywall++;
+    if (didTap) tapped++;
+    const watched = new Set(evs.filter((e) => e.name === "reel_viewed" && e.at <= firstWall.at).map((e) => `${e.detail}`)).size;
+    const g = byProof[watched >= 3 ? "three" : watched === 2 ? "two" : "one"];
+    g.people++;
+    if (didTap) g.tapped++;
+  }
+  return { since: COUNT_FROM, signups, signupsPaywall, signupsTapped, sawPaywall, tapped, byProof };
+}
+
 export async function visitAnalytics() {
   const since = new Date(Date.now() - 90 * 864e5).toISOString();
   const { data } = await adminClient()
@@ -244,6 +283,7 @@ export async function visitAnalytics() {
     social: await socialAttribution(visits.filter((v) => !isMine(v))),
     arrivals: arrivalsOf(visits.filter((v) => !isMine(v))),
     paywall: paywallHits(visits.filter((v) => !isMine(v))),
+    funnel: paywallFunnel(visits.filter((v) => !isMine(v))),
     ...(await dailyVisitors(since, ownerVisitors, ownerIps)),
     beforeSignup: {
       visits: anon.length,
