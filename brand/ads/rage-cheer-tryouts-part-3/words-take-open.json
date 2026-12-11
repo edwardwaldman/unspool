@@ -1,0 +1,60 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "open",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 41,
+ "made_at": "2026-12-11T15:10:47+00:00",
+ "text": "You guys chose: take it to the principal.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 1.44,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 1.68,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 1.8,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.92,
+   "end": 1.96,
+   "type": "word"
+  },
+  {
+   "text": "principal.",
+   "start": 2.0,
+   "end": 2.88,
+   "type": "word"
+  }
+ ]
+}

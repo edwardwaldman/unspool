@@ -1,0 +1,201 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Splat Drop" (splat-drop): a timing challenge ("pause before it splats, can you stop at 0 ms?"), our own words, look and models.
+// Eight rounds ("Drop 1/8" ... "Drop 8/8"), 36 frames each: a low-poly tomato falls onto a notebook of photosynthesis notes on a
+// desk. The top meter (Early <- 0 ms -> Late) and the ms readout follow the time to impact on every frame. Each round's impact
+// falls between two frames (so no frame reads 0 ms) except round 6, whose impact lands exactly on ONE frame (WIN, on the word
+// "Unspool"): "0 ms ✓ PERFECT", the tomato touches down without splatting and the notes become an Unspool reel + quiz on a phone.
+// A product band ("your notes / PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard into each
+// other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn here: no outside art.
+import * as THREE from "./three/three.module.js";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24;
+const WIN_ROUND = 5;                                   // "Drop 6/8"
+const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+// each round's impact, in (fractional) frames after the round starts: off the frame grid except the win round
+const OFF = [0.5, -0.45, 0.35, -0.3, 0.55, 0, -0.5, 0.4];
+const LATE = ["SPLAT 💀", "notes = soup 🍅", "page 12 is pizza now", "you blinked", "RIP chapter 4", "unspool has a copy tho", "splat. again.", "the notes did not survive"];
+const EARLY = ["too early", "early", "hold it…", "almost…"];
+const PLAN = [];
+for (let f = 0; f < NF; f++) {
+  const r = Math.floor(f / RL), a = f - r * RL, imp = FALL + OFF[r];
+  const ms = Math.round((a - imp) * 1000 / FPS);
+  const P = { f, r, a, imp, ms, st: f === WIN ? "win" : a < imp ? "fall" : "splat" };
+  P.p = ms === 0 ? 0.5 : 0.5 + Math.sign(ms) * (0.02 + 0.45 * Math.min(1, Math.abs(ms) / 600));
+  if (P.st === "fall") P.txt = `−${Math.abs(ms)} ms · ` + (Math.abs(ms) > 400 ? EARLY[0] : Math.abs(ms) > 150 ? EARLY[1] : Math.abs(ms) > 50 ? EARLY[2] : EARLY[3]);
+  if (P.st === "splat") P.txt = `+${ms} ms · ` + LATE[r];
+  if (f === WIN - 1) P.txt = "−33 ms";
+  if (f === WIN + 1) P.txt = "+33 ms 😩";
+  if (f === WIN) P.txt = "0 ms ✓ PERFECT";
+  PLAN.push(P);
+}
+if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WIN - 1].ms !== -33 || PLAN[WIN + 1].ms !== 33) throw new Error("plan: not exactly one 0 ms frame");
+window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
+
+// ---------------- the desk ----------------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setScissorTest(true);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#2a2436");
+sc.add(new THREE.HemisphereLight("#fff6e8", "#6a4a3a", 1.5));
+const sun = new THREE.DirectionalLight("#fff0d8", 2.2); sun.position.set(3, 14, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sun.shadow.bias = -0.0005; sc.add(sun);
+const wood = canvasTex(1024, 1024, (g) => { g.fillStyle = "#b07a4a"; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 140; i++) { g.strokeStyle = i % 3 ? "rgba(90,50,20,.13)" : "rgba(255,220,170,.10)"; g.lineWidth = 2 + (i % 4); g.beginPath(); const y = (i * 7.3) % 1024; g.moveTo(0, y); g.bezierCurveTo(300, y + 14 * Math.sin(i), 700, y - 12 * Math.cos(i), 1024, y + 4); g.stroke(); } });
+box(16, 0.4, 12, new THREE.MeshStandardMaterial({ map: wood, roughness: 0.7 }), 0, -0.2, 0, sc);
+box(16, 10, 0.3, M("#3a3150"), 0, 4.8, -5.6, sc);
+// the notebook: two pages of photosynthesis notes (true science)
+const notesTex = canvasTex(1400, 920, (g) => {
+  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
+  g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
+  g.strokeStyle = "rgba(220,70,70,.4)"; g.beginPath(); g.moveTo(90, 0); g.lineTo(90, 920); g.moveTo(790, 0); g.lineTo(790, 920); g.stroke();
+  g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
+  g.fillStyle = "#1f2a5a"; g.font = "64px Arc"; g.fillText("Photosynthesis", 110, 96);
+  g.font = "42px Arc"; g.fillText("6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", 110, 212);
+  g.font = "38px Arc"; ["• happens in chloroplasts", "• needs light + chlorophyll", "• makes glucose + oxygen", "• CO₂ in through stomata"].forEach((s, i) => g.fillText(s, 110, 316 + i * 104));
+  g.fillStyle = "rgba(255,235,60,.45)"; g.fillRect(150, 486, 330, 40);
+  // right page: a leaf and the two stages
+  g.strokeStyle = "#2f8a3a"; g.lineWidth = 8; g.fillStyle = "rgba(80,180,80,.25)"; g.beginPath(); g.moveTo(860, 380); g.quadraticCurveTo(980, 150, 1140, 140); g.quadraticCurveTo(1110, 330, 860, 380); g.fill(); g.stroke(); g.beginPath(); g.moveTo(860, 380); g.lineTo(1080, 200); g.stroke();
+  g.fillStyle = "#1f2a5a"; g.font = "34px Arc"; g.fillText("sunlight ☀", 1170, 200);
+  g.font = "36px Arc"; g.fillText("1. light reactions → ATP", 810, 524); g.fillText("2. Calvin cycle → glucose", 810, 628);
+  g.fillStyle = "#c03030"; g.fillText("on the test!!", 810, 784);
+});
+const NB = new THREE.Group(); sc.add(NB);
+box(5.6, 0.12, 3.7, M("#2a62c0"), 0, 0.06, 0, NB);
+const pages = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.1, 3.55), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
+pages.position.y = 0.17; pages.castShadow = pages.receiveShadow = true; NB.add(pages);
+for (let i = 0; i < 12; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.022, 6, 16), M("#c8c8d0", { metalness: 0.6, roughness: 0.3 })); r.position.set(0, 0.24, -1.6 + i * 0.29); r.rotation.y = Math.PI / 2; NB.add(r); }
+const TOP = 0.22;   // top of the pages
+// props: a pencil, a mug of pens, a highlighter
+{ const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3, 6), M("#ffc928")); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.3; pen.position.set(-1.0, 0.08, 2.5); pen.castShadow = true; sc.add(pen);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.25, 6), M("#e8c9a0")); tip.rotation.z = -Math.PI / 2; tip.position.set(0.5, 0, 0); pen.add(tip); tip.position.set(0, -1.62, 0); tip.rotation.z = Math.PI;
+  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.55, 1.4, 20), M("#e6402e", { roughness: 0.5 })); mug.position.set(4.3, 0.7, -2.4); mug.castShadow = true; sc.add(mug);
+  for (const [c, x, z] of [["#2a62c0", -0.15, 0.1], ["#2bb6a3", 0.18, -0.05], ["#8e5bd6", 0, -0.2]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.8, 6), M(c)); p.position.set(4.3 + x, 1.3, -2.4 + z); p.rotation.z = x; sc.add(p); }
+  const hl = box(0.3, 0.3, 1.4, M("#b6f24a"), -4.0, 0.15, 0.6, sc); hl.rotation.y = 0.5; }
+// the phone that the notes become on the one frame
+const PH_W = 2.9, PH_H = PH_W * 740 / 360;
+const PHONE = new THREE.Group(); sc.add(PHONE); PHONE.position.set(0, 0, 0.1);
+box(PH_W + 0.16, 0.14, PH_H + 0.22, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0.07, 0, PHONE);
+const SW = 360, SH = 740;
+const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = "#b6f24a"; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120);   // the tomato's landing spot
+  g.fillStyle = "#cfe0d4"; g.font = "800 30px Arc"; g.fillText("Photosynthesis", 24, 260);
+  g.fillStyle = "#f4f4ea"; g.font = "800 24px Arc"; g.fillText("light + CO₂ + water", 24, 302); g.fillText("→ glucose + oxygen", 24, 336);
+  g.fillStyle = "#b6f24a"; g.font = "800 22px Arc"; g.fillText("in the chloroplasts 🌿", 24, 372);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 396, 312, 3);
+  g.fillStyle = "#b6f24a"; g.font = "800 24px Arc"; g.fillText("QUIZ", 24, 436); g.fillStyle = "#f4f4ea"; g.font = "800 26px Arc"; g.fillText("What does it make?", 24, 474);
+  ["protein", "glucose", "salt"].forEach((o, i) => { const y = 494 + i * 62, right = o === "glucose"; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 52, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 26px Arc"; g.fillText(right ? "glucose ✓" : o, 44, y + 35); });
+  g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.145; PHONE.add(scr);
+// where the tomato lands: on the notes' left page; on the phone, in the screen's top strip
+const LAND = new THREE.Vector3(-1.2, 0, -0.55), LAND_WIN = new THREE.Vector3(0, 0, 0.1 - PH_H / 2 + 0.75);
+// the tomato (our own low-poly model)
+const TR = 0.62;
+const TOM = new THREE.Group(); sc.add(TOM);
+const tomBody = new THREE.Mesh(new THREE.SphereGeometry(TR, 20, 14), M("#e8322a", { roughness: 0.38 })); tomBody.scale.set(1, 0.84, 1); tomBody.castShadow = true; TOM.add(tomBody);
+const hlite = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffb0a0", transparent: true, opacity: 0.55 })); hlite.position.set(-0.28, 0.3, 0.38); TOM.add(hlite);
+const calyx = new THREE.Group(); calyx.position.y = TR * 0.82; TOM.add(calyx);
+for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.5, 4), M("#2f8a3a")); l.rotation.z = Math.PI / 2 - 0.25; l.position.x = 0.2; const p = new THREE.Group(); p.rotation.y = (i / 5) * Math.PI * 2; p.add(l); calyx.add(p); }
+{ const st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.25, 6), M("#3a6a2a")); st.position.y = 0.12; calyx.add(st); }
+const shadowDisc = new THREE.Mesh(new THREE.CircleGeometry(TR, 24), new THREE.MeshBasicMaterial({ color: "#000", transparent: true, opacity: 0.3, depthWrite: false })); shadowDisc.rotation.x = -Math.PI / 2; sc.add(shadowDisc);
+// the splat: a decal on the page and drops flying out
+const splatTex = canvasTex(512, 512, (g) => { g.fillStyle = "#d72a20"; g.beginPath(); for (let i = 0; i <= 28; i++) { const a = (i / 28) * Math.PI * 2, r = 150 + (i % 2 ? 40 : -10) + 30 * Math.sin(i * 2.3); const x = 256 + Math.cos(a) * r, y = 256 + Math.sin(a) * r; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); g.fill();
+  for (let i = 0; i < 14; i++) { const a = i * 0.9, r = 200 + (i % 3) * 22; g.beginPath(); g.arc(256 + Math.cos(a) * r, 256 + Math.sin(a) * r, 10 + (i % 4) * 6, 0, 7); g.fill(); }
+  g.fillStyle = "#f2c94c"; for (let i = 0; i < 18; i++) { g.beginPath(); g.ellipse(256 + Math.cos(i * 1.7) * (40 + (i * 13) % 100), 256 + Math.sin(i * 1.7) * (40 + (i * 13) % 100), 9, 5, i, 0, 7); g.fill(); }
+  g.fillStyle = "rgba(255,140,120,.5)"; g.beginPath(); g.ellipse(220, 220, 60, 30, -0.5, 0, 7); g.fill(); });
+const splat = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshStandardMaterial({ map: splatTex, transparent: true, roughness: 0.3, depthWrite: false })); splat.rotation.x = -Math.PI / 2; sc.add(splat);
+const DROPS = Array.from({ length: 16 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.09 + (i % 3) * 0.04, 8, 6), M("#d72a20", { roughness: 0.3 })); sc.add(m);
+  const a = i * 2.39996, s = 2.2 + (i % 5) * 0.6; return { m, vx: Math.cos(a) * s, vz: Math.sin(a) * s * 0.8, vy: 3.5 + (i % 4) * 1.1 }; });
+const winGlow = new THREE.PointLight("#b6f24a", 0, 6, 1.4); winGlow.position.set(0, 1.6, 0.1); sc.add(winGlow);
+
+const VP = { y: 410, h: 870 };
+const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(0, 9.4, 5.6); cam.lookAt(0, 1.3, -0.5);
+const H0 = 6.0;    // drop height of the tomato's bottom above the page
+
+function stage(P) {
+  const win = P.st === "win", L = win ? LAND_WIN : LAND, base = win ? 0.145 : TOP;
+  NB.visible = !win; PHONE.visible = win; winGlow.intensity = win ? 6 : 0;
+  // height of the tomato's bottom: a gravity fall that reaches the page exactly at the impact time
+  let h = 0, sq = 1;
+  if (P.st === "fall") { const u = clamp(P.a / P.imp); h = H0 * (1 - u * u); }
+  if (P.st === "splat") sq = 0;
+  TOM.visible = P.st !== "splat" || P.a - P.imp < 1.2;
+  if (P.st === "splat") { sq = 0.32; }
+  TOM.position.set(L.x, base + h + TR * 0.84 * (P.st === "splat" ? sq : 1), L.z);
+  TOM.scale.set(P.st === "splat" ? 1.6 : 1, P.st === "splat" ? sq : 1, P.st === "splat" ? 1.6 : 1);
+  TOM.rotation.set(0.15 * Math.sin(P.f), (P.r * 1.3 + P.a * 0.08) % 6.28, 0.12);
+  shadowDisc.position.set(L.x, base + 0.01, L.z); const k = 1 - clamp(h / H0); shadowDisc.scale.setScalar(0.5 + 0.6 * k); shadowDisc.material.opacity = 0.08 + 0.32 * k; shadowDisc.visible = P.st !== "splat";
+  // the splat
+  const age = P.a - P.imp;   // frames since impact
+  splat.visible = P.st === "splat"; splat.position.set(L.x, TOP + 0.012, L.z); splat.scale.setScalar(clamp(0.6 + age * 0.3, 0, 1)); splat.rotation.z = P.r * 1.1;
+  for (const d of DROPS) { const t = age / FPS; d.m.visible = P.st === "splat" && age < 14; d.m.position.set(L.x + d.vx * t, TOP + 0.1 + d.vy * t - 9.8 * t * t, L.z + d.vz * t); if (d.m.position.y < TOP) d.m.position.y = TOP + 0.02; }
+}
+
+// ---------------- the 2D layer ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a";
+function headline(g) {
+  g.save(); g.textAlign = "center"; g.fillStyle = "#fff"; g.shadowColor = "rgba(0,0,0,.4)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.font = "54px Arc"; g.fillText("Pause before it splats!", 360, 70);
+  g.font = "44px Arc"; const a = "Can you stop at ", b = "0 ms", c = "?", wa = g.measureText(a).width, wb = g.measureText(b).width, wc = g.measureText(c).width, x0 = 360 - (wa + wb + wc) / 2; g.textAlign = "left";
+  g.fillText(a, x0, 124); g.fillStyle = LIME; g.fillText(b, x0 + wa, 124); g.fillStyle = "#fff"; g.fillText(c, x0 + wa + wb, 124); g.restore(); }
+function meter(g, p) {
+  const x0 = 64, x1 = 656, y = 160, h = 34, w = x1 - x0, ZA = 0.488, ZB = 0.512;
+  g.save(); g.beginPath(); g.roundRect(x0, y, w, h, 17); g.clip();
+  let gr = g.createLinearGradient(x0, 0, x0 + w * ZA, 0); gr.addColorStop(0, "#ffd23f"); gr.addColorStop(1, "#ff9a3d"); g.fillStyle = gr; g.fillRect(x0, y, w * ZA, h);
+  g.fillStyle = LIME; g.fillRect(x0 + w * ZA, y, w * (ZB - ZA), h);
+  gr = g.createLinearGradient(x0 + w * ZB, 0, x1, 0); gr.addColorStop(0, "#ff8a3d"); gr.addColorStop(1, "#ff3b3b"); g.fillStyle = gr; g.fillRect(x0 + w * ZB, y, w * (1 - ZB), h);
+  g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(x0, y, w, 8); g.restore();
+  g.save(); g.lineWidth = 4; g.strokeStyle = "#0b0a10"; g.beginPath(); g.roundRect(x0, y, w, h, 17); g.stroke();
+  g.font = "20px Arc"; g.fillStyle = "rgba(255,255,255,.75)"; g.textAlign = "left"; g.fillText("Early ←", x0 + 2, y + h + 26); g.textAlign = "right"; g.fillText("→ Late", x1 - 2, y + h + 26);
+  g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", 360, y + h + 26);
+  const px = x0 + w * p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 4; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(px - 15, y - 24); g.lineTo(px + 15, y - 24); g.lineTo(px, y - 3); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(px - 4, y - 6, 8, h + 12, 4); g.fill(); g.stroke(); g.restore(); }
+function pill(g, txt, bgc, fg, y = 236, size = 32) {
+  g.save(); g.font = `${size}px Arc`; const w = Math.min(660, g.measureText(txt).width + 56), x = 360 - w / 2, h = size + 22;
+  g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 10; g.shadowOffsetY = 3; g.fillStyle = bgc; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); g.shadowColor = "transparent";
+  g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke(); g.fillStyle = fg; g.textAlign = "center"; g.fillText(txt, 360, y + h / 2 + size * 0.36); g.restore(); }
+function band(g, win) {   // the product band, on every frame
+  const y = 306, h = 96;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(20, y, 680, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "31px Arc"; g.fillText("your notes / PDF → reels + quizzes", 360, y + 40);
+  g.font = "30px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 52, w, 36, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 81); g.restore(); }
+function dropChip(g, r, win) {
+  g.save(); g.font = "34px Arc"; const t = `Drop ${r + 1}/8`, w = g.measureText(t).width + 36; g.fillStyle = win ? LIME : "rgba(10,9,16,.78)"; g.beginPath(); g.roundRect(22, VP.y + 18, w, 52, 14); g.fill();
+  g.fillStyle = win ? "#08110e" : "#fff"; g.fillText(t, 40, VP.y + 56);
+  g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
+  stage(P);
+  renderer.setClearColor("#14121c"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  renderer.setViewport(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.setScissor(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.render(sc, cam);
+  const g = ui; g.clearRect(0, 0, 720, 1280);
+  { const gr = g.createLinearGradient(0, 0, 0, VP.y); gr.addColorStop(0, "#1d1a2a"); gr.addColorStop(1, "#14121c"); g.fillStyle = gr; g.fillRect(0, 0, 720, VP.y); }
+  if (P.st === "splat") { const gr = g.createRadialGradient(360, VP.y + VP.h / 2, VP.h * 0.3, 360, VP.y + VP.h / 2, VP.h * 0.85); gr.addColorStop(0, "rgba(255,40,40,0)"); gr.addColorStop(1, "rgba(255,30,30,.35)"); g.fillStyle = gr; g.fillRect(0, VP.y, 720, VP.h); }
+  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 10; g.strokeRect(5, VP.y + 5, 710, VP.h - 10); }
+  headline(g); meter(g, P.p);
+  if (P.st === "win") pill(g, P.txt, LIME, "#08110e", 230, 38);
+  else if (P.st === "fall") pill(g, P.txt, Math.abs(P.ms) > 60 ? "#ffd23f" : "#ff9a3d", "#14121c");
+  else pill(g, P.txt, "#ff4b3e", "#fff");
+  band(g, P.st === "win"); dropChip(g, P.r, P.st === "win");
+  if (P.st === "win") { g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.7)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, 1254); g.restore(); }
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>

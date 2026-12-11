@@ -441,6 +441,7 @@ const SC = {
     const hall = getSet("hallway").s; drawBoard([""], "cork"); const t = shot("security") + lt, k = clamp(lt / 2.0);
     put(YOU, hall, -0.4, mix(-2.0, 0.6, k), 0); if (k < 1) walk(YOU, t, 0.7); YOU.setFace("cry");
     put(MOM, hall, 1.3, mix(-2.6, -0.6, k), -0.5); if (k < 1) walk(MOM, t + 0.3, 0.6); MOM.setFace("angry"); if (lt > 1.2) MOM.pose(POSES.point);
+    { const G = extra(7); put(G, hall, -1.7, mix(-2.4, 0.2, k), 0.15); if (k < 1) walk(G, t + 0.15, 0.7); G.setFace("determined"); if (k >= 1) G.pose(POSES.cross); }
     drift(lt / 2.4, v3(0.2, 3.7, 8.6), v3(0.2, 3.6, 7.8), v3(0.3, 2.9, -0.6), v3(0.3, 2.9, -0.4), 40); return hall; },
   final(lt) { // then Rhodes adds a final round: paint live Saturday + an art history quiz on stage
     put(YOU, room, 0.45, -0.25, 0.25); sit(YOU, true); YOU.setFace(lt > 1.2 ? "determined" : "worried"); front(YOU, 2.3, 0.1, 0.1, 34); return room; },
@@ -529,7 +530,7 @@ window.renderAt = (t) => {
   if (name === "mom") { h += tag("HOME", lt, "#6a4224", "#fff", 110, 36); h += label("YOUR MOM", "#8e5bd6", 420, 380, lt - 0.3); }
   if (name === "award") h += tag("THE AWARD SHOW", lt, "#8a1424", "#ffe9b0", 110, 36);
   if (name === "boo") { for (let k = 0; k < 5; k++) { const tk = lt - 0.9 - k * 0.18; if (tk > 0) h += `<div style="position:absolute;left:${[70, 420, 220, 500, 40][k]}px;top:${[260, 230, 380, 430, 470][k]}px;transform:rotate(${[-8, 6, -3, 9, -5][k]}deg) scale(${0.6 + 0.4 * outBack(clamp(tk / 0.2))});color:#ff5a4a;font:800 ${[60, 54, 70, 48, 52][k]}px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill">BOOO!</div>`; } }
-  if (name === "security") { h += label("YOUR MOM", "#8e5bd6", 430, 360, lt - 0.4); if (t > S(58) - 0.05) { const k = clamp((t - S(58) + 0.05) / 0.2); h += paperCard(`<div style="font:800 64px/1.05 Arc;color:#e6402e">GROUNDED</div><div style="font:800 34px Arc;color:#222">for a month</div>`, k, -6, 170, 380); } }
+  if (name === "security") { h += label("SECURITY", "#2c2c34", 40, 360, lt - 0.2); h += label("YOUR MOM", "#8e5bd6", 430, 360, lt - 0.4); if (t > S(58) - 0.05) { const k = clamp((t - S(58) + 0.05) / 0.2); h += paperCard(`<div style="font:800 64px/1.05 Arc;color:#e6402e">GROUNDED</div><div style="font:800 34px Arc;color:#222">for a month</div>`, k, -6, 170, 380); } }
   if (name === "final") { const k1 = clamp(lt / 0.25), k2 = clamp((t - S(73) + 0.1) / 0.25);
     h += paperCard(`<div style="background:#8a1f2e;color:#ffe9b0;font:800 26px Arc;padding:8px;border-radius:6px">RHODES · FINAL ROUND</div><div style="font:800 30px Arc;color:#222;margin-top:14px">paint live</div><div style="font:800 60px/1.1 Arc;color:#e6402e">SATURDAY</div><div style="font:800 30px Arc;color:#1d3f9a;margin-top:12px;opacity:${clamp(k2 * 3)};transform:scale(${0.6 + 0.4 * outBack(k2)})">+ ART HISTORY QUIZ ON STAGE</div>`, k1, -2, 150, 420); }
   if (name === "quiz") h += tag("SATURDAY · FINAL ROUND", lt, "#1b1f3a", "#fff", 110, 34);

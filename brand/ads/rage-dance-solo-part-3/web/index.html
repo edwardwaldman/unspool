@@ -287,25 +287,24 @@ const sign = new THREE.Group(); { box(2.7, 1.7, 0.06, M("#ffffff"), 0, 0, 0, sig
 
 
 
-// ================= "The Solo · Part 2" (path "both"): you finish your solo AND show Coach Lee Maddie's texts =================
-// Follows The Solo (Part 1, brand/ads/shorts/rage-dance-solo): you made up a solo, the captain Maddie gave it to her best friend
-// Jada and told Coach Lee you quit; Jada danced your moves at the Spring Showcase and Maddie mouthed "thank you". Its poll
-// ("A: Walk on stage and finish my solo · B: Show the coach Maddie's texts") went "both" in the Instagram comments. Same cast,
-// same looks: you (black bun, blue dress), Maddie (blonde ponytail, red dress), Jada (brown bun, pink dress), Coach Lee (dark
-// shirt, whistle), the showcase stage with its SPRING SHOWCASE banner. The ladder of brand/ads/STORY-RULES.md: the music cut,
-// her texts and the video she sent Jada three weeks ago, her tears and the team believing her, the post, your comeback with
-// Unspool (the bio test), and still the back row while Maddie gives Jada the regionals solo. Her taunt, then the poll.
+// ================= "The Solo · Part 3" (path "both"): you post your rehearsal video AND challenge Maddie to a dance-off =================
+// Follows The Solo · Part 2 (brand/ads/rage-dance-solo-part-2), whose poll ("A: challenge Maddie to a dance-off · B: post your
+// rehearsal video") got one vote on Instagram: "Both". So you do both. Same cast, looks and sets (the studio, the stage, your
+// room, the classroom). The ladder of STORY-RULES ("More anger"): your video taken down (Maddie reported it, her mom is on the
+// school board), Coach Lee calls posting "bullying" and takes you out of regionals while Maddie gets a warning and her mom
+// cheers her, Jada gets your spot, you win the dance-off but Maddie never shows (a doctor's note) and Coach calls it a tie, the
+// anatomy quiz with Unspool (100), and Coach puts you back as Maddie's understudy. Her taunt, then the poll.
 // Teen audience: no swearing, nothing sexual, no violence; the anger is the unfairness.
 // words 0-4: the opener "You guys chose: do both." (its own take); word O + k = word k of the story take = S(k)
 const TW = window.TL.words.map((w) => w.start), WE = window.TL.words.map((w) => w.end), VL = window.TL.villain, O = window.TL.open_words;
 const S = (k) => TW[O + k], SE = (k) => WE[O + k];
 const VEND = window.TL.voice_end, END_T = VEND + 0.9; window.DUR = Math.round((END_T + 2.0) * 30) / 30;
-const SH = [["poll", 0], ["walk", S(0) - 0.06], ["cut", S(9) - 0.06], ["board", S(16) - 0.06], ["show", S(22) - 0.06], ["texts", S(28) - 0.06], ["scroll", S(36) - 0.06],
-  ["planned", S(55) - 0.06], ["cries", S(60) - 0.06], ["maddiesays", VL.start - 0.12], ["believes", S(65) - 0.06], ["posts", S(71) - 0.06], ["coach", S(86) - 0.06],
-  ["snap", S(100) - 0.08], ["test", S(118) - 0.06], ["backrow", S(123) - 0.06], ["picks", S(133) - 0.06], ["texts2", S(144) - 0.06], ["choice", S(152) - 0.06], ["end", END_T]];
+const SH = [["poll", 0], ["post", S(0) - 0.06], ["challenge", S(6) - 0.06], ["gone", S(12) - 0.06], ["board", S(19) - 0.06], ["coach", S(30) - 0.06], ["warning", S(45) - 0.06],
+  ["maddiesays", VL.start - 0.12], ["mompost", S(52) - 0.06], ["jada", S(59) - 0.06], ["dance", S(64) - 0.06], ["claps", S(77) - 0.06], ["noshow", S(80) - 0.06], ["tie", S(89) - 0.06],
+  ["quiz", S(100) - 0.06], ["snap", S(113) - 0.08], ["test", S(131) - 0.06], ["under", S(136) - 0.06], ["texts", S(143) - 0.06], ["choice", S(150) - 0.06], ["end", END_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1]; window.SH = SH;
-const BLUR = { texts: 1, scroll: 1, posts: 1, snap: 1, texts2: 1 };
-const LOW = { texts: 1, scroll: 1, posts: 1, snap: 1, texts2: 1 };
+const BLUR = { gone: 1, mompost: 1, snap: 1, texts: 1 };
+const LOW = { gone: 1, mompost: 1, snap: 1, texts: 1 };
 
 // ---------- the cast (looks from Part 1's story.json) + three teammates ----------
 const YOU = person({ skin: "e", hair: "#151515", style: "bun", shirt: "#3a68c8", outfit: "dress" });
@@ -346,11 +345,11 @@ box(40, 0.1, 40, M("#c89a62", { roughness: 0.6 }), 0, -0.05, 0, studio); box(30,
 const exam = getSet("classroom").s;
 
 // ---------- the snap-a-page beat: your bio notes (Part 1's subject) → reels + quizzes ----------
-const NOTES = { title: "Cell Respiration", box: 70, circle: "test FRI!", label: "your bio notes",
-  lines: [["C₆H₁₂O₆ + 6O₂ →", 64], ["6CO₂ + 6H₂O + ATP", 86], ["1. glycolysis → cytoplasm", 124], ["2. Krebs cycle → mitochondria", 150], ["3. electron transport chain", 176], ["   → most of the ATP", 198], ["glucose → 2 pyruvate", 232], ["net: 2 ATP", 254]] };
-const REELS = [["GLYCOLYSIS", "Glucose splits into two pyruvate in the cytoplasm. Net: 2 ATP."], ["KREBS CYCLE", "In the mitochondria, pyruvate is broken down and CO₂ is released."], ["ELECTRON TRANSPORT", "On the inner membrane of the mitochondria: most of the ATP is made here."]];
-const QUIZ = { q: ["Where does", "glycolysis happen?"], opts: ["Mitochondria", "Cytoplasm", "Nucleus"], right: 1 };
-const SNAP = S(106) + 0.05, REEL_T = S(110) - 0.04, QUIZ_T = S(114) - 0.04;
+const NOTES = { title: "Muscles & Bones", box: 108, circle: "quiz MON!", label: "your anatomy notes",
+  lines: [["adult skeleton: 206 bones", 64], ["longest bone: femur (thigh)", 86], ["tendon: muscle → bone", 120], ["ligament: bone → bone", 142], ["muscles only PULL", 176], ["→ they work in pairs", 198], ["biceps: bends the elbow", 232], ["triceps: straightens it", 254]] };
+const REELS = [["206 BONES", "An adult skeleton has 206 bones. The longest is the femur."], ["TENDON VS LIGAMENT", "Tendons join muscle to bone. Ligaments join bone to bone."], ["MUSCLE PAIRS", "Muscles only pull. Biceps bend the elbow, triceps straighten it."]];
+const QUIZ = { q: ["What connects", "muscle to bone?"], opts: ["Ligament", "Tendon", "Cartilage"], right: 1 };
+const SNAP = S(119) + 0.05, REEL_T = S(123) - 0.04, QUIZ_T = S(127) - 0.04;
 // ---------- the snap-a-page beat: your notes page (NOTES) → reels + quizzes (REELS, QUIZ) ----------
 const drawNotes = (g, w, h) => { const s = w / 256; g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h);
   g.strokeStyle = "#c9dcf2"; g.lineWidth = 1.5 * s; for (let y = 54; y < 336; y += 22) { g.beginPath(); g.moveTo(0, y * s); g.lineTo(w, y * s); g.stroke(); }
@@ -415,72 +414,58 @@ const frozePhoto = () => { if (FROZE_URL) return; showBanner(); onStage(YOU, 0, 
 const wing = () => { showBanner(); };
 const team = (P, x, z, ry, face) => { put(P, studio, x, z, ry); if (face) P.setFace(face); };
 
+const studioTeam = (t, k = 0.8) => { team(JADA, -1.4, 1.2, 0.3, "smug"); team(T1, -3.0, 0.0, 0.3, "neutral"); team(T2, 3.0, 0.0, -0.3, "neutral"); team(T3, 1.6, -1.0, -0.2, "neutral"); };
 const SC = {
-  walk(lt) { // so you walk on stage, and dance your solo: from the wing to the spotlight, Maddie watching from the wing
-    wing(); const t = shot("walk") + lt, k = clamp(lt / 1.15), dk = clamp((t - S(5) + 0.1) / 0.3);
-    onStage(MAD, 4.5, -0.9, -0.5); MAD.setFace(lt > 0.8 ? "shock" : "smug"); MAD.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] });
-    onStage(YOU, mix(3.1, 0.2, ease(k)), mix(-0.5, -0.2, ease(k)), k < 1 ? mix(0.15, -1.25, clamp(lt / 0.25)) * (1 - dk) : 0); YOU.setFace(dk > 0 ? "determined" : "angry");
-    if (lt > 0.02 && dk <= 0) walk(YOU, t, 0.9); if (dk > 0) dance(YOU, t, dk, 0);
-    spot.intensity = 60; drift(lt / 2.4, v3(3.75, 4.6, 9.6), v3(0.9, 4.4, 10.6), v3(3.75, 4.5, -0.6), v3(1.0, 3.3, -0.6), 40); clearView(YOU, MAD); return stage; },
-  cut(lt) { // but halfway through, the music cuts out: you freeze in a dark stage; the audience stares
-    wing(); onStage(YOU, 0.2, -0.2, 0); YOU.setFace(lt > 0.25 ? "shock" : "determined"); YOU.pose(lt > 0.25 ? { la: [-2.6, -0.4], ra: [-1.2, 0.7] } : { la: [-2.3, -0.5], ra: [-1.0, 0.6] });
-    spot.intensity = lt > 0.25 ? 14 : 60; hemiS.intensity = lt > 0.25 ? 0.35 : 0.9;
-    for (let i = 0; i < 5; i++) { const P = extra(i); put(P, stage, -3.2 + i * 1.6, 5.6 + (i % 2) * 0.5, Math.PI); P.setFace("shock"); }
-    drift(lt / 2.0, v3(0.4, 4.2, 11.6), v3(0.3, 4.2, 10.6), v3(0.2, 3.1, -0.4), v3(0.2, 3.3, -0.4), 40); return stage; },
-  board(lt) { // Maddie's at the sound board, smiling
-    wing(); onStage(MAD, 5.2, -0.15, -0.35); MAD.setFace(lt > 0.5 ? "smug" : "happy"); MAD.pose({ la: [-0.9, 0.2], ra: [-0.95, -0.15] }); fader.position.z = 0.05 + 0.16 - 0.32 * ease(clamp(lt / 0.5));
-    spot.intensity = 14; hemiS.intensity = 0.55;
-    drift(lt / 2.1, v3(3.0, 4.7, 7.2), v3(3.3, 4.6, 6.5), v3(5.1, 3.9, -0.1), v3(5.1, 3.9, -0.1), 40); return stage; },
-  show(lt) { // so you show Coach Lee her texts (backstage, in the wing)
-    wing(); onStage(COACH, 3.0, -1.4, -0.9); COACH.setFace("neutral"); onStage(YOU, 1.3, -0.6, 1.0); YOU.setFace("angry"); YOU.pose({ ra: [-1.45, -0.2] }); hold(YOU, "phone"); uprightProp(YOU);
-    spot.intensity = 30; hemiS.intensity = 0.8;
-    drift(lt / 1.2, v3(1.7, 4.6, 7.4), v3(1.9, 4.5, 6.8), v3(2.2, 3.4, -1.0), v3(2.2, 3.4, -1.0), 40); return stage; },
-  texts(lt) { return SC.show(lt + 1.0); },
-  scroll(lt) { rehPhoto(); return SC.show(lt + 2.0); },
-  planned(lt) { // sepia, three weeks ago: Jada copies your moves off Maddie's phone in the studio
-    const t = shot("planned") + lt; team(MAD, 1.0, 0.2, -0.5, "smug"); MAD.pose({ ra: [-1.2, -0.25], la: [-0.2, 0.1] }); hold(MAD, "phone"); uprightProp(MAD);
-    team(JADA, -0.6, 0.6, 0.4, "happy"); dance(JADA, t, 0.7, 0.4);
-    drift(lt / 2.0, v3(0.3, 3.4, 8.4), v3(0.2, 3.3, 7.8), v3(0.2, 2.4, 0.3), v3(0.2, 2.4, 0.3), 40); return studio; },
-  cries(lt) { // but Maddie just starts crying
-    wing(); onStage(MAD, 2.4, -1.0, 0.25); MAD.setFace("cry"); MAD.pose({ la: [-2.2, 0.5], ra: [-2.2, -0.5] }); onStage(COACH, 3.8, -1.6, -0.6); COACH.setFace("worried");
-    onStage(YOU, 0.6, -0.4, 0.9); YOU.setFace("shock"); spot.intensity = 30; hemiS.intensity = 0.8;
-    drift(lt / 1.6, v3(2.1, 4.6, 7.6), v3(2.2, 4.5, 7.0), v3(2.3, 3.5, -1.0), v3(2.3, 3.5, -1.0), 40); return stage; },
-  maddiesays(lt) { // Maddie (Laura): "She faked those. She's failing bio anyway."
-    wing(); onStage(MAD, 2.4, -1.0, -0.2); MAD.setFace("cry"); if (Math.sin(lt * 22) > 0 && lt < VL.end - VL.start + 0.1) MAD.talk(); MAD.pose({ ra: [-1.5, 0.35], la: [-0.4, 0.2] });
-    spot.intensity = 30; hemiS.intensity = 0.8; front(MAD, 2.0, -0.25, 0, 34); return stage; },
-  believes(lt) { // and the whole team believes her: they hug Maddie and glare at you
-    wing(); onStage(MAD, 1.6, -1.6, 0.1); MAD.setFace(lt > 0.8 ? "smug" : "cry"); onStage(JADA, 0.4, -1.4, 0.4); JADA.setFace("angry"); JADA.pose({ ra: [-1.2, 0.9] });
-    onStage(T1, 2.9, -1.3, -0.3); T1.setFace("angry"); T1.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] }); onStage(T2, -0.8, -2.0, 0.3); T2.setFace("angry"); onStage(T3, 3.9, -2.2, -0.4); T3.setFace("angry");
-    T3.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] }); onStage(YOU, -0.9, 2.6, Math.PI - 0.3); spot.intensity = 30; hemiS.intensity = 0.8;
-    drift(lt / 1.9, v3(1.0, 5.0, 8.8), v3(1.2, 4.9, 8.2), v3(1.5, 3.3, -1.4), v3(1.5, 3.3, -1.4), 42); return stage; },
-  posts(lt) { frozePhoto(); return SC.believes(1.5); },
-  coach(lt) { // so Coach says: "Team rule. Pass Friday's bio test, or you're off the team."
-    wing(); onStage(COACH, 1.2, -1.0, -0.3); COACH.setFace(lt > 0.9 ? "angry" : "neutral"); COACH.pose(lt > 0.6 ? { ra: [-1.5, 0.3] } : {}); onStage(YOU, -0.6, 0.2, 0.9); YOU.setFace("worried");
-    spot.intensity = 30; hemiS.intensity = 0.8;
-    drift(lt / 2.6, v3(0.4, 4.6, 7.8), v3(0.6, 4.5, 7.1), v3(0.5, 3.4, -0.4), v3(0.6, 3.4, -0.4), 40); return stage; },
+  post(lt) { // so you post your rehearsal video (in the studio, Maddie smirking behind you)
+    const t = shot("post") + lt; team(MAD, -1.4, -0.6, 0.35, "smug"); MAD.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] });
+    team(YOU, 1.0, 0.8, -0.3 + 0.25 * ease(lt / 1.2), lt > 0.8 ? "determined" : "angry"); YOU.pose({ ra: [-1.45 - 0.25 * Math.max(0, Math.sin(clamp((lt - 0.6) / 0.3) * Math.PI)), -0.2] }); hold(YOU, "phone"); uprightProp(YOU);
+    drift(lt / 2.6, v3(0.2, 3.5, 7.4), v3(0.0, 3.4, 6.7), v3(-0.1, 2.9, 0.0), v3(-0.1, 2.9, 0.0), 40); return studio; },
+  challenge(lt) { // and challenge Maddie to a dance-off: you point at her, the team turns
+    team(MAD, -1.2, -0.6, 0.5, lt > 0.8 ? "smug" : "shock"); MAD.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] }); team(YOU, 1.3, 0.6, -0.9, "angry"); YOU.pose({ ra: [-1.6 * ease(lt / 0.3), -0.1] });
+    team(T1, -3.0, -1.4, 0.4, "shock"); team(T2, 3.2, -1.6, -0.4, "shock");
+    drift(lt / 2.6, v3(0.4, 3.6, 7.0), v3(0.2, 3.5, 6.4), v3(0.0, 2.9, -0.4), v3(0.0, 2.9, -0.4), 40); return studio; },
+  gone(lt) { rehPhoto(); team(YOU, 0.0, 0.8, 0, "shock"); cam(v3(0, 3.4, 6.4), v3(0, 2.6, 0), 40); return studio; },
+  board(lt) { // her mom is on the school board: Maddie, smug, close
+    team(MAD, 0, 0.4, 0, lt > 0.4 ? "smug" : "happy"); MAD.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] }); front(MAD, 2.0, 0, 0, 34); return studio; },
+  coach(lt) { // Coach Lee calls you in: "Posting a teammate is bullying. You're out of regionals."
+    team(COACH, -0.9, -0.4, 0.45, lt > 1.4 ? "angry" : "neutral"); COACH.pose(lt > 1.0 ? { ra: [-1.5, 0.3] } : {}); team(YOU, 1.0, 0.4, -0.6, lt > 2.8 ? "cry" : "worried");
+    drift(lt / 4.0, v3(0.3, 3.6, 6.6), v3(0.2, 3.5, 5.8), v3(0.0, 2.9, -0.2), v3(0.0, 2.9, -0.2), 40); return studio; },
+  warning(lt) { team(MAD, -0.8, -0.4, 0.4, "grin"); team(COACH, 1.2, -0.6, -0.5, "happy"); COACH.pose({ ra: [-1.2, -0.6] });
+    drift(lt / 2.0, v3(0.3, 3.6, 6.2), v3(0.2, 3.5, 5.6), v3(0.1, 2.9, -0.5), v3(0.1, 2.9, -0.5), 40); return studio; },
+  maddiesays(lt) { team(MAD, 0, 0.4, -0.2, "smug"); if (Math.sin(lt * 22) > 0 && lt < VL.end - VL.start + 0.1) MAD.talk(); MAD.pose({ ra: [-1.5, 0.35], la: [-0.4, 0.2] }); front(MAD, 2.0, -0.25, 0, 34); return studio; },
+  mompost(lt) { team(YOU, 0.0, 0.8, 0, "angry"); cam(v3(0, 3.4, 6.4), v3(0, 2.6, 0), 40); return studio; },
+  jada(lt) { // and Jada gets your spot: front and center, you in the back
+    const t = shot("jada") + lt; team(JADA, 0, 1.6, 0, "grin"); team(T1, -1.8, 0.4, 0, "happy"); team(T2, 1.8, 0.4, 0, "happy"); team(YOU, 3.0, -1.4, 0, "hurt");
+    [JADA, T1, T2].forEach((P, i) => dance(P, t + i * 0.05, 0.8, 0));
+    drift(lt / 2.6, v3(0.0, 4.0, 9.6), v3(0.6, 3.9, 8.6), v3(0.0, 2.6, 0.0), v3(0.8, 2.6, -0.4), 42); clearView(JADA, YOU); return studio; },
+  dance(lt) { // Friday, the dance-off: you land every count; the team watches, silent
+    const t = shot("dance") + lt; team(YOU, 0, 0.6, 0, "determined"); dance(YOU, t, 1, 0);
+    team(T1, -3.2, 2.6, 2.6, "shock"); team(T2, 3.2, 2.6, -2.6, "shock"); team(JADA, -2.0, 3.4, 2.8, "shock"); team(COACH, 2.2, 3.6, -2.8, "shock");
+    drift(lt / 4.5, v3(0.0, 4.2, 9.6), v3(0.3, 4.0, 8.4), v3(0, 2.6, 0.6), v3(0, 2.6, 0.6), 42); return studio; },
+  claps(lt) { const t = shot("claps") + lt; team(JADA, 0, 0.8, 0, "happy"); JADA.pose({ la: [-1.4, 0.4 + Math.sin(t * 16) * 0.3], ra: [-1.4, -0.4 - Math.sin(t * 16) * 0.3] }); front(JADA, 2.2, 0, 0, 36); return studio; },
+  noshow(lt) { // but Maddie never shows: her spot on the floor is empty; Coach reads her note
+    team(COACH, 1.2, -0.4, -0.3, "neutral"); COACH.pose({ ra: [-1.3, -0.2] }); hold(COACH, "envelope"); uprightProp(COACH); team(YOU, -1.0, 0.6, 0.4, lt > 1.2 ? "angry" : "shock");
+    drift(lt / 3.0, v3(0.0, 3.6, 7.0), v3(0.2, 3.5, 6.2), v3(0.1, 2.8, -0.2), v3(0.2, 2.8, -0.2), 40); return studio; },
+  tie(lt) { team(COACH, 1.2, -0.4, -0.3, "neutral"); team(YOU, -1.0, 0.6, 0.4, "angry"); team(JADA, 2.6, 0.6, -0.5, "grin"); JADA.pose({ la: [-2.9, -0.3], ra: [-2.9, 0.3] });
+    drift(lt / 3.0, v3(0.6, 3.7, 7.4), v3(0.7, 3.6, 6.8), v3(0.6, 2.8, -0.2), v3(0.7, 2.8, -0.2), 42); return studio; },
+  quiz(lt) { team(COACH, 0.6, -0.4, -0.3, "angry"); COACH.pose({ ra: [-1.5, 0.3] }); team(YOU, -1.0, 0.6, 0.5, "determined");
+    drift(lt / 3.0, v3(-0.2, 3.6, 6.4), v3(-0.1, 3.5, 5.8), v3(-0.1, 2.8, -0.2), v3(-0.1, 2.8, -0.2), 40); return studio; },
   snap(lt) { sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace("determined"); YOU.pose({ la: [-1.0, 0.3], ra: [-1.25, -0.3] }); YOU.head.rotation.x = 0.45; phoneAt(shot("snap") + lt);
     glow.intensity = 3; glow.position.set(0.45, 2.6, 1.6); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
-  test(lt) { // Friday, you get a ninety-six (at your desk, the camera from the board)
-    drawBoard(["BIO TEST"], "white"); sit(YOU, true); put(YOU, exam, 2.6, 2.9, Math.PI); YOU.setFace(lt > 0.4 ? "happy" : "determined"); YOU.pose(lt > 0.4 ? { la: [-2.9, -0.3], ra: [-2.9, 0.3] } : { la: [-0.9, 0.2], ra: [-0.9, -0.2] });
+  test(lt) { drawBoard(["ANATOMY QUIZ"], "white"); sit(YOU, true); put(YOU, exam, 2.6, 2.9, Math.PI); YOU.setFace(lt > 0.4 ? "happy" : "determined"); YOU.pose(lt > 0.4 ? { la: [-2.9, -0.3], ra: [-2.9, 0.3] } : { la: [-0.9, 0.2], ra: [-0.9, -0.2] });
     for (const [i, x, z] of [[5, -2.6, 2.9], [6, 4.2, 5.1], [7, -4.2, 5.1]]) { const P = extra(i); sit(P, true); put(P, exam, x, z, Math.PI); P.setFace("neutral"); P.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] }); }
     drift(lt / 1.6, v3(1.4, 4.2, -2.6), v3(1.6, 4.1, -2.0), v3(2.6, 2.4, 3.2), v3(2.6, 2.4, 3.2), 40); clearView(YOU); return exam; },
-  backrow(lt) { // Coach keeps you on the team. In the back row.
-    const t = shot("backrow") + lt; team(JADA, 0, 1.6, 0); team(T1, -1.8, 0.4, 0); team(T2, 1.8, 0.4, 0); team(T3, -3.0, -0.8, 0); team(YOU, 3.0, -1.4, 0, lt > 1.2 ? "hurt" : "neutral");
-    [JADA, T1, T2, T3].forEach((P, i) => { P.setFace(i === 0 ? "grin" : "happy"); dance(P, t + i * 0.05, 0.8, 0); }); dance(YOU, t, 0.55, 0);
-    drift(lt / 3.0, v3(0.0, 4.2, 11.0), v3(1.6, 4.0, 8.6), v3(0.0, 2.4, 0.0), v3(2.4, 2.6, -1.2), 42); clearView(YOU, JADA); return studio; },
-  picks(lt) { // because the captain picks the solos. And Maddie picks Jada. Again.
-    const t = shot("picks") + lt; team(MAD, -0.9, 0.6, 0.55, "smug"); MAD.pose({ ra: [-1.55, 0.2] }); team(JADA, 1.2, 0.9, -0.35, t > S(141) - 0.1 ? "grin" : "happy");
-    if (t > S(141) - 0.1) JADA.pose({ la: [-2.9, -0.3], ra: [-2.9, 0.3] }); team(YOU, 3.2, -1.8, -0.5, "hurt");
-    drift(lt / 3.0, v3(0.1, 3.9, 9.2), v3(0.3, 3.8, 8.6), v3(0.2, 2.6, 0.0), v3(0.3, 2.6, 0.0), 40); return studio; },
-  texts2(lt) { return SC.backrow(3.5 + lt * 0.2); },
-  choice(lt) { // challenge Maddie to a dance-off... or post your rehearsal video? You, alone in the spotlight
-    wing(); onStage(YOU, 0.2, -0.2, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ la: [-0.3, 0.25], ra: [-0.3, -0.25] }); spot.intensity = 60; hemiS.intensity = 0.55;
+  under(lt) { // Coach puts you back... as Maddie's understudy: Maddie center, you on the bench
+    const t = shot("under") + lt; team(MAD, 0, 1.0, 0, "smug"); dance(MAD, t, 0.6, 0); team(COACH, -2.2, 0.2, 0.5, "happy"); sit(YOU, true); team(YOU, 2.8, -1.8, -0.4, "hurt"); YOU.g.position.y = -0.42;
+    drift(lt / 3.0, v3(0.3, 3.9, 9.0), v3(0.6, 3.8, 8.2), v3(0.3, 2.5, -0.2), v3(0.6, 2.5, -0.4), 42); clearView(MAD, YOU); return studio; },
+  texts(lt) { return SC.under(3.0 + lt * 0.2); },
+  choice(lt) { wing(); onStage(YOU, 0.2, -0.2, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ la: [-0.3, 0.25], ra: [-0.3, -0.25] }); spot.intensity = 60; hemiS.intensity = 0.55;
     const k = lt / 3.7; cam(v3(0.2, 4.5, 8.4 - k * 0.8), v3(0.2, 3.9, -0.2), 40); return stage; },
   end(lt) { teamPlate.visible = false; put(YOU, studio, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     studio.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
     cam(v3(0, 3.0, 8.4 - lt * 0.3), v3(0, 3.2, -0.2), 40); return studio; },
 };
-SC.poll = () => SC.walk(0);   // the PREVIOUSLY card sits on the reel's actual first frame (opener_bg "first-frame")
+SC.poll = () => SC.post(0);
 
 // ---------------- overlay ----------------
 const ov = document.getElementById("ov");
@@ -496,41 +481,40 @@ const bub = (txt, mine, kk = 1) => `<div style="display:flex;justify-content:${m
 const stamp = (s) => `<div style="text-align:center;font:800 14px Arc;color:#999;margin:10px 0 4px">${s}</div>`;
 const chatHead = (letter, col, who) => `<div style="background:#f2f2f6;padding:34px 0 10px;text-align:center;border-bottom:1px solid #ddd"><span style="display:inline-flex;width:46px;height:46px;border-radius:50%;background:${col};color:#fff;font:800 24px/46px Arc;justify-content:center">${letter}</span><div style="font:800 17px Arc;color:#111;margin-top:4px">${who}</div></div>`;
 const paperCard = (inner, k, rot = -3, top = 170, w = 360) => `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><div style="display:inline-block;width:${w}px;background:#fffdf6;border-radius:12px;padding:20px 18px;box-shadow:0 16px 36px rgba(0,0,0,.5);transform:rotate(${rot}deg) scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}">${inner}</div></div>`;
-
-const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, c(R, "DO BOTH.")], [0, "SO YOU WALK"], [3, `${c(Y, "ON STAGE,")}`], [5, "AND DANCE"], [7, `${c(Y, "YOUR SOLO.")}`], [9, "BUT HALFWAY THROUGH,"],
-  [12, "THE MUSIC"], [14, c(R, "CUTS OUT.")], [16, `${c(R, "MADDIE'S")} AT`], [18, "THE SOUND BOARD,"], [21, c(R, "SMILING.")], [22, "SO YOU SHOW"], [25, `${c(Y, "COACH LEE")}`], [27, "HER TEXTS:"],
-  [29, "“TELL COACH"], [31, `SHE ${c(R, "QUIT")} LOL.`], [34, `${c(R, "SOLO'S YOURS.")}”`], [36, "COACH SCROLLS UP."], [39, c(Y, "THREE WEEKS AGO,")], [42, `${c(R, "MADDIE")} SENT ${c(P, "JADA")}`],
-  [45, "A VIDEO OF YOU"], [49, c(Y, "REHEARSING:")], [50, "“LEARN THIS."], [52, `SHE'LL ${c(R, "NEVER KNOW.")}”`], [55, `SHE ${c(R, "PLANNED")} IT.`], [58, c(R, "FOR WEEKS.")],
-  [60, `BUT ${c(R, "MADDIE")}`], [62, `JUST STARTS ${c(B, "CRYING.")}`], [65, "AND THE WHOLE TEAM"], [69, c(R, "BELIEVES HER.")], [71, "THEN SOMEONE POSTS"], [74, "YOUR MUSIC"], [76, "CUTTING OUT:"],
-  [78, `“${c(R, "QUITTER")}`], [79, "CRASHES THE SHOWCASE.”"], [82, `EVEN ${c(P, "JADA")}`], [84, c(R, "SHARES IT.")], [86, "SO COACH SAYS:"], [89, "“TEAM RULE."], [91, `PASS FRIDAY'S ${c(Y, "BIO TEST,")}`],
-  [95, `OR YOU'RE ${c(R, "OFF THE TEAM.")}”`], [100, "SO EVERY NIGHT,"], [103, `YOU TAKE A ${c(G, "PICTURE")}`], [107, "OF YOUR NOTES,"], [110, `AND ${c(G, "UNSPOOL")}`], [112, "TURNS THEM INTO"],
-  [115, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`], [118, "FRIDAY,"], [119, `YOU GET A ${c(G, "NINETY-SIX.")}`], [123, "COACH KEEPS YOU"], [126, "ON THE TEAM."], [129, `IN THE ${c(R, "BACK ROW.")}`],
-  [133, "BECAUSE THE CAPTAIN"], [136, "PICKS THE SOLOS."], [139, `AND ${c(R, "MADDIE")}`], [141, `PICKS ${c(P, "JADA.")}`], [143, c(R, "AGAIN.")], [144, `THEN ${c(R, "MADDIE")} TEXTS YOU:`],
-  [148, "“BACK ROW"], [150, `${c(R, "SUITS YOU.")}”`], [152, "DO YOU CHALLENGE"], [155, "MADDIE TO A"], [158, c(R, "DANCE-OFF...")], [159, "OR POST YOUR"], [162, `${c(G, "REHEARSAL VIDEO?")}`]];
+const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, c(G, "DO BOTH.")], [0, "SO YOU POST YOUR"], [4, c(Y, "REHEARSAL VIDEO,")], [6, "AND CHALLENGE"], [8, `${c(R, "MADDIE")} TO A`], [11, c(Y, "DANCE-OFF.")],
+  [12, "BUT BY MORNING,"], [15, "YOUR VIDEO"], [17, c(R, "IS GONE.")], [19, `${c(R, "MADDIE")} REPORTED IT,`], [22, `AND HER ${c(R, "MOM")}`], [25, "IS ON THE"], [27, c(R, "SCHOOL BOARD.")],
+  [30, `THEN ${c(Y, "COACH LEE")}`], [33, "CALLS YOU IN:"], [36, "“POSTING A TEAMMATE"], [39, `IS ${c(R, "BULLYING.")}`], [41, `YOU'RE ${c(R, "OUT")}`], [43, c(R, "OF REGIONALS.”")],
+  [45, `${c(R, "MADDIE")} GETS`], [47, c(Y, "A WARNING.")], [49, `JUST ${c(Y, "A WARNING.")}`], [52, `HER ${c(R, "MOM")} POSTS:`], [55, c(R, "“PROUD OF MY CAPTAIN.”")],
+  [59, `AND ${c(P, "JADA")}`], [61, c(R, "GETS YOUR SPOT.")], [64, `${c(Y, "FRIDAY,")} THE`], [66, c(Y, "DANCE-OFF.")], [67, "YOU LAND"], [69, c(G, "EVERY COUNT,")], [71, "AND THE WHOLE TEAM"],
+  [75, c(G, "GOES SILENT.")], [77, `EVEN ${c(P, "JADA")}`], [79, c(G, "CLAPS.")], [80, `BUT ${c(R, "MADDIE")}`], [82, c(R, "NEVER SHOWS.")], [84, "SHE SENDS A"], [87, c(Y, "DOCTOR'S NOTE,")],
+  [89, `AND ${c(Y, "COACH")}`], [91, `CALLS IT ${c(R, "A TIE,")}`], [95, `SO ${c(P, "JADA")}`], [97, c(R, "KEEPS YOUR SPOT.")], [100, "TO GET BACK"], [103, "ON THE TEAM,"],
+  [106, "YOU HAVE TO PASS"], [110, c(Y, "THE ANATOMY QUIZ.")], [113, "SO EVERY NIGHT,"], [116, `YOU TAKE A ${c(G, "PICTURE")}`], [120, "OF YOUR NOTES,"], [123, `AND ${c(G, "UNSPOOL")}`],
+  [125, "TURNS THEM INTO"], [128, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`], [131, "MONDAY,"], [132, `YOU GET ${c(G, "A HUNDRED.")}`], [136, `${c(Y, "COACH")} PUTS YOU`], [139, "BACK..."],
+  [140, `AS ${c(R, "MADDIE'S")}`], [142, c(R, "UNDERSTUDY.")], [143, `THEN ${c(R, "MADDIE")} TEXTS YOU:`], [147, "“NICE TRY,"], [149, `${c(R, "UNDERSTUDY.")}”`], [150, "DO YOU PROVE"],
+  [153, "THE DOCTOR'S NOTE"], [156, c(R, "IS FAKE...")], [158, "OR SEND YOUR VIDEO"], [162, "TO THE"], [164, c(Y, "REGIONALS JUDGES?")]];
 const CH = CHS.map(([k, h]) => [O + k, h]);
-const VCH = [[0, "“SHE FAKED THOSE."], [3, "SHE'S FAILING"], [5, `${c(R, "BIO ANYWAY.")}”`]];
+const VCH = [[0, "“RULES ARE RULES,"], [3, `${c(R, "BACK ROW.")}”`]];
 const capHtml = (t, name) => { if (t < TW[0] - 0.03 || t > VEND + 0.3) return "";
-  if (t >= VL.start - 0.05 && t < shot("believes")) { let cv = null; for (const x of VCH) if (t >= VL.words[x[0]].start - 0.03) cv = x; if (!cv) cv = VCH[0];
+  if (t >= VL.start - 0.05 && t < shot("mompost")) { let cv = null; for (const x of VCH) if (t >= VL.words[x[0]].start - 0.03) cv = x; if (!cv) cv = VCH[0];
     return capBox(cv[1], clamp((t - VL.words[cv[0]].start + 0.03) / 0.12), false, `<div style="margin-bottom:8px"><span style="background:#c0392b;color:#fff;font:800 30px Arc;padding:4px 16px;border-radius:10px">MADDIE</span></div>`); }
   let ch = null; for (const x of CH) if (t >= TW[x[0]] - 0.03) ch = x; if (!ch) return "";
   return capBox(ch[1], clamp((t - TW[ch[0]] + 0.03) / 0.12), LOW[name]); };
-// the screenshot of Maddie's texts to Jada; it scrolls up to the video she sent three weeks ago
-const madChat = (t) => { const k1 = clamp((t - S(29) + 0.1) / 0.2), k2 = clamp((t - S(34) + 0.1) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#c0392b", "maddie 👑 → jada")}<div style="padding:6px 12px">${stamp("Today 6:12 PM")}
-    ${bub("tell coach she quit lol", false, k1)}${bub("solo's yours 💃", false, k2)}${bub("omg ok 😭", true, k2 > 0.99 ? clamp((t - S(34) - 0.3) / 0.2) : 0)}</div></div>`; };
-const vidBub = (k) => `<div style="display:flex;justify-content:flex-start;margin:8px 0;opacity:${clamp(k * 4)};transform:scale(${0.6 + 0.4 * outBack(k)});transform-origin:0 50%"><div style="position:relative;width:190px;height:190px;border-radius:16px;overflow:hidden;background:#333"><img src="${REH_URL}" style="width:100%;height:100%;display:block"><span style="position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:800 28px/58px Arc;text-align:center">▶</span><span style="position:absolute;right:8px;bottom:6px;color:#fff;font:800 16px Arc;text-shadow:0 1px 3px #000">0:48</span></div></div>`;
-const oldChat = (t) => { const sc = 1 - ease(clamp((t - shot("scroll")) / 0.5)), kv = clamp((t - S(45) + 0.1) / 0.22), kl = clamp((t - S(50) + 0.1) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#c0392b", "maddie 👑 → jada")}<div style="padding:6px 12px;transform:translateY(${-sc * 260}px)">${stamp("3 WEEKS AGO")}
-    ${vidBub(1)}${bub("learn this. she'll never know 🤫", false, kl)}${stamp("Today 6:12 PM")}${bub("tell coach she quit lol", false)}</div></div>`; };
-// the post of your music cutting out; "jada shared this" lands on "shares"
-const gossipPost = (t) => { const ks = clamp((t - S(84) + 0.08) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff;font-family:Arc"><div style="display:flex;align-items:center;gap:10px;padding:38px 14px 10px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:linear-gradient(45deg,#f9a825,#e1306c);color:#fff;font:800 20px/40px Arc;justify-content:center">?</span><span style="font:800 19px Arc;color:#111">showcase.tea</span></div>
-    <div style="position:relative"><img src="${FROZE_URL}" style="width:100%;display:block"><span style="position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font:800 16px Arc;padding:4px 10px;border-radius:8px">🔇 0:07</span></div>
-    <div style="padding:10px 14px;font:800 18px Arc;color:#111">❤️ 💬 ↗</div><div style="padding:0 14px;font:700 19px/1.3 Arc;color:#111"><b>showcase.tea</b> quitter crashes the showcase 💀</div>
-    <div style="margin:12px 14px;padding:10px 12px;background:#fdf0f4;border-radius:12px;font:700 19px Arc;color:#111;opacity:${clamp(ks * 3)};transform:scale(${0.7 + 0.3 * outBack(ks)});transform-origin:0 50%">↻ <b style="color:#e84a7a">jada</b> shared this</div></div>`; };
-const madChat2 = (t) => { const k = clamp((t - S(148) + 0.1) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#c0392b", "maddie 👑")}<div style="padding:6px 12px">${stamp("Friday 9:41 PM")}
-    ${bub("congrats on the bio test 🙄", false)}${bub("back row suits you 💅", false, k)}</div></div>`; };
+const head = (av, bg, who) => `<div style="display:flex;align-items:center;gap:10px;padding:38px 14px 10px"><span style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:${bg};color:#fff;font:800 20px/40px Arc;justify-content:center">${av}</span><span style="font:800 19px Arc;color:#111">${who}</span></div>`;
+// your post, taken down: "This video was removed · reported by maddie 👑"
+const gonePost = (t) => { const k = clamp((t - S(17) + 0.1) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff;font-family:Arc">${head("Y", "#3a68c8", "you")}
+    <div style="position:relative"><img src="${REH_URL}" style="width:100%;display:block;filter:${k > 0 ? "blur(10px) grayscale(1)" : "none"}"><span style="position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font:800 16px Arc;padding:4px 10px;border-radius:8px">📅 3 weeks ago</span>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:${clamp(k * 3)}"><span style="background:#e6402e;color:#fff;font:800 28px Arc;padding:10px 16px;border-radius:12px;transform:rotate(-4deg)">REMOVED</span></div></div>
+    <div style="padding:10px 14px;font:700 19px/1.3 Arc;color:#111"><b>you</b> my solo, rehearsal, 3 weeks before the showcase 💃</div>
+    <div style="margin:10px 14px;padding:10px 12px;background:#fdecea;border-radius:12px;font:700 18px/1.3 Arc;color:#111;opacity:${clamp(k * 3)}">⚠️ This video was removed.<br>reported by: <b style="color:#c0392b">maddie 👑</b></div></div>`; };
+const momPost = (t) => { const k = clamp((t - S(55) + 0.08) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff;font-family:Arc">${head("K", "linear-gradient(45deg,#f9a825,#e1306c)", "maddies.mom")}
+    <div style="height:250px;background:linear-gradient(160deg,#f6d365,#fda085);display:flex;align-items:center;justify-content:center;font:800 90px Arc">👑💃</div>
+    <div style="padding:10px 14px;font:800 18px Arc;color:#111">❤️ 132 💬 ↗</div><div style="padding:0 14px;font:700 19px/1.3 Arc;color:#111;opacity:${clamp(k * 3)}"><b>maddies.mom</b> proud of my captain. some girls just can't handle losing 🙄</div>
+    <div style="margin:12px 14px;padding:10px 12px;background:#fdf0f4;border-radius:12px;font:700 19px Arc;color:#111;opacity:${clamp((t - S(57)) * 4)}"><b style="color:#e84a7a">jada</b> queen 👑👑</div></div>`; };
+const madChat = (t) => { const k = clamp((t - S(147) + 0.1) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("M", "#c0392b", "maddie 👑")}<div style="padding:6px 12px">${stamp("Monday 8:03 PM")}
+    ${bub("congrats on the quiz 🙄", false)}${bub("nice try, understudy 💅", false, k)}</div></div>`; };
 
 window.renderAt = (t) => {
   let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][1]) i = j;
@@ -538,42 +522,41 @@ window.renderAt = (t) => {
   ALL.forEach((P) => { P.g.removeFromParent(); if (P.propObj) { P.propObj.removeFromParent(); P.propObj = null; } sit(P, false); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; P.pose(); });
   EXTRAS.forEach((P) => P && P.g.removeFromParent()); [sign, phone].forEach((o) => o.removeFromParent());
   spot.intensity = 60; hemiS.intensity = 0.9; lamp.intensity = 9; glow.intensity = 0; teamPlate.visible = true;
-  const FLASH = name === "planned";
   const scene = SC[name](lt);
-  glc.style.filter = FLASH ? "sepia(.75) saturate(1.2) brightness(1.25) contrast(.95)" : BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
+  glc.style.filter = BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
   renderer.render(scene, camera);
-  let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) ${FLASH ? 40 : 55}%,rgba(0,0,0,${FLASH ? 0.6 : name === "poll" ? 0.3 : 0.4}) 100%)"></div>`;
-  if (name === "poll") { const a = t > TW[3] - 0.03, b = t > TW[4] - 0.03;
-    h += `<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="background:#111;color:#fff;font:800 34px Arc;letter-spacing:4px;padding:10px 22px;border-radius:10px">PREVIOUSLY</span></div>`;
-    h += `<div style="position:absolute;left:64px;right:64px;top:250px"><div style="text-align:center;color:#fff;font:800 38px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:6px">THE SOLO · PART 1</div>${pick("A", "WALK ON STAGE AND FINISH MY SOLO", "#2bb673", a, 1)}${pick("B", "SHOW THE COACH MADDIE'S TEXTS", "#e6402e", b, 1)}</div>`; }
-  if (name === "walk" && lt < 1.6) h += tag("SPRING SHOWCASE · TONIGHT", lt, "#7a1f3a", "#ffe9b0", 120, 36);
-  if (name === "cut" && lt > 0.25) h += tag("🔇 MUSIC CUT", lt - 0.25, "#e6402e", "#fff", 140, 48);
-  if (name === "board" && t > S(21) - 0.05) h += tag("SHE CUT IT.", t - S(21) + 0.05, "#e6402e", "#fff", 140, 54);
-  if (name === "show") h += tag("BACKSTAGE", lt, "#1b1f3a", "#fff", 120, 40);
-  if (name === "texts") h += phoneFrame(madChat(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
-  if (name === "scroll") { h += tag("3 WEEKS AGO", t - S(39) + 0.05 > 0 ? t - S(39) + 0.05 : 0, "#ffd23f", "#111", 130, 40); h += phoneFrame(oldChat(t)); }
-  if (name === "planned") h += tag("3 WEEKS AGO", lt, "#f4e6c8", "#5a4020", 120, 40);
-  if (name === "believes" && t > S(69) - 0.05) h += tag("EVEN JADA.", t - S(69) + 0.05, "#e6402e", "#fff", 150, 50);
-  if (name === "posts") h += phoneFrame(gossipPost(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
-  if (name === "coach") { h += tag("COACH LEE", lt, "#2c2c34", "#fff", 120, 40); if (t > S(91) - 0.1) { const k = clamp((t - S(91) + 0.1) / 0.25);
-    h += paperCard(`<div style="font:800 30px Arc;color:#667">TEAM RULE</div><div style="font:800 54px/1.1 Arc;color:#c0392b;margin-top:8px">BIO TEST</div><div style="font:800 40px Arc;color:#222">FRIDAY</div><div style="font:800 26px Arc;color:#2bb673;margin-top:10px">PASS = STAY ON THE TEAM</div>`, k, 3, 200, 420); } }
-  if (name === "test") { h += tag("FRIDAY · BIO TEST", lt, "#1b1f3a", "#fff", 120, 40); if (t > S(122) - 0.1) { const k = clamp((t - S(122) + 0.1) / 0.25);
-    h += paperCard(`<div style="font:800 26px Arc;color:#667">CELL RESPIRATION · TEST</div><div style="font:800 130px/1.05 Arc;color:#2bb673">96</div><div style="font:800 30px Arc;color:#c0392b">great work! ✓</div>`, k, -3, 200, 380); } }
-  if (name === "backrow" && t > S(129) - 0.05) h += tag("BACK ROW.", t - S(129) + 0.05, "#e6402e", "#fff", 140, 54);
-  if (name === "picks") { if (t > S(139) - 0.1) { const k = clamp((t - S(139) + 0.1) / 0.25);
-    h += paperCard(`<div style="font:800 30px Arc;color:#667">REGIONALS</div><div style="font:800 46px/1.15 Arc;color:#222;margin-top:6px">SOLO:</div><div style="font:800 64px/1.1 Arc;color:#e84a7a">JADA</div><div style="font:700 22px Arc;color:#888;margin-top:8px">— Maddie, captain</div>`, k, -3, 150, 360); }
-    if (t > S(143) - 0.05) h += `<div style="position:absolute;left:0;right:0;top:600px;text-align:center"><span style="display:inline-block;background:#e6402e;color:#fff;font:800 56px Arc;padding:8px 22px;border-radius:12px;transform:rotate(-4deg) scale(${0.7 + 0.3 * outBack(clamp((t - S(143) + 0.05) / 0.25))})">AGAIN.</span></div>`; }
-  // the Unspool beat: the phone over your notes page, unspool.cc in a lime chip, "take a picture → reels + quizzes"
-  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(111) - 0.05 && t < SE(111) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(111) + 0.05) / 0.6) * Math.PI) : 1;
+  let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,${name === "poll" ? 0.3 : 0.4}) 100%)"></div>`;
+  if (name === "poll") { const on = t > TW[3] - 0.03;
+    h += `<div style="position:absolute;left:0;right:0;top:110px;text-align:center"><span style="background:#111;color:#fff;font:800 32px Arc;letter-spacing:4px;padding:8px 20px;border-radius:10px">PREVIOUSLY</span></div>`;
+    h += `<div style="position:absolute;left:64px;right:64px;top:180px"><div style="text-align:center;color:#fff;font:800 36px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:4px">THE SOLO · PART 2</div>${pick("A", "CHALLENGE MADDIE TO A DANCE-OFF", "#2bb673", on, 1)}${pick("B", "POST YOUR REHEARSAL VIDEO", "#e6402e", on, 1)}</div>`; }
+  if (name === "post" && t > S(4) - 0.1) h += tag("POSTED ✓", t - S(4) + 0.1, "#2bb673", "#fff", 140, 44);
+  if (name === "challenge" && t > S(11) - 0.2) h += tag("DANCE-OFF · FRIDAY", t - S(11) + 0.2, "#ffd23f", "#111", 140, 44);
+  if (name === "gone") h += phoneFrame(gonePost(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
+  if (name === "board" && t > S(25) - 0.1) h += tag("HER MOM: SCHOOL BOARD", t - S(25) + 0.1, "#e6402e", "#fff", 140, 42);
+  if (name === "coach") { h += tag("COACH LEE'S OFFICE", lt, "#2c2c34", "#fff", 120, 38); if (t > S(41) - 0.1) { const k = clamp((t - S(41) + 0.1) / 0.25);
+    h += paperCard(`<div style="font:800 28px Arc;color:#667">REGIONALS ROSTER</div><div style="font:800 46px/1.15 Arc;color:#222;margin-top:6px;text-decoration:line-through;text-decoration-color:#e6402e;text-decoration-thickness:6px">YOU</div><div style="font:800 30px Arc;color:#c0392b;margin-top:6px">reason: “bullying”</div>`, k, 3, 200, 400); } }
+  if (name === "warning" && t > S(47) - 0.1) h += tag("JUST A WARNING.", t - S(47) + 0.1, "#ffd23f", "#111", 140, 48);
+  if (name === "mompost") h += phoneFrame(momPost(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
+  if (name === "jada" && t > S(61) - 0.1) h += tag("YOUR SPOT.", t - S(61) + 0.1, "#e6402e", "#fff", 140, 54);
+  if (name === "dance") h += tag("FRIDAY · DANCE-OFF", lt, "#7a1f3a", "#ffe9b0", 120, 38);
+  if (name === "noshow" && t > S(87) - 0.1) { const k = clamp((t - S(87) + 0.1) / 0.25);
+    h += paperCard(`<div style="font:800 28px Arc;color:#2a7fd4">DOCTOR'S NOTE</div><div style="font:700 30px/1.3 Arc;color:#222;margin-top:10px">Maddie can't dance<br>today. Rest.</div><div style="font:700 22px Arc;color:#888;margin-top:8px">(posted a dance video at 4 PM 🙄)</div>`, k, -3, 170, 440); }
+  if (name === "tie") { const k = clamp(lt / 0.25); h += paperCard(`<div style="font:800 30px Arc;color:#667">DANCE-OFF</div><div style="font:800 90px/1.05 Arc;color:#c0392b">TIE</div><div style="font:800 30px Arc;color:#222;margin-top:6px">regionals spot: <span style="color:#e84a7a">JADA</span></div>`, k, 3, 170, 420); }
+  if (name === "quiz" && t > S(110) - 0.1) { const k = clamp((t - S(110) + 0.1) / 0.25); h += paperCard(`<div style="font:800 30px Arc;color:#667">TO COME BACK</div><div style="font:800 56px/1.1 Arc;color:#c0392b">ANATOMY QUIZ</div><div style="font:800 36px Arc;color:#222">MONDAY</div>`, k, 3, 170, 440); }
+  if (name === "test") { h += tag("MONDAY · ANATOMY QUIZ", lt, "#1b1f3a", "#fff", 120, 38); if (t > S(134) - 0.1) { const k = clamp((t - S(134) + 0.1) / 0.25);
+    h += paperCard(`<div style="font:800 26px Arc;color:#667">MUSCLES & BONES · QUIZ</div><div style="font:800 130px/1.05 Arc;color:#2bb673">100</div><div style="font:800 30px Arc;color:#c0392b">perfect! ✓</div>`, k, -3, 200, 400); } }
+  if (name === "under" && t > S(140) - 0.1) { const k = clamp((t - S(140) + 0.1) / 0.25);
+    h += paperCard(`<div style="font:800 30px Arc;color:#667">REGIONALS</div><div style="font:800 44px/1.2 Arc;color:#222">LEAD: <span style="color:#c0392b">MADDIE</span></div><div style="font:800 34px/1.2 Arc;color:#888">understudy: you</div>`, k, -3, 160, 440); }
+  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(124) - 0.05 && t < SE(124) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(124) + 0.05) / 0.6) * Math.PI) : 1;
     h += `<div style="position:absolute;left:0;right:0;top:92px;text-align:center;opacity:${a}"><span style="display:inline-block;transform:scale(${lg});background:#b6f24a;color:#08110e;font:800 46px Arc;padding:4px 26px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div>
       <div style="position:absolute;left:0;right:0;top:166px;text-align:center;opacity:${a};color:#fff;font:800 32px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill">take a picture → reels + quizzes</div>`;
     h += phoneFrame("", a, pop); }
-  if (name === "texts2") h += phoneFrame(madChat2(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
+  if (name === "texts") h += phoneFrame(madChat(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
   if (name === "choice") {
-    h += `<div style="position:absolute;left:60px;right:60px;top:170px">${card("A", "CHALLENGE MADDIE TO A DANCE-OFF", "#2bb673", clamp((t - S(154) + 0.1) / 0.25))}${card("B", "POST YOUR REHEARSAL VIDEO", "#e6402e", clamp((t - S(160) + 0.1) / 0.25))}</div>`;
-    if (t > S(163) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(163) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
+    h += `<div style="position:absolute;left:60px;right:60px;top:170px">${card("A", "PROVE THE DOCTOR'S NOTE IS FAKE", "#2bb673", clamp((t - S(152) + 0.1) / 0.25))}${card("B", "SEND YOUR VIDEO TO THE JUDGES", "#e6402e", clamp((t - S(158) + 0.1) / 0.25))}</div>`;
+    if (t > S(165) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:520px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(165) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
   h += capHtml(t, name);
-  if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 3</div>`;
+  if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 4</div>`;
   ov.innerHTML = h;
   if (name === "snap") { const cv = phoneTex.userData.c; cv.style.cssText = "width:100%;height:100%;display:block"; document.getElementById("ph").appendChild(cv); }
 };

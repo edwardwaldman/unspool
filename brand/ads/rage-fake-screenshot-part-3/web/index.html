@@ -382,7 +382,7 @@ const SC = {
     drift(lt / 3, v3(0.4, 4.4, 12.6), v3(0.4, 4.35, 12.2), v3(0.4, 2.9, -0.6), v3(0.4, 2.9, -0.6), 42); return cls; },
   show(lt) { SC.poll(0); YOU.setFace("determined"); cam(v3(1.2, 3.9, 5.4), v3(1.3, 3.2, -1.0), 40); return cls; },
   witness(lt) { // she calls in the only witness: Bri walks in
-    S_BOARD(); put(RUIZ, cls, 2.2, -2.0, -0.35); RUIZ.setFace("neutral"); RUIZ.pose(POSES.point); seated();
+    S_BOARD(); put(RUIZ, cls, 2.2, -2.0, -0.35); RUIZ.setFace("neutral"); RUIZ.pose(POSES.point);
     const k = clamp(lt / 1.4); put(BRI, cls, mix(-5.0, -2.2, ease(k)), mix(0.2, 0.6, ease(k)), 0.9); if (k < 1) walk(BRI, shot("witness") + lt, 0.7); BRI.setFace("worried");
     put(YOU, cls, 0.5, 1.2, -0.4); YOU.setFace("worried");
     drift(lt / 2, v3(-0.8, 4.4, 12.0), v3(-0.9, 4.35, 11.6), v3(-0.9, 3.1, -0.6), v3(-1.0, 3.1, -0.6), 42); return cls; },
@@ -401,7 +401,7 @@ const SC = {
     const t = shot("seat") + lt; drawBoard(t > S(50) - 0.1 ? ["MADRID TRIP ✈", "KAYLA & BRI"] : ["MADRID TRIP ✈", "KAYLA & ~~ZOE~~"], "white");
     put(KAY, cls, -0.8, 0.6, 0.15); put(BRI, cls, 0.8, 0.6, -0.15); KAY.setFace("grin"); BRI.setFace(t > S(50) - 0.1 ? "grin" : "smug");
     if (t > S(50) - 0.1) { KAY.pose(POSES.cheer); BRI.pose(POSES.cheer); }
-    drift(lt / 2.6, v3(0, 4.9, 12.4), v3(0, 4.85, 12.0), v3(0, 3.9, -1.5), v3(0, 3.9, -1.5), 42); return cls; },
+    drift(lt / 2.6, v3(0, 5.5, 12.4), v3(0, 5.45, 12.0), v3(0, 4.4, -1.5), v3(0, 4.4, -1.5), 42); return cls; },
   post(lt) { selfieStill(); hallBoard(); put(YOU, hall, 0.4, -0.8, 0.1); YOU.setFace("angry"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   mom(lt) { hallBoard(); put(YOU, hall, 0.4, -0.8, -0.2); YOU.setFace("sad"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   appeal(lt) { const t = shot("appeal") + lt; drawBoard(t > S(75) - 0.1 ? ["ONE APPEAL", "ORAL EXAM · MONDAY"] : ["ESPAÑOL · MS. RUIZ", "ONE APPEAL"], "white");
@@ -426,7 +426,7 @@ const SC = {
   texts(lt) { hallBoard(); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   choice(lt) { hallBoard(); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.0, -0.1] }); hold(YOU, "phone"); uprightProp(YOU);
     put(KAY, hall, 3.6, -2.2, -0.5); put(BRI, hall, 4.8, -2.4, -0.6); KAY.setFace("smug"); BRI.setFace("smug");
-    const k = lt / 3.0; cam(v3(1.4 - k * 0.2, 3.8, 5.6 - k * 0.8), v3(1.4, 3.15, -0.8), 40); return hall; },
+    const k = lt / 3.0; cam(v3(1.9 - k * 0.2, 4.0, 8.6 - k * 0.8), v3(1.9, 3.0, -0.8), 40); return hall; },
   end(lt) { hallBoard(); put(YOU, hall, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     hall.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
     cam(v3(0, 3.0, 8.4 - lt * 0.3), v3(0, 3.2, -0.2), 40); return hall; },

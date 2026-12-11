@@ -1,10 +1,10 @@
-# The Solo · Part 2 voice (path "both"). Three ElevenLabs takes, each made once by gen-take.py (rule 6):
+# The Solo · Part 3 voice (path "both"). Three ElevenLabs takes, each made once by gen-take.py (rule 6):
 #   voice-take-open.mp3  the narrator (Teke), "You guys chose: do both."  (the owner's 2026-12-09 opener rule)
 #   voice-take.mp3       the narrator (Teke), the whole story, one take
-#   voice-take-maddie.mp3  Maddie (Laura), "She faked those. She's failing bio anyway."
+#   voice-take-maddie.mp3  Maddie (Laura), "Rules are rules, back row."
 # The opener goes first (level-matched to the story take), then the story take as read. Only the long pauses are shortened
 # (cut inside silence, 10 ms fades), everything is sped up TEMPO x with rubberband (pitch kept, at most 1.15x), and a gap is
-# opened after "But Maddie just starts crying." for Maddie's take, played at its own speed. No word is moved or rebuilt.
+# opened after "Just a warning." for Maddie's take, played at its own speed. No word is moved or rebuilt.
 # web/tl.js: words 0-4 are the opener, word 5 + k is word k of the story take (the page's S(k)).
 #   brand/ads/tools/.venv/bin/python build-vo.py   (reads voice-take*.mp3 + words-take*.json; writes vo.wav and web/tl.js)
 import json, os, subprocess, tempfile
@@ -12,9 +12,9 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 44100
 TEMPO, MAXP, LEAD, SIL = 1.15, 0.20, 0.10, -33
 JAKE_PRE, JAKE_POST = 0.22, 0.26          # silence around Maddie's line
-BEAT = {"So you": 0.28, "But halfway": 0.30, "Maddie's at": 0.24, "Coach scrolls": 0.26, "Three weeks": 0.24, "She planned": 0.28, "For weeks.": 0.22,
-        "But Maddie": 0.34, "And the": 0.24, "Then someone": 0.30, "Even Jada": 0.24, "So Coach": 0.32, "So every": 0.36, "Friday, you": 0.34,
-        "Coach keeps": 0.28, "In the": 0.22, "Because the": 0.24, "And Maddie": 0.26, "Again.": 0.22, "Then Maddie": 0.32, "Do you": 0.40}   # pause kept before these
+BEAT = {"So you": 0.12, "But by": 0.14, "Maddie reported": 0.24, "Then Coach": 0.32, "Maddie gets": 0.28, "Just a": 0.22, "Her mom": 0.28, "And Jada": 0.26,
+        "Friday, the": 0.38, "You land": 0.26, "Even Jada": 0.24, "But Maddie": 0.36, "She sends": 0.24, "To get": 0.32, "So every": 0.36, "Monday, you": 0.34,
+        "Coach puts": 0.28, "as Maddie's": 0.30, "Then Maddie": 0.34, "Do you": 0.40}   # pause kept before these
 def load(mp3):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, "<f4").copy()
@@ -64,8 +64,8 @@ if parts: seg[:fade] *= np.linspace(0, 1, fade)
 parts.append(seg)
 fast = rubber(np.concatenate(parts), TEMPO)
 tf = lambda x: (x - sum(d for at, d in removed if at <= x)) / TEMPO   # take time -> time in `fast`
-# the gap for Maddie: in the silence between "crying." and "And the whole team believes her."
-k_it = NO + 64; assert words[k_it]["text"] == "crying." and words[k_it + 1]["text"] == "And", words[k_it]
+# the gap for Maddie: in the silence between "warning." and "Her mom posts"
+k_it = NO + 51; assert words[k_it]["text"] == "warning." and words[k_it + 1]["text"] == "Her", words[k_it]
 split = (tf(words[k_it]["end"]) + tf(words[k_it + 1]["start"])) / 2; si = int(split * SR)
 jk = load(os.path.join(HERE, "voice-take-maddie.mp3")); jw = json.load(open(os.path.join(HERE, "words-take-maddie.json")))["words"]
 jk = jk[:int((jw[-1]["end"] + 0.12) * SR)].copy(); jk[-fade:] *= np.linspace(1, 0, fade)
