@@ -138,7 +138,10 @@
        "phone-catch",
        "pen-click",
        "egg-crack",
-       "the-text-part-8"
+       "the-text-part-8",
+       "ice-drop",
+       "ball-hoop",
+       "glass-tip"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -148,7 +151,10 @@
      },
      "ads": [
       "egg-crack",
-      "the-text-part-8"
+      "the-text-part-8",
+      "ice-drop",
+      "ball-hoop",
+      "glass-tip"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series"
@@ -315,6 +321,36 @@
   ],
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
+   {
+    "ad": "ice-drop",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "NA0L1yVFM5TRCg3XZZLd"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "ball-hoop",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "6X4JAaEyg6cVyH6UAkMp"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "glass-tip",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "2mnvltqifmzPKwRNPYeK"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
    {
     "ad": "egg-crack",
     "platforms": [
@@ -23786,6 +23822,123 @@
    "status": "scheduled",
    "ayrshare_id": "vSE6MhAvYhLxcNACS162",
    "created_at": "2026-12-11T23:05:38.007Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "22:07",
+   "scheduled_for": "2026-12-12T03:07:00Z",
+   "video": "ice-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/20b0843b511e5fbc05887d500ed4cf4ae1a8e218/brand/social/unspool-ad-ice-drop.mp4",
+   "caption": "pause it right before the ice hits the drink 🧊 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "NA0L1yVFM5TRCg3XZZLd",
+   "created_at": "2026-12-11T23:08:20.069Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "22:35",
+   "scheduled_for": "2026-12-12T03:35:00Z",
+   "video": "ball-hoop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6fa5db996f590f90fb28c5dfe7c84ec360e51ae5/brand/social/unspool-ad-ball-hoop.mp4",
+   "caption": "pause it right as the paper ball goes in the bin 🗑️ what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:35"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "6X4JAaEyg6cVyH6UAkMp",
+   "created_at": "2026-12-11T23:08:21.486Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "23:07",
+   "scheduled_for": "2026-12-12T04:07:00Z",
+   "video": "glass-tip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/fc89638616b7b2569dd162a3667638f30bd0d453/brand/social/unspool-ad-glass-tip.mp4",
+   "caption": "pause it right before the glass tips onto the notebook 💦 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "2mnvltqifmzPKwRNPYeK",
+   "created_at": "2026-12-11T23:08:22.508Z"
   }
  ],
  "comments": {
@@ -24454,10 +24607,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T22:44:44.871Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-09T23:01:27.402Z",
    "command": "plan"
@@ -25252,6 +25401,10 @@
   },
   {
    "at": "2026-12-11T23:05:36.132Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-11T23:08:18.649Z",
    "command": "plan"
   }
  ],
