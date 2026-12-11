@@ -101,11 +101,11 @@ const PAYWALL_WHY: Record<string, string> = {
 export type PaywallHit = { visitId: string; at: string; why: string; reel: number | null; country: string | null; device: string | null; then: string };
 
 /**
- * The owner panel's "Paywall hits": every time someone was asked to pay (paywall_shown), newest first, with what they
+ * The owner panel's "Paywall hits": each person asked to pay (paywall_shown), once per day, newest first, with what they
  * did next in the same visit. "free:N" is left out: that is a free reel that was ready, not an ask.
  */
 function paywallHits(visits: VisitRow[]) {
-  const hits: PaywallHit[] = [];
+  const raw: (PaywallHit & { person: string })[] = [];
   for (const v of visits) {
     const device = v.user_agent ? parseDevice(v.user_agent) : null;
     if (device?.kind === "Bot") continue;
@@ -123,9 +123,22 @@ function paywallHits(visits: VisitRow[]) {
         : did("paywall_closed")
           ? "Closed it"
           : "Left with it open";
-      hits.push({ visitId: v.id, at: new Date(Date.parse(v.started_at) + e.t).toISOString(), why: PAYWALL_WHY[why] ?? why ?? "?", reel: Number(n) || null, country: v.country, device: device?.label ?? null, then });
+      raw.push({ person: v.visitor_id, visitId: v.id, at: new Date(Date.parse(v.started_at) + e.t).toISOString(), why: PAYWALL_WHY[why] ?? why ?? "?", reel: Number(n) || null, country: v.country, device: device?.label ?? null, then });
     });
   }
+  // One hit per person per day (owner's call, Dec 11): the paywall reopens on every locked reel, so one person
+  // swiping logged 5 hits in a minute. Keep their first ask that day, with the furthest they got (tapped > closed > left).
+  const rank = (t: string) => (t.startsWith("Tapped the trial, came") ? 3 : t.startsWith("Tapped") ? 2 : t === "Closed it" ? 1 : 0);
+  const byPerson = new Map<string, PaywallHit>();
+  for (const h of raw.sort((a, b) => a.at.localeCompare(b.at))) {
+    const key = `${h.person}|${h.at.slice(0, 10)}`;
+    const { person: _p, ...hit } = h;
+    void _p;
+    const prev = byPerson.get(key);
+    if (!prev) byPerson.set(key, hit);
+    else if (rank(hit.then) > rank(prev.then)) prev.then = hit.then;
+  }
+  const hits = [...byPerson.values()];
   hits.sort((a, b) => b.at.localeCompare(a.at));
   const day = new Date(Date.now() - 864e5).toISOString();
   const count = (since: string) => {

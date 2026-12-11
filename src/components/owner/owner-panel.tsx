@@ -99,13 +99,13 @@ function PaywallHits({ data }: { data: NonNullable<Data["paywall"]> }) {
         <div className="border border-line p-3">
           <div className="font-mono text-[28px] leading-none">{data.last24h.asks}</div>
           <div className="mt-1 text-[12.5px] text-muted">
-            Last 24 h, {data.last24h.people} {data.last24h.people === 1 ? "visit" : "visits"}, {data.last24h.tapped} tapped
+            {data.last24h.asks === 1 ? "Person" : "People"} in the last 24 h, {data.last24h.tapped} tapped
           </div>
         </div>
         <div className="border border-line p-3">
           <div className="font-mono text-[28px] leading-none">{data.sinceUpdate.asks}</div>
           <div className="mt-1 text-[12.5px] text-muted">
-            Since the last update ({when(data.sinceUpdate.since)}), {data.sinceUpdate.tapped} tapped
+            {data.sinceUpdate.asks === 1 ? "Person" : "People"} since the last update ({when(data.sinceUpdate.since)}), {data.sinceUpdate.tapped} tapped
           </div>
         </div>
       </div>
