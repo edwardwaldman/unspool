@@ -81,4 +81,15 @@ bash brand/ads/tools/encode.sh $D rage-stolen-painting-part-3
 ```
 
 ## Checks
-CHECKS_HERE
+On the final file `brand/social/unspool-ad-rage-stolen-painting-part-3.mp4`:
+- **File:** 53.30 s, 720x1280, 30 fps (1599 frames), H.264 + AAC, 6,911,209 bytes (ffprobe opens it). Full-frame copy in
+  `brand/social/full-frame/`.
+- **Loudness:** −14.2 LUFS integrated, peak −3.0 dBFS (no clipping; ffmpeg ebur128 on the mp4).
+- **Frames looked at:** 0, 0.5, 1, 2, 3, then every 5 s to 50, the poll (47.5, 50) and the sign (52.5), next to the same frames of
+  The Text Part 5: the same PREVIOUSLY card, captions and pacing over an unblurred first frame. Fixed on the way: the boo shot had you
+  in front of the camera (now the crowd only), the security shot was hidden behind the audience (moved to the hallway outside, with a
+  guard), the head-judge shot was too close (pulled back).
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose do both. So you send Rhodes your sketchbook, every page dated. But Rhodes replies, "Sketches can be copied." Even your mom says, "Noah's family is lovely. Let it go." So at the award show, you grab the mic and say, "He stole my sunset." But the whole hall boos you. Noah just smiles. She's still jealous, guys. Security walks you out, and your mom grounds you for a month. Then Rhodes adds a final round, paint live on Saturday, plus an art history quiz on stage. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Saturday, you ace the quiz, 10 out of 10. Noah gets three. Your live painting gets a standing ovation. But then the head judge stands up, Noah's dad, and he gives Noah the scholarship again. Then Noah texts you, "Dad says thanks for the show, babe." Do you post your time lapse on Rhodes' page or expose his dad in front of the whole school? [ding]"
+  It opens with "You guys chose do both" and says the snap line: "So every night, you take a picture of your notes, and Unspool
+  turns them into reels and quizzes."
+- **First "But":** 4.96 s ("But Rhodes replies"), inside the 5 s rule; the choice is in motion from 1.9 s.
