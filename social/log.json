@@ -312,6 +312,26 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "rage-chess-cheat-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "FMvK2THp28ERoW5oa76A"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-stolen-painting-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "o3zJOu3ChPXBQT7KyoF2"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
     "ad": "rage-college-fund-part-3",
     "platforms": [
      "instagram"
@@ -22516,6 +22536,84 @@
    "status": "scheduled",
    "ayrshare_id": "rtK8x2a3IgNwIPTz1aTi",
    "created_at": "2026-12-11T16:40:08.643Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "20:00",
+   "scheduled_for": "2026-12-12T01:00:00Z",
+   "video": "rage-chess-cheat-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d230e732546678dd005e143fa0ac795d3bd38b51/brand/social/unspool-ad-rage-chess-cheat-part-3.mp4",
+   "caption": "part 3: you sent the stream... your OWN coach deleted it and said you choked 😤 you got banned, Viktor got your seat, and when you proved it, he STILL kept his title. A: get his cousin's phone records · B: beat him at nationals, live on stage. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #chess #competition #school #storytime",
+   "title": null,
+   "tags": [
+    "chess",
+    "competition",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-chess-cheat",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "FMvK2THp28ERoW5oa76A",
+   "created_at": "2026-12-11T16:48:22.758Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-12T02:00:00Z",
+   "video": "rage-stolen-painting-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/642c3eeff4cc4fcf0bcaa7b23f4d9a0fcf4b5cf5/brand/social/unspool-ad-rage-stolen-painting-part-3.mp4",
+   "caption": "part 3: you did BOTH... your own mom took his side, the whole hall booed YOU 😤 then the head judge was NOAH'S DAD. A: post your time-lapse on Rhodes' page · B: expose his dad in front of the whole school. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #relationships #art #school #storytime",
+   "title": null,
+   "tags": [
+    "relationships",
+    "art",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-stolen-painting",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "o3zJOu3ChPXBQT7KyoF2",
+   "created_at": "2026-12-11T16:48:24.123Z"
   }
  ],
  "comments": {
@@ -23184,10 +23282,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T03:51:09.536Z",
-   "command": "rank"
-  },
   {
    "at": "2026-12-09T03:51:30.363Z",
    "command": "status"
@@ -23982,6 +24076,10 @@
   },
   {
    "at": "2026-12-11T16:40:04.353Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-11T16:48:20.363Z",
    "command": "plan"
   }
  ],
