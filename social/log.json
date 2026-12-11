@@ -312,6 +312,26 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "rage-fake-screenshot-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "YN0z9SXNgo7cwtqeA9Ik"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-cheer-tryouts-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "PW399SlwgCOpetvk7HYw"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
     "ad": "rage-chess-cheat-part-3",
     "platforms": [
      "instagram"
@@ -22614,6 +22634,84 @@
    "status": "scheduled",
    "ayrshare_id": "o3zJOu3ChPXBQT7KyoF2",
    "created_at": "2026-12-11T16:48:24.123Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "22:00",
+   "scheduled_for": "2026-12-12T03:00:00Z",
+   "video": "rage-fake-screenshot-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/aad1d5a3fb96f27a2381ca4c1ec59f09c99411a9/brand/social/unspool-ad-rage-fake-screenshot-part-3.mp4",
+   "caption": "part 3: you told Ms. Ruiz everything... and your BEST FRIEND Bri lied to her face 😤 you're off the trip, Bri got your seat, and now Kayla's trip captain. A: show everyone Bri's real texts · B: get Kayla kicked off the trip. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #group chat #school #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "group chat",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-fake-screenshot",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "YN0z9SXNgo7cwtqeA9Ik",
+   "created_at": "2026-12-11T16:50:57.670Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-12T04:00:00Z",
+   "video": "rage-cheer-tryouts-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b66ee675de1a953f8457e4a5e0d6f07711f4ed58/brand/social/unspool-ad-rage-cheer-tryouts-part-3.mp4",
+   "caption": "part 3: you took the page to the principal... and your BEST FRIEND Jada lied for Skyler 😤 you got suspended, Jada got your spot, and now you're the bottom of the pyramid. A: show the squad Jada's real texts · B: get Skyler kicked off regionals. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #cheer #sports #school #storytime",
+   "title": null,
+   "tags": [
+    "cheer",
+    "sports",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-cheer-tryouts",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "PW399SlwgCOpetvk7HYw",
+   "created_at": "2026-12-11T16:50:59.883Z"
   }
  ],
  "comments": {
@@ -23282,10 +23380,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T03:51:30.363Z",
-   "command": "status"
-  },
   {
    "at": "2026-12-09T03:55:17.222Z",
    "command": "cancel"
@@ -24080,6 +24174,10 @@
   },
   {
    "at": "2026-12-11T16:48:20.363Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-11T16:50:55.960Z",
    "command": "plan"
   }
  ],
