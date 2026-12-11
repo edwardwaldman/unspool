@@ -128,7 +128,9 @@
       "flag": "opens_you_chose",
       "except": [
        "speak-now-part-1",
-       "locked-in"
+       "locked-in",
+       "splat-drop",
+       "locked-in-2"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -137,7 +139,9 @@
       "equals_why": "owner 2026-12-09 21:53: the PREVIOUSLY card sits over the actual first frame of the reel, not a dark blur"
      },
      "ads": [
-      "locked-in"
+      "locked-in",
+      "splat-drop",
+      "locked-in-2"
      ],
      "ads_why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\""
     },
@@ -303,6 +307,26 @@
   ],
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
+   {
+    "ad": "locked-in-2",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "XcI2m8a09vqww8ivKgTd"
+    },
+    "why": "owner 2026-12-11 10:15 am ET: \"Keep making things like that and post stories and post timings throughout today\""
+   },
+   {
+    "ad": "splat-drop",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "HesiUZlUO28xA4WBGdCC"
+    },
+    "why": "owner 2026-12-11 10:15 am ET: \"Keep making things like that and post stories and post timings throughout today\""
+   },
    {
     "ad": "locked-in",
     "platforms": [
@@ -22214,6 +22238,84 @@
    "status": "scheduled",
    "ayrshare_id": "E2cosozdPt98nBCpu5As",
    "created_at": "2026-12-11T15:17:14.582Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "14:00",
+   "scheduled_for": "2026-12-11T19:00:00Z",
+   "video": "locked-in-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/517e92455acba44ca34224cc5eeeb1e54bf3d92c/brand/social/unspool-ad-locked-in-2.mp4",
+   "caption": "pause it on the one frame you're actually ready for the pop quiz 📝 what did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-11 10:15 am ET: \"Keep making things like that and post stories and post timings throughout today\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "XcI2m8a09vqww8ivKgTd",
+   "created_at": "2026-12-11T16:03:51.050Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-11T20:00:00Z",
+   "video": "splat-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/8c8e3b72288575a22be22f379f55331a9bf2bdc1/brand/social/unspool-ad-splat-drop.mp4",
+   "caption": "pause it at 0 ms before it splats 🍅 what did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-11 10:15 am ET: \"Keep making things like that and post stories and post timings throughout today\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "HesiUZlUO28xA4WBGdCC",
+   "created_at": "2026-12-11T16:03:57.514Z"
   }
  ],
  "comments": {
@@ -22882,10 +22984,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T03:50:53.579Z",
-   "command": "sync"
-  },
   {
    "at": "2026-12-09T03:50:55.636Z",
    "command": "collect"
@@ -23681,6 +23779,10 @@
   {
    "at": "2026-12-11T15:37:38.643Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-11T16:03:49.024Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
