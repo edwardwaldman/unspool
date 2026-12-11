@@ -153,8 +153,8 @@ export function voiceModelFrom(flag: unknown): string | undefined {
   return /^eleven_[a-z0-9_]{1,40}$/.test(id) ? id : undefined;
 }
 /** Steady settings, the same for every reel: ElevenLabs' recommended starting point, with style at 0 (higher made the
- * delivery drift from line to line and slowed it down). Speed 1.0, no stretching. */
-const ELEVEN_SETTINGS = { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 1.0 };
+ * delivery drift from line to line and slowed it down).  Speed 1.1 (ElevenLabs paces it natively, no stretching): owner asked for quicker reels. */
+const ELEVEN_SETTINGS = { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 1.1 };
 
 /** ISO 639-1 codes for the language names the planner writes ("Slovak"), for the models that take a language. */
 const LANGUAGE_CODES: Record<string, string> = {

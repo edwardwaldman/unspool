@@ -98,6 +98,8 @@ export type Playback = {
   /** Call from a tap (e.g. unmute): unlocks every clip on phones and resumes the current one where it is. */
   resume: () => void;
   replay: () => void;
+  /** Jump to this fraction (0–1) of the reel, from the start of the part it lands in. */
+  seek: (fraction: number) => void;
   answer: (i: number) => void;
   /** Playing a rendered MP4: attach this ref to the <video>; the clock follows it. */
   videoMode: boolean;
@@ -789,6 +791,36 @@ export function usePlayback(opts: {
     syncSession();
   }, [playClip, render, stopAll, startOf, syncSession]);
 
+  /** Jump to the part of the reel at this fraction of its length (the bottom timeline). It starts that part from its
+   *  first word, so the voice and captions stay in step; jumping back before the quiz asks it again. */
+  const seek = useCallback(
+    (fraction: number) => {
+      if (!activeRef.current) return;
+      const e = engine.current;
+      const total = e.durations.reduce((a, b) => a + b, 0) || 1;
+      const target = Math.max(0, Math.min(1, fraction)) * total;
+      let acc = 0;
+      let seg = e.durations.length - 1;
+      for (let i = 0; i < e.durations.length; i++) {
+        if (target < acc + e.durations[i]) {
+          seg = i;
+          break;
+        }
+        acc += e.durations[i];
+      }
+      unlockAll();
+      stopAll();
+      const quizAt = segments.findIndex((x) => x.kind === "quiz");
+      const fresh = freshEngine(e.durations);
+      Object.assign(e, { seg, t: startOf(seg), playing: true, ended: false, last: 0, pausedAt: 0, explain: -1, lineWaiting: Boolean(clips.current[seg]) });
+      if (quizAt < 0 || seg <= quizAt) e.quiz = fresh.quiz;
+      playClip(seg);
+      render();
+      syncSession();
+    },
+    [segments, playClip, render, stopAll, startOf, syncSession],
+  );
+
   const answer = useCallback(
     (choice: number) => {
       const e = engine.current;
@@ -1327,6 +1359,7 @@ export function usePlayback(opts: {
     tapIntent,
     resume,
     replay,
+    seek,
     answer,
     videoMode,
     videoRef,

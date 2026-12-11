@@ -498,11 +498,9 @@ export function ReelView({
         </div>
       )}
 
-      {/* Progress: a hairline along the very bottom */}
+      {/* Progress along the very bottom: drag or tap it to jump anywhere in the reel */}
       {!preview && !record && (
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-[2px] bg-white/25">
-          <div className="h-full bg-white" style={{ width: `${Math.min(100, pb.progress * 100)}%` }} />
-        </div>
+        <Timeline progress={pb.progress} onSeek={pb.seek} />
       )}
 
       {/* Quiz: an overlay card inside the frame */}
@@ -795,4 +793,62 @@ function writeResume(r: { id: string; seg: number } | null) {
     if (r) sessionStorage.setItem(RESUME_KEY, JSON.stringify({ ...r, at: Date.now() }));
     else sessionStorage.removeItem(RESUME_KEY);
   } catch {}
+}
+
+/**
+ * The reel's timeline: a thin bar along the bottom that thickens under a finger. Drag along it (or tap) to jump to
+ * that part of the reel; it lets go of the drag before the feed can take it as a swipe.
+ */
+function Timeline({ progress, onSeek }: { progress: number; onSeek: (fraction: number) => void }) {
+  const bar = useRef<HTMLDivElement>(null);
+  const [drag, setDrag] = useState<number | null>(null);
+  const at = (x: number) => {
+    const r = bar.current?.getBoundingClientRect();
+    return r && r.width ? Math.max(0, Math.min(1, (x - r.left) / r.width)) : 0;
+  };
+  const shown = drag ?? Math.min(1, progress);
+  // iOS can still hand a drag on the bar to the scroll-snap feed: cancel the browser's scroll here.
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const stop = (e: TouchEvent) => e.cancelable && e.preventDefault();
+    el.addEventListener("touchmove", stop, { passive: false });
+    return () => el.removeEventListener("touchmove", stop);
+  }, []);
+  return (
+    <div
+      ref={bar}
+      role="slider"
+      aria-label="Reel timeline"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(shown * 100)}
+      tabIndex={-1}
+      data-testid="reel-timeline"
+      className="absolute inset-x-0 bottom-0 z-[25] flex h-6 touch-none items-end"
+      onClick={(e) => e.stopPropagation()}
+      onPointerDown={(e) => {
+        e.stopPropagation();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setDrag(at(e.clientX));
+      }}
+      onPointerMove={(e) => {
+        if (drag === null) return;
+        e.stopPropagation();
+        setDrag(at(e.clientX));
+      }}
+      onPointerUp={(e) => {
+        if (drag === null) return;
+        e.stopPropagation();
+        onSeek(at(e.clientX));
+        setDrag(null);
+      }}
+      onPointerCancel={() => setDrag(null)}
+    >
+      <div className={`relative w-full bg-white/25 transition-[height] duration-150 ${drag !== null ? "h-[6px]" : "h-[3px]"}`}>
+        <div className="h-full bg-white" style={{ width: `${shown * 100}%` }} />
+        {drag !== null && <div className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" style={{ left: `${shown * 100}%` }} />}
+      </div>
+    </div>
+  );
 }

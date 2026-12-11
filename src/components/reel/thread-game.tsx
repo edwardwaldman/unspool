@@ -438,6 +438,18 @@ export function ThreadGame({
     [],
   );
 
+  // iOS Safari doesn't always honour touch-action on a child of a scroll-snap feed: a sideways slide with any
+  // vertical drift scrolled the feed instead of moving the spool. A non-passive touchmove that cancels the
+  // browser's scroll keeps every drag inside the game while it's playing (and always on the loading screen).
+  const blockScroll = mode === "play" || autoStart;
+  useEffect(() => {
+    const el = area.current;
+    if (!el || !blockScroll) return;
+    const stop = (e: TouchEvent) => e.cancelable && e.preventDefault();
+    el.addEventListener("touchmove", stop, { passive: false });
+    return () => el.removeEventListener("touchmove", stop);
+  }, [blockScroll]);
+
   const thread = Math.min(18, 4 + score * 0.7);
   return (
     <div

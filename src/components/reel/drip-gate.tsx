@@ -224,7 +224,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         type="button"
         onClick={unlockAll}
         disabled={busy !== null}
-        className="mt-2.5 min-h-[50px] w-full rounded-full bg-thread px-4 text-[16px] font-semibold text-paper hover:opacity-90 disabled:opacity-60"
+        className="mt-3 min-h-[62px] w-full rounded-full bg-thread px-4 text-[19px] font-bold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
         {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock My A+ Free" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
@@ -240,7 +240,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
       {!unlocking && (capped || left > 0) && (
-        <button type="button" onClick={onClose} className="mt-3 block w-full text-center text-[14px] text-muted underline underline-offset-4 hover:text-ink" data-testid="keep-waiting">
+        <button type="button" onClick={onClose} className="mt-2.5 block w-full text-center text-[12px] text-muted/80 underline underline-offset-4 hover:text-ink" data-testid="keep-waiting">
           Wait <span className="font-mono tabular-nums" data-testid={capped ? "reset-countdown" : "drip-countdown"}>{formatCountdown(capped ? resetLeft : left)}</span> for 1 reel
         </button>
       )}
