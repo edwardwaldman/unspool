@@ -838,7 +838,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "qnLGTr76FLWj6eeUL87I"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -896,7 +898,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "7wCMOfpPZZjBJTjYFFqu"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -904,7 +908,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "E2cosozdPt98nBCpu5As"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -22091,6 +22097,123 @@
    "status": "scheduled",
    "ayrshare_id": "a6JH73tv7cQK70RFflhA",
    "created_at": "2026-12-11T15:06:54.649Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "11:00",
+   "scheduled_for": "2026-12-11T16:00:00Z",
+   "video": "rage-stolen-pitch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ffddec387ba03380df4eb27bd24184281b321bf6/brand/social/unspool-ad-rage-stolen-pitch.mp4",
+   "caption": "your boss pitched YOUR idea to the whole company... with HIS name on it 😡 he got a bonus. you got coffee duty. A: Email the CEO your drafts · B: Quit and take the idea with you. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #jobs #internship #work #storytime",
+   "title": null,
+   "tags": [
+    "jobs",
+    "internship",
+    "work",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "11:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-stolen-pitch",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "qnLGTr76FLWj6eeUL87I",
+   "created_at": "2026-12-11T15:17:11.186Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "12:00",
+   "scheduled_for": "2026-12-11T17:00:00Z",
+   "video": "rage-fundraiser-cash",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dfa4d8c537ef90484d6fa787ed32404cb75476ff/brand/social/unspool-ad-rage-fundraiser-cash.mp4",
+   "caption": "the treasurer took $600 of fundraiser money... and told the principal YOU did it 😡 A: Ask Logan for the receipt in front of everyone · B: Demand the cash box camera. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #student council #school #friendship #storytime",
+   "title": null,
+   "tags": [
+    "student council",
+    "school",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-fundraiser-cash",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "7wCMOfpPZZjBJTjYFFqu",
+   "created_at": "2026-12-11T15:17:12.731Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "13:00",
+   "scheduled_for": "2026-12-11T18:00:00Z",
+   "video": "rage-planted-phone",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/c2c6fbf1f35064703c6cb91672e93a96ece8d26c/brand/social/unspool-ad-rage-planted-phone.mp4",
+   "caption": "Mason dropped HIS phone in your backpack... and YOU got detention during the final 😡 A: Call his number right there · B: Take detention and fight it later. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #teachers #detention #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "teachers",
+    "detention",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "13:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-planted-phone",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "E2cosozdPt98nBCpu5As",
+   "created_at": "2026-12-11T15:17:14.582Z"
   }
  ],
  "comments": {
@@ -22759,10 +22882,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T02:34:26.489Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-09T02:48:05.569Z",
    "command": "reply"
@@ -23558,6 +23677,10 @@
   {
    "at": "2026-12-11T15:06:54.764Z",
    "command": "daily"
+  },
+  {
+   "at": "2026-12-11T15:17:08.186Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -26174,6 +26297,14 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-11T15:17:07.266Z",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "Instagram today: stories every hour; new pause/timing challenges and Part 3s go in as they finish",
+   "why": "owner 2026-12-11 10:15 am ET: \"Keep making things like that and post stories and post timings throughout today\"",
+   "by_owner": true
   }
  ],
  "breakouts": [
