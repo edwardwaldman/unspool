@@ -1,8 +1,8 @@
 # Original music for egg-crack, all made here (no outside audio, no song, nothing modelled on any track).
 # A 9.6 s loop = 18 beats at 112.5 bpm, so it repeats seamlessly with the video: every sound is added circularly (anything
-# ringing past the end wraps to the start). A light kick + clap groove, a ticking hat (the exam-hall clock), a plucked bass;
-# a soft riser into each try, a pen CLICK at the moment of each try's click (between frames on 7 tries, on the frame on the
-# winning one), a little "shh" after the late ones, and a bright chime on the one 0 ms frame. Voice on top, the bed ducks
+# ringing past the end wraps to the start). A light kick + clap groove, a ticking hat (a kitchen clock), a plucked bass;
+# a soft riser into each try, an egg CRACK at the moment of each try's crack (between frames on 7 tries, on the frame on the
+# winning one), a little drip after the late ones, and a bright chime on the one 0 ms frame. Voice on top, the bed ducks
 # under it, nothing plays on "Unspool". -14 LUFS with a 4x-oversampled limiter.
 #   brand/ads/tools/.venv/bin/python brand/ads/egg-crack/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
@@ -28,11 +28,12 @@ for i, root in enumerate([45, 41, 48, 43, 45, 40]):
     for s in range(6): add(bed, (i * 3 + s * 0.5) * BEAT, tone(note(root + (12 if s % 3 == 2 else 0)), 0.3, 11, (1, .55, .2)), 0.12)
     for m in [root + 24, root + 27 + (1 if i in (1, 2) else 0), root + 31]: add(bed, i * 3 * BEAT, tone(note(m), 1.4, 2.4, (1, .2), 0.06), 0.02)
 FPS = PL["fps"]; WIN = PL["win"]
-def click():   # a ballpoint pen click: two tiny clacks
-    a = hp(noise(0.012, 500), 2); b = hp(noise(0.01, 600), 2); out = np.zeros(int(SR * 0.05)); out[:len(a)] += a; o = int(SR * 0.018); out[o:o + len(b)] += 0.6 * b
-    tt = tone(3200, 0.03, 160, (1,)); out[:len(tt)] += 0.4 * tt; return out
+def click():   # an eggshell crack: a dull tap on the rim, then a crunchy run of tiny shell snaps
+    out = np.zeros(int(SR * 0.09)); tap = tone(900, 0.04, 90, (1, .5)); out[:len(tap)] += 0.5 * tap
+    for j in range(7): o = int(SR * (0.004 + j * 0.009 + 0.003 * rng.random())); s = hp(noise(0.008, 700), 2); out[o:o + len(s)] += (0.9 - 0.1 * j) * s
+    return out
 for e in PL["events"]:
-    add(sfx, e["t"] - 0.35, hp(noise(0.35, 2), 4) * np.linspace(0, 1, int(SR * 0.35)) ** 2, 0.025)   # a riser into the click
+    add(sfx, e["t"] - 0.35, hp(noise(0.35, 2), 4) * np.linspace(0, 1, int(SR * 0.35)) ** 2, 0.025)   # a riser into the crack
     add(sfx, e["t"], click(), 0.5 if e["win"] else 0.35)
     if not e["win"]: add(sfx, e["t"] + 0.25, lp(hp(noise(0.3, 9), 2), 3), 0.03)   # "shh"
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, WIN / FPS + j * 0.035, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)

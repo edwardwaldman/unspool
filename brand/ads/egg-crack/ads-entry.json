@@ -1,0 +1,33 @@
+{
+  "id": "egg-crack",
+  "file": "brand/social/unspool-ad-egg-crack.mp4",
+  "family": "egg-crack",
+  "title": "Pause It Right Before The Egg Cracks (0 ms Challenge)",
+  "duration_s": 9.6,
+  "size": "720x1280",
+  "caption_short_form": "pause it right before the egg cracks 🥚 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+  "caption_instagram": "pause it right before the egg cracks 🥚 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+  "eligible": true,
+  "format": "trend-explainer",
+  "format_why": "a common pause-it-on-the-frame timing challenge: the line \"pause it right before the egg cracks\", an EARLY / 0 ms / LATE meter with a pointer, a signed ms readout and TRY N/8 over our low-poly kitchen (Remy at the counter tapping an egg on a mixing bowl, his little sister Ava doing bio homework, an EGG CAM inset); 8 tries, each crack landing between frames except one: on exactly one frame (53 of 288, 1.767 s) it reads 0 ms ✓ PERFECT CRACK and shows an Unspool reel + quiz (why cooked egg white turns white: proteins denature) with unspool.cc in the lime chip; near-miss captions on frames 52 and 54; \"📷 notes or 📄 PDF → reels + quizzes\" and a \"snap your notes or upload a PDF → reels + quizzes · unspool.cc\" band on every frame; a seamless 9.6 s loop (brand/ads/egg-crack/README.md)",
+  "format_source_note": "a common pause-it-on-the-frame timing challenge, in the same pipeline as pen-click and splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+  "series": null,
+  "voice": "narrated",
+  "voice_why": "one ElevenLabs narrator take of the line (Teke, eleven_v4, stability 0.5 / similarity 0.8 / style 0.3, the same settings as locked-in), kept whole: a 0.3 s lead-in, sped up 1.15x with rubberband (pitch kept), no pause cut, no word moved, no take regenerated",
+  "voice_engine": "elevenlabs",
+  "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/egg-crack",
+  "says_snap_line": true,
+  "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause it right before the egg cracks, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\". The winning frame (frame 53) shows the Unspool reel + quiz with \"unspool.cc\" in the lime chip, and \"snap your notes or upload a PDF → reels + quizzes · unspool.cc\" is on screen the whole time",
+  "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+  ],
+  "topic_tags_why": "a pause/timing challenge in a study setting, using brand/ads/README.md's picks: #learnontiktok + #highschool always, #studytok as the niche label, #challenge for challenges (not #pausechallenge, which the README lists as dead)",
+  "elevenlabs_characters": 139,
+  "elevenlabs_characters_why": "one take of the 139-character narrator line (voice-take.mp3); no other takes were made (the scribe_v1 transcript is speech-to-text, not TTS characters)",
+  "music": "original, made in code (mix.py): an 18-beat 112.5 bpm loop (kick + clap, tick-tock hat, plucked bass and pads), a riser and an eggshell crack on each try, a drip after late ones and a chime on the 0 ms frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
+  "ai_generated": true,
+  "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation."
+}
