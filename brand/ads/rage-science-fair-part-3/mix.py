@@ -15,7 +15,7 @@ S = lambda k: TW[O + k]; SE = lambda k: WE[O + k]
 VEND = TL["voice_end"]; END_T = VEND + 0.9; DUR = round((END_T + 2.0) * 30) / 30          # same as the page
 N = int(SR * DUR); bed = np.zeros(N); sfx = np.zeros(N); rng = np.random.default_rng(23); T = np.arange(N) / SR
 note = lambda m: 440 * 2 ** ((m - 69) / 12)
-UNS0, UNS1 = S(88) - 0.1, S(90) - 0.05          # "and Unspool": keep effects out of this window
+UNS0, UNS1 = S(96) - 0.1, S(98) - 0.05          # "and Unspool": keep effects out of this window
 def add(buf, t0, x, g):
     a = int(t0 * SR); x = x[:max(0, N - a)]
     if a >= 0: buf[a:a + len(x)] += x * g
@@ -26,16 +26,16 @@ def noise(d, dec=6): t = np.arange(int(SR * d)) / SR; return rng.standard_normal
 def ramp(a, z, r=0.5): return np.clip((T - a) / r, 0, 1) * np.clip((z - T) / r, 0, 1)
 # drone (D minor), with a brighter D minor triad lifting in after "Unspool" until "both"
 for m, g in [(38, .05), (45, .035), (50, .025)]: bed += np.sin(2 * np.pi * note(m) * T) * g * (0.6 + 0.4 * np.sin(T * 0.7))
-lift = ramp(S(90), S(126) - 0.1, 0.6)
+lift = ramp(S(98), S(113) - 0.1, 0.6)
 for m in [62, 65, 69]: bed += np.sin(2 * np.pi * note(m) * T) * 0.03 * lift
 def bpm_at(t):
-    if t < S(9): return 88
-    if t < S(42): return 100
-    if t < S(78): return 112
-    if t < S(96): return None
-    if t < S(126): return 96
-    if t < S(144): return 120
-    return 126
+    if t < S(6): return 90
+    if t < S(32): return 104
+    if t < S(86): return 114
+    if t < S(104): return None
+    if t < S(113): return 96
+    if t < S(137): return 122
+    return 128
 t = 0.3
 while t < VEND + 0.6:
     b = bpm_at(t)
@@ -50,53 +50,42 @@ def crowd(t0, d, g, rate=3.0):   # a murmuring crowd: band-limited noise, swelli
     L = int(d * SR); x = lp(rng.standard_normal(L), 18) - lp(rng.standard_normal(L), 60); tt = np.arange(L) / SR
     env = np.minimum(1, tt / 0.25) * np.minimum(1, (d - tt) / 0.4) * (0.7 + 0.3 * np.sin(2 * np.pi * rate * tt)); add(sfx, t0, x * env, g)
 # sub hits + reverse swells on the twists
-HITS = [TW[3], S(9), S(23), S(33), S(40), VL["end"] - 0.1, S(51), S(53), S(61), S(69), S(109), S(127), S(131), S(134), S(143), S(144)]
+HITS = [TW[3], S(6), S(15), S(25), VL["end"] - 0.1, S(37), S(55), S(57), S(113), S(116), S(125), S(137)]
 for th in HITS:
     L = int(0.6 * SR); sw = rng.standard_normal(L); sw = np.convolve(sw, np.ones(40) / 40, "same") * np.linspace(0, 1, L) ** 2; add(sfx, th - 0.6, sw, 0.1)
     tt = np.arange(int(1.0 * SR)) / SR; add(sfx, th, np.sin(2 * np.pi * (40 + 50 * np.exp(-tt * 10)) * tt) * np.exp(-tt * 4), 0.4)
 # the poll: A ticks
 pop(TW[3] - 0.03, 81, 0.05)
-# stomping up the stage; the mic: two dead taps
-for k in range(4): add(sfx, S(0) + 0.15 + k * 0.3, lp(noise(0.06, 60), 8), 0.07)
-for k in range(2): add(sfx, S(9) - 0.05 + k * 0.18, lp(noise(0.03, 120), 10), 0.12)
-# the gym goes silent: the murmur under the shout cuts out
-crowd(S(0), S(25) - S(0) + 0.2, 0.03)
-# the page rip
-add(sfx, S(40) - 0.05, np.diff(lp(noise(0.35, 8), 2), prepend=0) * 4, 0.06)
-# the mic plugged back in: a feedback squeal, then Tyler
-tt = np.arange(int(0.5 * SR)) / SR; add(sfx, S(47) - 0.05, np.sin(2 * np.pi * (2400 + 300 * tt) * tt) * np.minimum(1, tt / 0.05) * np.exp(-tt * 5), 0.025)
-# the boos
-crowd(S(49) - 0.1, 2.0, 0.09, 1.6)
-for k in range(5): add(sfx, S(49) + k * 0.33, tone(note(45 + (k % 2) * 2), 0.5, 3, (1, .5, .3)), 0.03)
-# the video, the comments, Maya's repost
-pop(S(54) - 0.06, 79, 0.06); pop(S(58), 83, 0.05); pop(S(60), 83, 0.05); pop(S(67) - 0.08, 86, 0.06); pop(S(69) - 0.05, 74, 0.06)
-# the judge's flyer
-add(sfx, S(74) - 0.1, lp(noise(0.08, 30), 3), 0.07)
-for k, m in enumerate([79, 84]): add(sfx, S(76) - 0.05 + k * 0.08, tone(note(m), 0.6, 4, (1, .3)), 0.04)
-# the snap-a-page beat: shutter on "picture" (page: SNAP = S(84) + 0.05), a soft reel swipe, the quiz tap + correct ding
-SNAP, REEL_T, QUIZ_T = S(84) + 0.05, S(88) - 0.04, S(93) - 0.04
+# the photos pop up; the judge waves them off
+pop(S(0) + 0.6, 84, 0.06); for_ = [add(sfx, S(11) - 0.05, tone(note(m), 0.9, 3, (1, .4)), 0.05) for m in (63, 66)]
+# Maya's footsteps; the room murmurs at "copy him"
+for k in range(4): add(sfx, S(20) + k * 0.3, lp(noise(0.06, 60), 8), 0.06)
+crowd(S(29), 1.6, 0.06, 2.0)
+# the high five; the three crosses
+add(sfx, S(44), lp(noise(0.04, 100), 4), 0.14)
+for k in (46, 48, 52): pop(S(k) - 0.05, 70, 0.06)
+# detention: a desk slam
+add(sfx, S(64) - 0.05, lp(noise(0.08, 40), 4), 0.12)
+# the snap-a-page beat: shutter on "picture" (page: SNAP = S(92) + 0.05), a soft reel swipe, the quiz tap + correct ding
+SNAP, REEL_T, QUIZ_T = S(92) + 0.05, S(97) - 0.04, S(103) - 0.04
 shutter(SNAP)
 for t0 in (REEL_T + 0.05, REEL_T + (0.82 / 3 / 0.62) * (QUIZ_T - REEL_T)):
     if t0 < UNS1: continue
     whoosh(t0, 0.22, 0.05)
 tap = QUIZ_T + 0.35; add(sfx, tap, tone(1400, 0.05, 60, (1,)), 0.08)
 add(sfx, tap + 0.02, tone(note(84), 0.6, 5, (1, .3)), 0.09); add(sfx, tap + 0.1, tone(note(91), 0.7, 5, (1, .3)), 0.08)
-for k, m in enumerate([74, 77, 81, 86]): add(sfx, max(UNS1, SE(89) + 0.05) + k * 0.11, tone(note(m), 0.8, 4, (1, .4)), 0.04)
-# regionals: the question card; Tyler freezes (a falling tone); your answers (dings)
-pop(S(102) - 0.1, 76, 0.05)
-tt = np.arange(int(0.9 * SR)) / SR; add(sfx, S(109) - 0.05, np.sin(2 * np.pi * (520 * np.exp(-tt * 1.6)) * tt) * np.exp(-tt * 2.5), 0.05)
-for k in (113, 116, 117, 118): add(sfx, S(k) - 0.05, tone(note(88), 0.5, 7, (1, .3)), 0.06)
-# the judge claps; "Tyler's name first": a sour chord
-for k in range(6): add(sfx, S(120) + 0.2 + k * 0.17, lp(noise(0.03, 120), 6), 0.05)
-for m in [63, 66]: add(sfx, S(132) - 0.05, tone(note(m), 0.9, 3, (1, .4)), 0.06)
+# the 100: chimes; Tyler's 58 and "anyway": sour chords
+for k, m in enumerate([76, 81, 84, 88]): add(sfx, S(106) - 0.08 + k * 0.07, tone(note(m), 0.9, 4, (1, .3)), 0.06)
+for m in [63, 66]: add(sfx, S(111) - 0.05, tone(note(m), 0.9, 3, (1, .4)), 0.05)
+for m in [50, 53, 56]: add(sfx, S(118) - 0.05, tone(note(m), 0.9, 3, (1, .4)), 0.05)
 # his text: buzz + two-tone ding
-TX = S(135) - 0.06
+TX = S(125) - 0.06
 for k in range(2):
-    tt = np.arange(int(0.16 * SR)) / SR; add(sfx, TX + 0.05 + k * 0.24, np.sign(np.sin(2 * np.pi * 150 * tt)) * (0.5 + 0.5 * np.sin(2 * np.pi * 30 * tt)) * np.minimum(1, tt / 0.01) * np.minimum(1, (0.16 - tt) / 0.02), 0.05)
-add(sfx, S(139) - 0.1, tone(note(88), 0.4, 8, (1, .2)), 0.07); add(sfx, S(139) + 0.02, tone(note(83), 0.5, 7, (1, .2)), 0.06)
+    tt = np.arange(int(0.16 * SR)) / SR; add(sfx, TX + 0.05 + k * 0.24, np.sign(np.sin(2 * np.pi * 150 * tt)) * (0.5 + 0.5 * np.sin(2 * np.pi * 30 * tt)) * np.minimum(1, tt / 0.01) * np.minimum(1, (0.16 - tt) / 0.01), 0.03)
+add(sfx, S(129) - 0.1, tone(note(88), 0.4, 8, (1, .2)), 0.07); add(sfx, S(129) + 0.02, tone(note(83), 0.5, 7, (1, .2)), 0.06)
 # the choice: the cards pop, a held suspense chord, cut on the sign; chime
-for i in (146, 150): add(sfx, S(i) - 0.1, tone(note(76), 0.25, 14, (1, .3)), 0.05)
-for m in [50, 53, 56, 60]: add(bed, S(144), tone(note(m), END_T - S(144) + 0.4, 0.4, (1, .5, .25), 0.4), 0.05)
+for i in (139, 145): add(sfx, S(i) - 0.1, tone(note(76), 0.25, 14, (1, .3)), 0.05)
+for m in [50, 53, 56, 60]: add(bed, S(137), tone(note(m), END_T - S(137) + 0.4, 0.4, (1, .5, .25), 0.4), 0.05)
 for k, m in enumerate([76, 79, 84]): add(sfx, END_T + k * 0.08, tone(note(m), 1.5, 3), 0.1)
 # keep the word "Unspool" clean: no effects there, the bed dips a little more
 sfx *= 1 - ramp(UNS0, UNS1, 0.05)

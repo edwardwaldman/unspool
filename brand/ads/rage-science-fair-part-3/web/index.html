@@ -401,8 +401,8 @@ const onStage = (P, x, z, ry = 0) => { put(P, stage, x, z, ry); P.g.position.y =
 const fairBoard = () => drawBoard(["SCIENCE FAIR", "1ST PLACE: TYLER"], "banner");
 
 const SC = {
-  poll(lt) { // frame 0: Tyler on stage with his trophy, smug, Maya at his side; you facing them with your phone
-    fairBoard(); stand.visible = false; onStage(TY, 0.9, -0.5, -0.3); TY.setFace("smug"); TY.pose({ ra: [-1.0, -0.1] }); hold(TY, "trophy");
+  poll(lt) { // frame 0: Tyler on stage with his trophy, smug; you facing him with your phone (sign behind left blank)
+    drawBoard([""], "banner"); stand.visible = false; onStage(TY, 0.9, -0.5, -0.3); TY.setFace("smug"); TY.pose({ ra: [-1.0, -0.1] }); hold(TY, "trophy");
     onStage(YOU, -0.9, 0.2, 0.35); YOU.setFace("angry"); YOU.pose({ ra: [-1.4, -0.1] }); hold(YOU, "phone"); uprightProp(YOU);
     cam(v3(0, 3.4, 7.4), v3(0, 4.45, 0), 40); return stage; },
   photos(lt) { // you show the judges your photos: phone held up to the judge in the front row
@@ -419,7 +419,7 @@ const SC = {
     drift(lt / 2.2, v3(0.4, 4.3, 8.0), v3(0.6, 4.2, 7.2), v3(0.6, 3.6, 0), v3(0.9, 3.6, -0.2), 40); return stage; },
   says(lt) { // and says she saw you copy him
     fairBoard(); stand.visible = false; onStage(MAYA, 1.8, -0.4, -0.5); MAYA.setFace(Math.sin(lt * 16) > 0 ? "smirk_t" : "smirk"); MAYA.pose({ ra: [-1.55, 0.35] });
-    onStage(TY, 0.9, -0.5, -0.2); TY.setFace("smug"); hold(TY, "trophy"); front(MAYA, 1.7, -0.35, 0, 36, -0.2); return stage; },
+    onStage(TY, 0.9, -0.5, -0.2); TY.setFace("smug"); hold(TY, "trophy"); front(MAYA, 1.7, -0.35, 0, 36, -0.2); clearView(MAYA); return stage; },
   tylersays(lt) { fairBoard(); stand.visible = false; onStage(TY, 0.9, -0.5, -0.1); TY.setFace(Math.sin(lt * 17) > 0 ? "smug_t" : "smug"); TY.pose({ ra: [-2.6, -0.2] }); hold(TY, "trophy");
     onStage(MAYA, 1.9, -0.6, -0.4); MAYA.setFace("grin"); onStage(YOU, -1.3, 0.9, 0.5); YOU.setFace("hurt");
     drift(lt / 4.8, v3(0.2, 4.3, 7.4), v3(0.3, 4.25, 6.8), v3(0.3, 3.6, 0), v3(0.4, 3.6, 0), 40); return stage; },
@@ -433,11 +433,11 @@ const SC = {
     put(YOU, hall, -3.2, 1.6, 0.7); YOU.setFace(t > S(46) ? "cry" : "shock");
     drift(lt / 5.6, v3(-0.8, 3.7, 7.8), v3(-0.6, 3.6, 7.0), v3(-0.6, 3.0, -0.2), v3(-0.4, 3.0, -0.2), 42); return hall; },
   detention(lt) { // the principal gives you a week of detention
-    drawBoard(["PRINCIPAL'S OFFICE"], "screen"); put(PRIN, ofc, 0, -2.9, 0); PRIN.setFace(Math.sin(lt * 15) > 0 && lt < 1.6 ? "angry_t" : "angry"); PRIN.pose({ ra: [-1.55, 0.25] });
+    drawBoard([""], "screen"); put(PRIN, ofc, 0, -2.9, 0); PRIN.setFace(Math.sin(lt * 15) > 0 && lt < 1.6 ? "angry_t" : "angry"); PRIN.pose({ ra: [-1.55, 0.25] });
     put(YOU, ofc, -0.9, 0.8, Math.PI - 0.3); YOU.setFace("hurt"); put(TY, ofc, 3.2, -0.6, -0.8); TY.setFace("grin");
     drift(lt / 3.4, v3(1.4, 3.8, 5.0), v3(1.2, 3.7, 4.4), v3(0, 2.9, -2.4), v3(0, 2.9, -2.4), 42); return ofc; },
   teacher(lt) { const t = shot("teacher") + lt; drawBoard(t > S(74) - 0.05 ? ["CHEMISTRY FINAL", "TOP SCORE → STATE"] : ["CHEMISTRY"], "white");
-    put(TEACH, cls, 0.9, -2.4, -0.2); TEACH.setFace(Math.sin(lt * 15) > 0 ? "neutral_t" : "neutral"); TEACH.pose({ ra: [-2.3, 0.6] });
+    put(TEACH, cls, 2.9, -2.4, -0.5); TEACH.setFace(Math.sin(lt * 15) > 0 ? "neutral_t" : "neutral"); TEACH.pose({ ra: [-2.3, 0.6] });
     sit(YOU, true); put(YOU, cls, -1.15, 0.75, 0); YOU.setFace("determined"); YOU.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] });
     sit(TY, true); put(TY, cls, 1.15, 0.75, 0); TY.setFace("smug"); TY.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] });
     drift(lt / 4.2, v3(0, 4.1, 7.8), v3(0, 3.9, 6.9), v3(0, 2.9, -0.5), v3(0, 2.8, -0.5), 42); return cls; },
@@ -544,3 +544,4 @@ window.renderAt = (t) => {
   if (name === "snap") { const cv = phoneTex.userData.c; cv.style.cssText = "width:100%;height:100%;display:block"; document.getElementById("ph").appendChild(cv); }
 };
 window.renderAt(0); setTimeout(() => (window.ready = true), 80);
+</script></body></html>
