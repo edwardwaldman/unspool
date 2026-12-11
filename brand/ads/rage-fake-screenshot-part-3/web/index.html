@@ -371,58 +371,58 @@ const phoneAt = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - S
 const glc = document.getElementById("gl");
 const selCv = document.createElement("canvas"); selCv.width = 300; selCv.height = 300; let SEL_URL = null;
 const selfieStill = () => { if (SEL_URL) return; hallBoard(); put(KAY, hall, -0.75, -1.2, 0.1); put(BRI, hall, 0.75, -1.2, -0.1); KAY.setFace("grin"); BRI.setFace("happy"); KAY.pose({ ra: [-2.6, 0.3] }); BRI.pose({ la: [-2.6, -0.3] });
-  cam(v3(0, 3.6, 4.6), v3(0, 3.2, -1.2), 40); renderer.render(hall, camera); const x = selCv.getContext("2d"); x.drawImage(glc, 60, 200, 600, 600, 0, 0, 300, 300);
+  cam(v3(0, 3.4, 5.4), v3(0, 3.3, -1.2), 40); renderer.render(hall, camera); const x = selCv.getContext("2d"); x.drawImage(glc, 60, 330, 600, 600, 0, 0, 300, 300);
   [KAY, BRI].forEach((P) => { P.g.removeFromParent(); P.pose(); }); SEL_URL = selCv.toDataURL(); };
 
 const SC = {
   poll(lt) { // Ms. Ruiz at the board, Kayla smug beside you, you with your phone
     S_BOARD(); put(RUIZ, cls, 2.2, -2.0, -0.35); RUIZ.setFace("neutral"); seated();
-    put(KAY, cls, -1.5, 0.9, 0.3); KAY.setFace("smug"); KAY.pose(POSES.cross);
+    put(KAY, cls, -1.3, 0.9, 0.3); KAY.setFace("smug"); KAY.pose(POSES.cross);
     put(YOU, cls, 0.5, 1.2, -0.1); YOU.setFace("angry"); YOU.pose({ ra: [-1.25, -0.3] }); hold(YOU, "phone"); uprightProp(YOU);
-    drift(lt / 3, v3(0.4, 4.0, 8.6), v3(0.4, 3.95, 8.2), v3(0.4, 3.0, -0.6), v3(0.4, 3.0, -0.6), 42); return cls; },
+    drift(lt / 3, v3(0.4, 4.4, 12.6), v3(0.4, 4.35, 12.2), v3(0.4, 2.9, -0.6), v3(0.4, 2.9, -0.6), 42); return cls; },
   show(lt) { SC.poll(0); YOU.setFace("determined"); cam(v3(1.2, 3.9, 5.4), v3(1.3, 3.2, -1.0), 40); return cls; },
   witness(lt) { // she calls in the only witness: Bri walks in
     S_BOARD(); put(RUIZ, cls, 2.2, -2.0, -0.35); RUIZ.setFace("neutral"); RUIZ.pose(POSES.point); seated();
     const k = clamp(lt / 1.4); put(BRI, cls, mix(-5.0, -2.2, ease(k)), mix(0.2, 0.6, ease(k)), 0.9); if (k < 1) walk(BRI, shot("witness") + lt, 0.7); BRI.setFace("worried");
     put(YOU, cls, 0.5, 1.2, -0.4); YOU.setFace("worried");
-    drift(lt / 2, v3(-0.8, 4.1, 8.4), v3(-0.9, 4.05, 8.0), v3(-0.9, 3.1, -0.6), v3(-1.0, 3.1, -0.6), 42); return cls; },
-  bri(lt) { S_BOARD(); put(BRI, cls, -2.2, 0.6, 0.5); BRI.setFace("neutral"); front(BRI, 2.1, -0.15, 0, 34); return cls; },
+    drift(lt / 2, v3(-0.8, 4.4, 12.0), v3(-0.9, 4.35, 11.6), v3(-0.9, 3.1, -0.6), v3(-1.0, 3.1, -0.6), 42); return cls; },
+  bri(lt) { S_BOARD(); put(BRI, cls, -2.2, 0.6, 0.5); BRI.setFace("neutral"); front(BRI, 3.2, -0.15, 0, 34); return cls; },
   sent(lt) { S_BOARD(); put(YOU, cls, 0.5, 1.2, 0); YOU.setFace("determined"); cam(v3(1.0, 3.9, 5.0), v3(0.6, 3.1, -1.0), 40); return cls; },
   looks(lt) { // Bri looks right at you; Kayla smiles behind her
     S_BOARD(); put(BRI, cls, -1.2, 0.4, 1.0); BRI.setFace(lt > 0.6 ? "smug" : "neutral"); put(KAY, cls, -2.6, -0.8, 0.6); KAY.setFace("smug");
     put(YOU, cls, 1.4, 1.1, -1.2); YOU.setFace("worried");
-    drift(lt / 1.6, v3(-0.4, 4.0, 7.4), v3(-0.5, 3.95, 7.0), v3(-0.6, 3.2, -0.2), v3(-0.6, 3.2, -0.2), 40); return cls; },
-  brisays(lt) { S_BOARD(); put(BRI, cls, -1.2, 0.4, 0.6); BRI.setFace("neutral"); BRI.talk(); BRI.pose(lt > 1.5 ? POSES.point : POSES.cross); put(KAY, cls, -2.6, -0.8, 0.6); KAY.setFace("smug");
+    drift(lt / 1.6, v3(-0.2, 4.3, 10.8), v3(-0.3, 4.25, 10.4), v3(-0.6, 3.2, -0.2), v3(-0.6, 3.2, -0.2), 40); return cls; },
+  brisays(lt) { S_BOARD(); put(BRI, cls, -1.2, 0.4, 0.25); BRI.setFace("neutral"); BRI.talk(); BRI.pose(lt > 1.5 ? POSES.point : POSES.cross); put(KAY, cls, -2.6, -0.8, 0.6); KAY.setFace("smug");
     if (Math.floor(lt * 7) % 2) BRI.setFace("neutral");
-    drift(lt / 3.4, v3(0.6, 4.0, 6.0), v3(0.4, 3.95, 5.6), v3(-1.6, 3.3, -0.2), v3(-1.6, 3.3, -0.2), 38); return cls; },
+    drift(lt / 3.4, v3(-0.4, 4.1, 9.0), v3(-0.5, 4.05, 8.4), v3(-1.6, 3.3, -0.2), v3(-1.6, 3.3, -0.2), 38); return cls; },
   sighs(lt) { // "Faking proof, Zoe? You're off the trip."
-    S_BOARD(); put(RUIZ, cls, 1.6, -1.2, -0.3); RUIZ.setFace(lt > 0.3 ? "angry" : "worried"); RUIZ.pose(lt > 1.3 ? POSES.point : POSES.cross); front(RUIZ, 2.4, 0.1, 0, 34); return cls; },
+    S_BOARD(); put(RUIZ, cls, 1.6, -1.2, -0.3); RUIZ.setFace(lt > 0.3 ? "angry" : "worried"); RUIZ.pose(lt > 1.3 ? POSES.point : POSES.cross); front(RUIZ, 3.4, 0.1, 0, 34); return cls; },
   seat(lt) { // and your seat goes to Bri: the board, Kayla and Bri cheer
     const t = shot("seat") + lt; drawBoard(t > S(50) - 0.1 ? ["MADRID TRIP ✈", "KAYLA & BRI"] : ["MADRID TRIP ✈", "KAYLA & ~~ZOE~~"], "white");
     put(KAY, cls, -0.8, 0.6, 0.15); put(BRI, cls, 0.8, 0.6, -0.15); KAY.setFace("grin"); BRI.setFace(t > S(50) - 0.1 ? "grin" : "smug");
     if (t > S(50) - 0.1) { KAY.pose(POSES.cheer); BRI.pose(POSES.cheer); }
-    drift(lt / 2.6, v3(0, 4.4, 9.4), v3(0, 4.35, 9.0), v3(0, 3.6, -1.5), v3(0, 3.6, -1.5), 42); return cls; },
+    drift(lt / 2.6, v3(0, 4.9, 12.4), v3(0, 4.85, 12.0), v3(0, 3.9, -1.5), v3(0, 3.9, -1.5), 42); return cls; },
   post(lt) { selfieStill(); hallBoard(); put(YOU, hall, 0.4, -0.8, 0.1); YOU.setFace("angry"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   mom(lt) { hallBoard(); put(YOU, hall, 0.4, -0.8, -0.2); YOU.setFace("sad"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   appeal(lt) { const t = shot("appeal") + lt; drawBoard(t > S(75) - 0.1 ? ["ONE APPEAL", "ORAL EXAM · MONDAY"] : ["ESPAÑOL · MS. RUIZ", "ONE APPEAL"], "white");
     put(RUIZ, cls, 2.3, -2.4, -0.35); RUIZ.setFace("neutral"); RUIZ.pose({ ra: [-2.1, 0.6] }); put(YOU, cls, 0.0, 1.3, 0.55); YOU.setFace("determined");
-    drift(lt / 3, v3(1.3, 4.3, 8.8), v3(1.3, 4.25, 8.3), v3(1.2, 3.4, -1.0), v3(1.2, 3.4, -1.0), 40); return cls; },
+    drift(lt / 3, v3(1.2, 4.5, 12.0), v3(1.2, 4.45, 11.5), v3(1.2, 3.4, -1.0), v3(1.2, 3.4, -1.0), 40); return cls; },
   snap(lt) { sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace("determined"); YOU.pose({ la: [-1.0, 0.3], ra: [-1.25, -0.3] }); YOU.head.rotation.x = 0.45; phoneAt(shot("snap") + lt);
     glow.intensity = 3; glow.position.set(0.45, 2.6, 1.6); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
   oral(lt) { // Monday, you nail every question
     drawBoard(["ORAL EXAM", "¿ADÓNDE FUISTE?"], "white"); put(YOU, cls, -0.6, 0.8, 0.35); YOU.setFace(lt > 0.8 ? "happy" : "determined"); if (lt > 0.3) YOU.talk();
     put(RUIZ, cls, 1.6, -0.6, -0.7); RUIZ.setFace(lt > 1.2 ? "shock" : "neutral");
-    drift(lt / 2, v3(0.3, 4.2, 8.0), v3(0.3, 4.15, 7.6), v3(0.4, 3.3, -0.5), v3(0.4, 3.3, -0.5), 40); return cls; },
+    drift(lt / 2, v3(0.4, 4.4, 11.2), v3(0.4, 4.35, 10.8), v3(0.4, 3.3, -0.5), v3(0.4, 3.3, -0.5), 40); return cls; },
   nods(lt) { drawBoard(["MADRID TRIP ✈", "KAYLA · BRI · ZOE"], "white"); put(RUIZ, cls, 0.3, 0.2, 0.1); RUIZ.setFace("neutral"); RUIZ.head.rotation.x = Math.max(0, Math.sin(lt * 6)) * 0.2;
-    front(RUIZ, 2.6, 0.2, 0, 34); return cls; },
+    front(RUIZ, 3.4, 0.2, 0, 34); return cls; },
   roommates(lt) { // she makes Kayla and Bri roommates: arm in arm, laughing; you behind
     const t = shot("roommates") + lt; drawBoard(t > S(121) - 0.1 ? ["ROOM 214", "KAYLA + BRI"] : ["MADRID TRIP ✈", "ROOMS"], "white");
     put(KAY, cls, -0.7, 0.8, 0.2); put(BRI, cls, 0.7, 0.8, -0.2); KAY.setFace("grin"); BRI.setFace("grin"); KAY.pose({ ra: [-0.5, -1.0] }); BRI.pose({ la: [-0.5, 1.0] });
     put(YOU, cls, 2.6, -1.4, -0.4); YOU.setFace("angry");
-    drift(lt / 2.2, v3(0.6, 4.3, 9.4), v3(0.6, 4.25, 9.0), v3(0.6, 3.4, -0.4), v3(0.6, 3.4, -0.4), 40); return cls; },
+    drift(lt / 2.2, v3(0.6, 4.7, 12.4), v3(0.6, 4.65, 12.0), v3(0.6, 3.6, -0.4), v3(0.6, 3.4, -0.4), 40); return cls; },
   captain(lt) { drawBoard(["TRIP CAPTAIN", "KAYLA 👑"], "white"); put(KAY, cls, 0.3, 0.8, -0.1); KAY.setFace(lt > 0.4 ? "grin" : "smug"); KAY.pose(POSES.holdup); hold(KAY, "crown"); uprightProp(KAY);
     put(RUIZ, cls, -1.3, 0.2, 0.4); RUIZ.setFace("happy"); RUIZ.pose(POSES.clap);
-    drift(lt / 1.6, v3(-0.3, 4.2, 8.0), v3(-0.3, 4.15, 7.6), v3(-0.4, 3.5, -0.3), v3(-0.4, 3.5, -0.3), 40); return cls; },
+    drift(lt / 1.6, v3(-0.3, 4.5, 11.4), v3(-0.3, 4.45, 11.0), v3(-0.4, 3.5, -0.3), v3(-0.4, 3.5, -0.3), 40); return cls; },
   texts(lt) { hallBoard(); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
   choice(lt) { hallBoard(); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.0, -0.1] }); hold(YOU, "phone"); uprightProp(YOU);
     put(KAY, hall, 3.6, -2.2, -0.5); put(BRI, hall, 4.8, -2.4, -0.6); KAY.setFace("smug"); BRI.setFace("smug");

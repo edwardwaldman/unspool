@@ -5,7 +5,7 @@
 # the speech, a phone buzz + ding for Brielle's text, a held suspense chord on the choice and a chime on the sign. Every sound
 # sits on a word of the takes (web/tl.js, from build-vo.py). Nothing plays on the word "Unspool" itself. All synthesised here.
 # Voice on top, bed ducks under it; -14 LUFS with a 4x-oversampled limiter.
-#   brand/ads/tools/.venv/bin/python brand/ads/rage-prom-queen-part-2/mix.py   (reads vo.wav + web/tl.js, writes mix.wav)
+#   brand/ads/tools/.venv/bin/python brand/ads/rage-prom-queen-part-3/mix.py   (reads vo.wav + web/tl.js, writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
 D = os.path.dirname(os.path.abspath(__file__)); SR = 44100
 TL = json.loads(open(f"{D}/web/tl.js").read().split("=", 1)[1].strip().rstrip(";"))
@@ -63,27 +63,25 @@ def chime(t0, ms=(76, 81, 84, 88), g=0.06): [add(sfx, t0 + k * 0.07, tone(note(m
 def sour(t0, ms=(63, 66), g=0.06): [add(sfx, t0, tone(note(m), 0.9, 3, (1, .4)), g) for m in ms]
 def crowdlaugh(t0, d=1.8, g=0.05):   # a murmuring crowd: band-limited noise bursts
     for k in range(int(d / 0.12)): add(sfx, t0 + k * 0.12 + rng.uniform(0, 0.05), lp(noise(0.14, 18), 6) * (0.6 + 0.4 * np.sin(k)), g)
-UNS0, UNS1 = S(96) - 0.1, S(98) - 0.05          # "and Unspool": keep effects out of this window
-drone(S(98), S(115) - 0.1)
-heartbeat(lambda t: 90 if t < S(10) else 104 if t < S(41) else 114 if t < S(86) else None if t < S(104) else 96 if t < S(115) else 120 if t < S(142) else 126)
-hits([TW[3], S(10), S(23), VL["start"] - 0.05, S(41), S(46), S(56), S(64), S(74), S(115), S(124), S(129), S(133), S(142)])
-pop(TW[3] - 0.03, 81, 0.05)                                         # A ticks
-add(sfx, S(4) - 0.05, lp(noise(0.08, 40), 4), 0.12)                   # the mic thumps off the stand
-pop(S(6) - 0.06, 84, 0.06)                                          # the count notification
-add(sfx, S(10) - 0.03, tone(120, 0.12, 30, (1, .5)), 0.06)            # the dead-mic cut
-add(sfx, S(28), tone(2400, 0.02, 120, (1,)), 0.07)                    # the plug in her hand
-add(sfx, S(33) + 0.05, lp(noise(0.03, 120), 2), 0.12); add(sfx, S(33) + 0.12, tone(60, 0.5, 6, (1, .3)), 0.08)   # plugged back in: a click, a hum
-crowdlaugh(S(41) - 0.1, 3.4, 0.05)
-add(sfx, S(53) - 0.05, tone(1500, 0.06, 40, (1,)), 0.05)              # REC
-for k in range(5): pop(S(56) + 0.3 + k * 0.45, 86 + (k % 2) * 3, 0.045)   # notifications as it spreads
-pop(S(68) - 0.08, 79, 0.06)                                         # shared by your date
-add(sfx, S(74) - 0.05, lp(noise(0.06, 50), 2), 0.1)                   # MONDAY
-snapbeat(92, 97, 103)
-chime(S(106) - 0.08); chime(S(109) - 0.05, (79, 84, 88), 0.05)
-whoosh(S(118), 0.5, 0.06); sour(S(124) - 0.05, (50, 53, 56), 0.05)
-sour(S(131) - 0.05)
-textbuzz(133, 137)
-choice(142, 144, 150)
+UNS0, UNS1 = S(101) - 0.1, S(103) - 0.05          # "and Unspool": keep effects out of this window
+drone(S(103), S(120) - 0.1)
+heartbeat(lambda t: 92 if t < S(11) else 106 if t < S(56) else 116 if t < S(93) else None if t < S(109) else 96 if t < S(120) else 122 if t < S(147) else 128)
+hits([TW[3], S(11), S(16), S(29), S(43), VL["start"] - 0.05, S(56), S(67), S(120), S(130), S(137), S(147)])
+pop(TW[3] - 0.03, 81, 0.05)                                         # A and B tick
+pop(S(0) + 0.1, 84, 0.06)                                           # posted
+for k in range(4): pop(S(2) + k * 0.4, 86 + (k % 2) * 3, 0.04)     # likes coming in
+add(sfx, S(11) - 0.03, tone(120, 0.12, 30, (1, .5)), 0.06)            # removed
+sour(S(16) - 0.05)                                                    # reported as fake
+add(sfx, S(21) - 0.05, lp(noise(0.06, 50), 2), 0.1)                   # SCHOOL BOARD
+sour(S(45) - 0.05, (50, 53, 56), 0.05)                                # "made it up"
+add(sfx, S(61) - 0.05, lp(noise(0.08, 40), 4), 0.12)                  # detention: the gavel
+crowdlaugh(S(67) - 0.1, 2.6, 0.05)                                    # the assembly cheers her
+snapbeat(97, 102, 108)
+chime(S(111) - 0.08); chime(S(114) - 0.05, (79, 84, 88), 0.05)
+whoosh(S(123), 0.5, 0.06); sour(S(127) - 0.05, (50, 53, 56), 0.05)
+sour(S(133) - 0.05)
+textbuzz(137, 141)
+choice(147, 149, 154)
 # keep the word "Unspool" clean: no effects there, the bed dips a little more
 sfx *= 1 - ramp(UNS0, UNS1, 0.05)
 bed *= 1 - 0.35 * ramp(UNS0, UNS1, 0.08)
