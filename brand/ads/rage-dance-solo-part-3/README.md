@@ -1,4 +1,4 @@
-# The Solo · Part 3, path "both": you post your rehearsal video AND challenge Maddie to a dance-off (__DUR__ s)
+# The Solo · Part 3, path "both": you post your rehearsal video AND challenge Maddie to a dance-off (52.6 s)
 
 **Instagram story ad, in The Text's format** (`brand/ads/STORY-RULES.md`, including "More anger"). It follows The Solo · Part 2
 (`brand/ads/rage-dance-solo-part-2`), which ends on the poll "A: challenge Maddie to a dance-off · B: post your rehearsal video".
@@ -96,4 +96,16 @@ bash brand/ads/tools/encode.sh $D rage-dance-solo-part-3
 
 ## Checks
 
-__CHECKS__
+On the final file `brand/social/unspool-ad-rage-dance-solo-part-3.mp4`:
+- **File:** 52.60 s, 720x1280, 30 fps (1578 frames), H.264 + AAC, 7,083,642 bytes.
+- **Loudness:** −14.2 LUFS integrated, true peak −2.3 dBFS (ffmpeg ebur128 on the mp4): no clipping.
+- **Frames looked at:** 0, 0.5, 1, 2, 3, then every 5 s, 47.5 and 49.5 (the poll), next to The Text Part 5's frame 0. Frame 0 has
+  Maddie and you with readable faces under the compact PREVIOUSLY card; both options tick on "do"; the snap beat shows the lime
+  unspool.cc chip and "take a picture → reels + quizzes"; the poll and the sign are clean. Before the render every shot was
+  previewed; the studio's DANCE TEAM plate was hidden (it collided with the PREVIOUSLY card and the tags), and the choice's stage
+  banner reads REGIONALS. Known small things: Maddie's face is a little cut at the left edge of frame 0, and "But" lands at 5.1 s
+  (the brief asks for 5 s; the opening line carries out both choices first).
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose do both. So you post your rehearsal video
+  and challenge Maddie to a dance-off. But by morning, your video is gone. … So every night, you take a picture of your notes, and
+  Unspool turns them into reels and quizzes. … Do you prove the doctor's note is fake or send your video to the regionals judges?"
+  It opens with "you guys chose" and says the snap line.
