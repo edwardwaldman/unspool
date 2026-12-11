@@ -74,7 +74,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 10,
+    "per_day": 12,
     "default_slots": [
      "15:04",
      "16:09",
@@ -84,12 +84,14 @@
      "20:36",
      "21:43",
      "22:51",
-     "23:56",
-     "01:00"
+     "23:52",
+     "00:54",
+     "01:57",
+     "02:58"
     ],
     "tag_source": "instagram",
-    "max_per_day": 10,
-    "target_per_day": 10,
+    "max_per_day": 12,
+    "target_per_day": 12,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
     "link_checked_at": "2026-12-10T10:05:40.908Z",
     "safe_per_day": 2,
@@ -27454,6 +27456,13 @@
    "platform": "instagram",
    "decision": "added 1 new rage-story short(s) to the library and the Instagram queue: rage-lab-report",
    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
+  },
+  {
+   "at": "2026-12-11T18:51:33.825Z",
+   "by": "owner",
+   "what": "Instagram window 3 pm-3 am ET, 12 a day at uneven times, timing + stories only",
+   "why": "owner 2026-12-11: \"No 3pm to 3am with the stories and timings stuff\"",
+   "was": "[\"15:04\",\"16:09\",\"17:14\",\"18:21\",\"19:28\",\"20:36\",\"21:43\",\"22:51\",\"23:56\",\"01:00\"]"
   }
  ],
  "breakouts": [
