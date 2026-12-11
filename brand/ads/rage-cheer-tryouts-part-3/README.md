@@ -116,3 +116,14 @@ node brand/ads/tools/render-fresh.mjs $D 3 --gl && bash brand/ads/tools/encode.s
 ```
 
 ## Checks
+On the final file `brand/social/unspool-ad-rage-cheer-tryouts-part-3.mp4`:
+- **File:** 51.77 s, 720x1280, 30 fps (1553 frames), H.264 + AAC, 6,369,944 bytes.
+- **Loudness:** −14.1 LUFS integrated, true peak −3.2 dBFS: no clipping.
+- **Frames looked at:** 0, 0.5, 1, 2, 3, 5, then every 5 s to 50, 42 and 47.5 (the poll), next to The Text Part 5's: frame 0 has you,
+  Skyler and Coach readable under the compact card (A ticks at 1.2 s); the post, Dad's and Skyler's texts and the cards hold 1.5-4 s;
+  the snap beat shows the chip and the line; poll and sign clean. Previewed before the render: Coach moved out from behind Skyler, a
+  chair Jada stood in removed. **Doubt:** on the pyramid shot the two tags sit close above Jada and Skyler's heads.
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose take it to the principal. So you take the torn
+  page straight to the principal, but she calls in a witness, Jada … Mila wrote that note herself. She told me. … So all weekend, you
+  take a picture of your notes, and Unspool turns them into reels and quizzes. … Do you show the squad Jada's real texts or get Skyler
+  kicked off regionals?" Opens with "you guys chose" and says the snap line.
