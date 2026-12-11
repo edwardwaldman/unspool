@@ -40,6 +40,9 @@ export type ReelChrome = {
 // overlaps, at any frame size. (The quiz card takes the whole width: the rail steps aside for it.)
 /** Room each side of the stage: clear of the side buttons on the right, and the same on the left so it stays centred. */
 const STAGE_SIDE = 44;
+/** The picture sits a little left of true centre (owner, Dec 11): the side buttons hug the right edge, so a dead-centre
+ *  picture read as sitting right. 10 px left, the same total width. */
+const STAGE_NUDGE = 10;
 /**
  * How far up from the bottom inset the captions' last line sits. On a tall phone 178 px, clear of the account row
  * as in TikTok; on a short one (an iPhone SE, 667 px) just above the account row, 84 px: the ~100 px of empty space
@@ -415,7 +418,7 @@ export function ReelView({
         stageKey={stageKey}
         // Equal room on both sides, so the picture sits in the middle of the screen (it was centred in the space left of the
         // side buttons, which put everything to the left).
-        stageBox={{ top: below, bottom: stageBottom, right: preview ? 0 : STAGE_SIDE, left: preview ? 0 : STAGE_SIDE }}
+        stageBox={{ top: below, bottom: stageBottom, right: preview ? 0 : STAGE_SIDE + STAGE_NUDGE, left: preview ? 0 : STAGE_SIDE - STAGE_NUDGE }}
         // The background shapes keep to the sides, outside the stage (and the picture's push-in past it): the left
         // band runs down to the account row, the right one stops above the side buttons.
         bands={{ top: below, width: preview ? 0 : STAGE_SIDE - 14, leftBottom: bottom + (record ? 16 : BLOCK_TOP), rightBottom: bottom + (record ? 16 : RAIL_SPAN + 8) }}
@@ -533,7 +536,7 @@ export function ReelView({
       {/* Burned-in captions, lower third (already in the frames when playing a rendered video) */}
       <AnimatePresence initial={false}>
       {!isQuiz && !pb.burnedCaptions && (
-        <motion.div key="captions" className="pointer-events-none absolute left-14 right-14 z-10" style={midCaptions ? { top: "50%", y: "-50%" } : { bottom: capBottom }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={QUIZ_FADE}>
+        <motion.div key="captions" className="pointer-events-none absolute left-[46px] right-[66px] z-10" style={midCaptions ? { top: "50%", y: "-50%" } : { bottom: capBottom }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={QUIZ_FADE}>
           <div className={`pointer-events-auto transition-opacity duration-200 ${blockOpen ? "opacity-0" : ""}`}>
             <Captions text={pb.segment.text} words={pb.words} fraction={capFraction} variant={look?.captions} lit={still} onHeight={setCapH} />
           </div>
