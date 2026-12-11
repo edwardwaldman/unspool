@@ -61,5 +61,17 @@ brand/ads/tools/.venv/bin/python $D/scribe.py <mp4 audio> $D/scribe-final.json
 
 ## Checks (on the final files)
 
-CHECKS_HERE
+- **Files:** `brand/social/unspool-ad-pen-click.mp4` and `brand/social/full-frame/unspool-ad-pen-click.mp4`: 9.600 s, 720x1280, 30 fps,
+  288 frames, H.264 + AAC; 1,032,903 and 1,212,199 bytes.
+- **Loudness:** −14.2 LUFS integrated, true peak −2.8 dBFS (ffmpeg ebur128 on the posted mp4).
+- **Exactly one winning frame:** every one of the 288 frames of the full-frame mp4 was decoded and scanned for the lime verdict pill and the lime unspool.cc chip:
+  only frame 44 (0-based, 1.467 s) has them. The page also refuses to build if any other frame reads 0 ms (`dump-plan.mjs`:
+  "frames at 0 ms: 1").
+- **Frames looked at** (`check/`): `sheet-loop.jpg` (every 4th frame), `win-frame-44.png` (the winning frame full size),
+  `near-and-seam.jpg` (frames 0, 43, 45, 287: both near misses and both sides of the loop point; the try/drop
+  count and layout run straight across the seam).
+- **Fixed after looking:** frame 0 showed "undefined" as its caption (fixed and re-rendered); camera pulled back so the whole
+  room reads; the pen/phone made bigger; the banner/inset overlap and the quiz card's text overlaps fixed.
+- **Transcript of the final audio** (ElevenLabs scribe_v1 on the mp4's audio, `scribe-final.json`): "Pause at the frame the pen clicks, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes." (scribe hears the opening "Pause it" as "Pause at"; every other word is there in order). It names
+  Unspool and says "take a picture of your notes" (`says_snap_line: true`).
 - **Not done here:** nothing posted or scheduled; `social/` untouched (the entry to add is `ads-entry.json`).

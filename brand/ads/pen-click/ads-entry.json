@@ -17,7 +17,7 @@
   "voice_engine": "elevenlabs",
   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/pen-click",
   "says_snap_line": true,
-  "says_snap_line_note": "SCRIBE",
+  "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause at the frame the pen clicks, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\". The winning frame (frame 44) shows the Unspool reel + quiz with \"unspool.cc\" in the lime chip, and \"snap your notes or upload a PDF → reels + quizzes · unspool.cc\" is on screen the whole time",
   "topic_tags": [
     "studytok",
     "learnontiktok",
