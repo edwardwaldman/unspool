@@ -1,4 +1,4 @@
-# The College Fund · Part 3, path B: you move in with Grandma (__DUR__ s)
+# The College Fund · Part 3, path B: you move in with Grandma (55.3 s)
 
 **Instagram story ad, in The Text's format** (`brand/ads/STORY-RULES.md`, including "More anger"). It follows The College Fund ·
 Part 2 (`brand/ads/rage-college-fund-part-2`), which ends on the poll "A: pay for Max's car · B: move in with Grandma".
@@ -97,4 +97,16 @@ bash brand/ads/tools/encode.sh $D rage-college-fund-part-3
 
 ## Checks
 
-__CHECKS__
+On the final file `brand/social/unspool-ad-rage-college-fund-part-3.mp4`:
+- **File:** 55.30 s, 720x1280, 30 fps (1659 frames), H.264 + AAC, 7,155,628 bytes.
+- **Loudness:** −14.1 LUFS integrated, true peak −3.2 dBFS (ffmpeg ebur128 on the mp4): no clipping.
+- **Frames looked at:** 0, 0.5, 1, 2, 3, then every 5 s, 52 and 54.5 (the poll), next to The Text Part 5's frame 0. Frame 0 has
+  you and Max with readable faces under the compact PREVIOUSLY card in the top third; B ticks on "move"; the snap beat shows the
+  lime unspool.cc chip and "take a picture → reels + quizzes"; the poll and the sign are clean. Before the render every shot was
+  previewed and fixed (Dad's door shot re-angled so he isn't hidden behind you, Max's wave moved off his face, the phone taken out
+  of the office-call shot, Mom turned to face the camera as she signs, the lawyer brought into frame). Known small thing: on the
+  PROOF shot the SCHOLARSHIP OFFICE board is partly behind your heads.
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose move in with grandma. So you pack one bag
+  and walk out, past Max, but Dad blocks the door. … So every night, you take a picture of your notes, and Unspool turns them into
+  reels and quizzes. … Do you report Dad to the bank or expose Max at Christmas dinner?" It opens with "you guys chose" and says the
+  snap line.
