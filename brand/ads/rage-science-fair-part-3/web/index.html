@@ -285,26 +285,23 @@ const signTex = canvasTex(640, 400, (g) => { g.fillStyle = "#ffffff"; g.fillRect
 const sign = new THREE.Group(); { box(2.7, 1.7, 0.06, M("#ffffff"), 0, 0, 0, sign); const s = new THREE.Mesh(new THREE.PlaneGeometry(2.62, 1.64), new THREE.MeshBasicMaterial({ map: signTex })); s.position.z = 0.04; sign.add(s); }
 
 
-// ================= "The Science Fair · Part 2" (path A): you grab the mic =================
-// Follows The Science Fair (Part 1, brand/ads/shorts/rage-science-fair): your lab partner Tyler peeled your name off your
-// chemistry project, the judges laughed at you, he froze on your one question and still got the trophy. Its poll ("A: Grab the
-// mic and expose him · B: Report it to the principal") went A. Same looks: you (Priya: long black hair, glasses, green top),
-// Tyler (blond spiky hair, navy blazer), the judge (white hair, suit, badge), the science-fair stage with the maroon
-// "SCIENCE FAIR · 1ST PLACE: TYLER" board; plus Maya, your best friend (invented). The twist ladder of brand/ads/STORY-RULES.md:
-// the dead mic, the torn-out notebook, Tyler's lie, the gym boos you, the meltdown video, Maya reposts it, your comeback with
-// Unspool at regionals... and the judge sends you BOTH to state, Tyler's name first. His taunt, then the poll.
-// Teen audience: no swearing, nothing sexual, no violence; the anger is the unfairness.
-// words 0-5: the opener "You guys chose: grab the mic." (its own take); word O + k = word k of the story take = S(k)
+// ================= "The Science Fair · Part 3" (both): you show the judges your photos AND quit the team =================
+// Follows The Science Fair · Part 2 (brand/ads/rage-science-fair-part-2): Tyler unplugged your mic, the gym booed you, Maya
+// reposted the meltdown video, and the judge sent you both to state, Tyler's name first. Its poll (A: quit the team · B: show the
+// judges your photos) came out 1 "both" to 1 B in the Instagram comments; the "both" voter argued for it again, so you do both.
+// STORY-RULES "More anger": Maya, your best friend, sides with Tyler; the judge, the principal and the teacher side with him;
+// he gloats; one more injustice (the teacher keeps him for state over your 100); revenge-only poll. Teen-safe.
+// words 0-4: the opener "You guys chose: do both." (its own take); word O + k = word k of the story take = S(k)
 const TW = window.TL.words.map((w) => w.start), WE = window.TL.words.map((w) => w.end), VL = window.TL.villain, O = window.TL.open_words;
 const S = (k) => TW[O + k], SE = (k) => WE[O + k];
 const VEND = window.TL.voice_end, END_T = VEND + 0.9; window.DUR = Math.round((END_T + 2.0) * 30) / 30;
-const SH = [["poll", 0], ["march", S(0) - 0.06], ["dead", S(9) - 0.06], ["cable", S(10) - 0.06], ["shout", S(15) - 0.06], ["silent", S(25) - 0.06], ["proof", S(30) - 0.06],
-  ["notebook", S(34) - 0.06], ["plugs", S(42) - 0.06], ["tylersays", VL.start - 0.12], ["boos", S(49) - 0.06], ["atyou", S(52) - 0.06], ["lunch", S(54) - 0.06], ["maya", S(62) - 0.06],
-  ["judgesays", S(70) - 0.06], ["snap", S(78) - 0.08], ["regionals", S(96) - 0.06], ["freezes", S(108) - 0.06], ["answer", S(110) - 0.06], ["smiles", S(120) - 0.06],
-  ["state", S(126) - 0.06], ["texts", S(135) - 0.06], ["choice", S(144) - 0.06], ["end", END_T]];
+const SH = [["poll", 0], ["photos", S(0) - 0.06], ["barely", S(6) - 0.06], ["maya", S(15) - 0.06], ["says", S(25) - 0.06], ["tylersays", VL.start - 0.12], ["quit", S(32) - 0.06],
+  ["partner", S(37) - 0.06], ["detention", S(57) - 0.06], ["teacher", S(69) - 0.06], ["snap", S(86) - 0.08], ["hundred", S(104) - 0.06], ["keeps", S(113) - 0.06],
+  ["texts", S(125) - 0.06], ["choice", S(137) - 0.06], ["end", END_T]];
 const shot = (n) => SH.find((s) => s[0] === n)[1]; window.SH = SH;
-const BLUR = { notebook: 1, lunch: 1, snap: 1, texts: 1 };
-const LOW = { notebook: 1, lunch: 1, snap: 1, texts: 1 };
+const BLUR = { snap: 1, texts: 1 };
+const LOW = { snap: 1, texts: 1 };
+
 
 // ---------- the cast (looks from Part 1's story.json) + Maya ----------
 const YOU = person({ skin: "f", hair: "#1a120c", style: "long", shirt: "#2f8f6a", pants: "#24345c", glasses: true });
@@ -312,13 +309,15 @@ const TY = person({ skin: "b", hair: "#c89a4a", style: "spiky", shirt: "#1f2a44"
 const JD = person({ skin: "e", hair: "#eeeeee", style: "white", shirt: "#3a3f48", outfit: "suit", glasses: true, badge: true });
 const MAYA = person({ skin: "c", hair: "#2a1a12", style: "ponytail", shirt: "#f0b429", pants: "#3a3550" });
 const CROWD = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => extra(i));
-const ALL = [YOU, TY, JD, MAYA, ...CROWD];
+const TEACH = person({ skin: "c", hair: "#7a4a2a", style: "bun", shirt: "#7a5a9a", outfit: "cardigan", inner: "#ffffff", pants: "#3a3550", glasses: true });   // the science teacher
+const PRIN = person({ skin: "a", hair: "#5a5a5a", style: "short", shirt: "#2a2f3a", outfit: "suit" });   // the principal
+const ALL = [YOU, TY, JD, MAYA, TEACH, PRIN, ...CROWD];
 const away = (...Ps) => Ps.forEach((P) => P.g.removeFromParent());
 const hold = (P, kind, txt) => giveProp(P, txt ? `${kind}:${txt}` : kind);
 
 // ---------- sets ----------
 const ST = getSet("stage"); const stage = ST.s; const Y0 = 0.9;     // the stage top
-const caf = getSet("cafeteria").s, hall = getSet("hallway").s;
+const caf = getSet("cafeteria").s, hall = getSet("hallway").s, ofc = getSet("office").s, cls = getSet("classroom").s; desk(cls, -1.15, 1.35); desk(cls, 1.15, 1.35);
 // the mic stand, centre stage, and its cable
 const stand = new THREE.Group(); { const k = M("#1a1a1a", { roughness: 0.4 }); const p = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.6, 10), k); p.position.y = 1.3; stand.add(p);
   const b = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 18), k); b.position.y = 0.03; stand.add(b); box(0.09, 0.32, 0.09, k, 0, 2.7, 0.06, stand); sphere(0.1, M("#8a8a8a", { metalness: 0.6, roughness: 0.3 }), 0, 2.9, 0.06, stand); }
@@ -346,7 +345,7 @@ const drawChem = (g, w, h) => { const s = w / 256; g.fillStyle = "#fbf8ee"; g.fi
   g.fillStyle = "#24314f"; g.font = `700 ${14 * s}px Arc`;
   [["He  Ne  Ar  Kr  Xe  Rn", 76], ["full outer shell of electrons", 108], ["→ very stable, barely react", 130], ["groups = columns", 164], ["periods = rows", 186], ["valence e⁻ = outer shell", 208], ["Na = sodium (group 1)", 242]].forEach(([l, y]) => g.fillText(l, 34 * s, y * s));
   g.strokeStyle = "#e6402e"; g.lineWidth = 2.5 * s; g.strokeRect(30 * s, 92 * s, 210 * s, 44 * s);
-  g.strokeStyle = "#24314f"; g.lineWidth = 2 * s; g.beginPath(); g.ellipse(184 * s, 300 * s, 48 * s, 16 * s, 0, 0, 7); g.stroke(); g.font = `800 ${12 * s}px Arc`; g.fillText("regionals FRI", 148 * s, 304 * s); };
+  g.strokeStyle = "#24314f"; g.lineWidth = 2 * s; g.beginPath(); g.ellipse(184 * s, 300 * s, 48 * s, 16 * s, 0, 0, 7); g.stroke(); g.font = `800 ${12 * s}px Arc`; g.fillText("final FRI!", 148 * s, 304 * s); };
 const notesTex = canvasTex(256, 336, drawChem); const camNotes = canvasTex(264, 346, drawChem);
 const notesPage = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.13), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 })); notesPage.rotation.set(-Math.PI / 2, 0, 0.08); notesPage.position.set(0.45, 1.575, 1.25); room.add(notesPage);
 const PFOOT = (g) => { g.fillStyle = "rgba(255,255,255,.75)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", 180, 712); g.textAlign = "left"; };
@@ -383,7 +382,8 @@ const drawUpload = (k) => { const { g } = phoneTex.userData; g.fillStyle = "#081
   g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(22, 320, 316, 14); g.fillStyle = "#b6f24a"; g.fillRect(22, 320, 316 * clamp(k * 1.25), 14);
   g.fillStyle = "#f4f4ea"; g.font = "800 32px Arc"; if (k > 0.8) { g.fillText("Reels + quizzes", 22, 392); g.fillText("ready ✓", 22, 434); } else { g.fillText("Turning your photo", 22, 392); g.fillText("into reels + quizzes…", 22, 434); }
   PFOOT(g); phoneTex.needsUpdate = true; };
-const SNAP = S(84) + 0.05, REEL_T = S(88) - 0.04, QUIZ_T = S(93) - 0.04;
+const NOTES_URL = notesTex.userData.c.toDataURL();
+const SNAP = S(92) + 0.05, REEL_T = S(97) - 0.04, QUIZ_T = S(103) - 0.04;
 const phoneAt = (t) => { if (t < SNAP + 0.12) drawCamera(t > SNAP ? clamp((t - SNAP) / 0.08) : 0, clamp((t - (SNAP - 0.14)) / 0.14));
   else if (t < SNAP + 0.3) { drawUpload(0); const { g } = phoneTex.userData; g.fillStyle = `rgba(255,255,255,${1 - (t - SNAP - 0.12) / 0.18})`; g.fillRect(0, 0, 360, 740); phoneTex.needsUpdate = true; }
   else if (t < REEL_T) drawUpload(clamp((t - SNAP - 0.3) / (REEL_T - SNAP - 0.45)));
@@ -401,97 +401,81 @@ const onStage = (P, x, z, ry = 0) => { put(P, stage, x, z, ry); P.g.position.y =
 const fairBoard = () => drawBoard(["SCIENCE FAIR", "1ST PLACE: TYLER"], "banner");
 
 const SC = {
-  march(lt) { // so you march on stage, and grab the mic: past Tyler, still holding his trophy
-    fairBoard(); const t = shot("march") + lt, k = clamp(lt / 1.25);
-    onStage(TY, 0.95, -0.5, -0.35); TY.setFace("smug"); TY.pose({ ra: [-1.0, -0.1], la: [-0.2, 0.1] }); hold(TY, "trophy");
-    const up = clamp((k - 0.35) / 0.4); put(YOU, stage, mix(-0.95, -0.45, ease(k)), mix(2.3, 0.95, ease(k)), mix(0.45, 0.1, k)); YOU.g.position.y = Y0 * ease(up);
-    if (lt > 0.05 && k < 1) walk(YOU, t, 0.9); YOU.setFace(lt > 0.9 ? "determined" : "angry");
-    if (t > S(6) - 0.05) YOU.pose({ ra: [-1.75, -0.1], la: [-0.2, 0.1] });
-    drift(lt / 2.1, v3(0.0, 4.3, 11.2), v3(-0.1, 4.2, 10.4), v3(0.0, 3.95, 0.6), v3(-0.05, 3.95, 0.4), 40); return stage; },
-  dead(lt) { // dead: you tap it, nothing
-    fairBoard(); onStage(YOU, -0.15, 0.95, 0.05); YOU.setFace(lt > 0.2 ? "worried" : "determined"); YOU.pose({ ra: [-1.75 + Math.abs(Math.sin(lt * 14)) * 0.08, -0.1] });
-    drift(lt / 0.5, v3(0.4, 4.4, 6.2), v3(0.4, 4.35, 5.9), v3(-0.05, 3.75, 0.6), v3(-0.05, 3.75, 0.6), 38); return stage; },
-  cable(lt) { // Tyler's holding the cable, smiling
-    fairBoard(); onStage(TY, 1.25, -0.6, -0.5); TY.setFace(lt > 0.3 ? "smug" : "grin"); TY.pose({ ra: [-1.2, -0.2], la: [-0.2, 0.1] }); TY.arms[1].add(plug); plug.position.set(0, -1.25, 0.12); plug.rotation.set(0, 0, 0);
-    drift(lt / 2.0, v3(0.6, 4.3, 6.4), v3(0.65, 4.2, 5.9), v3(1.1, 3.5, -0.5), v3(1.1, 3.5, -0.5), 38); return stage; },
-  shout(lt) { // so you shout it: "That's my project! He stole it!"
-    fairBoard(); onStage(YOU, -0.3, 0.85, 0.35); YOU.setFace("angry"); YOU.pose({ ra: [-1.55, -0.6 + Math.sin(lt * 7) * 0.05], la: [-0.4, 0.3] }); YOU.g.rotation.y = 0.55;
-    onStage(TY, 1.25, -0.6, -0.5); TY.setFace(lt > 1.2 ? "worried" : "smug"); TY.arms[1].add(plug); plug.position.set(0, -1.25, 0.12); TY.pose({ ra: [-1.2, -0.2] });
-    drift(lt / 2.6, v3(0.45, 4.2, 8.4), v3(0.5, 4.1, 7.8), v3(0.45, 3.5, 0), v3(0.45, 3.5, 0), 40); return stage; },
-  silent(lt) { // the whole gym goes silent: the audience, from behind you
-    fairBoard(); houseOn(); stand.visible = false; seatCrowd("shock"); onStage(YOU, -1.3, 0.9, Math.PI + 0.3); YOU.setFace("angry");
-    drift(lt / 1.6, v3(0.3, 5.4, -3.0), v3(0.2, 5.3, -2.6), v3(0.0, 2.0, 5.6), v3(0.0, 2.0, 5.6), 50); return stage; },
-  proof(lt) { // the judge asks: "Proof?"
-    fairBoard(); houseOn(); seatCrowd("neutral"); CROWD.slice(0, 1).forEach((P) => P.g.removeFromParent()); put(JD, stage, -2.4, 3.2, Math.PI - 0.3); JD.setFace(lt > 0.4 ? "smug" : "neutral"); JD.pose({ ra: [-0.9, 0.3] });
-    drift(lt / 1.3, v3(-1.3, 4.0, -1.4), v3(-1.4, 3.95, -1.0), v3(-2.45, 2.7, 3.2), v3(-2.45, 2.7, 3.2), 40); return stage; },
-  notebook(lt) { fairBoard(); onStage(YOU, -0.3, 0.9, 0.1); YOU.setFace("shock"); YOU.pose({ la: [-1.1, 0.3], ra: [-1.1, -0.3] }); cam(v3(0.1, 4.1, 5.4), v3(-0.2, 3.4, 0.4), 40); return stage; },
-  plugs(lt) { // then Tyler plugs the mic back in
-    fairBoard(); onStage(TY, mix(1.25, 0.25, ease(lt / 0.7)), mix(-0.6, 0.85, ease(lt / 0.7)), -0.2); TY.setFace("smug"); TY.pose({ ra: [-1.7, -0.1], la: [-0.6, 0.3] }); if (lt < 0.7) walk(TY, lt + 3, 0.6);
-    onStage(YOU, -1.1, 1.0, 0.5); YOU.setFace("shock");
-    drift(lt / 1.6, v3(-0.3, 4.3, 8.0), v3(-0.2, 4.2, 7.5), v3(-0.3, 3.5, 0.4), v3(-0.2, 3.5, 0.4), 40); return stage; },
-  tylersays(lt) { // Tyler (Liam): "She begged to be my partner. I did all the work."
-    fairBoard(); onStage(TY, 0.15, 0.85, 0); TY.setFace(lt > 1.8 ? "smug" : "sad"); TY.pose(lt > 1.8 ? { ra: [-1.75, -0.1], la: [-1.4, -0.6] } : { ra: [-1.75, -0.1], la: [-0.2, 0.1] });
-    drift(lt / 3.6, v3(0.5, 4.4, 6.6), v3(0.45, 4.35, 6.1), v3(0.15, 3.6, 0.6), v3(0.15, 3.6, 0.6), 38); return stage; },
-  boos(lt) { // the gym boos
-    fairBoard(); const t = shot("boos") + lt; seatCrowd("angry", (i) => ({ ra: [-2.4 + Math.sin(t * 9 + i) * 0.15, 0.2], la: [-0.4, 0.1] })); houseOn(); stand.visible = false; onStage(YOU, -1.3, 0.9, Math.PI + 0.3); onStage(TY, 1.5, 0.2, Math.PI - 0.3);
-    drift(lt / 1.4, v3(-0.2, 5.4, -3.0), v3(-0.1, 5.3, -2.6), v3(0.0, 2.0, 5.6), v3(0.0, 2.0, 5.6), 50); return stage; },
-  atyou(lt) { fairBoard(); onStage(YOU, -0.3, 0.9, 0.2); YOU.setFace("cry"); front(YOU, 1.9, 0, 0, 34); return stage; },
-  lunch(lt) { vidStill(); drawBoard(["CAFETERIA", "LUNCH 11:30"], "banner"); sit(YOU, true); put(YOU, caf, -4.6, -0.4, Math.PI); YOU.setFace("shock"); cam(v3(-4.0, 3.6, 3.6), v3(-4.4, 2.6, -1.0), 40); return caf; },
-  maya(lt) { // even Maya, your best friend, reposts it
-    vidStill(); drawBoard(["CAFETERIA", "LUNCH 11:30"], "banner"); sit(MAYA, true); put(MAYA, caf, 4.3, -2.2, -0.2); MAYA.setFace(lt > 0.6 ? "grin" : "smirk"); MAYA.pose({ la: [-1.25, 0.3], ra: [-1.25, -0.3] }); hold(MAYA, "phone"); uprightProp(MAYA); MAYA.head.rotation.x = 0.08;
-    drift(lt / 2.6, v3(4.0, 3.3, 3.4), v3(4.05, 3.25, 3.0), v3(4.2, 2.4, -2.2), v3(4.2, 2.4, -2.2), 40); return caf; },
-  judgesays(lt) { // but the judge says: regionals, Friday. Live questions.
-    drawBoard(["REGIONALS", "FRIDAY"], "cork"); put(JD, hall, 0.6, -1.0, -0.2); JD.setFace("neutral"); JD.pose({ ra: [-1.3, -0.2] }); hold(JD, "paper", "FRI"); uprightProp(JD);
-    put(YOU, hall, -0.9, -0.2, 0.4); YOU.setFace(lt > 1.2 ? "determined" : "sad");
-    drift(lt / 3.2, v3(-0.2, 3.7, 6.0), v3(-0.15, 3.6, 5.5), v3(-0.1, 2.9, -1.0), v3(-0.1, 2.9, -1.0), 40); return hall; },
+  poll(lt) { // frame 0: Tyler on stage with his trophy, smug, Maya at his side; you facing them with your phone
+    fairBoard(); stand.visible = false; onStage(TY, 0.9, -0.5, -0.3); TY.setFace("smug"); TY.pose({ ra: [-1.0, -0.1] }); hold(TY, "trophy");
+    onStage(YOU, -0.9, 0.2, 0.35); YOU.setFace("angry"); YOU.pose({ ra: [-1.4, -0.1] }); hold(YOU, "phone"); uprightProp(YOU);
+    cam(v3(0, 3.4, 7.4), v3(0, 4.45, 0), 40); return stage; },
+  photos(lt) { // you show the judges your photos: phone held up to the judge in the front row
+    fairBoard(); stand.visible = false; const k = clamp(lt / 0.8); onStage(YOU, mix(-0.9, -0.5, ease(k)), mix(0.2, 1.3, ease(k)), mix(0.35, Math.PI - 0.2, ease(k)));
+    if (k < 1) walk(YOU, lt, 0.7); else YOU.pose({ ra: [-1.6, -0.1] }); hold(YOU, "phone"); uprightProp(YOU); YOU.setFace("determined");
+    onStage(TY, 0.9, -0.5, -0.3); TY.setFace("smug"); hold(TY, "trophy"); put(JD, stage, -0.6, 3.4, Math.PI); JD.setFace("neutral");
+    drift(lt / 1.4, v3(2.6, 4.2, 6.6), v3(2.4, 4.0, 6.0), v3(-0.3, 3.0, 1.6), v3(-0.4, 3.0, 2.0), 42); return stage; },
+  barely(lt) { // the judge barely looks: "Photos can be faked."
+    fairBoard(); put(JD, stage, -0.6, 3.4, Math.PI + (lt > 0.5 ? 0.5 : 0)); JD.setFace(lt > 1.3 ? (Math.sin(lt * 16) > 0 ? "smug_t" : "smug") : "neutral"); JD.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] });
+    front(JD, 1.6, 0.25, 0, 36, -0.2); return stage; },
+  maya(lt) { // Maya, your best friend, walks up next to Tyler
+    fairBoard(); stand.visible = false; const k = clamp(lt / 1.2); onStage(MAYA, mix(2.8, 1.8, ease(k)), mix(1.0, -0.4, ease(k)), -0.4); if (k < 1) walk(MAYA, lt, 0.7); MAYA.setFace("smirk");
+    onStage(TY, 0.9, -0.5, -0.2); TY.setFace("grin"); hold(TY, "trophy"); onStage(YOU, -1.2, 0.8, 0.5); YOU.setFace(lt > 1.0 ? "shock" : "determined");
+    drift(lt / 2.2, v3(0.4, 4.3, 8.0), v3(0.6, 4.2, 7.2), v3(0.6, 3.6, 0), v3(0.9, 3.6, -0.2), 40); return stage; },
+  says(lt) { // and says she saw you copy him
+    fairBoard(); stand.visible = false; onStage(MAYA, 1.8, -0.4, -0.5); MAYA.setFace(Math.sin(lt * 16) > 0 ? "smirk_t" : "smirk"); MAYA.pose({ ra: [-1.55, 0.35] });
+    onStage(TY, 0.9, -0.5, -0.2); TY.setFace("smug"); hold(TY, "trophy"); front(MAYA, 1.7, -0.35, 0, 36, -0.2); return stage; },
+  tylersays(lt) { fairBoard(); stand.visible = false; onStage(TY, 0.9, -0.5, -0.1); TY.setFace(Math.sin(lt * 17) > 0 ? "smug_t" : "smug"); TY.pose({ ra: [-2.6, -0.2] }); hold(TY, "trophy");
+    onStage(MAYA, 1.9, -0.6, -0.4); MAYA.setFace("grin"); onStage(YOU, -1.3, 0.9, 0.5); YOU.setFace("hurt");
+    drift(lt / 4.8, v3(0.2, 4.3, 7.4), v3(0.3, 4.25, 6.8), v3(0.3, 3.6, 0), v3(0.4, 3.6, 0), 40); return stage; },
+  quit(lt) { // so you quit the team: you walk out down the hallway, the team badge left behind
+    drawBoard(["SCIENCE TEAM", "STATE FINALS"], "cork"); const k = clamp(lt / 1.4); put(YOU, hall, mix(-0.4, -2.6, ease(k)), mix(0.2, 1.4, ease(k)), -1.2); if (k < 1) walk(YOU, lt, 0.9); YOU.setFace("angry");
+    drift(lt / 1.6, v3(0.4, 3.6, 6.6), v3(0.2, 3.5, 6.2), v3(-0.6, 2.8, 0), v3(-1.4, 2.8, 0.4), 40); return hall; },
+  partner(lt) { // the school gives Tyler a new partner: Maya
+    const t = shot("partner") + lt; drawBoard(["SCIENCE TEAM", t > S(43) - 0.05 ? "TYLER & MAYA" : "TYLER &"], "cork");
+    put(TY, hall, 0.9, -0.4, -0.3); put(MAYA, hall, -0.6, -0.4, 0.3); const hi = t > S(44) && t < S(44) + 0.8; TY.setFace("grin"); MAYA.setFace("grin");
+    if (hi) { TY.pose({ ra: [-2.6, 0.5] }); MAYA.pose({ ra: [-2.6, -0.2], la: [-2.6, 0.5] }); } else { TY.pose({ ra: [-1.0, -0.1] }); hold(TY, "trophy"); MAYA.pose({ la: [-1.2, -0.9], ra: [-1.2, 0.9] }); }
+    put(YOU, hall, -3.2, 1.6, 0.7); YOU.setFace(t > S(46) ? "cry" : "shock");
+    drift(lt / 5.6, v3(-0.8, 3.7, 7.8), v3(-0.6, 3.6, 7.0), v3(-0.6, 3.0, -0.2), v3(-0.4, 3.0, -0.2), 42); return hall; },
+  detention(lt) { // the principal gives you a week of detention
+    drawBoard(["PRINCIPAL'S OFFICE"], "screen"); put(PRIN, ofc, 0, -2.9, 0); PRIN.setFace(Math.sin(lt * 15) > 0 && lt < 1.6 ? "angry_t" : "angry"); PRIN.pose({ ra: [-1.55, 0.25] });
+    put(YOU, ofc, -0.9, 0.8, Math.PI - 0.3); YOU.setFace("hurt"); put(TY, ofc, 3.2, -0.6, -0.8); TY.setFace("grin");
+    drift(lt / 3.4, v3(1.4, 3.8, 5.0), v3(1.2, 3.7, 4.4), v3(0, 2.9, -2.4), v3(0, 2.9, -2.4), 42); return ofc; },
+  teacher(lt) { const t = shot("teacher") + lt; drawBoard(t > S(74) - 0.05 ? ["CHEMISTRY FINAL", "TOP SCORE → STATE"] : ["CHEMISTRY"], "white");
+    put(TEACH, cls, 0.9, -2.4, -0.2); TEACH.setFace(Math.sin(lt * 15) > 0 ? "neutral_t" : "neutral"); TEACH.pose({ ra: [-2.3, 0.6] });
+    sit(YOU, true); put(YOU, cls, -1.15, 0.75, 0); YOU.setFace("determined"); YOU.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] });
+    sit(TY, true); put(TY, cls, 1.15, 0.75, 0); TY.setFace("smug"); TY.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] });
+    drift(lt / 4.2, v3(0, 4.1, 7.8), v3(0, 3.9, 6.9), v3(0, 2.9, -0.5), v3(0, 2.8, -0.5), 42); return cls; },
   snap(lt) { sit(YOU, true); put(YOU, room, 0.45, -0.25, 0); YOU.setFace("determined"); YOU.pose({ la: [-1.0, 0.3], ra: [-1.25, -0.3] }); YOU.head.rotation.x = 0.45; phoneAt(shot("snap") + lt);
     glow.intensity = 3; glow.position.set(0.45, 2.6, 1.6); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
-  regionals(lt) { // Friday: regionals; the judge asks Tyler
-    drawBoard(["REGIONALS", "LIVE QUESTIONS"], "banner"); podiums.forEach((p) => (p.visible = true)); stand.visible = false; easel.visible = false;
-    onStage(YOU, -1.5, -0.95, 0.15); YOU.setFace("determined"); onStage(TY, 1.5, -0.95, -0.15); TY.setFace(lt > 1.4 ? "worried" : "smug");
-    put(JD, stage, 1.9, 3.3, Math.PI + 0.35); JD.setFace("neutral"); JD.pose({ ra: [-0.9, 0.3] });
-    drift(lt / 3.4, v3(-0.3, 4.7, 9.8), v3(0.3, 4.5, 8.8), v3(0, 3.5, -0.6), v3(0.6, 3.5, -0.8), 42); return stage; },
-  freezes(lt) { drawBoard(["REGIONALS", "LIVE QUESTIONS"], "banner"); podiums.forEach((p) => (p.visible = true)); stand.visible = false; easel.visible = false; onStage(TY, 1.5, -0.95, -0.15); TY.setFace("shock"); front(TY, 1.6, 0, 0, 34); return stage; },
-  answer(lt) { // you answer: a full outer shell. Then every question after.
-    drawBoard(["REGIONALS", "LIVE QUESTIONS"], "banner"); podiums.forEach((p) => (p.visible = true)); stand.visible = false; easel.visible = false;
-    onStage(YOU, -1.5, -0.95, 0.15); YOU.setFace(lt > 0.4 ? "happy" : "determined"); YOU.pose({ ra: [-1.3 + Math.sin(lt * 5) * 0.1, -0.4] }); onStage(TY, 1.5, -0.95, -0.4); TY.setFace("worried");
-    drift(lt / 3.4, v3(-1.2, 4.2, 4.6), v3(-1.1, 4.1, 4.1), v3(-1.4, 3.6, -0.9), v3(-1.4, 3.6, -0.9), 40); return stage; },
-  smiles(lt) { // the judge smiles: "Great teamwork."
-    drawBoard(["REGIONALS", "LIVE QUESTIONS"], "banner"); put(JD, stage, -0.4, 3.0, 0.1); JD.setFace("happy"); JD.pose({ la: [-1.2, -0.5 + Math.abs(Math.sin(lt * 9)) * 0.2], ra: [-1.2, 0.5 - Math.abs(Math.sin(lt * 9)) * 0.2] });
-    drift(lt / 1.9, v3(-0.2, 3.4, 7.4), v3(-0.25, 3.35, 7.0), v3(-0.4, 2.9, 3.0), v3(-0.4, 2.9, 3.0), 40); return stage; },
-  state(lt) { // "you're both going to state." Both. Tyler's name first. Tyler grabs the trophy again
-    drawBoard(["STATE FINALS:", "TYLER & PRIYA"], "banner"); podiums.forEach((p) => (p.visible = true)); stand.visible = false; easel.visible = false;
-    onStage(TY, 0.7, -0.4, -0.15); TY.setFace("grin"); TY.pose({ ra: [-2.6, -0.2], la: [-0.2, 0.1] }); hold(TY, "trophy"); onStage(YOU, -0.8, -0.4, 0.2); YOU.setFace(lt > 1.0 ? "angry" : "shock");
-    drift(lt / 2.8, v3(0, 4.2, 7.6), v3(0, 4.1, 7.0), v3(0, 3.6, -0.6), v3(0, 3.6, -0.6), 40); return stage; },
-  texts(lt) { drawBoard(["SCIENCE CLUB", "STATE FINALS!"], "cork"); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
-  choice(lt) { // quit the team... or show the judges your photos? You in the hallway, your phone in your hand
-    drawBoard(["SCIENCE CLUB", "STATE FINALS!"], "cork"); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.0, -0.1] }); hold(YOU, "phone"); uprightProp(YOU);
+  hundred(lt) { drawBoard(["CHEMISTRY FINAL"], "white"); put(YOU, cls, -0.4, 0.7, 0.1); YOU.setFace(lt > 0.4 ? "happy" : "determined"); YOU.pose(lt > 0.4 ? { la: [-2.9, -0.3], ra: [-2.9, 0.3] } : {});
+    sit(TY, true); put(TY, cls, 1.15, 0.75, -0.2); TY.setFace("shock"); TY.pose({ la: [-0.9, 0.2], ra: [-0.9, -0.2] });
+    drift(lt / 3.0, v3(0.2, 4.0, 7.2), v3(0.1, 3.9, 6.6), v3(0.2, 3.0, 0), v3(0.2, 3.0, 0), 42); return cls; },
+  keeps(lt) { // but the teacher keeps Tyler anyway: "He has a team. You quit."
+    drawBoard(["STATE FINALS", "TYLER & MAYA"], "cork"); put(TEACH, hall, 0.2, -0.6, 0.1); TEACH.setFace(lt > 1.6 ? (Math.sin(lt * 15) > 0 ? "smug_t" : "smug") : "happy"); TEACH.pose({ la: [-0.6, 0.6] });
+    put(TY, hall, 1.4, -0.4, -0.3); TY.setFace("grin"); TY.pose({ ra: [-1.0, -0.1] }); hold(TY, "trophy"); put(MAYA, hall, 2.6, -0.8, -0.4); MAYA.setFace("grin");
+    put(YOU, hall, -1.9, 0.8, 0.6); YOU.setFace(lt > 1.0 ? "angry" : "shock");
+    drift(lt / 4.0, v3(-0.4, 3.7, 7.8), v3(-0.2, 3.6, 7.0), v3(0.2, 3.0, -0.3), v3(0.3, 3.0, -0.3), 42); return hall; },
+  texts(lt) { drawBoard(["STATE FINALS", "TYLER & MAYA"], "cork"); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(0.9, 3.9, 4.2), v3(0.2, 2.9, -0.8), 38); return hall; },
+  choice(lt) { drawBoard(["STATE FINALS", "TYLER & MAYA"], "cork"); put(YOU, hall, 0.4, -0.8, 0.15); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.0, -0.1] }); hold(YOU, "phone"); uprightProp(YOU);
     const k = lt / 3.7; cam(v3(0.8 - k * 0.2, 3.8, 4.6 - k * 0.8), v3(0.35, 3.25, -0.8), 40); return hall; },
-  end(lt) { drawBoard(["SCIENCE CLUB", "STATE FINALS!"], "cork"); put(YOU, hall, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
+  end(lt) { drawBoard(["STATE FINALS", "TYLER & MAYA"], "cork"); put(YOU, hall, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     hall.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);
     cam(v3(0, 3.0, 8.4 - lt * 0.3), v3(0, 3.2, -0.2), 40); return hall; },
 };
-SC.poll = () => SC.march(0);   // the PREVIOUSLY card sits on the reel's actual first frame (opener_bg "first-frame")
-
 // ---------------- overlay ----------------
 const ov = document.getElementById("ov");
 const R = "#ff5a4a", Y = "#ffd23f", P = "#ff7ac8", B = "#5fb8ff", G = "#3df07a";
 const c = (col, s) => `<b style="color:${col}">${s}</b>`;
-const CHS = [[-6, "YOU GUYS CHOSE:"], [-3, c(R, "GRAB THE MIC.")], [0, "SO YOU MARCH"], [3, "ON STAGE,"], [5, "AND GRAB"], [7, c(Y, "THE MIC.")], [9, c(R, "DEAD.")], [10, `${c(R, "TYLER'S")} HOLDING`],
-  [12, "THE CABLE,"], [14, c(Y, "SMILING.")], [15, "SO YOU SHOUT IT:"], [19, "“THAT'S"], [20, c(Y, "MY PROJECT!")], [22, `HE ${c(R, "STOLE IT!")}”`], [25, "THE WHOLE GYM"], [28, `GOES ${c(Y, "SILENT.")}`],
-  [30, "THE JUDGE ASKS:"], [33, c(Y, "“PROOF?”")], [34, "YOU OPEN"], [36, "YOUR NOTEBOOK."], [38, "EVERY PAGE..."], [40, c(R, "TORN OUT.")], [42, `THEN ${c(R, "TYLER")}`], [44, "PLUGS THE MIC"], [47, "BACK IN."],
-  [49, `THE GYM ${c(R, "BOOS.")}`], [52, c(R, "AT YOU.")], [54, "BY LUNCH,"], [56, "THE VIDEO'S"], [58, c(R, "EVERYWHERE:")], [59, "“SCIENCE FAIR"], [61, `${c(R, "MELTDOWN.")}”`], [62, `EVEN ${c(P, "MAYA,")}`],
-  [64, "YOUR BEST FRIEND,"], [67, "REPOSTS IT:"], [69, c(R, "“YIKES.”")], [70, "BUT THE JUDGE SAYS:"], [74, c(Y, "REGIONALS,")], [75, c(Y, "FRIDAY.")], [76, "LIVE QUESTIONS."], [78, "AND EVERY NIGHT,"],
-  [81, `YOU TAKE A ${c(G, "PICTURE")}`], [85, "OF YOUR NOTES,"], [88, `AND ${c(G, "UNSPOOL")}`], [90, "TURNS THEM INTO"], [93, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`], [96, `SO ${c(Y, "FRIDAY,")}`],
-  [98, `THE JUDGE ASKS ${c(R, "TYLER:")}`], [102, "“WHY ARE"], [104, c(Y, "NOBLE GASES")], [106, "SO STABLE?”"], [108, `HE ${c(R, "FREEZES.")}`], [110, `YOU ${c(G, "ANSWER:")}`], [112, `A ${c(G, "FULL OUTER SHELL.")}`],
-  [116, `THEN ${c(G, "EVERY QUESTION")}`], [119, "AFTER."], [120, "AND THE JUDGE SMILES:"], [124, "“GREAT TEAMWORK."], [126, `YOU'RE ${c(R, "BOTH")}`], [128, "GOING TO STATE.”"], [131, c(R, "BOTH.")],
-  [132, `${c(R, "TYLER'S")} NAME FIRST.`], [135, `THEN ${c(R, "TYLER")} TEXTS YOU:`], [139, "“THANKS FOR"], [141, c(R, "CARRYING ME,")], [143, `${c(R, "PARTNER.")}”`], [144, "DO YOU"], [146, c(R, "QUIT THE TEAM...")],
-  [149, "OR SHOW THE JUDGES"], [153, c(G, "YOUR PHOTOS?")]];
+const CHS = [[-5, "YOU GUYS CHOSE:"], [-2, c(R, "DO BOTH.")], [0, "YOU SHOW THE JUDGES"], [4, c(G, "YOUR PHOTOS.")], [6, `BUT ${c(R, "THE JUDGE")}`], [9, c(R, "BARELY LOOKS:")], [11, "“PHOTOS CAN"], [13, `BE ${c(R, "FAKED.")}”`],
+  [15, `THEN ${c(P, "MAYA,")}`], [17, "YOUR BEST FRIEND,"], [20, "WALKS UP"], [22, `NEXT TO ${c(R, "TYLER.")}`], [25, "AND SAYS SHE SAW YOU"], [30, c(R, "COPY HIM.")],
+  [32, `SO YOU ${c(Y, "QUIT THE TEAM.")}`], [37, "AND THE SCHOOL GIVES"], [41, c(R, "TYLER")], [42, "A NEW PARTNER:"], [45, c(P, "MAYA.")], [46, c(Y, "YOUR PROJECT,")], [48, c(Y, "YOUR SPOT AT STATE,")],
+  [52, c(Y, "YOUR BEST FRIEND.")], [55, c(R, "ALL HIS.")], [57, `AND ${c(Y, "THE PRINCIPAL")}`], [60, "GIVES YOU"], [62, `A WEEK OF ${c(R, "DETENTION,")}`], [66, "FOR"], [67, c(R, "“FALSE ACCUSATIONS.”")],
+  [69, "THEN THE SCIENCE TEACHER"], [73, "SAYS:"], [74, `THE ${c(G, "STATE SPOT")}`], [77, "GOES TO THE TOP SCORE"], [82, `ON THE ${c(Y, "CHEMISTRY FINAL.")}`], [86, "SO EVERY NIGHT,"],
+  [89, `YOU TAKE A ${c(G, "PICTURE")}`], [93, "OF YOUR NOTES,"], [96, `AND ${c(G, "UNSPOOL")}`], [98, "TURNS THEM INTO"], [101, `${c(G, "REELS")} AND ${c(G, "QUIZZES.")}`], [104, "FRIDAY,"],
+  [105, `YOU SCORE ${c(G, "A HUNDRED.")}`], [109, `${c(R, "TYLER")} GETS`], [111, `A ${c(R, "FIFTY-EIGHT.")}`], [113, `BUT ${c(Y, "THE TEACHER")}`], [116, `KEEPS ${c(R, "TYLER")}`], [118, c(R, "ANYWAY:")],
+  [119, "“HE HAS A TEAM."], [123, `${c(R, "YOU QUIT.")}”`], [125, `THEN ${c(R, "TYLER")} TEXTS YOU:`], [129, "“STATE LOOKS FUN."], [132, "WISH YOU WERE HERE"], [136, `${c(R, "LOL.")}”`], [137, "DO YOU CRASH STATE"],
+  [141, c(G, "WITH YOUR PHOTOS...")], [144, "OR MAKE"], [146, `${c(P, "MAYA")} TELL`], [148, c(G, "THE TRUTH?")]];
 const CH = CHS.map(([k, h]) => [O + k, h]);
-const VCH = [[0, "“SHE BEGGED"], [2, "TO BE MY PARTNER."], [6, "I DID"], [8, `${c(R, "ALL THE WORK.")}”`]];
+const VCH = [[0, `“SEE? ${c(R, "EVEN HER")}`], [2, c(R, "BEST FRIEND SAYS IT.")], [7, "I DID"], [9, `${c(R, "ALL THE WORK.")}”`]];
 const capBox = (html, k, low, label = "") => `<div style="position:absolute;left:${low ? 70 : 90}px;right:${low ? 70 : 90}px;top:${low ? 850 : 800}px;text-align:center;transform:scale(${0.75 + 0.25 * outBack(k)})">${label}<span style="color:#fff;font:800 ${low ? 54 : 62}px/1.1 Arc;-webkit-text-stroke:${low ? 11 : 12}px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000">${html}</span></div>`;
 const capHtml = (t, name) => { if (t < TW[0] - 0.03 || t > VEND + 0.3) return "";
-  if (t >= VL.start - 0.05 && t < shot("boos")) { let cv = null; for (const x of VCH) if (t >= VL.words[x[0]].start - 0.03) cv = x; if (!cv) cv = VCH[0];
+  if (t >= VL.start - 0.05 && t < shot("quit")) { let cv = null; for (const x of VCH) if (t >= VL.words[x[0]].start - 0.03) cv = x; if (!cv) cv = VCH[0];
     return capBox(cv[1], clamp((t - VL.words[cv[0]].start + 0.03) / 0.12), false, `<div style="margin-bottom:8px"><span style="background:#c0392b;color:#fff;font:800 30px Arc;padding:4px 16px;border-radius:10px">TYLER</span></div>`); }
   let ch = null; for (const x of CH) if (t >= TW[x[0]] - 0.03) ch = x; if (!ch) return "";
   return capBox(ch[1], clamp((t - TW[ch[0]] + 0.03) / 0.12), LOW[name]); };
@@ -509,8 +493,8 @@ const vidApp = (t) => `<div style="position:absolute;inset:0;background:#0d0d10;
     <div style="padding:14px 16px;color:#fff;font:800 26px/1.25 Arc">science fair meltdown 💀💀</div>
     <div style="margin:4px 16px;padding:10px 12px;background:#1d1d24;border-radius:12px;color:#ddd;font:700 19px Arc;opacity:${clamp((t - S(58)) * 4)}">“she's so jealous lol” 😭</div>
     <div style="margin:8px 16px;padding:10px 12px;background:#1d1d24;border-radius:12px;color:#ddd;font:700 19px Arc;opacity:${clamp((t - S(60)) * 4)}">“not the screaming 💀”</div></div>`;
-const tylerChat = (t) => { const k = clamp((t - S(139) + 0.1) / 0.2);
-  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("T", "#c0392b", "tyler")}<div style="padding:6px 12px">${stamp("Friday 6:12 PM")}${bub("🏆🏆", false)}${bub("thanks for carrying me, partner 🤝😂", false, k)}</div></div>`; };
+const tylerChat = (t) => { const k = clamp((t - S(129) + 0.1) / 0.2);
+  return `<div style="position:absolute;inset:0;background:#fff">${chatHead("T", "#c0392b", "tyler")}<div style="padding:6px 12px">${stamp("Friday 6:12 PM")}${bub("🏆🚌", false)}${bub("state looks fun. wish you were here lol 😂✌️", false, k)}</div></div>`; };
 const paperCard = (inner, k, rot = -3, top = 170, w = 360) => `<div style="position:absolute;left:0;right:0;top:${top}px;text-align:center"><div style="display:inline-block;width:${w}px;background:#fffdf6;border-radius:12px;padding:20px 18px;box-shadow:0 16px 36px rgba(0,0,0,.5);transform:rotate(${rot}deg) scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}">${inner}</div></div>`;
 // your notebook: every page torn out (stubs along the spiral)
 const tornCv = document.createElement("canvas"); tornCv.width = 520; tornCv.height = 380; { const g = tornCv.getContext("2d");
@@ -533,37 +517,30 @@ window.renderAt = (t) => {
   let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,${name === "poll" ? 0.3 : 0.4}) 100%)"></div>`;
   if (name === "poll") { const a = t > TW[3] - 0.03;
     h += `<div style="position:absolute;left:0;right:0;top:150px;text-align:center"><span style="background:#111;color:#fff;font:800 34px Arc;letter-spacing:4px;padding:10px 22px;border-radius:10px">PREVIOUSLY</span></div>`;
-    h += `<div style="position:absolute;left:64px;right:64px;top:250px"><div style="text-align:center;color:#fff;font:800 38px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:6px">THE SCIENCE FAIR · PART 1</div>${pick("A", "GRAB THE MIC AND EXPOSE HIM", "#2bb673", a, 1)}${pick("B", "REPORT IT TO THE PRINCIPAL", "#e6402e", false, 1)}</div>`; }
-  if (name === "cable" && lt > 0.3) h += tag("UNPLUGGED", lt - 0.3, "#ffd23f", "#111", 170, 46);
-  if (name === "notebook") { const k = clamp(lt / 0.2), open = t > S(38) - 0.08;
-    h += `<div style="position:absolute;left:0;right:0;top:250px;text-align:center;transform:scale(${0.75 + 0.25 * outBack(k)});opacity:${clamp(k * 3)}">${open ? `<img src="${TORN_URL}" style="width:560px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6)">` : `<div style="display:inline-block;width:300px;height:380px;background:#2f8f6a;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.6);position:relative"><div style="position:absolute;left:30px;right:30px;top:60px;background:#fff;border-radius:8px;padding:14px 0;font:800 34px/1.2 Arc;color:#111">CHEM<br>NOTES</div><div style="position:absolute;left:0;right:0;top:250px;font:800 30px Arc;color:#fff">PRIYA</div></div>`}</div>`;
-    if (t > S(40) - 0.05) h += tag("TORN OUT.", t - S(40) + 0.05, "#e6402e", "#fff", 140, 56); }
-  if (name === "tylersays" && t > VL.end - 0.15) h += tag("LIAR.", t - VL.end + 0.15, "#e6402e", "#fff", 170, 60);
-  if (name === "boos" && lt > 0.2) h += tag("👎 BOOOO 👎", lt - 0.2, "#e6402e", "#fff", 140, 46);
-  if (name === "lunch") { h += tag("BY LUNCH", lt, "#1b1f3a", "#fff", 120, 40); h += phoneFrame(vidApp(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3))); }
-  if (name === "maya" && t > S(67) - 0.08) { const k = clamp((t - S(67) + 0.08) / 0.22), ky = clamp((t - S(69) + 0.05) / 0.2);
-    h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center"><div style="display:inline-block;width:420px;background:#fff;border-radius:22px;padding:16px 18px;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}"><div style="font:800 22px Arc;color:#888">🔁 maya reposted</div><div style="display:flex;gap:14px;align-items:center;margin-top:10px"><img src="${VID_URL}" style="width:110px;border-radius:10px"><div style="font:800 22px/1.25 Arc;color:#111">science fair meltdown 💀💀</div></div><div style="font:800 44px Arc;color:#111;margin-top:10px;opacity:${clamp(ky * 3)}">yikes 😬</div></div></div>`; }
-  if (name === "judgesays" && t > S(74) - 0.08) h += paperCard(`<div style="font:800 46px/1.15 Arc;color:#1d3f9a">REGIONALS</div><div style="font:800 40px Arc;color:#222;margin-top:12px">FRIDAY</div><div style="display:inline-block;font:800 34px Arc;color:#fff;background:#c0392b;padding:6px 16px;border-radius:12px;margin-top:12px;opacity:${clamp((t - S(76) + 0.05) * 5)}">LIVE QUESTIONS</div>`, clamp((t - S(74) + 0.08) / 0.25), 3, 160);
-  if (name === "regionals") { h += tag("FRIDAY · REGIONALS", lt, "#7a1f3a", "#ffe9b0", 120, 40);
-    if (t > S(102) - 0.1) { const k = clamp((t - S(102) + 0.1) / 0.25); h += `<div style="position:absolute;left:80px;right:80px;top:200px;background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 14px 34px rgba(0,0,0,.45);transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}"><div style="font:800 22px Arc;color:#c0392b">Q1 · TYLER</div><div style="font:800 40px/1.2 Arc;color:#111;margin-top:6px">Why are noble gases so stable?</div></div>`; } }
-  if (name === "freezes" && t > S(109) - 0.05) h += tag("FROZE.", t - S(109) + 0.05, "#e6402e", "#fff", 170, 60);
-  if (name === "answer") { if (t > S(113) - 0.08) { const k = clamp((t - S(113) + 0.08) / 0.25); h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center"><span style="display:inline-block;background:#2bb673;color:#fff;font:800 48px Arc;padding:14px 28px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.4);transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}">FULL OUTER SHELL ✓</span></div>`; }
-    [[116, "Q2"], [117, "Q3"], [118, "Q4"]].forEach(([w, q], j) => { if (t > S(w) - 0.05) { const k = clamp((t - S(w) + 0.05) / 0.2); h += `<div style="position:absolute;left:${150 + j * 150}px;top:290px;background:#fff;color:#2bb673;font:800 36px Arc;padding:8px 16px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.35);transform:scale(${0.6 + 0.4 * outBack(k)})">${q} ✓</div>`; } }); }
-  if (name === "state" && t > S(131) - 0.08) { const k = clamp((t - S(131) + 0.08) / 0.25), f = t > S(132) - 0.05;
-    h += paperCard(`<div style="font:800 26px Arc;color:#7a1f3a;letter-spacing:2px">STATE FINALS</div><div style="font:800 ${f ? 72 : 56}px/1.1 Arc;color:${f ? "#c0392b" : "#111"};margin-top:8px">TYLER</div><div style="font:800 26px Arc;color:#888">&amp; priya</div>`, k, -2, 160, 340); }
-  // the Unspool beat: the phone over your notes page, unspool.cc in a lime chip, "take a picture → reels + quizzes"
-  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(89) - 0.05 && t < SE(89) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(89) + 0.05) / 0.6) * Math.PI) : 1;
+    h += `<div style="position:absolute;left:64px;right:64px;top:250px"><div style="text-align:center;color:#fff;font:800 38px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill;margin-bottom:6px">THE SCIENCE FAIR · PART 2</div>${pick("A", "QUIT THE TEAM", "#2bb673", a, 1)}${pick("B", "SHOW THE JUDGES YOUR PHOTOS", "#e6402e", a, 1)}</div>`; }
+  if (name === "photos" && lt > 0.6) { const k = clamp((lt - 0.6) / 0.25); h += `<div style="position:absolute;left:0;right:0;top:170px;text-align:center;transform:scale(${0.6 + 0.4 * outBack(k)});opacity:${clamp(k * 3)}"><div style="display:inline-flex;gap:10px;background:#fff;padding:12px;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.45)">${[0, 1, 2].map((i) => `<div style="width:130px;text-align:center"><img src="${NOTES_URL}" style="width:130px;border-radius:6px;transform:rotate(${(i - 1) * 2}deg)"><div style="font:800 15px Arc;color:#555;margin-top:4px">Oct ${3 + i * 7} · your notes</div></div>`).join("")}</div></div>`; }
+  if (name === "barely" && t > S(11) - 0.05) h += tag("“PHOTOS CAN BE FAKED.”", t - S(11) + 0.05, "#e6402e", "#fff", 150, 42);
+  if (name === "maya") h += tag("MAYA · YOUR BEST FRIEND", lt, "#f0b429", "#111", 130, 38);
+  if (name === "says" && t > S(30) - 0.05) h += tag("“SHE COPIED HIM.”", t - S(30) + 0.05, "#e6402e", "#fff", 150, 46);
+  if (name === "quit") h += tag("YOU QUIT THE TEAM", lt, "#1b1f3a", "#fff", 130, 42);
+  if (name === "partner") { if (t > S(44) - 0.05) h += tag("NEW PARTNER: MAYA 🤝", t - S(44) + 0.05, "#e6402e", "#fff", 130, 40);
+    [[46, "YOUR PROJECT"], [48, "YOUR SPOT AT STATE"], [52, "YOUR BEST FRIEND"]].forEach(([w, s], j) => { if (t > S(w) - 0.05) h += tag(`❌ ${s}`, t - S(w) + 0.05, "#fff", "#c0392b", 205 + j * 66, 34); });
+    if (t > S(55) - 0.05) h += tag("→ ALL TYLER'S", t - S(55) + 0.05, "#c0392b", "#fff", 405, 40); }
+  if (name === "detention") { h += tag("DETENTION · 1 WEEK", lt, "#e6402e", "#fff", 130, 44); if (t > S(67) - 0.05) h += tag("FOR “FALSE ACCUSATIONS”", t - S(67) + 0.05, "#111", "#fff", 200, 34); }
+  if (name === "hundred" && t > S(106) - 0.05) { const k = clamp((t - S(106) + 0.05) / 0.25); h += paperCard(`<div style="font:800 26px Arc;color:#667">CHEMISTRY FINAL</div><div style="font:800 96px/1.1 Arc;color:#2bb673">100</div><div style="font:800 30px Arc;color:#1d3f9a">/ 100 ✓</div>`, k, -2, 140, 280);
+    if (t > S(110) - 0.05) h += tag("TYLER: 58 / 100", t - S(110) + 0.05, "#e6402e", "#fff", 520, 40); }
+  if (name === "keeps") { if (t > S(116) - 0.05) h += tag("STATE: TYLER (AGAIN)", t - S(116) + 0.05, "#e6402e", "#fff", 130, 40); if (t > S(119) - 0.05) h += tag("“HE HAS A TEAM. YOU QUIT.”", t - S(119) + 0.05, "#111", "#fff", 200, 34); }
+  if (name === "snap") { const a = clamp(lt / 0.2), pop = 0.85 + 0.15 * outBack(clamp(lt / 0.3)), lg = t >= S(97) - 0.05 && t < SE(97) + 0.2 ? 1 + 0.1 * Math.sin(clamp((t - S(97) + 0.05) / 0.6) * Math.PI) : 1;
     h += `<div style="position:absolute;left:0;right:0;top:92px;text-align:center;opacity:${a}"><span style="display:inline-block;transform:scale(${lg});background:#b6f24a;color:#08110e;font:800 46px Arc;padding:4px 26px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45)">unspool.cc</span></div>
       <div style="position:absolute;left:0;right:0;top:166px;text-align:center;opacity:${a};color:#fff;font:800 32px Arc;-webkit-text-stroke:6px #000;paint-order:stroke fill">take a picture → reels + quizzes</div>`;
     h += phoneFrame("", a, pop); }
   if (name === "texts") h += phoneFrame(tylerChat(t), clamp(lt / 0.15), 0.85 + 0.15 * outBack(clamp(lt / 0.3)));
   if (name === "choice") {
-    h += `<div style="position:absolute;left:66px;right:66px;top:180px">${card("A", "QUIT THE TEAM", "#2bb673", clamp((t - S(146) + 0.1) / 0.25))}${card("B", "SHOW THE JUDGES YOUR PHOTOS", "#e6402e", clamp((t - S(150) + 0.1) / 0.25))}</div>`;
-    if (t > S(154) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:500px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(154) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
+    h += `<div style="position:absolute;left:66px;right:66px;top:180px">${card("A", "CRASH STATE WITH YOUR PHOTOS", "#2bb673", clamp((t - S(139) + 0.1) / 0.25))}${card("B", "MAKE MAYA TELL THE TRUTH", "#e6402e", clamp((t - S(145) + 0.1) / 0.25))}</div>`;
+    if (t > S(149) + 0.2) h += `<div style="position:absolute;left:0;right:0;top:500px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;transform:scale(${0.7 + 0.3 * outBack((t - S(149) - 0.2) / 0.25)})">COMMENT <span style="color:#3df07a">A</span> OR <span style="color:#ff5a4a">B</span> 👇</div>`; }
   h += capHtml(t, name);
-  if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 3</div>`;
+  if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 46px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 4</div>`;
   ov.innerHTML = h;
   if (name === "snap") { const cv = phoneTex.userData.c; cv.style.cssText = "width:100%;height:100%;display:block"; document.getElementById("ph").appendChild(cv); }
 };
 window.renderAt(0); setTimeout(() => (window.ready = true), 80);
-</script></body></html>

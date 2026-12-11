@@ -1,7 +1,7 @@
 # The Science Fair · Part 2 voice (path A, grab the mic). Three ElevenLabs takes, each made once by gen-take.py (rule 6):
-#   voice-take-open.mp3    the narrator (Teke), "You guys chose: grab the mic."  (the owner's 2026-12-09 opener rule)
+#   voice-take-open.mp3    the narrator (Teke), "You guys chose: do both."  (the owner's 2026-12-09 opener rule)
 #   voice-take.mp3         the narrator (Teke), the whole story, one take
-#   voice-take-tyler.mp3   Tyler (Liam, his voice in Part 1), "She begged to be my partner. I did all the work."
+#   voice-take-tyler.mp3   Tyler (Liam, his voice in Part 1), "See? Even her best friend says it. I did all the work."
 # The opener goes first (level-matched to the story take), then the story take as read. Only the long pauses are shortened
 # (cut inside silence, 10 ms fades), everything is sped up TEMPO x with rubberband (pitch kept, at most 1.15x), and a gap is
 # opened after "Then Tyler plugs the mic back in." for Tyler's take, played at its own speed. No word is moved or rebuilt.
@@ -12,9 +12,8 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 44100
 TEMPO, MAXP, LEAD, SIL = 1.15, 0.20, 0.10, -33
 JAKE_PRE, JAKE_POST = 0.22, 0.26          # silence around Tyler's line
-BEAT = {"So you": 0.28, "Dead.": 0.22, "The whole": 0.26, "The judge": 0.24, "Every page...": 0.30, "torn out.": 0.30, "Then Tyler": 0.30, "At you.": 0.22,
-        "By lunch,": 0.34, "Even Maya,": 0.28, "But the": 0.38, "And every": 0.36, "So Friday,": 0.34, "He freezes.": 0.26, "Then every": 0.24,
-        "And the": 0.30, "Both.": 0.26, "Tyler's name": 0.20, "Then Tyler": 0.32, "Do you": 0.40}   # pause kept before these
+BEAT = {"But the": 0.18, "\"Photos can": 0.20, "Then Maya,": 0.30, "And says": 0.22, "So you": 0.30, "And the": 0.26, "Your project,": 0.24, "All his.": 0.22, "And the": 0.26,
+        "Then the": 0.34, "So every": 0.36, "Friday, you": 0.34, "Tyler gets": 0.24, "But the": 0.36, "\"He has": 0.22, "Then Tyler": 0.34, "Do you": 0.40}   # pause kept before these
 def load(mp3):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, "<f4").copy()
@@ -31,7 +30,7 @@ st = load(os.path.join(HERE, "voice-take.mp3")); sw = json.load(open(os.path.joi
 OPEN_GAIN_DB = 20 * np.log10(vrms(st) / vrms(op)); op = op * 10 ** (OPEN_GAIN_DB / 20)
 op = op[:int((ow[-1]["end"] + 0.15) * SR)].copy()
 fade0 = int(0.01 * SR); op[-fade0:] *= np.linspace(1, 0, fade0)
-JOIN = 0.40                               # silence at the join; the pause rule below trims it to the "So you" beat
+JOIN = 0.30                               # silence at the join; the pause rule below trims it to the "So you" beat
 a = np.concatenate([op, np.zeros(int(JOIN * SR)), st])
 off = len(op) / SR + JOIN
 words = [dict(w) for w in ow] + [dict(w, start=w["start"] + off, end=w["end"] + off) for w in sw]
@@ -65,7 +64,7 @@ parts.append(seg)
 fast = rubber(np.concatenate(parts), TEMPO)
 tf = lambda x: (x - sum(d for at, d in removed if at <= x)) / TEMPO   # take time -> time in `fast`
 # the gap for Tyler: in the silence between "back in." and "The gym boos."
-k_it = NO + 48; assert words[k_it]["text"] == "in." and words[k_it + 1]["text"] == "The", words[k_it]
+k_it = NO + 31; assert words[k_it]["text"] == "him." and words[k_it + 1]["text"] == "So", words[k_it]
 split = (tf(words[k_it]["end"]) + tf(words[k_it + 1]["start"])) / 2; si = int(split * SR)
 jk = load(os.path.join(HERE, "voice-take-tyler.mp3")); jw = json.load(open(os.path.join(HERE, "words-take-tyler.json")))["words"]
 jk = jk[:int((jw[-1]["end"] + 0.12) * SR)].copy(); jk[-fade:] *= np.linspace(1, 0, fade)

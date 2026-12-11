@@ -155,7 +155,7 @@ const TOP = 0.16;
 // the phone the notes become on the one frame
 const PH_W = 2.4, PH_H = PH_W * 740 / 360, TILT = 1.0, PS = 1.25;
 const PHONE = new THREE.Group(); sc.add(PHONE); PHONE.rotation.x = TILT; PHONE.scale.setScalar(PS);
-PHONE.position.set(-1.2, PS * (PH_H / 2 + 0.11) * Math.sin(TILT), 2.2 - PS * (PH_H / 2) * Math.cos(TILT));
+PHONE.position.set(-0.7, PS * (PH_H / 2 + 0.11) * Math.sin(TILT), 2.2 - PS * (PH_H / 2) * Math.cos(TILT));
 box(PH_W + 0.16, 0.14, PH_H + 0.22, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0.07, 0, PHONE);
 const SW = 360, SH = 740;
 const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
@@ -186,7 +186,7 @@ const splatTex = canvasTex(512, 512, (g) => { g.fillStyle = "#d72a20"; g.beginPa
 const splat = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: splatTex, transparent: true, roughness: 0.3, depthWrite: false })); splat.rotation.x = -Math.PI / 2; sc.add(splat);
 const DROPS = Array.from({ length: 16 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.07 + (i % 3) * 0.035, 8, 6), M("#d72a20", { roughness: 0.3 })); sc.add(m);
   const a = i * 2.39996, s = 2.0 + (i % 5) * 0.5; return { m, vx: Math.cos(a) * s, vz: Math.sin(a) * s * 0.8, vy: 3.2 + (i % 4) * 1.0 }; });
-const winGlow = new THREE.PointLight("#b6f24a", 0, 8, 1.4); winGlow.position.set(-1.2, 3.0, 4.0); sc.add(winGlow);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 8, 1.4); winGlow.position.set(-0.7, 3.0, 4.0); sc.add(winGlow);
 const VP = { y: 236, h: 754 };
 const cam = new THREE.PerspectiveCamera(42, 720 / VP.h, 0.1, 100); cam.position.set(2.2, 4.6, 11.5); cam.lookAt(-1.4, 2.6, 0);
 const H0 = HAND.y - TR - TOP;

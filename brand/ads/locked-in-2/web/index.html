@@ -1,0 +1,369 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Locked In 2" (locked-in-2): the pause-it-on-the-frame challenge again (a common format), new scene, our own words, look and cast.
+// Top: the challenge line, a meter whose pointer slides left to right and back, and a status pill. Middle: a low-poly classroom
+// where a teacher (our own: bun, glasses, red cardigan) hands out a POP QUIZ and walks down the rows toward you (the further
+// right the pointer, the closer she is). Band: "snap your notes or upload a PDF → reels + quizzes at unspool.cc" on every
+// frame. Bottom: your phone under the desk, a different made-up reel every frame. On exactly ONE frame (WIN, on the word
+// "ready") the pointer is in the lime zone, the pill says "LOCKED IN ✓ quiz-ready", your hand is up with "mitochondria!", your
+// quiz says A+ and the phone shows an Unspool reel + quiz of the same chapter. Nothing fades or freezes: a seamless loop.
+import * as THREE from "./three/three.module.js";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS);
+const WIN = Math.round(window.TL.words.find((w) => w.text === "ready").start * FPS);   // the one frame
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setScissorTest(true);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { c, g }; return t; };
+
+// ---------------- our low-poly cast (the same kit as brand/ads/the-text-part-5/web) ----------------
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  if (kind.startsWith("look")) { const lk = parseFloat(kind.slice(4)); eye(90, 120, { open: 0.82, look: lk }); eye(166, 120, { open: 0.82, look: lk }); brow(90, 90, -5); brow(166, 90, 5); mouth(); return; }
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+const hood = (P, c) => { box(1.12, 0.42, 0.5, M(c), 0, 2.42, -0.36, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), -0.2, 1.95, 0.34, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), 0.2, 1.95, 0.34, P.g); };
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+
+// ---------------- layout (px, from the top) ----------------
+const CL = { y: 318, h: 400 }, BAND = { y: 718, h: 100 }, PV = { y: 818, h: 462 };
+const ZA = 0.6125, ZB = 0.6475;   // the lime "locked in" zone on the meter (narrow: the pointer slides through it)
+
+// ---------------- the plan: a state per frame, seeded so every render is identical ----------------
+let seed = 20261211;
+const rand = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const U = (a, b) => a + (b - a) * rand();
+const CAPS = {
+  back: ["she's handing out a pop quiz…", "row 1 got theirs 😬", "she's still at the front row", "papers going round…", "unspool would've quizzed you first"],
+  turn: ["she's coming down your row", "wait… what chapter??", "2 desks away 😬", "you never snapped your notes…"],
+  caught: [["quiz on your desk 💀", "phone. away."], ["should've made a quiz on unspool", "page 4 is on it."], ["blank on question 1", "pencils down in 10."],
+           ["the whole class turned around", "something funny?"], ["she saw the reel 💀", "is that chapter 4?"], ["no notes. no reels. no clue.", "good luck."]],
+};
+const REELS_N = 12, PLAN = [];
+// The pointer SLIDES left to right and back (a constant-speed bounce, 5 round trips per loop, so frame 191 runs into frame 0).
+// It moves about 0.049 of the meter per frame and the lime zone is 0.035 wide, so each pass puts at most one frame in the zone.
+// The phase puts frame WIN in the middle of the zone on a rightward pass; on every other pass the one frame that would land in
+// the zone is nudged to the nearer edge (at most ~0.02 of the meter), so the pointer is in the zone on exactly ONE frame.
+{ const LO = 0.03, HI = 0.97, TRIPS = 6, P = NF / TRIPS, MID = (ZA + ZB) / 2;
+  const tri = (s) => { const q = ((s % 1) + 1) % 1; return 1 - Math.abs(2 * q - 1); };
+  const f0 = WIN - P * ((MID - LO) / (HI - LO)) / 2;           // tri rises 0 -> 1 over half a trip
+  const pos = (f) => LO + (HI - LO) * tri((f - f0) / P);
+  const BA = ZA - 0.005, BB = ZB + 0.005;
+  for (let f = 0; f < NF; f++) {
+    let p = pos(f);
+    if (f !== WIN && p >= BA && p <= BB) p = p - BA < BB - p ? BA - 0.003 : BB + 0.003;
+    const st = f === WIN ? "win" : p < 0.43 ? "back" : p < ZA ? "turn" : "caught";
+    PLAN[f] = { st, p };
+  }
+  // a caption per stretch: a new one each time the state changes (never the same one twice in a row for a state)
+  const last = {}; let c = 0;
+  for (let f = 0; f < NF; f++) { const S = PLAN[f].st; if (S === "win") continue;
+    if (f === 0 || PLAN[f - 1].st !== S) { do c = Math.floor(rand() * CAPS[S].length); while (c === last[S] && CAPS[S].length > 1); last[S] = c; }
+    PLAN[f].cap = last[S]; }
+  // the near misses either side of the one frame
+  PLAN[WIN - 1].near = "1 frame early 😩";
+  Object.assign(PLAN[WIN + 1], { near: "1 frame late 💀", bubble: "pencils down." });
+  // a different reel on every frame (and across the loop point)
+  let prev = -1; for (let i = 0; i < NF; i++) { let k; do k = Math.floor(rand() * REELS_N); while (k === prev || (i === NF - 1 && k === PLAN[0].reel)); PLAN[i].reel = prev = k; }
+  for (let i = 0; i < NF; i++) if (i !== WIN && PLAN[i].p >= BA && PLAN[i].p <= BB) throw new Error("pointer in the zone off the win frame");
+  if (PLAN[WIN].p < ZA || PLAN[WIN].p > ZB) throw new Error("win frame is not in the zone");
+}
+window.PLAN = PLAN;
+
+// ---------------- the classroom ----------------
+const cls = new THREE.Scene(); cls.background = new THREE.Color("#e9e1cc");
+cls.add(new THREE.HemisphereLight("#ffffff", "#b08a6a", 1.45));
+{ const d = new THREE.DirectionalLight("#ffe9c8", 2.1); d.position.set(6, 10, 8); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); cls.add(d); }
+box(40, 0.1, 40, M("#b98a5e"), 0, -0.05, 0, cls);
+box(40, 14, 0.2, M("#ece4cf"), 0, 7, -6.1, cls);
+box(0.2, 14, 40, M("#e3dac2"), -8, 7, 0, cls);
+for (const z of [-3, 1.5]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 3.2), new THREE.MeshBasicMaterial({ color: "#bfe6ff" })); w.position.set(-7.88, 5.0, z); w.rotation.y = Math.PI / 2; cls.add(w);
+  box(0.12, 3.4, 0.14, M("#ffffff"), -7.86, 5.0, z, cls); box(0.12, 0.14, 3.2, M("#ffffff"), -7.86, 5.0, z, cls); }
+// the board: POP QUIZ, ch. 4 the cell; the answer only on the one frame
+const drawBoardTex = (solved) => canvasTex(1024, 400, (g) => { g.fillStyle = "#24493a"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "rgba(255,255,255,.05)"; for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(200 + i * 140, 120 + (i % 3) * 90, 120, 40, 0.2, 0, 7); g.fill(); }
+  g.textAlign = "left"; g.fillStyle = "#ffe14a"; g.font = "800 132px Arc"; g.fillText("POP QUIZ", 90, 160);
+  g.fillStyle = "#f4f4ea"; g.font = "800 64px Arc"; g.fillText("ch. 4 · the cell", 90, 262);
+  if (solved) { g.fillStyle = "#c9f26a"; g.fillText("ATP = mitochondria ✓", 90, 356); } else { g.fillStyle = "rgba(244,244,234,.7)"; g.font = "800 50px Arc"; g.fillText("phones away 📵", 90, 350); } });
+const BOARD_Q = drawBoardTex(false), BOARD_A = drawBoardTex(true);
+const boardMesh = new THREE.Mesh(new THREE.PlaneGeometry(8, 3.125), new THREE.MeshBasicMaterial({ map: BOARD_Q })); boardMesh.position.set(1.0, 4.5, -5.93); cls.add(boardMesh);
+box(8.4, 3.5, 0.06, M("#8a6a3a"), 1.0, 4.5, -6.0, cls); box(8.2, 0.12, 0.3, M("#8a6a3a"), 1.0, 2.9, -5.85, cls);
+box(0.3, 0.06, 0.06, M("#ffffff"), 2.2, 3.0, -5.8, cls);   // chalk
+// a poster (true maths) and a clock
+{ const p = canvasTex(320, 400, (g) => { g.fillStyle = "#fff7e0"; g.fillRect(0, 0, 320, 400); g.fillStyle = "#e6402e"; g.font = "800 46px Arc"; g.textAlign = "center"; g.fillText("the cell", 160, 80);
+    g.fillStyle = "#cfe9a8"; g.strokeStyle = "#2f8a3a"; g.lineWidth = 8; g.beginPath(); g.ellipse(160, 240, 130, 110, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#8e5bd6"; g.beginPath(); g.arc(160, 230, 40, 0, 7); g.fill();
+    g.fillStyle = "#ff8a3d"; for (const [x, y] of [[90, 290], [230, 200], [220, 300]]) { g.beginPath(); g.ellipse(x, y, 30, 15, 0.4, 0, 7); g.fill(); } g.fillStyle = "#2a2a2a"; g.font = "800 24px Arc"; g.fillText("nucleus", 160, 380); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.0), new THREE.MeshBasicMaterial({ map: p })); m.position.set(6.0, 4.6, -5.98); cls.add(m); }
+{ const c = canvasTex(256, 256, (g) => { g.fillStyle = "#e6402e"; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.fill(); g.strokeStyle = "#222"; g.lineWidth = 10; g.lineCap = "round"; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 50); g.moveTo(128, 128); g.lineTo(184, 150); g.stroke(); });
+  const m = new THREE.Mesh(new THREE.CircleGeometry(0.55, 32), new THREE.MeshBasicMaterial({ map: c })); m.position.set(-5.4, 7.1, -5.98); cls.add(m); }
+box(3.0, 1.4, 1.4, M("#7a5232"), 5.0, 0.7, -4.2, cls); box(1.0, 0.1, 0.8, M("#ffffff"), 4.6, 1.45, -4.1, cls);   // teacher's desk + papers
+const quizTex = (grade) => canvasTex(256, 192, (g) => { g.fillStyle = "#fbfaf4"; g.fillRect(0, 0, 256, 192); g.fillStyle = "#222"; g.font = "800 26px Arc"; g.fillText("POP QUIZ", 14, 34); g.fillStyle = "rgba(0,0,0,.35)"; for (let i = 0; i < 5; i++) g.fillRect(14, 60 + i * 24, 150 + (i % 2) * 40, 5);
+  if (grade) { g.strokeStyle = "#e6402e"; g.lineWidth = 6; g.beginPath(); g.arc(200, 120, 44, 0, 7); g.stroke(); g.fillStyle = "#e6402e"; g.font = "800 46px Arc"; g.textAlign = "center"; g.fillText("A+", 200, 137); } });
+const QUIZ_BLANK = quizTex(false), QUIZ_A = quizTex(true);
+const desk = (x, z) => { box(1.9, 0.12, 1.2, M("#c8a070"), x, 1.45, z, cls); for (const sx of [-0.8, 0.8]) for (const sz of [-0.5, 0.5]) box(0.08, 1.4, 0.08, M("#555"), x + sx, 0.7, z + sz, cls);
+  box(1.2, 0.1, 1.0, M("#3a6ea5"), x, 0.9, z + 1.1, cls); box(1.2, 1.1, 0.1, M("#3a6ea5"), x, 1.5, z + 1.62, cls); box(0.9, 0.04, 0.6, M("#ffffff"), x, 1.53, z, cls); };
+const MYQUIZ = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.71), new THREE.MeshBasicMaterial({ map: QUIZ_BLANK })); MYQUIZ.rotation.x = -Math.PI / 2; MYQUIZ.rotation.z = Math.PI; MYQUIZ.position.set(2.6, 1.56, 1.4); cls.add(MYQUIZ);
+const YOU = blocky({ shirt: "#2f6fd6", pants: "#2a2f3a", hair: "#4a2c1a", style: "short" }); hood(YOU, "#2a62c0");
+const TEACH = blocky({ shirt: "#d63a3a", pants: "#2e2e3e", hair: "#3a2418", style: "bun", glasses: true, skin: "#a86a48", scale: 1.12 }); box(0.5, 0.5, 0.04, M("#f4efe2"), 0, 1.8, 0.36, TEACH.g);
+const STACK = box(0.62, 0.22, 0.8, M("#fbfaf4"), 0, -1.18, 0.25, TEACH.arms[1]);   // the stack of quizzes
+const backHair = (P, c) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.6, 32, 16, Math.PI, Math.PI, 0, Math.PI * 0.6), M(c, { roughness: 0.7 })); m.scale.set(0.92 * 1.06, 1.04, 0.95 * 1.06); m.position.y = 0.45; P.head.add(m); };
+backHair(YOU, "#4a2c1a"); backHair(TEACH, "#3a2418");
+const ex1 = blocky({ shirt: "#f0b429", hair: "#2a1a12", style: "curly", skin: "#8d5a3b" });
+const ex2 = blocky({ shirt: "#8e5bd6", hair: "#d8b26a", style: "bun" });
+const ex3 = blocky({ shirt: "#2bb6a3", hair: "#1a1a1a", style: "short", skin: "#c58c62" });
+backHair(ex1, "#2a1a12"); backHair(ex2, "#d8b26a"); backHair(ex3, "#1a1a1a");
+const SEATS = [[YOU, 2.6, 1.4], [ex1, -2.2, 1.4], [ex2, -2.6, -2.2], [ex3, 5.2, -1.4]];
+for (const [P, x, z] of SEATS) { desk(x, z); sit(P, true); cls.add(P.g); P.g.position.x = x; P.g.position.z = z + 1.1; P.g.rotation.y = Math.PI; P.pose({ la: [-0.9, 0.12], ra: [-0.9, -0.12] }); }
+cls.add(TEACH.g); const TX = -3.9, TZ = -4.5; TEACH.g.position.set(TX, 0, TZ);
+const YP = new THREE.Vector3(2.6, 2.6, 2.5);   // your head-ish, for aiming at you
+const glow = new THREE.PointLight("#88aaff", 0, 3, 1.5); glow.position.set(2.6, 1.25, 2.0); cls.add(glow);
+const camC = new THREE.PerspectiveCamera(36, 720 / CL.h, 0.1, 200); camC.position.set(5.6, 4.4, 8.2); camC.lookAt(-0.6, 3.3, -4.0);
+
+// ---------------- under the desk: your phone, from your seat ----------------
+const pov = new THREE.Scene(); pov.background = new THREE.Color("#17131d");
+pov.add(new THREE.HemisphereLight("#c0c8e0", "#2a2030", 1.5));
+{ const d = new THREE.DirectionalLight("#fff2e0", 1.3); d.position.set(1, 2, 4); pov.add(d); }
+const camP = new THREE.PerspectiveCamera(54, 720 / PV.h, 0.05, 50); camP.position.set(0, 0, 0); camP.lookAt(0, 0, -1);
+const scrGlow = new THREE.PointLight("#ffffff", 1.2, 3, 1.4); scrGlow.position.set(0, 0, -1.6); pov.add(scrGlow);
+// your lap (jeans) behind the phone, the desk's underside along the top
+{ const denim = canvasTex(512, 512, (g) => { g.fillStyle = "#2c3a5e"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.08)"; g.fillRect((i * 73) % 512, (i * 157) % 512, 3, 1); }
+    g.strokeStyle = "rgba(0,0,0,.25)"; g.setLineDash([]); g.lineWidth = 14; g.beginPath(); g.moveTo(256, 0); g.lineTo(256, 512); g.stroke(); });
+  const lap = new THREE.Mesh(new THREE.PlaneGeometry(9, 5), new THREE.MeshStandardMaterial({ map: denim, roughness: 0.95 })); lap.position.set(0, -0.6, -3.4); lap.rotation.x = -0.5; pov.add(lap);
+  box(9, 0.5, 2.2, M("#8a6440"), 0, 1.55, -2.4, pov); box(9, 0.12, 0.2, M("#5a3f26"), 0, 1.28, -1.35, pov);
+  box(0.12, 3, 0.12, M("#555"), -2.3, 0.2, -2.6, pov); box(0.12, 3, 0.12, M("#555"), 2.3, 0.2, -2.6, pov); }
+const SCR_W = 0.86, SCR_H = SCR_W * 740 / 360;
+const phone = new THREE.Group(); pov.add(phone); phone.position.set(0, -0.05, -2.2);
+{ const bodyM = M("#16181f", { roughness: 0.35, metalness: 0.3 }); const b = new THREE.Mesh(new THREE.BoxGeometry(SCR_W + 0.08, SCR_H + 0.12, 0.08), bodyM); phone.add(b); }
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCR_W, SCR_H), new THREE.MeshBasicMaterial({ map: null })); screen.position.z = 0.045; phone.add(screen);
+// your hands: blue hoodie sleeves from the bottom corners, hands round the phone's sides
+const mSleeve = M("#2f6fd6", { roughness: 0.85 }), mCuff = M("#2a62c0", { roughness: 0.85 }), mSkin = M("#f1c9a0", { roughness: 0.6 });
+const limb = (g, a, b, r, mat) => { const d = b.clone().sub(a), m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, d.length() - 2 * r), 8, 16), mat);
+  m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.add(m); return m; };
+const hand = (s) => { const g = new THREE.Group(); pov.add(g); const ex = SCR_W / 2 + 0.04, z = -2.2;
+  limb(g, new THREE.Vector3(s * (ex + 0.2), -1.02, z + 0.04), new THREE.Vector3(s * 1.75, -2.5, z + 0.4), 0.22, mSleeve);      // sleeve, off the bottom corner
+  limb(g, new THREE.Vector3(s * (ex + 0.15), -0.9, z + 0.03), new THREE.Vector3(s * (ex + 0.24), -1.06, z + 0.05), 0.19, mCuff);
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), mSkin); palm.scale.set(0.85, 1.35, 0.85); palm.position.set(s * (ex + 0.1), -0.66, z); g.add(palm);
+  for (let i = 0; i < 4; i++) limb(g, new THREE.Vector3(s * (ex + 0.13), -0.42 - i * 0.095, z + 0.0), new THREE.Vector3(s * (ex - 0.005), -0.43 - i * 0.095, z + 0.075), 0.047, mSkin);   // fingers curled over the edge
+  limb(g, new THREE.Vector3(s * (ex + 0.12), -0.86, z + 0.05), new THREE.Vector3(s * (ex + 0.0), -0.76, z + 0.085), 0.055, mSkin);   // thumb on the bezel
+  return g; };
+const LH = hand(-1), RH = hand(1);
+
+// ---------------- the phone screens ----------------
+// twelve made-up reels (all drawn here), plus the Unspool reel + quiz for the one frame
+const SW = 360, SH = 740;
+const chrome = (g, handle, cap, likes) => { const gr = g.createLinearGradient(0, SH - 220, 0, SH); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,.55)"); g.fillStyle = gr; g.fillRect(0, SH - 220, SW, 220);
+  g.fillStyle = "rgba(255,255,255,.9)"; g.font = "800 20px Arc"; g.textAlign = "center"; g.fillText("Following   For You", SW / 2, 40); g.fillRect(SW / 2 + 20, 48, 64, 3);
+  g.textAlign = "left"; g.font = "800 22px Arc"; g.fillText(handle, 18, SH - 92); g.font = "700 20px Arc"; g.fillStyle = "rgba(255,255,255,.85)"; g.fillText(cap, 18, SH - 62);
+  for (const [i, n] of [[0, likes], [1, "4,812"], [2, "share"]]) { const y = 380 + i * 92; g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); if (i === 0) { g.moveTo(SW - 36, y + 12); g.bezierCurveTo(SW - 72, y - 12, SW - 50, y - 36, SW - 36, y - 18); g.bezierCurveTo(SW - 22, y - 36, SW, y - 12, SW - 36, y + 12); } else g.arc(SW - 36, y - 10, 20, 0, 7); g.fill();
+    g.font = "800 15px Arc"; g.textAlign = "center"; g.fillText(n, SW - 36, y + 34); g.textAlign = "left"; }
+  g.fillStyle = "rgba(255,255,255,.3)"; g.fillRect(0, SH - 6, SW, 6); g.fillStyle = "#fff"; g.fillRect(0, SH - 6, SW * (0.2 + 0.6 * rand()), 6); };
+const bg = (g, a, b) => { const gr = g.createLinearGradient(0, 0, 0, SH); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, SW, SH); };
+const R = [
+  (g) => { bg(g, "#ffd6a8", "#f4a96a"); g.fillStyle = "#c08850"; g.fillRect(70, 380, 220, 170); g.fillStyle = "#a87240"; g.fillRect(60, 370, 240, 30); g.fillStyle = "#f08a2a"; g.beginPath(); g.arc(180, 350, 70, 0, 7); g.fill();
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(180 + s * 60, 320); g.lineTo(180 + s * 40, 250); g.lineTo(180 + s * 15, 300); g.fill(); } g.fillStyle = "#222"; for (const s of [-1, 1]) { g.beginPath(); g.arc(180 + s * 26, 345, 9, 0, 7); g.fill(); } chrome(g, "@boxcat.tv", "he fits. somehow 😭", "988K"); },
+  (g) => { bg(g, "#c69bff", "#7a3cff"); g.fillStyle = "#59f0c8"; g.beginPath(); g.ellipse(180, 420, 130, 90, 0, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.ellipse(140, 390, 40, 18, -0.4, 0, 7); g.fill();
+    g.fillStyle = "#f1c9a0"; g.beginPath(); g.ellipse(210, 300, 26, 70, 0.3, 0, 7); g.fill(); chrome(g, "@goo.lab", "the poke at the end ✨", "2.1M"); },
+  (g) => { bg(g, "#7fd3ff", "#2f9a55"); g.fillStyle = "#9a9aa8"; g.beginPath(); g.moveTo(150, 260); g.lineTo(210, 260); g.lineTo(340, SH); g.lineTo(20, SH); g.fill(); g.fillStyle = "#ffd23f"; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(180, 300 + i * 70, 10 + i * 4, 0, 7); g.fill(); }
+    g.fillStyle = "#e6402e"; g.fillRect(160, 560, 40, 60); g.fillStyle = "#f1c9a0"; g.fillRect(165, 530, 30, 30); chrome(g, "@runnerz", "lvl 99, no hits", "640K"); },
+  (g) => { bg(g, "#ffe9b0", "#ffcf6a"); const L = [["#d9a05a", 28], ["#3a8a3a", 12], ["#e6402e", 14], ["#7a4020", 30], ["#ffd23f", 10], ["#7a4020", 30], ["#d9a05a", 34]]; let y = 560; for (const [c, h] of L) { g.fillStyle = c; g.beginPath(); g.roundRect(70, y - h, 220, h, 12); g.fill(); y -= h + 2; }
+    chrome(g, "@stackattack", "rate the stack /10", "1.4M"); },
+  (g) => { bg(g, "#bfe6ff", "#e8eef4"); g.fillStyle = "#8a8a96"; g.beginPath(); g.moveTo(0, 620); g.quadraticCurveTo(250, 620, 320, 420); g.lineTo(360, 420); g.lineTo(360, SH); g.lineTo(0, SH); g.fill();
+    g.strokeStyle = "#222"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.arc(240, 250, 18, 0, 7); g.moveTo(240, 270); g.lineTo(230, 330); g.moveTo(230, 300); g.lineTo(190, 280); g.moveTo(230, 300); g.lineTo(275, 270); g.moveTo(230, 330); g.lineTo(200, 365); g.moveTo(230, 330); g.lineTo(262, 362); g.stroke(); g.fillStyle = "#e6402e"; g.fillRect(185, 368, 90, 10); chrome(g, "@kickflipfails", "wait for it…", "3.3M"); },
+  (g) => { bg(g, "#2a8ad6", "#0a3a6a"); for (const [x, y, c] of [[110, 300, "#ffb02e"], [240, 420, "#ff5fa2"], [150, 520, "#ffe14a"]]) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, 46, 26, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 40, y); g.lineTo(x - 72, y - 22); g.lineTo(x - 72, y + 22); g.fill(); g.fillStyle = "#111"; g.beginPath(); g.arc(x + 24, y - 6, 5, 0, 7); g.fill(); }
+    g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 3; for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(60 + i * 37, 200 + (i * 53) % 300, 6 + (i % 3) * 3, 0, 7); g.stroke(); } chrome(g, "@tank.cam", "3am fish tank, no thoughts", "212K"); },
+  (g) => { bg(g, "#2a0f4a", "#ff3f8e"); g.fillStyle = "rgba(255,255,140,.25)"; for (const x of [80, 280]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x - 90, SH); g.lineTo(x + 90, SH); g.fill(); }
+    g.fillStyle = "#14081f"; for (const [x, s] of [[120, 1], [240, -1]]) { g.beginPath(); g.arc(x, 330, 28, 0, 7); g.fill(); g.fillRect(x - 24, 360, 48, 120); g.save(); g.translate(x, 380); g.rotate(s * -0.9); g.fillRect(-6, -90, 12, 90); g.restore(); g.fillRect(x - 22, 470, 16, 110); g.fillRect(x + 6, 470, 16, 110); } chrome(g, "@two.step.club", "learn it in 10 sec", "5.0M"); },
+  (g) => { bg(g, "#9be37a", "#4caf50"); g.fillStyle = "#c98a4a"; g.beginPath(); g.ellipse(180, 380, 110, 120, 0, 0, 7); g.fill(); g.fillStyle = "#8a5a2a"; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(180 + s * 105, 320, 34, 70, s * 0.3, 0, 7); g.fill(); }
+    g.fillStyle = "#111"; g.fillRect(100, 340, 70, 40); g.fillRect(190, 340, 70, 40); g.fillRect(160, 350, 40, 8); g.beginPath(); g.ellipse(180, 430, 26, 18, 0, 0, 7); g.fill(); chrome(g, "@dog.with.shades", "main character energy", "870K"); },
+  (g) => { bg(g, "#5ab85a", "#2f8a3a"); g.strokeStyle = "#fff"; g.lineWidth = 6; g.strokeRect(70, 150, 220, 120); for (let i = 0; i < 9; i++) { g.lineWidth = 1.5; g.beginPath(); g.moveTo(70 + i * 27, 150); g.lineTo(70 + i * 27, 270); g.stroke(); }
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(220, 220, 22, 0, 7); g.fill(); g.fillStyle = "#222"; g.beginPath(); g.arc(214, 214, 7, 0, 7); g.fill(); chrome(g, "@sundayleague", "no way that went in", "1.9M"); },
+  (g) => { bg(g, "#050816", "#1a0f3a"); g.fillStyle = "#fff"; for (let i = 0; i < 90; i++) g.fillRect((i * 97) % SW, (i * 211) % SH, 2, 2); g.fillStyle = "#e8a25a"; g.beginPath(); g.arc(180, 380, 90, 0, 7); g.fill();
+    g.strokeStyle = "#f4d6a8"; g.lineWidth = 8; g.beginPath(); g.ellipse(180, 380, 150, 32, -0.25, 0, 7); g.stroke(); chrome(g, "@space.facts.daily", "you are so small btw", "4.4M"); },
+  (g) => { bg(g, "#ffe0ef", "#ffd0e4"); const C = ["#ff8fb8", "#8fd0ff", "#b6f24a", "#ffd23f"]; for (let i = 0; i < 8; i++) { g.fillStyle = C[i % 4]; g.fillRect(70 + (i % 4) * 56, 340 + Math.floor(i / 4) * 100, 54, 98); }
+    g.fillStyle = "#c9ced6"; g.save(); g.translate(250, 300); g.rotate(0.5); g.fillRect(-8, -120, 16, 140); g.restore(); chrome(g, "@crunchsand", "the sound tho 🎧", "760K"); },
+  (g) => { bg(g, "#3a4a6a", "#1a2236"); g.strokeStyle = "rgba(180,210,255,.45)"; g.lineWidth = 2; for (let i = 0; i < 40; i++) { const x = (i * 53) % SW, y = (i * 131) % SH; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y + 24); g.stroke(); }
+    g.fillStyle = "#f4d78a"; g.fillRect(90, 420, 180, 110); g.fillStyle = "#1a2236"; g.fillRect(176, 420, 8, 110); g.fillRect(90, 471, 180, 8); chrome(g, "@lofi.window", "rain sounds to not study to", "330K"); },
+];
+const REEL_TEX = R.map((draw) => canvasTex(SW, SH, (g) => draw(g)));
+const UNSPOOL_TEX = canvasTex(SW, SH, (g) => { g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = "#b6f24a"; g.font = "800 32px Arc"; g.fillText("unspool", 24, 78); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 22px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 76); g.textAlign = "left";
+  g.fillStyle = "#cfe0d4"; g.font = "800 28px Arc"; g.fillText("ch. 4 · the cell", 24, 132);
+  g.fillStyle = "#f4f4ea"; g.font = "800 40px Arc"; g.fillText("mitochondria", 24, 190); g.font = "800 30px Arc"; g.fillText("→ makes energy", 24, 240); g.fillText("(ATP) for the cell", 24, 282);
+  g.fillStyle = "#b6f24a"; g.font = "800 24px Arc"; g.fillText("from your notes, p. 4", 24, 326);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 354, 312, 3);
+  g.fillStyle = "#b6f24a"; g.font = "800 26px Arc"; g.fillText("QUIZ", 24, 400); g.fillStyle = "#f4f4ea"; g.font = "800 28px Arc"; g.fillText("Which makes ATP?", 24, 444);
+  ["nucleus", "mitochondria", "ribosome"].forEach((o, i) => { const y = 466 + i * 58, right = o === "mitochondria"; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 48, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 26px Arc"; g.fillText(right ? "mitochondria ✓" : o, 42, y + 33); });
+  g.fillStyle = "#b6f24a"; g.font = "800 38px Arc"; g.fillText("Correct!", 24, 660);
+  g.fillStyle = "rgba(255,255,255,.75)"; g.font = "800 24px Arc"; g.textAlign = "center"; g.fillText("unspool.cc", SW / 2, 712); });
+const REEL_GLOW = ["#ffb070", "#a070ff", "#70c8ff", "#ffd070", "#c0e0ff", "#3080e0", "#ff4fa0", "#80e070", "#60c060", "#4030a0", "#ff9fc8", "#6080c0"];
+
+// ---------------- poses per state ----------------
+const toward = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
+function stage(P) {
+  boardMesh.material.map = P.st === "win" ? BOARD_A : BOARD_Q;
+  // the teacher: hands out quizzes at the front, then walks down the aisle toward you as the pointer goes right
+  const T = TEACH; T.head.rotation.x = 0; T.g.rotation.z = 0; STACK.visible = P.st !== "win";
+  const k = clamp((P.p - 0.03) / 0.94), ax = -1.7 + 1.9 * k, az = -3.4 + 5.0 * k;   // the aisle, front-left to your desk
+  T.g.position.set(ax, 0, az);
+  if (P.st === "back") { T.g.rotation.y = toward(T.g.position, { x: -2.6, z: -2.2 }); T.pose({ la: [-0.2, 0.1], ra: [-1.3, -0.1], headTurn: 0.1 }); T.setFace("neutral"); }
+  else if (P.st === "turn") { T.g.rotation.y = toward(T.g.position, YP) - 0.5; T.pose({ la: [-0.3, 0.1], ra: [-0.9, -0.1], headTurn: 0.5 }); T.setFace("determined"); }
+  else if (P.st === "caught") { T.g.rotation.y = toward(T.g.position, YP); T.pose({ la: [-0.1, 0.1], ra: [-1.3, -0.05] }); T.head.rotation.x = 0.15; T.setFace("angry"); }
+  else { T.g.position.set(-1.2, 0, -1.8); T.g.rotation.y = toward(T.g.position, YP); T.pose({ la: [-0.5, -1.15], ra: [-0.5, 1.15] }); T.setFace("grin"); }
+  MYQUIZ.material.map = P.st === "win" ? QUIZ_A : QUIZ_BLANK; MYQUIZ.visible = P.st === "win" || P.st === "caught";
+  // you
+  YOU.head.rotation.x = 0; YOU.g.position.y = -0.42; YOU.arms[0].scale.set(1, 1, 1);
+  if (P.st === "back" || P.st === "turn") { YOU.pose({ la: [-0.55, 0.15], ra: [-0.55, -0.15] }); YOU.head.rotation.x = 0.55; YOU.setFace("happy"); }
+  else if (P.st === "caught") { YOU.pose({ la: [-0.75, 0.25], ra: [-0.75, -0.25], headTurn: -1.55 }); YOU.head.rotation.x = -0.08; YOU.setFace("shock"); YOU.g.position.y = -0.36; }
+  else { YOU.pose({ la: [-3.0, -0.28], ra: [-0.6, -0.15], headTurn: -0.75 }); YOU.arms[0].scale.set(1, 1.5, 1); YOU.setFace("grin"); }
+  // the class: they all turn round when you get caught
+  for (const X of [ex1, ex2, ex3]) { X.head.rotation.x = 0; if (P.st === "caught") { X.pose({ la: [-0.9, 0.12], ra: [-0.9, -0.12], headTurn: X === ex3 ? 1.1 : -1.1 }); X.setFace(X === ex2 ? "shock" : "grin"); } else { X.pose({ la: [-0.9, 0.12], ra: [-0.9, -0.12] }); X.setFace("neutral"); } }
+  glow.intensity = P.st === "back" || P.st === "turn" ? 3 : 0; glow.color.set(P.st === "win" ? "#b6f24a" : REEL_GLOW[P.reel]);
+  // the phone under the desk
+  screen.material.map = P.st === "win" ? UNSPOOL_TEX : REEL_TEX[P.reel]; screen.material.needsUpdate = true;
+  scrGlow.color.set(P.st === "win" ? "#b6f24a" : REEL_GLOW[P.reel]);
+  phone.rotation.set(P.st === "caught" ? 0.18 : 0, 0, P.st === "caught" ? 0.06 : 0); phone.position.y = P.st === "caught" ? -0.12 : -0.05;
+  LH.visible = P.st !== "win";   // your left hand is up in the air
+}
+
+// ---------------- the 2D layer ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const proj = (v, cam, vp) => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * 720, vp.y + (1 - p.y) / 2 * vp.h]; };
+function headline(g) {
+  g.save(); g.textAlign = "center"; g.font = "44px Arc"; g.fillStyle = "#fff"; g.shadowColor = "rgba(0,0,0,.4)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillText("pause it when you're actually", 360, 78);
+  const a = "ready for the ", b = "pop quiz", wa = g.measureText(a).width, wb = g.measureText(b).width, x0 = 360 - (wa + wb) / 2; g.textAlign = "left";
+  g.fillText(a, x0, 138); g.fillStyle = "#b6f24a"; g.fillText(b, x0 + wa, 138); g.restore(); }
+function meter(g, p) {
+  const x0 = 64, x1 = 656, y = 186, h = 36, w = x1 - x0;
+  g.save(); g.beginPath(); g.roundRect(x0, y, w, h, 18); g.clip();
+  g.fillStyle = "#ffd23f"; g.fillRect(x0, y, w * ZA, h); g.fillStyle = "#b6f24a"; g.fillRect(x0 + w * ZA, y, w * (ZB - ZA), h);
+  const gr = g.createLinearGradient(x0 + w * ZB, 0, x1, 0); gr.addColorStop(0, "#ff8a3d"); gr.addColorStop(1, "#ff3b3b"); g.fillStyle = gr; g.fillRect(x0 + w * ZB, y, w * (1 - ZB), h);
+  g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(x0, y, w, 8); g.restore();
+  g.save(); g.lineWidth = 4; g.strokeStyle = "#0b0a10"; g.beginPath(); g.roundRect(x0, y, w, h, 18); g.stroke();
+  g.fillStyle = "#08110e"; g.font = "18px Arc"; g.textAlign = "center"; g.fillText("🔒", x0 + w * (ZA + ZB) / 2, y + 25);
+  g.fillStyle = "rgba(255,255,255,.55)"; g.font = "18px Arc"; g.textAlign = "left"; g.fillText("zoned out", x0 + 4, y + h + 24); g.textAlign = "right"; g.fillText("caught", x1 - 4, y + h + 24);
+  // the pointer
+  const px = x0 + w * p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 4; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(px - 15, y - 26); g.lineTo(px + 15, y - 26); g.lineTo(px, y - 4); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(px - 4, y - 6, 8, h + 12, 4); g.fill(); g.stroke(); g.restore(); }
+function pill(g, txt, bgc, fg) {
+  g.save(); g.font = "28px Arc"; const w = Math.min(640, g.measureText(txt).width + 54), x = 360 - w / 2, y = 256, h = 48;
+  g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 10; g.shadowOffsetY = 3; g.fillStyle = bgc; g.beginPath(); g.roundRect(x, y, w, h, 24); g.fill(); g.shadowColor = "transparent";
+  g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke(); g.fillStyle = fg; g.textAlign = "center"; g.fillText(txt, 360, y + 34); g.restore(); }
+function bubble(g, txt, x, y, { bgc = "#fff", fg = "#14121c", size = 30, side = "up" } = {}) {   // a speech bubble whose tail points at (x, y)
+  g.save(); g.font = `${size}px Arc`; const w = g.measureText(txt).width + 36, h = size + 26; let bx, by, tri;
+  if (side === "right") { bx = Math.min(x + 34, 704 - w); by = y - h / 2 - 10; tri = [[bx + 2, by + h * 0.35], [bx + 2, by + h * 0.75], [x + 4, y]]; }
+  else { bx = side === "upleft" ? clamp(x - w + 56, 16, 704 - w) : clamp(x - w / 2, 16, 704 - w); by = y - h - 20; const cx = clamp(x, bx + 24, bx + w - 24); tri = [[cx - 12, by + h - 2], [cx + 12, by + h - 2], [x, y - 2]]; }
+  const T = () => { g.beginPath(); g.moveTo(...tri[0]); g.lineTo(...tri[1]); g.lineTo(...tri[2]); g.closePath(); }, B = () => { g.beginPath(); g.roundRect(bx, by, w, h, 18); };
+  g.lineJoin = "round"; g.lineWidth = 8; g.strokeStyle = "#14121c"; g.fillStyle = bgc; T(); g.stroke(); B(); g.stroke(); T(); g.fill(); B(); g.fill();
+  g.fillStyle = fg; g.textAlign = "center"; g.fillText(txt, bx + w / 2, by + h / 2 + size * 0.36); g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
+  stage(P);
+  renderer.setClearColor("#14121c"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  camC.aspect = 720 / CL.h; camC.updateProjectionMatrix(); renderer.setViewport(0, 1280 - CL.y - CL.h, 720, CL.h); renderer.setScissor(0, 1280 - CL.y - CL.h, 720, CL.h); renderer.render(cls, camC);
+  camP.aspect = 720 / PV.h; camP.updateProjectionMatrix(); renderer.setViewport(0, 1280 - PV.y - PV.h, 720, PV.h); renderer.setScissor(0, 1280 - PV.y - PV.h, 720, PV.h); renderer.render(pov, camP);
+  const g = ui; g.clearRect(0, 0, 720, 1280);
+  // the bands
+  { const gr = g.createLinearGradient(0, 0, 0, CL.y); gr.addColorStop(0, "#1d1a2a"); gr.addColorStop(1, "#14121c"); g.fillStyle = gr; g.fillRect(0, 0, 720, CL.y); }
+  g.fillStyle = "#14121c"; g.fillRect(0, BAND.y, 720, BAND.h);
+  if (P.st === "caught") { for (const vp of [CL, PV]) { const gr = g.createRadialGradient(360, vp.y + vp.h / 2, vp.h * 0.3, 360, vp.y + vp.h / 2, vp.h * 0.95); gr.addColorStop(0, "rgba(255,40,40,0)"); gr.addColorStop(1, "rgba(255,30,30,.42)"); g.fillStyle = gr; g.fillRect(0, vp.y, 720, vp.h); } }
+  if (P.st === "win") { for (const vp of [CL, PV]) { g.strokeStyle = "#b6f24a"; g.lineWidth = 8; g.strokeRect(4, vp.y + 4, 712, vp.h - 8); } }
+  headline(g); meter(g, P.p);
+  if (P.st === "win") pill(g, "LOCKED IN ✓ quiz-ready", "#b6f24a", "#08110e");
+  else if (P.near) pill(g, P.near, P.st === "caught" ? "#ff4b3e" : "#ff9a3d", P.st === "caught" ? "#fff" : "#14121c");
+  else if (P.st === "back") pill(g, CAPS.back[P.cap], "#ffd23f", "#14121c");
+  else if (P.st === "turn") pill(g, CAPS.turn[P.cap], "#ff9a3d", "#14121c");
+  else pill(g, CAPS.caught[P.cap][0], "#ff4b3e", "#fff");
+  // speech
+  camC.updateMatrixWorld(); TEACH.g.updateMatrixWorld(true); YOU.g.updateMatrixWorld(true);
+  if (P.st === "caught") { const hp = new THREE.Vector3(); TEACH.head.getWorldPosition(hp); hp.y += 1.25; const [x, y] = proj(hp, camC, CL); bubble(g, P.bubble || CAPS.caught[P.cap][1], x, y, { side: "upleft" }); }
+  if (P.st === "win") { const hp = new THREE.Vector3(); YOU.arms[0].children[2].getWorldPosition(hp); hp.y -= 0.9; const [x, y] = proj(hp, camC, CL); bubble(g, "mitochondria!", x, y, { bgc: "#b6f24a", size: 34, side: "right" }); }
+  // the band between the classroom and the phone
+  { const win = P.st === "win"; g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = "#b6f24a"; g.lineWidth = 3; g.beginPath(); g.roundRect(16, BAND.y + 6, 688, BAND.h - 12, 16); g.fill(); g.stroke();
+    g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "27px Arc"; g.fillText("snap your notes or upload a PDF", 360, BAND.y + 42);
+    const a = "→ reels + quizzes at ", b = "unspool.cc"; g.font = "29px Arc"; const wa = g.measureText(a).width, wb = g.measureText(b).width + 22, x0 = 360 - (wa + wb) / 2;
+    g.textAlign = "left"; g.fillText(a, x0, BAND.y + 80); g.fillStyle = "#b6f24a"; g.beginPath(); g.roundRect(x0 + wa, BAND.y + 54, wb, 36, 9); g.fill(); g.fillStyle = "#08110e"; g.fillText(b, x0 + wa + 11, BAND.y + 81); g.restore(); }
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>

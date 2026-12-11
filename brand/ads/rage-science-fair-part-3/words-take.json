@@ -1,0 +1,912 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 812,
+ "made_at": "2026-12-11T15:18:12+00:00",
+ "text": "You show the judges your photos. But the judge barely looks: \"Photos can be faked.\" Then Maya, your best friend, walks up next to Tyler. And says she saw you copy him. So you quit the team. And the school gives Tyler a new partner: Maya. Your project, your spot at state, your best friend. All his. And the principal gives you a week of detention, for \"false accusations.\" Then the science teacher says: the state spot goes to the top score on the chemistry final. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you score a hundred. Tyler gets a fifty-eight. But the teacher keeps Tyler anyway: \"He has a team. You quit.\" Then Tyler texts you: \"state looks fun. wish you were here lol.\" Do you crash state with your photos... or make Maya tell the truth?",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 0.28,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.44,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "judges",
+   "start": 0.56,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 0.96,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "photos.",
+   "start": 1.12,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 1.92,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.08,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "judge",
+   "start": 2.24,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "barely",
+   "start": 2.64,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "looks:",
+   "start": 3.04,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "\"Photos",
+   "start": 3.893,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 4.2,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "be",
+   "start": 4.32,
+   "end": 4.4,
+   "type": "word"
+  },
+  {
+   "text": "faked.\"",
+   "start": 4.48,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 5.36,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "Maya,",
+   "start": 5.52,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 6.2,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 6.44,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "friend,",
+   "start": 6.64,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "walks",
+   "start": 7.24,
+   "end": 7.4,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 7.44,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "next",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 7.84,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "Tyler.",
+   "start": 8.0,
+   "end": 8.52,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 8.64,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "says",
+   "start": 8.8,
+   "end": 8.96,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 9.04,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "saw",
+   "start": 9.24,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 9.44,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "copy",
+   "start": 9.76,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "him.",
+   "start": 10.0,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 10.6,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 10.96,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "quit",
+   "start": 11.12,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.32,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "team.",
+   "start": 11.44,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 12.04,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 12.16,
+   "end": 12.2,
+   "type": "word"
+  },
+  {
+   "text": "school",
+   "start": 12.24,
+   "end": 12.56,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 12.64,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "Tyler",
+   "start": 12.88,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 13.28,
+   "end": 13.36,
+   "type": "word"
+  },
+  {
+   "text": "new",
+   "start": 13.44,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "partner:",
+   "start": 13.68,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "Maya.",
+   "start": 14.48,
+   "end": 15.2,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 15.28,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "project,",
+   "start": 15.64,
+   "end": 16.16,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 16.2,
+   "end": 16.24,
+   "type": "word"
+  },
+  {
+   "text": "spot",
+   "start": 16.32,
+   "end": 16.56,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 16.64,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "state,",
+   "start": 16.92,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 17.52,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 17.72,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "friend.",
+   "start": 18.04,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "All",
+   "start": 18.76,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "his.",
+   "start": 18.96,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 19.72,
+   "end": 19.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 19.84,
+   "end": 19.92,
+   "type": "word"
+  },
+  {
+   "text": "principal",
+   "start": 20.16,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 20.48,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 20.72,
+   "end": 20.76,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 20.8,
+   "end": 20.88,
+   "type": "word"
+  },
+  {
+   "text": "week",
+   "start": 20.96,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 21.16,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "detention,",
+   "start": 21.28,
+   "end": 22.0,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 22.12,
+   "end": 22.24,
+   "type": "word"
+  },
+  {
+   "text": "\"false",
+   "start": 22.48,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "accusations.\"",
+   "start": 22.88,
+   "end": 24.08,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 24.16,
+   "end": 24.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 24.32,
+   "end": 24.36,
+   "type": "word"
+  },
+  {
+   "text": "science",
+   "start": 24.4,
+   "end": 24.72,
+   "type": "word"
+  },
+  {
+   "text": "teacher",
+   "start": 24.8,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 25.12,
+   "end": 25.68,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 25.72,
+   "end": 25.76,
+   "type": "word"
+  },
+  {
+   "text": "state",
+   "start": 25.92,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "spot",
+   "start": 26.24,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 26.48,
+   "end": 26.72,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 26.76,
+   "end": 26.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 26.88,
+   "end": 26.96,
+   "type": "word"
+  },
+  {
+   "text": "top",
+   "start": 27.04,
+   "end": 27.28,
+   "type": "word"
+  },
+  {
+   "text": "score",
+   "start": 27.36,
+   "end": 27.6,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 27.68,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 27.8,
+   "end": 27.84,
+   "type": "word"
+  },
+  {
+   "text": "chemistry",
+   "start": 27.92,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "final.",
+   "start": 28.48,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 29.16,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 29.4,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 29.6,
+   "end": 30.0,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 30.08,
+   "end": 30.16,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 30.24,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 30.36,
+   "end": 30.4,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 30.48,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 30.8,
+   "end": 30.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 30.96,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 31.24,
+   "end": 31.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.64,
+   "end": 31.68,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 31.76,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 32.4,
+   "end": 32.64,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 32.68,
+   "end": 32.72,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 32.8,
+   "end": 33.04,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 33.12,
+   "end": 33.44,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.52,
+   "end": 33.6,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 33.68,
+   "end": 34.48,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 34.56,
+   "end": 35.2,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 35.28,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "score",
+   "start": 35.48,
+   "end": 35.6,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 35.68,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "hundred.",
+   "start": 35.8,
+   "end": 36.56,
+   "type": "word"
+  },
+  {
+   "text": "Tyler",
+   "start": 36.8,
+   "end": 37.04,
+   "type": "word"
+  },
+  {
+   "text": "gets",
+   "start": 37.12,
+   "end": 37.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 37.36,
+   "end": 37.44,
+   "type": "word"
+  },
+  {
+   "text": "fifty-eight.",
+   "start": 37.547,
+   "end": 38.32,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 38.4,
+   "end": 38.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 38.52,
+   "end": 38.56,
+   "type": "word"
+  },
+  {
+   "text": "teacher",
+   "start": 38.64,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "keeps",
+   "start": 39.04,
+   "end": 39.28,
+   "type": "word"
+  },
+  {
+   "text": "Tyler",
+   "start": 39.36,
+   "end": 39.68,
+   "type": "word"
+  },
+  {
+   "text": "anyway:",
+   "start": 39.8,
+   "end": 40.4,
+   "type": "word"
+  },
+  {
+   "text": "\"He",
+   "start": 40.48,
+   "end": 40.56,
+   "type": "word"
+  },
+  {
+   "text": "has",
+   "start": 40.64,
+   "end": 40.72,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 40.8,
+   "end": 40.84,
+   "type": "word"
+  },
+  {
+   "text": "team.",
+   "start": 40.88,
+   "end": 41.52,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 41.6,
+   "end": 41.68,
+   "type": "word"
+  },
+  {
+   "text": "quit.\"",
+   "start": 41.76,
+   "end": 42.4,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 42.48,
+   "end": 42.56,
+   "type": "word"
+  },
+  {
+   "text": "Tyler",
+   "start": 42.64,
+   "end": 42.96,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 43.12,
+   "end": 43.28,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 43.36,
+   "end": 43.76,
+   "type": "word"
+  },
+  {
+   "text": "\"state",
+   "start": 43.8,
+   "end": 44.08,
+   "type": "word"
+  },
+  {
+   "text": "looks",
+   "start": 44.2,
+   "end": 44.32,
+   "type": "word"
+  },
+  {
+   "text": "fun.",
+   "start": 44.48,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "wish",
+   "start": 44.96,
+   "end": 45.04,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 45.12,
+   "end": 45.16,
+   "type": "word"
+  },
+  {
+   "text": "were",
+   "start": 45.2,
+   "end": 45.28,
+   "type": "word"
+  },
+  {
+   "text": "here",
+   "start": 45.36,
+   "end": 45.6,
+   "type": "word"
+  },
+  {
+   "text": "lol.\"",
+   "start": 45.84,
+   "end": 46.48,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 46.72,
+   "end": 46.76,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 46.8,
+   "end": 46.88,
+   "type": "word"
+  },
+  {
+   "text": "crash",
+   "start": 46.96,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "state",
+   "start": 47.36,
+   "end": 47.6,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 47.68,
+   "end": 47.76,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 47.84,
+   "end": 47.92,
+   "type": "word"
+  },
+  {
+   "text": "photos...",
+   "start": 48.2,
+   "end": 48.8,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 48.84,
+   "end": 48.88,
+   "type": "word"
+  },
+  {
+   "text": "make",
+   "start": 48.96,
+   "end": 49.12,
+   "type": "word"
+  },
+  {
+   "text": "Maya",
+   "start": 49.2,
+   "end": 49.52,
+   "type": "word"
+  },
+  {
+   "text": "tell",
+   "start": 49.6,
+   "end": 49.68,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 49.76,
+   "end": 49.84,
+   "type": "word"
+  },
+  {
+   "text": "truth?",
+   "start": 49.92,
+   "end": 50.56,
+   "type": "word"
+  }
+ ]
+}

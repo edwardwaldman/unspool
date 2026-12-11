@@ -1,0 +1,84 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "tyler",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 54,
+ "made_at": "2026-12-11T15:18:16+00:00",
+ "text": "See? Even her best friend says it. I did all the work.",
+ "words": [
+  {
+   "text": "See?",
+   "start": 0.0,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 0.72,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 1.08,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 1.32,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "friend",
+   "start": 1.52,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "says",
+   "start": 1.92,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 2.16,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 2.64,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "did",
+   "start": 2.88,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 3.24,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 3.44,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "work.",
+   "start": 3.6,
+   "end": 4.24,
+   "type": "word"
+  }
+ ]
+}
