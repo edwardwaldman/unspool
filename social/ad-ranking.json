@@ -1,38 +1,38 @@
 {
- "generated_at": "2026-12-11T05:37:56.546Z",
+ "generated_at": "2026-12-11T15:05:52.146Z",
  "baseline": "each account's own average across all its posts",
  "baselines": {
   "tiktok": {
-   "views": 500.3157894736842,
-   "watch": 0.055805263157894726,
-   "likes": 14.105263157894736,
-   "comments": 1.631578947368421,
-   "shares": 1.8157894736842106,
-   "saves": 2.6578947368421053,
-   "follows": 0.4473684210526316
+   "views": 502.15384615384613,
+   "watch": 0.05842820512820511,
+   "likes": 13.923076923076923,
+   "comments": 1.6153846153846154,
+   "shares": 1.7692307692307692,
+   "saves": 2.6153846153846154,
+   "follows": 0.4358974358974359
   },
   "instagram": {
-   "views": 1152.344827586207,
-   "watch": 7.769896551724137,
-   "likes": 8.724137931034482,
-   "comments": 3.3793103448275863,
-   "shares": 3.206896551724138,
-   "saves": 1.8620689655172413
+   "views": 1337.1333333333334,
+   "watch": 6.942099999999999,
+   "likes": 9.366666666666667,
+   "comments": 3.7333333333333334,
+   "shares": 3.466666666666667,
+   "saves": 2.066666666666667
   },
   "youtube": {
-   "views": 967.0769230769231,
-   "watch": 28.092307692307692,
+   "views": 989.7142857142857,
+   "watch": 26.139285714285712,
    "likes": 3.8,
-   "comments": 4,
-   "shares": 0.23076923076923078,
-   "saves": 0.8461538461538461,
-   "follows": 0.15384615384615385
+   "comments": 5.357142857142857,
+   "shares": 0.21428571428571427,
+   "saves": 0.7857142857142857,
+   "follows": 0.14285714285714285
   },
   "facebook": {
-   "views": 99.23529411764706,
-   "watch": 22.38515067908154,
-   "likes": 0.11764705882352941,
-   "comments": 0.8235294117647058,
+   "views": 93.3157894736842,
+   "watch": 22.321310905997656,
+   "likes": 0.10526315789473684,
+   "comments": 0.8421052631578947,
    "shares": 0
   },
   "twitter": {},
@@ -45,7 +45,7 @@
    "format": "story-series",
    "series": "the-text",
    "status": "tested",
-   "score": 2.724,
+   "score": 2.577,
    "n": 1,
    "platforms": [
     "instagram"
@@ -60,14 +60,14 @@
    "posts": [
     {
      "platform": "instagram",
-     "score": 2.724,
+     "score": 2.577,
      "ratios": {
-      "views": 2.83,
-      "watch": 1.93,
-      "likes": 3.09,
+      "views": 2.44,
+      "watch": 2.16,
+      "likes": 2.88,
       "comments": 5,
-      "shares": 0.31,
-      "saves": 3.76
+      "shares": 0.29,
+      "saves": 3.39
      },
      "url": "https://www.instagram.com/reel/DgtTF6aMzk9/",
      "source": "autoposter (48 h)"
@@ -82,14 +82,14 @@
    "format": "story-series",
    "series": "the-text",
    "status": "tested",
-   "score": 2.369,
+   "score": 2.403,
    "n": 2,
    "platforms": [
     "tiktok",
     "youtube"
    ],
    "best_platform": "tiktok",
-   "views": 2446,
+   "views": 2641,
    "likes": 37,
    "comments": 27,
    "shares": 0,
@@ -98,29 +98,29 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 2.564,
+     "score": 2.659,
      "ratios": {
-      "views": 2.63,
-      "watch": 2.61,
-      "likes": 1.91,
+      "views": 3.01,
+      "watch": 2.44,
+      "likes": 1.94,
       "comments": 5,
       "shares": 0,
-      "saves": 3.39,
-      "follows": 2.24
+      "saves": 3.44,
+      "follows": 2.29
      },
      "url": "https://www.tiktok.com/@unspoolccads/video/7712899891512528158?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
      "source": "by hand"
     },
     {
      "platform": "youtube",
-     "score": 2.173,
+     "score": 2.147,
      "ratios": {
-      "views": 1.17,
-      "watch": 2.03,
+      "views": 1.14,
+      "watch": 2.18,
       "likes": 2.63,
-      "comments": 3,
+      "comments": 2.24,
       "shares": 0,
-      "saves": 3.55,
+      "saves": 3.82,
       "follows": 5
      },
      "url": "https://www.youtube.com/watch?v=7xYEcmKqyyI",
@@ -136,14 +136,14 @@
    "format": "trend-explainer",
    "series": null,
    "status": "tested",
-   "score": 2.21,
+   "score": 2.221,
    "n": 2,
    "platforms": [
     "tiktok",
     "youtube"
    ],
    "best_platform": "tiktok",
-   "views": 4201,
+   "views": 4219,
    "likes": 56,
    "comments": 4,
    "shares": 12,
@@ -152,14 +152,14 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 2.824,
+     "score": 2.827,
      "ratios": {
       "views": 5,
-      "watch": 0.65,
-      "likes": 3.97,
-      "comments": 1.84,
+      "watch": 0.62,
+      "likes": 4.02,
+      "comments": 1.86,
       "shares": 5,
-      "saves": 1.13,
+      "saves": 1.15,
       "follows": 0
      },
      "url": "https://www.tiktok.com/@unspoolccads/video/7701491428291104014?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
@@ -167,11 +167,11 @@
     },
     {
      "platform": "youtube",
-     "score": 1.597,
+     "score": 1.616,
      "ratios": {
-      "views": 1.53,
-      "watch": 2.26,
-      "comments": 0.25,
+      "views": 1.5,
+      "watch": 2.43,
+      "comments": 0.19,
       "shares": 0,
       "saves": 5,
       "follows": 0
@@ -184,49 +184,12 @@
    "tier": "top"
   },
   {
-   "ad": "the-chip-crunch",
-   "title": "The Chip Crunch: you have social anxiety",
-   "format": "story-series",
-   "series": null,
-   "status": "tested",
-   "score": 2.073,
-   "n": 1,
-   "platforms": [
-    "instagram"
-   ],
-   "best_platform": "instagram",
-   "views": 3824,
-   "likes": 27,
-   "comments": 1,
-   "shares": 0,
-   "saves": 6,
-   "follows": 0,
-   "posts": [
-    {
-     "platform": "instagram",
-     "score": 2.073,
-     "ratios": {
-      "views": 3.32,
-      "watch": 1.04,
-      "likes": 3.09,
-      "comments": 0.3,
-      "shares": 0,
-      "saves": 3.22
-     },
-     "url": "https://www.instagram.com/reel/Dgs-f9yOQKX/",
-     "source": "autoposter (48 h)"
-    }
-   ],
-   "rank": 4,
-   "tier": "top"
-  },
-  {
    "ad": "type-a-topic",
    "title": "Test Tomorrow. Zero Notes. Here’s What I Did.",
    "format": "product-demo",
    "series": null,
    "status": "tested",
-   "score": 1.708,
+   "score": 1.721,
    "n": 1,
    "platforms": [
     "facebook"
@@ -241,18 +204,18 @@
    "posts": [
     {
      "platform": "facebook",
-     "score": 1.708,
+     "score": 1.721,
      "ratios": {
-      "views": 0.45,
-      "watch": 4.69,
+      "views": 0.48,
+      "watch": 4.7,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1029547532908670",
      "source": "autoposter (48 h)"
     }
    ],
-   "rank": 5,
+   "rank": 4,
    "tier": "top"
   },
   {
@@ -261,7 +224,7 @@
    "format": "story-series",
    "series": "the-text",
    "status": "tested",
-   "score": 1.437,
+   "score": 1.419,
    "n": 4,
    "platforms": [
     "tiktok",
@@ -279,10 +242,10 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 1.102,
+     "score": 1.083,
      "ratios": {
       "views": 0.53,
-      "watch": 2.14,
+      "watch": 2.04,
       "likes": 0.14,
       "comments": 5,
       "shares": 0,
@@ -294,25 +257,25 @@
     },
     {
      "platform": "instagram",
-     "score": 1.684,
+     "score": 1.608,
      "ratios": {
-      "views": 1.7,
-      "watch": 2.2,
-      "likes": 1.38,
-      "comments": 2.66,
+      "views": 1.46,
+      "watch": 2.47,
+      "likes": 1.28,
+      "comments": 2.41,
       "shares": 0,
-      "saves": 1.61
+      "saves": 1.45
      },
      "url": "https://www.instagram.com/reel/DgoJY0SiTU-/",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "youtube",
-     "score": 1.747,
+     "score": 1.723,
      "ratios": {
-      "views": 1.5,
-      "watch": 2.24,
-      "comments": 1.75,
+      "views": 1.46,
+      "watch": 2.41,
+      "comments": 1.31,
       "shares": 0,
       "saves": 0,
       "follows": 5
@@ -322,18 +285,18 @@
     },
     {
      "platform": "facebook",
-     "score": 1.214,
+     "score": 1.262,
      "ratios": {
-      "views": 1.89,
+      "views": 2.01,
       "watch": 0.8,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1669123448010144",
      "source": "autoposter (48 h)"
     }
    ],
-   "rank": 6,
+   "rank": 5,
    "tier": "top"
   },
   {
@@ -342,7 +305,7 @@
    "format": "story-series",
    "series": "the-text",
    "status": "tested",
-   "score": 1.436,
+   "score": 1.374,
    "n": 4,
    "platforms": [
     "tiktok",
@@ -360,12 +323,12 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.309,
+     "score": 0.299,
      "ratios": {
       "views": 0.03,
-      "watch": 1.2,
+      "watch": 1.14,
       "likes": 0,
-      "comments": 0.61,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -375,11 +338,11 @@
     },
     {
      "platform": "youtube",
-     "score": 0.727,
+     "score": 0.646,
      "ratios": {
-      "views": 1.35,
+      "views": 1.32,
       "watch": 0,
-      "comments": 2.5,
+      "comments": 1.87,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -389,28 +352,124 @@
     },
     {
      "platform": "instagram",
-     "score": 3.718,
+     "score": 3.527,
      "ratios": {
-      "views": 4.48,
-      "watch": 1.73,
+      "views": 3.86,
+      "watch": 1.94,
       "likes": 5,
       "comments": 5,
-      "shares": 1.56,
-      "saves": 5
+      "shares": 1.44,
+      "saves": 4.84
      },
      "url": "https://www.instagram.com/reel/Dgp-WifPcs2/",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "facebook",
-     "score": 0.99,
+     "score": 1.025,
      "ratios": {
-      "views": 1.4,
+      "views": 1.49,
       "watch": 0.76,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1701206614676029",
+     "source": "autoposter (48 h)"
+    }
+   ],
+   "rank": 6,
+   "tier": "top"
+  },
+  {
+   "ad": "oh-you-dont-want-to-read",
+   "title": "Oh You Don't Want to Read That?",
+   "format": "product-demo",
+   "series": null,
+   "status": "tested",
+   "score": 1.27,
+   "n": 5,
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook"
+   ],
+   "best_platform": "instagram",
+   "views": 4779,
+   "likes": 65,
+   "comments": 18,
+   "shares": 7,
+   "saves": 22,
+   "follows": 0,
+   "posts": [
+    {
+     "platform": "tiktok",
+     "score": 0.661,
+     "ratios": {
+      "views": 0.4,
+      "watch": 2.07,
+      "likes": 0.5,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0.76,
+      "follows": 0
+     },
+     "url": "https://www.tiktok.com/@unspoolccads/video/7711500825218108702?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "source": "by hand"
+    },
+    {
+     "platform": "tiktok",
+     "score": 1.404,
+     "ratios": {
+      "views": 0.82,
+      "watch": 3.2,
+      "likes": 1.51,
+      "comments": 0.62,
+      "shares": 0,
+      "saves": 3.06,
+      "follows": 0
+     },
+     "url": "https://www.tiktok.com/@unspoolccads/video/7711487837450882335?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "source": "by hand"
+    },
+    {
+     "platform": "tiktok",
+     "score": 1.314,
+     "ratios": {
+      "views": 0.8,
+      "watch": 3.11,
+      "likes": 1.36,
+      "comments": 1.24,
+      "shares": 0,
+      "saves": 1.91,
+      "follows": 0
+     },
+     "url": "https://www.tiktok.com/@unspoolccads/video/7711429070860471583?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
+     "source": "by hand"
+    },
+    {
+     "platform": "instagram",
+     "score": 2.237,
+     "ratios": {
+      "views": 2.78,
+      "watch": 0.36,
+      "likes": 1.92,
+      "comments": 3.75,
+      "shares": 2.02,
+      "saves": 3.39
+     },
+     "url": "https://www.instagram.com/reel/DgulaVzRC0D/",
+     "source": "autoposter (48 h)"
+    },
+    {
+     "platform": "facebook",
+     "score": 0.734,
+     "ratios": {
+      "views": 0.46,
+      "watch": 1.28,
+      "likes": 0,
+      "comments": 1.19
+     },
+     "url": "https://www.facebook.com/reel/1881649192993838",
      "source": "autoposter (48 h)"
     }
    ],
@@ -423,43 +482,44 @@
    "format": "story-series",
    "series": null,
    "status": "tested",
-   "score": 1.403,
-   "n": 3,
+   "score": 1.26,
+   "n": 4,
    "platforms": [
     "instagram",
     "tiktok",
-    "facebook"
+    "facebook",
+    "youtube"
    ],
    "best_platform": "facebook",
-   "views": 3468,
+   "views": 4743,
    "likes": 17,
-   "comments": 5,
+   "comments": 28,
    "shares": 1,
    "saves": 4,
    "follows": 0,
    "posts": [
     {
      "platform": "instagram",
-     "score": 1.619,
+     "score": 1.492,
      "ratios": {
-      "views": 2.53,
-      "watch": 1.23,
-      "likes": 1.72,
-      "comments": 0.89,
-      "shares": 0.31,
-      "saves": 1.61
+      "views": 2.18,
+      "watch": 1.37,
+      "likes": 1.6,
+      "comments": 0.8,
+      "shares": 0.29,
+      "saves": 1.45
      },
      "url": "https://www.instagram.com/reel/DgsjFeCulK5/",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "tiktok",
-     "score": 0.758,
+     "score": 0.738,
      "ratios": {
       "views": 0.57,
-      "watch": 2.37,
+      "watch": 2.26,
       "likes": 0.14,
-      "comments": 0.61,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0.38,
       "follows": 0
@@ -469,14 +529,28 @@
     },
     {
      "platform": "facebook",
-     "score": 1.832,
+     "score": 1.904,
      "ratios": {
-      "views": 2.71,
-      "watch": 1.74,
+      "views": 2.88,
+      "watch": 1.75,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1095898670166617",
+     "source": "autoposter (48 h)"
+    },
+    {
+     "platform": "youtube",
+     "score": 0.906,
+     "ratios": {
+      "views": 1.29,
+      "watch": 0,
+      "comments": 4.29,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "url": "https://youtu.be/JdpCgsWzP7I",
      "source": "autoposter (48 h)"
     }
    ],
@@ -484,68 +558,66 @@
    "tier": "top"
   },
   {
-   "ad": "oh-you-dont-want-to-read",
-   "title": "Oh You Don't Want to Read That?",
-   "format": "product-demo",
+   "ad": "the-chip-crunch",
+   "title": "The Chip Crunch: you have social anxiety",
+   "format": "story-series",
    "series": null,
    "status": "tested",
-   "score": 1.151,
+   "score": 1.119,
    "n": 3,
    "platforms": [
-    "tiktok"
+    "instagram",
+    "tiktok",
+    "facebook"
    ],
-   "best_platform": "tiktok",
-   "views": 1011,
-   "likes": 47,
+   "best_platform": "instagram",
+   "views": 4170,
+   "likes": 34,
    "comments": 3,
    "shares": 0,
-   "saves": 15,
+   "saves": 7,
    "follows": 0,
    "posts": [
     {
-     "platform": "tiktok",
-     "score": 0.688,
+     "platform": "instagram",
+     "score": 1.886,
      "ratios": {
-      "views": 0.39,
-      "watch": 2.23,
+      "views": 2.86,
+      "watch": 1.17,
+      "likes": 2.88,
+      "comments": 0.27,
+      "shares": 0,
+      "saves": 2.9
+     },
+     "url": "https://www.instagram.com/reel/Dgs-f9yOQKX/",
+     "source": "autoposter (48 h)"
+    },
+    {
+     "platform": "tiktok",
+     "score": 0.909,
+     "ratios": {
+      "views": 0.6,
+      "watch": 2.89,
       "likes": 0.5,
-      "comments": 0,
+      "comments": 0.62,
       "shares": 0,
-      "saves": 0.75,
+      "saves": 0.38,
       "follows": 0
      },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7711500825218108702?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
-     "source": "by hand"
+     "url": "https://www.tiktok.com/@unspoolccads/video/7717274443436854541",
+     "source": "autoposter (48 h)"
     },
     {
-     "platform": "tiktok",
-     "score": 1.428,
+     "platform": "facebook",
+     "score": 0.561,
      "ratios": {
-      "views": 0.82,
-      "watch": 3.35,
-      "likes": 1.49,
-      "comments": 0.61,
-      "shares": 0,
-      "saves": 3.01,
-      "follows": 0
+      "views": 0.46,
+      "watch": 0.68,
+      "likes": 0,
+      "comments": 1.19
      },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7711487837450882335?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
-     "source": "by hand"
-    },
-    {
-     "platform": "tiktok",
-     "score": 1.338,
-     "ratios": {
-      "views": 0.81,
-      "watch": 3.25,
-      "likes": 1.35,
-      "comments": 1.23,
-      "shares": 0,
-      "saves": 1.88,
-      "follows": 0
-     },
-     "url": "https://www.tiktok.com/@unspoolccads/video/7711429070860471583?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
-     "source": "by hand"
+     "url": "https://www.facebook.com/reel/4283985781733305",
+     "source": "autoposter (48 h)"
     }
    ],
    "rank": 9,
@@ -557,7 +629,7 @@
    "format": "story-series",
    "series": "the-essay",
    "status": "tested",
-   "score": 1.034,
+   "score": 1.003,
    "n": 4,
    "platforms": [
     "tiktok",
@@ -575,12 +647,12 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.613,
+     "score": 0.593,
      "ratios": {
       "views": 0.19,
-      "watch": 2.28,
+      "watch": 2.18,
       "likes": 0,
-      "comments": 0.61,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0.38,
       "follows": 0
@@ -590,11 +662,11 @@
     },
     {
      "platform": "youtube",
-     "score": 0.673,
+     "score": 0.6,
      "ratios": {
-      "views": 1.27,
+      "views": 1.24,
       "watch": 0,
-      "comments": 2.25,
+      "comments": 1.68,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -604,26 +676,26 @@
     },
     {
      "platform": "instagram",
-     "score": 1.499,
+     "score": 1.409,
      "ratios": {
-      "views": 1.58,
-      "watch": 1.53,
-      "likes": 1.03,
-      "comments": 4.14,
+      "views": 1.36,
+      "watch": 1.71,
+      "likes": 0.96,
+      "comments": 3.75,
       "shares": 0,
-      "saves": 0.54
+      "saves": 0.48
      },
      "url": "https://www.instagram.com/reel/Dgm3BHNlsSH/",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "facebook",
-     "score": 1.353,
+     "score": 1.409,
      "ratios": {
-      "views": 2.19,
+      "views": 2.33,
       "watch": 0.85,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1145799548046976",
      "source": "autoposter (48 h)"
@@ -638,13 +710,13 @@
    "format": "story-series",
    "series": "the-text",
    "status": "tested",
-   "score": 0.954,
+   "score": 0.955,
    "n": 2,
    "platforms": [
     "tiktok"
    ],
    "best_platform": "tiktok",
-   "views": 650,
+   "views": 654,
    "likes": 16,
    "comments": 2,
    "shares": 12,
@@ -653,13 +725,13 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.699,
+     "score": 0.702,
      "ratios": {
       "views": 0.65,
-      "watch": 0.55,
+      "watch": 0.53,
       "likes": 0.57,
-      "comments": 0.61,
-      "shares": 2.75,
+      "comments": 0.62,
+      "shares": 2.83,
       "saves": 0,
       "follows": 0
      },
@@ -671,11 +743,11 @@
      "score": 1.208,
      "ratios": {
       "views": 0.65,
-      "watch": 1.61,
+      "watch": 1.53,
       "likes": 0.57,
-      "comments": 0.61,
-      "shares": 3.86,
-      "saves": 1.88,
+      "comments": 0.62,
+      "shares": 3.96,
+      "saves": 1.91,
       "follows": 0
      },
      "url": "https://www.tiktok.com/@unspoolccads/video/7711092279875849503?utm_campaign=tt4d_open_api&utm_source=7119417975949492225",
@@ -691,7 +763,7 @@
    "format": "product-demo",
    "series": null,
    "status": "tested",
-   "score": 0.773,
+   "score": 0.776,
    "n": 4,
    "platforms": [
     "tiktok",
@@ -709,41 +781,41 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.474,
+     "score": 0.478,
      "ratios": {
       "views": 0.39,
-      "watch": 0.25,
-      "likes": 0.21,
-      "comments": 0.61,
+      "watch": 0.24,
+      "likes": 0.22,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0,
-      "follows": 2.24
+      "follows": 2.29
      },
      "url": "https://www.tiktok.com/@unspoolccads/video/7716270338341866766",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "instagram",
-     "score": 0.303,
+     "score": 0.301,
      "ratios": {
-      "views": 0.18,
-      "watch": 0.61,
+      "views": 0.16,
+      "watch": 0.69,
       "likes": 0.11,
-      "comments": 0.3,
+      "comments": 0.27,
       "shares": 0,
-      "saves": 0.54
+      "saves": 0.48
      },
      "url": "https://www.instagram.com/reel/Dgnkw4TJSzq/",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "youtube",
-     "score": 0.778,
+     "score": 0.761,
      "ratios": {
-      "views": 0.95,
-      "watch": 1.45,
+      "views": 0.93,
+      "watch": 1.55,
       "likes": 0.79,
-      "comments": 1.25,
+      "comments": 0.93,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -753,12 +825,12 @@
     },
     {
      "platform": "facebook",
-     "score": 1.536,
+     "score": 1.566,
      "ratios": {
-      "views": 1.23,
+      "views": 1.31,
       "watch": 0.42,
       "likes": 5,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1738257241050616",
      "source": "autoposter (48 h)"
@@ -773,7 +845,7 @@
    "format": "trend-explainer",
    "series": null,
    "status": "tested",
-   "score": 0.759,
+   "score": 0.768,
    "n": 4,
    "platforms": [
     "facebook",
@@ -791,26 +863,26 @@
    "posts": [
     {
      "platform": "facebook",
-     "score": 0.509,
+     "score": 0.514,
      "ratios": {
-      "views": 0.29,
+      "views": 0.31,
       "watch": 0.74,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1614686044029905",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "tiktok",
-     "score": 1.044,
+     "score": 1.039,
      "ratios": {
       "views": 0.63,
-      "watch": 1.35,
-      "likes": 0.92,
-      "comments": 3.06,
-      "shares": 1.1,
-      "saves": 0.75,
+      "watch": 1.29,
+      "likes": 0.93,
+      "comments": 3.1,
+      "shares": 1.13,
+      "saves": 0.76,
       "follows": 0
      },
      "url": "https://www.tiktok.com/@unspoolccads/video/7716345703718522125",
@@ -818,13 +890,13 @@
     },
     {
      "platform": "instagram",
-     "score": 0.302,
+     "score": 0.31,
      "ratios": {
-      "views": 0.16,
-      "watch": 0.82,
+      "views": 0.14,
+      "watch": 0.91,
       "likes": 0,
-      "comments": 0.3,
-      "shares": 0.31,
+      "comments": 0.27,
+      "shares": 0.29,
       "saves": 0
      },
      "url": "https://www.instagram.com/reel/DgnuDnfMtsm/",
@@ -832,13 +904,13 @@
     },
     {
      "platform": "youtube",
-     "score": 1.181,
+     "score": 1.209,
      "ratios": {
       "views": 0.33,
-      "watch": 1.6,
-      "comments": 0.25,
+      "watch": 1.72,
+      "comments": 0.19,
       "shares": 5,
-      "saves": 1.18,
+      "saves": 1.27,
       "follows": 0
      },
      "url": "https://youtu.be/HGu4Y-hhht0",
@@ -872,12 +944,12 @@
    "posts": [
     {
      "platform": "youtube",
-     "score": 0.312,
+     "score": 0.327,
      "ratios": {
       "views": 0.01,
-      "watch": 1.42,
+      "watch": 1.53,
       "likes": 0,
-      "comments": 0.25,
+      "comments": 0.19,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -887,24 +959,24 @@
     },
     {
      "platform": "facebook",
-     "score": 1.901,
+     "score": 1.954,
      "ratios": {
-      "views": 2.09,
+      "views": 2.22,
       "watch": 0.42,
       "likes": 5,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/992984846858785",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "tiktok",
-     "score": 0.198,
+     "score": 0.196,
      "ratios": {
       "views": 0.23,
-      "watch": 0.3,
+      "watch": 0.29,
       "likes": 0.07,
-      "comments": 0.61,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -914,12 +986,12 @@
     },
     {
      "platform": "instagram",
-     "score": 0.577,
+     "score": 0.511,
      "ratios": {
-      "views": 1.46,
-      "watch": 0.2,
+      "views": 1.26,
+      "watch": 0.23,
       "likes": 0.11,
-      "comments": 0.3,
+      "comments": 0.27,
       "shares": 0,
       "saves": 0
      },
@@ -936,7 +1008,7 @@
    "format": "direct-pitch",
    "series": null,
    "status": "tested",
-   "score": 0.678,
+   "score": 0.675,
    "n": 4,
    "platforms": [
     "tiktok",
@@ -954,12 +1026,12 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.067,
+     "score": 0.068,
      "ratios": {
       "views": 0.02,
       "watch": 0,
       "likes": 0,
-      "comments": 0.61,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -969,25 +1041,25 @@
     },
     {
      "platform": "instagram",
-     "score": 0.785,
+     "score": 0.741,
      "ratios": {
-      "views": 1.1,
-      "watch": 0.92,
-      "likes": 0.46,
-      "comments": 0.3,
-      "shares": 0.62,
-      "saves": 0.54
+      "views": 0.95,
+      "watch": 1.03,
+      "likes": 0.43,
+      "comments": 0.27,
+      "shares": 0.58,
+      "saves": 0.48
      },
      "url": "https://www.instagram.com/reel/DgpVJGHJH2K/",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "youtube",
-     "score": 0.523,
+     "score": 0.492,
      "ratios": {
-      "views": 1.32,
+      "views": 1.29,
       "watch": 0,
-      "comments": 0.75,
+      "comments": 0.56,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -997,12 +1069,12 @@
     },
     {
      "platform": "facebook",
-     "score": 1.337,
+     "score": 1.398,
      "ratios": {
-      "views": 2.4,
+      "views": 2.55,
       "watch": 0.47,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1486485320127194",
      "source": "autoposter (48 h)"
@@ -1017,7 +1089,7 @@
    "format": "trend-explainer",
    "series": null,
    "status": "tested",
-   "score": 0.621,
+   "score": 0.625,
    "n": 2,
    "platforms": [
     "facebook",
@@ -1033,26 +1105,26 @@
    "posts": [
     {
      "platform": "facebook",
-     "score": 0.589,
+     "score": 0.599,
      "ratios": {
-      "views": 0.48,
+      "views": 0.51,
       "watch": 0.73,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1335056045416011",
      "source": "autoposter (48 h)"
     },
     {
      "platform": "tiktok",
-     "score": 0.654,
+     "score": 0.651,
      "ratios": {
-      "views": 0.57,
-      "watch": 0.79,
-      "likes": 0.78,
-      "comments": 0.61,
+      "views": 0.56,
+      "watch": 0.75,
+      "likes": 0.79,
+      "comments": 0.62,
       "shares": 0,
-      "saves": 1.88,
+      "saves": 1.91,
       "follows": 0
      },
      "url": "https://www.tiktok.com/@unspoolccads/video/7717087882149694751",
@@ -1068,7 +1140,7 @@
    "format": "story-series",
    "series": null,
    "status": "tested",
-   "score": 0.616,
+   "score": 0.579,
    "n": 1,
    "platforms": [
     "instagram"
@@ -1083,12 +1155,12 @@
    "posts": [
     {
      "platform": "instagram",
-     "score": 0.616,
+     "score": 0.579,
      "ratios": {
-      "views": 1.1,
-      "watch": 0.75,
-      "likes": 0.46,
-      "comments": 0.3,
+      "views": 0.94,
+      "watch": 0.84,
+      "likes": 0.43,
+      "comments": 0.27,
       "shares": 0,
       "saves": 0
      },
@@ -1105,14 +1177,14 @@
    "format": "direct-pitch",
    "series": null,
    "status": "tested",
-   "score": 0.555,
+   "score": 0.536,
    "n": 3,
    "platforms": [
     "instagram",
     "tiktok"
    ],
    "best_platform": "tiktok",
-   "views": 696,
+   "views": 1033,
    "likes": 4,
    "comments": 1,
    "shares": 5,
@@ -1121,27 +1193,27 @@
    "posts": [
     {
      "platform": "instagram",
-     "score": 0.33,
+     "score": 0.315,
      "ratios": {
-      "views": 0.22,
-      "watch": 0.89,
+      "views": 0.32,
+      "watch": 0.7,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "saves": 0.54
+      "saves": 0.48
      },
      "url": "https://www.instagram.com/reel/DgDri7MiF88/",
      "source": "by hand"
     },
     {
      "platform": "instagram",
-     "score": 0.439,
+     "score": 0.4,
      "ratios": {
-      "views": 0.15,
-      "watch": 1.07,
+      "views": 0.25,
+      "watch": 0.79,
       "likes": 0.11,
       "comments": 0,
-      "shares": 1.25,
+      "shares": 1.15,
       "saves": 0
      },
      "url": "https://www.instagram.com/reel/DgCRC9lCBJM/",
@@ -1149,15 +1221,15 @@
     },
     {
      "platform": "tiktok",
-     "score": 0.897,
+     "score": 0.892,
      "ratios": {
       "views": 0.54,
-      "watch": 1.49,
-      "likes": 0.21,
-      "comments": 0.61,
-      "shares": 0.55,
-      "saves": 0.75,
-      "follows": 2.24
+      "watch": 1.42,
+      "likes": 0.22,
+      "comments": 0.62,
+      "shares": 0.57,
+      "saves": 0.76,
+      "follows": 2.29
      },
      "url": "https://www.tiktok.com/@unspoolccads/video/7716383910782962957",
      "source": "autoposter (48 h)"
@@ -1172,14 +1244,14 @@
    "format": "relatable-rant",
    "series": null,
    "status": "tested",
-   "score": 0.507,
+   "score": 0.486,
    "n": 3,
    "platforms": [
     "instagram",
     "youtube",
     "facebook"
    ],
-   "best_platform": "instagram",
+   "best_platform": "facebook",
    "views": 2796,
    "likes": 2,
    "comments": 3,
@@ -1189,12 +1261,12 @@
    "posts": [
     {
      "platform": "instagram",
-     "score": 0.552,
+     "score": 0.495,
      "ratios": {
-      "views": 1.3,
-      "watch": 0.28,
-      "likes": 0.23,
-      "comments": 0.3,
+      "views": 1.12,
+      "watch": 0.31,
+      "likes": 0.21,
+      "comments": 0.27,
       "shares": 0,
       "saves": 0
      },
@@ -1203,11 +1275,11 @@
     },
     {
      "platform": "youtube",
-     "score": 0.46,
+     "score": 0.443,
      "ratios": {
-      "views": 1.3,
+      "views": 1.27,
       "watch": 0,
-      "comments": 0.25,
+      "comments": 0.19,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -1217,12 +1289,12 @@
     },
     {
      "platform": "facebook",
-     "score": 0.509,
+     "score": 0.519,
      "ratios": {
-      "views": 0.47,
-      "watch": 0.46,
+      "views": 0.5,
+      "watch": 0.47,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1088757454189147",
      "source": "autoposter (48 h)"
@@ -1238,7 +1310,7 @@
    "format": "direct-pitch",
    "series": null,
    "status": "tested",
-   "score": 0.403,
+   "score": 0.398,
    "n": 2,
    "platforms": [
     "instagram",
@@ -1254,12 +1326,12 @@
    "posts": [
     {
      "platform": "instagram",
-     "score": 0.27,
+     "score": 0.25,
      "ratios": {
-      "views": 0.51,
-      "watch": 0.25,
+      "views": 0.44,
+      "watch": 0.28,
       "likes": 0.11,
-      "comments": 0.3,
+      "comments": 0.27,
       "shares": 0,
       "saves": 0
      },
@@ -1268,12 +1340,12 @@
     },
     {
      "platform": "facebook",
-     "score": 0.535,
+     "score": 0.545,
      "ratios": {
-      "views": 0.49,
+      "views": 0.53,
       "watch": 0.53,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1178852791752504",
      "source": "autoposter (48 h)"
@@ -1289,7 +1361,7 @@
    "format": "trend-explainer",
    "series": null,
    "status": "tested",
-   "score": 0.392,
+   "score": 0.39,
    "n": 4,
    "platforms": [
     "tiktok",
@@ -1307,12 +1379,12 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.407,
+     "score": 0.401,
      "ratios": {
-      "views": 0.6,
-      "watch": 0.69,
-      "likes": 0.28,
-      "comments": 0.61,
+      "views": 0.59,
+      "watch": 0.66,
+      "likes": 0.29,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -1322,12 +1394,12 @@
     },
     {
      "platform": "instagram",
-     "score": 0.2,
+     "score": 0.205,
      "ratios": {
-      "views": 0.13,
-      "watch": 0.55,
+      "views": 0.12,
+      "watch": 0.62,
       "likes": 0,
-      "comments": 0.3,
+      "comments": 0.27,
       "shares": 0,
       "saves": 0
      },
@@ -1336,11 +1408,11 @@
     },
     {
      "platform": "youtube",
-     "score": 0.453,
+     "score": 0.436,
      "ratios": {
-      "views": 1.28,
+      "views": 1.25,
       "watch": 0,
-      "comments": 0.25,
+      "comments": 0.19,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -1350,12 +1422,12 @@
     },
     {
      "platform": "facebook",
-     "score": 0.506,
+     "score": 0.516,
      "ratios": {
-      "views": 0.51,
+      "views": 0.55,
       "watch": 0.39,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/1800463925415899",
      "source": "autoposter (48 h)"
@@ -1371,13 +1443,13 @@
    "format": "story-series",
    "series": null,
    "status": "tested",
-   "score": 0.375,
+   "score": 0.383,
    "n": 1,
    "platforms": [
     "tiktok"
    ],
    "best_platform": "tiktok",
-   "views": 437,
+   "views": 468,
    "likes": 3,
    "comments": 0,
    "shares": 0,
@@ -1386,11 +1458,11 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.375,
+     "score": 0.383,
      "ratios": {
-      "views": 0.87,
-      "watch": 0.46,
-      "likes": 0.21,
+      "views": 0.93,
+      "watch": 0.41,
+      "likes": 0.22,
       "comments": 0,
       "shares": 0,
       "saves": 0,
@@ -1409,7 +1481,7 @@
    "format": "product-demo",
    "series": null,
    "status": "tested",
-   "score": 0.309,
+   "score": 0.308,
    "n": 1,
    "platforms": [
     "facebook"
@@ -1424,11 +1496,11 @@
    "posts": [
     {
      "platform": "facebook",
-     "score": 0.309,
+     "score": 0.308,
      "ratios": {
-      "views": 0.11,
+      "views": 0.12,
       "likes": 0,
-      "comments": 1.21
+      "comments": 1.19
      },
      "url": "https://www.facebook.com/reel/4058960007733566",
      "source": "autoposter (48 h)"
@@ -1443,13 +1515,13 @@
    "format": "relatable-rant",
    "series": null,
    "status": "tested",
-   "score": 0.275,
+   "score": 0.248,
    "n": 1,
    "platforms": [
     "instagram"
    ],
    "best_platform": "instagram",
-   "views": 140,
+   "views": 243,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -1458,14 +1530,14 @@
    "posts": [
     {
      "platform": "instagram",
-     "score": 0.275,
+     "score": 0.248,
      "ratios": {
-      "views": 0.12,
-      "watch": 0.79,
+      "views": 0.18,
+      "watch": 0.6,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "saves": 0.54
+      "saves": 0.48
      },
      "url": "https://www.instagram.com/reel/DfsGU0Ristj/",
      "source": "by hand"
@@ -1480,7 +1552,7 @@
    "format": "trend-explainer",
    "series": null,
    "status": "tested",
-   "score": 0.077,
+   "score": 0.078,
    "n": 1,
    "platforms": [
     "tiktok"
@@ -1495,12 +1567,12 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.077,
+     "score": 0.078,
      "ratios": {
       "views": 0.05,
       "watch": 0,
       "likes": 0,
-      "comments": 0.61,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -1518,7 +1590,7 @@
    "format": "product-demo",
    "series": null,
    "status": "tested",
-   "score": 0.048,
+   "score": 0.045,
    "n": 2,
    "platforms": [
     "tiktok",
@@ -1534,12 +1606,12 @@
    "posts": [
     {
      "platform": "tiktok",
-     "score": 0.068,
+     "score": 0.069,
      "ratios": {
       "views": 0.02,
       "watch": 0,
       "likes": 0,
-      "comments": 0.61,
+      "comments": 0.62,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -1549,12 +1621,12 @@
     },
     {
      "platform": "youtube",
-     "score": 0.027,
+     "score": 0.021,
      "ratios": {
       "views": 0.01,
       "watch": 0,
       "likes": 0,
-      "comments": 0.25,
+      "comments": 0.19,
       "shares": 0,
       "saves": 0,
       "follows": 0
@@ -1719,87 +1791,87 @@
   "story-series": {
    "ads": 127,
    "tested_ads": 11,
-   "posts": 27,
-   "views": 31197,
-   "comments": 157,
-   "saves": 49,
+   "posts": 30,
+   "views": 33048,
+   "comments": 182,
+   "saves": 50,
    "best": {
     "ad": "the-text-part-4",
-    "score": 2.724
+    "score": 2.577
    },
    "worst": {
     "ad": "addicted-to-studying",
-    "score": 0.375
+    "score": 0.383
    },
-   "score": 1.306
+   "score": 1.227
   },
   "direct-pitch": {
    "ads": 15,
    "tested_ads": 3,
    "posts": 9,
-   "views": 4125,
+   "views": 4462,
    "comments": 9,
    "saves": 4,
    "best": {
     "ad": "good-better-best",
-    "score": 0.678
+    "score": 0.675
    },
    "worst": {
     "ad": "slime-asmr",
-    "score": 0.403
+    "score": 0.398
    },
-   "score": 0.576
+   "score": 0.567
   },
   "trend-explainer": {
    "ads": 12,
    "tested_ads": 5,
    "posts": 13,
-   "views": 7146,
+   "views": 7164,
    "comments": 19,
    "saves": 16,
    "best": {
     "ad": "hypergamy",
-    "score": 2.21
+    "score": 2.221
    },
    "worst": {
     "ad": "uranus",
-    "score": 0.077
+    "score": 0.078
    },
-   "score": 0.796
+   "score": 0.8
   },
   "product-demo": {
    "ads": 13,
    "tested_ads": 5,
-   "posts": 11,
-   "views": 2535,
-   "comments": 15,
-   "saves": 16,
+   "posts": 13,
+   "views": 6303,
+   "comments": 30,
+   "saves": 23,
    "best": {
     "ad": "type-a-topic",
-    "score": 1.708
+    "score": 1.721
    },
    "worst": {
     "ad": "pdf-to-reels",
-    "score": 0.048
+    "score": 0.045
    },
-   "score": 0.787
+   "score": 0.89
   },
   "relatable-rant": {
    "ads": 4,
    "tested_ads": 2,
    "posts": 4,
-   "views": 2936,
+   "views": 3039,
    "comments": 3,
    "saves": 1,
    "best": {
     "ad": "highlight-the-important-parts",
-    "score": 0.507
+    "score": 0.486
    },
    "worst": {
     "ad": "why-do-you-suck-at-tests",
-    "score": 0.275
+    "score": 0.248
    },
-   "score": 0.449
+   "score": 0.426
   }
  },
  "formats_by_platform": {
@@ -1812,9 +1884,9 @@
      "the-text-part-1 (48h)",
      "the-group-project (48h)",
      "two-am (48h)",
-     "the-chip-crunch (24h)",
+     "the-chip-crunch (48h)",
      "one-reel-before-bed (24h)",
-     "rage-stolen-painting (6h)",
+     "rage-stolen-painting (24h)",
      "rage-stolen-pitch (6h)",
      "rage-science-fair (6h)",
      "the-text-part-2-slap (by hand)",
@@ -1822,8 +1894,8 @@
      "the-text-part-2 (by hand)",
      "addicted-to-studying (by hand)"
     ],
-    "score": 0.989,
-    "median_views": 285
+    "score": 1.01,
+    "median_views": 292
    },
    "trend-explainer": {
     "posts": 7,
@@ -1833,10 +1905,10 @@
      "uranus (48h)",
      "hiding-it (48h)",
      "derby-magnet (24h)",
-     "forgetting-curve (6h)",
+     "forgetting-curve (24h)",
      "hypergamy (by hand)"
     ],
-    "score": 1.234,
+    "score": 1.249,
     "median_views": 298
    },
    "direct-pitch": {
@@ -1857,25 +1929,26 @@
      "oh-you-dont-want-to-read (by hand)",
      "oh-you-dont-want-to-read (by hand)"
     ],
-    "score": 0.789,
-    "median_views": 196
+    "score": 0.774,
+    "median_views": 203
    }
   },
   "youtube": {
    "story-series": {
-    "posts": 9,
+    "posts": 10,
     "ads": [
      "the-essay-part-3b (48h)",
      "the-text-part-3 (48h)",
      "the-text-part-1 (48h)",
      "two-am (48h)",
-     "the-group-project (24h)",
+     "the-group-project (48h)",
      "the-chip-crunch (24h)",
      "one-reel-before-bed (24h)",
-     "rage-planted-phone (6h)",
+     "rage-planted-phone (24h)",
+     "rage-science-fair (6h)",
      "the-text-part-2-slap (by hand)"
     ],
-    "score": 1.235,
+    "score": 1.062,
     "median_views": 1228
    },
    "trend-explainer": {
@@ -1894,9 +1967,9 @@
     "ads": [
      "every-students-problem (48h)",
      "pdf-to-reels--hook-what-412-looks-like-2 (48h)",
-     "oh-you-dont-want-to-read (6h)"
+     "oh-you-dont-want-to-read (24h)"
     ],
-    "score": 0.683,
+    "score": 0.613,
     "median_views": 917
    },
    "direct-pitch": {
@@ -1918,7 +1991,7 @@
   },
   "instagram": {
    "story-series": {
-    "posts": 34,
+    "posts": 40,
     "ads": [
      "the-essay-part-3b (48h)",
      "the-text-part-3 (48h)",
@@ -1938,44 +2011,51 @@
      "rage-library-ban (24h)",
      "rage-mvp (24h)",
      "rage-stolen-painting (24h)",
-     "the-answer-key-part-1 (6h)",
+     "the-answer-key-part-1 (24h)",
      "rage-cheer-tryouts (24h)",
      "rage-bake-sale (24h)",
-     "rage-chess-cheat (6h)",
-     "rage-concert-ticket (6h)",
-     "rage-dance-solo (6h)",
-     "rage-wrong-kid (6h)",
-     "rage-garage-sale (6h)",
-     "the-text-part-6 (6h)",
-     "rage-fake-screenshot-part-2 (6h)",
+     "rage-chess-cheat (24h)",
+     "rage-concert-ticket (24h)",
+     "rage-dance-solo (24h)",
+     "rage-wrong-kid (24h)",
+     "rage-garage-sale (24h)",
+     "the-text-part-6 (24h)",
+     "rage-fake-screenshot-part-2 (24h)",
      "rage-science-fair-part-2 (6h)",
      "rage-college-fund-part-2 (6h)",
      "rage-dance-solo-part-2 (6h)",
      "rage-stolen-painting-part-2 (6h)",
      "rage-prom-queen-part-2 (6h)",
-     "rage-cheer-tryouts-part-2 (6h)"
+     "rage-cheer-tryouts-part-2 (6h)",
+     "rage-chess-cheat-part-2 (6h)",
+     "rage-bake-sale-part-2 (6h)",
+     "the-text-part-7 (6h)",
+     "rage-concert-ticket-part-2 (6h)",
+     "rage-library-ban-part-2 (6h)",
+     "rage-mvp-part-2 (6h)"
     ],
-    "score": 1.314,
-    "median_views": 3144
+    "score": 1.279,
+    "median_views": 3184
    },
    "trend-explainer": {
-    "posts": 3,
+    "posts": 4,
     "ads": [
      "future-girl-recall (48h)",
      "teen-sleep-clock (48h)",
-     "hiding-it (24h)"
+     "hiding-it (24h)",
+     "locked-in (6h)"
     ],
-    "score": 1.12,
-    "median_views": 183
+    "score": 1.584,
+    "median_views": 4671
    },
    "product-demo": {
     "posts": 2,
     "ads": [
      "every-students-problem (48h)",
-     "oh-you-dont-want-to-read (24h)"
+     "oh-you-dont-want-to-read (48h)"
     ],
-    "score": 1.233,
-    "median_views": 3365
+    "score": 1.256,
+    "median_views": 3717
    },
    "direct-pitch": {
     "posts": 4,
@@ -1985,7 +2065,7 @@
      "first-day-at-unspool (by hand)",
      "first-day-at-unspool (by hand)"
     ],
-    "score": 0.606,
+    "score": 0.593,
     "median_views": 584
    },
    "relatable-rant": {
@@ -1994,7 +2074,7 @@
      "highlight-the-important-parts (48h)",
      "why-do-you-suck-at-tests (by hand)"
     ],
-    "score": 0.342,
+    "score": 0.328,
     "median_views": 1496
    }
   },
@@ -2013,24 +2093,26 @@
     "median_views": 51
    },
    "story-series": {
-    "posts": 13,
+    "posts": 15,
     "ads": [
      "the-text-part-3 (48h)",
      "the-essay-part-3b (48h)",
      "the-text-part-1 (48h)",
      "the-group-project (48h)",
      "two-am (48h)",
-     "the-chip-crunch (24h)",
+     "the-chip-crunch (48h)",
      "one-reel-before-bed (24h)",
-     "speak-now-part-1 (6h)",
-     "the-answer-key-part-1 (6h)",
+     "speak-now-part-1 (24h)",
+     "the-answer-key-part-1 (24h)",
      "rage-parking-spot (6h)",
      "rage-robotics (6h)",
      "rage-tutor-lie (6h)",
+     "rage-ai-essay (6h)",
+     "rage-science-fair (6h)",
      "the-text-part-5 (6h)"
     ],
-    "score": 1.243,
-    "median_views": 139
+    "score": 1.096,
+    "median_views": 87
    },
    "product-demo": {
     "posts": 4,
@@ -2038,9 +2120,9 @@
      "every-students-problem (48h)",
      "type-a-topic (48h)",
      "snap-a-page (48h)",
-     "oh-you-dont-want-to-read (24h)"
+     "oh-you-dont-want-to-read (48h)"
     ],
-    "score": 1.45,
+    "score": 1.451,
     "median_views": 45
    },
    "direct-pitch": {
@@ -2517,18 +2599,18 @@
  ],
  "throttle": {
   "tiktok": {
-   "scored_last7": 13,
+   "scored_last7": 14,
    "scored_prev7": 0,
-   "median_views_last7": 196,
+   "median_views_last7": 267,
    "median_views_prev7": null,
    "views_ratio": null,
    "rejected_3d": 0,
-   "avg_score_last7": 0.7,
+   "avg_score_last7": 0.76,
    "throttled": false,
    "spam_guard": {
-    "usual_views": 315,
+    "usual_views": 309,
     "watching": true,
-    "held_max": 16,
+    "held_max": 15,
     "zero_at_6h": 0,
     "last3_at_6h": [
      109,
@@ -2536,76 +2618,76 @@
      159
     ],
     "last3_at_24h": [
-     294,
-     318,
-     293
+     189,
+     292,
+     294
     ],
     "tripped": false,
     "on_until": null
    }
   },
   "instagram": {
-   "scored_last7": 14,
+   "scored_last7": 15,
    "scored_prev7": 0,
    "median_views_last7": 1683,
    "median_views_prev7": null,
    "views_ratio": null,
    "rejected_3d": 1,
-   "avg_score_last7": 1.37,
+   "avg_score_last7": 1.42,
    "throttled": false,
    "spam_guard": null
   },
   "youtube": {
-   "scored_last7": 11,
+   "scored_last7": 12,
    "scored_prev7": 0,
-   "median_views_last7": 1234,
+   "median_views_last7": 1253,
    "median_views_prev7": null,
    "views_ratio": null,
    "rejected_3d": 0,
-   "avg_score_last7": 0.7,
+   "avg_score_last7": 0.72,
    "throttled": false,
    "spam_guard": {
-    "usual_views": 1228,
+    "usual_views": 1234,
     "watching": true,
-    "held_max": 61,
+    "held_max": 62,
     "zero_at_6h": 0,
     "last3_at_6h": [
+     707,
      1232,
-     1207,
-     990
+     1207
     ],
     "last3_at_24h": [
-     1150,
-     1270,
-     1259
+     1243,
+     1107,
+     1150
     ],
     "tripped": false,
     "on_until": null
    }
   },
   "facebook": {
-   "scored_last7": 14,
+   "scored_last7": 16,
    "scored_prev7": 0,
-   "median_views_last7": 122,
+   "median_views_last7": 51,
    "median_views_prev7": null,
    "views_ratio": null,
    "rejected_3d": 0,
-   "avg_score_last7": 1.66,
+   "avg_score_last7": 1.53,
    "throttled": false,
    "spam_guard": {
-    "usual_views": 49,
+    "usual_views": 48,
     "watching": false,
     "held_max": 10,
-    "zero_at_6h": 0,
+    "zero_at_6h": 2,
     "last3_at_6h": [
-     271,
-     177,
-     17
+     2,
+     4,
+     271
     ],
     "last3_at_24h": [
-     2,
-     163,
-     100
+     20,
+     17,
+     2
     ],
     "tripped": false,
     "on_until": null
