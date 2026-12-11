@@ -125,3 +125,15 @@ bash brand/ads/tools/encode.sh $D rage-fake-screenshot-part-3
 ```
 
 ## Checks
+On the final file `brand/social/unspool-ad-rage-fake-screenshot-part-3.mp4`:
+- **File:** 51.67 s, 720x1280, 30 fps (1550 frames), H.264 + AAC, 6,102,362 bytes.
+- **Loudness:** −14.1 LUFS integrated, true peak −2.9 dBFS (ffmpeg ebur128 on the mp4): no clipping.
+- **Frames looked at:** 0, 0.5, 1, 2, 3, 5, then every 5 s to 50, and 47.5 (the poll), next to The Text Part 5's: frame 0 has Kayla,
+  you and Ms. Ruiz readable under the compact card (B ticks at 1.9 s); the chat, Bri's message, the post, Mom's and Kayla's texts are
+  on screen 1.4-4 s each; the snap beat shows the chip and the line; the poll and the sign are clean. Before the render every shot was
+  previewed and the cameras pulled back (the first pass cut faces), a seated extra that hid Bri's entrance removed.
+- **Transcript of the final audio** (ElevenLabs scribe_v1, `scribe.json`): "You guys chose tell Ms. Ruiz everything. So you show Ms.
+  Ruiz the real chat, but she calls in the only witness, Brie … I've never seen that chat. Zoe made it up. … So all weekend, you take
+  a picture of your notes, and Unspool turns them into reels and quizzes. … Do you show everyone Brie's real texts or get Kayla kicked
+  off the trip?" (scribe spells Bri "Brie"). Opens with "you guys chose" and says the snap line.
+- **Doubt:** the first "But" lands at 5.1 s (the opener take reads 3.4 s), a tenth over the 5 s target.
