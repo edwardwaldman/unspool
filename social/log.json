@@ -20455,6 +20455,30 @@
       "saves": 0.42
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-11T18:10:54.321Z",
+     "age_h": 24.2,
+     "metrics": {
+      "views": 2504,
+      "watch": 15.425,
+      "avg_watch_s": 15.425,
+      "likes": 60,
+      "comments": 4,
+      "shares": 0,
+      "saves": 3,
+      "reach": 2084
+     },
+     "score": 0.599,
+     "ratios": {
+      "views": 0.39,
+      "watch": 1.64,
+      "likes": 0.61,
+      "comments": 0.12,
+      "shares": 0,
+      "saves": 0.2
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -21530,7 +21554,32 @@
    "posted_at": "2026-12-11T12:00:00Z",
    "social_id": "17959203780037228",
    "url": "https://www.instagram.com/reel/Dgzr8wviQED/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-11T18:10:55.397Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 1924,
+      "watch": 14.886,
+      "avg_watch_s": 14.886,
+      "likes": 23,
+      "comments": 8,
+      "shares": 2,
+      "saves": 5,
+      "reach": 1552
+     },
+     "score": 0.7,
+     "ratios": {
+      "views": 0.38,
+      "watch": 1.15,
+      "likes": 0.33,
+      "comments": 0.54,
+      "shares": 1.33,
+      "saves": 0.66
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-11",
@@ -22525,9 +22574,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "gU3NBQurC1LIbLO2bzpx",
-   "created_at": "2026-12-11T15:06:47.219Z"
+   "created_at": "2026-12-11T15:06:47.219Z",
+   "deleted_at": "2026-12-11T18:11:25.603Z",
+   "deleted_why": "replan: direct-pitch is weak on facebook (0.623x the account average over 3 posts; weak is under 0.7x)",
+   "replaced_by": "PQS6FvYbT30mjKdTOz5V"
   },
   {
    "plan_date": "2026-12-11",
@@ -22806,9 +22858,13 @@
    "series": "rage-planted-phone",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "E2cosozdPt98nBCpu5As",
-   "created_at": "2026-12-11T15:17:14.582Z"
+   "created_at": "2026-12-11T15:17:14.582Z",
+   "posted_at": "2026-12-11T18:00:00Z",
+   "social_id": "18135526516829015",
+   "url": "https://www.instagram.com/reel/Dg0VIbBKGqr/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-11",
@@ -23199,6 +23255,47 @@
    "status": "scheduled",
    "ayrshare_id": "PW399SlwgCOpetvk7HYw",
    "created_at": "2026-12-11T16:50:59.883Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "facebook",
+   "slot": "14:30",
+   "scheduled_for": "2026-12-11T19:30:00Z",
+   "video": "splat-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/8c8e3b72288575a22be22f379f55331a9bf2bdc1/brand/social/unspool-ad-splat-drop.mp4",
+   "caption": "pause it at 0 ms before it splats 🍅 what did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it at 0 ms before it splats 🍅 what did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "replan": "direct-pitch is weak on facebook (0.623x the account average over 3 posts; weak is under 0.7x)",
+   "ayrshare_id": "PQS6FvYbT30mjKdTOz5V",
+   "created_at": "2026-12-11T18:11:25.415Z",
+   "replaces": "gU3NBQurC1LIbLO2bzpx"
   }
  ],
  "comments": {
@@ -23843,50 +23940,30 @@
    "tiktok": {
     "followers": 19,
     "total_views": 19709,
-    "total_likes": 575,
-    "posts": 45
+    "total_likes": 579,
+    "posts": 46
    },
    "instagram": {
-    "followers": 270,
+    "followers": 277,
     "total_views": null,
-    "total_likes": 4768,
-    "posts": 68
+    "total_likes": 4867,
+    "posts": 71
    },
    "youtube": {
     "followers": 7,
     "total_views": 12561,
     "total_likes": 98,
-    "posts": 20
+    "posts": 21
    },
    "facebook": {
     "followers": 1,
-    "total_views": 2831,
+    "total_views": 2845,
     "total_likes": null,
     "posts": null
    }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-09T03:55:35.942Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-09T03:55:41.093Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-09T03:55:57.461Z",
-   "command": "nightly"
-  },
-  {
-   "at": "2026-12-09T10:06:02.773Z",
-   "command": "status"
-  },
-  {
-   "at": "2026-12-09T10:06:03.983Z",
-   "command": "sync"
-  },
   {
    "at": "2026-12-09T10:06:04.688Z",
    "command": "collect"
@@ -24666,6 +24743,26 @@
   {
    "at": "2026-12-11T17:37:59.979Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-11T18:10:44.129Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-11T18:10:45.018Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-11T18:10:55.530Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-11T18:11:07.363Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-11T18:11:24.111Z",
+   "command": "replan"
   }
  ],
  "manual_matches": {
@@ -25685,19 +25782,20 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-11T15:05:52.146Z",
-  "tested": 26,
-  "untested": 145,
+  "at": "2026-12-11T18:11:07.366Z",
+  "tested": 29,
+  "untested": 154,
   "top": [
-   "the-text-part-4",
    "the-text-part-2-slap",
+   "the-text-part-4",
    "hypergamy",
    "type-a-topic",
    "the-text-part-3",
    "the-text-part-1",
-   "oh-you-dont-want-to-read",
+   "hiding-it",
    "the-group-project",
-   "the-chip-crunch"
+   "oh-you-dont-want-to-read",
+   "derby-magnet"
   ],
   "retired": [
    "pdf-to-reels"
@@ -27290,6 +27388,43 @@
    "decision": "Instagram today: stories every hour; new pause/timing challenges and Part 3s go in as they finish",
    "why": "owner 2026-12-11 10:15 am ET: \"Keep making things like that and post stories and post timings throughout today\"",
    "by_owner": true
+  },
+  {
+   "at": "2026-12-11T18:11:07.369Z",
+   "kind": "ad",
+   "decision": "hiding-it: middle -> top",
+   "why": "score 1.291 over 3 post(s) on facebook+tiktok+instagram; more top slots"
+  },
+  {
+   "at": "2026-12-11T18:11:07.369Z",
+   "kind": "ad",
+   "decision": "derby-magnet: untested -> top",
+   "why": "score 1.014 over 1 post(s) on tiktok; more top slots"
+  },
+  {
+   "at": "2026-12-11T18:11:07.369Z",
+   "kind": "ad",
+   "decision": "the-chip-crunch: top -> middle",
+   "why": "score 0.924 over 4 post(s) on instagram+tiktok+youtube+facebook; normal rotation"
+  },
+  {
+   "at": "2026-12-11T18:11:07.369Z",
+   "kind": "ad",
+   "decision": "forgetting-curve: untested -> middle",
+   "why": "score 0.741 over 1 post(s) on facebook; normal rotation"
+  },
+  {
+   "at": "2026-12-11T18:11:07.369Z",
+   "kind": "ad",
+   "decision": "all-nighter: untested -> bottom",
+   "why": "score 0.254 over 1 post(s) on facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-11T18:11:25.603Z",
+   "kind": "replan",
+   "platform": "facebook",
+   "decision": "facebook 14:30: crammed [direct-pitch] swapped for splat-drop [trend-explainer]",
+   "why": "direct-pitch is weak on facebook (0.623x the account average over 3 posts; weak is under 0.7x)"
   }
  ],
  "breakouts": [
@@ -27940,6 +28075,35 @@
     "facebook": {
      "followers": 1,
      "total_views": 2831,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-11T18:11:07.241Z",
+   "snap": {
+    "tiktok": {
+     "followers": 19,
+     "total_views": 19709,
+     "total_likes": 579,
+     "posts": 46
+    },
+    "instagram": {
+     "followers": 277,
+     "total_views": null,
+     "total_likes": 4867,
+     "posts": 71
+    },
+    "youtube": {
+     "followers": 7,
+     "total_views": 12561,
+     "total_likes": 98,
+     "posts": 21
+    },
+    "facebook": {
+     "followers": 1,
+     "total_views": 2845,
      "total_likes": null,
      "posts": null
     }
