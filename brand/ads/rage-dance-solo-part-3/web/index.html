@@ -521,7 +521,7 @@ window.renderAt = (t) => {
   const [name, t0] = SH[i], lt = t - t0;
   ALL.forEach((P) => { P.g.removeFromParent(); if (P.propObj) { P.propObj.removeFromParent(); P.propObj = null; } sit(P, false); P.head.rotation.set(0, 0, 0); P.g.rotation.set(0, 0, 0); P.g.position.y = 0; P.pose(); });
   EXTRAS.forEach((P) => P && P.g.removeFromParent()); [sign, phone].forEach((o) => o.removeFromParent());
-  spot.intensity = 60; hemiS.intensity = 0.9; lamp.intensity = 9; glow.intensity = 0; teamPlate.visible = true;
+  spot.intensity = 60; hemiS.intensity = 0.9; lamp.intensity = 9; glow.intensity = 0; teamPlate.visible = false;
   const scene = SC[name](lt);
   glc.style.filter = BLUR[name] ? "blur(4px) brightness(.55)" : name === "poll" ? "brightness(.92) contrast(1.08) saturate(1.12)" : "contrast(1.08) saturate(1.12)";
   renderer.render(scene, camera);

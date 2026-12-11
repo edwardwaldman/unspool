@@ -54,7 +54,10 @@ sc.add(new THREE.HemisphereLight("#fff6e8", "#6a4a3a", 1.5));
 const sun = new THREE.DirectionalLight("#fff0d8", 2.2); sun.position.set(3, 14, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sun.shadow.bias = -0.0005; sc.add(sun);
 const wood = canvasTex(1024, 1024, (g) => { g.fillStyle = "#b07a4a"; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 140; i++) { g.strokeStyle = i % 3 ? "rgba(90,50,20,.13)" : "rgba(255,220,170,.10)"; g.lineWidth = 2 + (i % 4); g.beginPath(); const y = (i * 7.3) % 1024; g.moveTo(0, y); g.bezierCurveTo(300, y + 14 * Math.sin(i), 700, y - 12 * Math.cos(i), 1024, y + 4); g.stroke(); } });
 box(16, 0.4, 12, new THREE.MeshStandardMaterial({ map: wood, roughness: 0.7 }), 0, -0.2, 0, sc);
-box(16, 10, 0.3, M("#3a3150"), 0, 4.8, -5.6, sc);
+box(16, 10, 0.3, M("#4a4064"), 0, 4.8, -5.6, sc);
+{ const cork = canvasTex(600, 400, (g) => { g.fillStyle = "#c89a62"; g.fillRect(0, 0, 600, 400); g.fillStyle = "rgba(0,0,0,.06)"; for (let i = 0; i < 900; i++) g.fillRect((i * 97) % 600, (i * 61) % 400, 3, 3);
+    for (const [x, y, c, t] of [[40, 40, "#ffe14a", "bio test fri"], [230, 70, "#8fd0ff", "ch. 4 notes"], [410, 40, "#ff9fc8", "sleep??"], [80, 230, "#b6f24a", "drink water"], [300, 240, "#ffd0a0", "quiz: cells"]]) { g.fillStyle = c; g.fillRect(x, y, 150, 120); g.fillStyle = "#2a2440"; g.font = "26px Arc"; g.fillText(t, x + 12, y + 66); } });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshStandardMaterial({ map: cork })); m.position.set(-1.6, 4.9, -5.44); sc.add(m); }
 // the notebook: two pages of photosynthesis notes (true science)
 const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
@@ -84,8 +87,9 @@ const TOP = 0.22;   // top of the pages
   for (const [c, x, z] of [["#2a62c0", -0.15, 0.1], ["#2bb6a3", 0.18, -0.05], ["#8e5bd6", 0, -0.2]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.8, 6), M(c)); p.position.set(4.3 + x, 1.3, -2.4 + z); p.rotation.z = x; sc.add(p); }
   const hl = box(0.3, 0.3, 1.4, M("#b6f24a"), -4.0, 0.15, 0.6, sc); hl.rotation.y = 0.5; }
 // the phone that the notes become on the one frame
-const PH_W = 2.9, PH_H = PH_W * 740 / 360;
-const PHONE = new THREE.Group(); sc.add(PHONE); PHONE.position.set(0, 0, 0.1);
+const PH_W = 2.4, PH_H = PH_W * 740 / 360;
+const PHONE = new THREE.Group(); sc.add(PHONE); const TILT = 0.95;   // propped up, facing the camera
+PHONE.rotation.x = TILT;
 box(PH_W + 0.16, 0.14, PH_H + 0.22, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0.07, 0, PHONE);
 const SW = 360, SH = 740;
 const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
@@ -102,7 +106,8 @@ const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyl
   g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
 const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.145; PHONE.add(scr);
 // where the tomato lands: on the notes' left page; on the phone, in the screen's top strip
-const LAND = new THREE.Vector3(-1.2, 0, -0.55), LAND_WIN = new THREE.Vector3(0, 0, 0.1 - PH_H / 2 + 0.75);
+PHONE.scale.setScalar(1.5); PHONE.position.set(0, 1.5 * (PH_H / 2 + 0.11) * Math.sin(TILT), 1.9 - 1.5 * (PH_H / 2) * Math.cos(TILT));
+const LAND = new THREE.Vector3(-1.2, 0, -0.55), LAND_WIN = new THREE.Vector3(0, 0, 0);
 // the tomato (our own low-poly model)
 const TR = 0.62;
 const TOM = new THREE.Group(); sc.add(TOM);
@@ -120,11 +125,11 @@ const splatTex = canvasTex(512, 512, (g) => { g.fillStyle = "#d72a20"; g.beginPa
 const splat = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshStandardMaterial({ map: splatTex, transparent: true, roughness: 0.3, depthWrite: false })); splat.rotation.x = -Math.PI / 2; sc.add(splat);
 const DROPS = Array.from({ length: 16 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.09 + (i % 3) * 0.04, 8, 6), M("#d72a20", { roughness: 0.3 })); sc.add(m);
   const a = i * 2.39996, s = 2.2 + (i % 5) * 0.6; return { m, vx: Math.cos(a) * s, vz: Math.sin(a) * s * 0.8, vy: 3.5 + (i % 4) * 1.1 }; });
-const winGlow = new THREE.PointLight("#b6f24a", 0, 6, 1.4); winGlow.position.set(0, 1.6, 0.1); sc.add(winGlow);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 6, 1.4); winGlow.position.set(0, 3.0, 2.5); sc.add(winGlow);
 
 const VP = { y: 410, h: 870 };
-const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(0, 9.4, 5.6); cam.lookAt(0, 1.3, -0.5);
-const H0 = 6.0;    // drop height of the tomato's bottom above the page
+const cam = new THREE.PerspectiveCamera(42, 720 / VP.h, 0.1, 100); cam.position.set(0, 7.6, 10.6); cam.lookAt(0, 2.4, -0.9);
+const H0 = 5.4;    // drop height of the tomato's bottom above the page
 
 function stage(P) {
   const win = P.st === "win", L = win ? LAND_WIN : LAND, base = win ? 0.145 : TOP;
@@ -137,8 +142,9 @@ function stage(P) {
   if (P.st === "splat") { sq = 0.32; }
   TOM.position.set(L.x, base + h + TR * 0.84 * (P.st === "splat" ? sq : 1), L.z);
   TOM.scale.set(P.st === "splat" ? 1.6 : 1, P.st === "splat" ? sq : 1, P.st === "splat" ? 1.6 : 1);
+  if (win) { PHONE.updateMatrixWorld(true); TOM.position.copy(PHONE.localToWorld(new THREE.Vector3(0.55, 0.145 + TR * 0.6, -PH_H / 2 + 0.62))); TOM.scale.setScalar(1.0); }
   TOM.rotation.set(0.15 * Math.sin(P.f), (P.r * 1.3 + P.a * 0.08) % 6.28, 0.12);
-  shadowDisc.position.set(L.x, base + 0.01, L.z); const k = 1 - clamp(h / H0); shadowDisc.scale.setScalar(0.5 + 0.6 * k); shadowDisc.material.opacity = 0.08 + 0.32 * k; shadowDisc.visible = P.st !== "splat";
+  shadowDisc.position.set(L.x, base + 0.01, L.z); const k = 1 - clamp(h / H0); shadowDisc.scale.setScalar(0.5 + 0.6 * k); shadowDisc.material.opacity = 0.08 + 0.32 * k; shadowDisc.visible = P.st === "fall";
   // the splat
   const age = P.a - P.imp;   // frames since impact
   splat.visible = P.st === "splat"; splat.position.set(L.x, TOP + 0.012, L.z); splat.scale.setScalar(clamp(0.6 + age * 0.3, 0, 1)); splat.rotation.z = P.r * 1.1;
