@@ -18,7 +18,7 @@ export type Guide = {
   topics: string[];
 };
 
-const FREE = `Your first 2 reels of every document are free. After that, another free reel unlocks every ${FREE_REEL_INTERVAL_MIN} minutes, up to ${FREE_REELS_PER_DAY} a day. Paid plans add more reels and longer documents.`;
+const FREE = `Your first reel of every document is free. After that, another free reel unlocks every ${FREE_REEL_INTERVAL_MIN} minutes, up to ${FREE_REELS_PER_DAY} a day. Paid plans add more reels and longer documents.`;
 const FILES = "PDF, Word (.docx), PowerPoint (.pptx), plain text or Markdown, and photos (PNG, JPG or WebP).";
 const PAGES = `Up to ${PLANS.free.maxPages} pages on the free plan, and up to ${PLANS.ultra.maxPages} on paid plans.`;
 const ACCURACY = "Reels are written only from your document, so they stick to what your class actually covers. They're still summaries, so check anything high-stakes against the original.";

@@ -3,7 +3,7 @@
 /** A document gets as many reels as it has distinct key ideas, within these bounds (the planner decides). */
 export const MIN_REELS = 3;
 export const MAX_REELS = 15;
-export const FREE_REELS = 2;
+export const FREE_REELS = 1;
 
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 export const MAX_WORDS = 40_000;

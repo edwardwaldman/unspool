@@ -43,7 +43,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
         {!viewer?.userId ? (
           <div className="mt-8 border-t border-line pt-6">
             <p className="text-[16px]">You&apos;re not signed in.</p>
-            <p className="mt-1 text-[14px] text-muted">Create a free account to unspool a document. Your first 2 reels are free, then 1 every {FREE_REEL_INTERVAL_MIN} minutes.</p>
+            <p className="mt-1 text-[14px] text-muted">Create a free account to unspool a document. Your first reel is free, then 1 every {FREE_REEL_INTERVAL_MIN} minutes.</p>
             <SignInButtons next="/profile" />
           </div>
         ) : (

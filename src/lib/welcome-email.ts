@@ -29,7 +29,7 @@ export function welcomeLetter(): Omit<Mail, "to"> {
     ],
     button: { label: "Make your first reel", url: `${siteUrl()}/studio` },
     after: [
-      `On the free plan the first 2 reels of every document are free, and another unlocks every ${FREE_REEL_INTERVAL_MIN} minutes, up to ${FREE_REELS_PER_DAY} a day. Plus, Pro and Ultra skip the wait.`,
+      `On the free plan the first reel of every document is free, and another unlocks every ${FREE_REEL_INTERVAL_MIN} minutes, up to ${FREE_REELS_PER_DAY} a day. Plus, Pro and Ultra skip the wait.`,
       "Questions or ideas? Just reply to this email.",
     ],
     footer: "You're getting this because you just made an Unspool account. Account emails only, never marketing.",

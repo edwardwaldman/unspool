@@ -8,7 +8,7 @@ import { ResumeStashedUpload } from "@/components/upload/use-uploader";
 // Kept out of search: it's a near-copy of the home page meant only for ad clicks.
 export const metadata: Metadata = {
   title: "Snap a photo, get study TikToks",
-  description: "Snap your notes, upload a PDF or type a topic. Get short study TikToks with a voiceover, captions and a quiz. Your first 2 reels are free.",
+  description: "Snap your notes, upload a PDF or type a topic. Get short study TikToks with a voiceover, captions and a quiz. Your first reel is free.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/" },
 };

@@ -1,5 +1,4 @@
 import type { DocumentRow } from "./db-types";
-import { FREE_REELS } from "./config";
 import { FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TIERS, TOPUP, TRIAL, type Tier } from "./plans";
 import type { UsageDTO } from "./spool-types";
 import { LIMITS } from "./config";
@@ -183,13 +182,9 @@ export async function fundPlannedDocument(documentId: string, ent: Entitlement, 
       p_daily_limit: ent.subject.startsWith("ip:") ? LIMITS.freeReelsPerNetwork : FREE_REELS_PER_DAY,
       p_interval_min: FREE_REEL_INTERVAL_MIN,
       p_first: true,
-      // Two short (~15 s) reels free per new document (owner's call, Dec 11), still inside the daily free cap.
-      p_first_count: FREE_REELS,
     });
     if (error) console.error("[credits] claim_free_reel failed", error);
-    if (data !== "ok") return 0;
-    const { data: got } = await db.from("documents").select("credit_reels").eq("id", documentId).maybeSingle();
-    return Math.max(1, Number(got?.credit_reels) || 1);
+    return data === "ok" ? 1 : 0;
   }
   const { data, error } = await db.rpc("claim_credits", {
     p_subject: ent.subject,
