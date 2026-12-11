@@ -195,11 +195,13 @@ export async function extractDocument(
     maxWords?: number;
     /** The reading model for scans and photos (pipeline flag ocr_model); the default reader when not given. */
     ocrModel?: string;
+    /** Pipeline flag ocr_no_thinking: the reading request with thinking off. */
+    ocrNoThinking?: boolean;
     /** The reading call's requests, time and token usage. */
     onOcr?: (r: CallReport) => void;
   } = {},
 ): Promise<Extracted> {
-  const ocr = { ...(limits.ocrModel ? { model: limits.ocrModel } : {}), ...(limits.onOcr ? { report: limits.onOcr } : {}) };
+  const ocr = { ...(limits.ocrModel ? { model: limits.ocrModel } : {}), ...(limits.ocrNoThinking ? { noThinking: true } : {}), ...(limits.onOcr ? { report: limits.onOcr } : {}) };
   const maxPages = Math.min(limits.maxPages ?? 20, MAX_PAGES);
   const ext = extensionOf(fileName);
   let text = "";

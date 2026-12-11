@@ -4,6 +4,7 @@
 //
 // - compact_json: the writer and the planner ask for one line of JSON; off, their requests are as before.
 // - quick_notes_from_knowledge: the known-notes request (no tools, its own prompt) and how its answers are read.
+// - ocr_no_thinking: the reading request with thinking off; refused, the usual request instead.
 import assert from "node:assert/strict";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
@@ -56,7 +57,7 @@ process.env.ANTHROPIC_API_KEY = "test-key-not-real";
 delete process.env.ANTHROPIC_WORKSPACE_ID;
 process.env.NO_PROXY = "127.0.0.1,localhost";
 
-const { planSpool, writeReelScript, knownTopicNotes, modelFor } = await import("../../src/lib/claude");
+const { planSpool, writeReelScript, knownTopicNotes, modelFor, transcribeWithClaude } = await import("../../src/lib/claude");
 type CallReport = import("../../src/lib/claude").CallReport;
 type Plan = import("../../src/lib/schema").Plan;
 
@@ -169,6 +170,36 @@ await check("quick_notes_from_knowledge: another model keeps its default thinkin
   const sonnet = modelFor("sonnet", "");
   await knownTopicNotes("photosynthesis", { model: sonnet });
   assert.equal(requests[0].model, sonnet);
+  assert.equal(requests[0].thinking, undefined);
+});
+
+// ---- ocr_no_thinking ---------------------------------------------------------------------------------------------------
+const PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+await check("ocr_no_thinking: the photo is read with thinking off", async () => {
+  replies = [{ text: "Photosynthesis notes" }];
+  const reports: CallReport[] = [];
+  const text = await transcribeWithClaude({ kind: "image", mediaType: "image/png", data: PNG }, { model: modelFor("sonnet", ""), noThinking: true, report: (r) => reports.push(r) });
+  assert.equal(text, "Photosynthesis notes");
+  assert.deepEqual(requests[0].thinking, { type: "disabled" });
+  assert.equal(reports[0].why, "nothink");
+});
+
+await check("ocr_no_thinking: refused, the usual request is sent instead and remembered", async () => {
+  const model = modelFor("opus", "");
+  replies = [{ status: 400, error: "thinking.type: disabled is not supported on this model" }, { text: "Notes" }, { text: "Notes again" }];
+  const reports: CallReport[] = [];
+  assert.equal(await transcribeWithClaude({ kind: "image", mediaType: "image/png", data: PNG }, { model, noThinking: true, report: (r) => reports.push(r) }), "Notes");
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1].thinking, undefined);
+  assert.equal(reports[0].tries, 2);
+  await transcribeWithClaude({ kind: "image", mediaType: "image/png", data: PNG }, { model, noThinking: true });
+  assert.equal(requests.length, 3);
+  assert.equal(requests[2].thinking, undefined, "remembered: straight to the usual request");
+});
+
+await check("ocr_no_thinking off: the reading request is as before", async () => {
+  replies = [{ text: "Notes" }];
+  await transcribeWithClaude({ kind: "image", mediaType: "image/png", data: PNG }, { model: modelFor("haiku", "") });
   assert.equal(requests[0].thinking, undefined);
 });
 

@@ -1094,11 +1094,18 @@ export async function transcribeWithClaude(
   opts: {
     /** The reading model (pipeline flag ocr_model); MODEL when not given. */
     model?: string;
+    /**
+     * Pipeline flag ocr_no_thinking: the reading request sent with thinking off. A transcription has nothing to reason
+     * out, yet dense handwritten pages came back with ~3 output tokens a word (859 words: 2,532 tokens, 12.6 s, Dec 10),
+     * about twice what the text itself takes. A model that refuses thinking off is sent the usual request (remembered).
+     */
+    noThinking?: boolean;
     report?: (r: CallReport) => void;
   } = {},
 ): Promise<string> {
   const model = opts.model ?? MODEL;
   const started = Date.now();
+  const thinkingOff = Boolean(opts.noThinking) && !thinkingRefusedFor(`${model}:ocr`);
   // What a page can hold, with room to spare (a dense handwritten page is ~1,000 words): a fixed 64k allowance let a
   // short scan be made to write pages of filler at the most expensive rate.
   const maxTokens = file.kind === "pdf" ? Math.min(64000, Math.max(4000, file.pages * 1800)) : 6000;
@@ -1107,11 +1114,12 @@ export async function transcribeWithClaude(
       ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: file.data } }
       : { type: "image", source: { type: "base64", media_type: file.mediaType, data: file.data } };
 
-  const stream = anthropic().beta.messages.stream({
+  const read = (noThinking: boolean) => anthropic().beta.messages.stream({
     model,
     max_tokens: maxTokens,
     ...fallbackFor(model),
     output_config: { effort: "low" },
+    ...(noThinking ? { thinking: { type: "disabled" as const } } : {}),
     messages: [
       {
         role: "user",
@@ -1131,13 +1139,24 @@ export async function transcribeWithClaude(
     // Inside the 300 s job, with time left to save the failure: a stuck read is cut off, not left to run.
     { signal: AbortSignal.timeout(200_000) },
   );
-  const msg = await stream.finalMessage().catch((err) => {
-    sendReport(opts.report, { model, tries: 1, ms: Date.now() - started, ok: false, ...noUsage() });
-    throw err;
-  });
+  let tries = 1;
+  const msg = await read(thinkingOff)
+    .finalMessage()
+    .catch((err) => {
+      // Thinking off refused for this model (ocr_no_thinking): the usual request instead, and remembered.
+      if (!thinkingOff || !(err instanceof Anthropic.BadRequestError) || !/thinking/i.test(err.message)) throw err;
+      console.warn("[claude] reading with thinking off was refused, sending it as usual:", err.message);
+      refusedThinking.set(`${model}:ocr`, Date.now());
+      tries = 2;
+      return read(false).finalMessage();
+    })
+    .catch((err) => {
+      sendReport(opts.report, { model, tries, ms: Date.now() - started, ok: false, ...noUsage() });
+      throw err;
+    });
   const usage = noUsage();
   addUsage(usage, msg.usage);
-  sendReport(opts.report, { model, tries: 1, ms: Date.now() - started, ok: msg.stop_reason !== "refusal", ...usage });
+  sendReport(opts.report, { model, tries, ms: Date.now() - started, ok: msg.stop_reason !== "refusal", ...usage, ...(thinkingOff ? { why: tries > 1 ? "thinking_rejected" : "nothink" } : {}) });
   return msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n");
 }
 

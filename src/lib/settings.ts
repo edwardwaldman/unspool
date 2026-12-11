@@ -197,6 +197,14 @@ export type PipelineFlags = {
    * Timing notes say compact=1. Default off.
    */
   compact_json?: boolean;
+  /**
+   * Photos and scanned PDFs are read with thinking off. Reading is copying text out, with nothing to reason about, yet
+   * dense pages came back at ~3 output tokens a word (a 651-word photo: 1,938 tokens, 10.1 s; 859 words: 2,532 tokens,
+   * 12.6 s; Dec 10), about twice what the words themselves take, and a photo's reading is all on reel 1's path.
+   * Expected: dense photos about 4-6 s sooner. It changes what the reader writes, so compare first (word-level diffs on
+   * the same photos: scripts/reel-lab/ocr-compare.ts). Timing notes say nothink=1. Default off.
+   */
+  ocr_no_thinking?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

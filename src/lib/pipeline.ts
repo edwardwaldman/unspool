@@ -812,7 +812,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
           maxPages: plan_.maxPages,
           maxWords: maxWordsFor(ent.tier),
           ...(ocrModel ? { ocrModel } : {}),
-          onOcr: callTiming(documentId, "call_ocr"),
+          ...(flags.ocr_no_thinking === true ? { ocrNoThinking: true } : {}),
+          onOcr: callTiming(documentId, "call_ocr", flags.ocr_no_thinking === true ? { note: "nothink=1" } : {}),
         });
     // The free trial turns long documents down (owner's call, Dec 8 2026): Ultra's 1,000 pages are for paying accounts.
     if (ent.trialing && typed === null && (extracted.pageCount ?? 0) > TRIAL.maxPages) throw new ExtractionError(TRIAL_PAGES_MESSAGE);
