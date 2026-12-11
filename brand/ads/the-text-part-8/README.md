@@ -147,4 +147,21 @@ bash brand/ads/tools/encode.sh $D the-text-part-8     # brand/social/unspool-ad-
 
 ## Checks
 
-CHECKS_PLACEHOLDER
+On the final file `brand/social/unspool-ad-the-text-part-8.mp4`:
+- **File:** 56.4 s (56.37), 720x1280, 30 fps (1691 frames), H.264 + AAC, 7,886,516 bytes. Full-frame copy 9,107,718 bytes.
+  Both open in ffprobe.
+- **Loudness:** −14.1 LUFS integrated, true peak −3.1 dBFS, LRA 1.5 LU (ffmpeg ebur128 on the mp4): no clipping.
+- **Frames looked at:** 0, 0.5, 1, 1.55, 2, 3, 5, then every 5 s to 50, 53.5 (the poll, COMMENT A OR B), 56.2 (the sign), plus
+  test renders of every shot while building. Frame 0 has you and Jake at the lab desk, both faces readable, under the compact
+  PREVIOUSLY · THE TEXT · PART 7 card in the top third, nothing over the card; A and B tick on "do" / "both" (1.55 s shows DO
+  BOTH. with both ticked). Fixes after the first test renders: the projector list redrawn into a centred screen so it fits the
+  portrait frame; the move-to-Mia shot reframed (the camera had been behind the board wall, then Mia was off-frame); the
+  phone in your hand turned so its screen faces the camera; Jake's close-ups and the class-turns shots pulled back so the
+  captions sit under the faces; raised arms dropped where they covered faces; board texts shortened to fit; the choice shot
+  pulled back and COMMENT A OR B moved under the caption, off your face.
+- **Transcript of the final audio** (ElevenLabs scribe_v1 on the audio of the final mp4, `scribe.json`): "You guys chose do
+  both. So, you put Jake's sales list on the projector, 28 names. … The whole class turns to him. Yeah, I sold them for him. He
+  kept the money. And the notes are in your handwriting. … So every night, you take a picture of your notes and Unspool turns
+  them into reels and quizzes, and you send Mia every single one. … Do you expose Mia or make Jake pay back your 140 dollars?"
+  It opens with "you guys chose" and says "Unspool" and the snap line. Every word of both scripts is there; the differences are
+  punctuation and numerals ("28", "140", "100").
