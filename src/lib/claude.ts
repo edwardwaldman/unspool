@@ -776,12 +776,12 @@ function shortReelGuide(guide: string) {
 }
 
 /**
- * Reel 1 is the only free reel, so it gets more room than the ~15 s reels after it (owner's call, Dec 11): ~22 s with the quiz,
- * three body beats instead of two, every one a strong visual. Still short: no filler, one sentence a beat.
+ * Reel 1 is the only free reel, so it gets more room than the ~15 s reels after it (owner's call, Dec 11): ~15 s with the quiz like the rest, but
+ * three short body beats instead of two, every one a strong visual. Still short: no filler, one sentence a beat.
  */
 function firstReelGuide(guide: string) {
   return shortReelGuide(guide)
-    .replace("~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 22 words across all beats", "~22 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 36 words across all beats")
+    .replace("~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 22 words across all beats", "~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 24 words across all beats (rich in visuals, not in words: 3 short beats, each a striking picture)")
     .replace("exactly 2 BODY beats, never more", "exactly 3 BODY beats, never more")
     .replace("A thin section still gets 2", "A thin section still gets 3");
 }
@@ -980,6 +980,12 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   if (!input.long) {
     out.quiet_options = true;
     out.answer_only = true;
+    // The writer often ignores the outro's word cap (10 words where 4 were asked): keep it to 5, a clean ending.
+    const words = (out.outro?.say ?? "").trim().split(/\s+/).filter(Boolean);
+    if (words.length > 5) {
+      const cut = words.slice(0, 5).join(" ").replace(/[,;:\-–—]+$/, "").replace(/\s+(and|or|but|to|the|a|an|of|with|for|in)$/i, "");
+      out.outro = { ...out.outro, say: /[.!?]$/.test(cut) ? cut : `${cut}.` };
+    }
   }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
