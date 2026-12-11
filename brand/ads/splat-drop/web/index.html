@@ -10,7 +10,7 @@ canvas { position: absolute; left: 0; top: 0; }
 <script type="module">
 // "Splat Drop" (splat-drop): a timing challenge ("pause before it splats, can you stop at 0 ms?"), our own words, look and models.
 // Eight rounds ("Drop 1/8" ... "Drop 8/8"), 36 frames each: a low-poly tomato falls onto a notebook of photosynthesis notes on a
-// desk. The top meter (Early <- 0 ms -> Late) and the ms readout follow the time to impact on every frame. Each round's impact
+// classroom floor. The bottom panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follow the time to impact on every frame. Each round's impact
 // falls between two frames (so no frame reads 0 ms) except round 6, whose impact lands exactly on ONE frame (WIN, on the word
 // "Unspool"): "0 ms ✓ PERFECT", the tomato touches down without splatting and the notes become an Unspool reel + quiz on a phone.
 // A product band ("your notes / PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard into each
@@ -42,60 +42,126 @@ for (let f = 0; f < NF; f++) {
 if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WIN - 1].ms !== -33 || PLAN[WIN + 1].ms !== 33) throw new Error("plan: not exactly one 0 ms frame");
 window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
 
-// ---------------- the desk ----------------
+// ---------------- the scene: a dark classroom floor, a lab bench, our student on it ----------------
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true;
 renderer.setScissorTest(true);
 const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
 const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
 const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-const sc = new THREE.Scene(); sc.background = new THREE.Color("#2a2436");
-sc.add(new THREE.HemisphereLight("#fff6e8", "#6a4a3a", 1.5));
-const sun = new THREE.DirectionalLight("#fff0d8", 2.2); sun.position.set(3, 14, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); sun.shadow.bias = -0.0005; sc.add(sun);
-const wood = canvasTex(1024, 1024, (g) => { g.fillStyle = "#b07a4a"; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 140; i++) { g.strokeStyle = i % 3 ? "rgba(90,50,20,.13)" : "rgba(255,220,170,.10)"; g.lineWidth = 2 + (i % 4); g.beginPath(); const y = (i * 7.3) % 1024; g.moveTo(0, y); g.bezierCurveTo(300, y + 14 * Math.sin(i), 700, y - 12 * Math.cos(i), 1024, y + 4); g.stroke(); } });
-box(16, 0.4, 12, new THREE.MeshStandardMaterial({ map: wood, roughness: 0.7 }), 0, -0.2, 0, sc);
-box(16, 10, 0.3, M("#4a4064"), 0, 4.8, -5.6, sc);
-{ const cork = canvasTex(600, 400, (g) => { g.fillStyle = "#c89a62"; g.fillRect(0, 0, 600, 400); g.fillStyle = "rgba(0,0,0,.06)"; for (let i = 0; i < 900; i++) g.fillRect((i * 97) % 600, (i * 61) % 400, 3, 3);
-    for (const [x, y, c, t] of [[40, 40, "#ffe14a", "bio test fri"], [230, 70, "#8fd0ff", "ch. 4 notes"], [410, 40, "#ff9fc8", "sleep??"], [80, 230, "#b6f24a", "drink water"], [300, 240, "#ffd0a0", "quiz: cells"]]) { g.fillStyle = c; g.fillRect(x, y, 150, 120); g.fillStyle = "#2a2440"; g.font = "26px Arc"; g.fillText(t, x + 12, y + 66); } });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 4), new THREE.MeshStandardMaterial({ map: cork })); m.position.set(-1.6, 4.9, -5.44); sc.add(m); }
-// the notebook: two pages of photosynthesis notes (true science)
+// ---------------- our low-poly cast (the same kit as brand/ads/the-text-part-5/web) ----------------
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  if (kind.startsWith("look")) { const lk = parseFloat(kind.slice(4)); eye(90, 120, { open: 0.82, look: lk }); eye(166, 120, { open: 0.82, look: lk }); brow(90, 90, -5); brow(166, 90, 5); mouth(); return; }
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+const hood = (P, c) => { box(1.12, 0.42, 0.5, M(c), 0, 2.42, -0.36, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), -0.2, 1.95, 0.34, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), 0.2, 1.95, 0.34, P.g); };
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#121019");
+sc.add(new THREE.HemisphereLight("#cfd6ff", "#2a2030", 0.9));
+const spot = new THREE.SpotLight("#fff1dc", 260, 40, 0.6, 0.5, 1.6); spot.position.set(1, 13, 6); spot.target.position.set(-1.6, 0, 0.4); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
+const tiles = canvasTex(1024, 1024, (g) => { g.fillStyle = "#24212e"; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? "#2c2938" : "#211e2a"; g.fillRect(i * 128 + 3, j * 128 + 3, 122, 122); } });
+tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping; tiles.repeat.set(4, 4);
+box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.55 }), 0, -0.1, 0, sc);
+box(30, 14, 0.3, M("#1b1826"), 0, 7, -6, sc);
+{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#1f3a30"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "rgba(244,244,234,.8)"; g.font = "70px Arc"; g.fillText("Bio · ch. 4", 60, 120); g.font = "56px Arc"; g.fillText("test on friday", 60, 230); g.fillStyle = "rgba(244,244,234,.4)"; g.font = "44px Arc"; g.fillText("(no tomatoes in class)", 60, 330); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(7, 2.73), new THREE.MeshStandardMaterial({ map: b, roughness: 0.9 })); m.position.set(1.5, 6.2, -5.83); sc.add(m); box(7.4, 3.1, 0.06, M("#6a5232"), 1.5, 6.2, -5.88, sc); }
+// the lab bench, and our student (the kit's spiky-haired kid in the orange hoodie) standing on it
+box(3.6, 0.25, 2.6, M("#3a3040"), -3.0, 2.48, -1.0, sc); for (const sx of [-1.6, 1.6]) for (const sz of [-2.1, 0.1]) box(0.16, 2.4, 0.16, M("#555066"), -3.0 + sx, 1.2, sz, sc);
+const KID = blocky({ shirt: "#ff8a3d", pants: "#2a2f3a", hair: "#2a1a12", style: "spiky", skin: "#d9a074" }); hood(KID, "#e86f22"); sc.add(KID.g);
+KID.g.position.set(-2.8, 2.6, -0.4);
+// the notebook on the floor: photosynthesis notes (true science)
 const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
   g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
-  g.strokeStyle = "rgba(220,70,70,.4)"; g.beginPath(); g.moveTo(90, 0); g.lineTo(90, 920); g.moveTo(790, 0); g.lineTo(790, 920); g.stroke();
   g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
-  g.fillStyle = "#1f2a5a"; g.font = "64px Arc"; g.fillText("Photosynthesis", 110, 96);
-  g.font = "42px Arc"; g.fillText("6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", 110, 212);
-  g.font = "38px Arc"; ["• happens in chloroplasts", "• needs light + chlorophyll", "• makes glucose + oxygen", "• CO₂ in through stomata"].forEach((s, i) => g.fillText(s, 110, 316 + i * 104));
-  g.fillStyle = "rgba(255,235,60,.45)"; g.fillRect(150, 486, 330, 40);
-  // right page: a leaf and the two stages
-  g.strokeStyle = "#2f8a3a"; g.lineWidth = 8; g.fillStyle = "rgba(80,180,80,.25)"; g.beginPath(); g.moveTo(860, 380); g.quadraticCurveTo(980, 150, 1140, 140); g.quadraticCurveTo(1110, 330, 860, 380); g.fill(); g.stroke(); g.beginPath(); g.moveTo(860, 380); g.lineTo(1080, 200); g.stroke();
-  g.fillStyle = "#1f2a5a"; g.font = "34px Arc"; g.fillText("sunlight ☀", 1170, 200);
-  g.font = "36px Arc"; g.fillText("1. light reactions → ATP", 810, 524); g.fillText("2. Calvin cycle → glucose", 810, 628);
-  g.fillStyle = "#c03030"; g.fillText("on the test!!", 810, 784);
-});
-const NB = new THREE.Group(); sc.add(NB);
-box(5.6, 0.12, 3.7, M("#2a62c0"), 0, 0.06, 0, NB);
-const pages = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.1, 3.55), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
-pages.position.y = 0.17; pages.castShadow = pages.receiveShadow = true; NB.add(pages);
-for (let i = 0; i < 12; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.022, 6, 16), M("#c8c8d0", { metalness: 0.6, roughness: 0.3 })); r.position.set(0, 0.24, -1.6 + i * 0.29); r.rotation.y = Math.PI / 2; NB.add(r); }
-const TOP = 0.22;   // top of the pages
-// props: a pencil, a mug of pens, a highlighter
-{ const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3, 6), M("#ffc928")); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.3; pen.position.set(-1.0, 0.08, 2.5); pen.castShadow = true; sc.add(pen);
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.25, 6), M("#e8c9a0")); tip.rotation.z = -Math.PI / 2; tip.position.set(0.5, 0, 0); pen.add(tip); tip.position.set(0, -1.62, 0); tip.rotation.z = Math.PI;
-  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.55, 1.4, 20), M("#e6402e", { roughness: 0.5 })); mug.position.set(4.3, 0.7, -2.4); mug.castShadow = true; sc.add(mug);
-  for (const [c, x, z] of [["#2a62c0", -0.15, 0.1], ["#2bb6a3", 0.18, -0.05], ["#8e5bd6", 0, -0.2]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.8, 6), M(c)); p.position.set(4.3 + x, 1.3, -2.4 + z); p.rotation.z = x; sc.add(p); }
-  const hl = box(0.3, 0.3, 1.4, M("#b6f24a"), -4.0, 0.15, 0.6, sc); hl.rotation.y = 0.5; }
-// the phone that the notes become on the one frame
-const PH_W = 2.4, PH_H = PH_W * 740 / 360;
-const PHONE = new THREE.Group(); sc.add(PHONE); const TILT = 0.95;   // propped up, facing the camera
-PHONE.rotation.x = TILT;
+  g.fillStyle = "#1f2a5a"; g.font = "72px Arc"; g.fillText("Photosynthesis", 60, 100);
+  g.font = "46px Arc"; g.fillText("6CO₂ + 6H₂O →", 60, 220); g.fillText("C₆H₁₂O₆ + 6O₂", 60, 290);
+  g.font = "42px Arc"; ["• in chloroplasts", "• needs light", "• makes glucose", "  + oxygen"].forEach((s, i) => g.fillText(s, 60, 400 + i * 104));
+  g.strokeStyle = "#2f8a3a"; g.lineWidth = 8; g.fillStyle = "rgba(80,180,80,.25)"; g.beginPath(); g.moveTo(800, 380); g.quadraticCurveTo(920, 150, 1100, 140); g.quadraticCurveTo(1070, 330, 800, 380); g.fill(); g.stroke();
+  g.fillStyle = "#1f2a5a"; g.font = "42px Arc"; g.fillText("1. light → ATP", 760, 530); g.fillText("2. Calvin cycle", 760, 634); g.fillText("   → glucose", 760, 700);
+  g.fillStyle = "#c03030"; g.fillText("on the test!!", 760, 830); });
+const NB = new THREE.Group(); sc.add(NB); NB.position.set(-1.7, 0, 1.0); NB.rotation.y = 0.12;
+box(4.2, 0.08, 2.8, M("#2a62c0"), 0, 0.04, 0, NB);
+const pages = new THREE.Mesh(new THREE.BoxGeometry(4.05, 0.08, 2.68), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
+pages.position.y = 0.12; pages.receiveShadow = true; NB.add(pages);
+const TOP = 0.16;
+// the phone the notes become on the one frame
+const PH_W = 2.4, PH_H = PH_W * 740 / 360, TILT = 1.0, PS = 1.25;
+const PHONE = new THREE.Group(); sc.add(PHONE); PHONE.rotation.x = TILT; PHONE.scale.setScalar(PS);
+PHONE.position.set(-1.2, PS * (PH_H / 2 + 0.11) * Math.sin(TILT), 2.2 - PS * (PH_H / 2) * Math.cos(TILT));
 box(PH_W + 0.16, 0.14, PH_H + 0.22, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0.07, 0, PHONE);
 const SW = 360, SH = 740;
 const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
   for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
   g.fillStyle = "#b6f24a"; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
-  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120);   // the tomato's landing spot
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120);
   g.fillStyle = "#cfe0d4"; g.font = "800 30px Arc"; g.fillText("Photosynthesis", 24, 260);
   g.fillStyle = "#f4f4ea"; g.font = "800 24px Arc"; g.fillText("light + CO₂ + water", 24, 302); g.fillText("→ glucose + oxygen", 24, 336);
   g.fillStyle = "#b6f24a"; g.font = "800 22px Arc"; g.fillText("in the chloroplasts 🌿", 24, 372);
@@ -105,103 +171,93 @@ const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyl
     g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 26px Arc"; g.fillText(right ? "glucose ✓" : o, 44, y + 35); });
   g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
 const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.145; PHONE.add(scr);
-// where the tomato lands: on the notes' left page; on the phone, in the screen's top strip
-PHONE.scale.setScalar(1.5); PHONE.position.set(0, 1.5 * (PH_H / 2 + 0.11) * Math.sin(TILT), 1.9 - 1.5 * (PH_H / 2) * Math.cos(TILT));
-const LAND = new THREE.Vector3(-1.2, 0, -0.55), LAND_WIN = new THREE.Vector3(0, 0, 0);
-// the tomato (our own low-poly model)
-const TR = 0.62;
+// the tomato (our own low-poly model); it leaves the kid's right hand and lands on the notes' left page
+const TR = 0.5, HAND = new THREE.Vector3(-2.1, 4.5, 0.75), LAND = new THREE.Vector3(-2.1, 0, 0.75);
 const TOM = new THREE.Group(); sc.add(TOM);
 const tomBody = new THREE.Mesh(new THREE.SphereGeometry(TR, 20, 14), M("#e8322a", { roughness: 0.38 })); tomBody.scale.set(1, 0.84, 1); tomBody.castShadow = true; TOM.add(tomBody);
-const hlite = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffb0a0", transparent: true, opacity: 0.55 })); hlite.position.set(-0.28, 0.3, 0.38); TOM.add(hlite);
+const hlite = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffb0a0", transparent: true, opacity: 0.55 })); hlite.position.set(-0.22, 0.24, 0.3); TOM.add(hlite);
 const calyx = new THREE.Group(); calyx.position.y = TR * 0.82; TOM.add(calyx);
-for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.5, 4), M("#2f8a3a")); l.rotation.z = Math.PI / 2 - 0.25; l.position.x = 0.2; const p = new THREE.Group(); p.rotation.y = (i / 5) * Math.PI * 2; p.add(l); calyx.add(p); }
-{ const st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.25, 6), M("#3a6a2a")); st.position.y = 0.12; calyx.add(st); }
+for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.4, 4), M("#2f8a3a")); l.rotation.z = Math.PI / 2 - 0.25; l.position.x = 0.16; const p = new THREE.Group(); p.rotation.y = (i / 5) * Math.PI * 2; p.add(l); calyx.add(p); }
+{ const st = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.2, 6), M("#3a6a2a")); st.position.y = 0.1; calyx.add(st); }
 const shadowDisc = new THREE.Mesh(new THREE.CircleGeometry(TR, 24), new THREE.MeshBasicMaterial({ color: "#000", transparent: true, opacity: 0.3, depthWrite: false })); shadowDisc.rotation.x = -Math.PI / 2; sc.add(shadowDisc);
-// the splat: a decal on the page and drops flying out
 const splatTex = canvasTex(512, 512, (g) => { g.fillStyle = "#d72a20"; g.beginPath(); for (let i = 0; i <= 28; i++) { const a = (i / 28) * Math.PI * 2, r = 150 + (i % 2 ? 40 : -10) + 30 * Math.sin(i * 2.3); const x = 256 + Math.cos(a) * r, y = 256 + Math.sin(a) * r; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); g.fill();
   for (let i = 0; i < 14; i++) { const a = i * 0.9, r = 200 + (i % 3) * 22; g.beginPath(); g.arc(256 + Math.cos(a) * r, 256 + Math.sin(a) * r, 10 + (i % 4) * 6, 0, 7); g.fill(); }
-  g.fillStyle = "#f2c94c"; for (let i = 0; i < 18; i++) { g.beginPath(); g.ellipse(256 + Math.cos(i * 1.7) * (40 + (i * 13) % 100), 256 + Math.sin(i * 1.7) * (40 + (i * 13) % 100), 9, 5, i, 0, 7); g.fill(); }
-  g.fillStyle = "rgba(255,140,120,.5)"; g.beginPath(); g.ellipse(220, 220, 60, 30, -0.5, 0, 7); g.fill(); });
-const splat = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshStandardMaterial({ map: splatTex, transparent: true, roughness: 0.3, depthWrite: false })); splat.rotation.x = -Math.PI / 2; sc.add(splat);
-const DROPS = Array.from({ length: 16 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.09 + (i % 3) * 0.04, 8, 6), M("#d72a20", { roughness: 0.3 })); sc.add(m);
-  const a = i * 2.39996, s = 2.2 + (i % 5) * 0.6; return { m, vx: Math.cos(a) * s, vz: Math.sin(a) * s * 0.8, vy: 3.5 + (i % 4) * 1.1 }; });
-const winGlow = new THREE.PointLight("#b6f24a", 0, 6, 1.4); winGlow.position.set(0, 3.0, 2.5); sc.add(winGlow);
-
-const VP = { y: 410, h: 870 };
-const cam = new THREE.PerspectiveCamera(42, 720 / VP.h, 0.1, 100); cam.position.set(0, 7.6, 10.6); cam.lookAt(0, 2.4, -0.9);
-const H0 = 5.4;    // drop height of the tomato's bottom above the page
+  g.fillStyle = "#f2c94c"; for (let i = 0; i < 18; i++) { g.beginPath(); g.ellipse(256 + Math.cos(i * 1.7) * (40 + (i * 13) % 100), 256 + Math.sin(i * 1.7) * (40 + (i * 13) % 100), 9, 5, i, 0, 7); g.fill(); } });
+const splat = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: splatTex, transparent: true, roughness: 0.3, depthWrite: false })); splat.rotation.x = -Math.PI / 2; sc.add(splat);
+const DROPS = Array.from({ length: 16 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.07 + (i % 3) * 0.035, 8, 6), M("#d72a20", { roughness: 0.3 })); sc.add(m);
+  const a = i * 2.39996, s = 2.0 + (i % 5) * 0.5; return { m, vx: Math.cos(a) * s, vz: Math.sin(a) * s * 0.8, vy: 3.2 + (i % 4) * 1.0 }; });
+const winGlow = new THREE.PointLight("#b6f24a", 0, 8, 1.4); winGlow.position.set(-1.2, 3.0, 4.0); sc.add(winGlow);
+const VP = { y: 236, h: 754 };
+const cam = new THREE.PerspectiveCamera(42, 720 / VP.h, 0.1, 100); cam.position.set(2.2, 4.6, 11.5); cam.lookAt(-1.4, 2.6, 0);
+const H0 = HAND.y - TR - TOP;
 
 function stage(P) {
-  const win = P.st === "win", L = win ? LAND_WIN : LAND, base = win ? 0.145 : TOP;
-  NB.visible = !win; PHONE.visible = win; winGlow.intensity = win ? 6 : 0;
-  // height of the tomato's bottom: a gravity fall that reaches the page exactly at the impact time
-  let h = 0, sq = 1;
+  const win = P.st === "win";
+  NB.visible = !win; PHONE.visible = win; winGlow.intensity = win ? 8 : 0;
+  // the kid: right arm out over the edge, holding until the drop starts; reacts to the result
+  KID.pose({ la: [-0.1, 0.25], ra: [-1.45, -0.05], headTurn: 0.35 }); KID.head.rotation.x = 0.35;
+  KID.setFace(win ? "grin" : P.st === "splat" ? (P.r % 2 ? "cry" : "shock") : P.a < 3 ? "determined" : "worried");
+  if (win) KID.pose({ la: [-2.9, 0.3], ra: [-1.45, -0.05], headTurn: 0.35 });
+  let h = 0;
   if (P.st === "fall") { const u = clamp(P.a / P.imp); h = H0 * (1 - u * u); }
-  if (P.st === "splat") sq = 0;
   TOM.visible = P.st !== "splat" || P.a - P.imp < 1.2;
-  if (P.st === "splat") { sq = 0.32; }
-  TOM.position.set(L.x, base + h + TR * 0.84 * (P.st === "splat" ? sq : 1), L.z);
-  TOM.scale.set(P.st === "splat" ? 1.6 : 1, P.st === "splat" ? sq : 1, P.st === "splat" ? 1.6 : 1);
-  if (win) { PHONE.updateMatrixWorld(true); TOM.position.copy(PHONE.localToWorld(new THREE.Vector3(0.55, 0.145 + TR * 0.6, -PH_H / 2 + 0.62))); TOM.scale.setScalar(1.0); }
+  const sq = P.st === "splat" ? 0.32 : 1;
+  TOM.position.set(LAND.x, TOP + h + TR * 0.84 * sq, LAND.z);
+  TOM.scale.set(P.st === "splat" ? 1.6 : 1, sq, P.st === "splat" ? 1.6 : 1);
+  if (win) { PHONE.updateMatrixWorld(true); TOM.position.copy(PHONE.localToWorld(new THREE.Vector3(0.5, 0.145 + TR * 0.7, -PH_H / 2 + 0.6))); TOM.scale.setScalar(1); }
   TOM.rotation.set(0.15 * Math.sin(P.f), (P.r * 1.3 + P.a * 0.08) % 6.28, 0.12);
-  shadowDisc.position.set(L.x, base + 0.01, L.z); const k = 1 - clamp(h / H0); shadowDisc.scale.setScalar(0.5 + 0.6 * k); shadowDisc.material.opacity = 0.08 + 0.32 * k; shadowDisc.visible = P.st === "fall";
-  // the splat
-  const age = P.a - P.imp;   // frames since impact
-  splat.visible = P.st === "splat"; splat.position.set(L.x, TOP + 0.012, L.z); splat.scale.setScalar(clamp(0.6 + age * 0.3, 0, 1)); splat.rotation.z = P.r * 1.1;
-  for (const d of DROPS) { const t = age / FPS; d.m.visible = P.st === "splat" && age < 14; d.m.position.set(L.x + d.vx * t, TOP + 0.1 + d.vy * t - 9.8 * t * t, L.z + d.vz * t); if (d.m.position.y < TOP) d.m.position.y = TOP + 0.02; }
+  shadowDisc.position.set(LAND.x, TOP + 0.01, LAND.z); const k = 1 - clamp(h / H0); shadowDisc.scale.setScalar(0.5 + 0.6 * k); shadowDisc.material.opacity = 0.08 + 0.32 * k; shadowDisc.visible = P.st === "fall";
+  const age = P.a - P.imp;
+  splat.visible = P.st === "splat"; splat.position.set(LAND.x, TOP + 0.012, LAND.z); splat.scale.setScalar(clamp(0.6 + age * 0.3, 0, 1)); splat.rotation.z = P.r * 1.1;
+  for (const d of DROPS) { const t = age / FPS; d.m.visible = P.st === "splat" && age < 14; d.m.position.set(LAND.x + d.vx * t, TOP + 0.1 + d.vy * t - 9.8 * t * t, LAND.z + d.vz * t); if (d.m.position.y < TOP) d.m.position.y = TOP + 0.02; }
 }
 
 // ---------------- the 2D layer ----------------
 const ui = document.getElementById("ui").getContext("2d");
-const LIME = "#b6f24a";
+const LIME = "#b6f24a", GOLD = "#ffc93c";
 function headline(g) {
-  g.save(); g.textAlign = "center"; g.fillStyle = "#fff"; g.shadowColor = "rgba(0,0,0,.4)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
-  g.font = "54px Arc"; g.fillText("Pause before it splats!", 360, 70);
-  g.font = "44px Arc"; const a = "Can you stop at ", b = "0 ms", c = "?", wa = g.measureText(a).width, wb = g.measureText(b).width, wc = g.measureText(c).width, x0 = 360 - (wa + wb + wc) / 2; g.textAlign = "left";
-  g.fillText(a, x0, 124); g.fillStyle = LIME; g.fillText(b, x0 + wa, 124); g.fillStyle = "#fff"; g.fillText(c, x0 + wa + wb, 124); g.restore(); }
-function meter(g, p) {
-  const x0 = 64, x1 = 656, y = 160, h = 34, w = x1 - x0, ZA = 0.488, ZB = 0.512;
-  g.save(); g.beginPath(); g.roundRect(x0, y, w, h, 17); g.clip();
-  let gr = g.createLinearGradient(x0, 0, x0 + w * ZA, 0); gr.addColorStop(0, "#ffd23f"); gr.addColorStop(1, "#ff9a3d"); g.fillStyle = gr; g.fillRect(x0, y, w * ZA, h);
-  g.fillStyle = LIME; g.fillRect(x0 + w * ZA, y, w * (ZB - ZA), h);
-  gr = g.createLinearGradient(x0 + w * ZB, 0, x1, 0); gr.addColorStop(0, "#ff8a3d"); gr.addColorStop(1, "#ff3b3b"); g.fillStyle = gr; g.fillRect(x0 + w * ZB, y, w * (1 - ZB), h);
-  g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(x0, y, w, 8); g.restore();
-  g.save(); g.lineWidth = 4; g.strokeStyle = "#0b0a10"; g.beginPath(); g.roundRect(x0, y, w, h, 17); g.stroke();
-  g.font = "20px Arc"; g.fillStyle = "rgba(255,255,255,.75)"; g.textAlign = "left"; g.fillText("Early ←", x0 + 2, y + h + 26); g.textAlign = "right"; g.fillText("→ Late", x1 - 2, y + h + 26);
-  g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", 360, y + h + 26);
-  const px = x0 + w * p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 4; g.lineJoin = "round";
-  g.beginPath(); g.moveTo(px - 15, y - 24); g.lineTo(px + 15, y - 24); g.lineTo(px, y - 3); g.closePath(); g.fill(); g.stroke();
-  g.beginPath(); g.roundRect(px - 4, y - 6, 8, h + 12, 4); g.fill(); g.stroke(); g.restore(); }
-function pill(g, txt, bgc, fg, y = 236, size = 32) {
-  g.save(); g.font = `${size}px Arc`; const w = Math.min(660, g.measureText(txt).width + 56), x = 360 - w / 2, h = size + 22;
-  g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 10; g.shadowOffsetY = 3; g.fillStyle = bgc; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); g.shadowColor = "transparent";
-  g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke(); g.fillStyle = fg; g.textAlign = "center"; g.fillText(txt, 360, y + h / 2 + size * 0.36); g.restore(); }
+  g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillStyle = "#fff"; g.font = "52px Arc"; g.fillText("Pause Before It Splats!", 360, 66);
+  g.fillStyle = GOLD; g.font = "38px Arc"; g.fillText("Can you actually stop at 0 ms?", 360, 116); g.restore(); }
 function band(g, win) {   // the product band, on every frame
-  const y = 306, h = 96;
-  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(20, y, 680, h, 18); g.fill(); g.stroke();
-  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "31px Arc"; g.fillText("your notes / PDF → reels + quizzes", 360, y + 40);
-  g.font = "30px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 52, w, 36, 10); g.fill();
-  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 81); g.restore(); }
-function dropChip(g, r, win) {
-  g.save(); g.font = "34px Arc"; const t = `Drop ${r + 1}/8`, w = g.measureText(t).width + 36; g.fillStyle = win ? LIME : "rgba(10,9,16,.78)"; g.beginPath(); g.roundRect(22, VP.y + 18, w, 52, 14); g.fill();
-  g.fillStyle = win ? "#08110e" : "#fff"; g.fillText(t, 40, VP.y + 56);
-  g.restore(); }
+  const y = 138, h = 88;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 36);
+  g.font = "28px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 47, w, 34, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 74); g.restore(); }
+function panel(g, P) {   // the bottom panel: round, verdict, ms readout, Early -> 0 ms -> Late bar
+  const x0 = 30, y0 = 1002, w0 = 660, h0 = 196;
+  g.save(); g.fillStyle = "rgba(14,13,20,.94)"; g.strokeStyle = P.st === "win" ? LIME : "rgba(255,255,255,.14)"; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.6)"; g.font = "22px Arc"; g.textAlign = "left"; g.fillText(`DROP ${P.r + 1}/8`, x0 + 28, y0 + 38);
+  const am = Math.abs(P.ms);
+  let verdict, col;
+  if (P.st === "win") { verdict = "0 ms ✓ PERFECT"; col = LIME; }
+  else if (P.f === WIN - 1 || P.f === WIN + 1) { verdict = "SO CLOSE"; col = "#ff9a3d"; }
+  else if (P.st === "splat") { verdict = "TOO LATE"; col = "#ff4b3e"; }
+  else if (am > 60) { verdict = "TOO EARLY"; col = GOLD; }
+  else { verdict = "ALMOST…"; col = "#ff9a3d"; }
+  g.fillStyle = col; g.font = (P.st === "win" ? "50px" : "54px") + " Arc"; g.fillText(verdict, x0 + 26, y0 + 96);
+  const ro = P.f === WIN + 1 ? "+33 ms 😩" : P.ms === 0 ? "0 ms" : (P.ms > 0 ? "+" : "−") + am + " ms";
+  g.textAlign = "right"; g.fillStyle = P.st === "win" ? LIME : "#fff"; g.font = "50px Arc"; if (P.st !== "win") g.fillText(ro, x0 + w0 - 26, y0 + 96);
+  // the bar
+  const bx = x0 + 28, bw = w0 - 56, by = y0 + 118, bh = 26, ZA = 0.488, ZB = 0.512;
+  const gr = g.createLinearGradient(bx, 0, bx + bw, 0); gr.addColorStop(0, GOLD); gr.addColorStop(0.44, "#ff9a3d"); gr.addColorStop(ZA, "#7ad04a"); gr.addColorStop(0.5, LIME); gr.addColorStop(ZB, "#7ad04a"); gr.addColorStop(0.56, "#ff7a3d"); gr.addColorStop(1, "#ff3b3b");
+  g.fillStyle = gr; g.beginPath(); g.roundRect(bx, by, bw, bh, 13); g.fill(); g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke();
+  g.font = "19px Arc"; g.fillStyle = "rgba(255,255,255,.7)"; g.textAlign = "left"; g.fillText("Early", bx, by + bh + 24); g.textAlign = "right"; g.fillText("Late", bx + bw, by + bh + 24); g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", bx + bw / 2, by + bh + 24);
+  const px = bx + bw * P.p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(px - 5, by - 8, 10, bh + 16, 5); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.4)"; g.font = "20px Arc"; g.textAlign = "center"; g.fillText("0 ms challenge", 360, y0 + h0 + 30); g.restore(); }
 
 window.renderAt = (t) => {
   const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
   stage(P);
-  renderer.setClearColor("#14121c"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  renderer.setClearColor("#0c0b12"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
   renderer.setViewport(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.setScissor(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.render(sc, cam);
   const g = ui; g.clearRect(0, 0, 720, 1280);
-  { const gr = g.createLinearGradient(0, 0, 0, VP.y); gr.addColorStop(0, "#1d1a2a"); gr.addColorStop(1, "#14121c"); g.fillStyle = gr; g.fillRect(0, 0, 720, VP.y); }
-  if (P.st === "splat") { const gr = g.createRadialGradient(360, VP.y + VP.h / 2, VP.h * 0.3, 360, VP.y + VP.h / 2, VP.h * 0.85); gr.addColorStop(0, "rgba(255,40,40,0)"); gr.addColorStop(1, "rgba(255,30,30,.35)"); g.fillStyle = gr; g.fillRect(0, VP.y, 720, VP.h); }
-  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 10; g.strokeRect(5, VP.y + 5, 710, VP.h - 10); }
-  headline(g); meter(g, P.p);
-  if (P.st === "win") pill(g, P.txt, LIME, "#08110e", 230, 38);
-  else if (P.st === "fall") pill(g, P.txt, Math.abs(P.ms) > 60 ? "#ffd23f" : "#ff9a3d", "#14121c");
-  else pill(g, P.txt, "#ff4b3e", "#fff");
-  band(g, P.st === "win"); dropChip(g, P.r, P.st === "win");
-  if (P.st === "win") { g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.7)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, 1254); g.restore(); }
+  g.fillStyle = "#0c0b12"; g.fillRect(0, 0, 720, VP.y);
+  { const gr = g.createLinearGradient(0, VP.y + VP.h - 120, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 120, 720, 120); }
+  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8); g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, VP.y + VP.h - 26); g.restore(); }
+  headline(g); band(g, P.st === "win"); panel(g, P);
 };
 window.renderAt(0); setTimeout(() => (window.ready = true), 60);
 </script></body></html>

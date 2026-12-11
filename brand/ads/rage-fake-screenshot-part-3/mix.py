@@ -1,9 +1,8 @@
 # Original tense bed for "The Fake Screenshot · Part 3" (path B), the mix of the-text-part-5/6 re-timed to this take:
-# D minor drone, a low heartbeat (quicker as everyone sides with Kayla, silent for the Unspool beat, fastest from "and Kayla"),
-# a send whoosh and a delete blip for your post, a door, a sob under "Crying.", a stamp for the detention slip, a camera click for
-# Kayla's selfie and like-pops climbing to 300, a buzz for Mom's text, a bell for the Spanish final, sub hits + reverse swells on
-# each twist, the shutter on "picture", a reel swipe and a quiz "correct" ding, a brighter lift after "Unspool", dings for your
-# 100, a sour chord for Kayla's 61 turning into her trip, phone buzz + ding for her text, a held suspense chord on the choice and a
+# D minor drone, a low heartbeat (quicker as everyone turns on you, silent for the Unspool beat, fastest from "roommates"), sub hits +
+# reverse swells on each twist, Bri's footsteps, message pops, a sour chord on her lie, a stamp on "off the trip", a sour chord as your
+# seat goes to Bri, like-pops to 500, phone buzzes, the shutter on "picture", a reel swipe and a quiz "correct" ding, dings for 5/5, sour
+# chords for roommates and captain, a held suspense chord on the choice and a chime on the sign. Every sound sits on a word of the takes.
 # chime on the sign. Every sound sits on a word of the takes (web/tl.js, from build-vo.py). Nothing plays on the word "Unspool".
 # All synthesised here: no outside audio, no trend sound. Voice on top, bed ducks under it; -14 LUFS, 4x-oversampled limiter.
 #   brand/ads/tools/.venv/bin/python brand/ads/rage-fake-screenshot-part-3/mix.py   (reads vo.wav + web/tl.js, writes mix.wav)

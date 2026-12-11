@@ -430,7 +430,7 @@ const coachBy = (face = "smug") => { put(COACH, club, 1.3, -0.9, -0.3); COACH.se
 const SC = {
   send(lt) { // so you send the stream to the state chess board
     clubBoard(); crowd("neutral", false, 4); const t = shot("send") + lt, k = clamp(lt / 1.3); vikSeat("smug"); hold(VIK, "trophy"); VIK.pose({ la: [-0.9, 0.2], ra: [-1.6, -0.2] }); uprightProp(VIK);
-    put(YOU, club, mix(-1.6, -1.1, ease(k)), mix(1.7, 1.0, ease(k)), 0.6); if (lt > 0.03 && k < 1) walk(YOU, t, 0.9); else YOU.pose({ ra: [-1.3, 0.1] }); if (k >= 1 || lt < 0.03) YOU.pose({ ra: [-1.3, 0.1] }); hold(YOU, "phone"); uprightProp(YOU);
+    put(YOU, club, mix(-1.6, -1.1, ease(k)), mix(1.7, 1.0, ease(k)), 0.6); if (lt > 0.03 && k < 1) walk(YOU, t, 0.9); else YOU.pose({ ra: [-1.3, 0.1] }); if (k >= 1) YOU.pose({ ra: [-1.3, 0.1] }); if (lt < 0.03) YOU.pose({}); if (lt > 0.5) { hold(YOU, "phone"); uprightProp(YOU); }
     YOU.setFace(lt > 1.0 ? "determined" : "angry"); trophy.visible = false;
     drift(lt / 3.0, v3(0.3, 3.5, 9.6), v3(0.6, 3.45, 8.2), v3(-0.5, 2.8, 0.3), v3(-0.4, 2.8, 0.4), 40); return club; },
   gone(lt) { put(YOU, room, 0.45, -0.25, 0); sit(YOU, true); YOU.setFace(lt > 1 ? "angry" : "shock"); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
@@ -457,7 +457,7 @@ const SC = {
   hearing(lt) { // then at the hearing, you play the clip: the lit phone, the cousin, every move
     const t = shot("hearing") + lt; drawBoard(["▶ MATCH STREAM", t > S(117) - 0.05 ? "📱 THE COUSIN" : t > S(114) - 0.05 ? "📱 UNDER THE TABLE" : "● LIVE"], "screen");
     panel((i) => (t > S(114) ? "shock" : "neutral")); put(YOU, office, -2.4, 0.8, 0.5); YOU.setFace("determined"); YOU.pose(POSES.point); put(COACH, office, 3.0, 1.2, -0.8); COACH.setFace(t > S(114) ? "worried" : "smug");
-    drift(lt / 4.0, v3(0.2, 4.4, 9.2), v3(0.2, 4.2, 8.2), v3(0, 3.2, -1.6), v3(0, 3.2, -1.6), 40); return office; },
+    drift(lt / 4.0, v3(0.2, 5.4, 9.2), v3(0.2, 5.2, 8.2), v3(0, 3.6, -1.6), v3(0, 3.6, -1.6), 40); return office; },
   lifted(lt) { drawBoard(["STATE CHESS BOARD", "BAN LIFTED ✓"], "screen"); panel("neutral"); put(YOU, office, -1.2, 1.2, 0.2); YOU.setFace("grin"); YOU.pose(POSES.cheer); put(COACH, office, 3.0, 1.2, -0.8); COACH.setFace("angry");
     drift(lt / 1.6, v3(0.0, 3.8, 7.4), v3(0.0, 3.7, 6.9), v3(-0.6, 3.0, -0.6), v3(-0.6, 3.0, -0.6), 40); return office; },
   letter(lt) { // but then the chair reads one more letter: Viktor keeps his title
@@ -465,7 +465,7 @@ const SC = {
     put(YOU, office, -1.6, 1.4, 0.2); YOU.setFace(lt > 2.4 ? "shock" : "neutral");
     drift(lt / 3.0, v3(0.6, 3.8, 6.6), v3(0.4, 3.7, 5.8), v3(0, 3.2, -1.8), v3(0, 3.2, -1.8), 40); clearView(REF, YOU); return office; },
   signed(lt) { // and your coach signed it
-    drawBoard(["STATE CHESS BOARD", "RULING"], "screen"); put(COACH, office, 1.0, 0.6, -0.3); COACH.setFace("smug"); COACH.pose(POSES.cross); put(YOU, office, -1.2, 1.0, 0.4); YOU.setFace("cry");
+    drawBoard(["STATE CHESS BOARD", "RULING"], "screen"); put(COACH, office, 0.6, 0.6, -0.3); COACH.setFace("smug"); COACH.pose(POSES.cross); put(YOU, office, -1.5, 1.0, 0.4); YOU.setFace("cry");
     drift(lt / 1.4, v3(0.0, 3.6, 7.0), v3(0.0, 3.55, 6.6), v3(0, 3.0, 0.4), v3(0, 3.0, 0.4), 40); clearView(COACH, YOU); return office; },
   texts(lt) { put(YOU, room, 0.45, -0.25, 0); sit(YOU, true); YOU.setFace(lt > 1.0 ? "angry" : "shock"); cam(v3(1.6, 3.4, 4.4), v3(0.4, 2.2, 0.9), 44); return room; },
   choice(lt) { drawBoard([""], "white"); trophy.visible = false; put(YOU, club, 0.4, 1.9, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ ra: [-1.25, 0.1] }); hold(YOU, "phone"); uprightProp(YOU); const k = lt / 4;

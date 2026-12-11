@@ -459,7 +459,7 @@ const SC = {
     const t = shot("under") + lt; team(MAD, 0, 1.0, 0, "smug"); dance(MAD, t, 0.6, 0); team(COACH, -2.2, 0.2, 0.5, "happy"); sit(YOU, true); team(YOU, 2.8, -1.8, -0.4, "hurt"); YOU.g.position.y = -0.42;
     drift(lt / 3.0, v3(0.3, 3.9, 9.0), v3(0.6, 3.8, 8.2), v3(0.3, 2.5, -0.2), v3(0.6, 2.5, -0.4), 42); clearView(MAD, YOU); return studio; },
   texts(lt) { return SC.under(3.0 + lt * 0.2); },
-  choice(lt) { wing(); onStage(YOU, 0.2, -0.2, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ la: [-0.3, 0.25], ra: [-0.3, -0.25] }); spot.intensity = 60; hemiS.intensity = 0.55;
+  choice(lt) { drawBoard(["REGIONALS"], "banner"); onStage(YOU, 0.2, -0.2, 0); YOU.setFace(lt > 1.6 ? "determined" : "angry"); YOU.pose({ la: [-0.3, 0.25], ra: [-0.3, -0.25] }); spot.intensity = 60; hemiS.intensity = 0.55;
     const k = lt / 3.7; cam(v3(0.2, 4.5, 8.4 - k * 0.8), v3(0.2, 3.9, -0.2), 40); return stage; },
   end(lt) { teamPlate.visible = false; put(YOU, studio, 0, -0.6, 0); YOU.setFace("happy"); YOU.pose({ la: [-1.45, -0.15], ra: [-1.45, 0.15] });
     studio.add(sign); sign.position.set(0, 2.05 + Math.sin(lt * 4) * 0.02 - 0.3 * (1 - outBack(lt / 0.3)), 0.75); sign.rotation.set(0, 0, Math.sin(lt * 3) * 0.02);

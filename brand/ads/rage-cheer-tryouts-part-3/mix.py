@@ -1,9 +1,9 @@
-# Original tense bed for "The Note · Part 2" (path A, show Coach the notebook), the mix of the-text-part-5/6 re-timed to this take:
-# D minor drone, a low heartbeat (quicker as it gets worse, silent for the Unspool beat, fastest from the torn page),
-# sub hits + reverse swells on each twist, quick footsteps as you run, a page flip and a thud for the empty notebook, a
-# sour chord for Skyler's tears, pops for her video and your squad's comment, a stamp for the D, the shutter on "picture", a reel swipe and a quiz "correct"
-# ding, a bright chime for the 94 and a cheer swell, a paper rustle for the torn page, phone buzz + ding for Skyler's text, a held suspense
-# chord on the choice and a chime on the sign. Every sound sits on a word of the takes (web/tl.js, from build-vo.py).
+# Original tense bed for "The Note · Part 3" (path A, take the page to the principal), the mix of the-text-part-5/6 re-timed to this take:
+# D minor drone, a low heartbeat (quicker as it gets worse, silent for the Unspool beat, fastest from the pyramid), sub hits + reverse
+# swells on each twist, footsteps to the office, the door, Jada's footsteps, a sour chord on her lie, a page fold, a stamp on
+# "suspended", a sour chord as your spot goes to Jada, like-pops to 600, phone buzzes, the shutter on "picture", a reel swipe and a
+# quiz "correct" ding, dings for 5/5, sour chords for the bottom and Jada on top, a held suspense chord on the choice and a chime on
+# the sign. Every sound sits on a word of the takes (web/tl.js, from build-vo.py).
 # Nothing plays on the word "Unspool" itself. All synthesised here: no outside audio, no trend sound.
 # Voice on top, bed ducks under it; -14 LUFS with a 4x-oversampled limiter.
 #   brand/ads/tools/.venv/bin/python brand/ads/rage-cheer-tryouts-part-3/mix.py   (reads vo.wav + web/tl.js, writes mix.wav)
