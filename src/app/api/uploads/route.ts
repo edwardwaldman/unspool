@@ -11,7 +11,8 @@ import { canStartNow } from "@/lib/queue";
 import { refineTopicTitle } from "@/lib/claude";
 import { clientIpHash, getViewer } from "@/lib/viewer";
 import { dispatch } from "@/lib/jobs";
-import { PROMPT_FILE } from "@/lib/pipeline";
+import { PROMPT_FILE, flushTimings, recordTiming } from "@/lib/pipeline";
+import { after } from "next/server";
 import { topicKey } from "@/lib/topic-reuse";
 import { PROMPT_MAX_CHARS, isPastedDocument, promptTitle, tidyPrompt } from "@/lib/prompt-text";
 
@@ -24,6 +25,7 @@ export const maxDuration = 300;
 
 /** Create a document row and a signed upload URL; the browser uploads straight to Supabase Storage. */
 export async function POST(req: Request) {
+  const received = Date.now();
   if (!supabaseConfigured) return notConfigured();
   const body = (await req.json().catch(() => null)) as { fileName?: string; size?: number; type?: string; testOne?: boolean; prompt?: string } | null;
   // A typed prompt ("photosynthesis for AP Bio") instead of a file: the reels come from web research.
@@ -72,7 +74,7 @@ export async function POST(req: Request) {
     // (/api/auth/claim, /auth/callback). Anything more needs the account.
     if (!viewer.anonToken) return error(401, SIGN_UP, { code: "auth" });
     // The owner testing signed out (a network they've used as owner) is never stopped by the preview limits.
-    if (ownerDevice) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
+    if (ownerDevice) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body, received);
     // A few a day per browser, not one ever: someone who closed the sign-up card and wants to try another topic
     // got sent straight back to sign-up, which felt broken.
     const { count } = await db
@@ -89,7 +91,7 @@ export async function POST(req: Request) {
     const ok = await claimUsage({ kind: "upload", scope: "user_or_ip", limit: ANON_PREVIEWS_PER_NETWORK, userId: null, ipHash, documentId: docId });
     if (ok === null) return error(503, "Uploads are briefly unavailable. Try again in a minute.");
     if (!ok) return error(401, USED, { code: "auth" });
-    return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
+    return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body, received);
   }
 
   // Free accounts get one document, ever (counted from the upload ledger, so deleting it doesn't give it back),
@@ -116,8 +118,8 @@ export async function POST(req: Request) {
       }
       // A free reel is available now and nothing is waiting or being made: start it straight away (it opens its reels)
       // instead of saying it's queued and dropping them in the Studio.
-      if (await canStartNow(viewer)) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
-      return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body, true);
+      if (await canStartNow(viewer)) return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body, received);
+      return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body, received, true);
     }
     oneFree = false;
     paidByTopup = true;
@@ -158,7 +160,7 @@ export async function POST(req: Request) {
     );
   }
 
-  return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body);
+  return createDocument(db, viewer, docId, ipHash, prompt, pasted, fileName, size, body, received);
 }
 
 /** Insert the document and either store the typed prompt and start, or hand back a signed upload URL for the file. */
@@ -173,6 +175,8 @@ async function createDocument(
   fileName: string,
   size: number,
   body: { testOne?: unknown } | null,
+  /** When the request arrived: its checks are timed ("accept", up to the document's row). */
+  received: number,
   /** Wait in the free queue instead of starting (a free account past its free document). */
   queued = false,
 ) {
@@ -186,6 +190,11 @@ async function createDocument(
           .then((f) => refineTopicTitle(prompt, f.content_check_low_effort ? { lowEffort: f.content_check_low_effort } : {}))
           .catch(() => null)
       : Promise.resolve(null);
+  // Where the pipeline reads it: known up front, so it's saved with the row (it used to be a second update).
+  const path = prompt !== null ? `${docId}/${PROMPT_FILE}` : `${docId}/source.${ext}`;
+  // A file's signed upload slot doesn't need the row: asked for alongside the insert (one round trip less before the
+  // browser can start sending). Unused, it's never handed out.
+  const signing = prompt === null ? db.storage.from("documents").createSignedUploadUrl(path).catch((err: unknown) => ({ data: null, error: err })) : null;
   const { data: doc, error: insErr } = await db
     .from("documents")
     .insert({
@@ -197,6 +206,7 @@ async function createDocument(
       file_type: prompt !== null ? (pasted ? "paste" : "prompt") : ext,
       file_size: size,
       status: prompt !== null ? (queued ? "queued" : "uploaded") : "uploading",
+      file_path: path,
       queued,
       // Owner test mode: make reel 1 only, then one at a time on request (owner panel).
       ...(body?.testOne === true && viewer.isOwner ? { test_mode: true } : {}),
@@ -204,35 +214,47 @@ async function createDocument(
     .select("id")
     .single();
   if (insErr || !doc) return error(500, "Couldn't start the upload.");
+  // The checks before the row (sign-in, limits, bursts): not in the pipeline's own timings, which start at the row.
+  recordTiming(doc.id, "accept", Date.now() - received, `type=${prompt !== null ? (pasted ? "paste" : "prompt") : ext}${queued ? " queued=1" : ""}`);
+  after(flushTimings);
 
   if (prompt !== null) {
     // Nothing to upload: store the prompt where the pipeline reads it, and start straight away.
-    const path = `${doc.id}/${PROMPT_FILE}`;
     const { error: upErr } = await db.storage.from("documents").upload(path, new Blob([prompt], { type: "text/plain" }), { contentType: "text/plain" });
     if (upErr) {
       await db.from("documents").delete().eq("id", doc.id);
       return error(500, "Couldn't start. Try again.");
     }
-    const topicTitle = await titled;
-    await db.from("documents").update({ file_path: path, ...(!pasted ? { title: topicTitle } : {}) }).eq("id", doc.id);
-    // What was typed, as lookup keys: the same topic typed again reuses these reels (src/lib/topic-reuse.ts). Saved on
-    // its own so a failure here can never stop the upload.
-    if (!pasted) {
+    // A typed topic's cleaned-up title, then what was typed as lookup keys: the same topic typed again reuses these
+    // reels (src/lib/topic-reuse.ts). The keys are saved on their own so a failure there can never stop the upload.
+    // Never rejects.
+    const titleAndKeys = async () => {
+      if (pasted) return;
+      const topicTitle = await titled;
+      await db.from("documents").update({ title: topicTitle }).eq("id", doc.id);
       const { error: keyErr } = await db.from("documents").update({ prompt_key: topicKey(prompt), topic_key: topicKey(topicTitle) }).eq("id", doc.id);
       if (keyErr) console.error("[uploads] saving the topic keys failed", keyErr.message);
+    };
+    const inline = !queued && (await pipelineFlags()).inline_process_start === true;
+    if (inline) {
+      // Processed in this invocation (inline_process_start): it starts at once and waits for the title and keys only
+      // where it first reads them (the reuse lookup, timed as "keys_wait"), so the title call is no longer awaited before
+      // it starts ("start" was 0.8 s with it, Dec 11). The same saves, in the same order, before anything reads them.
+      const saving = titleAndKeys().catch((err) => console.error("[uploads] saving the topic title failed", err));
+      await dispatch({ name: "process", documentId: doc.id }, { inline: true, ready: saving });
+      return json({ documentId: doc.id, started: true });
     }
+    await titleAndKeys().catch((err) => console.error("[uploads] saving the topic title failed", err));
     if (queued) return json({ documentId: doc.id, queued: true });
-    await dispatch({ name: "process", documentId: doc.id }, { inline: (await pipelineFlags()).inline_process_start === true });
+    await dispatch({ name: "process", documentId: doc.id });
     return json({ documentId: doc.id, started: true });
   }
 
-  const path = `${doc.id}/source.${ext}`;
-  const { data: signed, error: signErr } = await db.storage.from("documents").createSignedUploadUrl(path);
+  const { data: signed, error: signErr } = (await signing) ?? { data: null, error: null };
   if (signErr || !signed) {
     await db.from("documents").delete().eq("id", doc.id);
     return error(500, "Couldn't start the upload.");
   }
-  await db.from("documents").update({ file_path: path }).eq("id", doc.id);
 
   return json({ documentId: doc.id, path, token: signed.token, ...(queued ? { queued: true } : {}) });
 }

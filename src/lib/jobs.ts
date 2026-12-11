@@ -40,15 +40,29 @@ function jobBaseUrl() {
   return siteUrl();
 }
 
-async function runInline(job: Job, opts: { inline?: boolean } = {}) {
+/**
+ * `inline` (pipeline flag inline_process_start): a document's processing run straight after the response of the request
+ * that started it. `ready`: work that request is still finishing for the document (a typed topic's cleaned-up title and
+ * reuse keys), which processDocument waits for before it first reads them. In-process only, so it's used only with
+ * `inline`: any other dispatch must be sent after that work is done (the caller awaits it first).
+ */
+type RunOpts = { inline?: boolean; ready?: Promise<unknown> };
+
+async function runInline(job: Job, opts: RunOpts = {}) {
   if (job.name === "revoice") {
     const { repairVoiceless } = await import("./voice-repair");
     await repairVoiceless(20, 240_000);
     return;
   }
   const { processDocument, generateReel } = await import("./pipeline");
-  if (job.name === "process") await processDocument(job.documentId, opts);
-  else await generateReel(job.reelId);
+  if (job.name === "process") {
+    try {
+      await processDocument(job.documentId, opts);
+    } finally {
+      // Kept running to the end in this invocation, however processing ended (it never rejects).
+      await opts.ready;
+    }
+  } else await generateReel(job.reelId);
 }
 
 /**
@@ -57,9 +71,9 @@ async function runInline(job: Job, opts: { inline?: boolean } = {}) {
  * away, skipping the request to the job endpoint and that invocation's start-up. The calling route must allow the job's
  * time (maxDuration 300, as the job route does).
  */
-export async function dispatch(job: Job, opts: { inline?: boolean } = {}) {
+export async function dispatch(job: Job, opts: RunOpts = {}) {
   if (opts.inline) {
-    after(() => runInline(job, { inline: true }));
+    after(() => runInline(job, { inline: true, ...(opts.ready ? { ready: opts.ready } : {}) }));
     return;
   }
   const secret = jobSecret();

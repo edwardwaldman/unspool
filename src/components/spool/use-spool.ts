@@ -14,6 +14,24 @@ function settled(s: SpoolDTO) {
   return s.reels.every((r) => r.locked || r.later || (r.status === "ready" && !r.streaming) || r.status === "failed");
 }
 
+/**
+ * Still waiting for reel 1 to become playable: the document is being read, planned or written and reel 1 isn't ready
+ * (or streaming) yet. Not a queued document (it can wait hours) or a failed one.
+ */
+function waitingForFirst(s: SpoolDTO) {
+  if (!["uploading", "uploaded", "extracting", "planning", "scripting"].includes(s.status)) return false;
+  const first = s.reels.find((r) => r.index === 1);
+  // A locked reel 1 counts as waiting too: right after planning every reel is briefly locked until it's paid for.
+  return !first || (first.status !== "ready" && first.status !== "failed");
+}
+/**
+ * While reel 1 is being waited on, the spool is fetched this often instead of every 1.2 s: it used to turn playable on
+ * the server up to ~1.6 s (one wait plus one fetch) before the loading screen noticed. Only for the first two minutes
+ * on this page, so a document that runs long goes back to the usual pace.
+ */
+const FIRST_REEL_POLL_MS = 500;
+const FIRST_REEL_FAST_FOR_MS = 120_000;
+
 /** A reel minus its signed URLs (re-signed on every fetch), so an unchanged reel compares equal across polls. */
 const unsigned = (u: string | undefined) => u?.split("?")[0];
 function signature(r: ReelDTO) {
@@ -62,6 +80,7 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
     let cancelled = false;
     let loadedOnce = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
+    const mountedAt = Date.now();
     const schedule = (ms: number) => {
       if (!cancelled) timer = setTimeout(load, ms);
     };
@@ -93,7 +112,7 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
         setError(null);
         setSpool((prev) => keepStable(prev, body.spool));
         setViewer(body.viewer);
-        if (!settled(body.spool) || keep.current) schedule(settled(body.spool) ? 2000 : 1200);
+        if (!settled(body.spool) || keep.current) schedule(settled(body.spool) ? 2000 : waitingForFirst(body.spool) && Date.now() - mountedAt < FIRST_REEL_FAST_FOR_MS ? FIRST_REEL_POLL_MS : 1200);
         // Free drip: refetch when the next free reel can be unlocked, so the countdown flips to "ready".
         else if (body.spool.nextFreeUnlockAt && Date.parse(body.spool.nextFreeUnlockAt) > Date.now()) schedule(Math.min(40 * 60e3, Math.max(1000, Date.parse(body.spool.nextFreeUnlockAt) - Date.now() + 1500)));
         // Everything made: still re-fetch every 40 minutes while it's open, so media links (signed for an hour) are

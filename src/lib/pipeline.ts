@@ -57,6 +57,14 @@ function logTiming(documentId: string, stage: string, ms: number, note = "", ext
   saveTiming(documentId, stage, ms, note, extra);
 }
 
+/**
+ * A stage timed outside the pipeline (the upload route's checks, "accept"), saved like the pipeline's own; the caller
+ * keeps its invocation alive until it's written (after(flushTimings)).
+ */
+export function recordTiming(documentId: string, stage: string, ms: number, note = "") {
+  logTiming(documentId, stage, ms, note);
+}
+
 const pendingTimings = new Set<Promise<void>>();
 let timingsWarned = false;
 
@@ -84,7 +92,7 @@ function saveTiming(documentId: string, stage: string, ms: number, note: string,
 }
 
 /** Wait for the timing rows still being written, so a job doesn't end before they're saved. Never throws. */
-async function flushTimings() {
+export async function flushTimings() {
   // At most 3 s: a slow database must not keep a finished job running up to its time limit.
   await Promise.race([Promise.all([...pendingTimings]), new Promise((done) => setTimeout(done, 3000))]);
 }
@@ -660,8 +668,12 @@ function holdReelTwo(plan: Plan, saved: Plan): Plan {
   return { ...plan, reels };
 }
 
-/** `opts.inline`: started in the request that started the document (pipeline flag inline_process_start), not a job of its own. */
-export async function processDocument(documentId: string, opts: { inline?: boolean } = {}) {
+/**
+ * `opts.inline`: started in the request that started the document (pipeline flag inline_process_start), not a job of its
+ * own. `opts.ready` (inline only): that request is still saving a typed topic's cleaned-up title and reuse keys; waited
+ * for before they're first read (the reuse lookup), so the download and the typed text's content check run meanwhile.
+ */
+export async function processDocument(documentId: string, opts: { inline?: boolean; ready?: Promise<unknown> } = {}) {
   const processStart = Date.now();
   const db = adminClient();
   const { data: doc } = await db
@@ -724,6 +736,12 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     }
     // The same topic typed before: hand over the reels already made for it instead of researching and writing again.
     if (typed !== null && !isPastedDocument(tidyPrompt(typed))) {
+      // Its reuse keys (and title) as the upload saves them: the lookup reads them (never rejects).
+      if (opts.ready) {
+        const w0 = Date.now();
+        await opts.ready;
+        logTiming(documentId, "keys_wait", Date.now() - w0);
+      }
       const reused = await reuseEarlierTopic(documentId, doc, ent, plan_, typed).catch((err) => {
         // Past the point of copying (the reels are saved, maybe paid for): fail like any other run, never start over.
         if ((err as { committed?: boolean })?.committed) throw err;

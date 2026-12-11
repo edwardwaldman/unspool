@@ -14,14 +14,16 @@ export const maxDuration = 300;
 export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]/start">) {
   if (!supabaseConfigured) return notConfigured();
   const { id } = await ctx.params;
+  const db = adminClient();
+  // What arrived in storage, asked for while the viewer and the document are read (it's only used once they pass).
+  const listing = /^[0-9a-f-]{36}$/i.test(id) ? db.storage.from("documents").list(id).catch(() => ({ data: null })) : null;
+  const flagsRead = pipelineFlags();
   const viewer = await getViewer();
   const doc = await loadDocument(id, viewer);
   if (!doc) return error(404, "Not found");
   if (doc.status !== "uploading") return json({ ok: true });
 
-  const db = adminClient();
-  const flagsRead = pipelineFlags();
-  const folder = await db.storage.from("documents").list(id);
+  const folder = (await listing) ?? { data: null };
   const stored = folder.data?.find((f) => `${id}/${f.name}` === doc.file_path);
   if (!stored) return error(400, "Upload not found. Try again.");
   // The signed upload slot doesn't know the size that was declared: check what actually arrived.
