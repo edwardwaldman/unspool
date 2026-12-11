@@ -41,6 +41,19 @@ export type Letter = {
 };
 
 const C = { bg: "#0f1d18", surf: "#152820", line: "#24402f", ink: "#e9f0e4", text: "#c9d6cc", muted: "#8ea595", lime: "#d3f05a", coral: "#ff8b6c" };
+// Gmail's iPhone app turns every email to "dark mode" by inverting its colors, even one that is already dark: the
+// green page and card came out pale mint with dark grey text. Two fixes, both invisible everywhere else:
+// - Backgrounds are also painted as a one-color background-image (fill()), which Gmail leaves alone.
+// - Text sits in two nested spans (onDark() / onLight()) that the GMAIL style block blends back to the intended color:
+//   Gmail's inversion turns the spans' black/white backgrounds and the text around, and the "difference" blend turns
+//   them around again. "u + .body" only matches inside Gmail, and with no inversion the blends change nothing.
+const fill = (c: string) => `background:${c};background-image:linear-gradient(${c},${c})`;
+/** Light text on a dark background (headline, paragraphs, links, footer). */
+const onDark = (html: string) => `<span class="g-s"><span class="g-d">${html}</span></span>`;
+/** Dark text on a light background (button, code, ticks). */
+const onLight = (html: string) => `<span class="g-m"><span class="g-w">${html}</span></span>`;
+const GMAIL = `u + .body .g-s{background:#000;mix-blend-mode:screen}u + .body .g-d{background:#000;mix-blend-mode:difference}u + .body .g-m{background:#000;mix-blend-mode:multiply}u + .body .g-w{background:#fff;mix-blend-mode:difference}`;
+
 const UI = "'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 const HEAD = "Unbounded,'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
@@ -56,11 +69,7 @@ function linked(s: string) {
 // in one after another and the button breathes. Elements are fully visible without it: only the keyframes ever start
 // below full opacity, so an app that drops the animation shows the finished email. Nothing moves for people who ask for
 // less motion.
-// Gmail's iPhone/iPad app forces its own dark mode and turns light text dark (the welcome email read dim grey on
-// dark green, Dec 11). Only Gmail matches "u + .body": these two blend layers flip its inverted text back to light.
 const STYLE = `:root{color-scheme:dark;supported-color-schemes:dark}
-u + .body .gs{background:#000;mix-blend-mode:screen}
-u + .body .gd{background:#000;mix-blend-mode:difference}
 body{margin:0;padding:0;background:${C.bg};-webkit-text-size-adjust:100%}
 a{color:${C.lime}}
 @keyframes u-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -76,9 +85,6 @@ a{color:${C.lime}}
 }
 @media (max-width:600px){.u-pad{padding-left:22px!important;padding-right:22px!important}.u-h1{font-size:25px!important}.u-outer{padding:14px 8px!important}}`;
 
-/** Text wrapped in the Gmail blend layers (inert in every other mail app). */
-const gm = (html: string) => `<span class="gs" style="display:inline"><span class="gd" style="display:inline">${html}</span></span>`;
-
 /** HTML and plain text for one email, in Unspool's layout: logo, animated banner, headline, text, button, footer. */
 export function letter(l: Letter): Omit<Mail, "to"> {
   const accent = l.tone === "alert" ? C.coral : C.lime;
@@ -86,19 +92,19 @@ export function letter(l: Letter): Omit<Mail, "to"> {
   let step = 1;
   const delay = () => `u-r u-${Math.min(6, step++)}`;
   const para = (p: string, size = 16, color = C.text) =>
-    `<p class="${delay()}" style="margin:0 0 14px;font-family:${UI};font-size:${size}px;line-height:1.6;color:${color}">${gm(linked(p))}</p>`;
+    `<p class="${delay()}" style="margin:0 0 14px;font-family:${UI};font-size:${size}px;line-height:1.6;color:${color}">${onDark(linked(p))}</p>`;
 
   // Built in reading order, so each part rises in after the one above it.
   const body = l.body.map((p) => para(p)).join("\n");
   const code = l.code
-    ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 20px"><tr><td bgcolor="${accent}" style="background:${accent};padding:18px 8px;text-align:center;font-family:Menlo,Consolas,'Courier New',monospace;font-size:36px;font-weight:800;letter-spacing:10px;color:${C.bg}">${esc(l.code)}</td></tr></table>`
+    ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 20px"><tr><td bgcolor="${accent}" style="${fill(accent)};padding:18px 8px;text-align:center;font-family:Menlo,Consolas,'Courier New',monospace;font-size:36px;font-weight:800;letter-spacing:10px;color:${C.bg}">${onLight(esc(l.code))}</td></tr></table>`
     : "";
 
   const list = l.list?.length
     ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:4px 0 18px">${l.list
         .map(
-          (item, i) => `<tr><td width="30" valign="top" style="padding:3px 0 9px"><span class="u-tick" style="animation-delay:${(0.5 + i * 0.12).toFixed(2)}s;display:inline-block;width:20px;height:20px;line-height:20px;background:${accent};color:${C.bg};font-family:${UI};font-size:13px;font-weight:700;text-align:center">&#10003;</span></td>
-<td valign="top" style="padding:2px 0 9px;font-family:${UI};font-size:16px;line-height:1.5;color:${C.ink}">${gm(linked(item))}</td></tr>`,
+          (item, i) => `<tr><td width="30" valign="top" style="padding:3px 0 9px"><span class="u-tick" style="animation-delay:${(0.5 + i * 0.12).toFixed(2)}s;display:inline-block;width:20px;height:20px;line-height:20px;${fill(accent)};color:${C.bg};font-family:${UI};font-size:13px;font-weight:700;text-align:center">${onLight("&#10003;")}</span></td>
+<td valign="top" style="padding:2px 0 9px;font-family:${UI};font-size:16px;line-height:1.5;color:${C.ink}">${onDark(linked(item))}</td></tr>`,
         )
         .join("")}</table>`
     : "";
@@ -107,8 +113,8 @@ export function letter(l: Letter): Omit<Mail, "to"> {
 
   // A "bulletproof" button: a real table cell with a background, so it still looks like a button in Outlook.
   const button = l.button
-    ? `<table role="presentation" class="u-btn" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px"><tr><td bgcolor="${accent}" style="background:${accent}">
-<a href="${esc(l.button.url)}" style="display:inline-block;padding:15px 26px;font-family:${UI};font-size:16px;font-weight:700;line-height:1.2;color:${C.bg};text-decoration:none">${esc(l.button.label)} &rarr;</a></td></tr></table>`
+    ? `<table role="presentation" class="u-btn" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px"><tr><td bgcolor="${accent}" style="${fill(accent)}">
+<a href="${esc(l.button.url)}" style="display:inline-block;padding:15px 26px;font-family:${UI};font-size:16px;font-weight:700;line-height:1.2;color:${C.bg};text-decoration:none">${onLight(`${esc(l.button.label)} &rarr;`)}</a></td></tr></table>`
     : "";
 
   const hero = l.hero
@@ -121,22 +127,25 @@ export function letter(l: Letter): Omit<Mail, "to"> {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting">
 <meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${esc(l.subject)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&amp;family=Instrument+Sans:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>${GMAIL}</style>
 <style>${STYLE}</style></head>
 <body class="body" style="margin:0;padding:0;background:${C.bg}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">${esc(preview)}${"&#8199;&#65279;&#847; ".repeat(40)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="background:${C.bg}"><tr><td align="center" class="u-outer" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="${fill(C.bg)}"><tr><td align="center" class="u-outer" bgcolor="${C.bg}" style="${fill(C.bg)};padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">
 <tr><td style="padding:0 2px 18px"><a href="${ASSETS}" style="text-decoration:none"><img src="${ASSETS}/email-logo.png" width="148" height="37" alt="unspool" style="display:block;border:0;color:${C.ink};font-family:${HEAD};font-size:22px;font-weight:700"></a></td></tr>
-<tr><td bgcolor="${C.surf}" style="background:${C.surf};border:1px solid ${C.line};border-top:3px solid ${accent}">
+<tr><td height="3" bgcolor="${accent}" style="${fill(accent)};height:3px;font-size:0;line-height:0;mso-line-height-rule:exactly">&nbsp;</td></tr>
+<tr><td bgcolor="${C.line}" style="${fill(C.line)};padding:0 1px 1px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${C.surf}" style="${fill(C.surf)}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${hero}
 <tr><td class="u-pad" style="padding:30px 32px 12px">
-<h1 class="u-r u-h1" style="margin:0 0 16px;font-family:${HEAD};font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-0.3px;color:${C.ink}">${gm(esc(l.headline))}</h1>
+<h1 class="u-r u-h1" style="margin:0 0 16px;font-family:${HEAD};font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-0.3px;color:${C.ink}">${onDark(esc(l.headline))}</h1>
 ${body}
 ${code}${list}${button}
 ${after}
-</td></tr></table></td></tr>
-<tr><td style="padding:20px 6px 8px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center">${gm(linked(l.footer) + unsub)}</td></tr>
-<tr><td style="padding:0 6px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center"><a href="${ASSETS}" style="color:${C.muted};text-decoration:none">Unspool &middot; turn any document into reels</a></td></tr>
+</td></tr></table></td></tr></table></td></tr>
+<tr><td style="padding:20px 6px 8px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center">${onDark(linked(l.footer) + unsub)}</td></tr>
+<tr><td style="padding:0 6px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center"><a href="${ASSETS}" style="color:${C.muted};text-decoration:none">${onDark("Unspool &middot; turn any document into reels")}</a></td></tr>
 </table></td></tr></table></body></html>`;
 
   const text = [
