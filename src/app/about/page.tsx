@@ -30,7 +30,7 @@ const faqs = [
   ],
   [
     "What's free?",
-    `Your first reel of every document is free. Then 1 more every ${FREE_REEL_INTERVAL_MIN} minutes, up to ${FREE_REELS_PER_DAY} free reels a day. Paid plans bill weekly in reel credits (1 credit = 1 reel), and a ${formatCents(TOPUP.priceCents)} top-up adds ${TOPUP.credits} credits that never expire.`,
+    `Your first 2 reels of every document are free. Then 1 more every ${FREE_REEL_INTERVAL_MIN} minutes, up to ${FREE_REELS_PER_DAY} free reels a day. Paid plans bill weekly in reel credits (1 credit = 1 reel), and a ${formatCents(TOPUP.priceCents)} top-up adds ${TOPUP.credits} credits that never expire.`,
   ],
   ["Is this legal or financial advice?", "No. For contracts and financial documents, Unspool summarizes what the document says."],
 ];
@@ -125,7 +125,7 @@ export default function AboutPage() {
         <div>
           <div className="label">Pricing</div>
           <p className="mt-2 font-display text-[30px] leading-tight">
-            Your first reel is free, then 1 every {FREE_REEL_INTERVAL_MIN} min. Plus from {formatCents(PLANS.plus.priceCents)}/week
+            Your first 2 reels are free, then 1 every {FREE_REEL_INTERVAL_MIN} min. Plus from {formatCents(PLANS.plus.priceCents)}/week
           </p>
         </div>
         <Link href="/pricing" className="text-[14px] text-thread underline underline-offset-4">
