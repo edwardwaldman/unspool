@@ -1,0 +1,297 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #0d0c12; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="bg" width="720" height="1280"></canvas><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Alone vs Unspool" (alone-vs-unspool): a side-by-side product demo (a common format: two phones, "X alone" vs "with Y" pills,
+// big kinetic captions with one boxed word, a small presenter at the bottom, then proof beats). Our own words, art and cast:
+// left phone "just reading your notes" (a wall of photosynthesis notes, eyes glaze), right phone "with Unspool" (camera on the
+// same page -> shutter -> a reel -> a quiz). Proof: our own Instagram numbers for The Text story reels (Part 1 22,937, Part 2
+// 49,363, Part 5 19,248 = 91,548 views). Ends on unspool.cc. The presenter is Theo, an invented teen in our low-poly kit.
+import * as THREE from "./three/three.module.js";
+const FPS = 30, DUR = window.TL.dur; window.DUR = DUR;
+const Wd = window.TL.words, W = (i) => Wd[i].start, WE = (i) => Wd[i].end;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const back = (x) => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+await document.fonts.load("40px Arc");
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setScissorTest(true);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+// ---------------- our low-poly cast (the same kit as brand/ads/the-text-part-5/web and brand/ads/locked-in/web) ----------------
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  if (kind.startsWith("look")) { const lk = parseFloat(kind.slice(4)); eye(90, 120, { open: 0.82, look: lk }); eye(166, 120, { open: 0.82, look: lk }); brow(90, 90, -5); brow(166, 90, 5); mouth(); return; }
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+const hood = (P, c) => { box(1.12, 0.42, 0.5, M(c), 0, 2.42, -0.36, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), -0.2, 1.95, 0.34, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), 0.2, 1.95, 0.34, P.g); };
+
+// ---------------- Theo, the presenter (invented teen), waist-up at the bottom ----------------
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight("#dfe6ff", "#2a2433", 1.5));
+{ const d = new THREE.DirectionalLight("#fff1dc", 2.2); d.position.set(3, 6, 8); scene.add(d); const r = new THREE.DirectionalLight("#c6ff3d", 1.1); r.position.set(-5, 3, -3); scene.add(r); }
+const theo = blocky({ skin: "#e3b18a", shirt: "#3d6fd6", pants: "#22283a", hair: "#2e1c12", style: "spiky", iris: "#3a2a1a" });
+hood(theo, "#3d6fd6"); scene.add(theo.g);
+const PRE = { y: 1000, h: 280 };
+const cam = new THREE.PerspectiveCamera(26, 720 / PRE.h, 0.1, 50); cam.position.set(0, 2.7, 5.9); cam.lookAt(0, 2.45, 0);
+
+// ---------------- the script's beats ----------------
+const T_B = W(12) - 0.3, T_C = W(29) - 0.12, T_D = W(37) - 0.2, T_E = W(47) - 0.25;
+const T_SNAP = W(17), T_REEL = T_SNAP + 0.3, T_QUIZ = W(28), T_SKIM = W(33), T_STICK = W(36);
+const PHRASES = [   // [shown word, index of the spoken word it appears on]; hl = the boxed word
+  { w: [["studying", 0], ["your", 2], ["notes", 3], ["alone?", 4]], hl: 3 },
+  { w: [["your", 5], ["eyes", 6], ["glaze", 7], ["over", 8], ["by", 9], ["line", 10], ["three.", 11]], hl: 2 },
+  { w: [["studying", 12], ["with", 13], ["Unspool?", 14]], hl: 2 },
+  { w: [["take", 15], ["a", 16], ["picture", 17], ["of", 18], ["your", 19], ["notes,", 20]], hl: 2 },
+  { w: [["it", 22], ["turns", 23], ["them", 24], ["into", 25], ["reels", 26], ["and", 27], ["quizzes.", 28]], hl: 4 },
+  { w: [["same", 29], ["notes.", 30]], hl: 0 },
+  { w: [["one", 31], ["gets", 32], ["skimmed.", 33], ["one", 34], ["actually", 35], ["sticks.", 36]], hl: 5 },
+  { w: [["our", 38], ["study-story", 39], ["reels", 40], ["hit", 42], ["90K+", 44], ["views.", 46]], hl: 4 },
+  { w: [["try", 47], ["it", 48], ["at", 49], ["unspool.cc", 50]], hl: 3 },
+];
+
+// ---------------- 2D helpers ----------------
+const bg = document.getElementById("bg").getContext("2d"), g = document.getElementById("ui").getContext("2d");
+const LIME = "#c6ff3d", INK = "#0d0c12";
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+const font = (px, f = "Arc") => `${px}px ${f}`;
+const text = (c, s, x, y, px, col, al = "left", f = "Arc") => { c.font = font(px, f); c.fillStyle = col; c.textAlign = al; c.textBaseline = "alphabetic"; c.fillText(s, x, y); };
+
+const NOTES = ["Ch. 8 - Photosynthesis (read pp. 212-219)", "Photosynthesis is the process by which plants,", "algae and some bacteria convert light energy", "into chemical energy stored in glucose. It", "takes place in the chloroplasts, mostly in the", "mesophyll cells of the leaf. Overall equation:", "6CO2 + 6H2O + light -> C6H12O6 + 6O2", "Stage 1, the light-dependent reactions, happen", "in the thylakoid membranes: chlorophyll absorbs", "light, water is split and oxygen is released,", "and ATP and NADPH are made. Stage 2, the", "Calvin cycle, happens in the stroma: ATP and", "NADPH are used to fix carbon dioxide into", "sugar. Limiting factors: light intensity,", "CO2 concentration and temperature. Know the", "difference between C3, C4 and CAM plants and", "why stomata close on hot, dry days. Rubisco is", "the enzyme that fixes CO2 in the Calvin cycle;", "it is the most abundant protein on Earth. The", "products of stage 1 feed stage 2 and vice versa."];
+function notesPage(c, x, y, w, h, scroll, blur, photo = false) {
+  c.fillStyle = photo ? "#efe9da" : "#f7f5ef"; c.fillRect(x, y, w, h);
+  c.save(); if (blur > 0) c.filter = `blur(${blur.toFixed(2)}px)`;
+  const lh = 15; let yy = y + 26 - scroll;
+  for (let k = 0; k < 3; k++) for (let i = 0; i < NOTES.length; i++, yy += lh) {
+    if (yy < y - 20 || yy > y + h + 20) continue;
+    const head = i === 0; text(c, NOTES[i], x + 12, yy, head ? 12 : 9.6, head ? "#1d2a6b" : "#2b2b33", "left", head ? "Arc" : "Georgia");
+    if (photo) { c.strokeStyle = "rgba(80,110,200,.25)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 6, yy + 5); c.lineTo(x + w - 6, yy + 5); c.stroke(); }
+  }
+  c.restore();
+}
+function statusBar(c, x, y, w, dark) { const col = dark ? "#fff" : "#111"; text(c, "9:41", x + 22, y + 22, 13, col); c.fillStyle = col; c.fillRect(x + w - 46, y + 12, 22, 10); }
+
+// the left screen: a wall of notes, slowly scrolling; the eyes glaze (blur + dim + zzz) from "glaze"
+function screenAlone(c, x, y, w, h, t) {
+  const glaze = ease((t - W(7)) / 1.6);
+  notesPage(c, x, y, w, h, 40 + t * 9, glaze * 1.6);
+  statusBar(c, x, y, w, false);
+  if (glaze > 0) { c.fillStyle = `rgba(20,18,30,${0.32 * glaze})`; c.fillRect(x, y, w, h);
+    for (let k = 0; k < 3; k++) { const ph = (t * 0.6 + k / 3) % 1; c.globalAlpha = glaze * Math.sin(ph * Math.PI);
+      text(c, "z", x + w * 0.62 + ph * 40 + k * 6, y + h * 0.5 - ph * 120, 30 + k * 10, "#ffffff"); }
+    c.globalAlpha = 1; }
+  if (t > T_SKIM - 0.05 && t < T_D + 0.5) { const s = back((t - T_SKIM) / 0.3); c.save(); c.translate(x + w / 2, y + h * 0.42); c.rotate(-0.2); c.scale(s, s);
+    c.strokeStyle = "#ff4d5e"; c.lineWidth = 6; rr(c, -105, -34, 210, 68, 12); c.stroke(); text(c, "SKIMMED", 0, 15, 40, "#ff4d5e", "center"); c.restore(); }
+}
+// the right screen: camera on the same page -> shutter -> reel -> quiz
+function screenUnspool(c, x, y, w, h, t) {
+  if (t < T_SNAP + 0.12) {   // viewfinder (before Unspool's turn it sits waiting)
+    c.fillStyle = "#1a1a1f"; c.fillRect(x, y, w, h);
+    c.save(); c.translate(x + w / 2, y + h * 0.45); c.rotate(-0.06 + 0.01 * Math.sin(t * 3)); notesPage(c, -w * 0.38, -h * 0.3, w * 0.76, h * 0.6, 40, 0, true); c.restore();
+    c.strokeStyle = "#fff"; c.lineWidth = 4; const m = 22, L = 26;
+    for (const [cx, cy, sx, sy] of [[x + m, y + 60, 1, 1], [x + w - m, y + 60, -1, 1], [x + m, y + h - 120, 1, -1], [x + w - m, y + h - 120, -1, -1]]) { c.beginPath(); c.moveTo(cx, cy + sy * L); c.lineTo(cx, cy); c.lineTo(cx + sx * L, cy); c.stroke(); }
+    c.fillStyle = "rgba(0,0,0,.55)"; c.fillRect(x, y + h - 96, w, 96);
+    const press = t > T_SNAP - 0.15 ? 0.85 : 1; c.fillStyle = "#fff"; c.beginPath(); c.arc(x + w / 2, y + h - 48, 30 * press, 0, 7); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 3; c.beginPath(); c.arc(x + w / 2, y + h - 48, 37, 0, 7); c.stroke();
+    text(c, "snap your notes", x + w / 2, y + 40, 15, LIME, "center");
+  } else if (t < T_QUIZ) {   // the reel
+    const lt = t - T_REEL;
+    const gr = c.createLinearGradient(x, y, x, y + h); gr.addColorStop(0, "#14301c"); gr.addColorStop(1, "#08140c"); c.fillStyle = gr; c.fillRect(x, y, w, h);
+    const sx = x + w * 0.72, sy = y + h * 0.27; c.fillStyle = "#ffd23d"; c.beginPath(); c.arc(sx, sy, 30, 0, 7); c.fill();
+    c.strokeStyle = "#ffd23d"; c.lineWidth = 4; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + t; c.beginPath(); c.moveTo(sx + Math.cos(a) * 38, sy + Math.sin(a) * 38); c.lineTo(sx + Math.cos(a) * 50, sy + Math.sin(a) * 50); c.stroke(); }
+    c.save(); c.translate(x + w * 0.36, y + h * 0.4); c.rotate(-0.5 + 0.05 * Math.sin(t * 2)); c.fillStyle = "#3fbf4f"; c.beginPath(); c.ellipse(0, 0, 70, 34, 0, 0, 7); c.fill(); c.strokeStyle = "#1f7a2c"; c.lineWidth = 4; c.beginPath(); c.moveTo(-70, 0); c.lineTo(70, 0); c.stroke(); c.restore();
+    const lines = [["plants make", "food from light"], ["light + water", "+ CO2"], ["= sugar", "+ oxygen"]];
+    const k = lt < 0.75 ? 0 : lt < 1.45 ? 1 : 2, kt = lt - [0, 0.75, 1.45][k], s = back(kt / 0.22);
+    c.save(); c.translate(x + w / 2, y + h * 0.66); c.scale(s, s); text(c, lines[k][0], -14, 0, 26, "#fff", "center"); text(c, lines[k][1], -14, 34, 26, LIME, "center"); c.restore();
+    text(c, "Reels", x + 16, y + 44, 17, "#fff"); text(c, "@unspool  ·  Bio ch. 8", x + 14, y + h - 40, 13, "#fff"); text(c, "photosynthesis in 30 s", x + 14, y + h - 22, 12, "#cfd6cf", "left", "sans-serif");
+    for (let k2 = 0; k2 < 3; k2++) { c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.arc(x + w - 24, y + h * 0.55 + k2 * 46, 12, 0, 7); c.fill(); }
+    c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(x, y + h - 5, w, 5); c.fillStyle = LIME; c.fillRect(x, y + h - 5, w * clamp(lt / 2.2), 5);
+    statusBar(c, x, y, w, true);
+  } else {   // the quiz
+    const qt = t - T_QUIZ; c.fillStyle = "#16141f"; c.fillRect(x, y, w, h); statusBar(c, x, y, w, true);
+    text(c, "QUIZ  ·  1 of 5", x + w / 2, y + 70, 16, LIME, "center");
+    text(c, "Where does", x + w / 2, y + 120, 25, "#fff", "center"); text(c, "photosynthesis", x + w / 2, y + 152, 25, "#fff", "center"); text(c, "happen?", x + w / 2, y + 184, 25, "#fff", "center");
+    const opts = ["mitochondria", "chloroplasts", "nucleus"], pick = qt > 0.7;
+    opts.forEach((o, i) => { const oy = y + 226 + i * 66, ok = pick && i === 1, s = clamp((qt - i * 0.08) / 0.2);
+      c.globalAlpha = s; c.fillStyle = ok ? LIME : "#2a2737"; rr(c, x + 18, oy, w - 36, 52, 14); c.fill();
+      text(c, o + (ok ? "  ✓" : ""), x + w / 2, oy + 34, 20, ok ? INK : "#fff", "center"); c.globalAlpha = 1; });
+    if (pick && t < T_STICK) { const s = back((qt - 0.7) / 0.25); c.save(); c.translate(x + w / 2, y + h - 60); c.scale(s, s); text(c, "Correct!  3-day streak", 0, 0, 17, LIME, "center"); c.restore(); }
+    if (t > T_STICK - 0.05 && t < T_D + 0.5) { const s = back((t - T_STICK) / 0.3); c.save(); c.translate(x + w / 2, y + h * 0.86); c.rotate(-0.12); c.scale(s, s);
+      c.fillStyle = "rgba(13,12,18,.92)"; rr(c, -100, -34, 200, 68, 12); c.fill(); c.strokeStyle = LIME; c.lineWidth = 6; c.stroke(); text(c, "STICKS", 0, 15, 40, LIME, "center"); c.restore(); }
+  }
+  const fl = 1 - Math.abs(t - T_SNAP - 0.06) / 0.18; if (fl > 0) { c.fillStyle = `rgba(255,255,255,${fl})`; c.fillRect(x, y, w, h); }
+}
+function phone(c, x, y, w, h, draw, t, dim, glow) {
+  if (glow > 0) { c.save(); c.shadowColor = LIME; c.shadowBlur = 40 * glow; c.fillStyle = "#000"; rr(c, x, y, w, h, 34); c.fill(); c.restore(); }
+  c.fillStyle = "#08080b"; rr(c, x, y, w, h, 34); c.fill(); c.strokeStyle = glow > 0 ? `rgba(198,255,61,${0.4 + 0.6 * glow})` : "#34343e"; c.lineWidth = 3; c.stroke();
+  const sx = x + 9, sy = y + 9, sw = w - 18, sh = h - 18;
+  c.save(); rr(c, sx, sy, sw, sh, 26); c.clip(); draw(c, sx, sy, sw, sh, t);
+  c.fillStyle = "#000"; rr(c, sx + sw / 2 - 42, sy + 8, 84, 22, 11); c.fill();
+  if (dim > 0) { c.fillStyle = `rgba(8,8,12,${dim})`; c.fillRect(sx, sy, sw, sh); }
+  c.restore();
+}
+function pill(c, cx, cy, label, on, lime) {
+  c.font = font(19); const w = c.measureText(label).width + 52, x = cx - w / 2;
+  c.fillStyle = lime ? (on ? LIME : "rgba(198,255,61,.12)") : (on ? "#2c2a36" : "#1a1922"); rr(c, x, cy - 20, w, 40, 20); c.fill();
+  c.strokeStyle = lime ? LIME : (on ? "#8a8798" : "#3a3846"); c.lineWidth = 2; c.stroke();
+  c.fillStyle = lime ? (on ? INK : LIME) : (on ? "#ff5d6c" : "#6a6676"); c.beginPath(); c.arc(x + 20, cy, 6, 0, 7); c.fill();
+  text(c, label, x + 34, cy + 7, 19, lime ? (on ? INK : LIME) : (on ? "#fff" : "#8a8798"));
+}
+
+// kinetic captions: each word pops in as it is said; one word boxed in lime
+function captions(c, t) {
+  let k = -1; PHRASES.forEach((p, i) => { if (t >= W(p.w[0][1]) - 0.06) k = i; }); if (k < 0) return;
+  const p = PHRASES[k], PX = 62, MAXW = 640, gap = 16; c.font = font(PX);
+  const ws = p.w.map(([s]) => c.measureText(s).width), lines = [[]]; let lw = 0;
+  p.w.forEach((_, i) => { const add = ws[i] + (lines.at(-1).length ? gap : 0) + (i === p.hl ? 24 : 0); if (lw + add > MAXW && lines.at(-1).length) { lines.push([]); lw = 0; } lines.at(-1).push(i); lw += ws[i] + (lines.at(-1).length > 1 ? gap : 0) + (i === p.hl ? 24 : 0); });
+  const y0 = lines.length === 1 ? 215 : 172;
+  lines.forEach((ln, li) => { const tw = ln.reduce((a, i, j) => a + ws[i] + (i === p.hl ? 24 : 0) + (j ? gap : 0), 0); let x = 360 - tw / 2; const y = y0 + li * 82;
+    ln.forEach((i) => { const t0 = W(p.w[i][1]) - 0.06, a = clamp((t - t0) / 0.1), s = 0.7 + 0.3 * back((t - t0) / 0.18), hl = i === p.hl, bw = ws[i] + (hl ? 24 : 0);
+      if (a > 0) { c.save(); c.globalAlpha = a; c.translate(x + bw / 2, y - 22); c.scale(s, s);
+        if (hl) { c.fillStyle = "rgba(198,255,61,.14)"; rr(c, -bw / 2, -46, bw, 74, 12); c.fill(); c.strokeStyle = LIME; c.lineWidth = 4; c.stroke(); }
+        text(c, p.w[i][0], 0, 22, PX, hl ? LIME : "#ffffff", "center"); c.restore(); }
+      x += bw + gap; }); });
+}
+
+// proof: our own Instagram numbers for The Text story reels (stated as a sum: 22,937 + 49,363 + 19,248 = 91,548)
+const POSTS = [["Part 1", 22937], ["Part 2", 49363], ["Part 5", 19248]], TOTAL = 91548;
+function proof(c, t) {
+  const lt = t - T_D, out = ease((t - T_E + 0.1) / 0.35); if (lt < 0 || out >= 1) return;
+  c.save(); c.globalAlpha = 1 - out;
+  text(c, "our own Instagram  ·  The Text story reels", 360, 380, 19, "#9c98ab", "center");
+  POSTS.forEach(([name, v], i) => { const s = ease((lt - 0.15 * i) / 0.35), x = 40 + i * 220, y = 410 + (1 - s) * 80; c.globalAlpha = s * (1 - out);
+    const gr = c.createLinearGradient(x, y, x, y + 330); gr.addColorStop(0, ["#3a2350", "#4a1f2c", "#1f3350"][i]); gr.addColorStop(1, "#111018"); c.fillStyle = gr; rr(c, x, y, 200, 330, 18); c.fill(); c.strokeStyle = "#3a3846"; c.lineWidth = 2; c.stroke();
+    // a text-message motif (the series is about a text), drawn here
+    c.fillStyle = "#2f2c3c"; rr(c, x + 18, y + 60, 120, 34, 16); c.fill(); c.fillStyle = "#3d7bff"; rr(c, x + 62, y + 106, 120, 34, 16); c.fill(); c.fillStyle = "#2f2c3c"; rr(c, x + 18, y + 152, 90, 34, 16); c.fill();
+    text(c, "THE TEXT", x + 100, y + 236, 26, "#fff", "center"); text(c, name, x + 100, y + 264, 20, LIME, "center");
+    const n = Math.round(v * ease((lt - 0.3 - 0.15 * i) / 1.1)); c.fillStyle = "rgba(0,0,0,.55)"; rr(c, x + 12, y + 284, 176, 34, 10); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.moveTo(x + 26, y + 292); c.lineTo(x + 40, y + 301); c.lineTo(x + 26, y + 310); c.fill();
+    text(c, n.toLocaleString("en-US"), x + 116, y + 309, 21, "#fff", "center"); });
+  c.globalAlpha = 1 - out;
+  const bs = ease((lt - 0.6) / 0.3), fill = ease((lt - 0.8) / 1.6), tot = Math.round(TOTAL * fill);
+  if (bs > 0) { c.globalAlpha = bs * (1 - out); c.fillStyle = "#1c1b24"; rr(c, 60, 790, 600, 26, 13); c.fill(); c.fillStyle = LIME; rr(c, 60, 790, Math.max(26, 600 * fill), 26, 13); c.fill();
+    text(c, "views", 60, 860, 22, "#9c98ab"); text(c, tot.toLocaleString("en-US"), 660, 866, 44, "#fff", "right");
+    text(c, "Parts 1 + 2 + 5 = 90K+ views", 60, 905, 20, LIME); }
+  c.restore();
+}
+// the end card
+function endCard(c, t) {
+  const lt = t - T_E; if (lt < 0) return; const s = back(lt / 0.4), a = clamp(lt / 0.25);
+  c.save(); c.globalAlpha = a;
+  c.save(); c.translate(360, 470); c.scale(s, s); text(c, "Unspool", 0, 0, 96, "#fff", "center"); c.restore();
+  c.font = font(46); const w = c.measureText("unspool.cc").width + 70; c.save(); c.translate(360, 590); c.scale(s, s);
+  c.shadowColor = LIME; c.shadowBlur = 30; c.fillStyle = LIME; rr(c, -w / 2, -40, w, 80, 40); c.fill(); c.shadowBlur = 0; text(c, "unspool.cc", 0, 16, 46, INK, "center"); c.restore();
+  const a2 = clamp((lt - 0.4) / 0.3); c.globalAlpha = a2;
+  text(c, "take a picture of your notes", 360, 720, 32, "#fff", "center"); text(c, "→ reels + quizzes", 360, 766, 32, LIME, "center");
+  c.restore();
+}
+
+// ---------------- Theo's poses per beat ----------------
+function poseTheo(t) {
+  const bob = Math.sin(t * 2.4) * 0.03; theo.g.position.y = bob; theo.g.rotation.y = 0;
+  let face = "neutral", la = [0, 0.1], ra = [0, -0.1], tilt = 0, turn = 0;
+  if (t < W(5)) { face = "neutral"; la = [-0.3, -1.05]; turn = -0.25; }                                  // gestures at the left phone
+  else if (t < T_B) { face = "worried"; tilt = 0.18 * ease((t - W(6)) / 0.6); la = [0.2, 0.15]; ra = [0.2, -0.15]; }   // eyes glaze
+  else if (t < T_C) { face = t < T_SNAP ? "happy" : "grin"; ra = [-0.3, 1.05 + 0.08 * Math.sin(t * 6)]; turn = 0.25; }  // points at the right phone
+  else if (t < T_D) { face = t < T_STICK ? "smug" : "grin"; const r = t < T_SKIM + 0.4; la = r ? [-0.3, -1.0] : [0, 0.1]; ra = r ? [0, -0.1] : [-0.3, 1.0]; turn = r ? -0.2 : 0.2; }
+  else if (t < T_E) { face = "grin"; ra = [0, 2.6 + 0.12 * Math.sin(t * 7)]; }                    // hand up: 90K+
+  else { face = "happy"; ra = [-0.2, 2.5 + 0.35 * Math.sin(t * 9)]; }                                // waves
+  theo.setFace(face); theo.pose({ la, ra, headTilt: tilt, headTurn: turn });
+}
+
+// ---------------- one frame ----------------
+const PH = { w: 290, h: 560, y: 360 }, LX = 360 - 20 - PH.w, RX = 380;
+window.renderAt = (t) => {
+  bg.clearRect(0, 0, 720, 1280); const gr = bg.createRadialGradient(360, 640, 60, 360, 640, 760); gr.addColorStop(0, "#1c1a26"); gr.addColorStop(1, "#08070b"); bg.fillStyle = gr; bg.fillRect(0, 0, 720, 1280);
+  const gl2 = bg.createRadialGradient(360, 1230, 10, 360, 1230, 260); gl2.addColorStop(0, "rgba(198,255,61,.16)"); gl2.addColorStop(1, "rgba(198,255,61,0)"); bg.fillStyle = gl2; bg.fillRect(0, 960, 720, 320);
+  g.clearRect(0, 0, 720, 1280);
+  // the two phones (beats A-C), sliding out for the proof
+  const outP = ease((t - T_D) / 0.4);
+  if (outP < 1) {
+    const yOff = outP * 900, inA = 1, dimL = t < T_B ? 0 : t < T_C ? 0.5 : 0, dimR = t < T_B ? 0.55 : 0, onR = t >= T_B;
+    g.save(); g.globalAlpha = inA * (1 - outP);
+    pill(g, LX + PH.w / 2, PH.y - 36 + yOff, "just reading your notes", !onR || t >= T_C, false);
+    pill(g, RX + PH.w / 2, PH.y - 36 + yOff, "with Unspool", onR, true);
+    phone(g, LX, PH.y + yOff + (1 - inA) * 60, PH.w, PH.h, screenAlone, t, dimL, 0);
+    phone(g, RX, PH.y + yOff + (1 - inA) * 60, PH.w, PH.h, screenUnspool, t, dimR, onR ? 0.6 + 0.4 * Math.sin(t * 4) ** 2 : 0);
+    if (t > W(15) - 0.1) { const a = clamp((t - W(15) + 0.1) / 0.3); g.globalAlpha = a * (1 - outP); text(g, "take a picture of your notes → reels + quizzes · unspool.cc", 360, PH.y + PH.h + 34 + yOff, 18, LIME, "center"); }
+    g.restore();
+  }
+  proof(g, t); endCard(g, t); captions(g, t);
+  // Theo
+  poseTheo(t);
+  renderer.setClearColor(0x000000, 0); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  renderer.setViewport(0, 1280 - PRE.y - PRE.h, 720, PRE.h); renderer.setScissor(0, 1280 - PRE.y - PRE.h, 720, PRE.h); renderer.render(scene, cam);
+};
+window.renderAt(0); window.ready = true;
+</script></body></html>
