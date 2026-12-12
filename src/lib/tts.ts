@@ -543,13 +543,30 @@ export async function synthesize(text: string, log?: VoiceLog): Promise<TtsResul
  */
 export async function synthesizeReel(
   lines: string[],
-  opts: { language?: string | null; seed?: number; split?: number; model?: string; log?: VoiceLog; stream?: boolean; onLine?: (i: number, r: TtsResult) => void } = {},
+  opts: {
+    language?: string | null;
+    seed?: number;
+    split?: number;
+    model?: string;
+    log?: VoiceLog;
+    stream?: boolean;
+    onLine?: (i: number, r: TtsResult) => void;
+    /**
+     * `lines` are one part of a longer reel voiced on its own (pipeline flag voice_while_writing): the reel's lines
+     * before them and after them, read as context (ElevenLabs previous_text / next_text), as voice_split_take's two halves
+     * read each other's. Ignored by the other voices.
+     */
+    around?: { before?: string[]; after?: string[] };
+  } = {},
 ): Promise<(TtsResult | null)[]> {
   const out: (TtsResult | null)[] = lines.map(() => null);
   const provider = ttsProvider();
   if (provider === "none" || !lines.length) return out;
   const missing = () => out.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
-  const { split, stream, onLine, ...voice } = opts;
+  const { split, stream, onLine, around, ...voice } = opts;
+  // As the halves of a split take read each other: the same joined text.
+  const before = around?.before?.length ? joinLines(around.before).text : undefined;
+  const after = around?.after?.length ? joinLines(around.after).text : undefined;
   const order = voiceOrder(provider);
   // Pipeline flag voice_split_take: the line the second take starts at (a line inside the reel, or no split).
   const at = typeof split === "number" && Number.isInteger(split) && split >= 1 && split < lines.length ? split : 0;
@@ -568,7 +585,7 @@ export async function synthesizeReel(
 
   const elevenLines = async () => {
     await mapLimit(missing(), 3, async (i) => {
-      put(i, await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1], next: lines[i + 1] })));
+      put(i, await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1] ?? around?.before?.at(-1), next: lines[i + 1] ?? around?.after?.[0] })));
     });
   };
   const openaiLines = async () => {
@@ -625,7 +642,7 @@ export async function synthesizeReel(
         const failed = halves.find((h) => h.status === "rejected");
         if (failed) throw (failed as PromiseRejectedResult).reason;
       } else {
-        const take = await takeOf(lines, voice, 0);
+        const take = await takeOf(lines, { ...voice, ...(before ? { previous: before } : {}), ...(after ? { next: after } : {}) }, 0);
         take.forEach((r, i) => put(i, r));
       }
     } catch (err) {

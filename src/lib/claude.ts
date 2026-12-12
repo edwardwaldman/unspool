@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { toJSONSchema as zToJsonSchema, type z } from "zod";
 import { MAX_REELS, MIN_REELS } from "./config";
 import { readPartialObject } from "./json-stream";
+import { buildSegments } from "./segments";
 import {
   LeanReelScriptSchema,
   ORGANS,
@@ -944,6 +945,13 @@ export async function writeReelScript(input: {
   structuredJson?: boolean;
   /** Pipeline flag compact_json: the script written as one line of JSON (see COMPACT_JSON). */
   compactJson?: boolean;
+  /**
+   * Pipeline flag voice_while_writing: told once, as soon as the first request's beats are all written (the reply is
+   * streamed for it), with their spoken lines as the finished script will have them (normalized as below, then as
+   * buildSegments speaks them), while the quiz and outro are still being written. Only a hint: the finished script is
+   * what counts (a retry, or a normalizer change, can make its lines differ, and the caller compares).
+   */
+  onBeats?: (lines: string[]) => void;
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
 }): Promise<ReelScript> {
@@ -978,6 +986,20 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
 
   const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
   const system = systemBlocks(input.fileName, input.text);
+  const maxBeats = input.long ? 12 : index === 1 ? 4 : 3;
+  // voice_while_writing: the beats' lines, once, from the first request's reply as it streams in.
+  const onBeats = input.onBeats;
+  let told = false;
+  const onText = onBeats
+    ? (snapshot: string, request: number) => {
+        if (told || request !== 0) return;
+        const { fields, items, closed } = readPartialObject(snapshot);
+        if (!closed.includes("beats") || !items.beats?.length) return;
+        told = true;
+        const lines = beatLines({ fields, beats: items.beats, index, title: reel.title, maxBeats, lean });
+        if (lines?.length) onBeats(lines);
+      }
+    : undefined;
   const call = {
     system,
     prompt,
@@ -987,6 +1009,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
     ...(input.structuredJson ? {} : { prompted: true }),
     ...(input.noThinking ? { noThinking: true } : {}),
     ...(input.compactJson ? { compact: true } : {}),
+    ...(onText ? { onText } : {}),
     ...(input.report ? { report: input.report } : {}),
     ...(input.quizRepair ? { repair: quizRepair({ system, index, title: reel.title, language, validate, plausibleDistractors: input.plausibleDistractors, noThinking: input.noThinking, signal: input.signal }) } : {}),
   };
@@ -995,7 +1018,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   const script: ReelScript = lean
     ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema }))
     : await structured({ ...call, schema: ReelScriptSchema });
-  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : index === 1 ? 4 : 3 })), language);
+  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats })), language);
   // A short reel's quiz line is only its question (segments.ts): the options are on screen.
   if (!input.long) {
     out.quiet_options = true;
@@ -1010,6 +1033,35 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
+}
+
+/**
+ * voice_while_writing: the spoken lines of beats that have just been written, as the finished script will speak them:
+ * the same normalizing as writeReelScript (with a stand-in quiz and outro, which don't touch the beats), then
+ * buildSegments' speech. Null when they don't parse as beats yet (the finished script is voiced as usual).
+ */
+function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean }): string[] | null {
+  try {
+    const beatSchema = p.lean ? LeanReelScriptSchema.shape.beats : ReelScriptSchema.shape.beats;
+    const parsed = beatSchema.safeParse(p.beats);
+    if (!parsed.success) return null;
+    const beats = p.lean ? withFlatScenes({ beats: parsed.data } as z.infer<typeof LeanReelScriptSchema>).beats : (parsed.data as ReelScript["beats"]);
+    const stand: ReelScript = {
+      index: p.index,
+      title: p.title,
+      headline: typeof p.fields.headline === "string" ? p.fields.headline : "",
+      summary: typeof p.fields.summary === "string" ? p.fields.summary : "",
+      stats: [],
+      beats,
+      quiz: { question: "?", options: ["a", "b", "c"], answer: 0, explain: "" },
+      outro: { next_title: "", say: "" },
+    };
+    return buildSegments(normalizeReelScript(stand, { maxBeats: p.maxBeats }))
+      .filter((s) => s.kind === "beat")
+      .map((s) => s.speech);
+  } catch {
+    return null;
+  }
 }
 
 /** The guide's quiz rule, word for word (the quiz repair holds the new quiz to the same rule). */

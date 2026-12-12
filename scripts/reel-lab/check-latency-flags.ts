@@ -5,6 +5,8 @@
 // - compact_json: the writer and the planner ask for one line of JSON; off, their requests are as before.
 // - quick_notes_from_knowledge: the known-notes request (no tools, its own prompt) and how its answers are read.
 // - ocr_no_thinking: the reading request with thinking off; refused, the usual request instead.
+// - voice_while_writing (the writer side): the beats' spoken lines handed on as soon as they are written, as the
+//   finished script speaks them (the voice side: scripts/voice-while-writing-test.mts).
 import assert from "node:assert/strict";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
@@ -58,6 +60,8 @@ delete process.env.ANTHROPIC_WORKSPACE_ID;
 process.env.NO_PROXY = "127.0.0.1,localhost";
 
 const { planSpool, writeReelScript, knownTopicNotes, modelFor, transcribeWithClaude } = await import("../../src/lib/claude");
+const { buildSegments } = await import("../../src/lib/segments");
+const { readPartialObject } = await import("../../src/lib/json-stream");
 type CallReport = import("../../src/lib/claude").CallReport;
 type Plan = import("../../src/lib/schema").Plan;
 
@@ -171,6 +175,37 @@ await check("quick_notes_from_knowledge: another model keeps its default thinkin
   await knownTopicNotes("photosynthesis", { model: sonnet });
   assert.equal(requests[0].model, sonnet);
   assert.equal(requests[0].thinking, undefined);
+});
+
+// ---- voice_while_writing -----------------------------------------------------------------------------------------------
+await check("voice_while_writing: the beats' lines come once, while the reply streams, as the finished script speaks them", async () => {
+  // Markup and a beat past reel 1's cap of 4, so the lines must be normalized as the finished script is.
+  const long = { ...script, beats: [...script.beats, { say: "A *fifth* beat that the cap drops.", visual: { type: "bigword", word: "EXTRA", sub: "cut", color: "primary" }, mood: "calm" }, { say: "The ^payoff^ beat stays.", visual: { type: "bigword", word: "PAYOFF", sub: "kept", color: "primary" }, mood: "win" }] };
+  replies = [{ text: JSON.stringify(long) }];
+  const told: { lines: string[]; at: number }[] = [];
+  let resolvedAt = 0;
+  const out = await writeReelScript({ fileName: "notes.txt", text: DOC, plan: reelPlan, index: 1, quick: true, lean: true, onBeats: (lines) => told.push({ lines, at: Date.now() }) }).then((x) => ((resolvedAt = Date.now()), x));
+  assert.equal(told.length, 1, "told once");
+  assert.ok(requests[0].stream, "the reply is streamed for it");
+  const spoken = buildSegments(out).filter((x) => x.kind === "beat").map((x) => x.speech);
+  assert.deepEqual(told[0].lines, spoken);
+  assert.equal(spoken.length, 4, "capped at 4, as the finished script is");
+  assert.ok(told[0].at <= resolvedAt);
+});
+
+await check("voice_while_writing off: the writer's request is as before (not streamed)", async () => {
+  replies = [{ text: JSON.stringify(script) }];
+  await writeReelScript({ fileName: "notes.txt", text: DOC, plan: reelPlan, index: 1, quick: true, lean: true });
+  assert.ok(!requests[0].stream);
+});
+
+await check("json-stream: an array is reported closed only once its bracket has arrived", async () => {
+  const text = JSON.stringify(script);
+  const cut = text.indexOf('"quiz"');
+  assert.ok(!readPartialObject(text.slice(0, text.indexOf("]", text.indexOf('"beats"')) - 1)).closed.includes("beats"));
+  const r = readPartialObject(text.slice(0, cut));
+  assert.ok(r.closed.includes("beats"));
+  assert.equal(r.items.beats.length, 3);
 });
 
 // ---- ocr_no_thinking ---------------------------------------------------------------------------------------------------

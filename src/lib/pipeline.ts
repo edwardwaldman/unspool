@@ -127,6 +127,28 @@ function prevoiceFor(documentId: string, language: string | null | undefined, fl
   const lang = (language ?? "").trim().slice(0, 40) || null;
   // Pipeline flag stream_reel_one: each line handed on as it's made, for generateReel to save as it lands.
   const feed = streamLinesFor(flags) ? new VoiceFeed() : undefined;
+  const seed = seedFor(`${documentId}:reel-1`);
+  const model = voiceModel(flags);
+  // Pipeline flag voice_while_writing: the beats' take (voice_split_take's first take, everything before the quiz)
+  // started as soon as the writer has written the beats, while it writes the quiz and outro. Same lines, voice, model,
+  // seed and characters; only the context differs (the quiz and outro, not written yet, aren't read as what follows).
+  // Used only if the finished script's beats are those same lines, split at the same line; otherwise wasted (one take).
+  const whileWriting = flags.voice_while_writing === true && flags.voice_split_take === true && ttsProvider() === "elevenlabs";
+  type Head = { lines: string[]; at: number; got: Map<number, TtsResult>; use: boolean; done: Promise<(TtsResult | null)[]>; firstAt?: number };
+  let head: Head | null = null;
+  const early = whileWriting
+    ? (beats: string[]) => {
+        if (head || beats.length < 2) return;
+        const h: Head = { lines: beats, at: Date.now(), got: new Map(), use: false, done: Promise.resolve([]) };
+        head = h;
+        const streamed = feed ? { stream: true, onLine: (i: number, r: TtsResult) => ((h.firstAt ??= Date.now()), h.got.set(i, r), h.use && feed.push(i, r)) } : {};
+        h.done = (async () => {
+          // Nothing is voiced before the text's content check has passed (content_check_alongside), as below.
+          if (checked && !(await passed(checked))) return beats.map(() => null);
+          return synthesizeReel(beats, { language: lang, seed, ...model, ...streamed, log: { source: "prevoice", documentId } });
+        })().catch(() => beats.map(() => null));
+      }
+    : undefined;
   const voicer = async (script: ReelScript): Promise<ReelOneVoice | null> => {
     if (checked && !(await passed(checked))) return null;
     const t0 = Date.now();
@@ -134,15 +156,31 @@ function prevoiceFor(documentId: string, language: string | null | undefined, fl
     const lines = segments.map((s) => s.speech);
     if (!lines.length) return null;
     const split = voiceSplit(segments, flags);
-    const model = voiceModel(flags);
     feed?.begin(lines, lang);
     let first = 0;
-    const streamed = feed ? { stream: true, onLine: (i: number, r: TtsResult) => ((first ||= Date.now() - t0), feed.push(i, r)) } : {};
-    const results = await synthesizeReel(lines, { language: lang, seed: seedFor(`${documentId}:reel-1`), ...split, ...model, ...streamed, log: { source: "prevoice", documentId } });
-    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}${feed ? ` stream=1 first_line=${first}ms` : ""}`);
+    const h = head as Head | null;
+    const fits = Boolean(h && split.split === h.lines.length && h.lines.every((l, i) => l === lines[i]));
+    let results: (TtsResult | null)[];
+    if (h && fits) {
+      // The beats' take, started while the script was being written: its lines so far handed on now, the rest as they
+      // land; the quiz and outro voiced as the split take's second take is (reading on from the beats).
+      h.use = true;
+      if (feed) for (const [i, r] of h.got) feed.push(i, r);
+      const at = h.lines.length;
+      const rest = synthesizeReel(lines.slice(at), { language: lang, seed, ...model, around: { before: h.lines }, ...(feed ? { stream: true, onLine: (i: number, r: TtsResult) => feed.push(at + i, r) } : {}), log: { source: "prevoice", documentId } });
+      const [a, b] = await Promise.all([h.done, rest]);
+      results = [...a, ...b];
+      // Negative: its first line was in before the script was done.
+      first = (h.firstAt ?? Date.now()) - t0;
+    } else {
+      const streamed = feed ? { stream: true, onLine: (i: number, r: TtsResult) => ((first ||= Date.now() - t0), feed.push(i, r)) } : {};
+      results = await synthesizeReel(lines, { language: lang, seed, ...split, ...model, ...streamed, log: { source: "prevoice", documentId } });
+    }
+    const earlyNote = h ? (fits ? ` early=1 head_start=${t0 - h.at}ms` : " early=unused") : "";
+    logTiming(documentId, "prevoice", Date.now() - t0, `reel=1 lines=${lines.length} voiced=${results.filter(Boolean).length}${split.split ? ` split=${split.split}` : ""}${voiceModelNote(model)}${feed ? ` stream=1 first_line=${first}ms` : ""}${earlyNote}`);
     return { lines, language: lang, results, ms: Date.now() - t0 };
   };
-  return Object.assign(voicer, { feed });
+  return Object.assign(voicer, { feed, ...(early ? { early } : {}) });
 }
 
 /**

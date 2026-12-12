@@ -56,8 +56,12 @@ export class VoiceFeed {
   }
 }
 
-/** Voices a written-ahead script; `feed` (stream_reel_one) carries its lines as they're made. */
-export type ReelOneVoicer = ((script: ReelScript) => Promise<ReelOneVoice | null>) & { feed?: VoiceFeed };
+/**
+ * Voices a written-ahead script; `feed` (stream_reel_one) carries its lines as they're made. `early` (pipeline flag
+ * voice_while_writing): told the beats' spoken lines as soon as the writer has written them, before the script is done,
+ * so their voice can start then; the voicer still decides from the finished script whether to use it.
+ */
+export type ReelOneVoicer = ((script: ReelScript) => Promise<ReelOneVoice | null>) & { feed?: VoiceFeed; early?: (lines: string[]) => void };
 
 export function startReelOne(input: {
   fileName: string;
@@ -75,6 +79,7 @@ export function startReelOne(input: {
   plausibleDistractors?: boolean;
   quizRepair?: boolean;
   structuredJson?: boolean;
+  compactJson?: boolean;
   /** The writing call's requests, time and token usage. */
   report?: (r: CallReport) => void;
   /** Voice the script as soon as it's written (pipeline flag prevoice_reel_one). Never started once dropped. */
@@ -99,6 +104,8 @@ export function startReelOne(input: {
     ...(input.plausibleDistractors ? { plausibleDistractors: true } : {}),
     ...(input.quizRepair ? { quizRepair: true } : {}),
     ...(input.structuredJson ? { structuredJson: true } : {}),
+    ...(input.compactJson ? { compactJson: true } : {}),
+    ...(input.voice?.early ? { onBeats: (lines: string[]) => !stop.signal.aborted && input.voice?.early?.(lines) } : {}),
     ...(input.report ? { report: input.report } : {}),
   }).then(
     (script) => ({ script, ms: Date.now() - startedAt }),

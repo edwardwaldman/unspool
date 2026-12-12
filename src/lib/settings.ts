@@ -205,6 +205,17 @@ export type PipelineFlags = {
    * the same photos: scripts/reel-lab/ocr-compare.ts). Timing notes say nothink=1. Default off.
    */
   ocr_no_thinking?: boolean;
+  /**
+   * Reel 1's beats (the hook and body lines, voice_split_take's first take) are voiced as soon as the writer has written
+   * them, while it is still writing the quiz and outro (the writer's reply is streamed for it), instead of once the whole
+   * script is done. Same lines, voice, model, seed and characters billed; the one difference is that take is read
+   * without the quiz and outro as what follows (ElevenLabs next_text), as they aren't written yet. The quiz and outro
+   * take is the same request as before. Used only when the finished script's beats are those exact lines (a rewrite,
+   * say, makes them differ: then voiced as usual and the early take is wasted). Needs prevoice_reel_one and
+   * voice_split_take true; ElevenLabs only. Expected: reel 1 about 0.5 s sooner, every input type. Timing notes say
+   * early=1 head_start=..ms (or early=unused). Default off.
+   */
+  voice_while_writing?: boolean;
 };
 
 const FLAGS_TTL = 30_000;
