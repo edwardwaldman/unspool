@@ -1,0 +1,44 @@
+{
+  "name": "premium-dark-explainer",
+  "description": "Default series look: deep navy gradient, faint particles, magnified-illustration diagrams, design-tool selection-box captions. Original style for this system.",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "safe": { "top": 250, "bottom": 400, "side": 80 },
+  "fonts": { "family": "Inter", "captionWeight": 800, "labelWeight": 600, "numberWeight": 800 },
+  "colors": {
+    "bgInner": "#10204A",
+    "bgOuter": "#04060C",
+    "particle": "rgba(150, 180, 255, 0.35)",
+    "text": "#FFFFFF",
+    "muted": "#7C8AA8",
+    "dim": "#3A4766",
+    "accent": "#3B82F6",
+    "accentSoft": "rgba(59, 130, 246, 0.18)",
+    "gold": "#F5B942",
+    "goldSoft": "rgba(245, 185, 66, 0.20)",
+    "loss": "#F87171"
+  },
+  "captions": {
+    "top": 300,
+    "fontSize": 78,
+    "lineHeight": 1.18,
+    "maxWords": 3,
+    "maxChars": 17,
+    "maxWidth": 920,
+    "boxPadX": 14,
+    "boxPadY": 4,
+    "boxStroke": 3,
+    "handleSize": 11,
+    "numberColor": "gold",
+    "iconSize": 62
+  },
+  "stage": { "top": 520, "bottom": 1440, "centerY": 960 },
+  "labels": { "fontSize": 28, "tracking": "0.2em", "lineWidth": 2 },
+  "footnote": { "baseline": 1490, "left": 80, "fontSize": 24, "text": "Illustration" },
+  "motion": {
+    "transitionFrames": 10,
+    "punchScale": 1.06,
+    "countUpFrames": 15,
+    "slideDistance": 110,
+    "particles": 46
+  }
+}
