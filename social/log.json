@@ -22944,8 +22944,67 @@
       "saves": 0.2
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-12T18:10:48.378Z",
+     "age_h": 48.2,
+     "metrics": {
+      "views": 2543,
+      "watch": 15.25,
+      "avg_watch_s": 15.25,
+      "likes": 60,
+      "comments": 4,
+      "shares": 0,
+      "saves": 3,
+      "reach": 2114
+     },
+     "score": 0.597,
+     "ratios": {
+      "views": 0.39,
+      "watch": 1.64,
+      "likes": 0.6,
+      "comments": 0.12,
+      "shares": 0,
+      "saves": 0.2
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 2543,
+    "watch": 15.25,
+    "avg_watch_s": 15.25,
+    "likes": 60,
+    "comments": 4,
+    "shares": 0,
+    "saves": 3,
+    "reach": 2114
+   },
+   "stats_age_hours": 48.2,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.597,
+   "score_ratios": {
+    "views": 0.39,
+    "watch": 1.64,
+    "likes": 0.6,
+    "comments": 0.12,
+    "shares": 0,
+    "saves": 0.2
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 6514.6,
+     "watch": 9.29,
+     "likes": 99.73,
+     "comments": 34.1,
+     "shares": 5.23,
+     "saves": 15.17
+    }
+   },
+   "scored_at": "2026-12-12T18:10:48.378Z"
   },
   {
    "plan_date": "2026-12-10",
@@ -24585,7 +24644,35 @@
    "posted_at": "2026-12-12T12:00:00Z",
    "social_id": "7718386579932318990",
    "url": "https://www.tiktok.com/@unspoolccads/video/7718386579932318990",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-12T18:10:49.782Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 288,
+      "watch": 0.0839,
+      "avg_watch_s": 16.12,
+      "likes": 5,
+      "comments": 11,
+      "shares": 0,
+      "saves": 1,
+      "follows": 3,
+      "reach": 0,
+      "duration_s": 57.168
+     },
+     "score": 1.709,
+     "ratios": {
+      "views": 1.41,
+      "watch": 0.89,
+      "likes": 1.11,
+      "comments": 4.06,
+      "shares": 0,
+      "saves": 0.92,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 24 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-12",
@@ -24870,7 +24957,29 @@
    "posted_at": "2026-12-12T12:00:00Z",
    "social_id": "1463880029148134",
    "url": "https://www.facebook.com/reel/1463880029148134",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-12T18:10:50.917Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 206,
+      "watch": 23.35472222222222,
+      "avg_watch_s": 23.35472222222222,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 187
+     },
+     "score": 1.433,
+     "ratios": {
+      "views": 2.11,
+      "watch": 1.37,
+      "likes": 0,
+      "comments": 0.97
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-12",
@@ -26370,6 +26479,30 @@
       "saves": 0.63
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-12T18:10:52.827Z",
+     "age_h": 24.2,
+     "metrics": {
+      "views": 2152,
+      "watch": 6.939,
+      "avg_watch_s": 6.939,
+      "likes": 23,
+      "comments": 11,
+      "shares": 0,
+      "saves": 5,
+      "reach": 1684
+     },
+     "score": 0.419,
+     "ratios": {
+      "views": 0.41,
+      "watch": 0.57,
+      "likes": 0.3,
+      "comments": 0.55,
+      "shares": 0,
+      "saves": 0.55
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -28593,48 +28726,32 @@
   },
   "2026-12-12": {
    "tiktok": {
-    "followers": 20,
-    "total_views": 21802,
-    "total_likes": 614,
-    "posts": 49
+    "followers": 24,
+    "total_views": 22832,
+    "total_likes": 634,
+    "posts": 52
    },
    "instagram": {
-    "followers": 328,
+    "followers": 343,
     "total_views": null,
-    "total_likes": 6591,
+    "total_likes": 7004,
     "posts": 82
    },
    "youtube": {
-    "followers": 19,
+    "followers": 33,
     "total_views": 16383,
     "total_likes": 150,
-    "posts": 24
+    "posts": 27
    },
    "facebook": {
-    "followers": 1,
-    "total_views": 4241,
+    "followers": 2,
+    "total_views": 4637,
     "total_likes": null,
     "posts": null
    }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T07:38:27.899Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-10T09:37:59.063Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-10T09:38:00.091Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-10T10:05:40.199Z",
-   "command": "status"
-  },
   {
    "at": "2026-12-10T10:05:41.035Z",
    "command": "sync"
@@ -29418,6 +29535,22 @@
   {
    "at": "2026-12-12T17:37:50.678Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-12T18:10:47.426Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-12T18:10:48.027Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-12T18:10:52.968Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-12T18:11:12.161Z",
+   "command": "rank"
   }
  ],
  "manual_matches": {
@@ -30437,25 +30570,30 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-12T10:07:00.573Z",
-  "tested": 45,
-  "untested": 148,
+  "at": "2026-12-12T18:11:12.420Z",
+  "tested": 58,
+  "untested": 141,
   "top": [
    "the-text-part-2-walk",
    "the-text-part-5",
+   "the-text-part-6",
    "the-text-part-2-slap",
    "hypergamy",
+   "rage-college-fund-part-2",
    "stock-market",
    "type-a-topic",
+   "rage-fake-screenshot-part-2",
+   "rage-parking-spot",
    "the-text-part-3",
    "rage-college-fund",
    "rage-science-fair",
    "the-group-project",
-   "the-text-part-4",
    "the-text-part-2",
-   "oh-you-dont-want-to-read",
+   "the-text-part-4",
    "derby-magnet",
-   "one-reel-before-bed"
+   "one-reel-before-bed",
+   "oh-you-dont-want-to-read",
+   "rage-stolen-painting"
   ],
   "retired": [
    "pdf-to-reels"
@@ -32370,6 +32508,102 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-12T18:11:12.423Z",
+   "kind": "ad",
+   "decision": "the-text-part-6: untested -> top",
+   "why": "score 3.743 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.423Z",
+   "kind": "ad",
+   "decision": "rage-college-fund-part-2: untested -> top",
+   "why": "score 1.774 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.423Z",
+   "kind": "ad",
+   "decision": "rage-fake-screenshot-part-2: untested -> top",
+   "why": "score 1.337 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.423Z",
+   "kind": "ad",
+   "decision": "rage-parking-spot: untested -> top",
+   "why": "score 1.279 over 1 post(s) on facebook; more top slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.423Z",
+   "kind": "ad",
+   "decision": "rage-stolen-painting: middle -> top",
+   "why": "score 0.843 over 2 post(s) on instagram+tiktok; more top slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.423Z",
+   "kind": "ad",
+   "decision": "rage-stolen-pitch: untested -> middle",
+   "why": "score 0.801 over 1 post(s) on tiktok; normal rotation"
+  },
+  {
+   "at": "2026-12-12T18:11:12.423Z",
+   "kind": "ad",
+   "decision": "rage-dance-solo-part-2: untested -> middle",
+   "why": "score 0.776 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "rage-science-fair-part-2: untested -> middle",
+   "why": "score 0.72 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "rage-concert-ticket: untested -> middle",
+   "why": "score 0.502 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "rage-dance-solo: bottom -> middle",
+   "why": "score 0.497 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "forgetting-curve: middle -> bottom",
+   "why": "score 0.495 over 2 post(s) on facebook+tiktok; fewer slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "rage-planted-phone: untested -> bottom",
+   "why": "score 0.4 over 1 post(s) on youtube; fewer slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "rage-robotics: untested -> bottom",
+   "why": "score 0.345 over 1 post(s) on facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "the-answer-key-part-1: untested -> bottom",
+   "why": "score 0.343 over 2 post(s) on instagram+facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "speak-now-part-1: untested -> bottom",
+   "why": "score 0.341 over 1 post(s) on facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-12T18:11:12.424Z",
+   "kind": "ad",
+   "decision": "rage-garage-sale: untested -> bottom",
+   "why": "score 0.189 over 1 post(s) on instagram; fewer slots"
   }
  ],
  "breakouts": [
@@ -33143,6 +33377,35 @@
     "facebook": {
      "followers": 1,
      "total_views": 4241,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T18:11:12.039Z",
+   "snap": {
+    "tiktok": {
+     "followers": 24,
+     "total_views": 22832,
+     "total_likes": 634,
+     "posts": 52
+    },
+    "instagram": {
+     "followers": 343,
+     "total_views": null,
+     "total_likes": 7004,
+     "posts": 82
+    },
+    "youtube": {
+     "followers": 33,
+     "total_views": 16383,
+     "total_likes": 150,
+     "posts": 27
+    },
+    "facebook": {
+     "followers": 2,
+     "total_views": 4637,
      "total_likes": null,
      "posts": null
     }
