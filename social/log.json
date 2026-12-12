@@ -141,7 +141,11 @@
        "the-text-part-8",
        "ice-drop",
        "ball-hoop",
-       "glass-tip"
+       "glass-tip",
+       "phone-drop",
+       "pencil-snap",
+       "bubble-pop",
+       "domino-fall"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -154,7 +158,11 @@
       "the-text-part-8",
       "ice-drop",
       "ball-hoop",
-      "glass-tip"
+      "glass-tip",
+      "phone-drop",
+      "pencil-snap",
+      "bubble-pop",
+      "domino-fall"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series"
@@ -321,6 +329,46 @@
   ],
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
+   {
+    "ad": "phone-drop",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "Eq7majjlZ5VczlAunOrq"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "pencil-snap",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "blMNFB58ToLNjggIkpLW"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "bubble-pop",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "FVMvNwAs8Ron8nuvDA8e"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "domino-fall",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "d26cPT2ADIPBnvjNEIf8"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
    {
     "ad": "the-text-part-8",
     "platforms": [
@@ -23692,9 +23740,12 @@
    "series": "rage-yearbook",
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "a6JH73tv7cQK70RFflhA",
-   "created_at": "2026-12-11T15:06:54.649Z"
+   "created_at": "2026-12-11T15:06:54.649Z",
+   "posted_at": "2026-12-12T02:00:00Z",
+   "social_id": "1906614884093971",
+   "url": "https://www.facebook.com/reel/1906614884093971"
   },
   {
    "plan_date": "2026-12-11",
@@ -24644,9 +24695,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "4RyigjXMPND6KSEkLRqc",
-   "created_at": "2026-12-12T01:53:42.465Z"
+   "created_at": "2026-12-12T01:53:42.465Z",
+   "posted_at": "2026-12-12T02:09:00Z",
+   "social_id": "18122078444003163",
+   "url": "https://www.instagram.com/reel/Dg1MomoMiEi/"
   },
   {
    "plan_date": "2026-12-11",
@@ -24686,6 +24740,162 @@
    "status": "scheduled",
    "ayrshare_id": "EnC8f15DRdKdhNw6tkKv",
    "created_at": "2026-12-12T01:53:43.647Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "22:07",
+   "scheduled_for": "2026-12-12T03:07:00Z",
+   "video": "phone-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3e989be7b0c6cfea7e8103564347426cd83cc62e/brand/social/unspool-ad-phone-drop.mp4",
+   "caption": "pause it right before the phone lands face down 📱 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Eq7majjlZ5VczlAunOrq",
+   "created_at": "2026-12-12T02:18:46.382Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "instagram",
+   "slot": "15:07",
+   "scheduled_for": "2026-12-12T20:07:00Z",
+   "video": "pencil-snap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a5a1d7c8d09f89b4690bdb0e0b469791a67ac76e/brand/social/unspool-ad-pencil-snap.mp4",
+   "caption": "pause it right before the pencil snaps ✏️ what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "blMNFB58ToLNjggIkpLW",
+   "created_at": "2026-12-12T02:18:48.089Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "instagram",
+   "slot": "15:36",
+   "scheduled_for": "2026-12-12T20:36:00Z",
+   "video": "bubble-pop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a3568988b5012f2280338dcb9ec80c14d1443b30/brand/social/unspool-ad-bubble-pop.mp4",
+   "caption": "pause it right before the bubble pops 🫧 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "FVMvNwAs8Ron8nuvDA8e",
+   "created_at": "2026-12-12T02:18:49.516Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "instagram",
+   "slot": "00:04",
+   "scheduled_for": "2026-12-12T05:04:00Z",
+   "video": "domino-fall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7daeade062ea23dbe05529ae90c67d8d77900cca/brand/social/unspool-ad-domino-fall.mp4",
+   "caption": "pause it right before the last domino hits the textbook 📚 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "00:04"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "d26cPT2ADIPBnvjNEIf8",
+   "created_at": "2026-12-12T02:18:57.243Z"
   }
  ],
  "comments": {
@@ -25354,30 +25564,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T01:11:47.420Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T01:11:48.079Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T01:11:49.093Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T01:11:49.591Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T01:11:50.300Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T01:11:50.954Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-10T01:11:51.530Z",
    "command": "cancel"
@@ -26152,6 +26338,30 @@
   },
   {
    "at": "2026-12-12T01:53:42.566Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-12T02:18:44.067Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-12T02:18:44.922Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-12T02:18:46.474Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-12T02:18:46.583Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-12T02:18:48.183Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-12T02:18:55.349Z",
    "command": "plan"
   }
  ],
