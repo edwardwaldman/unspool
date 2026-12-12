@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# ./make-reel "topic here" [options]   (see README.md, or ./make-reel --help)
+set -euo pipefail
+cd "$(dirname "$0")"
+# Node's built-in fetch ignores HTTPS_PROXY unless asked; harmless when no proxy is set.
+if [ -n "${HTTPS_PROXY:-}${https_proxy:-}" ]; then export NODE_USE_ENV_PROXY=1; fi
+exec node pipeline/make-reel.mjs "$@"

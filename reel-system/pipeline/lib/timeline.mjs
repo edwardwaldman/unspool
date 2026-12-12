@@ -1,0 +1,41 @@
+// Shared timing math (render, timing check, QA): everything is derived from words.json.
+export const FPS = 30;
+export const TAIL_S = 0.2; // rules/timing.md: 0.2 s of motion after the last word, then cut
+
+export const norm = (w) => String(w ?? "").toLowerCase().replace(/[^\p{L}\p{N}%'-]/gu, "").replace(/^'+|'+$/g, "");
+export const wordFrame = (words, i, fps = FPS) => Math.max(0, Math.round(words[i].start * fps));
+export const durationFrames = (words, fps = FPS) => Math.ceil((words[words.length - 1].end + TAIL_S) * fps);
+
+// Fill frame/word from words.json. Returns {shots, problems}. Does not change word_index.
+export function resolveShots(file, words, fps = FPS) {
+  const problems = [];
+  const fix = (o, where) => {
+    if (!Number.isInteger(o.word_index) || o.word_index < 0 || o.word_index >= words.length) {
+      problems.push(`${where}: word_index ${o.word_index} is out of range (0-${words.length - 1})`);
+      return;
+    }
+    const w = words[o.word_index].word;
+    if (o.word && norm(o.word) !== norm(w)) problems.push(`${where}: word "${o.word}" != words[${o.word_index}] "${w}"`);
+    o.word = w;
+    o.frame = wordFrame(words, o.word_index, fps);
+    o.time = +words[o.word_index].start.toFixed(3);
+  };
+  file.shots.forEach((s, i) => {
+    fix(s, `shot ${s.id || i}`);
+    (s.beats || []).forEach((b, k) => fix(b, `shot ${s.id || i} beat ${k}`));
+  });
+  if (file.shots.length) { file.shots[0].frame = 0; }
+  file.fps = fps;
+  file.duration_frames = durationFrames(words, fps);
+  return { shots: file, problems };
+}
+
+// Every visual change: [{frame, kind, id, label, sfx}], sorted.
+export function events(file) {
+  const ev = [];
+  file.shots.forEach((s, i) => {
+    ev.push({ frame: i === 0 ? 0 : s.frame, kind: "shot", id: s.id, label: `${s.type}`, sfx: s.sfx, word_index: s.word_index, word: s.word });
+    (s.beats || []).forEach((b, k) => ev.push({ frame: b.frame, kind: "beat", id: `${s.id}.${k}`, label: b.action || "beat", sfx: b.sfx, word_index: b.word_index, word: b.word }));
+  });
+  return ev.sort((a, b) => a.frame - b.frame);
+}

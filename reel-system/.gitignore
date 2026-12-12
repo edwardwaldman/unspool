@@ -1,2 +1,6 @@
 node_modules/
 .env
+!.env.example
+# render intermediates (stems, silent picture, synth audio) are rebuilt on every run
+output/*/render/
+output/*/frames/_vision/

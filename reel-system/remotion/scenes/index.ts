@@ -1,0 +1,14 @@
+import { Stat } from "./Stat";
+import { Curve } from "./Curve";
+import { Bars } from "./Bars";
+import { Syllables } from "./Syllables";
+import { Portrait } from "./Portrait";
+import { Timeline } from "./Timeline";
+import { Kinetic } from "./Kinetic";
+import { Split } from "./Split";
+import { Phone } from "./Phone";
+
+export const SCENES: Record<string, any> = {
+  stat: Stat, curve: Curve, bars: Bars, syllables: Syllables, portrait: Portrait,
+  timeline: Timeline, kinetic: Kinetic, split: Split, phone: Phone, cta: Phone,
+};
