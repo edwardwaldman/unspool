@@ -7,6 +7,8 @@
 // - ocr_no_thinking: the reading request with thinking off; refused, the usual request instead.
 // - voice_while_writing (the writer side): the beats' spoken lines handed on as soon as they are written, as the
 //   finished script speaks them (the voice side: scripts/voice-while-writing-test.mts).
+// - one_shot_reel_one: reel 1 written without a plan, its header (reels 1 and 2) handed on while it streams; the plan
+//   made around that header keeps it, so the draft fits; the header kept on a retry.
 import assert from "node:assert/strict";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
@@ -62,6 +64,7 @@ process.env.NO_PROXY = "127.0.0.1,localhost";
 const { planSpool, writeReelScript, knownTopicNotes, modelFor, transcribeWithClaude } = await import("../../src/lib/claude");
 const { buildSegments } = await import("../../src/lib/segments");
 const { readPartialObject } = await import("../../src/lib/json-stream");
+const { startReelOne, draftMismatch } = await import("../../src/lib/reel-one");
 type CallReport = import("../../src/lib/claude").CallReport;
 type Plan = import("../../src/lib/schema").Plan;
 
@@ -206,6 +209,66 @@ await check("json-stream: an array is reported closed only once its bracket has 
   const r = readPartialObject(text.slice(0, cut));
   assert.ok(r.closed.includes("beats"));
   assert.equal(r.items.beats.length, 3);
+});
+
+// ---- one_shot_reel_one ------------------------------------------------------------------------------------------------
+const header = { language: "English", doc_title: "Photosynthesis", doc_type: "study", sensitive: false, reel_title: "LEAVES BREATHE IN", reel_hook: "Your houseplant is quietly inhaling right now.", reel_section: "stomata and carbon dioxide intake", next_reel_title: "SPLITTING WATER", next_reel_hook: "Every breath you take was once part of a water molecule.", next_reel_section: "light reactions" };
+const shotReply = (h = header) => JSON.stringify({ ...h, ...script, title: h.reel_title });
+const STAND_IN: Plan = { language: "", title: "", doc_type: "other", sensitive: false, reels: [] };
+
+await check("one_shot_reel_one: no plan in the prompt, the header asked for first, handed on while streaming, not stored", async () => {
+  replies = [{ text: shotReply() }];
+  const heads: { h: unknown; at: number }[] = [];
+  let doneAt = 0;
+  const out = await writeReelScript({ fileName: "notes.txt", text: DOC, plan: STAND_IN, index: 1, quick: true, partial: true, lean: true, oneShot: { onHeader: (h) => heads.push({ h, at: Date.now() }) } }).then((x) => ((doneAt = Date.now()), x));
+  const ask = userText(requests[0]);
+  assert.ok(ask.includes("No plan has been made yet: you decide the first two reels"), "the one-shot brief");
+  assert.ok(!ask.includes("Planned hook:") && !ask.includes("The plan so far"), "no plan section");
+  const schema = ask.slice(ask.indexOf("JSON schema, no prose"));
+  assert.ok(schema.indexOf('"language"') < schema.indexOf('"beats"') && schema.indexOf('"next_reel_section"') < schema.indexOf('"index"'), "header fields first in the schema");
+  assert.ok(requests[0].stream, "streamed for the header");
+  assert.equal(heads.length, 1);
+  assert.deepEqual(heads[0].h, { language: "English", title: "Photosynthesis", doc_type: "study", sensitive: false, reel: { title: "LEAVES BREATHE IN", hook: header.reel_hook, section: header.reel_section }, next: { title: "SPLITTING WATER", hook: header.next_reel_hook, section: "light reactions" } });
+  assert.ok(heads[0].at <= doneAt);
+  assert.equal(out.title, "LEAVES BREATHE IN");
+  assert.ok(!("reel_hook" in out) && !("doc_type" in out) && !("language" in (out as object)), "the header isn't stored with the script");
+  assert.equal(out.beats.length, 3);
+});
+
+await check("one_shot_reel_one: a draft's header fills its basis, and a plan kept around it fits", async () => {
+  replies = [{ text: shotReply() }];
+  const draft = startReelOne({ fileName: "notes.txt", text: DOC, plan: STAND_IN, quick: true, partial: true, lean: true, oneShot: true });
+  const h = await draft.header;
+  assert.ok(h);
+  const written = await draft.result;
+  assert.ok("script" in written);
+  // The plan streamed around it, as processDocument asks for it.
+  const reels = [
+    { index: 1, title: "LEAVES BREATHE IN", hook: "A different hook the planner wrote.", section: "another note" },
+    { index: 2, title: "SPLITTING WATER", hook: "Another reel 2 hook.", section: "light reactions in chloroplasts" },
+    { index: 3, title: "THE CALVIN CYCLE", hook: "Sugar from thin air.", section: "Calvin cycle" },
+  ];
+  replies = [{ text: JSON.stringify({ language: "English", title: "Photosynthesis", doc_type: "work", sensitive: true, reels }) }];
+  const keep = { language: h!.language, first: h!.reel, next: { title: h!.next.title, hook: h!.next.hook }, header: { doc_type: h!.doc_type, sensitive: h!.sensitive } };
+  const plan = await planSpool("notes.txt", DOC, { keep });
+  assert.ok(userText(requests[requests.length - 1]).includes(`"doc_type" is "study" and "sensitive" is false.`), "the planner is told the type and sensitivity");
+  assert.equal(plan.doc_type, "study");
+  assert.equal(plan.sensitive, false);
+  assert.deepEqual(draftMismatch(draft, { fileName: "notes.txt", text: DOC, plan, quick: true }), []);
+});
+
+await check("one_shot_reel_one: a retry is told to keep the header; one that changes it fails the write", async () => {
+  const echo = { question: "Which gas do leaves absorb for photosynthesis?", options: ["Absorbed carbon dioxide", "Oxygen", "Nitrogen"], answer: 0, explain: "*Absorbed carbon dioxide.* Leaves take it in." };
+  replies = [{ text: JSON.stringify({ ...header, ...script, quiz: echo }) }, { text: shotReply({ ...header, reel_hook: "A new hook on the retry." }) }];
+  await assert.rejects(writeReelScript({ fileName: "notes.txt", text: DOC, plan: STAND_IN, index: 1, quick: true, lean: true, oneShot: { onHeader: () => undefined } }), /header changed/);
+  assert.ok(userText(requests[1]).includes("Keep the first fields exactly as you wrote them"));
+});
+
+await check("one_shot_reel_one: a draft that fails before its header says so (null), and fits nothing", async () => {
+  replies = [{ status: 400, error: "bad request" }];
+  const draft = startReelOne({ fileName: "notes.txt", text: DOC, plan: STAND_IN, quick: true, partial: true, lean: true, oneShot: true });
+  assert.equal(await draft.header, null);
+  assert.deepEqual(draftMismatch(draft, { fileName: "notes.txt", text: DOC, plan: reelPlan, quick: true }), ["reel_1"]);
 });
 
 // ---- ocr_no_thinking ---------------------------------------------------------------------------------------------------

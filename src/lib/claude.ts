@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { toJSONSchema as zToJsonSchema, type z } from "zod";
+import { toJSONSchema as zToJsonSchema, z } from "zod";
 import { MAX_REELS, MIN_REELS } from "./config";
 import { readPartialObject } from "./json-stream";
 import { buildSegments } from "./segments";
@@ -472,6 +472,11 @@ export type KeptReels = {
   language: string;
   first: Pick<PlanReel, "title" | "hook" | "section">;
   next?: Pick<PlanReel, "title" | "hook">;
+  /**
+   * Pipeline flag one_shot_reel_one: the document's type and sensitivity as reel 1's writer judged them, kept by the
+   * plan too (reel 1 was written to them, and a plan that judged otherwise would no longer fit it).
+   */
+  header?: Pick<Plan, "doc_type" | "sensitive">;
 };
 
 const sameTitle = (a: string, b: string) => a.replace(/\s+/g, " ").trim().toLowerCase() === b.replace(/\s+/g, " ").trim().toLowerCase();
@@ -582,7 +587,7 @@ Rules:
 function keptBrief(keep: KeptReels) {
   return `Reel 1 is already written, and its last line promises reel 2. Keep both:
 - reel 1: title ${JSON.stringify(keep.first.title)}, hook ${JSON.stringify(keep.first.hook)}. It covers: ${keep.first.section}. Use exactly this title and hook for reel 1, and never teach what it covers again in a later reel.${keep.next ? `\n- reel 2: title ${JSON.stringify(keep.next.title)}, hook ${JSON.stringify(keep.next.hook)}. Use exactly this title and hook for reel 2, and write its "section" from this document.` : ""}
-Plan every other reel around them, so that together the reels still cover the whole document. "language" is ${JSON.stringify(keep.language)}.`;
+Plan every other reel around them, so that together the reels still cover the whole document. "language" is ${JSON.stringify(keep.language)}.${keep.header ? ` "doc_type" is ${JSON.stringify(keep.header.doc_type)} and "sensitive" is ${keep.header.sensitive}.` : ""}`;
 }
 
 /** A plan's own reels 1 and 2 (and language) as reels to keep in a new try. */
@@ -596,7 +601,7 @@ function withKept(plan: Plan, keep: KeptReels): Plan {
   const reels = [...plan.reels];
   reels[0] = { index: 1, title: keep.first.title, hook: keep.first.hook, section: keep.first.section };
   if (keep.next && reels[1]) reels[1] = { ...reels[1], title: keep.next.title, hook: keep.next.hook };
-  return { ...plan, language: keep.language, reels };
+  return { ...plan, language: keep.language, ...(keep.header ? { doc_type: keep.header.doc_type, sensitive: keep.header.sensitive } : {}), reels };
 }
 
 // ---------------------------------------------------------------------------
@@ -901,6 +906,94 @@ function withFlatScenes(s: z.infer<typeof LeanReelScriptSchema>): ReelScript {
   return { ...s, beats: s.beats.map((b) => ({ ...b, scene: { camera: "front" as const, objects: [] }, image_prompt: "" })) };
 }
 
+/**
+ * Pipeline flag one_shot_reel_one: reel 1 written straight from the document, without waiting for the plan's first two
+ * entries (2.0-3.5 s on reel 1's path, Dec 10-11). The writer decides reel 1 and reel 2 in fields it writes first (the
+ * planner's own rules for language, document type, titles, hooks and sections, copied from planSpool's prompt), then
+ * writes reel 1; the plan is made around those two reels (kept word for word, with the document type and sensitivity)
+ * while reel 1 is written.
+ */
+export type OneShotHeader = {
+  language: string;
+  title: string;
+  doc_type: Plan["doc_type"];
+  sensitive: boolean;
+  reel: Pick<PlanReel, "title" | "hook" | "section">;
+  next: Pick<PlanReel, "title" | "hook" | "section">;
+};
+
+const ONE_SHOT_HEADER = {
+  language: z.string(),
+  doc_title: z.string(),
+  doc_type: z.enum(["study", "work", "other"]),
+  sensitive: z.boolean(),
+  reel_title: z.string(),
+  reel_hook: z.string(),
+  reel_section: z.string(),
+  next_reel_title: z.string(),
+  next_reel_hook: z.string(),
+  next_reel_section: z.string(),
+};
+// The header's fields first, so they are written (and can be read from the stream) before the reel itself.
+const OneShotSchema = z.object({ ...ONE_SHOT_HEADER, ...ReelScriptSchema.shape });
+const OneShotLeanSchema = z.object({ ...ONE_SHOT_HEADER, ...LeanReelScriptSchema.shape });
+
+const ONE_SHOT_BRIEF = `This document becomes a series of short reels that together cover the whole of it, in the document's order, roughly one reel per distinct key idea. No plan has been made yet: you decide the first two reels, then write reel 1.
+
+Your JSON starts with these fields, in this order, before the reel itself:
+- "language" (decide it first): the language most of the document's text is written in, in English, e.g. "Slovak", "Spanish", "English". If the document asks for another language (a line like "make it in Slovak"), that language instead. Write every title, hook and the whole reel in this language, never in English unless it is "English": these instructions being in English doesn't count, nor do headings in another language (translate, never copy one as a title).
+- "doc_title": a short friendly name for the whole document (max 6 words).
+- "doc_type": "study" for learning material, "work" for workplace/policy/contract/financial/legal documents, otherwise "other".
+- "sensitive": true if it is a contract, legal, medical, tax or financial document where a reader might take the summary as professional advice. When true, stick to what the document literally says.
+- "reel_title": reel 1's title: 2–5 words, at most about 24 characters (longer is cut off on screen), ALL CAPS, names the concept (e.g. "POPULATION vs SAMPLE", "THE DEPOSIT CLAUSE"). It must read as a natural name a person would say, never words lifted out of a sentence ("THE PROMPT BOX", not "THE OR TYPE PROMPT BOX").
+- "reel_hook": one scroll-stopping spoken sentence (max ~16 words) that opens reel 1. It is shown as a free preview, so make it irresistible and specific to the content: the surprise, stake or question only this reel answers, never a classification read out ("Rocks come in three kinds.") or a question for any topic ("Ever wondered how it works?").
+- "reel_section": a precise note of which part of the document reel 1 covers (headings, page numbers, key terms). Reel 1 is the document's first key idea, and it teaches at least two specific things: a one-line definition or overview never gets its own reel (it opens the reel of the idea it introduces).
+- "next_reel_title", "next_reel_hook", "next_reel_section": reel 2, the document's next key idea, by the same rules, with no overlap with reel 1.
+
+Then write reel 1: titled "reel_title", opening on "reel_hook" (you may tighten it), covering "reel_section" and nothing that reel 2 covers. Its "outro.next_title" is "next_reel_title", and its outro teases what "next_reel_hook" promises. The document type and sensitivity are as you set them above.`;
+
+/** Reel 1 written in one shot is written without a plan: a stand-in so the writer's shared steps have one to read. */
+const ONE_SHOT_STAND_IN: Plan = { language: "", title: "", doc_type: "other", sensitive: false, reels: [{ index: 1, title: "", hook: "", section: "" }] };
+
+/** The one-shot header from a reply (or the fields of one still streaming in), once every field of it is there. */
+function oneShotHeader(f: Record<string, unknown>): OneShotHeader | null {
+  const str = (k: string) => (typeof f[k] === "string" ? (f[k] as string).trim() : "");
+  const type = f.doc_type;
+  if (type !== "study" && type !== "work" && type !== "other") return null;
+  if (typeof f.sensitive !== "boolean") return null;
+  const h: OneShotHeader = {
+    language: str("language"),
+    title: str("doc_title"),
+    doc_type: type,
+    sensitive: f.sensitive,
+    reel: { title: str("reel_title"), hook: str("reel_hook"), section: str("reel_section") },
+    next: { title: str("next_reel_title"), hook: str("next_reel_hook"), section: str("next_reel_section") },
+  };
+  if (!h.language || !h.reel.title || !h.reel.hook || !h.next.title || !h.next.hook || typeof f.next_reel_section !== "string") return null;
+  return h;
+}
+
+const sameHeader = (a: OneShotHeader, b: OneShotHeader) => JSON.stringify(a) === JSON.stringify(b);
+
+/** A one-shot retry: the header the plan is being made around, kept word for word. */
+function keepHeaderBrief(h: OneShotHeader) {
+  return `Keep the first fields exactly as you wrote them: ${JSON.stringify({ language: h.language, doc_title: h.title, doc_type: h.doc_type, sensitive: h.sensitive, reel_title: h.reel.title, reel_hook: h.reel.hook, reel_section: h.reel.section, next_reel_title: h.next.title, next_reel_hook: h.next.hook, next_reel_section: h.next.section })}`;
+}
+
+/** The plan's first two reels as a one-shot header decided them (for the pipeline: reel 1's draft and its funding). */
+export function oneShotPlan(h: OneShotHeader): Plan {
+  return {
+    language: h.language,
+    title: h.title || h.reel.title,
+    doc_type: h.doc_type,
+    sensitive: h.sensitive,
+    reels: [
+      { index: 1, title: h.reel.title, hook: h.reel.hook, section: h.reel.section },
+      { index: 2, title: h.next.title, hook: h.next.hook, section: h.next.section },
+    ],
+  };
+}
+
 /** The owner's change request, with the current version for reference. */
 function editBrief(edit: { request: string; previous: ReelScript | null }) {
   const prev = edit.previous ? JSON.stringify({ headline: edit.previous.headline, beats: edit.previous.beats }).slice(0, 6000) : "";
@@ -952,23 +1045,35 @@ export async function writeReelScript(input: {
    * what counts (a retry, or a normalizer change, can make its lines differ, and the caller compares).
    */
   onBeats?: (lines: string[]) => void;
+  /**
+   * Pipeline flag one_shot_reel_one (reel 1 only): no plan yet. The writer decides reel 1 and reel 2 itself (the
+   * planner's rules, ONE_SHOT_BRIEF) in fields it writes first, then writes reel 1 to them; `plan` is ignored.
+   * `onHeader` is told those decisions as soon as they're written (the reply is streamed for it), so the plan can be
+   * made around them while reel 1 is still being written. A reply whose header then changes (a retry) fails the call.
+   */
+  oneShot?: { onHeader: (h: OneShotHeader) => void };
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
 }): Promise<ReelScript> {
-  const { plan, index } = input;
+  const { index } = input;
+  const oneShot = index === 1 && !input.edit && !input.long ? input.oneShot : undefined;
+  const plan = oneShot ? ONE_SHOT_STAND_IN : input.plan;
   const lean = Boolean(input.lean && FLAT_ONLY && LEAN_READY && LEAN_GUIDE);
   const guide = lean && LEAN_GUIDE ? LEAN_GUIDE : SCRIPT_GUIDE;
-  const reel = plan.reels[index - 1];
+  // One shot: reel 1's title and language are the writer's own (its header), known once its reply is in.
+  let reel = plan.reels[index - 1];
   const outline = plan.reels.map((r) => `${r.index}. ${r.title} — ${r.section}`).join("\n");
   const partial = Boolean(input.partial && plan.reels[index]);
   const next = plan.reels[index];
-  const language = plan.language?.trim();
-  const inLanguage = language
-    ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
-    : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
-  const prompt = `${inLanguage}
-
-Document type: ${plan.doc_type}${plan.sensitive ? " (sensitive: stick to what the document literally says)" : ""}.
+  let language = plan.language?.trim();
+  const inLanguage = oneShot
+    ? 'Write this whole reel (voiceover, on-screen words, quiz) in the language you named in "language".'
+    : language
+      ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
+      : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
+  const planBrief = oneShot
+    ? ONE_SHOT_BRIEF
+    : `Document type: ${plan.doc_type}${plan.sensitive ? " (sensitive: stick to what the document literally says)" : ""}.
 
 ${partial ? "The plan so far (its first reels: more follow after these and cover the rest of the document, so keep this reel to its own part):" : "The full plan (for context and to avoid overlap):"}
 ${outline}
@@ -976,13 +1081,16 @@ ${outline}
 Write reel ${index}${partial ? "" : ` of ${plan.reels.length}`}: "${reel.title}".
 Planned hook: ${reel.hook}
 Covers: ${reel.section}
-${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}
+${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}`;
+  const prompt = `${inLanguage}
+
+${planBrief}
 ${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
 
 ${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}. ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
 
   const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
   const system = systemBlocks(input.fileName, input.text);
@@ -990,16 +1098,30 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   // voice_while_writing: the beats' lines, once, from the first request's reply as it streams in.
   const onBeats = input.onBeats;
   let told = false;
-  const onText = onBeats
-    ? (snapshot: string, request: number) => {
-        if (told || request !== 0) return;
-        const { fields, items, closed } = readPartialObject(snapshot);
-        if (!closed.includes("beats") || !items.beats?.length) return;
-        told = true;
-        const lines = beatLines({ fields, beats: items.beats, index, title: reel.title, maxBeats, lean });
-        if (lines?.length) onBeats(lines);
-      }
-    : undefined;
+  // one_shot_reel_one: the header, once, from the first request's reply as it streams in.
+  let announced: OneShotHeader | null = null;
+  const onText =
+    onBeats || oneShot
+      ? (snapshot: string, request: number) => {
+          if (request !== 0 || ((told || !onBeats) && (announced || !oneShot))) return;
+          const { fields, items, closed } = readPartialObject(snapshot);
+          if (oneShot && !announced) {
+            const h = oneShotHeader(fields);
+            if (h) {
+              announced = h;
+              try {
+                oneShot.onHeader(h);
+              } catch (err) {
+                console.warn("[claude] one-shot header listener failed", (err as Error)?.message);
+              }
+            }
+          }
+          if (!onBeats || told || !closed.includes("beats") || !items.beats?.length) return;
+          told = true;
+          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean });
+          if (lines?.length) onBeats(lines);
+        }
+      : undefined;
   const call = {
     system,
     prompt,
@@ -1012,12 +1134,30 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
     ...(onText ? { onText } : {}),
     ...(input.report ? { report: input.report } : {}),
     ...(input.quizRepair ? { repair: quizRepair({ system, index, title: reel.title, language, validate, plausibleDistractors: input.plausibleDistractors, noThinking: input.noThinking, signal: input.signal }) } : {}),
+    // One shot: a retry keeps the header the plan is already being made around.
+    ...(oneShot ? { onInvalid: () => (announced ? { text: keepHeaderBrief(announced), code: "kept_header" } : undefined) } : {}),
   };
   // Lean: the two skipped fields filled exactly as the flat player had them (an empty flat scene; no image prompt,
   // which nothing reads while no video is rendered).
-  const script: ReelScript = lean
-    ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema }))
-    : await structured({ ...call, schema: ReelScriptSchema });
+  let script: ReelScript;
+  if (oneShot) {
+    const reply = lean ? await structured({ ...call, schema: OneShotLeanSchema }) : await structured({ ...call, schema: OneShotSchema });
+    const h = oneShotHeader(reply);
+    if (!h) throw new InvalidOutput("the one-shot reply has no header");
+    // The plan is being made around the header announced while the reply streamed: a reel written to another fails.
+    if (announced && !sameHeader(announced, h)) throw new InvalidOutput("the one-shot header changed on a retry");
+    if (!announced) {
+      announced = h;
+      oneShot.onHeader(h);
+    }
+    reel = { index: 1, title: h.reel.title, hook: h.reel.hook, section: h.reel.section };
+    language = h.language.trim();
+    // The header's fields are the plan's, not the reel's: never stored with the script.
+    const body = Object.fromEntries(Object.entries(reply).filter(([k]) => !(k in ONE_SHOT_HEADER)));
+    script = lean ? withFlatScenes(body as z.infer<typeof LeanReelScriptSchema>) : (body as ReelScript);
+  } else {
+    script = lean ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema })) : await structured({ ...call, schema: ReelScriptSchema });
+  }
   const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats })), language);
   // A short reel's quiz line is only its question (segments.ts): the options are on screen.
   if (!input.long) {

@@ -216,6 +216,19 @@ export type PipelineFlags = {
    * early=1 head_start=..ms (or early=unused). Default off.
    */
   voice_while_writing?: boolean;
+  /**
+   * Reel 1 is written straight from the text instead of waiting for the plan's first two entries (2.0-3.5 s, Dec 10-11),
+   * or for a typed topic, the quick plan's (about 2.2 s): its writer first decides reel 1 and reel 2 itself, in fields it
+   * writes before the reel (the planner's own rules for the language, document type, sensitivity, titles, hooks and
+   * sections), then writes reel 1 to them. The plan is asked for as soon as those fields are in (about 1 s), keeping the
+   * two reels word for word (and, for a file, the document type and sensitivity), exactly as a typed topic's quick
+   * reel 1 is kept. For files only where reel 1 is saved early (early_reel_one_files: the free reel, owner test mode).
+   * If the fields don't come within 5 s, planning goes on as before. What changes is who picks reel 1 and reel 2 (the
+   * writer, with the whole text in view, instead of the planner), so the owner's A/B decides. Expected: reel 1 about
+   * 2 s sooner for files and typed topics. Timing rows: one_shot_header / one_shot_missed, plan "kept=one-shot".
+   * Default off.
+   */
+  one_shot_reel_one?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

@@ -1,4 +1,4 @@
-import { writeReelScript, type CallReport } from "./claude";
+import { oneShotPlan, writeReelScript, type CallReport, type OneShotHeader } from "./claude";
 import type { Plan, ReelScript } from "./schema";
 import type { TtsResult } from "./tts";
 
@@ -22,6 +22,11 @@ export type ReelOneDraft = {
   voiced: Promise<ReelOneVoice | null> | null;
   /** That voice's lines as they're made (pipeline flag stream_reel_one); null otherwise. */
   voiceFeed: VoiceFeed | null;
+  /**
+   * Pipeline flag one_shot_reel_one: the reels 1 and 2 the writer decided (its header), as soon as it has written them;
+   * null if the writing stopped first. `basis.plan` is those two reels from then on.
+   */
+  header?: Promise<OneShotHeader | null>;
 };
 
 /** A written-ahead script's voice: the lines and language it was made for, one result per line (null: that line failed). */
@@ -84,12 +89,20 @@ export function startReelOne(input: {
   report?: (r: CallReport) => void;
   /** Voice the script as soon as it's written (pipeline flag prevoice_reel_one). Never started once dropped. */
   voice?: ReelOneVoicer;
+  /**
+   * Pipeline flag one_shot_reel_one: written without a plan (writeReelScript's oneShot); `plan` is only a stand-in
+   * until the writer's header arrives (draft.header).
+   */
+  oneShot?: boolean;
   /** A stand-in for tests. */
   write?: typeof writeReelScript;
 }): ReelOneDraft {
   const write = input.write ?? writeReelScript;
   const startedAt = Date.now();
   const stop = new AbortController();
+  const basis = { fileName: input.fileName, text: input.text, plan: input.plan, quick: input.quick, fromQuickNotes: Boolean(input.fromQuickNotes) };
+  let announce: (h: OneShotHeader | null) => void = () => undefined;
+  const header = input.oneShot ? new Promise<OneShotHeader | null>((ok) => (announce = ok)) : undefined;
   const result = write({
     fileName: input.fileName,
     text: input.text,
@@ -107,6 +120,16 @@ export function startReelOne(input: {
     ...(input.compactJson ? { compactJson: true } : {}),
     ...(input.voice?.early ? { onBeats: (lines: string[]) => !stop.signal.aborted && input.voice?.early?.(lines) } : {}),
     ...(input.report ? { report: input.report } : {}),
+    ...(input.oneShot
+      ? {
+          oneShot: {
+            onHeader: (h: OneShotHeader) => {
+              basis.plan = oneShotPlan(h);
+              announce(h);
+            },
+          },
+        }
+      : {}),
   }).then(
     (script) => ({ script, ms: Date.now() - startedAt }),
     (error: unknown) => {
@@ -114,17 +137,20 @@ export function startReelOne(input: {
       return { error };
     },
   );
+  // Written (or failed) without a header: nothing to wait for. A no-op once it has come.
+  void result.then(() => announce(null));
   const voice = input.voice;
   const voiced = voice
     ? result.then((r) => ("script" in r && !stop.signal.aborted ? voice(r.script).catch(() => null) : null))
     : null;
   return {
-    basis: { fileName: input.fileName, text: input.text, plan: input.plan, quick: input.quick, fromQuickNotes: Boolean(input.fromQuickNotes) },
+    basis,
     startedAt,
     result,
     drop: () => stop.abort(),
     voiced,
     voiceFeed: (voice && voice.feed) || null,
+    ...(header ? { header } : {}),
   };
 }
 
