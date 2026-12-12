@@ -809,6 +809,51 @@ function firstReelGuide(guide: string) {
     .replace("A thin section still gets 2", "A thin section still gets 3");
 }
 
+const STOP_END = /\s+(and|or|but|so|to|the|a|an|of|with|for|in|on|at|by|is|are|was|that|which|its|their|your|this|these|from|into|as)$/i;
+
+/**
+ * One spoken line cut to at most `max` words: at a clause break (comma, colon, dash) when one sits late enough, else
+ * at the word limit without a dangling "and"/"the". A highlight mark left open by the cut is closed, so no stray
+ * "*" shows on screen. Lines already short enough come back unchanged.
+ */
+export function trimSay(say: string, max: number): string {
+  const words = say.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= max) return say;
+  let k = max;
+  for (let i = max; i >= Math.ceil(max * 0.6); i--) {
+    if (/[,;:—–]$/.test(words[i - 1]) || words[i] === "—" || words[i] === "–") {
+      k = i;
+      break;
+    }
+  }
+  let cut = words.slice(0, k).join(" ").replace(/[\s,;:\-–—]+$/, "");
+  while (STOP_END.test(cut)) cut = cut.replace(STOP_END, "");
+  for (const ch of ["*", "#", "^", "~"]) {
+    const esc = `\\${ch}`;
+    const opens = (cut.match(new RegExp(`(^|\\s)${esc}\\S`, "g")) ?? []).length;
+    const closes = (cut.match(new RegExp(`\\S${esc}(?=$|\\s|[.,!?;:])`, "g")) ?? []).length;
+    if (opens > closes) cut = cut.replace(/([.!?]*)$/, `${ch}$1`);
+  }
+  return /[.!?]["')\]]?$/.test(cut) ? cut : `${cut}.`;
+}
+
+/** Beats trimmed, longest first, until their spoken words fit `cap` (no beat below 6 words). */
+export function capBeatWords<B extends { say: string }>(beats: B[], cap: number): B[] {
+  const count = (b: B) => b.say.trim().split(/\s+/).filter(Boolean).length;
+  const out = beats.map((b) => ({ ...b }));
+  for (let guard = 0; guard < 60; guard++) {
+    const total = out.reduce((n, b) => n + count(b), 0);
+    if (total <= cap) break;
+    let longest = -1;
+    for (let i = 0; i < out.length; i++) if (count(out[i]) > 6 && (longest < 0 || count(out[i]) > count(out[longest]))) longest = i;
+    if (longest < 0) break;
+    const before = count(out[longest]);
+    out[longest] = { ...out[longest], say: trimSay(out[longest].say, before - 1) };
+    if (count(out[longest]) >= before) break;
+  }
+  return out;
+}
+
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
 const FIRST_REEL = `THIS IS REEL 1: the viewer's free first reel, their first impression of Unspool. Make it the most fun, most visual reel of the set:
 - For a STORY topic, every beat (except the quiz and outro) is a 3D scene with 3-4 objects, or a flat diagram (anatomy, cycle, flow, graph) for a beat that explains how something works; mix both. For a MOTION topic, every beat is a striking flat visual (swatch, compare, specimen, flow, list, stat, bigword) and none use unrelated 3D props.
@@ -1169,6 +1214,9 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
       const cut = words.slice(0, 5).join(" ").replace(/[,;:\-–—]+$/, "").replace(/\s+(and|or|but|to|the|a|an|of|with|for|in)$/i, "");
       out.outro = { ...out.outro, say: /[.!?]$/.test(cut) ? cut : `${cut}.` };
     }
+    // The writer also runs ~40-50% over the lesson's word cap (35 words where 24 were asked, Dec 12): trim the
+    // longest beats until the reel fits ~15 s with its quiz. Reel 1 keeps a little more room (it's the free one).
+    out.beats = capBeatWords(out.beats, index === 1 ? 28 : 24);
   }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
