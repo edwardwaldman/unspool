@@ -30,18 +30,29 @@ export async function voice(P, { regen = false } = {}) {
     return JSON.parse(fs.readFileSync(P.words, "utf8"));
   }
   const text = voiceText(fs.readFileSync(P.script, "utf8"));
-  const apiKey = need("ELEVENLABS_API_KEY", "text-to-speech");
   const voiceId = setting("VOICE_ID", DEFAULT_VOICE.id);
   const model = setting("VOICE_MODEL", "eleven_v4");
   const body = { text, model_id: model, voice_settings: { stability: 0.5, similarity_boost: 0.8, style: 0.3 } };
-  console.log(`  ElevenLabs: ${text.split(/\s+/).length} words, ${text.length} chars, voice ${voiceId}, ${model} (one take)`);
-  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`, {
-    method: "POST",
-    headers: { "xi-api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${(await res.text()).slice(0, 400)}`);
-  const j = await res.json();
+  // The raw response is kept, so a crash after a paid take never means paying for it again.
+  const cache = path.join(P.render, "tts-response.json");
+  let j = null;
+  if (fs.existsSync(cache) && !regen) {
+    const c = JSON.parse(fs.readFileSync(cache, "utf8"));
+    if (c.request?.text === text && c.request?.voice_id === voiceId) { j = c.response; console.log("  re-using the saved take in render/tts-response.json (no new request)"); }
+  }
+  if (!j) {
+    const apiKey = need("ELEVENLABS_API_KEY", "text-to-speech");
+    console.log(`  ElevenLabs: ${text.split(/\s+/).length} words, ${text.length} chars, voice ${voiceId}, ${model} (one take)`);
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`, {
+      method: "POST",
+      headers: { "xi-api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${(await res.text()).slice(0, 400)}`);
+    j = await res.json();
+    ensureDir(P.render);
+    fs.writeFileSync(cache, JSON.stringify({ request: { text, voice_id: voiceId, model }, response: j }));
+  }
   ensureDir(path.dirname(P.voiceRaw));
   fs.writeFileSync(P.voiceRaw, Buffer.from(j.audio_base64, "base64"));
   let words = alignmentToWords(j.alignment);

@@ -3,5 +3,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 # Node's built-in fetch ignores HTTPS_PROXY unless asked; harmless when no proxy is set.
+export NODE_OPTIONS="${NODE_OPTIONS:-} --disable-warning=UNDICI-EHPA"
 if [ -n "${HTTPS_PROXY:-}${https_proxy:-}" ]; then export NODE_USE_ENV_PROXY=1; fi
 exec node pipeline/make-reel.mjs "$@"

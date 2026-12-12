@@ -14,7 +14,7 @@ import { hasClaude } from "./lib/claude.mjs";
 const STAGES = ["research", "script", "voice", "shots", "render", "mix", "qa"];
 
 function parseArgs(argv) {
-  const o = { topic: null, from: null, only: null, regenVoice: false, music: null, slug: null, style: null, vision: null, maxRounds: 3, feedback: null };
+  const o = { topic: null, from: null, only: null, regenVoice: false, music: null, slug: null, style: null, vision: null, maxRounds: 3, feedback: null, fixed: "", round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => argv[++i];
@@ -28,6 +28,8 @@ function parseArgs(argv) {
     else if (a === "--no-vision") o.vision = false;
     else if (a === "--rounds") o.maxRounds = Number(next());
     else if (a === "--feedback") o.feedback = next();
+    else if (a === "--fixed") o.fixed = next();
+    else if (a === "--round") o.round = Number(next());
     else if (a === "-h" || a === "--help") o.help = true;
     else if (!o.topic) o.topic = a;
     else throw new Error(`unexpected argument: ${a}`);
@@ -37,7 +39,7 @@ function parseArgs(argv) {
 }
 
 const HELP = `usage: ./make-reel "topic" [--from <stage>] [--only <stage>] [--slug <slug>] [--music <file>] [--style <style.json>]
-                    [--regen-voice] [--vision|--no-vision] [--rounds N]
+                    [--regen-voice] [--vision|--no-vision] [--rounds N] [--round N --fixed "what changed"]
        ./make-reel --feedback "captions too small" [--slug <slug>]     (update the rules, log it, re-render)
 stages: ${STAGES.join(" -> ")}`;
 
@@ -65,29 +67,30 @@ async function main() {
   };
   console.log(`reel: "${topic}" -> ${path.relative(ROOT, dir)}`);
   const vision = o.vision ?? hasClaude();
+  const kept = (n, s, what) => console.log(`[${n}/7] ${s}: ` + (o.only && o.only !== s ? `skipped (--only ${o.only})` : `using existing ${what}`));
 
   if (shouldRun("research")) { needClaude("research"); console.log("[1/7] research"); const { research } = await import("./stages/research.mjs"); await research(topic, P); }
-  else console.log("[1/7] research: using existing research.md");
+  else kept(1, "research", "research.md");
   if (shouldRun("script")) { needClaude("script"); console.log("[2/7] script"); const { script } = await import("./stages/script.mjs"); await script(topic, P); }
-  else console.log("[2/7] script: using existing script.md");
+  else kept(2, "script", "script.md");
   if (shouldRun("voice")) { console.log("[3/7] voice"); const { voice } = await import("./stages/voice.mjs"); await voice(P, { regen: o.regenVoice }); }
-  else console.log("[3/7] voice: using existing voice.mp3 + words.json" + (o.from && fromIdx <= 2 ? " (pass --regen-voice to buy a new take)" : ""));
+  else { kept(3, "voice", "voice.mp3 + words.json"); if (o.from && fromIdx <= 2) console.log("  (pass --regen-voice to buy a new take)"); }
   // a new take invalidates the shot list (word indices/times change)
   const voiceNewer = exists(P.shots) && exists(P.words) && fs.statSync(P.words).mtimeMs > fs.statSync(P.shots).mtimeMs;
   if (shouldRun("shots") || (voiceNewer && o.only !== "render")) {
     if (voiceNewer && !shouldRun("shots")) console.log("  words.json is newer than shots.json: rebuilding the shot list");
     needClaude("shots"); console.log("[4/7] shots"); const { shots } = await import("./stages/shots.mjs"); await shots(P);
-  } else console.log("[4/7] shots: using existing shots.json");
+  } else kept(4, "shots", "shots.json");
 
   if (o.only && !["render", "mix", "qa"].includes(o.only)) return;
   const { render } = await import("./stages/render.mjs");
   const { mix } = await import("./stages/mix.mjs");
   const { qa } = await import("./qa.mjs");
-  let fixed = "";
-  for (let round = 1; round <= o.maxRounds; round++) {
-    if (round > 1 || shouldRun("render")) { console.log(`[5/7] render (round ${round})`); await render(P, { stylePath: o.style }); }
+  let fixed = o.fixed;
+  for (let round = o.round; round < o.round + o.maxRounds; round++) {
+    if (round > o.round || shouldRun("render")) { console.log(`[5/7] render (round ${round})`); await render(P, { stylePath: o.style }); }
     else console.log("[5/7] render: using existing render/video.mp4");
-    if (round > 1 || shouldRun("mix") || shouldRun("render")) { console.log("[6/7] mix + mux"); await mix(P, { music: o.music }); }
+    if (round > o.round || shouldRun("mix") || shouldRun("render")) { console.log("[6/7] mix + mux"); await mix(P, { music: o.music }); }
     console.log(`[7/7] qa (round ${round})`);
     const r = await qa(dir, { vision, round, fixed });
     console.log(`  QA: ${r.entry.result}`);
@@ -95,7 +98,7 @@ async function main() {
       if (r.visualPending) console.log("  visual review pending: look at frames/ (or run with --vision and ANTHROPIC_API_KEY), then write visual-review.md and re-run: node pipeline/qa.mjs " + path.relative(ROOT, dir));
       break;
     }
-    if (round === o.maxRounds) { console.log(`  still failing after ${round} round(s): see ${path.relative(ROOT, P.qa)}`); process.exitCode = 1; break; }
+    if (round === o.round + o.maxRounds - 1) { console.log(`  still failing after ${round} round(s): see ${path.relative(ROOT, P.qa)}`); process.exitCode = 1; break; }
     if (!hasClaude()) { console.log(`  QA failed; automatic fixes need ANTHROPIC_API_KEY. Fix shots.json (or the rules) and run: ./make-reel --slug ${path.basename(dir)} --from render`); process.exitCode = 1; break; }
     console.log("  QA failed: revising the shot list from the QA report and re-rendering");
     const { shots } = await import("./stages/shots.mjs");

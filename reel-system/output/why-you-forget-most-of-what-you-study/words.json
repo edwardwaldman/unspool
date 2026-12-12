@@ -1,0 +1,462 @@
+[
+  {
+    "word": "A",
+    "start": 0,
+    "end": 0.07
+  },
+  {
+    "word": "day",
+    "start": 0.139,
+    "end": 0.209
+  },
+  {
+    "word": "later,",
+    "start": 0.278,
+    "end": 0.904
+  },
+  {
+    "word": "two-thirds",
+    "start": 0.974,
+    "end": 1.461
+  },
+  {
+    "word": "is",
+    "start": 1.53,
+    "end": 1.6
+  },
+  {
+    "word": "gone.",
+    "start": 1.67,
+    "end": 2.122
+  },
+  {
+    "word": "Ebbinghaus",
+    "start": 2.296,
+    "end": 2.783
+  },
+  {
+    "word": "measured",
+    "start": 2.817,
+    "end": 3.061
+  },
+  {
+    "word": "it",
+    "start": 3.096,
+    "end": 3.13
+  },
+  {
+    "word": "on",
+    "start": 3.2,
+    "end": 3.27
+  },
+  {
+    "word": "himself",
+    "start": 3.374,
+    "end": 3.757
+  },
+  {
+    "word": "in",
+    "start": 3.791,
+    "end": 3.826
+  },
+  {
+    "word": "the",
+    "start": 3.896,
+    "end": 3.965
+  },
+  {
+    "word": "1880s.",
+    "start": 4.035,
+    "end": 4.87
+  },
+  {
+    "word": "He",
+    "start": 5.009,
+    "end": 5.148
+  },
+  {
+    "word": "memorized",
+    "start": 5.217,
+    "end": 5.565
+  },
+  {
+    "word": "nonsense",
+    "start": 5.635,
+    "end": 5.983
+  },
+  {
+    "word": "syllables,",
+    "start": 6.052,
+    "end": 6.539
+  },
+  {
+    "word": "then",
+    "start": 6.609,
+    "end": 6.748
+  },
+  {
+    "word": "timed",
+    "start": 6.817,
+    "end": 7.096
+  },
+  {
+    "word": "relearning",
+    "start": 7.165,
+    "end": 7.513
+  },
+  {
+    "word": "them.",
+    "start": 7.583,
+    "end": 8
+  },
+  {
+    "word": "The",
+    "start": 8.035,
+    "end": 8.07
+  },
+  {
+    "word": "steepest",
+    "start": 8.139,
+    "end": 8.487
+  },
+  {
+    "word": "drop?",
+    "start": 8.626,
+    "end": 9.043
+  },
+  {
+    "word": "The",
+    "start": 9.078,
+    "end": 9.113
+  },
+  {
+    "word": "very",
+    "start": 9.252,
+    "end": 9.461
+  },
+  {
+    "word": "first",
+    "start": 9.53,
+    "end": 9.809
+  },
+  {
+    "word": "hour.",
+    "start": 9.878,
+    "end": 10.504
+  },
+  {
+    "word": "In",
+    "start": 10.574,
+    "end": 10.643
+  },
+  {
+    "word": "2015,",
+    "start": 10.748,
+    "end": 11.478
+  },
+  {
+    "word": "a",
+    "start": 11.513,
+    "end": 11.548
+  },
+  {
+    "word": "replication",
+    "start": 11.617,
+    "end": 12.174
+  },
+  {
+    "word": "found",
+    "start": 12.278,
+    "end": 12.383
+  },
+  {
+    "word": "the",
+    "start": 12.452,
+    "end": 12.522
+  },
+  {
+    "word": "same",
+    "start": 12.626,
+    "end": 12.73
+  },
+  {
+    "word": "curve.",
+    "start": 12.8,
+    "end": 13.426
+  },
+  {
+    "word": "The",
+    "start": 13.496,
+    "end": 13.565
+  },
+  {
+    "word": "fix",
+    "start": 13.635,
+    "end": 13.913
+  },
+  {
+    "word": "isn't",
+    "start": 13.983,
+    "end": 14.122
+  },
+  {
+    "word": "more",
+    "start": 14.191,
+    "end": 14.33
+  },
+  {
+    "word": "hours.",
+    "start": 14.574,
+    "end": 14.957
+  },
+  {
+    "word": "It's",
+    "start": 15.026,
+    "end": 15.165
+  },
+  {
+    "word": "spacing.",
+    "start": 15.409,
+    "end": 16
+  },
+  {
+    "word": "Across",
+    "start": 16.174,
+    "end": 16.348
+  },
+  {
+    "word": "254",
+    "start": 16.417,
+    "end": 16.487
+  },
+  {
+    "word": "studies,",
+    "start": 16.557,
+    "end": 17.878
+  },
+  {
+    "word": "spaced",
+    "start": 17.948,
+    "end": 18.296
+  },
+  {
+    "word": "study",
+    "start": 18.365,
+    "end": 18.643
+  },
+  {
+    "word": "beat",
+    "start": 18.783,
+    "end": 18.991
+  },
+  {
+    "word": "cramming.",
+    "start": 19.061,
+    "end": 19.757
+  },
+  {
+    "word": "Then",
+    "start": 19.861,
+    "end": 19.965
+  },
+  {
+    "word": "stop",
+    "start": 20.104,
+    "end": 20.383
+  },
+  {
+    "word": "rereading.",
+    "start": 20.417,
+    "end": 21.148
+  },
+  {
+    "word": "Test",
+    "start": 21.287,
+    "end": 21.426
+  },
+  {
+    "word": "yourself",
+    "start": 21.496,
+    "end": 21.774
+  },
+  {
+    "word": "instead.",
+    "start": 21.983,
+    "end": 22.47
+  },
+  {
+    "word": "A",
+    "start": 22.539,
+    "end": 22.609
+  },
+  {
+    "word": "week",
+    "start": 22.678,
+    "end": 22.748
+  },
+  {
+    "word": "later,",
+    "start": 22.817,
+    "end": 23.235
+  },
+  {
+    "word": "testers",
+    "start": 23.339,
+    "end": 23.583
+  },
+  {
+    "word": "recalled",
+    "start": 23.687,
+    "end": 24
+  },
+  {
+    "word": "61%.",
+    "start": 24.07,
+    "end": 25.252
+  },
+  {
+    "word": "Rereaders,",
+    "start": 25.287,
+    "end": 26.017
+  },
+  {
+    "word": "40%.",
+    "start": 26.122,
+    "end": 27.061
+  },
+  {
+    "word": "Rereaders",
+    "start": 27.096,
+    "end": 27.548
+  },
+  {
+    "word": "had",
+    "start": 27.617,
+    "end": 27.687
+  },
+  {
+    "word": "read",
+    "start": 27.757,
+    "end": 27.826
+  },
+  {
+    "word": "it",
+    "start": 27.93,
+    "end": 28.035
+  },
+  {
+    "word": "four",
+    "start": 28.139,
+    "end": 28.243
+  },
+  {
+    "word": "times",
+    "start": 28.313,
+    "end": 28.522
+  },
+  {
+    "word": "as",
+    "start": 28.591,
+    "end": 28.661
+  },
+  {
+    "word": "often.",
+    "start": 28.73,
+    "end": 29.287
+  },
+  {
+    "word": "The",
+    "start": 29.357,
+    "end": 29.426
+  },
+  {
+    "word": "twist?",
+    "start": 29.461,
+    "end": 30.052
+  },
+  {
+    "word": "They",
+    "start": 30.122,
+    "end": 30.191
+  },
+  {
+    "word": "felt",
+    "start": 30.296,
+    "end": 30.4
+  },
+  {
+    "word": "more",
+    "start": 30.47,
+    "end": 30.539
+  },
+  {
+    "word": "confident.",
+    "start": 30.609,
+    "end": 31.443
+  },
+  {
+    "word": "Unspool",
+    "start": 31.548,
+    "end": 32
+  },
+  {
+    "word": "turns",
+    "start": 32.07,
+    "end": 32.209
+  },
+  {
+    "word": "your",
+    "start": 32.278,
+    "end": 32.348
+  },
+  {
+    "word": "notes",
+    "start": 32.452,
+    "end": 32.557
+  },
+  {
+    "word": "into",
+    "start": 32.626,
+    "end": 32.835
+  },
+  {
+    "word": "quick",
+    "start": 32.939,
+    "end": 33.043
+  },
+  {
+    "word": "quizzes.",
+    "start": 33.113,
+    "end": 33.809
+  },
+  {
+    "word": "Skip",
+    "start": 33.948,
+    "end": 34.087
+  },
+  {
+    "word": "that,",
+    "start": 34.226,
+    "end": 34.504
+  },
+  {
+    "word": "and",
+    "start": 34.539,
+    "end": 34.574
+  },
+  {
+    "word": "a",
+    "start": 34.643,
+    "end": 34.678
+  },
+  {
+    "word": "day",
+    "start": 34.713,
+    "end": 34.852
+  },
+  {
+    "word": "later...",
+    "start": 34.922,
+    "end": 35.478
+  }
+]

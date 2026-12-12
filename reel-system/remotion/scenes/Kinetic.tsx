@@ -36,7 +36,7 @@ export const Kinetic: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
               lineHeight: 1.05, letterSpacing: "-0.02em", color: col, textShadow: l.color ? `0 0 40px ${col}55` : undefined }}>
               {l.icon && <Icon name={l.icon} size={size * 0.8} color={col} stroke={2} />}
               {l.text}
-              {st && <div style={{ position: "absolute", left: -12, top: "52%", height: 10, borderRadius: 5, width: `calc(${sp * 100}% + 24px)`, background: style.colors.loss }} />}
+              {st && sp > 0 && <div style={{ position: "absolute", left: -12, top: "52%", height: 10, borderRadius: 5, width: `calc(${sp * 100}% + 24px)`, background: style.colors.loss }} />}
             </div>
           </div>
         );

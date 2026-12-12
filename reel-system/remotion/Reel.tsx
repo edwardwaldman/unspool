@@ -61,9 +61,9 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
       sc *= 1 + (style.motion.punchScale - 1) * (up - down);
     }
     // exit: quick fade + shrink while the next shot enters
-    const x = prog(frame, end, Math.round(T * 0.8), ease);
+    const x = prog(frame, end, 5, easeOut);
     const opacity = (cam === "none" ? 1 : Math.min(1, e * 1.6)) * (1 - x);
-    if (frame >= end + T) return null;
+    if (frame >= end + 5) return null;
     return (
       <AbsoluteFill key={s.id} style={{ opacity, transform: `translate(${tx}px, ${ty}px) scale(${sc * (1 - 0.05 * x)})`, transformOrigin: "540px 960px" }}>
         <Scene shot={s} f={f} dur={end - start} beats={beats} style={style} />

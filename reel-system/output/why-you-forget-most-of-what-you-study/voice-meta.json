@@ -1,0 +1,19 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "A day later, two-thirds is gone. Ebbinghaus measured it on himself in the 1880s. He memorized nonsense syllables, then timed relearning them. The steepest drop? The very first hour. In 2015, a replication found the same curve. The fix isn't more hours. It's spacing. Across 254 studies, spaced study beat cramming. Then stop rereading. Test yourself instead. A week later, testers recalled 61%. Rereaders, 40%. Rereaders had read it four times as often. The twist? They felt more confident. Unspool turns your notes into quick quizzes. Skip that, and a day later...",
+  "characters": 565,
+  "words": 92,
+  "take_wps": 2.25,
+  "stretch": 1.15,
+  "final_wps": 2.59,
+  "duration_s": 35.448,
+  "made_at": "2026-12-12T22:35:35.782Z"
+}

@@ -49,7 +49,7 @@ export const Stat: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       <div style={{
         position: "absolute", left: 0, width: 1080, top: cy - 120, textAlign: "center",
         fontFamily: style.fonts.family, fontWeight: style.fonts.numberWeight, fontSize: p.fontSize || 200, lineHeight: 1,
-        color: numColor, letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums",
+        color: numColor, letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums", opacity: f < countF ? 0.3 : 1,
         textShadow: `0 0 40px ${numColor}55`,
       }}>
         {p.prefix || ""}{v.toFixed(p.decimals || 0)}<span style={{ fontSize: (p.fontSize || 200) * 0.5 }}>{p.suffix || ""}</span>

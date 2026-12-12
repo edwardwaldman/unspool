@@ -10,10 +10,16 @@ export const Leader: React.FC<{
   const p = prog(f, at, 12, easeOut);
   const t = prog(f, at + 6, 10, easeOut);
   if (p <= 0) return null;
-  const [x1, y1] = from; const [x2, y2] = to;
-  const side = align || (x2 >= x1 ? "left" : "right");
+  const [x1, y1] = from;
+  const side = align || (to[0] >= x1 ? "left" : "right");
+  // keep the label inside the side margins and below the top safe zone (rules/visuals.md)
+  const fs = style.labels.fontSize, margin = style.safe.side;
+  const chars = Math.max(text.length, sub ? sub.length * 0.8 : 0);
+  const w = chars * fs * 0.68 + Math.max(0, chars - 1) * fs * 0.2;
+  let x2 = to[0], y2 = to[1];
+  if (side === "right") x2 = Math.max(x2, margin + w); else x2 = Math.min(x2, 1080 - margin - w);
+  y2 = Math.max(y2, style.safe.top + fs + 30);
   const lw = style.labels.lineWidth;
-  const len = Math.hypot(x2 - x1, y2 - y1);
   const elbow = 46; // short horizontal run under the label
   const ex = side === "left" ? x2 + elbow : x2 - elbow;
   const c = color || style.colors.text;

@@ -6,7 +6,7 @@ import { Leader } from "../lib/Leader";
 // Line chart (e.g. a forgetting curve).
 // props: points[{t, y, label?, sub?}], compare?{points[{t,y}], label}, ticks[{t,label}], yLabel, xScale "log"|"linear", yMax, color
 // beats: draw (start drawing the line; default shot start), mark:<i> (dot + leader on point i), zone:<i> (shade from start to point i),
-//        compare (draw the comparison series), focus:<i> (dim everything except the segment up to i)
+//        compare (draw the comparison series), stamp (gold stamp badge: props.stamp / stampSub / stampX / stampY), trace (gold sweep along the line)
 const X0 = 170, X1 = 940, Y0 = 640, Y1 = 1330;
 
 function path(pts: [number, number][]) {
@@ -40,6 +40,10 @@ export const Curve: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const cmpF = actionAt(shot, beats, "compare");
   const cmp = prog(f, cmpF, 24, ease);
   const marks = actions(shot, beats, "mark");
+  const stampF = actionAt(shot, beats, "stamp");
+  const sp = prog(f, stampF, 10, easeOut);
+  const traceF = actionAt(shot, beats, "trace");
+  const tr = prog(f, traceF, 22, ease);
   return (
     <>
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
@@ -78,6 +82,10 @@ export const Curve: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
           <path d={path(main)} fill="none" stroke={lc} strokeWidth={14} opacity={0.45} filter="url(#cglow)" />
           <path d={path(main)} fill="none" stroke={lc} strokeWidth={7} strokeLinecap="round" />
         </g>
+        {tr > 0 && (
+          <path d={path(main)} fill="none" stroke={style.colors.gold} strokeWidth={9} strokeLinecap="round" pathLength={1000}
+            style={{ strokeDasharray: `${1000 * tr} 1000` }} opacity={1 - 0.5 * prog(f, traceF + 30, 20)} />
+        )}
         {p.compare && cmp > 0 && (
           <path d={path(p.compare.points.map(xy))} fill="none" stroke={color(style, p.compare.color, "gold")} strokeWidth={5}
             strokeDasharray="14 12" pathLength={1000} style={{ strokeDasharray: `${1000 * cmp} 1000` }} opacity={0.95} />
@@ -105,6 +113,14 @@ export const Curve: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
         return <Leader key={k} f={f} at={m.frame} from={[x, y]} to={[toLeft ? x - 120 : x + 90, y - 150]} align={toLeft ? "right" : "left"}
           text={q.label || `${q.y}%`} sub={q.sub} style={style} color={q.color ? color(style, q.color) : undefined} />;
       })}
+      {p.stamp && sp > 0 && (
+        <div style={{ position: "absolute", left: p.stampX ?? 600, top: p.stampY ?? 700, opacity: sp, transform: `rotate(-8deg) scale(${1.4 - 0.4 * sp})`,
+          border: `5px solid ${style.colors.gold}`, borderRadius: 18, padding: "14px 26px", fontFamily: style.fonts.family, fontWeight: 800, fontSize: 44,
+          letterSpacing: "0.12em", color: style.colors.gold, background: "rgba(10,20,48,0.85)", boxShadow: `0 0 40px ${style.colors.goldSoft}`, textAlign: "center" }}>
+          {p.stamp}
+          {p.stampSub && <div style={{ fontSize: 24, letterSpacing: "0.14em", fontWeight: 600, color: style.colors.text, marginTop: 6 }}>{p.stampSub}</div>}
+        </div>
+      )}
       {p.compare && cmp > 0 && (
         <div style={{ position: "absolute", right: 1080 - X1, top: Y0 - 92, opacity: cmp, fontFamily: style.fonts.family, fontWeight: 600, fontSize: 26,
           letterSpacing: style.labels.tracking, color: color(style, p.compare.color, "gold"), display: "flex", alignItems: "center", gap: 12 }}>

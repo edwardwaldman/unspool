@@ -75,8 +75,9 @@ export async function mix(P, { music: cliMusic } = {}) {
   const premix = path.join(P.render, "premix.wav");
   ffmpeg([...inputs, "-filter_complex", fc, "-map", "[mx]", "-t", D.toFixed(3), premix]);
   const Lp = loudness(premix);
-  const norm = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${Lp.I}:measured_TP=${Lp.TP}:measured_LRA=${Lp.LRA}:measured_thresh=${Lp.thresh}:linear=true`;
-  ffmpeg(["-i", P.video, "-i", premix, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", `${norm},aresample=48000`,
+  // gain to -14 LUFS, then a limiter (4x oversampled peak detection) keeps true peak under -1.5 dBTP
+  const norm = `volume=${(-14 - Lp.I + 0.6).toFixed(2)}dB,aresample=192000,alimiter=limit=0.82:attack=3:release=60:level=false:asc=1,aresample=48000`;
+  ffmpeg(["-i", P.video, "-i", premix, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", norm,
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", D.toFixed(3), "-movflags", "+faststart", P.final]);
 
   const report = {

@@ -1,0 +1,755 @@
+{
+  "hook_payload_index": 3,
+  "caption_icons": {
+    "3": "brain",
+    "28": "clock",
+    "32": "flask",
+    "43": "calendar",
+    "53": "book",
+    "85": "quiz"
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "type": "stat",
+      "word_index": 0,
+      "line": "A day later, two-thirds is gone.",
+      "key": true,
+      "camera": "punch",
+      "source": "Ebbinghaus, 1885 · relearning savings",
+      "props": {
+        "value": 66,
+        "suffix": "%",
+        "color": "gold",
+        "label": "FORGOTTEN",
+        "icon": "brain",
+        "leaders": [
+          {
+            "text": "1 DAY LATER",
+            "angle": 215
+          }
+        ]
+      },
+      "beats": [
+        {
+          "word_index": 2,
+          "word": "later,",
+          "action": "leader:0",
+          "frame": 8,
+          "time": 0.278
+        },
+        {
+          "word_index": 3,
+          "word": "two-thirds",
+          "action": "color:loss",
+          "punch": true,
+          "sfx": "pop",
+          "frame": 29,
+          "time": 0.974
+        },
+        {
+          "word_index": 5,
+          "word": "gone.",
+          "action": "label",
+          "frame": 50,
+          "time": 1.67
+        }
+      ],
+      "word": "A",
+      "frame": 0,
+      "time": 0
+    },
+    {
+      "id": "s2",
+      "type": "portrait",
+      "word_index": 6,
+      "line": "Ebbinghaus measured it on himself in the 1880s.",
+      "camera": "slide-left",
+      "source": "Ebbinghaus, 1885",
+      "props": {
+        "name": "Hermann Ebbinghaus",
+        "year": 1880,
+        "yearSuffix": "s",
+        "from": 1800,
+        "leaders": [
+          {
+            "text": "THE ONLY SUBJECT",
+            "sub": "HIMSELF"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "word_index": 10,
+          "word": "himself",
+          "action": "leader:0",
+          "frame": 101,
+          "time": 3.374
+        },
+        {
+          "word_index": 13,
+          "word": "1880s.",
+          "action": "year",
+          "punch": true,
+          "sfx": "pop",
+          "frame": 121,
+          "time": 4.035
+        }
+      ],
+      "word": "Ebbinghaus",
+      "frame": 69,
+      "time": 2.296
+    },
+    {
+      "id": "s3",
+      "type": "syllables",
+      "word_index": 14,
+      "line": "He memorized nonsense syllables, then timed relearning them.",
+      "camera": "slide-up",
+      "source": "Ebbinghaus, 1885",
+      "props": {
+        "items": [
+          "DAX",
+          "BOK",
+          "ZUF",
+          "KEM",
+          "LIP",
+          "ROV",
+          "TAS",
+          "WUG",
+          "FEN",
+          "JOP",
+          "MIK",
+          "SUD"
+        ],
+        "label": "NONSENSE SYLLABLES",
+        "sub": "13 PER ROW",
+        "timerLabel": "TIME TO RELEARN"
+      },
+      "beats": [
+        {
+          "word_index": 16,
+          "word": "nonsense",
+          "action": "label",
+          "frame": 169,
+          "time": 5.635
+        },
+        {
+          "word_index": 19,
+          "word": "timed",
+          "action": "timer",
+          "frame": 205,
+          "time": 6.817
+        }
+      ],
+      "word": "He",
+      "frame": 150,
+      "time": 5.009
+    },
+    {
+      "id": "s4",
+      "type": "curve",
+      "word_index": 23,
+      "line": "The steepest drop? The very first hour.",
+      "camera": "slide-left",
+      "sfx": "whoosh",
+      "source": "Ebbinghaus, 1885 · relearning savings",
+      "props": {
+        "points": [
+          {
+            "t": 0,
+            "y": 100
+          },
+          {
+            "t": 19,
+            "y": 58.2
+          },
+          {
+            "t": 63,
+            "y": 44.2,
+            "label": "1 HOUR",
+            "sub": "44% SAVED",
+            "color": "loss"
+          },
+          {
+            "t": 525,
+            "y": 35.8
+          },
+          {
+            "t": 1440,
+            "y": 33.7,
+            "label": "1 DAY",
+            "sub": "34% SAVED"
+          },
+          {
+            "t": 2880,
+            "y": 27.8
+          },
+          {
+            "t": 8640,
+            "y": 25.4
+          },
+          {
+            "t": 44640,
+            "y": 21.1,
+            "label": "31 DAYS",
+            "sub": "21% SAVED"
+          }
+        ],
+        "ticks": [
+          {
+            "t": 20,
+            "label": "20M"
+          },
+          {
+            "t": 63,
+            "label": "1H"
+          },
+          {
+            "t": 525,
+            "label": "9H"
+          },
+          {
+            "t": 1440,
+            "label": "1D"
+          },
+          {
+            "t": 8640,
+            "label": "6D"
+          },
+          {
+            "t": 44640,
+            "label": "31D"
+          }
+        ],
+        "xScale": "log",
+        "yLabel": "STILL REMEMBERED (SAVINGS %)",
+        "color": "accent"
+      },
+      "beats": [
+        {
+          "word_index": 24,
+          "word": "drop?",
+          "action": "zone:2",
+          "frame": 259,
+          "time": 8.626
+        },
+        {
+          "word_index": 27,
+          "word": "first",
+          "action": "mark:2",
+          "punch": true,
+          "frame": 286,
+          "time": 9.53
+        }
+      ],
+      "word": "steepest",
+      "frame": 244,
+      "time": 8.139
+    },
+    {
+      "id": "s5",
+      "type": "curve",
+      "word_index": 30,
+      "line": "In 2015, a replication found the same curve.",
+      "camera": "zoom-out",
+      "source": "Murre & Dros, 2015",
+      "props": {
+        "points": [
+          {
+            "t": 0,
+            "y": 100
+          },
+          {
+            "t": 19,
+            "y": 58.2
+          },
+          {
+            "t": 63,
+            "y": 44.2
+          },
+          {
+            "t": 525,
+            "y": 35.8
+          },
+          {
+            "t": 1440,
+            "y": 33.7
+          },
+          {
+            "t": 2880,
+            "y": 27.8
+          },
+          {
+            "t": 8640,
+            "y": 25.4
+          },
+          {
+            "t": 44640,
+            "y": 21.1
+          }
+        ],
+        "ticks": [
+          {
+            "t": 20,
+            "label": "20M"
+          },
+          {
+            "t": 63,
+            "label": "1H"
+          },
+          {
+            "t": 525,
+            "label": "9H"
+          },
+          {
+            "t": 1440,
+            "label": "1D"
+          },
+          {
+            "t": 8640,
+            "label": "6D"
+          },
+          {
+            "t": 44640,
+            "label": "31D"
+          }
+        ],
+        "xScale": "log",
+        "yLabel": "STILL REMEMBERED (SAVINGS %)",
+        "color": "accent",
+        "drawFrames": 1,
+        "stamp": "REPLICATED",
+        "stampSub": "2015 · 70 HOURS",
+        "stampX": 560,
+        "stampY": 690
+      },
+      "beats": [
+        {
+          "word_index": 32,
+          "word": "replication",
+          "action": "stamp",
+          "punch": true,
+          "sfx": "pop",
+          "frame": 349,
+          "time": 11.617
+        },
+        {
+          "word_index": 35,
+          "word": "same",
+          "action": "trace",
+          "frame": 379,
+          "time": 12.626
+        }
+      ],
+      "word": "2015,",
+      "frame": 322,
+      "time": 10.748
+    },
+    {
+      "id": "s6",
+      "type": "kinetic",
+      "word_index": 38,
+      "line": "The fix isn't more hours. It's spacing.",
+      "camera": "slide-left",
+      "props": {
+        "lines": [
+          {
+            "text": "THE FIX?",
+            "size": 90,
+            "color": "muted"
+          },
+          {
+            "text": "MORE HOURS",
+            "size": 120
+          },
+          {
+            "text": "SPACING",
+            "size": 150,
+            "color": "gold",
+            "icon": "calendar"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "word_index": 40,
+          "word": "more",
+          "action": "line:1",
+          "frame": 426,
+          "time": 14.191
+        },
+        {
+          "word_index": 41,
+          "word": "hours.",
+          "action": "strike:1",
+          "frame": 437,
+          "time": 14.574
+        },
+        {
+          "word_index": 43,
+          "word": "spacing.",
+          "action": "line:2",
+          "punch": true,
+          "sfx": "pop",
+          "frame": 462,
+          "time": 15.409
+        }
+      ],
+      "word": "fix",
+      "frame": 409,
+      "time": 13.635
+    },
+    {
+      "id": "s7",
+      "type": "bars",
+      "word_index": 44,
+      "line": "Across 254 studies, spaced study beat cramming.",
+      "camera": "slide-up",
+      "source": "Cepeda et al., 2006",
+      "props": {
+        "title": "254 STUDIES · AVERAGE RECALL",
+        "titleColor": "text",
+        "bars": [
+          {
+            "label": "CRAMMED",
+            "value": 37,
+            "color": "loss",
+            "icon": "bolt"
+          },
+          {
+            "label": "SPACED",
+            "value": 47,
+            "color": "gold",
+            "icon": "calendar"
+          }
+        ],
+        "unit": "%"
+      },
+      "beats": [
+        {
+          "word_index": 46,
+          "word": "studies,",
+          "action": "title",
+          "punch": true,
+          "frame": 497,
+          "time": 16.557
+        },
+        {
+          "word_index": 47,
+          "word": "spaced",
+          "action": "bar:1",
+          "frame": 538,
+          "time": 17.948
+        },
+        {
+          "word_index": 50,
+          "word": "cramming.",
+          "action": "bar:0",
+          "frame": 572,
+          "time": 19.061
+        }
+      ],
+      "word": "Across",
+      "frame": 485,
+      "time": 16.174
+    },
+    {
+      "id": "s8",
+      "type": "split",
+      "word_index": 52,
+      "line": "Then stop rereading. Test yourself instead.",
+      "camera": "slide-left",
+      "sfx": "whoosh",
+      "props": {
+        "left": {
+          "icon": "book",
+          "title": "REREAD",
+          "sub": "the same notes again",
+          "color": "accent",
+          "verdict": "cross"
+        },
+        "right": {
+          "icon": "quiz",
+          "title": "TEST",
+          "sub": "pull it from memory",
+          "color": "gold",
+          "verdict": "check"
+        }
+      },
+      "beats": [
+        {
+          "word_index": 54,
+          "word": "Test",
+          "action": "right",
+          "frame": 639,
+          "time": 21.287
+        },
+        {
+          "word_index": 56,
+          "word": "instead.",
+          "action": "verdict",
+          "sfx": "click",
+          "frame": 659,
+          "time": 21.983
+        }
+      ],
+      "word": "stop",
+      "frame": 603,
+      "time": 20.104
+    },
+    {
+      "id": "s9",
+      "type": "bars",
+      "word_index": 58,
+      "line": "A week later, testers recalled 61%. Rereaders, 40%.",
+      "key": true,
+      "camera": "slide-up",
+      "source": "Roediger & Karpicke, 2006",
+      "props": {
+        "title": "RECALL 1 WEEK LATER",
+        "titleColor": "text",
+        "bars": [
+          {
+            "label": "REREADERS",
+            "value": 40,
+            "color": "accent",
+            "icon": "book"
+          },
+          {
+            "label": "TESTERS",
+            "value": 61,
+            "color": "gold",
+            "icon": "quiz"
+          }
+        ],
+        "unit": "%"
+      },
+      "beats": [
+        {
+          "word_index": 62,
+          "word": "61%.",
+          "action": "bar:1",
+          "punch": true,
+          "sfx": "pop",
+          "frame": 722,
+          "time": 24.07
+        },
+        {
+          "word_index": 63,
+          "word": "Rereaders,",
+          "action": "bar:0",
+          "frame": 759,
+          "time": 25.287
+        },
+        {
+          "word_index": 64,
+          "word": "40%.",
+          "action": "win:1",
+          "frame": 784,
+          "time": 26.122
+        }
+      ],
+      "word": "week",
+      "frame": 680,
+      "time": 22.678
+    },
+    {
+      "id": "s10",
+      "type": "stat",
+      "word_index": 65,
+      "line": "Rereaders had read it four times as often.",
+      "camera": "zoom-out",
+      "source": "Roediger & Karpicke, 2006",
+      "props": {
+        "value": 4,
+        "from": 1,
+        "suffix": "×",
+        "color": "accent",
+        "ringColor": "accent",
+        "fraction": 1,
+        "label": "AS MANY READS",
+        "icon": "book",
+        "leaders": [
+          {
+            "text": "14.2 READS",
+            "sub": "VS 3.4 FOR TESTERS",
+            "angle": 35
+          }
+        ]
+      },
+      "beats": [
+        {
+          "word_index": 69,
+          "word": "four",
+          "action": "count",
+          "punch": true,
+          "sfx": "pop",
+          "frame": 844,
+          "time": 28.139
+        },
+        {
+          "word_index": 72,
+          "word": "often.",
+          "action": "leader:0",
+          "frame": 862,
+          "time": 28.73
+        }
+      ],
+      "word": "Rereaders",
+      "frame": 813,
+      "time": 27.096
+    },
+    {
+      "id": "s11",
+      "type": "kinetic",
+      "word_index": 74,
+      "line": "The twist?",
+      "key": true,
+      "camera": "punch",
+      "props": {
+        "lines": [
+          {
+            "text": "THE TWIST",
+            "size": 150,
+            "color": "gold",
+            "icon": "sparkle"
+          }
+        ]
+      },
+      "beats": [],
+      "word": "twist?",
+      "frame": 884,
+      "time": 29.461
+    },
+    {
+      "id": "s12",
+      "type": "bars",
+      "word_index": 75,
+      "line": "They felt more confident.",
+      "key": true,
+      "camera": "slide-up",
+      "source": "Roediger & Karpicke, 2006",
+      "props": {
+        "title": "HOW WELL WILL I REMEMBER? (1-7)",
+        "titleColor": "text",
+        "max": 7,
+        "decimals": 1,
+        "unit": "",
+        "bars": [
+          {
+            "label": "TESTERS",
+            "value": 4,
+            "color": "gold",
+            "icon": "quiz",
+            "sub": "remembered more"
+          },
+          {
+            "label": "REREADERS",
+            "value": 4.8,
+            "color": "loss",
+            "icon": "book",
+            "sub": "remembered less"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "word_index": 78,
+          "word": "confident.",
+          "action": "bar:1",
+          "punch": true,
+          "frame": 918,
+          "time": 30.609
+        }
+      ],
+      "word": "They",
+      "frame": 904,
+      "time": 30.122
+    },
+    {
+      "id": "s13",
+      "type": "cta",
+      "word_index": 79,
+      "line": "Unspool turns your notes into quick quizzes.",
+      "camera": "slide-up",
+      "sfx": "whoosh",
+      "props": {
+        "app": "Unspool",
+        "cardTitle": "FROM YOUR NOTES",
+        "question": "What did Ebbinghaus test on himself?",
+        "options": [
+          "Reading speed",
+          "How fast memory fades",
+          "Sleep"
+        ],
+        "correct": 1,
+        "url": "unspool.cc"
+      },
+      "beats": [
+        {
+          "word_index": 80,
+          "word": "turns",
+          "action": "url",
+          "frame": 962,
+          "time": 32.07
+        },
+        {
+          "word_index": 82,
+          "word": "notes",
+          "action": "card",
+          "frame": 974,
+          "time": 32.452
+        },
+        {
+          "word_index": 85,
+          "word": "quizzes.",
+          "action": "select:1",
+          "sfx": "click",
+          "frame": 993,
+          "time": 33.113
+        }
+      ],
+      "word": "Unspool",
+      "frame": 946,
+      "time": 31.548
+    },
+    {
+      "id": "s14",
+      "type": "stat",
+      "word_index": 86,
+      "line": "Skip that, and a day later...",
+      "camera": "zoom-out",
+      "source": "Ebbinghaus, 1885 · relearning savings",
+      "props": {
+        "value": 66,
+        "suffix": "%",
+        "color": "gold",
+        "label": "FORGOTTEN",
+        "icon": "brain",
+        "leaders": [
+          {
+            "text": "1 DAY LATER",
+            "angle": 215
+          }
+        ]
+      },
+      "beats": [
+        {
+          "word_index": 90,
+          "word": "day",
+          "action": "leader:0",
+          "sfx": "pop",
+          "punch": true,
+          "frame": 1041,
+          "time": 34.713
+        }
+      ],
+      "word": "Skip",
+      "frame": 1018,
+      "time": 33.948
+    }
+  ],
+  "fps": 30,
+  "duration_frames": 1071
+}

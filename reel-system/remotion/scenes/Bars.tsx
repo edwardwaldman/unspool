@@ -1,11 +1,11 @@
 import React from "react";
 import { SceneProps } from "../types";
-import { prog, easeOut, countUp, actions, color } from "../lib/anim";
+import { prog, easeOut, countUp, actions, actionAt, color } from "../lib/anim";
 import { Icon } from "../lib/Icon";
 
 // Vertical comparison bars with count-up values.
 // props: bars[{label, value, color, icon, sub}], max, unit ("%"), decimals, title
-// beats: bar:<i> (grow bar i; if no bar: beats exist, bars grow on beats in order), win:<i> (glow + check on bar i), dim:<i>
+// beats: title (show the title; default shot start), bar:<i> (grow bar i; bars without a bar beat are there from the start; with no bar beats at all, bars grow on beats in order), win:<i> (glow + check on bar i), dim:<i>
 export const Bars: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const p = shot.props || {};
   const bars = p.bars || [];
@@ -21,17 +21,19 @@ export const Bars: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const at = (i: number) => {
     const b = barBeats.find((x) => x.arg === String(i));
     if (b) return b.frame;
-    if (barBeats.length) return 1e9;
+    if (barBeats.length) return 0; // bars without their own beat are there from the start
     return i === 0 ? 0 : beats[i - 1] ?? 1e9;
   };
   const win = actions(shot, beats, "win").filter((a) => f >= a.frame).pop();
   const dims = actions(shot, beats, "dim").filter((a) => f >= a.frame).map((a) => Number(a.arg));
   const axis = prog(f, 0, 10, easeOut);
+  const titleF = actionAt(shot, beats, "title", 0);
+  const tp = prog(f, titleF, 10, easeOut);
   return (
     <>
       {p.title && (
-        <div style={{ position: "absolute", top: top - 130, width: 1080, textAlign: "center", opacity: axis, fontFamily: style.fonts.family,
-          fontWeight: 600, fontSize: 30, letterSpacing: style.labels.tracking, color: style.colors.muted }}>{p.title}</div>
+        <div style={{ position: "absolute", top: top - 150, width: 1080, textAlign: "center", opacity: tp, transform: `scale(${0.9 + 0.1 * tp})`, fontFamily: style.fonts.family,
+          fontWeight: 700, fontSize: p.titleSize || 34, letterSpacing: style.labels.tracking, color: p.titleColor ? color(style, p.titleColor) : style.colors.muted }}>{p.title}</div>
       )}
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         <line x1={left0 - 60} x2={left0 + total + 60} y1={base} y2={base} stroke={style.colors.muted} strokeWidth={3} opacity={axis} />
@@ -46,13 +48,16 @@ export const Bars: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
         const dimmed = dims.includes(i) ? 0.35 : 1;
         const x = left0 + i * (w + gap);
         return (
-          <div key={i} style={{ position: "absolute", left: x, top: 0, width: w, height: 1920, opacity: dimmed * (a < 1e8 ? Math.min(1, g * 3) : 0) }}>
+          <div key={i} style={{ position: "absolute", left: x, top: 0, width: w, height: 1920, opacity: dimmed * Math.max(0.3 * axis, Math.min(1, g * 3)) }}>
+            {/* empty slot until the bar grows, so the stage is never blank */}
+            <div style={{ position: "absolute", bottom: 1920 - base, width: w, height: H * 0.92, borderRadius: "18px 18px 4px 4px",
+              border: `2px dashed ${style.colors.dim}`, opacity: 1 - g }} />
             <div style={{
               position: "absolute", bottom: 1920 - base, width: w, height: h, borderRadius: "18px 18px 4px 4px",
               background: `linear-gradient(180deg, ${c} 0%, ${c}AA 100%)`, boxShadow: `0 0 ${30 + 40 * wp}px ${c}${wp ? "AA" : "55"}`,
             }} />
             <div style={{
-              position: "absolute", top: base - h - 118, width: w, textAlign: "center", fontFamily: style.fonts.family, fontWeight: 800,
+              position: "absolute", top: base - h - 118, width: w, textAlign: "center", opacity: g > 0 ? 1 : 0, fontFamily: style.fonts.family, fontWeight: 800,
               fontSize: 96, color: c, fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em",
             }}>
               {countUp(f, a, 0, b.value, style.motion.countUpFrames + 4).toFixed(p.decimals || 0)}<span style={{ fontSize: 52 }}>{p.unit || ""}</span>

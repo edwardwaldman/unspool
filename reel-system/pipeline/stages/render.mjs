@@ -29,12 +29,12 @@ export async function render(P, { stylePath } = {}) {
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion", "index.ts"), onProgress: () => {} });
   const browserExecutable = browser();
   const chromiumOptions = { gl: "swangle", disableWebSecurity: false };
-  const composition = await selectComposition({ serveUrl, id: "Reel", inputProps, browserExecutable, chromiumOptions });
+  const composition = await selectComposition({ serveUrl, id: "Reel", inputProps, browserExecutable, chromiumOptions, logLevel: "error" });
   console.log(`  rendering ${durationInFrames} frames (${(durationInFrames / FPS).toFixed(2)} s) at ${composition.width}x${composition.height}...`);
   let last = -10;
   await renderMedia({
     composition: { ...composition, durationInFrames },
-    serveUrl, codec: "h264", crf: 17, pixelFormat: "yuv420p", muted: true, enforceAudioTrack: false,
+    serveUrl, codec: "h264", crf: 17, pixelFormat: "yuv420p", imageFormat: "png", colorSpace: "bt709", muted: true, enforceAudioTrack: false, logLevel: "error",
     outputLocation: P.video, inputProps, browserExecutable, chromiumOptions,
     concurrency: Math.max(1, Math.min(8, os.cpus().length)),
     onProgress: ({ progress }) => { const p = Math.floor(progress * 100); if (p >= last + 10) { last = p; process.stdout.write(`  ${p}%`); } },

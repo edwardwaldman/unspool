@@ -11,17 +11,18 @@ Icons (for `icon` props and `caption_icons`): brain, book, clock, calendar, chec
 ## stat
 Big number in a dial ring whose arc fills with the value.
 - props: `value`, `from` (0), `decimals` (0), `prefix`, `suffix` ("%"), `color` (gold), `ringColor`, `fraction` (0..1, default value/100 when suffix is %), `label` (small caps under the number), `icon`, `fontSize` (200), `leaders` [{`text`, `sub`, `angle` deg (0 = right, 90 = down)}]
-- actions: `count` (start the count-up; default: shot start), `color:<name>` (re-tint number and ring), `leader:<k>` (draw leader k), `label` (show the label; default: count start + 14 frames)
+- actions: `count` (start the count-up; default: shot start; the number is dimmed until then), `color:<name>` (re-tint number and ring), `leader:<k>` (draw leader k), `label` (show the label; default: count start + 14 frames)
 
 ## curve
 Line chart drawn left to right (forgetting curves, growth...).
 - props: `points` [{`t`, `y`, `label`, `sub`, `color`}], `ticks` [{`t`, `label`}], `xScale` ("log" | "linear"), `yMax` (100), `yLabel`, `color` (accent), `compare` {`points`, `label`, `color`} (dashed second series), `drawFrames` (28)
-- actions: `draw` (start drawing; default: shot start), `mark:<i>` (dot + leader label on point i; label defaults to "y%"), `zone:<i>` (shade from the start to point i in red), `compare` (draw the comparison series + legend)
+- actions: `draw` (start drawing; default: shot start), `mark:<i>` (dot + leader label on point i; label defaults to "y%"), `zone:<i>` (shade from the start to point i in red), `compare` (draw the comparison series + legend; only with real data points), `stamp` (gold stamp badge from props `stamp`, `stampSub`, `stampX`, `stampY`), `trace` (gold sweep along the line)
 
 ## bars
 2 to 3 vertical bars with count-up values.
 - props: `bars` [{`label`, `value`, `color`, `icon`, `sub`}], `max` (100), `unit` ("%"), `decimals`, `title`
-- actions: `bar:<i>` (grow bar i). Without any bar actions, bar 0 grows at shot start and bar i on beat i-1. `win:<i>` (glow + check on bar i), `dim:<i>`
+- props also: `titleSize`, `titleColor`
+- actions: `title` (show the title; default shot start), `bar:<i>` (grow bar i). Bars without their own `bar:` beat are shown from the shot start; with no bar actions at all, bar 0 grows at shot start and bar i on beat i-1. Unrevealed bars show as dashed empty slots. `win:<i>` (glow + check on bar i), `dim:<i>`
 
 ## syllables
 Grid of flash cards (nonsense syllables or any short tokens).
@@ -30,7 +31,7 @@ Grid of flash cards (nonsense syllables or any short tokens).
 
 ## portrait
 Generic stylised silhouette in an oval frame (shapes only, never a likeness), year badge, leader labels.
-- props: `name`, `year`, `from` (1800), `beard` (true), `leaders` [{`text`, `sub`}] (up to 3)
+- props: `name`, `year`, `yearSuffix` ("s" -> "1880s"), `from` (1800), `beard` (true), `leaders` [{`text`, `sub`}] (up to 3)
 - actions: `year` (count the year up into a gold badge), `leader:<k>`, `name`
 
 ## timeline

@@ -4,7 +4,7 @@ import { prog, easeOut, countUp, actionAt, actions, pop } from "../lib/anim";
 import { Leader } from "../lib/Leader";
 
 // Stylised portrait (generic silhouette built from shapes, never a likeness) with a year badge and leader labels.
-// props: name, year, from (year count start), leaders[{text, sub}], beard (bool)
+// props: name, year, yearSuffix ("s" for "1880s"), from (year count start), leaders[{text, sub}], beard (bool)
 // beats: year (count the year up), leader:<k>, name
 export const Portrait: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const p = shot.props || {};
@@ -43,7 +43,7 @@ export const Portrait: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       {year !== null && (
         <div style={{ position: "absolute", left: cx + 120, top: cy + 190, ...pop(f, yearF, 8),
           background: c.gold, color: "#0B1530", borderRadius: 16, padding: "10px 26px", fontFamily: style.fonts.family, fontWeight: 800, fontSize: 64,
-          fontVariantNumeric: "tabular-nums", boxShadow: `0 0 40px ${c.goldSoft}` }}>{year}</div>
+          fontVariantNumeric: "tabular-nums", boxShadow: `0 0 40px ${c.goldSoft}` }}>{year}{p.yearSuffix || ""}</div>
       )}
       {p.name && (
         <div style={{ position: "absolute", top: cy + 370, width: 1080, textAlign: "center", ...pop(f, nameF, 10), fontFamily: style.fonts.family,
