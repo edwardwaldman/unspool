@@ -1,0 +1,286 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Pencil Snap" (pencil-snap): a timing challenge ("pause it right before the pencil snaps, can you stop at 0 ms?"), our own
+// words, look and models, in the splat-drop pipeline. Eight rounds ("SNAP 1/8" ... "SNAP 8/8"), 36 frames each: our student
+// (Kai, blue sweater, invented), stressed over his chemistry notes, bends a pencil with both thumbs harder and harder until it
+// snaps. The bottom panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the moment it breaks on
+// every frame. Each round's snap falls between two frames (so no frame reads 0 ms) except round 6, whose snap is exactly ONE
+// frame (WIN, on the word "Unspool"): "0 ms ✓ PERFECT", the pencil bent as far as it goes but still in one piece, and a phone
+// held up in front shows his notes as an Unspool reel + quiz. The product band ("snap your notes or upload a PDF → reels +
+// quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard into each other and round 8 runs straight into round 1,
+// so the loop is seamless. Everything is drawn here: no outside art.
+import * as THREE from "./three/three.module.js";
+const TITLE = "Pause Before It Snaps!", LABEL = "SNAP";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 18;   // FT: frames of bending
+const WIN_ROUND = 5;                                   // "SNAP 6/8"
+const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+// each round's touch, in (fractional) frames after the round starts: off the frame grid except the win round
+const OFF = [-0.35, 0.45, -0.5, 0.3, -0.45, 0, 0.5, -0.4];
+const LATE = ["SNAP 💥", "it's two pencils now 😭", "you blinked", "RIP pencil ✏️", "the eraser end survived", "unspool has a copy tho", "snapped. again.", "exam pencil: gone"];
+const EARLY = ["too early", "early", "hold it…", "almost…"];
+const PLAN = [];
+for (let f = 0; f < NF; f++) {
+  const r = Math.floor(f / RL), a = f - r * RL, imp = FALL + OFF[r];
+  const ms = Math.round((a - imp) * 1000 / FPS);
+  const P = { f, r, a, imp, ms, st: f === WIN ? "win" : a < imp ? "fall" : "late" };
+  P.p = ms === 0 ? 0.5 : 0.5 + Math.sign(ms) * (0.02 + 0.45 * Math.min(1, Math.abs(ms) / 600));
+  if (P.st === "fall") P.txt = `−${Math.abs(ms)} ms · ` + (Math.abs(ms) > 400 ? EARLY[0] : Math.abs(ms) > 150 ? EARLY[1] : Math.abs(ms) > 50 ? EARLY[2] : EARLY[3]);
+  if (P.st === "late") { P.txt = `+${ms} ms · ` + LATE[r]; P.cap = LATE[r]; }
+  if (f === WIN - 1) P.txt = "−33 ms";
+  if (f === WIN + 1) P.txt = "+33 ms 😩";
+  if (f === WIN) P.txt = "0 ms ✓ PERFECT";
+  PLAN.push(P);
+}
+if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WIN - 1].ms !== -33 || PLAN[WIN + 1].ms !== 33 || PLAN[WIN + 1].st !== "late") throw new Error("plan: not exactly one 0 ms frame");
+window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
+window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL + FALL + o - FT) / FPS, win: r === WIN_ROUND }));
+const CAP = { x: 470, y: 330 };   // where the late caption sticker sits (page px)
+function caption(g, P) {   // a sticker on the late frames of a round ("SNAP 💥" ...), not on the near miss
+  if (P.st !== "late" || P.f === WIN + 1) return; const s = 0.82 + 0.18 * clamp((P.a - P.imp) / 2);
+  g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.06); g.scale(s, s); g.font = "34px Arc"; const w = g.measureText(P.cap).width + 36;
+  g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
+  g.shadowBlur = 0; g.fillStyle = "#e0342a"; g.textAlign = "center"; g.fillText(P.cap, 0, 10); g.restore(); }
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true;
+renderer.setScissorTest(true);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+// ---------------- our low-poly cast (the same kit as brand/ads/the-text-part-5/web) ----------------
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  if (kind.startsWith("look")) { const lk = parseFloat(kind.slice(4)); eye(90, 120, { open: 0.82, look: lk }); eye(166, 120, { open: 0.82, look: lk }); brow(90, 90, -5); brow(166, 90, 5); mouth(); return; }
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+const hood = (P, c) => { box(1.12, 0.42, 0.5, M(c), 0, 2.42, -0.36, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), -0.2, 1.95, 0.34, P.g); box(0.16, 0.5, 0.04, M("#ffffff"), 0.2, 1.95, 0.34, P.g); };
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+
+// ---------------- the scene: a classroom desk, our student's chemistry notes, a pencil in both his hands ----------------
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#171420");
+sc.add(new THREE.HemisphereLight("#e0d8ff", "#2a2430", 1.0));
+const spot = new THREE.SpotLight("#fff2e0", 170, 30, 0.6, 0.5, 1.5); spot.position.set(1.0, 9.0, 6.0); spot.target.position.set(-0.2, 1.8, -0.6); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
+const fill = new THREE.DirectionalLight("#a8b4ff", 0.55); fill.position.set(-5, 4, 3); sc.add(fill);
+const tiles = canvasTex(1024, 1024, (g) => { g.fillStyle = "#2a2433"; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? "#332c3e" : "#272130"; g.fillRect(i * 128 + 3, j * 128 + 3, 122, 122); } });
+tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping; tiles.repeat.set(4, 4);
+box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.55 }), 0, -0.1, 0, sc);
+box(30, 14, 0.3, M("#201b2c"), 0, 7, -4.0, sc);
+{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#1f3a30"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "rgba(244,244,234,.85)"; g.font = "70px Arc"; g.fillText("Chemistry · ch. 4", 60, 120); g.font = "56px Arc"; g.fillText("bonding quiz monday", 60, 230); g.fillStyle = "rgba(244,244,234,.42)"; g.font = "44px Arc"; g.fillText("(bring a pencil. a whole one.)", 60, 330); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.34), new THREE.MeshStandardMaterial({ map: b, roughness: 0.9 })); m.position.set(-1.5, 3.3, -3.83); sc.add(m); box(6.35, 2.66, 0.06, M("#6a5232"), -1.5, 3.3, -3.88, sc); }
+// the desk
+const DESK_Y = 1.5;
+box(6.4, 0.16, 2.6, M("#9a6a3e", { roughness: 0.6 }), 0.6, DESK_Y - 0.08, -0.3, sc);
+for (const sx of [-2.4, 3.6]) for (const sz of [-1.45, 0.85]) box(0.14, DESK_Y - 0.16, 0.14, M("#4a4a58"), sx, (DESK_Y - 0.16) / 2, sz, sc);
+// our student: Kai (invented), blue sweater, spiky hair, behind the desk, a pencil held out in both hands
+const KID = blocky({ skin: "#f0c49a", shirt: "#3b6fd8", pants: "#2a2f3a", hair: "#1e1410", style: "spiky", iris: "#2a4a6a" }); sc.add(KID.g);
+KID.g.position.set(-0.75, 0, -1.55);
+const HOLD = { la: [-1.25, 0.2], ra: [-1.25, -0.2], headTurn: 0.12 };
+const hands = (pose) => { KID.pose(pose); KID.head.rotation.x = 0.32; KID.g.updateMatrixWorld(true); const a = new THREE.Vector3(), b = new THREE.Vector3(); KID.arms[0].children[2].getWorldPosition(a); KID.arms[1].children[2].getWorldPosition(b); return [a, b]; };
+const [HL, HR] = hands(HOLD), MID = HL.clone().add(HR).multiplyScalar(0.5).add(new THREE.Vector3(0, 0.06, 0.16));
+// the pencil (our own model): two halves that meet where it will break, yellow hex body, sharpened tip, pink eraser
+const PL = 1.45, PRAD = 0.055;
+const mYel = M("#f6c431", { roughness: 0.45 }), mWood = M("#e8c89a"), mLead = M("#33333a", { roughness: 0.3 }), mPink = M("#f28aa0"), mMetal = M("#b8bcc8", { roughness: 0.3, metalness: 0.7 });
+const half = (side) => { const g = new THREE.Group(); const L = PL / 2;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(PRAD, PRAD, side < 0 ? L - 0.16 : L - 0.14, 6), mYel); body.rotation.z = Math.PI / 2; body.position.x = side * (side < 0 ? (L - 0.16) / 2 : (L - 0.14) / 2); body.castShadow = true; g.add(body);
+  if (side < 0) { const cone = new THREE.Mesh(new THREE.ConeGeometry(PRAD, 0.13, 6), mWood); cone.rotation.z = Math.PI / 2; cone.position.x = -(L - 0.16) - 0.065; g.add(cone);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(PRAD * 0.35, 0.045, 6), mLead); tip.rotation.z = Math.PI / 2; tip.position.x = -(L - 0.16) - 0.13 - 0.005; g.add(tip); }
+  else { const fe = new THREE.Mesh(new THREE.CylinderGeometry(PRAD * 1.05, PRAD * 1.05, 0.07, 12), mMetal); fe.rotation.z = Math.PI / 2; fe.position.x = L - 0.14 + 0.035; g.add(fe);
+    const er = new THREE.Mesh(new THREE.CylinderGeometry(PRAD, PRAD, 0.07, 12), mPink); er.rotation.z = Math.PI / 2; er.position.x = L - 0.14 + 0.105; g.add(er); }
+  const brk = new THREE.Mesh(new THREE.CylinderGeometry(PRAD * 0.98, PRAD * 0.98, 0.004, 6), mWood); brk.rotation.z = Math.PI / 2; brk.position.x = side * 0.002; g.add(brk);   // the bare wood at the break
+  const core = new THREE.Mesh(new THREE.CircleGeometry(PRAD * 0.3, 10), mLead); core.rotation.y = side * Math.PI / 2; core.position.x = -side * 0.001; g.add(core);
+  sc.add(g); return g; };
+const LH = half(-1), RH = half(1);
+const SPLINTERS = Array.from({ length: 14 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.05 + (i % 3) * 0.03), i % 4 === 0 ? mLead : i % 3 === 0 ? mYel : mWood); sc.add(m);
+  const a = (i / 14) * Math.PI * 2; return { m, vx: Math.cos(a) * (0.7 + (i % 3) * 0.4), vz: Math.sin(a) * 0.6 + 0.4, vy: 1.4 + (i % 4) * 0.5 }; });
+const crackFx = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.11, 24), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide })); sc.add(crackFx);
+// the notebook, to the right: graphite and bonding (true chemistry)
+const notesTex = canvasTex(1400, 920, (g) => {
+  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
+  g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
+  g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
+  g.fillStyle = "#1f2a5a"; g.font = "62px Arc"; g.fillText("Graphite", 60, 100);
+  g.font = "40px Arc"; ["pencil \"lead\" = graphite", "(+ clay), pure carbon", "• each C bonded to 3", "• flat layers, weak", "  forces between them", "• layers slide → soft", "• free electrons → conducts"].forEach((s, i) => g.fillText(s, 60, 200 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText("on the quiz!!", 60, 840);
+  g.strokeStyle = "#1f2a5a"; g.lineWidth = 4;
+  for (const [oy, ox] of [[180, 0], [430, 40]]) for (let i = 0; i < 4; i++) { const cx = 800 + ox + i * 130, cy = oy; g.beginPath(); for (let k = 0; k <= 6; k++) { const an = Math.PI / 6 + (k * Math.PI) / 3; const x = cx + 62 * Math.cos(an), y = cy + 62 * Math.sin(an) * 0.6; k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+  g.setLineDash([10, 10]); g.strokeStyle = "#c03030"; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(900 + i * 130, 230); g.lineTo(940 + i * 130, 390); g.stroke(); } g.setLineDash([]);
+  g.fillStyle = "#1f2a5a"; g.font = "34px Arc"; g.fillText("weak forces between layers", 760, 560); g.fillText("→ they slide onto the paper", 760, 620); });
+const NB_W = 2.5, NB_D = 1.6;
+const NB = new THREE.Group(); sc.add(NB); NB.position.set(1.65, DESK_Y, -0.1); NB.rotation.y = -0.08;
+box(NB_W + 0.08, 0.03, NB_D + 0.08, M("#2a62c0"), 0, 0.015, 0, NB);
+const pages = new THREE.Mesh(new THREE.BoxGeometry(NB_W, 0.03, NB_D), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
+pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
+// the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
+const PH_W = 0.86, PH_H = PH_W * 740 / 360;
+const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below), right of the pencil
+box(PH_W + 0.08, 0.06, PH_H + 0.1, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0, 0, PHONE);
+const SW = 360, SH = 740;
+const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = "#b6f24a"; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120);
+  g.strokeStyle = "#cfe8f2"; g.lineWidth = 2.5; for (const [oy, ox] of [[132, 0], [180, 16]]) for (let i = 0; i < 4; i++) { const cx = 110 + ox + i * 44, cy = oy; g.beginPath(); for (let k = 0; k <= 6; k++) { const an = Math.PI / 6 + (k * Math.PI) / 3; const x = cx + 21 * Math.cos(an), y = cy + 21 * Math.sin(an) * 0.6; k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+  g.fillStyle = "#b6f24a"; g.font = "800 18px Arc"; g.fillText("⇄ slide", 286, 162);
+  g.fillStyle = "#cfe0d4"; g.font = "800 30px Arc"; g.fillText("Why pencils write", 24, 260);
+  g.fillStyle = "#f4f4ea"; g.font = "800 22px Arc"; g.fillText("graphite: layers of carbon,", 24, 300); g.fillText("each C bonded to 3 others", 24, 332);
+  g.fillStyle = "#b6f24a"; g.font = "800 22px Arc"; g.fillText("weak forces → layers slide ✏️", 24, 370);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 394, 312, 3);
+  g.fillStyle = "#b6f24a"; g.font = "800 24px Arc"; g.fillText("QUIZ", 24, 436); g.fillStyle = "#f4f4ea"; g.font = "800 25px Arc"; g.fillText("Why does graphite write?", 24, 474);
+  ["it melts on paper", "its layers slide", "it's made of lead"].forEach((o, i) => { const y = 494 + i * 62, right = i === 1; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 52, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; g.font = "800 24px Arc"; g.fillText(right ? o + " ✓" : o, 40, y + 34); });
+  g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.034; PHONE.add(scr);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 6, 1.4); winGlow.position.set(MID.x + 1.6, MID.y, MID.z + 0.8); sc.add(winGlow);
+const VP = { y: 236, h: 754 };
+const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(1.75, 2.85, 3.5); cam.lookAt(-0.4, 2.15, -0.55);
+cam.add(PHONE); sc.add(cam); PHONE.position.set(0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, 0.1);
+const BMAX = 0.5;
+
+function stage(P) {
+  const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, rel = P.imp - FT;
+  PHONE.visible = win; winGlow.intensity = win ? 1.4 : 0;
+  // the bend: grips it, then bends it harder and harder (shaking near the end) until it snaps at the round's moment
+  const u = win ? 1 : clamp((P.a - rel) / FT), shake = P.a > rel && !late && !win ? 0.012 * u * u * Math.sin(P.a * 2.7) : 0, beta = BMAX * u ** 1.8 + shake;
+  // Kai: hands close in as the pencil bends, then fly apart when it snaps; reacts to the result
+  const pose = { la: [HOLD.la[0] - 0.08 * u, HOLD.la[1] + 0.04 * u], ra: [HOLD.ra[0] - 0.08 * u, HOLD.ra[1] - 0.04 * u], headTurn: HOLD.headTurn };
+  if (late) { const b = clamp(age / 4); pose.la = [HOLD.la[0] + 0.5 * b, HOLD.la[1] - 0.45 * b]; pose.ra = [HOLD.ra[0] + 0.5 * b, HOLD.ra[1] + 0.45 * b]; }
+  KID.pose(pose); KID.head.rotation.x = 0.32;
+  KID.setFace(win ? "grin" : late ? (P.r % 2 ? "cry" : "shock") : u < 0.55 ? "determined" : "worried");
+  const top = MID.clone().add(new THREE.Vector3(0, (PL / 2) * Math.sin(BMAX * u ** 1.8) * 0.6, 0));
+  if (!late) { LH.position.copy(top); RH.position.copy(top); LH.rotation.set(0, 0, beta); RH.rotation.set(0, 0, -beta); }
+  else { const t = age / FPS, y = Math.max(DESK_Y + PRAD - top.y, 0.6 * t - 9 * t * t);
+    LH.position.set(top.x - 0.9 * t - 0.05, top.y + y, top.z + 0.5 * t); RH.position.set(top.x + 0.9 * t + 0.05, top.y + y, top.z + 0.4 * t);
+    const rot = Math.min(age, 8) * 0.12;
+    LH.rotation.set(0.2 * Math.min(age, 10) / 10, 0.4 * Math.min(age, 10) / 10, BMAX + rot); RH.rotation.set(-0.15 * Math.min(age, 10) / 10, -0.3 * Math.min(age, 10) / 10, -BMAX - rot * 0.8);
+    if (top.y + y <= DESK_Y + PRAD + 1e-3) { LH.rotation.z = 0.08; RH.rotation.z = -0.1; LH.rotation.x = RH.rotation.x = 0; } }
+  // the snap: splinters and a flash ring, only once it is late
+  const sp = late && P.f !== WIN + 1 ? 1 : late ? 0.5 : 0, t = Math.max(0, age) / FPS;
+  crackFx.visible = late && age < 4; crackFx.position.copy(top); crackFx.lookAt(cam.position); crackFx.scale.setScalar(1 + age * 0.9); crackFx.material.opacity = 0.8 * clamp(1 - age / 4);
+  for (const d of SPLINTERS) { d.m.visible = sp > 0 && age < 12; d.m.position.set(top.x + d.vx * t * sp, Math.max(DESK_Y + 0.01, top.y + (d.vy * t - 9.8 * t * t) * sp), top.z + d.vz * t * sp); d.m.rotation.set(age * 0.9, age * 0.6, age * 0.4); }
+}
+
+// ---------------- the 2D layer ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a", GOLD = "#ffc93c";
+function headline(g) {
+  g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillStyle = "#fff"; g.font = "52px Arc"; const tw = g.measureText(TITLE).width; if (tw > 670) g.font = `${Math.floor(52 * 670 / tw)}px Arc`; g.fillText(TITLE, 360, 66);
+  g.fillStyle = GOLD; g.font = "38px Arc"; g.fillText("Can you actually stop at 0 ms?", 360, 116); g.restore(); }
+function band(g, win) {   // the product band, on every frame
+  const y = 138, h = 88;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 36);
+  g.font = "28px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 47, w, 34, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 74); g.restore(); }
+function panel(g, P) {   // the bottom panel: round, verdict, ms readout, Early -> 0 ms -> Late bar
+  const x0 = 30, y0 = 1002, w0 = 660, h0 = 196;
+  g.save(); g.fillStyle = "rgba(14,13,20,.94)"; g.strokeStyle = P.st === "win" ? LIME : "rgba(255,255,255,.14)"; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.6)"; g.font = "22px Arc"; g.textAlign = "left"; g.fillText(`${LABEL} ${P.r + 1}/8`, x0 + 28, y0 + 38);
+  const am = Math.abs(P.ms);
+  let verdict, col;
+  if (P.st === "win") { verdict = "0 ms ✓ PERFECT"; col = LIME; }
+  else if (P.f === WIN - 1 || P.f === WIN + 1) { verdict = "SO CLOSE"; col = "#ff9a3d"; }
+  else if (P.st === "late") { verdict = "TOO LATE"; col = "#ff4b3e"; }
+  else if (am > 60) { verdict = "TOO EARLY"; col = GOLD; }
+  else { verdict = "ALMOST…"; col = "#ff9a3d"; }
+  g.fillStyle = col; g.font = (P.st === "win" ? "50px" : "54px") + " Arc"; g.fillText(verdict, x0 + 26, y0 + 96);
+  const ro = P.f === WIN + 1 ? "+33 ms 😩" : P.ms === 0 ? "0 ms" : (P.ms > 0 ? "+" : "−") + am + " ms";
+  g.textAlign = "right"; g.fillStyle = P.st === "win" ? LIME : "#fff"; g.font = "50px Arc"; if (P.st !== "win") g.fillText(ro, x0 + w0 - 26, y0 + 96);
+  // the bar
+  const bx = x0 + 28, bw = w0 - 56, by = y0 + 118, bh = 26, ZA = 0.488, ZB = 0.512;
+  const gr = g.createLinearGradient(bx, 0, bx + bw, 0); gr.addColorStop(0, GOLD); gr.addColorStop(0.44, "#ff9a3d"); gr.addColorStop(ZA, "#7ad04a"); gr.addColorStop(0.5, LIME); gr.addColorStop(ZB, "#7ad04a"); gr.addColorStop(0.56, "#ff7a3d"); gr.addColorStop(1, "#ff3b3b");
+  g.fillStyle = gr; g.beginPath(); g.roundRect(bx, by, bw, bh, 13); g.fill(); g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke();
+  g.font = "19px Arc"; g.fillStyle = "rgba(255,255,255,.7)"; g.textAlign = "left"; g.fillText("Early", bx, by + bh + 24); g.textAlign = "right"; g.fillText("Late", bx + bw, by + bh + 24); g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", bx + bw / 2, by + bh + 24);
+  const px = bx + bw * P.p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(px - 5, by - 8, 10, bh + 16, 5); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.4)"; g.font = "20px Arc"; g.textAlign = "center"; g.fillText("0 ms challenge", 360, y0 + h0 + 30); g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
+  stage(P);
+  renderer.setClearColor("#0c0b12"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  renderer.setViewport(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.setScissor(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.render(sc, cam);
+  const g = ui; g.clearRect(0, 0, 720, 1280);
+  g.fillStyle = "#0c0b12"; g.fillRect(0, 0, 720, VP.y);
+  { const gr = g.createLinearGradient(0, VP.y + VP.h - 120, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 120, 720, 120); }
+  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8); g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, VP.y + VP.h - 26); g.restore(); }
+  caption(g, P); headline(g); band(g, P.st === "win"); panel(g, P);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>
