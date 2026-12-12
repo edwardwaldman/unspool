@@ -15,7 +15,8 @@ export const Bars: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const gap = n <= 2 ? 150 : 70;
   const total = n * w + (n - 1) * gap;
   const left0 = (1080 - total) / 2;
-  const base = 1290, top = 700;
+  // labels with a sub line need more room above the footnote (baseline 1490)
+  const base = bars.some((b: any) => b.sub) ? 1220 : 1290, top = base - 590;
   const H = base - top;
   const barBeats = actions(shot, beats, "bar");
   const at = (i: number) => {

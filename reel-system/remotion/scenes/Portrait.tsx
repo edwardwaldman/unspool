@@ -14,7 +14,8 @@ export const Portrait: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const nameF = actionAt(shot, beats, "name", 6);
   const lead = actions(shot, beats, "leader");
   const c = style.colors;
-  const year = yearF < 1e8 ? Math.round(countUp(f, yearF, p.from || 1800, Number(p.year), style.motion.countUpFrames)) : null;
+  // a decade ("1880s") is shown whole: counting through 1872s would put a wrong number on screen
+  const year = yearF < 1e8 ? (p.yearSuffix ? Number(p.year) : Math.round(countUp(f, yearF, p.from || 1800, Number(p.year), style.motion.countUpFrames))) : null;
   const anchors: [number, number][] = [[cx + 150, cy - 150], [cx - 175, cy + 120], [cx + 170, cy + 140]];
   return (
     <>

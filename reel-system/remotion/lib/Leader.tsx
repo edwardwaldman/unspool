@@ -18,7 +18,7 @@ export const Leader: React.FC<{
   const w = chars * fs * 0.68 + Math.max(0, chars - 1) * fs * 0.2;
   let x2 = to[0], y2 = to[1];
   if (side === "right") x2 = Math.max(x2, margin + w); else x2 = Math.min(x2, 1080 - margin - w);
-  y2 = Math.max(y2, style.safe.top + fs + 30);
+  y2 = Math.max(y2, style.safe.top + fs + 30 + (sub ? fs + 4 : 0));
   const lw = style.labels.lineWidth;
   const elbow = 46; // short horizontal run under the label
   const ex = side === "left" ? x2 + elbow : x2 - elbow;
@@ -32,7 +32,8 @@ export const Leader: React.FC<{
         {p >= 1 && <line x1={x2} y1={y2} x2={x2 + (ex - x2) * t} y2={y2} stroke={c} strokeWidth={lw} strokeOpacity={0.9} />}
       </svg>
       <div style={{
-        position: "absolute", top: y2 - style.labels.fontSize - 12,
+        // the whole label block (text + sub) sits above the elbow line, so the line never crosses it
+        position: "absolute", top: y2 - style.labels.fontSize - 12 - (sub ? style.labels.fontSize * 0.8 * 1.25 + 4 : 0),
         ...(side === "left" ? { left: x2 } : { right: 1080 - x2 }),
         textAlign: side === "left" ? "left" : "right",
         opacity: t, transform: `translateY(${(1 - t) * 8}px)`,
