@@ -191,7 +191,7 @@ export async function qa(dir, { vision = false, round = null, fixed = "", stills
 
   const L = [];
   L.push(`# QA report: ${path.basename(dir)}`, "");
-  L.push(`**Result: ${entry.result}** (round ${roundNo} of max 3) - checked against rules/qa.md on ${entry.at.slice(0, 16)}Z`, "");
+  L.push(`**Result: ${entry.result}** (round ${roundNo}; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on ${entry.at.slice(0, 16)}Z`, "");
   if (entry.fails.length) L.push("Failing:", ...entry.fails.map((f) => `- ${f}`), "");
   L.push("## 1. File", "| Result | Check | Detail |", "|---|---|---|", ...file.map((r) => `| ${r.level} | ${r.check} | ${r.detail} |`), "");
   L.push("## 2. Timing (shots.json vs words.json)", timingMarkdown(t), "");

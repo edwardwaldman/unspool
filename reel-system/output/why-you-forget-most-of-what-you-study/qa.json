@@ -5,16 +5,35 @@
       "at": "2026-12-12T22:39:40.715Z",
       "result": "FAIL",
       "fails": [
-        "1080x1920, 30 fps, H.264 yuv420p + AAC: 1080x1920, 30.000 fps, h264 yuvj420p, audio aac 48000 Hz 2ch, 35.70 s"
+        "1080x1920, 30 fps, H.264 yuv420p + AAC: 1080x1920, 30.000 fps, h264 yuvj420p, audio aac 48000 Hz 2ch, 35.70 s",
+        "visual (by eye): leader labels cut off at the frame edge (\"1 DAY LATER\", \"THE ONLY SUBJECT\"); red strike stub before the strike; 1-hour label barely visible before the cut; true peak -0.36 dBTP"
       ],
       "fixed": ""
     },
     {
       "round": 2,
       "at": "2026-12-12T22:45:40.677Z",
-      "result": "PASS (visual review pending)",
-      "fails": [],
+      "result": "FAIL",
+      "fails": [
+        "visual (by eye): badge read \"1872s\" mid-count; leader line crossed the \"HIMSELF\" sub-label; confidence-bar sub-labels overlapped the footnote; true peak -0.82 dBTP (WARN)"
+      ],
       "fixed": "leader labels clamped inside the side margins; kinetic strike hidden until it starts; 1-hour mark moved to 'first'; exit fade 5 frames; bars without a beat shown from shot start; PNG frames + bt709 for true yuv420p; final gain + true-peak limiter"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-12T22:49:06.665Z",
+      "result": "FAIL",
+      "fails": [
+        "visual (by eye): leader line still touched \"HIMSELF\" where the label had been pushed past its anchor"
+      ],
+      "fixed": "decade badge shown whole (no '1872s' mid-count); leader sub-labels sit above the leader line; bars with sub-labels raised clear of the footnote; limiter ceiling lowered for true peak"
+    },
+    {
+      "round": 4,
+      "at": "2026-12-12T22:53:19.231Z",
+      "result": "PASS",
+      "fails": [],
+      "fixed": "leader line meets the label from below when the label was pushed past its anchor (no line through 'HIMSELF')"
     }
   ],
   "stills": [
@@ -261,7 +280,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 34423,
+      "stage": 34428,
       "sd": 28.9
     },
     "01_t0.17_shot-s1-stat.png": {
@@ -279,7 +298,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 38926,
+      "stage": 38883,
       "sd": 29.8
     },
     "03_t0.50_0.5s.png": {
@@ -288,7 +307,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 40003,
+      "stage": 39960,
       "sd": 30
     },
     "04_t1.00_1.0s.png": {
@@ -297,7 +316,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 42669,
+      "stage": 42611,
       "sd": 25.6
     },
     "05_t1.13_beat-s1.1-colorloss.png": {
@@ -306,8 +325,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 44234,
-      "sd": 28.4
+      "stage": 44242,
+      "sd": 28.3
     },
     "06_t1.83_beat-s1.2-label.png": {
       "level": "PASS",
@@ -315,7 +334,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 41407,
+      "stage": 41358,
       "sd": 25.1
     },
     "07_t2.47_shot-s2-portrait.png": {
@@ -324,7 +343,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 1846,
+      "stage": 1849,
       "sd": 21.4
     },
     "08_t3.53_beat-s2.0-leader0.png": {
@@ -333,7 +352,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15244,
+      "stage": 15063,
       "sd": 25.3
     },
     "09_t4.20_beat-s2.1-year.png": {
@@ -342,8 +361,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 42991,
-      "sd": 28.4
+      "stage": 42342,
+      "sd": 28.3
     },
     "10_t5.17_shot-s3-syllables.png": {
       "level": "PASS",
@@ -351,7 +370,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 8242,
+      "stage": 8276,
       "sd": 24.4
     },
     "11_t5.80_beat-s3.0-label.png": {
@@ -360,7 +379,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 47441,
+      "stage": 47666,
       "sd": 35.6
     },
     "12_t7.00_beat-s3.1-timer.png": {
@@ -369,7 +388,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 60477,
+      "stage": 58356,
       "sd": 38.9
     },
     "13_t8.30_shot-s4-curve.png": {
@@ -378,8 +397,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 8260,
-      "sd": 21.1
+      "stage": 8643,
+      "sd": 21.2
     },
     "14_t8.80_beat-s4.0-zone2.png": {
       "level": "PASS",
@@ -387,7 +406,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 12527,
+      "stage": 12588,
       "sd": 19.6
     },
     "15_t9.70_beat-s4.1-mark2.png": {
@@ -396,7 +415,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 14373,
+      "stage": 14494,
       "sd": 23.9
     },
     "16_t10.90_shot-s5-curve.png": {
@@ -405,7 +424,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 12154,
+      "stage": 11989,
       "sd": 17.6
     },
     "17_t11.80_beat-s5.0-stamp.png": {
@@ -414,7 +433,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 25985,
+      "stage": 26102,
       "sd": 25.8
     },
     "18_t12.80_beat-s5.1-trace.png": {
@@ -423,7 +442,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 23812,
+      "stage": 23827,
       "sd": 18.7
     },
     "19_t13.80_shot-s6-kinetic.png": {
@@ -432,7 +451,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 11350,
+      "stage": 11345,
       "sd": 20.2
     },
     "20_t14.37_beat-s6.0-line1.png": {
@@ -441,7 +460,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 50871,
+      "stage": 50859,
       "sd": 37.4
     },
     "21_t14.73_beat-s6.1-strike1.png": {
@@ -450,7 +469,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 45446,
+      "stage": 45400,
       "sd": 26.8
     },
     "22_t15.57_beat-s6.2-line2.png": {
@@ -459,7 +478,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 100985,
+      "stage": 100987,
       "sd": 37.9
     },
     "23_t16.33_shot-s7-bars.png": {
@@ -468,7 +487,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 1454,
+      "stage": 1283,
       "sd": 17.2
     },
     "24_t16.73_beat-s7.0-title.png": {
@@ -477,7 +496,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 8285,
+      "stage": 8276,
       "sd": 20.7
     },
     "25_t18.10_beat-s7.1-bar1.png": {
@@ -486,7 +505,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 73099,
+      "stage": 73097,
       "sd": 36.9
     },
     "26_t19.23_beat-s7.2-bar0.png": {
@@ -495,7 +514,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 122376,
+      "stage": 122343,
       "sd": 39.6
     },
     "27_t20.27_shot-s8-split.png": {
@@ -504,7 +523,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 4817,
+      "stage": 4766,
       "sd": 20.6
     },
     "28_t21.47_beat-s8.0-right.png": {
@@ -513,7 +532,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 24950,
+      "stage": 24035,
       "sd": 26.2
     },
     "29_t22.13_beat-s8.1-verdict.png": {
@@ -522,7 +541,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 23333,
+      "stage": 23347,
       "sd": 24.9
     },
     "30_t22.83_shot-s9-bars.png": {
@@ -531,7 +550,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 5653,
+      "stage": 5662,
       "sd": 22.2
     },
     "31_t24.23_beat-s9.0-bar1.png": {
@@ -540,7 +559,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 98539,
+      "stage": 98547,
       "sd": 34.6
     },
     "32_t25.47_beat-s9.1-bar0.png": {
@@ -549,7 +568,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 110088,
+      "stage": 109457,
       "sd": 40.3
     },
     "33_t26.30_beat-s9.2-win1.png": {
@@ -558,7 +577,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 113321,
+      "stage": 113415,
       "sd": 39.3
     },
     "34_t27.27_shot-s10-stat.png": {
@@ -567,7 +586,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 770,
+      "stage": 713,
       "sd": 21.1
     },
     "35_t28.30_beat-s10.0-count.png": {
@@ -576,7 +595,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 22003,
+      "stage": 22374,
       "sd": 22.3
     },
     "36_t28.90_beat-s10.1-leader0.png": {
@@ -585,7 +604,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 26161,
+      "stage": 25398,
       "sd": 25.5
     },
     "37_t29.63_shot-s11-kinetic.png": {
@@ -594,7 +613,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 45042,
+      "stage": 45017,
       "sd": 30.2
     },
     "38_t30.30_shot-s12-bars.png": {
@@ -603,7 +622,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 85860,
+      "stage": 79822,
       "sd": 37.3
     },
     "39_t30.77_beat-s12.0-bar1.png": {
@@ -612,8 +631,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 185679,
-      "sd": 46
+      "stage": 181358,
+      "sd": 46.1
     },
     "40_t31.70_shot-s13-cta.png": {
       "level": "PASS",
@@ -621,7 +640,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 1897,
+      "stage": 1902,
       "sd": 21
     },
     "41_t32.23_beat-s13.0-url.png": {
@@ -630,7 +649,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 5338,
+      "stage": 5317,
       "sd": 22.2
     },
     "42_t32.63_beat-s13.1-card.png": {
@@ -639,7 +658,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 18802,
+      "stage": 18772,
       "sd": 28.7
     },
     "43_t33.27_beat-s13.2-select1.png": {
@@ -648,7 +667,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 21892,
+      "stage": 21865,
       "sd": 30.3
     },
     "44_t34.10_shot-s14-stat.png": {
@@ -657,7 +676,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 33042,
+      "stage": 33080,
       "sd": 28
     },
     "45_t34.87_beat-s14.0-leader0.png": {
@@ -666,7 +685,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 45843,
+      "stage": 45818,
       "sd": 31.2
     },
     "46_t35.67_last.png": {
@@ -675,7 +694,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 42386,
+      "stage": 42323,
       "sd": 28.8
     }
   },
@@ -755,12 +774,12 @@
     {
       "level": "PASS",
       "check": "final loudness about -14 LUFS",
-      "detail": "-14.43 LUFS integrated, true peak -0.82 dBTP"
+      "detail": "-14.78 LUFS integrated, true peak -2.66 dBTP"
     },
     {
-      "level": "WARN",
+      "level": "PASS",
       "check": "true peak below -1 dBTP",
-      "detail": "-0.82 dBTP"
+      "detail": "-2.66 dBTP"
     }
   ],
   "file": [

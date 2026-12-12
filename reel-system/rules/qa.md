@@ -1,6 +1,6 @@
 # QA checklist (run on every render before showing anyone)
 
-The QA stage (`pipeline/qa.mjs`, also runnable on its own: `node pipeline/qa.mjs output/<slug>`) does the mechanical checks, extracts stills, and asks for a visual review. Nothing is "done" until every **must** item passes. If anything fails: fix it, re-render, and run QA again, up to 3 rounds. Record every round in qa-report.md.
+The QA stage (`pipeline/qa.mjs`, also runnable on its own: `node pipeline/qa.mjs output/<slug>`) does the mechanical checks, extracts stills, and asks for a visual review. Nothing is "done" until every **must** item passes. If anything fails: fix it, re-render, and run QA again, up to 3 fix rounds (round 1 is the first render; at most 4 renders). Record every round in qa-report.md.
 
 ## 1. Stills (ffmpeg)
 

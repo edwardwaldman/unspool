@@ -29,7 +29,7 @@ Canvas: 1080 x 1920, 30 fps. The series look (colors, fonts, sizes, positions) l
 
 - Background: deep navy to near-black radial gradient, faint drifting particles, soft vignette.
 - Illustrations are "magnified diagrams" built from simple shapes: circles, rounded rectangles, lines, arcs. Thin strokes (3 to 6 px), soft glow on the accent element only.
-- Leader-line labels: a thin white line from a point on the illustration to a small-caps label with wide tracking ("FORGOTTEN", "1 HOUR"), with a small dot at the anchor.
+- Leader-line labels: a thin white line from a point on the illustration to a small-caps label with wide tracking ("FORGOTTEN", "1 HOUR"), with a small dot at the anchor. The label stays inside the 80 px side margins (the renderer clamps it), and the line never crosses the label or its sub-line.
 - Palette: electric blue (#3B82F6) for structure and selection, warm gold (#F5B942) for energy, numbers and highlights, white for text, muted slate for secondary elements, a soft red (#F87171) only for loss / wrong.
 
 ## Motion vocabulary
@@ -39,7 +39,7 @@ Use these; nothing else without adding it to this list:
 - **Punch-in zoom**: 1.00 -> 1.06 scale over 6 frames on a key word, settle back over 12.
 - **Slide-in**: new element enters 60 to 140 px from left/right/below, 10 frames, ease-out.
 - **Kinetic type**: words of a phrase pop in one by one on their spoken word (scale 0.85 -> 1, 8 frames).
-- **Number count-up**: digits roll from 0 (or a stated start) to the value over 15 frames, ease-out.
+- **Number count-up**: digits roll from 0 (or a stated start) to the value over 15 frames, ease-out. Never count through values that read as wrong facts: a decade ("1880s") or a year with a suffix appears whole, without counting.
 - **Simple icons and shapes**: drawn with SVG, stroke-draw on (dash offset) over 12 to 20 frames.
 - **Phone / screen mockup**: rounded device frame with a single card of content; content slides up into it.
 - **Line draw**: charts draw left-to-right, eased.

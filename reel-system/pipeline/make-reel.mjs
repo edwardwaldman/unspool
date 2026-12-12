@@ -14,7 +14,7 @@ import { hasClaude } from "./lib/claude.mjs";
 const STAGES = ["research", "script", "voice", "shots", "render", "mix", "qa"];
 
 function parseArgs(argv) {
-  const o = { topic: null, from: null, only: null, regenVoice: false, music: null, slug: null, style: null, vision: null, maxRounds: 3, feedback: null, fixed: "", round: 1 };
+  const o = { topic: null, from: null, only: null, regenVoice: false, music: null, slug: null, style: null, vision: null, maxRounds: 4, feedback: null, fixed: "", round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => argv[++i];
@@ -39,7 +39,7 @@ function parseArgs(argv) {
 }
 
 const HELP = `usage: ./make-reel "topic" [--from <stage>] [--only <stage>] [--slug <slug>] [--music <file>] [--style <style.json>]
-                    [--regen-voice] [--vision|--no-vision] [--rounds N] [--round N --fixed "what changed"]
+                    [--regen-voice] [--vision|--no-vision] [--rounds N (default 4: first render + 3 fixes)] [--round N --fixed "what changed"]
        ./make-reel --feedback "captions too small" [--slug <slug>]     (update the rules, log it, re-render)
 stages: ${STAGES.join(" -> ")}`;
 

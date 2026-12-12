@@ -21,15 +21,20 @@ export const Leader: React.FC<{
   y2 = Math.max(y2, style.safe.top + fs + 30 + (sub ? fs + 4 : 0));
   const lw = style.labels.lineWidth;
   const elbow = 46; // short horizontal run under the label
-  const ex = side === "left" ? x2 + elbow : x2 - elbow;
+  // where the leader meets the elbow: the label's near end, or (when clamping pushed the label past the anchor)
+  // the point above the anchor, so the line never runs up into the text
+  let lx = x2;
+  if (side === "left" && x1 > x2) lx = Math.min(x1, x2 + w);
+  if (side === "right" && x1 < x2) lx = Math.max(x1, x2 - w);
+  const ex = side === "left" ? Math.max(x2 + elbow, lx) : Math.min(x2 - elbow, lx);
   const c = color || style.colors.text;
   return (
     <>
       <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         <circle cx={x1} cy={y1} r={6 * p} fill={c} />
         <circle cx={x1} cy={y1} r={13 * p} fill="none" stroke={c} strokeOpacity={0.35} strokeWidth={lw} />
-        <line x1={x1} y1={y1} x2={x1 + (x2 - x1) * p} y2={y1 + (y2 - y1) * p} stroke={c} strokeWidth={lw} strokeOpacity={0.9} />
-        {p >= 1 && <line x1={x2} y1={y2} x2={x2 + (ex - x2) * t} y2={y2} stroke={c} strokeWidth={lw} strokeOpacity={0.9} />}
+        <line x1={x1} y1={y1} x2={x1 + (lx - x1) * p} y2={y1 + (y2 - y1) * p} stroke={c} strokeWidth={lw} strokeOpacity={0.9} />
+        {p >= 1 && <line x1={lx} y1={y2} x2={lx + ((lx === x2 ? ex : x2) - lx) * t} y2={y2} stroke={c} strokeWidth={lw} strokeOpacity={0.9} />}
       </svg>
       <div style={{
         // the whole label block (text + sub) sits above the elbow line, so the line never crosses it
