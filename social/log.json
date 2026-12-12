@@ -337,7 +337,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "NA0L1yVFM5TRCg3XZZLd"
+     "instagram": "4RyigjXMPND6KSEkLRqc"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -367,7 +367,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "vSE6MhAvYhLxcNACS162"
+     "instagram": "EnC8f15DRdKdhNw6tkKv"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -24445,9 +24445,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "vSE6MhAvYhLxcNACS162",
-   "created_at": "2026-12-11T23:05:38.007Z"
+   "created_at": "2026-12-11T23:05:38.007Z",
+   "deleted_at": "2026-12-12T01:53:32.404Z",
+   "deleted_why": "owner 2026-12-11 8:50 pm ET: \"You haven't posted in 4 hours\" - moving it up to post now"
   },
   {
    "plan_date": "2026-12-11",
@@ -24484,9 +24486,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "NA0L1yVFM5TRCg3XZZLd",
-   "created_at": "2026-12-11T23:08:20.069Z"
+   "created_at": "2026-12-11T23:08:20.069Z",
+   "deleted_at": "2026-12-12T01:53:32.722Z",
+   "deleted_why": "owner 2026-12-11 8:50 pm ET: \"You haven't posted in 4 hours\" - moving it up to post now"
   },
   {
    "plan_date": "2026-12-11",
@@ -24604,6 +24608,84 @@
    "status": "scheduled",
    "ayrshare_id": "s3VDFt4FbAx6bA6P1dPp",
    "created_at": "2026-12-11T23:11:06.715Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "21:09",
+   "scheduled_for": "2026-12-12T02:09:00Z",
+   "video": "ice-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/20b0843b511e5fbc05887d500ed4cf4ae1a8e218/brand/social/unspool-ad-ice-drop.mp4",
+   "caption": "pause it right before the ice hits the drink 🧊 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:09"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "4RyigjXMPND6KSEkLRqc",
+   "created_at": "2026-12-12T01:53:42.465Z"
+  },
+  {
+   "plan_date": "2026-12-11",
+   "platform": "instagram",
+   "slot": "21:41",
+   "scheduled_for": "2026-12-12T02:41:00Z",
+   "video": "egg-crack",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/70315060aeb64c1efbda994b079fd2cf3db5d55d/brand/social/unspool-ad-egg-crack.mp4",
+   "caption": "pause it right before the egg cracks 🥚 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:41"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "EnC8f15DRdKdhNw6tkKv",
+   "created_at": "2026-12-12T01:53:43.647Z"
   }
  ],
  "comments": {
@@ -25272,26 +25354,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T00:08:53.329Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-10T00:09:04.779Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-10T00:41:20.752Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-10T01:11:45.630Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T01:11:46.783Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-10T01:11:47.420Z",
    "command": "cancel"
@@ -26071,6 +26133,26 @@
   {
    "at": "2026-12-12T01:38:08.047Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-12T01:53:31.319Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-12T01:53:32.531Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-12T01:53:32.871Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-12T01:53:40.750Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-12T01:53:42.566Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -28810,6 +28892,18 @@
    "what": "Instagram: 2 an hour, 24 a day, 3 pm-3 am ET at uneven times (gaps 22-38 min)",
    "why": "owner 2026-12-11: \"Post 2x an hour\"",
    "was": "{\"slots\":[\"15:04\",\"16:09\",\"17:14\",\"18:21\",\"19:28\",\"20:36\",\"21:43\",\"22:51\",\"23:52\",\"00:54\",\"01:57\",\"02:58\"],\"gap\":60}"
+  },
+  {
+   "at": "2026-12-12T01:53:32.404Z",
+   "kind": "post",
+   "decision": "cancelled instagram egg-crack at 2026-12-12T02:32:00Z",
+   "why": "owner 2026-12-11 8:50 pm ET: \"You haven't posted in 4 hours\" - moving it up to post now"
+  },
+  {
+   "at": "2026-12-12T01:53:32.722Z",
+   "kind": "post",
+   "decision": "cancelled instagram ice-drop at 2026-12-12T03:07:00Z",
+   "why": "owner 2026-12-11 8:50 pm ET: \"You haven't posted in 4 hours\" - moving it up to post now"
   }
  ],
  "breakouts": [
