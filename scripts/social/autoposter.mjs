@@ -5,7 +5,7 @@
 //   node scripts/social/autoposter.mjs <command> [--flags]
 //
 //   status                 linked accounts, how Instagram is linked, tag-bank age, what's scheduled
-//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM] [--over-max] [--gap M] [--max N]
+//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM] [--over-max] [--gap M] [--max N] [--ad ID (a queued ad the owner named)]
 //                          pick today's videos (originals and variants) and schedule them (default: today,
 //                          America/New_York); --breakouts only pushes breakout ads to the platforms they're not on
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
@@ -850,11 +850,12 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     const rand = rng(`${date}:${platform}${breakoutsOnly ? ":b" : ""}`);
     const taken = new Set([...already.map((p) => p.video), ...(opts.exclude?.[platform] || [])]);
     const useMix = cfg.planner_mix?.enabled || breakoutsOnly;
-    const breakouts = (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && !(b.pushed || []).includes(platform));
+    // `plan --ad ID` (owner: "post that"): only that queued ad is planned this run, ahead of breakouts
+    const breakouts = args.ad ? [] : (log.breakouts || []).filter((b) => hoursAgo(b.at) < 24 && !(b.pushed || []).includes(platform));
     const trendAds = (tj.ads || []).filter((t) => trendAdOk(tj, t));
     // queued ads (new ads the owner approved, owner uploads) wait while the spam guard is on: a new video gets one first
     // upload per account (a re-upload is a duplicate), so it isn't spent on a feed that isn't showing our posts
-    const queued = breakoutsOnly || guardOn(pc) ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && (!(q.done || {})[platform] || repeatDue(log, q, platform, date)));
+    const queued = breakoutsOnly || guardOn(pc) ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && (!(q.done || {})[platform] || repeatDue(log, q, platform, date)) && (!args.ad || q.ad === args.ad));
     // owner-ordered repeats (queued_ads[].repeat.dates) get past the no-reposts filter on their dates only
     const repeatIds = new Set(queued.filter((q) => repeatDue(log, q, platform, date)).map((q) => q.ad));
     // replan: formats doing badly on this platform today are left out (a breakout still goes)

@@ -145,7 +145,8 @@
        "sticky-note",
        "calc-slide",
        "why-one-chip-laptops-are-fast",
-       "how-touchscreens-work"
+       "how-touchscreens-work",
+       "notes-to-lesson-in-minutes"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -176,7 +177,8 @@
       "sticky-note",
       "calc-slide",
       "why-one-chip-laptops-are-fast",
-      "how-touchscreens-work"
+      "how-touchscreens-work",
+      "notes-to-lesson-in-minutes"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -393,6 +395,29 @@
   ],
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
+   {
+    "ad": "notes-to-lesson-in-minutes",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "KxLU2NJZDPd6bLu4wnDK"
+    },
+    "why": "owner 2026-12-13 ~5:15 pm ET: \"Ok post that at one point today and keep it circulation throughout the week just in case low numbers because of the time and day\"",
+    "repeat": {
+     "dates": [
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-19"
+     ],
+     "at": {
+      "2026-12-15": "12:34",
+      "2026-12-17": "16:26",
+      "2026-12-19": "09:56"
+     },
+     "why": "owner-ordered repeats on different days and times (Mon lunch, Wed after school, Sat morning), Instagram only; the no-reposts rule still holds for every other ad"
+    }
+   },
    {
     "ad": "why-one-chip-laptops-are-fast",
     "platforms": [
@@ -1439,9 +1464,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "VxkTaoJML7buctcP69tn"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -32566,9 +32589,11 @@
    "series": "rage-thanksgiving-essay",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "VxkTaoJML7buctcP69tn",
-   "created_at": "2026-12-13T02:41:47.198Z"
+   "created_at": "2026-12-13T02:41:47.198Z",
+   "deleted_at": "2026-12-13T22:18:18.038Z",
+   "deleted_why": "owner 2026-12-13: post notes-to-lesson-in-minutes today; it takes this 6:36 pm ET slot, and rage-thanksgiving-essay goes back in the queue"
   },
   {
    "plan_date": "2026-12-13",
@@ -35899,6 +35924,45 @@
    "social_id": "7718889225093008653",
    "url": "https://www.tiktok.com/@unspoolccads/video/7718889225093008653",
    "checkpoints": {}
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "18:07",
+   "scheduled_for": "2026-12-13T23:07:00Z",
+   "video": "notes-to-lesson-in-minutes",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4aacfe56278031f7d75393f66beb30b2132d0bb3/brand/social/unspool-ad-notes-to-lesson-in-minutes.mp4",
+   "caption": "bad test? 📉 turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13 ~5:15 pm ET: \"Ok post that at one point today and keep it circulation throughout the week just in case low numbers because of the time and day\"",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "KxLU2NJZDPd6bLu4wnDK",
+   "created_at": "2026-12-13T22:18:54.956Z"
   }
  ],
  "comments": {
@@ -36619,14 +36683,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T21:37:48.762Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-10T23:45:56.989Z",
-   "command": "sync"
-  },
   {
    "at": "2026-12-10T23:45:58.265Z",
    "command": "collect"
@@ -37418,6 +37474,14 @@
   {
    "at": "2026-12-13T21:37:41.575Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-13T22:18:17.653Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-13T22:18:53.492Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -40863,6 +40927,18 @@
    "kind": "owner",
    "decision": "Instagram slots moved to 07:13-23:08 ET (the 11-hour morning gap came from slots starting 15:07 ET); YouTube to 12 a day like Instagram (spam guard still caps it at 3 until 2026-12-16); one-chip and touchscreen AI reels queued for Instagram at irregular times",
    "why": "owner 2026-12-13 ~1:40 pm ET (via another chat): keep YouTube at Instagram's rate; high-quality AI videos on Instagram at irregular times; why no Instagram upload in ~11 hours"
+  },
+  {
+   "at": "2026-12-13T22:18:18.038Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-thanksgiving-essay at 2026-12-13T23:36:00Z",
+   "why": "owner 2026-12-13: post notes-to-lesson-in-minutes today; it takes this 6:36 pm ET slot, and rage-thanksgiving-essay goes back in the queue"
+  },
+  {
+   "at": "2026-12-13T22:19:05Z",
+   "kind": "owner",
+   "decision": "notes-to-lesson-in-minutes (new Unspool product ad) posted on Instagram today at 6:07 pm ET (took the 6:36 pm slot of rage-thanksgiving-essay, which went back in the queue); repeats on Instagram Mon Dec 15 12:34, Wed Dec 17 16:26, Sat Dec 19 09:56 ET (config.queued_ads[].repeat). The no-reposts rule still holds for every other ad.",
+   "why": "owner 2026-12-13: \"Ok post that at one point today and keep it circulation throughout the week just in case low numbers because of the time and day\""
   }
  ],
  "breakouts": [
