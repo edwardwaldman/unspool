@@ -191,7 +191,7 @@
    },
    "youtube": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 6,
     "default_slots": [
      "06:30",
      "09:30",
@@ -201,7 +201,7 @@
      "21:30"
     ],
     "tag_source": "youtube",
-    "max_per_day": 3,
+    "max_per_day": 6,
     "target_per_day": 6,
     "safe_per_day": 3,
     "lineup": {
@@ -224,7 +224,7 @@
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-07T23:57:00.782Z",
     "spam_guard_until": "2026-12-10T23:57:00.782Z",
-    "per_day_why": "owner 2026-12-08 08:20 UTC: \"Unpause both but be calm on those\". Pause lifted; 1 a day and max_per_day 1 so nothing ramps it up until the owner says. Spam guard still on until 2026-12-10T23:57 UTC",
+    "per_day_why": "owner 2026-12-13: \"Keep posting the timing things way more on YT tho\": all 6 slots, timing challenges first. safe_per_day stays 3, so a spam-guard trip still drops it back to 3",
     "unpaused": {
      "at": "2026-12-08T08:20:00Z",
      "by": "owner",
@@ -342,6 +342,166 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "ball-hoop",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "6X4JAaEyg6cVyH6UAkMp",
+     "youtube": "2dl5WwB4V6jSTbcjZ2l4"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "pencil-snap",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "blMNFB58ToLNjggIkpLW",
+     "youtube": "u9UDXI3F0KJXvRco4CBv"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "domino-fall",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "d26cPT2ADIPBnvjNEIf8",
+     "youtube": "7vfEKR7EXDpZ2tHwRhfd"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "ice-drop",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "4RyigjXMPND6KSEkLRqc",
+     "youtube": "DggT7YVyJvOj6b8jtiqi"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "egg-crack",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "EnC8f15DRdKdhNw6tkKv",
+     "youtube": "zYitr4FyDiru7rRlB6X7"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "phone-drop",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "Eq7majjlZ5VczlAunOrq",
+     "youtube": "zPfTD1o1XaCaLd6ZMKq3"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "cap-flip",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "kn6sSQT8TLIL2AifbzLv"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "backpack-zip",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "8OmYeYlHOQzoZqO0yWWY"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "bubble-pop",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "FVMvNwAs8Ron8nuvDA8e"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "chair-tip",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "xNUI93up5uff3OASjxI8"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "paper-plane",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "fMDGLvMtJXb1Kuwo73yx"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "eraser-flick",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "LSxe32FsgxpGYLcvdqjY"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "locker-slam",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "6BzZN2hWic8LmnuUT6ms"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "glass-tip",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "2mnvltqifmzPKwRNPYeK"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
     "ad": "how-to-study-better",
     "platforms": [
      "instagram"
@@ -432,152 +592,12 @@
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
    {
-    "ad": "cap-flip",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "kn6sSQT8TLIL2AifbzLv"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "backpack-zip",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "8OmYeYlHOQzoZqO0yWWY"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "chair-tip",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "xNUI93up5uff3OASjxI8"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "paper-plane",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "fMDGLvMtJXb1Kuwo73yx"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "eraser-flick",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "LSxe32FsgxpGYLcvdqjY"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "locker-slam",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "6BzZN2hWic8LmnuUT6ms"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "phone-drop",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "Eq7majjlZ5VczlAunOrq"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "pencil-snap",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "blMNFB58ToLNjggIkpLW"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "bubble-pop",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "FVMvNwAs8Ron8nuvDA8e"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "domino-fall",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "d26cPT2ADIPBnvjNEIf8"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
     "ad": "the-text-part-8",
     "platforms": [
      "instagram"
     ],
     "done": {
      "instagram": "s3VDFt4FbAx6bA6P1dPp"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "ice-drop",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "4RyigjXMPND6KSEkLRqc"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "ball-hoop",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "6X4JAaEyg6cVyH6UAkMp"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "glass-tip",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "2mnvltqifmzPKwRNPYeK"
-    },
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
-   },
-   {
-    "ad": "egg-crack",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {
-     "instagram": "EnC8f15DRdKdhNw6tkKv"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -30261,6 +30281,240 @@
    "status": "scheduled",
    "ayrshare_id": "lr4USFtZAGmceNL4Z2Ov",
    "created_at": "2026-12-13T02:50:03.124Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "youtube",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-13T11:30:00Z",
+   "video": "ball-hoop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6fa5db996f590f90fb28c5dfe7c84ec360e51ae5/brand/social/unspool-ad-ball-hoop.mp4",
+   "caption": "pause it right as the paper ball goes in the bin 🗑️ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Goes In! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "06:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "2dl5WwB4V6jSTbcjZ2l4",
+   "created_at": "2026-12-13T03:02:45.946Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "youtube",
+   "slot": "09:30",
+   "scheduled_for": "2026-12-13T14:30:00Z",
+   "video": "pencil-snap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a5a1d7c8d09f89b4690bdb0e0b469791a67ac76e/brand/social/unspool-ad-pencil-snap.mp4",
+   "caption": "pause it right before the pencil snaps ✏️ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Snaps! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "u9UDXI3F0KJXvRco4CBv",
+   "created_at": "2026-12-13T03:02:46.987Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "youtube",
+   "slot": "12:00",
+   "scheduled_for": "2026-12-13T17:00:00Z",
+   "video": "domino-fall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7daeade062ea23dbe05529ae90c67d8d77900cca/brand/social/unspool-ad-domino-fall.mp4",
+   "caption": "pause it right before the last domino hits the textbook 📚 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Falls! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "7vfEKR7EXDpZ2tHwRhfd",
+   "created_at": "2026-12-13T03:02:47.635Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "youtube",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-13T20:30:00Z",
+   "video": "ice-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/20b0843b511e5fbc05887d500ed4cf4ae1a8e218/brand/social/unspool-ad-ice-drop.mp4",
+   "caption": "pause it right before the ice hits the drink 🧊 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Splashes! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "DggT7YVyJvOj6b8jtiqi",
+   "created_at": "2026-12-13T03:02:49.080Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-14T00:30:00Z",
+   "video": "egg-crack",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/70315060aeb64c1efbda994b079fd2cf3db5d55d/brand/social/unspool-ad-egg-crack.mp4",
+   "caption": "pause it right before the egg cracks 🥚 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause It Right Before The Egg Cracks (0 ms Challenge)",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "zYitr4FyDiru7rRlB6X7",
+   "created_at": "2026-12-13T03:02:49.752Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "youtube",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-14T02:30:00Z",
+   "video": "phone-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3e989be7b0c6cfea7e8103564347426cd83cc62e/brand/social/unspool-ad-phone-drop.mp4",
+   "caption": "pause it right before the phone lands face down 📱 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Lands! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "zPfTD1o1XaCaLd6ZMKq3",
+   "created_at": "2026-12-13T03:02:50.807Z"
   }
  ],
  "comments": {
@@ -30955,10 +31209,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T11:52:56.845Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-10T11:52:57.215Z",
    "command": "cancel"
@@ -31753,6 +32003,10 @@
   },
   {
    "at": "2026-12-13T02:50:00.976Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-13T03:02:44.353Z",
    "command": "plan"
   }
  ],
@@ -34830,6 +35084,11 @@
    "kind": "post",
    "decision": "cancelled instagram how-to-study-better at 2026-12-14T00:07:00Z",
    "why": "swap in the final QA'd cut of the same reel"
+  },
+  {
+   "at": "2026-12-13T03:02:37.452Z",
+   "by": "owner",
+   "what": "YouTube: timing challenges way more; per_day 3 -> 6, 14 timing ads queued for YouTube (best Instagram performers first)"
   }
  ],
  "breakouts": [
