@@ -12,6 +12,7 @@ import { Journey } from "../lib/studio/journey";
 import { TouchJourney } from "../lib/studio/touch";
 import { XSecWorld, HandScene } from "../lib/studio/touchx";
 import { ServerJourney } from "../lib/studio/server";
+import { UsbJourney } from "../lib/studio/usb";
 import { LessonAd } from "../lib/studio/lesson";
 import { useCurrentFrame } from "remotion";
 
@@ -79,6 +80,7 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       case "hand": return { stage: <HandScene P={P} T={abs / 30} f={abs} style={style} /> };
       // the server journey (what-happens-to-a-new-server): a new server, the bots that find it, the fixes (lib/studio/server.tsx)
       case "server": return { stage: <ServerJourney P={P} T={abs / 30} f={abs} style={style} /> };
+      case "usb": return { stage: <UsbJourney P={P} T={abs / 30} f={abs} style={style} /> };
       case "board3d": return { stage: <BoardWorld3D q={q} t={t} cam={cam3()} P={P} /> };
       case "pkg3d": return { stage: <PkgWorld3D q={q} t={t} cam={cam3()} P={P} /> };
       case "ram3d": return { stage: <RamWorld3D q={q} t={t} cam={cam3()} P={P} /> };

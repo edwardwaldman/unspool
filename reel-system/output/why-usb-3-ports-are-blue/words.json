@@ -1,0 +1,657 @@
+[
+ {
+  "word": "Why",
+  "start": 0.0,
+  "end": 0.229
+ },
+ {
+  "word": "are",
+  "start": 0.305,
+  "end": 0.381
+ },
+ {
+  "word": "some",
+  "start": 0.495,
+  "end": 0.61
+ },
+ {
+  "word": "USB",
+  "start": 0.686,
+  "end": 1.143
+ },
+ {
+  "word": "ports",
+  "start": 1.219,
+  "end": 1.524
+ },
+ {
+  "word": "blue?",
+  "start": 1.6,
+  "end": 2.156
+ },
+ {
+  "word": "Blue",
+  "start": 2.317,
+  "end": 2.47
+ },
+ {
+  "word": "marks",
+  "start": 2.546,
+  "end": 2.85
+ },
+ {
+  "word": "five",
+  "start": 3.003,
+  "end": 3.231
+ },
+ {
+  "word": "extra",
+  "start": 3.308,
+  "end": 3.612
+ },
+ {
+  "word": "pins.",
+  "start": 3.689,
+  "end": 4.222
+ },
+ {
+  "word": "Every",
+  "start": 4.371,
+  "end": 4.6
+ },
+ {
+  "word": "USB-A",
+  "start": 4.676,
+  "end": 5.286
+ },
+ {
+  "word": "port",
+  "start": 5.362,
+  "end": 5.59
+ },
+ {
+  "word": "has",
+  "start": 5.667,
+  "end": 5.819
+ },
+ {
+  "word": "four:",
+  "start": 5.895,
+  "end": 6.467
+ },
+ {
+  "word": "power,",
+  "start": 6.657,
+  "end": 7.076
+ },
+ {
+  "word": "ground,",
+  "start": 7.305,
+  "end": 7.686
+ },
+ {
+  "word": "and",
+  "start": 7.762,
+  "end": 7.838
+ },
+ {
+  "word": "one",
+  "start": 7.914,
+  "end": 8.067
+ },
+ {
+  "word": "data",
+  "start": 8.143,
+  "end": 8.371
+ },
+ {
+  "word": "pair.",
+  "start": 8.448,
+  "end": 8.752
+ },
+ {
+  "word": "That",
+  "start": 8.99,
+  "end": 9.143
+ },
+ {
+  "word": "pair",
+  "start": 9.219,
+  "end": 9.371
+ },
+ {
+  "word": "takes",
+  "start": 9.448,
+  "end": 9.676
+ },
+ {
+  "word": "turns,",
+  "start": 9.752,
+  "end": 10.362
+ },
+ {
+  "word": "one",
+  "start": 10.438,
+  "end": 10.514
+ },
+ {
+  "word": "direction",
+  "start": 10.743,
+  "end": 10.971
+ },
+ {
+  "word": "at",
+  "start": 11.01,
+  "end": 11.048
+ },
+ {
+  "word": "a",
+  "start": 11.124,
+  "end": 11.162
+ },
+ {
+  "word": "time.",
+  "start": 11.2,
+  "end": 11.635
+ },
+ {
+  "word": "Top",
+  "start": 11.751,
+  "end": 11.904
+ },
+ {
+  "word": "speed:",
+  "start": 11.98,
+  "end": 12.59
+ },
+ {
+  "word": "480",
+  "start": 12.666,
+  "end": 12.742
+ },
+ {
+  "word": "megabits",
+  "start": 12.818,
+  "end": 13.809
+ },
+ {
+  "word": "a",
+  "start": 13.885,
+  "end": 13.961
+ },
+ {
+  "word": "second.",
+  "start": 14.037,
+  "end": 14.695
+ },
+ {
+  "word": "USB",
+  "start": 14.771,
+  "end": 15.229
+ },
+ {
+  "word": "3.0",
+  "start": 15.305,
+  "end": 15.381
+ },
+ {
+  "word": "adds",
+  "start": 15.533,
+  "end": 16.371
+ },
+ {
+  "word": "a",
+  "start": 16.448,
+  "end": 16.524
+ },
+ {
+  "word": "second",
+  "start": 16.676,
+  "end": 16.829
+ },
+ {
+  "word": "row",
+  "start": 16.905,
+  "end": 17.057
+ },
+ {
+  "word": "near",
+  "start": 17.133,
+  "end": 17.286
+ },
+ {
+  "word": "the",
+  "start": 17.324,
+  "end": 17.362
+ },
+ {
+  "word": "opening.",
+  "start": 17.438,
+  "end": 17.931
+ },
+ {
+  "word": "Two",
+  "start": 18.065,
+  "end": 18.217
+ },
+ {
+  "word": "new",
+  "start": 18.293,
+  "end": 18.37
+ },
+ {
+  "word": "pairs:",
+  "start": 18.446,
+  "end": 19.131
+ },
+ {
+  "word": "one",
+  "start": 19.208,
+  "end": 19.36
+ },
+ {
+  "word": "only",
+  "start": 19.436,
+  "end": 19.665
+ },
+ {
+  "word": "sends,",
+  "start": 19.741,
+  "end": 20.35
+ },
+ {
+  "word": "one",
+  "start": 20.427,
+  "end": 20.579
+ },
+ {
+  "word": "only",
+  "start": 20.655,
+  "end": 20.884
+ },
+ {
+  "word": "receives,",
+  "start": 21.036,
+  "end": 21.722
+ },
+ {
+  "word": "both",
+  "start": 21.836,
+  "end": 21.95
+ },
+ {
+  "word": "at",
+  "start": 22.027,
+  "end": 22.103
+ },
+ {
+  "word": "once.",
+  "start": 22.255,
+  "end": 22.712
+ },
+ {
+  "word": "The",
+  "start": 22.815,
+  "end": 22.968
+ },
+ {
+  "word": "fifth",
+  "start": 23.044,
+  "end": 23.196
+ },
+ {
+  "word": "pin",
+  "start": 23.272,
+  "end": 23.501
+ },
+ {
+  "word": "grounds",
+  "start": 23.577,
+  "end": 23.958
+ },
+ {
+  "word": "the",
+  "start": 23.996,
+  "end": 24.034
+ },
+ {
+  "word": "drain",
+  "start": 24.11,
+  "end": 24.339
+ },
+ {
+  "word": "wires",
+  "start": 24.415,
+  "end": 24.72
+ },
+ {
+  "word": "in",
+  "start": 24.758,
+  "end": 24.796
+ },
+ {
+  "word": "their",
+  "start": 24.872,
+  "end": 24.949
+ },
+ {
+  "word": "shields.",
+  "start": 25.025,
+  "end": 25.596
+ },
+ {
+  "word": "That's",
+  "start": 25.71,
+  "end": 26.015
+ },
+ {
+  "word": "5",
+  "start": 26.13,
+  "end": 26.244
+ },
+ {
+  "word": "gigabits",
+  "start": 26.396,
+  "end": 26.777
+ },
+ {
+  "word": "a",
+  "start": 26.815,
+  "end": 26.853
+ },
+ {
+  "word": "second,",
+  "start": 27.006,
+  "end": 27.539
+ },
+ {
+  "word": "about",
+  "start": 27.691,
+  "end": 27.844
+ },
+ {
+  "word": "ten",
+  "start": 27.92,
+  "end": 28.072
+ },
+ {
+  "word": "times",
+  "start": 28.149,
+  "end": 28.453
+ },
+ {
+  "word": "faster.",
+  "start": 28.53,
+  "end": 29.03
+ },
+ {
+  "word": "Old",
+  "start": 29.15,
+  "end": 29.303
+ },
+ {
+  "word": "plugs",
+  "start": 29.379,
+  "end": 29.684
+ },
+ {
+  "word": "never",
+  "start": 29.76,
+  "end": 29.989
+ },
+ {
+  "word": "touch",
+  "start": 30.065,
+  "end": 30.293
+ },
+ {
+  "word": "that",
+  "start": 30.37,
+  "end": 30.446
+ },
+ {
+  "word": "row,",
+  "start": 30.522,
+  "end": 30.827
+ },
+ {
+  "word": "so",
+  "start": 30.903,
+  "end": 30.979
+ },
+ {
+  "word": "you",
+  "start": 31.017,
+  "end": 31.055
+ },
+ {
+  "word": "get",
+  "start": 31.131,
+  "end": 31.208
+ },
+ {
+  "word": "the",
+  "start": 31.284,
+  "end": 31.36
+ },
+ {
+  "word": "old",
+  "start": 31.436,
+  "end": 31.512
+ },
+ {
+  "word": "speed.",
+  "start": 31.589,
+  "end": 32.11
+ },
+ {
+  "word": "And",
+  "start": 32.225,
+  "end": 32.339
+ },
+ {
+  "word": "the",
+  "start": 32.415,
+  "end": 32.453
+ },
+ {
+  "word": "blue?",
+  "start": 32.491,
+  "end": 32.949
+ },
+ {
+  "word": "Pantone",
+  "start": 33.101,
+  "end": 33.558
+ },
+ {
+  "word": "300",
+  "start": 33.634,
+  "end": 33.787
+ },
+ {
+  "word": "C,",
+  "start": 33.863,
+  "end": 34.701
+ },
+ {
+  "word": "a",
+  "start": 34.777,
+  "end": 34.853
+ },
+ {
+  "word": "USB-IF",
+  "start": 34.93,
+  "end": 35.539
+ },
+ {
+  "word": "recommendation,",
+  "start": 35.615,
+  "end": 36.53
+ },
+ {
+  "word": "not",
+  "start": 36.606,
+  "end": 36.682
+ },
+ {
+  "word": "a",
+  "start": 36.758,
+  "end": 36.796
+ },
+ {
+  "word": "rule.",
+  "start": 36.834,
+  "end": 37.169
+ },
+ {
+  "word": "Yellow",
+  "start": 37.336,
+  "end": 37.641
+ },
+ {
+  "word": "or",
+  "start": 37.717,
+  "end": 37.793
+ },
+ {
+  "word": "red",
+  "start": 37.946,
+  "end": 38.098
+ },
+ {
+  "word": "ports?",
+  "start": 38.174,
+  "end": 38.708
+ },
+ {
+  "word": "Usually",
+  "start": 38.86,
+  "end": 39.165
+ },
+ {
+  "word": "the",
+  "start": 39.241,
+  "end": 39.317
+ },
+ {
+  "word": "maker's",
+  "start": 39.393,
+  "end": 39.698
+ },
+ {
+  "word": "sign",
+  "start": 39.774,
+  "end": 40.003
+ },
+ {
+  "word": "for",
+  "start": 40.079,
+  "end": 40.155
+ },
+ {
+  "word": "charging",
+  "start": 40.231,
+  "end": 40.612
+ },
+ {
+  "word": "while",
+  "start": 40.689,
+  "end": 40.765
+ },
+ {
+  "word": "asleep.",
+  "start": 40.841,
+  "end": 41.298
+ },
+ {
+  "word": "Snap",
+  "start": 41.545,
+  "end": 41.773
+ },
+ {
+  "word": "your",
+  "start": 41.85,
+  "end": 41.926
+ },
+ {
+  "word": "notes,",
+  "start": 42.078,
+  "end": 42.307
+ },
+ {
+  "word": "and",
+  "start": 42.383,
+  "end": 42.459
+ },
+ {
+  "word": "Unspool",
+  "start": 42.535,
+  "end": 42.992
+ },
+ {
+  "word": "turns",
+  "start": 43.107,
+  "end": 43.297
+ },
+ {
+  "word": "them",
+  "start": 43.335,
+  "end": 43.373
+ },
+ {
+  "word": "into",
+  "start": 43.45,
+  "end": 43.678
+ },
+ {
+  "word": "reels",
+  "start": 43.754,
+  "end": 44.059
+ },
+ {
+  "word": "and",
+  "start": 44.135,
+  "end": 44.211
+ },
+ {
+  "word": "quizzes.",
+  "start": 44.288,
+  "end": 45.05
+ },
+ {
+  "word": "Now,",
+  "start": 45.164,
+  "end": 45.392
+ },
+ {
+  "word": "which",
+  "start": 45.507,
+  "end": 45.659
+ },
+ {
+  "word": "of",
+  "start": 45.697,
+  "end": 45.735
+ },
+ {
+  "word": "your",
+  "start": 45.811,
+  "end": 45.964
+ },
+ {
+  "word": "ports",
+  "start": 46.04,
+  "end": 46.345
+ },
+ {
+  "word": "is",
+  "start": 46.383,
+  "end": 46.421
+ },
+ {
+  "word": "blue?",
+  "start": 46.497,
+  "end": 47.107
+ }
+]

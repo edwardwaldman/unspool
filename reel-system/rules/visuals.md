@@ -122,6 +122,22 @@ Two label styles, both allowed in one video:
 - **Camera look**: a vignette always; on macro shots (scale > 7) a soft blur toward the frame edges (fake depth of field); specular sweeps across metal and glass; dark background so the hardware glows. The hero part fills about 90 % of the width; Spool stays in the bottom third and keeps a pose per line.
 - **Never put geometry behind the eye**: anything that would reach toward the camera past the perspective distance blanks the whole frame in the render browser. The journey draws only what is near the focus (a level-of-detail crop of the big drawings, `reach`) and sets the perspective from what it draws; check every landing in a preview before the full render.
 
+## Detail at every frame (owner reference #8, 2026-12-13: "Use this to practice your detail look at every frame", "Pay attention to every frame and how much detail they add")
+
+Studied frame by frame at 30 fps: the reference has 10-70 separate small true-looking things on screen in every beat (about 25 on average), and none of it is decoration. The general lessons (not its content):
+
+- **Count the details per beat, and plan for 20+.** A detail is anything a viewer could point at: a silkscreen designator (J1, C21, U7, TP2), a via, a solder pad, a chip marking, a screw hole, a seam, a vent slot, a port rim, a grain line, a reflection, a glow, a strand, a tag, a readout. A wide shot may drop to about 10; a macro shot should carry 20-40. Write the target next to each beat in the shot plan and count it again on the stills (visual-review.md).
+- **Real anchor first, then x-ray.** Open on the real object in a real setting (a laptop on a wood desk), then dissolve its casing to glass to show the inside, instead of cutting to a diagram. Keep the outside faintly visible while the inside is lit.
+- **Surround the hero part with true small parts.** Around any part you name, draw what a real board has there: reference designators in white silkscreen, gold pads, tented vias and a row of stitching vias along the edge, 0402 passives with metal end caps, a mounting hole, test pads, a crystal with its frequency, traces a shade lighter than the solder mask, length-matching serpentines on a differential pair. Never a lone part on a flat colour.
+- **Pin and wire tags read "NAME n"**: the name in white, the number dimmer, a short leader, a dot in the part's colour. Tag only the pins being said.
+- **Highlight with the material, not an outline.** Gold brightens toward cream-white with a bloom in the part's colour; a lit trace glows along its length; parts not named stay as they are.
+- **Glass housings.** A shell (steel, plastic) shown as tinted glass lets the inside and the outside be seen at once; keep its edge highlight and a moving specular sweep.
+- **Numbers live in the scene.** A readout sits beside what it measures: big white number, small grey unit, counting up with ease-out (a decimal phase for values like 5.0), a thin bar for comparison when two rates are shown.
+- **Show the source as an object** when the fact is "who says so": our own typeset of the document's page, with its keywords highlighted on the word, and a tag saying it is typeset.
+- **Tiny honesty tags**: one small grey line per beat, bottom of the stage ("Illustration · not to scale", "X-ray view", "Cutaway", "Data shown as dots", "A maker convention, not a USB rule"). It never competes with the caption.
+- **Materials everywhere**: wood grain with flecks, bead-blasted aluminium with a polished chamfer, gold with a specular streak, the FR4 edge of a board, braid dots and copper strands in a cable section, a contact shadow under every object.
+- **Camera between subjects**: eased pushes and pulls land on the word; a fast move between two subjects gets a short motion blur; macro shots get the soft edge blur.
+
 ## Subject art (real things drawn as layered illustrations)
 
 - A real subject that the video takes apart (an organ, an engine, a flower) is drawn as an **original layered illustration in code**, not as generic blobs or pills: separate named parts (each chamber, vessel, valve) that can move, light up and carry labels, and named anchor points (valves, openings, "left" / "right", flow waypoints) that overlays and flow paths snap to. Recipe and API: `remotion/scenes/README.md`, "Subject art".

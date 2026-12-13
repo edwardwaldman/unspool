@@ -4,6 +4,11 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md "Detail at every frame", studio setup `usb` (owner reference #8: "Use this to practice your detail look at every frame", "Pay attention to every frame and how much detail they add")
+- visuals.md: new section "Detail at every frame": count the details per beat and plan 20+ on macro shots; real anchor then x-ray; true small parts round every hero part (designators, vias, pads, passives, test pads, serpentines); pin tags "NAME n"; highlight with the material; glass housings; readouts beside what they measure; the source shown as a typeset object; one tiny honesty tag per beat; materials; motion blur on fast moves. Taken from a 30 fps study of the reference (lessons only, nothing traced or copied).
+- New reel why-usb-3-ports-are-blue: remotion/lib/studio/usb.tsx (the `usb` world: laptop side panel on a walnut desk, the blue port face on, the receptacle and I/O board in x-ray, the cable's cross-section, a cutaway, the Pantone swatch and the USB-IF page, the charging ports and a phone). Desk.tsx PhoneScreen: `sketch: "usb"` and `reel.art: "usb"`.
+- Lesson kept for the next world: a big upright layer standing next to a box face can render with a blank fragment in the render browser; split it into narrow strips (8 for a 1400 px panel) and keep the box face a few px behind it.
+
 ## 2026-12-13 - studio setup `server`, PartLabels `ly` (owner reference #7: "Recreate this")
 - New reel what-happens-to-a-new-server, built on the same one-camera journey as the touchscreen reel (no rules text changed). The reference only set the quality bar, shot types and pacing; script, hook, numbers (published studies only, "researchers found"), art and voice are our own.
   - remotion/lib/studio/server.tsx: the `server` world (see scenes/README.md). Lesson kept for the next world: a big floor plane must be cut to the camera's neighbourhood and counted in the perspective reach, or a deep push-in puts its near edge behind the eye and the whole frame renders black.

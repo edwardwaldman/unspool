@@ -315,8 +315,17 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
                 <ellipse cx={78} cy={48} rx={16} ry={14} stroke="#B3362E" strokeWidth={2.2} />
                 <circle cx={22} cy={104} r={10} /><line x1={32} y1={104} x2={80} y2={104} /><line x1={70} y1={104} x2={70} y2={114} /><line x1={60} y1={104} x2={60} y2={112} />
               </g>}
+              {/* o.sketch "usb" (why-usb-3-ports-are-blue): a hand sketch of a USB-A port face on, the front row of five
+                  pins circled, an arrow to "5 Gb/s" */}
+              {o.sketch === "usb" && <g transform={`translate(${px + 40} ${py + 236})`} stroke="#24366B" strokeWidth={1.6} fill="none">
+                <rect x={0} y={10} width={150} height={64} rx={5} /><rect x={14} y={20} width={122} height={22} rx={2} />
+                {[0, 1, 2, 3].map((k) => <line key={`a${k}`} x1={40 + k * 24} x2={40 + k * 24} y1={46} y2={58} />)}
+                {[0, 1, 2, 3, 4].map((k) => <rect key={`b${k}`} x={28 + k * 22} y={42} width={10} height={6} />)}
+                <ellipse cx={72} cy={45} rx={62} ry={12} stroke="#B3362E" strokeWidth={2.2} />
+                <path d="M 150 40 Q 180 30 196 10" /><path d="M 188 8 L 197 9 L 196 18" />
+              </g>}
               {/* a small hand sketch: a grid of crossings with a finger's dip circled */}
-              {o.sketch !== "server" && <g transform={`translate(${px + 60} ${py + 230})`} stroke="#24366B" strokeWidth={1.6} fill="none">
+              {o.sketch !== "server" && o.sketch !== "usb" && <g transform={`translate(${px + 60} ${py + 230})`} stroke="#24366B" strokeWidth={1.6} fill="none">
                 {[0, 1, 2, 3, 4].map((k) => <line key={`h${k}`} x1={0} x2={170} y1={k * 30} y2={k * 30 + (k % 2) * 2} />)}
                 {[0, 1, 2, 3, 4, 5].map((k) => <line key={`v${k}`} y1={-6} y2={126} x1={k * 34} x2={k * 34 + 2} />)}
                 <ellipse cx={86} cy={60} rx={30} ry={24} stroke="#B3362E" strokeWidth={2.2} />
@@ -383,8 +392,25 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
                 })}
               </g>;
             })()}
+            {/* reel.art "usb" (why-usb-3-ports-are-blue): a blue USB 3.0 port face on; its five front blades light
+                one by one, then data dots run in both directions */}
+            {r.art === "usb" && (() => {
+              const cx = 0, cy = cardTop + 250, pw = w - 140;
+              return <g>
+                <rect x={cx - pw / 2 - 14} y={cy - 70} width={pw + 28} height={140} rx={12} fill="#A9B0B8" />
+                <rect x={cx - pw / 2} y={cy - 56} width={pw} height={112} rx={8} fill="#08090B" stroke="#C6CBD2" strokeWidth={4} />
+                <rect x={cx - pw / 2 + 24} y={cy - 40} width={pw - 48} height={40} rx={3} fill="#005EB8" />
+                {[0, 1, 2, 3, 4].map((k) => {
+                  const on = clamp(play * 6 - k * 0.6);
+                  return <g key={k}><rect x={cx - 100 + k * 50 - 9} y={cy} width={18} height={14} fill="#E7C063" />
+                    <rect x={cx - 100 + k * 50 - 14} y={cy - 4} width={28} height={22} rx={6} fill="#7CC4FF" opacity={0.7 * on} /></g>;
+                })}
+                {[0, 1, 2].map((k) => { const u = ((t2 * 1.4 + k * 33) % 100) / 100; return <g key={k} opacity={clamp(play * 3 - 1.5)}>
+                  <circle cx={cx - pw / 2 + u * pw} cy={cy + 44} r={7} fill="#FF9F43" /><circle cx={cx + pw / 2 - u * pw} cy={cy + 30} r={7} fill="#B38CFF" /></g>; })}
+              </g>;
+            })()}
             {/* a tiny chalk chart playing in the reel */}
-            {r.art !== "board" && r.art !== "touch" && r.art !== "server" && <>
+            {r.art !== "board" && r.art !== "touch" && r.art !== "server" && r.art !== "usb" && <>
             <line x1={x0 + 10} y1={cardTop + 330} x2={x0 + w - 150} y2={cardTop + 330} stroke="#EEF0F2" strokeWidth={3} strokeLinecap="round" opacity={0.85} />
             {/* reel.bars [{label, value, h (px, max ~170), code: "high" | "low"}] (default: the study-reel chart) */}
             {(r.bars || [{ label: "TEST", value: "56%", h: 170, code: "high" }, { label: "REREAD", value: "42%", h: 128, code: "low" }]).map((bb: any, k: number) => {
@@ -396,7 +422,7 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
               </g>;
             })}
             </>}
-            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={r.art === "board" || r.art === "touch" || r.art === "server" || play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
+            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={r.art === "board" || r.art === "touch" || r.art === "server" || r.art === "usb" || play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
             {/* the action rail on the right, from about 40% down, caption bottom-left */}
             {[0, 1, 2].map((k) => <circle key={k} cx={w / 2 - 58} cy={cardTop + cardH1 * 0.42 + k * 58} r={17} fill="none" stroke="#D9DEEA" strokeWidth={3} opacity={0.8} />)}
           </g>
