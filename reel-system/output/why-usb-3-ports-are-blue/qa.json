@@ -2,17 +2,22 @@
   "rounds": [
     {
       "round": 1,
-      "at": "2026-12-13T22:06:02.973Z",
-      "result": "FAIL",
-      "fails": [
-        "visual change before 0.5 s: first change after frame 0 is at 0.70 s"
-      ],
+      "at": "2026-12-13T22:30:36.125Z",
+      "result": "PASS (visual review pending)",
+      "fails": [],
       "fixed": ""
     },
     {
       "round": 2,
       "at": "2026-12-13T22:06:51.900Z",
       "result": "PASS (visual review pending)",
+      "fails": [],
+      "fixed": ""
+    },
+    {
+      "round": 3,
+      "at": "2026-12-13T22:31:36.885Z",
+      "result": "PASS",
       "fails": [],
       "fixed": ""
     }
@@ -417,7 +422,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 547367,
+      "stage": 547292,
       "ig": 0,
       "sd": 74.4
     },
@@ -427,7 +432,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 537755,
+      "stage": 537683,
       "ig": 0,
       "sd": 77.3
     },
@@ -437,80 +442,80 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 534474,
+      "stage": 533723,
       "ig": 0,
       "sd": 73.6
     },
     "10_t4.53_shot-s3-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (1305)"
+        "bright pixels in the right IG column (1306)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 156701,
-      "ig": 1305,
-      "sd": 56.5
+      "stage": 155879,
+      "ig": 1306,
+      "sd": 56.4
     },
     "11_t5.53_beat-s3.1-port.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (1425)"
+        "bright pixels in the right IG column (1417)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 155598,
-      "ig": 1425,
-      "sd": 56.3
+      "stage": 154860,
+      "ig": 1417,
+      "sd": 56.2
     },
     "12_t6.07_beat-s3.2-springs.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (1482)"
+        "bright pixels in the right IG column (1485)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 164476,
-      "ig": 1482,
-      "sd": 56.2
+      "stage": 163677,
+      "ig": 1485,
+      "sd": 56.1
     },
     "13_t6.83_beat-s3.3-vbus.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (1156)"
+        "bright pixels in the right IG column (1152)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 16,
-      "stage": 171257,
-      "ig": 1156,
+      "edge": 17,
+      "stage": 170996,
+      "ig": 1152,
       "sd": 55.8
     },
     "14_t7.47_beat-s3.4-gnd.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (1119)"
+        "bright pixels in the right IG column (1121)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 5,
-      "stage": 204886,
-      "ig": 1119,
+      "edge": 1,
+      "stage": 204938,
+      "ig": 1121,
       "sd": 58
     },
     "15_t8.30_beat-s3.5-data.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (873)"
+        "bright pixels in the right IG column (884)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 198651,
-      "ig": 873,
+      "stage": 199153,
+      "ig": 884,
       "sd": 55.8
     },
     "16_t9.17_shot-s4-studio.png": {
@@ -519,8 +524,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 51623,
-      "ig": 102,
+      "stage": 51470,
+      "ig": 105,
       "sd": 44.1
     },
     "17_t9.93_beat-s4.1-turns.png": {
@@ -529,8 +534,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 51648,
-      "ig": 104,
+      "stage": 51392,
+      "ig": 105,
       "sd": 44.4
     },
     "18_t10.90_beat-s4.2-land.png": {
@@ -539,8 +544,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 52102,
-      "ig": 112,
+      "stage": 52016,
+      "ig": 109,
       "sd": 45.3
     },
     "19_t11.93_shot-s5-studio.png": {
@@ -549,7 +554,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 52729,
+      "stage": 52666,
       "ig": 105,
       "sd": 43.8
     },
@@ -559,9 +564,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 54266,
-      "ig": 116,
-      "sd": 45.8
+      "stage": 55520,
+      "ig": 114,
+      "sd": 45.9
     },
     "21_t14.20_beat-s5.1-land.png": {
       "level": "PASS",
@@ -569,32 +574,32 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 51070,
+      "stage": 55161,
       "ig": 0,
-      "sd": 44.7
+      "sd": 45
     },
     "22_t14.93_shot-s6-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (305)"
+        "bright pixels in the right IG column (301)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 166385,
-      "ig": 305,
+      "stage": 165892,
+      "ig": 301,
       "sd": 55.9
     },
     "23_t15.70_beat-s6.1-adds.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (332)"
+        "bright pixels in the right IG column (329)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 140581,
-      "ig": 332,
+      "stage": 140595,
+      "ig": 329,
       "sd": 55.4
     },
     "24_t16.83_beat-s6.2-row.png": {
@@ -605,7 +610,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 166690,
+      "stage": 166907,
       "ig": 347,
       "sd": 56.5
     },
@@ -615,7 +620,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 103049,
+      "stage": 102958,
       "ig": 0,
       "sd": 50
     },
@@ -625,8 +630,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 47960,
-      "ig": 104,
+      "stage": 47839,
+      "ig": 105,
       "sd": 43.9
     },
     "27_t18.60_beat-s7.1-pairs.png": {
@@ -635,7 +640,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 47865,
+      "stage": 47796,
       "ig": 104,
       "sd": 44.6
     },
@@ -645,8 +650,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 55898,
-      "ig": 106,
+      "stage": 55821,
+      "ig": 103,
       "sd": 45.7
     },
     "29_t21.20_beat-s7.3-rx.png": {
@@ -655,7 +660,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 61604,
+      "stage": 61585,
       "ig": 105,
       "sd": 46.2
     },
@@ -667,8 +672,8 @@
       "top": 0,
       "bottom": 0,
       "edge": 89,
-      "stage": 62262,
-      "ig": 94,
+      "stage": 62237,
+      "ig": 92,
       "sd": 45.1
     },
     "31_t22.97_shot-s8-studio.png": {
@@ -677,9 +682,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 220338,
+      "stage": 220317,
       "ig": 0,
-      "sd": 59.4
+      "sd": 59.3
     },
     "32_t23.43_beat-s8.0-pin7.png": {
       "level": "PASS",
@@ -687,145 +692,145 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 143181,
+      "stage": 143002,
       "ig": 0,
-      "sd": 51.2
+      "sd": 51.1
     },
     "33_t24.27_beat-s8.1-cable.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (87): possible cut-off",
-        "bright pixels in the right IG column (2137)"
+        "bright pixels at the left/right edge (78): possible cut-off",
+        "bright pixels in the right IG column (2130)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 87,
-      "stage": 331250,
-      "ig": 2137,
+      "edge": 78,
+      "stage": 331236,
+      "ig": 2130,
       "sd": 79.2
     },
     "34_t25.03_beat-s8.2-foil.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (98): possible cut-off",
-        "bright pixels in the right IG column (3000)"
+        "bright pixels at the left/right edge (103): possible cut-off",
+        "bright pixels in the right IG column (3063)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 98,
-      "stage": 342143,
-      "ig": 3000,
+      "edge": 103,
+      "stage": 341467,
+      "ig": 3063,
       "sd": 79.2
     },
     "35_t25.87_shot-s9-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (636)"
+        "bright pixels in the right IG column (642)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 25,
-      "stage": 180946,
-      "ig": 636,
+      "edge": 32,
+      "stage": 180493,
+      "ig": 642,
       "sd": 62.9
     },
     "36_t26.57_beat-s9.1-gb.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (637)"
+        "bright pixels in the right IG column (660)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 29,
-      "stage": 198417,
-      "ig": 637,
+      "edge": 31,
+      "stage": 198536,
+      "ig": 660,
       "sd": 65.5
     },
     "37_t27.17_beat-s9.2-second.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (588)"
+        "bright pixels in the right IG column (614)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 22,
-      "stage": 198617,
-      "ig": 588,
+      "edge": 34,
+      "stage": 198906,
+      "ig": 614,
       "sd": 64.9
     },
     "38_t28.10_beat-s9.3-ten.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (121): possible cut-off",
-        "bright pixels in the right IG column (636)"
+        "bright pixels at the left/right edge (105): possible cut-off",
+        "bright pixels in the right IG column (640)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 121,
-      "stage": 200255,
-      "ig": 636,
-      "sd": 63.6
+      "edge": 105,
+      "stage": 200532,
+      "ig": 640,
+      "sd": 63.7
     },
     "39_t29.33_shot-s10-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (459)"
+        "bright pixels in the right IG column (458)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 163418,
-      "ig": 459,
-      "sd": 55.6
+      "stage": 163365,
+      "ig": 458,
+      "sd": 55.5
     },
     "40_t30.23_beat-s10.1-touch.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (408)"
+        "bright pixels in the right IG column (414)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 164616,
-      "ig": 408,
+      "stage": 164487,
+      "ig": 414,
       "sd": 55.1
     },
     "41_t31.60_beat-s10.2-land.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (407)"
+        "bright pixels in the right IG column (420)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 169367,
-      "ig": 407,
+      "stage": 169502,
+      "ig": 420,
       "sd": 55.8
     },
     "42_t32.40_shot-s11-studio.png": {
       "level": "WARN",
       "issues": [
         "bright pixels at the left/right edge (312): possible cut-off",
-        "bright pixels in the right IG column (1632)"
+        "bright pixels in the right IG column (1631)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 312,
-      "stage": 357184,
-      "ig": 1632,
+      "stage": 357205,
+      "ig": 1631,
       "sd": 68.5
     },
     "43_t33.27_beat-s11.1-swatch.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (204): possible cut-off",
-        "bright pixels in the right IG column (2148)"
+        "bright pixels at the left/right edge (201): possible cut-off",
+        "bright pixels in the right IG column (2170)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 204,
-      "stage": 166659,
-      "ig": 2148,
+      "edge": 201,
+      "stage": 166545,
+      "ig": 2170,
       "sd": 56.9
     },
     "44_t34.03_beat-s11.2-c.png": {
@@ -844,41 +849,41 @@
     "45_t35.10_beat-s11.3-page.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (114): possible cut-off",
-        "bright pixels in the right IG column (9891)"
+        "bright pixels at the left/right edge (115): possible cut-off",
+        "bright pixels in the right IG column (9884)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 114,
-      "stage": 374965,
-      "ig": 9891,
-      "sd": 89.8
+      "edge": 115,
+      "stage": 376029,
+      "ig": 9884,
+      "sd": 89.9
     },
     "46_t35.77_beat-s11.4-hi.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (113): possible cut-off",
-        "bright pixels in the right IG column (10299)"
+        "bright pixels at the left/right edge (107): possible cut-off",
+        "bright pixels in the right IG column (10289)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 113,
-      "stage": 378317,
-      "ig": 10299,
-      "sd": 90.4
+      "edge": 107,
+      "stage": 379538,
+      "ig": 10289,
+      "sd": 90.5
     },
     "47_t36.77_beat-s11.5-info.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (3999): possible cut-off",
-        "bright pixels in the right IG column (1301)"
+        "bright pixels at the left/right edge (4006): possible cut-off",
+        "bright pixels in the right IG column (1270)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 3999,
-      "stage": 426936,
-      "ig": 1301,
-      "sd": 89
+      "edge": 4006,
+      "stage": 426962,
+      "ig": 1270,
+      "sd": 89.1
     },
     "48_t37.50_shot-s12-studio.png": {
       "level": "WARN",
@@ -888,33 +893,33 @@
       "top": 0,
       "bottom": 0,
       "edge": 250,
-      "stage": 303676,
+      "stage": 303609,
       "ig": 0,
       "sd": 64.8
     },
     "49_t38.10_beat-s12.1-red.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (241): possible cut-off"
+        "bright pixels at the left/right edge (240): possible cut-off"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 241,
-      "stage": 305175,
+      "edge": 240,
+      "stage": 305098,
       "ig": 0,
       "sd": 65.3
     },
     "50_t39.03_beat-s12.2-land.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (247): possible cut-off"
+        "bright pixels at the left/right edge (239): possible cut-off"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 247,
-      "stage": 310248,
+      "edge": 239,
+      "stage": 310111,
       "ig": 0,
-      "sd": 66
+      "sd": 65.9
     },
     "51_t40.40_beat-s12.3-phone.png": {
       "level": "PASS",
@@ -922,19 +927,19 @@
       "top": 0,
       "bottom": 0,
       "edge": 50,
-      "stage": 189139,
+      "stage": 189106,
       "ig": 0,
       "sd": 54.6
     },
     "52_t41.00_beat-s12.4-led.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (128): possible cut-off"
+        "bright pixels at the left/right edge (125): possible cut-off"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 128,
-      "stage": 190028,
+      "edge": 125,
+      "stage": 190008,
       "ig": 0,
       "sd": 54
     },
@@ -944,7 +949,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 169452,
+      "stage": 169447,
       "ig": 0,
       "sd": 64.9
     },
@@ -954,7 +959,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 5487,
+      "stage": 5480,
       "ig": 0,
       "sd": 37.9
     },
@@ -964,7 +969,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 20514,
+      "stage": 20512,
       "ig": 0,
       "sd": 41.1
     },
@@ -974,60 +979,60 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 21427,
+      "stage": 21392,
       "ig": 0,
       "sd": 40.8
     },
     "57_t45.33_shot-s14-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (388): possible cut-off",
-        "bright pixels in the right IG column (259)"
+        "bright pixels at the left/right edge (379): possible cut-off",
+        "bright pixels in the right IG column (261)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 388,
-      "stage": 306858,
-      "ig": 259,
+      "edge": 379,
+      "stage": 306857,
+      "ig": 261,
       "sd": 65.6
     },
     "58_t45.67_beat-s14.0-land.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (225): possible cut-off",
-        "bright pixels in the right IG column (278)"
+        "bright pixels at the left/right edge (218): possible cut-off",
+        "bright pixels in the right IG column (289)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 225,
-      "stage": 309972,
-      "ig": 278,
+      "edge": 218,
+      "stage": 310002,
+      "ig": 289,
       "sd": 65.5
     },
     "59_t46.67_beat-s14.1-land.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (228): possible cut-off",
-        "bright pixels in the right IG column (222)"
+        "bright pixels at the left/right edge (231): possible cut-off",
+        "bright pixels in the right IG column (203)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 228,
-      "stage": 304881,
-      "ig": 222,
+      "edge": 231,
+      "stage": 304883,
+      "ig": 203,
       "sd": 64.9
     },
     "60_t47.30_last.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (208): possible cut-off",
-        "bright pixels in the right IG column (177)"
+        "bright pixels at the left/right edge (205): possible cut-off",
+        "bright pixels in the right IG column (178)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 208,
-      "stage": 285967,
-      "ig": 177,
+      "edge": 205,
+      "stage": 285981,
+      "ig": 178,
       "sd": 63.7
     }
   },
