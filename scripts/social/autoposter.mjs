@@ -578,6 +578,53 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
   return out;
 }
 
+// Post pattern (config.platforms.<p>.pattern = { cycle: ["story","timing",...,"ai"], why }): the owner, 2026-12-13,
+// Instagram: "for every 1 Jake story (or any other successful story) is 1 timing and every 6 posts is a experiment ai
+// one". The day's posts follow the cycle in order (12 a day = one cycle: 5 stories, 5 timing challenges, 2 AI reels).
+// Each role takes the owner's queue first (queued_ads in order, repeats on their dates), then the best-scoring ad of
+// that kind this account hasn't had. A role with nothing left gives its slot to the other kind (AI -> whichever of
+// story/timing is behind today; timing <-> story), and the plan says so.
+const TIMING_RE = /0 ms|timing challenge|pause (it )?(right )?before/i;
+function patternKind(a, storyFmts) {
+  if (a.ai_reel_test) return "ai";
+  if (TIMING_RE.test(a.format_why || "")) return "timing";
+  if (storyFmts.has(a.format)) return "story";
+  return "other";
+}
+function patternPicks(log, ads, platform, n, taken, queued, already, allAds, info) {
+  const pc = log.config.platforms[platform] || {};
+  const cycle = pc.pattern.cycle;
+  const storyFmts = new Set(pc.lineup?.story_formats || ["story-series"]);
+  const kindOf = (a) => patternKind(a, storyFmts);
+  const counts = { story: 0, timing: 0, ai: 0 };
+  for (const p of already) { const a = allAds.find((x) => x.id === p.video); if (a) counts[kindOf(a)] = (counts[kindOf(a)] || 0) + 1; }
+  const fams = new Set(already.map((p) => allAds.find((x) => x.id === p.video)?.family).filter(Boolean));
+  const used = new Set(taken);
+  const score = (a) => info[a.id]?.score ?? 0;
+  const ok = (a) => a && !used.has(a.id) && !fams.has(a.family);
+  const pick = (kind) => {
+    for (const q of queued) {
+      const a = ads.find((x) => x.id === q.ad);
+      if (ok(a) && kindOf(a) === kind) return { ad: a, bucket: "queued", pool: `${kind} (queued) ${q.why || ""}`.trim() };
+    }
+    const a = ads.filter((x) => x.eligible && ok(x) && kindOf(x) === kind).sort((x, y) => score(y) - score(x))[0];
+    return a ? { ad: a, bucket: kind === "ai" ? "experiment" : kind === "story" ? "story" : "top", pool: `${kind} (best not yet on ${platform})` } : null;
+  };
+  const out = [], notes = [];
+  for (let i = 0; out.length < n && i < n + cycle.length; i++) {
+    const role = cycle[(already.length + out.length) % cycle.length];
+    const order = role === "ai" ? ["ai", counts.story <= counts.timing ? "story" : "timing", counts.story <= counts.timing ? "timing" : "story"]
+      : role === "story" ? ["story", "timing"] : ["timing", "story"];
+    let got = null, k = null;
+    for (k of order) if ((got = pick(k))) break;
+    if (!got) { notes.push(`${role}: nothing left of any kind`); break; }
+    if (k !== role) notes.push(`${role} slot -> ${k} (no ${role} ad left)`);
+    out.push({ ...got, pattern_role: role });
+    used.add(got.ad.id); fams.add(got.ad.family); counts[k]++;
+  }
+  return { picks: out, notes };
+}
+
 // Daily lineup (config.planner_mix.lineup; the owner, 2026-12-06: "post every variation of ads during the day: one can
 // be the story, more experimental ads you think will do well"). Each platform's day is a set of roles instead of
 // random draws, so every day covers a proven ad, a story and an experiment, with no format twice where avoidable:
@@ -863,7 +910,11 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     const notRepeat = repeatFilter(log, platform, allAds);
     const adsHere = (avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads).filter((a) => notRepeat(a) || repeatIds.has(a.id))
       .filter((a) => !heldOn(a, platform) && onlyOk(pc, a));
-    const picks = useMix
+    const pat = pc.pattern?.cycle?.length && !breakoutsOnly && !args.ad
+      ? patternPicks(log, adsHere, platform, need, taken, queued, already, allAds, Object.fromEntries((ranking?.tested || []).map((r) => [r.ad, r])))
+      : null;
+    if (pat?.notes.length) results.push({ platform, pattern: pat.notes.join("; ") });
+    const picks = pat ? pat.picks : useMix
       ? chooseMix(log, adsHere, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued,
         alreadyCount: already.length, alreadyFormats: already.map((p) => allAds.find((a) => a.id === p.video)?.format).filter(Boolean) })
       : chooseVideos(log, adsHere, platform, need, rand, taken).map((ad) => ({ ad, bucket: null, pool: null }));

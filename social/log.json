@@ -225,7 +225,25 @@
      "02:02",
      "02:38"
     ],
-    "default_slots_why": "owner 2026-12-13 ~1:40 pm ET: \"Why hasn't Instagram had an upload in about 11 hours?\" The old slots ran 15:07 ET to 02:38 ET (built for 24 a day), so at 12 a day nothing went out between 2:38 am and 3:07 pm. Now 13 slots 07:13-23:08 ET, about 75-85 min apart, odd minutes."
+    "default_slots_why": "owner 2026-12-13 ~1:40 pm ET: \"Why hasn't Instagram had an upload in about 11 hours?\" The old slots ran 15:07 ET to 02:38 ET (built for 24 a day), so at 12 a day nothing went out between 2:38 am and 3:07 pm. Now 13 slots 07:13-23:08 ET, about 75-85 min apart, odd minutes.",
+    "pattern": {
+     "cycle": [
+      "story",
+      "timing",
+      "story",
+      "timing",
+      "story",
+      "ai",
+      "timing",
+      "story",
+      "timing",
+      "story",
+      "timing",
+      "ai"
+     ],
+     "since": "2026-12-13",
+     "why": "owner 2026-12-13 ~5:30 pm ET: \"Remember instagram = for every 1 Jake story (or any other successful story) is 1 timing and every 6 posts is a experiment ai one\". 12 a day = 5 stories, 5 timing challenges, 2 AI reels (ai_reel_test), alternating story/timing, an AI reel every 6th post."
+    }
    },
    "youtube": {
     "enabled": true,
@@ -2017,7 +2035,8 @@
      "instagram"
     ],
     "queue_after": "2026-12-15",
-    "why": "owner 2026-12-13: AI videos spread out at irregular times; held out of the queue so it doesn't post right after the one-chip reel (which takes the next open Instagram slot)"
+    "why": "owner 2026-12-13: AI videos spread out at irregular times; held out of the queue so it doesn't post right after the one-chip reel (which takes the next open Instagram slot)",
+    "superseded": "2026-12-13: covered by config.platforms.instagram.pattern (an AI reel every 6th post)"
    }
   ]
  },
@@ -40939,6 +40958,14 @@
    "kind": "owner",
    "decision": "notes-to-lesson-in-minutes (new Unspool product ad) posted on Instagram today at 6:07 pm ET (took the 6:36 pm slot of rage-thanksgiving-essay, which went back in the queue); repeats on Instagram Mon Dec 15 12:34, Wed Dec 17 16:26, Sat Dec 19 09:56 ET (config.queued_ads[].repeat). The no-reposts rule still holds for every other ad.",
    "why": "owner 2026-12-13: \"Ok post that at one point today and keep it circulation throughout the week just in case low numbers because of the time and day\""
+  },
+  {
+   "at": "2026-12-13T22:31:38Z",
+   "kind": "owner",
+   "decision": "Instagram post pattern: story, timing, story, timing, story, AI reel, repeating (12 a day = 5 stories, 5 timing challenges, 2 AI reels); a role with nothing left gives its slot to the other kind",
+   "why": "owner 2026-12-13: \"Remember instagram = for every 1 Jake story (or any other successful story) is 1 timing and every 6 posts is a experiment ai one\"",
+   "needs_owner": true,
+   "note": "only 4 timing challenges are left that Instagram has not had (calc-slide, sticky-note, book-stack, bottle-flip): they all go on Dec 14, so from Dec 15 timing slots fall back to stories until new timing videos are made. The Jake story (The Text) has run through Part 8; a Part 9 is needed for more."
   }
  ],
  "breakouts": [
