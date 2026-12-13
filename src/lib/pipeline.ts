@@ -1231,6 +1231,17 @@ async function reuseEarlierTopic(documentId: string, doc: FundableDoc, ent: Awai
  * Fill this (claimed, generating) reel from its topic family, when another member already made it: copy its script and
  * files and save it as ready. False when it isn't part of a family, no member has it yet, or the copy didn't work.
  */
+/** Reel 1's spoken lines (beats, then quiz and outro, as voiced), once it's ready; null otherwise. Never throws. */
+async function spokenLinesOfReelOne(documentId: string): Promise<string[] | null> {
+  try {
+    const { data } = await adminClient().from("reels").select("script_json,status").eq("document_id", documentId).eq("index", 1).maybeSingle<{ script_json: ReelScript | null; status: string }>();
+    if (data?.status !== "ready" || !data.script_json?.beats?.length) return null;
+    return buildSegments(data.script_json).map((s) => s.speech).filter((l) => l.trim());
+  } catch {
+    return null;
+  }
+}
+
 async function copyFamilyReel(
   reel: ReelRow,
   doc: Pick<DocumentRow, "id" | "long_reels" | "watermark">,
@@ -1492,6 +1503,8 @@ async function runReel(reelId: string, opts: ReelRun) {
     }
     const ahead = draft && fits ? await draft.result : null;
     const used = ahead && "script" in ahead ? ahead : null;
+    // Pipeline flag reel_two_sees_reel_one: reel 2's writer reads what reel 1 (ready) says, so it doesn't reteach it.
+    const reelOneLines = !used && !edit && reel.index === 2 && flags.reel_two_sees_reel_one === true ? await spokenLinesOfReelOne(reel.document_id) : null;
     // Reel 1 is the one being waited on: always the standard length (long reels start from reel 2), so it's quick.
     const wf = writerFlags(flags);
     const script: ReelScript = used
@@ -1505,7 +1518,8 @@ async function runReel(reelId: string, opts: ReelRun) {
           edit,
           quick,
           ...wf,
-          report: callTiming(doc.id, "call_write", { reelId, note: `reel=${reel.index}${edit ? " edit" : ""}${writerNote(wf)}` }),
+          ...(reelOneLines?.length ? { reelOneLines } : {}),
+          report: callTiming(doc.id, "call_write", { reelId, note: `reel=${reel.index}${edit ? " edit" : ""}${writerNote(wf)}${reelOneLines?.length ? " saw_r1=1" : ""}` }),
         });
     if (firstReel) {
       // Unused: which fields no longer fit the saved plan (names only), or the draft's write failed.

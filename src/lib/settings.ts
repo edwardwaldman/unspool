@@ -237,6 +237,13 @@ export type PipelineFlags = {
    * Timing rows: call_write notes carry "lf=1". Default off (the caption text changes).
    */
   reel_one_lean_fields?: boolean;
+  /**
+   * Reel 2's writer is shown everything reel 1 (already made) says, line by line, and told not to teach it again. With
+   * one_shot_reel_one, reel 1's writer picks its own part of the text and the plan only knows that part by a one-line
+   * section note, so reel 2 sometimes retaught reel 1 (Dec 13 audit). Reel 2 only, never an edit, and only when reel 1
+   * is ready. A prompt change to reel 2: the owner's blind A/B decides. Timing notes say saw_r1=1. Default off.
+   */
+  reel_two_sees_reel_one?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

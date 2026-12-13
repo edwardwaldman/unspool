@@ -1144,6 +1144,11 @@ export async function writeReelScript(input: {
    * made around them while reel 1 is still being written. A reply whose header then changes (a retry) fails the call.
    */
   oneShot?: { onHeader: (h: OneShotHeader) => void };
+  /**
+   * Pipeline flag reel_two_sees_reel_one (reel 2 only, not an edit): reel 1's spoken lines, in order, so this reel
+   * doesn't teach them again.
+   */
+  reelOneLines?: string[];
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
 }): Promise<ReelScript> {
@@ -1177,10 +1182,14 @@ Write reel ${index}${partial ? "" : ` of ${plan.reels.length}`}: "${reel.title}"
 Planned hook: ${reel.hook}
 Covers: ${reel.section}
 ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}`;
+  const seen = index === 2 && !input.edit && input.reelOneLines?.length ? input.reelOneLines : null;
+  const reelOneBrief = seen
+    ? `\nReel 1 is already made and the viewer has just watched it. Everything it says, in order:\n${seen.map((l, i) => `${i + 1}. ${l.replace(/\s+/g, " ").trim()}`).join("\n")}\nNever teach any of that again in this reel: start from what reel 1 didn't cover and build on it.\n`
+    : "";
   const prompt = `${inLanguage}
 
 ${planBrief}
-${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
+${reelOneBrief}${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
 
 ${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
 
