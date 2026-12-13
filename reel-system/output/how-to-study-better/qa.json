@@ -27,6 +27,15 @@
         "hook payload word by 1.2 s: \"low\" at 1.25 s"
       ],
       "fixed": "Owner feedback on the remake ('Make the unspooo thing a bit linger'): 1.8 s hold inserted between sentences after 'quizzes.' (no new take), quiz answer tapped inside the hold with a soft click and a slow push-in to read the card (28.47 s); phone notes fade out before the reel fades in"
+    },
+    {
+      "round": 4,
+      "at": "2026-12-13T02:49:13.463Z",
+      "result": "FAIL",
+      "fails": [
+        "hook payload word by 1.2 s: \"low\" at 1.25 s"
+      ],
+      "fixed": "Quiet captions clear 0.4 s into a pause over 1 s, so 'then quizzes.' no longer covers the quiz card during the hold (round 3 stills 40-41); slow push-in centred on the quiz card"
     }
   ],
   "stills": [
@@ -515,7 +524,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 17585,
+      "stage": 17570,
       "ig": 80,
       "sd": 27.2
     },
@@ -525,7 +534,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 13551,
+      "stage": 13549,
       "ig": 32,
       "sd": 25.1
     },
@@ -535,7 +544,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15897,
+      "stage": 15884,
       "ig": 32,
       "sd": 25.8
     },
@@ -545,7 +554,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 20747,
+      "stage": 20732,
       "ig": 32,
       "sd": 26.6
     },
@@ -555,7 +564,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 16179,
+      "stage": 16176,
       "ig": 32,
       "sd": 25.3
     },
@@ -575,7 +584,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15591,
+      "stage": 15572,
       "ig": 0,
       "sd": 27
     },
@@ -585,7 +594,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15628,
+      "stage": 15654,
       "ig": 0,
       "sd": 26.9
     },
@@ -595,7 +604,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 16609,
+      "stage": 16636,
       "ig": 0,
       "sd": 27.1
     },
@@ -605,7 +614,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 18527,
+      "stage": 18552,
       "ig": 0,
       "sd": 27.5
     },
@@ -615,7 +624,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 14807,
+      "stage": 14809,
       "ig": 0,
       "sd": 25.9
     },
@@ -699,7 +708,7 @@
       "top": 19328,
       "bottom": 0,
       "edge": 0,
-      "stage": 23148,
+      "stage": 23143,
       "ig": 0,
       "sd": 41.1,
       "photo": true
@@ -712,22 +721,22 @@
       "top": 19421,
       "bottom": 0,
       "edge": 0,
-      "stage": 26676,
+      "stage": 23963,
       "ig": 0,
-      "sd": 40.6,
+      "sd": 39.7,
       "photo": true
     },
     "41_t25.73_beat-s3.5-cam10001940134.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 868, bottom 0, edge 0, ig 0); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 863, bottom 0, edge 0, ig 0); text checked by eye"
       ],
-      "top": 868,
+      "top": 863,
       "bottom": 0,
       "edge": 0,
-      "stage": 25183,
+      "stage": 23009,
       "ig": 0,
-      "sd": 35.2,
+      "sd": 34.2,
       "photo": true
     },
     "42_t26.67_beat-s3.6-focushl.png": {
