@@ -70,7 +70,17 @@ const TIERS = ["free", "plus", "pro", "ultra"] as const;
 const card = "rounded-[20px] border border-line bg-surface p-5";
 type PaywallCount = { asks: number; people: number; tapped: number };
 /** A subscriber's next payment, read live from Stripe (api/owner): when, how much, and whether it cancels instead. */
-type NextCharge = { at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean };
+type NextCharge = { at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean; started?: string | null; canceledAt?: string | null };
+
+/** How long after signing up someone pressed cancel: "12 min", "3h 5m", "2 days". */
+const cancelledAfter = (n: NextCharge) => {
+  if (!n.started || !n.canceledAt) return "";
+  const m = Math.max(0, Math.round((Date.parse(n.canceledAt) - Date.parse(n.started)) / 60000));
+  if (m < 60) return `${m} min`;
+  if (m < 1440) return `${Math.floor(m / 60)}h${m % 60 ? ` ${m % 60}m` : ""}`;
+  const d = Math.round(m / 1440);
+  return `${d} day${d === 1 ? "" : "s"}`;
+};
 const money = (cents: number | null, currency: string) => (cents == null ? "" : new Intl.NumberFormat(undefined, { style: "currency", currency: currency.toUpperCase() }).format(cents / 100));
 /** "in 21h", "in 3d", "overdue". */
 const until = (iso: string | null) => {
@@ -1998,7 +2008,7 @@ function PremiumCard({ data }: { data: Data }) {
               {p.next?.at && (
                 <div className={`mt-0.5 text-[12.5px] ${p.next.cancels ? "text-coral" : "text-muted"}`}>
                   {p.next.cancels
-                    ? `Cancelled: ends ${ago(p.next.at)}, no more charges`
+                    ? `Cancelled${cancelledAfter(p.next) ? ` ${cancelledAfter(p.next)} after signing up (${ago(p.next.canceledAt ?? null)})` : ""}: ends ${ago(p.next.at)}, no more charges`
                     : `${p.next.trial ? "Trial ends, first charge" : "Next payment"} ${money(p.next.cents, p.next.currency)} ${ago(p.next.at)} (${until(p.next.at)})`}
                 </div>
               )}

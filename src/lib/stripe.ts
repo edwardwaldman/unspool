@@ -71,13 +71,16 @@ function periodEnd(sub: Stripe.Subscription): string | null {
  * the trial while trialing, else the end of the period), how much, and whether it is set to cancel instead. Null when
  * the subscription can't be read.
  */
-export async function nextCharge(subscriptionId: string): Promise<{ at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean } | null> {
+export async function nextCharge(subscriptionId: string): Promise<{ at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean; started: string | null; canceledAt: string | null } | null> {
   try {
     const sub = await getStripe().subscriptions.retrieve(subscriptionId);
     const trial = sub.status === "trialing";
     const at = trial && sub.trial_end ? new Date(sub.trial_end * 1000).toISOString() : periodEnd(sub);
     const cents = sub.items.data.reduce((n, i) => n + (i.price.unit_amount ?? 0) * (i.quantity ?? 1), 0);
-    return { at, cents: cents || null, currency: sub.currency ?? "usd", cancels: Boolean(sub.cancel_at_period_end || sub.cancel_at), trial };
+    return { at, cents: cents || null, currency: sub.currency ?? "usd", cancels: Boolean(sub.cancel_at_period_end || sub.cancel_at), trial,
+      // When they signed up and when they pressed cancel, so the owner panel can say how soon they cancelled.
+      started: sub.start_date ? new Date(sub.start_date * 1000).toISOString() : null,
+      canceledAt: sub.canceled_at ? new Date(sub.canceled_at * 1000).toISOString() : null };
   } catch {
     return null;
   }
