@@ -8,6 +8,8 @@ import { PcWorld, PkgWorld, MacroWorld } from "../lib/studio/world";
 import { DeskWorld, LibraryWorld, HallwayWorld, TableWorld } from "../lib/studio/school";
 import { Stage3D, LaptopOnFloor, Cam } from "../lib/studio/three";
 import { BoardWorld3D, PkgWorld3D, RamWorld3D } from "../lib/studio/iso";
+import { Journey } from "../lib/studio/journey";
+import { useCurrentFrame } from "remotion";
 
 // Studio: extremely realistic animated products on pure black (rules/visuals.md "Real products and real logos", owner
 // 2026-12-13: "extremely realistic animated not photos"). One scene type, several setups; every real thing is drawn and
@@ -33,6 +35,7 @@ const Defs = () => (
 );
 
 export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
+  const abs = useCurrentFrame();
   const P = shot.props || {};
   const V = viewAt(shot, beats, f, style);
   const q = params(shot, beats, f);
@@ -61,6 +64,8 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
           over: <>{laps.map((L, i) => L.chip && <ChipBadge key={`b${i}`} L={L} x={L.bx} y={P.badgeY ?? 560} toY={L.by ?? 700} f={f} />)}
             {laps.map((L, i) => <LaptopLabel key={`l${i}`} L={L} mode={mode} x={L.bx} y={L.ly ?? 1250} f={f} />)}</> };
       }
+      // the continuous journey (round 10): one world, one camera on the reel's own clock, shared by every shot that uses it
+      case "journey": return { stage: <Journey P={P} T={abs / 30} f={abs} style={style} /> };
       case "board3d": return { stage: <BoardWorld3D q={q} t={t} cam={cam3()} P={P} /> };
       case "pkg3d": return { stage: <PkgWorld3D q={q} t={t} cam={cam3()} P={P} /> };
       case "ram3d": return { stage: <RamWorld3D q={q} t={t} cam={cam3()} P={P} /> };

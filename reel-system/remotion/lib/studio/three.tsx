@@ -127,7 +127,9 @@ const ScreenFace: React.FC<{ kind: string; L: any; mode: string; p: number; col:
   );
 };
 
-export const Laptop3D: React.FC<{ L: any; mode: string; f: number; t0: number; winAt: number; ghost?: number; open?: number }> = ({ L, mode, f, t0, winAt, ghost, open = 1 }) => {
+// deck (journey): 0 = closed; rising to 1 lifts the keyboard deck off the base and fades it, so the board inside shows.
+// lidOp fades the lid away when the camera goes inside.
+export const Laptop3D: React.FC<{ L: any; mode: string; f: number; t0: number; winAt: number; ghost?: number; open?: number; deck?: number; lidOp?: number }> = ({ L, mode, f, t0, winAt, ghost, open = 1, deck = 0, lidOp = 1 }) => {
   const kind = L.kind || "mac", mac = kind === "mac";
   const g = LAP[mac ? "mac" : "pc"];
   const { W, D, Tb, LH, Tl, lean, metal } = g;
@@ -146,16 +148,18 @@ export const Laptop3D: React.FC<{ L: any; mode: string; f: number; t0: number; w
   return (
     <div style={{ ...P3, left: -W / 2, top: -D / 2, width: W, height: D }}>
       {!ghost && <Shadow x={-30} y={-40} w={W + 60} d={D + 70} blur={26} op={0.85} r={30} />}
-      <Box3D x={0} y={0} w={W} d={D} h={Tb} op={op} top={<Deck kind={kind} id={id} t={f} />}
+      <Box3D x={0} y={0} w={W} d={D} h={Tb} op={op} top={deck > 0.001 ? undefined : <Deck kind={kind} id={id} t={f} />} topBg={deck > 0.001 ? "rgba(0,0,0,0)" : undefined}
         sides={{ s: side(metal[1], metal[3]), e: `linear-gradient(to right, ${metal[2]}, ${metal[3]})`, w: `linear-gradient(to right, ${metal[2]}, ${metal[3]})`, n: metal[3] }}
         front={rgb} />
+      {deck > 0.001 && deck < 0.999 && !ghost && <div style={{ position: "absolute", left: 0, top: 0, width: W, height: D, opacity: 1 - deck * deck,
+        transform: `translateZ(${Tb + 30 * deck}px) translateY(${-(D + 80) * deck * deck * (3 - 2 * deck)}px)` }}><Deck kind={kind} id={id} t={f} /></div>}
       {!mac && !ghost && (
         // the angular hinge bar with the rear vents
         <Box3D x={W * 0.06} y={-34} w={W * 0.88} d={40} h={Tb + 10} op={op} sides={{ s: "#15171A", n: "#0C0D0F", e: "#1F2226", w: "#1F2226" }}
           topBg={`repeating-linear-gradient(90deg, #26292E 0 10px, #0B0C0E 10px 16px)`} />
       )}
-      {!ghost && <div style={{ ...P3, left: 0, top: -LH, width: W, height: LH, transformOrigin: "50% 100%", transform: `translateZ(${mac ? Tb - 2 : Tb + 4}px) rotateX(${lidAngle}deg)` }}>
-        <Box3D x={0} y={0} w={W} d={LH} h={Tl} op={op} top={<ScreenFace kind={kind} L={L} mode={mode} p={p} col={col} f={f} id={id} />}
+      {!ghost && lidOp > 0.01 && <div style={{ ...P3, left: 0, top: -LH, width: W, height: LH, transformOrigin: "50% 100%", transform: `translateZ(${mac ? Tb - 2 : Tb + 4}px) rotateX(${lidAngle}deg)` }}>
+        <Box3D x={0} y={0} w={W} d={LH} h={Tl} op={op * lidOp} top={<ScreenFace kind={kind} L={L} mode={mode} p={p} col={col} f={f} id={id} />}
           sides={{ s: metal[2], n: metal[1], e: metal[2], w: metal[2] }} />
       </div>}
     </div>

@@ -6,7 +6,7 @@ import { resolveShots, FPS } from "../lib/timeline.mjs";
 import { POSES } from "../lib/layout.mjs";
 
 const SCENE_TYPES = ["stat", "curve", "bars", "syllables", "portrait", "timeline", "kinetic", "split", "phone", "cta", "exploded"];
-const CAMERAS = ["punch", "slide-left", "slide-right", "slide-up", "zoom-out", "none", "pan-left", "pan-right", "pan-up", "pan-down", "dolly-in", "dolly-out"];
+const CAMERAS = ["punch", "slide-left", "slide-right", "slide-up", "zoom-out", "none", "pan-left", "pan-right", "pan-up", "pan-down", "dolly-in", "dolly-out", "switch", "join"];
 
 const SCHEMA = {
   type: "object",

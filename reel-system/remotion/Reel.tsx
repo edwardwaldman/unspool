@@ -120,7 +120,8 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
     const end = i + 1 < list.length ? starts[i + 1] : durationInFrames;
     const cont = isCont(i), nextCont = i + 1 < list.length && isCont(i + 1);
     const visFrom = cont ? moveStart(i) : start;
-    const nextSwitch = i + 1 < list.length && list[i + 1].camera === ("switch" as any);
+    // "join": the next shot continues the same picture (the journey's one camera), so this one ends exactly where it starts
+    const nextSwitch = i + 1 < list.length && (list[i + 1].camera === "switch" || list[i + 1].camera === "join");
     const visTo = i + 1 < list.length ? (nextCont ? moveStart(i + 1) + M : nextSwitch ? end : end + 5) : durationInFrames;
     if (frame < visFrom || frame >= visTo) return null;
     // the first shot and camera-move shots start their own clock early, so they are already in motion when seen
@@ -148,7 +149,7 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
       if (camType === "zoom-out") sc *= 1.12 - 0.12 * e;
       // "switch": the hard mode switch (owner reference #4, desk <-> sketch): no fade, a quick 4% settle
       if (camType === "switch") sc *= 1.04 - 0.04 * prog(f, 0, style.switch?.frames ?? 6, easeOut);
-      opacity *= camType === "none" || camType === "switch" ? 1 : Math.min(1, e * 1.6);
+      opacity *= camType === "none" || camType === "switch" || camType === "join" ? 1 : Math.min(1, e * 1.6);
     }
     for (const [k, b] of (s.beats || []).entries()) {
       if (!b.punch) continue;

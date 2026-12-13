@@ -4,6 +4,14 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md, studio journey, camera `join` (owner: "look how they zoom in on the graphics and the detail"; round 9 "look at it again")
+- Round 10 (owner, via the coordinator, comparing the reference at 3 fps): one continuous camera through one world, 3-4 zoom levels deep, landing on the words, detail building in on arrival, the metaphor growing out of the hardware, tiny part callouts.
+  - visuals.md: new section "The journey: one camera, deep zoom".
+  - remotion/lib/studio/journey.tsx (new): the journey world and camera (eased keyframes that land on word times, drift between landings, a "hop" for long flights, level-of-detail crop and an automatic perspective so nothing reaches behind the eye), part callouts, vignette and macro edge blur, logo badges pinned to the laptops.
+  - iso.tsx: BoardContent / PkgContent (the board and the package without their own camera), the metaphors as params of the hardware (tower, lockers, shelves, ring), macro detail (MacroChipTop, MacroSurround, HiLeaf for sharp 20x art). three.tsx: the laptop deck lifts off (`deck`) and the lid fades (`lidOp`).
+  - Reel.tsx / types / shots schema: camera `join` (the next shot continues the same picture: no fade, no settle, no overlap).
+- Round 9 (owner: "look at it again"): 3/4 laptops with thickness, reflections and a dark gunmetal gaming laptop; boards and package at an isometric tilt with raised chips; one pose per line for Spool; no "Illustration" footers, the footnote only names a source (style `footnote.onlyWithSource`, text "Source"); the CTA phone plays a mini reel instead of a blank card.
+
 ## 2026-12-13 - sound.md, visuals.md, mixer, phone screen, style-studio-black.json (owner: "the voice gets cutoff from the beep ... it should say unspool.cc on the phone")
 - Owner on the CTA quiz frame: "the voice gets cutoff from the beep at this frame also it should say unspool.cc on the phone".
   - Cause: the 1.8 s held pause after "quizzes." was cut 0.07 s into the onset of "So,", so a sliver of that word played right before digital silence (a clipped-off syllable), and the answer-tap click followed it.

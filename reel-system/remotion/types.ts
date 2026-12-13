@@ -8,7 +8,7 @@ export type Shot = {
   frame?: number;
   line?: string;
   key?: boolean;
-  camera?: "punch" | "slide-left" | "slide-right" | "slide-up" | "zoom-out" | "none" | "pan-left" | "pan-right" | "pan-up" | "pan-down" | "dolly-in" | "dolly-out" | "switch";
+  camera?: "punch" | "slide-left" | "slide-right" | "slide-up" | "zoom-out" | "none" | "pan-left" | "pan-right" | "pan-up" | "pan-down" | "dolly-in" | "dolly-out" | "switch" | "join";
   overlays?: any[];
   mascot?: boolean;
   focus?: [number, number];

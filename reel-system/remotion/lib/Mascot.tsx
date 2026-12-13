@@ -67,7 +67,7 @@ function poseDef(pose: string, t: number): PoseDef {
     case "yawn": return { ...base, L: { x: 4, y: 34, a: -28, s: 1.05, shape: "open" }, R: { x: 196, y: 34, a: 28, s: 1.05, shape: "open" }, mouth: "yawn", eyes: "closed", brows: 1.2, look: [0, -2], tilt: -3 };
     case "open-palm": return { ...base, R: { x: 200, y: 112, a: 100, s: 1.12, shape: "open" }, look: [6, -4], mouth: "grin" };
     case "arms-wide": return { ...base, L: { x: -20, y: 92, a: -110, s: 1.12, shape: "open" }, R: { x: 206, y: 92, a: 110, s: 1.12, shape: "open" }, mouth: "grin", eyes: "happy", brows: 1 };
-    case "lean": return { ...base, R: { x: 222, y: 84, a: 58, s: 1.08, shape: "point" }, look: [7, -3], mouth: "grin", tilt: 9 };
+    case "lean": return { ...base, R: { x: 186, y: 80, a: 58, s: 1.0, shape: "point" }, look: [7, -3], mouth: "grin", tilt: 6 };
     case "think": return { ...base, R: { x: 120, y: 176, a: -24, s: 1.12, shape: "fist" }, look: [4, -7], mouth: "flat", brows: 1 };
     case "hold": return { ...base, R: { x: 190, y: 132, a: 12, s: 1.12, shape: "fist" }, look: [5, -1], mouth: "grin" };
     case "wave": return { ...base, R: { x: 188, y: 50, a: 10 + 18 * Math.sin(t / 3.2), s: 1.1, shape: "open" }, mouth: "grin" };
