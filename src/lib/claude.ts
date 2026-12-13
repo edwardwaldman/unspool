@@ -787,15 +787,24 @@ if (!LEAN_READY) console.warn("[claude] the lean writer's guide no longer fits S
  */
 function shortReelGuide(guide: string) {
   return guide
-    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 22 words across all beats, count them before you answer (SHORT but rich, never rushed)")
-    .replace("a beat = one or two short spoken sentences (at most 25 words) + one visual", "a beat = ONE short spoken sentence (at most 9 words) + one visual")
+    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~15 seconds when spoken INCLUDING the quiz and outro. Most of it is the lesson: the quiz and outro are quick. HARD LIMIT: at most 28 words across all beats, count them before you answer (SHORT but rich, never rushed)")
+    .replace("a beat = one or two short spoken sentences (at most 25 words) + one visual", "a beat = ONE short spoken sentence (at most 11 words) + one visual")
     .replace("5–8 BODY beats", "exactly 2 BODY beats, never more (only the strongest: every one teaches a concrete thing)")
     .replace("A thin section gets fewer (3 at least)", "A thin section still gets 2")
     .replace("one multiple-choice question (3 options, at most 4)", "one multiple-choice question (exactly 3 options)")
     .replace("(about 14 words at most: the case and the ask in one sentence)", "(at most 6 words: a short, direct ask, no set-up clause)")
     .replace("each option is plain text of at most 8 words", "each option is plain text of 1–3 words")
     .replace("then one short sentence why", "then at most 5 more words why (shown on screen, not read out)")
-    .replace("At most 20 words, only what the document and the plan say", "At most 4 words, only what the document and the plan say");
+    .replace("At most 20 words, only what the document and the plan say", "At most 8 words, only what the document and the plan say")
+    // Owner (Dec 13): the ending names the NEXT big part, so the viewer has to watch it to finish the picture.
+    .replace(
+      'and end with "Keep scrolling.", e.g. "Up next: the poll that got a president wrong by two million votes. Keep scrolling."',
+      'in the form "Next: <the next reel\'s big part, as a promise>", e.g. "Next: why one bad poll fooled a country." Never say "keep scrolling".',
+    )
+    .replace(
+      "- Build to a PAYOFF:",
+      "- Cover ONE main part of the section and nail it; leave the next main part for the next reel (don't summarise it here), so the viewer needs the next reel to complete the picture.\n- Build to a PAYOFF:",
+    );
 }
 
 /**
@@ -804,7 +813,7 @@ function shortReelGuide(guide: string) {
  */
 function firstReelGuide(guide: string) {
   return shortReelGuide(guide)
-    .replace("~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 22 words across all beats", "~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 24 words across all beats (rich in visuals, not in words: 3 short beats, each a striking picture)")
+    .replace("~15 seconds when spoken INCLUDING the quiz and outro. Most of it is the lesson: the quiz and outro are quick. HARD LIMIT: at most 28 words across all beats", "~15 seconds when spoken INCLUDING the quiz and outro. HARD LIMIT: at most 30 words across all beats (rich in visuals, not in words: 3 short beats, each a striking picture)")
     .replace("exactly 2 BODY beats, never more", "exactly 3 BODY beats, never more")
     .replace("A thin section still gets 2", "A thin section still gets 3");
 }
@@ -1208,15 +1217,17 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   if (!input.long) {
     out.quiet_options = true;
     out.answer_only = true;
-    // The writer often ignores the outro's word cap (10 words where 4 were asked): keep it to 5, a clean ending.
+    // The ending names the next big part ("Next: why ATP runs out."), never "keep scrolling"; the writer often runs
+    // over its word cap, so keep it to 8 words with a clean ending.
+    if (out.outro?.say) out.outro = { ...out.outro, say: out.outro.say.replace(/\s*keep scrolling[.!]*\s*$/i, "").trim() };
     const words = (out.outro?.say ?? "").trim().split(/\s+/).filter(Boolean);
-    if (words.length > 5) {
-      const cut = words.slice(0, 5).join(" ").replace(/[,;:\-–—]+$/, "").replace(/\s+(and|or|but|to|the|a|an|of|with|for|in)$/i, "");
+    if (words.length > 8) {
+      const cut = words.slice(0, 8).join(" ").replace(/[,;:\-–—]+$/, "").replace(/\s+(and|or|but|to|the|a|an|of|with|for|in)$/i, "");
       out.outro = { ...out.outro, say: /[.!?]$/.test(cut) ? cut : `${cut}.` };
     }
     // The writer also runs ~40-50% over the lesson's word cap (35 words where 24 were asked, Dec 12): trim the
     // longest beats until the reel fits ~15 s with its quiz. Reel 1 keeps a little more room (it's the free one).
-    out.beats = capBeatWords(out.beats, index === 1 ? 28 : 24);
+    out.beats = capBeatWords(out.beats, index === 1 ? 32 : 30);
   }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
