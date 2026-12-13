@@ -294,6 +294,134 @@
     "use": "reference: classroom desk"
    }
   ],
+  "Isometric 3D product view": [
+   {
+    "title": "ThinkPad X220 CPU cooling system (fan and heatsink assembly)",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=178324803",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "Siarhei Besarab",
+    "use": "reference: a laptop board part seen from above at an angle, parts standing proud of the board"
+   },
+   {
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: copper parts at a 3/4 angle, side faces and shadows"
+   },
+   {
+    "title": "Apple M1 Pro.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
+    "license": "CC0",
+    "author": "Henriok",
+    "use": "reference: package thickness, lid bevel, memory packages beside the SoC"
+   }
+  ],
+  "MacBook Pro logic board (inside the Mac)": [
+   {
+    "title": "Logic Board of MacBook Pro Laptop (Motherboard) (17304506139).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Logic_Board_of_MacBook_Pro_Laptop_(Motherboard)_(17304506139).jpg",
+    "license": "CC BY 2.0",
+    "author": "Tony Webster",
+    "use": "reference: a MacBook Pro logic board: dark board, the processor package in the middle, connectors along the edges"
+   },
+   {
+    "title": "Apple M1 Pro.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
+    "license": "CC0",
+    "author": "Henriok",
+    "use": "reference: the package with its memory packages beside the SoC"
+   }
+  ],
+  "Macro: DRAM package surface, BGA balls and 0402 parts": [
+   {
+    "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+    "use": "reference: laser-engraved marking on a DRAM package, its grain and pin-1 dimple"
+   },
+   {
+    "title": "Ball Grid Array (flickr)",
+    "url": "https://www.flickr.com/photos/7656600@N06/29136048780",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "coniferconifer",
+    "use": "reference: the ball row under a package edge"
+   },
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: 0402 capacitors (tan) and resistors (black), silkscreen, gold pads"
+   }
+  ],
+  "Processor tower (the thinker's study)": [
+   {
+    "title": "Office building with lit windows at night, São Paulo.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Office_building_with_lit_windows_at_night,_São_Paulo.jpg",
+    "license": "CC0",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "use": "reference: a block of warm lit windows at night"
+   },
+   {
+    "title": "Schreibtisch mit Bankers Lamp 2015 (cropped).jpg",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=142946233",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "VSchagow",
+    "use": "reference: warm desk-lamp light"
+   }
+  ],
+  "Part light-up (each part in its own colour)": [
+   {
+    "title": "Office building with lit windows at night, São Paulo.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Office_building_with_lit_windows_at_night,_São_Paulo.jpg",
+    "license": "CC0",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "use": "reference: rows of office lights, some on, some off"
+   },
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: the die the cells sit over"
+   }
+  ],
+  "Circuit traces on a lit die": [
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: block layout and fine routing on a die"
+   },
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: right-angle traces with 45-degree corners and vias"
+   }
+  ],
+  "Hand-off trace along the board": [
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: copper traces running between parts on a board"
+   }
+  ],
+  "Part callout (ring, leader line, three lines)": [
+   {
+    "title": "Bicycle diagram-en.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bicycle_diagram-en.svg",
+    "license": "CC BY 3.0",
+    "author": "Al2",
+    "use": "reference: a labelled technical drawing, thin leader lines from parts to their names"
+   }
+  ],
   "Desk lamp": [
    {
     "title": "Schreibtisch mit Bankers Lamp 2015 (cropped).jpg",

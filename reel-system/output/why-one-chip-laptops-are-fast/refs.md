@@ -35,11 +35,11 @@ Drawn in code from these photos (owner: animated, not photos): the keyboard layo
 
 ### Draw it like this
 
-Dark-grey (not black) chassis, thicker than the Mac, a full keyboard with number pad and a white/blue backlight, a large offset trackpad, rear and side vents, a vented hinge bar. As bright and detailed as the Mac: light Eclipse-grey metal with the same light sweep. No maker logo and no sticker (the NVIDIA mark is on its chip badge).
+Round 9: a dark gunmetal gaming laptop, clearly unlike the thin silver Mac: about twice as thick, an angular hinge bar with rear vents, a full keyboard with number pad and a cyan backlight, a large offset trackpad, side vent slots and a thin RGB strip along the front lip. Built in 3D (base and lid as blocks with real thickness, lid open ~106 degrees) at a 3/4 angle with a contact shadow and a floor reflection. No maker logo and no sticker (the NVIDIA mark is on its chip badge).
 
 ### How the references changed the art
 
-Drawn in code (lid, deck, backlit keys with legends, trackpad, vents); the backlight, number pad and vents come from these references.
+Drawn in code in CSS 3D (remotion/lib/studio/three.tsx Laptop3D); thickness, rear vents and the backlit number pad come from these references.
 
 ## Laptop screen app UI
 
@@ -156,7 +156,7 @@ Bare die (as laptop chips are) instead of a desktop tower cooler.
 
 ### Draw it like this
 
-A larger bare die on its own substrate with four black GDDR7 packages (16 Gb each = 8 GB) round it, etched "GDDR7 16Gb"; outlined violet; its own memory is also drawn as a locker.
+A larger bare die on its own substrate with four black GDDR7 packages (16 Gb each = 8 GB) round it, etched "GDDR7 16Gb"; lit green; its own memory is also drawn as a locker.
 
 ### How the references changed the art
 
@@ -230,11 +230,11 @@ Drawn in code: substrate with gold pads and passives, two LPDDR packages with et
 
 ### Draw it like this
 
-Silicon with a fine logic pattern; CPU cores as a cluster of gold blocks, GPU cores as a larger grid of violet blocks, teal cache and memory interfaces along the edges.
+Silicon with a fine logic pattern; CPU cores as a cluster of purple blocks, GPU cores as a larger grid of green blocks, lime cache and memory interfaces (the shared memory) along the edges.
 
 ### How the references changed the art
 
-Block shapes, repetition and edge I/O follow the die shots; colours are the video's code (gold / violet / teal).
+Block shapes, repetition and edge I/O follow the die shots; colours are the video's code (purple / green / lime, round 11).
 
 ## BGA solder balls
 
@@ -266,6 +266,126 @@ Dark green chalkboard behind, a warm wooden desk top, a notebook and pencil; the
 
 Desk grain, board colour and lamp pool from the references.
 
+## Isometric 3D product view
+
+### Images
+
+- [ThinkPad X220 CPU cooling system (fan and heatsink assembly)](https://commons.wikimedia.org/w/index.php?curid=178324803) - CC BY-SA 4.0 (Openverse metadata) - Siarhei Besarab - reference: a laptop board part seen from above at an angle, parts standing proud of the board
+- [Laptop Heatsink.jpg](https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg) - CC BY-SA 4.0 - Saud - reference: copper parts at a 3/4 angle, side faces and shadows
+- [Apple M1 Pro.png](https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png) - CC0 - Henriok - reference: package thickness, lid bevel, memory packages beside the SoC
+
+### Draw it like this
+
+Boards, the package and the RAM stick seen from above at a tilt (about 45-70 degrees) with a slow orbit: every chip a block with real side faces, a bevelled top, a soft drop shadow; engraved part text with a light lip; a moving specular sweep on lids and dies; solder balls along the package edge.
+
+### How the references changed the art
+
+Built in CSS 3D in code (remotion/lib/studio/three.tsx, iso.tsx); angles, thickness and shadows follow the photos; nothing traced.
+
+## MacBook Pro logic board (inside the Mac)
+
+### Images
+
+- [Logic Board of MacBook Pro Laptop (Motherboard) (17304506139).jpg](https://commons.wikimedia.org/wiki/File:Logic_Board_of_MacBook_Pro_Laptop_(Motherboard)_(17304506139).jpg) - CC BY 2.0 - Tony Webster - reference: a MacBook Pro logic board: dark board, the processor package in the middle, connectors along the edges
+- [Apple M1 Pro.png](https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png) - CC0 - Henriok - reference: the package with its memory packages beside the SoC
+
+### Draw it like this
+
+Round 10 (the journey): the Mac's keyboard deck lifts off and the camera goes inside: an aluminium bottom case with screw posts, the logic board across the top with the M5 package in its middle, one fan, six battery cells below and speakers at both ends. The package then fills the frame and the camera goes into one of its memory packages.
+
+### How the references changed the art
+
+Drawn in code (remotion/lib/studio/journey.tsx MacInside); layout after the teardown photo, nothing traced; the package is the same one as before, scaled into the laptop.
+
+## Macro: DRAM package surface, BGA balls and 0402 parts
+
+### Images
+
+- [SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg](https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg) - CC BY-SA 4.0 - ITEagle Europe - Sebastiaan Broekhoven - reference: laser-engraved marking on a DRAM package, its grain and pin-1 dimple
+- [Ball Grid Array (flickr)](https://www.flickr.com/photos/7656600@N06/29136048780) - CC BY 2.0 (Openverse metadata) - coniferconifer - reference: the ball row under a package edge
+- [A790GXH-128M-Motherboard.jpg](https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg) - CC BY-SA 3.0 - Evan-Amos - reference: 0402 capacitors (tan) and resistors (black), silkscreen, gold pads
+
+### Draw it like this
+
+The deepest zoom (about 20x on the board): one DRAM package fills the frame; moulded epoxy with a fine grain, a pin-1 dimple, a laser-engraved marking that types on as the camera arrives (our own made-up part text), a light sweep; the package lifts a little to show its solder balls; round it 0402 parts with their silkscreen and gold pads. The same macro treatment for an LPDDR5X package on the M5.
+
+### How the references changed the art
+
+Vector art drawn 14x larger and scaled down in its own 3D layer so it stays sharp at 20x (iso.tsx HiLeaf, MacroChipTop, MacroSurround). Marking text is ours, not a real part number.
+
+## Processor tower (the thinker's study)
+
+### Images
+
+- [Office building with lit windows at night, São Paulo.jpg](https://commons.wikimedia.org/wiki/File:Office_building_with_lit_windows_at_night,_São_Paulo.jpg) - CC0 - Wilfredo Rodríguez (Wilfredor) - reference: a block of warm lit windows at night
+- [Schreibtisch mit Bankers Lamp 2015 (cropped).jpg](https://commons.wikimedia.org/w/index.php?curid=142946233) - CC BY-SA 4.0 (Openverse metadata) - VSchagow - reference: warm desk-lamp light
+
+### Draw it like this
+
+The metaphor grows out of the hardware: on "the thinker" the processor die extrudes upward into a small tower whose windows light up purple standing on its substrate; on "locker" the four GDDR7 packages rise into green-steel lockers; on "library" the DDR5 packages rise into bookshelves; the PCIe lanes become the hallway at ground level; the M5 lid becomes a round table with a glowing ring seen from above.
+
+### How the references changed the art
+
+Drawn in code (iso.tsx BoardContent: tower, lockers, shelves params; PkgContent ring); our own shapes and colours.
+
+## Part light-up (each part in its own colour)
+
+### Images
+
+- [Office building with lit windows at night, São Paulo.jpg](https://commons.wikimedia.org/wiki/File:Office_building_with_lit_windows_at_night,_São_Paulo.jpg) - CC0 - Wilfredo Rodríguez (Wilfredor) - reference: rows of office lights, some on, some off
+- [Intel Core i9-13900K Labelled Die Shot.jpg](https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg) - CC0 - JmsDoug and Fritzchens Fritz - reference: the die the cells sit over
+
+### Draw it like this
+
+Round 11 (owner: "look how it highlights a component"): each part has its own colour, the same as its caption box: processor purple, graphics green, RAM amber, shared memory lime. Before its word the part stands up grey with dark cells; on the word its cells switch on in its colour from the bottom row up over about 0.4 s, like office lights coming on, with a soft glow spilling onto the board round its base; parts not being named stay dark, and a part named earlier keeps a dim glow.
+
+### How the references changed the art
+
+Drawn in code (iso.tsx HL, Cells, litSide; journey ev cpuLit / gpuLit / ramLit); our own cell pattern.
+
+## Circuit traces on a lit die
+
+### Images
+
+- [Intel Core i9-13900K Labelled Die Shot.jpg](https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg) - CC0 - JmsDoug and Fritzchens Fritz - reference: block layout and fine routing on a die
+- [A790GXH-128M-Motherboard.jpg](https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg) - CC BY-SA 3.0 - Evan-Amos - reference: right-angle traces with 45-degree corners and vias
+
+### Draw it like this
+
+On the lit part's die, thin paths with 45-degree corners and small via rings trace across the top in the part's colour; bright pulses run along them so the part looks at work.
+
+### How the references changed the art
+
+Drawn in code at 10x and scaled down so it stays sharp up close (iso.tsx CircuitTrace); the paths are generated, not traced from the photos.
+
+## Hand-off trace along the board
+
+### Images
+
+- [A790GXH-128M-Motherboard.jpg](https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg) - CC BY-SA 3.0 - Evan-Amos - reference: copper traces running between parts on a board
+
+### Draw it like this
+
+Before the camera moves to the next part, a glowing trace in that part's colour runs along the board from the part we are on toward it (purple into the processor, green to the graphics chip, amber to the RAM), and the camera follows it.
+
+### How the references changed the art
+
+Drawn in code (iso.tsx HandOff, HANDOFF paths; journey ev hoCpu / hoGpu / hoRam).
+
+## Part callout (ring, leader line, three lines)
+
+### Images
+
+- [Bicycle diagram-en.svg](https://commons.wikimedia.org/wiki/File:Bicycle_diagram-en.svg) - CC BY 3.0 - Al2 - reference: a labelled technical drawing, thin leader lines from parts to their names
+
+### Draw it like this
+
+A small ring dot sits on the part in its colour; a thin leader line runs to a label in the dark top of the frame. Three lines, each appearing as the voice says it: the part type in spaced capitals (PROCESSOR), the real model in grey (Core Ultra 7 255HX, RTX 5060 Laptop GPU, DDR5 SO-DIMM, Apple M5), and the metaphor in the dimmest text (the thinker, its own small locker, the main library). It fades when the camera leaves the part.
+
+### How the references changed the art
+
+Drawn in code (journey.tsx part callouts); the CPU model is a real RTX 5060 laptop configuration (research.md).
+
 ## Desk lamp
 
 ### Images
@@ -274,7 +394,7 @@ Desk grain, board colour and lamp pool from the references.
 
 ### Draw it like this
 
-Dark arm lamp throwing a warm cone onto the desk.
+Round 9: a small green banker's-style lamp stands on the board beside the processor and throws a warm pool onto the chip (the thinker).
 
 ### How the references changed the art
 
@@ -304,11 +424,11 @@ Lid / substrate proportions from the photo.
 
 ### Draw it like this
 
-A tall steel locker, blue-grey, with three vent slots at the top, a handle, and a door that swings open to show memory chips on shelves and an "8 GB" tag.
+Round 9: built on the board. A green-steel locker rises out of the board beside the graphics chip (its own 8 GB); in the hallway, rows of blue-grey lockers rise along both sides of the PCIe trace. Vent slots, handle, a door that opens.
 
 ### How the references changed the art
 
-Vent slots and door handle from the photos.
+Vent slots and door handle from the photos; standing cards in 3D on the board.
 
 ## Library bookshelves
 
@@ -319,11 +439,11 @@ Vent slots and door handle from the photos.
 
 ### Draw it like this
 
-Tall dark-wood shelves, three bays by six rows, spines in many muted colours and heights; a teal scan sweep on "library".
+Round 9: four small dark-wood shelves rise out of the RAM stick on the board (the main library), spines in many muted colours and heights, a teal tint.
 
 ### How the references changed the art
 
-Bay and row proportions, spine variety.
+Bay and row proportions, spine variety; built on the real object.
 
 ## School hallway
 
@@ -335,11 +455,11 @@ Bay and row proportions, spine variety.
 
 ### Draw it like this
 
-One-point perspective corridor lined with lockers, ceiling light panels, a glowing violet door at the far end (the graphics card); photocopies carried down it; it narrows on "narrow".
+Round 9: the hallway is the PCIe trace itself. A low camera looks down the copper trace between the processor and the graphics chip; lockers rise on both sides, photocopies travel along it, the rows close in on "narrow".
 
 ### How the references changed the art
 
-Eye-level camera down a real corridor instead of a top-down diagram.
+Corridor perspective from the photos, built on the board instead of a separate cartoon hallway.
 
 ## Photocopy stack
 
@@ -364,11 +484,11 @@ Fanned edges and stack thickness.
 
 ### Draw it like this
 
-A wooden library table, a green-shaded banker's lamp at each reader, the processor and graphics chips as the two readers, one open book in the middle.
+Round 9: a round gold table rises out of the M5 package with a lime ring (shared memory); the processor (purple block) and graphics (green block) sit at it and read one page, beams to the page; the extra copy flies away on "no copies".
 
 ### How the references changed the art
 
-Green shades and warm light pools from the photos.
+Warm brass table top from the lamp photos; built on the real package.
 
 ## Open book
 
