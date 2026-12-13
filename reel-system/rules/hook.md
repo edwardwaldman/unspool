@@ -84,7 +84,7 @@ Hook line: "Four rooms, four doors, one exact order." (7 words; payload "rooms" 
 6. The end returns to the same desk and the same framing as frame 0 (the highlighter lowered onto the same line), so the loop is seamless.
 
 ### Built example: "how to study better" (output/how-to-study-better)
-"Highlighting is rated low utility. So is rereading, in a review of ten study techniques." Frame 0: highlighter mid-stroke, note with "Dunlosky et al. (2013) / 10 techniques / highlighting -> LOW / rereading -> LOW" behind it; ring on "-light-" (frame 8); "LOW UTILITY / HIGHLIGHTING" stamp on "low" (1.11 s); pull back and "REREADING" stamp on "rereading"; rack focus to the note on "review"; ring round "10 techniques" on "ten"; switch to chalk on "Only".
+"Highlighting is rated low utility. So is rereading." Frame 0: highlighter mid-stroke across a textbook line, with a sticky note behind it reading "Dunlosky et al. (2013) / 10 techniques / highlighting -> LOW / rereading -> LOW"; a ring round the stroke on "Highlighting" (at 0.45 of the word); a "LOW UTILITY / HIGHLIGHTING" stamp punches in on "low" (1.25 s); on "utility" the highlighter lifts, focus racks to the note and the camera pushes in; the note's "highlighting -> LOW" line is circled on "So", "rereading -> LOW" on "rereading"; switch to chalk on "Only".
 
 ## What a weak hook looks like (rewrite it)
 

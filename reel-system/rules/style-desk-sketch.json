@@ -36,7 +36,7 @@
     "drawFrames": 14,
     "font": "Patrick Hand",
     "labelSize": 34,
-    "header": {"y": 300, "height": 150, "slots": [[210, 0], [540, 0], [870, 0]], "scale": 0.28, "opacity": 0.95, "frames": 9, "clear": 4},
+    "header": {"y": 255, "height": 200, "slots": [[200, 0], [540, 0], [880, 0]], "scale": 0.32, "opacity": 1, "frames": 9, "clear": 4},
     "main": {"top": 470, "bottom": 1100}
   },
   "desk": {
