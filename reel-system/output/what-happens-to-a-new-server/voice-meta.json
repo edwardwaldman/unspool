@@ -1,0 +1,80 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "How fast do strangers find a secret server? In one honeypot study, 52 seconds. Then about 13 login tries a minute. How? IPv4 has only 4.3 billion addresses. A free scanner sweeps them all in under 45 minutes. Got a domain? Its certificate goes in a public log. Bots watch it. First visit: about 6 minutes later. They ask for your .env file: passwords and API keys. An open Docker API? Mostly crypto miners. And Docker's published ports can skip your UFW firewall. Use SSH keys, not passwords. Deny by default. Open only the ports you need. Keep .env out of your web folder. Snap your notes, and Unspool turns them into reels and quizzes. Still think your server's a secret?",
+  "characters": 673,
+  "words": 121,
+  "take_wps": 2.49,
+  "stretch": 1.0836,
+  "final_wps": 2.7,
+  "duration_s": 44.147,
+  "made_at": "2026-12-13T19:11:24.913Z",
+  "edits": [
+    {
+      "what": "pauses between sentences trimmed",
+      "cuts_s": [
+        [
+          2.448,
+          2.49
+        ],
+        [
+          7.85,
+          7.905
+        ],
+        [
+          8.635,
+          8.686
+        ],
+        [
+          12.083,
+          12.139
+        ],
+        [
+          15.332,
+          15.403
+        ],
+        [
+          18.386,
+          18.434
+        ],
+        [
+          19.434,
+          19.485
+        ],
+        [
+          21.808,
+          21.868
+        ],
+        [
+          25.57,
+          25.601
+        ],
+        [
+          27.038,
+          27.093
+        ],
+        [
+          31.735,
+          31.796
+        ],
+        [
+          39.533,
+          39.565
+        ],
+        [
+          43.009,
+          43.039
+        ]
+      ],
+      "removed_s": 0.644,
+      "why": "owner 2026-12-13 (\"long pause after quizzes\" in the one-chip reel): no held pause over about 0.35 s. Every silence over 0.3 s between sentences (silencedetect -40 dB) was shortened to 0.28 s by cutting out its middle; nothing inside a sentence was touched, no new take, no speed change. Words after each cut shifted by the removed time. Pre-trim files: render/voice-before-trim.mp3, render/words-before-trim.json."
+    }
+  ]
+}
