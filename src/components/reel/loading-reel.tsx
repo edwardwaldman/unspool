@@ -141,10 +141,7 @@ export function LoadingReel({
             className="w-full max-w-[350px] rounded-[28px] bg-surface p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
             data-testid="loading-card"
           >
-            <span className="inline-flex max-w-full items-center rounded-full bg-white/[0.06] px-3 py-1 text-[12px] font-medium text-muted">
-              <span className="truncate">{name}</span>
-            </span>
-            <h2 className="mt-3 font-display text-[24px] leading-[1.05] text-ink">
+            <h2 className="font-display text-[24px] leading-[1.05] text-ink">
               {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}` : "Unspooling your doc"}
             </h2>
             <p className="mt-1.5 text-[13.5px] leading-snug text-muted">
