@@ -110,7 +110,8 @@
      "sub": "> the graphics card's own",
      "x": 560,
      "y": 580,
-     "count": false
+     "count": false,
+     "fixed": true
     },
     {
      "type": "spec",
@@ -120,7 +121,8 @@
      "x": 110,
      "y": 580,
      "count": false,
-     "color": "text"
+     "color": "text",
+     "fixed": true
     },
     {
      "type": "rings",
@@ -225,8 +227,14 @@
     ],
     "params": {
      "merge": 1,
-     "shared": 0
-    }
+     "shared": 0,
+     "pulse": 0.5
+    },
+    "view": [
+     529,
+     1030,
+     1.55
+    ]
    },
    "focus": [
     527,
@@ -237,8 +245,9 @@
      "type": "pill",
      "text": "One-chip laptop",
      "x": 300,
-     "y": 760,
-     "anchor": "@socDie"
+     "y": 740,
+     "anchor": "@socDie",
+     "fixed": true
     },
     {
      "type": "spec",
@@ -247,7 +256,8 @@
      "sub": "> one shared pool",
      "x": 560,
      "y": 580,
-     "count": false
+     "count": false,
+     "fixed": true
     }
    ],
    "beats": [
@@ -287,7 +297,7 @@
    "sources": [
     {
      "word_index": 15,
-     "source": "Illustration"
+     "source": ""
     },
     {
      "word_index": 38,
@@ -320,13 +330,7 @@
      },
      {
       "layer": "ram",
-      "z": 2,
-      "label": "RAM \u00b7 the main library",
-      "index": 3,
-      "label_at": [
-       700,
-       760
-      ]
+      "z": 2
      },
      {
       "layer": "lane",
@@ -338,76 +342,108 @@
      },
      {
       "layer": "cpu",
-      "z": 5,
-      "label": "Processor \u00b7 the thinker",
-      "index": 1,
-      "label_at": [
-       250,
-       760
-      ]
+      "z": 5
      },
      {
       "layer": "gpu",
-      "z": 6,
-      "label": "Graphics card \u00b7 own locker",
-      "index": 2,
-      "label_at": [
-       640,
-       1450
-      ]
+      "z": 6
      },
      {
       "layer": "copies",
       "z": 7
      }
-    ]
+    ],
+    "params": {
+     "pulse": 1
+    }
    },
    "overlays": [
+    {
+     "type": "pill",
+     "text": "Processor \u00b7 the thinker",
+     "index": 1,
+     "x": 540,
+     "y": 680,
+     "anchor": "@cpuTop",
+     "fixed": true
+    },
+    {
+     "type": "pill",
+     "text": "Graphics card \u00b7 its own locker",
+     "index": 2,
+     "x": 540,
+     "y": 680,
+     "anchor": "@gpuDie",
+     "fixed": true
+    },
+    {
+     "type": "pill",
+     "text": "RAM \u00b7 the main library",
+     "index": 3,
+     "x": 540,
+     "y": 680,
+     "anchor": "@ramTop",
+     "fixed": true
+    },
     {
      "type": "spec",
      "value": "64",
      "unit": "GB/s",
      "sub": "> PCIe 5.0 x16, each way, at best",
-     "x": 120,
-     "y": 580,
-     "count": false
+     "x": 110,
+     "y": 560,
+     "count": false,
+     "fixed": true
     },
     {
      "type": "spec",
      "value": "640",
      "unit": "pJ",
-     "sub": "> to fetch 32 bits, vs 3.7 to multiply",
-     "x": 500,
-     "y": 580,
+     "sub": "> fetch 32 bits; a multiply: 3.7",
+     "x": 540,
+     "y": 560,
      "count": false,
-     "color": "loss"
+     "color": "loss",
+     "fixed": true
     },
     {
      "type": "pill",
      "text": "Processor",
-     "x": 250,
-     "y": 800,
-     "anchor": "@socCpu"
+     "x": 300,
+     "y": 700,
+     "anchor": "@socCpu",
+     "fixed": true
     },
     {
      "type": "pill",
      "text": "Graphics",
      "x": 800,
-     "y": 800,
-     "anchor": "@socGpu"
+     "y": 700,
+     "anchor": "@socGpu",
+     "fixed": true
+    },
+    {
+     "type": "pill",
+     "text": "Memory",
+     "x": 780,
+     "y": 1380,
+     "anchor": "@mem2",
+     "fixed": true
     },
     {
      "type": "pill",
      "text": "One shared pool",
      "x": 540,
      "y": 1420,
-     "anchor": "@pool"
+     "anchor": "@pool",
+     "fixed": true
     },
     {
      "type": "verdict",
      "kind": "check",
-     "x": 640,
-     "y": 930
+     "x": 720,
+     "y": 760,
+     "fixed": true
     },
     {
      "type": "rings",
@@ -416,14 +452,23 @@
       "@laneMid",
       "@laneEnd"
      ],
-     "r": 26
+     "r": 24
+    },
+    {
+     "type": "pill",
+     "text": "The hallway \u00b7 PCIe",
+     "x": 540,
+     "y": 700,
+     "anchor": "@laneMid",
+     "fixed": true
     }
    ],
    "beats": [
     {
      "word_index": 18,
      "word": "one,",
-     "action": "label:5",
+     "action": "show:0",
+     "sfx": "pop",
      "frame": 234,
      "time": 7.791
     },
@@ -444,14 +489,21 @@
     {
      "word_index": 18,
      "word": "one,",
-     "action": "cam:420,1000,1.12",
+     "action": "cam:406,1004,1.3",
      "frame": 234,
      "time": 7.791
     },
     {
      "word_index": 23,
      "word": "Two,",
-     "action": "label:6",
+     "action": "hide:0",
+     "frame": 307,
+     "time": 10.226
+    },
+    {
+     "word_index": 23,
+     "word": "Two,",
+     "action": "show:1",
      "frame": 307,
      "time": 10.226
     },
@@ -472,7 +524,7 @@
     {
      "word_index": 23,
      "word": "Two,",
-     "action": "cam:600,1110,1.12",
+     "action": "cam:630,1130,1.3",
      "frame": 307,
      "time": 10.226
     },
@@ -487,7 +539,14 @@
     {
      "word_index": 32,
      "word": "Three,",
-     "action": "label:2",
+     "action": "hide:1",
+     "frame": 392,
+     "time": 13.078
+    },
+    {
+     "word_index": 32,
+     "word": "Three,",
+     "action": "show:2",
      "frame": 392,
      "time": 13.078
     },
@@ -508,7 +567,7 @@
     {
      "word_index": 32,
      "word": "Three,",
-     "action": "cam:610,960,1.12",
+     "action": "cam:600,930,1.3",
      "frame": 392,
      "time": 13.078
     },
@@ -518,6 +577,13 @@
      "action": "set:ram:1:8",
      "frame": 440,
      "time": 14.678
+    },
+    {
+     "word_index": 39,
+     "word": "work",
+     "action": "hide:2",
+     "frame": 467,
+     "time": 15.583
     },
     {
      "word_index": 39,
@@ -536,7 +602,7 @@
     {
      "word_index": 39,
      "word": "work",
-     "action": "cam:540,1060,1",
+     "action": "cam:520,1060,1.05",
      "frame": 467,
      "time": 15.583
     },
@@ -550,85 +616,78 @@
     {
      "word_index": 46,
      "word": "narrow",
-     "action": "cam:500,1080,1.22",
+     "action": "cam:530,1080,1.4",
      "frame": 541,
      "time": 18.017
     },
     {
      "word_index": 46,
      "word": "narrow",
-     "action": "show:6",
+     "action": "show:10",
      "frame": 541,
      "time": 18.017
     },
     {
+     "word_index": 47,
+     "word": "hallway.",
+     "action": "show:11",
+     "frame": 551,
+     "time": 18.365
+    },
+    {
      "word_index": 48,
      "word": "64",
-     "action": "show:0",
+     "action": "show:3",
      "sfx": "pop",
      "frame": 573,
      "time": 19.096
     },
     {
-     "word_index": 56,
-     "word": "burns",
+     "word_index": 48,
+     "word": "64",
+     "action": "hide:11",
+     "frame": 573,
+     "time": 19.096
+    },
+    {
+     "word_index": 55,
+     "word": "copy",
      "action": "set:heat:1:10",
-     "frame": 659,
-     "time": 21.983
+     "frame": 645,
+     "time": 21.496
     },
     {
      "word_index": 56,
      "word": "burns",
-     "action": "show:1",
+     "action": "show:4",
      "frame": 659,
      "time": 21.983
     },
     {
      "word_index": 58,
      "word": "One",
-     "action": "hide:0",
+     "action": "hide:3",
      "frame": 693,
      "time": 23.096
     },
     {
      "word_index": 58,
      "word": "One",
-     "action": "hide:1",
+     "action": "hide:4",
      "frame": 693,
      "time": 23.096
     },
     {
      "word_index": 58,
      "word": "One",
-     "action": "hide:6",
+     "action": "hide:10",
      "frame": 693,
      "time": 23.096
     },
     {
      "word_index": 58,
      "word": "One",
-     "action": "cam:520,1060,1.05",
-     "frame": 693,
-     "time": 23.096
-    },
-    {
-     "word_index": 58,
-     "word": "One",
-     "action": "unlabel:5",
-     "frame": 693,
-     "time": 23.096
-    },
-    {
-     "word_index": 58,
-     "word": "One",
-     "action": "unlabel:6",
-     "frame": 693,
-     "time": 23.096
-    },
-    {
-     "word_index": 58,
-     "word": "One",
-     "action": "unlabel:2",
+     "action": "cam:529,1050,1.3",
      "frame": 693,
      "time": 23.096
     },
@@ -648,16 +707,30 @@
      "time": 23.652
     },
     {
+     "word_index": 60,
+     "word": "packs",
+     "action": "set:pulse:0.4:20",
+     "frame": 710,
+     "time": 23.652
+    },
+    {
      "word_index": 63,
      "word": "side",
-     "action": "show:2",
+     "action": "show:5",
      "frame": 737,
      "time": 24.557
     },
     {
+     "word_index": 64,
+     "word": "by",
+     "action": "show:6",
+     "frame": 746,
+     "time": 24.87
+    },
+    {
      "word_index": 65,
      "word": "side.",
-     "action": "show:3",
+     "action": "show:7",
      "frame": 754,
      "time": 25.148
     },
@@ -671,23 +744,30 @@
     {
      "word_index": 67,
      "word": "shared",
-     "action": "show:4",
+     "action": "hide:5",
      "frame": 776,
      "time": 25.878
     },
     {
      "word_index": 67,
      "word": "shared",
-     "action": "hide:2",
+     "action": "hide:6",
      "frame": 776,
      "time": 25.878
     },
     {
      "word_index": 67,
      "word": "shared",
-     "action": "hide:3",
+     "action": "hide:7",
      "frame": 776,
      "time": 25.878
+    },
+    {
+     "word_index": 68,
+     "word": "library.",
+     "action": "show:8",
+     "frame": 787,
+     "time": 26.226
     },
     {
      "word_index": 69,
@@ -699,14 +779,14 @@
     {
      "word_index": 69,
      "word": "Both",
-     "action": "cam:530,1020,1.12",
+     "action": "cam:529,1010,1.55",
      "frame": 809,
      "time": 26.957
     },
     {
      "word_index": 72,
      "word": "same",
-     "action": "show:5",
+     "action": "show:9",
      "sfx": "pop",
      "frame": 825,
      "time": 27.513
@@ -714,7 +794,7 @@
     {
      "word_index": 74,
      "word": "no",
-     "action": "hide:4",
+     "action": "hide:8",
      "frame": 847,
      "time": 28.243
     }
@@ -783,8 +863,9 @@
      "unit": "GB/s",
      "sub": "> the card's own memory",
      "x": 560,
-     "y": 580,
-     "count": false
+     "y": 560,
+     "count": false,
+     "fixed": true
     },
     {
      "type": "spec",
@@ -792,9 +873,10 @@
      "unit": "GB/s",
      "sub": "> one-chip shared pool",
      "x": 110,
-     "y": 580,
+     "y": 560,
      "count": false,
-     "color": "text"
+     "color": "text",
+     "fixed": true
     }
    ],
    "beats": [
@@ -830,7 +912,7 @@
     {
      "word_index": 83,
      "word": "faster.",
-     "action": "cam:600,1100,1.1",
+     "action": "cam:640,1130,1.25",
      "frame": 939,
      "time": 31.304
     }
@@ -1019,7 +1101,8 @@
      "sub": "> the graphics card's own",
      "x": 560,
      "y": 580,
-     "count": false
+     "count": false,
+     "fixed": true
     }
    ],
    "beats": [
