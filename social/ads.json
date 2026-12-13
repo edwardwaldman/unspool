@@ -3621,16 +3621,18 @@
    "series": null,
    "voice": "none",
    "voice_why": "no voiceover (README or source files: music and effects only)",
-   "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
-   ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)"
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "pdf-to-reels",
@@ -5511,21 +5513,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause it on the one frame you're locked in. Take a picture of your notes, and Unspool turns them into reels and quizzes.\" The winning frame lands on \"locked\" and shows the Unspool reel + quiz of the board's equation, with \"unspool.cc\" in the lime chip and \"take a picture of your notes → reels + quizzes\" under it",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 120,
    "elevenlabs_characters_why": "one take of the 120-character narrator line (voice-take.mp3); no other takes were made (the two scribe_v1 transcripts are speech-to-text, not TTS characters)",
    "music": "original, made in code (mix.py): a 12-beat 112.5 bpm loop (kick + clap, ticking hat, plucked A minor bass and pads), a tick each time the sliding pointer bounces or changes colour, a thud when you get caught and a chime on the locked-in frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "instagram_note": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels\", so it goes on Instagram by name (config.platforms.instagram.only.ads) even though it is not a story-series part"
+   "instagram_note": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels\", so it goes on Instagram by name (config.platforms.instagram.only.ads) even though it is not a story-series part",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "splat-drop",
@@ -5548,20 +5558,28 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause it before it splats at zero milliseconds, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 150,
    "elevenlabs_characters_why": "one take of the 150-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per drop), kick + snap, plucked D minor bass and pads, a falling whistle per drop, a splat + thud on each late impact and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation."
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "locked-in-2",
@@ -5584,20 +5602,28 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause it when you're actually ready for the pop quiz. Take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The winning frame lands on \"ready\" and shows the Unspool reel + quiz",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 146,
    "elevenlabs_characters_why": "one take of the 146-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py, the locked-in bed re-cut to 15 beats at 112.5 bpm): kick + clap, ticking hat, plucked A minor bass and pads, a tick when the pointer turns or changes colour, a thud when you get caught and a chime on the one frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation."
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "phone-catch",
@@ -5620,20 +5646,28 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause it before the phone hits the floor. Take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\". The winning frame (frame 60) shows the Unspool reel + quiz with \"unspool.cc\" in the lime chip, and \"snap your notes or upload a PDF → reels + quizzes · unspool.cc\" is on screen the whole time",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 135,
    "elevenlabs_characters_why": "one take of the 135-character narrator line (voice-take.mp3); no other takes were made (the scribe_v1 transcript is speech-to-text, not TTS characters)",
    "music": "original, made in code (mix.py): an 18-beat 112.5 bpm loop (kick + clap, tick-tock hat, plucked bass and pads), a falling whistle and a crack on each drop and a chime on the 0 ms frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation."
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "pen-click",
@@ -5656,20 +5690,28 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause at the frame the pen clicks, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\". The winning frame (frame 44) shows the Unspool reel + quiz with \"unspool.cc\" in the lime chip, and \"snap your notes or upload a PDF → reels + quizzes · unspool.cc\" is on screen the whole time",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 136,
    "elevenlabs_characters_why": "one take of the 136-character narrator line (voice-take.mp3); no other takes were made (the scribe_v1 transcript is speech-to-text, not TTS characters)",
    "music": "original, made in code (mix.py): an 18-beat 112.5 bpm loop (kick + clap, tick-tock hat, plucked bass and pads), a riser and a pen click on each try, a 'shh' after late ones and a chime on the 0 ms frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
-   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation."
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "rage-dance-solo-part-3",
@@ -6012,21 +6054,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4's audio, scribe-final.json): \"Pause it right before the egg cracks, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\". The winning frame (frame 53) shows the Unspool reel + quiz with \"unspool.cc\" in the lime chip, and \"snap your notes or upload a PDF → reels + quizzes · unspool.cc\" is on screen the whole time",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 139,
    "elevenlabs_characters_why": "one take of the 139-character narrator line (voice-take.mp3); no other takes were made (the scribe_v1 transcript is speech-to-text, not TTS characters)",
    "music": "original, made in code (mix.py): an 18-beat 112.5 bpm loop (kick + clap, tick-tock hat, plucked bass and pads), a riser and an eggshell crack on each try, a drip after late ones and a chime on the 0 ms frame, added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "glass-tip",
@@ -6049,21 +6099,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the glass tips onto the notebook, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 157,
    "elevenlabs_characters_why": "one take of the 157-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per tip), kick + snap, plucked E minor bass and pads, a glass clink and a rising wobble per tip, a clunk + water splash + drips on each late landing and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "ball-hoop",
@@ -6086,21 +6144,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right as the paper ball goes in the bin, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 151,
    "elevenlabs_characters_why": "one take of the 151-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per shot), kick + snap, plucked D major bass and pads, a paper crumple and a whoosh per shot, a papery thunk in the bin on each late shot and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "ice-drop",
@@ -6123,21 +6189,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the ice hits the drink, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 147,
    "elevenlabs_characters_why": "one take of the 147-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per drop), kick + snap, plucked A minor bass and pads, a falling glide per drop, an ice plunk + splash + fizz on each late touch and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "the-text-part-8",
@@ -6200,21 +6274,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the last domino hits the textbook, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 158,
    "elevenlabs_characters_why": "one take of the 158-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per chain), kick + snap, plucked C → A minor → F → G bass and pads, a flick and a run of rising domino clicks per round, a clack + thud + dust on the book on each late hit and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "bubble-pop",
@@ -6237,21 +6319,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the bubble pops, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 140,
    "elevenlabs_characters_why": "one take of the 140-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per bubble), kick + snap, plucked G → E minor → C → D bass and pads, an airy stretch rising while each bubble grows, a pop + a sticky splat on each late pop and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "pencil-snap",
@@ -6274,21 +6364,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the pencil snaps, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 141,
    "elevenlabs_characters_why": "one take of the 141-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per bend), kick + snap, plucked B minor → G → D → A bass and pads, a woody creak that speeds up while the pencil bends, a crack + splinter ticks + a clatter on the desk on each late snap and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "phone-drop",
@@ -6311,21 +6409,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the phone lands face down, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 150,
    "elevenlabs_characters_why": "one take of the 150-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per drop), kick + snap, plucked F → D minor → B♭ → C bass and pads, a tap + slide and a falling whoosh per drop, a plastic clack + rattle on each late landing and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "locker-slam",
@@ -6348,21 +6454,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the locker door slams, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 146,
    "elevenlabs_characters_why": "one take of the 146-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per slam), kick + snap, plucked C minor → A flat → E flat → B flat bass and pads, a palm tap and a rising hinge squeak per swing, a metal slam (thud + ring + rattle) on each late slam and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "eraser-flick",
@@ -6385,21 +6499,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right as the eraser lands in the cup, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 148,
    "elevenlabs_characters_why": "one take of the 148-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per flick), kick + snap, plucked B flat → G minor → E flat → F bass and pads, a finger flick and a tumbling flutter per flick, a hollow cup thunk + pencil rattle on each late drop and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "paper-plane",
@@ -6422,21 +6544,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right as the paper plane hits the teacher's mug. Or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 159,
    "elevenlabs_characters_why": "one take of the 159-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per throw), kick + snap, plucked G → E minor → C → D bass and pads, a paper flick and a soft airy glide per throw, a ceramic clink + little tea splash on each late hit and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "chair-tip",
@@ -6459,21 +6589,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the chair tips back, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 144,
    "elevenlabs_characters_why": "one take of the 144-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per tip), kick + snap, plucked A minor → F → C → G bass and pads, a creak that rises as the chair leans back, a whoosh + soft beanbag thump + chair clatter on each late tip and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "backpack-zip",
@@ -6496,21 +6634,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the backpack zip bursts open, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 153,
    "elevenlabs_characters_why": "one take of the 153-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per zip), kick + snap, plucked E minor → C → G → D bass and pads, a zip that rasps round the bag and rises as it strains, a pop + rip + paper flutter + book thuds on each late burst and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "cap-flip",
@@ -6533,21 +6679,29 @@
    "says_snap_line": true,
    "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right as the bottle cap lands upright. Or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
    "topic_tags": [
-    "pausegame",
-    "pausechallenge",
-    "reelschallenge",
-    "relatable",
-    "capybara",
-    "pixelart",
-    "cozyvibes"
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
    ],
-   "topic_tags_why": "the owner, 2026-12-13: \"Make sure to post more timing videos with these tags\" (#pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes)",
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
    "elevenlabs_characters": 149,
    "elevenlabs_characters_why": "one take of the 149-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
    "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per flip), kick + snap, plucked D → B minor → G → A bass and pads, a thumb flick and a rising whirr while the cap spins, a plastic tok + tiny rattle on each late landing and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
-   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1"
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable",
+     "capybara",
+     "pixelart",
+     "cozyvibes"
+    ]
+   }
   },
   {
    "id": "how-to-study-better",
@@ -6578,6 +6732,42 @@
     "studytips"
    ],
    "topic_tags_why": "study-technique explainer: #learnontiktok + #highschool always, #studytok niche, #studytips topic",
+   "music": "original bed generated in code (reel-system/pipeline/stages/synth.mjs)",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs) and code-made animation; carries the AI label",
+   "family_why": "its own family, so the no-reposts check does not treat it as a repost"
+  },
+  {
+   "id": "how-do-people-yawn",
+   "file": "brand/social/unspool-ad-how-do-people-yawn.mp4",
+   "family": "how-do-people-yawn",
+   "title": "Why You Yawn When You See Someone Yawn",
+   "duration_s": 33.87,
+   "size": "1080x1920",
+   "caption_short_form": "most people yawn just watching a yawn 🥱 5 moves, about 6 seconds, and a cold pack on the forehead dropped contagious yawns from 41% to 9% (Gallup & Gallup 2007). Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+   "caption_instagram": "most people yawn just watching a yawn 🥱 5 moves, about 6 seconds, and a cold pack on the forehead dropped contagious yawns from 41% to 9% (Gallup & Gallup 2007). Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "reel-system explainer (reel-system/output/how-do-people-yawn): painted head and cut-through anatomy, five yawn moves, brain-cooling theory, 41% vs 9% bars, Spool mascot, held CTA phone shot notes → reel → quiz; QA pass round 3",
+   "series": null,
+   "voice": "narrated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "one ElevenLabs take, Teke (eleven_v4), via reel-system voice stage",
+   "says_snap_line": false,
+   "says_snap_line_note": "says \"Unspool turns your notes into reels, then quizzes\" but not \"take a picture of your notes\"",
+   "owner_approved_as_is": {
+    "quote": "for these ai ones that are experimental with the good quality only post them sporadically on insta as a test",
+    "at": "2026-12-13"
+   },
+   "ai_reel_test": true,
+   "ai_reel_test_why": "owner 2026-12-13: reel-system AI explainers go on Instagram only, sporadically, as a test",
+   "topic_tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology"
+   ],
+   "topic_tags_why": "science explainer: #learnontiktok + #highschool always, #studytok niche, #biology topic (in the TikTok tag bank)",
    "music": "original bed generated in code (reel-system/pipeline/stages/synth.mjs)",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs) and code-made animation; carries the AI label",

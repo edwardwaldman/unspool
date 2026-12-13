@@ -1,14 +1,14 @@
 # Original music + sound for sticky-note, all made here (no outside audio, no song, nothing modelled on any track).
-# The 9.6 s loop = 16 beats at 100 bpm = 8 flips of 2 beats, so it repeats seamlessly with the video: every sound is added
-# circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked D -> B minor -> G -> A
-# bass and pads, a thumb flick and a rising whirr while the cap spins, a plastic tok + tiny rattle on every late landing, and a
-# bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the name). The voice on top, the
-# bed ducks under it and dips on "Unspool". -14 LUFS with a 4x-oversampled limiter at -3.3 dBFS.
+# The 9.6 s loop = 16 beats at 100 bpm = 8 rounds of 2 beats, so it repeats seamlessly with the video: every sound is added
+# circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked F -> D minor -> B flat ->
+# C bass and pads, a knuckle tap on the laptop lid and a soft paper flutter while the note floats down, a tiny paper pat on
+# every late touchdown, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
+# name). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a 4x-oversampled limiter at -3.3 dBFS.
 #   brand/ads/tools/.venv/bin/python brand/ads/sticky-note/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
 D = os.path.dirname(os.path.abspath(__file__)); SR = 44100
 TL = json.loads(open(f"{D}/web/tl.js").read().split("=", 1)[1].strip().rstrip(";")); PL = json.load(open(f"{D}/plan.json"))
-DUR = TL["loop"]; N = int(round(SR * DUR)); T = np.arange(N) / SR; rng = np.random.default_rng(21)
+DUR = TL["loop"]; N = int(round(SR * DUR)); T = np.arange(N) / SR; rng = np.random.default_rng(41)
 BEAT = 60 / 100; NB = round(DUR / BEAT); assert abs(DUR / BEAT - NB) < 1e-6
 note = lambda m: 440 * 2 ** ((m - 69) / 12)
 bed, sfx = np.zeros(N), np.zeros(N)
@@ -20,22 +20,22 @@ def hp(x, n): return x - np.convolve(x, np.ones(n) / n, "same")
 def lp(x, n): return np.convolve(x, np.ones(n) / n, "same")
 def kick(d=0.22): k = np.arange(int(SR * d)) / SR; return np.sin(2 * np.pi * (50 + 105 * np.exp(-k * 30)) * k) * np.exp(-k * 12)
 def glide(f0, f1, d, p=1.0): t = np.arange(int(SR * d)) / SR; fr = f0 + (f1 - f0) * (t / d) ** p; return np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.minimum(1, t / 0.01)
+def S(*xs): n = max(len(x) for x in xs); return sum(np.pad(x, (0, n - len(x))) for x in xs)   # sum sounds of different lengths
 for b in range(NB):
     t0 = b * BEAT
     add(bed, t0, kick(), 0.48 if b % 2 == 0 else 0.3)
     if b % 2 == 1: add(bed, t0, hp(noise(0.12, 30), 3), 0.17)
     add(bed, t0 + 0.5 * BEAT, hp(noise(0.035, 120), 2), 0.05)
-for i, (root, third) in enumerate([(50, 4), (47, 3), (43, 4), (45, 4)]):   # D -> B minor -> G -> A, 4 beats each
+for i, (root, third) in enumerate([(53, 4), (50, 3), (46, 4), (48, 4)]):   # progression, 4 beats each
     for s in range(8): add(bed, (i * 4 + s * 0.5) * BEAT, tone(note(root + (12 if s % 4 == 3 else 0)), 0.28, 12, (1, .5, .2)), 0.13)
     for m in [root + 24, root + 24 + third, root + 31]: add(bed, i * 4 * BEAT, tone(note(m), 2.2, 1.8, (1, .2), 0.08), 0.02)
 for e in PL["events"]:
-    add(sfx, e["release"], tone(1500, 0.03, 120, (1, .4)) + hp(noise(0.03, 150), 2), 0.11)                                     # the flick
     d = e["t"] - e["release"]
-    for k in range(4): add(sfx, e["release"] + d * (k + 0.5) / 4, hp(noise(0.06, 40), 2) * tone(600 + 120 * k, 0.06, 30, (1,)), 0.05)   # whirr per flip
-    add(sfx, e["release"], glide(500, 900, d, 0.8) * np.linspace(0.2, 1, int(SR * d)), 0.015)
+    add(sfx, e["release"] - 0.03, S(tone(700, 0.04, 80, (1, .6, .3)), hp(noise(0.03, 160), 2)), 0.12)                              # knuckle tap on the lid
+    for k in range(6): add(sfx, e["release"] + d * (k + 0.3) / 6, hp(noise(0.07, 35), 2), 0.025)                                  # paper flutter
     if e["win"]: continue
-    add(sfx, e["t"], tone(1100, 0.05, 70, (1, .7, .3)) + hp(noise(0.05, 140), 2), 0.24); add(sfx, e["t"], tone(note(43), 0.14, 26, (1, .6)), 0.18)   # tok on the desk
-    for k in range(3): add(sfx, e["t"] + 0.07 + k * 0.06, tone(1700 - 150 * k, 0.03, 90, (1, .5)), 0.06 * (1 - 0.25 * k))           # tiny rattle
+    add(sfx, e["t"], S(hp(noise(0.05, 90), 3), tone(300, 0.05, 60, (1,))), 0.14)                                                    # paper pat
+    for k in range(2): add(sfx, e["t"] + 0.1 + k * 0.08, tone(1500 - 200 * k, 0.03, 90, (1, .5)), 0.04)                          # tiny tick
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, u["end"] + j * 0.04, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)
 U0, U1 = u["start"] - 0.08, u["end"]

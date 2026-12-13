@@ -259,12 +259,15 @@ function bankTags(bank, source) {
 // `topic_tags` in social/ads.json, tags that match what the video is about (The Text: #relationship #cheating
 // #loyalty #school #girl, the owner's own set). Those go on every platform in place of the study bank tags, and
 // tag_set/tag_count tests skip those posts. Study-content ads keep the bank's study tags.
-function topicTags(ad) {
-  return Array.isArray(ad?.topic_tags) ? ad.topic_tags.map((t) => String(t).replace(/^#/, "").toLowerCase()).filter(Boolean) : [];
+// `topic_tags_by_platform` {platform: [tags]} replaces topic_tags on that platform only (the owner, 2026-12-13: the
+// timing-challenge pause tags are for Instagram only; every other platform keeps topic_tags).
+function topicTags(ad, platform) {
+  const list = platform && Array.isArray(ad?.topic_tags_by_platform?.[platform]) ? ad.topic_tags_by_platform[platform] : ad?.topic_tags;
+  return Array.isArray(list) ? list.map((t) => String(t).replace(/^#/, "").toLowerCase()).filter(Boolean) : [];
 }
 function pickTags(bank, platform, cfg, setting, ad) {
   const source = cfg.platforms[platform].tag_source;
-  const topic = topicTags(ad);
+  const topic = topicTags(ad, platform);
   if (topic.length) return { tags: topic, source: "topic" };
   let pool = bankTags(bank, source);
   if (!pool.length && platform === "twitter") pool = bankTags(bank, "instagram");
@@ -883,7 +886,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
         variant = `${vr.change_type}:${vr.id}`;
       } else if (isExp) {
         // an ad with topic tags can't test a tag setting: skip tag_set/tag_count for it
-        const skipTags = topicTags(ad).length ? new Set([...usedToday, ...["tag_set", "tag_count"].flatMap((v) => [...(variableValues(log, platform, v) || []), ...(cfg.platforms[platform].queued_experiments || []).filter((q) => q.variable === v).map((q) => q.value)].map((val) => `${v}=${val}`))]) : usedToday;
+        const skipTags = topicTags(ad, platform).length ? new Set([...usedToday, ...["tag_set", "tag_count"].flatMap((v) => [...(variableValues(log, platform, v) || []), ...(cfg.platforms[platform].queued_experiments || []).filter((q) => q.variable === v).map((q) => q.value)].map((val) => `${v}=${val}`))]) : usedToday;
         const e = pickExperiment(log, platform, rand, skipTags);
         if (e) {
           variable = e.v;
@@ -2389,7 +2392,7 @@ async function cmdRetag(log, ads) {
     if (p.status !== "scheduled" || !p.ayrshare_id || new Date(p.scheduled_for).getTime() < Date.now() + 20 * 60000) continue;
     if (only && !only.includes(p.platform)) continue;
     const ad = ads.find((a) => a.id === p.video);
-    const tags = topicTags(ad);
+    const tags = topicTags(ad, p.platform);
     if (!tags.length || tags.join(" ") === (p.tags || []).join(" ")) continue;
     const oldLine = (p.tags || []).map((t) => "#" + t).join(" ");
     if (!oldLine || !String(p.caption).endsWith(oldLine)) {

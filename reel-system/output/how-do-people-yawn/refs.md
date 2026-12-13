@@ -93,7 +93,7 @@ Contact sheet: refs/pharynx-airway/sheet.jpg (gitignored). 12 Wikimedia Commons 
 
 ## jaw muscles
 
-Contact sheet: refs/jaw-muscles/sheet.jpg (gitignored). Images: see refs/refs.json. Also head-sagittal-section 11 (painted head with the temporalis fan and the masseter exposed, lateral view). Web references read: Kenhub "Muscles of mastication" (kenhub.com/en/library/anatomy/the-muscles-of-mastication), Kenhub "Temporalis", TeachMeAnatomy "The Muscles of Mastication" (teachmeanatomy.info/head/muscles/mastication/), StatPearls "Mastication Muscles" (ncbi.nlm.nih.gov/books/NBK541027/). Doelman & Rijken 2022: masseter and temporal muscles are stretched in a yawn.
+Contact sheet: refs/jaw-muscles/sheet.jpg (gitignored). 12 Wikimedia Commons images (refs/refs.json). Useful: 01 (temporomandibular joint diagram: condyle in its socket with the disc, lateral pterygoid pulling forward), 02 (coronoid process highlighted, lateral view: where temporalis lands), 04 (ramus highlighted: the plate masseter covers), 05, 06, 12 (mandible and skull, lateral views: ramus rises straight up to the condyle just in front of the ear), 08 (engraving of masseter and pterygoids), 09 (masseter, front view: thick blocks on the jaw angles), 10 (MRI labelling masseter beside the ramus), 11 (19th-century engraving of an open mouth in side view: lips, teeth, tongue low, ear and parotid gland behind the jaw). Rejected: 03 (capuchin monkey mandible), 07 (caracara bird skull). Also head-sagittal-section 11 (painted head with temporalis and masseter exposed). Web references read: Kenhub "Muscles of mastication" (kenhub.com/en/library/anatomy/the-muscles-of-mastication), Kenhub "Temporalis", TeachMeAnatomy "The Muscles of Mastication" (teachmeanatomy.info/head/muscles/mastication/), StatPearls "Mastication Muscles" (ncbi.nlm.nih.gov/books/NBK541027/). Doelman & Rijken 2022: masseter and temporal muscles are stretched in a yawn.
 
 ### Orientation and view
 - Lateral view, face left, on the head-side outline.
@@ -117,6 +117,11 @@ Contact sheet: refs/jaw-muscles/sheet.jpg (gitignored). Images: see refs/refs.js
 - Drawing the temporalis as a round blob or reaching forward over the eye: its front edge stays behind the eye socket.
 - Drawing the masseter as a thin strap: it is a broad block on the jaw.
 
+### How the references changed the art
+- Round 1 drew the temporalis as a rounded blob reaching over the eye; after head-sagittal-section 11 and the Kenhub/StatPearls descriptions it is a broad flat fan from behind the eye socket to above and behind the ear, its fibres converging under the arch.
+- 04 and 10 moved the masseter's back edge onto the ramus and the jaw angle (it had stopped short of the angle).
+- 01 (the condyle rides forward out of its socket) is why the jaw in headGeo.ts glides forward as it opens, so the chin does not swing back into the throat.
+
 ### Draw it like this (checklist)
 - [x] Fan from behind the eye to above/behind the ear, fibres converging under the arch onto the jaw.
 - [x] Ivory cheekbone arch bar at ear-hole level.
@@ -124,7 +129,7 @@ Contact sheet: refs/jaw-muscles/sheet.jpg (gitignored). Images: see refs/refs.js
 
 ## middle ear eustachian tube
 
-Contact sheet: refs/middle-ear-eustachian-tube/sheet.jpg (gitignored). Images: see refs/refs.json. Web references read: TeachMeAnatomy "The Eustachian (Auditory) Tube" (teachmeanatomy.info/head/organs/ear/eustachian-tube/), StatPearls "Middle Ear" / "Eustachian Tube Dysfunction" (ncbi.nlm.nih.gov/books/NBK555908/), UNMC otology unit 1 (app1.unmc.edu/medicine/heywood/otology/), Aloe 1994 (tube click at the end of the yawn's inspiration).
+Contact sheet: refs/middle-ear-eustachian-tube/sheet.jpg (gitignored). 6 Wikimedia Commons images (refs/refs.json; capped at 6 because Commons was throttling this network): 02-06 are language/number variants of the classic "Anatomy of the Human Ear" coronal diagram (outer ear on the left, canal, green eardrum, ossicles, purple cochlea and semicircular canals, the pink Eustachian tube running down and inward from the middle ear toward the throat); 01 is a numbered inner-ear diagram (cochlea, canals, nerves). Web references read: TeachMeAnatomy "The Eustachian (Auditory) Tube" (teachmeanatomy.info/head/organs/ear/eustachian-tube/), StatPearls "Middle Ear" / "Eustachian Tube Dysfunction" (ncbi.nlm.nih.gov/books/NBK555908/), UNMC otology unit 1 (app1.unmc.edu/medicine/heywood/otology/), Aloe 1994 (tube click at the end of the yawn's inspiration).
 
 ### Orientation and view
 - An inset "zoom" of the ear region, side view, ear canal on the outside, tube running down and forward to the throat.
@@ -147,6 +152,10 @@ Contact sheet: refs/middle-ear-eustachian-tube/sheet.jpg (gitignored). Images: s
 - Drawing the tube level or going up: it slopes down and forward from ear to throat.
 - Connecting it to the ear canal: it starts in the middle ear, behind the eardrum.
 
+### How the references changed the art
+- The inset is drawn as a simplified version of the 02-06 layout (canal from the left, drum, three ossicles, snail-shell cochlea, tube sloping down and inward), not as a sagittal view, because that layout is the one teens will recognise; the dashed leader then ties it to the tube's real opening in the section.
+- Round 2 pushed the camera into the ear and the head ran into the bottom safe zone; round 3 draws the inset 1.5x at full framing instead.
+
 ### Draw it like this (checklist)
 - [x] Inset circle: canal, eardrum, ossicles, cochlea, tube sloping ~45 degrees down-forward.
 - [x] Leader from the inset to the tube opening on the nasopharynx wall in the section.
@@ -154,7 +163,7 @@ Contact sheet: refs/middle-ear-eustachian-tube/sheet.jpg (gitignored). Images: s
 
 ## person yawning
 
-Contact sheet: refs/person-yawning/sheet.jpg (gitignored). Images: see refs/refs.json. Text references read: Barbizet 1958 (phases; at the acme "contraction of the eyelids causes a partial or even a total occlusion of the eyes. The nostrils are dilated. The skin at the base of the nose wrinkles and the eyebrows are lifted"), Provine 2005 American Scientist "Yawning" (americanscientist.org/article/yawning: gaping jaws, deep breath in, shorter breath out, head tilts back, eyes narrow or close, tearing), Walusinski/Smith 1999 (mouth opens widely and roundly, fairly slowly, closes more swiftly).
+Contact sheet: refs/person-yawning/sheet.jpg (gitignored). 6 images (refs/refs.json; Wikimedia Commons and, once its quota came back, Openverse). Useful: 02 (photo, woman yawning in near-profile on a train: tall oval gape, lower lip and chin swung down and back, eyes almost shut, brows up, head tipped slightly back), 03 and 04 (Salpêtrière photo series "Bâillements", three frames of one yawn from the front: the mouth opens into a tall oval, brows rise, eyes squeeze), 01 (MOREmoji yawn emoji: hand over mouth, a tear at the eye), 06 (small figure yawning on a subway platform). Rejected: 05 (protest photo, no yawn visible). Text references read: Barbizet 1958 (phases; at the acme "contraction of the eyelids causes a partial or even a total occlusion of the eyes. The nostrils are dilated. The skin at the base of the nose wrinkles and the eyebrows are lifted"), Provine 2005 American Scientist "Yawning" (americanscientist.org/article/yawning: gaping jaws, deep breath in, shorter breath out, head tilts back, eyes narrow or close, tearing), Walusinski/Smith 1999 (mouth opens widely and roundly, fairly slowly, closes more swiftly).
 
 ### Orientation and view
 - Profile, face left, matching head-side.
@@ -176,6 +185,11 @@ Contact sheet: refs/person-yawning/sheet.jpg (gitignored). Images: see refs/refs
 - A slit or "O" that is too small: the yawn is the widest the mouth opens.
 - Opening and closing at the same speed: slow opening, quicker close (Smith 1999; Barbizet: expiration passive).
 
+### How the references changed the art
+- 02 confirmed the skinned jaw: the lower lip and chin swing down AND back round the jaw joint while the upper lip stays; round 2 widened the gape (mouth corner moved back, condyle glide forward) so the mouth reads as a tall oval rather than a slit.
+- 03/04 and Barbizet: eyes squeeze and brows lift together at the peak (head-side `eyes` + `brow`), with crow's feet.
+- Not drawn: the slight backward head tilt of 02 (the head subject has no neck pivot); noted for a later version.
+
 ### Draw it like this (checklist)
 - [x] `jaw` eases open slowly (24-36 frames), closes faster.
 - [x] `eyes` squeeze at the peak, `brow` lifts, crow's feet at the eye corner.
@@ -183,7 +197,7 @@ Contact sheet: refs/person-yawning/sheet.jpg (gitignored). Images: see refs/refs
 
 ## human head profile
 
-Contact sheet: refs/human-head-profile/sheet.jpg (gitignored). Images: see refs/refs.json; also head-sagittal-section 03 and 11 (lateral heads). Web references read: Open Oregon "Drawing is Seeing" ch. 9 Human Profile (openoregon.pressbooks.pub/drawing/), Proko "How to Draw the Head - Side View" (proko.com), Pencil Drawing Hub "How to draw a face from the side" (pencildrawinghub.com), Atelier School of Art "Face proportions".
+Contact sheet: none. No images downloaded for this subject (Openverse's quota was spent and Commons throttled this network; the subject was queued last and dropped for time). Drawn from; also head-sagittal-section 03 and 11 (lateral heads). Web references read: Open Oregon "Drawing is Seeing" ch. 9 Human Profile (openoregon.pressbooks.pub/drawing/), Proko "How to Draw the Head - Side View" (proko.com), Pencil Drawing Hub "How to draw a face from the side" (pencildrawinghub.com), Atelier School of Art "Face proportions".
 
 ### Orientation and view
 - Pure profile facing left.
@@ -214,7 +228,7 @@ Contact sheet: refs/human-head-profile/sheet.jpg (gitignored). Images: see refs/
 
 ## brain sagittal
 
-Contact sheet: refs/brain-sagittal/sheet.jpg (gitignored). Images: see refs/refs.json; head-sagittal-section 03 (brain, cerebellum, brainstem through a lateral head) and 06 (model). Text: Gallup & Eldakar 2013 (Frontiers, "The thermoregulatory theory of yawning": yawning acts "like a radiator by removing hyperthermic blood from brain and simultaneously introducing cooler blood"; brain about 0.2 °C warmer than its arterial supply).
+Contact sheet: none. No images downloaded for this subject (Openverse's quota was spent and Commons throttled this network; the subject was queued last and dropped for time). Drawn from; head-sagittal-section 03 (brain, cerebellum, brainstem through a lateral head) and 06 (model). Text: Gallup & Eldakar 2013 (Frontiers, "The thermoregulatory theory of yawning": yawning acts "like a radiator by removing hyperthermic blood from brain and simultaneously introducing cooler blood"; brain about 0.2 °C warmer than its arterial supply).
 
 ### Orientation and view
 - Midline section, face left, inside the head-section skull.
@@ -240,7 +254,7 @@ Contact sheet: refs/brain-sagittal/sheet.jpg (gitignored). Images: see refs/refs
 
 ## thermal image head
 
-Contact sheet: refs/thermal-image-head/sheet.jpg (gitignored). Images: see refs/refs.json. Text: Stanić & Geršak 2024 review (doi.org/10.1016/j.measurement.2024.115879: the inner eye corner is consistently the warmest area of the face; thermograms use selectable colour palettes), Micheletti et al. 2022 (PMC9804027: forehead about 33.4 °C, inner canthus 34.3 °C), Ramirez et al. 2019 (thermography of the brain temperature tunnel at the inner upper eye socket).
+Contact sheet: none. No images downloaded for this subject (Openverse's quota was spent and Commons throttled this network; the subject was queued last and dropped for time). Drawn from. Text: Stanić & Geršak 2024 review (doi.org/10.1016/j.measurement.2024.115879: the inner eye corner is consistently the warmest area of the face; thermograms use selectable colour palettes), Micheletti et al. 2022 (PMC9804027: forehead about 33.4 °C, inner canthus 34.3 °C), Ramirez et al. 2019 (thermography of the brain temperature tunnel at the inner upper eye socket).
 
 ### Orientation and view
 - The palette is applied to the section's brain only (an explanatory overlay, not a real thermogram).

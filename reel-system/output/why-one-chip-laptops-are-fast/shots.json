@@ -650,6 +650,13 @@
      "time": 19.096
     },
     {
+     "word_index": 48,
+     "word": "64",
+     "action": "cam:530,980,1.15",
+     "frame": 573,
+     "time": 19.096
+    },
+    {
      "word_index": 55,
      "word": "copy",
      "action": "set:heat:1:10",
@@ -931,7 +938,7 @@
    "props": {
     "x": 540,
     "y": 1010,
-    "scale": 1.0,
+    "scale": 1.2,
     "phone": {
      "w": 400,
      "h": 820,
