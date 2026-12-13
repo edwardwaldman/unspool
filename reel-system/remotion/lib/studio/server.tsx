@@ -29,7 +29,7 @@ export const PORTS = [{ n: "22", s: "SSH" }, { n: "80", s: "HTTP" }, { n: "443",
 export const portAt = (i: number): [number, number, number] => [SV.x + 300 + i * 62 + 22, FRONT_Y + 1, 48];
 export const HL = { watch: "#FFB238", ssh: "#FF6B6B", map: "#3FE0C8", log: "#8FD3FF", env: "#FF9F43", docker: "#4C8DFF", coin: "#F5C542", wall: "#FF7A3D", key: "#34D399" };
 export const MAP = { n: 64, c: 60, x0: 540 - 31.5 * 60, y0: 900 - 31.5 * 60, home: [31, 31] as [number, number] };
-export const LOG = { x: -620, y: 980, w: 560, h: 760 };          // the CT log board (standing, bottom-centre at x,y)
+export const LOG = { x: -620, y: 980, w: 560, h: 600 };          // the CT log board (standing, bottom-centre at x,y)
 export const WEB = { x: 170, y: 1330 };                           // the web folder card (standing)
 export const HOME = { x: 910, y: 1330 };                          // the private folder card (standing)
 export const WATCH = { x: 1010, y: 1240 };                        // the stopwatch (standing)
@@ -436,7 +436,7 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
       <Stage3D cam={cam}>
         {/* floor: a big soft pool of light under the server, a faint grid */}
         <div style={{ position: "absolute", left: FL.x0, top: FL.y0, width: FL.x1 - FL.x0, height: FL.y1 - FL.y0, transform: "translateZ(-0.5px)",
-          background: `radial-gradient(ellipse 1290px 1144px at ${540 - FL.x0}px ${900 - FL.y0}px, #1E242D 0%, #10141A 45%, #06080B 100%)` }} />
+          background: `radial-gradient(ellipse 1290px 1144px at ${540 - FL.x0}px ${900 - FL.y0}px, #1E242D 0%, #10141A 45%, rgba(6,8,11,0.85) 72%, rgba(6,8,11,0) 100%)` }} />
         {mapOp > 0.01 && <HiLeaf x={MAP.x0} y={MAP.y0} w={MAP.n * MAP.c} h={MAP.n * MAP.c} K={1} pre="translateZ(0.2px)" op={mapOp}>{mapArt}</HiLeaf>}
         {/* contact shadow under the server */}
         <div style={{ position: "absolute", left: SV.x - 40, top: SV.y - 20, width: SV.w + 80, height: SV.d + 70, borderRadius: 40, background: "#000", opacity: 0.85, filter: "blur(26px)", transform: "translateZ(0.4px)" }} />
@@ -461,7 +461,7 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
           <Terminal w={700} h={400} title="srv-01 · /var/log/auth.log" lines={termLines} T={T} rows={11} /></Upright>}
         {/* the CT log board, left */}
         {logOp > 0.01 && <Upright x={LOG.x} y={LOG.y} w={LOG.w} h={LOG.h} K={2.5} op={logOp}>
-          <LogBoard T={T} add={add} read={read} rows={["api.example.net", "mail.example.org", "shop.example.net", "cdn.example.org", "app.example.net", "vpn.example.org", "dev.example.net", "blog.example.org", "img.example.net", "git.example.org", "wiki.example.net", "pay.example.org"]} /></Upright>}
+          <LogBoard T={T} add={add} read={read} rows={["api.example.net", "mail.example.org", "shop.example.net", "cdn.example.org", "app.example.net", "vpn.example.org", "dev.example.net", "blog.example.org", "img.example.net"]} /></Upright>}
         {cert > 0.01 && cert < 0.999 && <Upright x={LOG.x + 40 - (1 - cert) * 260} y={LOG.y + 10} z={(1 - cert) * 320 + 70} w={260} h={150} K={3} op={Math.min(1, (1 - cert) * 6) * clamp(cert * 5)}><CertCard /></Upright>}
         {/* the web folder (with the .env inside) and the private folder */}
         {webOp > 0.01 && <Upright x={WEB.x} y={WEB.y} w={404} h={270} K={3} op={webOp}>

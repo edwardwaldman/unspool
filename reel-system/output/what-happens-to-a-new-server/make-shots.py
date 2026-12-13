@@ -28,19 +28,19 @@ def K(at, dur=None, **p):
     k = {"t": round(at, 3), **p}
     if dur: k["dur"] = dur
     return k
-HOOK = dict(fx=720, fy=1010, s=1.02, rx=60, rz=-14, drift=0.012, spin=0.35)
+HOOK = dict(fx=840, fy=1010, s=0.94, rx=60, rz=-14, drift=0.012, spin=0.35)
 keys = [
   K(0, **HOOK),
-  K(t(6), 0.9, fx=760, fy=1060, s=1.18, rx=62, rz=-10, drift=0.01, spin=0.3),                     # "secret": a touch closer
+  K(t(6), 0.9, fx=850, fy=1060, s=1.08, rx=62, rz=-10, drift=0.01, spin=0.3),                     # "secret": a touch closer
   K(t(12), 1.0, fx=WATCH[0] - 30, fy=WATCH[1] - 10, s=2.05, rx=74, rz=-6, drift=0.012, spin=0.25),  # "52": onto the stopwatch
   K(t(16), 1.0, fx=560, fy=820, s=1.32, rx=70, rz=6, drift=0.012, spin=-0.3),                     # "13": the port and the auth log
   K(t(17) + 0.5, 0.7, fx=port(0)[0] + 40, fy=FY - 60, s=1.7, rx=72, rz=10, drift=0.01, spin=-0.2),   # "login": closer on port 22
   K(t(22), 1.0, fx=540, fy=900, s=0.62, rx=46, rz=-8, drift=0.01, spin=0.3),                       # "IPv4": up and out
   K(t(26), 1.0, fx=540, fy=900, s=0.27, rx=36, rz=-14, drift=0.012, spin=0.4),                     # "billion": the whole map
   K(t(31), 0.8, fx=540, fy=900, s=0.25, rx=30, rz=-20, drift=0.01, spin=0.5),                      # "sweeps"
-  K(t(42), 1.1, fx=LOG[0], fy=LOG[1] - 220, s=1.0, rx=74, rz=4, drift=0.012, spin=0.2),           # "certificate": the log
-  K(t(47), 0.7, fx=LOG[0] + 40, fy=LOG[1] - 200, s=1.25, rx=76, rz=2, drift=0.01, spin=0.2),        # "log."
-  K(t(51), 1.0, fx=-40, fy=820, s=0.56, rx=66, rz=-4, drift=0.01, spin=0.25),                      # "First": log and server
+  K(t(42), 1.1, fx=LOG[0], fy=LOG[1] - 520, s=0.9, rx=74, rz=4, drift=0.012, spin=0.2),           # "certificate": the log
+  K(t(47), 0.7, fx=LOG[0] + 40, fy=LOG[1] - 480, s=1.0, rx=76, rz=2, drift=0.01, spin=0.2),        # "log."
+  K(t(51), 1.0, fx=120, fy=820, s=0.5, rx=66, rz=-4, drift=0.01, spin=0.25),                      # "First": log and server
   K(t(57), 1.0, fx=WEB[0] + 60, fy=WEB[1] - 20, s=1.28, rx=72, rz=-4, drift=0.012, spin=0.2),      # "They": the web folder
   K(t(62), 0.7, fx=WEB[0] + 120, fy=WEB[1] + 60, s=1.3, rx=68, rz=-2, drift=0.01, spin=0.2),       # "file:": the .env opens
   K(t(69), 1.0, fx=SV["x"] + 430, fy=SV["y"] + 200, s=1.6, rx=60, rz=-12, drift=0.012, spin=0.3),  # "Docker": the lid
@@ -108,14 +108,14 @@ flights = [
   FL(0.45, 1.9, [1500, 2100, 60], [600, 1900, 40], n=4, dur=1.4, col="#FF6B6B", spread=60, r=6),          # hook: strangers drifting in, far off
   FL(t(13) - 0.75, t(13) - 0.75, [1300, 1900, 80], P22, n=1, dur=0.75, col="#FF4D4D", arc=40, port=0),    # "seconds": the first knock
   FL(t(14) + 0.2, t(21) - 0.2, [1400, 2000, 60], P22, n=16, dur=0.6, col="#FF6B6B", spread=50, arc=30, port=0),
-  FL(t(48), t(50), [-1400, 300, 400], [LOG[0], LOG[1], 500], n=6, dur=0.6, col="#FF6B6B", spread=60, r=6),  # bots reading the log
+  FL(t(48), t(50), [-1400, 300, 400], [LOG[0], LOG[1], 90], n=6, dur=0.6, col="#FF6B6B", spread=60, r=6),  # bots reading the log
   FL(t(51) + 0.05, t(51) + 0.05, [LOG[0] + 200, LOG[1], 400], [port(2)[0], FY, 50], n=1, dur=0.9, col="#FF4D4D", arc=260, label="bot", port=2),
   FL(t(68), t(70), [1500, 1500, 300], [SV["x"] + 430, SV["y"] + 290, 240], n=3, dur=0.6, col="#FF6B6B", arc=60, spread=40),
   FL(t(77), t(83), [700, 2000, 60], [700, 1300, 60], n=12, dur=0.55, col="#FF6B6B", bounce=True, spread=80),
   FL(t(88), t(96), [600, 2000, 60], [600, 1300, 60], n=14, dur=0.55, col="#FF6B6B", bounce=True, spread=90),
 ]
 marks = [{"t0": t(85), "t1": t(87) - 0.1, "kind": "check", "at": [P22[0] + 40, FY + 30, 170], "size": 88},
-         {"t0": t(87), "t1": t(88) - 0.1, "kind": "cross", "at": [540, SV["y"] - 40, 380], "size": 88},
+         {"t0": t(87), "t1": t(88) - 0.1, "kind": "cross", "at": [SV["x"] + 140, SV["y"] - 40, 220], "size": 88},
          {"t0": t(103), "t1": t(104) - 0.05, "kind": "check", "at": [HOME[0], HOME[1], 300], "size": 84}]
 def LB(a, b_, name, model, role, at, tm=None, tr=None, col=None, side=-1, ly=None):
     d = {"t0": round(a, 3), "t1": round(b_, 3), "name": name, "model": model, "role": role, "at": at, "side": side}
@@ -127,7 +127,7 @@ def LB(a, b_, name, model, role, at, tm=None, tr=None, col=None, side=-1, ly=Non
 labels = [
   LB(t(17), t(21) - 0.2, "PORT 22 · SSH", "remote login", "the door they knock on", [P22[0], FY, 70], tm=t(17) + 0.3, tr=t(18) + 0.2, col=HL["ssh"], side=1),
   LB(t(23), t(28) - 0.2, "IPv4 SPACE", "2^32 addresses", "your server: one dot", [HOMECELL[0], HOMECELL[1], 0], tm=t(24), tr=t(27), col=HL["map"], side=1),
-  LB(t(42), t(48) - 0.2, "CT LOG", "RFC 6962, public", "searchable at crt.sh", [LOG[0], LOG[1], 600], tm=t(43), tr=t(46), col=HL["log"], side=1),
+  LB(t(42), t(48) - 0.2, "CT LOG", "RFC 6962, public", "searchable at crt.sh", [LOG[0], LOG[1], 560], tm=t(43), tr=t(46), col=HL["log"], side=1),
   LB(t(61), t(67) - 0.3, ".ENV FILE", "app settings", "secrets in plain text", [WEB[0] + 120, WEB[1] + 160, 20], tm=t(62), tr=t(63), col=HL["env"], side=-1, ly=1130),
   LB(t(69), t(74) - 0.2, "DOCKER API · 2375", "no login by default", "runs any container", [SV["x"] + 430, SV["y"] + 290, 260], tm=t(70), tr=t(71), col=HL["docker"], side=-1),
   LB(t(81), t(83) + 0.3, "UFW FIREWALL", "filters INPUT", "Docker routes round it", [380, 1290, 200], tm=t(81) + 0.3, tr=t(82), col=HL["wall"], side=-1),
