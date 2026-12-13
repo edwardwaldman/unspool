@@ -156,11 +156,15 @@ async function networkAllowsFreeReel(ipHash: string | null | undefined) {
   return (await claimRate(`freereel:${ipHash}`, LIMITS.freeReelsPerNetwork, 86400)) === true;
 }
 
-export async function fundPlannedDocument(documentId: string, ent: Entitlement, planned: number, ipHash?: string | null): Promise<number> {
+/**
+ * `noTopup`: the caller has just read this free account's top-up balance as 0 (an early reel 1, which is only saved
+ * early when there are no top-up credits): not read a second time, one round trip less before reel 1 starts.
+ */
+export async function fundPlannedDocument(documentId: string, ent: Entitlement, planned: number, ipHash?: string | null, opts: { noTopup?: boolean } = {}): Promise<number> {
   const db = adminClient();
   if (ent.tier === "free") {
     // A free account that bought a top-up spends it here (every reel it covers), before the free drip.
-    if ((await topupBalance(ent.subject)) > 0) {
+    if (!opts.noTopup && (await topupBalance(ent.subject)) > 0) {
       const { data: paid, error: paidErr } = await db.rpc("claim_credits", {
         p_subject: ent.subject,
         p_document_id: documentId,

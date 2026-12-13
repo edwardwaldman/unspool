@@ -617,30 +617,55 @@ function earlyReelOne(ctx: {
     if (Date.now() > ctx.inlineUntil) return skip("late");
     const draft = fromQuick?.draft ?? ctx.lead.draft;
     if (!draft) return skip("no_draft");
+    // Whether funding depends on the plan's reel count (top-up credits): read while the draft is still being written
+    // (it used to be read after it, one round trip on reel 1's wait). The same read and the same answer.
+    const countFunded = doc.test_mode
+      ? Promise.resolve(false)
+      : ctx.ent.tier !== "free" || doc.unlocked
+        ? Promise.resolve(true)
+        : topupBalance(ctx.ent.subject).then((n) => n > 0, () => true);
     // Written from the quick notes a few seconds ago, normally; a draft that failed is written again the usual way.
     const written = await draft.result;
+    const w0 = Date.now();
     if (!("script" in written)) return skip("draft_failed");
     const unfit = draftMismatch(draft, { fileName: doc.file_name, text: ctx.text, plan: p, quick: ctx.quick }, { looseQuick: ctx.looseQuick });
     if (unfit.length) return skip(`unfit=${unfit.join("+")}`);
-    if (!doc.test_mode && (ctx.ent.tier !== "free" || doc.unlocked || (await topupBalance(ctx.ent.subject).catch(() => 1)) > 0)) return skip("count_funding");
+    if (await countFunded) return skip("count_funding");
     if (!fromQuick && ctx.lead.draft !== draft) return skip("dropped");
     // The text's content check, if it's still running (content_check_alongside): nothing is saved before it passes.
     if (ctx.checked && !(await passed(ctx.checked))) return skip("check");
     // The run failed while the draft was finishing: nothing is saved or paid for under a failed document.
     if (abandoned) return skip("abandoned");
     // Reels 1 and 2 (the outro promises reel 2), never overwriting a row already there (a re-run keeps its reel 1).
-    const { error: insErr } = await db.from("reels").upsert(rows(p.reels.slice(0, 2)), { onConflict: "document_id,index", ignoreDuplicates: true });
-    if (insErr) return skip("save_failed");
+    // The rows it inserts come back, so reel 1's id needn't be read again below.
+    const insert = () => db.from("reels").upsert(rows(p.reels.slice(0, 2)), { onConflict: "document_id,index", ignoreDuplicates: true }).select("id,index");
     // savePlanAndFund's details, but the status stays "planning" and reel_count waits for the whole plan. From the quick
     // plan, the document is "planning" from here (its full research still running) and the quick notes reel 1 was
     // written from are its text until the full notes replace them (reel 1's own run reads the document's text).
-    const { error: docErr } = await db
-      .from("documents")
-      .update({ title: p.title, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked, ...(fromQuick ? { status: "planning", extracted_text: fromQuick.text } : {}) })
-      .eq("id", documentId);
-    if (docErr) return skip("save_failed");
+    const details = () =>
+      db
+        .from("documents")
+        .update({ title: p.title, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked, ...(fromQuick ? { status: "planning", extracted_text: fromQuick.text } : {}) })
+        .eq("id", documentId);
+    // A file's plan (not the quick notes): the two saves at once, one round trip less. Its details are what the whole
+    // plan's save writes anyway, so one landing without the other changes nothing. From the quick plan they stay in turn
+    // (its document becomes "planning" with the quick notes only once its reels are saved).
+    let inserted: { id: string; index: number }[] | null = null;
+    if (fromQuick) {
+      const { data, error: insErr } = await insert();
+      if (insErr) return skip("save_failed");
+      inserted = data;
+      const { error: docErr } = await details();
+      if (docErr) return skip("save_failed");
+    } else {
+      const [{ data, error: insErr }, { error: docErr }] = await Promise.all([insert(), details()]);
+      if (insErr || docErr) return skip("save_failed");
+      inserted = data;
+    }
+    const saveMs = Date.now() - w0;
     try {
-      funded = doc.test_mode ? 1 : await fundPlannedDocument(documentId, ctx.ent, p.reels.length, doc.ip_hash);
+      // A free account with no top-up credits (checked above): its balance isn't read again.
+      funded = doc.test_mode ? 1 : await fundPlannedDocument(documentId, ctx.ent, p.reels.length, doc.ip_hash, { noTopup: true });
     } catch (err) {
       console.error("[pipeline] paying for an early reel 1 failed, waiting for the whole plan", documentId, err);
       return skip("fund_failed");
@@ -654,10 +679,12 @@ function earlyReelOne(ctx: {
     cutoff = setTimeout(() => stop.abort(), Math.max(0, ctx.planCutoff - Date.now()));
     if (doc.test_mode) await db.from("documents").update({ credit_reels: 1, unlocked: false }).eq("id", documentId);
     ctx.lead.draft = null;
-    const { data: first } = funded > 0 ? await db.from("reels").select("id").eq("document_id", documentId).eq("index", 1).maybeSingle<{ id: string }>() : { data: null };
+    // Reel 1's row as just inserted, or (already there: a re-run) read.
+    const firstId = inserted?.find((r) => r.index === 1)?.id;
+    const { data: first } = funded > 0 ? (firstId ? { data: { id: firstId } } : await db.from("reels").select("id").eq("document_id", documentId).eq("index", 1).maybeSingle<{ id: string }>()) : { data: null };
     if (first) reel = generateReel(first.id, { draft, deadline: ctx.deadline }).catch((err) => console.error("[pipeline] early reel 1 failed", documentId, err));
     else draft.drop();
-    logTiming(documentId, "early_commit", Date.now() - ctx.planStart, `funded=${funded} reels=${p.reels.length}${fromQuick ? " from=quick" : ctx.holdCommitted ? " from=stream" : ""}`);
+    logTiming(documentId, "early_commit", Date.now() - ctx.planStart, `funded=${funded} reels=${p.reels.length}${fromQuick ? " from=quick" : ctx.holdCommitted ? " from=stream" : ""} after_draft=${Date.now() - w0}ms save=${saveMs}ms`);
     return true;
   };
 
@@ -1357,6 +1384,23 @@ async function runReel(reelId: string, opts: ReelRun) {
     await refundReel(reelId);
     return;
   }
+  // What the run reads next (the document, its paid look, the plan's reels), asked for now, alongside the paid-for
+  // check and the claim below, instead of one round trip after another once the claim is in (reel 1's wait, ~0.1-0.2 s).
+  // Read-only, and nothing between here and their use writes them; unused if the reel isn't this run's to make.
+  const early = <T,>(q: PromiseLike<T>) => {
+    const p = Promise.resolve(q);
+    p.catch(() => undefined);
+    return p;
+  };
+  const docRead = early(
+    db
+      .from("documents")
+      .select("id,user_id,ip_hash,file_name,extracted_text,doc_type,sensitive,language,unlocked,title,long_reels,watermark,created_at")
+      .eq("id", reel.document_id)
+      .single<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "extracted_text" | "doc_type" | "sensitive" | "language" | "unlocked" | "title" | "long_reels" | "watermark" | "created_at">>(),
+  );
+  const paidRead = early(db.from("documents").select("paid_reels").eq("id", reel.document_id).maybeSingle<{ paid_reels: number | null }>());
+  const siblingsRead = early(db.from("reels").select("index,title,hook,section").eq("document_id", reel.document_id).order("index"));
   // Only reels that have been paid for (credits or the free drip) are ever generated.
   const { data: gate } = await db
     .from("documents")
@@ -1389,18 +1433,14 @@ async function runReel(reelId: string, opts: ReelRun) {
   };
 
   try {
-    const { data: doc } = await db
-      .from("documents")
-      .select("id,user_id,ip_hash,file_name,extracted_text,doc_type,sensitive,language,unlocked,title,long_reels,watermark,created_at")
-      .eq("id", reel.document_id)
-      .single<Pick<DocumentRow, "id" | "user_id" | "ip_hash" | "file_name" | "extracted_text" | "doc_type" | "sensitive" | "language" | "unlocked" | "title" | "long_reels" | "watermark" | "created_at">>();
+    const { data: doc } = await docRead;
     if (!doc?.extracted_text) throw new Error("document text missing");
     // The paid look (long reels, no watermark) is decided by the plan the account has NOW, not the one it had when the
     // document was planned: reels dripped after a trial or a lapsed week used to keep the paid settings for good.
     const nowPlan = PLANS[(await ownerEntitlement(doc)).tier];
     // Except reels the plan's credits paid for when the document was planned (documents.paid_reels): those keep the
     // look they were paid for even when made later (just-in-time reels). Its own read, so a missing column only loses this.
-    const { data: paidRow } = await db.from("documents").select("paid_reels").eq("id", doc.id).maybeSingle<{ paid_reels: number | null }>();
+    const { data: paidRow } = await paidRead;
     const paidLook = typeof paidRow?.paid_reels === "number" && reel.index <= paidRow.paid_reels;
     if (!doc.unlocked && !paidLook) {
       doc.long_reels = doc.long_reels && nowPlan.longReels;
@@ -1415,11 +1455,7 @@ async function runReel(reelId: string, opts: ReelRun) {
       return;
     }
 
-    const { data: siblings } = await db
-      .from("reels")
-      .select("index,title,hook,section")
-      .eq("document_id", reel.document_id)
-      .order("index");
+    const { data: siblings } = await siblingsRead;
     const plan: Plan = {
       language: doc.language ?? "",
       title: doc.title ?? doc.file_name,
