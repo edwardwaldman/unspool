@@ -4,6 +4,11 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - timing.md 13 (owner: "There's pause after quizzes")
+- Owner on the one-chip reel: "There's pause after quizzes". This replaces the earlier "let the Unspool shot linger" (rule 13 asked for a 1.5-2 s hold after the CTA).
+  - timing.md 13 now reads "No silent hold after the CTA": the product plays out while the CTA sentence is spoken, then the next line follows at a normal sentence gap. To undo an inserted hold, cut exactly the inserted samples, then shift the words and record the edit.
+  - why-one-chip-laptops-are-fast: the 1.8 s inserted silence is cut from voice.mp3. The joint matches the original continuous take, so "So," is whole again, and the gap after "quizzes." is about 0.25 s. Words after it are shifted by -1.8 s. The quiz card now arrives on "then" and the answer is tapped late in "quizzes.".
+
 ## 2026-12-13 - visuals.md, captions, studio journey (owner: "look how it highlights a component")
 - Round 11 (owner, via the coordinator, comparing the reference at 5 fps): one highlight rule for every part.
   - visuals.md, journey section: "Highlighting a part" (colour per part matching the caption box, bottom-up light-up on the word, circuit traces, ring + leader-line callout with three lines on their words, push-in while lighting, hand-off trace to the next part).
