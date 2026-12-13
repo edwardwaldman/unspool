@@ -85,7 +85,12 @@ const QuietCaptions: React.FC<{ words: Word[]; style: any }> = ({ words, style }
   for (let i = 0; i < groups.length; i++) if (groups[i].start <= t + 0.001) gi = i;
   const g = groups[gi];
   const gStartF = gi === 0 ? 0 : Math.round(g.start * fps);
-  const enter = gi === 0 ? 1 : prog(frame, gStartF - 1, 4, easeOut);
+  // a held pause (the gap to the next word over captions.quiet.holdClear s, default 1.0; timing.md 13): the line clears
+  // 0.4 s after its last word so the held picture (the product on the brand shot) is read without words over it
+  const lastEnd = words[g.last].end, next = words[g.last + 1]?.start;
+  const clearAfter = q.holdClear ?? 1.0;
+  const leave = next !== undefined && next - lastEnd > clearAfter ? 1 - prog(frame, Math.round((lastEnd + 0.4) * fps), 6, easeOut) : 1;
+  const enter = (gi === 0 ? 1 : prog(frame, gStartF - 1, 4, easeOut)) * leave;
   const h = 2 * q.fontSize * q.lineHeight;
   // scrim (captions.quiet.scrim, 0-1): a soft dark ellipse behind the words, as wide as the chunk, so a quiet caption
   // stays readable over busy picture (textbook text, a lit desk) without becoming a box

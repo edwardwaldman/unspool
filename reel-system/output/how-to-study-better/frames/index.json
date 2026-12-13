@@ -200,28 +200,33 @@
     "file": "39_t24.03_beat-s3.3-uiphone3.png"
   },
   {
-    "frame": 733,
+    "frame": 755,
     "tag": "beat-s3.4-uiphone4",
-    "file": "40_t24.43_beat-s3.4-uiphone4.png"
+    "file": "40_t25.17_beat-s3.4-uiphone4.png"
   },
   {
-    "frame": 746,
-    "tag": "beat-s3.5-focushl",
-    "file": "41_t24.87_beat-s3.5-focushl.png"
+    "frame": 772,
+    "tag": "beat-s3.5-cam10001940134",
+    "file": "41_t25.73_beat-s3.5-cam10001940134.png"
   },
   {
-    "frame": 766,
-    "tag": "beat-s3.7-lowerhl",
-    "file": "42_t25.53_beat-s3.7-lowerhl.png"
+    "frame": 800,
+    "tag": "beat-s3.6-focushl",
+    "file": "42_t26.67_beat-s3.6-focushl.png"
   },
   {
-    "frame": 775,
-    "tag": "beat-s3.8-ringhl",
-    "file": "43_t25.83_beat-s3.8-ringhl.png"
+    "frame": 820,
+    "tag": "beat-s3.8-lowerhl",
+    "file": "43_t27.33_beat-s3.8-lowerhl.png"
   },
   {
-    "frame": 799,
+    "frame": 829,
+    "tag": "beat-s3.9-ringhl",
+    "file": "44_t27.63_beat-s3.9-ringhl.png"
+  },
+  {
+    "frame": 853,
     "tag": "last",
-    "file": "44_t26.63_last.png"
+    "file": "45_t28.43_last.png"
   }
 ]

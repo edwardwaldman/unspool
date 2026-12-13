@@ -18,6 +18,15 @@
         "hook payload word by 1.2 s: \"low\" at 1.25 s"
       ],
       "fixed": "Owner feedback on the draft: shorter cut (26.7 s, one new take), CTA now notes -> reel -> quiz on the phone, caption scrim over the textbook, bigger ratings labels, bigger and brighter header strip with a chalk rule, phone quiz/reel screens follow real app patterns"
+    },
+    {
+      "round": 3,
+      "at": "2026-12-13T02:41:24.993Z",
+      "result": "FAIL",
+      "fails": [
+        "hook payload word by 1.2 s: \"low\" at 1.25 s"
+      ],
+      "fixed": "Owner feedback on the remake ('Make the unspooo thing a bit linger'): 1.8 s hold inserted between sentences after 'quizzes.' (no new take), quiz answer tapped inside the hold with a soft click and a slow push-in to read the card (28.47 s); phone notes fade out before the reel fades in"
     }
   ],
   "stills": [
@@ -222,29 +231,34 @@
       "file": "39_t24.03_beat-s3.3-uiphone3.png"
     },
     {
-      "frame": 733,
+      "frame": 755,
       "tag": "beat-s3.4-uiphone4",
-      "file": "40_t24.43_beat-s3.4-uiphone4.png"
+      "file": "40_t25.17_beat-s3.4-uiphone4.png"
     },
     {
-      "frame": 746,
-      "tag": "beat-s3.5-focushl",
-      "file": "41_t24.87_beat-s3.5-focushl.png"
+      "frame": 772,
+      "tag": "beat-s3.5-cam10001940134",
+      "file": "41_t25.73_beat-s3.5-cam10001940134.png"
     },
     {
-      "frame": 766,
-      "tag": "beat-s3.7-lowerhl",
-      "file": "42_t25.53_beat-s3.7-lowerhl.png"
+      "frame": 800,
+      "tag": "beat-s3.6-focushl",
+      "file": "42_t26.67_beat-s3.6-focushl.png"
     },
     {
-      "frame": 775,
-      "tag": "beat-s3.8-ringhl",
-      "file": "43_t25.83_beat-s3.8-ringhl.png"
+      "frame": 820,
+      "tag": "beat-s3.8-lowerhl",
+      "file": "43_t27.33_beat-s3.8-lowerhl.png"
     },
     {
-      "frame": 799,
+      "frame": 829,
+      "tag": "beat-s3.9-ringhl",
+      "file": "44_t27.63_beat-s3.9-ringhl.png"
+    },
+    {
+      "frame": 853,
       "tag": "last",
-      "file": "44_t26.63_last.png"
+      "file": "45_t28.43_last.png"
     }
   ],
   "pixels": {
@@ -421,7 +435,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 2391,
+      "stage": 2392,
       "ig": 0,
       "sd": 22.8
     },
@@ -431,7 +445,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 6414,
+      "stage": 6419,
       "ig": 0,
       "sd": 24
     },
@@ -441,7 +455,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 5022,
+      "stage": 5027,
       "ig": 0,
       "sd": 23.4
     },
@@ -451,7 +465,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 16108,
+      "stage": 16083,
       "ig": 0,
       "sd": 26.2
     },
@@ -461,7 +475,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 12058,
+      "stage": 12023,
       "ig": 0,
       "sd": 24.7
     },
@@ -471,7 +485,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 12137,
+      "stage": 12093,
       "ig": 0,
       "sd": 25.2
     },
@@ -481,7 +495,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 3332,
+      "stage": 3336,
       "ig": 0,
       "sd": 23.3
     },
@@ -501,7 +515,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 17570,
+      "stage": 17585,
       "ig": 80,
       "sd": 27.2
     },
@@ -511,7 +525,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 13549,
+      "stage": 13551,
       "ig": 32,
       "sd": 25.1
     },
@@ -521,7 +535,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15884,
+      "stage": 15897,
       "ig": 32,
       "sd": 25.8
     },
@@ -531,7 +545,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 20739,
+      "stage": 20747,
       "ig": 32,
       "sd": 26.6
     },
@@ -541,7 +555,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 16178,
+      "stage": 16179,
       "ig": 32,
       "sd": 25.3
     },
@@ -551,7 +565,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 2872,
+      "stage": 2876,
       "ig": 0,
       "sd": 23.2
     },
@@ -561,7 +575,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15559,
+      "stage": 15591,
       "ig": 0,
       "sd": 27
     },
@@ -571,7 +585,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15617,
+      "stage": 15628,
       "ig": 0,
       "sd": 26.9
     },
@@ -581,7 +595,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 16620,
+      "stage": 16609,
       "ig": 0,
       "sd": 27.1
     },
@@ -591,7 +605,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 18546,
+      "stage": 18527,
       "ig": 0,
       "sd": 27.5
     },
@@ -601,7 +615,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 14792,
+      "stage": 14807,
       "ig": 0,
       "sd": 25.9
     },
@@ -646,7 +660,7 @@
       "top": 29863,
       "bottom": 0,
       "edge": 0,
-      "stage": 5259,
+      "stage": 5257,
       "ig": 0,
       "sd": 40.5,
       "photo": true
@@ -659,7 +673,7 @@
       "top": 21728,
       "bottom": 0,
       "edge": 0,
-      "stage": 17446,
+      "stage": 17427,
       "ig": 0,
       "sd": 41.7,
       "photo": true
@@ -667,91 +681,104 @@
     "38_t23.20_beat-s3.2-uiphone2.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 19263, bottom 0, edge 0, ig 194); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 19263, bottom 0, edge 0, ig 195); text checked by eye"
       ],
       "top": 19263,
       "bottom": 0,
       "edge": 0,
-      "stage": 15734,
-      "ig": 194,
-      "sd": 40.7,
+      "stage": 10899,
+      "ig": 195,
+      "sd": 40.5,
       "photo": true
     },
     "39_t24.03_beat-s3.3-uiphone3.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 19437, bottom 0, edge 0, ig 0); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 19328, bottom 0, edge 0, ig 0); text checked by eye"
       ],
-      "top": 19437,
+      "top": 19328,
       "bottom": 0,
       "edge": 0,
-      "stage": 23119,
+      "stage": 23148,
       "ig": 0,
       "sd": 41.1,
       "photo": true
     },
-    "40_t24.43_beat-s3.4-uiphone4.png": {
+    "40_t25.17_beat-s3.4-uiphone4.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 19431, bottom 0, edge 0, ig 0); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 19421, bottom 0, edge 0, ig 0); text checked by eye"
       ],
-      "top": 19431,
+      "top": 19421,
       "bottom": 0,
       "edge": 0,
-      "stage": 26308,
+      "stage": 26676,
       "ig": 0,
       "sd": 40.6,
       "photo": true
     },
-    "41_t24.87_beat-s3.5-focushl.png": {
+    "41_t25.73_beat-s3.5-cam10001940134.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 19698, bottom 0, edge 4391, ig 19310); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 868, bottom 0, edge 0, ig 0); text checked by eye"
       ],
-      "top": 19698,
+      "top": 868,
       "bottom": 0,
-      "edge": 4391,
-      "stage": 751970,
-      "ig": 19310,
-      "sd": 77,
+      "edge": 0,
+      "stage": 25183,
+      "ig": 0,
+      "sd": 35.2,
       "photo": true
     },
-    "42_t25.53_beat-s3.7-lowerhl.png": {
+    "42_t26.67_beat-s3.6-focushl.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 2269, bottom 14070, edge 4628, ig 41862); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 19832, bottom 0, edge 4112, ig 18346); text checked by eye"
       ],
-      "top": 2269,
-      "bottom": 14070,
-      "edge": 4628,
-      "stage": 786046,
-      "ig": 41862,
+      "top": 19832,
+      "bottom": 0,
+      "edge": 4112,
+      "stage": 749716,
+      "ig": 18346,
+      "sd": 77.3,
+      "photo": true
+    },
+    "43_t27.33_beat-s3.8-lowerhl.png": {
+      "level": "PASS",
+      "issues": [
+        "photographic scene: bright props in the safe zones / edges / IG column (top 2365, bottom 13975, edge 4670, ig 41875); text checked by eye"
+      ],
+      "top": 2365,
+      "bottom": 13975,
+      "edge": 4670,
+      "stage": 786028,
+      "ig": 41875,
       "sd": 72.9,
       "photo": true
     },
-    "43_t25.83_beat-s3.8-ringhl.png": {
+    "44_t27.63_beat-s3.9-ringhl.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 2270, bottom 14064, edge 4633, ig 41857); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 2328, bottom 14014, edge 4652, ig 41888); text checked by eye"
       ],
-      "top": 2270,
-      "bottom": 14064,
-      "edge": 4633,
-      "stage": 799451,
-      "ig": 41857,
+      "top": 2328,
+      "bottom": 14014,
+      "edge": 4652,
+      "stage": 799403,
+      "ig": 41888,
       "sd": 73,
       "photo": true
     },
-    "44_t26.63_last.png": {
+    "45_t28.43_last.png": {
       "level": "PASS",
       "issues": [
-        "photographic scene: bright props in the safe zones / edges / IG column (top 2349, bottom 14096, edge 4639, ig 41851); text checked by eye"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 2271, bottom 14018, edge 4662, ig 41919); text checked by eye"
       ],
-      "top": 2349,
-      "bottom": 14096,
-      "edge": 4639,
-      "stage": 799301,
-      "ig": 41851,
+      "top": 2271,
+      "bottom": 14018,
+      "edge": 4662,
+      "stage": 799348,
+      "ig": 41919,
       "sd": 73,
       "photo": true
     }
@@ -805,17 +832,17 @@
     {
       "level": "PASS",
       "check": "ends 0.2 s after the last word",
-      "detail": "video 800 frames, last word ends 26.43 s -> expected 800"
+      "detail": "video 854 frames, last word ends 28.23 s -> expected 854"
     },
     {
       "level": "PASS",
       "check": "length 25-60 s",
-      "detail": "26.67 s"
+      "detail": "28.47 s"
     },
     {
       "level": "WARN",
       "check": "sfx no denser than 1 per 1.5 s",
-      "detail": "13 sfx requested, 8 closer than 1.5 s (the mixer drops those); ~1 per 2.1 s"
+      "detail": "13 sfx requested, 7 closer than 1.5 s (the mixer drops those); ~1 per 2.2 s"
     },
     {
       "level": "PASS",
@@ -862,7 +889,7 @@
     {
       "level": "PASS",
       "check": "music 18-22 dB under voice",
-      "detail": "voice -24.9 LUFS, music stem -44.89 LUFS -> 20.0 dB under (source: generated (pipeline/stages/synth.mjs))"
+      "detail": "voice -25.17 LUFS, music stem -45.17 LUFS -> 20.0 dB under (source: generated (pipeline/stages/synth.mjs))"
     },
     {
       "level": "PASS",
@@ -872,24 +899,24 @@
     {
       "level": "PASS",
       "check": "sfx placed",
-      "detail": "8 sfx: pop@0s, pop@2.667s, pop@4.6s, pop@8.3s, pop@14.4s, whoosh@17.367s, whoosh@21.6s, click@23.867s"
+      "detail": "8 sfx: pop@0s, pop@2.667s, pop@4.6s, pop@8.3s, pop@14.4s, whoosh@17.367s, whoosh@21.6s, click@25s"
     },
     {
       "level": "PASS",
       "check": "final loudness about -14 LUFS",
-      "detail": "-15 LUFS integrated, true peak -2.64 dBTP"
+      "detail": "-15 LUFS integrated, true peak -2.63 dBTP"
     },
     {
       "level": "PASS",
       "check": "true peak below -1 dBTP",
-      "detail": "-2.64 dBTP"
+      "detail": "-2.63 dBTP"
     }
   ],
   "file": [
     {
       "level": "PASS",
       "check": "1080x1920, 30 fps, H.264 yuv420p + AAC",
-      "detail": "1080x1920, 30.000 fps, h264 yuv420p, audio aac 48000 Hz 2ch, 26.67 s"
+      "detail": "1080x1920, 30.000 fps, h264 yuv420p, audio aac 48000 Hz 2ch, 28.47 s"
     }
   ]
 }
