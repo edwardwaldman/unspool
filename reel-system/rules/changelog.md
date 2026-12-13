@@ -9,6 +9,8 @@ Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedbac
   - remotion/lib/studio/server.tsx: the `server` world (see scenes/README.md). Lesson kept for the next world: a big floor plane must be cut to the camera's neighbourhood and counted in the perspective reach, or a deep push-in puts its near edge behind the eye and the whole frame renders black.
   - touch.tsx PartLabels: optional `ly` (screen y of the three-line label, default 500) so a callout can sit below the part when the part fills the upper stage.
   - Desk.tsx PhoneScreen: `sketch: "server"` and `reel.art: "server"`.
+  - Owner (via the coordinator): "Add the globe part". server.tsx `Globe`: pull out from the server to a night Earth, the server a pin, illustrative great-circle arcs (a few, then a flood, "ILLUSTRATION" note), dive back in for "52". Same round: the certificate log is shown face on and frame-filling, and the server is seen from more angles (port macro at eye level, the terminal face on, port 443 macro).
+  - Lesson: on a deep push-in a single large upright SVG layer (the front panel at K=4) was partly culled by the render browser; draw such art in strips.
 
 ## 2026-12-13 - timing.md 13 (owner: "There's pause after quizzes")
 - Owner on the one-chip reel: "There's pause after quizzes". This replaces the earlier "let the Unspool shot linger" (rule 13 asked for a 1.5-2 s hold after the CTA).

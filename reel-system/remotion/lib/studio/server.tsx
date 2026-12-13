@@ -6,6 +6,7 @@ import { camAt, evAt, project } from "./journey";
 import { HiLeaf } from "./iso";
 import { Verdict } from "../Overlays";
 import { PartLabels } from "./touch";
+import { LAND, CITIES, SPECKS } from "./earth-data";
 
 // The server journey (what-happens-to-a-new-server, owner reference #7: "Recreate this"; the reference sets the bar,
 // the shot types and the pacing only; everything here is our own design, drawn in code from the refs.md references).
@@ -41,10 +42,10 @@ const sans = "Inter, 'DejaVu Sans', sans-serif";
 
 // an upright card standing on the floor at (x, y), bottom edge on the floor (or at height z), facing the camera (+y);
 // its art is drawn K times large and scaled down in its own transform, so it stays crisp when the camera pushes in
-export const Upright: React.FC<{ x: number; y: number; z?: number; w: number; h: number; K?: number; op?: number; rot?: number; children: React.ReactNode }> = ({ x, y, z = 0, w, h, K = 3, op = 1, rot = 0, children }) => (
+export const Upright: React.FC<{ x: number; y: number; z?: number; w: number; h: number; K?: number; op?: number; rot?: number; vx?: number; children: React.ReactNode }> = ({ x, y, z = 0, w, h, K = 3, op = 1, rot = 0, vx = 0, children }) => (
   <div style={{ ...P3, left: x, top: y, width: 0, height: 0, transform: `translateZ(${z}px) rotateZ(${rot}deg)` }}>
     <div style={{ position: "absolute", left: (-w * K) / 2, top: -h * K, width: w * K, height: h * K, transformOrigin: "50% 100%", transform: `rotateX(-90deg) scale(${1 / K})`, opacity: op }}>
-      <svg width={w * K} height={h * K} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{children}</svg>
+      <svg width={w * K} height={h * K} viewBox={`${vx} 0 ${w} ${h}`} style={{ position: "absolute", left: 0, top: 0, overflow: vx ? "hidden" : "visible" }}>{children}</svg>
     </div>
   </div>
 );
@@ -315,6 +316,121 @@ const WallArt: React.FC<{ solid: number; hit: number; t: number }> = ({ solid, h
 const ribs = (c: string, d = "#123A80") => `repeating-linear-gradient(90deg, ${c} 0px, ${c} 10px, ${d} 12px, ${c} 14px)`;
 
 // ------------------------------------------------------------------------------------------------ the world
+
+// ---------------------------------------------------------------------------------------------- the globe
+// The pull-out to Earth (owner: "Add the globe part"): a night-side globe drawn in screen space, its radius tied to the
+// journey camera's scale (R = GLOBE_K * s), so pulling the camera out shrinks the floor into a pin on one city and the
+// globe grows into view around it with no cut. Land outlines and city lights come from Natural Earth 1:110m (public
+// domain, earth-data.ts). Arcs are great circles from scattered points to the pin, raised in the middle, with bloom:
+// illustrative only (an "Illustration" note shows), not real attack origins or counts.
+export const GLOBE_K = 11000;
+type GArc = { t: number; lat: number; lon: number; dur?: number };
+const D2R = Math.PI / 180;
+const vec = (lat: number, lon: number): [number, number, number] => [Math.cos(lat * D2R) * Math.cos(lon * D2R), Math.cos(lat * D2R) * Math.sin(lon * D2R), Math.sin(lat * D2R)];
+export const Globe: React.FC<{ T: number; f: number; op: number; R: number; P: [number, number]; pin: { lat: number; lon: number; label: string; sub: string };
+  arcs: GArc[]; spin: number; tilt: number }> = ({ T, f, op, R, P, pin, arcs, spin, tilt }) => {
+  // view: centre longitude drifts slowly (rotation), the pin sits up and left of the disc centre
+  const lon0 = pin.lon + spin - 3 * T, lat0 = pin.lat - tilt;
+  const sl0 = Math.sin(lat0 * D2R), cl0 = Math.cos(lat0 * D2R);
+  // a unit vector (x right, y up, z toward the eye) in the view frame
+  const view = (v: [number, number, number]): [number, number, number] => {
+    // rotate longitude by -lon0 about the polar axis, then tilt by lat0
+    const c = Math.cos(-lon0 * D2R), sn = Math.sin(-lon0 * D2R);
+    const x1 = v[0] * c - v[1] * sn, y1 = v[0] * sn + v[1] * c, z1 = v[2];
+    // now x1 points at lon0 on the equator; orthographic: screen x = y1, screen y = z1 cos - x1 sin, depth = x1 cos + z1 sin
+    return [y1, z1 * cl0 - x1 * sl0, x1 * cl0 + z1 * sl0];
+  };
+  const pv = view(vec(pin.lat, pin.lon));
+  const cx = P[0] - R * pv[0], cy = P[1] + R * pv[1];
+  const sx = (v: [number, number, number]) => [cx + R * v[0], cy - R * v[1]] as [number, number];
+  if (op < 0.01 || R < 5) return null;
+  // land outlines: visible runs only (a run breaks where it turns to the far side)
+  let land = "";
+  if (R < 6000) for (const ring of LAND) {
+    let pen = false;
+    for (const [lon, lat] of ring) {
+      const v = view(vec(lat, lon));
+      if (v[2] <= 0.02) { pen = false; continue; }
+      const [x, y] = sx(v);
+      land += `${pen ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+      pen = true;
+    }
+  }
+  const dots: React.ReactNode[] = [];
+  const dr = Math.max(0.8, R / 330);
+  if (R < 6000) {
+    SPECKS.forEach(([lon, lat], i) => {
+      const v = view(vec(lat, lon)); if (v[2] <= 0.05) return;
+      const [x, y] = sx(v); const tw = 0.55 + 0.45 * Math.sin(f * 0.07 + i * 1.7);
+      dots.push(<circle key={`s${i}`} cx={x} cy={y} r={dr * 0.8} fill="#FFC870" opacity={0.6 * tw * v[2]} />);
+    });
+    CITIES.forEach(([lon, lat], i) => {
+      const v = view(vec(lat, lon)); if (v[2] <= 0.05) return;
+      const [x, y] = sx(v);
+      dots.push(<circle key={`c${i}`} cx={x} cy={y} r={dr * 2.6} fill="#FFB14A" opacity={0.12 * v[2]} />, <circle key={`cc${i}`} cx={x} cy={y} r={dr * 1.1} fill="#FFE2A8" opacity={0.8 * v[2]} />);
+    });
+  }
+  // arcs: great circles raised in the middle; the head runs to the pin, the trail fades behind it
+  const pinV = vec(pin.lat, pin.lon);
+  let hits = 0;
+  const arcEls: React.ReactNode[] = [];
+  arcs.forEach((a, i) => {
+    const dur = a.dur ?? 0.9, u = (T - a.t) / dur;
+    if (u <= 0 || u > 1.6) return;
+    const o = vec(a.lat, a.lon);
+    const dot = Math.max(-1, Math.min(1, o[0] * pinV[0] + o[1] * pinV[1] + o[2] * pinV[2])), om = Math.acos(dot);
+    if (om < 0.05) return;
+    const lift = 0.08 + 0.22 * (om / Math.PI);
+    const head = Math.min(1, u), tail = Math.max(0, head - 0.45);
+    const fade = u > 1 ? 1 - (u - 1) / 0.6 : 1;
+    let d = "", pen = false;
+    const N = 28;
+    for (let k = 0; k <= N; k++) {
+      const w = tail + (head - tail) * (k / N);
+      const s1 = Math.sin((1 - w) * om) / Math.sin(om), s2 = Math.sin(w * om) / Math.sin(om), h = 1 + lift * Math.sin(Math.PI * w);
+      const v = view([(o[0] * s1 + pinV[0] * s2) * h, (o[1] * s1 + pinV[1] * s2) * h, (o[2] * s1 + pinV[2] * s2) * h]);
+      const vis = v[2] > 0 || v[0] * v[0] + v[1] * v[1] > 1;
+      if (!vis) { pen = false; continue; }
+      const [x, y] = sx(v);
+      d += `${pen ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; pen = true;
+    }
+    if (u >= 1 && u < 1.25) hits = Math.max(hits, 1 - (u - 1) / 0.25);
+    if (d) arcEls.push(<path key={i} d={d} fill="none" stroke={HL.ssh} strokeWidth={Math.max(1.2, R / 260)} strokeLinecap="round" opacity={0.85 * fade} />);
+  });
+  const [px, py] = sx(pv);
+  const atm = R * 1.08;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: op }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        <defs>
+          <radialGradient id="gl-ocean" cx="42%" cy="38%" r="70%"><stop offset="0%" stopColor="#0E1A2C" /><stop offset="70%" stopColor="#070D18" /><stop offset="100%" stopColor="#03060B" /></radialGradient>
+          <radialGradient id="gl-atm" cx="50%" cy="50%" r="50%"><stop offset="86%" stopColor="#3C8CFF" stopOpacity={0} /><stop offset="93%" stopColor="#4F9BFF" stopOpacity={0.35} /><stop offset="100%" stopColor="#4F9BFF" stopOpacity={0} /></radialGradient>
+          <filter id="gl-bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={Math.max(2, R / 90)} /></filter>
+          <clipPath id="gl-disc"><circle cx={cx} cy={cy} r={R} /></clipPath>
+        </defs>
+        <circle cx={cx} cy={cy} r={atm} fill="url(#gl-atm)" />
+        <circle cx={cx} cy={cy} r={R} fill="url(#gl-ocean)" />
+        <g clipPath="url(#gl-disc)">
+          <path d={land} fill="none" stroke="#8FB6E6" strokeOpacity={0.6} strokeWidth={Math.max(0.8, R / 420)} strokeLinejoin="round" />
+          {dots}
+        </g>
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke="#6FB0FF" strokeOpacity={0.55} strokeWidth={Math.max(1, R / 200)} />
+        <g filter="url(#gl-bloom)" opacity={0.9}>{arcEls}</g>
+        <g>{arcEls}</g>
+        {/* the pin: our server */}
+        <circle cx={px} cy={py} r={18 + 26 * hits} fill={HL.ssh} opacity={0.25 + 0.35 * hits} filter="url(#gl-bloom)" />
+        <circle cx={px} cy={py} r={7} fill="#FFFFFF" />
+        <circle cx={px} cy={py} r={12 + 3 * Math.sin(f * 0.25)} fill="none" stroke={hits > 0.05 ? HL.ssh : "#9FD3FF"} strokeWidth={2.5} />
+      </svg>
+      <div style={{ position: "absolute", left: px - 300, top: py - 86, width: 270, textAlign: "right", fontFamily: mono, textShadow: "0 2px 10px rgba(0,0,0,0.95)" }}>
+        <div style={{ fontSize: 24, fontWeight: 700, color: "#EAF4FF" }}>{pin.label}</div>
+        <div style={{ fontSize: 20, color: "#8FA3BD" }}>{pin.sub}</div>
+      </div>
+      <div style={{ position: "absolute", left: 0, width: 1080, top: Math.min(1360, cy + R + 34), textAlign: "center", fontFamily: sans, fontSize: 20, letterSpacing: "0.14em", color: "#6E7787" }}>ILLUSTRATION</div>
+    </div>
+  );
+};
+
 export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any }> = ({ P, T, f, style }) => {
   const J = P.server;
   const pose = camAt(T, J.keys);
@@ -373,7 +489,7 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
   let reach = 0;
   for (const [x, y, z] of pts) reach = Math.max(reach, ((x - pose.fx) * nx + (y - pose.fy) * ny) * sx + z * cxz);
   const persp = Math.max(1800, pose.s * reach * 1.3 + 300);
-  const cam: Cam = { fx: pose.fx, fy: pose.fy, s: pose.s, rx: pose.rx, rz: pose.rz, ry: pose.ry, cx: P.cx ?? 540, cy: P.cy ?? 900, persp };
+  const cam: Cam = { fx: pose.fx, fy: pose.fy, s: pose.s, rx: pose.rx, rz: pose.rz, ry: pose.ry, cx: P.cx ?? 540, cy: (P.cy ?? 900) + q("camDy"), persp };
 
   // the IPv4 map: blocks in Hilbert order; scanned blocks glow amber on the scan front, then settle dim red
   const mapArt = mapOp > 0.01 ? (() => {
@@ -443,7 +559,8 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
         {/* the server */}
         <Box3D x={SV.x} y={SV.y} w={SV.w} d={SV.d} h={SV.h} topBg="#6A717B" top={<Lid t={f} />}
           sides={{ s: "linear-gradient(#2E333B, #15181D)", e: "linear-gradient(to right, #6B727C, #2A2E35)", w: "linear-gradient(to right, #2A2E35, #6B727C)", n: "#2A2E35" }} />
-        <Upright x={SV.x + SV.w / 2} y={FRONT_Y + 0.8} w={SV.w} h={SV.h} K={4}><FrontArt t={f} st={st} hit={hit} /></Upright>
+        {/* the front panel in three strips: one big 3D layer gets culled in part by the render browser on deep push-ins */}
+        {[0, 1, 2].map((k) => <Upright key={k} x={SV.x + (k + 0.5) * SV.w / 3} y={FRONT_Y + 0.8} w={SV.w / 3} h={SV.h} K={4} vx={k * SV.w / 3 || 0.001}><FrontArt t={f} st={st} hit={hit} /></Upright>)}
         {/* floor reflection of the front panel */}
         <div style={{ position: "absolute", left: SV.x, top: FRONT_Y + 2, width: SV.w, height: 90, transform: "translateZ(0.3px)", background: "linear-gradient(rgba(120,140,170,0.16), rgba(0,0,0,0))" }} />
         {/* the shipping container (open Docker API) on the lid */}
@@ -457,7 +574,7 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
           return p > 0.01 && <Upright key={k} x={SV.x + 560 + k * 80} y={SV.y + 300} z={SV.h + 70 + boxLift * 45 + p * 45 + bob + k * 14} w={120} h={120} K={3} op={Math.min(1, p * 1.5)}><Coin /></Upright>;
         })}
         {/* the auth-log terminal behind the server */}
-        {termOp > 0.01 && <Upright x={540} y={SV.y - 40} z={110} w={700} h={400} K={3} op={termOp}>
+        {termOp > 0.01 && <Upright x={540} y={SV.y - 40} z={170} w={700} h={400} K={3} op={termOp}>
           <Terminal w={700} h={400} title="srv-01 · /var/log/auth.log" lines={termLines} T={T} rows={11} /></Upright>}
         {/* the CT log board, left */}
         {logOp > 0.01 && <Upright x={LOG.x} y={LOG.y} w={LOG.w} h={LOG.h} K={2.5} op={logOp}>
@@ -502,6 +619,16 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
         const [x, y] = project(cam, m.at[0], m.at[1], m.at[2]);
         return <Verdict key={i} f={f} at={Math.round(m.t0 * 30)} kind={m.kind} x={x} y={y} style={style} size={m.size ?? 96} hideAt={Math.round(m.t1 * 30)} />;
       })}
+      {/* the globe: the camera pulled out past the floor; the server is the pin */}
+      {(() => {
+        const g = q("globe"), G = J.globe;
+        if (!G || g < 0.01) return null;
+        const [px, py] = project(cam, SV.x + SV.w / 2, SV.y + SV.d / 2, SV.h);
+        return <>
+          <div style={{ position: "absolute", inset: 0, background: "#000", opacity: g }} />
+          <Globe T={T} f={f} op={g} R={GLOBE_K * pose.s} P={[px, py]} pin={G.pin} arcs={G.arcs || []} spin={G.spin ?? 22} tilt={G.tilt ?? 16} />
+        </>;
+      })()}
       {/* camera look: vignette, dim, top fade for captions and labels, edge blur on macro shots */}
       {dim > 0.01 && <div style={{ position: "absolute", inset: 0, background: "#000", opacity: dim }} />}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, background: "radial-gradient(ellipse 75% 50% at 50% 47%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)" }} />

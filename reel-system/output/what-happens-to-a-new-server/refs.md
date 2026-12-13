@@ -20,6 +20,18 @@ Owner rule (2026-12-13): every element on screen has a reference image recorded 
 
 A generic grey 2U box (no maker, no logo) lying on a dark floor: brushed-steel lid with a vent grille and a white asset label ("srv-01 / 192.0.2.74", a documentation address), dark front panel with eight drive caddies (each with a small green LED), a power LED and a row of five network sockets on the right. Soft contact shadow, faint floor reflection of the front panel.
 
+## Globe (night-side Earth, server pin, arcs)
+
+### Images
+
+- [Natural Earth 1:110m land (ne_110m_land)](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) - public domain (Natural Earth terms of use: "All versions of Natural Earth raster + vector map data found on this website are in the public domain") - Natural Earth - data (main): the land outlines, fetched as GeoJSON from [github.com/nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) and baked into remotion/lib/studio/earth-data.ts
+- [Natural Earth 1:110m populated places (ne_110m_populated_places_simple)](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-populated-places/) - public domain - Natural Earth - data: the brighter city lights
+- [The Earth at night, NASA Earth Observatory "Night Lights 2012"](https://earthobservatory.nasa.gov/features/NightLights) - public domain (NASA) - NASA Earth Observatory / NOAA - reference only (not drawn from): warm city-light colour, dark ocean, clusters along coasts
+
+### Draw it like this
+
+An orthographic night-side globe in screen space: dark blue-black ocean with a soft highlight up-left, faint pale-blue land outlines, warm city-light speckles (Natural Earth places plus our own seeded points kept only on land), a thin blue atmosphere rim and a slow eastward drift. Our server is a white pin with a ring on "eu-west" (a generic region, placed near Dublin) labelled "192.0.2.74 / srv-01 · eu-west" (documentation IP, no company name or logo). Red (#FF6B6B, the reel's attack colour) great-circle arcs, raised in the middle with bloom, fly in from scattered seeded points: a few, then a flood; the pin flashes on each arrival. Small "ILLUSTRATION" under the globe: the arcs are not real origins or counts. The camera reaches it by pulling out from the server (globe radius tied to the camera scale), and dives back to the stopwatch for "52".
+
 ## Network ports (RJ45 sockets)
 
 ### Images
