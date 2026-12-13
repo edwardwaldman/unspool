@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import type { SpoolDTO } from "@/lib/spool-types";
 import { useLaunching, type UploadState } from "../upload/upload-store";
-import { searchesFor, subjectOf } from "../upload/launch-card";
-import { reelAccent, reelVars } from "./accent";
+import { reelVars } from "./accent";
 import { ParticleField } from "./particle-field";
 import { track } from "../analytics/track";
 import { NotifyWhenReady } from "../push/notify-ui";
@@ -70,7 +69,7 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
   const elapsed = Math.max(0, (now - start) / 1000);
   const slow = elapsed >= (topic ? MOST_READY_BY_S.topic : MOST_READY_BY_S.doc);
   return (
-    <div className="mt-3 max-w-[320px]" aria-live="off" data-testid="wait-clock">
+    <div className="mt-2" aria-live="off" data-testid="wait-clock">
       {/* No bar and no percentage (the owner's calls): just the jobs racing, plus a line if it runs long. */}
       <div className="flex items-center gap-2 text-[12.5px] text-white/70">
         {slow && <span className="shrink-0">Almost there, bigger files take a little longer</span>}
@@ -122,22 +121,65 @@ export function LoadingReel({
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden px-6 text-white" style={{ ...reelVars(reelIndex), paddingBottom: bottomInset + 28 }}>
+    <div className="relative flex h-full w-full flex-col overflow-hidden text-white" style={{ ...reelVars(reelIndex), paddingBottom: bottomInset }}>
       <ParticleField active pulse={stage} />
 
+      {/* Owner's call (Dec 13 2026): the loading isn't the whole screen. A card, like the Full Access one, over the
+          reel's dimmed background: what it's writing, the short checklist, how many are ready, and the ways out. */}
       {!isError && (
-      <div className="relative z-10 pt-[64px]">
-        <div className="truncate text-[13px] font-medium text-white/70">{name}</div>
-        <h2 className="mt-4 font-display text-[32px] leading-[1.02]">
-          {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}.` : "Unspooling your doc."}
-        </h2>
-        <p className="mt-2 text-[14.5px] text-muted">
-          {`${stage < 3 ? (spool?.fileType === "prompt" ? "Usually a minute or two: it researches the topic first. " : "Usually about a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
-        </p>
-        <WaitClock since={spool?.createdAt} topic={topic} />
-        {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
-        {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
-      </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+          className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-black/55 px-4 py-6"
+          style={{ paddingBottom: bottomInset + 24 }}
+          data-testid="loading-card-backdrop"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[340px] rounded-[20px] border border-line bg-surface p-5 shadow-[0_20px_60px_rgba(0,0,0,.5)]"
+            data-testid="loading-card"
+          >
+            <span className="inline-flex max-w-full items-center rounded-full bg-white/[0.08] px-3 py-1 text-[12px] font-medium text-white/70">
+              <span className="truncate">{name}</span>
+            </span>
+            <h2 className="mt-3 font-display text-[24px] leading-[1.05]">
+              {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}` : "Unspooling your doc"}
+            </h2>
+            <p className="mt-1.5 text-[13.5px] leading-snug text-white/60">
+              {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
+            </p>
+            <WaitClock since={spool?.createdAt} topic={topic} />
+            {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} name={name} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} />}
+            {reels.length > 0 && (
+              <div className="mt-4" aria-live="polite">
+                <div className="mb-2 flex items-baseline justify-between text-[12px] text-white/60">
+                  <span>Your {reels.length} reels</span>
+                  <span className="font-mono">
+                    {ready}/{reels.length} ready
+                  </span>
+                </div>
+                <div className="flex gap-1">
+                  {reels.map((r) => (
+                    <div
+                      key={r.id}
+                      className="h-1 flex-1 rounded-full"
+                      style={{
+                        background:
+                          r.status === "ready" ? "var(--thread)" : r.status === "generating" ? "color-mix(in srgb, var(--thread) 40%, transparent)" : "rgba(255,255,255,.12)",
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+            <span className="sr-only" aria-live="polite">{line}</span>
+            {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
+            {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
+          </motion.div>
+        </motion.div>
       )}
       {/* Failed: a pop-up card over the dimmed particles, with a clear way forward */}
       {isError && (
@@ -197,84 +239,6 @@ export function LoadingReel({
         </motion.div>
       )}
 
-      {/* Something to watch while it's made: the document turning into reels */}
-      {/* Something to do while it's made: the catch-the-key-ideas mini game */}
-      {/* The game waits for the "Unspooling" card to finish: it used to start (and score, and lose lives) underneath it. */}
-      {/* Owner's call (Dec 13): no game here. A short, honest checklist of what's being done, following the real stage. */}
-      {!isError && (
-        <div className="relative z-10">
-          {launching ? <div className="mt-6 h-[214px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} name={name} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} />}
-        </div>
-      )}
-      {!isError && (
-        <div className="relative z-10 mt-6 grid grid-cols-4 gap-1.5">
-          {STAGES.map((s, i) => (
-            <div key={s}>
-              <div className="h-[3px] overflow-hidden bg-white/15">
-                <div
-                  className={`h-full ${i === stage ? "animate-pulse" : ""}`}
-                  style={{ width: i <= stage ? "100%" : "0%", background: i < stage ? "#fff" : "var(--thread)" }}
-                />
-              </div>
-              <div className="mt-2 text-[13px] font-medium" style={{ color: i === stage ? "var(--thread)" : i < stage ? "#fff" : "rgba(255,255,255,.5)" }}>
-                {s}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-      {!isError && (
-        <div className="relative z-10 mt-4 flex items-center gap-2.5 font-mono text-[12px] text-ink/85" aria-live="polite">
-          <span className="h-2 w-2 shrink-0 animate-pulse bg-thread" />
-          {line}
-        </div>
-      )}
-
-      <div className="relative z-10 mt-auto pt-5">
-        {reels.length > 0 ? (
-          <>
-            <div className="mb-3 flex items-baseline justify-between">
-              <span className="label">Your {reels.length} reels</span>
-              <span className="font-mono text-[11px] text-muted">
-                {ready}/{reels.length} ready
-              </span>
-            </div>
-            <div className="mb-4 flex gap-1">
-              {reels.map((r) => (
-                <div
-                  key={r.id}
-                  className="h-1 flex-1"
-                  style={{
-                    background:
-                      r.status === "ready" ? "var(--thread)" : r.status === "generating" ? "color-mix(in srgb, var(--thread) 40%, transparent)" : "var(--border)",
-                  }}
-                />
-              ))}
-            </div>
-            <div className="space-y-1">
-              {/* The first few, so the animation keeps the room; the bar above shows them all */}
-              {reels.slice(0, 5).map((r, i) => (
-                <motion.div
-                  key={r.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: i * 0.06 }}
-                  className="flex items-center gap-3 border-b border-white/[0.08] px-0.5 py-1.5 text-[13px]"
-                >
-                  <span className="h-[18px] w-[10px] shrink-0" style={{ background: reelAccent(r.index), opacity: r.status === "ready" ? 1 : 0.4 }} aria-hidden />
-                  <span className={`truncate ${r.index === reelIndex ? "text-thread" : "text-white/85"}`}>{r.title}</span>
-                  <span className="ml-auto text-[11px] font-medium text-white/60">
-                    {r.status === "ready" ? "ready" : r.status === "generating" ? "writing" : r.locked ? "locked" : r.status === "failed" ? "failed" : "queued"}
-                  </span>
-                </motion.div>
-              ))}
-              {reels.length > 5 && <div className="pt-1 text-[12px] text-white/50">+ {reels.length - 5} more</div>}
-            </div>
-          </>
-        ) : (
-          !isError && <WorkLog name={spool?.title ?? spool?.fileName ?? upload?.fileName ?? ""} topic={spool?.fileType === "prompt"} />
-        )}
-      </div>
     </div>
   );
 }
@@ -295,7 +259,7 @@ function UnspoolSteps({ stage, topic, name, pages, reels, reelIndex }: { stage: 
   ];
   const current = steps.findIndex(([, at]) => at >= stage);
   return (
-    <div className="mt-6 rounded-[18px] border border-white/10 bg-black/25 px-4 py-4" data-testid="unspool-steps">
+    <div className="mt-4 rounded-[14px] border border-white/10 bg-black/25 px-3.5 py-3.5" data-testid="unspool-steps">
       <ul className="space-y-2.5">
         {steps.map(([label, at], i) => {
           const done = at < stage;
@@ -342,108 +306,5 @@ function StopButton({ id }: { id: string }) {
     >
       {state === "busy" ? "Stopping…" : state === "err" ? "Couldn't stop. Try again" : "Stop making reels"}
     </button>
-  );
-}
-
-/** What the work log says it's doing, specific to this document or topic. */
-function workLines(name: string, topic: boolean) {
-  if (topic) {
-    const [, ...follow] = searchesFor(name || "your topic");
-    return [
-      ...follow.slice(0, 3).map((q) => `Searching "${q}"`),
-      "Reading a .edu source",
-      "Reading a .org source",
-      "Checking who published each source",
-      ...follow.slice(3).map((q) => `Searching "${q}"`),
-      "Skipping pages that are mostly ads",
-      "Making sure nothing is out of date",
-      "Reading a textbook chapter on it",
-      "Cross-checking facts between sources",
-      "Settling where two sources disagree",
-      "Collecting the definitions",
-      "Pulling out the key numbers and dates",
-      "Finding the mistakes people usually make",
-      "Finding questions that come up in exams",
-      "Pulling out the key ideas",
-      "Putting the basics before the harder parts",
-      "Grouping them into short lessons",
-      "Picking an example for each lesson",
-      "Planning a quiz question for each reel",
-      "Writing a hook for each reel",
-      "Timing the captions to the voice",
-      "Drawing the diagrams",
-    ];
-  }
-  const subj = subjectOf(name);
-  return [
-    subj ? `Reading ${subj}` : "Reading every page",
-    "Finding the headings and sections",
-    subj ? `Marking key terms in ${subj}` : "Marking key terms",
-    "Underlining definitions",
-    "Checking definitions against textbooks",
-    "Pulling out dates and numbers",
-    "Reading the tables and figure labels",
-    "Noting formulas and units",
-    subj ? `Finding examples in ${subj}` : "Finding worked examples",
-    "Spotting what the document repeats",
-    "Spotting likely test questions",
-    "Cutting out filler and repeats",
-    "Ranking the ideas by importance",
-    "Putting the basics before the harder parts",
-    "Grouping ideas into short lessons",
-    "Picking an example for each lesson",
-    "Planning a quiz question for each reel",
-    "Writing a hook for each reel",
-    "Timing the captions to the voice",
-    "Drawing the diagrams",
-  ];
-}
-
-/**
- * Before the reel list exists: a little log of the work, typed out one line at a time (the finished ones tick
- * off above it). It replaces three grey shimmer bars that said nothing about the document.
- */
-function WorkLog({ name, topic }: { name: string; topic: boolean }) {
-  const lines = workLines(name, topic).join("\n");
-  const [done, setDone] = useState<string[]>([]);
-  const [typed, setTyped] = useState("");
-  useEffect(() => {
-    const list = lines.split("\n");
-    let i = 0, n = 0, id = 0;
-    const tick = () => {
-      const line = list[i % list.length];
-      n++;
-      setTyped(line.slice(0, n));
-      if (n < line.length) return (id = window.setTimeout(tick, 32));
-      // Hold the finished line, then tick it off and start the next (looping, if it's still working).
-      id = window.setTimeout(() => {
-        setDone((d) => [...d, line].slice(-2));
-        setTyped("");
-        i++;
-        n = 0;
-        id = window.setTimeout(tick, 250);
-      }, 1700);
-    };
-    id = window.setTimeout(tick, 300);
-    return () => window.clearTimeout(id);
-  }, [lines]);
-  return (
-    <div className="space-y-1.5 font-mono text-[12px]" aria-hidden data-testid="work-log">
-      {done.map((l, k) => (
-        <motion.div key={`${k}-${l}`} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 text-white/45">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--thread)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-            <path d="M5 12l5 5 9-10" />
-          </svg>
-          <span className="truncate">{l}</span>
-        </motion.div>
-      ))}
-      <div className="flex items-center gap-2 text-white/85">
-        <span className="h-[11px] w-[11px] shrink-0 rounded-full border-2 border-thread/70" />
-        <span className="flex min-w-0 items-center">
-          <span className="truncate">{typed}</span>
-          <span className="typing-caret ml-px inline-block h-[1.1em] w-[1.5px] shrink-0 bg-thread" />
-        </span>
-      </div>
-    </div>
   );
 }
