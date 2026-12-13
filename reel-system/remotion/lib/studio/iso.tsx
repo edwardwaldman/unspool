@@ -80,16 +80,17 @@ export const MiniLocker: React.FC<{ w: number; h: number; tone?: string; open?: 
     {open > 0 && <rect x={1.5} y={1.5} width={(w - 3) * open} height={h - 3} fill="#0A0F18" />}
   </svg>
 );
-export const Shelf: React.FC<{ w: number; h: number; seed: number }> = ({ w, h, seed }) => {
+export const Shelf: React.FC<{ w: number; h: number; seed: number; glow?: number }> = ({ w, h, seed, glow = 0 }) => {
   const pal = ["#6E1F27", "#1F3A5F", "#2F5233", "#8A6420", "#4A2E5C", "#7C3A1D", "#2C4A52", "#B08D57"];
   const rows = 4, rh = (h - 8) / rows, out: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) { let x = 5, i = seed * 100 + r * 17; const base = 4 + (r + 1) * rh - 2;
     while (x < w - 8) { const bw = 3 + rnd(i) * 4, bh = rh * (0.6 + rnd(i + 1) * 0.32); out.push(<rect key={i} x={x} y={base - bh} width={bw} height={bh} fill={pal[Math.floor(rnd(i + 2) * pal.length)]} />); x += bw + 0.8; i++; } }
   return (
     <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0 }}>
-      <rect width={w} height={h} rx={2} fill="#4E321C" /><rect x={3} y={3} width={w - 6} height={h - 6} fill="#140C06" />{out}
+      <rect width={w} height={h} rx={2} fill="#4E321C" /><rect x={3} y={3} width={w - 6} height={h - 6} fill="#140C06" />
+      {glow > 0.01 && <rect x={3} y={3} width={w - 6} height={h - 6} fill={HL.ram} opacity={0.55 * glow} />}{out}
       {[...Array(rows + 1)].map((_, r) => <rect key={r} x={0} y={2 + r * rh} width={w} height={3} fill="#6B4528" />)}
-      <rect width={w} height={h} fill={C.teal} opacity={0.08} />
+      <rect width={w} height={h} fill={glow > 0.01 ? HL.ram : C.teal} opacity={0.08} />
     </svg>
   );
 };
@@ -152,6 +153,87 @@ export const MacroSurround: React.FC<{ t: number; k: number }> = ({ t, k }) => {
   </>);
 };
 
+
+// ---- round 11 (owner: "look how it highlights a component"): every part has its own colour, the same colour as its
+// caption box: processor purple, graphics green, RAM amber, shared memory lime
+export const HL = { cpu: "#A874FF", gpu: "#7BDC4E", ram: "#FFB238", shared: "#C8F23C" };
+const hexA = (c: string, a: number) => c + Math.round(clamp(a) * 255).toString(16).padStart(2, "0");
+// a lit face: grey cells that switch on in the part's colour from the bottom row up (office lights coming on);
+// lit = fill progress 0..1 (about 0.4 s on the word), b = brightness (1 while it is the subject, dimmer once it recedes)
+export const Cells: React.FC<{ w: number; h: number; col: string; lit: number; b?: number; seed: number; cell?: number }> = ({ w, h, col, lit, b = 1, seed, cell = 7 }) => {
+  const cols = Math.max(2, Math.round(w / cell)), rows = Math.max(1, Math.round(h / cell));
+  const cw = w / cols, rh = h / rows;
+  return (<svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0 }}>
+    <rect width={w} height={h} fill="#101218" />
+    {[...Array(rows * cols)].map((_, i) => {
+      const r = Math.floor(i / cols), c = i % cols, fromBottom = rows - 1 - r;
+      const pat = rnd(seed + i) > 0.22;
+      const on = pat && lit * (rows + 1.5) - fromBottom - rnd(seed * 3 + i) * 1.5 > 0;
+      return <rect key={i} x={c * cw + cw * 0.14} y={r * rh + rh * 0.16} width={cw * 0.72} height={rh * 0.68} fill={on ? col : "#2A2E38"} opacity={on ? 0.35 + 0.65 * b * (0.8 + 0.2 * rnd(seed + i * 7)) : 1} />;
+    })}
+  </svg>);
+};
+// a lit side face as a CSS background (a Box3D side): the same cells, the lit part a bottom-up band (local x = height)
+export const litSide = (col: string, lit: number, b = 1) => {
+  const p = Math.round(clamp(lit) * 100);
+  const on = hexA(col, 0.3 + 0.6 * b);
+  return `repeating-linear-gradient(0deg, #101218 0 1.6px, rgba(0,0,0,0) 1.6px 7px), repeating-linear-gradient(90deg, #101218 0 1.6px, rgba(0,0,0,0) 1.6px 7px), linear-gradient(90deg, ${on} 0 ${p}%, #2A2E38 ${p}% 100%)`;
+};
+// thin glowing circuit paths tracing across a lit die (the part at work), drawn at K x so they stay sharp up close
+export const CircuitTrace: React.FC<{ x: number; y: number; z: number; w: number; h: number; col: string; t: number; a: number; seed: number }> = ({ x, y, z, w, h, col, t, a, seed }) => {
+  if (a <= 0.01) return null;
+  const paths: string[] = [];
+  for (let k = 0; k < 7; k++) {
+    let px = w * (0.08 + 0.84 * rnd(seed * 13 + k)), py = h * (0.1 + 0.8 * rnd(seed * 17 + k * 3));
+    let d = `M ${px.toFixed(2)} ${py.toFixed(2)}`;
+    for (let j = 0; j < 4; j++) {
+      const horiz = (j + k) % 2 === 0, len = (horiz ? w : h) * (0.15 + 0.3 * rnd(seed + k * 7 + j * 11)) * (rnd(k * 5 + j) > 0.5 ? 1 : -1);
+      const c = Math.min(Math.abs(len) * 0.25, w * 0.04) * Math.sign(len);
+      if (horiz) { px = Math.min(w * 0.95, Math.max(w * 0.05, px + len)); d += ` H ${(px - c).toFixed(2)} l ${c.toFixed(2)} ${Math.abs(c).toFixed(2)}`; py += Math.abs(c); }
+      else { py = Math.min(h * 0.92, Math.max(h * 0.08, py + len)); d += ` V ${(py - c).toFixed(2)} l ${Math.abs(c).toFixed(2)} ${c.toFixed(2)}`; px += Math.abs(c); }
+    }
+    paths.push(d);
+  }
+  const L = w + h, sw = Math.max(0.25, w * 0.008), id = `ct${seed}`;
+  return (
+    <HiLeaf x={x} y={y} w={w} h={h} K={10} pre={`translateZ(${z}px)`} op={a}>
+      <defs><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={sw * 1.6} /></filter></defs>
+      {paths.map((d, k) => <path key={`b${k}`} d={d} fill="none" stroke={col} strokeOpacity={0.28} strokeWidth={sw} />)}
+      {paths.map((d, k) => { const off = -((t / 30) * L * 0.9 + rnd(k + seed) * L) % (L * 1.4);
+        return <g key={k}><path d={d} fill="none" stroke={col} strokeWidth={sw * 3} strokeDasharray={`${L * 0.22} ${L * 1.2}`} strokeDashoffset={off} filter={`url(#${id})`} />
+          <path d={d} fill="none" stroke="#fff" strokeOpacity={0.85} strokeWidth={sw * 0.9} strokeDasharray={`${L * 0.22} ${L * 1.2}`} strokeDashoffset={off} /></g>; })}
+      {paths.map((d, k) => { const m = d.match(/^M ([\d.]+) ([\d.]+)/)!; return <circle key={`n${k}`} cx={+m[1]} cy={+m[2]} r={sw * 1.8} fill="none" stroke={col} strokeWidth={sw * 0.8} />; })}
+    </HiLeaf>
+  );
+};
+// the hand-off: a glowing trace in the NEXT part's colour runs along the board toward it before the camera follows;
+// p 0..1 draws it, 1..2 fades it out
+export const HandOff: React.FC<{ pts: [number, number][]; col: string; p: number; t: number }> = ({ pts, col, p, t }) => {
+  if (p <= 0.001 || p >= 1.999) return null;
+  const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+  const x0 = Math.min(...xs) - 8, y0 = Math.min(...ys) - 8, w = Math.max(...xs) - x0 + 8, h = Math.max(...ys) - y0 + 8;
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const d = pts.map((q, i) => `${i ? "L" : "M"} ${(q[0] - x0).toFixed(1)} ${(q[1] - y0).toFixed(1)}`).join(" ");
+  const head = clamp(p) * L, op = 1 - clamp(p - 1);
+  let acc = 0, hx = pts[0][0], hy = pts[0][1];
+  for (let i = 1; i < pts.length; i++) { const s = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (acc + s >= head) { const u = (head - acc) / s; hx = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u; hy = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u; break; } acc += s; hx = pts[i][0]; hy = pts[i][1]; }
+  return (
+    <HiLeaf x={x0} y={y0} w={w} h={h} K={6} pre="translateZ(0.9px)" op={op}>
+      <defs><filter id="ho-g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={2.2} /></filter></defs>
+      <path d={d} fill="none" stroke={col} strokeOpacity={0.25} strokeWidth={1.2} />
+      <path d={d} fill="none" stroke={col} strokeWidth={5} strokeDasharray={`${head} ${L + 10}`} filter="url(#ho-g)" />
+      <path d={d} fill="none" stroke={col} strokeWidth={1.6} strokeDasharray={`${head} ${L + 10}`} />
+      <circle cx={hx - x0} cy={hy - y0} r={7 + 1.5 * Math.sin(t / 3)} fill={col} filter="url(#ho-g)" />
+      <circle cx={hx - x0} cy={hy - y0} r={2.4} fill="#fff" />
+    </HiLeaf>
+  );
+};
+export const HANDOFF = {
+  cpu: [[540, 905], [540, 820], [500, 790], [474, 790], [474, 760]] as [number, number][],
+  gpu: [[474, 740], [520, 740], [540, 760], [565, 760]] as [number, number][],
+  ram: [[640, 812], [640, 830], [690, 880], [762, 880]] as [number, number][],
+};
+
 // ----------------------------------------------------------------------------- board
 // plane coordinates are BoardArt's (lib/studio/world.tsx): board 80..1000 x 588..960, battery below
 export const BOARD = { cpu: [417, 736], gpu: [640, 735], ram: [875, 900], lane: [528, 838], whole: [540, 860] };
@@ -172,11 +254,11 @@ const Windows: React.FC<{ w: number; h: number; col: string; seed: number }> = (
   </svg>);
 };
 // a locker face (the graphics memory rising into its own small locker)
-const LockerFace: React.FC<{ w: number; h: number }> = ({ w, h }) => (
+const LockerFace: React.FC<{ w: number; h: number; col?: string; b?: number }> = ({ w, h, col = "#7BDC4E", b = 1 }) => (
   <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0 }}>
-    <rect width={w} height={h} fill="#3D2F73" /><rect x={1} y={1} width={w / 2 - 1.5} height={h - 2} fill="#5B4A9E" /><rect x={w / 2 + 0.5} y={1} width={w / 2 - 1.5} height={h - 2} fill="#54448F" />
-    {[0, 1, 2].map((k) => <rect key={k} x={w * 0.12} y={h * 0.1 + k * 3} width={w * 0.26} height={1.2} fill="#221A44" />)}
-    {[0, 1, 2].map((k) => <rect key={`b${k}`} x={w * 0.62} y={h * 0.1 + k * 3} width={w * 0.26} height={1.2} fill="#221A44" />)}
+    <rect width={w} height={h} fill="#142614" /><rect x={1} y={1} width={w / 2 - 1.5} height={h - 2} fill="#2F5A2E" /><rect x={w / 2 + 0.5} y={1} width={w / 2 - 1.5} height={h - 2} fill="#2A522A" />
+    {[0, 1, 2].map((k) => <rect key={k} x={w * 0.12} y={h * 0.1 + k * 3} width={w * 0.26} height={1.2} fill={col} opacity={0.3 + 0.6 * b} />)}
+    {[0, 1, 2].map((k) => <rect key={`b${k}`} x={w * 0.62} y={h * 0.1 + k * 3} width={w * 0.26} height={1.2} fill={col} opacity={0.3 + 0.6 * b} />)}
     <rect x={w / 2 - 3} y={h * 0.5} width={1.6} height={5} fill="#D9DEE6" /><rect x={w / 2 + 1.4} y={h * 0.5} width={1.6} height={5} fill="#D9DEE6" />
   </svg>
 );
@@ -186,6 +268,11 @@ export const BoardContent: React.FC<{ q: Record<string, number>; t: number; vis?
   const tower = clamp(q.tower ?? 0), lockup = clamp(q.lockers ?? 0), shelves = clamp(q.shelves ?? 0);
   const lift = clamp(q.lift ?? 1), think = q.think ?? 0, vram = q.vram ?? 0, lib = q.lib ?? 0, hall = q.hall ?? 0, copy = q.copy ?? 0, heat = q.heat ?? 0, narrow = q.narrow ?? 0;
   const hi = { cpu: q.cpu ?? 0, gpu: q.gpu ?? 0, ram: q.ram ?? 0 };
+  // round 11: lit = bottom-up fill on the word, rise = the grey block standing up before it, b = brightness
+  const lit = { cpu: clamp(q.cpuLit ?? 0), gpu: clamp(q.gpuLit ?? 0), ram: clamp(q.ramLit ?? 0) };
+  const bri = { cpu: 0.25 + 0.75 * clamp(hi.cpu), gpu: 0.25 + 0.75 * clamp(hi.gpu), ram: 0.25 + 0.75 * clamp(hi.ram) };
+  const gpuRise = clamp(q.gpuRise ?? 0), ramRise = clamp(q.ramRise ?? 0);
+  const gpuH = 5 + 34 * gpuRise, ramH = 5 + Math.max(18 * ramRise, 40 * shelves);
   const lockers: React.ReactNode[] = [];
   if (hall > 0.01) {
     const gap = 22 - 10 * narrow;
@@ -207,29 +294,39 @@ export const BoardContent: React.FC<{ q: Record<string, number>; t: number; vis?
         <svg width={1000} height={700} viewBox="40 550 1000 700" style={{ position: "absolute", left: 0, top: 0 }}><BoardArt t={t} lift={1} /></svg>
       </Leaf>}
       {/* highlights: coloured light pooled under the part being named */}
-      {hi.cpu > 0.01 && vis(320, 640, 200, 190) && <Leaf x={320} y={640} w={200} h={190} z={0.6} op={hi.cpu}><div style={{ position: "absolute", inset: 0, background: glowBg(C.gold, 0.9) }} /></Leaf>}
-      {hi.gpu > 0.01 && vis(520, 560, 300, 300) && <Leaf x={520} y={560} w={300} h={300} z={0.6} op={hi.gpu}><div style={{ position: "absolute", inset: 0, background: glowBg(C.violet, 0.9) }} /></Leaf>}
-      {hi.ram > 0.01 && vis(720, 810, 320, 180) && <Leaf x={720} y={810} w={320} h={180} z={0.6} op={hi.ram}><div style={{ position: "absolute", inset: 0, background: glowBg(C.teal, 0.9) }} /></Leaf>}
+      {hi.cpu * lit.cpu > 0.01 && vis(290, 610, 260, 250) && <Leaf x={290} y={610} w={260} h={250} z={0.6} op={hi.cpu * lit.cpu}><div style={{ position: "absolute", inset: 0, background: glowBg(HL.cpu, 0.95) }} /></Leaf>}
+      {hi.gpu * lit.gpu > 0.01 && vis(500, 540, 340, 340) && <Leaf x={500} y={540} w={340} h={340} z={0.6} op={hi.gpu * lit.gpu}><div style={{ position: "absolute", inset: 0, background: glowBg(HL.gpu, 0.85) }} /></Leaf>}
+      {hi.ram * lit.ram > 0.01 && vis(700, 790, 360, 220) && <Leaf x={700} y={790} w={360} h={220} z={0.6} op={hi.ram * lit.ram}><div style={{ position: "absolute", inset: 0, background: glowBg(HL.ram, 0.85) }} /></Leaf>}
+      {(q.hoCpu ?? 0) > 0.001 && vis(460, 740, 90, 170) && <HandOff pts={HANDOFF.cpu} col={HL.cpu} p={q.hoCpu} t={t} />}
+      {(q.hoGpu ?? 0) > 0.001 && vis(470, 730, 100, 40) && <HandOff pts={HANDOFF.gpu} col={HL.gpu} p={q.hoGpu} t={t} />}
+      {(q.hoRam ?? 0) > 0.001 && vis(630, 800, 140, 90) && <HandOff pts={HANDOFF.ram} col={HL.ram} p={q.hoRam} t={t} />}
       {/* raised parts with side faces and drop shadows */}
       {vis(362, 682, 112, 112) && <><Shadow x={366} y={690} w={110} d={108} blur={8} op={0.7} />
       <Box3D x={362} y={682} w={110} d={108} h={5} sides={SUBSTRATE} top={<BoardCrop x={362} y={682} w={110} h={108} t={t} />} />
-      <Box3D x={385} y={714} w={64} d={44} h={4 + 74 * tower} z={5} sides={tower > 0.02 ? { s: "#000", e: WIN_E, w: WIN_E } : { s: "#2A3042", e: "#1A1E2A" }}
-        front={tower > 0.02 ? <Windows w={64} h={4 + 74 * tower} col="#FFD98A" seed={3} /> : undefined} top={<DieTop w={64} h={44} t={t} seed={1} tint={hi.cpu > 0.2 ? C.gold : undefined} />} /></>}
+      <Box3D x={385} y={714} w={64} d={44} h={4 + 50 * tower} z={5} sides={tower > 0.02 ? { s: "#000", e: litSide(HL.cpu, lit.cpu, bri.cpu), w: litSide(HL.cpu, lit.cpu, bri.cpu) } : { s: "#2A3042", e: "#1A1E2A" }}
+        front={tower > 0.02 ? <Cells w={64} h={4 + 50 * tower} col={HL.cpu} lit={lit.cpu} b={bri.cpu} seed={3} /> : undefined} top={<DieTop w={64} h={44} t={t} seed={1} tint={lit.cpu * hi.cpu > 0.2 ? HL.cpu : undefined} />} />
+      <CircuitTrace x={385} y={714} z={5 + 4 + 50 * tower + 0.06} w={64} h={44} col={HL.cpu} t={t} a={lit.cpu * clamp(hi.cpu * 1.4)} seed={5} /></>}
       {vis(565, 660, 155, 158) && <><Shadow x={570} y={668} w={150} d={150} blur={10} op={0.7} />
       <Box3D x={565} y={660} w={150} d={150} h={6} sides={SUBSTRATE} top={<BoardCrop x={565} y={660} w={150} h={150} t={t} />} />
-      <Box3D x={596} y={697} w={88} d={76} h={5} z={6} sides={{ s: "#2A3042", e: "#1A1E2A" }} top={<DieTop w={88} h={76} t={t} seed={2} tint={hi.gpu > 0.2 ? C.violet : undefined} />} /></>}
+      <Box3D x={596} y={697} w={88} d={76} h={gpuH} z={6} sides={gpuRise > 0.02 ? { s: "#000", e: litSide(HL.gpu, lit.gpu, bri.gpu), w: litSide(HL.gpu, lit.gpu, bri.gpu) } : { s: "#2A3042", e: "#1A1E2A" }}
+        front={gpuRise > 0.02 ? <Cells w={88} h={gpuH} col={HL.gpu} lit={lit.gpu} b={bri.gpu} seed={7} /> : undefined}
+        top={<DieTop w={88} h={76} t={t} seed={2} tint={lit.gpu * hi.gpu > 0.2 ? HL.gpu : undefined} />} />
+      <CircuitTrace x={596} y={697} z={6 + gpuH + 0.06} w={88} h={76} col={HL.gpu} t={t} a={lit.gpu * clamp(hi.gpu * 1.4)} seed={9} /></>}
       {GDDR.map(([x, y, w, h], i) => vis(x, y, w, h + 5) && <React.Fragment key={i}><Shadow x={x + 3} y={y + 5} w={w} d={h} blur={5} op={0.6} />
-        <Box3D x={x} y={y} w={w} d={h} h={7 + 46 * lockup} sides={lockup > 0.02 ? { ...EPOXY, s: "#000", e: "repeating-linear-gradient(90deg, #5B4A9E 0 9px, #2B2152 9px 10px)", w: "repeating-linear-gradient(90deg, #5B4A9E 0 9px, #2B2152 9px 10px)" } : EPOXY}
-          front={lockup > 0.02 ? <LockerFace w={w} h={7 + 46 * lockup} /> : undefined} top={<Engraved w={w} h={h} lines={["GDDR7", "16Gb"]} fs={9} t={t} seed={10 + i} />} /></React.Fragment>)}
+        <Box3D x={x} y={y} w={w} d={h} h={7 + 46 * lockup} sides={lockup > 0.02 ? { ...EPOXY, s: "#000", e: "repeating-linear-gradient(90deg, #2F5A2E 0 9px, #142614 9px 10px)", w: "repeating-linear-gradient(90deg, #2F5A2E 0 9px, #142614 9px 10px)" } : EPOXY}
+          front={lockup > 0.02 ? <LockerFace w={w} h={7 + 46 * lockup} col={HL.gpu} b={bri.gpu} /> : undefined} top={<Engraved w={w} h={h} lines={["GDDR7", "16Gb"]} fs={9} t={t} seed={10 + i} />} /></React.Fragment>)}
       {/* the SO-DIMM: PCB slab with its DRAM packages */}
       {vis(762, 851, 230, 104) && <><Shadow x={766} y={857} w={226} d={98} blur={8} op={0.7} />
       <Box3D x={762} y={851} w={226} d={98} h={4} z={3} sides={{ s: "#0B3D27", e: "#083020" }} top={<BoardCrop x={762} y={851} w={226} h={98} t={t} />} /></>}
-      {[0, 1, 2, 3].map((k) => vis(762 + 226 * (0.06 + k * 0.235), 863, 43, 48) && <Box3D key={k} x={762 + 226 * (0.06 + k * 0.235)} y={851 + 98 * 0.12} w={226 * 0.19} d={98 * 0.48} h={5 + 40 * shelves} z={7 + (k === 1 ? 3 * clamp(q.macro ?? 0) : 0)}
-        sides={shelves > 0.02 ? { ...EPOXY, s: "#000", e: BOOKS_E, w: BOOKS_E } : EPOXY} front={shelves > 0.02 ? <Shelf w={226 * 0.19} h={5 + 40 * shelves} seed={k} /> : undefined}
+      {[0, 1, 2, 3].map((k) => vis(762 + 226 * (0.06 + k * 0.235), 863, 43, 48) && <Box3D key={k} x={762 + 226 * (0.06 + k * 0.235)} y={851 + 98 * 0.12} w={226 * 0.19} d={98 * 0.48} h={ramH} z={7 + (k === 1 ? 3 * clamp(q.macro ?? 0) : 0)}
+        sides={shelves > 0.02 ? { ...EPOXY, s: "#000", e: BOOKS_E, w: BOOKS_E } : ramRise > 0.02 ? { ...EPOXY, s: "#000", e: litSide(HL.ram, lit.ram, bri.ram), w: litSide(HL.ram, lit.ram, bri.ram) } : EPOXY}
+        front={shelves > 0.02 ? <Shelf w={226 * 0.19} h={ramH} seed={k} glow={lit.ram * bri.ram} /> : ramRise > 0.02 ? <Cells w={226 * 0.19} h={ramH} col={HL.ram} lit={lit.ram} b={bri.ram} seed={11 + k} cell={6} /> : undefined}
         top={<Engraved w={226 * 0.19} h={98 * 0.48} lines={["D5 16Gb", "2425"]} fs={7.5} t={t} seed={20 + k} />} />)}
+      {lit.ram * hi.ram > 0.01 && (q.macro ?? 0) < 0.01 && [0, 1, 2, 3].map((k) => vis(762 + 226 * (0.06 + k * 0.235), 863, 43, 48) &&
+        <CircuitTrace key={`rt${k}`} x={762 + 226 * (0.06 + k * 0.235)} y={851 + 98 * 0.12} z={7 + ramH + 0.06} w={226 * 0.19} h={98 * 0.48} col={HL.ram} t={t} a={lit.ram * clamp(hi.ram * 1.4) * 0.8} seed={30 + k} />)}
       {/* macro: solder balls under the front lip of the DRAM package the camera lands on, and the pads around it */}
       {(q.macro ?? 0) > 0.01 && vis(820, 855, 60, 70) && <><MacroSurround t={t} k={q.macro} />
-        <MacroChipTop x={762 + 226 * 0.295} y={851 + 98 * 0.12} z={7 + 3 * clamp(q.macro) + 5 + 40 * shelves + 0.05} w={226 * 0.19} h={98 * 0.48} t={t} detail={q.macro} /></>}
+        <MacroChipTop x={762 + 226 * 0.295} y={851 + 98 * 0.12} z={7 + 3 * clamp(q.macro) + ramH + 0.05} w={226 * 0.19} h={98 * 0.48} t={t} detail={q.macro} /></>}
       {/* M.2 SSD packages and the battery block */}
       {[124, 192, 258].map((x, i) => vis(x, 866, 56, 42) && <Box3D key={x} x={x} y={866} w={56} d={42} h={5} sides={EPOXY} top={<Engraved w={56} h={42} lines={i ? ["TLC", "512G"] : ["NVMe", "CTRL"]} fs={9} t={t} seed={30 + i} />} />)}
       {(q.bat ?? 1) > 0.5 && vis(150, 978, 780, 236) && <Box3D x={150} y={978} w={780} d={236} h={14} sides={{ s: "linear-gradient(#1C1D21, #08090A)", e: "#111215" }} top={<BoardCrop x={150} y={978} w={780} h={236} t={t} />} />}
@@ -255,9 +352,9 @@ export const BoardContent: React.FC<{ q: Record<string, number>; t: number; vis?
         <Stand x={418} y={742} w={22} h={28} z={9} op={think}><PaperCard /></Stand>
       </>}
       {vram > 0.01 && vis(800, 700, 56, 30) && <Stand x={800} y={720} w={56} h={130 * clamp(vram * 1.5)}>
-        <MiniLocker w={56} h={130 * clamp(vram * 1.5)} tone="#5B4A9E" open={clamp((vram - 0.6) / 0.4) * 0.8} label="8 GB" />
+        <MiniLocker w={56} h={130 * clamp(vram * 1.5)} tone="#2F5A2E" open={clamp((vram - 0.6) / 0.4) * 0.8} label="8 GB" />
       </Stand>}
-      {vram > 0.6 && vis(740, 640, 130, 160) && <Leaf x={740} y={640} w={130} h={160} z={1} op={clamp((vram - 0.6) * 2.5)}><div style={{ position: "absolute", inset: 0, background: glowBg(C.violet, 0.8) }} /></Leaf>}
+      {vram > 0.6 && vis(740, 640, 130, 160) && <Leaf x={740} y={640} w={130} h={160} z={1} op={clamp((vram - 0.6) * 2.5)}><div style={{ position: "absolute", inset: 0, background: glowBg(HL.gpu, 0.8) }} /></Leaf>}
       {lib > 0.01 && [0, 1, 2, 3].map((k) => vis(790 + k * 56, 855, 50, 20) && <Stand key={k} x={790 + k * 56} y={865} w={50} h={90 * clamp(lib * 1.6 - k * 0.12)}><Shelf w={50} h={90 * clamp(lib * 1.6 - k * 0.12)} seed={k} /></Stand>)}
       {vis(LANE.x0, LANE.y - 30, LANE.x1 - LANE.x0, 60) && lockers}
       {hall > 0.01 && vis(LANE.x0, LANE.y - 6, LANE.x1 - LANE.x0, 12) && <Leaf x={LANE.x0 - 6} y={LANE.y - 6} w={LANE.x1 - LANE.x0 + 12} h={12} z={0.8} op={hall}>
@@ -349,16 +446,16 @@ export const PkgContent: React.FC<{ q: Record<string, number>; t: number; thumbs
           <Box3D x={m.x} y={m.y} w={m.w} d={m.h} h={memH} z={subH + 10} sides={EPOXY}
             top={<Engraved w={m.w} h={m.h} lines={["LPDDR5X", "128Gb  x64", "Z5T  2534", "FBGA  QW"]} fs={21} t={t} seed={40 + i} color="#9AA0AA" />} />
           {shared > 0.01 && <Leaf x={m.x - 10} y={m.y - 10} w={m.w + 20} h={m.h + 20} z={subH + memH + 11} op={shared}>
-            <div style={{ position: "absolute", inset: 0, borderRadius: 10, border: `4px solid ${C.teal}`, boxShadow: `0 0 30px ${C.teal}, inset 0 0 30px ${C.teal}88` }} /></Leaf>}
+            <div style={{ position: "absolute", inset: 0, borderRadius: 10, border: `4px solid ${HL.shared}`, boxShadow: `0 0 30px ${HL.shared}, inset 0 0 30px ${HL.shared}88` }} /></Leaf>}
         </React.Fragment>)}
         {shared > 0.01 && [PK.L, PK.R].map((m, i) => [...Array(5)].map((_, j) => {
           const u = ((t / 28) + j / 5) % 1, x0 = i ? m.x : m.x + m.w, x1 = i ? D.x + D.w : D.x;
           return <Leaf key={`${i}${j}`} x={x0 + (x1 - x0) * u - 7} y={PKG.cy - 80 + j * 40} w={14} h={14} z={subH + 12} op={shared * Math.sin(u * Math.PI)}>
-            <div style={{ position: "absolute", inset: 0, borderRadius: 7, background: C.teal, boxShadow: `0 0 12px ${C.teal}` }} /></Leaf>;
+            <div style={{ position: "absolute", inset: 0, borderRadius: 7, background: HL.shared, boxShadow: `0 0 12px ${HL.shared}` }} /></Leaf>;
         }))}
         {/* the die (seen when the lid lifts), then the polished lid */}
         <Box3D x={D.x + 6} y={D.y + 6} w={D.w - 12} d={D.h - 12} h={5} z={subH + 10} sides={{ s: "#2A3042", e: "#1A1E2A" }}
-          top={<svg width={D.w - 12} height={D.h - 12} viewBox={`${D.x + 6} ${D.y + 6} ${D.w - 12} ${D.h - 12}`} style={{ position: "absolute", left: 0, top: 0 }}><Die x={D.x + 6} y={D.y + 6} w={D.w - 12} h={D.h - 12} reveal={1} t={t} hi={hi} /></svg>} />
+          top={<svg width={D.w - 12} height={D.h - 12} viewBox={`${D.x + 6} ${D.y + 6} ${D.w - 12} ${D.h - 12}`} style={{ position: "absolute", left: 0, top: 0 }}><Die x={D.x + 6} y={D.y + 6} w={D.w - 12} h={D.h - 12} reveal={1} t={t} hi={hi} cols={{ cpu: HL.cpu, gpu: HL.gpu, mem: HL.shared }} /></svg>} />
         {die < 0.999 && <Box3D x={D.x} y={D.y} w={D.w} d={D.h} h={lidH} z={lidZ} op={1 - clamp(die * 1.3)}
           sides={{ s: "linear-gradient(#C9CDD3, #6E747D)", e: "linear-gradient(90deg, #9AA0A9, #5E646C)", n: "#888", w: "#888" }} top={<LidTop w={D.w} h={D.h} t={t} />} />}
         {/* the shared table rising out of the chip, both readers seated at it */}
@@ -366,13 +463,13 @@ export const PkgContent: React.FC<{ q: Record<string, number>; t: number; thumbs
           <Disc x={tc[0]} y={tc[1]} r={118} h={34 * clamp(table * 1.3)} z={subH + 15} n={8} rim="#7A5A1E"
             topBg="radial-gradient(circle at 40% 35%, #F3D27A, #B68A2A 55%, #6E5012)"
             top={<div style={{ position: "absolute", inset: 14, borderRadius: "50%", border: "2px solid rgba(255,240,200,0.6)" }} />} />
-          {[[tc[0] - 205, tc[1] - 20, C.gold], [tc[0] + 150, tc[1] - 20, C.violet]].map(([x, y, col]: any, i) => (
+          {[[tc[0] - 205, tc[1] - 20, HL.cpu], [tc[0] + 150, tc[1] - 20, HL.gpu]].map(([x, y, col]: any, i) => (
             <Box3D key={i} x={x} y={y} w={56} d={56} h={40 * clamp(table * 1.4 - 0.2)} z={subH + 15} sides={{ s: `linear-gradient(${col}, #222)`, e: "#222" }} topBg={col}
               top={<div style={{ position: "absolute", inset: 6, background: `repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0 6px, rgba(0,0,0,0.15) 6px 12px)` }} />} />
           ))}
           {read > 0.01 && <Leaf x={tc[0] - 180} y={tc[1] - 10} w={360} h={20} z={subH + 15 + 36} op={read}>
-            <div style={{ position: "absolute", left: 0, top: 8, width: 150, height: 4, background: C.gold, boxShadow: `0 0 10px ${C.gold}` }} />
-            <div style={{ position: "absolute", right: 0, top: 8, width: 150, height: 4, background: C.violet, boxShadow: `0 0 10px ${C.violet}` }} /></Leaf>}
+            <div style={{ position: "absolute", left: 0, top: 8, width: 150, height: 4, background: HL.cpu, boxShadow: `0 0 10px ${HL.cpu}` }} />
+            <div style={{ position: "absolute", right: 0, top: 8, width: 150, height: 4, background: HL.gpu, boxShadow: `0 0 10px ${HL.gpu}` }} /></Leaf>}
           <Stand x={tc[0]} y={tc[1] + 8} w={44} h={56} z={subH + 15 + 34 * clamp(table * 1.3)} op={clamp(table * 2 - 0.6)}><div style={{ transform: "scale(1.1)", transformOrigin: "0 0" }}><PaperCard /></div></Stand>
           {gone < 0.999 && read > 0.01 && <Stand x={tc[0] + 70 + 60 * gone} y={tc[1] + 30} w={44} h={56} z={subH + 15 + 34 + 60 * gone} op={(1 - gone) * read}><PaperCard heat={0.6} /></Stand>}
         </>}
@@ -386,7 +483,7 @@ export const PkgContent: React.FC<{ q: Record<string, number>; t: number; thumbs
         })}
         {/* the shared-memory ring: a glowing ring on the table top, seen from above */}
         {ring > 0.01 && table > 0.01 && <Leaf x={tc[0] - 150} y={tc[1] - 150} w={300} h={300} z={subH + 15 + 34 * clamp(table * 1.3) + 1} op={ring}>
-          <div style={{ position: "absolute", inset: 8, borderRadius: "50%", border: "5px solid #FFE6A0", boxShadow: "0 0 40px #F5B942, inset 0 0 40px #F5B942" }} /></Leaf>}
+          <div style={{ position: "absolute", inset: 8, borderRadius: "50%", border: `5px solid ${HL.shared}`, boxShadow: `0 0 40px ${HL.shared}, inset 0 0 40px ${HL.shared}` }} /></Leaf>}
       </div>
   );
 };

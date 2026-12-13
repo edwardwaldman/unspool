@@ -211,7 +211,9 @@ export const pkgPt = (u: number, w: number): [number, number] => {
   return [PKG.cx - PKG.len / 2 + PKG.len * u, PKG.cy + th / 2 - th * w];
 };
 
-export const Die: React.FC<{ x: number; y: number; w: number; h: number; reveal: number; t: number; hi: string }> = ({ x, y, w, h, reveal, t, hi }) => {
+// cols (optional): block colours { cpu, gpu, mem } (the one-chip reel's round-11 part colours); default gold / violet / teal
+export const Die: React.FC<{ x: number; y: number; w: number; h: number; reveal: number; t: number; hi: string; cols?: { cpu: string; gpu: string; mem: string } }> = ({ x, y, w, h, reveal, t, hi, cols }) => {
+  const K = cols || { cpu: C.gold, gpu: C.violet, mem: C.teal };
   if (reveal <= 0.01) return null;
   // die-shot style blocks (refs.md "SoC die"): CPU cluster (gold), GPU cores (violet), caches (teal), memory interfaces
   // along the long edges, fine logic texture everywhere
@@ -227,17 +229,17 @@ export const Die: React.FC<{ x: number; y: number; w: number; h: number; reveal:
         <rect x={x} y={y} width={w} height={h} fill="url(#st-logic)" opacity={0.55} />
         {/* CPU cluster: 2 x 4 performance cores with their L2 */}
         {[...Array(8)].map((_, i) => { const cx = C1.x + 6 + (i % 4) * (C1.w - 12) / 4, cy = C1.y + 6 + Math.floor(i / 4) * (C1.h * 0.62) / 2; return (
-          <g key={i}><rect x={cx} y={cy} width={(C1.w - 12) / 4 - 5} height={C1.h * 0.62 / 2 - 5} rx={2} fill={C.gold} opacity={(hi === "cpu" ? 0.95 * pulse : 0.6)} />
+          <g key={i}><rect x={cx} y={cy} width={(C1.w - 12) / 4 - 5} height={C1.h * 0.62 / 2 - 5} rx={2} fill={K.cpu} opacity={(hi === "cpu" ? 0.95 * pulse : cols ? 0.28 : 0.6)} />
             <rect x={cx + 3} y={cy + 3} width={(C1.w - 12) / 8} height={6} fill="#fff" opacity={0.35} /></g>); })}
         <rect x={C1.x + 6} y={C1.y + C1.h * 0.66} width={C1.w - 12} height={C1.h * 0.3} rx={2} fill="#C98E1E" opacity={0.55} />
         {/* GPU: a 4 x 4 grid of cores */}
         {[...Array(16)].map((_, i) => <rect key={i} x={G1.x + 6 + (i % 8) * (G1.w - 12) / 8} y={G1.y + 6 + Math.floor(i / 8) * (G1.h - 12) / 2} width={(G1.w - 12) / 8 - 5} height={(G1.h - 12) / 2 - 5} rx={2}
-          fill={C.violet} opacity={hi === "gpu" ? 0.95 * pulse : 0.6} />)}
+          fill={K.gpu} opacity={hi === "gpu" ? 0.95 * pulse : cols ? 0.28 : 0.6} />)}
         {/* system-level cache */}
-        {[...Array(12)].map((_, i) => <rect key={i} x={S1.x + 4 + (i % 4) * (S1.w - 8) / 4} y={S1.y + 4 + Math.floor(i / 4) * (S1.h - 8) / 3} width={(S1.w - 8) / 4 - 4} height={(S1.h - 8) / 3 - 4} fill={C.teal} opacity={hi === "mem" ? 0.9 : 0.45} />)}
+        {[...Array(12)].map((_, i) => <rect key={i} x={S1.x + 4 + (i % 4) * (S1.w - 8) / 4} y={S1.y + 4 + Math.floor(i / 4) * (S1.h - 8) / 3} width={(S1.w - 8) / 4 - 4} height={(S1.h - 8) / 3 - 4} fill={K.mem} opacity={hi === "mem" ? 0.9 : cols ? 0.25 : 0.45} />)}
         {/* memory interfaces along the edges facing the memory packages */}
-        <rect x={x + 2} y={y + 4} width={7} height={h - 8} fill={C.teal} opacity={0.8} />
-        <rect x={x + w - 9} y={y + 4} width={7} height={h - 8} fill={C.teal} opacity={0.8} />
+        <rect x={x + 2} y={y + 4} width={7} height={h - 8} fill={K.mem} opacity={0.8} />
+        <rect x={x + w - 9} y={y + 4} width={7} height={h - 8} fill={K.mem} opacity={0.8} />
       </g>
       {reveal < 0.99 && <rect x={x + w * reveal - 2} y={y - 6} width={4} height={h + 12} fill="#fff" opacity={0.85} filter="url(#st-blur4)" />}
     </g>

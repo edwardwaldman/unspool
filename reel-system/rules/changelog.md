@@ -4,6 +4,14 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md, captions, studio journey (owner: "look how it highlights a component")
+- Round 11 (owner, via the coordinator, comparing the reference at 5 fps): one highlight rule for every part.
+  - visuals.md, journey section: "Highlighting a part" (colour per part matching the caption box, bottom-up light-up on the word, circuit traces, ring + leader-line callout with three lines on their words, push-in while lighting, hand-off trace to the next part).
+  - Captions.tsx / Reel.tsx: optional shots.json `caption_colors` (word index -> colour) for the selection box.
+  - iso.tsx: `HL` part colours, `Cells` / `litSide` (bottom-up lit faces), `CircuitTrace`, `HandOff`; the CPU tower, the GPU block, the GDDR lockers and the DRAM packages light in their colours; the M5 die, table readers and ring use the same colours. world.tsx `Die` takes optional `cols`.
+  - journey.tsx: callouts with a ring dot, a 1 px leader and a three-line label in the darkened top of the stage; a top fade behind captions and labels.
+  - Mascot.tsx: the "lean" pose's pointing hand stays inside Spool's reach box.
+
 ## 2026-12-13 - visuals.md, studio journey, camera `join` (owner: "look how they zoom in on the graphics and the detail"; round 9 "look at it again")
 - Round 10 (owner, via the coordinator, comparing the reference at 3 fps): one continuous camera through one world, 3-4 zoom levels deep, landing on the words, detail building in on arrival, the metaphor growing out of the hardware, tiny part callouts.
   - visuals.md: new section "The journey: one camera, deep zoom".

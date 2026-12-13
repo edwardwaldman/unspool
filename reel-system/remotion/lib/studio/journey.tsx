@@ -26,7 +26,10 @@ export const pkgW = (x: number, y: number): [number, number] => [M5.x + (x - PKG
 
 type Key = { t: number; dur?: number; fx: number; fy: number; s: number; rx: number; rz: number; ry?: number; hop?: number; drift?: number; spin?: number; reach?: number };
 type Ev = { t: number; name: string; to: number; dur?: number };
-type Label = { t0: number; t1: number; name: string; model?: string; role?: string; at: [number, number, number] };
+// a part callout (round 11, owner "look how it highlights a component"): a ring dot ON the part, a thin leader line to a
+// three-line label in open space; each line appears as the voice says it (tm: model line, tr: role line); col = the
+// part's colour (the ring)
+type Label = { t0: number; t1: number; name: string; model?: string; role?: string; tm?: number; tr?: number; col?: string; at: [number, number, number]; side?: number };
 type Pose = { fx: number; fy: number; s: number; rx: number; rz: number; ry: number; reach?: number };
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -174,7 +177,7 @@ export const Journey: React.FC<{ P: any; T: number; f: number; style: any }> = (
   const q = (name: string, def = 0) => evAt(T, J.ev, name, def);
   // perspective: the eye stays behind everything drawn (see makeCrop); things stand up to ~90 units off the plane
   const sx = Math.sin((pose.rx * Math.PI) / 180), cxz = Math.cos((pose.rx * Math.PI) / 180);
-  const lapsOn = pose.s < 2.4;
+  const lapsOn = pose.s < 2.05;
   let reachW = 0;
   for (const [x, y, z] of [[-1010, 560, 0], [1060, 560, 0], [-1010, 1250, 0], [1060, 1250, 0], [-1010, 520, lapsOn ? 640 : 90], [1060, 520, lapsOn ? 640 : 90]]) {
     reachW = Math.max(reachW, ((x - pose.fx) * crop.nx + (y - pose.fy) * crop.ny) * sx + z * cxz);
@@ -191,7 +194,8 @@ export const Journey: React.FC<{ P: any; T: number; f: number; style: any }> = (
   const winAt = bars ? 1e9 : go + (L.mac.finish ?? 44);
   const macDeck = q("macDeck"), pcDeck = q("pcDeck"), macLid = 1 - q("macLidOff"), pcLid = 1 - q("pcLidOff");
   const bq: Record<string, number> = {};
-  for (const n of ["lift", "cpu", "gpu", "ram", "think", "tower", "lockers", "shelves", "hall", "narrow", "travel", "copy", "heat", "macro"]) bq[n] = q(n, n === "lift" ? 1 : 0);
+  for (const n of ["lift", "cpu", "gpu", "ram", "think", "tower", "lockers", "shelves", "hall", "narrow", "travel", "copy", "heat", "macro",
+    "cpuLit", "gpuLit", "ramLit", "gpuRise", "ramRise", "hoCpu", "hoGpu", "hoRam"]) bq[n] = q(n, n === "lift" ? 1 : 0);
   const pq: Record<string, number> = {};
   for (const n of ["shared", "die", "table", "read", "gone", "hiCpu", "hiGpu", "hiMem", "pmacro"]) pq[n] = q(n);
   pq.rise = 1;
@@ -239,21 +243,37 @@ export const Journey: React.FC<{ P: any; T: number; f: number; style: any }> = (
       </div>}
       {/* camera look: a vignette always, and on macro shots a soft blur toward the frame edges (a fake depth of field) */}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, background: "radial-gradient(ellipse 75% 50% at 50% 47%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+      {/* the top of the stage fades to black, so captions and part labels sit on a dark ground */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 700, background: "linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.8) 38%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0) 100%)" }} />
       {pose.s > 7 && <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, backdropFilter: `blur(${(7 * clamp((pose.s - 7) / 8)).toFixed(1)}px)`,
         WebkitMaskImage: "radial-gradient(ellipse 62% 30% at 50% 47%, transparent 50%, #000 100%)", maskImage: "radial-gradient(ellipse 62% 30% at 50% 47%, transparent 50%, #000 100%)" }} />}
-      {/* part callouts: tiny monospace, top-left of the part, only while the camera sits on it */}
+      {/* part callouts: a ring dot on the part, a 1 px leader line, a small three-line label in open space */}
       {(J.labels || []).map((lb: Label, i: number) => {
-        if (T < lb.t0 - 0.1 || T > lb.t1 + 0.3) return null;
-        const a = clamp((T - lb.t0) / 0.25) * (1 - clamp((T - lb.t1) / 0.3));
+        if (T < lb.t0 - 0.1 || T > lb.t1 + 0.4) return null;
+        const a = clamp((T - lb.t0) / 0.25) * (1 - clamp((T - lb.t1) / 0.35));
         const [x, y] = project(cam, lb.at[0], lb.at[1], lb.at[2]);
-        const typ = (s: string | undefined, d: number) => (s || "").slice(0, Math.round((s || "").length * clamp((T - lb.t0 - d) / 0.35)));
-        const lx = Math.min(700, Math.max(70, x)), ly = Math.min(1240, Math.max(470, y - 96));
+        const side = lb.side ?? -1;
+        const lw = 340, lh = 112;
+        // the label sits in the open, darkened top of the stage (top-left, or top-right for side +1), the leader runs
+        // from its bottom corner down to the ring on the part
+        const lx = side < 0 ? 64 : 1080 - 150 - lw, ly = 500;
+        const ln = (at: number | undefined) => at === undefined ? 1 : clamp((T - at) / 0.25);
+        const col = lb.col || "#FFFFFF";
+        const ex = side < 0 ? lx + 4 : lx + lw - 4, ey = ly + lh + 4;
+        const draw = clamp((T - lb.t0) / 0.35);
         return (
-          <div key={i} style={{ position: "absolute", left: lx, top: ly, opacity: a, fontFamily: "'DejaVu Sans Mono', monospace", color: "#fff", whiteSpace: "nowrap", textShadow: "0 2px 8px rgba(0,0,0,0.9)" }}>
-            <div style={{ fontSize: 24, letterSpacing: 3, fontWeight: 700 }}>{typ(lb.name, 0)}</div>
-            {lb.model && <div style={{ fontSize: 19, letterSpacing: 1, color: "#AEB6C4", marginTop: 4 }}>{typ(lb.model, 0.12)}</div>}
-            {lb.role && <div style={{ fontSize: 19, letterSpacing: 1, color: C.gold, marginTop: 2 }}>{typ(lb.role, 0.24)}</div>}
-            <div style={{ position: "absolute", left: -14, top: 6, width: 3, height: 66, background: "rgba(255,255,255,0.6)" }} />
+          <div key={i} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: a }}>
+            <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+              <line x1={x} y1={y} x2={x + (ex - x) * draw} y2={y + (ey - y) * draw} stroke="rgba(255,255,255,0.7)" strokeWidth={1.6} />
+              <circle cx={x} cy={y} r={9} fill="none" stroke={col} strokeWidth={2.4} />
+              <circle cx={x} cy={y} r={3} fill={col} />
+            </svg>
+            <div style={{ position: "absolute", left: lx - 50, top: ly - 40, width: lw + 120, height: lh + 80, background: "radial-gradient(closest-side, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0) 100%)" }} />
+            <div style={{ position: "absolute", left: lx, top: ly, width: lw, fontFamily: "Inter, 'DejaVu Sans', sans-serif", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.95)" }}>
+              <div style={{ fontSize: 27, letterSpacing: "0.2em", fontWeight: 600, color: "#F4F5F7" }}>{lb.name}</div>
+              {lb.model && <div style={{ fontSize: 23, color: "#A4AAB6", marginTop: 6, opacity: ln(lb.tm), transform: `translateY(${(1 - ln(lb.tm)) * 6}px)` }}>{lb.model}</div>}
+              {lb.role && <div style={{ fontSize: 23, color: "#727986", marginTop: 4, opacity: ln(lb.tr), transform: `translateY(${(1 - ln(lb.tr)) * 6}px)` }}>{lb.role}</div>}
+            </div>
           </div>
         );
       })}
