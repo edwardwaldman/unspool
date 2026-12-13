@@ -1,4 +1,4 @@
-# Visual review: why-one-chip-laptops-are-fast (round 7, extremely realistic animated rebuild)
+# Visual review: why-one-chip-laptops-are-fast (round 8, CTA audio + unspool.cc)
 
 Every still in frames/ looked at by hand (no Claude key), and each product still compared side by side with its reference image in refs.md (MacBook Pro and Legion/MSI gaming-laptop photos, laptop heatsink, centrifugal fan and ThinkPad cooling photos, Apple M1 Pro package, DDR5 module, GDDR6 board, die shots, banker's lamp, stopwatch). No photo appears in any frame: every product is drawn and animated in code; photos are references only.
 
@@ -57,12 +57,12 @@ First frame hooks: yes - frame 0 is the race with '16 GB' vs '32 GB', both chip 
 - 50_t30.17_mascot-m20-shrug.png: PASS - the catch: back to the two drawn laptops, bandwidth screens (153 vs 384 GB/s), 'shared pool' / 'own locker'; NVIDIA tile unchanged and fitted
 - 51_t30.70_beat-s12.0-cam540940106.png: PASS - the catch: back to the two drawn laptops, bandwidth screens (153 vs 384 GB/s), 'shared pool' / 'own locker'; NVIDIA tile unchanged and fitted
 - 52_t31.63_beat-s12.1-cam56096010.png: PASS - the catch: back to the two drawn laptops, bandwidth screens (153 vs 384 GB/s), 'shared pool' / 'own locker'; NVIDIA tile unchanged and fitted
-- 53_t32.67_shot-s13-unspool.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
-- 54_t33.33_beat-s13.0-ui1.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
-- 55_t34.03_beat-s13.1-ui2.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
-- 56_t35.00_beat-s13.2-ui3.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
-- 57_t36.10_beat-s13.3-ui4.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
-- 58_t36.67_beat-s13.4-ui4.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
+- 53_t32.67_shot-s13-unspool.png: PASS - house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears
+- 54_t33.33_beat-s13.0-ui1.png: PASS - house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears
+- 55_t34.03_beat-s13.1-ui2.png: PASS - house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears
+- 56_t35.00_beat-s13.2-ui3.png: PASS - house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears
+- 57_t36.10_beat-s13.3-ui4.png: PASS - house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears
+- 58_t36.67_beat-s13.4-ui4.png: PASS - house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears
 - 59_t37.60_shot-s14-studio.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
 - 60_t38.00_beat-s14.0-cam600930106.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
 - 61_t38.43_beat-s14.1-cam54096010.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
@@ -71,5 +71,6 @@ First frame hooks: yes - frame 0 is the race with '16 GB' vs '32 GB', both chip 
 Known owner decision (not fixed): the hook line is 9 words (timing check FAIL 'first line 8 words or fewer'), kept as recorded.
 Pixel-check WARNs are drawn product art (laptops, board, hallway walls, SO-DIMM) reaching the IG column or frame edge during camera moves; no text, label or Spool is there.
 
+Round 8 (owner 2026-12-13: "the voice gets cutoff from the beep at this frame also it should say unspool.cc on the phone"): the held pause after 'quizzes.' had left a sliver of 'So,' before the inserted silence (a clipped syllable) followed by the answer-tap click; the mixer now mutes that sliver and fades in after inserted silences (voice.mp3 untouched), the CTA click is gone, effects sit >= 10 dB under audible words, and the limiter looks ahead 20 ms / releases 400 ms so it no longer chops syllables (voice-vs-mix gain swing p95 3.5 -> 1.5 dB). Phone shows unspool.cc in lime in its header; the quiz card is opaque from its first frame (no 'REEL · 0:38' ghost); Spool bottom 36 so the feet stay in frame.
 Round 7 (owner 2026-12-13: "extremely realistic animated not photos and the Nvidia logo should fit in the element"): all four photos removed from the render and assets (laptops, laptop mainboard, M5 package and SO-DIMM macro are drawn SVG with brushed metal, light sweeps, contact shadows, reflections, depth of field, spinning fans, lifting cooler, camera drift); the NVIDIA tile now carries the full NVIDIA mark (green eye + wordmark, Commons SVG) sized to the tile like the Apple mark; 'Inside the PC' is a gaming-laptop interior with no GIGABYTE/GEFORCE branding; the gaming laptop is a bright Eclipse grey; Spool back to 340 px with the footnote moved to x 500.
 Round 5 (first studio render) found: the hallway's ceiling light behind 'tops.' in the top safe zone and the last frame cropping the 16 GB laptop. Fixed in round 6.

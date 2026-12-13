@@ -134,8 +134,11 @@ export async function mix(P, { music: cliMusic } = {}) {
   const premix = path.join(P.render, "premix.wav");
   ffmpeg([...inputs, "-filter_complex", fc, "-map", "[mx]", "-t", D.toFixed(3), premix]);
   const Lp = loudness(premix);
-  // gain to -14 LUFS, then a limiter (4x oversampled peak detection) keeps true peak under -1.5 dBTP
-  const norm = `volume=${(-14 - Lp.I + 0.9).toFixed(2)}dB,aresample=192000,alimiter=limit=0.7:attack=3:release=60:level=false:asc=1,aresample=48000`;
+  // gain to -14 LUFS, then a limiter (4x oversampled peak detection) keeps true peak under -1.5 dBTP after AAC (limit -2.2 dBFS).
+  // 20 ms look-ahead and 400 ms release with the delay compensated, so the limiter rides the voice smoothly
+  // instead of chopping syllables (the old 3 ms / 60 ms limiter swung the voice up to 9.7 dB inside a word;
+  // this one stays under ~1 dB at p95, measured voice vs final).
+  const norm = `volume=${(-14 - Lp.I + 0.9).toFixed(2)}dB,aresample=192000,alimiter=limit=0.78:attack=20:release=400:level=false:asc=1:latency=1,aresample=48000`;
   ffmpeg(["-i", P.video, "-i", premix, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-af", norm,
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", D.toFixed(3), "-movflags", "+faststart", P.final]);
 

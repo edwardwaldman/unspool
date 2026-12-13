@@ -1,6 +1,6 @@
 # QA report: why-one-chip-laptops-are-fast
 
-**Result: FAIL** (round 1; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T07:04Z
+**Result: FAIL** (round 8; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T07:07Z
 
 Failing:
 - first line 8 words or fewer: 9 words: "Why can a 16-gig laptop beat a 32-gig one?"
@@ -41,8 +41,8 @@ Failing:
 | PASS | music 18-22 dB under voice | voice -25.69 LUFS, music stem -45.64 LUFS -> 19.9 dB under (source: generated (pipeline/stages/synth.mjs)) |
 | PASS | extra duck on key lines | 2 key-line span(s), -4 dB plus sidechain ducking under the voice |
 | PASS | sfx placed | 14 sfx: pop@1.733s, whoosh@3.567s, pop@5.567s, whoosh@9.9s, pop@12.867s, whoosh@15.167s, pop@19.6s, whoosh@21.533s, whoosh@23.6s, whoosh@26.133s, pop@28s, whoosh@29.633s, whoosh@32.5s, whoosh@37.433s |
-| PASS | final loudness about -14 LUFS | -15.11 LUFS integrated, true peak -2.74 dBTP |
-| PASS | true peak below -1 dBTP | -2.74 dBTP |
+| WARN | final loudness about -14 LUFS | -15.67 LUFS integrated, true peak -1.79 dBTP |
+| PASS | true peak below -1 dBTP | -1.79 dBTP |
 
 ## 4. Stills (63 in frames/, contact sheets with red safe-zone lines in frames/contact-sheet-*.png)
 
@@ -105,12 +105,12 @@ First frame hooks: **yes** - frame 0 is the race with '16 GB' vs '32 GB', both c
 | 50_t30.17_mascot-m20-shrug.png | 30.17 s | PASS | PASS: the catch: back to the two drawn laptops, bandwidth screens (153 vs 384 GB/s), 'shared pool' / 'own locker'; NVIDIA tile unchanged and fitted |
 | 51_t30.70_beat-s12.0-cam540940106.png | 30.70 s | WARN: bright pixels at the left/right edge (258): possible cut-off; bright pixels in the right IG column (268) | PASS: the catch: back to the two drawn laptops, bandwidth screens (153 vs 384 GB/s), 'shared pool' / 'own locker'; NVIDIA tile unchanged and fitted |
 | 52_t31.63_beat-s12.1-cam56096010.png | 31.63 s | WARN: bright pixels at the left/right edge (439): possible cut-off | PASS: the catch: back to the two drawn laptops, bandwidth screens (153 vs 384 GB/s), 'shared pool' / 'own locker'; NVIDIA tile unchanged and fitted |
-| 53_t32.67_shot-s13-unspool.png | 32.67 s | PASS | PASS: house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears |
-| 54_t33.33_beat-s13.0-ui1.png | 33.33 s | PASS | PASS: house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears |
-| 55_t34.03_beat-s13.1-ui2.png | 34.03 s | PASS | PASS: house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears |
-| 56_t35.00_beat-s13.2-ui3.png | 35.00 s | PASS | PASS: house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears |
-| 57_t36.10_beat-s13.3-ui4.png | 36.10 s | PASS | PASS: house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears |
-| 58_t36.67_beat-s13.4-ui4.png | 36.67 s | PASS | PASS: house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears |
+| 53_t32.67_shot-s13-unspool.png | 32.67 s | PASS | PASS: house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears |
+| 54_t33.33_beat-s13.0-ui1.png | 33.33 s | PASS | PASS: house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears |
+| 55_t34.03_beat-s13.1-ui2.png | 34.03 s | PASS | PASS: house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears |
+| 56_t35.00_beat-s13.2-ui3.png | 35.00 s | PASS | PASS: house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears |
+| 57_t36.10_beat-s13.3-ui4.png | 36.10 s | PASS | PASS: house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears |
+| 58_t36.67_beat-s13.4-ui4.png | 36.67 s | PASS | PASS: house CTA phone: 'unspool.cc' in lime in the header the whole shot, notes -> reel -> quiz (card opaque, no REEL ghost), answer picked in the hold; Spool fully in frame; caption clears |
 | 59_t37.60_shot-s14-studio.png | 37.60 s | WARN: bright pixels in the right IG column (232) | PASS: back to the race at 0% framed like frame 0, so the loop meets the first frame |
 | 60_t38.00_beat-s14.0-cam600930106.png | 38.00 s | WARN: bright pixels at the left/right edge (1910): possible cut-off; bright pixels in the right IG column (158) | PASS: back to the race at 0% framed like frame 0, so the loop meets the first frame |
 | 61_t38.43_beat-s14.1-cam54096010.png | 38.43 s | WARN: bright pixels at the left/right edge (94): possible cut-off; bright pixels in the right IG column (205) | PASS: back to the race at 0% framed like frame 0, so the loop meets the first frame |
@@ -125,6 +125,7 @@ Every still in frames/ looked at by hand (no Claude key), and each product still
 Known owner decision (not fixed): the hook line is 9 words (timing check FAIL 'first line 8 words or fewer'), kept as recorded.
 Pixel-check WARNs are drawn product art (laptops, board, hallway walls, SO-DIMM) reaching the IG column or frame edge during camera moves; no text, label or Spool is there.
 
+Round 8 (owner 2026-12-13: "the voice gets cutoff from the beep at this frame also it should say unspool.cc on the phone"): the held pause after 'quizzes.' had left a sliver of 'So,' before the inserted silence (a clipped syllable) followed by the answer-tap click; the mixer now mutes that sliver and fades in after inserted silences (voice.mp3 untouched), the CTA click is gone, effects sit >= 10 dB under audible words, and the limiter looks ahead 20 ms / releases 400 ms so it no longer chops syllables (voice-vs-mix gain swing p95 3.5 -> 1.5 dB). Phone shows unspool.cc in lime in its header; the quiz card is opaque from its first frame (no 'REEL · 0:38' ghost); Spool bottom 36 so the feet stay in frame.
 Round 7 (owner 2026-12-13: "extremely realistic animated not photos and the Nvidia logo should fit in the element"): all four photos removed from the render and assets (laptops, laptop mainboard, M5 package and SO-DIMM macro are drawn SVG with brushed metal, light sweeps, contact shadows, reflections, depth of field, spinning fans, lifting cooler, camera drift); the NVIDIA tile now carries the full NVIDIA mark (green eye + wordmark, Commons SVG) sized to the tile like the Apple mark; 'Inside the PC' is a gaming-laptop interior with no GIGABYTE/GEFORCE branding; the gaming laptop is a bright Eclipse grey; Spool back to 340 px with the footnote moved to x 500.
 Round 5 (first studio render) found: the hallway's ceiling light behind 'tops.' in the top safe zone and the last frame cropping the 16 GB laptop. Fixed in round 6.
 
@@ -138,3 +139,4 @@ Round 5 (first studio render) found: the hallway's ceiling light behind 'tops.' 
 | 5 | FAIL | first line 8 words or fewer: 9 words (owner decision); pixel check FAIL 31_t21.10: hallway ceiling light in the top safe zone; last frame crops the 16 GB laptop and label | studio rebuild (owner 2026-12-13): photoreal laptops, PC photo, package, die, DDR5 macro, school metaphor worlds, 14 shots, a reference for every element |
 | 6 | FAIL | first line 8 words or fewer: 9 words: "Why can a 16-gig laptop beat a 32-gig one?" | studio scene keeps the top safe zone black; loop shot pulls back to the frame-0 framing; footnote band fades to black |
 | 7 | FAIL | first line 8 words or fewer: 9 words: "Why can a 16-gig laptop beat a 32-gig one?" | extremely realistic animated rebuild: no photos (drawn laptops, laptop mainboard, package, SO-DIMM macro), NVIDIA full mark on the tile, Spool 340 px, camera drift |
+| 8 | FAIL | first line 8 words or fewer: 9 words: "Why can a 16-gig laptop beat a 32-gig one?" | CTA audio: sliver of 'So,' before the inserted pause muted + fade-in, CTA click dropped, effects >= 10 dB under audible words, look-ahead limiter (no chopped syllables); phone shows unspool.cc; quiz card opaque (no REEL ghost); Spool feet in frame |

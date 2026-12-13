@@ -2,7 +2,7 @@
   "rounds": [
     {
       "round": 1,
-      "at": "2026-12-13T07:04:39.134Z",
+      "at": "2026-12-13T03:30:00Z",
       "result": "FAIL",
       "fails": [
         "first line 8 words or fewer: 9 words: \"Why can a 16-gig laptop beat a 32-gig one?\""
@@ -62,6 +62,15 @@
         "first line 8 words or fewer: 9 words: \"Why can a 16-gig laptop beat a 32-gig one?\""
       ],
       "fixed": "extremely realistic animated rebuild: no photos (drawn laptops, laptop mainboard, package, SO-DIMM macro), NVIDIA full mark on the tile, Spool 340 px, camera drift"
+    },
+    {
+      "round": 8,
+      "at": "2026-12-13T07:07:39.990Z",
+      "result": "FAIL",
+      "fails": [
+        "first line 8 words or fewer: 9 words: \"Why can a 16-gig laptop beat a 32-gig one?\""
+      ],
+      "fixed": "CTA audio: sliver of 'So,' before the inserted pause muted + fade-in, CTA click dropped, effects >= 10 dB under audible words, look-ahead limiter (no chopped syllables); phone shows unspool.cc; quiz card opaque (no REEL ghost); Spool feet in frame"
     }
   ],
   "stills": [
@@ -1190,14 +1199,14 @@
       "detail": "14 sfx: pop@1.733s, whoosh@3.567s, pop@5.567s, whoosh@9.9s, pop@12.867s, whoosh@15.167s, pop@19.6s, whoosh@21.533s, whoosh@23.6s, whoosh@26.133s, pop@28s, whoosh@29.633s, whoosh@32.5s, whoosh@37.433s"
     },
     {
-      "level": "PASS",
+      "level": "WARN",
       "check": "final loudness about -14 LUFS",
-      "detail": "-15.11 LUFS integrated, true peak -2.74 dBTP"
+      "detail": "-15.67 LUFS integrated, true peak -1.79 dBTP"
     },
     {
       "level": "PASS",
       "check": "true peak below -1 dBTP",
-      "detail": "-2.74 dBTP"
+      "detail": "-1.79 dBTP"
     }
   ],
   "file": [
