@@ -7,7 +7,8 @@ import { Leader } from "../lib/Leader";
 // props: points[{t, y, label?, sub?}], compare?{points[{t,y}], label}, ticks[{t,label}], yLabel, xScale "log"|"linear", yMax, color
 // beats: draw (start drawing the line; default shot start), mark:<i> (dot + leader on point i), zone:<i> (shade from start to point i),
 //        compare (draw the comparison series), stamp (gold stamp badge: props.stamp / stampSub / stampX / stampY), trace (gold sweep along the line)
-const X0 = 170, X1 = 940, Y0 = 640, Y1 = 1330;
+// X1 leaves the right-hand Instagram column (x > 940 below y 1000) clear for the tick labels
+const X0 = 170, X1 = 900, Y0 = 640, Y1 = 1330;
 
 function path(pts: [number, number][]) {
   if (pts.length < 2) return "";

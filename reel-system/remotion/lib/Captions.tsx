@@ -29,26 +29,58 @@ export function groupWords(words: Word[], maxWords = 3, maxChars = 17): Group[] 
   return groups;
 }
 
-export const Captions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string> }> = ({ words, style, icons = {} }) => {
+// Key words get the selection box. Explicit `caption_keys` (word indices) in shots.json win; otherwise numbers,
+// words with a caption icon, and the hook payload word.
+export function keySet(words: Word[], keys?: number[], icons: Record<string, string> = {}, hook?: number) {
+  if (keys && keys.length) return new Set(keys);
+  const s = new Set<number>(Object.keys(icons).map(Number));
+  words.forEach((w, i) => { if (isNumberish(w.word)) s.add(i); });
+  if (Number.isInteger(hook)) s.add(hook as number);
+  return s;
+}
+
+const SelectionBox: React.FC<{ p: number; style: any }> = ({ p, style }) => {
+  const cs = style.captions, accent = style.colors.accent, hs = cs.handleSize;
+  return (
+    <span style={{
+      position: "absolute", inset: 0, border: `${cs.boxStroke}px solid ${accent}`, borderRadius: 3,
+      background: style.colors.accentSoft, opacity: p, transform: `scale(${1.08 - 0.08 * p})`, boxShadow: `0 0 24px ${style.colors.accentSoft}`,
+    }}>
+      {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], j) => (
+        <span key={j} style={{
+          position: "absolute", width: hs, height: hs, background: "#fff", border: `2px solid ${accent}`,
+          left: x ? undefined : -hs / 2 - 1, right: x ? -hs / 2 - 1 : undefined,
+          top: y ? undefined : -hs / 2 - 1, bottom: y ? -hs / 2 - 1 : undefined,
+        }} />
+      ))}
+    </span>
+  );
+};
+
+// Captions, one group at a time in the caption band.
+// mode "build" (default): the phrase builds word by word. Words not yet spoken are hidden (their space is kept, so the
+// line never reflows); spoken words turn dim grey and lighter; the current word is bright white bold; key words keep the
+// blue selection box from their first frame to the end of the group.
+// mode "box": the older look, all words of the group visible, the box follows every word.
+export const Captions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string>; keys?: number[]; hook?: number }> = ({
+  words, style, icons = {}, keys, hook,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const cs = style.captions;
   const groups = React.useMemo(() => groupWords(words, cs.maxWords, cs.maxChars), [words]);
+  const keyed = React.useMemo(() => keySet(words, keys, icons, hook), [words, keys, icons, hook]);
   if (!groups.length) return null;
-  // the group on screen: the last group whose first word has started (group 0 shows from frame 0)
+  const build = (cs.mode || "build") === "build";
   let gi = 0;
   for (let i = 0; i < groups.length; i++) if (groups[i].start <= t + 0.001) gi = i;
   const g = groups[gi];
   const gStartF = gi === 0 ? 0 : Math.round(g.start * fps);
-  // current word: last word in the group whose start has passed (first word before it starts)
   let wi = g.first;
   for (let i = g.first; i <= g.last; i++) if (words[i].start <= t + 0.001) wi = i;
-  const wStartF = Math.round(words[wi].start * fps);
   const enter = gi === 0 ? 1 : prog(frame, gStartF, 5, easeOut);
-  const box = prog(frame, wStartF, 4, easeOut);
-  const accent = style.colors.accent;
-  const hs = cs.handleSize;
+  const past = style.colors.pastWord || style.colors.muted;
   return (
     <div style={{
       position: "absolute", top: cs.top, left: (1080 - cs.maxWidth) / 2, width: cs.maxWidth,
@@ -60,28 +92,33 @@ export const Captions: React.FC<{ words: Word[]; style: any; icons?: Record<stri
       {Array.from({ length: g.last - g.first + 1 }).map((_, k) => {
         const i = g.first + k;
         const w = clean(words[i].word);
+        const wf = Math.round(words[i].start * fps);
         const active = i === wi;
+        const spoken = i < wi;
+        const isKey = keyed.has(i);
         const icon = icons[String(i)];
-        const col = isNumberish(w) ? style.colors[cs.numberColor] || style.colors.gold : style.colors.text;
+        const num = isNumberish(w);
+        const numCol = style.colors[cs.numberColor] || style.colors.gold;
+        // visibility + colour
+        let opacity = 1, col = num ? numCol : style.colors.text, weight = style.fonts.captionWeight;
+        if (build) {
+          const shown = gi === 0 && i === g.first ? 1 : prog(frame, wf - 1, 4, easeOut);
+          opacity = i > wi ? 0 : shown;
+          if (spoken && !isKey) { col = num ? numCol : past; weight = cs.pastWeight ?? 500; opacity *= num ? 0.8 : 1; }
+        }
+        const boxOn = build ? isKey && i <= wi : active;
+        const boxP = boxOn ? prog(frame, wf, 4, easeOut) : 0;
+        const pop = build && active ? 1 + 0.06 * (1 - prog(frame, wf, 5, easeOut)) : 1;
         return (
-          <span key={i} style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 12, padding: `${cs.boxPadY}px ${cs.boxPadX}px`, color: col }}>
+          <span key={i} style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 12, padding: `${cs.boxPadY}px ${cs.boxPadX}px`,
+            opacity, transform: `scale(${pop})` }}>
             {icon && <Icon name={icon} size={cs.iconSize} color={style.colors.gold} stroke={2.1} />}
-            <span>{w}</span>
-            {active && (
-              <span style={{
-                position: "absolute", inset: 0, border: `${cs.boxStroke}px solid ${accent}`, borderRadius: 3,
-                background: style.colors.accentSoft, opacity: box, transform: `scale(${1.08 - 0.08 * box})`,
-                boxShadow: `0 0 24px ${style.colors.accentSoft}`,
-              }}>
-                {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], j) => (
-                  <span key={j} style={{
-                    position: "absolute", width: hs, height: hs, background: "#fff", border: `2px solid ${accent}`,
-                    left: x ? undefined : -hs / 2 - 1, right: x ? -hs / 2 - 1 : undefined,
-                    top: y ? undefined : -hs / 2 - 1, bottom: y ? -hs / 2 - 1 : undefined,
-                  }} />
-                ))}
-              </span>
-            )}
+            {/* the bold copy sets the width so a lighter past word never reflows the line */}
+            <span style={{ position: "relative" }}>
+              <span style={{ visibility: "hidden" }}>{w}</span>
+              <span style={{ position: "absolute", left: 0, right: 0, top: 0, textAlign: "center", color: col, fontWeight: weight }}>{w}</span>
+            </span>
+            {boxP > 0 && <SelectionBox p={boxP} style={style} />}
           </span>
         );
       })}

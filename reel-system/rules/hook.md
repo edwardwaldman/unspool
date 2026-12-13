@@ -4,7 +4,7 @@ The hook is the first 1.2 seconds. Most viewers decide in that window whether to
 
 ## Hard rules (QA fails the render if any is broken)
 
-1. **Frame 0 is already moving and already saying something.** The first frame shows the hook visual mid-motion (a number counting, a line falling, an object sliding) plus the first caption group. Never a black frame, a logo, a title card, a channel intro, "hey guys", "in this video", or a slow fade from black.
+1. **Frame 0 is already moving and already saying something.** The first frame shows the hook visual mid-motion (a number counting, a line falling, an object sliding, parts bursting apart) plus the first caption word (captions build word by word, see `visuals.md`). Never a black frame, a logo, a title card, a channel intro, "hey guys", "in this video", or a slow fade from black.
 2. **The first spoken line is 8 words or fewer.** One sentence. No preamble words ("So,", "Okay,", "Did you know").
 3. **The first line lands inside 1.2 seconds.** Voice starts by 0.2 s, and the payload word of the line (the number, the claim, the question word) starts by 1.2 s. Put the payload early in the sentence: "A day later, two-thirds is gone", not "Here's something about memory that will surprise you".
 4. **A visual change happens within the first 0.5 seconds.** A second beat (punch-in, number lands, line drops, label snaps on) must start before frame 15 at 30 fps.
@@ -35,6 +35,30 @@ Pick the highest total; ties go to the one with the earlier payload word. State 
 8. **Stakes / loss**: "You're wasting half your study time."
 9. **Specific scene, POV**: "It's 2 a.m. and you've read page one six times."
 10. **Countdown / list promise**: "Three study habits science says to quit." (only when the video really delivers exactly that many)
+11. **Exploded view + count promise**: the finished thing bursts into its parts on frame 0, and the line promises a count and an order: "It looks hard, but it's only three steps, in one order." The count is the payload word; the order is what makes people stay for the walkthrough. Only for videos built as a numbered walkthrough (`script.md`, "N parts, one order").
+
+## The exploded-view hook, beat by beat
+
+This is the strongest opener we have for any "how does X work / how do you do X" topic, because the whole video is visible in the first second: the viewer sees every part, then is promised the order.
+
+- **Frame 0 (preroll 8)**: the assembled object is already coming apart. Parts burst out with a 3-frame stagger and one overshoot (`exploded` scene, `burst` at the shot start). Never open on the object sitting still.
+- **On the first content word**: labels pop on one by one (pill labels, 4 frames apart), each on a thin leader to its part. Three to five parts; more than five and the labels become a wall.
+- **On the count word** ("three"): the running index tags pop onto the labels in order (01, 02, 03). The mascot holds up that many fingers on the same word.
+- **On "order"** (or the word that promises the sequence): the key-word box lands on it, and part 01 comes forward while the rest soften (`focus:0`). That is the cut into the walkthrough.
+- From then on, each part's index tag reappears on that part when its turn comes, so the viewer always knows where they are in the list.
+
+### Worked example (for a future video, "how a memory is made")
+
+Hook line: "A memory looks like magic, but it's three steps, in one order." (12 words: too long. Rewrite to 8 or fewer.) Rewrite: "A memory is three steps, in one order." (8 words.) Payload: "three" at about 0.6 s.
+
+| Word | Picture | Mascot |
+|---|---|---|
+| "A" (frame 0) | a glowing brain-shaped stack of three slabs is already bursting apart | idle, looking at the stage |
+| "memory" | labels pop on: Encode, Store, Retrieve, each with a leader to its slab | point at the parts |
+| "three" | index tags 01 02 03 pop onto the labels | count-3 |
+| "order." | key-word box on "order"; slab 01 Encode comes forward, the others blur | thumbs-up |
+
+The hook visual shows the payload (three parts, numbered) and frame 0 is mid-burst, so rules 1, 4 and 6 hold. The facts in the labels still need a source in research.md like any other claim.
 
 ## What a weak hook looks like (rewrite it)
 

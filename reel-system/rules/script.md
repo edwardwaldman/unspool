@@ -13,6 +13,17 @@ The script is what the voice says, word for word. Captions are generated from th
 
 Total length: 30 to 60 seconds of voice. Target 35 to 45 s. At 2.7 words per second that is about 95 to 120 spoken words.
 
+## Second formula: "N parts, one order" (numbered walkthrough)
+
+Use it when the topic is a process, a build or a system with parts ("how to study for a test", "how a cell makes energy"). It earns its retention from the promise: the viewer has seen every part in the first second and wants to see them go together.
+
+1. **Hook**: the count and the order, as one line. "It looks hard, but it's only three steps, in one order." Shown as an exploded view (`hook.md`, pattern 11). The count must be exactly what the video delivers.
+2. **Walkthrough**: one beat per part, in the promised order. Each beat opens on the part's name (that is where its index tag lands: "Step one, spacing." or "Then, testing."), then one concrete fact or action about it, with a number where the source has one. 3 to 5 parts; each 1 to 2 lines.
+3. **The classic mistake (the twist)**: near the end, the one thing most people get wrong, said plainly: "The classic first-timer mistake: rereading your notes." Then the right way in one line. This replaces "best point last": it reframes the walkthrough ("everything above only works if you avoid this"). The picture shows the wrong way with a red cross, then the right way with a green check, each on the word that judges it (`timing.md`). It must be a real, sourced mistake, not a strawman.
+4. **CTA (optional)** and **loop-back ending**, exactly as in the first formula. A good loop for this format ends on the assembled object, which is frame 0 before it bursts.
+
+Both formulas follow every spoken-style and truth rule below. Pick one per video and say which in script.md ("Formula: N parts, one order").
+
 ## Spoken style
 
 - Short sentences: 6 to 12 words. Fragments are fine for rhythm ("Rereaders, 40%."), but no line over 12 words.
@@ -41,12 +52,18 @@ Total length: 30 to 60 seconds of voice. Target 35 to 45 s. At 2.7 words per sec
 2. ...
 3. ...
 **Chosen:** 1. <why, in one or two sentences>
+**Formula:** hook-setup-payoff (or: N parts, one order)
 
 ## Script
 | # | Role | Line | Sources |
 |---|------|------|---------|
 | 1 | hook | A day later, two-thirds is gone. | [1] |
 ...
+```
+
+In the numbered walkthrough the roles are `hook`, `part 1` ... `part N`, `mistake`, `fix`, `cta`, `loop`.
+
+```
 
 ## Voice text
 <all lines joined, exactly what is sent to text-to-speech>

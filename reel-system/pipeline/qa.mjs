@@ -14,19 +14,27 @@ import { ffmpeg, probe, loudness, run } from "./lib/proc.mjs";
 import { FPS } from "./lib/timeline.mjs";
 import { timingCheck, timingMarkdown } from "./timing-check.mjs";
 import { hasClaude, ask, imageBlock } from "./lib/claude.mjs";
+import { mascotBox } from "./lib/layout.mjs";
 
 const W = 1080, H = 1920, TOP = 250, BOTTOM = 1920 - 400;
 
 function stillsPlan(t, totalFrames) {
+  const stage = t.events.filter((e) => e.kind !== "mascot");
   const want = [
     { frame: 0, tag: "start" },
     { frame: 15, tag: "0.5s" },
     { frame: 30, tag: "1.0s" },
-    ...t.events.map((e) => ({ frame: e.frame + 5, tag: `${e.kind}-${e.id}-${e.label.replace(/[^a-z0-9]+/gi, "")}`.slice(0, 40) })),
+    ...stage.map((e) => ({ frame: e.frame + 5, tag: `${e.kind}-${e.id}-${e.label.replace(/[^a-z0-9]+/gi, "")}`.slice(0, 40) })),
     { frame: totalFrames - 1, tag: "last" },
-  ].map((s) => ({ ...s, frame: Math.min(totalFrames - 1, Math.max(0, s.frame)) }));
+  ];
+  // mascot pose changes get a still too (8 frames in, once the pose has landed), unless another still is that close
+  for (const e of t.events.filter((x) => x.kind === "mascot")) {
+    const fr = e.frame + 8;
+    if (!want.some((w) => Math.abs(w.frame - fr) <= 6)) want.push({ frame: fr, tag: `mascot-${e.id}-${e.label.replace(/[^a-z0-9]+/gi, "")}`.slice(0, 40) });
+  }
+  want.forEach((s) => { s.frame = Math.min(totalFrames - 1, Math.max(0, s.frame)); });
   const seen = new Map();
-  for (const s of want) if (!seen.has(s.frame)) seen.set(s.frame, s);
+  for (const s of want.sort((a, b) => a.frame - b.frame)) if (!seen.has(s.frame)) seen.set(s.frame, s);
   return [...seen.values()].sort((a, b) => a.frame - b.frame).map((s, i) => ({
     ...s, file: `${String(i).padStart(2, "0")}_t${(s.frame / FPS).toFixed(2)}_${s.tag}.png`,
   }));
@@ -57,10 +65,15 @@ function extractStills(video, dir, plan) {
   }
 }
 
-function pixelChecks(file) {
+// zones: the mascot's reach box is allowed in the bottom band (it is not text); the right-hand Instagram column
+// (x >= 1080 - igColumn.width, y >= igColumn.top) must stay clear of text and graphics.
+function pixelChecks(file, zones = {}) {
   const r = run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", file, "-f", "rawvideo", "-pix_fmt", "gray", "-"], { binary: true });
   const px = r.stdout;
-  let top = 0, bottom = 0, edge = 0, stage = 0, sum = 0, sum2 = 0;
+  const m = zones.mascot || [];
+  const inMascot = (x, y) => m.some((b) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
+  const igX = zones.igX ?? W, igY = zones.igY ?? H;
+  let top = 0, bottom = 0, edge = 0, stage = 0, sum = 0, sum2 = 0, ig = 0;
   for (let y = 0; y < H; y++) {
     const row = y * W;
     for (let x = 0; x < W; x++) {
@@ -68,8 +81,9 @@ function pixelChecks(file) {
       sum += v; sum2 += v * v;
       if (v > 190) {
         if (y < TOP) top++;
-        else if (y >= BOTTOM) bottom++;
+        else if (y >= BOTTOM) { if (!inMascot(x, y)) bottom++; }
         else if (x < 12 || x >= W - 12) edge++;
+        if (x >= igX && y >= igY && y < BOTTOM) ig++;
       }
       if (y >= 520 && y < 1440 && v > 120) stage++;
     }
@@ -81,9 +95,10 @@ function pixelChecks(file) {
   if (top > 400 || bottom > 400) { bump("FAIL"); issues.push(`bright text-like pixels in safe zone (top ${top}, bottom ${bottom})`); }
   else if (top > 100 || bottom > 100) { bump("WARN"); issues.push(`some bright pixels in safe zone (top ${top}, bottom ${bottom})`); }
   if (edge > 60) { bump("WARN"); issues.push(`bright pixels at the left/right edge (${edge}): possible cut-off`); }
+  if (ig > 150) { bump("WARN"); issues.push(`bright pixels in the right IG column (${ig})`); }
   if (stage < 500) { bump("WARN"); issues.push(`stage area looks empty (${stage} lit pixels)`); }
   if (sd < 4) { bump("FAIL"); issues.push(`near-uniform frame (sd ${sd.toFixed(1)}): blank`); }
-  return { level, issues, top, bottom, edge, stage, sd: +sd.toFixed(1) };
+  return { level, issues, top, bottom, edge, stage, ig, sd: +sd.toFixed(1) };
 }
 
 function audioChecks(P, finalFile) {
@@ -148,7 +163,7 @@ async function visionReview(P, plan) {
     content.push({ type: "text", text: `Still ${s.file} (frame ${s.frame}, ${(s.frame / FPS).toFixed(2)} s, ${s.tag}). Shown at half size: the top safe-zone line is y=125, the bottom one y=760 in this image.` });
     content.push(imageBlock(jpg));
   }
-  content.push({ type: "text", text: `<script>\n${script}\n</script>\n\nRun section 2 of rules/qa.md ("Look at every still") on each still above. For every still give PASS or FAIL and a one-line reason for anything that isn't clean (safe zones, readability, spelling vs the script, cut-off, overlap, blank). Then say whether the first still (0.0 s) hooks. Be strict: a FAIL is anything a viewer would notice.` });
+  content.push({ type: "text", text: `<script>\n${script}\n</script>\n\nRun section 2 of rules/qa.md ("Look at every still") on each still above. For every still give PASS or FAIL and a one-line reason for anything that isn't clean (safe zones, readability, spelling vs the script, cut-off, overlap, blank, the mascot covering captions, labels or the focal point, anything in the right-hand Instagram column, index numbers that disagree with earlier stills). Then say whether the first still (0.0 s) hooks. Be strict: a FAIL is anything a viewer would notice.` });
   const { json } = await ask({ user: content, schema: VISION_SCHEMA, effort: "high", label: "qa-vision" });
   fs.rmSync(tmp, { recursive: true, force: true });
   const stills = Object.fromEntries(json.stills.map((s) => [s.file, { verdict: s.verdict, issues: s.issues }]));
@@ -158,17 +173,25 @@ async function visionReview(P, plan) {
   return { source: "Claude vision", stills, firstFrameHooks: json.first_frame_hooks, firstFrameNote: json.first_frame_note, body };
 }
 
-export async function qa(dir, { vision = false, round = null, fixed = "", stills = true } = {}) {
+export async function qa(dir, { vision = false, round = null, fixed = "", stills = true, stylePath = null } = {}) {
   const P = outPaths(dir);
   if (!fs.existsSync(P.final)) throw new Error(`no final.mp4 in ${dir}`);
+  const style = readJson(stylePath || path.join(RULES, "style-default.json"));
   const info = probe(P.final);
   const v = info.streams.find((s) => s.codec_type === "video");
   const totalFrames = Number(v.nb_frames) || Math.round(Number(info.format.duration) * FPS);
-  const t = timingCheck(dir, { videoFrames: totalFrames });
+  const t = timingCheck(dir, { videoFrames: totalFrames, style });
   const plan = stillsPlan(t, totalFrames);
   if (stills) extractStills(P.final, P.frames, plan);
   writeJson(path.join(P.frames, "index.json"), plan);
-  const pix = Object.fromEntries(plan.map((s) => [s.file, pixelChecks(path.join(P.frames, s.file))]));
+  const shotsFile = readJson(P.shots);
+  const mascotOn = style.mascot?.enabled !== false && shotsFile.mascot !== false;
+  const sides = new Set([style.mascot?.side || "left", ...(Array.isArray(shotsFile.mascot) ? shotsFile.mascot.map((c) => c.side).filter(Boolean) : [])]);
+  const zones = {
+    mascot: mascotOn ? [...sides].map((sd) => mascotBox(style, sd).reach) : [],
+    igX: 1080 - (style.safe.igColumn?.width ?? 140), igY: style.safe.igColumn?.top ?? 1000,
+  };
+  const pix = Object.fromEntries(plan.map((s) => [s.file, pixelChecks(path.join(P.frames, s.file), zones)]));
 
   let visual = null;
   if (vision && hasClaude()) visual = await visionReview(P, plan);
@@ -194,7 +217,7 @@ export async function qa(dir, { vision = false, round = null, fixed = "", stills
   L.push(`**Result: ${entry.result}** (round ${roundNo}; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on ${entry.at.slice(0, 16)}Z`, "");
   if (entry.fails.length) L.push("Failing:", ...entry.fails.map((f) => `- ${f}`), "");
   L.push("## 1. File", "| Result | Check | Detail |", "|---|---|---|", ...file.map((r) => `| ${r.level} | ${r.check} | ${r.detail} |`), "");
-  L.push("## 2. Timing (shots.json vs words.json)", timingMarkdown(t), "");
+  L.push("## 2. Timing and layout (shots.json vs words.json and the style file)", timingMarkdown(t), "");
   L.push("## 3. Audio", "| Result | Check | Detail |", "|---|---|---|", ...audio.map((r) => `| ${r.level} | ${r.check} | ${r.detail} |`), "");
   L.push(`## 4. Stills (${plan.length} in frames/, contact sheets with red safe-zone lines in frames/contact-sheet-*.png)`, "");
   L.push(`Visual review: ${visual ? visual.source : "PENDING - no visual review yet (run with --vision, or write visual-review.md)"}`, "");
@@ -219,11 +242,12 @@ export async function qa(dir, { vision = false, round = null, fixed = "", stills
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2);
-  const dir = a.find((x) => !x.startsWith("--") && !/^\d+$/.test(x) && a[a.indexOf(x) - 1] !== "--fixed");
-  if (!dir) { console.error("usage: node pipeline/qa.mjs output/<slug> [--vision] [--round N] [--fixed \"...\"] [--no-stills]"); process.exit(2); }
+  const dir = a.find((x) => !x.startsWith("--") && !/^\d+$/.test(x) && !["--fixed", "--style"].includes(a[a.indexOf(x) - 1]));
+  if (!dir) { console.error("usage: node pipeline/qa.mjs output/<slug> [--vision] [--round N] [--fixed \"...\"] [--no-stills] [--style <style.json>]"); process.exit(2); }
   const opt = { vision: a.includes("--vision"), stills: !a.includes("--no-stills") };
   if (a.includes("--round")) opt.round = Number(a[a.indexOf("--round") + 1]);
   if (a.includes("--fixed")) opt.fixed = a[a.indexOf("--fixed") + 1];
+  if (a.includes("--style")) opt.stylePath = path.resolve(a[a.indexOf("--style") + 1]);
   qa(path.resolve(dir), opt).then((r) => {
     console.log(`QA ${r.entry.result} - report: ${path.join(path.resolve(dir), "qa-report.md")}`);
     process.exit(r.fail ? 1 : 0);

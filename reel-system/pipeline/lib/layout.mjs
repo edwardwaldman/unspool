@@ -1,0 +1,160 @@
+// Layout checks that can be done from shots.json + the style file alone (rules/qa.md section 3b): the mascot's place
+// on screen, overlays inside the safe areas and out of Instagram's right-hand column, running index numbers that agree
+// across the video, and mascot poses that exist. The geometry mirrors the renderer (remotion/lib/Mascot.tsx mascotBox,
+// remotion/lib/Overlays.tsx pillSize / specSize / clampBox); keep the two in step.
+export const POSES = ["idle", "point", "point-left", "point-right", "point-up", "count-1", "count-2", "count-3", "count-4", "count-5",
+  "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave"];
+const REACH = { x: 0.16, top: 0.12 };
+
+export function mascotBox(style, side = "left") {
+  const m = style.mascot;
+  const w = m.width, h = Math.round(w * (m.aspect ?? 1.3));
+  const y = 1920 - m.bottom - h;
+  const pad = w * REACH.x;
+  const igW = style.safe?.igColumn?.width ?? 140;
+  const x = side === "left" ? m.left : 1080 - igW - (m.rightGap ?? 24) - pad - w;
+  return { x, y, w, h, reach: { x: x - pad, y: y - h * REACH.top, w: w + 2 * pad, h: h * (1 + REACH.top) } };
+}
+
+const pillSize = (style, text, index) => {
+  const ps = style.pill;
+  return { w: String(text).length * ps.fontSize * 0.56 + 2 * ps.padX + (index != null ? ps.indexSize * 1.4 + 8 : 0), h: ps.fontSize * 1.25 + 2 * ps.padY };
+};
+const specSize = (style, o) => {
+  const s = style.spec;
+  const w1 = String(o.value ?? "").length * s.numberSize * 0.6 + (o.unit ? o.unit.length * s.unitSize * 0.56 + 10 : 0);
+  const w2 = String(o.sub || "").length * s.subSize * 0.56;
+  return { w: Math.max(w1, w2) + 2 * s.padX, h: s.numberSize * 1.02 + (o.sub ? s.subSize * 1.5 : 0) + 2 * s.padY };
+};
+const clampBox = (style, x, y, w, h) => {
+  const side = style.safe.side, ig = style.safe.igColumn || { width: 140, top: 1000 };
+  const right = y + h > ig.top ? 1080 - ig.width - 16 : 1080 - side;
+  return { x: Math.min(Math.max(x, side), right - w), y: Math.min(Math.max(y, style.safe.top + 8), 1920 - style.safe.bottom - h - 8) };
+};
+const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const r = (o) => `[${Math.round(o.x)},${Math.round(o.y)} ${Math.round(o.w)}x${Math.round(o.h)}]`;
+
+// Boxes (canvas px) an overlay or exploded part covers, in its shot's own space (the camera is at rest on the shot).
+export function shotBoxes(shot, style) {
+  const out = [];
+  (shot.overlays || []).forEach((o, k) => {
+    const tag = `${shot.id} overlay ${k} (${o.type}${o.text ? ` "${o.text}"` : ""})`;
+    if (o.type === "pill") {
+      const { w, h } = pillSize(style, o.text || "", o.index);
+      const want = { x: o.x - w / 2, y: o.y - h / 2 };
+      const b = clampBox(style, want.x, want.y, w, h);
+      out.push({ tag, box: { ...b, w, h }, moved: Math.hypot(b.x - want.x, b.y - want.y) });
+      if (o.anchor) out.push({ tag: `${tag} anchor`, box: { x: o.anchor[0] - 10, y: o.anchor[1] - 10, w: 20, h: 20 }, moved: 0 });
+    } else if (o.type === "spec") {
+      const { w, h } = specSize(style, o);
+      const b = clampBox(style, o.x ?? 120, o.y ?? 600, w, h);
+      out.push({ tag, box: { ...b, w, h }, moved: Math.hypot(b.x - (o.x ?? 120), b.y - (o.y ?? 600)) });
+    } else if (o.type === "verdict") {
+      const S = o.size || style.verdict.size;
+      const b = clampBox(style, o.x - S / 2, o.y - S / 2, S, S);
+      out.push({ tag, box: { ...b, w: S, h: S }, moved: Math.hypot(b.x - (o.x - S / 2), b.y - (o.y - S / 2)) });
+    } else if (o.type === "rings") {
+      const R = o.r || style.rings.radius;
+      (o.points || []).forEach(([x, y], j) => out.push({ tag: `${tag} ring ${j}`, box: { x: x - R, y: y - R, w: 2 * R, h: 2 * R }, moved: 0 }));
+    }
+  });
+  if (shot.type === "exploded") {
+    (shot.props?.parts || []).forEach((p, i) => {
+      const w = p.w ?? 300, h = p.h ?? 90, d = p.depth ?? 26;
+      for (const [k, pos] of [["assembled", p.at], ["exploded", p.to]]) {
+        if (!pos) continue;
+        out.push({ tag: `${shot.id} part ${i} "${p.label || ""}" (${k})`, box: { x: pos[0] - w / 2, y: pos[1] - h / 2, w, h: h + d }, moved: 0 });
+      }
+      if (p.label) {
+        const { w: pw, h: ph } = pillSize(style, p.label, p.index);
+        const q = p.to || p.at || [540, 960];
+        const lx = p.label_at ? p.label_at[0] : q[0] + (q[0] < 540 ? -1 : 1) * (w / 2 + 40 + pw / 2);
+        const ly = p.label_at ? p.label_at[1] : q[1] - h / 2 - 20;
+        const want = { x: lx - pw / 2, y: ly - ph / 2 };
+        const b = clampBox(style, want.x, want.y, pw, ph);
+        out.push({ tag: `${shot.id} label "${p.label}"`, box: { ...b, w: pw, h: ph }, moved: Math.hypot(b.x - want.x, b.y - want.y) });
+      }
+    });
+  }
+  if (shot.focus) out.push({ tag: `${shot.id} focal point`, box: { x: shot.focus[0] - 60, y: shot.focus[1] - 60, w: 120, h: 120 }, moved: 0 });
+  return out;
+}
+
+export function layoutCheck(file, style, words) {
+  const R = [];
+  const add = (level, check, detail = "") => R.push({ level, check, detail });
+  const mascotOn = style.mascot?.enabled !== false && file.mascot !== false;
+  const track = Array.isArray(file.mascot) ? file.mascot : [];
+
+  // poses + sides exist; cues not stacked
+  if (mascotOn) {
+    const bad = track.filter((c) => !POSES.includes(c.pose)).map((c) => `"${c.pose}" at word ${c.word_index}`);
+    const badSide = track.filter((c) => c.side && !["left", "right"].includes(c.side)).map((c) => `"${c.side}" at word ${c.word_index}`);
+    add(bad.length || badSide.length ? "FAIL" : "PASS", "mascot poses exist", bad.length || badSide.length ? [...bad, ...badSide].join("; ") : `${track.length} cue(s); poses: ${[...new Set(track.map((c) => c.pose))].join(", ") || "idle only"}`);
+    const close = [];
+    for (let i = 1; i < track.length; i++) if ((track[i].frame ?? 0) - (track[i - 1].frame ?? 0) < 8) close.push(`${track[i - 1].word} -> ${track[i].word}`);
+    add(close.length ? "WARN" : "PASS", "mascot cues >= 0.25 s apart", close.join("; ") || "ok");
+  } else add("PASS", "mascot", "off for this video");
+
+  // mascot box vs captions, Instagram column, footnote, overlays, parts, focal points
+  if (mascotOn) {
+    const sides = new Set([style.mascot.side || "left", ...track.map((c) => c.side).filter(Boolean)]);
+    const cs = style.captions;
+    const capBox = { x: (1080 - cs.maxWidth) / 2, y: cs.top, w: cs.maxWidth, h: 2 * cs.fontSize * cs.lineHeight + 2 * cs.boxPadY + 10 };
+    const ig = style.safe.igColumn || { width: 140, top: 1000 };
+    const igBox = { x: 1080 - ig.width, y: ig.top, w: ig.width, h: 1920 - ig.top };
+    const fn = style.footnote;
+    const longest = Math.max(0, ...file.shots.map((s) => (s.source || "").length));
+    const fnBox = { x: fn.left, y: fn.baseline - fn.fontSize - 2, w: (fn.text.length + 5 + longest) * fn.fontSize * 0.56, h: fn.fontSize + 10 };
+    const clash = { cap: [], ig: [], fn: [], stage: [] };
+    for (const side of sides) {
+      const m = mascotBox(style, side).reach;
+      if (hit(m, capBox)) clash.cap.push(`${side} ${r(m)} vs captions ${r(capBox)}`);
+      if (hit(m, igBox)) clash.ig.push(`${side} ${r(m)} reaches x ${Math.round(m.x + m.w)} (column starts at ${igBox.x})`);
+      if (hit(m, fnBox)) clash.fn.push(`${side} ${r(m)} vs footnote ${r(fnBox)}`);
+    }
+    // per shot: the side in effect while the shot is on screen
+    file.shots.forEach((s, i) => {
+      if (s.mascot === false) return;
+      const end = i + 1 < file.shots.length ? file.shots[i + 1].frame : Infinity;
+      const sidesHere = new Set();
+      let cur = style.mascot.side || "left";
+      for (const c of track) { if (c.frame <= s.frame && c.side) cur = c.side; }
+      sidesHere.add(cur);
+      track.filter((c) => c.frame > s.frame && c.frame < end && c.side).forEach((c) => sidesHere.add(c.side));
+      for (const side of sidesHere) {
+        const m = mascotBox(style, side).reach;
+        for (const b of shotBoxes(s, style)) if (hit(m, b.box)) clash.stage.push(`${b.tag} ${r(b.box)} under the ${side} mascot ${r(m)}`);
+      }
+    });
+    add(clash.cap.length ? "FAIL" : "PASS", "mascot clear of captions", clash.cap.join("; ") || "caption band and mascot never meet");
+    add(clash.ig.length ? "FAIL" : "PASS", "mascot clear of the right IG column", clash.ig.join("; ") || `mascot stays left of x ${igBox.x}`);
+    add(clash.fn.length ? "FAIL" : "PASS", "mascot clear of the footnote", clash.fn.join("; ") || "ok");
+    add(clash.stage.length ? "FAIL" : "PASS", "mascot clear of labels, callouts, parts and focal points", clash.stage.join("; ") || "no overlay, part, label or focal point under the mascot");
+  }
+
+  // overlays: requested positions that the renderer had to pull back inside the safe area
+  const moved = [];
+  file.shots.forEach((s) => shotBoxes(s, style).forEach((b) => { if (b.moved > 40) moved.push(`${b.tag} moved ${Math.round(b.moved)} px`); }));
+  add(moved.length ? "WARN" : "PASS", "labels and callouts placed inside the safe area", moved.join("; ") || "no element needed clamping");
+
+  // index numbers consistent across the video
+  const byLabel = new Map(), byIndex = new Map(), conflicts = [];
+  const note = (label, index, where) => {
+    if (index == null || !label) return;
+    const L = String(label).trim().toLowerCase();
+    if (byLabel.has(L) && byLabel.get(L).index !== index) conflicts.push(`"${label}" is ${byLabel.get(L).index} in ${byLabel.get(L).where} but ${index} in ${where}`);
+    if (byIndex.has(index) && byIndex.get(index).label !== L) conflicts.push(`index ${index} is "${byIndex.get(index).label}" in ${byIndex.get(index).where} but "${label}" in ${where}`);
+    if (!byLabel.has(L)) byLabel.set(L, { index, where });
+    if (!byIndex.has(index)) byIndex.set(index, { label: L, where });
+  };
+  file.shots.forEach((s) => {
+    (s.props?.parts || []).forEach((p) => note(p.label, p.index, s.id));
+    (s.overlays || []).forEach((o) => o.type === "pill" && note(o.text, o.index, s.id));
+  });
+  const idx = [...byIndex.keys()].sort((a, b) => a - b);
+  const gaps = idx.length && idx.some((v, i) => v !== idx[0] + i);
+  if (!idx.length) add("PASS", "index numbers consistent", "no running index in this video");
+  else add(conflicts.length ? "FAIL" : gaps ? "WARN" : "PASS", "index numbers consistent", conflicts.join("; ") || `${idx.length} indexed item(s): ${idx.map((i) => `${String(i).padStart(2, "0")} ${byIndex.get(i).label}`).join(", ")}${gaps ? " (numbers skip)" : ""}`);
+  return R;
+}

@@ -17,8 +17,11 @@ export const Leader: React.FC<{
   const chars = Math.max(text.length, sub ? sub.length * 0.8 : 0);
   const w = chars * fs * 0.68 + Math.max(0, chars - 1) * fs * 0.2;
   let x2 = to[0], y2 = to[1];
-  if (side === "right") x2 = Math.max(x2, margin + w); else x2 = Math.min(x2, 1080 - margin - w);
   y2 = Math.max(y2, style.safe.top + fs + 30 + (sub ? fs + 4 : 0));
+  // below the top of Instagram's like/comment/share column, the right limit moves in by the column's width
+  const ig = style.safe.igColumn;
+  const rightLimit = ig && y2 > ig.top ? 1080 - ig.width - 16 : 1080 - margin;
+  if (side === "right") x2 = Math.max(x2, margin + w); else x2 = Math.min(x2, rightLimit - w);
   const lw = style.labels.lineWidth;
   const elbow = 46; // short horizontal run under the label
   // where the leader meets the elbow: the label's near end, or (when clamping pushed the label past the anchor)

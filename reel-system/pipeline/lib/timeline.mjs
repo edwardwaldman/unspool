@@ -24,6 +24,7 @@ export function resolveShots(file, words, fps = FPS) {
     fix(s, `shot ${s.id || i}`);
     (s.beats || []).forEach((b, k) => fix(b, `shot ${s.id || i} beat ${k}`));
   });
+  if (Array.isArray(file.mascot)) file.mascot.forEach((c, k) => fix(c, `mascot cue ${k} (${c.pose})`));
   if (file.shots.length) { file.shots[0].frame = 0; }
   file.fps = fps;
   file.duration_frames = durationFrames(words, fps);
@@ -37,5 +38,9 @@ export function events(file) {
     ev.push({ frame: i === 0 ? 0 : s.frame, kind: "shot", id: s.id, label: `${s.type}`, sfx: s.sfx, word_index: s.word_index, word: s.word });
     (s.beats || []).forEach((b, k) => ev.push({ frame: b.frame, kind: "beat", id: `${s.id}.${k}`, label: b.action || "beat", sfx: b.sfx, word_index: b.word_index, word: b.word }));
   });
+  // mascot pose changes are visual changes too (kind "mascot"); they count for the 1.5 s rule but never stand in for
+  // the stage changing (the 3 s rule looks at shots and beats only)
+  if (Array.isArray(file.mascot)) file.mascot.forEach((c, k) =>
+    ev.push({ frame: c.frame, kind: "mascot", id: `m${k}`, label: c.pose, word_index: c.word_index, word: c.word }));
   return ev.sort((a, b) => a.frame - b.frame);
 }

@@ -1,0 +1,172 @@
+import React from "react";
+import { spring } from "remotion";
+import { SceneProps } from "../types";
+import { prog, easeOut, actions, actionAt, color, clamp } from "../lib/anim";
+import { Icon } from "../lib/Icon";
+import { Pill, Verdict, pillSize } from "../lib/Overlays";
+
+// Exploded view: an object made of simple 2.5D parts (layered SVG slabs, cards, discs, orbs with soft shadows) that starts
+// assembled, bursts apart with stagger + one overshoot, then labels and running index tags pop on, one by one. Generic:
+// the parts list, positions and labels all come from shots.json, so it works for a brain's parts, a cell, the steps of
+// a method, a study week...
+//
+// props: parts[{ label, index, shape ("slab" | "card" | "block" | "disc" | "orb"), w, h, depth, color, text, icon,
+//               at [x, y] (assembled centre), to [x, y] (exploded centre), tilt (deg when exploded), label_at [x, y],
+//               textOnBurst (show `text` only once apart), awayDir [dx, dy], dropTilt, z (draw order) }],
+//        startExploded (false), stagger (3 frames), title
+// actions: burst (default: shot start), assemble (back together: "lock into place"), labels (all labels, staggered),
+//          label:<i>, index (running index tags, staggered), focus:<i> (that part forward, the rest dim and soften),
+//          unfocus, drop:<i> (part i drops in from above, tips, then locks), away:<i> (part i flies off and fades),
+//          dim:<i>, check:<i> / cross:<i> (verdict circle on part i)
+
+const shade = (hex: string, k: number) => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const ch = (s: number) => Math.round(clamp(k < 0 ? s * (1 + k) : s + (255 - s) * k, 0, 255));
+  return `rgb(${ch((n >> 16) & 255)}, ${ch((n >> 8) & 255)}, ${ch(n & 255)})`;
+};
+
+const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op: number; blur: number; glow: number; style: any; id: string; textOp: number }> = ({
+  p, x, y, rot, sc, op, blur, glow, style, id, textOp,
+}) => {
+  const w = p.w ?? 300, h = p.h ?? 90, d = p.depth ?? (p.shape === "card" ? 10 : p.shape === "block" ? 60 : 26);
+  const base = color(style, p.color, "accent");
+  const top = shade(base, 0.18), side = shade(base, -0.45), side2 = shade(base, -0.3);
+  const r = Math.min(22, h / 3);
+  const shape = p.shape || "slab";
+  const face = (() => {
+    if (shape === "orb") return (<>
+      <circle cx={0} cy={d * 0.3} r={w / 2} fill={side} />
+      <circle cx={0} cy={0} r={w / 2} fill={`url(#g-${id})`} stroke="rgba(255,255,255,0.25)" strokeWidth={1.5} />
+    </>);
+    if (shape === "disc") return (<>
+      <ellipse cx={0} cy={d} rx={w / 2} ry={h / 2} fill={side} />
+      <rect x={-w / 2} y={0} width={w} height={d} fill={side} />
+      <ellipse cx={0} cy={0} rx={w / 2} ry={h / 2} fill={`url(#g-${id})`} stroke="rgba(255,255,255,0.28)" strokeWidth={1.5} />
+    </>);
+    return (<>
+      <rect x={-w / 2} y={-h / 2 + d} width={w} height={h} rx={r} fill={side} />
+      <rect x={-w / 2} y={-h / 2 + d / 2} width={w} height={h} rx={r} fill={side2} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={r} fill={`url(#g-${id})`} stroke="rgba(255,255,255,0.28)" strokeWidth={1.5} />
+      <path d={`M ${-w / 2 + r} ${-h / 2 + 2.5} L ${w / 2 - r} ${-h / 2 + 2.5}`} stroke="rgba(255,255,255,0.45)" strokeWidth={2} strokeLinecap="round" />
+      {shape === "card" && Array.from({ length: Math.max(1, Math.floor((h - 30) / 26)) }).map((_, i) => (
+        <rect key={i} x={-w / 2 + 24} y={-h / 2 + 22 + i * 26} width={(w - 48) * (i % 3 === 2 ? 0.55 : 0.85)} height={9} rx={4.5} fill="rgba(255,255,255,0.35)" />
+      ))}
+    </>);
+  })();
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc})`} opacity={op} style={{ filter: blur > 0.2 ? `blur(${blur}px)` : undefined }}>
+      <defs>
+        <linearGradient id={`g-${id}`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stopColor={shade(base, 0.35)} /><stop offset="55%" stopColor={top} /><stop offset="100%" stopColor={base} />
+        </linearGradient>
+      </defs>
+      {/* soft contact shadow */}
+      <ellipse cx={0} cy={(shape === "orb" ? w / 2 : h / 2) + d + 26} rx={w * 0.5} ry={Math.max(10, h * 0.12)} fill="#000" opacity={0.45} filter="url(#xshadow)" />
+      {glow > 0 && <rect x={-w / 2 - 10} y={-h / 2 - 10} width={w + 20} height={h + d + 20} rx={r + 10} fill="none" stroke={style.colors.accent} strokeWidth={4} opacity={glow} filter="url(#xglow)" />}
+      {face}
+      {p.text && (
+        <text opacity={textOp} x={0} y={shape === "disc" || shape === "orb" ? 10 : 12} textAnchor="middle" fill={p.textColor ? color(style, p.textColor) : "#fff"}
+          fontFamily={style.fonts.family} fontWeight={800} fontSize={p.textSize || Math.min(44, h * 0.42)} letterSpacing="0.06em">{p.text}</text>
+      )}
+    </g>
+  );
+};
+
+export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
+  const P = shot.props || {};
+  const parts: any[] = P.parts || [];
+  const stagger = P.stagger ?? 3;
+  const fps = 30;
+  const burstF = P.startExploded ? -1e9 : actionAt(shot, beats, "burst", 0);
+  const assembleF = actionAt(shot, beats, "assemble");
+  const labelsF = actionAt(shot, beats, "labels");
+  const indexF = actionAt(shot, beats, "index");
+  const labelOne = actions(shot, beats, "label");
+  const focus = [...actions(shot, beats, "focus"), ...actions(shot, beats, "unfocus").map((a) => ({ ...a, arg: "-1" }))]
+    .filter((a) => f >= a.frame).sort((a, b) => a.frame - b.frame).pop();
+  const focusIdx = focus ? Number(focus.arg) : -1;
+  const focusP = focus ? prog(f, focus.frame, 10, easeOut) : 0;
+  const drops = actions(shot, beats, "drop"), aways = actions(shot, beats, "away"), dims = actions(shot, beats, "dim");
+  const verdicts = [...actions(shot, beats, "check").map((a) => ({ ...a, kind: "check" })), ...actions(shot, beats, "cross").map((a) => ({ ...a, kind: "cross" }))];
+  const sp = (at: number) => (f < at ? 0 : spring({ frame: f - at, fps, config: { damping: 12, stiffness: 150, mass: 0.7 } }));
+
+  const placed = parts.map((p, i) => {
+    const at = p.at || p.to || [540, 960], to = p.to || at;
+    const bs = sp(burstF + i * stagger);
+    const as = assembleF < 1e8 ? sp(assembleF + (parts.length - 1 - i) * stagger) : 0;
+    const e = bs * (1 - as);
+    let x = at[0] + (to[0] - at[0]) * e, y = at[1] + (to[1] - at[1]) * e;
+    let rot = (p.tilt ?? 0) * e, op = 1, sc = 1;
+    const drop = drops.find((a) => a.arg === String(i));
+    if (drop) {
+      const ds = sp(drop.frame);
+      const tip = f >= drop.frame ? Math.max(0, 1 - prog(f, drop.frame + 6, 10, easeOut)) : 1;
+      y -= (1 - ds) * 300;
+      rot += (p.dropTilt ?? 14) * tip;
+      op = f < drop.frame ? 0 : Math.min(1, prog(f, drop.frame, 5) * 1.5);
+    }
+    const away = aways.find((a) => a.arg === String(i));
+    if (away) {
+      const ap = prog(f, away.frame, 18, easeOut);
+      x += (p.awayDir?.[0] ?? (to[0] < 540 ? -260 : 260)) * ap; y += (p.awayDir?.[1] ?? -160) * ap;
+      rot += 25 * ap; op *= 1 - ap; sc *= 1 - 0.3 * ap;
+    }
+    if (dims.some((a) => a.arg === String(i) && f >= a.frame)) op *= 0.4;
+    let blur = 0, glow = 0;
+    if (focusIdx >= 0) {
+      if (i === focusIdx) { sc *= 1 + 0.06 * focusP; glow = 0.8 * focusP; }
+      else { op *= 1 - 0.55 * focusP; blur = 3 * focusP; }
+    }
+    // gentle float once exploded
+    y += Math.sin((f + i * 17) / 18) * 3 * e;
+    // text on a part: always, or (textOnBurst) only once the parts are apart, so a stacked face never shows clipped text
+    const textOp = p.textOnBurst ? clamp(e * 1.5) : 1;
+    return { p, i, x, y, rot, op, sc, blur, glow, textOp };
+  });
+  const order = [...placed].sort((a, b) => (a.p.z ?? a.i) - (b.p.z ?? b.i));
+
+  return (
+    <>
+      <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible" }}>
+        <defs>
+          <filter id="xshadow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="12" /></filter>
+          <filter id="xglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
+        </defs>
+        {order.map((q) => <Part key={q.i} id={`${shot.id}-${q.i}`} p={q.p} x={q.x} y={q.y} rot={q.rot} sc={q.sc} op={q.op} blur={q.blur} glow={q.glow} style={style} textOp={q.textOp} />)}
+      </svg>
+      {P.title && (
+        <div style={{ position: "absolute", top: 540, width: 1080, textAlign: "center", opacity: prog(f, 0, 10), fontFamily: style.fonts.family,
+          fontWeight: 700, fontSize: 32, letterSpacing: style.labels.tracking, color: style.colors.muted }}>{P.title}</div>
+      )}
+      {placed.map((q) => {
+        const p = q.p;
+        if (!p.label) return null;
+        const own = labelOne.find((a) => a.arg === String(q.i))?.frame;
+        const at = own ?? (labelsF < 1e8 ? labelsF + q.i * 4 : 1e9);
+        if (at >= 1e8) return null;
+        const w = p.w ?? 300, h = p.h ?? 90;
+        const { w: pw } = pillSize(style, p.label, p.index);
+        const lx = p.label_at ? p.label_at[0] : q.x + (q.x < 540 ? -1 : 1) * (w / 2 + 40 + pw / 2);
+        const ly = p.label_at ? p.label_at[1] : q.y - h / 2 - 20;
+        const ia = p.index != null ? (indexF < 1e8 ? indexF + q.i * 4 : at) : undefined;
+        const hl = q.i === focusIdx ? focusP : 0;
+        const fade = focusIdx >= 0 && q.i !== focusIdx ? 1 - 0.55 * focusP : 1;
+        return (
+          <div key={q.i} style={{ position: "absolute", inset: 0, opacity: Math.min(q.op, 1) > 0.05 ? fade * Math.min(1, q.op + 0.4) : 0 }}>
+            <Pill f={f} at={at} x={lx} y={ly} text={p.label} index={p.index} indexAt={ia}
+              anchor={[q.x, q.y - (p.shape === "disc" ? 0 : h / 4)]} highlight={hl} style={style} />
+          </div>
+        );
+      })}
+      {verdicts.map((v, k) => {
+        const q = placed[Number(v.arg)];
+        if (!q) return null;
+        const w = q.p.w ?? 300;
+        const gone = aways.find((a) => a.arg === v.arg)?.frame ?? 1e9; // the mark leaves with its part
+        return <Verdict key={k} f={f} at={v.frame} kind={v.kind as any} x={q.x + w / 2 - 10} y={q.y - (q.p.h ?? 90) / 2 - 10} style={style} size={78} hideAt={gone} />;
+      })}
+    </>
+  );
+};

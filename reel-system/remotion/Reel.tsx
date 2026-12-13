@@ -1,14 +1,20 @@
 import React from "react";
-import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { ReelProps, Shot } from "./types";
 import { Background } from "./lib/Background";
 import { Captions } from "./lib/Captions";
+import { Mascot } from "./lib/Mascot";
+import { Overlays } from "./lib/Overlays";
 import { SCENES } from "./scenes";
 import { prog, easeOut, ease } from "./lib/anim";
 
 // Frame a shot/beat lands on: always computed from words.json (never trusted from shots.json).
 export const wordFrame = (words: ReelProps["words"], i: number, fps: number) =>
   Math.max(0, Math.round((words[Math.max(0, Math.min(words.length - 1, i))]?.start ?? 0) * fps));
+
+// Camera values that move a virtual camera through one continuous world instead of cutting.
+export const CONTINUOUS = ["pan-left", "pan-right", "pan-up", "pan-down", "dolly-in", "dolly-out"];
+type V3 = { x: number; y: number; z: number };
 
 const Footnote: React.FC<{ style: any; source?: string; opacity: number }> = ({ style, source, opacity }) => {
   const fn = style.footnote;
@@ -17,6 +23,22 @@ const Footnote: React.FC<{ style: any; source?: string; opacity: number }> = ({ 
       fontSize: fn.fontSize, color: style.colors.muted, opacity: 0.85 * opacity, letterSpacing: "0.04em", whiteSpace: "nowrap" }}>
       {fn.text}{source ? <span style={{ opacity: 0.8 }}>{"  ·  "}{source}</span> : null}
     </div>
+  );
+};
+
+// Fine film grain: one noise tile drawn by the browser, jittered every frame.
+const Grain: React.FC<{ style: any }> = ({ style }) => {
+  const f = useCurrentFrame();
+  const g = style.grain;
+  if (!g || !g.opacity) return null;
+  const T = g.tile || 240;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${T}' height='${T}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>`;
+  return (
+    <AbsoluteFill style={{
+      backgroundImage: `url("data:image/svg+xml;utf8,${svg}")`, backgroundSize: `${T}px ${T}px`,
+      backgroundPosition: `${Math.floor(random(`gx${f}`) * T)}px ${Math.floor(random(`gy${f}`) * T)}px`,
+      opacity: g.opacity, mixBlendMode: "overlay", pointerEvents: "none",
+    }} />
   );
 };
 
@@ -31,7 +53,37 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
   const list: Shot[] = shots.shots;
   const starts = list.map((s, i) => (i === 0 ? 0 : wordFrame(words, s.word_index, fps)));
   const T = style.motion.transitionFrames;
-  // active shot = last shot whose start has passed
+  const cs = style.camera || { moveFrames: 14, moveLead: 6, panDistance: 1240, blurMax: 14, parallax: 0.18, dollyDepth: 0.65 };
+  const D = cs.panDistance, M = cs.moveFrames, LEAD = cs.moveLead;
+  const isCont = (i: number) => i > 0 && CONTINUOUS.includes(list[i].camera as string);
+
+  // world position of every shot; a cut keeps the previous shot's place, a camera move puts the shot next to it
+  const world: V3[] = [];
+  list.forEach((s, i) => {
+    const p = i ? world[i - 1] : { x: 0, y: 0, z: 0 };
+    const c = s.camera as string;
+    if (!isCont(i)) { world.push(p); return; }
+    world.push({
+      x: p.x + (c === "pan-right" ? D : c === "pan-left" ? -D : 0),
+      y: p.y + (c === "pan-down" ? D : c === "pan-up" ? -D : 0),
+      z: p.z + (c === "dolly-in" ? 1 : c === "dolly-out" ? -1 : 0),
+    });
+  });
+  // a camera move is centred on its word: it starts LEAD frames before and settles M - LEAD frames after
+  const moveStart = (i: number) => starts[i] - LEAD;
+  let cam: V3 = world[0];
+  for (let i = 1; i < list.length; i++) {
+    if (isCont(i)) {
+      const ms = moveStart(i);
+      if (frame < ms) break;
+      const e = prog(frame, ms, M, ease);
+      const a = world[i - 1], b = world[i];
+      cam = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e };
+      if (frame < ms + M) break;
+    } else if (frame >= starts[i]) cam = world[i];
+    else break;
+  }
+
   let cur = 0;
   for (let i = 0; i < list.length; i++) if (starts[i] <= frame) cur = i;
 
@@ -41,44 +93,84 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
     if (!Scene) return null;
     const start = starts[i];
     const end = i + 1 < list.length ? starts[i + 1] : durationInFrames;
-    const preroll = i === 0 ? (s as any).preroll ?? 8 : 0; // frame 0 is already mid-motion
+    const cont = isCont(i), nextCont = i + 1 < list.length && isCont(i + 1);
+    const visFrom = cont ? moveStart(i) : start;
+    const visTo = i + 1 < list.length ? (nextCont ? moveStart(i + 1) + M : end + 5) : durationInFrames;
+    if (frame < visFrom || frame >= visTo) return null;
+    // the first shot and camera-move shots start their own clock early, so they are already in motion when seen
+    const preroll = i === 0 ? (s as any).preroll ?? 8 : cont ? LEAD : 0;
     const f = frame - start + preroll;
     const beats = (s.beats || []).map((b) => wordFrame(words, b.word_index, fps) - start + preroll);
-    // enter
-    const cam = s.camera || (i === 0 ? "punch" : "slide-left");
-    const e = prog(f, 0, T, easeOut);
-    let tx = 0, ty = 0, sc = 1;
-    if (cam === "slide-left") tx = (1 - e) * style.motion.slideDistance;
-    if (cam === "slide-right") tx = -(1 - e) * style.motion.slideDistance;
-    if (cam === "slide-up") ty = (1 - e) * style.motion.slideDistance;
-    if (cam === "punch") sc = 0.9 + 0.1 * e;
-    if (cam === "zoom-out") sc = 1.12 - 0.12 * e;
-    // punch-in on beats marked punch (and on key shots' first beat)
+    const w = world[i];
+    let tx = w.x - cam.x, ty = w.y - cam.y, sc = 1, opacity = 1, blur = 0;
+    const dz = w.z - cam.z;
+    if (dz !== 0) {
+      sc = 1 / Math.max(0.05, 1 + dz * cs.dollyDepth);
+      opacity = dz >= 0 ? 1 - 0.6 * Math.min(1, dz) : Math.max(0, 1 + 1.6 * dz);
+    }
+    // depth of field: whatever the camera is not looking at softens
+    const dist = Math.min(1, Math.hypot(tx / D, ty / D, dz));
+    blur = cs.blurMax * Math.pow(dist, 1.2);
+    let e = 1;
+    if (!cont) {
+      const camType = s.camera || (i === 0 ? "punch" : "slide-left");
+      e = prog(f, 0, T, easeOut);
+      if (camType === "slide-left") tx += (1 - e) * style.motion.slideDistance;
+      if (camType === "slide-right") tx -= (1 - e) * style.motion.slideDistance;
+      if (camType === "slide-up") ty += (1 - e) * style.motion.slideDistance;
+      if (camType === "punch") sc *= 0.9 + 0.1 * e;
+      if (camType === "zoom-out") sc *= 1.12 - 0.12 * e;
+      opacity *= camType === "none" ? 1 : Math.min(1, e * 1.6);
+    }
     for (const [k, b] of (s.beats || []).entries()) {
       if (!b.punch) continue;
       const bf = beats[k];
       const up = prog(f, bf, 6, easeOut), down = prog(f, bf + 6, 12, ease);
       sc *= 1 + (style.motion.punchScale - 1) * (up - down);
     }
-    // exit: quick fade + shrink while the next shot enters
-    const x = prog(frame, end, 5, easeOut);
-    const opacity = (cam === "none" ? 1 : Math.min(1, e * 1.6)) * (1 - x);
-    if (frame >= end + 5) return null;
+    // optional slow push-in over the shot (a dolly on the focal point)
+    const push = (s as any).push ?? 0;
+    if (push) sc *= 1 + push * prog(f, 0, Math.max(1, end - start + preroll), ease);
+    // exit: a cut fades + shrinks while the next shot enters; a camera move just carries it out of frame
+    const x = nextCont ? 0 : prog(frame, end, 5, easeOut);
+    opacity *= 1 - x;
+    const focus = (s as any).focus as [number, number] | undefined;
+    const origin = push && focus ? `${focus[0]}px ${focus[1]}px` : "540px 960px";
     return (
-      <AbsoluteFill key={s.id} style={{ opacity, transform: `translate(${tx}px, ${ty}px) scale(${sc * (1 - 0.05 * x)})`, transformOrigin: "540px 960px" }}>
+      <AbsoluteFill key={s.id} style={{ opacity, transform: `translate(${tx}px, ${ty}px) scale(${sc * (1 - 0.05 * x)})`, transformOrigin: origin,
+        filter: blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : undefined }}>
         <Scene shot={s} f={f} dur={end - start} beats={beats} style={style} />
+        <Overlays shot={s} f={f} beats={beats} style={style} />
       </AbsoluteFill>
     );
   };
 
+  // mascot: on by default (style.mascot.enabled); shots.json "mascot": false turns it off for the video, a shot's
+  // "mascot": false hides it during that shot (it fades out and back in over 6 frames)
+  const track = Array.isArray((shots as any).mascot) ? (shots as any).mascot : [];
+  const mascotOn = style.mascot?.enabled !== false && (shots as any).mascot !== false;
+  let mascotOpacity = 1;
+  if (mascotOn) {
+    const hidden = (i: number) => (list[i] as any)?.mascot === false;
+    const h = hidden(cur);
+    const changed = cur > 0 && hidden(cur - 1) !== h;
+    const p = changed ? prog(frame, starts[cur], 6, easeOut) : 1;
+    mascotOpacity = h ? 1 - p : changed ? p : 1;
+  }
+
   const curShot = list[cur];
   return (
     <AbsoluteFill style={{ backgroundColor: style.colors.bgOuter, fontFamily: style.fonts.family }}>
-      <Background style={style} />
-      {cur > 0 && renderShot(cur - 1)}
-      {renderShot(cur)}
-      <Captions words={words} style={style} icons={shots.caption_icons} />
+      <Background style={style} cam={{ x: cam.x * cs.parallax, y: cam.y * cs.parallax, z: cam.z }} />
+      {list.map((_, i) => (Math.abs(i - cur) <= 1 ? renderShot(i) : null))}
+      <Grain style={style} />
       <Footnote style={style} source={curShot?.source} opacity={1} />
+      {mascotOn && mascotOpacity > 0 && (
+        <AbsoluteFill style={{ opacity: mascotOpacity }}>
+          <Mascot style={style} track={track} words={words} />
+        </AbsoluteFill>
+      )}
+      <Captions words={words} style={style} icons={shots.caption_icons} keys={(shots as any).caption_keys} hook={(shots as any).hook_payload_index} />
     </AbsoluteFill>
   );
 };

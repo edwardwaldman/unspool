@@ -92,7 +92,7 @@ async function main() {
     else console.log("[5/7] render: using existing render/video.mp4");
     if (round > o.round || shouldRun("mix") || shouldRun("render")) { console.log("[6/7] mix + mux"); await mix(P, { music: o.music }); }
     console.log(`[7/7] qa (round ${round})`);
-    const r = await qa(dir, { vision, round, fixed });
+    const r = await qa(dir, { vision, round, fixed, stylePath: o.style });
     console.log(`  QA: ${r.entry.result}`);
     if (!r.fail) {
       if (r.visualPending) console.log("  visual review pending: look at frames/ (or run with --vision and ANTHROPIC_API_KEY), then write visual-review.md and re-run: node pipeline/qa.mjs " + path.relative(ROOT, dir));

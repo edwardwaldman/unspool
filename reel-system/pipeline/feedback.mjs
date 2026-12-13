@@ -18,7 +18,7 @@ export function route(note) {
   if (/hook|first (line|frame|second)|opening|intro/.test(n)) hits.push("hook.md");
   if (/script|wordy|boring|cta|ending|loop|claim|fact|source|sentence/.test(n)) hits.push("script.md");
   if (/slow|fast|pace|pacing|middle|drag|static|timing|sync|late|early/.test(n)) hits.push("timing.md");
-  if (/caption|font|text|color|colour|small|big|size|safe|clutter|icon|label|visual|look|style/.test(n)) hits.push("visuals.md", "style-default.json");
+  if (/caption|font|text|color|colour|small|big|size|safe|clutter|icon|label|visual|look|style|mascot|spool|pose|camera|pill|callout|index|tick|cross/.test(n)) hits.push("visuals.md", "style-default.json");
   if (/music|sound|sfx|whoosh|loud|quiet|voice|duck/.test(n)) hits.push("sound.md");
   return [...new Set(hits)].length ? [...new Set(hits)] : ["visuals.md"];
 }

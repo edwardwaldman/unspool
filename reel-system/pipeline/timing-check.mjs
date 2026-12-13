@@ -6,8 +6,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readJson, outPaths } from "./lib/paths.mjs";
 import { FPS, TAIL_S, norm, events, durationFrames } from "./lib/timeline.mjs";
+import { layoutCheck } from "./lib/layout.mjs";
+import { RULES } from "./lib/paths.mjs";
 
-export function timingCheck(dir, { videoFrames } = {}) {
+export function timingCheck(dir, { videoFrames, style } = {}) {
   const P = outPaths(dir);
   const words = readJson(P.words);
   const file = readJson(P.shots);
@@ -32,24 +34,32 @@ export function timingCheck(dir, { videoFrames } = {}) {
     visit(i === 0 ? { ...s, frame: 0 } : s, `shot ${s.id}`, i === 0 ? 0 : undefined);
     (s.beats || []).forEach((b, k) => visit(b, `shot ${s.id} beat ${k} (${b.action || ""})`));
   });
+  // mascot pose cues land on their cue word too
+  if (Array.isArray(file.mascot)) file.mascot.forEach((c, k) => visit(c, `mascot cue ${k} (${c.pose})`));
   if (idOk) add("PASS", "word match", "every shot/beat word equals words[word_index]");
   if (frameOk) add("PASS", "beat on its word (+/-2 frames)", `max offset ${maxOff} frame(s)`);
 
   // 3. gaps
   const end = videoFrames ?? file.duration_frames ?? durationFrames(words);
   const ev = events(file);
-  const frames = [...new Set(ev.map((e) => e.frame))].sort((a, b) => a - b);
-  const pts = [...frames, end];
-  let worst = 0, worstAt = 0, warnGaps = [];
-  for (let i = 1; i < pts.length; i++) {
-    const g = (pts[i] - pts[i - 1]) / FPS;
-    if (g > worst) { worst = g; worstAt = pts[i - 1] / FPS; }
-    if (g > 1.5) warnGaps.push(`${(pts[i - 1] / FPS).toFixed(2)}-${(pts[i] / FPS).toFixed(2)} s (${g.toFixed(2)} s)`);
-  }
-  if (worst > 3) add("FAIL", "no static frame > 3 s", `longest gap ${worst.toFixed(2)} s from ${worstAt.toFixed(2)} s`);
-  else add("PASS", "no static frame > 3 s", `longest gap ${worst.toFixed(2)} s (from ${worstAt.toFixed(2)} s)`);
-  if (warnGaps.length) add("WARN", "new beat every 1.5 s", `${warnGaps.length} gap(s) over 1.5 s: ${warnGaps.join("; ")}`);
-  else add("PASS", "new beat every 1.5 s", "no gap over 1.5 s");
+  const gapsOf = (list) => {
+    const pts = [...new Set(list.map((e) => e.frame))].sort((a, b) => a - b).concat(end);
+    let worst = 0, worstAt = 0; const over = [];
+    for (let i = 1; i < pts.length; i++) {
+      const g = (pts[i] - pts[i - 1]) / FPS;
+      if (g > worst) { worst = g; worstAt = pts[i - 1] / FPS; }
+      if (g > 1.5) over.push(`${(pts[i - 1] / FPS).toFixed(2)}-${(pts[i] / FPS).toFixed(2)} s (${g.toFixed(2)} s)`);
+    }
+    return { worst, worstAt, over };
+  };
+  // the 3 s rule counts stage changes only (shots + beats); mascot pose changes help the 1.5 s rule
+  const stage = ev.filter((e) => e.kind !== "mascot");
+  const g3 = gapsOf(stage), g15 = gapsOf(ev);
+  const frames = [...new Set(stage.map((e) => e.frame))].sort((a, b) => a - b);
+  if (g3.worst > 3) add("FAIL", "no static frame > 3 s", `longest stage gap ${g3.worst.toFixed(2)} s from ${g3.worstAt.toFixed(2)} s`);
+  else add("PASS", "no static frame > 3 s", `longest stage gap ${g3.worst.toFixed(2)} s (from ${g3.worstAt.toFixed(2)} s)`);
+  if (g15.over.length) add("WARN", "new beat every 1.5 s", `${g15.over.length} gap(s) over 1.5 s: ${g15.over.join("; ")}`);
+  else add("PASS", "new beat every 1.5 s", `no gap over 1.5 s (mascot cues included; stage alone: longest ${g3.worst.toFixed(2)} s)`);
   const close = [];
   for (let i = 1; i < frames.length; i++) if (frames[i] - frames[i - 1] < 8) close.push(`${(frames[i - 1] / FPS).toFixed(2)}/${(frames[i] / FPS).toFixed(2)} s`);
   if (close.length) add("WARN", "beats >= 0.25 s apart", close.join("; "));
@@ -80,6 +90,10 @@ export function timingCheck(dir, { videoFrames } = {}) {
   let dense = 0;
   for (let i = 1; i < sfx.length; i++) if (sfx[i] - sfx[i - 1] < 1.5) dense++;
   add(dense ? "WARN" : "PASS", "sfx no denser than 1 per 1.5 s", `${sfx.length} sfx requested${dense ? `, ${dense} closer than 1.5 s (the mixer drops those)` : ""}; ~1 per ${(secs / Math.max(1, sfx.length)).toFixed(1)} s`);
+
+  // layout (mascot placement, overlays, index numbers): rules/qa.md section 3b
+  const st = style || JSON.parse(fs.readFileSync(path.join(RULES, "style-default.json"), "utf8"));
+  for (const r of layoutCheck(file, st, words)) R.push({ ...r, check: `layout: ${r.check}` });
 
   return { results: R, events: ev, fail: R.some((r) => r.level === "FAIL"), durationFrames: end };
 }

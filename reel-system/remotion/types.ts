@@ -8,7 +8,11 @@ export type Shot = {
   frame?: number;
   line?: string;
   key?: boolean;
-  camera?: "punch" | "slide-left" | "slide-right" | "slide-up" | "zoom-out" | "none";
+  camera?: "punch" | "slide-left" | "slide-right" | "slide-up" | "zoom-out" | "none" | "pan-left" | "pan-right" | "pan-up" | "pan-down" | "dolly-in" | "dolly-out";
+  overlays?: any[];
+  mascot?: boolean;
+  focus?: [number, number];
+  push?: number;
   sfx?: string;
   source?: string;
   props?: Record<string, any>;
@@ -18,6 +22,9 @@ export type ShotsFile = {
   fps?: number;
   shots: Shot[];
   caption_icons?: Record<string, string>;
+  caption_keys?: number[];
+  hook_payload_index?: number;
+  mascot?: { word_index: number; word?: string; pose: string; side?: "left" | "right"; hold?: number }[] | false;
 };
 export type Style = any;
 export type ReelProps = {
