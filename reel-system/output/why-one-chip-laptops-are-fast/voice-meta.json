@@ -1,0 +1,28 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "8 gigs for graphics, in a 32-gig PC. The one-chip laptop? One shared 16-gig pool. Inside the PC: one, the processor, the thinker. Two, the graphics card, with its own small locker. Three, the RAM, the main library. To work together, data gets photocopied down one narrow hallway. 64 gigs a second, tops. And every copy burns energy. One chip packs all three side by side. One shared library. Both read the same page, no copies. The catch: that graphics locker is still faster. Unspool turns your notes into reels, then quizzes. So, back to that PC...",
+  "characters": 550,
+  "words": 97,
+  "take_wps": 2.31,
+  "stretch": 1.15,
+  "final_wps": 2.65,
+  "duration_s": 38.374,
+  "made_at": "2026-12-13T03:11:33.332Z",
+  "edits": [
+    {
+      "what": "held pause",
+      "after_word": "quizzes.",
+      "at_s": 35.06,
+      "inserted_s": 1.8,
+      "why": "timing.md 13 (owner 2026-12-13: let the Unspool shot linger): silence inserted between sentences, no new take; words after the cut shifted by 1.8 s"
+    }
+  ]
+}
