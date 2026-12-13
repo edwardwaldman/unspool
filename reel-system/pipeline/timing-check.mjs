@@ -18,6 +18,17 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
   const subjectProblems = resolveSubjects(file); // subject-art parts and "@name" points, as the renderer gets them
   const add = (level, check, detail = "") => R.push({ level, check, detail });
   if (subjectProblems.length) add("FAIL", "subject art resolves", subjectProblems.join("; "));
+  // every element a shot lists in `refs` has its own "## <element>" section in refs.md (rules/visuals.md, owner 2026-12-13)
+  const withRefs = file.shots.filter((s) => Array.isArray(s.refs) && s.refs.length);
+  if (withRefs.length) {
+    const md = path.join(dir, "refs.md");
+    const heads = fs.existsSync(md) ? new Set([...fs.readFileSync(md, "utf8").matchAll(/^## +(.+?)\s*$/gm)].map((m) => m[1].trim().toLowerCase())) : new Set();
+    const miss = withRefs.flatMap((s) => s.refs.filter((r) => !heads.has(String(r).trim().toLowerCase())).map((r) => `${s.id}: "${r}"`));
+    const none = file.shots.filter((s) => !(Array.isArray(s.refs) && s.refs.length)).map((s) => s.id);
+    if (miss.length) add("FAIL", "every element has a reference", `no refs.md section for ${miss.join("; ")}`);
+    else add("PASS", "every element has a reference", `${withRefs.reduce((n, s) => n + s.refs.length, 0)} element(s) across ${withRefs.length} shot(s) found in refs.md`);
+    if (none.length) add("FAIL", "every element has a reference", `shot(s) with no refs list: ${none.join(", ")}`);
+  }
   const wf = (i, at, after) => wordFrame(words, i, FPS, at, after);
 
   // 1. word identity + 2. frame within 2 of the word

@@ -1,60 +1,73 @@
-# Visual review: why-one-chip-laptops-are-fast (round 4, new contest hook)
+# Visual review: why-one-chip-laptops-are-fast (round 6, studio rebuild)
 
-Every still in frames/ looked at by hand (no Claude key). Round 4 replaces the hook (owner request 2026-12-13, hook.md 'The contest hook'); the rest is the round-3 video shifted by the new first line.
+Every still in frames/ looked at by hand (no Claude key), and each product still compared side by side with its reference image in refs.md (MacBook photo, Legion / MSI gaming laptops, PC interior, Apple M1 Pro package, DDR5 module, banker's lamp, copy paper, stopwatch, die shots).
 
-- 00_t0.00_start.png: PASS - frame 0 is the contest: two plain, unbranded laptops side by side, '16 GB' (smaller, left) and '32 GB', each with one big % (green / red) at 0 and an empty bar; caption 'Why'; Spool off; footnote 'Illustration · PCI-SIG · NVIDIA RTX 5060 Laptop · Apple M5'. One thing to read per laptop.
-- 01_t0.17_shot-s1-race.png: PASS - race about to start; nothing else on screen.
-- 02_t0.43_beat-s1.0-go.png: PASS - race starts on 'can' (0.28 s): 11% vs 4%, bars moving.
-- 03_t0.50_0.5s.png: PASS - 0.5 s: 15% vs 5%; the green side pulls away.
-- 04_t1.00_1.0s.png: PASS - payload '16-gig' in the caption (0.56 s) while the counters read 50% vs 17%.
-- 05_t1.90_beat-s1.1-win.png: PASS - on 'beat' the 16 GB laptop hits 100% with a green glow and pop; the 32 GB one is at 39% (2.8x, research.md 6).
-- 06_t2.23_beat-s1.2-mark.png: PASS - '32-gig' keyword box; the loser keeps climbing (47%); the answer is withheld (no parts, no labels).
-- 07_t3.73_shot-s2-exploded.png: PASS - cut to the explanation on 'The one-chip': the merged one-chip board with its 'One-chip laptop' pill; Spool back, pointing.
-- 08_t3.87_beat-s2.0-setpulse110.png: PASS - data pulses on the one-chip board (fills the gap after the cut).
-- 09_t5.33_beat-s2.1-setshared110.png: PASS - shared pool lights on 'shared'.
-- 10_t5.73_beat-s2.2-show1.png: PASS - '16 GB · one shared pool' spec on '16-gig'.
-- 11_t6.43_beat-s2.3-setread112.png: PASS - page over the pool on 'pool.'.
-- 12_t7.13_shot-s3-exploded.png: PASS - cut inside the PC: whole board, footnote 'Illustration'.
-- 13_t8.47_beat-s3.0-show0.png: PASS - 01 Processor · the thinker; camera on the socket.
-- 14_t9.07_beat-s3.4-cam4061000142.png: PASS - push in on 'processor,'.
-- 15_t10.07_beat-s3.5-setcpu0558.png: PASS - CPU glow settles on 'thinker.'.
-- 16_t10.90_beat-s3.6-hide0.png: PASS - 02 Graphics card · its own locker; card with bracket.
-- 17_t11.80_beat-s3.11-setgpu18.png: PASS - GPU package glows on 'card,'.
-- 18_t13.03_beat-s3.12-setvram18.png: PASS - locker glow on 'locker.' and the '8 GB · the graphics card's own' spec bottom-left (moved here from the old hook), clear of the card and the mascot.
-- 19_t13.73_beat-s3.14-hide1.png: PASS - 03 RAM · the main library.
-- 20_t14.37_beat-s3.20-setram068.png: PASS - RAM glow on 'RAM,'.
-- 21_t15.33_beat-s3.22-setram18.png: PASS - push on 'library.'.
-- 22_t16.23_beat-s3.24-hide2.png: PASS - pull back on 'work'.
-- 23_t17.60_beat-s3.28-setcopy110.png: PASS - photocopies leave the RAM on 'photocopied'.
-- 24_t18.67_beat-s3.29-cam530108014.png: PASS - camera on the narrow lane; rings.
-- 25_t19.03_beat-s3.31-show11.png: PASS - 'The hallway · PCIe' pill; copies queued.
-- 26_t19.77_beat-s3.32-show3.png: PASS - '64 GB/s' spec, clear of the board.
-- 27_t21.10_beat-s3.35-cam530990122.png: PASS - dolly on 'tops.'.
-- 28_t22.17_beat-s3.36-setheat110.png: PASS - heat wisps on 'copy'.
-- 29_t22.63_beat-s3.37-show4.png: PASS - '640 pJ' spec beside 64 GB/s.
-- 30_t23.20_mascot-m9-facepalm.png: PASS - Spool facepalm.
-- 31_t23.77_beat-s3.38-hide3.png: PASS - specs leave on 'One'.
-- 32_t24.30_beat-s3.42-setmerge130.png: PASS - merge on 'packs'.
-- 33_t25.23_beat-s3.45-show5.png: PASS - 'Processor' pill.
-- 34_t25.53_beat-s3.46-show6.png: PASS - 'Graphics' pill.
-- 35_t25.80_beat-s3.47-show7.png: PASS - 'Memory' pill: all three side by side.
-- 36_t26.53_beat-s3.48-setshared110.png: PASS - shared pool on 'shared'.
-- 37_t26.90_beat-s3.52-show8.png: PASS - 'One shared pool' pill.
-- 38_t27.63_beat-s3.53-setread112.png: PASS - page and read beams on 'Both'.
-- 39_t28.17_beat-s3.55-show9.png: PASS - green check on 'same'.
-- 40_t28.90_beat-s3.56-hide8.png: PASS - check holds on 'no'.
-- 41_t30.07_shot-s4-exploded.png: PASS - dolly-out for the catch; Spool shrugs.
-- 42_t30.70_beat-s4.0-focus6.png: PASS - camera on the card.
-- 43_t31.13_beat-s4.1-setvram18.png: PASS - '384 GB/s' spec.
-- 44_t31.63_beat-s4.3-show1.png: PASS - '153 GB/s' spec beside it.
-- 45_t31.97_beat-s4.4-cam585985115.png: PASS - catch camera settles; specs clear of the board.
-- 46_t32.67_shot-s5-unspool.png: PASS - CTA phone slides up on 'Unspool'.
-- 47_t33.33_beat-s5.0-ui1.png: PASS - notes card on 'turns'.
-- 48_t34.03_beat-s5.1-ui2.png: PASS - notes become the reel on 'into'.
-- 49_t35.00_beat-s5.2-ui3.png: PASS - quiz card on 'quizzes.'.
-- 50_t36.10_beat-s5.3-ui4.png: PASS - held CTA: 'One shared memory' picked.
-- 51_t36.67_beat-s5.4-ui4.png: PASS - hold continues; caption 'then quizzes.'.
-- 52_t37.60_shot-s6-race.png: PASS - loop: back to the start line on 'So,': both laptops at 0% (the phone fades out for a few frames, motion only).
-- 53_t38.00_beat-s6.0-mark.png: PASS - 'back to': same start line as frame 0.
-- 54_t38.43_beat-s6.1-mark.png: PASS - 'PC...': Spool sinks out of frame so the last frame matches frame 0.
-- 55_t39.07_last.png: PASS - last frame: both laptops at 0%, Spool off, identical to frame 0, so the loop is seamless.
+First frame hooks: yes - frame 0 is the race with '16 GB' vs '32 GB', both chip badges and the caption 'Why'; the counters start on 'can'.
+
+- 00_t0.00_start.png: PASS - studio race: the photo MacBook Pro (silver) and the drawn gaming laptop fill ~95% of the width, app-like screen UIs with the big %, chip badges (Apple mark on the Apple M5, NVIDIA mark on the RTX 5060 Laptop) on leader lines, 16 GB white / 32 GB grey; footnote credits the MacBook photo
+- 01_t0.17_shot-s1-studio.png: PASS - studio race: the photo MacBook Pro (silver) and the drawn gaming laptop fill ~95% of the width, app-like screen UIs with the big %, chip badges (Apple mark on the Apple M5, NVIDIA mark on the RTX 5060 Laptop) on leader lines, 16 GB white / 32 GB grey; footnote credits the MacBook photo
+- 02_t0.43_beat-s1.0-go.png: PASS - studio race: the photo MacBook Pro (silver) and the drawn gaming laptop fill ~95% of the width, app-like screen UIs with the big %, chip badges (Apple mark on the Apple M5, NVIDIA mark on the RTX 5060 Laptop) on leader lines, 16 GB white / 32 GB grey; footnote credits the MacBook photo
+- 03_t0.50_0.5s.png: PASS - studio race: the photo MacBook Pro (silver) and the drawn gaming laptop fill ~95% of the width, app-like screen UIs with the big %, chip badges (Apple mark on the Apple M5, NVIDIA mark on the RTX 5060 Laptop) on leader lines, 16 GB white / 32 GB grey; footnote credits the MacBook photo
+- 04_t1.00_1.0s.png: PASS - studio race: the photo MacBook Pro (silver) and the drawn gaming laptop fill ~95% of the width, app-like screen UIs with the big %, chip badges (Apple mark on the Apple M5, NVIDIA mark on the RTX 5060 Laptop) on leader lines, 16 GB white / 32 GB grey; footnote credits the MacBook photo
+- 05_t1.90_beat-s1.1-win.png: PASS - studio race: the photo MacBook Pro (silver) and the drawn gaming laptop fill ~95% of the width, app-like screen UIs with the big %, chip badges (Apple mark on the Apple M5, NVIDIA mark on the RTX 5060 Laptop) on leader lines, 16 GB white / 32 GB grey; footnote credits the MacBook photo
+- 06_t2.23_beat-s1.2-cam540930104.png: PASS - studio race: the photo MacBook Pro (silver) and the drawn gaming laptop fill ~95% of the width, app-like screen UIs with the big %, chip badges (Apple mark on the Apple M5, NVIDIA mark on the RTX 5060 Laptop) on leader lines, 16 GB white / 32 GB grey; footnote credits the MacBook photo
+- 07_t3.73_shot-s2-studio.png: PASS - push-in from the MacBook into the Apple package photo (memory packages beside the SoC, solder-ball row under the substrate); 'One chip + its memory' pill and 16 GB spec clear of captions and the IG column
+- 08_t3.87_beat-s2.0-setinside122.png: PASS - push-in from the MacBook into the Apple package photo (memory packages beside the SoC, solder-ball row under the substrate); 'One chip + its memory' pill and 16 GB spec clear of captions and the IG column
+- 09_t5.03_beat-s2.1-show0.png: PASS - push-in from the MacBook into the Apple package photo (memory packages beside the SoC, solder-ball row under the substrate); 'One chip + its memory' pill and 16 GB spec clear of captions and the IG column
+- 10_t5.33_beat-s2.2-setshared110.png: PASS - push-in from the MacBook into the Apple package photo (memory packages beside the SoC, solder-ball row under the substrate); 'One chip + its memory' pill and 16 GB spec clear of captions and the IG column
+- 11_t5.73_beat-s2.3-show1.png: PASS - push-in from the MacBook into the Apple package photo (memory packages beside the SoC, solder-ball row under the substrate); 'One chip + its memory' pill and 16 GB spec clear of captions and the IG column
+- 12_t6.43_beat-s2.4-cam540860112.png: PASS - push-in from the MacBook into the Apple package photo (memory packages beside the SoC, solder-ball row under the substrate); 'One chip + its memory' pill and 16 GB spec clear of captions and the IG column
+- 13_t7.13_shot-s3-studio.png: PASS - real PC interior photo on black, processor outlined gold with the Processor pill; footnote readable over the faded band
+- 14_t7.63_beat-s3.0-cam540900108.png: PASS - real PC interior photo on black, processor outlined gold with the Processor pill; footnote readable over the faded band
+- 15_t8.47_beat-s3.1-cam52080014.png: PASS - real PC interior photo on black, processor outlined gold with the Processor pill; footnote readable over the faded band
+- 16_t9.07_beat-s3.3-show0.png: PASS - real PC interior photo on black, processor outlined gold with the Processor pill; footnote readable over the faded band
+- 17_t10.07_shot-s4-studio.png: PASS - the thinker drawn literally: chip on a classroom desk under a lamp, chalkboard behind; pill on the chip
+- 18_t10.90_shot-s5-studio.png: PASS - camera on the graphics card (violet outline, Graphics card pill); on 'locker.' the steel locker opens with GDDR chips and the 8 GB spec
+- 19_t11.80_beat-s5.1-setgpu18.png: PASS - camera on the graphics card (violet outline, Graphics card pill); on 'locker.' the steel locker opens with GDDR chips and the 8 GB spec
+- 20_t13.03_beat-s5.3-setvram124.png: PASS - camera on the graphics card (violet outline, Graphics card pill); on 'locker.' the steel locker opens with GDDR chips and the 8 GB spec
+- 21_t13.73_shot-s6-studio.png: PASS - pan to the RAM sticks (teal outline, RAM pill); Spool holds the RAM stick prop
+- 22_t14.37_beat-s6.1-setram18.png: PASS - pan to the RAM sticks (teal outline, RAM pill); Spool holds the RAM stick prop
+- 23_t15.33_shot-s7-studio.png: PASS - RAM as the main library: full-width bookshelves, teal sweep, pill
+- 24_t16.13_shot-s8-studio.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 25_t16.47_beat-s8.0-settravel130.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 26_t17.60_beat-s8.1-setcopy110.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 27_t18.47_beat-s8.2-settravel340.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 28_t18.67_beat-s8.3-setnarrow114.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 29_t19.77_beat-s8.5-show1.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 30_t20.50_beat-s8.7-settravel645.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 31_t21.10_beat-s8.8-cam540920115.png: PASS - eye-level hallway (PCIe): photocopies carried toward the violet graphics door, narrows on 'narrow', 64 GB/s spec; Spool holds papers then the stopwatch; top safe zone black after the round-6 fix
+- 32_t21.70_shot-s9-studio.png: PASS - DDR5 module macro with printed SK hynix markings and gold contacts, depth-of-field bands; chips heat red with the 640 pJ spec (loss red)
+- 33_t22.17_beat-s9.0-setheat114.png: PASS - DDR5 module macro with printed SK hynix markings and gold contacts, depth-of-field bands; chips heat red with the 640 pJ spec (loss red)
+- 34_t22.63_beat-s9.1-show0.png: PASS - DDR5 module macro with printed SK hynix markings and gold contacts, depth-of-field bands; chips heat red with the 640 pJ spec (loss red)
+- 35_t23.10_beat-s9.2-cam400105013.png: PASS - DDR5 module macro with printed SK hynix markings and gold contacts, depth-of-field bands; chips heat red with the 640 pJ spec (loss red)
+- 36_t23.77_shot-s10-studio.png: PASS - PC parts fly onto the package and merge; the die wipes in with gold CPU / violet GPU / teal memory blocks, each lit with its pill; Spool holds the chip prop
+- 37_t24.30_beat-s10.0-setmerge126.png: PASS - PC parts fly onto the package and merge; the die wipes in with gold CPU / violet GPU / teal memory blocks, each lit with its pill; Spool holds the chip prop
+- 38_t24.87_beat-s10.1-setdie118.png: PASS - PC parts fly onto the package and merge; the die wipes in with gold CPU / violet GPU / teal memory blocks, each lit with its pill; Spool holds the chip prop
+- 39_t25.23_beat-s10.3-sethiCpu16.png: PASS - PC parts fly onto the package and merge; the die wipes in with gold CPU / violet GPU / teal memory blocks, each lit with its pill; Spool holds the chip prop
+- 40_t25.53_beat-s10.5-sethiGpu16.png: PASS - PC parts fly onto the package and merge; the die wipes in with gold CPU / violet GPU / teal memory blocks, each lit with its pill; Spool holds the chip prop
+- 41_t25.80_beat-s10.7-sethiMem16.png: PASS - PC parts fly onto the package and merge; the die wipes in with gold CPU / violet GPU / teal memory blocks, each lit with its pill; Spool holds the chip prop
+- 42_t26.30_shot-s11-studio.png: PASS - one shared library table: two banker's lamps, processor and graphics readers, beams to one open book, check verdict, copies fade on 'no copies.'
+- 43_t26.53_beat-s11.0-show0.png: PASS - one shared library table: two banker's lamps, processor and graphics readers, beams to one open book, check verdict, copies fade on 'no copies.'
+- 44_t27.63_beat-s11.1-hide0.png: PASS - one shared library table: two banker's lamps, processor and graphics readers, beams to one open book, check verdict, copies fade on 'no copies.'
+- 45_t28.17_beat-s11.5-show3.png: PASS - one shared library table: two banker's lamps, processor and graphics readers, beams to one open book, check verdict, copies fade on 'no copies.'
+- 46_t28.90_beat-s11.6-setgone116.png: PASS - one shared library table: two banker's lamps, processor and graphics readers, beams to one open book, check verdict, copies fade on 'no copies.'
+- 47_t29.10_beat-s11.7-cam5401080112.png: PASS - one shared library table: two banker's lamps, processor and graphics readers, beams to one open book, check verdict, copies fade on 'no copies.'
+- 48_t29.80_shot-s12-studio.png: PASS - the catch: same studio laptops with memory-bandwidth screens counting to 153 vs 384 GB/s, labels 'shared pool' / 'own locker'; nothing cropped
+- 49_t30.17_mascot-m20-shrug.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
+- 50_t30.70_beat-s12.0-cam540940106.png: PASS - the catch: same studio laptops with memory-bandwidth screens counting to 153 vs 384 GB/s, labels 'shared pool' / 'own locker'; nothing cropped
+- 51_t31.63_beat-s12.1-cam56096010.png: PASS - the catch: same studio laptops with memory-bandwidth screens counting to 153 vs 384 GB/s, labels 'shared pool' / 'own locker'; nothing cropped
+- 52_t32.67_shot-s13-unspool.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
+- 53_t33.33_beat-s13.0-ui1.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
+- 54_t34.03_beat-s13.1-ui2.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
+- 55_t35.00_beat-s13.2-ui3.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
+- 56_t36.10_beat-s13.3-ui4.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
+- 57_t36.67_beat-s13.4-ui4.png: PASS - house CTA phone unchanged: notes -> reel -> quiz, answer picked in the hold; caption clears
+- 58_t37.60_shot-s14-studio.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
+- 59_t38.00_beat-s14.0-cam600930106.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
+- 60_t38.43_beat-s14.1-cam54096010.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
+- 61_t39.07_last.png: PASS - back to the race at 0% framed like frame 0, so the loop meets the first frame
+
+Known owner decision (not fixed): the hook line is 9 words (timing check FAIL 'first line 8 words or fewer'), kept as recorded.
+Pixel-check WARNs are product art (the MacBook push-in, desk, hallway walls, laptops) reaching the IG column or frame edge during moves; no text, label or Spool is there.
+
+Round 5 (first studio render) found: the hallway's ceiling light behind 'tops.' in the top safe zone (pixel FAIL at 21.10 s) and the last frame cropping the 16 GB laptop and its label. Fixed in round 6: the studio scene keeps y < 250 black, and the loop shot pulls back to the frame-0 framing.

@@ -34,6 +34,10 @@ Write PASS / FAIL per still with a one-line reason for anything that isn't a cle
 - A video whose subject art was drawn with no refs.md is a FAIL: run `./make-reel --only refs --slug <slug>` first.
 - **Enough references (must)**: refs/refs.json covers every object, screen and chart type the stills show (not just the main subject), with several images each from more than one source where the sources allowed it (rate limits are noted in refs.md); refs.md says how the references changed the art. A thing on screen with no refs subject is a FAIL (owner, 2026-12-13: "always do a lot of internet reference").
 
+- **Every element referenced (must, owner 2026-12-13)**: every element visible in any still (each product, part, prop, place and logo) has its own `## ` section in refs.md with at least one image URL, its licence and author (or cited web pages when no free image exists). An element on screen with no entry is a FAIL. The timing check also refuses a shot whose `refs` list (shots.json) names an element missing from refs.md.
+- **Photos and logos licensed (must)**: every file under `output/<slug>/assets/` is listed in `assets/LICENSES.md` with source page, author and a free licence (CC0 / PD / CC BY / CC BY-SA) and is credited in that shot's footnote; no stock, watermarked or press image. A real logo appears only on that brand's own product, is labelled factually and never reads as an endorsement of Unspool. Any miss is a FAIL.
+- **Photoreal (should)**: compare each product still side by side with its reference image: proportions, materials, colour (silver reads silver, not warm), screen inset and bezel, keyboard and ports, printed markings on packages. Write what differs.
+
 ## 2c. Real-world desk and chalk explain mode (owner reference #4)
 For videos in the desk + sketch style, also check:
 - **Desk reads as real (must)**: wood, props and light look like a photograph (shallow depth of field, lamp pool, grain), no hard plane edge or empty band anywhere in frame, the props match refs.md (highlighter chisel tip, ruled index cards, sticky note proportions).

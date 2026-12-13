@@ -134,6 +134,13 @@ export const PkgWorld: React.FC<{ q: Record<string, number>; t: number; intro?: 
         {/* light pool + contact shadow under the package */}
         <div style={{ position: "absolute", left: PKG.cx - 520, top: PKG.cy - 330, width: 1040, height: 660, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(120,150,255,0.16) 0%, rgba(0,0,0,0) 70%)" }} />
         <div style={{ position: "absolute", left: PKG.cx - PKG.len / 2, top: PKG.cy + th / 2 - 10, width: PKG.len, height: 60, borderRadius: "50%", background: "#000", filter: "blur(18px)", opacity: 0.9 }} />
+        {/* substrate edge with its BGA solder-ball grid peeking out underneath (refs.md "BGA solder balls") */}
+        <div style={{ position: "absolute", left: PKG.cx - PKG.len / 2 + 6, top: PKG.cy + th / 2 - 6, width: PKG.len - 12, height: 16,
+          background: "linear-gradient(to bottom, #2b3a2a, #121812)", borderRadius: "0 0 4px 4px" }} />
+        <svg width={PKG.len} height={30} style={{ position: "absolute", left: PKG.cx - PKG.len / 2, top: PKG.cy + th / 2 + 8, overflow: "visible" }}>
+          <defs><radialGradient id="st-ball" cx="35%" cy="30%" r="70%"><stop offset="0%" stopColor="#f4f6f8" /><stop offset="45%" stopColor="#9aa3ad" /><stop offset="100%" stopColor="#3a4048" /></radialGradient></defs>
+          {Array.from({ length: 46 }, (_, i) => <circle key={i} cx={20 + i * ((PKG.len - 40) / 45)} cy={5} r={7.5} fill="url(#st-ball)" />)}
+        </svg>
         <div style={{ position: "absolute", left: PKG.cx - (IMG.w * k) / 2, top: PKG.cy - PKG.len / 2, width: IMG.w * k, height: PKG.len, transform: "rotate(-90deg)", transformOrigin: "50% 50%",
           filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.9))" }}>
           <Img src={staticFile("apple-m1-pro-package.png")} style={{ width: IMG.w * k, height: PKG.len }} />

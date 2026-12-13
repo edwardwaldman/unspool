@@ -1,5 +1,6 @@
 {
  "fps": 30,
+ "style": "rules/style-studio-black.json",
  "hook_payload_index": 3,
  "caption_keys": [
   3,
@@ -25,29 +26,41 @@
  "shots": [
   {
    "id": "s1",
-   "type": "race",
+   "type": "studio",
    "word_index": 0,
    "key": true,
    "camera": "punch",
-   "line": "Why can a 16-gig laptop beat a 32-gig one?",
-   "source": "PCI-SIG \u00b7 NVIDIA RTX 5060 Laptop \u00b7 Apple M5",
+   "line": "Why ... one?",
+   "source": "Not a benchmark · MacBook photo: Oops4321, CC BY-SA 4.0",
    "props": {
+    "setup": "race",
+    "mode": "race",
     "laptops": [
      {
+      "kind": "mac",
+      "x": 280,
+      "y": 1120,
+      "scale": 0.44,
       "label": "16 GB",
-      "w": 360,
-      "x": 268,
-      "y": 830,
       "finish": 44,
-      "win": true
+      "win": true,
+      "chip": "Apple M5",
+      "chipSub": "one chip · 16 GB shared",
+      "chipLogo": "apple",
+      "chipColor": "#F5B942"
      },
      {
+      "kind": "pc",
+      "x": 795,
+      "y": 1110,
+      "scale": 0.44,
       "label": "32 GB",
-      "w": 440,
-      "x": 762,
-      "y": 815,
       "finish": 123,
-      "win": false
+      "win": false,
+      "chip": "RTX 5060 Laptop",
+      "chipSub": "graphics card · own 8 GB",
+      "chipLogo": "nvidia",
+      "chipColor": "#A78BFA"
      }
     ]
    },
@@ -70,94 +83,57 @@
     {
      "word_index": 7,
      "word": "32-gig",
-     "action": "mark",
+     "action": "cam:540,930,1.04",
      "frame": 62,
      "time": 2.052
     }
    ],
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Gaming laptop (RTX 5060 Laptop)",
+    "Laptop screen app UI",
+    "Chip badge tile",
+    "Apple logo",
+    "NVIDIA logo"
+   ],
+   "word": "Why",
    "frame": 0,
-   "time": 0.0
+   "time": 0
   },
   {
    "id": "s2",
-   "type": "exploded",
+   "type": "studio",
    "word_index": 9,
-   "camera": "pan-right",
+   "camera": "dolly-in",
    "sfx": "whoosh",
    "line": "The one-chip laptop? One shared 16-gig pool.",
-   "source": "Apple M5 \u00b7 MacBook Pro (M5) specs",
+   "source": "Apple M5 specs · Photo: Apple M1 Pro package, Henriok, CC0",
    "props": {
-    "subject": {
-     "art": "pc-board",
-     "x": 510,
-     "y": 1060,
-     "scale": 0.86
-    },
-    "parts": [
-     {
-      "layer": "shadow",
-      "z": 0
-     },
-     {
-      "layer": "board",
-      "z": 1
-     },
-     {
-      "layer": "ram",
-      "z": 2
-     },
-     {
-      "layer": "lane",
-      "z": 3
-     },
-     {
-      "layer": "soc",
-      "z": 4
-     },
-     {
-      "layer": "cpu",
-      "z": 5
-     },
-     {
-      "layer": "gpu",
-      "z": 6
-     },
-     {
-      "layer": "copies",
-      "z": 7
-     }
-    ],
+    "setup": "pkg",
+    "intro": true,
     "params": {
-     "merge": 1,
-     "shared": 0,
-     "pulse": 0.5
-    },
-    "view": [
-     529,
-     1030,
-     1.55
-    ]
+     "inside": 0
+    }
    },
-   "focus": [
-    527,
-    1056
-   ],
    "overlays": [
     {
      "type": "pill",
-     "text": "One-chip laptop",
-     "x": 300,
-     "y": 740,
-     "anchor": "@socDie",
+     "text": "One chip + its memory",
+     "x": 540,
+     "y": 560,
+     "anchor": [
+      540,
+      760
+     ],
      "fixed": true
     },
     {
      "type": "spec",
      "value": "16",
      "unit": "GB",
-     "sub": "> one shared pool",
-     "x": 560,
-     "y": 580,
+     "sub": "> one shared pool (M5)",
+     "x": 110,
+     "y": 1150,
      "count": false,
      "fixed": true
     }
@@ -166,9 +142,16 @@
     {
      "word_index": 10,
      "word": "one-chip",
-     "action": "set:pulse:1:10",
+     "action": "set:inside:1:22",
      "frame": 111,
      "time": 3.693
+    },
+    {
+     "word_index": 12,
+     "word": "One",
+     "action": "show:0",
+     "frame": 146,
+     "time": 4.876
     },
     {
      "word_index": 13,
@@ -188,212 +171,57 @@
     {
      "word_index": 15,
      "word": "pool.",
-     "action": "set:read:1:12",
+     "action": "cam:540,860,1.12",
      "frame": 188,
      "time": 6.267
     }
    ],
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Apple M-series package",
+    "Apple logo"
+   ],
+   "word": "The",
    "frame": 107,
    "time": 3.554
   },
   {
    "id": "s3",
-   "type": "exploded",
+   "type": "studio",
    "word_index": 16,
    "camera": "pan-left",
    "sfx": "whoosh",
-   "line": "Inside the PC ... Both read the same page, no copies.",
-   "sources": [
-    {
-     "word_index": 16,
-     "source": ""
-    },
-    {
-     "word_index": 39,
-     "source": "NVIDIA CUDA guide"
-    },
-    {
-     "word_index": 49,
-     "source": "PCI-SIG \u00b7 Horowitz, 2014"
-    },
-    {
-     "word_index": 59,
-     "source": "Apple M1 \u00b7 Arm"
-    }
-   ],
+   "line": "Inside the PC: one, the processor,",
+   "source": "Photo: PantheraLeo1359531, CC BY 4.0",
    "props": {
-    "subject": {
-     "art": "pc-board",
-     "x": 510,
-     "y": 1060,
-     "scale": 0.86
-    },
-    "parts": [
-     {
-      "layer": "shadow",
-      "z": 0
-     },
-     {
-      "layer": "board",
-      "z": 1
-     },
-     {
-      "layer": "ram",
-      "z": 2
-     },
-     {
-      "layer": "lane",
-      "z": 3
-     },
-     {
-      "layer": "soc",
-      "z": 4
-     },
-     {
-      "layer": "cpu",
-      "z": 5
-     },
-     {
-      "layer": "gpu",
-      "z": 6
-     },
-     {
-      "layer": "copies",
-      "z": 7
-     }
-    ],
-    "params": {
-     "pulse": 1
-    }
+    "setup": "pc"
    },
    "overlays": [
     {
      "type": "pill",
-     "text": "Processor \u00b7 the thinker",
-     "index": 1,
-     "x": 540,
-     "y": 680,
-     "anchor": "@cpuTop",
-     "fixed": true
-    },
-    {
-     "type": "pill",
-     "text": "Graphics card \u00b7 its own locker",
-     "index": 2,
-     "x": 540,
-     "y": 680,
-     "anchor": "@gpuDie",
-     "fixed": true
-    },
-    {
-     "type": "pill",
-     "text": "RAM \u00b7 the main library",
-     "index": 3,
-     "x": 540,
-     "y": 680,
-     "anchor": "@ramTop",
-     "fixed": true
-    },
-    {
-     "type": "spec",
-     "value": "64",
-     "unit": "GB/s",
-     "sub": "> PCIe 5.0 x16, each way, at best",
-     "x": 110,
-     "y": 560,
-     "count": false,
-     "fixed": true
-    },
-    {
-     "type": "spec",
-     "value": "640",
-     "unit": "pJ",
-     "sub": "> fetch 32 bits; a multiply: 3.7",
-     "x": 540,
-     "y": 560,
-     "count": false,
-     "color": "loss",
-     "fixed": true
-    },
-    {
-     "type": "pill",
      "text": "Processor",
+     "index": 1,
      "x": 300,
-     "y": 700,
-     "anchor": "@socCpu",
-     "fixed": true
-    },
-    {
-     "type": "pill",
-     "text": "Graphics",
-     "x": 800,
-     "y": 700,
-     "anchor": "@socGpu",
-     "fixed": true
-    },
-    {
-     "type": "pill",
-     "text": "Memory",
-     "x": 780,
-     "y": 1380,
-     "anchor": "@mem2",
-     "fixed": true
-    },
-    {
-     "type": "pill",
-     "text": "One shared pool",
-     "x": 540,
-     "y": 1420,
-     "anchor": "@pool",
-     "fixed": true
-    },
-    {
-     "type": "verdict",
-     "kind": "check",
-     "x": 720,
-     "y": 760,
-     "fixed": true
-    },
-    {
-     "type": "rings",
-     "points": [
-      "@laneStart",
-      "@laneMid",
-      "@laneEnd"
+     "y": 600,
+     "anchor": [
+      535,
+      755
      ],
-     "r": 24
-    },
-    {
-     "type": "pill",
-     "text": "The hallway \u00b7 PCIe",
-     "x": 540,
-     "y": 700,
-     "anchor": "@laneMid",
-     "fixed": true
-    },
-    {
-     "type": "spec",
-     "value": "8",
-     "unit": "GB",
-     "sub": "> the graphics card's own",
-     "x": 110,
-     "y": 1250,
-     "count": false,
      "fixed": true
     }
    ],
    "beats": [
     {
-     "word_index": 19,
-     "word": "one,",
-     "action": "show:0",
-     "frame": 249,
-     "time": 8.284
+     "word_index": 18,
+     "word": "PC:",
+     "action": "cam:540,900,1.08",
+     "frame": 224,
+     "time": 7.45
     },
     {
      "word_index": 19,
      "word": "one,",
-     "action": "focus:5",
+     "action": "cam:520,800,1.4",
      "frame": 249,
      "time": 8.284
     },
@@ -405,58 +233,111 @@
      "time": 8.284
     },
     {
-     "word_index": 19,
-     "word": "one,",
-     "action": "cam:406,1004,1.3",
-     "frame": 249,
-     "time": 8.284
-    },
-    {
      "word_index": 21,
      "word": "processor,",
-     "action": "cam:406,1000,1.42",
+     "action": "show:0",
      "frame": 267,
      "time": 8.91
-    },
+    }
+   ],
+   "refs": [
+    "PC interior and motherboard",
+    "Processor (CPU and cooler)",
+    "Graphics card",
+    "RAM stick (DDR5 module)",
+    "PCIe slot"
+   ],
+   "word": "Inside",
+   "frame": 209,
+   "time": 6.963
+  },
+  {
+   "id": "s4",
+   "type": "studio",
+   "word_index": 23,
+   "camera": "dolly-in",
+   "sfx": "whoosh",
+   "line": "the thinker.",
+   "source": "Drawn from reference photos (refs.md)",
+   "props": {
+    "setup": "desk",
+    "view": [
+     540,
+     980,
+     1
+    ]
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "The thinker",
+     "x": 540,
+     "y": 600,
+     "anchor": [
+      560,
+      980
+     ],
+     "fixed": true
+    }
+   ],
+   "beats": [
     {
      "word_index": 23,
      "word": "thinker.",
-     "action": "set:cpu:0.55:8",
+     "action": "cam:560,1010,1.12",
      "frame": 297,
      "time": 9.884
+    }
+   ],
+   "refs": [
+    "Classroom desk and chalkboard",
+    "Desk lamp",
+    "Processor chip on the desk"
+   ],
+   "word": "thinker.",
+   "frame": 297,
+   "time": 9.884
+  },
+  {
+   "id": "s5",
+   "type": "studio",
+   "word_index": 24,
+   "camera": "dolly-out",
+   "sfx": "whoosh",
+   "line": "Two, the graphics card, with its own small locker.",
+   "source": "Photo: PantheraLeo1359531, CC BY 4.0",
+   "props": {
+    "setup": "pc"
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "Graphics card",
+     "index": 2,
+     "x": 600,
+     "y": 1420,
+     "anchor": [
+      548,
+      1196
+     ],
+     "fixed": true
     },
+    {
+     "type": "spec",
+     "value": "8",
+     "unit": "GB",
+     "sub": "> its own memory: a locker",
+     "x": 110,
+     "y": 560,
+     "count": false,
+     "fixed": true
+    }
+   ],
+   "beats": [
     {
      "word_index": 24,
      "word": "Two,",
-     "action": "hide:0",
-     "frame": 322,
-     "time": 10.719
-    },
-    {
-     "word_index": 24,
-     "word": "Two,",
-     "action": "show:1",
-     "frame": 322,
-     "time": 10.719
-    },
-    {
-     "word_index": 24,
-     "word": "Two,",
-     "action": "focus:6",
-     "frame": 322,
-     "time": 10.719
-    },
-    {
-     "word_index": 24,
-     "word": "Two,",
-     "action": "set:cpu:0:8",
-     "frame": 322,
-     "time": 10.719
-    },
-    {
-     "word_index": 24,
-     "word": "Two,",
-     "action": "cam:630,1130,1.3",
+     "action": "cam:560,1000,1.2",
      "frame": 322,
      "time": 10.719
     },
@@ -468,9 +349,16 @@
      "time": 11.623
     },
     {
+     "word_index": 27,
+     "word": "card,",
+     "action": "show:0",
+     "frame": 349,
+     "time": 11.623
+    },
+    {
      "word_index": 32,
      "word": "locker.",
-     "action": "set:vram:1:8",
+     "action": "set:vram:1:24",
      "sfx": "pop",
      "frame": 386,
      "time": 12.876
@@ -478,107 +366,183 @@
     {
      "word_index": 32,
      "word": "locker.",
-     "action": "show:12",
+     "action": "show:1",
      "frame": 386,
      "time": 12.876
-    },
+    }
+   ],
+   "refs": [
+    "PC interior and motherboard",
+    "Processor (CPU and cooler)",
+    "Graphics card",
+    "RAM stick (DDR5 module)",
+    "PCIe slot",
+    "Locker",
+    "Graphics memory chips (GDDR)"
+   ],
+   "word": "Two,",
+   "frame": 322,
+   "time": 10.719
+  },
+  {
+   "id": "s6",
+   "type": "studio",
+   "word_index": 33,
+   "camera": "pan-right",
+   "sfx": "whoosh",
+   "line": "Three, the RAM,",
+   "source": "Photo: PantheraLeo1359531, CC BY 4.0",
+   "props": {
+    "setup": "pc",
+    "view": [
+     700,
+     900,
+     1.15
+    ]
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "RAM",
+     "index": 3,
+     "x": 560,
+     "y": 1400,
+     "anchor": [
+      808,
+      833
+     ],
+     "fixed": true
+    }
+   ],
+   "beats": [
     {
      "word_index": 33,
      "word": "Three,",
-     "action": "hide:1",
-     "frame": 407,
-     "time": 13.571
-    },
-    {
-     "word_index": 33,
-     "word": "Three,",
-     "action": "hide:12",
-     "frame": 407,
-     "time": 13.571
-    },
-    {
-     "word_index": 33,
-     "word": "Three,",
-     "action": "show:2",
-     "frame": 407,
-     "time": 13.571
-    },
-    {
-     "word_index": 33,
-     "word": "Three,",
-     "action": "focus:2",
-     "frame": 407,
-     "time": 13.571
-    },
-    {
-     "word_index": 33,
-     "word": "Three,",
-     "action": "set:vram:0:8",
-     "frame": 407,
-     "time": 13.571
-    },
-    {
-     "word_index": 33,
-     "word": "Three,",
-     "action": "set:gpu:0:8",
+     "action": "cam:800,850,1.45",
      "frame": 407,
      "time": 13.571
     },
     {
      "word_index": 35,
      "word": "RAM,",
-     "action": "set:ram:0.6:8",
+     "action": "set:ram:1:8",
      "frame": 426,
      "time": 14.197
     },
     {
-     "word_index": 33,
-     "word": "Three,",
-     "action": "cam:600,930,1.3",
-     "frame": 407,
-     "time": 13.571
-    },
+     "word_index": 35,
+     "word": "RAM,",
+     "action": "show:0",
+     "frame": 426,
+     "time": 14.197
+    }
+   ],
+   "refs": [
+    "PC interior and motherboard",
+    "Processor (CPU and cooler)",
+    "Graphics card",
+    "RAM stick (DDR5 module)",
+    "PCIe slot",
+    "Spool (house mascot)"
+   ],
+   "word": "Three,",
+   "frame": 407,
+   "time": 13.571
+  },
+  {
+   "id": "s7",
+   "type": "studio",
+   "word_index": 38,
+   "camera": "dolly-in",
+   "sfx": "whoosh",
+   "line": "the main library.",
+   "source": "Drawn from reference photos (refs.md)",
+   "props": {
+    "setup": "library",
+    "view": [
+     540,
+     960,
+     1
+    ]
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "The main library",
+     "x": 540,
+     "y": 1420,
+     "anchor": null,
+     "fixed": true
+    }
+   ],
+   "beats": [
     {
      "word_index": 38,
      "word": "library.",
-     "action": "set:ram:1:8",
+     "action": "cam:540,960,1.08",
      "frame": 455,
      "time": 15.171
+    }
+   ],
+   "refs": [
+    "Library bookshelves",
+    "RAM stick (DDR5 module)"
+   ],
+   "word": "library.",
+   "frame": 455,
+   "time": 15.171
+  },
+  {
+   "id": "s8",
+   "type": "studio",
+   "word_index": 39,
+   "camera": "dolly-in",
+   "sfx": "whoosh",
+   "line": "To work together ... 64 gigs a second, tops.",
+   "sources": [
+    {
+     "word_index": 39,
+     "source": "NVIDIA CUDA guide"
     },
     {
-     "word_index": 38,
-     "word": "library.",
-     "action": "cam:600,965,1.36",
-     "frame": 455,
-     "time": 15.171
+     "word_index": 49,
+     "source": "PCI-SIG"
+    }
+   ],
+   "props": {
+    "setup": "hallway",
+    "params": {
+     "copy": 0,
+     "travel": 0
+    }
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "The hallway · PCIe",
+     "x": 540,
+     "y": 1400,
+     "anchor": null,
+     "fixed": true
     },
     {
-     "word_index": 40,
-     "word": "work",
-     "action": "hide:2",
-     "frame": 482,
-     "time": 16.076
-    },
+     "type": "spec",
+     "value": "64",
+     "unit": "GB/s",
+     "sub": "> PCIe 5.0 x16, each way, at best",
+     "x": 110,
+     "y": 560,
+     "count": false,
+     "fixed": true
+    }
+   ],
+   "beats": [
     {
-     "word_index": 40,
-     "word": "work",
-     "action": "unfocus",
-     "frame": 482,
-     "time": 16.076
-    },
-    {
-     "word_index": 40,
-     "word": "work",
-     "action": "set:ram:0:10",
-     "frame": 482,
-     "time": 16.076
-    },
-    {
-     "word_index": 40,
-     "word": "work",
-     "action": "cam:520,1060,1.05",
-     "frame": 482,
-     "time": 16.076
+     "word_index": 41,
+     "word": "together,",
+     "action": "set:travel:1:30",
+     "frame": 489,
+     "time": 16.284
     },
     {
      "word_index": 44,
@@ -588,30 +552,30 @@
      "time": 17.432
     },
     {
+     "word_index": 46,
+     "word": "one",
+     "action": "set:travel:3:40",
+     "frame": 549,
+     "time": 18.302
+    },
+    {
      "word_index": 47,
      "word": "narrow",
-     "action": "cam:530,1080,1.4",
+     "action": "set:narrow:1:14",
      "frame": 555,
      "time": 18.51
     },
     {
      "word_index": 47,
      "word": "narrow",
-     "action": "show:10",
+     "action": "show:0",
      "frame": 555,
      "time": 18.51
-    },
-    {
-     "word_index": 48,
-     "word": "hallway.",
-     "action": "show:11",
-     "frame": 566,
-     "time": 18.858
     },
     {
      "word_index": 49,
      "word": "64",
-     "action": "show:3",
+     "action": "show:1",
      "sfx": "pop",
      "frame": 588,
      "time": 19.589
@@ -619,143 +583,293 @@
     {
      "word_index": 49,
      "word": "64",
-     "action": "hide:11",
+     "action": "hide:0",
      "frame": 588,
      "time": 19.589
     },
     {
-     "word_index": 49,
-     "word": "64",
-     "action": "cam:530,980,1.15",
-     "frame": 588,
-     "time": 19.589
+     "word_index": 52,
+     "word": "second,",
+     "action": "set:travel:6:45",
+     "frame": 610,
+     "time": 20.319
     },
     {
      "word_index": 53,
      "word": "tops.",
-     "action": "cam:530,990,1.22",
+     "action": "cam:540,920,1.15",
      "frame": 628,
      "time": 20.945
-    },
+    }
+   ],
+   "refs": [
+    "School hallway",
+    "Locker",
+    "Photocopy stack",
+    "Stopwatch"
+   ],
+   "word": "To",
+   "frame": 479,
+   "time": 15.971
+  },
+  {
+   "id": "s9",
+   "type": "studio",
+   "word_index": 54,
+   "camera": "dolly-in",
+   "sfx": "whoosh",
+   "line": "And every copy burns energy.",
+   "source": "Horowitz, 2014 · Photo: ITEagle Europe, CC BY-SA 4.0",
+   "props": {
+    "setup": "macro",
+    "view": [
+     540,
+     1000,
+     1
+    ]
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "640",
+     "unit": "pJ",
+     "sub": "> fetch 32 bits; a multiply: 3.7",
+     "x": 110,
+     "y": 560,
+     "count": false,
+     "color": "loss",
+     "fixed": true
+    }
+   ],
+   "beats": [
     {
      "word_index": 56,
      "word": "copy",
-     "action": "set:heat:1:10",
+     "action": "set:heat:1:14",
      "frame": 660,
      "time": 21.989
     },
     {
      "word_index": 57,
      "word": "burns",
-     "action": "show:4",
+     "action": "show:0",
      "frame": 674,
      "time": 22.476
     },
     {
-     "word_index": 59,
-     "word": "One",
-     "action": "hide:3",
-     "frame": 708,
-     "time": 23.589
+     "word_index": 58,
+     "word": "energy.",
+     "action": "cam:400,1050,1.3",
+     "frame": 688,
+     "time": 22.928
+    }
+   ],
+   "refs": [
+    "RAM stick (DDR5 module)"
+   ],
+   "word": "And",
+   "frame": 646,
+   "time": 21.536
+  },
+  {
+   "id": "s10",
+   "type": "studio",
+   "word_index": 59,
+   "camera": "dolly-out",
+   "sfx": "whoosh",
+   "line": "One chip packs all three side by side.",
+   "source": "Apple M1 · Arm · Photo: Apple M1 Pro, Henriok, CC0",
+   "props": {
+    "setup": "pkg",
+    "thumbs": true,
+    "params": {
+     "merge": 0,
+     "die": 0
+    }
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "Processor",
+     "x": 320,
+     "y": 600,
+     "anchor": [
+      467,
+      755
+     ],
+     "fixed": true
     },
     {
-     "word_index": 59,
-     "word": "One",
-     "action": "hide:4",
-     "frame": 708,
-     "time": 23.589
+     "type": "pill",
+     "text": "Graphics",
+     "x": 560,
+     "y": 1380,
+     "anchor": [
+      540,
+      921
+     ],
+     "fixed": true
     },
     {
-     "word_index": 59,
-     "word": "One",
-     "action": "hide:10",
-     "frame": 708,
-     "time": 23.589
-    },
-    {
-     "word_index": 59,
-     "word": "One",
-     "action": "cam:529,1050,1.3",
-     "frame": 708,
-     "time": 23.589
-    },
+     "type": "pill",
+     "text": "Memory",
+     "x": 800,
+     "y": 600,
+     "anchor": [
+      848,
+      840
+     ],
+     "fixed": true
+    }
+   ],
+   "beats": [
     {
      "word_index": 61,
      "word": "packs",
-     "action": "set:merge:1:30",
+     "action": "set:merge:1:26",
      "sfx": "whoosh",
      "frame": 724,
      "time": 24.145
     },
     {
-     "word_index": 61,
-     "word": "packs",
-     "action": "set:heat:0:10",
-     "frame": 724,
-     "time": 24.145
+     "word_index": 63,
+     "word": "three",
+     "action": "set:die:1:18",
+     "frame": 741,
+     "time": 24.702
     },
     {
-     "word_index": 61,
-     "word": "packs",
-     "action": "set:pulse:0.4:20",
-     "frame": 724,
-     "time": 24.145
+     "word_index": 63,
+     "word": "three",
+     "action": "cam:540,840,1.15",
+     "frame": 741,
+     "time": 24.702
     },
     {
      "word_index": 64,
      "word": "side",
-     "action": "show:5",
+     "action": "set:hiCpu:1:6",
+     "frame": 752,
+     "time": 25.05
+    },
+    {
+     "word_index": 64,
+     "word": "side",
+     "action": "show:0",
      "frame": 752,
      "time": 25.05
     },
     {
      "word_index": 65,
      "word": "by",
-     "action": "show:6",
+     "action": "set:hiGpu:1:6",
+     "frame": 761,
+     "time": 25.363
+    },
+    {
+     "word_index": 65,
+     "word": "by",
+     "action": "show:1",
      "frame": 761,
      "time": 25.363
     },
     {
      "word_index": 66,
      "word": "side.",
-     "action": "show:7",
+     "action": "set:hiMem:1:6",
      "frame": 769,
      "time": 25.641
     },
     {
+     "word_index": 66,
+     "word": "side.",
+     "action": "show:2",
+     "frame": 769,
+     "time": 25.641
+    }
+   ],
+   "refs": [
+    "Apple M-series package",
+    "Die (core blocks)",
+    "BGA solder balls",
+    "PC interior and motherboard",
+    "Processor chip on the desk"
+   ],
+   "word": "One",
+   "frame": 708,
+   "time": 23.589
+  },
+  {
+   "id": "s11",
+   "type": "studio",
+   "word_index": 67,
+   "camera": "dolly-in",
+   "sfx": "whoosh",
+   "line": "One shared library. Both read the same page, no copies.",
+   "source": "Apple M1 release",
+   "props": {
+    "setup": "table",
+    "params": {
+     "read": 0,
+     "gone": 0
+    }
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "One shared memory",
+     "x": 540,
+     "y": 640,
+     "anchor": [
+      540,
+      1150
+     ],
+     "fixed": true
+    },
+    {
+     "type": "pill",
+     "text": "Processor",
+     "x": 250,
+     "y": 760,
+     "anchor": [
+      270,
+      1010
+     ],
+     "fixed": true
+    },
+    {
+     "type": "pill",
+     "text": "Graphics",
+     "x": 830,
+     "y": 760,
+     "anchor": [
+      810,
+      1010
+     ],
+     "fixed": true
+    },
+    {
+     "type": "verdict",
+     "kind": "check",
+     "x": 540,
+     "y": 960,
+     "fixed": true
+    }
+   ],
+   "beats": [
+    {
      "word_index": 68,
      "word": "shared",
-     "action": "set:shared:1:10",
+     "action": "show:0",
      "frame": 791,
      "time": 26.371
     },
     {
-     "word_index": 68,
-     "word": "shared",
-     "action": "hide:5",
-     "frame": 791,
-     "time": 26.371
-    },
-    {
-     "word_index": 68,
-     "word": "shared",
-     "action": "hide:6",
-     "frame": 791,
-     "time": 26.371
-    },
-    {
-     "word_index": 68,
-     "word": "shared",
-     "action": "hide:7",
-     "frame": 791,
-     "time": 26.371
-    },
-    {
-     "word_index": 69,
-     "word": "library.",
-     "action": "show:8",
-     "frame": 802,
-     "time": 26.719
+     "word_index": 70,
+     "word": "Both",
+     "action": "hide:0",
+     "frame": 824,
+     "time": 27.45
     },
     {
      "word_index": 70,
@@ -767,14 +881,21 @@
     {
      "word_index": 70,
      "word": "Both",
-     "action": "cam:529,1010,1.55",
+     "action": "show:1",
+     "frame": 824,
+     "time": 27.45
+    },
+    {
+     "word_index": 70,
+     "word": "Both",
+     "action": "show:2",
      "frame": 824,
      "time": 27.45
     },
     {
      "word_index": 73,
      "word": "same",
-     "action": "show:9",
+     "action": "show:3",
      "sfx": "pop",
      "frame": 840,
      "time": 28.006
@@ -782,133 +903,107 @@
     {
      "word_index": 75,
      "word": "no",
-     "action": "hide:8",
+     "action": "set:gone:1:16",
      "frame": 862,
      "time": 28.736
+    },
+    {
+     "word_index": 76,
+     "word": "copies.",
+     "action": "cam:540,1080,1.12",
+     "frame": 868,
+     "time": 28.945
     }
    ],
-   "frame": 209,
-   "time": 6.963
+   "refs": [
+    "Library reading table and banker's lamps",
+    "Library bookshelves",
+    "Open book",
+    "Photocopy stack"
+   ],
+   "word": "One",
+   "frame": 784,
+   "time": 26.128
   },
   {
-   "id": "s4",
-   "type": "exploded",
-   "word_index": 78,
-   "camera": "dolly-out",
-   "sfx": "whoosh",
+   "id": "s12",
+   "type": "studio",
+   "word_index": 77,
    "key": true,
+   "camera": "punch",
+   "sfx": "whoosh",
    "line": "The catch: that graphics locker is still faster.",
-   "source": "NVIDIA RTX 5060 Laptop \u00b7 Apple M5",
+   "source": "NVIDIA RTX 5060 Laptop specs · Apple M5 specs",
    "props": {
-    "subject": {
-     "art": "pc-board",
-     "x": 510,
-     "y": 1060,
-     "scale": 0.86
-    },
-    "parts": [
+    "setup": "race",
+    "mode": "bars",
+    "laptops": [
      {
-      "layer": "shadow",
-      "z": 0
+      "kind": "mac",
+      "x": 280,
+      "y": 1120,
+      "scale": 0.44,
+      "label": "16 GB",
+      "finish": 44,
+      "win": false,
+      "chip": "Apple M5",
+      "chipSub": "one chip · 16 GB shared",
+      "chipLogo": "apple",
+      "chipColor": "#F5B942",
+      "value": 153,
+      "max": 400,
+      "screenSub": "Apple M5 · shared memory",
+      "barLabel": "shared pool"
      },
      {
-      "layer": "board",
-      "z": 1
-     },
-     {
-      "layer": "ram",
-      "z": 2
-     },
-     {
-      "layer": "lane",
-      "z": 3
-     },
-     {
-      "layer": "soc",
-      "z": 4
-     },
-     {
-      "layer": "cpu",
-      "z": 5
-     },
-     {
-      "layer": "gpu",
-      "z": 6
-     },
-     {
-      "layer": "copies",
-      "z": 7
+      "kind": "pc",
+      "x": 795,
+      "y": 1110,
+      "scale": 0.44,
+      "label": "32 GB",
+      "finish": 123,
+      "win": true,
+      "chip": "RTX 5060 Laptop",
+      "chipSub": "graphics card · own 8 GB",
+      "chipLogo": "nvidia",
+      "chipColor": "#A78BFA",
+      "value": 384,
+      "max": 400,
+      "screenSub": "RTX 5060 Laptop · own memory",
+      "barLabel": "own locker"
      }
-    ],
-    "params": {
-     "vram": 0
-    }
+    ]
    },
-   "overlays": [
-    {
-     "type": "spec",
-     "value": "384",
-     "unit": "GB/s",
-     "sub": "> the card's own memory",
-     "x": 560,
-     "y": 560,
-     "count": false,
-     "fixed": true
-    },
-    {
-     "type": "spec",
-     "value": "153",
-     "unit": "GB/s",
-     "sub": "> one-chip shared pool",
-     "x": 110,
-     "y": 560,
-     "count": false,
-     "color": "text",
-     "fixed": true
-    }
-   ],
    "beats": [
     {
      "word_index": 80,
      "word": "graphics",
-     "action": "focus:6",
+     "action": "cam:540,940,1.06",
      "frame": 916,
      "time": 30.545
     },
     {
-     "word_index": 81,
-     "word": "locker",
-     "action": "set:vram:1:8",
-     "frame": 929,
-     "time": 30.963
-    },
-    {
-     "word_index": 81,
-     "word": "locker",
-     "action": "show:0",
-     "frame": 929,
-     "time": 30.963
-    },
-    {
      "word_index": 83,
      "word": "still",
-     "action": "show:1",
+     "action": "cam:560,960,1.0",
      "frame": 944,
      "time": 31.45
-    },
-    {
-     "word_index": 84,
-     "word": "faster.",
-     "action": "cam:585,985,1.15",
-     "frame": 954,
-     "time": 31.797
     }
    ],
-   "frame": 897,
-   "time": 29.884
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Gaming laptop (RTX 5060 Laptop)",
+    "Laptop screen app UI",
+    "Chip badge tile",
+    "Apple logo",
+    "NVIDIA logo"
+   ],
+   "word": "The",
+   "frame": 889,
+   "time": 29.641
   },
   {
-   "id": "s5",
+   "id": "s13",
    "type": "unspool",
    "word_index": 85,
    "camera": "slide-up",
@@ -923,14 +1018,14 @@
      "w": 400,
      "h": 820,
      "app": "Unspool",
-     "subtitle": "Computer science \u00b7 Ch. 3",
+     "subtitle": "Computer science · Ch. 3",
      "notes": [
       "SoC = one chip",
       "GPU: own 8 GB",
       "PCIe 5.0 x16: 64 GB/s"
      ],
      "reel": {
-      "label": "REEL \u00b7 0:38",
+      "label": "REEL · 0:38",
       "caption": "One chip, no copies",
       "bars": [
        {
@@ -947,7 +1042,7 @@
        }
       ]
      },
-     "quizLabel": "QUIZ \u00b7 1 OF 5",
+     "quizLabel": "QUIZ · 1 OF 5",
      "quiz": {
       "lines": [
        "Why can a one-chip",
@@ -997,59 +1092,84 @@
      "word_index": 92,
      "word": "quizzes.",
      "action": "ui:4",
-     "after": 1.0,
+     "after": 1,
      "frame": 1095,
      "time": 34.823
     }
+   ],
+   "word": "Unspool",
+   "refs": [
+    "Phone (Unspool CTA)",
+    "Spool (house mascot)"
    ],
    "frame": 975,
    "time": 32.493
   },
   {
-   "id": "s6",
-   "type": "race",
+   "id": "s14",
+   "type": "studio",
    "word_index": 93,
    "camera": "dolly-out",
    "sfx": "whoosh",
    "line": "So, back to that PC...",
-   "source": "PCI-SIG \u00b7 NVIDIA RTX 5060 Laptop \u00b7 Apple M5",
+   "source": "Not a benchmark · MacBook photo: Oops4321, CC BY-SA 4.0",
    "props": {
+    "setup": "race",
+    "mode": "idle",
     "laptops": [
      {
+      "kind": "mac",
+      "x": 280,
+      "y": 1120,
+      "scale": 0.44,
       "label": "16 GB",
-      "w": 360,
-      "x": 268,
-      "y": 830,
       "finish": 44,
-      "win": true
+      "win": true,
+      "chip": "Apple M5",
+      "chipSub": "one chip · 16 GB shared",
+      "chipLogo": "apple",
+      "chipColor": "#F5B942"
      },
      {
+      "kind": "pc",
+      "x": 795,
+      "y": 1110,
+      "scale": 0.44,
       "label": "32 GB",
-      "w": 440,
-      "x": 762,
-      "y": 815,
       "finish": 123,
-      "win": false
+      "win": false,
+      "chip": "RTX 5060 Laptop",
+      "chipSub": "graphics card · own 8 GB",
+      "chipLogo": "nvidia",
+      "chipColor": "#A78BFA"
      }
-    ],
-    "idle": true
+    ]
    },
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Gaming laptop (RTX 5060 Laptop)",
+    "Laptop screen app UI",
+    "Chip badge tile",
+    "Apple logo",
+    "NVIDIA logo"
+   ],
    "beats": [
     {
      "word_index": 94,
      "word": "back",
-     "action": "mark",
+     "action": "cam:600,930,1.06",
      "frame": 1135,
      "time": 37.841
     },
     {
      "word_index": 97,
      "word": "PC...",
-     "action": "mark",
+     "action": "cam:540,960,1.0",
      "frame": 1148,
      "time": 38.258
     }
    ],
+   "word": "So,",
    "frame": 1123,
    "time": 37.423
   }
@@ -1060,7 +1180,7 @@
    "word": "Why",
    "pose": "off",
    "frame": 0,
-   "time": 0.0
+   "time": 0
   },
   {
    "word_index": 9,
@@ -1077,11 +1197,25 @@
    "time": 5.154
   },
   {
+   "word_index": 16,
+   "word": "Inside",
+   "pose": "point",
+   "frame": 209,
+   "time": 6.963
+  },
+  {
    "word_index": 19,
    "word": "one,",
    "pose": "count-1",
    "frame": 249,
    "time": 8.284
+  },
+  {
+   "word_index": 23,
+   "word": "thinker.",
+   "pose": "think",
+   "frame": 297,
+   "time": 9.884
   },
   {
    "word_index": 24,
@@ -1091,6 +1225,13 @@
    "time": 10.719
   },
   {
+   "word_index": 32,
+   "word": "locker.",
+   "pose": "point-up",
+   "frame": 386,
+   "time": 12.876
+  },
+  {
    "word_index": 33,
    "word": "Three,",
    "pose": "count-3",
@@ -1098,9 +1239,25 @@
    "time": 13.571
   },
   {
+   "word_index": 35,
+   "word": "RAM,",
+   "pose": "hold",
+   "prop": "ram",
+   "frame": 426,
+   "time": 14.197
+  },
+  {
+   "word_index": 39,
+   "word": "To",
+   "pose": "point",
+   "frame": 479,
+   "time": 15.971
+  },
+  {
    "word_index": 44,
    "word": "photocopied",
-   "pose": "point",
+   "pose": "hold",
+   "prop": "papers",
    "frame": 523,
    "time": 17.432
   },
@@ -1112,11 +1269,12 @@
    "time": 18.51
   },
   {
-   "word_index": 49,
-   "word": "64",
-   "pose": "point-up",
-   "frame": 588,
-   "time": 19.589
+   "word_index": 52,
+   "word": "second,",
+   "pose": "hold",
+   "prop": "stopwatch",
+   "frame": 610,
+   "time": 20.319
   },
   {
    "word_index": 58,
@@ -1133,11 +1291,19 @@
    "time": 24.145
   },
   {
-   "word_index": 66,
-   "word": "side.",
+   "word_index": 64,
+   "word": "side",
+   "pose": "hold",
+   "prop": "chip",
+   "frame": 752,
+   "time": 25.05
+  },
+  {
+   "word_index": 68,
+   "word": "shared",
    "pose": "thumbs-up",
-   "frame": 769,
-   "time": 25.641
+   "frame": 791,
+   "time": 26.371
   },
   {
    "word_index": 70,
@@ -1181,5 +1347,6 @@
    "frame": 1148,
    "time": 38.258
   }
- ]
+ ],
+ "duration_frames": 1173
 }
