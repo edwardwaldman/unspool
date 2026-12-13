@@ -120,7 +120,7 @@
    "start": 2.6,
    "end": 2.94,
    "type": "word",
-   "logprob": -0.07
+   "logprob": -0.08
   },
   {
    "text": " ",
@@ -239,14 +239,14 @@
    "start": 5.06,
    "end": 5.24,
    "type": "spacing",
-   "logprob": -0.18
+   "logprob": -0.06
   },
   {
    "text": "or",
    "start": 5.24,
    "end": 5.44,
    "type": "word",
-   "logprob": -0.18
+   "logprob": -0.06
   },
   {
    "text": " ",
@@ -323,14 +323,14 @@
    "start": 7.24,
    "end": 7.34,
    "type": "spacing",
-   "logprob": 0.0
+   "logprob": -0.01
   },
   {
    "text": "turns",
    "start": 7.34,
    "end": 7.54,
    "type": "word",
-   "logprob": 0.0
+   "logprob": -0.01
   },
   {
    "text": " ",
@@ -403,7 +403,7 @@
    "logprob": 0.0
   }
  ],
- "transcription_id": "uMxufYcvXz4cLZdITiJE",
+ "transcription_id": "9hpV1sORdzZ55LOCjdpf",
  "audio_duration_secs": 9.6,
  "says_snap_line": true
 }
