@@ -4,6 +4,13 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md, style-default.json, scenes README (owner reference #3 (heart picture), 2026-12-13)
+- From owner reference #3 (heart picture), 2026-12-13: the heart example drew the heart as "flat blobs/pills"; the owner sent a painted anatomical heart as the target look. Style and anatomy reference only: the picture is an unlicensed stock preview, so nothing was traced or copied and it is not in the repo.
+  - visuals.md: new "Subject art" section: real subjects are drawn as original layered illustrations in code with named parts and anchor points (painted look: gradients, inner shadow, specular, rim light, fibre texture, drop shadow; correct orientation), a matching section view for "going inside", the subject fills the middle of the frame, and owner reference images inform style only, never copied or committed. The "stylised anatomy" and "no photoreal, no traced art" lines now allow painted original illustrations.
+  - style-default.json: `camera.overlayExit` (8 frames): a shot's labels and callouts finish fading before a camera move starts. The QA of the heart example showed a faint ghost of "5-6 L/min" riding into the mistake shot.
+  - scenes README: subject art (`props.subject`, `layer` parts with `move`, `cover` + `inside`, `burstOnly`, `@name` references resolved by `pipeline/lib/subjects.mjs`).
+  - Also from that QA: the heart was too small with empty space down to Spool; subject art is now placed to fill y ~600-1420.
+
 ## 2026-12-13 - hook.md, visuals.md, timing.md, style-default.json (owner reference #2, 2026-12-12: second example)
 - From building the second reference-#2 example, "how your heart pumps blood" (owner reference #2, 2026-12-12: exploded hook, count + order promise, numbered walkthrough, flow arrows, spec callouts, ring markers, camera through the object, classic-mistake twist).
   - hook.md: the exploded hook labels only the parts the count names; extra pieces burst unlabelled or get ring markers on the word that names them ("four doors" -> four rings). When the count is the very first word, the index tags land on the order word. A recognisable object opens with `preroll` 2 and a ghost silhouette so frame 0 still reads as the whole thing. Added the heart hook as a built example.

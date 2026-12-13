@@ -62,7 +62,7 @@ Two label styles, both allowed in one video:
 - When the script describes something travelling (blood, air, a signal, money), show it travelling: a `flow` overlay along the real path, revealed on the words that describe that leg, with glowing dots streaming along it and an arrowhead at the front. Earlier legs keep running, so by the end the whole circuit is visible.
 - Colour by state only when the state is the point: blue (`flow.poor`) for oxygen-poor blood, red-gold (`flow.rich`) for oxygen-rich. Otherwise use the accent blue.
 - Paths stay clear of labels and callouts (route them round, or move the pill) and never cross the caption band.
-- Organs and anatomy stay stylised: simple 2.5D shapes in the house palette, no gore, no photos, no realistic tissue.
+- Organs and anatomy: either simple 2.5D shapes in the house palette or a painted original illustration (see "Subject art"); never gore, never photos.
 
 ## Right / wrong verdicts and ring markers
 
@@ -85,7 +85,15 @@ Two label styles, both allowed in one video:
 - Illustrations are "magnified diagrams" built from simple shapes: circles, rounded rectangles, lines, arcs. Thin strokes (3 to 6 px), soft glow on the accent element only.
 - Leader-line labels: a thin white line from a point on the illustration to a small-caps label with wide tracking ("FORGOTTEN", "1 HOUR"), with a small dot at the anchor. The label stays inside the 80 px side margins and out of the Instagram column (the renderer clamps it), and the line never crosses the label or its sub-line.
 - Palette: electric blue (#3B82F6) for structure and selection, warm gold (#F5B942) for energy, numbers and highlights, white for text, muted slate for secondary elements, a soft red (#F87171) only for loss / wrong, green (#4ADE80) only for the "right" check.
-- 2.5D objects (exploded views): layered flat shapes with a darker extruded side, a light top edge and a soft contact shadow. No photoreal rendering, no traced art.
+- 2.5D objects (exploded views): layered flat shapes with a darker extruded side, a light top edge and a soft contact shadow, or a painted subject illustration (below). No photos, no traced art.
+
+## Subject art (real things drawn as layered illustrations)
+
+- A real subject that the video takes apart (an organ, an engine, a flower) is drawn as an **original layered illustration in code**, not as generic blobs or pills: separate named parts (each chamber, vessel, valve) that can move, light up and carry labels, and named anchor points (valves, openings, "left" / "right", flow waypoints) that overlays and flow paths snap to. Recipe and API: `remotion/scenes/README.md`, "Subject art".
+- Painted look: deep, saturated base colours with a radial gradient per part, a soft inner shadow at the edges, a specular highlight top-left (light from the top-left), a thin rim light on the outer edge, fine fibrous texture where the material has grain, a soft drop shadow under the whole subject. Anatomically correct orientation and proportions (for anatomy: anterior view, the subject's right on the viewer's left); simplified, never gory.
+- When the video goes inside the subject, give it a matching section view (same canvas and anchors) and cross-fade into it with a slight scale (`inside`), so the cut-open object is visibly the same object.
+- The subject fills the middle of the frame (roughly y 560 to 1440, inside the side margins, clear of the IG column and Spool's box); labels and callouts sit beside it, not on the busiest parts.
+- **Owner reference images inform style and anatomy only.** Never copy, trace, crop or derive from them, never put them in a video, and never commit them to the repo (stock previews are unlicensed). Draw from scratch.
 
 ## Motion vocabulary
 
