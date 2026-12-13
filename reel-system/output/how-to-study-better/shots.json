@@ -629,7 +629,6 @@
           "word_index": 58,
           "word": "quizzes.",
           "action": "ui:phone:3",
-          "sfx": "click",
           "frame": 716,
           "time": 23.861
         },
@@ -637,37 +636,46 @@
           "word_index": 58,
           "word": "quizzes.",
           "action": "ui:phone:4",
-          "at": 0.6,
-          "frame": 728,
+          "after": 0.45,
+          "sfx": "click",
+          "frame": 750,
+          "time": 23.861
+        },
+        {
+          "word_index": 58,
+          "word": "quizzes.",
+          "action": "cam:1000,1940,1.34",
+          "after": 1,
+          "frame": 767,
           "time": 23.861
         },
         {
           "word_index": 59,
           "word": "So",
           "action": "focus:hl",
-          "frame": 741,
-          "time": 24.696
+          "frame": 795,
+          "time": 26.496
         },
         {
           "word_index": 59,
           "word": "So",
           "action": "cam:700,900,1.45",
-          "frame": 741,
-          "time": 24.696
+          "frame": 795,
+          "time": 26.496
         },
         {
           "word_index": 62,
           "word": "grab",
           "action": "lower:hl",
-          "frame": 761,
-          "time": 25.357
+          "frame": 815,
+          "time": 27.157
         },
         {
           "word_index": 64,
           "word": "highlighter...",
           "action": "ring:hl",
-          "frame": 770,
-          "time": 25.67
+          "frame": 824,
+          "time": 27.47
         }
       ],
       "frame": 648,
@@ -761,5 +769,5 @@
     }
   ],
   "fps": 30,
-  "duration_frames": 800
+  "duration_frames": 854
 }

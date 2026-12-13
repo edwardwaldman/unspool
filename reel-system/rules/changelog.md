@@ -4,6 +4,12 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - timing.md, visuals.md, timeline (owner feedback on the 26.7 s remake of how-to-study-better)
+- Owner: "Make the unspooo thing a bit linger" (the Unspool part should stay on screen longer).
+  - timing.md rule 13 and visuals.md "The brand shot lingers": hold 1.5-2 s after the CTA sentence so the product plays out and can be read; made by inserting silence between sentences in voice.mp3 (no new take), words after the cut shifted, beats placed inside the hold with the new `"after"` field (seconds after the word ends; pipeline/lib/timeline.mjs, remotion/Reel.tsx, timing check).
+  - how-to-study-better: 1.8 s inserted after "quizzes." (voice-meta.json `edits`); the quiz answer is tapped 0.45 s into the hold with a soft click and the camera eases in to read the card; total 28.47 s.
+- Also from the remake's refs: when an open-licence search comes back thin for a screen subject (app screenshots are rare there), read UI pattern pages and platform layout guides on the web (read only, cited in refs.md) - visuals.md "Always look it up, a lot".
+
 ## 2026-12-13 - visuals.md, qa.md, script.md, timing check, refs stage, make-reel (owner feedback on the how-to-study-better draft)
 - Owner, after watching the draft: "Make the unspool main point be notes into reels then quizzes also make the reel shorter but this is really good !!! Make sure to always do a lot of internet reference for reels".
   - Standing rule, visuals.md "Always look it up, a lot": every object, screen and chart type a video shows is a refs subject (usually 4-8 subjects, 5-8 searches each, up to 12 images per subject from Openverse and Wikimedia Commons); refs.md says how the references changed the art. qa.md 2b: "Enough references" check. refs stage defaults raised (12 per subject, 5 default searches per named subject, Claude plans 3-8 subjects incl. screens and charts with 5-8 searches). make-reel refuses the shots stage until refs.md is filled in for every subject (`--no-refs` to skip for a video that draws nothing real).

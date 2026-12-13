@@ -9,10 +9,12 @@ import { SCENES } from "./scenes";
 import { prog, easeOut, ease } from "./lib/anim";
 
 // Frame a shot/beat lands on: always computed from words.json (never trusted from shots.json).
-// `at` (0..1): a beat on a long word's later syllable (pipeline/lib/timeline.mjs wordFrame).
-export const wordFrame = (words: ReelProps["words"], i: number, fps: number, at = 0) => {
+// `at` (0..1): a beat on a long word's later syllable; `after` (s): a beat in a held pause after the word ends
+// (pipeline/lib/timeline.mjs wordFrame).
+export const wordFrame = (words: ReelProps["words"], i: number, fps: number, at = 0, after?: number) => {
   const w = words[Math.max(0, Math.min(words.length - 1, i))];
   if (!w) return 0;
+  if (after != null) return Math.max(0, Math.round((w.end + after) * fps));
   return Math.max(0, Math.round((w.start + (at ? Math.min(1, Math.max(0, at)) * (w.end - w.start) : 0)) * fps));
 };
 
@@ -122,7 +124,7 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
     // the first shot and camera-move shots start their own clock early, so they are already in motion when seen
     const preroll = i === 0 ? (s as any).preroll ?? 8 : cont ? LEAD : 0;
     const f = frame - start + preroll;
-    const beats = (s.beats || []).map((b) => wordFrame(words, b.word_index, fps, (b as any).at) - start + preroll);
+    const beats = (s.beats || []).map((b) => wordFrame(words, b.word_index, fps, (b as any).at, (b as any).after) - start + preroll);
     const w = world[i];
     let tx = w.x - cam.x, ty = w.y - cam.y, sc = 1, opacity = 1, blur = 0;
     const dz = w.z - cam.z;

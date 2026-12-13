@@ -18,7 +18,7 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
   const subjectProblems = resolveSubjects(file); // subject-art parts and "@name" points, as the renderer gets them
   const add = (level, check, detail = "") => R.push({ level, check, detail });
   if (subjectProblems.length) add("FAIL", "subject art resolves", subjectProblems.join("; "));
-  const wf = (i, at) => wordFrame(words, i, FPS, at);
+  const wf = (i, at, after) => wordFrame(words, i, FPS, at, after);
 
   // 1. word identity + 2. frame within 2 of the word
   let idOk = true, frameOk = true, maxOff = 0;
@@ -28,7 +28,7 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
       add("FAIL", "word match", `${where}: shots.json says "${o.word}", words[${o.word_index}] is "${words[o.word_index].word}"`); idOk = false;
     }
     if (o.frame === undefined) { add("WARN", "frame filled", `${where}: no frame field (renderer uses the word anyway)`); return; }
-    const exp = expFrame ?? wf(o.word_index, o.at);
+    const exp = expFrame ?? wf(o.word_index, o.at, o.after);
     const off = Math.abs(o.frame - exp);
     maxOff = Math.max(maxOff, off);
     if (off > 2) { add("FAIL", "beat on its word (+/-2 frames)", `${where}: frame ${o.frame}, word "${words[o.word_index].word}" starts at frame ${exp} (${off} frames off)`); frameOk = false; }

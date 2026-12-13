@@ -14,6 +14,15 @@
   "take_wps": 2.14,
   "stretch": 1.15,
   "final_wps": 2.46,
-  "duration_s": 26.41,
-  "made_at": "2026-12-13T02:14:35.044Z"
+  "duration_s": 28.21,
+  "made_at": "2026-12-13T02:14:35.044Z",
+  "edits": [
+    {
+      "what": "held pause",
+      "after_word": "quizzes.",
+      "at_s": 24.42,
+      "inserted_s": 1.8,
+      "why": "owner feedback 2026-12-13: let the Unspool notes -> reel -> quiz shot linger; silence inserted between sentences, no new take"
+    }
+  ]
 }

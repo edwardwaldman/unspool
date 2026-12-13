@@ -18,6 +18,8 @@ Picture is cut to the voice, never the other way round. All timing comes from `w
 
 12. **A chalk stroke draws on its word** (sketch mode). A part starts drawing on the word that introduces it; a bar grows and its number counts up on the number word; a grid starts filling on its number; a ring, cross or note lands on the word that judges ("wins", "feels", "doesn't"). A finished part moves to the header strip on the word that starts the next idea, never in the middle of one. The mode switch lands on the first word of the explanation. A beat may use `"at"` (0-1 through the word) to land on a later syllable of a long word; the timing check uses the same frame.
 
+13. **The brand shot holds long enough to read the product** (owner, 2026-12-13: "Make the unspooo thing a bit linger"). The Unspool/CTA shot is never a flash: after the CTA sentence, hold 1.5-2 s before the next line so the product on screen plays out (notes -> reel -> quiz, an answer tapped) and the last state can be read. Make the hold by inserting silence between sentences in voice.mp3 (never a new take), shift words.json after the cut, and put the beats inside the hold with `"after"` (seconds after the word ends; `"at"` is ignored when `after` is set). The music bed and a soft sfx carry the pause; record the edit in voice-meta.json `edits`. The timing check and renderer use the same frame.
+
 ## How to place beats
 
 - One shot per spoken line is a good default; each shot then gets 1 to 3 in-shot beats on the key words of that line.
