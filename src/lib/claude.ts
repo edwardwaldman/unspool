@@ -792,9 +792,9 @@ function shortReelGuide(guide: string) {
     .replace("5–8 BODY beats", "exactly 2 BODY beats, never more (only the strongest: every one teaches a concrete thing)")
     .replace("A thin section gets fewer (3 at least)", "A thin section still gets 2")
     .replace("one multiple-choice question (3 options, at most 4)", "one multiple-choice question (exactly 3 options)")
-    .replace("(about 14 words at most: the case and the ask in one sentence)", "(about 7 words at most: the case and the ask in one sentence)")
-    .replace("each option is plain text of at most 8 words", "each option is plain text of at most 4 words")
-    .replace("then one short sentence why", "then at most 6 more words why (shown on screen, not read out)")
+    .replace("(about 14 words at most: the case and the ask in one sentence)", "(at most 6 words: a short, direct ask, no set-up clause)")
+    .replace("each option is plain text of at most 8 words", "each option is plain text of 1–3 words")
+    .replace("then one short sentence why", "then at most 5 more words why (shown on screen, not read out)")
     .replace("At most 20 words, only what the document and the plan say", "At most 4 words, only what the document and the plan say");
 }
 
