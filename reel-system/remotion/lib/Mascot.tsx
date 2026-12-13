@@ -13,6 +13,8 @@ export const POSES = [
   "idle", "point", "point-left", "point-right", "point-up",
   "count-1", "count-2", "count-3", "count-4", "count-5",
   "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave", "yawn",
+  // "off": Spool sinks out of frame (and stays off until the next cue), e.g. for a hook with one thing to read
+  "off",
 ] as const;
 export type Pose = (typeof POSES)[number];
 export type MascotCue = { word_index: number; word?: string; frame?: number; pose: string; side?: "left" | "right"; hold?: number };
@@ -179,6 +181,7 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
     if (i < 0) return track.length && frames[0] <= 0 ? track[0].pose : "idle";
     const c = track[i];
     const next = i + 1 < track.length ? frames[i + 1] : 1e9;
+    if (c.pose === "off") return "off"; // off stays off until the next cue
     const holdF = Math.round((c.hold ?? 1.8) * fps);
     if (next - frames[i] > holdF + 24 && frame >= frames[i] + holdF) return "idle";
     return c.pose;
@@ -198,14 +201,16 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
     else if (k > 0) {
       // previous cue may itself have relaxed to idle before this one
       const pk = k - 1, phold = Math.round((track[pk].hold ?? 1.8) * fps);
-      if (frames[k] - frames[pk] > phold + 24) prevPose = "idle";
+      if (frames[k] - frames[pk] > phold + 24 && track[pk].pose !== "off") prevPose = "idle";
     }
   }
   const sp = spring({ frame: frame - segStart, fps, config: { damping: 11, stiffness: 210, mass: 0.55 } });
   const t = frame;
   // "point" means "toward the stage": right when Spool sits on the left, left when it sits on the right
   const sideNow = sideOf(k), sidePrev = sideOf(k - 1);
-  const resolve = (p: string, sd: string) => (p === "point" ? (sd === "left" ? "point-right" : "point-left") : p);
+  const resolve = (p: string, sd: string) => (p === "point" ? (sd === "left" ? "point-right" : "point-left") : p === "off" ? "idle" : p);
+  // "off": sink below the frame edge; coming back is a spring up
+  const offAmt = cur === "off" && prevPose === "off" ? 1 : cur === "off" ? clamp(sp) : prevPose === "off" ? 1 - clamp(sp) : 0;
   const A = poseDef(resolve(prevPose, sidePrev), t), B = poseDef(resolve(cur, sideNow), t);
   const L = lerpHand(A.L, B.L, sp), R = lerpHand(A.R, B.R, sp);
   const look: [number, number] = [lerp(A.look[0], B.look[0], clamp(sp)), lerp(A.look[1], B.look[1], clamp(sp))];
@@ -233,12 +238,12 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
   const box = boxL;
   const scale = box.w / VB_W;
   // enter/exit (hidden shots)
-  const vis = hidden ? 0 : 1;
+  const vis = hidden ? 0 : 1 - offAmt;
   // thread tail sway
   const sw = Math.sin(frame / 11) * 5, sw2 = Math.cos(frame / 13) * 4;
   return (
     <div style={{ position: "absolute", left: x, top: box.y + hop, width: box.w, height: box.h, opacity: vis,
-      transform: `translateY(${bob}px)`, pointerEvents: "none" }}>
+      transform: `translateY(${bob + offAmt * 420}px)`, pointerEvents: "none" }}>
       <svg width={box.w} height={box.h} viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ overflow: "visible", filter: "drop-shadow(0 0 16px rgba(59,130,246,0.30))" }}>
         <defs>
           <linearGradient id="spool-thread" x1="0" x2="1" y1="0" y2="0">

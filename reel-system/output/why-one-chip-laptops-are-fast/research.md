@@ -31,6 +31,12 @@ subjects: motherboard; graphics card; RAM stick; processor chip; system on a chi
 - CUDA guide (section 3): device memory bandwidth "much higher" than the host link: once data is in the card's own memory, the card is fast.
 - No benchmark scores are used anywhere in the video: only spec-sheet figures above.
 
+## 6. The hook race (illustration, computed from the sources above)
+Task: the graphics side needs 8 GB of data (the size of the PC card's own memory) that sits in main memory.
+- PC laptop (32 GB RAM, graphics card with its own 8 GB at 384 GB/s [NVIDIA spec table]): copy it over PCIe 5.0 x16 at 64 GB/s at best [PCI-SIG FAQ; the copy is the costly step, NVIDIA CUDA Best Practices 10.1], then read it from the card's memory: 8/64 + 8/384 = 0.125 + 0.021 = 0.146 s.
+- One-chip laptop (16 GB shared pool at 153 GB/s [Apple M5 release, MacBook Pro (M5) tech specs]): read it in place, no copy [Apple M1 release: "access the same data without copying it"]: 8/153 = 0.052 s.
+- Ratio 2.8x, so in the race the PC is at 36% when the one-chip laptop reaches 100%. Best case for the PC (full PCIe 5.0 x16, no driver overhead); real laptop links are often narrower, which would widen the gap. It is an illustration of the copy-vs-shared point, not a benchmark, and is labelled "Illustration" in the video. The caveat line keeps the other side honest: once the data is on the card, its own memory is faster.
+
 ## Facts used in the video (and where)
 | Claim | Source |
 |---|---|
@@ -41,3 +47,4 @@ subjects: motherboard; graphics card; RAM stick; processor chip; system on a chi
 | Moving data costs energy, far more than arithmetic | Horowitz 2014; CS231n table; Arm glossary |
 | One chip: CPU, graphics side by side; memory in the same package; same data, no copy | Apple M1 release; Arm glossary |
 | Caveat: the card's own memory is faster (384 vs 153 GB/s) | NVIDIA spec; Apple spec |
+| Hook race: the 16 GB one-chip laptop finishes an 8 GB graphics read 2.8x sooner than the 32 GB PC laptop (illustration) | section 6, computed from PCI-SIG, NVIDIA and Apple numbers |

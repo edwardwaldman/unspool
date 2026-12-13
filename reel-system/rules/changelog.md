@@ -4,6 +4,12 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - hook.md, scenes README, renderer (owner request: "Apply what you learned from their hook and send the video again")
+- Owner reference #5 (a 63 s explainer on one-chip laptops; techniques only, nothing copied) opened on two laptops racing with a big score each and an underdog question in the first second. Our first cut of why-one-chip-laptops-are-fast opened on a static motherboard diagram with the bare number "8", two spec boxes, rings, a source line and Spool, and asked its question at 3.5 s.
+  - hook.md: pattern 13 "Contest of familiar things + underdog question" and "The contest hook" section (open on a contest viewers recognise, question in the first second, one thing to read, withhold the answer, no diagram first, an honest race). Weak-hook list: diagram first / several things to read.
+  - New scene `race` (two plain laptops, one live % each, green winner, red loser; `idle` for the loop shot). Spool pose `off` (sinks out of frame until the next cue) for a hook with one thing to read.
+  - why-one-chip-laptops-are-fast: new hook line "Why can a 16-gig laptop beat a 32-gig one?" (one new take for that line only; the old first sentence cut between sentences; voice-meta.json `edits`). It is 9 words, one over hook rule 2, and was kept as recorded rather than buying a second take: the timing check reports that FAIL.
+
 ## 2026-12-13 - visuals.md, style-anatomy-desk.json, scenes README, renderer (owner request: "how do people yawn", intense graphics + internet references)
 - New style `rules/style-anatomy-desk.json`: the painted-anatomy look of how-your-heart-pumps-blood with the desk brand shot of how-to-study-better (phone: notes -> reel -> quiz). Build captions clear 0.4 s into a held pause when the style sets `captions.holdClear` (opt-in, so older videos are unchanged): in round 1 "quizzes." overprinted the phone's header through the CTA hold.
 - visuals.md: Spool `yawn` pose. Renderer: subject state values (`set:` beats, `props.params`, `q` in subject layers), mirrored placements (`flip`), `head-side` / `head-section` subjects, `snow` and `thermo` icons; `pipeline/preview.mjs` for quick stills.

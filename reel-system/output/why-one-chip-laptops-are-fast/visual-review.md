@@ -1,59 +1,60 @@
-# Visual review: why-one-chip-laptops-are-fast (round 3)
+# Visual review: why-one-chip-laptops-are-fast (round 4, new contest hook)
 
-Every still in frames/ looked at by hand (no Claude key), plus preview stills between beats, and the board art checked against refs.md (motherboard, graphics card, RAM stick, processor chip sheets; SoC package and PCIe slot web references).
+Every still in frames/ looked at by hand (no Claude key). Round 4 replaces the hook (owner request 2026-12-13, hook.md 'The contest hook'); the rest is the round-3 video shifted by the new first line.
 
-- 00_t0.00_start.png: PASS - frame 0 is a payload frame: the PC board (green PCB, nickel CPU lid, two DIMMs, red chipset heatsink, card with bracket) with the '8 GB · the graphics card's own' spec already up; caption '8' in gold; Spool points at it.
-- 01_t0.17_shot-s1-exploded.png: PASS - board settles out of its burst; spec stays clear of the board top.
-- 02_t0.43_beat-s1.0-setvram18.png: PASS - VRAM 'locker' glow comes up on 'gigs'; rings start on the four memory chips around the GPU die (refs: graphics-card 12, laptop board in motherboard sheet).
-- 03_t0.50_0.5s.png: PASS - 0.5 s: rings on the card's memory chips; nothing cut off.
-- 04_t1.00_1.0s.png: PASS - 1.0 s: same composition, rings fully drawn.
-- 05_t1.77_beat-s1.2-show1.png: PASS - '32 GB · RAM in the PC' spec pops on '32-gig' beside the 8 GB card; both specs above the board, below the caption band.
-- 06_t2.40_beat-s1.4-assemble.png: PASS - board assembles on 'PC.'; numbers still readable.
-- 07_t3.37_shot-s2-exploded.png: PASS - pan to the one-chip laptop: the same board with the parts merged into one package (blue CPU cores, amber GPU cores, two memory packages beside the die, per EE Times / AnandTech M1 package descriptions); 'One-chip laptop' pill.
-- 08_t4.83_beat-s2.0-setshared110.png: PASS - shared pool glow on 'shared'; Spool thumbs-up.
-- 09_t5.23_beat-s2.1-show1.png: PASS - '16 GB · one shared pool' spec on '16-gig' (Apple MacBook Pro M5 tech specs).
-- 10_t5.93_beat-s2.2-setread112.png: PASS - page lifts off the pool on 'pool.' with read beams to both halves.
-- 11_t6.63_shot-s3-exploded.png: PASS - back inside the PC for the walkthrough; full board framed, footnote 'Illustration'.
-- 12_t7.97_beat-s3.0-show0.png: PASS - 01 Processor · the thinker: camera on the socket, lid glows blue; pill and leader land on the lid; Spool count-1.
-- 13_t8.60_beat-s3.4-cam4061000142.png: PASS - camera pushes in on 'processor,' (fills the 1.5 s gap); pill stays in screen space above the board.
-- 14_t9.57_beat-s3.5-setcpu0558.png: PASS - glow settles on 'thinker.'; nothing under the mascot.
-- 15_t10.40_beat-s3.6-hide0.png: PASS - 02 Graphics card · its own locker: camera on the card; bracket with display ports reads as a graphics card (refs: every card in graphics-card sheet has one).
-- 16_t11.30_beat-s3.11-setgpu18.png: PASS - GPU package glows on 'card,'.
-- 17_t12.53_beat-s3.12-setvram18.png: PASS - the four VRAM chips get the gold locker glow on 'locker.'.
-- 18_t13.23_beat-s3.13-hide1.png: PASS - 03 RAM · the main library: camera on the DIMMs.
-- 19_t13.87_beat-s3.18-setram068.png: PASS - sticks start to glow on 'RAM,'; black chips in a row, gold edge fingers, latches (refs: ram-stick 10-12).
-- 20_t14.83_beat-s3.20-setram18.png: PASS - push on 'library.'; board kept above the bottom zone (layout check passes).
-- 21_t15.73_beat-s3.22-hide2.png: PASS - pull back to the whole board on 'work'.
-- 22_t17.10_beat-s3.26-setcopy110.png: PASS - photocopies leave the RAM and stack up on 'photocopied'.
-- 23_t18.20_beat-s3.27-cam530108014.png: PASS - camera on the narrow lane on 'narrow'; rings on the lane walls.
-- 24_t18.53_beat-s3.29-show11.png: PASS - 'The hallway · PCIe' pill on 'hallway.', copies queued in the lane.
-- 25_t19.27_beat-s3.30-show3.png: PASS - '64 GB/s · PCIe 5.0 x16, each way, at best' spec on '64'; camera pulled back so the spec sits clear of the RAM (round-1 overlap fixed).
-- 26_t20.63_beat-s3.33-cam530990122.png: PASS - small dolly on 'tops.'; spec still clear.
-- 27_t21.67_beat-s3.34-setheat110.png: PASS - heat wisps rise off the lane on 'copy'.
-- 28_t22.13_beat-s3.35-show4.png: PASS - '640 pJ · fetch 32 bits; a multiply: 3.7' spec in the loss colour beside 64 GB/s; both clear of the board (CS231n / Horowitz 2014).
-- 29_t22.70_mascot-m9-facepalm.png: PASS - Spool facepalm on the energy line.
-- 30_t23.27_beat-s3.36-hide3.png: PASS - specs leave on 'One'; copies still moving (they fade with the merge).
-- 31_t23.83_beat-s3.40-setmerge130.png: PASS - merge on 'packs': CPU lid and GPU package slide together into one package.
-- 32_t24.73_beat-s3.43-show5.png: PASS - 'Processor' pill on the merged package.
-- 33_t25.03_beat-s3.44-show6.png: PASS - 'Graphics' pill added.
-- 34_t25.30_beat-s3.45-show7.png: PASS - 'Memory' pill added: all three side by side; leaders land on their blocks.
-- 35_t26.03_beat-s3.46-setshared110.png: PASS - pills clear; the two memory packages light as one pool on 'shared'.
-- 36_t26.40_beat-s3.50-show8.png: PASS - 'One shared pool' pill on 'library.'.
-- 37_t27.13_beat-s3.51-setread112.png: PASS - page rises over the pool; both halves read it.
-- 38_t27.67_beat-s3.53-show9.png: PASS - green check verdict on 'same' (no copies); Spool points.
-- 39_t28.40_beat-s3.54-hide8.png: PASS - pill clears on 'no'; check holds; Spool stop pose for 'no copies'.
-- 40_t29.57_shot-s4-exploded.png: PASS - dolly-out to the PC for the catch; board centred, Spool shrugs.
-- 41_t30.23_beat-s4.0-focus6.png: PASS - camera on the card on 'graphics'.
-- 42_t30.63_beat-s4.1-setvram18.png: PASS - locker glow returns on 'locker'; '384 GB/s · the card's own memory' spec (NVIDIA RTX 50 laptop table).
-- 43_t31.13_beat-s4.3-show1.png: PASS - '153 GB/s · one-chip shared pool' spec (Apple M5) beside it on 'still'.
-- 44_t31.47_beat-s4.4-cam585985115.png: PASS - camera settles on 'faster.' with both specs clear of the RAM (round-2 overlap and left-edge crop fixed).
-- 45_t32.17_shot-s5-unspool.png: PASS - CTA: Unspool phone slides up on 'Unspool' (phone at 1.2x, round-2 change); halo behind.
-- 46_t32.83_beat-s5.0-ui1.png: PASS - notes card writes on 'turns' (SoC = one chip, ...).
-- 47_t33.53_beat-s5.1-ui2.png: PASS - notes card becomes a reel on 'into' (bars PCIe 64 vs POOL 153 grow in the next frames; checked in preview f1022).
-- 48_t34.50_beat-s5.2-ui3.png: PASS - quiz card slides up on 'quizzes.' (Why can a one-chip laptop skip the copies?).
-- 49_t35.60_beat-s5.3-ui4.png: PASS - held CTA: 'One shared memory' picked with a gold check; others fade.
-- 50_t36.17_beat-s5.4-ui4.png: PASS - held CTA continues; caption holds 'then quizzes.' through the 1.8 s pause.
-- 51_t37.10_shot-s6-exploded.png: PASS - loop: back to the PC on 'So,' (phone fading out for a few frames, motion only).
-- 52_t37.50_beat-s6.0-setvram110.png: PASS - '8 GB' spec returns on 'back' as in frame 0; locker glow.
-- 53_t37.93_beat-s6.2-burst.png: PASS - burst starts on 'PC...'.
-- 54_t38.57_last.png: PASS - last frame: board and 8 GB spec match frame 0, so the loop reads cleanly.
+- 00_t0.00_start.png: PASS - frame 0 is the contest: two plain, unbranded laptops side by side, '16 GB' (smaller, left) and '32 GB', each with one big % (green / red) at 0 and an empty bar; caption 'Why'; Spool off; footnote 'Illustration · PCI-SIG · NVIDIA RTX 5060 Laptop · Apple M5'. One thing to read per laptop.
+- 01_t0.17_shot-s1-race.png: PASS - race about to start; nothing else on screen.
+- 02_t0.43_beat-s1.0-go.png: PASS - race starts on 'can' (0.28 s): 11% vs 4%, bars moving.
+- 03_t0.50_0.5s.png: PASS - 0.5 s: 15% vs 5%; the green side pulls away.
+- 04_t1.00_1.0s.png: PASS - payload '16-gig' in the caption (0.56 s) while the counters read 50% vs 17%.
+- 05_t1.90_beat-s1.1-win.png: PASS - on 'beat' the 16 GB laptop hits 100% with a green glow and pop; the 32 GB one is at 39% (2.8x, research.md 6).
+- 06_t2.23_beat-s1.2-mark.png: PASS - '32-gig' keyword box; the loser keeps climbing (47%); the answer is withheld (no parts, no labels).
+- 07_t3.73_shot-s2-exploded.png: PASS - cut to the explanation on 'The one-chip': the merged one-chip board with its 'One-chip laptop' pill; Spool back, pointing.
+- 08_t3.87_beat-s2.0-setpulse110.png: PASS - data pulses on the one-chip board (fills the gap after the cut).
+- 09_t5.33_beat-s2.1-setshared110.png: PASS - shared pool lights on 'shared'.
+- 10_t5.73_beat-s2.2-show1.png: PASS - '16 GB · one shared pool' spec on '16-gig'.
+- 11_t6.43_beat-s2.3-setread112.png: PASS - page over the pool on 'pool.'.
+- 12_t7.13_shot-s3-exploded.png: PASS - cut inside the PC: whole board, footnote 'Illustration'.
+- 13_t8.47_beat-s3.0-show0.png: PASS - 01 Processor · the thinker; camera on the socket.
+- 14_t9.07_beat-s3.4-cam4061000142.png: PASS - push in on 'processor,'.
+- 15_t10.07_beat-s3.5-setcpu0558.png: PASS - CPU glow settles on 'thinker.'.
+- 16_t10.90_beat-s3.6-hide0.png: PASS - 02 Graphics card · its own locker; card with bracket.
+- 17_t11.80_beat-s3.11-setgpu18.png: PASS - GPU package glows on 'card,'.
+- 18_t13.03_beat-s3.12-setvram18.png: PASS - locker glow on 'locker.' and the '8 GB · the graphics card's own' spec bottom-left (moved here from the old hook), clear of the card and the mascot.
+- 19_t13.73_beat-s3.14-hide1.png: PASS - 03 RAM · the main library.
+- 20_t14.37_beat-s3.20-setram068.png: PASS - RAM glow on 'RAM,'.
+- 21_t15.33_beat-s3.22-setram18.png: PASS - push on 'library.'.
+- 22_t16.23_beat-s3.24-hide2.png: PASS - pull back on 'work'.
+- 23_t17.60_beat-s3.28-setcopy110.png: PASS - photocopies leave the RAM on 'photocopied'.
+- 24_t18.67_beat-s3.29-cam530108014.png: PASS - camera on the narrow lane; rings.
+- 25_t19.03_beat-s3.31-show11.png: PASS - 'The hallway · PCIe' pill; copies queued.
+- 26_t19.77_beat-s3.32-show3.png: PASS - '64 GB/s' spec, clear of the board.
+- 27_t21.10_beat-s3.35-cam530990122.png: PASS - dolly on 'tops.'.
+- 28_t22.17_beat-s3.36-setheat110.png: PASS - heat wisps on 'copy'.
+- 29_t22.63_beat-s3.37-show4.png: PASS - '640 pJ' spec beside 64 GB/s.
+- 30_t23.20_mascot-m9-facepalm.png: PASS - Spool facepalm.
+- 31_t23.77_beat-s3.38-hide3.png: PASS - specs leave on 'One'.
+- 32_t24.30_beat-s3.42-setmerge130.png: PASS - merge on 'packs'.
+- 33_t25.23_beat-s3.45-show5.png: PASS - 'Processor' pill.
+- 34_t25.53_beat-s3.46-show6.png: PASS - 'Graphics' pill.
+- 35_t25.80_beat-s3.47-show7.png: PASS - 'Memory' pill: all three side by side.
+- 36_t26.53_beat-s3.48-setshared110.png: PASS - shared pool on 'shared'.
+- 37_t26.90_beat-s3.52-show8.png: PASS - 'One shared pool' pill.
+- 38_t27.63_beat-s3.53-setread112.png: PASS - page and read beams on 'Both'.
+- 39_t28.17_beat-s3.55-show9.png: PASS - green check on 'same'.
+- 40_t28.90_beat-s3.56-hide8.png: PASS - check holds on 'no'.
+- 41_t30.07_shot-s4-exploded.png: PASS - dolly-out for the catch; Spool shrugs.
+- 42_t30.70_beat-s4.0-focus6.png: PASS - camera on the card.
+- 43_t31.13_beat-s4.1-setvram18.png: PASS - '384 GB/s' spec.
+- 44_t31.63_beat-s4.3-show1.png: PASS - '153 GB/s' spec beside it.
+- 45_t31.97_beat-s4.4-cam585985115.png: PASS - catch camera settles; specs clear of the board.
+- 46_t32.67_shot-s5-unspool.png: PASS - CTA phone slides up on 'Unspool'.
+- 47_t33.33_beat-s5.0-ui1.png: PASS - notes card on 'turns'.
+- 48_t34.03_beat-s5.1-ui2.png: PASS - notes become the reel on 'into'.
+- 49_t35.00_beat-s5.2-ui3.png: PASS - quiz card on 'quizzes.'.
+- 50_t36.10_beat-s5.3-ui4.png: PASS - held CTA: 'One shared memory' picked.
+- 51_t36.67_beat-s5.4-ui4.png: PASS - hold continues; caption 'then quizzes.'.
+- 52_t37.60_shot-s6-race.png: PASS - loop: back to the start line on 'So,': both laptops at 0% (the phone fades out for a few frames, motion only).
+- 53_t38.00_beat-s6.0-mark.png: PASS - 'back to': same start line as frame 0.
+- 54_t38.43_beat-s6.1-mark.png: PASS - 'PC...': Spool sinks out of frame so the last frame matches frame 0.
+- 55_t39.07_last.png: PASS - last frame: both laptops at 0%, Spool off, identical to frame 0, so the loop is seamless.

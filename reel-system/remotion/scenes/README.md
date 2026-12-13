@@ -21,7 +21,7 @@ Color names: `text`, `muted`, `dim`, `accent` (electric blue), `gold`, `loss` (s
 - `hook_payload_index`: word index of the hook's payload word.
 - `caption_icons`: `{ "<word index>": "<icon>" }`.
 - `caption_keys`: `[word indices]` that get the blue selection box (key nouns, numbers, the hook payload). Without it: numbers, words with an icon, and the hook payload.
-- `mascot`: the Spool cue track, `[{ "word_index", "word", "pose", "side"? ("left" | "right"), "hold"? (seconds before relaxing to idle, default 1.8) }]`, or `false` for no mascot in this video. Poses: `idle`, `point` (toward the stage), `point-left`, `point-right`, `point-up`, `count-1` ... `count-5`, `stop`, `thumbs-up`, `facepalm`, `shrug`, `hands-together`, `wave`, `yawn`.
+- `mascot`: the Spool cue track, `[{ "word_index", "word", "pose", "side"? ("left" | "right"), "hold"? (seconds before relaxing to idle, default 1.8) }]`, or `false` for no mascot in this video. Poses: `idle`, `point` (toward the stage), `point-left`, `point-right`, `point-up`, `count-1` ... `count-5`, `stop`, `thumbs-up`, `facepalm`, `shrug`, `hands-together`, `wave`, `yawn`, `off` (Spool sinks out of frame and stays off until the next cue; for a hook with one thing to read, hook.md "The contest hook").
 
 ## Overlays (any shot)
 
@@ -32,6 +32,7 @@ Color names: `text`, `muted`, `dim`, `accent` (electric blue), `gold`, `loss` (s
 - `{ "type": "rings", "points": [[x, y], ...], "r"? (30), "color"? }`: white ring markers, popping 3 frames apart.
 - `{ "type": "flow", "points": [[x, y], ...], "kind": "poor" | "rich", "dots"?, "speed"? }`: something moving along a path (blood, air, data): the path draws on from its first point (16 frames), then glowing dots stream along it with an arrowhead at the front. `poor` is blue (oxygen-poor blood), `rich` alternates red and gold (oxygen-rich); colours in style `flow`. Keep paths clear of labels.
 - `{ "type": "glyph", "name" (icon), "text"?, "x", "y" (centre), "size"? (110), "color"? }`: an icon in a dark disc with a small label under it, for a destination that isn't drawn (the lungs, the body).
+- `"fixed": true` on a pill, spec, verdict or glyph keeps its `x`, `y` in screen space (it does not ride the camera, so a zoom cannot push it into the caption band or the bottom zone) while its `anchor` still follows the art through the view; layout QA mirrors this.
 
 Icons (for `icon` props and `caption_icons`): brain, book, clock, calendar, check, cross, bolt, chart, quiz, phone, repeat, person, flask, star, eye, pen, hourglass, sparkle, target, heart, lungs, snow, thermo.
 
@@ -93,6 +94,7 @@ A real subject (an organ, a machine, a plant) can be drawn as an original painte
 - action `inside`: parts with `cover: true` (the outside view) fade out while the cut-open parts underneath scale up into place (prop `insideFrames`, default 18): the camera "goes inside" the object.
 - references: any overlay `at` / `anchor` / `points` entry and any part `label_at` may be `"@name"` (a point or layer anchor of the shot's subject), `"@key.name"` (a named placement), with an optional pixel offset `"@lungs+40,-30"`. They resolve when shots.json is read (`resolveShots`, `timing-check`), so flows follow the real chambers and vessels and move with the art.
 - Overlays (labels, callouts, verdicts) of a shot fade out over `camera.overlayExit` frames (style, default 8) before a camera move carries the shot away, so no old number rides into the next shot as a blurred ghost.
+- Board subject (`remotion/lib/board/`): `pc-board`, an isometric PC motherboard with generic, unbranded parts (`iso.ts` projection shared with the geometry script). Layers `shadow`, `board`, `ram`, `lane` (the PCIe hallway), `soc`, `cpu`, `gpu` (a card with its bracket and four memory chips), `copies`; q `ram`, `cpu`, `gpu`, `vram` (glows), `copy` (paper copies moving RAM -> CPU -> lane -> card memory), `heat` (energy lost on the lane), `merge` (CPU lid and GPU package slide into one package, the rest fades), `shared` (the memory packages light as one pool), `read` (a page over the pool with two read beams), `pulse` (data pulses on the traces). Points `ramTop`, `cpuTop`, `gpuDie`, `vram`..`vram4`, `laneStart`/`laneMid`/`laneEnd`, `socCpu`, `socGpu`, `pool`, `mem1`, `mem2`, `page`. Built example: output/why-one-chip-laptops-are-fast.
 - Owner reference pictures are for style and anatomy only: the art is drawn from scratch in code, never traced, cropped or copied, and reference images are never committed (see `rules/visuals.md`, "Subject art").
 
 ## phone (and cta)
@@ -128,3 +130,10 @@ Charcoal background with soft drifting bokeh, white chalk line art drawn stroke 
   - `grids` {`grids` [{`label`, `value`, `code`}], `caption`, `cell`}: two 10 x 10 count-up grids. Verbs: `fill:<i>` (cells fill one by one while the number counts up), `caption`, `ring:<i>`.
 - Ink kit (`remotion/lib/sketch/ink.tsx`): `wob` (seeded wobbly path: the same seed gives the same wobble every frame, so lines never boil), `Stroke` (draw-on with pathLength 1), `Line`, `Box`, `Arrow`, `Label` (hand-lettered, written on left to right), `Hatch` (chalk hatching), and the `sk-chalk` filter (grain + broken edges). New parts take `PartProps` {f, P, ink, style, id, at, all} and register in `PARTS` and `PART_SIZE` (keep `pipeline/lib/layout.mjs` `SKETCH_PART_SIZE` in sync).
 - Colour code (style `code`): one meaning per colour for the whole video, e.g. gold = rated high utility, blue-grey = rated low utility, chalk white = moderate or neutral; soft red only for the final cross. Captions in this style are quiet (`captions.mode: "quiet"`): white, no gold numbers, no blue box, so the diagram's colours keep their meaning.
+
+## unspool (the CTA phone on its own)
+The house CTA shot for the dark explainer style when the video never visits the desk: an upright phone with the desk scene's live Unspool screen (notes card -> playing reel -> quiz -> answer picked), a blue halo, a slow float. props: `phone` (as the desk phone: `notes`, `reel` {`label`, `caption`, `bars` [{`label`, `value`, `h`, `code`}]}, `quizLabel`, `quiz` {`lines`, `options`, `correct`}), `x` (540), `y` (1000), `scale` (1). Actions `ui:1`..`ui:4`. Built example: output/why-one-chip-laptops-are-fast.
+
+## race (contest hook, owner reference #5)
+Two plain, unbranded laptops side by side, each screen showing ONE big live % and a bar, the winner green, the loser red; the winner pops and glows when it reaches 100. props: `laptops` [{`label` (under the laptop, e.g. "16 GB"), `w` (screen width, 380), `x`, `y` (screen centre), `finish` (frames from the start to 100%), `win`}], `start` (frame, 0), `idle` (true: both stay at 0%, for the loop shot so the last frame meets frame 0). Actions: `go` (the race starts on this beat). Set `finish` from sourced numbers (hook.md "The contest hook"); the footnote's "Illustration" label stays.
+

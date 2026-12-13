@@ -1,180 +1,82 @@
 {
  "fps": 30,
- "hook_payload_index": 0,
+ "hook_payload_index": 3,
  "caption_keys": [
-  0,
-  6,
-  13,
-  20,
-  25,
-  31,
-  34,
-  37,
-  43,
-  46,
-  48,
-  57,
-  59,
-  67,
-  73,
-  77,
-  83,
-  89,
-  96
+  3,
+  7,
+  14,
+  21,
+  26,
+  32,
+  35,
+  38,
+  44,
+  47,
+  49,
+  58,
+  60,
+  68,
+  74,
+  78,
+  84,
+  90,
+  97
  ],
  "shots": [
   {
    "id": "s1",
-   "type": "exploded",
+   "type": "race",
    "word_index": 0,
-   "preroll": 2,
-   "camera": "punch",
    "key": true,
-   "line": "8 gigs for graphics, in a 32-gig PC.",
-   "source": "NVIDIA RTX 50 laptop specs",
+   "camera": "punch",
+   "line": "Why can a 16-gig laptop beat a 32-gig one?",
+   "source": "PCI-SIG \u00b7 NVIDIA RTX 5060 Laptop \u00b7 Apple M5",
    "props": {
-    "subject": {
-     "art": "pc-board",
-     "x": 510,
-     "y": 1060,
-     "scale": 0.86
-    },
-    "stagger": 2,
-    "parts": [
+    "laptops": [
      {
-      "layer": "shadow",
-      "z": 0
+      "label": "16 GB",
+      "w": 360,
+      "x": 268,
+      "y": 830,
+      "finish": 44,
+      "win": true
      },
      {
-      "layer": "board",
-      "z": 1
-     },
-     {
-      "layer": "ram",
-      "z": 2,
-      "move": [
-       0,
-       -46
-      ]
-     },
-     {
-      "layer": "lane",
-      "z": 3,
-      "move": [
-       0,
-       -14
-      ]
-     },
-     {
-      "layer": "soc",
-      "z": 4,
-      "move": [
-       0,
-       -20
-      ]
-     },
-     {
-      "layer": "cpu",
-      "z": 5,
-      "move": [
-       -24,
-       -40
-      ]
-     },
-     {
-      "layer": "gpu",
-      "z": 6,
-      "move": [
-       30,
-       -44
-      ]
-     },
-     {
-      "layer": "copies",
-      "z": 7
+      "label": "32 GB",
+      "w": 440,
+      "x": 762,
+      "y": 815,
+      "finish": 123,
+      "win": false
      }
-    ],
-    "params": {
-     "vram": 0
-    }
+    ]
    },
-   "focus": [
-    595,
-    1141
-   ],
-   "overlays": [
-    {
-     "type": "spec",
-     "value": "8",
-     "unit": "GB",
-     "sub": "> the graphics card's own",
-     "x": 560,
-     "y": 580,
-     "count": false,
-     "fixed": true
-    },
-    {
-     "type": "spec",
-     "value": "32",
-     "unit": "GB",
-     "sub": "> RAM in the PC",
-     "x": 110,
-     "y": 580,
-     "count": false,
-     "color": "text",
-     "fixed": true
-    },
-    {
-     "type": "rings",
-     "points": [
-      "@vram",
-      "@vram2",
-      "@vram3",
-      "@vram4"
-     ],
-     "r": 34
-    }
-   ],
    "beats": [
     {
      "word_index": 1,
-     "word": "gigs",
-     "action": "set:vram:1:8",
+     "word": "can",
+     "action": "go",
      "frame": 8,
      "time": 0.278
     },
     {
-     "word_index": 1,
-     "word": "gigs",
-     "action": "show:2",
-     "frame": 8,
-     "time": 0.278
-    },
-    {
-     "word_index": 6,
-     "word": "32-gig",
-     "action": "show:1",
+     "word_index": 5,
+     "word": "beat",
+     "action": "win",
      "sfx": "pop",
-     "frame": 48,
-     "time": 1.6
-    },
-    {
-     "word_index": 6,
-     "word": "32-gig",
-     "action": "set:ram:1:8",
-     "frame": 48,
-     "time": 1.6
+     "frame": 52,
+     "time": 1.739
     },
     {
      "word_index": 7,
-     "word": "PC.",
-     "action": "assemble",
-     "frame": 67,
-     "time": 2.226
+     "word": "32-gig",
+     "action": "mark",
+     "frame": 62,
+     "time": 2.052
     }
    ],
    "frame": 0,
-   "time": 0
+   "time": 0.0
   },
   {
    "id": "s2",
@@ -262,53 +164,60 @@
    ],
    "beats": [
     {
-     "word_index": 12,
-     "word": "shared",
-     "action": "set:shared:1:10",
-     "frame": 140,
-     "time": 4.661
+     "word_index": 10,
+     "word": "one-chip",
+     "action": "set:pulse:1:10",
+     "frame": 111,
+     "time": 3.693
     },
     {
      "word_index": 13,
-     "word": "16-gig",
-     "action": "show:1",
-     "sfx": "pop",
-     "frame": 152,
-     "time": 5.078
+     "word": "shared",
+     "action": "set:shared:1:10",
+     "frame": 155,
+     "time": 5.154
     },
     {
      "word_index": 14,
+     "word": "16-gig",
+     "action": "show:1",
+     "sfx": "pop",
+     "frame": 167,
+     "time": 5.571
+    },
+    {
+     "word_index": 15,
      "word": "pool.",
      "action": "set:read:1:12",
-     "frame": 173,
-     "time": 5.774
+     "frame": 188,
+     "time": 6.267
     }
    ],
-   "frame": 96,
-   "time": 3.2
+   "frame": 107,
+   "time": 3.554
   },
   {
    "id": "s3",
    "type": "exploded",
-   "word_index": 15,
+   "word_index": 16,
    "camera": "pan-left",
    "sfx": "whoosh",
    "line": "Inside the PC ... Both read the same page, no copies.",
    "sources": [
     {
-     "word_index": 15,
+     "word_index": 16,
      "source": ""
     },
     {
-     "word_index": 38,
+     "word_index": 39,
      "source": "NVIDIA CUDA guide"
     },
     {
-     "word_index": 48,
+     "word_index": 49,
      "source": "PCI-SIG \u00b7 Horowitz, 2014"
     },
     {
-     "word_index": 58,
+     "word_index": 59,
      "source": "Apple M1 \u00b7 Arm"
     }
    ],
@@ -461,406 +370,430 @@
      "y": 700,
      "anchor": "@laneMid",
      "fixed": true
+    },
+    {
+     "type": "spec",
+     "value": "8",
+     "unit": "GB",
+     "sub": "> the graphics card's own",
+     "x": 110,
+     "y": 1250,
+     "count": false,
+     "fixed": true
     }
    ],
    "beats": [
     {
-     "word_index": 18,
+     "word_index": 19,
      "word": "one,",
      "action": "show:0",
-     "frame": 234,
-     "time": 7.791
+     "frame": 249,
+     "time": 8.284
     },
     {
-     "word_index": 18,
+     "word_index": 19,
      "word": "one,",
      "action": "focus:5",
-     "frame": 234,
-     "time": 7.791
+     "frame": 249,
+     "time": 8.284
     },
     {
-     "word_index": 18,
+     "word_index": 19,
      "word": "one,",
      "action": "set:cpu:1:8",
-     "frame": 234,
-     "time": 7.791
+     "frame": 249,
+     "time": 8.284
     },
     {
-     "word_index": 18,
+     "word_index": 19,
      "word": "one,",
      "action": "cam:406,1004,1.3",
-     "frame": 234,
-     "time": 7.791
+     "frame": 249,
+     "time": 8.284
     },
     {
-     "word_index": 20,
+     "word_index": 21,
      "word": "processor,",
      "action": "cam:406,1000,1.42",
-     "frame": 253,
-     "time": 8.417
+     "frame": 267,
+     "time": 8.91
     },
     {
-     "word_index": 22,
+     "word_index": 23,
      "word": "thinker.",
      "action": "set:cpu:0.55:8",
-     "frame": 282,
-     "time": 9.391
+     "frame": 297,
+     "time": 9.884
     },
     {
-     "word_index": 23,
+     "word_index": 24,
      "word": "Two,",
      "action": "hide:0",
-     "frame": 307,
-     "time": 10.226
+     "frame": 322,
+     "time": 10.719
     },
     {
-     "word_index": 23,
+     "word_index": 24,
      "word": "Two,",
      "action": "show:1",
-     "frame": 307,
-     "time": 10.226
+     "frame": 322,
+     "time": 10.719
     },
     {
-     "word_index": 23,
+     "word_index": 24,
      "word": "Two,",
      "action": "focus:6",
-     "frame": 307,
-     "time": 10.226
+     "frame": 322,
+     "time": 10.719
     },
     {
-     "word_index": 23,
+     "word_index": 24,
      "word": "Two,",
      "action": "set:cpu:0:8",
-     "frame": 307,
-     "time": 10.226
+     "frame": 322,
+     "time": 10.719
     },
     {
-     "word_index": 23,
+     "word_index": 24,
      "word": "Two,",
      "action": "cam:630,1130,1.3",
-     "frame": 307,
-     "time": 10.226
+     "frame": 322,
+     "time": 10.719
     },
     {
-     "word_index": 26,
+     "word_index": 27,
      "word": "card,",
      "action": "set:gpu:1:8",
-     "frame": 334,
-     "time": 11.13
+     "frame": 349,
+     "time": 11.623
     },
     {
-     "word_index": 31,
+     "word_index": 32,
      "word": "locker.",
      "action": "set:vram:1:8",
      "sfx": "pop",
-     "frame": 371,
-     "time": 12.383
+     "frame": 386,
+     "time": 12.876
     },
     {
      "word_index": 32,
+     "word": "locker.",
+     "action": "show:12",
+     "frame": 386,
+     "time": 12.876
+    },
+    {
+     "word_index": 33,
      "word": "Three,",
      "action": "hide:1",
-     "frame": 392,
-     "time": 13.078
+     "frame": 407,
+     "time": 13.571
     },
     {
-     "word_index": 32,
+     "word_index": 33,
+     "word": "Three,",
+     "action": "hide:12",
+     "frame": 407,
+     "time": 13.571
+    },
+    {
+     "word_index": 33,
      "word": "Three,",
      "action": "show:2",
-     "frame": 392,
-     "time": 13.078
+     "frame": 407,
+     "time": 13.571
     },
     {
-     "word_index": 32,
+     "word_index": 33,
      "word": "Three,",
      "action": "focus:2",
-     "frame": 392,
-     "time": 13.078
+     "frame": 407,
+     "time": 13.571
     },
     {
-     "word_index": 32,
+     "word_index": 33,
      "word": "Three,",
      "action": "set:vram:0:8",
-     "frame": 392,
-     "time": 13.078
+     "frame": 407,
+     "time": 13.571
     },
     {
-     "word_index": 32,
+     "word_index": 33,
      "word": "Three,",
      "action": "set:gpu:0:8",
-     "frame": 392,
-     "time": 13.078
+     "frame": 407,
+     "time": 13.571
     },
     {
-     "word_index": 34,
+     "word_index": 35,
      "word": "RAM,",
      "action": "set:ram:0.6:8",
-     "frame": 411,
-     "time": 13.704
+     "frame": 426,
+     "time": 14.197
     },
     {
-     "word_index": 32,
+     "word_index": 33,
      "word": "Three,",
      "action": "cam:600,930,1.3",
-     "frame": 392,
-     "time": 13.078
+     "frame": 407,
+     "time": 13.571
     },
     {
-     "word_index": 37,
+     "word_index": 38,
      "word": "library.",
      "action": "set:ram:1:8",
-     "frame": 440,
-     "time": 14.678
+     "frame": 455,
+     "time": 15.171
     },
     {
-     "word_index": 37,
+     "word_index": 38,
      "word": "library.",
      "action": "cam:600,965,1.36",
-     "frame": 440,
-     "time": 14.678
+     "frame": 455,
+     "time": 15.171
     },
     {
-     "word_index": 39,
+     "word_index": 40,
      "word": "work",
      "action": "hide:2",
-     "frame": 467,
-     "time": 15.583
+     "frame": 482,
+     "time": 16.076
     },
     {
-     "word_index": 39,
+     "word_index": 40,
      "word": "work",
      "action": "unfocus",
-     "frame": 467,
-     "time": 15.583
+     "frame": 482,
+     "time": 16.076
     },
     {
-     "word_index": 39,
+     "word_index": 40,
      "word": "work",
      "action": "set:ram:0:10",
-     "frame": 467,
-     "time": 15.583
+     "frame": 482,
+     "time": 16.076
     },
     {
-     "word_index": 39,
+     "word_index": 40,
      "word": "work",
      "action": "cam:520,1060,1.05",
-     "frame": 467,
-     "time": 15.583
+     "frame": 482,
+     "time": 16.076
     },
     {
-     "word_index": 43,
+     "word_index": 44,
      "word": "photocopied",
      "action": "set:copy:1:10",
-     "frame": 508,
-     "time": 16.939
-    },
-    {
-     "word_index": 46,
-     "word": "narrow",
-     "action": "cam:530,1080,1.4",
-     "frame": 541,
-     "time": 18.017
-    },
-    {
-     "word_index": 46,
-     "word": "narrow",
-     "action": "show:10",
-     "frame": 541,
-     "time": 18.017
+     "frame": 523,
+     "time": 17.432
     },
     {
      "word_index": 47,
-     "word": "hallway.",
-     "action": "show:11",
-     "frame": 551,
-     "time": 18.365
+     "word": "narrow",
+     "action": "cam:530,1080,1.4",
+     "frame": 555,
+     "time": 18.51
+    },
+    {
+     "word_index": 47,
+     "word": "narrow",
+     "action": "show:10",
+     "frame": 555,
+     "time": 18.51
     },
     {
      "word_index": 48,
+     "word": "hallway.",
+     "action": "show:11",
+     "frame": 566,
+     "time": 18.858
+    },
+    {
+     "word_index": 49,
      "word": "64",
      "action": "show:3",
      "sfx": "pop",
-     "frame": 573,
-     "time": 19.096
+     "frame": 588,
+     "time": 19.589
     },
     {
-     "word_index": 48,
+     "word_index": 49,
      "word": "64",
      "action": "hide:11",
-     "frame": 573,
-     "time": 19.096
+     "frame": 588,
+     "time": 19.589
     },
     {
-     "word_index": 48,
+     "word_index": 49,
      "word": "64",
      "action": "cam:530,980,1.15",
-     "frame": 573,
-     "time": 19.096
+     "frame": 588,
+     "time": 19.589
     },
     {
-     "word_index": 52,
+     "word_index": 53,
      "word": "tops.",
      "action": "cam:530,990,1.22",
-     "frame": 614,
-     "time": 20.452
-    },
-    {
-     "word_index": 55,
-     "word": "copy",
-     "action": "set:heat:1:10",
-     "frame": 645,
-     "time": 21.496
+     "frame": 628,
+     "time": 20.945
     },
     {
      "word_index": 56,
+     "word": "copy",
+     "action": "set:heat:1:10",
+     "frame": 660,
+     "time": 21.989
+    },
+    {
+     "word_index": 57,
      "word": "burns",
      "action": "show:4",
-     "frame": 659,
-     "time": 21.983
+     "frame": 674,
+     "time": 22.476
     },
     {
-     "word_index": 58,
+     "word_index": 59,
      "word": "One",
      "action": "hide:3",
-     "frame": 693,
-     "time": 23.096
+     "frame": 708,
+     "time": 23.589
     },
     {
-     "word_index": 58,
+     "word_index": 59,
      "word": "One",
      "action": "hide:4",
-     "frame": 693,
-     "time": 23.096
+     "frame": 708,
+     "time": 23.589
     },
     {
-     "word_index": 58,
+     "word_index": 59,
      "word": "One",
      "action": "hide:10",
-     "frame": 693,
-     "time": 23.096
+     "frame": 708,
+     "time": 23.589
     },
     {
-     "word_index": 58,
+     "word_index": 59,
      "word": "One",
      "action": "cam:529,1050,1.3",
-     "frame": 693,
-     "time": 23.096
+     "frame": 708,
+     "time": 23.589
     },
     {
-     "word_index": 60,
+     "word_index": 61,
      "word": "packs",
      "action": "set:merge:1:30",
      "sfx": "whoosh",
-     "frame": 710,
-     "time": 23.652
+     "frame": 724,
+     "time": 24.145
     },
     {
-     "word_index": 60,
+     "word_index": 61,
      "word": "packs",
      "action": "set:heat:0:10",
-     "frame": 710,
-     "time": 23.652
+     "frame": 724,
+     "time": 24.145
     },
     {
-     "word_index": 60,
+     "word_index": 61,
      "word": "packs",
      "action": "set:pulse:0.4:20",
-     "frame": 710,
-     "time": 23.652
-    },
-    {
-     "word_index": 63,
-     "word": "side",
-     "action": "show:5",
-     "frame": 737,
-     "time": 24.557
+     "frame": 724,
+     "time": 24.145
     },
     {
      "word_index": 64,
-     "word": "by",
-     "action": "show:6",
-     "frame": 746,
-     "time": 24.87
+     "word": "side",
+     "action": "show:5",
+     "frame": 752,
+     "time": 25.05
     },
     {
      "word_index": 65,
+     "word": "by",
+     "action": "show:6",
+     "frame": 761,
+     "time": 25.363
+    },
+    {
+     "word_index": 66,
      "word": "side.",
      "action": "show:7",
-     "frame": 754,
-     "time": 25.148
-    },
-    {
-     "word_index": 67,
-     "word": "shared",
-     "action": "set:shared:1:10",
-     "frame": 776,
-     "time": 25.878
-    },
-    {
-     "word_index": 67,
-     "word": "shared",
-     "action": "hide:5",
-     "frame": 776,
-     "time": 25.878
-    },
-    {
-     "word_index": 67,
-     "word": "shared",
-     "action": "hide:6",
-     "frame": 776,
-     "time": 25.878
-    },
-    {
-     "word_index": 67,
-     "word": "shared",
-     "action": "hide:7",
-     "frame": 776,
-     "time": 25.878
+     "frame": 769,
+     "time": 25.641
     },
     {
      "word_index": 68,
+     "word": "shared",
+     "action": "set:shared:1:10",
+     "frame": 791,
+     "time": 26.371
+    },
+    {
+     "word_index": 68,
+     "word": "shared",
+     "action": "hide:5",
+     "frame": 791,
+     "time": 26.371
+    },
+    {
+     "word_index": 68,
+     "word": "shared",
+     "action": "hide:6",
+     "frame": 791,
+     "time": 26.371
+    },
+    {
+     "word_index": 68,
+     "word": "shared",
+     "action": "hide:7",
+     "frame": 791,
+     "time": 26.371
+    },
+    {
+     "word_index": 69,
      "word": "library.",
      "action": "show:8",
-     "frame": 787,
-     "time": 26.226
+     "frame": 802,
+     "time": 26.719
     },
     {
-     "word_index": 69,
+     "word_index": 70,
      "word": "Both",
      "action": "set:read:1:12",
-     "frame": 809,
-     "time": 26.957
+     "frame": 824,
+     "time": 27.45
     },
     {
-     "word_index": 69,
+     "word_index": 70,
      "word": "Both",
      "action": "cam:529,1010,1.55",
-     "frame": 809,
-     "time": 26.957
+     "frame": 824,
+     "time": 27.45
     },
     {
-     "word_index": 72,
+     "word_index": 73,
      "word": "same",
      "action": "show:9",
      "sfx": "pop",
-     "frame": 825,
-     "time": 27.513
+     "frame": 840,
+     "time": 28.006
     },
     {
-     "word_index": 74,
+     "word_index": 75,
      "word": "no",
      "action": "hide:8",
-     "frame": 847,
-     "time": 28.243
+     "frame": 862,
+     "time": 28.736
     }
    ],
-   "frame": 194,
-   "time": 6.47
+   "frame": 209,
+   "time": 6.963
   },
   {
    "id": "s4",
    "type": "exploded",
-   "word_index": 77,
+   "word_index": 78,
    "camera": "dolly-out",
    "sfx": "whoosh",
    "key": true,
@@ -936,48 +869,48 @@
    ],
    "beats": [
     {
-     "word_index": 79,
+     "word_index": 80,
      "word": "graphics",
      "action": "focus:6",
-     "frame": 902,
-     "time": 30.052
+     "frame": 916,
+     "time": 30.545
     },
     {
-     "word_index": 80,
+     "word_index": 81,
      "word": "locker",
      "action": "set:vram:1:8",
-     "frame": 914,
-     "time": 30.47
+     "frame": 929,
+     "time": 30.963
     },
     {
-     "word_index": 80,
+     "word_index": 81,
      "word": "locker",
      "action": "show:0",
-     "frame": 914,
-     "time": 30.47
-    },
-    {
-     "word_index": 82,
-     "word": "still",
-     "action": "show:1",
      "frame": 929,
-     "time": 30.957
+     "time": 30.963
     },
     {
      "word_index": 83,
+     "word": "still",
+     "action": "show:1",
+     "frame": 944,
+     "time": 31.45
+    },
+    {
+     "word_index": 84,
      "word": "faster.",
      "action": "cam:585,985,1.15",
-     "frame": 939,
-     "time": 31.304
+     "frame": 954,
+     "time": 31.797
     }
    ],
-   "frame": 882,
-   "time": 29.391
+   "frame": 897,
+   "time": 29.884
   },
   {
    "id": "s5",
    "type": "unspool",
-   "word_index": 84,
+   "word_index": 85,
    "camera": "slide-up",
    "sfx": "whoosh",
    "line": "Unspool turns your notes into reels, then quizzes.",
@@ -1031,279 +964,222 @@
    },
    "beats": [
     {
-     "word_index": 85,
+     "word_index": 86,
      "word": "turns",
      "action": "ui:1",
-     "frame": 980,
-     "time": 32.661
+     "frame": 995,
+     "time": 33.154
     },
     {
-     "word_index": 88,
+     "word_index": 89,
      "word": "into",
      "action": "ui:2",
-     "frame": 1001,
-     "time": 33.357
+     "frame": 1016,
+     "time": 33.85
     },
     {
-     "word_index": 91,
+     "word_index": 92,
      "word": "quizzes.",
      "action": "ui:3",
-     "frame": 1030,
-     "time": 34.33
+     "frame": 1045,
+     "time": 34.823
     },
     {
-     "word_index": 91,
+     "word_index": 92,
      "word": "quizzes.",
      "action": "ui:4",
      "after": 0.45,
      "sfx": "click",
-     "frame": 1063,
-     "time": 34.33
+     "frame": 1078,
+     "time": 34.823
     },
     {
-     "word_index": 91,
+     "word_index": 92,
      "word": "quizzes.",
      "action": "ui:4",
      "after": 1.0,
-     "frame": 1080,
-     "time": 34.33
+     "frame": 1095,
+     "time": 34.823
     }
    ],
-   "frame": 960,
-   "time": 32
+   "frame": 975,
+   "time": 32.493
   },
   {
    "id": "s6",
-   "type": "exploded",
-   "word_index": 92,
+   "type": "race",
+   "word_index": 93,
    "camera": "dolly-out",
    "sfx": "whoosh",
    "line": "So, back to that PC...",
-   "source": "NVIDIA RTX 50 laptop specs",
+   "source": "PCI-SIG \u00b7 NVIDIA RTX 5060 Laptop \u00b7 Apple M5",
    "props": {
-    "subject": {
-     "art": "pc-board",
-     "x": 510,
-     "y": 1060,
-     "scale": 0.86
-    },
-    "stagger": 2,
-    "parts": [
+    "laptops": [
      {
-      "layer": "shadow",
-      "z": 0
+      "label": "16 GB",
+      "w": 360,
+      "x": 268,
+      "y": 830,
+      "finish": 44,
+      "win": true
      },
      {
-      "layer": "board",
-      "z": 1
-     },
-     {
-      "layer": "ram",
-      "z": 2,
-      "move": [
-       0,
-       -46
-      ]
-     },
-     {
-      "layer": "lane",
-      "z": 3,
-      "move": [
-       0,
-       -14
-      ]
-     },
-     {
-      "layer": "soc",
-      "z": 4,
-      "move": [
-       0,
-       -20
-      ]
-     },
-     {
-      "layer": "cpu",
-      "z": 5,
-      "move": [
-       -24,
-       -40
-      ]
-     },
-     {
-      "layer": "gpu",
-      "z": 6,
-      "move": [
-       30,
-       -44
-      ]
-     },
-     {
-      "layer": "copies",
-      "z": 7
+      "label": "32 GB",
+      "w": 440,
+      "x": 762,
+      "y": 815,
+      "finish": 123,
+      "win": false
      }
     ],
-    "params": {
-     "vram": 0
-    }
+    "idle": true
    },
-   "overlays": [
-    {
-     "type": "spec",
-     "value": "8",
-     "unit": "GB",
-     "sub": "> the graphics card's own",
-     "x": 560,
-     "y": 580,
-     "count": false,
-     "fixed": true
-    }
-   ],
    "beats": [
     {
-     "word_index": 93,
+     "word_index": 94,
      "word": "back",
-     "action": "set:vram:1:10",
-     "frame": 1120,
-     "time": 37.348
+     "action": "mark",
+     "frame": 1135,
+     "time": 37.841
     },
     {
-     "word_index": 93,
-     "word": "back",
-     "action": "show:0",
-     "frame": 1120,
-     "time": 37.348
-    },
-    {
-     "word_index": 96,
+     "word_index": 97,
      "word": "PC...",
-     "action": "burst",
-     "frame": 1133,
-     "time": 37.765
+     "action": "mark",
+     "frame": 1148,
+     "time": 38.258
     }
    ],
-   "frame": 1108,
-   "time": 36.93
+   "frame": 1123,
+   "time": 37.423
   }
  ],
  "mascot": [
   {
    "word_index": 0,
-   "word": "8",
-   "pose": "point",
+   "word": "Why",
+   "pose": "off",
    "frame": 0,
-   "time": 0
+   "time": 0.0
   },
   {
    "word_index": 9,
-   "word": "one-chip",
+   "word": "The",
    "pose": "point-right",
-   "frame": 96,
-   "time": 3.2
+   "frame": 107,
+   "time": 3.554
   },
   {
-   "word_index": 12,
+   "word_index": 13,
    "word": "shared",
    "pose": "thumbs-up",
-   "frame": 140,
-   "time": 4.661
+   "frame": 155,
+   "time": 5.154
   },
   {
-   "word_index": 18,
+   "word_index": 19,
    "word": "one,",
    "pose": "count-1",
-   "frame": 234,
-   "time": 7.791
+   "frame": 249,
+   "time": 8.284
   },
   {
-   "word_index": 23,
+   "word_index": 24,
    "word": "Two,",
    "pose": "count-2",
-   "frame": 307,
-   "time": 10.226
+   "frame": 322,
+   "time": 10.719
   },
   {
-   "word_index": 32,
+   "word_index": 33,
    "word": "Three,",
    "pose": "count-3",
-   "frame": 392,
-   "time": 13.078
+   "frame": 407,
+   "time": 13.571
   },
   {
-   "word_index": 43,
+   "word_index": 44,
    "word": "photocopied",
    "pose": "point",
-   "frame": 508,
-   "time": 16.939
+   "frame": 523,
+   "time": 17.432
   },
   {
-   "word_index": 46,
+   "word_index": 47,
    "word": "narrow",
    "pose": "stop",
-   "frame": 541,
-   "time": 18.017
+   "frame": 555,
+   "time": 18.51
   },
   {
-   "word_index": 48,
+   "word_index": 49,
    "word": "64",
    "pose": "point-up",
-   "frame": 573,
-   "time": 19.096
+   "frame": 588,
+   "time": 19.589
   },
   {
-   "word_index": 57,
+   "word_index": 58,
    "word": "energy.",
    "pose": "facepalm",
-   "frame": 673,
-   "time": 22.435
+   "frame": 688,
+   "time": 22.928
   },
   {
-   "word_index": 60,
+   "word_index": 61,
    "word": "packs",
    "pose": "hands-together",
-   "frame": 710,
-   "time": 23.652
+   "frame": 724,
+   "time": 24.145
   },
   {
-   "word_index": 65,
+   "word_index": 66,
    "word": "side.",
    "pose": "thumbs-up",
-   "frame": 754,
-   "time": 25.148
+   "frame": 769,
+   "time": 25.641
   },
   {
-   "word_index": 69,
+   "word_index": 70,
    "word": "Both",
    "pose": "point",
-   "frame": 809,
-   "time": 26.957
+   "frame": 824,
+   "time": 27.45
   },
   {
-   "word_index": 74,
+   "word_index": 75,
    "word": "no",
    "pose": "stop",
-   "frame": 847,
-   "time": 28.243
+   "frame": 862,
+   "time": 28.736
   },
   {
-   "word_index": 77,
+   "word_index": 78,
    "word": "catch:",
    "pose": "shrug",
-   "frame": 882,
-   "time": 29.391
+   "frame": 897,
+   "time": 29.884
   },
   {
-   "word_index": 84,
+   "word_index": 85,
    "word": "Unspool",
    "pose": "wave",
-   "frame": 960,
-   "time": 32
+   "frame": 975,
+   "time": 32.493
   },
   {
-   "word_index": 92,
+   "word_index": 93,
    "word": "So,",
    "pose": "point",
-   "frame": 1108,
-   "time": 36.93
+   "frame": 1123,
+   "time": 37.423
+  },
+  {
+   "word_index": 97,
+   "word": "PC...",
+   "pose": "off",
+   "frame": 1148,
+   "time": 38.258
   }
  ]
 }

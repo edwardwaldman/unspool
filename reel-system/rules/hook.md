@@ -86,6 +86,21 @@ Hook line: "Four rooms, four doors, one exact order." (7 words; payload "rooms" 
 ### Built example: "how to study better" (output/how-to-study-better)
 "Highlighting is rated low utility. So is rereading." Frame 0: highlighter mid-stroke across a textbook line, with a sticky note behind it reading "Dunlosky et al. (2013) / 10 techniques / highlighting -> LOW / rereading -> LOW"; a ring round the stroke on "Highlighting" (at 0.45 of the word); a "LOW UTILITY / HIGHLIGHTING" stamp punches in on "low" (1.25 s); on "utility" the highlighter lifts, focus racks to the note and the camera pushes in; the note's "highlighting -> LOW" line is circled on "So", "rereading -> LOW" on "rereading"; switch to chalk on "Only".
 
+13. **Contest of familiar things + underdog question** (owner reference #5, 2026-12-13): frame 0 shows two everyday objects the viewer owns or knows (two plain laptops, two phones, two runners), side by side and already racing: each shows ONE big live number (a progress %, a score) counting up, the winner's in green, the loser's in red. The line is a question asked in the first second with an underdog and a strong verb ("Why can a 16-gig laptop beat a 32-gig one?"), and the hook withholds the answer: no diagram, no parts, no explanation until the cut. See "The contest hook" below.
+
+## The contest hook (owner reference #5, 2026-12-13)
+
+What the reference did better than our first cut of why-one-chip-laptops-are-fast (which opened on a static motherboard diagram, the bare number "8", two spec boxes, rings, a source line and Spool all at once, and only asked its question at 3.5 s):
+
+1. **Open on a contest or a result viewers recognise**, not on a diagram. Two familiar objects racing gives motion and suspense from frame 0. Diagrams come after the cut.
+2. **Question in the first second**: plain words, an underdog, a strong verb ("beat", "crush"). The payload word (the surprising number) by 0.6 s.
+3. **One thing to read**: one big number per side, green for the winner, red for the loser, readable at a glance. No spec boxes, rings, pills or extra labels in the hook; Spool off (`"pose": "off"`) until the explanation starts; the source line stays (small).
+4. **Withhold the answer**: the hook shows who wins, never why. The why is the rest of the video.
+5. **No diagram first.** The parts view is the explanation, so it starts on the cut after the question.
+6. **The race must be honest**: a real, sourced benchmark, or an illustration computed from sourced numbers and labelled "Illustration" (the footnote does it). State the arithmetic in research.md.
+
+Built example: output/why-one-chip-laptops-are-fast (scene `race`, scenes README). The race is the copy-vs-shared point worked out from research.md: graphics needs 8 GB that sits in main memory; the PC copies it over PCIe 5.0 x16 (64 GB/s at best) then reads it from its own memory (384 GB/s) = 0.146 s; the one-chip laptop reads it in place from its shared pool (153 GB/s) = 0.052 s. 2.8x, so the loser is at 36% when the winner hits 100%.
+
 ## What a weak hook looks like (rewrite it)
 
 - Starts with context instead of payload ("Back in the 1800s, a scientist...").
@@ -93,3 +108,4 @@ Hook line: "Four rooms, four doors, one exact order." (7 words; payload "rooms" 
 - Needs the second line to make sense.
 - Uses a number the sources don't support, or rounds it into something they don't say.
 - Visual on frame 0 is a background, a logo, or an empty chart waiting to animate.
+- Opens on a diagram of parts nobody recognises, or puts several things to read on screen at once (owner reference #5).
