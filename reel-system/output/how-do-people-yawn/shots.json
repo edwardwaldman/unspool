@@ -14,9 +14,9 @@
     {
      "id": "book",
      "kind": "book",
-     "u": 0,
-     "v": 40,
-     "rot": -3,
+     "u": -760,
+     "v": -120,
+     "rot": 9,
      "w": 1120,
      "h": 760,
      "text": {
@@ -83,7 +83,21 @@
      ],
      "reel": {
       "label": "REEL \u00b7 0:34",
-      "caption": "How do we yawn?"
+      "caption": "How do we yawn?",
+      "bars": [
+       {
+        "label": "WARM",
+        "value": "41%",
+        "h": 170,
+        "code": "high"
+       },
+       {
+        "label": "COLD",
+        "value": "9%",
+        "h": 38,
+        "code": "low"
+       }
+      ]
      },
      "quizLabel": "QUIZ \u00b7 1 OF 5",
      "quiz": {
@@ -246,7 +260,7 @@
    "camera": "punch",
    "key": true,
    "line": "Most people yawn just watching a yawn.",
-   "source": "Provine, 1986",
+   "source": "Provine, 1986 \u00b7 2005",
    "props": {
     "subject": {
      "main": {
@@ -257,16 +271,16 @@
      },
      "w1": {
       "art": "head-side",
-      "x": 170,
-      "y": 800,
-      "scale": 0.3,
+      "x": 178,
+      "y": 790,
+      "scale": 0.37,
       "flip": true
      },
      "w2": {
       "art": "head-side",
-      "x": 170,
-      "y": 1150,
-      "scale": 0.3,
+      "x": 178,
+      "y": 1170,
+      "scale": 0.37,
       "flip": true
      }
     },
@@ -727,8 +741,8 @@
       "label": "Ear tubes click",
       "index": 3,
       "label_at": [
-       600,
-       1090
+       780,
+       560
       ],
       "z": 60
      }
@@ -834,7 +848,7 @@
     {
      "word_index": 29,
      "word": "Three,",
-     "action": "cam:395,820,1.4",
+     "action": "cam:560,960,1.0",
      "frame": 296,
      "time": 9.878
     },
@@ -1023,6 +1037,13 @@
     {
      "word_index": 42,
      "word": "Five,",
+     "action": "unlabel:1",
+     "frame": 458,
+     "time": 15.27
+    },
+    {
+     "word_index": 42,
+     "word": "Five,",
      "action": "unlabel:2",
      "frame": 458,
      "time": 15.27
@@ -1172,7 +1193,7 @@
     ],
     "view": [
      560,
-     900,
+     960,
      1.0
     ]
    },
@@ -1213,7 +1234,7 @@
     {
      "word_index": 51,
      "word": "leading",
-     "action": "cam:560,860,1.15",
+     "action": "cam:560,1000,1.1",
      "frame": 570,
      "time": 18.991
     },
@@ -1418,16 +1439,16 @@
      },
      "w1": {
       "art": "head-side",
-      "x": 170,
-      "y": 800,
-      "scale": 0.3,
+      "x": 178,
+      "y": 790,
+      "scale": 0.37,
       "flip": true
      },
      "w2": {
       "art": "head-side",
-      "x": 170,
-      "y": 1150,
-      "scale": 0.3,
+      "x": 178,
+      "y": 1170,
+      "scale": 0.37,
       "flip": true
      }
     },

@@ -281,13 +281,17 @@ const JawGhost: React.FC<LayerProps> = ({ q }) => {
 // magnified middle ear (textbook front view): ear canal from the left, eardrum, the three tiny bones, the inner ear's
 // snail shell, and the Eustachian tube running down to the throat at the bottom right. tube 0..1 opens the tube.
 export const EAR_INSET = { cx: 96, cy: 214, r: 104 };
+// the inset is drawn 1.5x so the ear's parts read at full-frame framing (no camera push into the bottom safe zone)
+const INSET_SCALE = 1.5;
 const EarInset: React.FC<LayerProps> = ({ id, q }) => {
   const o = qv(q, "tube"), vis = qv(q, "inset");
   if (vis < 0.01) return null;
   const { cx, cy, r } = EAR_INSET;
   const tubeW = 3 + 11 * o;
+  const k = INSET_SCALE;
   return (
     <g opacity={Math.min(1, vis)}>
+      <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})`}>
       <defs><clipPath id={`${id}-ic`}><circle cx={cx} cy={cy} r={r} /></clipPath></defs>
       <circle cx={cx} cy={cy} r={r + 6} fill="#0B1530" stroke="#FFFFFF" strokeWidth={3} />
       <g clipPath={`url(#${id}-ic)`}>
@@ -315,8 +319,9 @@ const EarInset: React.FC<LayerProps> = ({ id, q }) => {
         ))}
       </g>
       <circle cx={cx} cy={cy} r={r + 6} fill="none" stroke="url(#art-rim)" strokeWidth={3} />
+      </g>
       {/* leader from the inset to the tube's opening in the throat */}
-      <path d={`M ${cx + 76} ${cy + 76} L 404 446`} stroke="#FFFFFF" strokeWidth={2.4} strokeDasharray="6 6" opacity={0.85} />
+      <path d={`M ${cx + 76 * k} ${cy + 76 * k} L 404 446`} stroke="#FFFFFF" strokeWidth={2.4} strokeDasharray="6 6" opacity={0.85} />
       <circle cx={420} cy={458} r={26} fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.9} />
     </g>
   );

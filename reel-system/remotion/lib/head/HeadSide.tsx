@@ -153,7 +153,7 @@ const Muscles: React.FC<LayerProps> = ({ id, q }) => {
   // under the cheekbone arch onto the jaw's front spike (coronoid)
   const temporalis: Pt[] = [[304, 352], [300, 280], [336, 220], [410, 186], [492, 190], [566, 232], [598, 296], [588, 360], [548, 396], [478, 420], [418, 446],
     ...Ms([[392, 478], [372, 500], [350, 494]], jaw), [338, 446], [318, 404]];
-  const masseter: Pt[] = [[318, 452], [402, 444], [428, 458], ...Ms([[432, 540], [430, 610], [408, 642], [350, 652], [314, 628], [300, 560]], jaw)];
+  const masseter: Pt[] = [[318, 452], [402, 444], [428, 458], ...Ms([[442, 540], [446, 612], [428, 648], [350, 656], [314, 630], [300, 560]], jaw)];
   return (
     <g opacity={m * 0.92}>
       <Body id={`${id}-t`} d={smooth(temporalis)} tone={MUSCLE} box={box(temporalis)} fiber={-70} fiberOpacity={0.6} inner={10} light={[0.35, 0.25]} spec={[380, 270, 50, 16, -10]} rim={0.6} />
