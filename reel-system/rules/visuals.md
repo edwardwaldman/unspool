@@ -46,6 +46,7 @@ Spool is the series' presenter: a small cotton-reel character (cream wooden flan
   - `shrug`: on a surprise, "nonsense", an open question, the twist set-up.
   - `hands-together`: on "only", "just", a plea.
   - `wave`: on the brand name or a greeting.
+  - `yawn`: eyes shut, a tall open mouth, arms up in a stretch; for a video about yawning (or tiredness), on the word "yawn" (first used in how-do-people-yawn).
 - **Pose changes** ease with a small squash on the change, then one overshoot and settle (a spring). Never more than one overshoot. Eyes follow the pointing direction.
 - **Density**: about one cue every 1 to 3 seconds. Fewer and the mascot looks dead; more than one every 0.5 s and it fidgets. Not every word deserves a pose: pick the words a presenter would gesture on.
 

@@ -77,7 +77,10 @@ last word.
 - **Styles.** A video can name its style in shots.json (`"style": "rules/style-desk-sketch.json"`); `--style` wins. A
   style file may begin with `"extends": "style-default.json"` and list only what differs. `style-desk-sketch.json` is
   the real-desk cold open + chalk explain mode look (owner reference #4): quiet captions, colour code, desk and sketch
-  settings.
+  settings. `style-anatomy-desk.json` is the painted-anatomy look with a desk brand shot (the phone's notes -> reel ->
+  quiz) and build captions that clear during the brand shot's held pause (`captions.holdClear`).
+- **Quick stills.** `node pipeline/preview.mjs output/<slug> 1.2 f300 ...` renders single frames (seconds or `fN`) to
+  `output/<slug>/render/preview/` without a full render: for drawing and framing subject art.
 - **Studio preview.** `npm run studio` opens Remotion Studio on a demo. To preview a reel, edit the input props.
 
 ### Reference images (the refs stage)
@@ -173,7 +176,7 @@ reel-system/
   pipeline/
     make-reel.mjs           stage runner, flags, QA rounds
     stages/                 research script voice shots render mix synth(music + sfx)
-    qa.mjs                  QA (standalone too)    timing-check.mjs    feedback.mjs
+    qa.mjs                  QA (standalone too)    timing-check.mjs    feedback.mjs    preview.mjs (single stills)
     lib/                    claude.mjs (Opus 5.5, web search, prompt caching)  env.mjs  timeline.mjs  paths.mjs  proc.mjs
   remotion/
     Root.tsx Reel.tsx       composition: shots, camera moves, transitions
