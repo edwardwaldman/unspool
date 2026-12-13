@@ -12,9 +12,10 @@ import { Sketch } from "./Sketch";
 import { Desk } from "./Desk";
 import { Unspool } from "./Unspool";
 import { Race } from "./Race";
+import { Studio } from "./Studio";
 
 export const SCENES: Record<string, any> = {
   stat: Stat, curve: Curve, bars: Bars, syllables: Syllables, portrait: Portrait,
   timeline: Timeline, kinetic: Kinetic, split: Split, phone: Phone, cta: Phone, exploded: Exploded,
-  sketch: Sketch, desk: Desk, unspool: Unspool, race: Race,
+  sketch: Sketch, desk: Desk, unspool: Unspool, race: Race, studio: Studio,
 };

@@ -65,7 +65,7 @@ export const PcWorld: React.FC<{ q: Record<string, number>; t: number }> = ({ q,
           return <Paper key={k} x={x} y={y} s={0.9} heat={heat} op={copy * Math.min(1, u * 8, (1 - u) * 8)} />;
         })}
       </svg>
-      {(q.vram ?? 0) > 0.01 && <Locker x={690} y={560} s={1} open={q.vram ?? 0} t={t} />}
+      {(q.vram ?? 0) > 0.01 && <Locker x={640} y={640} s={1} open={q.vram ?? 0} t={t} />}
     </>
   );
 };

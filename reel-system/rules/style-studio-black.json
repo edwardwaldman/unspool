@@ -4,7 +4,7 @@
   "description": "Photoreal product look (owner 2026-12-13: 'look at how realistic his graphics look'): pure black stage, studio key light, real products from licensed photos or photoreal art drawn from references, saturated accents (gold, electric blue, green, violet) on black. Default captions, pills and callouts. Spool larger, with props.",
   "background": { "mode": "studio", "keyY": 42, "key": "rgba(255,255,255,0.05)" },
   "colors": { "bgInner": "#000000", "bgOuter": "#000000", "particle": "rgba(0,0,0,0)", "violet": "#A78BFA" },
-  "mascot": { "width": 300, "left": 40, "bottom": 26 },
+  "mascot": { "width": 280, "left": 40, "bottom": 10 },
   "motion": { "particles": 0 },
   "grain": { "opacity": 0.05, "tile": 240 }
 }

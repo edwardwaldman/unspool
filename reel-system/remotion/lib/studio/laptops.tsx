@@ -84,7 +84,7 @@ const ScreenUI: React.FC<{ kind: string; mode: string; L: any; p: number; col: s
   const chrome = kind === "mac"
     ? <div style={{ position: "absolute", left: 28, top: 22, display: "flex", gap: 14 }}>{["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <div key={c} style={{ width: 22, height: 22, borderRadius: 11, background: c }} />)}</div>
     : <div style={{ position: "absolute", right: 0, top: 0, display: "flex" }}>{["—", "☐", "✕"].map((c) => <div key={c} style={{ width: 70, height: 56, color: "#C9CED6", fontSize: 26, textAlign: "center", lineHeight: "56px" }}>{c}</div>)}</div>;
-  const title = mode === "bars" ? "Memory bandwidth" : "Loading graphics data";
+  const title = mode === "bars" ? "Memory bandwidth" : "Video editor";
   const font = "Inter, sans-serif";
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, background: "radial-gradient(ellipse 90% 80% at 50% 40%, #121826 0%, #070A10 100%)", fontFamily: font, overflow: "hidden" }}>
@@ -99,11 +99,25 @@ const ScreenUI: React.FC<{ kind: string; mode: string; L: any; p: number; col: s
         <div style={{ position: "absolute", left: 90, top: 520, width: (W - 180) * ((L.value ?? 0) / (L.max ?? 400)) * prog(f, 4, 18, easeOut), height: 48, borderRadius: 24, background: col, boxShadow: `0 0 40px ${col}` }} />
         <div style={{ position: "absolute", left: 0, width: W, top: 610, textAlign: "center", color: "#C9D1E0", fontSize: 52, fontWeight: 700 }}>{L.screenSub}</div>
       </>) : (<>
-        <div style={{ position: "absolute", left: 0, width: W, top: 160, textAlign: "center", color: col, fontWeight: 800, fontSize: 340, lineHeight: 1, fontVariantNumeric: "tabular-nums", textShadow: `0 0 60px ${col}55` }}>
-          {Math.floor(p * 100)}<span style={{ fontSize: 150, marginLeft: 10 }}>%</span>
+        {/* a real-looking app: a sidebar of files, a document with readable text, an export card with the progress */}
+        <div style={{ position: "absolute", left: 0, top: 66, width: 300, height: H - 66, background: "rgba(255,255,255,0.035)", borderRight: "1px solid rgba(255,255,255,0.06)" }}>
+          {["Notes", "Chapter 3 · Memory", "Lecture 9 slides", "Reel drafts", "Exports"].map((x, i) => (
+            <div key={x} style={{ margin: "18px 20px 0", padding: "10px 14px", borderRadius: 10, fontSize: 24, fontWeight: 600, color: i === 4 ? "#fff" : "#8D96A8", background: i === 4 ? "rgba(255,255,255,0.08)" : "none" }}>{x}</div>
+          ))}
         </div>
-        <div style={{ position: "absolute", left: 90, top: 600, width: W - 180, height: 44, borderRadius: 22, background: "#1C2333" }} />
-        <div style={{ position: "absolute", left: 90, top: 600, width: (W - 180) * p, height: 44, borderRadius: 22, background: col, boxShadow: `0 0 36px ${col}` }} />
+        <div style={{ position: "absolute", left: 340, top: 96, width: 900, color: "#E7EBF3", fontSize: 34, fontWeight: 800 }}>Scene_04.mov</div>
+        {["4K export · 2,880 frames · 8 GB of textures", "Copying textures to graphics memory...", "Rendering frames on the graphics chip"].map((x, i) => (
+          <div key={x} style={{ position: "absolute", left: 340, top: 150 + i * 40, width: 900, color: "#7F889B", fontSize: 24, fontWeight: 500 }}>{x}</div>
+        ))}
+        <div style={{ position: "absolute", left: 300, width: W - 300, top: 270, textAlign: "center", color: col, fontWeight: 800, fontSize: 250, lineHeight: 1, fontVariantNumeric: "tabular-nums", textShadow: `0 0 60px ${col}55` }}>
+          {Math.floor(p * 100)}<span style={{ fontSize: 110, marginLeft: 10 }}>%</span>
+        </div>
+        <div style={{ position: "absolute", left: 360, top: 600, width: 860, height: 150, borderRadius: 18, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+          <div style={{ position: "absolute", left: 30, top: 22, color: "#C9D1E0", fontSize: 26, fontWeight: 700 }}>Exporting</div>
+          <div style={{ position: "absolute", right: 30, top: 22, color: "#8D96A8", fontSize: 26, fontWeight: 600 }}>{p >= 1 ? "Done" : "Working..."}</div>
+          <div style={{ position: "absolute", left: 30, top: 84, width: 800, height: 30, borderRadius: 15, background: "#1C2333" }} />
+          <div style={{ position: "absolute", left: 30, top: 84, width: 800 * p, height: 30, borderRadius: 15, background: col, boxShadow: `0 0 30px ${col}` }} />
+        </div>
       </>)}
       {/* glass: a soft diagonal reflection of the studio light */}
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 28%, rgba(255,255,255,0) 42%)" }} />
@@ -128,7 +142,7 @@ export const StudioLaptop: React.FC<{ L: any; mode: string; f: number; t0: numbe
     </div>
   );
   return (
-    <div style={{ position: "absolute", left: L.x, top: L.y, width: BOX.w, height: BOX.h, transformOrigin: "50% 100%", transform: `scale(${scale * pop})` }}>
+    <div style={{ position: "absolute", left: L.x - BOX.w / 2, top: L.y - BOX.h, width: BOX.w, height: BOX.h, transformOrigin: "50% 100%", transform: `scale(${scale * pop})` }}>
       {/* winner halo + screen light on the floor */}
       <div style={{ position: "absolute", left: 120, top: 80, width: 900, height: 700, borderRadius: "50%", background: col, opacity: 0.10 + 0.2 * glow, filter: "blur(120px)" }} />
       {/* contact shadow */}
@@ -153,10 +167,36 @@ export const LaptopLabel: React.FC<{ L: any; mode: string; x: number; y: number;
   const mark = mode === "bars" ? L.barLogo : L.logo;
   return (
     <div style={{ position: "absolute", left: x - 300, top: y, width: 600, textAlign: "center", opacity: inP, fontFamily: "Inter, sans-serif", fontWeight: 800,
-      fontSize: mode === "bars" ? 40 : 60, color: "#fff", whiteSpace: "nowrap", textShadow: "0 4px 18px rgba(0,0,0,0.8)" }}>
+      fontSize: mode === "bars" ? 40 : 66, color: mode === "bars" || L.win ? "#fff" : "#8A93A6", whiteSpace: "nowrap", textShadow: "0 4px 18px rgba(0,0,0,0.8)" }}>
       {mark === "apple" && <span style={{ marginRight: 16 }}><AppleLogo size={mode === "bars" ? 40 : 54} /></span>}
       {mark === "nvidia" && <span style={{ marginRight: 16 }}><NvidiaWordmark height={mode === "bars" ? 28 : 36} /></span>}
       <span style={{ verticalAlign: "middle" }}>{text}</span>
+    </div>
+  );
+};
+
+// A chip badge above each laptop (a glossy glass tile with the real chip's name; a brand's mark only on that brand's
+// chip, from the Commons files in assets/), on a thin leader line down to the laptop.
+export const ChipBadge: React.FC<{ L: any; x: number; y: number; toY: number; f: number }> = ({ L, x, y, toY, f }) => {
+  if (!L.chip) return null;
+  const inP = prog(f, 4, 12, easeOut);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, opacity: inP }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        <line x1={x} y1={y + 52} x2={x} y2={y + 52 + (toY - y - 52) * inP} stroke="rgba(255,255,255,0.55)" strokeWidth={2} />
+        <circle cx={x} cy={toY} r={5} fill="#fff" />
+      </svg>
+      <div style={{ position: "absolute", left: x - 200, top: y - 52, width: 400, height: 104, borderRadius: 24, transform: `scale(${0.9 + 0.1 * inP})`,
+        background: "linear-gradient(145deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.03) 100%)",
+        border: "1.5px solid rgba(255,255,255,0.3)", boxShadow: `0 18px 40px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.4), 0 0 34px ${L.chipColor || "#4C8DFF"}55`,
+        display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontFamily: "Inter, sans-serif", color: "#fff" }}>
+        {L.chipLogo === "apple" && <AppleLogo size={54} />}
+        {L.chipLogo === "nvidia" && <div style={{ background: "#76B900", borderRadius: 10, padding: "8px 10px" }}><NvidiaWordmark height={20} color="#000" /></div>}
+        <div style={{ lineHeight: 1.08 }}>
+          <div style={{ fontSize: 38, fontWeight: 800, whiteSpace: "nowrap" }}>{L.chip}</div>
+          {L.chipSub && <div style={{ fontSize: 21, fontWeight: 600, color: "#AEB6C6", whiteSpace: "nowrap" }}>{L.chipSub}</div>}
+        </div>
+      </div>
     </div>
   );
 };
