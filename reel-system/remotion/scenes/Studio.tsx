@@ -14,6 +14,7 @@ import { XSecWorld, HandScene } from "../lib/studio/touchx";
 import { ServerJourney } from "../lib/studio/server";
 import { UsbJourney } from "../lib/studio/usb";
 import { LessonAd } from "../lib/studio/lesson";
+import { Layer3D } from "../lib/3d/Layer3D";
 import { useCurrentFrame } from "remotion";
 
 // Studio: extremely realistic animated products on pure black (rules/visuals.md "Real products and real logos", owner
@@ -80,6 +81,8 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       case "hand": return { stage: <HandScene P={P} T={abs / 30} f={abs} style={style} /> };
       // the server journey (what-happens-to-a-new-server): a new server, the bots that find it, the fixes (lib/studio/server.tsx)
       case "server": return { stage: <ServerJourney P={P} T={abs / 30} f={abs} style={style} /> };
+      // real 3D (rules/visuals.md "Real 3D for objects"): a pre-rendered three.js layer plus projected 2D labels (lib/3d)
+      case "usb3d": return { stage: <Layer3D W={P.worldDef} f={abs} /> };
       case "usb": return { stage: <UsbJourney P={P} T={abs / 30} f={abs} style={style} /> };
       case "board3d": return { stage: <BoardWorld3D q={q} t={t} cam={cam3()} P={P} /> };
       case "pkg3d": return { stage: <PkgWorld3D q={q} t={t} cam={cam3()} P={P} /> };

@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Host page of the 3D kit: loads a world (output/<slug>/world3d.json), builds its scene module (scenes/<name>.js) and
+     exposes window.DUR / window.ready / window.renderAt(seconds) for pipeline/render3d.mjs. -->
+<style>html, body { margin: 0; overflow: hidden; background: #000; } canvas { position: absolute; left: 0; top: 0; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head>
+<body><canvas id="gl"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { createStage } from "./post.js";
+import { camAt, applyPose, speedAt, clamp } from "./rig.js";
+import { makeMaterials } from "./materials.js";
+try {
+  const q = new URLSearchParams(location.search);
+  const W = await (await fetch(q.get("world"))).json();
+  const [w, h] = W.size || [1080, 1500];
+  const canvas = document.getElementById("gl"); canvas.width = w; canvas.height = h; canvas.style.width = w + "px"; canvas.style.height = h + "px";
+  const F = "/reel-system/node_modules/@fontsource/";
+  const faces = [["Inter", "inter/files/inter-latin-400-normal.woff2", 400], ["Inter", "inter/files/inter-latin-600-normal.woff2", 600], ["Inter", "inter/files/inter-latin-700-normal.woff2", 700],
+    ["Inter", "inter/files/inter-latin-800-normal.woff2", 800], ["Source Serif 4", "source-serif-4/files/source-serif-4-latin-400-normal.woff2", 400], ["Source Serif 4", "source-serif-4/files/source-serif-4-latin-700-normal.woff2", 700]];
+  for (const [fam, file, wt] of faces) { const f = new FontFace(fam, `url(${F}${file})`, { weight: String(wt) }); await f.load(); document.fonts.add(f); }
+  const S = createStage(canvas, w, h, W.stage || {});
+  const M = makeMaterials();
+  const mod = await import(`./scenes/${W.scene}.js`);
+  const world = await mod.build({ THREE, S, M, W });
+  const fps = W.fps || 30, shutter = W.shutter ?? 0.5;
+  window.DUR = W.dur;
+  window.renderAt = (T) => {
+    const pose = camAt(T, W.cam);
+    const sp = speedAt(T, W.cam, fps);
+    // motion blur: sub-frame renders over the shutter when the picture moves more than ~1.5 % of the frame per frame
+    const n = sp > 0.015 ? Math.min(W.maxBlurSamples ?? 7, Math.max(3, Math.round(sp * 90))) : 1;
+    S.accum.n = n;
+    S.accum.setSub = (i, nn) => {
+      const t = nn > 1 ? T + ((i + 0.5) / nn - 0.5) * shutter / fps : T;
+      const p = camAt(t, W.cam);
+      applyPose(S.camera, p, w / h);
+      world.update(t, p);
+      S.lightsFor(p, world.keyDir, world.rimDir);
+    };
+    const ap = pose.ap ?? 0;
+    S.bokeh.enabled = ap > 0;
+    if (ap > 0) {
+      S.bokeh.uniforms.focus.value = pose.focus;
+      S.bokeh.uniforms.aperture.value = ap * 0.0001;
+      S.bokeh.uniforms.maxblur.value = 0.01;
+    }
+    S.bloom.strength = q.get("nobloom") ? 0 : world.bloom ? world.bloom(T) : 0.55; S.bloom.enabled = S.bloom.strength > 0.001;
+    if (q.get("noap")) S.bokeh.enabled = false;
+    S.composer.render();
+    window.lastSamples = n;
+    return n;
+  };
+  window.renderAt(0);
+  window.ready = true;
+} catch (e) { console.error(e); window.failed = String(e && e.stack || e); }
+</script>
+</body></html>

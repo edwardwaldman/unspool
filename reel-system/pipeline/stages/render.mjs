@@ -29,7 +29,11 @@ export async function render(P, { stylePath } = {}) {
   console.log(`  bundling Remotion project...`);
   // a video's own licensed photos and logo files (output/<slug>/assets, listed in its LICENSES.md) are the public dir
   const assets = path.join(P.dir, "assets");
-  const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion", "index.ts"), onProgress: () => {}, ...(fs.existsSync(assets) ? { publicDir: assets } : {}) });
+  // a pre-rendered 3D layer (pipeline/render3d.mjs) lives in render/public/3d; the assets are copied beside it
+  const pub3d = path.join(P.dir, "render", "public");
+  if (fs.existsSync(pub3d) && fs.existsSync(assets)) fs.cpSync(assets, pub3d, { recursive: true });
+  const publicDir = fs.existsSync(pub3d) ? pub3d : fs.existsSync(assets) ? assets : null;
+  const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion", "index.ts"), onProgress: () => {}, ...(publicDir ? { publicDir } : {}) });
   const browserExecutable = browser();
   const chromiumOptions = { gl: "swangle", disableWebSecurity: false };
   const composition = await selectComposition({ serveUrl, id: "Reel", inputProps, browserExecutable, chromiumOptions, logLevel: "error" });

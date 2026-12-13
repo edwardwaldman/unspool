@@ -26,7 +26,11 @@ const browserExecutable = process.env.BROWSER_EXECUTABLE || (fs.existsSync(guess
 const chromiumOptions = { gl: "swangle" };
 // a video's own licensed photos and logo files (output/<slug>/assets, see its LICENSES.md) are served as Remotion's public dir
 const assets = path.join(dir, "assets");
-const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion", "index.ts"), onProgress: () => {}, ...(fs.existsSync(assets) ? { publicDir: assets } : {}) });
+// a pre-rendered 3D layer (pipeline/render3d.mjs) lives in render/public/3d; the assets are copied beside it
+const pub3d = path.join(dir, "render", "public");
+if (fs.existsSync(pub3d) && fs.existsSync(assets)) fs.cpSync(assets, pub3d, { recursive: true });
+const publicDir = fs.existsSync(pub3d) ? pub3d : fs.existsSync(assets) ? assets : null;
+const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion", "index.ts"), onProgress: () => {}, ...(publicDir ? { publicDir } : {}) });
 const composition = await selectComposition({ serveUrl, id: "Reel", inputProps, browserExecutable, chromiumOptions, logLevel: "error" });
 for (const t of times) {
   const frame = Math.min(durationInFrames - 1, t.startsWith("f") ? Number(t.slice(1)) : Math.round(Number(t) * FPS));
