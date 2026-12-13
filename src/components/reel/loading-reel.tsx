@@ -148,7 +148,7 @@ export function LoadingReel({
               {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
             </p>
             <WaitClock since={spool?.createdAt} topic={topic} />
-            {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} name={name} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} />}
+            {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} />}
             {reels.length > 0 && (
               <div className="mt-4" aria-live="polite">
                 <div className="mb-2 flex items-baseline justify-between text-[12px] text-muted">
@@ -244,11 +244,10 @@ export function LoadingReel({
  * Write), the current one with a spool unwinding beside it. Replaces the mini game and the long research log: the
  * owner wanted it concise (Dec 13).
  */
-function UnspoolSteps({ stage, topic, name, pages, reels, reelIndex }: { stage: number; topic: boolean; name: string; pages: number | null; reels: number; reelIndex: number }) {
-  const short = name.length > 28 ? `${name.slice(0, 27).trimEnd()}…` : name;
+function UnspoolSteps({ stage, topic, pages, reels, reelIndex }: { stage: number; topic: boolean; pages: number | null; reels: number; reelIndex: number }) {
   const steps: [string, number][] = [
     [topic ? "Got your topic" : "Uploading", 0],
-    [topic ? `Looking up ${short || "your topic"}` : pages && pages > 1 ? `Reading ${pages} pages` : "Reading your document", 1],
+    [topic ? "Looking up your topic" : pages && pages > 1 ? `Reading ${pages} pages` : "Reading your document", 1],
     ["Picking the key ideas", 2],
     [reels > 1 ? `Planning ${reels} reels` : "Planning your reels", 2],
     [`Writing and voicing reel ${reelIndex}`, 3],
