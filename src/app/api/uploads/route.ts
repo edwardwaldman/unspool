@@ -23,6 +23,14 @@ export const dynamic = "force-dynamic";
 // Pipeline flag inline_process_start: a typed topic is processed after this response, with the job route's time.
 export const maxDuration = 300;
 
+/**
+ * A warm-up: the browser asks for this when someone starts choosing a file or typing a topic (warmUploads in
+ * upload-store.ts), so the POST below lands on a running instance instead of starting one. Nothing is read or written.
+ */
+export function GET() {
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
 /** Create a document row and a signed upload URL; the browser uploads straight to Supabase Storage. */
 export async function POST(req: Request) {
   const received = Date.now();

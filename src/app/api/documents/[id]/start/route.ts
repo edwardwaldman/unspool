@@ -10,6 +10,11 @@ export const dynamic = "force-dynamic";
 // Pipeline flag inline_process_start: the document is processed after this response, with the job route's time.
 export const maxDuration = 300;
 
+/** A warm-up from the uploader (warmUploads in upload-store.ts), while the file is still being chosen. Nothing is read. */
+export function GET() {
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
 /** Called by the browser once the file is in storage: start unspooling. */
 export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]/start">) {
   if (!supabaseConfigured) return notConfigured();

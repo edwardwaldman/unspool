@@ -10,6 +10,9 @@ export const dynamic = "force-dynamic";
 export async function GET(_req: Request, ctx: RouteContext<"/api/documents/[id]">) {
   if (!supabaseConfigured) return notConfigured();
   const { id } = await ctx.params;
+  // A warm-up from the uploader (warmUploads in upload-store.ts): the loading screen's first fetch then lands on a
+  // running instance. Nothing is read.
+  if (id === "warm") return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   const viewer = await getViewer();
   const doc = await loadDocument(id, viewer, { ownerMayView: true });
   if (!doc) return error(404, "Not found");
