@@ -383,8 +383,7 @@ const XLabels: React.FC<{ labels: XLabel[]; T: number; SX: (x: number) => number
           <circle cx={x} cy={y} r={11} fill="none" stroke={col} strokeWidth={2.6} />
           <circle cx={x} cy={y} r={3.6} fill={col} />
         </svg>
-        <div style={{ position: "absolute", left: lx - 40, top: ly - 30, width: lw + 80, height: 170, background: "radial-gradient(closest-side, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0) 100%)" }} />
-        <div style={{ position: "absolute", left: lx, top: ly, width: lw, textAlign: side < 0 ? "left" : "right", fontFamily: "Inter, 'DejaVu Sans', sans-serif", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.95)" }}>
+        <div style={{ position: "absolute", left: lx, top: ly, width: lw, textAlign: side < 0 ? "left" : "right", fontFamily: "Inter, 'DejaVu Sans', sans-serif", whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.9)" }}>
           <div style={{ display: "inline-block", width: 44, height: 4, borderRadius: 2, background: col, boxShadow: `0 0 10px ${col}`, marginBottom: 10 }} />
           <div style={{ fontSize: 28, letterSpacing: "0.18em", fontWeight: 700, color: "#F4F5F7" }}>{lb.name}</div>
           {lb.model && <div style={{ fontSize: 23, color: "#A4AAB6", marginTop: 6, opacity: ln(lb.tm) }}>{lb.model}</div>}

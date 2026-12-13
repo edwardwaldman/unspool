@@ -41,8 +41,8 @@
   },
   {
     "frame": 94,
-    "tag": "beat-s2.0-land",
-    "file": "08_t3.13_beat-s2.0-land.png"
+    "tag": "beat-s2.0-press",
+    "file": "08_t3.13_beat-s2.0-press.png"
   },
   {
     "frame": 109,
@@ -85,9 +85,9 @@
     "file": "16_t8.00_beat-s4.0-land.png"
   },
   {
-    "frame": 264,
+    "frame": 274,
     "tag": "beat-s4.1-land",
-    "file": "17_t8.80_beat-s4.1-land.png"
+    "file": "17_t9.13_beat-s4.1-land.png"
   },
   {
     "frame": 298,
@@ -101,8 +101,8 @@
   },
   {
     "frame": 319,
-    "tag": "beat-s5.0-nums",
-    "file": "20_t10.63_beat-s5.0-nums.png"
+    "tag": "beat-s5.0-read",
+    "file": "20_t10.63_beat-s5.0-read.png"
   },
   {
     "frame": 349,
@@ -221,18 +221,18 @@
   },
   {
     "frame": 824,
-    "tag": "beat-s11.0-land",
-    "file": "44_t27.47_beat-s11.0-land.png"
+    "tag": "beat-s11.1-wool",
+    "file": "44_t27.47_beat-s11.1-wool.png"
   },
   {
     "frame": 833,
-    "tag": "beat-s11.1-cross",
-    "file": "45_t27.77_beat-s11.1-cross.png"
+    "tag": "beat-s11.2-land",
+    "file": "45_t27.77_beat-s11.2-land.png"
   },
   {
     "frame": 867,
-    "tag": "beat-s11.2-cross",
-    "file": "46_t28.90_beat-s11.2-cross.png"
+    "tag": "beat-s11.3-flat",
+    "file": "46_t28.90_beat-s11.3-flat.png"
   },
   {
     "frame": 898,
@@ -241,88 +241,88 @@
   },
   {
     "frame": 915,
-    "tag": "beat-s12.0-land",
-    "file": "48_t30.50_beat-s12.0-land.png"
+    "tag": "beat-s12.0-answer",
+    "file": "48_t30.50_beat-s12.0-answer.png"
   },
   {
     "frame": 936,
-    "tag": "beat-s12.1-metal",
-    "file": "49_t31.20_beat-s12.1-metal.png"
+    "tag": "shot-s13-studio",
+    "file": "49_t31.20_shot-s13-studio.png"
   },
   {
     "frame": 946,
-    "tag": "beat-s12.2-land",
-    "file": "50_t31.53_beat-s12.2-land.png"
+    "tag": "beat-s13.0-metal",
+    "file": "50_t31.53_beat-s13.0-metal.png"
   },
   {
     "frame": 963,
-    "tag": "beat-s12.3-land",
-    "file": "51_t32.10_beat-s12.3-land.png"
+    "tag": "beat-s13.1-land",
+    "file": "51_t32.10_beat-s13.1-land.png"
   },
   {
     "frame": 989,
-    "tag": "shot-s13-studio",
-    "file": "52_t32.97_shot-s13-studio.png"
+    "tag": "shot-s14-studio",
+    "file": "52_t32.97_shot-s14-studio.png"
   },
   {
     "frame": 996,
-    "tag": "beat-s13.0-drop",
-    "file": "53_t33.20_beat-s13.0-drop.png"
+    "tag": "beat-s14.0-drop",
+    "file": "53_t33.20_beat-s14.0-drop.png"
   },
   {
     "frame": 1008,
-    "tag": "beat-s13.1-land",
-    "file": "54_t33.60_beat-s13.1-land.png"
+    "tag": "beat-s14.1-dip",
+    "file": "54_t33.60_beat-s14.1-dip.png"
   },
   {
     "frame": 1035,
-    "tag": "beat-s13.2-drops",
-    "file": "55_t34.50_beat-s13.2-drops.png"
+    "tag": "shot-s15-studio",
+    "file": "55_t34.50_shot-s15-studio.png"
   },
   {
     "frame": 1059,
-    "tag": "beat-s13.3-fake",
-    "file": "56_t35.30_beat-s13.3-fake.png"
+    "tag": "beat-s15.0-fake",
+    "file": "56_t35.30_beat-s15.0-fake.png"
   },
   {
     "frame": 1068,
-    "tag": "beat-s13.4-land",
-    "file": "57_t35.60_beat-s13.4-land.png"
+    "tag": "beat-s15.1-open",
+    "file": "57_t35.60_beat-s15.1-open.png"
   },
   {
     "frame": 1086,
-    "tag": "shot-s14-unspool",
-    "file": "58_t36.20_shot-s14-unspool.png"
+    "tag": "shot-s16-unspool",
+    "file": "58_t36.20_shot-s16-unspool.png"
   },
   {
     "frame": 1122,
-    "tag": "beat-s14.1-ui2",
-    "file": "59_t37.40_beat-s14.1-ui2.png"
+    "tag": "beat-s16.1-ui2",
+    "file": "59_t37.40_beat-s16.1-ui2.png"
   },
   {
     "frame": 1174,
-    "tag": "beat-s14.2-ui3",
-    "file": "60_t39.13_beat-s14.2-ui3.png"
+    "tag": "beat-s16.2-ui3",
+    "file": "60_t39.13_beat-s16.2-ui3.png"
   },
   {
     "frame": 1197,
-    "tag": "beat-s14.3-ui4",
-    "file": "61_t39.90_beat-s14.3-ui4.png"
+    "tag": "beat-s16.3-ui4",
+    "file": "61_t39.90_beat-s16.3-ui4.png"
   },
   {
     "frame": 1209,
-    "tag": "shot-s15-studio",
-    "file": "62_t40.30_shot-s15-studio.png"
+    "tag": "shot-s17-studio",
+    "file": "62_t40.30_shot-s17-studio.png"
   },
   {
     "frame": 1225,
-    "tag": "beat-s15.0-land",
-    "file": "63_t40.83_beat-s15.0-land.png"
+    "tag": "beat-s17.0-land",
+    "file": "63_t40.83_beat-s17.0-land.png"
   },
   {
     "frame": 1242,
-    "tag": "beat-s15.1-land",
-    "file": "64_t41.40_beat-s15.1-land.png"
+    "tag": "beat-s17.1-land",
+    "file": "64_t41.40_beat-s17.1-land.png"
   },
   {
     "frame": 1262,
