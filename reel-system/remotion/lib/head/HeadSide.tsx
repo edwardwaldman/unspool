@@ -149,14 +149,18 @@ const Eye: React.FC<LayerProps> = ({ q }) => {
 const Muscles: React.FC<LayerProps> = ({ id, q }) => {
   const m = q0(q, "mus"), jaw = q0(q, "jaw");
   if (m < 0.01) return null;
-  const temporalis: Pt[] = [[286, 312], [300, 262], [350, 226], [420, 216], [490, 236], [530, 282], [530, 338], [500, 372], [452, 404], ...Ms([[392, 486], [368, 494]], jaw), [350, 440], [318, 376]];
+  // a broad flat fan over the side of the skull (temporal fossa, refs.md "jaw muscles"), narrowing to a tendon that dives
+  // under the cheekbone arch onto the jaw's front spike (coronoid)
+  const temporalis: Pt[] = [[304, 352], [300, 280], [336, 220], [410, 186], [492, 190], [566, 232], [598, 296], [588, 360], [548, 396], [478, 420], [418, 446],
+    ...Ms([[392, 478], [372, 500], [350, 494]], jaw), [338, 446], [318, 404]];
   const masseter: Pt[] = [[318, 452], [402, 444], [428, 458], ...Ms([[432, 540], [430, 610], [408, 642], [350, 652], [314, 628], [300, 560]], jaw)];
   return (
-    <g opacity={m}>
+    <g opacity={m * 0.92}>
       <Body id={`${id}-t`} d={smooth(temporalis)} tone={MUSCLE} box={box(temporalis)} fiber={-70} fiberOpacity={0.6} inner={10} light={[0.35, 0.25]} spec={[380, 270, 50, 16, -10]} rim={0.6} />
       {/* the fan's fibres converge on the jaw */}
-      {[0, 1, 2, 3, 4, 5].map((k) => {
-        const a: Pt = [300 + k * 40, 250 - Math.sin((k / 5) * Math.PI) * 26], c = M([380, 488], jaw);
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+        const ang = Math.PI * (1.02 + (k / 7) * 0.9), c = M([372, 486], jaw);
+        const a: Pt = [452 + Math.cos(ang) * 146, 330 + Math.sin(ang) * 136];
         return <path key={k} d={`M ${a[0]} ${a[1]} Q ${(a[0] + c[0]) / 2 + 10} ${(a[1] + c[1]) / 2} ${c[0]} ${c[1]}`} fill="none" stroke="#FFB4A0" strokeWidth={1.6} opacity={0.35} />;
       })}
       <Body id={`${id}-m`} d={smooth(masseter)} tone={MUSCLE} box={box(masseter)} fiber={-80} fiberOpacity={0.6} inner={10} light={[0.3, 0.22]} spec={[360, 500, 30, 30, -70]} rim={0.6} />
