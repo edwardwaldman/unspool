@@ -183,16 +183,25 @@ const PenTop: React.FC<{ id: string; K?: number }> = ({ id, K = 1 }) => (
 // loops), a softer fuzzy edge; `metal` lights the touchscreen kind's conductive thread worked into the tip
 export const knitV = (x: number, y: number, w: number, h: number) => `M ${x - w} ${y - h} Q ${x - w * 0.2} ${y} ${x} ${y + h * 0.35} M ${x + w} ${y - h} Q ${x + w * 0.2} ${y} ${x} ${y + h * 0.35}`;
 const GloveTop: React.FC<{ id: string; metal: number; t: number; K?: number }> = ({ id, metal, t, K = 1 }) => {
-  const cols = 9, rows = 40, sw = 10.5, sh = 10;
+  // knit: columns of V stitches, each V two plump loops leaning in (refs.md "knitted wool glove"), heather grey with
+  // lighter fibres; the touchscreen kind has a silver-white thread plated into the tip stitches
+  const cols = 8, rows = 34, sw = 12, sh = 12;
   const vs: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const x = -42 + c * sw + 5, y = 6 + r * sh;
-    const tipZone = y < 90;
-    const shade = 0.55 + 0.45 * Math.sin(((c + 0.5) / cols) * Math.PI);
-    vs.push(<path key={`${r}-${c}`} d={knitV(x, y, sw * 0.42, sh * 0.6)} fill="none" stroke={`rgb(${Math.round(150 * shade)},${Math.round(150 * shade)},${Math.round(158 * shade)})`} strokeWidth={3.4} strokeLinecap="round" />);
-    if (tipZone && metal > 0.01 && (r + c) % 2 === 0) {
-      const tw = 0.6 + 0.4 * Math.sin(t / 5 + r * 0.9 + c);
-      vs.push(<path key={`m${r}-${c}`} d={knitV(x, y, sw * 0.42, sh * 0.6)} fill="none" stroke="#EAF2FF" strokeWidth={1.6} strokeLinecap="round" opacity={metal * tw} />);
+    const x = -42 + c * sw + 6, y = 4 + r * sh;
+    const tipZone = y < 96;
+    const shade = 0.5 + 0.5 * Math.sin(((c + 0.5) / cols) * Math.PI);
+    const g = (k: number) => Math.round(k * shade);
+    const fill = `rgb(${g(150 + ((r * 7 + c * 13) % 20))},${g(150 + ((r * 7 + c * 13) % 20))},${g(160)})`;
+    const lit = tipZone && metal > 0.01 && (r + c) % 2 === 0;
+    for (const side of [-1, 1]) {
+      const cx = x + side * sw * 0.24, cy = y + sh * 0.2;
+      vs.push(<ellipse key={`${r}-${c}-${side}`} cx={cx} cy={cy} rx={sw * 0.27} ry={sh * 0.62} transform={`rotate(${side * -28} ${cx} ${cy})`} fill={fill} stroke={`rgb(${g(70)},${g(70)},${g(78)})`} strokeWidth={0.8} />);
+      vs.push(<path key={`f${r}-${c}-${side}`} d={`M ${cx - side * 1.5} ${cy - sh * 0.4} q ${side * 1.2} ${sh * 0.4} 0 ${sh * 0.8}`} stroke="#fff" strokeOpacity={0.18} strokeWidth={0.7} fill="none" />);
+      if (lit) {
+        const tw = 0.65 + 0.35 * Math.sin(t / 5 + r * 0.9 + c + side);
+        vs.push(<ellipse key={`m${r}-${c}-${side}`} cx={cx} cy={cy} rx={sw * 0.13} ry={sh * 0.5} transform={`rotate(${side * -28} ${cx} ${cy})`} fill="none" stroke="#F2F7FF" strokeWidth={1.3} opacity={metal * tw} />);
+      }
     }
   }
   return (
@@ -211,12 +220,13 @@ const Held: React.FC<{ p: Pt; z0: number; kind: string; id: string; t: number; m
   const h = Math.max(0, p.z);
   const sh = clamp(1 - h / 260);
   const K = kind === "glove" ? 8 : 4;
+  const sc = kind === "finger" ? 1.3 : kind === "glove" ? 1.25 : 1.15;
   const art = kind === "finger" ? <FingerTop id={id} tone={tone} K={K} /> : kind === "pen" ? <PenTop id={id} K={K} /> : kind === "glove" ? <GloveTop id={id} metal={metal} t={t} K={K} /> : null;
-  const wdt = kind === "pen" ? 22 : kind === "glove" ? 90 : 76;
+  const wdt = kind === "pen" ? 26 : kind === "glove" ? 112 : 98;
   return (<>
     <div style={{ position: "absolute", left: p.x - wdt * 0.6 - h * 0.08, top: p.y - 20 + h * 0.12, width: wdt * 1.2 + h * 0.16, height: 360, borderRadius: wdt,
       background: "#000", opacity: (0.25 + 0.5 * sh) * (p.op ?? 1), filter: `blur(${4 + h * 0.08}px)`, transformOrigin: `${wdt * 0.6}px 20px`, transform: `translateZ(${z0 + 0.6}px) rotateZ(${p.a ?? 0}deg)` }} />
-    <div style={{ position: "absolute", left: p.x, top: p.y, width: 0, height: 0, opacity: p.op ?? 1, transformOrigin: "0 0", transform: `translateZ(${z0 + h + 1}px) rotateZ(${p.a ?? 0}deg) scale(${1 / K})` }}>{art}</div>
+    <div style={{ position: "absolute", left: p.x, top: p.y, width: 0, height: 0, opacity: p.op ?? 1, transformOrigin: "0 0", transform: `translateZ(${z0 + h + 1}px) rotateZ(${p.a ?? 0}deg) scale(${sc / K})` }}>{art}</div>
   </>);
 };
 // a water drop on the glass (refs.md "water drop on glass"): a lens-like dome, dark refracted rim, a bright highlight,
@@ -239,29 +249,39 @@ const Drop: React.FC<{ p: Pt; z0: number; r: number }> = ({ p, z0, r }) => {
 // field lines between a crossing's row diamond and its column diamond, standing up out of the grid like little bridges;
 // near a conductor they stretch up toward it and turn the conductor's colour (the charge it steals). Drawn K times large.
 const ArcCard: React.FC<{ x: number; y: number; z: number; rot: number; on: number; steal: number; t: number; seed: number; hue?: string }> = ({ x, y, z, rot, on, steal, t, seed, hue = HL.charge }) => {
-  const w = G * 1.1, h = G * 1.6, K = 10;
-  const arcs = [0.28, 0.4, 0.52];
+  const w = G * 1.2, h = G * 1.5, K = 10;
+  const arcs = [0.2, 0.3, 0.4];
   return (
     <div style={{ ...P3, left: x, top: y, width: 0, height: 0, transform: `translateZ(${z}px) rotateZ(${rot}deg)` }}>
       <div style={{ position: "absolute", left: -w / 2, top: 0, width: w * K, height: h * K, transformOrigin: "0 0", transform: `rotateX(90deg) scale(${1 / K})`, opacity: on }}>
         <svg width={w * K} height={h * K} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-          <defs><filter id={`ag${seed}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={0.9} /></filter></defs>
           {/* svg y runs up from the grid (rotateX(90) stands the card up with local y -> height) */}
           {arcs.map((a, k) => {
-            const half = w * a, peak = h * (0.32 + a * 0.5) * (1 + steal * (1.6 + k * 0.4));
+            const half = w * a, peak = h * (0.18 + a * 0.45) * (1 + steal * (1.2 + k * 0.3));
             const cx = w / 2;
             const d = steal > 0.02 && k === 2
-              ? `M ${cx - half} 0 C ${cx - half} ${peak * 0.8}, ${cx - 2} ${peak * 0.9}, ${cx} ${h * 1.6}`
+              ? `M ${cx - half} 0 C ${cx - half} ${peak * 0.8}, ${cx - 2} ${peak * 0.9}, ${cx} ${h}`
               : `M ${cx - half} 0 C ${cx - half} ${peak}, ${cx + half} ${peak}, ${cx + half} 0`;
             const col = k >= 3 - Math.round(steal * 3) ? HL.skin : hue;
             const dash = (t * 0.9 + seed * 7 + k * 5) % 12;
             return <g key={k}>
-              <path d={d} fill="none" stroke={col} strokeWidth={1.6} opacity={0.5} filter={`url(#ag${seed})`} />
+              <path d={d} fill="none" stroke={col} strokeWidth={3.2} opacity={0.18} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={col} strokeWidth={1.2} opacity={0.75} strokeLinecap="round" />
               <path d={d} fill="none" stroke="#FFF3D6" strokeWidth={0.55} strokeDasharray="3 9" strokeDashoffset={-dash} opacity={0.9} />
             </g>;
           })}
         </svg>
       </div>
+    </div>
+  );
+};
+
+// HiLeaf with soft edges (a radial mask), so a crisp macro window never shows its border against the softer grid
+const SoftLeaf: React.FC<{ x: number; y: number; w: number; h: number; K: number; pre: string; op: number; children: React.ReactNode }> = ({ x, y, w, h, K, pre, op, children }) => {
+  const m = "radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%)";
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w * K, height: h * K, transformOrigin: "0 0", transform: `${pre} scale(${1 / K})`, opacity: op, WebkitMaskImage: m, maskImage: m }}>
+      <svg width={w * K} height={h * K} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{children}</svg>
     </div>
   );
 };
@@ -283,12 +303,12 @@ export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }
   const objs: Record<string, Obj> = J.objs || {};
   const at: Record<string, Pt> = {};
   for (const [k, o] of Object.entries(objs)) at[k] = objAt(o, T);
+  // readings fall only where a conductor touches; each touch is gated by its own event (J.touches: {obj, ev, d, dy})
   const touches: Touch[] = [];
-  for (const [k, o] of Object.entries(objs)) {
-    const p = at[k];
-    const conducts = o.kind === "finger" || o.kind === "drop" || (o.kind === "glove" && q("metal") > 0.5);
-    const near = clamp(1 - p.z / 14) * (p.op ?? 1);
-    if (conducts && near > 0.01) touches.push({ x: p.x, y: p.y + (o.kind === "drop" ? 0 : 14), d: (o.kind === "drop" ? 24 : 38) * near });
+  for (const tc of J.touches || []) {
+    const p = at[tc.obj], g = q(tc.ev);
+    if (!p || g < 0.01) continue;
+    touches.push({ x: p.x, y: p.y + (tc.dy ?? 0), d: tc.d * g * clamp(1 - p.z / 30) });
   }
   const heatOn = q("heat");
   const heat = (x: number, y: number) => reading(x, y, touches);
@@ -311,7 +331,7 @@ export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }
   const arcNodes: [number, number][] = [];
   if (arcsOn > 0.01) for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
     const [x, y] = node(i, j);
-    if (Math.hypot(x - pose.fx, y - pose.fy) < Math.min(360, 520 / Math.max(1, pose.s * 0.35))) arcNodes.push([i, j]);
+    if (Math.hypot(x - pose.fx, y - pose.fy) < G * (pose.s > 8 ? 2.3 : pose.s > 4.5 ? 3.2 : 4.2)) arcNodes.push([i, j]);
   }
   const nums = q("nums"), numsWide = q("numsWide");
   const scan = q("scan");
@@ -333,7 +353,7 @@ export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }
         <Box3D x={PH.x - PH.w / 2} y={PH.y - PH.h / 2} w={PH.w} h={PH.Tb} d={PH.h} radius={64} topBg="#05060A"
           sides={{ s: "linear-gradient(#5A606A, #1E2126)", e: "linear-gradient(to right, #4A5058, #1A1C20)", w: "linear-gradient(to right, #1A1C20, #4A5058)", n: "#25282E" }} />
         <div style={{ position: "absolute", left: SCR.x, top: SCR.y, width: SCR.w, height: SCR.h, transform: `translateZ(${zDisp + 0.5}px)` }}>
-          <Display t={f} ripple={ripple} T={T} dim={0.55 * q("dim")} />
+          <Display t={f} ripple={ripple} T={T} dim={0.88 * q("dim")} />
         </div>
         {/* sensor grid: nearly invisible under the assembled glass (it is transparent), shown once the camera goes inside */}
         <div style={{ position: "absolute", left: SCR.x, top: SCR.y, width: SCR.w, height: SCR.h, transform: `translateZ(${zGrid + 0.5}px)`, opacity: Math.max(0.05, gridSeen) }}>
@@ -347,7 +367,7 @@ export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }
           }))}
         </HiLeaf>}
         {/* macro window: crisp electrodes, glowing crossing dots and readings round the landing node */}
-        {macro > 0.01 && gridSeen > 0.2 && <HiLeaf x={mxl} y={myt} w={mw} h={mw} K={10} pre={`translateZ(${zGrid + 1}px)`} op={macro}>
+        {macro > 0.01 && gridSeen > 0.2 && <SoftLeaf x={mxl} y={myt} w={mw} h={mw} K={10} pre={`translateZ(${zGrid + 1}px)`} op={macro}>
           {[...Array(MW.n)].map((_, jj) => [...Array(MW.n)].map((__, ii) => {
             const [x, y] = node(MW.i0 + ii, MW.j0 + jj); const lx = x - mxl, ly = y - myt;
             const v = heat(x, y), d = clamp((100 - v) / 40);
@@ -360,7 +380,7 @@ export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }
               {nums > 0.01 && <text x={lx + 6} y={ly - 6} fontSize={6.2} fontFamily="'DejaVu Sans Mono', monospace" fontWeight={700} fill={valCol(v)} opacity={nums}>{Math.round(v)}</text>}
             </g>;
           }))}
-        </HiLeaf>}
+        </SoftLeaf>}
         {/* charge arcs standing on the crossings */}
         {arcNodes.map(([i, j]) => {
           const [x, y] = node(i, j);
@@ -385,7 +405,7 @@ export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }
         {Object.entries(objs).map(([k, o]) => {
           const p = at[k];
           if ((p.op ?? 1) < 0.01) return null;
-          if (o.kind === "drop") return <Drop key={k} p={p} z0={zTop} r={30} />;
+          if (o.kind === "drop") return <Drop key={k} p={p} z0={zTop} r={42} />;
           return <Held key={k} p={p} z0={zTop} kind={o.kind} id={`th-${k}`} t={f} metal={o.kind === "glove" ? metal : 0} tone={o.tone} />;
         })}
       </Stage3D>

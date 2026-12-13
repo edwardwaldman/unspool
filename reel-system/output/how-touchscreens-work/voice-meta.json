@@ -1,0 +1,76 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "Why does a finger beat a pen? Even a wool glove loses. Under the glass: a see-through grid of wires. At every crossing, the phone sends a tiny charge and checks it, about a hundred times a second. Your skin conducts. Near a crossing, it steals some charge, and the reading dips. Less than one picofarad. The phone finds the dip's centre: that's your tap. Each crossing is read on its own, so two fingers can pinch. Plastic and wool don't conduct. Nothing dips. Touchscreen gloves hide metal thread in the fingertips. And water conducts, so raindrops can fake a tap. Snap your notes, and Unspool turns them into reels and quizzes. So, back to that pen...",
+  "characters": 653,
+  "words": 117,
+  "take_wps": 2.7,
+  "stretch": 1,
+  "final_wps": 2.7,
+  "duration_s": 41.848,
+  "made_at": "2026-12-13T12:34:16.567Z",
+  "edits": [
+    {
+      "what": "pauses between sentences trimmed",
+      "cuts_s": [
+        [
+          3.966,
+          4.277
+        ],
+        [
+          7.552,
+          7.723
+        ],
+        [
+          13.282,
+          13.416
+        ],
+        [
+          15.038,
+          15.15
+        ],
+        [
+          20.57,
+          20.705
+        ],
+        [
+          22.67,
+          22.695
+        ],
+        [
+          23.714,
+          23.851
+        ],
+        [
+          27.44,
+          27.529
+        ],
+        [
+          30.746,
+          30.83
+        ],
+        [
+          33.928,
+          34.01
+        ],
+        [
+          37.176,
+          37.291
+        ],
+        [
+          41.156,
+          41.24
+        ]
+      ],
+      "removed_s": 1.479,
+      "why": "owner 2026-12-13 (\"long pause after quizzes\" in the one-chip reel): no held pause over about 0.35 s. Every silence over 0.3 s between sentences (silencedetect -40 dB) was shortened to 0.28 s by cutting out its middle; nothing inside a sentence was touched, no new take, no speed change. Words after each cut shifted by the removed time. Pre-trim files: render/voice-before-trim.mp3, render/words-before-trim.json."
+    }
+  ]
+}

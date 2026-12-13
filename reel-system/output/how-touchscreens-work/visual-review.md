@@ -1,0 +1,72 @@
+# Visual review: how-touchscreens-work (round 1)
+
+Every still in frames/ looked at by hand, plus 3 fps contact sheets (8 columns). Each element compared with its reference in refs.md. No photo appears in any frame: everything is drawn in code. Every frame of final.mp4 scanned for black or blank frames (signalstats YAVG per frame: minimum 30.1 on a 16-235 scale; blackdetect found nothing).
+
+First frame hooks: yes - frame 0 is the generic phone with a drawn fingertip on it and the pen beside it, caption 'Why'; the line asks a contest question with one thing to read and withholds the answer.
+
+- 00_t0.00_start.png: PASS - hook: generic phone lying flat, our own home screen (10:08, plain tiles), drawn fingertip lands with a green check, drawn pen gets a red cross; caption 'Why does a finger beat a pen?' is the one thing to read; Spool off for the hook; phone corner crossing the frame edge is intended (tilted hero)
+- 01_t0.17_shot-s1-studio.png: PASS - hook: generic phone lying flat, our own home screen (10:08, plain tiles), drawn fingertip lands with a green check, drawn pen gets a red cross; caption 'Why does a finger beat a pen?' is the one thing to read; Spool off for the hook; phone corner crossing the frame edge is intended (tilted hero)
+- 02_t0.50_0.5s.png: PASS - hook: generic phone lying flat, our own home screen (10:08, plain tiles), drawn fingertip lands with a green check, drawn pen gets a red cross; caption 'Why does a finger beat a pen?' is the one thing to read; Spool off for the hook; phone corner crossing the frame edge is intended (tilted hero)
+- 03_t0.80_beat-s1.1-check.png: PASS - hook: generic phone lying flat, our own home screen (10:08, plain tiles), drawn fingertip lands with a green check, drawn pen gets a red cross; caption 'Why does a finger beat a pen?' is the one thing to read; Spool off for the hook; phone corner crossing the frame edge is intended (tilted hero)
+- 04_t1.00_1.0s.png: PASS - hook: generic phone lying flat, our own home screen (10:08, plain tiles), drawn fingertip lands with a green check, drawn pen gets a red cross; caption 'Why does a finger beat a pen?' is the one thing to read; Spool off for the hook; phone corner crossing the frame edge is intended (tilted hero)
+- 05_t1.20_beat-s1.2-land.png: PASS - hook: generic phone lying flat, our own home screen (10:08, plain tiles), drawn fingertip lands with a green check, drawn pen gets a red cross; caption 'Why does a finger beat a pen?' is the one thing to read; Spool off for the hook; phone corner crossing the frame edge is intended (tilted hero)
+- 06_t1.53_beat-s1.3-cross.png: PASS - hook: generic phone lying flat, our own home screen (10:08, plain tiles), drawn fingertip lands with a green check, drawn pen gets a red cross; caption 'Why does a finger beat a pen?' is the one thing to read; Spool off for the hook; phone corner crossing the frame edge is intended (tilted hero)
+- 07_t2.40_shot-s2-studio.png: PASS - knitted glove fingertip lands, no tap, red cross; check and crosses sit on the objects; Spool returns
+- 08_t3.13_beat-s2.0-land.png: PASS - knitted glove fingertip lands, no tap, red cross; check and crosses sit on the objects; Spool returns
+- 09_t3.63_beat-s2.1-cross.png: PASS - knitted glove fingertip lands, no tap, red cross; check and crosses sit on the objects; Spool returns
+- 10_t4.27_shot-s3-studio.png: PASS - exploded stack on 'glass': cover glass lifts with a light sweep, COVER GLASS callout (ring, leader, three lines) in the glass colour matching its caption box
+- 11_t4.67_beat-s3.0-lift.png: PASS - exploded stack on 'glass': cover glass lifts with a light sweep, COVER GLASS callout (ring, leader, three lines) in the glass colour matching its caption box
+- 12_t5.70_beat-s3.1-land.png: PASS - exploded stack on 'glass': cover glass lifts with a light sweep, COVER GLASS callout (ring, leader, three lines) in the glass colour matching its caption box
+- 13_t6.17_beat-s3.2-lit.png: PASS - push to the sensor grid; on 'grid' the diamond grid lights bottom-up in teal (caption box teal), display dims under it; SENSOR GRID callout; stage is dim but readable while it lights (QA 'empty' warning is the grid still lighting)
+- 14_t6.67_beat-s3.3-land.png: PASS - push to the sensor grid; on 'grid' the diamond grid lights bottom-up in teal (caption box teal), display dims under it; SENSOR GRID callout; stage is dim but readable while it lights (QA 'empty' warning is the grid still lighting)
+- 15_t7.53_shot-s4-studio.png: PASS - deep zoom to one crossing (macro window crisp, edge blur): crossing dots, CROSSING callout, then amber charge arcs at the crossing on 'charge' (amber box); TINY CHARGE callout below the caption band
+- 16_t8.00_beat-s4.0-land.png: PASS - deep zoom to one crossing (macro window crisp, edge blur): crossing dots, CROSSING callout, then amber charge arcs at the crossing on 'charge' (amber box); TINY CHARGE callout below the caption band
+- 17_t8.80_beat-s4.1-land.png: PASS - deep zoom to one crossing (macro window crisp, edge blur): crossing dots, CROSSING callout, then amber charge arcs at the crossing on 'charge' (amber box); TINY CHARGE callout below the caption band
+- 18_t9.93_beat-s4.2-arcs.png: PASS - deep zoom to one crossing (macro window crisp, edge blur): crossing dots, CROSSING callout, then amber charge arcs at the crossing on 'charge' (amber box); TINY CHARGE callout below the caption band
+- 19_t10.40_shot-s5-studio.png: PASS - pull back: arcs at every crossing, readings 100 at nodes, scan band sweeps, '~100 / s' spec card with 'Source · Microchip'; Spool holds the stopwatch
+- 20_t10.63_beat-s5.0-nums.png: PASS - pull back: arcs at every crossing, readings 100 at nodes, scan band sweeps, '~100 / s' spec card with 'Source · Microchip'; Spool holds the stopwatch
+- 21_t11.63_beat-s5.1-show0.png: PASS - pull back: arcs at every crossing, readings 100 at nodes, scan band sweeps, '~100 / s' spec card with 'Source · Microchip'; Spool holds the stopwatch
+- 22_t12.30_beat-s5.2-land.png: PASS - pull back: arcs at every crossing, readings 100 at nodes, scan band sweeps, '~100 / s' spec card with 'Source · Microchip'; Spool holds the stopwatch
+- 23_t13.07_shot-s6-studio.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 24_t13.30_beat-s6.0-land.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 25_t13.70_beat-s6.1-land.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 26_t14.73_shot-s7-studio.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 27_t15.03_beat-s7.0-land.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 28_t15.83_beat-s7.1-steal.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 29_t17.00_beat-s7.2-land.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 30_t17.60_beat-s7.3-dip.png: PASS - drawn fingertip comes in (translucent so the arcs show), arcs nearest it bend up and turn skin colour on 'steals', readings dip on 'dips' (violet box), 'Values illustrative' footnote; FINGERTIP callout
+- 31_t18.40_shot-s8-studio.png: PASS - macro on the dip: '<1 pF' spec, 'Source · TI CapTIvate'; numbers legible
+- 32_t18.87_beat-s8.0-show0.png: PASS - macro on the dip: '<1 pF' spec, 'Source · TI CapTIvate'; numbers legible
+- 33_t20.10_shot-s9-studio.png: PASS - heat map of the dip, crosshair at its centre on 'centre', tap ripple on 'tap'; TOUCH POINT callout
+- 34_t20.67_beat-s9.0-land.png: PASS - heat map of the dip, crosshair at its centre on 'centre', tap ripple on 'tap'; TOUCH POINT callout
+- 35_t21.40_beat-s9.1-centre.png: PASS - heat map of the dip, crosshair at its centre on 'centre', tap ripple on 'tap'; TOUCH POINT callout
+- 36_t22.63_beat-s9.2-tap.png: PASS - heat map of the dip, crosshair at its centre on 'centre', tap ripple on 'tap'; TOUCH POINT callout
+- 37_t23.13_shot-s10-studio.png: PASS - two drawn fingers (index from above, thumb from below) pinch: two separate dips stay visible
+- 38_t23.37_beat-s10.0-land.png: PASS - two drawn fingers (index from above, thumb from below) pinch: two separate dips stay visible
+- 39_t24.03_beat-s10.1-land.png: PASS - two drawn fingers (index from above, thumb from below) pinch: two separate dips stay visible
+- 40_t24.50_beat-s10.2-land.png: PASS - two drawn fingers (index from above, thumb from below) pinch: two separate dips stay visible
+- 41_t25.23_beat-s10.3-land.png: PASS - two drawn fingers (index from above, thumb from below) pinch: two separate dips stay visible
+- 42_t26.03_beat-s10.4-pinch.png: PASS - two drawn fingers (index from above, thumb from below) pinch: two separate dips stay visible
+- 43_t26.73_shot-s11-studio.png: PASS - pen and wool glove on the glass, nothing dips, red crosses on each on 'Nothing dips'
+- 44_t27.47_beat-s11.0-land.png: PASS - pen and wool glove on the glass, nothing dips, red crosses on each on 'Nothing dips'
+- 45_t27.77_beat-s11.1-cross.png: PASS - pen and wool glove on the glass, nothing dips, red crosses on each on 'Nothing dips'
+- 46_t28.90_beat-s11.2-cross.png: PASS - pen and wool glove on the glass, nothing dips, red crosses on each on 'Nothing dips'
+- 47_t29.93_shot-s12-studio.png: PASS - glove macro: knit V stitches, silver conductive thread lights on 'metal thread' (silver box), CONDUCTIVE THREAD callout, readings dip under it; pull out
+- 48_t30.50_beat-s12.0-land.png: PASS - glove macro: knit V stitches, silver conductive thread lights on 'metal thread' (silver box), CONDUCTIVE THREAD callout, readings dip under it; pull out
+- 49_t31.20_beat-s12.1-metal.png: PASS - glove macro: knit V stitches, silver conductive thread lights on 'metal thread' (silver box), CONDUCTIVE THREAD callout, readings dip under it; pull out
+- 50_t31.53_beat-s12.2-land.png: PASS - glove macro: knit V stitches, silver conductive thread lights on 'metal thread' (silver box), CONDUCTIVE THREAD callout, readings dip under it; pull out
+- 51_t32.10_beat-s12.3-land.png: PASS - glove macro: knit V stitches, silver conductive thread lights on 'metal thread' (silver box), CONDUCTIVE THREAD callout, readings dip under it; pull out
+- 52_t32.97_shot-s13-studio.png: PASS - water drops land (blue box on 'water'/'raindrops'), each makes a false dip and a ghost tap ripple on 'fake a tap'; WATER DROP callout
+- 53_t33.20_beat-s13.0-drop.png: PASS - water drops land (blue box on 'water'/'raindrops'), each makes a false dip and a ghost tap ripple on 'fake a tap'; WATER DROP callout
+- 54_t33.60_beat-s13.1-land.png: PASS - water drops land (blue box on 'water'/'raindrops'), each makes a false dip and a ghost tap ripple on 'fake a tap'; WATER DROP callout
+- 55_t34.50_beat-s13.2-drops.png: PASS - water drops land (blue box on 'water'/'raindrops'), each makes a false dip and a ghost tap ripple on 'fake a tap'; WATER DROP callout
+- 56_t35.30_beat-s13.3-fake.png: PASS - water drops land (blue box on 'water'/'raindrops'), each makes a false dip and a ghost tap ripple on 'fake a tap'; WATER DROP callout
+- 57_t35.60_beat-s13.4-land.png: PASS - water drops land (blue box on 'water'/'raindrops'), each makes a false dip and a ghost tap ripple on 'fake a tap'; WATER DROP callout
+- 58_t36.20_shot-s14-unspool.png: PASS - CTA phone: camera viewfinder over our handwritten notes page, shutter flash (the snap), then the reel playing a mini touch grid, then the quiz 'Why does a wool glove not work on a phone?' with 'Wool doesn't conduct' picked; unspool.cc in lime; no effect sound in the brand shot
+- 59_t37.40_beat-s14.1-ui2.png: PASS - CTA phone: camera viewfinder over our handwritten notes page, shutter flash (the snap), then the reel playing a mini touch grid, then the quiz 'Why does a wool glove not work on a phone?' with 'Wool doesn't conduct' picked; unspool.cc in lime; no effect sound in the brand shot
+- 60_t39.13_beat-s14.2-ui3.png: PASS - CTA phone: camera viewfinder over our handwritten notes page, shutter flash (the snap), then the reel playing a mini touch grid, then the quiz 'Why does a wool glove not work on a phone?' with 'Wool doesn't conduct' picked; unspool.cc in lime; no effect sound in the brand shot
+- 61_t39.90_beat-s14.3-ui4.png: PASS - CTA phone: camera viewfinder over our handwritten notes page, shutter flash (the snap), then the reel playing a mini touch grid, then the quiz 'Why does a wool glove not work on a phone?' with 'Wool doesn't conduct' picked; unspool.cc in lime; no effect sound in the brand shot
+- 62_t40.30_shot-s15-studio.png: PASS - loop: back to the hook framing (finger on the phone, pen beside it) on 'back to that pen'; last frame matches the first for the loop
+- 63_t40.83_beat-s15.0-land.png: PASS - loop: back to the hook framing (finger on the phone, pen beside it) on 'back to that pen'; last frame matches the first for the loop
+- 64_t41.40_beat-s15.1-land.png: PASS - loop: back to the hook framing (finger on the phone, pen beside it) on 'back to that pen'; last frame matches the first for the loop
+- 65_t42.07_last.png: PASS - loop: back to the hook framing (finger on the phone, pen beside it) on 'back to that pen'; last frame matches the first for the loop

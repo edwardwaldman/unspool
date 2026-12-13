@@ -1,0 +1,587 @@
+[
+ {
+  "word": "Why",
+  "start": 0,
+  "end": 0.24
+ },
+ {
+  "word": "does",
+  "start": 0.32,
+  "end": 0.4
+ },
+ {
+  "word": "a",
+  "start": 0.48,
+  "end": 0.56
+ },
+ {
+  "word": "finger",
+  "start": 0.64,
+  "end": 0.96
+ },
+ {
+  "word": "beat",
+  "start": 1.04,
+  "end": 1.2
+ },
+ {
+  "word": "a",
+  "start": 1.253,
+  "end": 1.307
+ },
+ {
+  "word": "pen?",
+  "start": 1.36,
+  "end": 2.16
+ },
+ {
+  "word": "Even",
+  "start": 2.24,
+  "end": 2.48
+ },
+ {
+  "word": "a",
+  "start": 2.52,
+  "end": 2.56
+ },
+ {
+  "word": "wool",
+  "start": 2.64,
+  "end": 2.88
+ },
+ {
+  "word": "glove",
+  "start": 2.96,
+  "end": 3.2
+ },
+ {
+  "word": "loses.",
+  "start": 3.48,
+  "end": 3.966
+ },
+ {
+  "word": "Under",
+  "start": 4.09,
+  "end": 4.33
+ },
+ {
+  "word": "the",
+  "start": 4.37,
+  "end": 4.41
+ },
+ {
+  "word": "glass:",
+  "start": 4.49,
+  "end": 5.29
+ },
+ {
+  "word": "a",
+  "start": 5.33,
+  "end": 5.37
+ },
+ {
+  "word": "see-through",
+  "start": 5.53,
+  "end": 5.93
+ },
+ {
+  "word": "grid",
+  "start": 6.01,
+  "end": 6.25
+ },
+ {
+  "word": "of",
+  "start": 6.33,
+  "end": 6.41
+ },
+ {
+  "word": "wires.",
+  "start": 6.49,
+  "end": 7.242
+ },
+ {
+  "word": "At",
+  "start": 7.359,
+  "end": 7.439
+ },
+ {
+  "word": "every",
+  "start": 7.519,
+  "end": 7.759
+ },
+ {
+  "word": "crossing,",
+  "start": 7.839,
+  "end": 8.479
+ },
+ {
+  "word": "the",
+  "start": 8.519,
+  "end": 8.559
+ },
+ {
+  "word": "phone",
+  "start": 8.639,
+  "end": 8.879
+ },
+ {
+  "word": "sends",
+  "start": 8.959,
+  "end": 9.199
+ },
+ {
+  "word": "a",
+  "start": 9.279,
+  "end": 9.359
+ },
+ {
+  "word": "tiny",
+  "start": 9.519,
+  "end": 9.679
+ },
+ {
+  "word": "charge",
+  "start": 9.759,
+  "end": 10.159
+ },
+ {
+  "word": "and",
+  "start": 10.239,
+  "end": 10.319
+ },
+ {
+  "word": "checks",
+  "start": 10.479,
+  "end": 10.639
+ },
+ {
+  "word": "it,",
+  "start": 10.719,
+  "end": 11.039
+ },
+ {
+  "word": "about",
+  "start": 11.159,
+  "end": 11.279
+ },
+ {
+  "word": "a",
+  "start": 11.359,
+  "end": 11.439
+ },
+ {
+  "word": "hundred",
+  "start": 11.479,
+  "end": 11.759
+ },
+ {
+  "word": "times",
+  "start": 11.919,
+  "end": 12.079
+ },
+ {
+  "word": "a",
+  "start": 12.119,
+  "end": 12.159
+ },
+ {
+  "word": "second.",
+  "start": 12.239,
+  "end": 12.8
+ },
+ {
+  "word": "Your",
+  "start": 12.904,
+  "end": 13.064
+ },
+ {
+  "word": "skin",
+  "start": 13.144,
+  "end": 13.464
+ },
+ {
+  "word": "conducts.",
+  "start": 13.544,
+  "end": 14.264
+ },
+ {
+  "word": "Near",
+  "start": 14.551,
+  "end": 14.711
+ },
+ {
+  "word": "a",
+  "start": 14.751,
+  "end": 14.791
+ },
+ {
+  "word": "crossing,",
+  "start": 14.871,
+  "end": 15.431
+ },
+ {
+  "word": "it",
+  "start": 15.511,
+  "end": 15.591
+ },
+ {
+  "word": "steals",
+  "start": 15.671,
+  "end": 15.991
+ },
+ {
+  "word": "some",
+  "start": 16.071,
+  "end": 16.151
+ },
+ {
+  "word": "charge,",
+  "start": 16.231,
+  "end": 16.791
+ },
+ {
+  "word": "and",
+  "start": 16.831,
+  "end": 16.871
+ },
+ {
+  "word": "the",
+  "start": 16.951,
+  "end": 16.991
+ },
+ {
+  "word": "reading",
+  "start": 17.031,
+  "end": 17.351
+ },
+ {
+  "word": "dips.",
+  "start": 17.431,
+  "end": 18.031
+ },
+ {
+  "word": "Less",
+  "start": 18.231,
+  "end": 18.391
+ },
+ {
+  "word": "than",
+  "start": 18.471,
+  "end": 18.551
+ },
+ {
+  "word": "one",
+  "start": 18.711,
+  "end": 18.871
+ },
+ {
+  "word": "picofarad.",
+  "start": 18.951,
+  "end": 19.751
+ },
+ {
+  "word": "The",
+  "start": 19.937,
+  "end": 20.017
+ },
+ {
+  "word": "phone",
+  "start": 20.097,
+  "end": 20.337
+ },
+ {
+  "word": "finds",
+  "start": 20.497,
+  "end": 20.777
+ },
+ {
+  "word": "the",
+  "start": 20.817,
+  "end": 20.897
+ },
+ {
+  "word": "dip's",
+  "start": 20.937,
+  "end": 21.137
+ },
+ {
+  "word": "centre:",
+  "start": 21.217,
+  "end": 21.912
+ },
+ {
+  "word": "that's",
+  "start": 21.992,
+  "end": 22.152
+ },
+ {
+  "word": "your",
+  "start": 22.232,
+  "end": 22.312
+ },
+ {
+  "word": "tap.",
+  "start": 22.472,
+  "end": 22.712
+ },
+ {
+  "word": "Each",
+  "start": 22.975,
+  "end": 23.135
+ },
+ {
+  "word": "crossing",
+  "start": 23.215,
+  "end": 23.615
+ },
+ {
+  "word": "is",
+  "start": 23.695,
+  "end": 23.775
+ },
+ {
+  "word": "read",
+  "start": 23.855,
+  "end": 23.935
+ },
+ {
+  "word": "on",
+  "start": 24.015,
+  "end": 24.095
+ },
+ {
+  "word": "its",
+  "start": 24.175,
+  "end": 24.255
+ },
+ {
+  "word": "own,",
+  "start": 24.335,
+  "end": 24.735
+ },
+ {
+  "word": "so",
+  "start": 24.855,
+  "end": 24.975
+ },
+ {
+  "word": "two",
+  "start": 25.055,
+  "end": 25.135
+ },
+ {
+  "word": "fingers",
+  "start": 25.295,
+  "end": 25.615
+ },
+ {
+  "word": "can",
+  "start": 25.695,
+  "end": 25.775
+ },
+ {
+  "word": "pinch.",
+  "start": 25.855,
+  "end": 26.416
+ },
+ {
+  "word": "Plastic",
+  "start": 26.567,
+  "end": 27.047
+ },
+ {
+  "word": "and",
+  "start": 27.087,
+  "end": 27.127
+ },
+ {
+  "word": "wool",
+  "start": 27.287,
+  "end": 27.527
+ },
+ {
+  "word": "don't",
+  "start": 27.607,
+  "end": 27.847
+ },
+ {
+  "word": "conduct.",
+  "start": 27.927,
+  "end": 28.567
+ },
+ {
+  "word": "Nothing",
+  "start": 28.727,
+  "end": 29.047
+ },
+ {
+  "word": "dips.",
+  "start": 29.087,
+  "end": 29.633
+ },
+ {
+  "word": "Touchscreen",
+  "start": 29.763,
+  "end": 30.243
+ },
+ {
+  "word": "gloves",
+  "start": 30.323,
+  "end": 30.643
+ },
+ {
+  "word": "hide",
+  "start": 30.723,
+  "end": 30.963
+ },
+ {
+  "word": "metal",
+  "start": 31.043,
+  "end": 31.283
+ },
+ {
+  "word": "thread",
+  "start": 31.363,
+  "end": 31.683
+ },
+ {
+  "word": "in",
+  "start": 31.723,
+  "end": 31.763
+ },
+ {
+  "word": "the",
+  "start": 31.803,
+  "end": 31.843
+ },
+ {
+  "word": "fingertips.",
+  "start": 31.923,
+  "end": 32.723
+ },
+ {
+  "word": "And",
+  "start": 32.801,
+  "end": 32.961
+ },
+ {
+  "word": "water",
+  "start": 33.041,
+  "end": 33.361
+ },
+ {
+  "word": "conducts,",
+  "start": 33.441,
+  "end": 34.081
+ },
+ {
+  "word": "so",
+  "start": 34.161,
+  "end": 34.241
+ },
+ {
+  "word": "raindrops",
+  "start": 34.321,
+  "end": 34.881
+ },
+ {
+  "word": "can",
+  "start": 34.961,
+  "end": 35.041
+ },
+ {
+  "word": "fake",
+  "start": 35.121,
+  "end": 35.281
+ },
+ {
+  "word": "a",
+  "start": 35.321,
+  "end": 35.361
+ },
+ {
+  "word": "tap.",
+  "start": 35.441,
+  "end": 35.896
+ },
+ {
+  "word": "Snap",
+  "start": 36.045,
+  "end": 36.365
+ },
+ {
+  "word": "your",
+  "start": 36.445,
+  "end": 36.525
+ },
+ {
+  "word": "notes,",
+  "start": 36.725,
+  "end": 37.005
+ },
+ {
+  "word": "and",
+  "start": 37.085,
+  "end": 37.165
+ },
+ {
+  "word": "Unspool",
+  "start": 37.245,
+  "end": 37.805
+ },
+ {
+  "word": "turns",
+  "start": 37.925,
+  "end": 38.085
+ },
+ {
+  "word": "them",
+  "start": 38.125,
+  "end": 38.205
+ },
+ {
+  "word": "into",
+  "start": 38.285,
+  "end": 38.445
+ },
+ {
+  "word": "reels",
+  "start": 38.525,
+  "end": 38.925
+ },
+ {
+  "word": "and",
+  "start": 38.965,
+  "end": 39.005
+ },
+ {
+  "word": "quizzes.",
+  "start": 39.165,
+  "end": 39.961
+ },
+ {
+  "word": "So,",
+  "start": 40.121,
+  "end": 40.481
+ },
+ {
+  "word": "back",
+  "start": 40.681,
+  "end": 40.841
+ },
+ {
+  "word": "to",
+  "start": 40.881,
+  "end": 40.921
+ },
+ {
+  "word": "that",
+  "start": 41.001,
+  "end": 41.161
+ },
+ {
+  "word": "pen...",
+  "start": 41.241,
+  "end": 41.881
+ }
+]

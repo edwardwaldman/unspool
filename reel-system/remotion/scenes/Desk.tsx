@@ -279,7 +279,10 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
   const r = o.reel || {};
   // the reel: the notes card grows into a tall video card
   const cardTop = -h / 2 + 180, cardH0 = 300, cardH1 = h - 230;
-  const cardH = cardH0 + (cardH1 - cardH0) * s2;
+  // o.snap (brand/ads/README.md rule 4, "snap a page -> reels"): step 1 is the phone's camera on a handwritten page
+  // (viewfinder corners, a shutter button, the shutter flash), and the photo then turns into the reel
+  const snap = !!o.snap;
+  const cardH = snap ? cardH1 : cardH0 + (cardH1 - cardH0) * s2;
   const t2 = f - stepAt(2);
   const play = Math.max(0, Math.min(1, (t2 - 8) / 40));
   const bar = (k: number) => Math.max(0, Math.min(1, (t2 - 12 - k * 6) / 14));
@@ -292,7 +295,33 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
       {/* notes card -> reel card; gone within the first third of the quiz card's slide, so nothing of it ghosts through */}
       <g opacity={Math.max(0, 1 - s3 * 3)} transform={`translate(0 ${(1 - s1) * 30 - s3 * 40})`}>
         <rect x={-w / 2 + 22} y={cardTop} width={w - 44} height={cardH} rx={22} fill={s2 > 0 ? "#1A1D22" : "#161B2B"} stroke="#2A3350" strokeWidth={2} opacity={0.4 + 0.6 * s1} />
-        {notes.map((n, i) => {
+        {snap && s1 > 0 && (() => {
+          const fl = f - stepAt(1) - 12;
+          const flash = fl >= 0 && fl < 8 ? 1 - fl / 8 : 0;
+          const taken = prog(f, stepAt(1) + 12, 10, easeOut);
+          const px = -w / 2 + 46, py = cardTop + 34, pw = w - 92, ph = cardH1 - 150;
+          return <g opacity={Math.max(0, 1 - s2 * 2.5)}>
+            <g transform={`rotate(${-3 + 2 * taken} ${px + pw / 2} ${py + ph / 2})`}>
+              <rect x={px} y={py} width={pw} height={ph} rx={4} fill="#F3EEDF" />
+              {[...Array(Math.floor(ph / 26))].map((_, k) => <line key={k} x1={px} x2={px + pw} y1={py + 40 + k * 26} y2={py + 40 + k * 26} stroke="#9DB6D8" strokeWidth={1.2} />)}
+              <line x1={px + 34} x2={px + 34} y1={py} y2={py + ph} stroke="#E08A8A" strokeWidth={1.4} />
+              {notes.map((n, i) => <text key={i} x={px + 44} y={py + 62 + i * 52} fontFamily="Caveat, cursive" fontWeight={700} fontSize={26} fill="#24366B">{n}</text>)}
+              {/* a small hand sketch: a grid of crossings with a finger's dip circled */}
+              <g transform={`translate(${px + 60} ${py + 230})`} stroke="#24366B" strokeWidth={1.6} fill="none">
+                {[0, 1, 2, 3, 4].map((k) => <line key={`h${k}`} x1={0} x2={170} y1={k * 30} y2={k * 30 + (k % 2) * 2} />)}
+                {[0, 1, 2, 3, 4, 5].map((k) => <line key={`v${k}`} y1={-6} y2={126} x1={k * 34} x2={k * 34 + 2} />)}
+                <ellipse cx={86} cy={60} rx={30} ry={24} stroke="#B3362E" strokeWidth={2.2} />
+              </g>
+            </g>
+            {/* viewfinder corners and the shutter button */}
+            {[[px - 14, py - 14, 1, 1], [px + pw + 14, py - 14, -1, 1], [px - 14, py + ph + 14, 1, -1], [px + pw + 14, py + ph + 14, -1, -1]].map(([x, y, dx, dy], k) =>
+              <path key={k} d={`M ${x} ${y + dy * 34} L ${x} ${y} L ${x + dx * 34} ${y}`} fill="none" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={1 - taken * 0.7} />)}
+            <circle cx={0} cy={cardTop + cardH1 - 62} r={30} fill="none" stroke="#fff" strokeWidth={5} opacity={1 - taken * 0.7} />
+            <circle cx={0} cy={cardTop + cardH1 - 62} r={22 - 4 * flash} fill="#fff" opacity={1 - taken * 0.7} />
+            {flash > 0 && <rect x={-w / 2 + 22} y={cardTop} width={w - 44} height={cardH1} rx={22} fill="#fff" opacity={flash * 0.9} />}
+          </g>;
+        })()}
+        {!snap && notes.map((n, i) => {
           const p = prog(f, stepAt(1) + 3 + i * 4, 8, easeOut);
           return <g key={i} opacity={p * Math.max(0, 1 - s2 * 2.5)}><circle cx={x0 + 8} cy={-h / 2 + 232 + i * 56} r={5} fill="#8C97B3" />
             <text x={x0 + 26} y={-h / 2 + 240 + i * 56} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={21} fill="#D9DEEA">{n}</text></g>;
@@ -313,8 +342,24 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
                 <rect x={-w / 2 + 24} y={cardTop + cardH1 - 120} width={w - 48} height={64} fill="#000" opacity={0.75} />
               </g>;
             })()}
+            {/* reel.art "touch" (how-touchscreens-work): a small grid of crossings whose readings dip under a fingertip */}
+            {r.art === "touch" && (() => {
+              const gx = -w / 2 + 60, gy = cardTop + 90, n = 6, m = 8, pitch = (w - 120) / (n - 1);
+              const fx = gx + pitch * (2.4 + 0.8 * Math.sin(t2 / 22)), fy = gy + pitch * (3.6 + 0.6 * Math.cos(t2 / 26));
+              return <g>
+                {[...Array(m)].map((_, j) => <line key={`r${j}`} x1={gx - 16} x2={gx + pitch * (n - 1) + 16} y1={gy + j * pitch} y2={gy + j * pitch} stroke="#3FE0C8" strokeWidth={2} opacity={0.5} />)}
+                {[...Array(n)].map((_, i) => <line key={`c${i}`} y1={gy - 16} y2={gy + pitch * (m - 1) + 16} x1={gx + i * pitch} x2={gx + i * pitch} stroke="#7AA7FF" strokeWidth={2} opacity={0.45} />)}
+                {[...Array(m)].map((_, j) => [...Array(n)].map((__, i) => {
+                  const x = gx + i * pitch, y = gy + j * pitch, d = Math.exp(-((x - fx) ** 2 + (y - fy) ** 2) / (2 * (pitch * 0.7) ** 2));
+                  return <g key={`${i}-${j}`}><circle cx={x} cy={y} r={4 + 9 * d * play} fill={d * play > 0.2 ? "#A874FF" : "#3FE0C8"} opacity={0.8} />
+                    <text x={x + 7} y={y - 7} fontSize={13} fontFamily="'DejaVu Sans Mono', monospace" fill="#E9EEF6" opacity={0.75}>{Math.round(100 - 38 * d * play)}</text></g>;
+                }))}
+                <ellipse cx={fx} cy={fy + 20} rx={34} ry={44} fill="#F2B79C" opacity={0.85 * play} />
+                <ellipse cx={fx} cy={fy + 6} rx={18} ry={22} fill="#F8DCD2" opacity={0.8 * play} />
+              </g>;
+            })()}
             {/* a tiny chalk chart playing in the reel */}
-            {r.art !== "board" && <>
+            {r.art !== "board" && r.art !== "touch" && <>
             <line x1={x0 + 10} y1={cardTop + 330} x2={x0 + w - 150} y2={cardTop + 330} stroke="#EEF0F2" strokeWidth={3} strokeLinecap="round" opacity={0.85} />
             {/* reel.bars [{label, value, h (px, max ~170), code: "high" | "low"}] (default: the study-reel chart) */}
             {(r.bars || [{ label: "TEST", value: "56%", h: 170, code: "high" }, { label: "REREAD", value: "42%", h: 128, code: "low" }]).map((bb: any, k: number) => {
@@ -326,7 +371,7 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
               </g>;
             })}
             </>}
-            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={r.art === "board" || play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
+            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={r.art === "board" || r.art === "touch" || play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
             {/* the action rail on the right, from about 40% down, caption bottom-left */}
             {[0, 1, 2].map((k) => <circle key={k} cx={w / 2 - 58} cy={cardTop + cardH1 * 0.42 + k * 58} r={17} fill="none" stroke="#D9DEEA" strokeWidth={3} opacity={0.8} />)}
           </g>
