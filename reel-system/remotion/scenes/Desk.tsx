@@ -267,7 +267,7 @@ const NoteText: React.FC<{ o: any; f: number; writeAt: number; circles: { frame:
 // by ui:<id>:<n> beats: 1 the notes card, 2 the notes turn into a short reel (the card becomes a playing vertical
 // video: progress bar, a chalk bar chart growing, a caption, side icons), 3 the quiz card slides up, 4 the right
 // answer is picked with a gold check. (Unspool: notes -> reels -> quizzes.)
-const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: string }[]; style: any }> = ({ o, f, steps, style }) => {
+export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: string }[]; style: any }> = ({ o, f, steps, style }) => {
   const w = o.w - 28, h = o.h - 28;
   const stepAt = (n: number) => steps.find((s) => Number(s.arg.split(":")[1]) === n)?.frame ?? (o.step >= n ? -1e9 : 1e9);
   const s1 = prog(f, stepAt(1), 10, easeOut), s2 = prog(f, stepAt(2), 14, ease), s3 = prog(f, stepAt(3), 12, easeOut), s4 = prog(f, stepAt(4), 10, easeOut);
@@ -303,12 +303,13 @@ const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: st
             <rect x={-w / 2 + 36} y={cardTop + cardH1 - 16} width={(w - 72) * play} height={4} rx={2} fill="#F4F1EA" />
             {/* a tiny chalk chart playing in the reel */}
             <line x1={x0 + 10} y1={cardTop + 330} x2={x0 + w - 150} y2={cardTop + 330} stroke="#EEF0F2" strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-            {[0, 1].map((k) => {
-              const hgt = (k === 0 ? 170 : 128) * bar(k);
+            {/* reel.bars [{label, value, h (px, max ~170), code: "high" | "low"}] (default: the study-reel chart) */}
+            {(r.bars || [{ label: "TEST", value: "56%", h: 170, code: "high" }, { label: "REREAD", value: "42%", h: 128, code: "low" }]).map((bb: any, k: number) => {
+              const hgt = (bb.h ?? 150) * bar(k), col = bb.code === "low" ? blue : gold;
               return <g key={k}>
-                <rect x={x0 + 40 + k * 110} y={cardTop + 330 - hgt} width={70} height={hgt} fill={k === 0 ? gold : blue} opacity={0.75} />
-                <text x={x0 + 75 + k * 110} y={cardTop + 360} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={20} fill={k === 0 ? gold : blue}>{k === 0 ? "TEST" : "REREAD"}</text>
-                <text x={x0 + 75 + k * 110} y={cardTop + 320 - hgt} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={22} fill="#EEF0F2" opacity={bar(k)}>{k === 0 ? "56%" : "42%"}</text>
+                <rect x={x0 + 40 + k * 110} y={cardTop + 330 - hgt} width={70} height={hgt} fill={col} opacity={0.75} />
+                <text x={x0 + 75 + k * 110} y={cardTop + 360} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={20} fill={col}>{bb.label}</text>
+                <text x={x0 + 75 + k * 110} y={cardTop + 320 - hgt} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={22} fill="#EEF0F2" opacity={bar(k)}>{bb.value}</text>
               </g>;
             })}
             <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>

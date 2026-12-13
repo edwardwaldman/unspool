@@ -3,25 +3,6 @@
 Found by the refs stage (pipeline/stages/refs.mjs). Sources and licences: refs/refs.json. Image files and contact sheets are local only (gitignored).
 Rules: references inform anatomy, shape and style only; the art stays original (rules/visuals.md "Subject art").
 
-## pharynx airway
-
-Contact sheet: refs/pharynx-airway/sheet.jpg (gitignored). Look at it, then fill in every heading, citing the image file for each point.
-
-
-### Orientation and view
-
-### Silhouette and proportions
-
-### Parts and where each sits (relative to the others)
-
-### Colours, materials, texture
-
-### The inside / section view
-
-### Common mistakes to avoid
-
-### Draw it like this (checklist)
-
 ## jaw muscles
 
 Contact sheet: refs/jaw-muscles/sheet.jpg (gitignored). Look at it, then fill in every heading, citing the image file for each point.
@@ -190,6 +171,37 @@ Contact sheet: refs/head-sagittal-section/sheet.jpg (gitignored). Look at it, th
 - refs/head-sagittal-section/10.jpg: "Illu01 head neck.jpg" (Wikimedia Commons, Public domain)
 - refs/head-sagittal-section/11.jpg: "Head sagittal mouth.jpg" (Wikimedia Commons, CC BY 2.5)
 - refs/head-sagittal-section/12.jpg: "The comparative anatomy of the domesticated animals (1908) (20482166540).jpg" (Wikimedia Commons, No restrictions)
+
+### Orientation and view
+
+### Silhouette and proportions
+
+### Parts and where each sits (relative to the others)
+
+### Colours, materials, texture
+
+### The inside / section view
+
+### Common mistakes to avoid
+
+### Draw it like this (checklist)
+
+## pharynx airway
+
+Contact sheet: refs/pharynx-airway/sheet.jpg (gitignored). Look at it, then fill in every heading, citing the image file for each point.
+
+- refs/pharynx-airway/01.jpg: "Throat anatomy diagram.svg" (Wikimedia Commons, CC BY-SA 3.0)
+- refs/pharynx-airway/02.jpg: "Throat anatomy diagram-zh.svg" (Wikimedia Commons, CC BY-SA 3.0)
+- refs/pharynx-airway/03.jpg: "Circus Gouldi labeled diagram.jpg" (Wikimedia Commons, Public domain)
+- refs/pharynx-airway/04.jpg: "2303 Anatomy of Nose-Pharynx-Mouth-Larynx.jpg" (Wikimedia Commons, CC BY 3.0)
+- refs/pharynx-airway/05.jpg: "A treatise on the diseases of the ear including the anatomy and physiology of the organ together with the treatment of the affections of the nose and pharynx which conduce to aural disease (1894) (14595800118).jpg" (Wikimedia Commons, No restrictions)
+- refs/pharynx-airway/06.jpg: "Blausen 0860 Tonsils&Throat Anatomy-ar.png" (Wikimedia Commons, CC BY 3.0)
+- refs/pharynx-airway/07.jpg: "Section of the head and upper airway, plate from Goodsir’s 1842 case study Wellcome L0010194.jpg" (Wikimedia Commons, CC BY 4.0)
+- refs/pharynx-airway/08.jpg: "Adult and pediatric airway anatomy.png" (Wikimedia Commons, CC BY 4.0)
+- refs/pharynx-airway/09.jpg: "Identifier: anatomyphysiolog00mayc (find matches)Title: Anatomy" (rawpixel, cc0)
+- refs/pharynx-airway/10.jpg: "Dissections diseased layrnx pharynx part" (rawpixel, cc0)
+- refs/pharynx-airway/11.jpg: "Dissections diseased pharynx, larynx tracheae:" (rawpixel, cc0)
+- refs/pharynx-airway/12.jpg: "Lamprey Larva x sect pharynx labelled.png" (Wikimedia Commons, CC BY-SA 3.0)
 
 ### Orientation and view
 

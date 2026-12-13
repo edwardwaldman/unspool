@@ -10,9 +10,10 @@ import { Phone } from "./Phone";
 import { Exploded } from "./Exploded";
 import { Sketch } from "./Sketch";
 import { Desk } from "./Desk";
+import { Unspool } from "./Unspool";
 
 export const SCENES: Record<string, any> = {
   stat: Stat, curve: Curve, bars: Bars, syllables: Syllables, portrait: Portrait,
   timeline: Timeline, kinetic: Kinetic, split: Split, phone: Phone, cta: Phone, exploded: Exploded,
-  sketch: Sketch, desk: Desk,
+  sketch: Sketch, desk: Desk, unspool: Unspool,
 };

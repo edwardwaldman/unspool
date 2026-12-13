@@ -1,0 +1,1177 @@
+{
+ "fps": 30,
+ "hook_payload_index": 0,
+ "caption_keys": [
+  0,
+  6,
+  13,
+  20,
+  25,
+  31,
+  34,
+  37,
+  43,
+  46,
+  48,
+  57,
+  59,
+  67,
+  73,
+  77,
+  83,
+  89,
+  96
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "type": "exploded",
+   "word_index": 0,
+   "preroll": 2,
+   "camera": "punch",
+   "key": true,
+   "line": "8 gigs for graphics, in a 32-gig PC.",
+   "source": "NVIDIA RTX 50 laptop specs",
+   "props": {
+    "subject": {
+     "art": "pc-board",
+     "x": 510,
+     "y": 1060,
+     "scale": 0.86
+    },
+    "stagger": 2,
+    "parts": [
+     {
+      "layer": "shadow",
+      "z": 0
+     },
+     {
+      "layer": "board",
+      "z": 1
+     },
+     {
+      "layer": "ram",
+      "z": 2,
+      "move": [
+       0,
+       -46
+      ]
+     },
+     {
+      "layer": "lane",
+      "z": 3,
+      "move": [
+       0,
+       -14
+      ]
+     },
+     {
+      "layer": "soc",
+      "z": 4,
+      "move": [
+       0,
+       -20
+      ]
+     },
+     {
+      "layer": "cpu",
+      "z": 5,
+      "move": [
+       -24,
+       -40
+      ]
+     },
+     {
+      "layer": "gpu",
+      "z": 6,
+      "move": [
+       30,
+       -44
+      ]
+     },
+     {
+      "layer": "copies",
+      "z": 7
+     }
+    ],
+    "params": {
+     "vram": 0
+    }
+   },
+   "focus": [
+    595,
+    1141
+   ],
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "8",
+     "unit": "GB",
+     "sub": "> the graphics card's own",
+     "x": 560,
+     "y": 580,
+     "count": false
+    },
+    {
+     "type": "spec",
+     "value": "32",
+     "unit": "GB",
+     "sub": "> RAM in the PC",
+     "x": 110,
+     "y": 580,
+     "count": false,
+     "color": "text"
+    },
+    {
+     "type": "rings",
+     "points": [
+      "@vram",
+      "@vram2",
+      "@vram3",
+      "@vram4"
+     ],
+     "r": 34
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 1,
+     "word": "gigs",
+     "action": "set:vram:1:8",
+     "frame": 8,
+     "time": 0.278
+    },
+    {
+     "word_index": 1,
+     "word": "gigs",
+     "action": "show:2",
+     "frame": 8,
+     "time": 0.278
+    },
+    {
+     "word_index": 6,
+     "word": "32-gig",
+     "action": "show:1",
+     "sfx": "pop",
+     "frame": 48,
+     "time": 1.6
+    },
+    {
+     "word_index": 6,
+     "word": "32-gig",
+     "action": "set:ram:1:8",
+     "frame": 48,
+     "time": 1.6
+    },
+    {
+     "word_index": 7,
+     "word": "PC.",
+     "action": "assemble",
+     "frame": 67,
+     "time": 2.226
+    }
+   ],
+   "frame": 0,
+   "time": 0
+  },
+  {
+   "id": "s2",
+   "type": "exploded",
+   "word_index": 9,
+   "camera": "pan-right",
+   "sfx": "whoosh",
+   "line": "The one-chip laptop? One shared 16-gig pool.",
+   "source": "Apple M5 \u00b7 MacBook Pro (M5) specs",
+   "props": {
+    "subject": {
+     "art": "pc-board",
+     "x": 510,
+     "y": 1060,
+     "scale": 0.86
+    },
+    "startExploded": true,
+    "parts": [
+     {
+      "layer": "shadow",
+      "z": 0
+     },
+     {
+      "layer": "board",
+      "z": 1
+     },
+     {
+      "layer": "ram",
+      "z": 2
+     },
+     {
+      "layer": "lane",
+      "z": 3
+     },
+     {
+      "layer": "soc",
+      "z": 4
+     },
+     {
+      "layer": "cpu",
+      "z": 5
+     },
+     {
+      "layer": "gpu",
+      "z": 6
+     },
+     {
+      "layer": "copies",
+      "z": 7
+     }
+    ],
+    "params": {
+     "merge": 1,
+     "shared": 0
+    }
+   },
+   "focus": [
+    527,
+    1056
+   ],
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "One-chip laptop",
+     "x": 300,
+     "y": 760,
+     "anchor": "@socDie"
+    },
+    {
+     "type": "spec",
+     "value": "16",
+     "unit": "GB",
+     "sub": "> one shared pool",
+     "x": 560,
+     "y": 580,
+     "count": false
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 12,
+     "word": "shared",
+     "action": "set:shared:1:10",
+     "frame": 140,
+     "time": 4.661
+    },
+    {
+     "word_index": 13,
+     "word": "16-gig",
+     "action": "show:1",
+     "sfx": "pop",
+     "frame": 152,
+     "time": 5.078
+    },
+    {
+     "word_index": 14,
+     "word": "pool.",
+     "action": "set:read:1:12",
+     "frame": 173,
+     "time": 5.774
+    }
+   ],
+   "frame": 96,
+   "time": 3.2
+  },
+  {
+   "id": "s3",
+   "type": "exploded",
+   "word_index": 15,
+   "camera": "pan-left",
+   "sfx": "whoosh",
+   "line": "Inside the PC ... Both read the same page, no copies.",
+   "sources": [
+    {
+     "word_index": 15,
+     "source": "Illustration"
+    },
+    {
+     "word_index": 38,
+     "source": "NVIDIA CUDA guide"
+    },
+    {
+     "word_index": 48,
+     "source": "PCI-SIG \u00b7 Horowitz, 2014"
+    },
+    {
+     "word_index": 58,
+     "source": "Apple M1 \u00b7 Arm"
+    }
+   ],
+   "props": {
+    "subject": {
+     "art": "pc-board",
+     "x": 510,
+     "y": 1060,
+     "scale": 0.86
+    },
+    "startExploded": true,
+    "parts": [
+     {
+      "layer": "shadow",
+      "z": 0
+     },
+     {
+      "layer": "board",
+      "z": 1
+     },
+     {
+      "layer": "ram",
+      "z": 2,
+      "label": "RAM \u00b7 the main library",
+      "index": 3,
+      "label_at": [
+       700,
+       760
+      ]
+     },
+     {
+      "layer": "lane",
+      "z": 3
+     },
+     {
+      "layer": "soc",
+      "z": 4
+     },
+     {
+      "layer": "cpu",
+      "z": 5,
+      "label": "Processor \u00b7 the thinker",
+      "index": 1,
+      "label_at": [
+       250,
+       760
+      ]
+     },
+     {
+      "layer": "gpu",
+      "z": 6,
+      "label": "Graphics card \u00b7 own locker",
+      "index": 2,
+      "label_at": [
+       640,
+       1450
+      ]
+     },
+     {
+      "layer": "copies",
+      "z": 7
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "64",
+     "unit": "GB/s",
+     "sub": "> PCIe 5.0 x16, each way, at best",
+     "x": 120,
+     "y": 580,
+     "count": false
+    },
+    {
+     "type": "spec",
+     "value": "640",
+     "unit": "pJ",
+     "sub": "> to fetch 32 bits, vs 3.7 to multiply",
+     "x": 500,
+     "y": 580,
+     "count": false,
+     "color": "loss"
+    },
+    {
+     "type": "pill",
+     "text": "Processor",
+     "x": 250,
+     "y": 800,
+     "anchor": "@socCpu"
+    },
+    {
+     "type": "pill",
+     "text": "Graphics",
+     "x": 800,
+     "y": 800,
+     "anchor": "@socGpu"
+    },
+    {
+     "type": "pill",
+     "text": "One shared pool",
+     "x": 540,
+     "y": 1420,
+     "anchor": "@pool"
+    },
+    {
+     "type": "verdict",
+     "kind": "check",
+     "x": 640,
+     "y": 930
+    },
+    {
+     "type": "rings",
+     "points": [
+      "@laneStart",
+      "@laneMid",
+      "@laneEnd"
+     ],
+     "r": 26
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 18,
+     "word": "one,",
+     "action": "label:5",
+     "frame": 234,
+     "time": 7.791
+    },
+    {
+     "word_index": 18,
+     "word": "one,",
+     "action": "focus:5",
+     "frame": 234,
+     "time": 7.791
+    },
+    {
+     "word_index": 18,
+     "word": "one,",
+     "action": "set:cpu:1:8",
+     "frame": 234,
+     "time": 7.791
+    },
+    {
+     "word_index": 18,
+     "word": "one,",
+     "action": "cam:420,1000,1.12",
+     "frame": 234,
+     "time": 7.791
+    },
+    {
+     "word_index": 23,
+     "word": "Two,",
+     "action": "label:6",
+     "frame": 307,
+     "time": 10.226
+    },
+    {
+     "word_index": 23,
+     "word": "Two,",
+     "action": "focus:6",
+     "frame": 307,
+     "time": 10.226
+    },
+    {
+     "word_index": 23,
+     "word": "Two,",
+     "action": "set:cpu:0:8",
+     "frame": 307,
+     "time": 10.226
+    },
+    {
+     "word_index": 23,
+     "word": "Two,",
+     "action": "cam:600,1110,1.12",
+     "frame": 307,
+     "time": 10.226
+    },
+    {
+     "word_index": 31,
+     "word": "locker.",
+     "action": "set:vram:1:8",
+     "sfx": "pop",
+     "frame": 371,
+     "time": 12.383
+    },
+    {
+     "word_index": 32,
+     "word": "Three,",
+     "action": "label:2",
+     "frame": 392,
+     "time": 13.078
+    },
+    {
+     "word_index": 32,
+     "word": "Three,",
+     "action": "focus:2",
+     "frame": 392,
+     "time": 13.078
+    },
+    {
+     "word_index": 32,
+     "word": "Three,",
+     "action": "set:vram:0:8",
+     "frame": 392,
+     "time": 13.078
+    },
+    {
+     "word_index": 32,
+     "word": "Three,",
+     "action": "cam:610,960,1.12",
+     "frame": 392,
+     "time": 13.078
+    },
+    {
+     "word_index": 37,
+     "word": "library.",
+     "action": "set:ram:1:8",
+     "frame": 440,
+     "time": 14.678
+    },
+    {
+     "word_index": 39,
+     "word": "work",
+     "action": "unfocus",
+     "frame": 467,
+     "time": 15.583
+    },
+    {
+     "word_index": 39,
+     "word": "work",
+     "action": "set:ram:0:10",
+     "frame": 467,
+     "time": 15.583
+    },
+    {
+     "word_index": 39,
+     "word": "work",
+     "action": "cam:540,1060,1",
+     "frame": 467,
+     "time": 15.583
+    },
+    {
+     "word_index": 43,
+     "word": "photocopied",
+     "action": "set:copy:1:10",
+     "frame": 508,
+     "time": 16.939
+    },
+    {
+     "word_index": 46,
+     "word": "narrow",
+     "action": "cam:500,1080,1.22",
+     "frame": 541,
+     "time": 18.017
+    },
+    {
+     "word_index": 46,
+     "word": "narrow",
+     "action": "show:6",
+     "frame": 541,
+     "time": 18.017
+    },
+    {
+     "word_index": 48,
+     "word": "64",
+     "action": "show:0",
+     "sfx": "pop",
+     "frame": 573,
+     "time": 19.096
+    },
+    {
+     "word_index": 56,
+     "word": "burns",
+     "action": "set:heat:1:10",
+     "frame": 659,
+     "time": 21.983
+    },
+    {
+     "word_index": 56,
+     "word": "burns",
+     "action": "show:1",
+     "frame": 659,
+     "time": 21.983
+    },
+    {
+     "word_index": 58,
+     "word": "One",
+     "action": "hide:0",
+     "frame": 693,
+     "time": 23.096
+    },
+    {
+     "word_index": 58,
+     "word": "One",
+     "action": "hide:1",
+     "frame": 693,
+     "time": 23.096
+    },
+    {
+     "word_index": 58,
+     "word": "One",
+     "action": "hide:6",
+     "frame": 693,
+     "time": 23.096
+    },
+    {
+     "word_index": 58,
+     "word": "One",
+     "action": "cam:520,1060,1.05",
+     "frame": 693,
+     "time": 23.096
+    },
+    {
+     "word_index": 58,
+     "word": "One",
+     "action": "unlabel:5",
+     "frame": 693,
+     "time": 23.096
+    },
+    {
+     "word_index": 58,
+     "word": "One",
+     "action": "unlabel:6",
+     "frame": 693,
+     "time": 23.096
+    },
+    {
+     "word_index": 58,
+     "word": "One",
+     "action": "unlabel:2",
+     "frame": 693,
+     "time": 23.096
+    },
+    {
+     "word_index": 60,
+     "word": "packs",
+     "action": "set:merge:1:30",
+     "sfx": "whoosh",
+     "frame": 710,
+     "time": 23.652
+    },
+    {
+     "word_index": 60,
+     "word": "packs",
+     "action": "set:heat:0:10",
+     "frame": 710,
+     "time": 23.652
+    },
+    {
+     "word_index": 63,
+     "word": "side",
+     "action": "show:2",
+     "frame": 737,
+     "time": 24.557
+    },
+    {
+     "word_index": 65,
+     "word": "side.",
+     "action": "show:3",
+     "frame": 754,
+     "time": 25.148
+    },
+    {
+     "word_index": 67,
+     "word": "shared",
+     "action": "set:shared:1:10",
+     "frame": 776,
+     "time": 25.878
+    },
+    {
+     "word_index": 67,
+     "word": "shared",
+     "action": "show:4",
+     "frame": 776,
+     "time": 25.878
+    },
+    {
+     "word_index": 67,
+     "word": "shared",
+     "action": "hide:2",
+     "frame": 776,
+     "time": 25.878
+    },
+    {
+     "word_index": 67,
+     "word": "shared",
+     "action": "hide:3",
+     "frame": 776,
+     "time": 25.878
+    },
+    {
+     "word_index": 69,
+     "word": "Both",
+     "action": "set:read:1:12",
+     "frame": 809,
+     "time": 26.957
+    },
+    {
+     "word_index": 69,
+     "word": "Both",
+     "action": "cam:530,1020,1.12",
+     "frame": 809,
+     "time": 26.957
+    },
+    {
+     "word_index": 72,
+     "word": "same",
+     "action": "show:5",
+     "sfx": "pop",
+     "frame": 825,
+     "time": 27.513
+    },
+    {
+     "word_index": 74,
+     "word": "no",
+     "action": "hide:4",
+     "frame": 847,
+     "time": 28.243
+    }
+   ],
+   "frame": 194,
+   "time": 6.47
+  },
+  {
+   "id": "s4",
+   "type": "exploded",
+   "word_index": 77,
+   "camera": "dolly-out",
+   "sfx": "whoosh",
+   "key": true,
+   "line": "The catch: that graphics locker is still faster.",
+   "source": "NVIDIA RTX 5060 Laptop \u00b7 Apple M5",
+   "props": {
+    "subject": {
+     "art": "pc-board",
+     "x": 510,
+     "y": 1060,
+     "scale": 0.86
+    },
+    "startExploded": true,
+    "parts": [
+     {
+      "layer": "shadow",
+      "z": 0
+     },
+     {
+      "layer": "board",
+      "z": 1
+     },
+     {
+      "layer": "ram",
+      "z": 2
+     },
+     {
+      "layer": "lane",
+      "z": 3
+     },
+     {
+      "layer": "soc",
+      "z": 4
+     },
+     {
+      "layer": "cpu",
+      "z": 5
+     },
+     {
+      "layer": "gpu",
+      "z": 6
+     },
+     {
+      "layer": "copies",
+      "z": 7
+     }
+    ],
+    "params": {
+     "vram": 0
+    }
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "384",
+     "unit": "GB/s",
+     "sub": "> the card's own memory",
+     "x": 560,
+     "y": 580,
+     "count": false
+    },
+    {
+     "type": "spec",
+     "value": "153",
+     "unit": "GB/s",
+     "sub": "> one-chip shared pool",
+     "x": 110,
+     "y": 580,
+     "count": false,
+     "color": "text"
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 79,
+     "word": "graphics",
+     "action": "focus:6",
+     "frame": 902,
+     "time": 30.052
+    },
+    {
+     "word_index": 80,
+     "word": "locker",
+     "action": "set:vram:1:8",
+     "frame": 914,
+     "time": 30.47
+    },
+    {
+     "word_index": 80,
+     "word": "locker",
+     "action": "show:0",
+     "sfx": "pop",
+     "frame": 914,
+     "time": 30.47
+    },
+    {
+     "word_index": 82,
+     "word": "still",
+     "action": "show:1",
+     "frame": 929,
+     "time": 30.957
+    },
+    {
+     "word_index": 83,
+     "word": "faster.",
+     "action": "cam:600,1100,1.1",
+     "frame": 939,
+     "time": 31.304
+    }
+   ],
+   "frame": 882,
+   "time": 29.391
+  },
+  {
+   "id": "s5",
+   "type": "unspool",
+   "word_index": 84,
+   "camera": "slide-up",
+   "sfx": "whoosh",
+   "line": "Unspool turns your notes into reels, then quizzes.",
+   "mascot_ok": true,
+   "props": {
+    "x": 540,
+    "y": 1010,
+    "scale": 1.0,
+    "phone": {
+     "w": 400,
+     "h": 820,
+     "app": "Unspool",
+     "subtitle": "Computer science \u00b7 Ch. 3",
+     "notes": [
+      "SoC = one chip",
+      "GPU: own 8 GB",
+      "PCIe 5.0 x16: 64 GB/s"
+     ],
+     "reel": {
+      "label": "REEL \u00b7 0:38",
+      "caption": "One chip, no copies",
+      "bars": [
+       {
+        "label": "PCIe",
+        "value": "64",
+        "h": 90,
+        "code": "low"
+       },
+       {
+        "label": "POOL",
+        "value": "153",
+        "h": 170,
+        "code": "high"
+       }
+      ]
+     },
+     "quizLabel": "QUIZ \u00b7 1 OF 5",
+     "quiz": {
+      "lines": [
+       "Why can a one-chip",
+       "laptop skip the copies?"
+      ],
+      "options": [
+       "Bigger RAM sticks",
+       "One shared memory",
+       "A faster PCIe slot"
+      ],
+      "correct": 1
+     }
+    }
+   },
+   "beats": [
+    {
+     "word_index": 85,
+     "word": "turns",
+     "action": "ui:1",
+     "sfx": "click",
+     "frame": 980,
+     "time": 32.661
+    },
+    {
+     "word_index": 88,
+     "word": "into",
+     "action": "ui:2",
+     "frame": 1001,
+     "time": 33.357
+    },
+    {
+     "word_index": 91,
+     "word": "quizzes.",
+     "action": "ui:3",
+     "frame": 1030,
+     "time": 34.33
+    },
+    {
+     "word_index": 91,
+     "word": "quizzes.",
+     "action": "ui:4",
+     "after": 0.45,
+     "sfx": "click",
+     "frame": 1063,
+     "time": 34.33
+    },
+    {
+     "word_index": 91,
+     "word": "quizzes.",
+     "action": "ui:4",
+     "after": 1.0,
+     "frame": 1080,
+     "time": 34.33
+    }
+   ],
+   "frame": 960,
+   "time": 32
+  },
+  {
+   "id": "s6",
+   "type": "exploded",
+   "word_index": 92,
+   "camera": "dolly-out",
+   "sfx": "whoosh",
+   "line": "So, back to that PC...",
+   "source": "NVIDIA RTX 50 laptop specs",
+   "props": {
+    "subject": {
+     "art": "pc-board",
+     "x": 510,
+     "y": 1060,
+     "scale": 0.86
+    },
+    "stagger": 2,
+    "parts": [
+     {
+      "layer": "shadow",
+      "z": 0
+     },
+     {
+      "layer": "board",
+      "z": 1
+     },
+     {
+      "layer": "ram",
+      "z": 2,
+      "move": [
+       0,
+       -46
+      ]
+     },
+     {
+      "layer": "lane",
+      "z": 3,
+      "move": [
+       0,
+       -14
+      ]
+     },
+     {
+      "layer": "soc",
+      "z": 4,
+      "move": [
+       0,
+       -20
+      ]
+     },
+     {
+      "layer": "cpu",
+      "z": 5,
+      "move": [
+       -24,
+       -40
+      ]
+     },
+     {
+      "layer": "gpu",
+      "z": 6,
+      "move": [
+       30,
+       -44
+      ]
+     },
+     {
+      "layer": "copies",
+      "z": 7
+     }
+    ],
+    "params": {
+     "vram": 0
+    }
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "8",
+     "unit": "GB",
+     "sub": "> the graphics card's own",
+     "x": 560,
+     "y": 580,
+     "count": false
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 93,
+     "word": "back",
+     "action": "set:vram:1:10",
+     "frame": 1120,
+     "time": 37.348
+    },
+    {
+     "word_index": 93,
+     "word": "back",
+     "action": "show:0",
+     "sfx": "pop",
+     "frame": 1120,
+     "time": 37.348
+    },
+    {
+     "word_index": 96,
+     "word": "PC...",
+     "action": "burst",
+     "frame": 1133,
+     "time": 37.765
+    }
+   ],
+   "frame": 1108,
+   "time": 36.93
+  }
+ ],
+ "mascot": [
+  {
+   "word_index": 0,
+   "word": "8",
+   "pose": "point",
+   "frame": 0,
+   "time": 0
+  },
+  {
+   "word_index": 9,
+   "word": "one-chip",
+   "pose": "point-right",
+   "frame": 96,
+   "time": 3.2
+  },
+  {
+   "word_index": 12,
+   "word": "shared",
+   "pose": "thumbs-up",
+   "frame": 140,
+   "time": 4.661
+  },
+  {
+   "word_index": 18,
+   "word": "one,",
+   "pose": "count-1",
+   "frame": 234,
+   "time": 7.791
+  },
+  {
+   "word_index": 23,
+   "word": "Two,",
+   "pose": "count-2",
+   "frame": 307,
+   "time": 10.226
+  },
+  {
+   "word_index": 32,
+   "word": "Three,",
+   "pose": "count-3",
+   "frame": 392,
+   "time": 13.078
+  },
+  {
+   "word_index": 43,
+   "word": "photocopied",
+   "pose": "point",
+   "frame": 508,
+   "time": 16.939
+  },
+  {
+   "word_index": 46,
+   "word": "narrow",
+   "pose": "stop",
+   "frame": 541,
+   "time": 18.017
+  },
+  {
+   "word_index": 48,
+   "word": "64",
+   "pose": "point-up",
+   "frame": 573,
+   "time": 19.096
+  },
+  {
+   "word_index": 57,
+   "word": "energy.",
+   "pose": "facepalm",
+   "frame": 673,
+   "time": 22.435
+  },
+  {
+   "word_index": 60,
+   "word": "packs",
+   "pose": "hands-together",
+   "frame": 710,
+   "time": 23.652
+  },
+  {
+   "word_index": 65,
+   "word": "side.",
+   "pose": "thumbs-up",
+   "frame": 754,
+   "time": 25.148
+  },
+  {
+   "word_index": 69,
+   "word": "Both",
+   "pose": "point",
+   "frame": 809,
+   "time": 26.957
+  },
+  {
+   "word_index": 74,
+   "word": "no",
+   "pose": "stop",
+   "frame": 847,
+   "time": 28.243
+  },
+  {
+   "word_index": 77,
+   "word": "catch:",
+   "pose": "shrug",
+   "frame": 882,
+   "time": 29.391
+  },
+  {
+   "word_index": 84,
+   "word": "Unspool",
+   "pose": "wave",
+   "frame": 960,
+   "time": 32
+  },
+  {
+   "word_index": 92,
+   "word": "So,",
+   "pose": "point",
+   "frame": 1108,
+   "time": 36.93
+  }
+ ]
+}
