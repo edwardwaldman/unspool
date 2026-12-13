@@ -591,11 +591,31 @@ function patternKind(a, storyFmts) {
   if (storyFmts.has(a.format)) return "story";
   return "other";
 }
+// Proven stories only (the owner, 2026-12-13: "only successful stories so yes Jake check statistics for successful ones
+// don't make up new stories or use unproven ones"): a story-series ad may fill a story slot only if its series already
+// reached pattern.proven_min_views views on one post on this platform (the best checkpoint or live reading in the log),
+// or the series is in pattern.proven_series (set from the stats). Other stories are not planned here at all.
+const seriesOf = (a) => a.series || String(a.id).replace(/-part-\d+.*$/, "");
+function provenSeries(log, allAds, platform) {
+  const pat = log.config.platforms[platform]?.pattern || {};
+  const min = pat.proven_min_views ?? 5000;
+  const out = new Set(pat.proven_series || []);
+  for (const p of log.posts) {
+    if (p.platform !== platform || p.status !== "posted") continue;
+    const a = allAds.find((x) => x.id === p.video);
+    if (!a || a.format !== "story-series") continue;
+    const cps = Object.values(p.checkpoints || {});
+    const best = Math.max(0, ...cps.map((c) => c?.metrics?.views ?? 0), p.live_views ?? 0);
+    if (best >= min) out.add(seriesOf(a));
+  }
+  return out;
+}
 function patternPicks(log, ads, platform, n, taken, queued, already, allAds, info) {
   const pc = log.config.platforms[platform] || {};
   const cycle = pc.pattern.cycle;
   const storyFmts = new Set(pc.lineup?.story_formats || ["story-series"]);
-  const kindOf = (a) => patternKind(a, storyFmts);
+  const proven = provenSeries(log, allAds, platform);
+  const kindOf = (a) => { const k = patternKind(a, storyFmts); return k === "story" && !proven.has(seriesOf(a)) ? "unproven" : k; };
   const counts = { story: 0, timing: 0, ai: 0 };
   for (const p of already) { const a = allAds.find((x) => x.id === p.video); if (a) counts[kindOf(a)] = (counts[kindOf(a)] || 0) + 1; }
   const fams = new Set(already.map((p) => allAds.find((x) => x.id === p.video)?.family).filter(Boolean));
@@ -611,13 +631,14 @@ function patternPicks(log, ads, platform, n, taken, queued, already, allAds, inf
     return a ? { ad: a, bucket: kind === "ai" ? "experiment" : kind === "story" ? "story" : "top", pool: `${kind} (best not yet on ${platform})` } : null;
   };
   const out = [], notes = [];
+  let skipped = 0;
   for (let i = 0; out.length < n && i < n + cycle.length; i++) {
-    const role = cycle[(already.length + out.length) % cycle.length];
+    const role = cycle[(already.length + out.length + skipped) % cycle.length];
     const order = role === "ai" ? ["ai", counts.story <= counts.timing ? "story" : "timing", counts.story <= counts.timing ? "timing" : "story"]
       : role === "story" ? ["story", "timing"] : ["timing", "story"];
     let got = null, k = null;
     for (k of order) if ((got = pick(k))) break;
-    if (!got) { notes.push(`${role}: nothing left of any kind`); break; }
+    if (!got) { notes.push(`${role}: nothing left of any kind`); skipped++; continue; }
     if (k !== role) notes.push(`${role} slot -> ${k} (no ${role} ad left)`);
     out.push({ ...got, pattern_role: role });
     used.add(got.ad.id); fams.add(got.ad.family); counts[k]++;
