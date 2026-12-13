@@ -260,73 +260,78 @@
     "file": "51_t34.10_shot-s12-studio.png"
   },
   {
-    "frame": 1062,
-    "tag": "beat-s12.1-land",
-    "file": "52_t35.40_beat-s12.1-land.png"
+    "frame": 1045,
+    "tag": "beat-s12.1-solid",
+    "file": "52_t34.83_beat-s12.1-solid.png"
+  },
+  {
+    "frame": 1065,
+    "tag": "mascot-m24-point",
+    "file": "53_t35.50_mascot-m24-point.png"
   },
   {
     "frame": 1073,
     "tag": "beat-s12.2-close",
-    "file": "53_t35.77_beat-s12.2-close.png"
+    "file": "54_t35.77_beat-s12.2-close.png"
   },
   {
     "frame": 1098,
     "tag": "beat-s12.3-nmap",
-    "file": "54_t36.60_beat-s12.3-nmap.png"
+    "file": "55_t36.60_beat-s12.3-nmap.png"
   },
   {
     "frame": 1114,
     "tag": "shot-s13-studio",
-    "file": "55_t37.13_shot-s13-studio.png"
+    "file": "56_t37.13_shot-s13-studio.png"
   },
   {
     "frame": 1141,
     "tag": "beat-s13.1-move",
-    "file": "56_t38.03_beat-s13.1-move.png"
+    "file": "57_t38.03_beat-s13.1-move.png"
   },
   {
     "frame": 1163,
     "tag": "beat-s13.2-check",
-    "file": "57_t38.77_beat-s13.2-check.png"
+    "file": "58_t38.77_beat-s13.2-check.png"
   },
   {
     "frame": 1183,
     "tag": "shot-s14-unspool",
-    "file": "58_t39.43_shot-s14-unspool.png"
+    "file": "59_t39.43_shot-s14-unspool.png"
   },
   {
     "frame": 1213,
     "tag": "beat-s14.1-ui2",
-    "file": "59_t40.43_beat-s14.1-ui2.png"
+    "file": "60_t40.43_beat-s14.1-ui2.png"
   },
   {
     "frame": 1256,
     "tag": "beat-s14.2-ui3",
-    "file": "60_t41.87_beat-s14.2-ui3.png"
+    "file": "61_t41.87_beat-s14.2-ui3.png"
   },
   {
     "frame": 1275,
     "tag": "beat-s14.3-ui4",
-    "file": "61_t42.50_beat-s14.3-ui4.png"
+    "file": "62_t42.50_beat-s14.3-ui4.png"
   },
   {
     "frame": 1285,
     "tag": "shot-s15-studio",
-    "file": "62_t42.83_shot-s15-studio.png"
+    "file": "63_t42.83_shot-s15-studio.png"
   },
   {
     "frame": 1290,
     "tag": "beat-s15.0-land",
-    "file": "63_t43.00_beat-s15.0-land.png"
+    "file": "64_t43.00_beat-s15.0-land.png"
   },
   {
     "frame": 1302,
     "tag": "beat-s15.1-land",
-    "file": "64_t43.40_beat-s15.1-land.png"
+    "file": "65_t43.40_beat-s15.1-land.png"
   },
   {
     "frame": 1331,
     "tag": "last",
-    "file": "65_t44.37_last.png"
+    "file": "66_t44.37_last.png"
   }
 ]

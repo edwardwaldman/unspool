@@ -1,0 +1,73 @@
+# Visual review: what-happens-to-a-new-server (round 2, globe hook)
+
+Every still in frames/ looked at by hand, plus 1 fps and 3 fps (0-4.2 s) contact sheets. Everything is drawn in code; no photo or logo appears. Spool bottom-left on every shot after the globe.
+
+First frame hooks: yes - frame 0 is the server + running stopwatch with the caption 'How'.
+
+- 00_t0.00_start.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
+- 01_t0.17_shot-s1-studio.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
+- 02_t0.47_beat-s1.0-tick.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
+- 03_t0.50_0.5s.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
+- 04_t0.90_beat-s1.1-strangers.png: PASS - camera pushes out past server; 'strangers' red key word
+- 05_t1.00_1.0s.png: PASS - camera pushes out past server; 'strangers' red key word
+- 06_t1.73_beat-s1.2-land.png: PASS - globe hook: Natural Earth 1:110m night Earth, pin 192.0.2.74 srv-01 eu-west, red scan arcs build up, 'ILLUSTRATION' label; no logos, no real IPs
+- 07_t2.77_shot-s2-studio.png: PASS - globe hook: Natural Earth 1:110m night Earth, pin 192.0.2.74 srv-01 eu-west, red scan arcs build up, 'ILLUSTRATION' label; no logos, no real IPs
+- 08_t3.17_beat-s2.0-land.png: PASS - globe hook: Natural Earth 1:110m night Earth, pin 192.0.2.74 srv-01 eu-west, red scan arcs build up, 'ILLUSTRATION' label; no logos, no real IPs
+- 09_t4.20_beat-s2.1-show0.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
+- 10_t4.77_beat-s2.2-knock.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
+- 11_t5.60_shot-s3-studio.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
+- 12_t6.33_beat-s3.1-show0.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
+- 13_t6.77_beat-s3.2-land.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
+- 14_t8.30_shot-s4-studio.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 15_t8.87_beat-s4.0-map.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 16_t10.13_beat-s4.1-count.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 17_t10.37_beat-s4.2-land.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 18_t12.30_shot-s5-studio.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 19_t13.03_beat-s5.0-scan.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 20_t13.70_beat-s5.1-scan.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 21_t14.33_beat-s5.2-land.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 22_t15.47_shot-s6-studio.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
+- 23_t15.80_beat-s6.0-log.png: PASS - certificate log face-on, large: new example.com entry slides in, TLS cert card (RFC 6962)
+- 24_t16.73_beat-s6.1-cert.png: PASS - certificate log face-on, large: new example.com entry slides in, TLS cert card (RFC 6962)
+- 25_t17.93_beat-s6.2-add.png: PASS - certificate log face-on, large: new example.com entry slides in, TLS cert card (RFC 6962)
+- 26_t18.40_shot-s7-studio.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
+- 27_t19.53_beat-s7.1-land.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
+- 28_t19.73_beat-s7.2-visit.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
+- 29_t20.73_beat-s7.3-show0.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
+- 30_t21.73_shot-s8-studio.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
+- 31_t21.87_beat-s8.0-req.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
+- 32_t22.47_beat-s8.1-env.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
+- 33_t23.07_beat-s8.2-open.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
+- 34_t23.83_beat-s8.3-hi.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
+- 35_t24.50_mascot-m15-stop.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
+- 36_t24.83_beat-s8.4-hi.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
+- 37_t25.47_shot-s9-studio.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
+- 38_t25.60_beat-s9.0-box.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
+- 39_t25.83_beat-s9.1-lift.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
+- 40_t27.00_beat-s9.2-show0.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
+- 41_t27.33_beat-s9.3-coins.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
+- 42_t28.30_shot-s10-studio.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
+- 43_t28.40_beat-s10.0-wall.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
+- 44_t28.80_beat-s10.1-pipe.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
+- 45_t29.83_beat-s10.2-skip.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
+- 46_t30.20_beat-s10.3-land.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
+- 47_t31.57_shot-s11-studio.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
+- 48_t31.83_beat-s11.0-key.png: PASS - SSH key id_ed25519 accepted (green), password rejected (red cross)
+- 49_t32.37_beat-s11.1-check.png: PASS - SSH key id_ed25519 accepted (green), password rejected (red cross)
+- 50_t33.37_beat-s11.2-cross.png: PASS - SSH key id_ed25519 accepted (green), password rejected (red cross)
+- 51_t34.10_shot-s12-studio.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 52_t34.83_beat-s12.1-solid.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 53_t35.50_mascot-m24-point.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 54_t35.77_beat-s12.2-close.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 55_t36.60_beat-s12.3-nmap.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 56_t37.13_shot-s13-studio.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 57_t38.03_beat-s13.1-move.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 58_t38.77_beat-s13.2-check.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
+- 59_t39.43_shot-s14-unspool.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
+- 60_t40.43_beat-s14.1-ui2.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
+- 61_t41.87_beat-s14.2-ui3.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
+- 62_t42.50_beat-s14.3-ui4.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
+- 63_t42.83_shot-s15-studio.png: PASS - loop back to the opening server + stopwatch, question caption
+- 64_t43.00_beat-s15.0-land.png: PASS - loop back to the opening server + stopwatch, question caption
+- 65_t43.40_beat-s15.1-land.png: PASS - loop back to the opening server + stopwatch, question caption
+- 66_t44.37_last.png: PASS - loop back to the opening server + stopwatch, question caption

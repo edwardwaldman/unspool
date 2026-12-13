@@ -1,0 +1,18 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "Your notes can teach you like a class. Bad test? One of our reels just hit sixty-one thousand views. Snap your notes, and Unspool turns them into reels and quizzes. Every page, narrated. Graphs draw themselves. Share one with a friend. Then a quick check after every reel. Tap, and see why. Try it free at unspool dot c c.",
+  "characters": 322,
+  "words": 60,
+  "take_wps": 2.71,
+  "stretch": 1,
+  "final_wps": 2.71,
+  "duration_s": 22.126,
+  "made_at": "2026-12-13T20:22:28.643Z"
+}
