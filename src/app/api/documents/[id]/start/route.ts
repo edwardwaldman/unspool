@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { loadDocument } from "@/lib/access";
 import { MAX_FILE_BYTES, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
@@ -18,6 +19,7 @@ export function GET() {
 /** Called by the browser once the file is in storage: start unspooling. */
 export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]/start">) {
   if (!supabaseConfigured) return notConfigured();
+  const received = Date.now();
   const { id } = await ctx.params;
   const db = adminClient();
   // What arrived in storage, asked for while the viewer and the document are read (it's only used once they pass).
@@ -47,6 +49,14 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
     return json({ ok: true, queued: true });
   }
   await db.from("documents").update({ status: "uploaded", ...sized }).eq("id", id).eq("status", "uploading");
+  // Reel 1's "start" stage split in two: from the document's row to this request (the browser shrinking and sending the
+  // file), and this request's own checks (route=).
+  const created = Date.parse(doc.created_at);
+  if (Number.isFinite(created)) {
+    const route = Date.now() - received;
+    // Loaded as the processing loads it (not at this route's start-up), and kept alive until it's written.
+    after(() => import("@/lib/pipeline").then((m) => (m.recordTiming(id, "uploaded", received - created, `route=${route}ms size=${size}`), m.flushTimings())).catch(() => undefined));
+  }
   await dispatch({ name: "process", documentId: id }, { inline: (await flagsRead).inline_process_start === true });
   return json({ ok: true });
 }

@@ -1229,10 +1229,15 @@ async function reuseEarlierTopic(documentId: string, doc: FundableDoc, ent: Awai
  * Fill this (claimed, generating) reel from its topic family, when another member already made it: copy its script and
  * files and save it as ready. False when it isn't part of a family, no member has it yet, or the copy didn't work.
  */
-async function copyFamilyReel(reel: ReelRow, doc: Pick<DocumentRow, "id" | "long_reels" | "watermark">) {
+async function copyFamilyReel(
+  reel: ReelRow,
+  doc: Pick<DocumentRow, "id" | "long_reels" | "watermark">,
+  /** The reused_from read below, already sent by the caller (the same query). */
+  sent?: PromiseLike<{ data: { reused_from: string | null } | null; error: unknown }>,
+) {
   const db = adminClient();
   // On its own (an older database without the column must still make reels).
-  const { data: fam, error } = await db.from("documents").select("reused_from").eq("id", doc.id).maybeSingle<{ reused_from: string | null }>();
+  const { data: fam, error } = await (sent ?? db.from("documents").select("reused_from").eq("id", doc.id).maybeSingle<{ reused_from: string | null }>());
   if (error) return false;
   // A family's first document has no reused_from, but others may point at it: it can take their reels too.
   const root = fam?.reused_from ?? doc.id;
@@ -1402,6 +1407,10 @@ async function runReel(reelId: string, opts: ReelRun) {
   );
   const paidRead = early(db.from("documents").select("paid_reels").eq("id", reel.document_id).maybeSingle<{ paid_reels: number | null }>());
   const siblingsRead = early(db.from("reels").select("index,title,hook,section").eq("document_id", reel.document_id).order("index"));
+  // The owner's tier (from the document's owner, read just above) and the topic family's root, likewise: each was its
+  // own round trip after the claim, before the voice could start (reel 1's wait: 0.2-0.4 s of reads, Dec 13).
+  const entRead = early(docRead.then(({ data }) => (data ? ownerEntitlement(data) : null)));
+  const familyRead = edit ? undefined : early(db.from("documents").select("reused_from").eq("id", reel.document_id).maybeSingle<{ reused_from: string | null }>());
   // Only reels that have been paid for (credits or the free drip) are ever generated.
   const { data: gate } = await db
     .from("documents")
@@ -1438,7 +1447,7 @@ async function runReel(reelId: string, opts: ReelRun) {
     if (!doc?.extracted_text) throw new Error("document text missing");
     // The paid look (long reels, no watermark) is decided by the plan the account has NOW, not the one it had when the
     // document was planned: reels dripped after a trial or a lapsed week used to keep the paid settings for good.
-    const nowPlan = PLANS[(await ownerEntitlement(doc)).tier];
+    const nowPlan = PLANS[((await entRead) ?? (await ownerEntitlement(doc))).tier];
     // Except reels the plan's credits paid for when the document was planned (documents.paid_reels): those keep the
     // look they were paid for even when made later (just-in-time reels). Its own read, so a missing column only loses this.
     const { data: paidRow } = await paidRead;
@@ -1450,7 +1459,7 @@ async function runReel(reelId: string, opts: ReelRun) {
 
     // A typed topic that shares its plan with others (src/lib/topic-reuse.ts): if one of them already made this reel,
     // copy it instead of writing it again, so everyone who typed the topic gets the same reel.
-    if (!edit && (await copyFamilyReel(reel, doc))) {
+    if (!edit && (await copyFamilyReel(reel, doc, familyRead))) {
       if (reel.index === 1) await notifyFirstReelReady(reel.document_id).catch((e) => console.error("[pipeline] ready email failed", reelId, e));
       if (!(await settleDocument(reel.document_id))) await queueRemainingReels(reel.document_id, { pendingOnly: true });
       return;

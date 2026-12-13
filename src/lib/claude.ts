@@ -847,6 +847,9 @@ export function trimSay(say: string, max: number): string {
   return /[.!?]["')\]]?$/.test(cut) ? cut : `${cut}.`;
 }
 
+/** The lesson's word cap on a short reel (capBeatWords): reel 1 keeps a little more room (it's the free one). */
+export const beatWordCap = (index: number) => (index === 1 ? 46 : 44);
+
 /** Beats trimmed, longest first, until their spoken words fit `cap` (no beat below 6 words). */
 export function capBeatWords<B extends { say: string }>(beats: B[], cap: number): B[] {
   const count = (b: B) => b.say.trim().split(/\s+/).filter(Boolean).length;
@@ -1210,7 +1213,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LE
           }
           if (!onBeats || told || !closed.includes("beats") || !items.beats?.length) return;
           told = true;
-          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean });
+          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long });
           if (lines?.length) onBeats(lines);
         }
       : undefined;
@@ -1288,7 +1291,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LE
     if (out.outro?.say) out.outro = { ...out.outro, say: trimSay(out.outro.say.replace(/\s*keep scrolling[.!]*\s*$/i, "").trim(), 9) };
     // The writer also runs ~40-50% over the lesson's word cap (35 words where 24 were asked, Dec 12): trim the
     // longest beats until the reel fits ~15 s with its quiz. Reel 1 keeps a little more room (it's the free one).
-    out.beats = capBeatWords(out.beats, index === 1 ? 46 : 44);
+    out.beats = capBeatWords(out.beats, beatWordCap(index));
   }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
@@ -1300,7 +1303,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LE
  * the same normalizing as writeReelScript (with a stand-in quiz and outro, which don't touch the beats), then
  * buildSegments' speech. Null when they don't parse as beats yet (the finished script is voiced as usual).
  */
-function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean }): string[] | null {
+function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean }): string[] | null {
   try {
     const beatSchema = p.lean ? LeanReelScriptSchema.shape.beats : ReelScriptSchema.shape.beats;
     const parsed = beatSchema.safeParse(p.beats);
@@ -1316,7 +1319,12 @@ function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index
       quiz: { question: "?", options: ["a", "b", "c"], answer: 0, explain: "" },
       outro: { next_title: "", say: "" },
     };
-    return buildSegments(normalizeReelScript(stand, { maxBeats: p.maxBeats }))
+    const normalized = normalizeReelScript(stand, { maxBeats: p.maxBeats });
+    // A short reel's lesson is trimmed to its word cap after it's written (writeReelScript): the same trim here, or a
+    // writer that ran over the cap (most do) left lines that didn't match, and the take started early went unused
+    // (Dec 13: 12 of 37 reel 1s, each a wasted beats take and ~0.24 s more before the first line was voiced).
+    const shaped = p.short ? { ...normalized, beats: capBeatWords(normalized.beats, beatWordCap(p.index)) } : normalized;
+    return buildSegments(shaped)
       .filter((s) => s.kind === "beat")
       .map((s) => s.speech);
   } catch {
