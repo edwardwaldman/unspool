@@ -11,6 +11,9 @@ Picture is cut to the voice, never the other way round. All timing comes from `w
 5. **Never more than 3 seconds on one static frame.** A gap over 3.0 s between beats fails QA. Ambient motion (particles, a slow drift) does not count as a beat.
 6. **Leave 0.2 seconds of motion after the last word, then cut.** Video length = last word end + 0.2 s, rounded up to a whole frame. No outro card, no fade to black, no silence tail.
 7. **First visual change before 0.5 s** (see `hook.md`): there must be a beat with frame < 15 besides the opening shot.
+8. **Mascot pose changes land on their cue word, +/- 2 frames.** Every cue in the shots.json `mascot` track has a `word_index` and `word` like a beat. The renderer starts the move 2 frames before the word so the new pose reads on the word (first overshoot peak within 4 frames after it). A pose change counts as a visual change for the 1.5 s rule, never for the 3 s rule: the stage itself must still change at least every 3 s.
+9. **An index tag lands on the part's name.** The beat that shows "02 Testing" uses the index of the word that names the part ("Test", "testing", "two" when the line counts), not the start of the sentence. When a part's turn comes again, its tag reappears on its name too.
+10. **Verdicts land on the words that judge.** The red cross lands on the word that condemns the wrong way ("stop", "rereading", "mistake", "wrong"), the green check on the word that approves the right way ("instead", "right", "test"). Never put both on the same word; the cross comes first.
 
 ## How to place beats
 
@@ -20,6 +23,9 @@ Picture is cut to the voice, never the other way round. All timing comes from `w
 - Comparisons ("61%. Rereaders, 40%."): one beat per side, each on its own number.
 - Don't stack two beats closer than 0.25 s (8 frames) apart. The eye can't take in both; merge them.
 - Transitions are short: 8 to 12 frames in, eased. The new shot is readable by frame +8.
+- **Camera moves are centred on their word**: a pan or dolly runs 14 frames, starting 6 frames before the shot's word and settling 8 frames after, so the new subject is half-way in on the word and fully in by +8 (style `camera.moveLead`, `camera.moveFrames`). The incoming shot's clock starts with the move, so it is already animating as it arrives.
+- An exploded view's burst starts on its shot's first frame (with preroll on frame 0); labels pop 4 frames apart; index tags pop 4 frames apart on the count word.
+- Mascot cues: about one every 1 to 3 s, never two within 0.25 s (8 frames). Put them on the words a presenter would gesture on: counts, "no"/"stop", the name of a new thing, the win, the mistake.
 - Sound effects land on the same frame as their beat (see `sound.md`).
 
 ## shots.json fields that carry timing
@@ -28,5 +34,7 @@ Picture is cut to the voice, never the other way round. All timing comes from `w
 { "shots": [ { "id": "s1", "word_index": 0, "word": "A", "frame": 0,
                "beats": [ { "word_index": 3, "word": "two-thirds", "frame": 27, "action": "..." } ] } ] }
 ```
+
+The mascot track sits next to the shots: `"mascot": [ { "word_index": 0, "word": "A", "pose": "point" }, ... ]`.
 
 `frame` is filled in by the shots stage from words.json; it exists so a person can read the timeline, and so the timing check can catch stale files.

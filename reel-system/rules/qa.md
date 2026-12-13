@@ -7,13 +7,17 @@ The QA stage (`pipeline/qa.mjs`, also runnable on its own: `node pipeline/qa.mjs
 Extract to `output/<slug>/frames/`:
 - 0.0 s, 0.5 s, 1.0 s
 - every visual change (each shot and each in-shot beat), taken 5 frames after the change so the new visual has landed
+- every mascot pose change, 8 frames after its cue (once the pose has landed), unless another still is within 6 frames
 - the last frame
 - plus `contact-sheet.png`, a grid of all stills, for a fast first look
 
 ## 2. Look at every still (visual review)
 
 For each still, answer:
-- **Safe zones (must)**: is all text (captions, labels, numbers, footnote) between y = 250 and y = 1520? Nothing in the top 250 px or bottom 400 px except background.
+- **Safe zones (must)**: is all text (captions, labels, numbers, footnote) between y = 250 and y = 1520? Nothing in the top 250 px or bottom 400 px except background and the mascot.
+- **Instagram column (must)**: below y = 1000, is the right 140 px (x > 940) empty of text, labels, callouts, verdicts and the mascot?
+- **Mascot (must)**: does the mascot cover any caption, label, pill, callout, verdict, part or the focal point? Is it whole (no hand cut off by the frame edge)? Does its pose match the word (fingers = the spoken count, stop-hand on "stop"/"no", facepalm on the mistake)?
+- **Index numbers (must)**: does every index tag agree with the same item's number in earlier stills?
 - **Readable (must)**: is every word legible at phone size, high contrast, not over a busy area?
 - **Spelled right (must)**: does every word match the script? Any odd hyphenation, missing letters, wrong number?
 - **Not cut off (must)**: is any text, label or shape clipped by the frame edge or by another element?
@@ -35,6 +39,14 @@ Write PASS / FAIL per still with a one-line reason for anything that isn't a cle
 - **Must**: video ends 0.2 s (+/- 1 frame) after the last word.
 - **Must**: duration 30 to 60 s.
 
+## 3b. Layout (from shots.json + the style file, in the same check)
+
+- **Must**: every mascot pose exists (see `visuals.md`), every cue lands on its word +/- 2 frames.
+- **Must**: the mascot's reach box (body plus hands, on each side it uses) never meets the caption band, the right Instagram column (x > 940 below y = 1000), the footnote, or any overlay, exploded part, pill label or `focus` point of a shot it is on screen for.
+- **Must**: index numbers are consistent: one number per item, one item per number, across the whole video.
+- **Should**: no label or callout needed the renderer to pull it more than 40 px back inside the safe area (it means the shot list asked for an off-screen position).
+- **Should**: mascot cues at least 0.25 s apart.
+
 ## 4. Audio
 
 - **Must**: music stem is 18 to 22 dB under the voice stem (integrated loudness).
@@ -47,7 +59,8 @@ Write PASS / FAIL per still with a one-line reason for anything that isn't a cle
 
 ## 6. Automated pixel checks (support for the visual review, not a replacement)
 
-- Bright text-like pixels in the top 250 / bottom 400 px bands (should be none).
+- Bright text-like pixels in the top 250 / bottom 400 px bands (should be none; the mascot's box is excluded from the bottom band).
+- Bright pixels in the right Instagram column below y = 1000 (should be none).
 - Near-uniform frames (blank).
 - These flag stills for a closer look; the human or Claude visual review decides.
 

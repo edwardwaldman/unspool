@@ -9,6 +9,7 @@ Canvas: 1080 x 1920, 30 fps. The series look (colors, fonts, sizes, positions) l
 - **Stage** (the illustration): y = 520 to 1440, centered. The focal object sits around y = 900 to 1000.
 - **Footnote**: bottom-left, just above the bottom safe zone (baseline at about y = 1490): the word "Illustration" plus, when the shot shows a claim, a short source tag ("Ebbinghaus, 1885"). Small and muted; it never competes with the focal point.
 - Side margins: 80 px minimum for any text.
+- **Right-hand Instagram column**: below y = 1000 the right 140 px (x > 940) carry Instagram's like / comment / share / audio buttons. Nothing we draw sits there: no text, no label, no callout, no mascot (style: `safe.igColumn`). The renderer clamps labels, pills, callouts and verdicts to x <= 924 below y = 1000; scenes must not put their own content there either (the curve's x axis ends at x = 900, split panels end at x = 920).
 
 ## One focal point per frame
 
@@ -18,19 +19,65 @@ Canvas: 1080 x 1920, 30 fps. The series look (colors, fonts, sizes, positions) l
 
 ## Captions
 
-- 2 to 3 words at a time (group breaks at punctuation, after 3 words, or when the group would exceed ~17 characters).
-- Bold sans-serif (Inter 800), white, 78 px, high contrast against the dark background, with a soft shadow.
-- The **current word** is highlighted: it sits inside a thin electric-blue outlined selection box with small square corner handles, like a design-tool selection. The box moves to each word as it's spoken.
-- Numbers in captions are tinted warm gold.
+- 2 to 3 words at a time (group breaks at punctuation, after 3 words, or when the group would exceed ~17 characters), one or two lines in the caption band.
+- **The phrase builds word by word** (style `captions.mode: "build"`). A word appears on the frame it is spoken; nothing is shown before it is said. The word being spoken is bright white, Inter 800. Words already spoken drop to a dim grey (`colors.pastWord`) at a lighter weight (Inter 500), so the eye always lands on the newest word. The line never reflows as words change weight: each word keeps the width of its bold form.
+- **The selection box is for key words only.** The thin electric-blue outlined box with small square corner handles (a design-tool selection) goes on key nouns, numbers and the hook payload, listed in shots.json `caption_keys` (word indices). It lands on the key word's first frame and stays on it until the group changes; a key word stays white after it is spoken. At most one boxed word per group, and not every group needs one: the box means "this word matters".
+- Numbers in captions are tinted warm gold (past numbers stay gold, slightly dimmed).
+- Bold sans-serif (Inter), 78 px, high contrast against the dark background, with a soft shadow.
 - A small inline icon may precede a key noun (`caption_icons` in shots.json: word index -> icon name). At most one icon per caption group, and only on nouns that matter.
 - Captions are generated from words.json, so spelling equals the script. Never type caption text by hand.
+- The older look (all words of the group shown, the box follows every word) is `captions.mode: "box"`.
+
+## The mascot (Spool)
+
+Spool is the series' presenter: a small cotton-reel character (cream wooden flanges, blue thread windings, big friendly eyes, thin arms with white cartoon gloves, gold shoes, a loose thread tail that sways). It is our own character, drawn in code (`remotion/lib/Mascot.tsx`); never swap in a person, a celebrity likeness or anyone else's mascot. It is the retention anchor: the viewer's eye returns to it between beats, and its pose tells them how to feel about what was just said.
+
+- **On by default** (style `mascot.enabled`). Turn it off for a whole video with `"mascot": false` in shots.json, or for one shot with `"mascot": false` on that shot (it fades out and back in over 6 frames). Turn it off for a shot only when the shot needs the bottom corner (rare: the bottom band is a no-text zone anyway).
+- **Placement**: a bottom corner, 250 px wide, feet about 30 px above the bottom edge. It is not text, so it may sit in the bottom 400 px band. Default is the bottom-left corner. It may switch to bottom-right (a cue with `"side": "right"`; it hops across), but on the right it must stay clear of the Instagram column: its reach (hands included) ends left of x = 940. It never covers the captions, a label, a callout, a verdict, a part of an exploded view, the footnote, or the shot's focal point; keep stage content above y = 1520 and out of its corner and this holds by construction. QA checks it.
+- **Poses** (shots.json `mascot` track: `[{word_index, pose, side?}]`, one cue per cue word):
+  - `idle`: gentle breathing and bob, blinks. Every pose relaxes back to idle about 1.8 s after its cue unless another cue comes first.
+  - `point` (toward the stage: up-right from the left corner), `point-left`, `point-right`, `point-up`: when a new focal object arrives, on its name.
+  - `count-1` ... `count-5`: holds up that many fingers on a spoken count ("one", "first", "two", "four times"). Two fingers is a peace sign; fine.
+  - `stop`: flat stop-hand on "no", "don't", "stop", "zero", "skip", "isn't".
+  - `thumbs-up`: on a win, a success, "done", the right way.
+  - `facepalm`: on a mistake, the classic error, a self-own ("they felt more confident").
+  - `shrug`: on a surprise, "nonsense", an open question, the twist set-up.
+  - `hands-together`: on "only", "just", a plea.
+  - `wave`: on the brand name or a greeting.
+- **Pose changes** ease with a small squash on the change, then one overshoot and settle (a spring). Never more than one overshoot. Eyes follow the pointing direction.
+- **Density**: about one cue every 1 to 3 seconds. Fewer and the mascot looks dead; more than one every 0.5 s and it fidgets. Not every word deserves a pose: pick the words a presenter would gesture on.
+
+## Labels, index tags and spec callouts
+
+Two label styles, both allowed in one video:
+
+- **Leader-line labels** (the older style, used by `stat`, `curve`, `portrait`): small-caps label with wide tracking at the end of a thin white leader.
+- **Pill labels** (new): a small dark translucent rounded pill (`style.pill`), white sentence-case text, Inter 600, 30 px, with a thin white leader line to a dot on the thing it names. Use them for parts, steps and anything you'd point at. Pills pop on with one overshoot (scale 0.8 -> 1).
+- **Running index tags**: when the video walks through a list (parts, steps, fixes), each item gets a two-digit index shown as a small superscript before its name ("02 Testing", the 02 small and muted). The index belongs to the item for the whole video: when the item's turn comes again, its tag reappears with the same number. Same item, same number, every time; one list per video. QA checks it.
+- **Spec callouts** (`spec` overlay): a big number + a small unit + a tiny sub-line, on a dark translucent card: "254 studies / > average recall, same study time". Use it when the script states a quantity that is the point of the line. The number is gold (house rule for numbers); a numeric callout counts up unless the in-between values would read as wrong facts (a count of studies, a year), then it pops in whole (`"count": false`).
+- No more than 3 labels, pills or callouts on screen at once (index tags count with their pill).
+
+## Right / wrong verdicts and ring markers
+
+- **Verdicts**: a filled circle with a white cross (soft red `loss`) on the wrong way and a white check (green `good`) on the right way. They land on the words that judge (`timing.md`), pop with one overshoot and a ring pulse, and the wrong side dims. Green appears nowhere else in the series: it means "right".
+- **Ring markers**: thin white rings popping onto every point being referred to ("these six screws", "each of these sessions"), 3 frames apart. Up to about 8 rings; more and it becomes noise.
+
+## Camera: one continuous world
+
+- Shots live in one world; by default the camera **moves** between shots that continue an idea (`pan-left`, `pan-right`, `pan-up`, `pan-down`, `dolly-in`, `dolly-out`) instead of cutting. A pan carries the old shot out of frame as the new one arrives; a dolly flies through the old shot into the next.
+- **Depth of field**: whatever the camera is not looking at is soft. During a move, both shots blur with distance from the camera (up to 14 px); the shot at rest is sharp. Inside an exploded view, focusing a part softens the rest (`focus:<i>`).
+- **Parallax**: the background grid and particles move slower than the shots (style `camera.parallax`), which is what makes the space read as continuous.
+- **Hard cuts stay available** (`punch`, `slide-*`, `zoom-out`, `none`) and are right when the subject changes completely (a new study, the CTA). Aim for at least a third of shot changes as camera moves, and never more than three cuts in a row.
+- Parts animate into place rather than appearing: drop in from above, tip at an angle, then lock (`drop:<i>`); burst apart and come back together (`burst`, `assemble`).
+- **Texture**: a fine film grain over the picture (style `grain`, 7% overlay) and soft contact shadows under every object. Warm accents (gold, the mascot's cream flanges) against the cool navy background.
 
 ## Default style ("premium dark explainer")
 
 - Background: deep navy to near-black radial gradient, faint drifting particles, soft vignette.
 - Illustrations are "magnified diagrams" built from simple shapes: circles, rounded rectangles, lines, arcs. Thin strokes (3 to 6 px), soft glow on the accent element only.
-- Leader-line labels: a thin white line from a point on the illustration to a small-caps label with wide tracking ("FORGOTTEN", "1 HOUR"), with a small dot at the anchor. The label stays inside the 80 px side margins (the renderer clamps it), and the line never crosses the label or its sub-line.
-- Palette: electric blue (#3B82F6) for structure and selection, warm gold (#F5B942) for energy, numbers and highlights, white for text, muted slate for secondary elements, a soft red (#F87171) only for loss / wrong.
+- Leader-line labels: a thin white line from a point on the illustration to a small-caps label with wide tracking ("FORGOTTEN", "1 HOUR"), with a small dot at the anchor. The label stays inside the 80 px side margins and out of the Instagram column (the renderer clamps it), and the line never crosses the label or its sub-line.
+- Palette: electric blue (#3B82F6) for structure and selection, warm gold (#F5B942) for energy, numbers and highlights, white for text, muted slate for secondary elements, a soft red (#F87171) only for loss / wrong, green (#4ADE80) only for the "right" check.
+- 2.5D objects (exploded views): layered flat shapes with a darker extruded side, a light top edge and a soft contact shadow. No photoreal rendering, no traced art.
 
 ## Motion vocabulary
 
@@ -43,9 +90,14 @@ Use these; nothing else without adding it to this list:
 - **Simple icons and shapes**: drawn with SVG, stroke-draw on (dash offset) over 12 to 20 frames.
 - **Phone / screen mockup**: rounded device frame with a single card of content; content slides up into it.
 - **Line draw**: charts draw left-to-right, eased.
+- **Exploded view / burst**: parts fly apart from the assembled object with a 3-frame stagger and one overshoot, tilting slightly; `assemble` reverses it.
+- **Drop and lock**: a part drops in from above, tipped about 14 degrees, then rights itself and settles.
+- **Pop with overshoot**: pills, index tags, callouts, verdicts and rings scale in with one overshoot (cubic-bezier 0.34, 1.56, 0.64, 1).
+- **Camera pan / dolly**: 14 frames, eased in-out, centred on the word (see `timing.md`), with depth blur.
+- **Mascot pose change**: squash, one overshoot, settle (spring).
 
-Every animation is eased in and out (cubic bezier / spring). Nothing linear except constant ambient drift. No spinning, no bouncing more than one overshoot, no wipes, no star transitions.
+Every animation is eased in and out (cubic bezier / spring). Nothing linear except constant ambient drift. No spinning, no bouncing more than one overshoot, no wipes, no star transitions, no whip-pans longer than the 14-frame move.
 
 ## Scene types the renderer provides
 
-`stat`, `curve`, `bars`, `syllables`, `portrait`, `timeline`, `kinetic`, `split`, `phone`, `cta`. Their props and what each beat does are documented in `remotion/scenes/README.md`. If a beat needs something none of them can show, add a scene type (and document it) rather than forcing the wrong one.
+`stat`, `curve`, `bars`, `syllables`, `portrait`, `timeline`, `kinetic`, `split`, `phone`, `cta`, `exploded`. Any shot can also carry `overlays` (pills, spec callouts, verdicts, ring markers). Their props and what each beat does are documented in `remotion/scenes/README.md`. If a beat needs something none of them can show, add a scene type (and document it) rather than forcing the wrong one.

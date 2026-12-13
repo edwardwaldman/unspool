@@ -4,6 +4,15 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-12 - hook.md, script.md, visuals.md, timing.md, qa.md, style-default.json (owner reference #2, 2026-12-12)
+- From owner reference #2, 2026-12-12 ("Reference off this too": a PC-build explainer). Techniques only; no art, character, scene or script was copied.
+  - hook.md: new pattern 11, "exploded view + count promise", with a beat-by-beat recipe and a worked example ("A memory is three steps, in one order."). Rule 1 now says "the first caption word", because captions build word by word.
+  - script.md: second formula "N parts, one order" (numbered walkthrough, one beat per part opening on the part's name) with the "classic mistake" twist (wrong way with a red cross, right way with a green check). The first formula is unchanged.
+  - visuals.md: right-hand Instagram column (x > 940 below y = 1000) is a no-go zone; captions build word by word with spoken words dim grey and lighter, the selection box only on key words (`caption_keys`); the Spool mascot (placement, poses, cue words, density); pill labels with running index tags (same item, same number all video); spec callouts (big number + unit + sub-line); right/wrong verdict circles (green only for "right") and ring markers; one continuous camera (pans and dollies with depth-of-field blur, parallax background) instead of hard cuts by default; 2.5D exploded views, drop-and-lock, grain.
+  - timing.md: mascot pose changes land on their cue word +/- 2 frames (they help the 1.5 s rule, not the 3 s rule); an index tag lands on the part's name; verdicts land on the words that judge; camera moves are centred on their word (start 6 frames before, settle 8 after).
+  - qa.md: stills on mascot cues; new must-checks: mascot never covers captions, labels, callouts, parts or the focal point, nothing in the right IG column, index numbers consistent; new section 3b (layout checks from shots.json); pixel check for the IG column.
+  - style-default.json: `safe.igColumn`, `colors.good`, `colors.pastWord`, `captions.mode/pastWeight/boxOn`, `pill`, `spec`, `verdict`, `rings`, `mascot`, `camera`, `grain`. Palette (navy, electric blue, gold) and Inter unchanged.
+
 ## 2026-12-12 - visuals.md, qa.md
 - From the QA of the first test video ("why you forget most of what you study"), rounds 1-3:
   - visuals.md: leader labels must stay inside the side margins, and the leader line must not cross the label. Round 1 had "1 DAY LATER" cut off at the left edge and "THE ONLY SUBJECT" at the right.

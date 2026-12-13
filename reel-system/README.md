@@ -12,7 +12,7 @@ research -> script -> voice -> shots -> render -> mix -> qa
 | research | Claude with server-side web search + fetch; every number is verified against a source | `research.md` | Claude |
 | script | 3 hook options, the pick and why, then the voice text (rules/hook.md, rules/script.md) | `script.md` | Claude |
 | voice | ElevenLabs text-to-speech with timestamps, **one take per run** | `voice.mp3`, `words.json`, `voice-meta.json` | ElevenLabs |
-| shots | Shot list keyed to word indices (rules/timing.md, rules/visuals.md, remotion/scenes/README.md) | `shots.json` | Claude |
+| shots | Shot list keyed to word indices: scenes, overlays, camera moves, the mascot cue track (rules/timing.md, rules/visuals.md, remotion/scenes/README.md) | `shots.json` | Claude |
 | render | Remotion: scenes, burned-in captions, footnotes | `render/video.mp4` | Chromium |
 | mix | Music bed 20 dB under the voice with sidechain ducking, SFX on major changes, -14 LUFS (rules/sound.md) | `final.mp4` | ffmpeg |
 | qa | Stills, timing, audio, file checks and the visual review (rules/qa.md); fix and re-render up to 3 times | `frames/`, `qa-report.md`, `qa.json` | Claude for vision (optional) |
@@ -99,10 +99,11 @@ node pipeline/qa.mjs output/<slug> --vision        # also sends the stills to Cl
 node pipeline/timing-check.mjs output/<slug>       # timing only, before rendering (exit 1 on failure)
 ```
 
-- **Stills.** QA takes stills at 0.0, 0.5 and 1.0 s, 5 frames after every shot change and beat, and on the last frame.
+- **Stills.** QA takes stills at 0.0, 0.5 and 1.0 s, 5 frames after every shot change and beat, 8 frames after every mascot pose change, and on the last frame.
   They go in `frames/`, with contact sheets (`frames/contact-sheet-*.png`) where red lines mark the safe zones
   (top 250 px, bottom 400 px).
-- **Timing.** Flags anything more than 2 frames off its word, any static stretch over 3 s, and the hook rules.
+- **Timing.** Flags anything more than 2 frames off its word (beats and mascot cues), any static stretch over 3 s, and the hook rules.
+- **Layout.** From shots.json and the style file: the mascot never meets the captions, the right-hand Instagram column, the footnote, or any label, callout, part or focal point; index numbers agree across the video.
 - **Audio.** Checks that the music sits 18-22 dB under the voice, the ducking, the SFX spacing, and loudness and true peak.
 - **File.** Checks size, frame rate, codecs and pixel format.
 - **Visual review.** With `--vision` (or a key and no `--no-vision`), Claude reviews the stills. Without one, write
@@ -141,8 +142,10 @@ reel-system/
     lib/                    claude.mjs (Opus 5.5, web search, prompt caching)  env.mjs  timeline.mjs  paths.mjs  proc.mjs
   remotion/
     Root.tsx Reel.tsx       composition: shots, camera moves, transitions
-    lib/                    Captions (2-3 words, selection box), Background, Leader labels, Icon set, anim helpers
-    scenes/                 Stat Curve Bars Split Kinetic Syllables Portrait Timeline Phone + README.md (props/beats)
+    lib/                    Captions (word-by-word build, key-word selection box), Mascot (Spool), Overlays (pill labels with
+                            index tags, spec callouts, verdicts, ring markers), Background (parallax), Leader labels, Icon set, anim
+    scenes/                 Stat Curve Bars Split Kinetic Syllables Portrait Timeline Phone Exploded + README.md (props/beats,
+                            camera moves, overlays, mascot track)
   music/                    optional music files (see music/README.md)
   output/<slug>/            topic.txt research.md script.md voice.mp3 words.json voice-meta.json shots.json
                             final.mp4 frames/ qa-report.md qa.json visual-review.md  (render/ = intermediates, not committed)

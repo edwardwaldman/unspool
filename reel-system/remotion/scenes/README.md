@@ -2,9 +2,29 @@
 
 Every shot has a `type`, `props` and `beats`. A beat is a visual change tied to a word (`word_index`); its `action` tells the scene what changes. Beats without an action still count as visual changes only if the scene reacts to them (see "default" notes), so always give an action. Add `"punch": true` to any beat for a punch-in zoom on that word.
 
-Shot-level fields: `camera` (how the shot enters: `punch`, `slide-left`, `slide-right`, `slide-up`, `zoom-out`, `none`), `sfx` (on the shot change: `whoosh`, `pop`, `click`), `source` (short footnote tag, e.g. `"Ebbinghaus, 1885"`), `key` (true for key lines: the music ducks further), `line` (the spoken line, for humans).
+Shot-level fields: `camera` (how the shot arrives, see below), `sfx` (on the shot change: `whoosh`, `pop`, `click`), `source` (short footnote tag, e.g. `"Ebbinghaus, 1885"`), `key` (true for key lines: the music ducks further), `line` (the spoken line, for humans), `overlays` (annotation layer, below), `focus` ([x, y] of the focal point: QA keeps the mascot off it; `push` zooms on it), `push` (slow push-in over the shot, e.g. `0.03`), `mascot` (`false` hides the mascot during the shot).
 
-Color names: `text`, `muted`, `dim`, `accent` (electric blue), `gold`, `loss` (soft red).
+Color names: `text`, `muted`, `dim`, `accent` (electric blue), `gold`, `loss` (soft red), `good` (green, only for the "right" check).
+
+## Camera (shot.camera)
+
+- **Cuts** (the shot enters in place of the last one): `punch` (0.9 -> 1 scale), `slide-left`, `slide-right`, `slide-up`, `zoom-out`, `none` (hard cut).
+- **Camera moves** (one continuous world): `pan-right`, `pan-left`, `pan-up`, `pan-down` put the shot one screen (1240 px) beside the last one and move the camera there; `dolly-in` puts it deeper (the camera flies through the old shot), `dolly-out` behind (the old shot shrinks away). The move takes 14 frames, starts 6 frames before the shot's word, blurs both shots with distance from the camera (depth of field) and moves the background slower (parallax). The incoming scene's clock starts with the move.
+
+## Top-level fields (shots.json)
+
+- `hook_payload_index`: word index of the hook's payload word.
+- `caption_icons`: `{ "<word index>": "<icon>" }`.
+- `caption_keys`: `[word indices]` that get the blue selection box (key nouns, numbers, the hook payload). Without it: numbers, words with an icon, and the hook payload.
+- `mascot`: the Spool cue track, `[{ "word_index", "word", "pose", "side"? ("left" | "right"), "hold"? (seconds before relaxing to idle, default 1.8) }]`, or `false` for no mascot in this video. Poses: `idle`, `point` (toward the stage), `point-left`, `point-right`, `point-up`, `count-1` ... `count-5`, `stop`, `thumbs-up`, `facepalm`, `shrug`, `hands-together`, `wave`.
+
+## Overlays (any shot)
+
+`shot.overlays` is a list drawn over the scene in the shot's own space (it moves with the camera). Beat actions `show:<k>` / `hide:<k>` reveal / remove overlay k; an overlay with no `show` beat is there from the shot start. Positions are canvas px; the renderer clamps every overlay inside the side margins, the safe zones and out of the Instagram column (x > 940 below y 1000).
+- `{ "type": "pill", "text", "index"?, "x", "y" (centre), "anchor"? [x, y] (dot + leader line), "color"? }`: dark translucent label pill; `index` shows as a small "02" before the text.
+- `{ "type": "spec", "value", "unit"?, "sub"? (start with ">" for a chevron), "x", "y" (top-left), "color"? (gold), "decimals"?, "count"? (false: no count-up), "from"? }`: big number + unit + sub-line.
+- `{ "type": "verdict", "kind": "cross" | "check", "x", "y" (centre), "size"? (96) }`: red cross / green check circle.
+- `{ "type": "rings", "points": [[x, y], ...], "r"? (30), "color"? }`: white ring markers, popping 3 frames apart.
 
 Icons (for `icon` props and `caption_icons`): brain, book, clock, calendar, check, cross, bolt, chart, quiz, phone, repeat, person, flask, star, eye, pen, hourglass, sparkle, target.
 
@@ -45,9 +65,15 @@ Big kinetic type, one line per beat.
 - actions: `line:<k>` (show line k). Without line actions, line 0 shows at shot start and line k on beat k-1. `strike:<k>` (red strike-through)
 
 ## split
-Two panels: this vs that.
+Two panels: this vs that (each 380 px wide, clear of the Instagram column).
 - props: `left` / `right` {`icon`, `title`, `sub`, `value`, `unit`, `color`, `verdict` ("cross" | "check")}, `vs`
-- actions: `left` (default shot start), `right` (default first beat), `verdict` (cross / check badges; the cross side dims)
+- actions: `left` (default shot start), `right` (default first beat), `verdict` (both verdict circles; the cross side dims), `verdict:left` / `verdict:right` (one side each, on its own judging word)
+
+## exploded
+Exploded view: an object made of 2.5D parts (layered shapes with an extruded side, a light edge and a soft contact shadow) that starts assembled and bursts apart, then labels and running index tags pop on. Generic: any object, cell, organ, method or week.
+- props: `parts` [{`label`, `index`, `shape` ("slab" | "card" | "block" | "disc" | "orb"), `w`, `h`, `depth`, `color`, `text`, `textSize`, `textColor`, `textOnBurst` (text only once apart), `at` [x, y] (assembled centre), `to` [x, y] (exploded centre), `tilt` (deg once exploded), `label_at` [x, y] (pill centre; default beside the part), `awayDir` [dx, dy], `dropTilt`, `z` (draw order)}], `startExploded` (false), `stagger` (3), `title`
+- actions: `burst` (default: shot start, so frame 0 of a hook is mid-burst), `assemble`, `labels` (all labels, 4 frames apart), `label:<i>`, `index` (index tags pop onto the labels, 4 frames apart), `focus:<i>` (part i forward and glowing, the rest dim and blur), `unfocus`, `drop:<i>` (part i drops in tipped, then locks), `away:<i>` (part i flies off and fades; its verdict leaves with it), `dim:<i>`, `cross:<i>` / `check:<i>` (verdict circle on part i)
+- Draw order is the parts order (or `z`): list bottom / back parts first. For a stack seen from above, slabs 78 px apart with h 96 read as stacked.
 
 ## phone (and cta)
 Phone mockup with one quiz card; `cta` is the same scene used for the end line.
