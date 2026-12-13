@@ -39181,6 +39181,12 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-13T17:16:54Z",
+   "platform": "youtube",
+   "what": "observation, no change",
+   "why": "YouTube 30-min timing run 2026-12-13: the 13 uploads from 00:30-09:30Z got 1,240-8,515 views; every upload from 10:00Z on (pencil-snap, domino-fall, ice-drop, egg-crack, phone-drop, paper-plane, eraser-flick, locker-slam, glass-tip) sat at 0-6 views after 1.5-5.5 h, all public and processed. Looks like YouTube stopped pushing the channel after ~13 Shorts in 10 h. Lesson: don't run YouTube every 30 min again; owner to decide next steps."
   }
  ],
  "breakouts": [
