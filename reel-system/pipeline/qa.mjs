@@ -163,7 +163,15 @@ async function visionReview(P, plan) {
     content.push({ type: "text", text: `Still ${s.file} (frame ${s.frame}, ${(s.frame / FPS).toFixed(2)} s, ${s.tag}). Shown at half size: the top safe-zone line is y=125, the bottom one y=760 in this image.` });
     content.push(imageBlock(jpg));
   }
-  content.push({ type: "text", text: `<script>\n${script}\n</script>\n\nRun section 2 of rules/qa.md ("Look at every still") on each still above. For every still give PASS or FAIL and a one-line reason for anything that isn't clean (safe zones, readability, spelling vs the script, cut-off, overlap, blank, the mascot covering captions, labels or the focal point, anything in the right-hand Instagram column, index numbers that disagree with earlier stills). Then say whether the first still (0.0 s) hooks. Be strict: a FAIL is anything a viewer would notice.` });
+  const refsMd = fs.existsSync(P.refsMd) ? fs.readFileSync(P.refsMd, "utf8") : "";
+  if (refsMd) {
+    content.push({ type: "text", text: `<reference_notes file="refs.md">\n${refsMd}\n</reference_notes>` });
+    for (const sheet of fs.existsSync(path.join(P.dir, "refs")) ? fs.readdirSync(path.join(P.dir, "refs")).map((d) => path.join(P.dir, "refs", d, "sheet.jpg")).filter((f) => fs.existsSync(f)) : []) {
+      content.push({ type: "text", text: `Reference contact sheet ${path.relative(P.dir, sheet)}:` });
+      content.push(imageBlock(sheet));
+    }
+  }
+  content.push({ type: "text", text: `<script>\n${script}\n</script>\n\n${refsMd ? "Also compare every still that shows a real subject with the reference notes and sheets: correct orientation, every part present and in the right place, labels on the right parts, plausible proportions; a mismatch is a FAIL. " : ""}Run section 2 of rules/qa.md ("Look at every still") on each still above. For every still give PASS or FAIL and a one-line reason for anything that isn't clean (safe zones, readability, spelling vs the script, cut-off, overlap, blank, the mascot covering captions, labels or the focal point, anything in the right-hand Instagram column, index numbers that disagree with earlier stills). Then say whether the first still (0.0 s) hooks. Be strict: a FAIL is anything a viewer would notice.` });
   const { json } = await ask({ user: content, schema: VISION_SCHEMA, effort: "high", label: "qa-vision" });
   fs.rmSync(tmp, { recursive: true, force: true });
   const stills = Object.fromEntries(json.stills.map((s) => [s.file, { verdict: s.verdict, issues: s.issues }]));

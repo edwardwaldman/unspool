@@ -27,6 +27,8 @@ export function outPaths(dir) {
     qa: p("qa-report.md"),
     qaJson: p("qa.json"),
     visualNotes: p("visual-review.md"),
+    refsMd: p("refs.md"),
+    refsJson: p("refs", "refs.json"),
     render: p("render"),
     video: p("render", "video.mp4"),
     music: p("render", "music.wav"),

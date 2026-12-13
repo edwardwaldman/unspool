@@ -76,11 +76,32 @@ last word.
   (`pipeline/stages/synth.mjs`).
 - **Studio preview.** `npm run studio` opens Remotion Studio on a demo. To preview a reel, edit the input props.
 
+### Reference images (the refs stage)
+
+Every run looks up reference pictures before anything is drawn, so subjects are drawn from real references instead of memory.
+
+```bash
+./make-reel --slug <slug> --only refs                                   # refresh the references for a video
+./make-reel --slug <slug> --only refs --subject "human heart anterior view" --subject "heart coronal section"
+```
+
+- **Subjects.** With a Claude key, Claude picks the 1-3 things the video will draw and 3-5 searches each. Without
+  one, pass `--subject` (repeatable), or put a line `subjects: heart, lungs` in research.md.
+- **Sources.** Openverse (`api.openverse.org`, Creative Commons and public-domain images from many collections,
+  downloaded through its thumbnail endpoint) and Wikimedia Commons (`commons.wikimedia.org` + `upload.wikimedia.org`,
+  one request at a time with back-off). Only free licences are searched. A cloud environment must allow these hosts.
+- **Output.** `refs/<subject>/01.jpg ...` and `refs/<subject>/sheet.jpg` (local only, gitignored: these are study
+  material, not assets), `refs/refs.json` (committed: source page, licence, creator, attribution per image) and
+  `refs.md` (committed: drawing notes per subject, written by Claude vision, or a skeleton to fill in by hand).
+- **Used by.** The shots stage and the QA vision check read refs.md (and QA looks at the sheets); rules/visuals.md
+  says no subject is drawn from memory, and rules/qa.md 2b fails a still whose subject doesn't match the references.
+- **Privacy.** Requests carry a generic user agent and only the search words: no names, emails or brand.
+
 ### Without a Claude key (writing the files by hand)
 
 Write the Claude stages' files yourself in `output/<slug>/`, then start from the next stage:
 
-1. `research.md`: facts, each with its source.
+1. `research.md`: facts, each with its source. Then `./make-reel --slug <slug> --only refs --subject "..."`, look at the sheets and fill in `refs.md`.
 2. `script.md`: the format is in rules/script.md. The `## Voice text` section is read verbatim.
 3. `./make-reel --slug <slug> --from voice`. This voices the script and writes `words.json`.
 4. `shots.json`: shots and beats keyed to `words.json` indices. The scene types and props are in

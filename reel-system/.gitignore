@@ -4,3 +4,7 @@ node_modules/
 # render intermediates (stems, silent picture, synth audio) are rebuilt on every run
 output/*/render/
 output/*/frames/_vision/
+# reference images are study material, not assets: keep only refs/refs.json (sources + licences)
+output/*/refs/**
+!output/*/refs/
+!output/*/refs/refs.json

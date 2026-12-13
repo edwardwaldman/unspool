@@ -4,6 +4,12 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md, qa.md, pipeline (owner request 2026-12-13: reference-image agent)
+- Owner: "Can you make some sort of agent that looks on the internet for reference images every time you do a video instead of guessing."
+  - New refs stage after research (pipeline/stages/refs.mjs): plans the subjects to draw and 3-5 searches each, searches Openverse and Wikimedia Commons (free licences only), keeps the best 4-8 images per subject (local, gitignored), records sources and licences in refs/refs.json, makes a contact sheet per subject, and writes refs.md (drawing notes) with Claude vision.
+  - visuals.md: "Never draw a real subject from memory": run refs first, follow refs.md; references are study material only.
+  - qa.md: new section 2b: subject art is checked against refs.md and the sheets; the vision QA gets the notes and sheets too. The shots stage reads refs.md.
+
 ## 2026-12-13 - visuals.md, style-default.json, scenes README (owner reference #3 (heart picture), 2026-12-13)
 - From owner reference #3 (heart picture), 2026-12-13: the heart example drew the heart as "flat blobs/pills"; the owner sent a painted anatomical heart as the target look. Style and anatomy reference only: the picture is an unlicensed stock preview, so nothing was traced or copied and it is not in the repo.
   - visuals.md: new "Subject art" section: real subjects are drawn as original layered illustrations in code with named parts and anchor points (painted look: gradients, inner shadow, specular, rim light, fibre texture, drop shadow; correct orientation), a matching section view for "going inside", the subject fills the middle of the frame, and owner reference images inform style only, never copied or committed. The "stylised anatomy" and "no photoreal, no traced art" lines now allow painted original illustrations.

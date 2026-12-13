@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ./make-reel "topic here" [options]
 // Stages, in order, each writing into output/<slug>/:
-//   research -> research.md        script -> script.md          voice -> voice.mp3 + words.json
+//   research -> research.md        refs -> refs.md + refs/ (reference images)        script -> script.md          voice -> voice.mp3 + words.json
 //   shots    -> shots.json         render -> render/video.mp4   mix -> final.mp4        qa -> frames/ + qa-report.md
 // A stage is skipped when its output already exists (resume), so a person or Claude Code can write research.md,
 // script.md or shots.json by hand and run the rest. --from <stage> forces that stage and everything after it
@@ -11,15 +11,16 @@ import path from "node:path";
 import { OUTPUT, ROOT, slugify, outPaths, ensureDir, exists, latestOutput, readJson } from "./lib/paths.mjs";
 import { hasClaude } from "./lib/claude.mjs";
 
-const STAGES = ["research", "script", "voice", "shots", "render", "mix", "qa"];
+const STAGES = ["research", "refs", "script", "voice", "shots", "render", "mix", "qa"];
 
 function parseArgs(argv) {
-  const o = { topic: null, from: null, only: null, regenVoice: false, music: null, slug: null, style: null, vision: null, maxRounds: 4, feedback: null, fixed: "", round: 1 };
+  const o = { subjects: [], topic: null, from: null, only: null, regenVoice: false, music: null, slug: null, style: null, vision: null, maxRounds: 4, feedback: null, fixed: "", round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = () => argv[++i];
     if (a === "--from") o.from = next();
     else if (a === "--only") o.only = next();
+    else if (a === "--subject") o.subjects.push(next());
     else if (a === "--regen-voice") o.regenVoice = true;
     else if (a === "--music") o.music = next();
     else if (a === "--slug") o.slug = next();
@@ -39,7 +40,7 @@ function parseArgs(argv) {
 }
 
 const HELP = `usage: ./make-reel "topic" [--from <stage>] [--only <stage>] [--slug <slug>] [--music <file>] [--style <style.json>]
-                    [--regen-voice] [--vision|--no-vision] [--rounds N (default 4: first render + 3 fixes)] [--round N --fixed "what changed"]
+                    [--subject "thing to draw"]... [--regen-voice] [--vision|--no-vision] [--rounds N (default 4: first render + 3 fixes)] [--round N --fixed "what changed"]
        ./make-reel --feedback "captions too small" [--slug <slug>]     (update the rules, log it, re-render)
 stages: ${STAGES.join(" -> ")}`;
 
@@ -54,7 +55,7 @@ async function main() {
   if (o.topic) fs.writeFileSync(P.topic, o.topic + "\n");
   const topic = o.topic || (exists(P.topic) ? fs.readFileSync(P.topic, "utf8").trim() : path.basename(dir));
   const fromIdx = o.from ? STAGES.indexOf(o.from) : 99;
-  const output = { research: P.research, script: P.script, voice: P.voice, shots: P.shots, render: P.video, mix: P.final, qa: null };
+  const output = { research: P.research, refs: P.refsMd, script: P.script, voice: P.voice, shots: P.shots, render: P.video, mix: P.final, qa: null };
   const shouldRun = (s) => {
     if (o.only) return s === o.only;
     const i = STAGES.indexOf(s);
@@ -67,20 +68,22 @@ async function main() {
   };
   console.log(`reel: "${topic}" -> ${path.relative(ROOT, dir)}`);
   const vision = o.vision ?? hasClaude();
-  const kept = (n, s, what) => console.log(`[${n}/7] ${s}: ` + (o.only && o.only !== s ? `skipped (--only ${o.only})` : `using existing ${what}`));
+  const kept = (n, s, what) => console.log(`[${n}/8] ${s}: ` + (o.only && o.only !== s ? `skipped (--only ${o.only})` : `using existing ${what}`));
 
-  if (shouldRun("research")) { needClaude("research"); console.log("[1/7] research"); const { research } = await import("./stages/research.mjs"); await research(topic, P); }
+  if (shouldRun("research")) { needClaude("research"); console.log("[1/8] research"); const { research } = await import("./stages/research.mjs"); await research(topic, P); }
   else kept(1, "research", "research.md");
-  if (shouldRun("script")) { needClaude("script"); console.log("[2/7] script"); const { script } = await import("./stages/script.mjs"); await script(topic, P); }
-  else kept(2, "script", "script.md");
-  if (shouldRun("voice")) { console.log("[3/7] voice"); const { voice } = await import("./stages/voice.mjs"); await voice(P, { regen: o.regenVoice }); }
-  else { kept(3, "voice", "voice.mp3 + words.json"); if (o.from && fromIdx <= 2) console.log("  (pass --regen-voice to buy a new take)"); }
+  if (shouldRun("refs")) { console.log("[2/8] refs (reference images)"); const { refs } = await import("./stages/refs.mjs"); await refs(topic, P, { subjects: o.subjects }); }
+  else kept(2, "refs", "refs.md");
+  if (shouldRun("script")) { needClaude("script"); console.log("[3/8] script"); const { script } = await import("./stages/script.mjs"); await script(topic, P); }
+  else kept(3, "script", "script.md");
+  if (shouldRun("voice")) { console.log("[4/8] voice"); const { voice } = await import("./stages/voice.mjs"); await voice(P, { regen: o.regenVoice }); }
+  else { kept(4, "voice", "voice.mp3 + words.json"); if (o.from && fromIdx <= STAGES.indexOf("voice")) console.log("  (pass --regen-voice to buy a new take)"); }
   // a new take invalidates the shot list (word indices/times change)
   const voiceNewer = exists(P.shots) && exists(P.words) && fs.statSync(P.words).mtimeMs > fs.statSync(P.shots).mtimeMs;
   if (shouldRun("shots") || (voiceNewer && o.only !== "render")) {
     if (voiceNewer && !shouldRun("shots")) console.log("  words.json is newer than shots.json: rebuilding the shot list");
-    needClaude("shots"); console.log("[4/7] shots"); const { shots } = await import("./stages/shots.mjs"); await shots(P);
-  } else kept(4, "shots", "shots.json");
+    needClaude("shots"); console.log("[5/8] shots"); const { shots } = await import("./stages/shots.mjs"); await shots(P);
+  } else kept(5, "shots", "shots.json");
 
   if (o.only && !["render", "mix", "qa"].includes(o.only)) return;
   const { render } = await import("./stages/render.mjs");
@@ -88,10 +91,10 @@ async function main() {
   const { qa } = await import("./qa.mjs");
   let fixed = o.fixed;
   for (let round = o.round; round < o.round + o.maxRounds; round++) {
-    if (round > o.round || shouldRun("render")) { console.log(`[5/7] render (round ${round})`); await render(P, { stylePath: o.style }); }
-    else console.log("[5/7] render: using existing render/video.mp4");
-    if (round > o.round || shouldRun("mix") || shouldRun("render")) { console.log("[6/7] mix + mux"); await mix(P, { music: o.music }); }
-    console.log(`[7/7] qa (round ${round})`);
+    if (round > o.round || shouldRun("render")) { console.log(`[6/8] render (round ${round})`); await render(P, { stylePath: o.style }); }
+    else console.log("[6/8] render: using existing render/video.mp4");
+    if (round > o.round || shouldRun("mix") || shouldRun("render")) { console.log("[7/8] mix + mux"); await mix(P, { music: o.music }); }
+    console.log(`[8/8] qa (round ${round})`);
     const r = await qa(dir, { vision, round, fixed, stylePath: o.style });
     console.log(`  QA: ${r.entry.result}`);
     if (!r.fail) {

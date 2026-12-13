@@ -70,6 +70,7 @@ const SCHEMA = {
 export async function shots(P, { feedback = "" } = {}) {
   const words = readJson(P.words);
   const md = fs.readFileSync(P.script, "utf8");
+  const refsMd = fs.existsSync(P.refsMd) ? fs.readFileSync(P.refsMd, "utf8") : "";
   const list = words.map((w, i) => `${i}\t${w.word}\t${w.start.toFixed(2)}`).join("\n");
   const user = `<script>\n${md}\n</script>
 
@@ -96,7 +97,7 @@ Build the shot list for this voiceover following rules/timing.md and rules/visua
 - In-shot camera: on an exploded shot, cam:<x>,<y>,<z> beats push into the part being described (z 1.1-1.3) and pull back out for a total; one move per beat of the walkthrough, never more often than every 1.5 s. Give overlay and label positions in the shot's world (they go through the view) and check that they land inside the safe area at each view.
 - overlays_json: keep every overlay inside x 80-1000, y 250-1520, out of x > 940 below y 1000, and out of the mascot's corner (x < 330, y > 1540 with the default left side).
 - props_json is a JSON object string with the scene props (all on-screen text in props must be spelled exactly and must not repeat the caption word for word).
-${feedback ? `\nFix these problems from the last QA round:\n${feedback}\n` : ""}`;
+${refsMd ? `\n<reference_notes file="refs.md">\n${refsMd}\n</reference_notes>\nDraw every real subject to these reference notes (orientation, parts and where they sit, proportions, colours) and point labels at the right parts; never from memory.\n` : ""}${feedback ? `\nFix these problems from the last QA round:\n${feedback}\n` : ""}`;
   const { json } = await ask({ user, schema: SCHEMA, effort: "high", label: "shots" });
   const file = {
     hook_payload_index: json.hook_payload_index,

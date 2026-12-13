@@ -29,6 +29,10 @@ For each still, answer:
 
 Write PASS / FAIL per still with a one-line reason for anything that isn't a clean pass.
 
+## 2b. Subject art against the references
+- For every still that shows a real subject: compare it with refs.md and the contact sheets in refs/. Orientation correct (anatomy: the subject's right on the viewer's left), every part in the checklist present and in the right place relative to the others, plausible proportions, labels and flow paths on the right parts. Any mismatch is a FAIL.
+- A video whose subject art was drawn with no refs.md is a FAIL: run `./make-reel --only refs --slug <slug>` first.
+
 ## 3. Timing (`pipeline/timing-check.mjs`)
 
 - **Must**: every shot/beat `word` matches `words[word_index]`.
