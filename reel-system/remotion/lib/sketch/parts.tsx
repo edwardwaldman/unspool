@@ -173,8 +173,8 @@ export const Compare: React.FC<PartProps> = ({ f, P, ink, style, id, at, all }) 
 };
 
 // ---------- spacing: the same hours crammed vs spread over days, and the memory curve above them ----------
-// props: days (10), reviews ([1,2,4,7]), test (day of the final test), crampEnd / spacedEnd (memory 0..1 at the test,
-//        illustrative), delta ("+64%")
+// props: days (10), reviews ([1,2,4,7]), test (day of the final test), deltaValue (64: the "+N%" at the test, from
+//        the source; the curves are illustrative and drawn so their ratio at the test matches it)
 // verbs: draw (day axis, rows CRAM / SPACED, the cram blocks on day 1), split (the same blocks slide out to the review
 //        days), gap (bracket + "GAP" between two reviews), cram (blue-grey memory curve: one study, steady fade),
 //        spaced (gold curve that jumps back up at every review and fades slower each time), delta (bracket at the test
