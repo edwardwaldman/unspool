@@ -26,7 +26,7 @@ export const SCR = { x: 320, y: 440, w: 440, h: 920 };
 export const G = 36; // electrode pitch (refs.md: a real phone's sensor pitch is about 4-5 mm; 6.2 px per mm here)
 export const NX = 12, NY = 25;
 export const node = (i: number, j: number): [number, number] => [SCR.x + 22 + i * G, SCR.y + 28 + j * G];
-export const HL = { glass: "#8FD3FF", grid: "#3FE0C8", charge: "#FFB238", skin: "#FF7A59", dip: "#A874FF", thread: "#DCE6F2", water: "#4C8DFF" };
+export const HL = { glass: "#BFD4E6", grid: "#B8C0CA", charge: "#FFC23D", skin: "#E8B79A", dip: "#FF4D4D", thread: "#DCE3EC", water: "#9CC4E8" };
 
 const P3: React.CSSProperties = { position: "absolute", transformStyle: "preserve-3d" };
 type Pt = { t: number; x: number; y: number; z: number; a?: number; op?: number };
@@ -103,30 +103,30 @@ const Display: React.FC<{ t: number; ripple: { x: number; y: number; t0: number;
 const diamond = (x: number, y: number, r: number) => `M ${x} ${y - r} L ${x + r} ${y} L ${x} ${y + r} L ${x - r} ${y} Z`;
 const GridArt: React.FC<{ lit: number; rowsOn: number; colsOn: number; pulse: number; t: number; heat: (x: number, y: number) => number; heatOn: number; base: number }> = ({ lit, rowsOn, colsOn, pulse, t, heat, heatOn, base }) => {
   const r = G * 0.46;
-  const rowCol = "#3FE0C8", colCol = "#7AA7FF";
+  const rowCol = "#A9B2BD", colCol = "#848E9B";
   const rows: React.ReactNode[] = [], cols: React.ReactNode[] = [], cells: React.ReactNode[] = [];
   for (let j = 0; j < NY; j++) {
     // lights come on from the bottom row up (rules/visuals.md "Highlighting a part": like office lights)
     const on = clamp(lit * (NY + 6) - (NY - 1 - j)) ;
-    const op = base + (0.75 - base) * on;
+    const op = base + (0.6 - base) * on;
     const [, y] = node(0, j);
     rows.push(<g key={`r${j}`} opacity={op * rowsOn}>
-      <rect x={SCR.x + 4} y={y - 1.6} width={SCR.w - 8} height={3.2} fill={rowCol} opacity={0.55} />
-      {[...Array(NX + 1)].map((_, i) => <path key={i} d={diamond(SCR.x + 4 + i * G, y, r)} fill={rowCol} fillOpacity={0.16} stroke={rowCol} strokeWidth={1.1} strokeOpacity={0.7} />)}
+      <rect x={SCR.x + 4} y={y - 0.9} width={SCR.w - 8} height={1.8} fill={rowCol} opacity={0.5} />
+      {[...Array(NX + 1)].map((_, i) => <path key={i} d={diamond(SCR.x + 4 + i * G, y, r)} fill={rowCol} fillOpacity={0.07} stroke={rowCol} strokeWidth={0.8} strokeOpacity={0.65} />)}
     </g>);
   }
   for (let i = 0; i < NX; i++) {
     const [x] = node(i, 0);
     cols.push(<g key={`c${i}`} opacity={(base + (0.7 - base) * clamp(lit * 1.3)) * colsOn}>
-      <rect x={x - 1.6} y={SCR.y + 6} width={3.2} height={SCR.h - 12} fill={colCol} opacity={0.5} />
-      {[...Array(NY + 1)].map((_, j) => <path key={j} d={diamond(x, SCR.y + 10 + j * G, r * 0.92)} fill={colCol} fillOpacity={0.12} stroke={colCol} strokeWidth={1.1} strokeOpacity={0.6} />)}
+      <rect x={x - 0.9} y={SCR.y + 6} width={1.8} height={SCR.h - 12} fill={colCol} opacity={0.45} />
+      {[...Array(NY + 1)].map((_, j) => <path key={j} d={diamond(x, SCR.y + 10 + j * G, r * 0.92)} fill={colCol} fillOpacity={0.05} stroke={colCol} strokeWidth={0.8} strokeOpacity={0.55} />)}
     </g>);
   }
   if (heatOn > 0.01) for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
     const [x, y] = node(i, j);
     const d = clamp((100 - heat(x, y)) / 40);
     if (d < 0.03) continue;
-    cells.push(<rect key={`h${i}-${j}`} x={x - G / 2} y={y - G / 2} width={G} height={G} fill={HL.dip} opacity={heatOn * (0.15 + 0.75 * d)} />);
+    cells.push(<rect key={`h${i}-${j}`} x={x - G / 2} y={y - G / 2} width={G} height={G} fill={HL.dip} opacity={heatOn * (0.1 + 0.6 * d)} />);
   }
   // the scan: a bright band runs down the rows, one row at a time (each crossing re-read about 100 times a second)
   const sy = SCR.y + ((t * 9) % (SCR.h + 200)) - 100;
@@ -255,6 +255,7 @@ const ArcCard: React.FC<{ x: number; y: number; z: number; rot: number; on: numb
     <div style={{ ...P3, left: x, top: y, width: 0, height: 0, transform: `translateZ(${z}px) rotateZ(${rot}deg)` }}>
       <div style={{ position: "absolute", left: -w / 2, top: 0, width: w * K, height: h * K, transformOrigin: "0 0", transform: `rotateX(90deg) scale(${1 / K})`, opacity: on }}>
         <svg width={w * K} height={h * K} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+          <defs><filter id="tw-bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={0.9} /></filter></defs>
           {/* svg y runs up from the grid (rotateX(90) stands the card up with local y -> height) */}
           {arcs.map((a, k) => {
             const half = w * a, peak = h * (0.18 + a * 0.45) * (1 + steal * (1.2 + k * 0.3));
@@ -262,11 +263,11 @@ const ArcCard: React.FC<{ x: number; y: number; z: number; rot: number; on: numb
             const d = steal > 0.02 && k === 2
               ? `M ${cx - half} 0 C ${cx - half} ${peak * 0.8}, ${cx - 2} ${peak * 0.9}, ${cx} ${h}`
               : `M ${cx - half} 0 C ${cx - half} ${peak}, ${cx + half} ${peak}, ${cx + half} 0`;
-            const col = k >= 3 - Math.round(steal * 3) ? HL.skin : hue;
+            const col = k >= 3 - Math.round(steal * 3) ? "#FFE6B0" : hue;
             const dash = (t * 0.9 + seed * 7 + k * 5) % 12;
             return <g key={k}>
-              <path d={d} fill="none" stroke={col} strokeWidth={3.2} opacity={0.18} strokeLinecap="round" />
-              <path d={d} fill="none" stroke={col} strokeWidth={1.2} opacity={0.75} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={col} strokeWidth={3.4} opacity={0.22} strokeLinecap="round" filter="url(#tw-bloom)" />
+              <path d={d} fill="none" stroke="#FFF1C2" strokeWidth={0.7} opacity={0.95} strokeLinecap="round" />
               <path d={d} fill="none" stroke="#FFF3D6" strokeWidth={0.55} strokeDasharray="3 9" strokeDashoffset={-dash} opacity={0.9} />
             </g>;
           })}
@@ -287,7 +288,7 @@ const SoftLeaf: React.FC<{ x: number; y: number; w: number; h: number; K: number
 };
 
 // ---------------------------------------------------------------------------------------------- the world
-type Label = { t0: number; t1: number; name: string; model?: string; role?: string; tm?: number; tr?: number; col?: string; at: [number, number, number]; side?: number };
+type Label = { t0: number; t1: number; name: string; model?: string; role?: string; tm?: number; tr?: number; col?: string; at: [number, number, number]; side?: number; ly?: number };
 
 export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }> = ({ P, T, f, style }) => {
   const J = P.touch;
@@ -372,11 +373,12 @@ export const TouchJourney: React.FC<{ P: any; T: number; f: number; style: any }
             const [x, y] = node(MW.i0 + ii, MW.j0 + jj); const lx = x - mxl, ly = y - myt;
             const v = heat(x, y), d = clamp((100 - v) / 40);
             return <g key={`${ii}-${jj}`}>
-              <path d={diamond(lx - G / 2, ly, G * 0.46)} fill="#3FE0C8" fillOpacity={0.1} stroke="#7FF0DD" strokeWidth={0.5} strokeOpacity={0.8} />
-              <path d={diamond(lx, ly - G / 2, G * 0.42)} fill="#7AA7FF" fillOpacity={0.08} stroke="#A8C4FF" strokeWidth={0.5} strokeOpacity={0.7} />
-              <rect x={lx - 3} y={ly - 0.9} width={6} height={1.8} fill="#7FF0DD" opacity={0.8} />
-              <circle cx={lx} cy={ly} r={2.4 + 1.6 * d} fill={d > 0.05 ? HL.dip : HL.grid} opacity={0.35 + 0.6 * gridLit} />
-              <circle cx={lx} cy={ly} r={5 + 4 * d} fill={d > 0.05 ? HL.dip : HL.grid} opacity={0.12 + 0.2 * gridLit} />
+              <path d={diamond(lx - G / 2, ly, G * 0.46)} fill="#C8D3DE" fillOpacity={0.08} stroke="#E6EEF6" strokeWidth={0.45} strokeOpacity={0.8} />
+              <path d={`M ${lx - G / 2 - G * 0.4} ${ly - 0.6} L ${lx - G / 2} ${ly - G * 0.4} L ${lx - G / 2 + G * 0.4} ${ly - 0.6}`} fill="none" stroke="#FFFFFF" strokeWidth={0.35} strokeOpacity={0.5} />
+              <path d={diamond(lx, ly - G / 2, G * 0.42)} fill="#9AA6B4" fillOpacity={0.06} stroke="#C9D3DE" strokeWidth={0.45} strokeOpacity={0.65} />
+              <rect x={lx - 3} y={ly - 0.7} width={6} height={1.4} fill="#E6EEF6" opacity={0.7} />
+              <circle cx={lx} cy={ly} r={1.6 + 1.6 * d} fill={d > 0.05 ? HL.dip : HL.charge} opacity={(0.25 + 0.6 * gridLit) * (d > 0.05 ? 1 : 0.35 + 0.65 * arcsOn)} />
+              <circle cx={lx} cy={ly} r={4 + 4 * d} fill={d > 0.05 ? HL.dip : HL.charge} opacity={(0.06 + 0.16 * gridLit) * (d > 0.05 ? 1 : arcsOn)} />
               {nums > 0.01 && <text x={lx + 6} y={ly - 6} fontSize={6.2} fontFamily="'DejaVu Sans Mono', monospace" fontWeight={700} fill={valCol(v)} opacity={nums}>{Math.round(v)}</text>}
             </g>;
           }))}
@@ -434,7 +436,7 @@ export const PartLabels: React.FC<{ labels: Label[]; T: number; cam: Cam }> = ({
     const [x, y] = project(cam, lb.at[0], lb.at[1], lb.at[2]);
     const side = lb.side ?? -1;
     const lw = 360, lh = 112;
-    const lx = side < 0 ? 64 : 1080 - 150 - lw, ly = 500;
+    const lx = side < 0 ? 64 : 1080 - 150 - lw, ly = lb.ly ?? 500;
     const ln = (t?: number) => (t === undefined ? 1 : clamp((T - t) / 0.25));
     const col = lb.col || "#FFFFFF";
     const ex = side < 0 ? lx + 4 : lx + lw - 4, ey = ly + lh + 4;

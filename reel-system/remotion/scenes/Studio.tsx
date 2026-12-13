@@ -10,6 +10,7 @@ import { Stage3D, LaptopOnFloor, Cam } from "../lib/studio/three";
 import { BoardWorld3D, PkgWorld3D, RamWorld3D } from "../lib/studio/iso";
 import { Journey } from "../lib/studio/journey";
 import { TouchJourney } from "../lib/studio/touch";
+import { XSecWorld, HandScene } from "../lib/studio/touchx";
 import { ServerJourney } from "../lib/studio/server";
 import { useCurrentFrame } from "remotion";
 
@@ -70,6 +71,9 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       case "journey": return { stage: <Journey P={P} T={abs / 30} f={abs} style={style} /> };
       // the touchscreen journey (how-touchscreens-work): the same one-camera idea in a phone's world (lib/studio/touch.tsx)
       case "touch": return { stage: <TouchJourney P={P} T={abs / 30} f={abs} style={style} /> };
+      // round 2: the screen cut through from the side, and the real-world hand shots (lib/studio/touchx.tsx)
+      case "xsec": return { stage: <XSecWorld P={P} T={abs / 30} f={abs} style={style} /> };
+      case "hand": return { stage: <HandScene P={P} T={abs / 30} f={abs} style={style} /> };
       // the server journey (what-happens-to-a-new-server): a new server, the bots that find it, the fixes (lib/studio/server.tsx)
       case "server": return { stage: <ServerJourney P={P} T={abs / 30} f={abs} style={style} /> };
       case "board3d": return { stage: <BoardWorld3D q={q} t={t} cam={cam3()} P={P} /> };

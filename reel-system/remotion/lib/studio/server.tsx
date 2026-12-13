@@ -367,6 +367,9 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
     const s = MAP.n * MAP.c;
     pts.push([MAP.x0, MAP.y0, 0], [MAP.x0 + s, MAP.y0, 0], [MAP.x0, MAP.y0 + s, 0], [MAP.x0 + s, MAP.y0 + s, 0]);
   }
+  // the floor is cut to the camera's neighbourhood so its near edge never reaches behind the eye on a deep push-in
+  const FL = { x0: Math.max(-1600, pose.fx - 2400 / pose.s), x1: Math.min(2700, pose.fx + 2400 / pose.s), y0: -1300, y1: Math.min(3100, pose.fy + 1250 / pose.s) };
+  pts.push([FL.x0, FL.y1, 0], [FL.x1, FL.y1, 0]);
   let reach = 0;
   for (const [x, y, z] of pts) reach = Math.max(reach, ((x - pose.fx) * nx + (y - pose.fy) * ny) * sx + z * cxz);
   const persp = Math.max(1800, pose.s * reach * 1.3 + 300);
@@ -432,8 +435,8 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
     <>
       <Stage3D cam={cam}>
         {/* floor: a big soft pool of light under the server, a faint grid */}
-        <div style={{ position: "absolute", left: -1600, top: -1300, width: 4300, height: 4400, transform: "translateZ(-0.5px)",
-          background: "radial-gradient(ellipse 30% 26% at 50% 50%, #1E242D 0%, #10141A 45%, #06080B 100%)" }} />
+        <div style={{ position: "absolute", left: FL.x0, top: FL.y0, width: FL.x1 - FL.x0, height: FL.y1 - FL.y0, transform: "translateZ(-0.5px)",
+          background: `radial-gradient(ellipse 1290px 1144px at ${540 - FL.x0}px ${900 - FL.y0}px, #1E242D 0%, #10141A 45%, #06080B 100%)` }} />
         {mapOp > 0.01 && <HiLeaf x={MAP.x0} y={MAP.y0} w={MAP.n * MAP.c} h={MAP.n * MAP.c} K={1} pre="translateZ(0.2px)" op={mapOp}>{mapArt}</HiLeaf>}
         {/* contact shadow under the server */}
         <div style={{ position: "absolute", left: SV.x - 40, top: SV.y - 20, width: SV.w + 80, height: SV.d + 70, borderRadius: 40, background: "#000", opacity: 0.85, filter: "blur(26px)", transform: "translateZ(0.4px)" }} />
@@ -451,10 +454,10 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
         {/* coins popping out of the container */}
         {coins > 0.01 && [0, 1, 2].map((k) => {
           const p = clamp(coins * 3 - k), bob = Math.sin(f / 9 + k) * 6;
-          return p > 0.01 && <Upright key={k} x={SV.x + 330 + k * 100} y={SV.y + 300} z={SV.h + 120 + boxLift * 70 + p * 70 + bob + k * 20} w={120} h={120} K={3} op={Math.min(1, p * 1.5)}><Coin /></Upright>;
+          return p > 0.01 && <Upright key={k} x={SV.x + 560 + k * 80} y={SV.y + 300} z={SV.h + 70 + boxLift * 45 + p * 45 + bob + k * 14} w={120} h={120} K={3} op={Math.min(1, p * 1.5)}><Coin /></Upright>;
         })}
         {/* the auth-log terminal behind the server */}
-        {termOp > 0.01 && <Upright x={540} y={SV.y - 40} z={40} w={700} h={400} K={3} op={termOp}>
+        {termOp > 0.01 && <Upright x={540} y={SV.y - 40} z={110} w={700} h={400} K={3} op={termOp}>
           <Terminal w={700} h={400} title="srv-01 · /var/log/auth.log" lines={termLines} T={T} rows={11} /></Upright>}
         {/* the CT log board, left */}
         {logOp > 0.01 && <Upright x={LOG.x} y={LOG.y} w={LOG.w} h={LOG.h} K={2.5} op={logOp}>
@@ -465,7 +468,7 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
           <Folder path="/var/www/html" tag="SERVED" tagCol="#FF6B6B" files={["index.html", "app.js"]} envIn={envIn * (1 - moveEnv)} envHot={envHot} envRow={2} /></Upright>}
         {homeOp > 0.01 && <Upright x={HOME.x} y={HOME.y} w={404} h={270} K={3} op={homeOp}>
           <Folder path="/home/app" tag="PRIVATE" tagCol={HL.key} files={["config/"]} envIn={moveEnv} envHot={0} envRow={1} /></Upright>}
-        {envOpen > 0.01 && <Upright x={WEB.x + 60} y={WEB.y - 10} z={300 + (1 - envOpen) * 40} w={420} h={210} K={3} op={envOpen}><EnvCard hiP={hiP} hiK={hiK} /></Upright>}
+        {envOpen > 0.01 && <Upright x={WEB.x + 120} y={WEB.y + 160} z={60 + (1 - envOpen) * 40} w={420} h={210} K={3} op={envOpen}><EnvCard hiP={hiP} hiK={hiK} /></Upright>}
         {/* the request terminal in front of the folder */}
         {q("req") > 0.01 && <Upright x={WEB.x + 40} y={WEB.y + 40} z={0} w={560} h={130} K={3} op={q("req")}>
           <Terminal w={560} h={130} title="access.log" lines={envLines} T={T} rows={2} /></Upright>}
@@ -488,7 +491,7 @@ export const ServerJourney: React.FC<{ P: any; T: number; f: number; style: any 
           <path d={pipePath} fill="none" stroke={HL.docker} strokeWidth={20} strokeLinejoin="round" strokeLinecap="round" opacity={0.75 * pipe} />
           <path d={pipePath} fill="none" stroke="#BFD4FF" strokeWidth={4} strokeLinejoin="round" opacity={0.6 * pipe} />
           {pipeDots}
-          {(() => { const [x, y] = project(cam, 1150, 1500, 30); return <g opacity={pipe}><rect x={x + 18} y={y - 22} width={126} height={36} rx={18} fill="#0B1A33" stroke={HL.docker} strokeWidth={2} />
+          {(() => { const [x, y] = project(cam, 1000, 1360, 30); return <g opacity={pipe}><rect x={x + 18} y={y - 22} width={126} height={36} rx={18} fill="#0B1A33" stroke={HL.docker} strokeWidth={2} />
             <text x={x + 81} y={y + 3} textAnchor="middle" fontFamily={mono} fontWeight={700} fontSize={19} fill="#DCE8FF">nat 8080</text></g>; })()}
         </>}
         {flights}
