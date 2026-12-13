@@ -40,6 +40,16 @@
         "length 25-60 s: 23.13 s"
       ],
       "fixed": ""
+    },
+    {
+      "round": 5,
+      "at": "2026-12-13T22:07:07.443Z",
+      "result": "FAIL",
+      "fails": [
+        "ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671",
+        "length 25-60 s: 23.13 s"
+      ],
+      "fixed": ""
     }
   ],
   "stills": [

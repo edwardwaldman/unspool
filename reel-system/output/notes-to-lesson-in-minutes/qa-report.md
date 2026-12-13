@@ -1,6 +1,6 @@
 # QA report: notes-to-lesson-in-minutes
 
-**Result: FAIL** (round 4; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T20:47Z
+**Result: FAIL** (round 5; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T22:07Z
 
 Failing:
 - ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671
@@ -107,3 +107,4 @@ Every still in frames/ and all six contact sheets looked at by hand (no Claude k
 | 2 | FAIL | ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671; length 25-60 s: 23.13 s | - |
 | 3 | FAIL | ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671; length 25-60 s: 23.13 s | - |
 | 4 | FAIL | ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671; length 25-60 s: 23.13 s | - |
+| 5 | FAIL | ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671; length 25-60 s: 23.13 s | - |
