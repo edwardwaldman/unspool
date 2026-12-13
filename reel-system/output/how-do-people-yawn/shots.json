@@ -209,6 +209,13 @@
    "time": 22.852
   },
   {
+   "word_index": 70,
+   "word": "41%",
+   "pose": "count-4",
+   "frame": 765,
+   "time": 25.496
+  },
+  {
    "word_index": 72,
    "word": "9%.",
    "pose": "thumbs-up",
@@ -570,16 +577,42 @@
     {
      "word_index": 9,
      "word": "moves,",
-     "action": "labels",
+     "action": "label:12",
+     "at": 0.0,
      "frame": 88,
      "time": 2.922
     },
     {
-     "word_index": 12,
-     "word": "order.",
-     "action": "index",
-     "frame": 113,
-     "time": 3.757
+     "word_index": 9,
+     "word": "moves,",
+     "action": "label:13",
+     "at": 0.2,
+     "frame": 91,
+     "time": 2.922
+    },
+    {
+     "word_index": 9,
+     "word": "moves,",
+     "action": "label:14",
+     "at": 0.4,
+     "frame": 94,
+     "time": 2.922
+    },
+    {
+     "word_index": 10,
+     "word": "in",
+     "action": "label:15",
+     "at": 0.0,
+     "frame": 103,
+     "time": 3.443
+    },
+    {
+     "word_index": 10,
+     "word": "in",
+     "action": "label:16",
+     "at": 0.4,
+     "frame": 104,
+     "time": 3.443
     }
    ],
    "frame": 73,
@@ -694,8 +727,8 @@
       "label": "Ear tubes click",
       "index": 3,
       "label_at": [
-       700,
-       600
+       600,
+       1090
       ],
       "z": 60
      }
@@ -721,8 +754,8 @@
      "unit": "wider",
      "sub": "> throat at the peak, up to",
      "count": false,
-     "x": 600,
-     "y": 520
+     "x": 646,
+     "y": 690
     }
    ],
    "beats": [
@@ -801,7 +834,14 @@
     {
      "word_index": 29,
      "word": "Three,",
-     "action": "cam:500,960,1.0",
+     "action": "cam:395,820,1.4",
+     "frame": 296,
+     "time": 9.878
+    },
+    {
+     "word_index": 29,
+     "word": "Three,",
+     "action": "hide:0",
      "frame": 296,
      "time": 9.878
     },
@@ -1260,6 +1300,13 @@
    ],
    "beats": [
     {
+     "word_index": 61,
+     "word": "Cold",
+     "action": "bar:0",
+     "frame": 686,
+     "time": 22.852
+    },
+    {
      "word_index": 62,
      "word": "pack",
      "action": "show:0",
@@ -1275,17 +1322,11 @@
      "time": 24.174
     },
     {
-     "word_index": 70,
-     "word": "41%",
-     "action": "bar:0",
-     "frame": 765,
-     "time": 25.496
-    },
-    {
      "word_index": 72,
      "word": "9%.",
      "action": "bar:1",
      "sfx": "pop",
+     "punch": true,
      "frame": 797,
      "time": 26.574
     }
@@ -1304,8 +1345,8 @@
     "world": "desk",
     "view": [
      1000,
-     1960,
-     1.1
+     1760,
+     0.95
     ],
     "focus": "phone"
    },
@@ -1321,17 +1362,17 @@
     {
      "word_index": 76,
      "word": "notes",
-     "action": "cam:1000,1900,1.25",
+     "action": "cam:1000,1740,1.02",
      "frame": 856,
      "time": 28.522
     },
     {
-     "word_index": 78,
-     "word": "reels,",
+     "word_index": 77,
+     "word": "into",
      "action": "ui:phone:2",
      "sfx": "whoosh",
-     "frame": 868,
-     "time": 28.939
+     "frame": 863,
+     "time": 28.765
     },
     {
      "word_index": 80,
@@ -1352,7 +1393,7 @@
     {
      "word_index": 80,
      "word": "quizzes.",
-     "action": "cam:1000,1940,1.34",
+     "action": "cam:1000,1760,1.1",
      "after": 1.0,
      "frame": 944,
      "time": 29.774

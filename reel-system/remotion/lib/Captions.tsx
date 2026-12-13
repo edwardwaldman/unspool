@@ -135,7 +135,11 @@ const BuildCaptions: React.FC<{ words: Word[]; style: any; icons?: Record<string
   const gStartF = gi === 0 ? 0 : Math.round(g.start * fps);
   let wi = g.first;
   for (let i = g.first; i <= g.last; i++) if (words[i].start <= t + 0.001) wi = i;
-  const enter = gi === 0 ? 1 : prog(frame, gStartF, 5, easeOut);
+  // opt-in (captions.holdClear, seconds): in a held pause longer than that (the brand shot's hold, timing.md 13) the
+  // line clears 0.4 s after its last word, so the held picture is read without words over it (as quiet captions do)
+  const lastEnd = words[g.last].end, next = words[g.last + 1]?.start;
+  const leave = cs.holdClear != null && next !== undefined && next - lastEnd > cs.holdClear ? 1 - prog(frame, Math.round((lastEnd + 0.4) * fps), 6, easeOut) : 1;
+  const enter = (gi === 0 ? 1 : prog(frame, gStartF, 5, easeOut)) * leave;
   const past = style.colors.pastWord || style.colors.muted;
   return (
     <div style={{
