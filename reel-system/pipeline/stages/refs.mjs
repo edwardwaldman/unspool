@@ -24,19 +24,32 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- sources ----------
 
+// A source that answers 429 with a long Retry-After (Openverse's anonymous daily quota says "come back in hours")
+// is dropped for the rest of the run instead of being waited on; short waits are honoured (capped at 30 s).
+const blocked = new Set();
+class QuotaError extends Error {}
+const MAX_WAIT_S = 120;
+
 async function getJson(url, { tries = 3 } = {}) {
+  const host = new URL(url).host;
+  if (blocked.has(host)) throw new QuotaError(`${host}: quota exhausted earlier in this run`);
   for (let i = 0; i < tries; i++) {
     const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" } });
     if (res.ok) return res.json();
     if (res.status === 429 || res.status >= 500) {
-      const wait = Number(res.headers.get("retry-after")) * 1000 || 2000 * 2 ** i;
-      console.log(`  ${new URL(url).host}: HTTP ${res.status}, waiting ${Math.round(wait / 1000)} s`);
-      await sleep(Math.min(wait, 30000));
+      const ra = Number(res.headers.get("retry-after"));
+      if (res.status === 429 && ra > MAX_WAIT_S) {
+        blocked.add(host);
+        throw new QuotaError(`${host}: HTTP 429, retry-after ${Math.round(ra / 60)} min: quota exhausted, not using it for the rest of this run`);
+      }
+      const wait = Math.min(ra * 1000 || 2000 * 2 ** i, 30000);
+      console.log(`  ${host}: HTTP ${res.status}, waiting ${Math.round(wait / 1000)} s`);
+      await sleep(wait);
       continue;
     }
-    throw new Error(`${new URL(url).host}: HTTP ${res.status}`);
+    throw new Error(`${host}: HTTP ${res.status}`);
   }
-  throw new Error(`${new URL(url).host}: still rate-limited after ${tries} tries`);
+  throw new Error(`${host}: still rate-limited after ${tries} tries`);
 }
 
 async function openverse(q) {
@@ -49,6 +62,16 @@ async function openverse(q) {
     license: r.license, license_version: r.license_version || "", creator: r.creator || "",
     attribution: r.attribution || "", width: r.width || 0, height: r.height || 0, provider: r.provider || r.source || "",
   }));
+}
+
+// Commons now hands out thumbnails on thumb.wikimedia.org; the same path is served by upload.wikimedia.org, which is the
+// host a cloud environment allows (and the one the README lists). Tracking parameters are dropped.
+export function commonsFile(u) {
+  if (!u) return u;
+  const x = new URL(u);
+  if (x.host === "thumb.wikimedia.org") x.host = "upload.wikimedia.org";
+  for (const k of [...x.searchParams.keys()]) if (k.startsWith("utm_")) x.searchParams.delete(k);
+  return x.toString();
 }
 
 let lastCommons = 0;
@@ -67,7 +90,7 @@ async function commons(q) {
     const ii = p.imageinfo?.[0] || {}, m = ii.extmetadata || {};
     return {
       source: "wikimedia", id: String(p.pageid), title: p.title.replace(/^File:/, ""), page: ii.descriptionurl,
-      file: ii.thumburl || ii.url, license: strip(m.LicenseShortName?.value), license_version: "",
+      file: commonsFile(ii.thumburl || ii.url), license: strip(m.LicenseShortName?.value), license_version: "",
       creator: strip(m.Artist?.value).slice(0, 120), attribution: strip(m.Attribution?.value || m.Credit?.value).slice(0, 200),
       width: ii.thumbwidth || ii.width || 0, height: ii.thumbheight || ii.height || 0, provider: "Wikimedia Commons",
     };
@@ -79,10 +102,49 @@ function score(r, q) {
   const t = `${r.title}`.toLowerCase();
   let s = 0;
   for (const w of ["diagram", "illustration", "labeled", "labelled", "anatomy", "section", "cutaway", "schematic", "drawing", "svg"]) if (t.includes(w)) s += 2;
-  for (const w of q.toLowerCase().split(/\s+/)) if (w.length > 3 && t.includes(w)) s += 1;
+  let hits = 0;
+  for (const w of q.toLowerCase().split(/\s+/)) if (w.length > 3 && t.includes(w.replace(/s$/, ""))) { s += 1; hits++; }
+  // Commons also matches descriptions, so "wooden desk" brings back staircases and churches: a title that names none of
+  // the query's words is dropped unless it is a diagram or illustration
+  if (!hits && s < 2) s -= 1;
   if (/\b(cake|tattoo|emoji|logo|valentine|love|icon set|cartoon)\b/.test(t)) s -= 6;
   if (Math.min(r.width, r.height) && Math.min(r.width, r.height) < MIN_SIDE) s -= 4;
   return s;
+}
+
+// Same creator and mostly the same title words: the same picture from a second source.
+function sameImage(a, b) {
+  const words = (r) => new Set(`${r.title}`.toLowerCase().replace(/\.(jpe?g|png|svg|gif|tiff?)$/, "").split(/[^a-z0-9]+/).filter((w) => w.length > 3));
+  const who = (r) => `${r.creator || ""}`.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!who(a) || who(a) !== who(b)) return false;
+  const A = words(a), B = words(b);
+  const common = [...A].filter((w) => B.has(w)).length;
+  return common / Math.max(1, Math.min(A.size, B.size)) >= 0.6;
+}
+
+// Image downloads. upload.wikimedia.org throttles bursts hard (HTTP 429), so Commons files are fetched one at a time,
+// 2.5 s apart, a 429 is retried once after its Retry-After (at most 60 s), and after three 429s in a row the run stops
+// asking Commons for files (the candidates from Openverse are still tried).
+let lastUpload = 0, upload429 = 0;
+async function download(r) {
+  if (r.source === "wikimedia") {
+    if (upload429 >= 3) throw new Error("skipped: upload.wikimedia.org kept answering 429 in this run");
+    const gap = Date.now() - lastUpload;
+    if (gap < 2500) await sleep(2500 - gap);
+  }
+  for (let i = 0; i < 2; i++) {
+    if (r.source === "wikimedia") lastUpload = Date.now();
+    const res = await fetch(r.file, { headers: { "User-Agent": UA } });
+    if (res.ok) { if (r.source === "wikimedia") upload429 = 0; return res; }
+    if (res.status === 429 && i === 0) {
+      const wait = Math.min(Number(res.headers.get("retry-after")) * 1000 || 15000, 60000);
+      console.log(`  ${new URL(r.file).host}: HTTP 429 on a download, waiting ${Math.round(wait / 1000)} s`);
+      await sleep(wait);
+      continue;
+    }
+    if (res.status === 429 && r.source === "wikimedia") upload429++;
+    throw new Error(`HTTP ${res.status}`);
+  }
 }
 
 // ---------- subjects ----------
@@ -101,7 +163,12 @@ const PLAN_SCHEMA = {
 };
 
 async function planSubjects(topic, P, given) {
-  if (given.length) return given.map((name) => ({ name, queries: [name, `${name} diagram`, `${name} illustration`] }));
+  // "name" -> the name plus diagram / illustration searches; "name|query|query" -> exactly those searches (real objects
+  // often need plain photo searches: "yellow highlighter pen|highlighter pen|highlighter marker")
+  if (given.length) return given.map((g) => {
+    const [name, ...qs] = g.split("|").map((x) => x.trim()).filter(Boolean);
+    return { name, queries: qs.length ? qs : [name, `${name} diagram`, `${name} illustration`] };
+  });
   const research = fs.existsSync(P.research) ? fs.readFileSync(P.research, "utf8") : "";
   const line = research.match(/^subjects:\s*(.+)$/im);
   if (line) return planSubjects(topic, P, line[1].split(/[;,]/).map((s) => s.trim()).filter(Boolean));
@@ -172,7 +239,7 @@ export async function refs(topic, P, { subjects: given = [], perSubject = PER_SU
           }
         } catch (e) {
           console.log(`  ${src} "${q}": ${e.message} (skipped)`);
-          if (src === "wikimedia" && /rate-limited|429/.test(e.message)) sources = sources.filter((x) => x !== "wikimedia");
+          if (e instanceof QuotaError || /rate-limited/.test(e.message)) sources = sources.filter((x) => x !== src);
         }
       }
     }
@@ -181,9 +248,10 @@ export async function refs(topic, P, { subjects: given = [], perSubject = PER_SU
     for (const r of cands) {
       if (images.length >= perSubject) break;
       if (r.score < 0) continue;
+      // the same photo is often on both Openverse (from Flickr) and Commons: skip it the second time
+      if (images.some((im) => sameImage(im, r))) continue;
       try {
-        const res = await fetch(r.file, { headers: { "User-Agent": UA } });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await download(r);
         const n = String(images.length + 1).padStart(2, "0");
         const raw = path.join(dir, `${n}.src`);
         fs.writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
@@ -208,17 +276,29 @@ export async function refs(topic, P, { subjects: given = [], perSubject = PER_SU
     out.push({ name: s.name, slug, queries: s.queries, images });
   }
 
-  writeJson(path.join(root, "refs.json"), {
+  // refs.json keeps the subjects of earlier runs that this run did not redo (so one subject can be refreshed alone)
+  const jsonPath = path.join(root, "refs.json");
+  const earlier = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "utf8")).subjects || [] : [];
+  const fresh = out.map((s) => ({
+    name: s.name, slug: s.slug, queries: s.queries, sheet: `refs/${s.slug}/sheet.jpg`, searched_at: new Date().toISOString(),
+    sources_used: [...new Set(s.images.map((r) => r.source))],
+    images: s.images.map(({ jpg, score, ...r }) => r),
+  }));
+  writeJson(jsonPath, {
     note: "Reference images for drawing only: study material, never assets. The image files are gitignored; this file keeps where each came from.",
-    subjects: out.map((s) => ({
-      name: s.name, slug: s.slug, queries: s.queries, sheet: `refs/${s.slug}/sheet.jpg`,
-      images: s.images.map(({ jpg, score, ...r }) => r),
-    })),
+    subjects: [...earlier.filter((e) => !fresh.some((f) => f.slug === e.slug)), ...fresh],
   });
 
   const head = `# Reference notes: ${topic}\n\nFound by the refs stage (pipeline/stages/refs.mjs). Sources and licences: refs/refs.json. Image files and contact sheets are local only (gitignored).\nRules: references inform anatomy, shape and style only; the art stays original (rules/visuals.md "Subject art").\n\n`;
   const filled = hasClaude() && out.some((s) => s.images.length);
-  fs.writeFileSync(P.refsMd, head + (filled ? await look(out.filter((s) => s.images.length), P) : skeleton(out)));
+  const body = filled ? await look(out.filter((s) => s.images.length), P) : skeleton(out);
+  // per-subject sections: a refresh of one subject replaces only its own section and keeps the notes on the others
+  const sections = (md) => md.split(/\n(?=## )/).filter((x) => x.startsWith("## "));
+  const name = (sec) => sec.split("\n")[0].slice(3).trim();
+  const before = fs.existsSync(P.refsMd) ? sections(fs.readFileSync(P.refsMd, "utf8")) : [];
+  const now = sections(body);
+  const kept = before.filter((b) => !now.some((n) => name(n) === name(b)));
+  fs.writeFileSync(P.refsMd, head + [...kept, ...now].map((x) => x.trim() + "\n").join("\n"));
   if (!filled) console.log(`  refs.md is a skeleton: look at the sheets in ${path.relative(process.cwd(), root)} and fill it in (no Claude key)`);
   return out;
 }

@@ -120,6 +120,7 @@ ${refsMd ? `\n<reference_notes file="refs.md">\n${refsMd}\n</reference_notes>\nD
   };
   const { shots: resolved, problems } = resolveShots(file, words, FPS);
   if (problems.length) console.warn("  shot list problems:\n   - " + problems.join("\n   - "));
+  resolved.shots.forEach((s) => { if (s.props) delete s.props.worldDef; }); // the renderer inlines worlds itself
   writeJson(P.shots, resolved);
   return resolved;
 }

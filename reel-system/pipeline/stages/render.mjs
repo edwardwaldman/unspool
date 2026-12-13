@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
-import { ROOT, readJson, ensureDir } from "../lib/paths.mjs";
+import { ROOT, readJson, ensureDir, loadStyle } from "../lib/paths.mjs";
 import { setting } from "../lib/env.mjs";
 import { resolveShots, FPS } from "../lib/timeline.mjs";
 
@@ -19,8 +19,9 @@ function browser() {
 
 export async function render(P, { stylePath } = {}) {
   const words = readJson(P.words);
-  const style = readJson(stylePath || path.join(ROOT, "rules", "style-default.json"));
-  const { shots, problems } = resolveShots(readJson(P.shots), words, FPS);
+  const file = readJson(P.shots);
+  const style = loadStyle(stylePath, file);
+  const { shots, problems } = resolveShots(file, words, FPS);
   if (problems.length) throw new Error("shots.json does not match words.json:\n - " + problems.join("\n - "));
   const durationInFrames = shots.duration_frames;
   const inputProps = { shots, words, style, durationInFrames };

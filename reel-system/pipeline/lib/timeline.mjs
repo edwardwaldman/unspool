@@ -4,7 +4,10 @@ export const FPS = 30;
 export const TAIL_S = 0.2; // rules/timing.md: 0.2 s of motion after the last word, then cut
 
 export const norm = (w) => String(w ?? "").toLowerCase().replace(/[^\p{L}\p{N}%'-]/gu, "").replace(/^'+|'+$/g, "");
-export const wordFrame = (words, i, fps = FPS) => Math.max(0, Math.round(words[i].start * fps));
+// `at` (0..1, optional): a beat on a long word's later syllable lands that far through the word ("Highlighting" is
+// 0.56 s long; at 0.45 lands on "-light-"). Used for the hook's second beat when the first word is long (timing.md 7).
+export const wordFrame = (words, i, fps = FPS, at = 0) =>
+  Math.max(0, Math.round((words[i].start + (at ? Math.min(1, Math.max(0, at)) * (words[i].end - words[i].start) : 0)) * fps));
 export const durationFrames = (words, fps = FPS) => Math.ceil((words[words.length - 1].end + TAIL_S) * fps);
 
 // Fill frame/word from words.json. Returns {shots, problems}. Does not change word_index.
@@ -19,9 +22,17 @@ export function resolveShots(file, words, fps = FPS) {
     const w = words[o.word_index].word;
     if (o.word && norm(o.word) !== norm(w)) problems.push(`${where}: word "${o.word}" != words[${o.word_index}] "${w}"`);
     o.word = w;
-    o.frame = wordFrame(words, o.word_index, fps);
+    o.frame = wordFrame(words, o.word_index, fps, o.at);
     o.time = +words[o.word_index].start.toFixed(3);
   };
+  // shared worlds (desk scene): props.world "<name>" -> file.worlds[name], so several shots can share one desk
+  file.shots.forEach((s) => {
+    const w = s.props?.world;
+    if (typeof w === "string") {
+      if (file.worlds?.[w]) s.props.worldDef = file.worlds[w];
+      else problems.push(`shot ${s.id}: unknown world "${w}"`);
+    }
+  });
   file.shots.forEach((s, i) => {
     fix(s, `shot ${s.id || i}`);
     (s.beats || []).forEach((b, k) => fix(b, `shot ${s.id || i} beat ${k}`));

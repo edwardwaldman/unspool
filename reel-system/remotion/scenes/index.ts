@@ -8,8 +8,11 @@ import { Kinetic } from "./Kinetic";
 import { Split } from "./Split";
 import { Phone } from "./Phone";
 import { Exploded } from "./Exploded";
+import { Sketch } from "./Sketch";
+import { Desk } from "./Desk";
 
 export const SCENES: Record<string, any> = {
   stat: Stat, curve: Curve, bars: Bars, syllables: Syllables, portrait: Portrait,
   timeline: Timeline, kinetic: Kinetic, split: Split, phone: Phone, cta: Phone, exploded: Exploded,
+  sketch: Sketch, desk: Desk,
 };

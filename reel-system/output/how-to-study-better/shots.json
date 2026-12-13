@@ -1,0 +1,885 @@
+{
+  "style": "rules/style-desk-sketch.json",
+  "hook_payload_index": 3,
+  "caption_keys": [],
+  "worlds": {
+    "desk": {
+      "w": 1800,
+      "h": 2800,
+      "cy": 1000,
+      "lamp": [
+        250,
+        -450
+      ],
+      "objects": [
+        {
+          "id": "book",
+          "kind": "book",
+          "u": 0,
+          "v": 40,
+          "rot": -3,
+          "w": 1120,
+          "h": 760,
+          "text": {
+            "runL": "Chapter 4",
+            "runR": "How memory works",
+            "heading": "How memory works",
+            "page": [
+              86,
+              87
+            ],
+            "left": [
+              "Most students study by reading their notes",
+              "again and highlighting the parts that seem",
+              "important. It feels productive: the page",
+              "looks familiar, so the material feels",
+              "learned. But familiarity is not memory.",
+              "Recognising a sentence on the page is a",
+              "different act from bringing it back when",
+              "the page is closed. The test asks for the",
+              "second one, so practise the second one.",
+              "",
+              "Two habits carry most of the weight:",
+              "testing yourself, and spacing it out."
+            ],
+            "right": [
+              "In one experiment, students read a short",
+              "passage about sea otters. Then half of",
+              "them read it again, and half closed it",
+              "and wrote down all they could remember.",
+              "A week later, the writers remembered more.",
+              "",
+              "Retrieving a memory makes it stronger.",
+              "Each time you pull a fact back out of",
+              "memory, it becomes easier to find the",
+              "next time. Reading it again does less.",
+              "",
+              "Spacing helps for a similar reason. A",
+              "review that comes after some forgetting",
+              "makes you work to recall, and that work",
+              "is what makes the memory last."
+            ]
+          }
+        },
+        {
+          "id": "hl",
+          "kind": "highlighter",
+          "book": "book",
+          "line": 6,
+          "from": 0,
+          "to": 330,
+          "frames": 40,
+          "ang": -38,
+          "scale": 1.2,
+          "len": 440
+        },
+        {
+          "id": "st1",
+          "kind": "stamp",
+          "on": "book",
+          "x": 270,
+          "y": 100,
+          "rot": -9,
+          "text": "LOW UTILITY",
+          "sub": "HIGHLIGHTING",
+          "w": 440,
+          "h": 150,
+          "color": "#4E6A8C"
+        },
+        {
+          "id": "st2",
+          "kind": "stamp",
+          "on": "book",
+          "x": -280,
+          "y": 250,
+          "rot": 6,
+          "text": "LOW UTILITY",
+          "sub": "REREADING",
+          "w": 440,
+          "h": 150,
+          "color": "#4E6A8C"
+        },
+        {
+          "id": "cards",
+          "kind": "cards",
+          "u": -560,
+          "v": 720,
+          "rot": 16,
+          "w": 400,
+          "h": 240,
+          "text": "Why does testing work?"
+        },
+        {
+          "id": "phone",
+          "kind": "phone",
+          "u": 360,
+          "v": 650,
+          "rot": -9,
+          "w": 380,
+          "h": 740,
+          "app": "Unspool",
+          "subtitle": "Chapter 4 · How memory works",
+          "notes": [
+            "Retrieval builds memory",
+            "Space out your reviews",
+            "Rereading fades fast"
+          ],
+          "quizLabel": "QUIZ · 1 OF 5",
+          "quiz": {
+            "lines": [
+              "A week later, which",
+              "wins?"
+            ],
+            "options": [
+              "Rereading",
+              "Highlighting",
+              "Practice testing"
+            ],
+            "correct": 2
+          }
+        },
+        {
+          "id": "mug",
+          "kind": "mug",
+          "u": -420,
+          "v": -560,
+          "r": 90
+        },
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "u": 700,
+          "v": -800
+        },
+        {
+          "id": "note",
+          "kind": "note",
+          "u": 430,
+          "v": -430,
+          "size": 340,
+          "rot": 2,
+          "lines": [
+            {
+              "text": "Dunlosky et al. (2013)",
+              "font": "serif",
+              "size": 23,
+              "y": -112,
+              "weight": 700
+            },
+            {
+              "text": "Psychological Science in the",
+              "font": "serif",
+              "size": 18,
+              "y": -84
+            },
+            {
+              "text": "Public Interest, 14(1)",
+              "font": "serif",
+              "size": 18,
+              "y": -62
+            },
+            {
+              "text": "10 techniques",
+              "font": "marker",
+              "size": 54,
+              "y": 2,
+              "w": 270
+            },
+            {
+              "text": "highlighting → LOW",
+              "font": "hand",
+              "size": 34,
+              "y": 66,
+              "color": "#2A2620"
+            },
+            {
+              "text": "rereading → LOW",
+              "font": "hand",
+              "size": 34,
+              "y": 110,
+              "color": "#2A2620"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "type": "desk",
+      "word_index": 0,
+      "word": "Highlighting",
+      "camera": "none",
+      "preroll": 8,
+      "key": true,
+      "sfx": "pop",
+      "line": "Highlighting is rated low utility. So is rereading, in a review of ten study techniques.",
+      "source": "Dunlosky et al., 2013",
+      "props": {
+        "world": "desk",
+        "view": [
+          700,
+          900,
+          1.45
+        ],
+        "focus": "hl"
+      },
+      "beats": [
+        {
+          "word_index": 0,
+          "word": "Highlighting",
+          "action": "stroke:hl",
+          "frame": 0,
+          "time": 0
+        },
+        {
+          "word_index": 0,
+          "word": "Highlighting",
+          "action": "ring:hl",
+          "at": 0.45,
+          "frame": 8,
+          "time": 0
+        },
+        {
+          "word_index": 3,
+          "word": "low",
+          "action": "stamp:st1",
+          "punch": true,
+          "sfx": "pop",
+          "frame": 33,
+          "time": 1.113
+        },
+        {
+          "word_index": 4,
+          "word": "utility.",
+          "action": "lift:hl",
+          "frame": 44,
+          "time": 1.461
+        },
+        {
+          "word_index": 4,
+          "word": "utility.",
+          "action": "cam:560,960,1.18",
+          "frame": 44,
+          "time": 1.461
+        },
+        {
+          "word_index": 7,
+          "word": "rereading,",
+          "action": "stamp:st2",
+          "sfx": "pop",
+          "frame": 81,
+          "time": 2.713
+        },
+        {
+          "word_index": 10,
+          "word": "review",
+          "action": "focus:note",
+          "frame": 111,
+          "time": 3.687
+        },
+        {
+          "word_index": 10,
+          "word": "review",
+          "action": "cam:905,634,1.75",
+          "sfx": "whoosh",
+          "frame": 111,
+          "time": 3.687
+        },
+        {
+          "word_index": 12,
+          "word": "ten",
+          "action": "circle:note:3",
+          "frame": 126,
+          "time": 4.209
+        }
+      ],
+      "frame": 0,
+      "time": 0
+    },
+    {
+      "id": "s2",
+      "type": "sketch",
+      "word_index": 15,
+      "word": "Only",
+      "camera": "switch",
+      "sfx": "whoosh",
+      "line": "Only two were rated high ... A week later, it doesn't.",
+      "source": "Dunlosky et al., 2013",
+      "sources": [
+        {
+          "word_index": 32,
+          "source": "Roediger & Karpicke, 2006"
+        },
+        {
+          "word_index": 39,
+          "source": "Cepeda et al., 2008"
+        },
+        {
+          "word_index": 54,
+          "source": "Karpicke et al., 2009"
+        },
+        {
+          "word_index": 63,
+          "source": "Roediger & Karpicke, 2006"
+        }
+      ],
+      "props": {
+        "parts": [
+          {
+            "kind": "ratings",
+            "x": 525,
+            "y": 790,
+            "title": "10 techniques, rated",
+            "rows": [
+              {
+                "label": "Practice testing",
+                "rating": "high"
+              },
+              {
+                "label": "Spaced practice",
+                "rating": "high"
+              },
+              {
+                "label": "Elaborative interrogation",
+                "rating": "mid"
+              },
+              {
+                "label": "Self-explanation",
+                "rating": "mid"
+              },
+              {
+                "label": "Interleaved practice",
+                "rating": "mid"
+              },
+              {
+                "label": "Summarization",
+                "rating": "low"
+              },
+              {
+                "label": "Highlighting",
+                "rating": "low"
+              },
+              {
+                "label": "Keyword mnemonic",
+                "rating": "low"
+              },
+              {
+                "label": "Imagery for text",
+                "rating": "low"
+              },
+              {
+                "label": "Rereading",
+                "rating": "low"
+              }
+            ]
+          },
+          {
+            "kind": "recall",
+            "x": 540,
+            "y": 810,
+            "scale": 1.15
+          },
+          {
+            "kind": "compare",
+            "x": 540,
+            "y": 760,
+            "caption": "1 week later",
+            "bars": [
+              {
+                "label": "Test",
+                "value": 56,
+                "code": "high"
+              },
+              {
+                "label": "Reread",
+                "value": 42,
+                "code": "low"
+              }
+            ]
+          },
+          {
+            "kind": "spacing",
+            "x": 560,
+            "y": 760,
+            "deltaValue": 64
+          },
+          {
+            "kind": "grids",
+            "x": 540,
+            "y": 770,
+            "caption": "177 college students, surveyed",
+            "grids": [
+              {
+                "label": "Reread",
+                "value": 84,
+                "code": "low"
+              },
+              {
+                "label": "Self-test",
+                "value": 11,
+                "code": "high"
+              }
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "word_index": 15,
+          "word": "Only",
+          "action": "draw:0",
+          "frame": 165,
+          "time": 5.496
+        },
+        {
+          "word_index": 19,
+          "word": "high:",
+          "action": "pick:0",
+          "sfx": "pop",
+          "frame": 196,
+          "time": 6.539
+        },
+        {
+          "word_index": 21,
+          "word": "testing",
+          "action": "ring:0:0",
+          "frame": 225,
+          "time": 7.513
+        },
+        {
+          "word_index": 23,
+          "word": "spacing.",
+          "action": "ring:0:1",
+          "frame": 244,
+          "time": 8.139
+        },
+        {
+          "word_index": 24,
+          "word": "Testing",
+          "action": "header:0:0",
+          "frame": 271,
+          "time": 9.043
+        },
+        {
+          "word_index": 24,
+          "word": "Testing",
+          "action": "draw:1",
+          "frame": 271,
+          "time": 9.043
+        },
+        {
+          "word_index": 26,
+          "word": "closing",
+          "action": "close:1",
+          "frame": 294,
+          "time": 9.809
+        },
+        {
+          "word_index": 30,
+          "word": "recalling.",
+          "action": "recall:1",
+          "frame": 320,
+          "time": 10.678
+        },
+        {
+          "word_index": 32,
+          "word": "week",
+          "action": "header:1:1",
+          "frame": 344,
+          "time": 11.478
+        },
+        {
+          "word_index": 32,
+          "word": "week",
+          "action": "draw:2",
+          "frame": 344,
+          "time": 11.478
+        },
+        {
+          "word_index": 34,
+          "word": "testers",
+          "action": "col:2:0",
+          "frame": 367,
+          "time": 12.243
+        },
+        {
+          "word_index": 36,
+          "word": "56%.",
+          "action": "bar:2:0",
+          "sfx": "pop",
+          "frame": 389,
+          "time": 12.974
+        },
+        {
+          "word_index": 37,
+          "word": "Rereaders,",
+          "action": "col:2:1",
+          "frame": 426,
+          "time": 14.191
+        },
+        {
+          "word_index": 38,
+          "word": "42%.",
+          "action": "bar:2:1",
+          "frame": 450,
+          "time": 14.991
+        },
+        {
+          "word_index": 39,
+          "word": "Spacing",
+          "action": "header:2:2",
+          "frame": 493,
+          "time": 16.417
+        },
+        {
+          "word_index": 39,
+          "word": "Spacing",
+          "action": "draw:3",
+          "frame": 493,
+          "time": 16.417
+        },
+        {
+          "word_index": 41,
+          "word": "splitting",
+          "action": "split:3",
+          "frame": 511,
+          "time": 17.043
+        },
+        {
+          "word_index": 46,
+          "word": "days.",
+          "action": "cram:3",
+          "frame": 554,
+          "time": 18.47
+        },
+        {
+          "word_index": 49,
+          "word": "gap",
+          "action": "gap:3",
+          "frame": 580,
+          "time": 19.339
+        },
+        {
+          "word_index": 50,
+          "word": "gave",
+          "action": "spaced:3",
+          "frame": 589,
+          "time": 19.617
+        },
+        {
+          "word_index": 51,
+          "word": "64%",
+          "action": "delta:3",
+          "sfx": "pop",
+          "frame": 597,
+          "time": 19.896
+        },
+        {
+          "word_index": 53,
+          "word": "recall.",
+          "action": "hide:0",
+          "frame": 630,
+          "time": 21.009
+        },
+        {
+          "word_index": 53,
+          "word": "recall.",
+          "action": "header:1:0",
+          "frame": 630,
+          "time": 21.009
+        },
+        {
+          "word_index": 53,
+          "word": "recall.",
+          "action": "header:2:1",
+          "frame": 630,
+          "time": 21.009
+        },
+        {
+          "word_index": 53,
+          "word": "recall.",
+          "action": "header:3:2",
+          "frame": 630,
+          "time": 21.009
+        },
+        {
+          "word_index": 53,
+          "word": "recall.",
+          "action": "draw:4",
+          "frame": 630,
+          "time": 21.009
+        },
+        {
+          "word_index": 55,
+          "word": "84%",
+          "action": "fill:4:0",
+          "frame": 657,
+          "time": 21.913
+        },
+        {
+          "word_index": 57,
+          "word": "students",
+          "action": "caption:4",
+          "frame": 687,
+          "time": 22.887
+        },
+        {
+          "word_index": 60,
+          "word": "11%",
+          "action": "fill:4:1",
+          "frame": 731,
+          "time": 24.383
+        },
+        {
+          "word_index": 62,
+          "word": "themselves.",
+          "action": "ring:4:1",
+          "frame": 759,
+          "time": 25.287
+        },
+        {
+          "word_index": 65,
+          "word": "trap:",
+          "action": "header:4:1",
+          "frame": 793,
+          "time": 26.435
+        },
+        {
+          "word_index": 65,
+          "word": "trap:",
+          "action": "main:2",
+          "frame": 793,
+          "time": 26.435
+        },
+        {
+          "word_index": 66,
+          "word": "five",
+          "action": "values:2:75,81|5 minutes later",
+          "sfx": "whoosh",
+          "frame": 815,
+          "time": 27.165
+        },
+        {
+          "word_index": 70,
+          "word": "rereading",
+          "action": "win:2:1",
+          "frame": 854,
+          "time": 28.452
+        },
+        {
+          "word_index": 73,
+          "word": "feels",
+          "action": "note:2:1|feels like it works",
+          "frame": 894,
+          "time": 29.809
+        },
+        {
+          "word_index": 78,
+          "word": "week",
+          "action": "values:2:56,42|1 week later",
+          "frame": 934,
+          "time": 31.13
+        },
+        {
+          "word_index": 79,
+          "word": "later,",
+          "action": "win:2:0",
+          "frame": 942,
+          "time": 31.409
+        },
+        {
+          "word_index": 81,
+          "word": "doesn't.",
+          "action": "strike:2:1",
+          "frame": 961,
+          "time": 32.035
+        }
+      ],
+      "frame": 165,
+      "time": 5.496
+    },
+    {
+      "id": "s3",
+      "type": "desk",
+      "word_index": 82,
+      "word": "Unspool",
+      "camera": "switch",
+      "sfx": "whoosh",
+      "line": "Unspool turns your notes into quizzes. So before you grab that highlighter...",
+      "props": {
+        "world": "desk",
+        "view": [
+          1000,
+          1960,
+          1.1
+        ],
+        "focus": "phone",
+        "set": {
+          "hl": {
+            "lifted": true
+          }
+        }
+      },
+      "beats": [
+        {
+          "word_index": 83,
+          "word": "turns",
+          "action": "ui:phone:1",
+          "sfx": "click",
+          "frame": 995,
+          "time": 33.183
+        },
+        {
+          "word_index": 85,
+          "word": "notes",
+          "action": "cam:1000,1900,1.25",
+          "frame": 1010,
+          "time": 33.67
+        },
+        {
+          "word_index": 87,
+          "word": "quizzes.",
+          "action": "ui:phone:2",
+          "frame": 1023,
+          "time": 34.087
+        },
+        {
+          "word_index": 87,
+          "word": "quizzes.",
+          "action": "ui:phone:3",
+          "at": 0.6,
+          "sfx": "click",
+          "frame": 1034,
+          "time": 34.087
+        },
+        {
+          "word_index": 88,
+          "word": "So",
+          "action": "focus:hl",
+          "frame": 1046,
+          "time": 34.852
+        },
+        {
+          "word_index": 88,
+          "word": "So",
+          "action": "cam:700,900,1.45",
+          "frame": 1046,
+          "time": 34.852
+        },
+        {
+          "word_index": 91,
+          "word": "grab",
+          "action": "lower:hl",
+          "frame": 1065,
+          "time": 35.513
+        },
+        {
+          "word_index": 93,
+          "word": "highlighter...",
+          "action": "ring:hl",
+          "frame": 1078,
+          "time": 35.93
+        }
+      ],
+      "frame": 982,
+      "time": 32.73
+    }
+  ],
+  "mascot": [
+    {
+      "word_index": 16,
+      "word": "two",
+      "pose": "count-2",
+      "frame": 177,
+      "time": 5.913
+    },
+    {
+      "word_index": 21,
+      "word": "testing",
+      "pose": "point",
+      "frame": 225,
+      "time": 7.513
+    },
+    {
+      "word_index": 30,
+      "word": "recalling.",
+      "pose": "point-up",
+      "frame": 320,
+      "time": 10.678
+    },
+    {
+      "word_index": 36,
+      "word": "56%.",
+      "pose": "thumbs-up",
+      "frame": 389,
+      "time": 12.974
+    },
+    {
+      "word_index": 38,
+      "word": "42%.",
+      "pose": "shrug",
+      "frame": 450,
+      "time": 14.991
+    },
+    {
+      "word_index": 39,
+      "word": "Spacing",
+      "pose": "point",
+      "frame": 493,
+      "time": 16.417
+    },
+    {
+      "word_index": 51,
+      "word": "64%",
+      "pose": "thumbs-up",
+      "frame": 597,
+      "time": 19.896
+    },
+    {
+      "word_index": 55,
+      "word": "84%",
+      "pose": "facepalm",
+      "frame": 657,
+      "time": 21.913
+    },
+    {
+      "word_index": 60,
+      "word": "11%",
+      "pose": "shrug",
+      "frame": 731,
+      "time": 24.383
+    },
+    {
+      "word_index": 65,
+      "word": "trap:",
+      "pose": "stop",
+      "frame": 793,
+      "time": 26.435
+    },
+    {
+      "word_index": 71,
+      "word": "wins.",
+      "pose": "shrug",
+      "frame": 870,
+      "time": 29.009
+    },
+    {
+      "word_index": 78,
+      "word": "week",
+      "pose": "point",
+      "frame": 934,
+      "time": 31.13
+    },
+    {
+      "word_index": 81,
+      "word": "doesn't.",
+      "pose": "stop",
+      "frame": 961,
+      "time": 32.035
+    }
+  ],
+  "fps": 30,
+  "duration_frames": 1102
+}

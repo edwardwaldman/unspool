@@ -65,6 +65,48 @@ const SelectionBox: React.FC<{ p: number; style: any }> = ({ p, style }) => {
 export const Captions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string>; keys?: number[]; hook?: number }> = ({
   words, style, icons = {}, keys, hook,
 }) => {
+  const cs = style.captions;
+  if (cs.mode === "quiet") return <QuietCaptions words={words} style={style} />;
+  return <BuildCaptions words={words} style={style} icons={icons} keys={keys} hook={hook} />;
+};
+
+// mode "quiet" (owner reference #4): short sentence chunks (up to captions.quiet.maxWords words, broken at punctuation),
+// small white sentence case, centred on captions.quiet.y (about 62% of the height), no box, no colour: in a video with
+// a colour code (gold = high utility, blue-grey = low) a gold number or a blue selection box would say something
+// false. Words still appear on the frame they are spoken (a 3-frame fade), so captions never run ahead of the voice.
+const QuietCaptions: React.FC<{ words: Word[]; style: any }> = ({ words, style }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const q = style.captions.quiet;
+  const groups = React.useMemo(() => groupWords(words, q.maxWords, q.maxChars), [words]);
+  if (!groups.length) return null;
+  let gi = 0;
+  for (let i = 0; i < groups.length; i++) if (groups[i].start <= t + 0.001) gi = i;
+  const g = groups[gi];
+  const gStartF = gi === 0 ? 0 : Math.round(g.start * fps);
+  const enter = gi === 0 ? 1 : prog(frame, gStartF - 1, 4, easeOut);
+  const h = 2 * q.fontSize * q.lineHeight;
+  return (
+    <div style={{
+      position: "absolute", top: q.y - h / 2, height: h, left: (1080 - q.maxWidth) / 2, width: q.maxWidth,
+      display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "center", columnGap: q.fontSize * 0.28,
+      fontFamily: style.fonts.family, fontWeight: q.weight, fontSize: q.fontSize, lineHeight: q.lineHeight, letterSpacing: "-0.01em",
+      color: q.color || style.colors.text, opacity: enter, textShadow: q.shadow,
+    }}>
+      {Array.from({ length: g.last - g.first + 1 }).map((_, k) => {
+        const i = g.first + k;
+        const wf = Math.round(words[i].start * fps);
+        const op = gi === 0 && i === g.first ? 1 : prog(frame, wf - 1, 3, easeOut);
+        return <span key={i} style={{ opacity: op }}>{clean(words[i].word)}</span>;
+      })}
+    </div>
+  );
+};
+
+const BuildCaptions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string>; keys?: number[]; hook?: number }> = ({
+  words, style, icons = {}, keys, hook,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;

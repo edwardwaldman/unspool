@@ -31,6 +31,16 @@ const clampBox = (style, x, y, w, h) => {
   const right = y + h > ig.top ? 1080 - ig.width - 16 : 1080 - side;
   return { x: Math.min(Math.max(x, side), right - w), y: Math.min(Math.max(y, style.safe.top + 8), 1920 - style.safe.bottom - h - 8) };
 };
+// The caption band: "build"/"box" captions sit at captions.top (2 lines); "quiet" captions are centred on
+// captions.quiet.y (remotion/lib/Captions.tsx).
+export function captionBox(style) {
+  const cs = style.captions;
+  if (cs.mode === "quiet") {
+    const q = cs.quiet, h = 2 * q.fontSize * q.lineHeight + 10;
+    return { x: (1080 - q.maxWidth) / 2, y: q.y - h / 2, w: q.maxWidth, h };
+  }
+  return { x: (1080 - cs.maxWidth) / 2, y: cs.top, w: cs.maxWidth, h: 2 * cs.fontSize * cs.lineHeight + 2 * cs.boxPadY + 10 };
+}
 const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 const r = (o) => `[${Math.round(o.x)},${Math.round(o.y)} ${Math.round(o.w)}x${Math.round(o.h)}]`;
 
@@ -52,6 +62,8 @@ const mapPt = (v, x, y) => [540 + (x - v.x) * v.z, 960 + (y - v.y) * v.z];
 const beatFrame = (shot, name, arg) => (shot.beats || []).find((b) => b.action === `${name}:${arg}`)?.frame;
 
 // Boxes (screen pixels) of everything a shot places on the stage, once per in-shot camera view the element is visible in.
+const SKETCH_PART_SIZE = { ratings: [880, 620], recall: [860, 560], compare: [760, 640], spacing: [880, 640], grids: [880, 620] };
+
 export function shotBoxes(shot, style) {
   const out = [];
   const views = shotViews(shot);
@@ -126,6 +138,21 @@ export function shotBoxes(shot, style) {
       }
     });
   }
+  if (shot.type === "sketch") {
+    // sketch parts (remotion/lib/sketch/parts.tsx PART_SIZE, keep in sync): in the main area at their own place and
+    // scale, and as header-strip thumbnails (style.sketch.header)
+    const H = style.sketch?.header || { y: 300, height: 150, slots: [[200, 0], [540, 0], [880, 0]], scale: 0.3 };
+    (shot.props?.parts || []).forEach((p, i) => {
+      const [pw, ph] = SKETCH_PART_SIZE[p.kind] || [800, 600];
+      const s = p.scale ?? 1, x = p.x ?? 540, y = p.y ?? 785;
+      out.push({ tag: `${shot.id} sketch part ${i} (${p.kind})`, box: { x: x - (pw * s) / 2, y: y - (ph * s) / 2, w: pw * s, h: ph * s }, moved: 0, part: true });
+      (shot.beats || []).filter((b) => b.action.startsWith(`header:${i}:`)).forEach((b) => {
+        const sl = H.slots[Number(b.action.split(":")[2])] || H.slots[0];
+        const cx = sl[0], cy = H.y + H.height / 2 + (sl[1] || 0);
+        out.push({ tag: `${shot.id} sketch part ${i} (${p.kind}) in the header`, box: { x: cx - (pw * H.scale) / 2, y: cy - (ph * H.scale) / 2, w: pw * H.scale, h: ph * H.scale }, moved: 0, part: true });
+      });
+    });
+  }
   if (shot.focus) out.push({ tag: `${shot.id} focal point`, box: { x: shot.focus[0] - 60, y: shot.focus[1] - 60, w: 120, h: 120 }, moved: 0 });
   return out;
 }
@@ -150,11 +177,11 @@ export function layoutCheck(file, style, words) {
   if (mascotOn) {
     const sides = new Set([style.mascot.side || "left", ...track.map((c) => c.side).filter(Boolean)]);
     const cs = style.captions;
-    const capBox = { x: (1080 - cs.maxWidth) / 2, y: cs.top, w: cs.maxWidth, h: 2 * cs.fontSize * cs.lineHeight + 2 * cs.boxPadY + 10 };
+    const capBox = captionBox(style);
     const ig = style.safe.igColumn || { width: 140, top: 1000 };
     const igBox = { x: 1080 - ig.width, y: ig.top, w: ig.width, h: 1920 - ig.top };
     const fn = style.footnote;
-    const longest = Math.max(0, ...file.shots.map((s) => (s.source || "").length));
+    const longest = Math.max(0, ...file.shots.flatMap((s) => [s.source || "", ...(s.sources || []).map((x) => x.source || "")].map((t) => t.length)));
     const fnBox = { x: fn.left, y: fn.baseline - fn.fontSize - 2, w: (fn.text.length + 5 + longest) * fn.fontSize * 0.56, h: fn.fontSize + 10 };
     const clash = { cap: [], ig: [], fn: [], stage: [] };
     for (const side of sides) {
@@ -164,8 +191,9 @@ export function layoutCheck(file, style, words) {
       if (hit(m, fnBox)) clash.fn.push(`${side} ${r(m)} vs footnote ${r(fnBox)}`);
     }
     // per shot: the side in effect while the shot is on screen
+    const hideIn = style.mascot?.hideIn || [];
     file.shots.forEach((s, i) => {
-      if (s.mascot === false) return;
+      if (s.mascot === false || hideIn.includes(s.type)) return;
       const end = i + 1 < file.shots.length ? file.shots[i + 1].frame : Infinity;
       const sidesHere = new Set();
       let cur = style.mascot.side || "left";

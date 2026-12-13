@@ -5,10 +5,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readJson, outPaths } from "./lib/paths.mjs";
-import { FPS, TAIL_S, norm, events, durationFrames } from "./lib/timeline.mjs";
+import { FPS, TAIL_S, norm, events, durationFrames, wordFrame } from "./lib/timeline.mjs";
 import { layoutCheck } from "./lib/layout.mjs";
 import { resolveSubjects } from "./lib/subjects.mjs";
-import { RULES } from "./lib/paths.mjs";
+import { RULES, loadStyle } from "./lib/paths.mjs";
 
 export function timingCheck(dir, { videoFrames, style } = {}) {
   const P = outPaths(dir);
@@ -18,7 +18,7 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
   const subjectProblems = resolveSubjects(file); // subject-art parts and "@name" points, as the renderer gets them
   const add = (level, check, detail = "") => R.push({ level, check, detail });
   if (subjectProblems.length) add("FAIL", "subject art resolves", subjectProblems.join("; "));
-  const wf = (i) => Math.round(words[i].start * FPS);
+  const wf = (i, at) => wordFrame(words, i, FPS, at);
 
   // 1. word identity + 2. frame within 2 of the word
   let idOk = true, frameOk = true, maxOff = 0;
@@ -28,7 +28,7 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
       add("FAIL", "word match", `${where}: shots.json says "${o.word}", words[${o.word_index}] is "${words[o.word_index].word}"`); idOk = false;
     }
     if (o.frame === undefined) { add("WARN", "frame filled", `${where}: no frame field (renderer uses the word anyway)`); return; }
-    const exp = expFrame ?? wf(o.word_index);
+    const exp = expFrame ?? wf(o.word_index, o.at);
     const off = Math.abs(o.frame - exp);
     maxOff = Math.max(maxOff, off);
     if (off > 2) { add("FAIL", "beat on its word (+/-2 frames)", `${where}: frame ${o.frame}, word "${words[o.word_index].word}" starts at frame ${exp} (${off} frames off)`); frameOk = false; }
@@ -95,7 +95,7 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
   add(dense ? "WARN" : "PASS", "sfx no denser than 1 per 1.5 s", `${sfx.length} sfx requested${dense ? `, ${dense} closer than 1.5 s (the mixer drops those)` : ""}; ~1 per ${(secs / Math.max(1, sfx.length)).toFixed(1)} s`);
 
   // layout (mascot placement, overlays, index numbers): rules/qa.md section 3b
-  const st = style || JSON.parse(fs.readFileSync(path.join(RULES, "style-default.json"), "utf8"));
+  const st = style || loadStyle(null, file);
   for (const r of layoutCheck(file, st, words)) R.push({ ...r, check: `layout: ${r.check}` });
 
   return { results: R, events: ev, fail: R.some((r) => r.level === "FAIL"), durationFrames: end };

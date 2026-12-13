@@ -9,8 +9,12 @@ import { SCENES } from "./scenes";
 import { prog, easeOut, ease } from "./lib/anim";
 
 // Frame a shot/beat lands on: always computed from words.json (never trusted from shots.json).
-export const wordFrame = (words: ReelProps["words"], i: number, fps: number) =>
-  Math.max(0, Math.round((words[Math.max(0, Math.min(words.length - 1, i))]?.start ?? 0) * fps));
+// `at` (0..1): a beat on a long word's later syllable (pipeline/lib/timeline.mjs wordFrame).
+export const wordFrame = (words: ReelProps["words"], i: number, fps: number, at = 0) => {
+  const w = words[Math.max(0, Math.min(words.length - 1, i))];
+  if (!w) return 0;
+  return Math.max(0, Math.round((w.start + (at ? Math.min(1, Math.max(0, at)) * (w.end - w.start) : 0)) * fps));
+};
 
 // Camera values that move a virtual camera through one continuous world instead of cutting.
 export const CONTINUOUS = ["pan-left", "pan-right", "pan-up", "pan-down", "dolly-in", "dolly-out"];
@@ -20,7 +24,8 @@ const Footnote: React.FC<{ style: any; source?: string; opacity: number }> = ({ 
   const fn = style.footnote;
   return (
     <div style={{ position: "absolute", left: fn.left, top: fn.baseline - fn.fontSize, fontFamily: style.fonts.family, fontWeight: 500,
-      fontSize: fn.fontSize, color: style.colors.muted, opacity: 0.85 * opacity, letterSpacing: "0.04em", whiteSpace: "nowrap" }}>
+      fontSize: fn.fontSize, color: fn.color || style.colors.muted, opacity: 0.85 * opacity, letterSpacing: "0.04em", whiteSpace: "nowrap", textShadow: fn.shadow,
+      ...(fn.bg ? { background: fn.bg, padding: "4px 12px", borderRadius: 10, marginLeft: -12 } : {}) }}>
       {fn.text}{source ? <span style={{ opacity: 0.8 }}>{"  ·  "}{source}</span> : null}
     </div>
   );
@@ -42,12 +47,28 @@ const Grain: React.FC<{ style: any }> = ({ style }) => {
   );
 };
 
+// The mode switch (camera "switch"): one bright frame of chalk-white that dies in a few frames, so the cut from the real
+// desk to the sketch board (and back) reads as a deliberate change of mode, not a glitch.
+const SwitchFlash: React.FC<{ list: Shot[]; starts: number[]; frame: number; style: any }> = ({ list, starts, frame, style }) => {
+  const sw = style.switch || { frames: 6, flash: 0.32 };
+  let op = 0;
+  list.forEach((s, i) => {
+    if (i === 0 || (s.camera as string) !== "switch") return;
+    const k = frame - starts[i];
+    if (k >= 0 && k < sw.frames) op = Math.max(op, sw.flash * (1 - k / sw.frames));
+  });
+  return op > 0 ? <AbsoluteFill style={{ background: "#F4F1EA", opacity: op, mixBlendMode: "screen", pointerEvents: "none" }} /> : null;
+};
+
 export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const [handle] = React.useState(() => delayRender("fonts"));
   React.useEffect(() => {
-    (document as any).fonts.ready.then(() => continueRender(handle));
+    // load every face a scene may use before the first frame (a scene that appears later must not render in a fallback)
+    const d = document as any;
+    const faces = ["800 40px Inter", "600 40px Inter", "500 40px Inter", "400 34px 'Patrick Hand'", "500 34px Caveat", "700 34px Caveat", "400 22px 'Source Serif 4'", "700 22px 'Source Serif 4'"];
+    Promise.all(faces.map((x) => d.fonts.load(x).catch(() => null))).then(() => d.fonts.ready).then(() => continueRender(handle));
   }, [handle]);
 
   const list: Shot[] = shots.shots;
@@ -95,12 +116,13 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
     const end = i + 1 < list.length ? starts[i + 1] : durationInFrames;
     const cont = isCont(i), nextCont = i + 1 < list.length && isCont(i + 1);
     const visFrom = cont ? moveStart(i) : start;
-    const visTo = i + 1 < list.length ? (nextCont ? moveStart(i + 1) + M : end + 5) : durationInFrames;
+    const nextSwitch = i + 1 < list.length && list[i + 1].camera === ("switch" as any);
+    const visTo = i + 1 < list.length ? (nextCont ? moveStart(i + 1) + M : nextSwitch ? end : end + 5) : durationInFrames;
     if (frame < visFrom || frame >= visTo) return null;
     // the first shot and camera-move shots start their own clock early, so they are already in motion when seen
     const preroll = i === 0 ? (s as any).preroll ?? 8 : cont ? LEAD : 0;
     const f = frame - start + preroll;
-    const beats = (s.beats || []).map((b) => wordFrame(words, b.word_index, fps) - start + preroll);
+    const beats = (s.beats || []).map((b) => wordFrame(words, b.word_index, fps, (b as any).at) - start + preroll);
     const w = world[i];
     let tx = w.x - cam.x, ty = w.y - cam.y, sc = 1, opacity = 1, blur = 0;
     const dz = w.z - cam.z;
@@ -120,7 +142,9 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
       if (camType === "slide-up") ty += (1 - e) * style.motion.slideDistance;
       if (camType === "punch") sc *= 0.9 + 0.1 * e;
       if (camType === "zoom-out") sc *= 1.12 - 0.12 * e;
-      opacity *= camType === "none" ? 1 : Math.min(1, e * 1.6);
+      // "switch": the hard mode switch (owner reference #4, desk <-> sketch): no fade, a quick 4% settle
+      if (camType === "switch") sc *= 1.04 - 0.04 * prog(f, 0, style.switch?.frames ?? 6, easeOut);
+      opacity *= camType === "none" || camType === "switch" ? 1 : Math.min(1, e * 1.6);
     }
     for (const [k, b] of (s.beats || []).entries()) {
       if (!b.punch) continue;
@@ -132,7 +156,7 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
     const push = (s as any).push ?? 0;
     if (push) sc *= 1 + push * prog(f, 0, Math.max(1, end - start + preroll), ease);
     // exit: a cut fades + shrinks while the next shot enters; a camera move just carries it out of frame
-    const x = nextCont ? 0 : prog(frame, end, 5, easeOut);
+    const x = nextCont || nextSwitch ? 0 : prog(frame, end, 5, easeOut);
     opacity *= 1 - x;
     // labels, callouts and verdicts finish fading out before a camera move carries this shot away, so no blurred ghost
     // of an old number rides into the next shot (style camera.overlayExit frames, ending as the move starts)
@@ -150,25 +174,33 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
   };
 
   // mascot: on by default (style.mascot.enabled); shots.json "mascot": false turns it off for the video, a shot's
-  // "mascot": false hides it during that shot (it fades out and back in over 6 frames)
+  // "mascot": false hides it during that shot (it fades out and back in over 6 frames; on a "switch" cut it goes or
+  // comes at once, with the picture)
   const track = Array.isArray((shots as any).mascot) ? (shots as any).mascot : [];
   const mascotOn = style.mascot?.enabled !== false && (shots as any).mascot !== false;
   let mascotOpacity = 1;
   if (mascotOn) {
-    const hidden = (i: number) => (list[i] as any)?.mascot === false;
+    const hideIn: string[] = style.mascot?.hideIn || [];
+    const hidden = (i: number) => (list[i] as any)?.mascot === false || hideIn.includes(list[i]?.type);
     const h = hidden(cur);
     const changed = cur > 0 && hidden(cur - 1) !== h;
-    const p = changed ? prog(frame, starts[cur], 6, easeOut) : 1;
+    const p = changed && list[cur]?.camera !== "switch" ? prog(frame, starts[cur], 6, easeOut) : 1;
     mascotOpacity = h ? 1 - p : changed ? p : 1;
   }
 
   const curShot = list[cur];
+  // a long shot that walks through several studies names each one from its word on: shot.sources [{word_index, source}]
+  let source = curShot?.source;
+  for (const sc of ((curShot as any)?.sources || []) as { word_index: number; source: string }[]) {
+    if (frame >= wordFrame(words, sc.word_index, fps)) source = sc.source;
+  }
   return (
     <AbsoluteFill style={{ backgroundColor: style.colors.bgOuter, fontFamily: style.fonts.family }}>
       <Background style={style} cam={{ x: cam.x * cs.parallax, y: cam.y * cs.parallax, z: cam.z }} />
       {list.map((_, i) => (Math.abs(i - cur) <= 1 ? renderShot(i) : null))}
+      <SwitchFlash list={list} starts={starts} frame={frame} style={style} />
       <Grain style={style} />
-      <Footnote style={style} source={curShot?.source} opacity={1} />
+      <Footnote style={style} source={source} opacity={1} />
       {mascotOn && mascotOpacity > 0 && (
         <AbsoluteFill style={{ opacity: mascotOpacity }}>
           <Mascot style={style} track={track} words={words} />

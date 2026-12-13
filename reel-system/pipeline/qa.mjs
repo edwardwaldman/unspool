@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { outPaths, readJson, writeJson, ensureDir, RULES } from "./lib/paths.mjs";
+import { outPaths, readJson, writeJson, ensureDir, RULES, loadStyle } from "./lib/paths.mjs";
 import { ffmpeg, probe, loudness, run } from "./lib/proc.mjs";
 import { FPS } from "./lib/timeline.mjs";
 import { timingCheck, timingMarkdown } from "./timing-check.mjs";
@@ -184,7 +184,7 @@ async function visionReview(P, plan) {
 export async function qa(dir, { vision = false, round = null, fixed = "", stills = true, stylePath = null } = {}) {
   const P = outPaths(dir);
   if (!fs.existsSync(P.final)) throw new Error(`no final.mp4 in ${dir}`);
-  const style = readJson(stylePath || path.join(RULES, "style-default.json"));
+  const style = loadStyle(stylePath, readJson(P.shots));
   const info = probe(P.final);
   const v = info.streams.find((s) => s.codec_type === "video");
   const totalFrames = Number(v.nb_frames) || Math.round(Number(info.format.duration) * FPS);

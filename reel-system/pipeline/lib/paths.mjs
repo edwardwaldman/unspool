@@ -43,6 +43,28 @@ export const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 export const writeJson = (f, o) => fs.writeFileSync(f, JSON.stringify(o, null, 2) + "\n");
 export const readText = (f) => fs.readFileSync(f, "utf8");
 
+// Style files may extend another one ("extends": "style-default.json", relative to the file) and override any part of
+// it (objects merge key by key, everything else replaces). Which style a video uses: --style, else shots.json
+// "style" (a path from reel-system/), else rules/style-default.json.
+const merge = (a, b) => {
+  if (!b || typeof b !== "object" || Array.isArray(b) || !a || typeof a !== "object" || Array.isArray(a)) return b ?? a;
+  const o = { ...a };
+  for (const [k, v] of Object.entries(b)) o[k] = merge(a[k], v);
+  return o;
+};
+export function readStyle(file) {
+  const s = readJson(file);
+  if (!s.extends) return s;
+  const { extends: base, ...rest } = s;
+  return merge(readStyle(path.resolve(path.dirname(file), base)), rest);
+}
+export function styleFile(stylePath, shotsFile) {
+  if (stylePath) return path.resolve(stylePath);
+  if (shotsFile?.style) return path.resolve(ROOT, shotsFile.style);
+  return path.join(RULES, "style-default.json");
+}
+export const loadStyle = (stylePath, shotsFile) => readStyle(styleFile(stylePath, shotsFile));
+
 export function latestOutput() {
   if (!fs.existsSync(OUTPUT)) return null;
   const dirs = fs.readdirSync(OUTPUT).map((d) => path.join(OUTPUT, d)).filter((d) => fs.statSync(d).isDirectory());

@@ -1,0 +1,306 @@
+import React from "react";
+import { AbsoluteFill, random } from "remotion";
+import { SceneProps } from "../types";
+import { prog, ease, easeOut, actions, clamp } from "../lib/anim";
+import { viewAt } from "../lib/view";
+import { WoodDefs, Wood, Book, Stamp, Cards, MugUpright, Lamp, PhoneFlat, Highlighter, NoteOnStand, SERIF, HAND } from "../lib/desk/props";
+import { easeBack } from "../lib/Overlays";
+
+// "desk" scene: the real-world cold open of owner reference #4. A warm wooden desk seen at a low macro angle (the desk
+// is a plane tilted in 3D, style desk.tilt / desk.perspective), painted props lying on it (open textbook, highlighter
+// strokes, stamps, index cards, phone with a live screen, mug) and upright props standing on it (a sticky note on a
+// stand, the highlighter in use). Shallow depth of field: the plane is drawn twice, sharp and blurred, and the sharp
+// copy is masked to a band around the focus distance; upright props blur by their own distance from it. A warm lamp
+// pool, a vignette and grain make it read as a photograph of a real desk. The props come from refs.md (refs stage).
+//
+// props.world: { objects: [...] } (or a name in shots.json "worlds"); props.set: { <id>: {...} } overrides per shot;
+// props.focus: object id or plane v; props.view [x, y, z]: screen-space camera (cam: beats move it, lib/view.ts).
+// Beats (verb:<object id>[:arg]): stroke (highlight along its line), lift / lower (the highlighter), ring (a glow ring
+// pops round the highlighter tip or an object), stamp (a stamp slams onto its book), focus:<id|v> (rack focus),
+// write (note lines write on), circle:<id>:<line> (marker ring round a note line), ui:<id>:<step> (phone screen step),
+// cam:x,y,z.
+
+type Obj = any;
+// Layers are larger than the frame by M on every side: a CSS filter (blur) clips at its element's box, and the camera
+// moves and zooms the world, so a 1080 x 1920 box would show hard edges.
+const M = 1200;
+const BigSvg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg width={1080 + 2 * M} height={1920 + 2 * M} viewBox={`${-M} ${-M} ${1080 + 2 * M} ${1920 + 2 * M}`} style={{ position: "absolute", left: -M, top: -M }}>{children}</svg>
+);
+const R = (deg: number) => (deg * Math.PI) / 180;
+
+export const Desk: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
+  const P: any = shot.props || {};
+  const ds = style.desk || {};
+  const world = P.worldDef || P.world || { objects: [] };
+  const objs: Obj[] = (world.objects || []).map((o: Obj) => ({ ...o, ...(P.set?.[o.id] || {}) }));
+  const byId: Record<string, Obj> = Object.fromEntries(objs.map((o) => [o.id, o]));
+  const PW = world.w ?? 1800, PH = world.h ?? 2800, CY = world.cy ?? 1000;
+  const tilt = R(ds.tilt ?? 34), persp = ds.perspective ?? 1500;
+  // plane (u, v; v towards the viewer) -> screen, the same maths as the CSS transform on the plane
+  const proj = (u: number, v: number) => {
+    const z = v * Math.sin(tilt), s = persp / (persp - z);
+    return { x: 540 + u * s, y: CY + v * Math.cos(tilt) * s, s };
+  };
+  const ev = (verb: string, id?: string) => actions(shot, beats, verb).filter((a) => id == null || a.arg.split(":")[0] === id);
+  const first = (verb: string, id: string) => ev(verb, id)[0]?.frame ?? 1e9;
+
+  // --- book-local -> plane
+  const onBook = (book: Obj, x: number, y: number) => {
+    const a = R(book.rot ?? 0);
+    return { u: book.u + x * Math.cos(a) - y * Math.sin(a), v: book.v + x * Math.sin(a) + y * Math.cos(a) };
+  };
+  const lineY = (book: Obj, line: number) => -book.h / 2 + 120 + line * 33;
+
+  // --- highlighters: stroke progress, tip position, lift
+  const hls = objs.filter((o) => o.kind === "highlighter");
+  const hlState = (o: Obj) => {
+    const book = byId[o.book];
+    const ts = first("stroke", o.id);
+    const p = o.done ? 1 : prog(f, ts, o.frames ?? 40, ease);
+    const from = o.from ?? 0, to = o.to ?? 430;
+    const lx = 40 + from + (to - from) * p, ly = lineY(book, o.line) - 6;
+    const tip = onBook(book, lx, ly);
+    const lifted0 = o.lifted ? 1 : 0;
+    const tl = first("lift", o.id), tw = first("lower", o.id);
+    let lift = lifted0;
+    if (f >= tl) lift = prog(f, tl, 14, ease);
+    if (f >= tw) lift = 1 - prog(f, tw, 16, easeOut);
+    return { p, tip, lift, book };
+  };
+  const highlightsOn = (book: Obj) => hls.filter((o) => o.book === book.id).map((o) => {
+    const st = hlState(o);
+    return { line: o.line, p: st.p, from: o.from ?? 0, to: o.to ?? 430 };
+  }).concat((book.marked || []).map((m: any) => ({ ...m, p: 1 })));
+
+  // --- focus (rack focus between objects): plane v of the sharp band
+  const vOf = (k: string) => {
+    const o = byId[k];
+    if (o) return o.kind === "highlighter" ? hlState(o).tip.v : o.v;
+    return Number(k);
+  };
+  let vf = vOf(String(P.focus ?? 0));
+  for (const a of ev("focus")) {
+    const p = prog(f, a.frame - 4, 16, ease);
+    if (p <= 0) break;
+    vf = vf + (vOf(a.arg) - vf) * p;
+  }
+  const Yf = proj(0, vf).y;
+  const dof = ds.dof || { maxBlur: 11, band: 300 };
+  const blurAt = (v: number) => {
+    const dy = Math.abs(proj(0, v).y - Yf);
+    return dof.maxBlur * clamp((dy - dof.band * 0.5) / 520);
+  };
+
+  // --- camera (screen space) + stamp shake
+  const view = viewAt(shot, beats, f, style);
+  let shakeX = 0, shakeY = 0;
+  for (const a of ev("stamp")) {
+    const k = f - a.frame;
+    if (k >= 3 && k < 12) { const amp = 7 * (1 - (k - 3) / 9); shakeX += (random(`sx${a.frame}${k}`) - 0.5) * 2 * amp; shakeY += (random(`sy${a.frame}${k}`) - 0.5) * 2 * amp; }
+  }
+
+  const wood = ds.wood || { dark: "#3B1E0E", mid: "#6E3A1A", light: "#9A5A2C", grain: 0.55 };
+  const codeLow = style.code?.low || "#8EA6C2";
+  const far = ds.far || "#2E170A";
+
+  // --- the flat plane content (drawn twice for depth of field)
+  const planeSvg = (key: string) => (
+    <svg key={key} width={PW} height={PH} viewBox={`${-PW / 2} ${-PH / 2} ${PW} ${PH}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <WoodDefs wood={wood} />
+      <Wood w={PW} h={PH} wood={wood} />
+      {/* the far end of the desk fades into the room (the background colour), so the plane has no visible edge */}
+      <defs><linearGradient id={`desk-far-${key}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={far} stopOpacity={1} /><stop offset="0.12" stopColor={far} stopOpacity={0.85} /><stop offset="0.3" stopColor={far} stopOpacity={0} />
+      </linearGradient></defs>
+      <rect x={-PW / 2} y={-PH / 2} width={PW} height={PH} fill={`url(#desk-far-${key})`} />
+      {objs.map((o) => {
+        const tr = `translate(${o.u} ${o.v}) rotate(${o.rot ?? 0})`;
+        if (o.kind === "book") return <g key={o.id} transform={tr}><Book id={`${shot.id}-${o.id}-${key}`} w={o.w} h={o.h} text={o.text} hl={highlightsOn(o)} /></g>;
+        if (o.kind === "cards") return <g key={o.id} transform={tr}><Cards id={o.id} w={o.w} h={o.h} text={o.text} /></g>;
+        if (o.kind === "phone") return <g key={o.id} transform={tr}><PhoneFlat w={o.w} h={o.h}><PhoneScreen o={o} f={f} steps={ev("ui", o.id)} style={style} /></PhoneFlat></g>;
+        return null;
+      })}
+      {/* stamps on books */}
+      {objs.filter((o) => o.kind === "stamp").map((o) => {
+        const ts = o.done ? -1e9 : first("stamp", o.id);
+        if (f < ts) return null;
+        const k = prog(f, ts, 5, easeOut);
+        const book = byId[o.on];
+        const pt = onBook(book, o.x, o.y);
+        return <g key={o.id} transform={`translate(${pt.u} ${pt.v}) rotate(${(book.rot ?? 0) + (o.rot ?? -8)}) scale(${1.5 - 0.5 * k})`} opacity={Math.min(1, k * 1.5) * 0.92}>
+          <Stamp text={o.text} sub={o.sub} color={o.color || "#4E6A8C"} w={o.w} h={o.h} />
+        </g>;
+      })}
+      {/* highlighter shadows on the page (light from the top-left: the shadow falls down-right) */}
+      {hls.map((o) => {
+        const st = hlState(o);
+        const sh = 26 + 120 * st.lift;
+        return <g key={o.id} opacity={0.42 * (1 - 0.6 * st.lift)} filter="url(#desk-soft6)">
+          <path d={`M ${st.tip.u + 4 + sh * 0.3} ${st.tip.v + 6 + sh * 0.4} l 330 -230 l 26 34 l -330 230 Z`} fill="#1B0E04" />
+        </g>;
+      })}
+    </svg>
+  );
+  const plane = (key: string, blur: number, mask?: string) => (
+    <div key={key} style={{ position: "absolute", left: -M, top: -M, width: 1080 + 2 * M, height: 1920 + 2 * M, filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined, WebkitMaskImage: mask, maskImage: mask }}>
+      <div style={{ position: "absolute", left: M + 540 - PW / 2, top: M + CY - PH / 2, width: PW, height: PH, transformOrigin: "50% 50%",
+        transform: `perspective(${persp}px) rotateX(${(tilt * 180) / Math.PI}deg)` }}>
+        {planeSvg(key)}
+      </div>
+    </div>
+  );
+  const band = dof.band;
+  const mask = `linear-gradient(to bottom, transparent ${M + Yf - band - 320}px, black ${M + Yf - band * 0.5}px, black ${M + Yf + band * 0.5}px, transparent ${M + Yf + band + 320}px)`;
+
+  // --- upright props (screen space, each blurred by its distance from the focus)
+  const upright = objs.filter((o) => ["note", "highlighter", "mug", "lamp"].includes(o.kind)).map((o) => {
+    if (o.kind === "mug" || o.kind === "lamp") {
+      const b = proj(o.u, o.v);
+      const k = b.s * (o.scale ?? 1);
+      return { key: o.id, depth: o.v, blur: blurAt(o.v), el: (
+        <BigSvg>
+          <g transform={`translate(${b.x} ${b.y}) scale(${k.toFixed(4)})${o.flip ? " scale(-1 1)" : ""}`}>
+            {o.kind === "mug" ? <MugUpright r={o.r ?? 90} id={`${shot.id}-${o.id}`} color={o.color} /> : <Lamp id={`${shot.id}-${o.id}`} />}
+          </g>
+        </BigSvg>) };
+    }
+    if (o.kind === "note") {
+      const b = proj(o.u, o.v);
+      const S = (o.size ?? 340) * b.s * (o.scale ?? 1);
+      return { key: o.id, depth: o.v, blur: blurAt(o.v), el: (
+        <BigSvg>
+          <g transform={`translate(${b.x} ${b.y - S / 2}) scale(${(S / (o.size ?? 340)).toFixed(4)}) rotate(${o.rot ?? 0})`}>
+            <NoteOnStand id={`${shot.id}-${o.id}`} size={o.size ?? 340}>
+              <NoteText o={o} f={f} writeAt={first("write", o.id)} circles={ev("circle", o.id)} />
+            </NoteOnStand>
+          </g>
+        </BigSvg>) };
+    }
+    const st = hlState(o);
+    const b = proj(st.tip.u, st.tip.v);
+    const lx = st.lift * 150, ly = -st.lift * 230;
+    return { key: o.id, depth: st.tip.v, blur: blurAt(st.tip.v), el: (
+      <BigSvg>
+        <g transform={`translate(${b.x + lx} ${b.y + ly}) scale(${(b.s * (o.scale ?? 1.25)).toFixed(4)})`}>
+          <Highlighter id={`${shot.id}-${o.id}`} ang={(o.ang ?? -38) - 8 * st.lift} len={o.len ?? 440} />
+        </g>
+      </BigSvg>) };
+  }).sort((a, b) => a.depth - b.depth);
+
+  // --- rings (glow ring popping round a point: the highlighter tip or an object)
+  const rings = ev("ring").map((a, i) => {
+    const id = a.arg.split(":")[0], o = byId[id];
+    if (!o) return null;
+    const pt = o.kind === "highlighter" ? (() => { const st = hlState(o); return proj(st.tip.u, st.tip.v); })() : proj(o.u, o.v);
+    const p = prog(f, a.frame, 10, easeBack), out = prog(f, a.frame + 26, 12, ease);
+    if (p <= 0 || out >= 1) return null;
+    const r = (o.kind === "highlighter" ? 56 : 120) * pt.s * (0.7 + 0.3 * p);
+    return <g key={i} opacity={(1 - out) * Math.min(1, p * 1.4)}>
+      <circle cx={pt.x} cy={pt.y} r={r} fill="none" stroke="#FFE9B8" strokeWidth={7} opacity={0.35} filter="url(#desk-ringglow)" />
+      <circle cx={pt.x} cy={pt.y} r={r} fill="none" stroke="#FFF4D6" strokeWidth={4} />
+    </g>;
+  });
+
+  // --- lamp light pool (moves with the world)
+  const lamp = ds.lamp || { x: 230, y: 260, color: "#FFD9A0", strength: 0.55 };
+  const lampAt = world.lamp ? proj(world.lamp[0], world.lamp[1]) : { x: lamp.x, y: lamp.y, s: 1 };
+  const camT = `translate(540px, 960px) scale(${view.z}) translate(${-view.x + shakeX}px, ${-view.y + shakeY}px)`;
+
+  return (
+    <AbsoluteFill style={{ background: far, overflow: "hidden" }}>
+      <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT }}>
+        {plane("blur", dof.maxBlur)}
+        {plane("sharp", 0, mask)}
+        <AbsoluteFill style={{ background: `radial-gradient(circle 1100px at ${lampAt.x}px ${lampAt.y}px, ${lamp.color} 0%, rgba(255,200,140,0.35) 35%, rgba(0,0,0,0) 70%)`, mixBlendMode: "soft-light", opacity: lamp.strength * 1.6 }} />
+        <AbsoluteFill style={{ background: `radial-gradient(circle 700px at ${lampAt.x}px ${lampAt.y}px, rgba(255,226,170,0.32) 0%, rgba(0,0,0,0) 70%)`, mixBlendMode: "screen", opacity: lamp.strength }} />
+        {upright.map((u) => (
+          <div key={u.key} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, overflow: "visible", filter: u.blur > 0.3 ? `blur(${u.blur.toFixed(1)}px)` : undefined }}>{u.el}</div>
+        ))}
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          <defs><filter id="desk-ringglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" /></filter></defs>
+          {rings}
+        </svg>
+      </AbsoluteFill>
+      {/* lens: warm bloom from the lamp side, darker corners */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 120% 80% at 20% 0%, rgba(255,210,150,0.10) 0%, rgba(0,0,0,0) 60%)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 50%, rgba(10,4,0,0.62) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+// What is written on the sticky note (its own 340 x 340 units, centred): lines of { text, font: "serif" | "hand" |
+// "marker", size, y, color }, written on one by one from `write` (or there from the start), plus marker rings.
+const NoteText: React.FC<{ o: any; f: number; writeAt: number; circles: { frame: number; arg: string }[] }> = ({ o, f, writeAt, circles }) => {
+  const lines: any[] = o.lines || [];
+  const t0 = writeAt < 1e8 ? writeAt : -1e9;
+  return (
+    <g>
+      {lines.map((l, i) => {
+        const p = prog(f, t0 + i * 6, 10, ease);
+        const fam = l.font === "serif" ? SERIF : HAND;
+        const W = 300;
+        const cid = `${o.id}-nl${i}`;
+        return (
+          <g key={i}>
+            <defs><clipPath id={cid}><rect x={-160} y={l.y - (l.size ?? 30)} width={(W + 20) * p} height={(l.size ?? 30) * 1.5} /></clipPath></defs>
+            <text x={l.x ?? -140} y={l.y} fontFamily={fam} fontWeight={l.font === "marker" ? 700 : l.weight ?? 500} fontSize={l.size ?? 30} fill={l.color || "#2A2620"}
+              clipPath={`url(#${cid})`} textAnchor={l.anchor || "start"} letterSpacing={l.font === "serif" ? "0.01em" : undefined}>{l.text}</text>
+          </g>
+        );
+      })}
+      {circles.map((c, k) => {
+        const i = Number(c.arg.split(":")[1] ?? 0), l = lines[i];
+        if (!l) return null;
+        const w = (l.w ?? 260), h = (l.size ?? 30) * 1.25, cx = (l.x ?? -140) + w / 2, cy = l.y - (l.size ?? 30) * 0.32;
+        const p = prog(f, c.frame, 12, ease);
+        return <ellipse key={k} cx={cx} cy={cy} rx={w / 2 + 14} ry={h / 2 + 8} fill="none" stroke={l.ring || "#C4372E"} strokeWidth={4.5}
+          pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} transform={`rotate(-4 ${cx} ${cy})`} strokeLinecap="round" />;
+      })}
+    </g>
+  );
+};
+
+// The phone's live screen (app UI in its own units, centred on the phone): step 0 the app's home card, then the steps
+// named in o.steps (ui:<id>:<n> beats): notes -> quiz card -> answer picked with a check and the score ticking up.
+const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: string }[]; style: any }> = ({ o, f, steps, style }) => {
+  const w = o.w - 28, h = o.h - 28;
+  const stepAt = (n: number) => steps.find((s) => Number(s.arg.split(":")[1]) === n)?.frame ?? (o.step >= n ? -1e9 : 1e9);
+  const s1 = prog(f, stepAt(1), 10, easeOut), s2 = prog(f, stepAt(2), 12, easeOut), s3 = prog(f, stepAt(3), 10, easeOut);
+  const gold = style.code?.high || "#F2B544";
+  const x0 = -w / 2 + 34;
+  const notes: string[] = o.notes || [];
+  const q = o.quiz || { q: "", options: [], correct: 0 };
+  return (
+    <g>
+      <text x={x0} y={-h / 2 + 110} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={34} fill="#FFFFFF">{o.app || "Unspool"}</text>
+      <text x={x0} y={-h / 2 + 146} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={20} fill="#8C97B3">{o.subtitle || ""}</text>
+      {/* notes card */}
+      <g opacity={1 - s2} transform={`translate(0 ${(1 - s1) * 30})`}>
+        <rect x={-w / 2 + 22} y={-h / 2 + 180} width={w - 44} height={300} rx={22} fill="#161B2B" stroke="#2A3350" strokeWidth={2} opacity={0.4 + 0.6 * s1} />
+        {notes.map((n, i) => {
+          const p = prog(f, stepAt(1) + 3 + i * 4, 8, easeOut);
+          return <g key={i} opacity={p}><circle cx={x0 + 8} cy={-h / 2 + 232 + i * 56} r={5} fill="#8C97B3" />
+            <text x={x0 + 26} y={-h / 2 + 240 + i * 56} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={22} fill="#D9DEEA">{n}</text></g>;
+        })}
+      </g>
+      {/* quiz card */}
+      <g opacity={s2} transform={`translate(0 ${(1 - s2) * 40})`}>
+        <rect x={-w / 2 + 22} y={-h / 2 + 180} width={w - 44} height={h - 230} rx={22} fill="#161B2B" stroke="#2A3350" strokeWidth={2} />
+        <text x={x0} y={-h / 2 + 230} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={18} letterSpacing="0.14em" fill={gold}>{(o.quizLabel || "QUIZ · 1 OF 5")}</text>
+        {(q.lines || [q.q]).map((ln: string, i: number) => (
+          <text key={i} x={x0} y={-h / 2 + 274 + i * 32} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={26} fill="#FFFFFF">{ln}</text>
+        ))}
+        {q.options.map((op: string, i: number) => {
+          const y = -h / 2 + 360 + i * 74;
+          const pick = i === q.correct ? s3 : 0;
+          return <g key={i}>
+            <rect x={x0 - 8} y={y} width={w - 76} height={58} rx={16} fill={pick ? "rgba(242,181,68,0.18)" : "#0F1320"} stroke={pick ? gold : "#2E3754"} strokeWidth={2.5} />
+            <text x={x0 + 14} y={y + 37} fontFamily="Inter, sans-serif" fontWeight={600} fontSize={23} fill="#E6EAF3">{op}</text>
+            {pick > 0 && <path d={`M ${w / 2 - 92} ${y + 30} l 9 9 l 17 -19`} fill="none" stroke={gold} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pick} />}
+          </g>;
+        })}
+      </g>
+    </g>
+  );
+};
