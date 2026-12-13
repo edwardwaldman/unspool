@@ -297,8 +297,9 @@ const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: st
         {s2 > 0 && (
           <g opacity={s2}>
             <text x={x0} y={cardTop + 40} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={17} letterSpacing="0.14em" fill={gold}>{r.label || "REEL · 0:24"}</text>
-            <rect x={x0} y={cardTop + 54} width={w - 112} height={5} rx={2.5} fill="#3A3F48" />
-            <rect x={x0} y={cardTop + 54} width={(w - 112) * play} height={5} rx={2.5} fill="#F4F1EA" />
+            {/* progress as a hairline along the bottom edge, as short-video players draw it (refs.md: vertical video) */}
+            <rect x={-w / 2 + 36} y={cardTop + cardH1 - 16} width={w - 72} height={4} rx={2} fill="#3A3F48" />
+            <rect x={-w / 2 + 36} y={cardTop + cardH1 - 16} width={(w - 72) * play} height={4} rx={2} fill="#F4F1EA" />
             {/* a tiny chalk chart playing in the reel */}
             <line x1={x0 + 10} y1={cardTop + 330} x2={x0 + w - 150} y2={cardTop + 330} stroke="#EEF0F2" strokeWidth={3} strokeLinecap="round" opacity={0.85} />
             {[0, 1].map((k) => {
@@ -309,9 +310,9 @@ const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: st
                 <text x={x0 + 75 + k * 110} y={cardTop + 320 - hgt} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={22} fill="#EEF0F2" opacity={bar(k)}>{k === 0 ? "56%" : "42%"}</text>
               </g>;
             })}
-            <text x={0} y={cardTop + cardH1 - 46} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
-            {/* side icons */}
-            {[0, 1, 2].map((k) => <circle key={k} cx={w / 2 - 58} cy={cardTop + 150 + k * 58} r={17} fill="none" stroke="#D9DEEA" strokeWidth={3} opacity={0.8} />)}
+            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
+            {/* the action rail on the right, from about 40% down, caption bottom-left */}
+            {[0, 1, 2].map((k) => <circle key={k} cx={w / 2 - 58} cy={cardTop + cardH1 * 0.42 + k * 58} r={17} fill="none" stroke="#D9DEEA" strokeWidth={3} opacity={0.8} />)}
           </g>
         )}
       </g>
@@ -319,18 +320,24 @@ const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: st
       <g opacity={s3} transform={`translate(0 ${(1 - s3) * 60})`}>
         <rect x={-w / 2 + 22} y={-h / 2 + 180} width={w - 44} height={h - 230} rx={22} fill="#161B2B" stroke="#2A3350" strokeWidth={2} />
         <text x={x0} y={-h / 2 + 230} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={18} letterSpacing="0.14em" fill={gold}>{(o.quizLabel || "QUIZ · 1 OF 5")}</text>
+        {/* segmented progress under the label, the common quiz-app pattern (refs.md: quiz screens) */}
+        {[0, 1, 2, 3, 4].map((i) => (
+          <rect key={i} x={x0 + i * ((w - 92) / 5)} y={-h / 2 + 242} width={(w - 92) / 5 - 6} height={5} rx={2.5} fill={i === 0 ? gold : "#2E3754"} />
+        ))}
         {(q.lines || [q.q]).map((ln: string, i: number) => (
-          <text key={i} x={x0} y={-h / 2 + 274 + i * 32} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={26} fill="#FFFFFF">{ln}</text>
+          <text key={i} x={x0} y={-h / 2 + 284 + i * 32} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={26} fill="#FFFFFF">{ln}</text>
         ))}
         {q.options.map((op: string, i: number) => {
           const y = -h / 2 + 360 + i * 74;
           const pick = i === q.correct ? s4 : 0;
-          return <g key={i}>
+          // once the answer is picked the other options fade back, so the right one reads at a glance
+          return <g key={i} opacity={i === q.correct ? 1 : 1 - 0.55 * s4}>
             <rect x={x0 - 8} y={y} width={w - 76} height={58} rx={16} fill={pick ? "rgba(242,181,68,0.18)" : "#0F1320"} stroke={pick ? gold : "#2E3754"} strokeWidth={2.5} />
             <text x={x0 + 14} y={y + 37} fontFamily="Inter, sans-serif" fontWeight={600} fontSize={23} fill="#E6EAF3">{op}</text>
             {pick > 0 && <path d={`M ${w / 2 - 92} ${y + 30} l 9 9 l 17 -19`} fill="none" stroke={gold} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pick} />}
           </g>;
         })}
+        {o.quizWhy && <text x={x0} y={-h / 2 + 620} opacity={s4} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={19} fill="#AEB6CC">{o.quizWhy}</text>}
       </g>
     </g>
   );
