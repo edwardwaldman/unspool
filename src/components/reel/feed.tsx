@@ -10,7 +10,7 @@ import { ChevronDown, ChevronUp, FilterIcon, HomeIcon, PlayIcon } from "../ui/ic
 import { toast } from "../ui/toast";
 import { useIsDesktop } from "../ui/use-media";
 import type { UploadState } from "../upload/upload-store";
-import { LoadingReel } from "./loading-reel";
+import { LoadingReel, useLoadingHold } from "./loading-reel";
 import { LockedReel } from "./locked-reel";
 import { MoreSheet } from "./more-sheet";
 import { freeAtFor } from "../ui/use-countdown";
@@ -75,10 +75,19 @@ export function ReelSlot({
   trialEligible?: boolean;
 }) {
   const r = item.reel;
-  // A ready reel with no script (a broken row) shows as failed with a retry, instead of crashing the whole feed.
-  if (!r || (!r.locked && (r.status !== "ready" || !r.script))) {
-    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r?.index ?? 1} failed={r?.status === "failed" || (r?.status === "ready" && !r.script)} onRetry={onRetry} bottomInset={bottomInset} />;
+  // Owner's call (Dec 13): once the loading card is up, it stays at least LOADING_MIN_MS and ticks through every step,
+  // even when the reel is ready sooner, so it reads as real work. A reel that was ready before its slot ever showed
+  // the card plays at once.
+  const loading = !r || (!r.locked && (r.status !== "ready" || !r.script));
+  const hold = useLoadingHold(item.key, loading, active || onScreen || visible);
+  if (hold.held && r && !r.locked) {
+    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r.index} finishing holdKey={item.key} bottomInset={bottomInset} />;
   }
+  // A ready reel with no script (a broken row) shows as failed with a retry, instead of crashing the whole feed.
+  if (loading) {
+    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r?.index ?? 1} failed={r?.status === "failed" || (r?.status === "ready" && !r?.script)} onRetry={onRetry} holdKey={item.key} bottomInset={bottomInset} />;
+  }
+  if (!r) return null;
   if (r.locked) {
     const s = item.spool;
     return <LockedReel reel={r} total={total} bottomInset={bottomInset} topInset={topInset} onUnlock={onUnlock} gateOpen={onScreen && (!active || held)} trialEligible={trialEligible} freeAt={s ? freeAtFor(r.index, s.freeReels, s.nextFreeUnlockAt) : null} />;

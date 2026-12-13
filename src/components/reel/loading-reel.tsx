@@ -77,6 +77,41 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
   );
 }
 
+/** The loading card stays up at least this long, ticking through every step (owner, Dec 13). */
+export const LOADING_MIN_MS = 8000;
+
+/** When each feed slot first showed its loading card, and the slots whose hold is over (module-wide: survives re-renders). */
+const firstShown = new Map<string, number>();
+const holdDone = new Set<string>();
+
+/**
+ * Keeps a slot's loading card up until LOADING_MIN_MS after it first showed, even once its reel is ready. A reel that
+ * was ready before the card was ever on screen (a slot rendered off screen, the next reel written in the background)
+ * is never held.
+ */
+export function useLoadingHold(key: string, loading: boolean, onScreen: boolean): { held: boolean } {
+  const [, bump] = useState(0);
+  useEffect(() => {
+    if (loading) {
+      // No re-render needed: the steps read this on their own 250 ms tick.
+      if (onScreen && !firstShown.has(key)) {
+        firstShown.set(key, Date.now());
+        holdDone.delete(key);
+      }
+      return;
+    }
+    const at = firstShown.get(key);
+    if (at === undefined || holdDone.has(key)) return;
+    const end = () => {
+      holdDone.add(key);
+      bump((n) => n + 1);
+    };
+    const t = window.setTimeout(end, Math.max(0, at + LOADING_MIN_MS - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [key, loading, onScreen]);
+  return { held: !loading && firstShown.has(key) && !holdDone.has(key) };
+}
+
 /** The reel shown in the feed while generation runs: real pipeline stage + the status of each planned reel. */
 export function LoadingReel({
   spool,
@@ -85,6 +120,8 @@ export function LoadingReel({
   failed,
   onRetry,
   bottomInset,
+  finishing = false,
+  holdKey,
 }: {
   spool: SpoolDTO | null;
   upload: UploadState | null;
@@ -92,6 +129,10 @@ export function LoadingReel({
   failed?: boolean;
   onRetry?: () => void;
   bottomInset: number;
+  /** The reel is ready but the card is held to LOADING_MIN_MS: the steps finish ticking off. */
+  finishing?: boolean;
+  /** The feed slot's key: the steps tick off over LOADING_MIN_MS from when that slot first showed the card. */
+  holdKey?: string;
 }) {
   const launching = useLaunching();
   const reels = spool?.reels ?? [];
@@ -102,7 +143,7 @@ export function LoadingReel({
   // Broke the content rules: retrying the same thing would only add a strike.
   const blocked = /content rules/i.test(errorText);
   const name = spool?.title ?? spool?.fileName ?? upload?.fileName ?? "Your document";
-  const stage = stageIndex(spool, upload);
+  const stage = finishing ? 4 : stageIndex(spool, upload);
   const ready = reels.filter((r) => r.status === "ready").length;
   const line = stageLine(spool, upload);
   const topic = spool?.fileType === "prompt";
@@ -148,7 +189,7 @@ export function LoadingReel({
               {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
             </p>
             <WaitClock since={spool?.createdAt} topic={topic} />
-            {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} />}
+            {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} holdKey={holdKey} finishing={finishing} />}
             {reels.length > 0 && (
               <div className="mt-4" aria-live="polite">
                 <div className="mb-2 flex items-baseline justify-between text-[12px] text-muted">
@@ -244,7 +285,14 @@ export function LoadingReel({
  * Write), the current one with a spool unwinding beside it. Replaces the mini game and the long research log: the
  * owner wanted it concise (Dec 13).
  */
-function UnspoolSteps({ stage, topic, pages, reels, reelIndex }: { stage: number; topic: boolean; pages: number | null; reels: number; reelIndex: number }) {
+function UnspoolSteps({ stage, topic, pages, reels, reelIndex, holdKey, finishing }: { stage: number; topic: boolean; pages: number | null; reels: number; reelIndex: number; holdKey?: string; finishing?: boolean }) {
+  // Steps also tick off on a clock (one every LOADING_MIN_MS / steps), never ahead of the real stage by more than the
+  // last one: it stays on "Writing and voicing" until the reel is really ready, then finishes.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(t);
+  }, []);
   const steps: [string, number][] = [
     [topic ? "Got your topic" : "Uploading", 0],
     [topic ? "Looking up your topic" : pages && pages > 1 ? `Reading ${pages} pages` : "Reading your document", 1],
@@ -252,12 +300,18 @@ function UnspoolSteps({ stage, topic, pages, reels, reelIndex }: { stage: number
     [reels > 1 ? `Planning ${reels} reels` : "Planning your reels", 2],
     [`Writing and voicing reel ${reelIndex}`, 3],
   ];
-  const current = steps.findIndex(([, at]) => at >= stage);
+  // Once the reel is ready (finishing) the last steps still tick off on the clock rather than all at once.
+  const realDone = steps.filter(([, at]) => at < (finishing ? Math.min(stage, 3) : stage)).length;
+  const per = LOADING_MIN_MS / steps.length;
+  const shownAt = holdKey ? firstShown.get(holdKey) : undefined;
+  const clockDone = shownAt ? Math.floor((now - shownAt) / per) : 0;
+  const doneCount = Math.max(realDone, Math.min(clockDone, finishing ? steps.length : steps.length - 1));
+  const current = doneCount < steps.length ? doneCount : -1;
   return (
     <div className="mt-4" data-testid="unspool-steps">
       <ul className="space-y-2.5">
-        {steps.map(([label, at], i) => {
-          const done = at < stage;
+        {steps.map(([label], i) => {
+          const done = i < doneCount;
           const active = !done && i === current;
           return (
             <li key={label} className={`flex items-center gap-3 text-[14px] ${done ? "text-muted" : active ? "font-semibold text-ink" : "text-muted opacity-40"}`}>
