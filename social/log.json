@@ -342,6 +342,16 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "how-to-study-better",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "UvyONliUev2R3Sw1HKCK"
+    },
+    "why": "owner 2026-12-13: \"Post the highlighting reel at one point bc now instagram trusts with 1k starting views instead of 200\""
+   },
+   {
     "ad": "rage-prom-queen-part-3",
     "platforms": [
      "instagram"
@@ -1256,9 +1266,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "2GOnN1TxNc68Oa3huBUa"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -29583,9 +29591,11 @@
    "series": "rage-wedding-speech",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "2GOnN1TxNc68Oa3huBUa",
-   "created_at": "2026-12-13T02:41:48.221Z"
+   "created_at": "2026-12-13T02:41:48.221Z",
+   "deleted_at": "2026-12-13T02:45:12.682Z",
+   "deleted_why": "owner 2026-12-13: post the highlighting reel at a prime slot; this story moves later"
   },
   {
    "plan_date": "2026-12-13",
@@ -30171,6 +30181,45 @@
    "status": "scheduled",
    "ayrshare_id": "pNOLndmCHrGrg60VPAnp",
    "created_at": "2026-12-13T02:42:05.685Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "19:07",
+   "scheduled_for": "2026-12-14T00:07:00Z",
+   "video": "how-to-study-better",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2e926d8c2a792a632fe4e76332a992a62ef5d4bf/brand/social/unspool-ad-how-to-study-better.mp4",
+   "caption": "highlighting and rereading were rated LOW in a review of 10 study techniques 📚 testing yourself + spacing it out won (Dunlosky et al. 2013). turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #studytips",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "studytips"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"Post the highlighting reel at one point bc now instagram trusts with 1k starting views instead of 200\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "UvyONliUev2R3Sw1HKCK",
+   "created_at": "2026-12-13T02:45:17.610Z"
   }
  ],
  "comments": {
@@ -30865,14 +30914,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T11:52:55.578Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T11:52:55.997Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-10T11:52:56.281Z",
    "command": "cancel"
@@ -31663,6 +31704,14 @@
   },
   {
    "at": "2026-12-13T02:41:34.950Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-13T02:45:12.315Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-13T02:45:16.025Z",
    "command": "plan"
   }
  ],
@@ -34728,6 +34777,12 @@
    "at": "2026-12-13T02:41:15.826Z",
    "by": "owner",
    "what": "Instagram: switch to more stories rather than timing; released hold_instagram on 65 queued stories, part 3s first"
+  },
+  {
+   "at": "2026-12-13T02:45:12.682Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-wedding-speech at 2026-12-14T00:07:00Z",
+   "why": "owner 2026-12-13: post the highlighting reel at a prime slot; this story moves later"
   }
  ],
  "breakouts": [
