@@ -14,15 +14,15 @@
   "take_wps": 2.31,
   "stretch": 1.15,
   "final_wps": 2.65,
-  "duration_s": 38.844,
+  "duration_s": 37.016,
   "made_at": "2026-12-13T03:11:33.332Z",
   "edits": [
     {
-      "what": "held pause",
+      "what": "held pause removed",
       "after_word": "quizzes.",
-      "at_s": 35.06,
-      "inserted_s": 1.8,
-      "why": "timing.md 13 (owner 2026-12-13: let the Unspool shot linger): silence inserted between sentences, no new take; words after the cut shifted by 1.8 s"
+      "at_s": 35.553,
+      "removed_s": 1.8,
+      "why": "owner 2026-12-13: \"There's pause after quizzes\" (replaces the earlier 'let the Unspool shot linger', timing.md 13). The 1.8 s of digital silence inserted after 'quizzes.' was cut out again (exactly the inserted samples, 35.553-37.353 s; no new take), which rejoins the start of 'So,' to the rest of the word; the natural sentence gap is back (about 0.25 s of real silence). Words from 'So,' shifted by -1.8 s. The pre-cut file is render/voice-before-unhold.mp3."
     },
     {
       "what": "new hook (owner 2026-12-13: 'apply what you learned from their hook')",

@@ -250,43 +250,38 @@
     "file": "49_t33.50_beat-s13.1-ui2.png"
   },
   {
-    "frame": 1050,
+    "frame": 1046,
     "tag": "beat-s13.2-ui3",
-    "file": "50_t35.00_beat-s13.2-ui3.png"
+    "file": "50_t34.87_beat-s13.2-ui3.png"
   },
   {
-    "frame": 1083,
+    "frame": 1064,
     "tag": "beat-s13.3-ui4",
-    "file": "51_t36.10_beat-s13.3-ui4.png"
+    "file": "51_t35.47_beat-s13.3-ui4.png"
   },
   {
-    "frame": 1100,
-    "tag": "beat-s13.4-ui4",
-    "file": "52_t36.67_beat-s13.4-ui4.png"
-  },
-  {
-    "frame": 1128,
+    "frame": 1074,
     "tag": "shot-s14-studio",
-    "file": "53_t37.60_shot-s14-studio.png"
+    "file": "52_t35.80_shot-s14-studio.png"
   },
   {
-    "frame": 1140,
+    "frame": 1086,
     "tag": "beat-s14.0-cam30172058",
-    "file": "54_t38.00_beat-s14.0-cam30172058.png"
+    "file": "53_t36.20_beat-s14.0-cam30172058.png"
   },
   {
-    "frame": 1147,
+    "frame": 1093,
     "tag": "beat-s14.1-cam10170056",
-    "file": "55_t38.23_beat-s14.1-cam10170056.png"
+    "file": "54_t36.43_beat-s14.1-cam10170056.png"
   },
   {
-    "frame": 1156,
+    "frame": 1102,
     "tag": "mascot-m28-off",
-    "file": "56_t38.53_mascot-m28-off.png"
+    "file": "55_t36.73_mascot-m28-off.png"
   },
   {
-    "frame": 1172,
+    "frame": 1118,
     "tag": "last",
-    "file": "57_t39.07_last.png"
+    "file": "56_t37.27_last.png"
   }
 ]

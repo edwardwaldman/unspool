@@ -9953,26 +9953,18 @@
      "time": 33.328
     },
     {
-     "word_index": 92,
-     "word": "quizzes.",
+     "word_index": 91,
+     "word": "then",
      "action": "ui:3",
-     "frame": 1045,
-     "time": 34.823
+     "frame": 1041,
+     "time": 34.684
     },
     {
      "word_index": 92,
      "word": "quizzes.",
      "action": "ui:4",
-     "after": 0.45,
-     "frame": 1078,
-     "time": 34.823
-    },
-    {
-     "word_index": 92,
-     "word": "quizzes.",
-     "action": "ui:4",
-     "after": 1,
-     "frame": 1095,
+     "at": 0.7,
+     "frame": 1059,
      "time": 34.823
     }
    ],
@@ -10051,20 +10043,20 @@
      "word_index": 94,
      "word": "back",
      "action": "cam:30,-172,0.58",
-     "frame": 1135,
-     "time": 37.841
+     "frame": 1081,
+     "time": 36.041
     },
     {
      "word_index": 96,
      "word": "that",
      "action": "cam:10,-170,0.56",
-     "frame": 1142,
-     "time": 38.05
+     "frame": 1088,
+     "time": 36.25
     }
    ],
    "word": "So,",
-   "frame": 1123,
-   "time": 37.423
+   "frame": 1069,
+   "time": 35.623
   }
  ],
  "mascot": [
@@ -10264,16 +10256,16 @@
    "word_index": 93,
    "word": "So,",
    "pose": "point",
-   "frame": 1123,
-   "time": 37.423
+   "frame": 1069,
+   "time": 35.623
   },
   {
    "word_index": 97,
    "word": "PC...",
    "pose": "off",
-   "frame": 1148,
-   "time": 38.258
+   "frame": 1094,
+   "time": 36.458
   }
  ],
- "duration_frames": 1173
+ "duration_frames": 1119
 }

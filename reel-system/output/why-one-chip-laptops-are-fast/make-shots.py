@@ -173,6 +173,12 @@ cta["beats"] = [{k: v for k, v in x.items() if k not in ("frame", "time", "sfx")
 for x in cta["beats"]:
     if x["action"] == "ui:1": x.update(word_index=85, word=W[85]["word"])
     if x["action"] == "ui:2": x.update(word_index=87, word=W[87]["word"])
+# owner 2026-12-13 "There's pause after quizzes": the held pause is gone, so nothing plays in silence; the quiz card
+# arrives on "then" and the answer is tapped late in "quizzes." (the two answer beats used to sit in the hold)
+cta["beats"] = [x for x in cta["beats"] if x["action"] != "ui:4"]
+for x in cta["beats"]:
+    if x["action"] == "ui:3": x.update(word_index=91, word=W[91]["word"])
+cta["beats"].append({"word_index": 92, "word": W[92]["word"], "action": "ui:4", "at": 0.7})
 cta["beats"].sort(key=lambda x: x["word_index"])
 cta["props"]["phone"]["reel"].update(art="board", caption="One chip, no copies")
 shots.append(cta)

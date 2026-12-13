@@ -54,14 +54,13 @@ First frame hooks: yes - frame 0 is the race with '16 GB' vs '32 GB', both chip 
 - 47_t31.97_beat-s12.3-land.png: PASS - pull back to both laptops (decks and lids restored), bandwidth screens 153 vs 384 GB/s, 'shared pool' / 'own locker'
 - 48_t32.67_shot-s13-unspool.png: PASS - house CTA phone showing a reel (unspool.cc in lime header, notes -> reel -> quiz); Spool fully in frame
 - 49_t33.50_beat-s13.1-ui2.png: PASS - house CTA phone showing a reel (unspool.cc in lime header, notes -> reel -> quiz); Spool fully in frame
-- 50_t35.00_beat-s13.2-ui3.png: PASS - house CTA phone showing a reel (unspool.cc in lime header, notes -> reel -> quiz); Spool fully in frame
-- 51_t36.10_beat-s13.3-ui4.png: PASS - house CTA phone showing a reel (unspool.cc in lime header, notes -> reel -> quiz); Spool fully in frame
-- 52_t36.67_beat-s13.4-ui4.png: PASS - house CTA phone showing a reel (unspool.cc in lime header, notes -> reel -> quiz); Spool fully in frame
-- 53_t37.60_shot-s14-studio.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
-- 54_t38.00_beat-s14.0-cam30172058.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
-- 55_t38.23_beat-s14.1-cam10170056.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
-- 56_t38.53_mascot-m28-off.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
-- 57_t39.07_last.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
+- 50_t34.87_beat-s13.2-ui3.png: PASS - house CTA phone showing a reel (unspool.cc in lime header, notes -> reel -> quiz); Spool fully in frame
+- 51_t35.47_beat-s13.3-ui4.png: PASS - house CTA phone showing a reel (unspool.cc in lime header, notes -> reel -> quiz); Spool fully in frame
+- 52_t35.80_shot-s14-studio.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
+- 53_t36.20_beat-s14.0-cam30172058.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
+- 54_t36.43_beat-s14.1-cam10170056.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
+- 55_t36.73_mascot-m28-off.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
+- 56_t37.27_last.png: PASS - back to the race framed like frame 0 so the loop meets the first frame
 
 Known owner decision (not fixed): the hook line is 9 words (timing check FAIL 'first line 8 words or fewer'), kept as recorded.
 Pixel-check WARNs are drawn product art reaching the IG column or frame edge while the camera is zoomed in; no text, label or Spool is there.
@@ -69,3 +68,4 @@ Pixel-check WARNs are drawn product art reaching the IG column or frame edge whi
 Round 11 (owner: "look how it highlights a component"): one colour per part, the same in the caption box (processor purple, graphics green, RAM amber, shared memory lime); each part stands grey, then its cells light bottom-up in 0.4 s on its word with a glow on the board and circuit traces on the die; earlier parts keep a dim glow; a ring dot on the part with a 1 px leader to a three-line label (PART / real model / role) in the darkened top, each line on its word; the camera pushes in while it lights; a trace in the next part's colour leads the camera to it. 5 fps CPU / GPU strips compared with the reference layout.
 Round 10 (owner: "look how they zoom in on the graphics and the detail"): s1-s12 are one world with one keyframed camera (camera 'join', no cuts or fades): laptops -> board -> package -> chip surface, 3-10x per level, up to s 21 on the DRAM/LPDDR surfaces with engraved text filling the width and solder balls visible; eased 0.6-1.2 s moves land on the spoken word with a 2%/s drift between; detail builds as the camera arrives (cooler lifts, chips extrude, labels type on); the metaphors grow out of the hardware (CPU -> tower, GDDR7 -> lockers, DRAM -> shelves, PCIe trace -> hallway, M5 top -> shared table with glowing ring); tiny monospace PART / model / role callouts top-left of the part only while the camera is on it; vignette, edge blur on macro, specular sweeps. 'Illustration ·' footers and tag pills removed; big number callouts kept.
 Round 8/7 fixes kept: CTA audio, unspool.cc on the phone, drawn (not photo) products, NVIDIA mark fitted, gunmetal gaming laptop.
+Round 12 (owner 2026-12-13: "There's pause after quizzes"): the 1.8 s silent hold after "quizzes." is gone. The CTA phone shows the quiz on "then", and the answer is ticked late in "quizzes."; "So, back to that PC..." follows after a 0.27 s gap. No silence of 0.25 s or more after 30 s in the final mix (silencedetect -40 dB). The end shot is the race at 0%, framed like frame 0.
