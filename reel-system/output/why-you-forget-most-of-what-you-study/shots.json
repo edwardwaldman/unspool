@@ -201,7 +201,7 @@
       "line": "A day later, two-thirds is gone.",
       "key": true,
       "camera": "punch",
-      "source": "Ebbinghaus, 1885 \u00b7 relearning savings",
+      "source": "Ebbinghaus, 1885 · relearning savings",
       "props": {
         "value": 66,
         "suffix": "%",
@@ -346,7 +346,7 @@
       "line": "The steepest drop? The very first hour.",
       "camera": "slide-left",
       "sfx": "whoosh",
-      "source": "Ebbinghaus, 1885 \u00b7 relearning savings",
+      "source": "Ebbinghaus, 1885 · relearning savings",
       "props": {
         "points": [
           {
@@ -513,7 +513,7 @@
         "color": "accent",
         "drawFrames": 1,
         "stamp": "REPLICATED",
-        "stampSub": "2015 \u00b7 70 HOURS",
+        "stampSub": "2015 · 70 HOURS",
         "stampX": 560,
         "stampY": 690
       },
@@ -546,7 +546,7 @@
       "line": "The fix isn't more hours. It's spacing.",
       "camera": "dolly-in",
       "sfx": "whoosh",
-      "source": "Cepeda et al., 2006 \u00b7 same study time",
+      "source": "Cepeda et al., 2006 · same study time",
       "focus": [
         540,
         900
@@ -890,7 +890,7 @@
       "props": {
         "value": 4,
         "from": 1,
-        "suffix": "\u00d7",
+        "suffix": "×",
         "color": "accent",
         "ringColor": "accent",
         "fraction": 1,
@@ -900,7 +900,7 @@
           {
             "text": "14.2 READS",
             "sub": "VS 3.4 FOR TESTERS",
-            "angle": 35
+            "angle": 90
           }
         ]
       },
@@ -1046,7 +1046,7 @@
       "word_index": 86,
       "line": "Skip that, and a day later...",
       "camera": "dolly-out",
-      "source": "Ebbinghaus, 1885 \u00b7 relearning savings",
+      "source": "Ebbinghaus, 1885 · relearning savings",
       "props": {
         "value": 66,
         "suffix": "%",
