@@ -71,7 +71,7 @@ function periodEnd(sub: Stripe.Subscription): string | null {
  * the trial while trialing, else the end of the period), how much, and whether it is set to cancel instead. Null when
  * the subscription can't be read.
  */
-export async function nextCharge(subscriptionId: string): Promise<{ at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean; started: string | null; canceledAt: string | null } | null> {
+export async function nextCharge(subscriptionId: string): Promise<{ at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean; started: string | null; canceledAt: string | null; why: string | null } | null> {
   try {
     const sub = await getStripe().subscriptions.retrieve(subscriptionId);
     const trial = sub.status === "trialing";
@@ -80,11 +80,24 @@ export async function nextCharge(subscriptionId: string): Promise<{ at: string |
     return { at, cents: cents || null, currency: sub.currency ?? "usd", cancels: Boolean(sub.cancel_at_period_end || sub.cancel_at), trial,
       // When they signed up and when they pressed cancel, so the owner panel can say how soon they cancelled.
       started: sub.start_date ? new Date(sub.start_date * 1000).toISOString() : null,
-      canceledAt: sub.canceled_at ? new Date(sub.canceled_at * 1000).toISOString() : null };
+      canceledAt: sub.canceled_at ? new Date(sub.canceled_at * 1000).toISOString() : null,
+      // What they picked (and typed) when Stripe asked why they were cancelling.
+      why: [CANCEL_WHY[sub.cancellation_details?.feedback ?? ""], sub.cancellation_details?.comment?.trim() ? `"${sub.cancellation_details.comment.trim().slice(0, 300)}"` : ""].filter(Boolean).join(": ") || null };
   } catch {
     return null;
   }
 }
+
+const CANCEL_WHY: Record<string, string> = {
+  too_expensive: "Too expensive",
+  unused: "Not using it enough",
+  low_quality: "Quality wasn't good enough",
+  missing_features: "Missing features",
+  too_complex: "Too complicated",
+  switched_service: "Switched to something else",
+  customer_service: "Customer service",
+  other: "Other",
+};
 
 function periodStart(sub: Stripe.Subscription): string | null {
   const starts = sub.items.data.map((i) => i.current_period_start).filter(Boolean);
@@ -437,7 +450,16 @@ export async function invoicePaid(inv: Stripe.Invoice) {
  * Made once and found again by its metadata; refreshed when the plans or prices change (PLAN_SWITCH_VERSION).
  */
 const PLAN_SWITCH = "unspool_plan_switch";
-const PLAN_SWITCH_VERSION = "1";
+
+/**
+ * Cancelling in either portal asks why (owner's call, Dec 13 2026): Stripe shows these choices plus an optional comment,
+ * and saves the answer on the subscription (cancellation_details), which the owner panel shows.
+ */
+const CANCEL_REASON = {
+  enabled: true,
+  options: ["too_expensive", "unused", "low_quality", "missing_features", "too_complex", "switched_service", "customer_service", "other"] as ("too_expensive" | "unused" | "low_quality" | "missing_features" | "too_complex" | "switched_service" | "customer_service" | "other")[],
+};
+const PLAN_SWITCH_VERSION = "2";
 let planSwitch: Promise<string> | null = null;
 export function planSwitchConfiguration(origin: string): Promise<string> {
   planSwitch ??= (async () => {
@@ -464,7 +486,7 @@ export function planSwitchConfiguration(origin: string): Promise<string> {
           // (No "restrictions": Stripe rejects that field on this account's API version. Someone with a failed payment
           // isn't sent here anyway: they're free until it's paid, and checkout sends them to fix their card.)
         },
-        subscription_cancel: { enabled: true, mode: "at_period_end" as const, proration_behavior: "none" as const },
+        subscription_cancel: { enabled: true, mode: "at_period_end" as const, proration_behavior: "none" as const, cancellation_reason: CANCEL_REASON },
         payment_method_update: { enabled: true },
         invoice_history: { enabled: true },
       },
@@ -542,7 +564,7 @@ export async function revokePayment(charge: Stripe.Charge, why: "refund" | "disp
  * dashboard's default setup, which can be changed by anyone with dashboard access and allowed whatever it allowed.
  */
 const MANAGE = "unspool_manage";
-const MANAGE_VERSION = "1";
+const MANAGE_VERSION = "2";
 let manage: Promise<string> | null = null;
 export function manageConfiguration(origin: string): Promise<string> {
   manage ??= (async () => {
@@ -552,7 +574,7 @@ export function manageConfiguration(origin: string): Promise<string> {
       business_profile: { privacy_policy_url: `${origin}/privacy`, terms_of_service_url: `${origin}/terms` },
       features: {
         subscription_update: { enabled: false },
-        subscription_cancel: { enabled: true, mode: "at_period_end" as const, proration_behavior: "none" as const },
+        subscription_cancel: { enabled: true, mode: "at_period_end" as const, proration_behavior: "none" as const, cancellation_reason: CANCEL_REASON },
         payment_method_update: { enabled: true },
         invoice_history: { enabled: true },
         customer_update: { enabled: true, allowed_updates: ["email" as const, "address" as const, "tax_id" as const] },

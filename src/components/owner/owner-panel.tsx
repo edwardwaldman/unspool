@@ -70,7 +70,7 @@ const TIERS = ["free", "plus", "pro", "ultra"] as const;
 const card = "rounded-[20px] border border-line bg-surface p-5";
 type PaywallCount = { asks: number; people: number; tapped: number };
 /** A subscriber's next payment, read live from Stripe (api/owner): when, how much, and whether it cancels instead. */
-type NextCharge = { at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean; started?: string | null; canceledAt?: string | null };
+type NextCharge = { at: string | null; cents: number | null; currency: string; cancels: boolean; trial: boolean; started?: string | null; canceledAt?: string | null; why?: string | null };
 
 /** How long after signing up someone pressed cancel: "12 min", "3h 5m", "2 days". */
 const cancelledAfter = (n: NextCharge) => {
@@ -2011,6 +2011,9 @@ function PremiumCard({ data }: { data: Data }) {
                     ? `Cancelled${cancelledAfter(p.next) ? ` ${cancelledAfter(p.next)} after signing up (${ago(p.next.canceledAt ?? null)})` : ""}: ends ${ago(p.next.at)}, no more charges`
                     : `${p.next.trial ? "Trial ends, first charge" : "Next payment"} ${money(p.next.cents, p.next.currency)} ${ago(p.next.at)} (${until(p.next.at)})`}
                 </div>
+              )}
+              {p.next?.cancels && (
+                <div className="mt-0.5 text-[12.5px] text-muted">Why: {p.next.why ?? "they skipped the question"}</div>
               )}
             </li>
           ))}

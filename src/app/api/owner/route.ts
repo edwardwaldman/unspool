@@ -164,7 +164,7 @@ export async function GET(req: Request) {
             status: p.subscription_status as string,
             since: (p.updated_at as string | null) ?? null,
             renews: (p.current_period_end as string | null) ?? null,
-            next: next ?? { at: (p.current_period_end as string | null) ?? null, cents: null, currency: "usd", cancels: false, trial: p.subscription_status === "trialing", started: null, canceledAt: null },
+            next: next ?? { at: (p.current_period_end as string | null) ?? null, cents: null, currency: "usd", cancels: false, trial: p.subscription_status === "trialing", started: null, canceledAt: null, why: null },
           };
         }),
     )
