@@ -1,27 +1,31 @@
 # QA report: how-to-study-better
 
-**Result: PASS (visual review pending)** (round 2; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T02:10Z
+**Result: FAIL** (round 2; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T02:28Z
+
+Failing:
+- hook payload word by 1.2 s: "low" at 1.25 s
 
 ## 1. File
 | Result | Check | Detail |
 |---|---|---|
-| PASS | 1080x1920, 30 fps, H.264 yuv420p + AAC | 1080x1920, 30.000 fps, h264 yuv420p, audio aac 48000 Hz 2ch, 36.73 s |
+| PASS | 1080x1920, 30 fps, H.264 yuv420p + AAC | 1080x1920, 30.000 fps, h264 yuv420p, audio aac 48000 Hz 2ch, 26.67 s |
 
 ## 2. Timing and layout (shots.json vs words.json and the style file)
 | Result | Check | Detail |
 |---|---|---|
 | PASS | word match | every shot/beat word equals words[word_index] |
 | PASS | beat on its word (+/-2 frames) | max offset 0 frame(s) |
-| PASS | no static frame > 3 s | longest stage gap 1.47 s (from 22.90 s) |
-| PASS | new beat every 1.5 s | no gap over 1.5 s (mascot cues included; stage alone: longest 1.47 s) |
+| PASS | no static frame > 3 s | longest stage gap 1.87 s (from 14.40 s) |
+| PASS | new beat every 1.5 s | no gap over 1.5 s (mascot cues included; stage alone: longest 1.87 s) |
+| WARN | beats >= 0.25 s apart | 1.27/1.47 s; 19.97/20.17 s |
 | PASS | visual change before 0.5 s | at 0.27 s |
 | PASS | voice starts by 0.2 s | first word at 0.00 s |
 | PASS | first line 8 words or fewer | 5 words: "Highlighting is rated low utility." |
-| PASS | hook payload word by 1.2 s | "low" at 1.11 s |
-| PASS | ends 0.2 s after the last word | video 1102 frames, last word ends 36.52 s -> expected 1102 |
-| PASS | length 30-60 s | 36.73 s |
-| WARN | sfx no denser than 1 per 1.5 s | 12 sfx requested, 5 closer than 1.5 s (the mixer drops those); ~1 per 3.1 s |
-| PASS | layout: mascot poses exist | 13 cue(s); poses: count-2, point, point-up, thumbs-up, shrug, facepalm, stop |
+| FAIL | hook payload word by 1.2 s | "low" at 1.25 s |
+| PASS | ends 0.2 s after the last word | video 800 frames, last word ends 26.43 s -> expected 800 |
+| PASS | length 25-60 s | 26.67 s |
+| WARN | sfx no denser than 1 per 1.5 s | 13 sfx requested, 8 closer than 1.5 s (the mixer drops those); ~1 per 2.1 s |
+| PASS | layout: mascot poses exist | 12 cue(s); poses: count-2, point, thumbs-up, shrug, point-up, stop |
 | PASS | layout: mascot cues >= 0.25 s apart | ok |
 | PASS | layout: mascot clear of captions | caption band and mascot never meet |
 | PASS | layout: mascot clear of the right IG column | mascot stays left of x 940 |
@@ -33,72 +37,66 @@
 ## 3. Audio
 | Result | Check | Detail |
 |---|---|---|
-| PASS | music 18-22 dB under voice | voice -25.4 LUFS, music stem -45.4 LUFS -> 20.0 dB under (source: generated (pipeline/stages/synth.mjs)) |
+| PASS | music 18-22 dB under voice | voice -24.9 LUFS, music stem -44.89 LUFS -> 20.0 dB under (source: generated (pipeline/stages/synth.mjs)) |
 | PASS | extra duck on key lines | 1 key-line span(s), -4 dB plus sidechain ducking under the voice |
-| PASS | sfx placed | 8 sfx: pop@0s, pop@2.7s, whoosh@5.5s, pop@12.967s, pop@19.9s, whoosh@27.167s, whoosh@32.733s, click@34.467s |
-| PASS | final loudness about -14 LUFS | -15.23 LUFS integrated, true peak -0.83 dBTP |
-| WARN | true peak below -1 dBTP | -0.83 dBTP |
+| PASS | sfx placed | 8 sfx: pop@0s, pop@2.667s, pop@4.6s, pop@8.3s, pop@14.4s, whoosh@17.367s, whoosh@21.6s, click@23.867s |
+| PASS | final loudness about -14 LUFS | -15 LUFS integrated, true peak -2.64 dBTP |
+| PASS | true peak below -1 dBTP | -2.64 dBTP |
 
-## 4. Stills (51 in frames/, contact sheets with red safe-zone lines in frames/contact-sheet-*.png)
+## 4. Stills (45 in frames/, contact sheets with red safe-zone lines in frames/contact-sheet-*.png)
 
 Visual review: PENDING - no visual review yet (run with --vision, or write visual-review.md)
 
 | Still | Time | Pixel check | Visual review |
 |---|---|---|---|
-| 00_t0.00_start.png | 0.00 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6681, bottom 13516, edge 4594, ig 41573); text checked by eye | - |
-| 01_t0.17_shot-s1-desk.png | 0.17 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6667, bottom 13526, edge 4591, ig 41608); text checked by eye | - |
-| 02_t0.43_beat-s1.1-ringhl.png | 0.43 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6782, bottom 13550, edge 4674, ig 41656); text checked by eye | - |
-| 03_t0.50_0.5s.png | 0.50 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6774, bottom 13533, edge 4738, ig 41674); text checked by eye | - |
-| 04_t1.00_1.0s.png | 1.00 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6783, bottom 13458, edge 4520, ig 37826); text checked by eye | - |
-| 05_t1.27_beat-s1.2-stampst1.png | 1.27 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 11303, bottom 23170, edge 8761, ig 40285); text checked by eye | - |
-| 06_t1.63_beat-s1.3-lifthl.png | 1.63 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 5519, bottom 3391, edge 5942, ig 27001); text checked by eye | - |
-| 07_t2.87_beat-s1.5-stampst2.png | 2.87 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 5483, bottom 0, edge 6254, ig 26368); text checked by eye | - |
-| 08_t3.87_beat-s1.6-focusnote.png | 3.87 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 10200, bottom 63509, edge 179, ig 29); text checked by eye | - |
-| 09_t4.37_beat-s1.8-circlenote3.png | 4.37 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 1441, bottom 59323, edge 189, ig 0); text checked by eye | - |
-| 10_t5.67_shot-s2-sketch.png | 5.67 s | PASS | - |
-| 11_t6.17_mascot-m0-count2.png | 6.17 s | PASS | - |
-| 12_t6.70_beat-s2.1-pick0.png | 6.70 s | PASS | - |
-| 13_t7.67_beat-s2.2-ring00.png | 7.67 s | PASS | - |
-| 14_t8.30_beat-s2.3-ring01.png | 8.30 s | PASS | - |
-| 15_t9.20_beat-s2.4-header00.png | 9.20 s | PASS | - |
-| 16_t9.97_beat-s2.6-close1.png | 9.97 s | PASS | - |
-| 17_t10.83_beat-s2.7-recall1.png | 10.83 s | PASS | - |
-| 18_t11.63_beat-s2.8-header11.png | 11.63 s | PASS | - |
-| 19_t12.40_beat-s2.10-col20.png | 12.40 s | PASS | - |
-| 20_t13.13_beat-s2.11-bar20.png | 13.13 s | PASS | - |
-| 21_t14.37_beat-s2.12-col21.png | 14.37 s | PASS | - |
-| 22_t15.17_beat-s2.13-bar21.png | 15.17 s | PASS | - |
-| 23_t16.60_beat-s2.14-header22.png | 16.60 s | PASS | - |
-| 24_t17.20_beat-s2.16-split3.png | 17.20 s | PASS | - |
-| 25_t18.63_beat-s2.17-cram3.png | 18.63 s | PASS | - |
-| 26_t19.50_beat-s2.18-gap3.png | 19.50 s | PASS | - |
-| 27_t19.80_beat-s2.19-spaced3.png | 19.80 s | PASS | - |
-| 28_t20.07_beat-s2.20-delta3.png | 20.07 s | PASS | - |
-| 29_t21.17_beat-s2.21-hide0.png | 21.17 s | PASS | - |
-| 30_t22.07_beat-s2.26-fill40.png | 22.07 s | PASS | - |
-| 31_t23.07_beat-s2.27-caption4.png | 23.07 s | PASS | - |
-| 32_t24.53_beat-s2.28-fill41.png | 24.53 s | PASS | - |
-| 33_t25.47_beat-s2.29-ring41.png | 25.47 s | PASS | - |
-| 34_t26.60_beat-s2.30-header41.png | 26.60 s | PASS | - |
-| 35_t27.33_beat-s2.32-values275815minuteslater.png | 27.33 s | PASS | - |
-| 36_t28.63_beat-s2.33-win21.png | 28.63 s | PASS | - |
-| 37_t29.27_mascot-m10-shrug.png | 29.27 s | PASS | - |
-| 38_t29.97_beat-s2.34-note21feelslikeitworks.png | 29.97 s | PASS | - |
-| 39_t31.30_beat-s2.35-values256421weeklater.png | 31.30 s | PASS | - |
-| 40_t31.57_beat-s2.36-win20.png | 31.57 s | PASS | - |
-| 41_t32.20_beat-s2.37-strike21.png | 32.20 s | PASS | - |
-| 42_t32.90_shot-s3-desk.png | 32.90 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 33819, bottom 0, edge 0, ig 0); text checked by eye | - |
-| 43_t33.33_beat-s3.0-uiphone1.png | 33.33 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 27342, bottom 0, edge 0, ig 0); text checked by eye | - |
-| 44_t33.83_beat-s3.1-cam10001900125.png | 33.83 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 19806, bottom 0, edge 0, ig 0); text checked by eye | - |
-| 45_t34.27_beat-s3.2-uiphone2.png | 34.27 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 17257, bottom 0, edge 0, ig 0); text checked by eye | - |
-| 46_t34.63_beat-s3.3-uiphone3.png | 34.63 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 17303, bottom 0, edge 0, ig 0); text checked by eye | - |
-| 47_t35.03_beat-s3.4-focushl.png | 35.03 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 15650, bottom 0, edge 4270, ig 18819); text checked by eye | - |
-| 48_t35.67_beat-s3.6-lowerhl.png | 35.67 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6704, bottom 13540, edge 4568, ig 41652); text checked by eye | - |
-| 49_t36.10_beat-s3.7-ringhl.png | 36.10 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6706, bottom 13582, edge 4566, ig 41636); text checked by eye | - |
-| 50_t36.70_last.png | 36.70 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6704, bottom 13615, edge 4580, ig 41654); text checked by eye | - |
+| 00_t0.00_start.png | 0.00 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2367, bottom 14081, edge 4637, ig 38293); text checked by eye | - |
+| 01_t0.17_shot-s1-desk.png | 0.17 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2368, bottom 14068, edge 4611, ig 38324); text checked by eye | - |
+| 02_t0.43_beat-s1.1-ringhl.png | 0.43 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2379, bottom 14034, edge 4708, ig 38335); text checked by eye | - |
+| 03_t0.50_0.5s.png | 0.50 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2379, bottom 14032, edge 4754, ig 38329); text checked by eye | - |
+| 04_t1.00_1.0s.png | 1.00 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2423, bottom 14012, edge 4577, ig 34511); text checked by eye | - |
+| 05_t1.43_beat-s1.2-stampst1.png | 1.43 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 5118, bottom 56761, edge 6309, ig 33815); text checked by eye | - |
+| 06_t1.63_beat-s1.3-lifthl.png | 1.63 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 18555, bottom 78417, edge 275, ig 1819); text checked by eye | - |
+| 07_t2.53_beat-s1.6-circlenote4.png | 2.53 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 8786, bottom 61485, edge 193, ig 0); text checked by eye | - |
+| 08_t2.83_beat-s1.7-circlenote5.png | 2.83 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 8794, bottom 61480, edge 194, ig 0); text checked by eye | - |
+| 09_t3.70_shot-s2-sketch.png | 3.70 s | PASS | - |
+| 10_t4.17_mascot-m0-count2.png | 4.17 s | PASS | - |
+| 11_t4.77_beat-s2.1-pick0.png | 4.77 s | PASS | - |
+| 12_t5.57_beat-s2.2-ring00.png | 5.57 s | PASS | - |
+| 13_t6.00_beat-s2.3-ring01.png | 6.00 s | PASS | - |
+| 14_t6.77_beat-s2.4-header00.png | 6.77 s | PASS | - |
+| 15_t7.00_mascot-m2-point.png | 7.00 s | PASS | - |
+| 16_t7.70_beat-s2.6-col10.png | 7.70 s | PASS | - |
+| 17_t8.47_beat-s2.7-bar10.png | 8.47 s | PASS | - |
+| 18_t9.77_beat-s2.8-col11.png | 9.77 s | PASS | - |
+| 19_t10.53_beat-s2.9-bar11.png | 10.53 s | PASS | - |
+| 20_t11.80_beat-s2.10-header11.png | 11.80 s | PASS | - |
+| 21_t12.40_beat-s2.12-split2.png | 12.40 s | PASS | - |
+| 22_t12.97_beat-s2.13-cram2.png | 12.97 s | PASS | - |
+| 23_t14.00_beat-s2.14-gap2.png | 14.00 s | PASS | - |
+| 24_t14.30_beat-s2.15-spaced2.png | 14.30 s | PASS | - |
+| 25_t14.57_beat-s2.16-delta2.png | 14.57 s | PASS | - |
+| 26_t15.77_mascot-m7-pointup.png | 15.77 s | PASS | - |
+| 27_t16.43_beat-s2.17-header22.png | 16.43 s | PASS | - |
+| 28_t16.90_mascot-m8-stop.png | 16.90 s | PASS | - |
+| 29_t17.53_beat-s2.19-values175815minuteslater.png | 17.53 s | PASS | - |
+| 30_t18.97_mascot-m9-shrug.png | 18.97 s | PASS | - |
+| 31_t19.37_beat-s2.20-win11.png | 19.37 s | PASS | - |
+| 32_t20.13_beat-s2.21-values156421weeklater.png | 20.13 s | PASS | - |
+| 33_t20.33_beat-s2.22-win10.png | 20.33 s | PASS | - |
+| 34_t21.03_beat-s2.23-strike11.png | 21.03 s | PASS | - |
+| 35_t21.77_shot-s3-desk.png | 21.77 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 36441, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 36_t22.33_beat-s3.0-uiphone1.png | 22.33 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 29863, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 37_t22.73_beat-s3.1-cam10001900125.png | 22.73 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 21728, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 38_t23.20_beat-s3.2-uiphone2.png | 23.20 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 19263, bottom 0, edge 0, ig 194); text checked by eye | - |
+| 39_t24.03_beat-s3.3-uiphone3.png | 24.03 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 19437, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 40_t24.43_beat-s3.4-uiphone4.png | 24.43 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 19431, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 41_t24.87_beat-s3.5-focushl.png | 24.87 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 19698, bottom 0, edge 4391, ig 19310); text checked by eye | - |
+| 42_t25.53_beat-s3.7-lowerhl.png | 25.53 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2269, bottom 14070, edge 4628, ig 41862); text checked by eye | - |
+| 43_t25.83_beat-s3.8-ringhl.png | 25.83 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2270, bottom 14064, edge 4633, ig 41857); text checked by eye | - |
+| 44_t26.63_last.png | 26.63 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 2349, bottom 14096, edge 4639, ig 41851); text checked by eye | - |
 
 ## 5. Rounds
 | Round | Result | Failing | Fixed before this round |
 |---|---|---|---|
 | 1 | FAIL | pixel check FAIL on a still | - |
-| 2 | PASS (visual review pending) | - | - |
+| 2 | FAIL | hook payload word by 1.2 s: "low" at 1.25 s | Owner feedback on the draft: shorter cut (26.7 s, one new take), CTA now notes -> reel -> quiz on the phone, caption scrim over the textbook, bigger ratings labels, bigger and brighter header strip with a chalk rule, phone quiz/reel screens follow real app patterns |
