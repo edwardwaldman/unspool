@@ -1,0 +1,1275 @@
+{
+ "style": "rules/style-anatomy-desk.json",
+ "hook_payload_index": 2,
+ "worlds": {
+  "desk": {
+   "w": 1800,
+   "h": 2800,
+   "cy": 1000,
+   "lamp": [
+    250,
+    -450
+   ],
+   "objects": [
+    {
+     "id": "book",
+     "kind": "book",
+     "u": 0,
+     "v": 40,
+     "rot": -3,
+     "w": 1120,
+     "h": 760,
+     "text": {
+      "runL": "Unit 6",
+      "runR": "Reflexes",
+      "heading": "Why we yawn",
+      "page": [
+       112,
+       113
+      ],
+      "left": [
+       "A yawn is not just a deep breath. It is a",
+       "fixed sequence that runs the same way",
+       "each time once it starts: a slow, wide",
+       "opening of the jaw while breathing in,",
+       "a peak where the muscles of the face",
+       "and throat stretch hardest, then a",
+       "quicker breath out as the jaw closes.",
+       "",
+       "The throat opens far wider than in a",
+       "normal breath, and the eyes often shut",
+       "at the peak."
+      ],
+      "right": [
+       "Yawns are contagious. Watching, hearing",
+       "or even reading about yawning is enough",
+       "to set off a yawn in many people.",
+       "",
+       "One idea is that a yawn helps cool the",
+       "brain. The deep breath and the jaw",
+       "stretch move warmer blood out of the",
+       "skull and bring cooler blood in.",
+       "",
+       "In one study, people holding a cold",
+       "pack to the forehead caught fewer",
+       "yawns than people with a warm pack."
+      ]
+     }
+    },
+    {
+     "id": "cards",
+     "kind": "cards",
+     "u": -560,
+     "v": 720,
+     "rot": 16,
+     "w": 400,
+     "h": 240,
+     "text": "Why do we yawn?"
+    },
+    {
+     "id": "phone",
+     "kind": "phone",
+     "u": 360,
+     "v": 650,
+     "rot": -9,
+     "w": 380,
+     "h": 740,
+     "app": "Unspool",
+     "subtitle": "Unit 6 \u00b7 Why we yawn",
+     "notes": [
+      "Yawn = 5 moves, 1 order",
+      "Throat widens up to 4x",
+      "Theory: brain cooling"
+     ],
+     "reel": {
+      "label": "REEL \u00b7 0:34",
+      "caption": "How do we yawn?"
+     },
+     "quizLabel": "QUIZ \u00b7 1 OF 5",
+     "quiz": {
+      "lines": [
+       "What did a cold pack",
+       "on the forehead do?"
+      ],
+      "options": [
+       "More yawns",
+       "No change",
+       "Fewer yawns"
+      ],
+      "correct": 2
+     },
+     "quizWhy": "Why: 41% fell to 9%"
+    },
+    {
+     "id": "mug",
+     "kind": "mug",
+     "u": -420,
+     "v": -560,
+     "r": 90
+    },
+    {
+     "id": "lamp",
+     "kind": "lamp",
+     "u": 700,
+     "v": -800
+    }
+   ]
+  }
+ },
+ "caption_icons": {
+  "19": "lungs",
+  "53": "brain",
+  "80": "quiz"
+ },
+ "caption_keys": [
+  2,
+  8,
+  15,
+  23,
+  27,
+  32,
+  38,
+  46,
+  54,
+  70,
+  72,
+  73,
+  84
+ ],
+ "mascot": [
+  {
+   "word_index": 0,
+   "word": "Most",
+   "pose": "point"
+  },
+  {
+   "word_index": 6,
+   "word": "yawn.",
+   "pose": "yawn",
+   "hold": 1.2
+  },
+  {
+   "word_index": 8,
+   "word": "five",
+   "pose": "count-5"
+  },
+  {
+   "word_index": 13,
+   "word": "One,",
+   "pose": "count-1"
+  },
+  {
+   "word_index": 21,
+   "word": "Two,",
+   "pose": "count-2"
+  },
+  {
+   "word_index": 29,
+   "word": "Three,",
+   "pose": "count-3"
+  },
+  {
+   "word_index": 36,
+   "word": "Four,",
+   "pose": "count-4"
+  },
+  {
+   "word_index": 42,
+   "word": "Five,",
+   "pose": "count-5"
+  },
+  {
+   "word_index": 46,
+   "word": "6",
+   "pose": "thumbs-up"
+  },
+  {
+   "word_index": 49,
+   "word": "Why?",
+   "pose": "shrug"
+  },
+  {
+   "word_index": 53,
+   "word": "brain",
+   "pose": "point-up"
+  },
+  {
+   "word_index": 58,
+   "word": "cooler",
+   "pose": "point"
+  },
+  {
+   "word_index": 61,
+   "word": "Cold",
+   "pose": "point"
+  },
+  {
+   "word_index": 72,
+   "word": "9%.",
+   "pose": "thumbs-up"
+  },
+  {
+   "word_index": 81,
+   "word": "Now",
+   "pose": "point"
+  },
+  {
+   "word_index": 84,
+   "word": "yawn.",
+   "pose": "yawn"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "type": "exploded",
+   "word_index": 0,
+   "preroll": 2,
+   "camera": "punch",
+   "key": true,
+   "line": "Most people yawn just watching a yawn.",
+   "source": "Provine, 1986",
+   "props": {
+    "subject": {
+     "main": {
+      "art": "head-side",
+      "x": 560,
+      "y": 985,
+      "scale": 0.95
+     },
+     "w1": {
+      "art": "head-side",
+      "x": 170,
+      "y": 800,
+      "scale": 0.3,
+      "flip": true
+     },
+     "w2": {
+      "art": "head-side",
+      "x": 170,
+      "y": 1150,
+      "scale": 0.3,
+      "flip": true
+     }
+    },
+    "params": {
+     "main.jaw": 0.5,
+     "main.eyes": 0.6,
+     "main.brow": 0.5
+    },
+    "parts": [
+     {
+      "layer": "whole",
+      "subject": "main",
+      "z": 10
+     },
+     {
+      "layer": "whole",
+      "subject": "w1",
+      "z": 5
+     },
+     {
+      "layer": "whole",
+      "subject": "w2",
+      "z": 6
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "type": "rings",
+     "points": [
+      "@w1.eye",
+      "@w2.eye"
+     ],
+     "r": 34
+    },
+    {
+     "type": "spec",
+     "value": "55%",
+     "unit": "",
+     "sub": "> yawned watching yawns",
+     "count": false,
+     "x": 560,
+     "y": 505
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 0,
+     "word": "Most",
+     "action": "set:main.jaw:1:26"
+    },
+    {
+     "word_index": 0,
+     "word": "Most",
+     "action": "set:main.eyes:1:20"
+    },
+    {
+     "word_index": 1,
+     "word": "people",
+     "action": "show:0",
+     "sfx": "pop"
+    },
+    {
+     "word_index": 2,
+     "word": "yawn",
+     "action": "show:1"
+    },
+    {
+     "word_index": 2,
+     "word": "yawn",
+     "action": "set:main.brow:1:16"
+    },
+    {
+     "word_index": 4,
+     "word": "watching",
+     "action": "set:w1.jaw:1:24"
+    },
+    {
+     "word_index": 4,
+     "word": "watching",
+     "action": "set:w1.eyes:1:20"
+    },
+    {
+     "word_index": 6,
+     "word": "yawn.",
+     "action": "set:w2.jaw:1:24"
+    },
+    {
+     "word_index": 6,
+     "word": "yawn.",
+     "action": "set:w2.eyes:1:20"
+    },
+    {
+     "word_index": 6,
+     "word": "yawn.",
+     "action": "set:main.jaw:0.1:20",
+     "after": 0.0
+    },
+    {
+     "word_index": 6,
+     "word": "yawn.",
+     "action": "set:main.eyes:0:16",
+     "after": 0.0
+    },
+    {
+     "word_index": 6,
+     "word": "yawn.",
+     "action": "away:1",
+     "after": 0.05
+    },
+    {
+     "word_index": 6,
+     "word": "yawn.",
+     "action": "away:2",
+     "after": 0.05
+    },
+    {
+     "word_index": 6,
+     "word": "yawn.",
+     "action": "hide:0",
+     "after": 0.05
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "exploded",
+   "word_index": 7,
+   "camera": "none",
+   "line": "It's five moves, in one order.",
+   "source": "Barbizet, 1958",
+   "props": {
+    "subject": {
+     "ext": {
+      "art": "head-side",
+      "x": 560,
+      "y": 985,
+      "scale": 0.95
+     },
+     "sec": {
+      "art": "head-section",
+      "x": 560,
+      "y": 985,
+      "scale": 0.95
+     }
+    },
+    "params": {
+     "ext.jaw": 0.1
+    },
+    "parts": [
+     {
+      "layer": "whole",
+      "subject": "ext",
+      "cover": true,
+      "z": 50
+     },
+     {
+      "layer": "shadow",
+      "subject": "sec",
+      "z": 0
+     },
+     {
+      "layer": "soft",
+      "subject": "sec",
+      "z": 1
+     },
+     {
+      "layer": "airway",
+      "subject": "sec",
+      "z": 2
+     },
+     {
+      "layer": "skull",
+      "subject": "sec",
+      "z": 3
+     },
+     {
+      "layer": "spine",
+      "subject": "sec",
+      "z": 4
+     },
+     {
+      "layer": "brain",
+      "subject": "sec",
+      "z": 5
+     },
+     {
+      "layer": "palate",
+      "subject": "sec",
+      "z": 6
+     },
+     {
+      "layer": "tongue",
+      "subject": "sec",
+      "z": 7
+     },
+     {
+      "layer": "larynx",
+      "subject": "sec",
+      "z": 8
+     },
+     {
+      "layer": "jawGhost",
+      "subject": "sec",
+      "z": 9
+     },
+     {
+      "layer": "earInset",
+      "subject": "sec",
+      "z": 10
+     },
+     {
+      "layer": "pinJaw",
+      "subject": "sec",
+      "label": "Jaw drops",
+      "index": 1,
+      "label_at": [
+       205,
+       1265
+      ],
+      "z": 60
+     },
+     {
+      "layer": "pinThroat",
+      "subject": "sec",
+      "label": "Throat widens",
+      "index": 2,
+      "label_at": [
+       780,
+       1300
+      ],
+      "z": 60
+     },
+     {
+      "layer": "pinTube",
+      "subject": "sec",
+      "label": "Ear tubes click",
+      "index": 3,
+      "label_at": [
+       790,
+       640
+      ],
+      "z": 60
+     },
+     {
+      "layer": "pinStretch",
+      "subject": "sec",
+      "label": "Peak stretch",
+      "index": 4,
+      "label_at": [
+       250,
+       600
+      ],
+      "z": 60
+     },
+     {
+      "layer": "pinBreath",
+      "subject": "sec",
+      "label": "Breath out",
+      "index": 5,
+      "label_at": [
+       760,
+       1420
+      ],
+      "z": 60
+     }
+    ]
+   },
+   "beats": [
+    {
+     "word_index": 7,
+     "word": "It's",
+     "action": "inside",
+     "sfx": "whoosh"
+    },
+    {
+     "word_index": 9,
+     "word": "moves,",
+     "action": "labels"
+    },
+    {
+     "word_index": 12,
+     "word": "order.",
+     "action": "index"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "exploded",
+   "word_index": 13,
+   "camera": "none",
+   "line": "One ... Three, your ear tubes can click open.",
+   "sources": [
+    {
+     "word_index": 13,
+     "source": "Barbizet, 1958"
+    },
+    {
+     "word_index": 29,
+     "source": "Doelman & Rijken, 2022"
+    }
+   ],
+   "props": {
+    "subject": {
+     "sec": {
+      "art": "head-section",
+      "x": 560,
+      "y": 985,
+      "scale": 0.95
+     }
+    },
+    "parts": [
+     {
+      "layer": "shadow",
+      "subject": "sec",
+      "z": 0
+     },
+     {
+      "layer": "soft",
+      "subject": "sec",
+      "z": 1
+     },
+     {
+      "layer": "airway",
+      "subject": "sec",
+      "z": 2
+     },
+     {
+      "layer": "skull",
+      "subject": "sec",
+      "z": 3
+     },
+     {
+      "layer": "spine",
+      "subject": "sec",
+      "z": 4
+     },
+     {
+      "layer": "brain",
+      "subject": "sec",
+      "z": 5
+     },
+     {
+      "layer": "palate",
+      "subject": "sec",
+      "z": 6
+     },
+     {
+      "layer": "tongue",
+      "subject": "sec",
+      "z": 7
+     },
+     {
+      "layer": "larynx",
+      "subject": "sec",
+      "z": 8
+     },
+     {
+      "layer": "jawGhost",
+      "subject": "sec",
+      "z": 9
+     },
+     {
+      "layer": "earInset",
+      "subject": "sec",
+      "z": 10
+     },
+     {
+      "layer": "pinJaw",
+      "subject": "sec",
+      "label": "Jaw drops",
+      "index": 1,
+      "label_at": [
+       230,
+       1290
+      ],
+      "z": 60
+     },
+     {
+      "layer": "pinThroat",
+      "subject": "sec",
+      "label": "Throat widens",
+      "index": 2,
+      "label_at": [
+       770,
+       1330
+      ],
+      "z": 60
+     },
+     {
+      "layer": "pinTube",
+      "subject": "sec",
+      "label": "Ear tubes click",
+      "index": 3,
+      "label_at": [
+       700,
+       600
+      ],
+      "z": 60
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "type": "flow",
+     "points": [
+      "@airOut",
+      "@mouthOpen",
+      "@oral",
+      "@throatTop",
+      "@throatMid",
+      "@larynx",
+      "@tracheaLow"
+     ],
+     "kind": "poor"
+    },
+    {
+     "type": "spec",
+     "value": "4\u00d7",
+     "unit": "wider",
+     "sub": "> throat at the peak, up to",
+     "count": false,
+     "x": 600,
+     "y": 520
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 13,
+     "word": "One,",
+     "action": "label:11"
+    },
+    {
+     "word_index": 13,
+     "word": "One,",
+     "action": "cam:430,1080,1.15"
+    },
+    {
+     "word_index": 15,
+     "word": "jaw",
+     "action": "set:jaw:1:34"
+    },
+    {
+     "word_index": 15,
+     "word": "jaw",
+     "action": "set:jawGhost:1:10"
+    },
+    {
+     "word_index": 19,
+     "word": "breathe",
+     "action": "show:0",
+     "sfx": "whoosh"
+    },
+    {
+     "word_index": 21,
+     "word": "Two,",
+     "action": "label:12"
+    },
+    {
+     "word_index": 21,
+     "word": "Two,",
+     "action": "cam:600,1090,1.3"
+    },
+    {
+     "word_index": 23,
+     "word": "throat",
+     "action": "set:phx:1:36"
+    },
+    {
+     "word_index": 27,
+     "word": "4",
+     "action": "show:1",
+     "sfx": "pop"
+    },
+    {
+     "word_index": 29,
+     "word": "Three,",
+     "action": "label:13"
+    },
+    {
+     "word_index": 29,
+     "word": "Three,",
+     "action": "cam:500,960,1.0"
+    },
+    {
+     "word_index": 29,
+     "word": "Three,",
+     "action": "hide:1"
+    },
+    {
+     "word_index": 31,
+     "word": "ear",
+     "action": "set:inset:1:12"
+    },
+    {
+     "word_index": 34,
+     "word": "click",
+     "action": "set:tube:1:8",
+     "sfx": "click"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "exploded",
+   "word_index": 36,
+   "camera": "dolly-out",
+   "line": "Four, peak stretch. Eyes squeeze shut. Five, breathe out. About 6 seconds, total.",
+   "sources": [
+    {
+     "word_index": 36,
+     "source": "Barbizet, 1958"
+    },
+    {
+     "word_index": 45,
+     "source": "Provine, 1986"
+    }
+   ],
+   "props": {
+    "subject": {
+     "ext": {
+      "art": "head-side",
+      "x": 560,
+      "y": 985,
+      "scale": 0.95
+     }
+    },
+    "params": {
+     "jaw": 1,
+     "brow": 0.6
+    },
+    "parts": [
+     {
+      "layer": "whole",
+      "subject": "ext",
+      "z": 1
+     },
+     {
+      "layer": "pinEye",
+      "subject": "ext",
+      "label": "Peak stretch",
+      "index": 4,
+      "label_at": [
+       300,
+       640
+      ],
+      "z": 5
+     },
+     {
+      "layer": "pinMuscleT",
+      "subject": "ext",
+      "label": "Temporalis",
+      "label_at": [
+       800,
+       620
+      ],
+      "z": 6
+     },
+     {
+      "layer": "pinMuscleM",
+      "subject": "ext",
+      "label": "Masseter",
+      "label_at": [
+       800,
+       1240
+      ],
+      "z": 7
+     },
+     {
+      "layer": "pinJaw",
+      "subject": "ext",
+      "label": "Breath out",
+      "index": 5,
+      "label_at": [
+       250,
+       1330
+      ],
+      "z": 8
+     }
+    ]
+   },
+   "overlays": [
+    {
+     "type": "flow",
+     "points": [
+      "@mouth",
+      "@mouthOut",
+      "@mouthFar"
+     ],
+     "kind": "rich"
+    },
+    {
+     "type": "spec",
+     "value": "6",
+     "unit": "s",
+     "sub": "> one yawn, on average",
+     "x": 560,
+     "y": 505
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 36,
+     "word": "Four,",
+     "action": "label:1"
+    },
+    {
+     "word_index": 38,
+     "word": "stretch.",
+     "action": "set:mus:1:14"
+    },
+    {
+     "word_index": 38,
+     "word": "stretch.",
+     "action": "label:2"
+    },
+    {
+     "word_index": 38,
+     "word": "stretch.",
+     "action": "label:3",
+     "at": 0.6
+    },
+    {
+     "word_index": 40,
+     "word": "squeeze",
+     "action": "set:eyes:1:10"
+    },
+    {
+     "word_index": 40,
+     "word": "squeeze",
+     "action": "set:brow:1:10"
+    },
+    {
+     "word_index": 42,
+     "word": "Five,",
+     "action": "label:4"
+    },
+    {
+     "word_index": 42,
+     "word": "Five,",
+     "action": "unlabel:2"
+    },
+    {
+     "word_index": 42,
+     "word": "Five,",
+     "action": "unlabel:3"
+    },
+    {
+     "word_index": 42,
+     "word": "Five,",
+     "action": "set:mus:0:12"
+    },
+    {
+     "word_index": 43,
+     "word": "breathe",
+     "action": "show:0",
+     "sfx": "whoosh"
+    },
+    {
+     "word_index": 44,
+     "word": "out.",
+     "action": "set:jaw:0:30"
+    },
+    {
+     "word_index": 44,
+     "word": "out.",
+     "action": "set:eyes:0:24"
+    },
+    {
+     "word_index": 44,
+     "word": "out.",
+     "action": "set:brow:0:24"
+    },
+    {
+     "word_index": 46,
+     "word": "6",
+     "action": "show:1",
+     "sfx": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "type": "exploded",
+   "word_index": 49,
+   "camera": "dolly-in",
+   "key": true,
+   "line": "Why? A leading theory: brain cooling. Warm blood out, cooler blood in.",
+   "source": "Gallup & Eldakar, 2013",
+   "props": {
+    "subject": {
+     "sec": {
+      "art": "head-section",
+      "x": 560,
+      "y": 985,
+      "scale": 0.95
+     }
+    },
+    "params": {
+     "jaw": 0
+    },
+    "parts": [
+     {
+      "layer": "shadow",
+      "subject": "sec",
+      "z": 0
+     },
+     {
+      "layer": "soft",
+      "subject": "sec",
+      "z": 1
+     },
+     {
+      "layer": "airway",
+      "subject": "sec",
+      "z": 2
+     },
+     {
+      "layer": "skull",
+      "subject": "sec",
+      "z": 3
+     },
+     {
+      "layer": "spine",
+      "subject": "sec",
+      "z": 4
+     },
+     {
+      "layer": "brain",
+      "subject": "sec",
+      "z": 5
+     },
+     {
+      "layer": "palate",
+      "subject": "sec",
+      "z": 6
+     },
+     {
+      "layer": "tongue",
+      "subject": "sec",
+      "z": 7
+     },
+     {
+      "layer": "larynx",
+      "subject": "sec",
+      "z": 8
+     },
+     {
+      "layer": "jawGhost",
+      "subject": "sec",
+      "z": 9
+     },
+     {
+      "layer": "earInset",
+      "subject": "sec",
+      "z": 10
+     },
+     {
+      "layer": "pinBrain",
+      "subject": "sec",
+      "label": "Brain",
+      "label_at": [
+       300,
+       560
+      ],
+      "z": 60
+     }
+    ],
+    "view": [
+     560,
+     900,
+     1.0
+    ]
+   },
+   "overlays": [
+    {
+     "type": "flow",
+     "points": [
+      "@brainCore",
+      "@brainBack",
+      "@warmBack",
+      "@warmNeck",
+      "@warmLow"
+     ],
+     "kind": "rich"
+    },
+    {
+     "type": "flow",
+     "points": [
+      "@coolNeck",
+      "@coolMid",
+      "@coolUp",
+      "@skullBase",
+      "@brainCore",
+      "@brainFront"
+     ],
+     "kind": "poor"
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 49,
+     "word": "Why?",
+     "action": "set:heat:1:18",
+     "sfx": "whoosh"
+    },
+    {
+     "word_index": 51,
+     "word": "leading",
+     "action": "cam:560,860,1.15"
+    },
+    {
+     "word_index": 53,
+     "word": "brain",
+     "action": "label:11"
+    },
+    {
+     "word_index": 54,
+     "word": "cooling.",
+     "action": "focus:5"
+    },
+    {
+     "word_index": 55,
+     "word": "Warm",
+     "action": "show:0"
+    },
+    {
+     "word_index": 58,
+     "word": "cooler",
+     "action": "show:1"
+    },
+    {
+     "word_index": 58,
+     "word": "cooler",
+     "action": "set:cool:1:40"
+    },
+    {
+     "word_index": 60,
+     "word": "in.",
+     "action": "set:heat:0.15:36"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "type": "bars",
+   "word_index": 61,
+   "camera": "slide-left",
+   "line": "Cold pack on the forehead? Contagious yawns fell from 41% to 9%.",
+   "source": "Gallup & Gallup, 2007",
+   "props": {
+    "title": "YAWNED WHILE WATCHING YAWNS",
+    "bars": [
+     {
+      "label": "Warm or room pack",
+      "value": 41,
+      "color": "gold",
+      "icon": "person"
+     },
+     {
+      "label": "Cold pack",
+      "value": 9,
+      "color": "accent",
+      "icon": "snow"
+     }
+    ],
+    "max": 50,
+    "unit": "%"
+   },
+   "overlays": [
+    {
+     "type": "glyph",
+     "name": "snow",
+     "text": "4 \u00b0C pack",
+     "x": 800,
+     "y": 700
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 62,
+     "word": "pack",
+     "action": "show:0",
+     "sfx": "pop"
+    },
+    {
+     "word_index": 70,
+     "word": "41%",
+     "action": "bar:0"
+    },
+    {
+     "word_index": 72,
+     "word": "9%.",
+     "action": "bar:1",
+     "sfx": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "type": "desk",
+   "word_index": 73,
+   "camera": "punch",
+   "sfx": "whoosh",
+   "line": "Unspool turns your notes into reels, then quizzes.",
+   "props": {
+    "world": "desk",
+    "view": [
+     1000,
+     1960,
+     1.1
+    ],
+    "focus": "phone"
+   },
+   "beats": [
+    {
+     "word_index": 74,
+     "word": "turns",
+     "action": "ui:phone:1",
+     "sfx": "click"
+    },
+    {
+     "word_index": 76,
+     "word": "notes",
+     "action": "cam:1000,1900,1.25"
+    },
+    {
+     "word_index": 78,
+     "word": "reels,",
+     "action": "ui:phone:2",
+     "sfx": "whoosh"
+    },
+    {
+     "word_index": 80,
+     "word": "quizzes.",
+     "action": "ui:phone:3"
+    },
+    {
+     "word_index": 80,
+     "word": "quizzes.",
+     "action": "ui:phone:4",
+     "after": 0.45,
+     "sfx": "click"
+    },
+    {
+     "word_index": 80,
+     "word": "quizzes.",
+     "action": "cam:1000,1940,1.34",
+     "after": 1.0
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "type": "exploded",
+   "word_index": 81,
+   "camera": "punch",
+   "line": "Now watch Spool yawn.",
+   "props": {
+    "subject": {
+     "main": {
+      "art": "head-side",
+      "x": 560,
+      "y": 985,
+      "scale": 0.95
+     },
+     "w1": {
+      "art": "head-side",
+      "x": 170,
+      "y": 800,
+      "scale": 0.3,
+      "flip": true
+     },
+     "w2": {
+      "art": "head-side",
+      "x": 170,
+      "y": 1150,
+      "scale": 0.3,
+      "flip": true
+     }
+    },
+    "params": {
+     "main.jaw": 0,
+     "main.eyes": 0
+    },
+    "parts": [
+     {
+      "layer": "whole",
+      "subject": "main",
+      "z": 10
+     },
+     {
+      "layer": "whole",
+      "subject": "w1",
+      "z": 5
+     },
+     {
+      "layer": "whole",
+      "subject": "w2",
+      "z": 6
+     }
+    ]
+   },
+   "beats": [
+    {
+     "word_index": 82,
+     "word": "watch",
+     "action": "set:main.jaw:0.55:30"
+    },
+    {
+     "word_index": 82,
+     "word": "watch",
+     "action": "set:main.eyes:0.6:30"
+    },
+    {
+     "word_index": 84,
+     "word": "yawn.",
+     "action": "set:main.brow:0.5:12"
+    }
+   ]
+  }
+ ]
+}

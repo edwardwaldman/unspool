@@ -1,0 +1,13 @@
+{
+  "extends": "style-default.json",
+  "name": "anatomy-with-desk-cta",
+  "description": "The painted-anatomy explainer look (style-default: navy, build captions with grey past words, Spool in the corner), plus the desk block from style-desk-sketch.json so the brand shot can be the real desk with the phone showing notes -> reel -> quiz (owner 2026-12-13). Spool hides on the desk. First used by output/how-do-people-yawn.",
+  "desk": {
+    "wood": {"dark": "#3B1E0E", "mid": "#6E3A1A", "light": "#9A5A2C", "grain": 0.55},
+    "lamp": {"x": 230, "y": 260, "color": "#FFD9A0", "strength": 0.55},
+    "dof": {"maxBlur": 11, "band": 380},
+    "tilt": 34,
+    "perspective": 1500
+  },
+  "mascot": {"hideIn": ["desk"]}
+}

@@ -50,7 +50,7 @@ const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op
       glow > 0.02 ? `drop-shadow(0 0 ${(16 * glow).toFixed(1)}px ${style.colors.accent})` : ""].filter(Boolean).join(" ");
     if (op <= 0.003 || !S) return null;
     return (
-      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc * (p.scale ?? 1)})`} opacity={Math.min(1, op)} style={{ filter: filt || undefined }}>
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc * (p.scale ?? 1) * (p.flip ? -1 : 1)} ${sc * (p.scale ?? 1)})`} opacity={Math.min(1, op)} style={{ filter: filt || undefined }}>
         <SubjectLayer subject={S} layer={p.layer} id={id} open={open} t={f} q={q} />
       </g>
     );
