@@ -2,6 +2,7 @@ import React from "react";
 import { Easing } from "remotion";
 import { prog, easeOut, actions, color } from "./anim";
 import { Icon } from "./Icon";
+import { viewAt, mapPt, View } from "./view";
 
 // Annotation layer shared by every scene: label pills (with optional running index), spec callouts, right/wrong
 // verdict circles and ring markers. Coordinates are canvas pixels in the shot's own space (they move with the camera).
@@ -178,21 +179,114 @@ export const Rings: React.FC<{ f: number; at: number; points: [number, number][]
   );
 };
 
-// Shot-level overlays: shot.overlays = [{type: "pill"|"spec"|"verdict"|"rings", ...}]. Beat actions `show:<k>` and
-// `hide:<k>` reveal / remove overlay k; an overlay with no show beat is there from the shot start.
+// Flow: blood (or anything) moving along a polyline. The path draws on from its first point, then dots stream along
+// it with a soft glow and an arrowhead at the front. kind "poor" = oxygen-poor blue, "rich" = oxygen-rich red-gold
+// (style.flow). Points are canvas pixels in the shot's space (already through the in-shot camera).
+const along = (pts: [number, number][]) => {
+  const seg: number[] = [0];
+  for (let i = 1; i < pts.length; i++) seg.push(seg[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const L = seg[seg.length - 1] || 1;
+  const at = (s: number): [number, number, number] => {
+    const t = Math.min(Math.max(s, 0), L);
+    let i = 1;
+    while (i < seg.length - 1 && seg[i] < t) i++;
+    const a = pts[i - 1], b = pts[i], k = (t - seg[i - 1]) / Math.max(1e-6, seg[i] - seg[i - 1]);
+    return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])];
+  };
+  return { L, at };
+};
+
+export const Flow: React.FC<{ f: number; at: number; points: [number, number][]; style: any; kind?: string; hideAt?: number; dots?: number; speed?: number; z?: number }> = ({
+  f, at, points, style, kind = "poor", hideAt = 1e9, dots, speed, z = 1,
+}) => {
+  if (f < at || points.length < 2) return null;
+  const fl = style.flow || {};
+  const out = prog(f, hideAt, 8, easeOut);
+  if (out >= 1) return null;
+  const { L, at: pos } = along(points);
+  const shown = L * prog(f, at, fl.drawFrames ?? 16, easeOut);
+  const cols: string[] = kind === "rich" ? fl.rich || ["#FF6B5B", "#F5B83D"] : [fl.poor || "#5B8CFF"];
+  const main = cols[0];
+  const n = dots ?? Math.max(3, Math.round(L / (fl.spacing ?? 64)));
+  const v = (speed ?? fl.speed ?? 7) * z;
+  const W = (fl.width ?? 8) * Math.min(1.4, z);
+  // revealed part of the path, as a polyline
+  const vis: [number, number][] = [points[0]];
+  { let acc = 0; for (let i = 1; i < points.length; i++) { const d = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]); if (acc + d <= shown) { vis.push(points[i]); acc += d; } else { const q = pos(shown); vis.push([q[0], q[1]]); break; } } }
+  const head = pos(shown);
+  const dPath = vis.map((p, i) => `${i ? "L" : "M"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const A = 16 * Math.min(1.4, z);
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: 1 - out }}>
+      <defs><filter id="flowglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" /></filter></defs>
+      <path d={dPath} fill="none" stroke="#040A1E" strokeOpacity={0.55} strokeWidth={W * 2.6} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={dPath} fill="none" stroke={main} strokeOpacity={0.3} strokeWidth={W * 1.6} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={dPath} fill="none" stroke={main} strokeOpacity={0.55} strokeWidth={W * 0.5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${W * 1.2} ${W * 1.6}`} strokeDashoffset={-(f - at) * v} />
+      {Array.from({ length: n }).map((_, k) => {
+        const s = (((f - at) * v + (k * L) / n) % L + L) % L;
+        if (s > shown) return null;
+        const [x, y] = pos(s);
+        const c = cols[k % cols.length];
+        const fade = Math.min(1, s / 30, (L - s) / 30);
+        return (
+          <g key={k} opacity={fade}>
+            <circle cx={x} cy={y} r={W * 1.5} fill={c} opacity={0.6} filter="url(#flowglow)" />
+            <circle cx={x} cy={y} r={W * 0.95} fill={c} stroke="#FFFFFF" strokeWidth={2.5} />
+          </g>
+        );
+      })}
+      {shown > 4 && (
+        <g transform={`translate(${head[0]} ${head[1]}) rotate(${(head[2] * 180) / Math.PI})`}>
+          <path d={`M ${A * 0.9} 0 L ${-A * 0.6} ${-A * 0.75} L ${-A * 0.25} 0 L ${-A * 0.6} ${A * 0.75} Z`} fill={main} stroke="rgba(255,255,255,0.85)" strokeWidth={2} strokeLinejoin="round" />
+        </g>
+      )}
+    </svg>
+  );
+};
+
+// A glyph in a soft dark disc with an optional small label under it (for an off-screen destination: lungs, body...).
+export const Glyph: React.FC<{ f: number; at: number; o: any; style: any; hideAt?: number; x: number; y: number }> = ({ f, at, o, style, hideAt = 1e9, x, y }) => {
+  if (f < at) return null;
+  const p = prog(f, at, 10, easeBack), out = prog(f, hideAt, 6, easeOut);
+  if (out >= 1) return null;
+  const S = o.size ?? 110;
+  const b = clampBox(style, x - S / 2, y - S / 2, S, S + (o.text ? 40 : 0));
+  const c = color(style, o.color, "accent");
+  return (
+    <div style={{ position: "absolute", left: b.x, top: b.y, width: S, opacity: Math.min(1, p * 1.5) * (1 - out), transform: `scale(${0.7 + 0.3 * p})` }}>
+      <div style={{ width: S, height: S, borderRadius: "50%", background: "rgba(8,14,32,0.78)", border: `2px solid ${c}`, boxShadow: `0 0 30px ${c}55`,
+        display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Icon name={o.name || "sparkle"} size={S * 0.58} color={c} stroke={2} />
+      </div>
+      {o.text && <div style={{ marginTop: 8, textAlign: "center", fontFamily: style.fonts.family, fontWeight: 600, fontSize: 24, color: style.colors.text, whiteSpace: "nowrap", marginLeft: -60, marginRight: -60 }}>{o.text}</div>}
+    </div>
+  );
+};
+
+// Shot-level overlays: shot.overlays = [{type: "pill"|"spec"|"verdict"|"rings"|"flow"|"glyph", ...}]. Beat actions
+// `show:<k>` and `hide:<k>` reveal / remove overlay k; an overlay with no show beat is there from the shot start.
+// Coordinates are in the shot's world: they go through the in-shot camera (`cam` beats, lib/view.ts) and are then
+// clamped in screen space, so sizes stay the same while the view moves.
 export const Overlays: React.FC<{ shot: any; f: number; beats: number[]; style: any }> = ({ shot, f, beats, style }) => {
   const list: any[] = shot.overlays || [];
   if (!list.length) return null;
   const shows = actions(shot, beats, "show"), hides = actions(shot, beats, "hide");
+  const V: View = viewAt(shot, beats, f, style);
+  const M = (x: number, y: number) => mapPt(V, x, y);
   return (
     <>
       {list.map((o, k) => {
         const at = shows.find((s) => s.arg === String(k))?.frame ?? 0;
         const hideAt = hides.find((s) => s.arg === String(k))?.frame ?? 1e9;
-        if (o.type === "pill") return <Pill key={k} f={f} at={at} x={o.x} y={o.y} text={o.text} index={o.index} anchor={o.anchor} style={style} hideAt={hideAt} color={o.color} />;
-        if (o.type === "spec") return <Spec key={k} f={f} at={at} o={o} style={style} hideAt={hideAt} />;
-        if (o.type === "verdict") return <Verdict key={k} f={f} at={at} kind={o.kind === "check" ? "check" : "cross"} x={o.x} y={o.y} size={o.size} style={style} hideAt={hideAt} />;
-        if (o.type === "rings") return <Rings key={k} f={f} at={at} points={o.points || []} r={o.r} color={o.color} style={style} hideAt={hideAt} />;
+        if (o.type === "pill") {
+          const [x, y] = M(o.x, o.y);
+          return <Pill key={k} f={f} at={at} x={x} y={y} text={o.text} index={o.index} anchor={o.anchor ? M(o.anchor[0], o.anchor[1]) : null} style={style} hideAt={hideAt} color={o.color} />;
+        }
+        if (o.type === "spec") { const [x, y] = M(o.x ?? 120, o.y ?? 600); return <Spec key={k} f={f} at={at} o={{ ...o, x, y }} style={style} hideAt={hideAt} />; }
+        if (o.type === "verdict") { const [x, y] = M(o.x, o.y); return <Verdict key={k} f={f} at={at} kind={o.kind === "check" ? "check" : "cross"} x={x} y={y} size={o.size} style={style} hideAt={hideAt} />; }
+        if (o.type === "rings") return <Rings key={k} f={f} at={at} points={(o.points || []).map((p: number[]) => M(p[0], p[1]))} r={(o.r || style.rings.radius) * V.z} color={o.color} style={style} hideAt={hideAt} />;
+        if (o.type === "flow") return <Flow key={k} f={f} at={at} points={(o.points || []).map((p: number[]) => M(p[0], p[1]))} kind={o.kind} dots={o.dots} speed={o.speed} z={V.z} style={style} hideAt={hideAt} />;
+        if (o.type === "glyph") { const [x, y] = M(o.x, o.y); return <Glyph key={k} f={f} at={at} o={o} x={x} y={y} style={style} hideAt={hideAt} />; }
         return null;
       })}
     </>

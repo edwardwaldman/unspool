@@ -48,7 +48,7 @@ const SCHEMA = {
           sfx: { type: "string", enum: ["", "whoosh", "pop", "click"] },
           source: { type: "string" },
           props_json: { type: "string", description: "the scene props as a JSON object string" },
-          overlays_json: { type: "string", description: "JSON array string of overlays (pill / spec / verdict / rings, see remotion/scenes/README.md), \"[]\" for none" },
+          overlays_json: { type: "string", description: "JSON array string of overlays (pill / spec / verdict / rings / flow / glyph, see remotion/scenes/README.md), \"[]\" for none" },
           focus: { type: "array", items: { type: "integer" }, description: "[x, y] of the shot's focal point in canvas px, or [] if it is the stage centre" },
           mascot: { type: "boolean", description: "false hides the mascot during this shot" },
           beats: {
@@ -92,6 +92,8 @@ Build the shot list for this voiceover following rules/timing.md and rules/visua
 - camera: use pan-*/dolly-* camera moves between shots that continue one idea (rules/visuals.md "Camera"), and cuts where the subject changes; at least a third of the shot changes should be camera moves.
 - Lists, steps and parts: give each item a running index (pill overlays or exploded-view parts with "index"), and the same item keeps the same number all video. A count promise in the hook ("three habits") suits the exploded scene.
 - Verdicts: a verdict overlay (cross on the wrong way, check on the right way) lands on the word that judges.
+- Processes that move something (blood, air, signals, money): show it moving with flow overlays along the real path, revealed on the words that describe each leg; colour by state when the state matters (flow kind "poor" / "rich").
+- In-shot camera: on an exploded shot, cam:<x>,<y>,<z> beats push into the part being described (z 1.1-1.3) and pull back out for a total; one move per beat of the walkthrough, never more often than every 1.5 s. Give overlay and label positions in the shot's world (they go through the view) and check that they land inside the safe area at each view.
 - overlays_json: keep every overlay inside x 80-1000, y 250-1520, out of x > 940 below y 1000, and out of the mascot's corner (x < 330, y > 1540 with the default left side).
 - props_json is a JSON object string with the scene props (all on-screen text in props must be spelled exactly and must not repeat the caption word for word).
 ${feedback ? `\nFix these problems from the last QA round:\n${feedback}\n` : ""}`;

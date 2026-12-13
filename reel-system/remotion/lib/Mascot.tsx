@@ -182,7 +182,8 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
   };
   // transition start: the cue frame, or the relax-to-idle frame
   let segStart = k >= 0 ? frames[k] : 0;
-  let prevPose = k > 0 ? poseOf(k - 1) : "idle";
+  // a cue on the very first frame is already in place on frame 0 (frame 0 is part of the hook)
+  let prevPose = k > 0 ? poseOf(k - 1) : k === 0 && frames[0] <= 0 ? track[0].pose : "idle";
   const cur = poseOf(k);
   if (k >= 0) {
     const holdF = Math.round((track[k].hold ?? 1.8) * fps);

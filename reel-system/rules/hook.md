@@ -41,9 +41,9 @@ Pick the highest total; ties go to the one with the earlier payload word. State 
 
 This is the strongest opener we have for any "how does X work / how do you do X" topic, because the whole video is visible in the first second: the viewer sees every part, then is promised the order.
 
-- **Frame 0 (preroll 8)**: the assembled object is already coming apart. Parts burst out with a 3-frame stagger and one overshoot (`exploded` scene, `burst` at the shot start). Never open on the object sitting still.
-- **On the first content word**: labels pop on one by one (pill labels, 4 frames apart), each on a thin leader to its part. Three to five parts; more than five and the labels become a wall.
-- **On the count word** ("three"): the running index tags pop onto the labels in order (01, 02, 03). The mascot holds up that many fingers on the same word.
+- **Frame 0**: the assembled object is already coming apart. Parts burst out with a 2- to 3-frame stagger and one overshoot (`exploded` scene, `burst` at the shot start). Never open on the object sitting still. With a recognisable whole (a heart, an engine) use shot `preroll` 2 and a `ghost` silhouette part, so frame 0 still shows the whole object just as it splits; with an abstract object, the default preroll 8 (already mid-burst) is fine.
+- **On the first content word**: labels pop on one by one (pill labels, 4 frames apart), each on its part. Three to five labels; more than five and the labels become a wall. Label only the parts the count names: if the object has more pieces (a heart's valves and vessels), they burst too but stay unlabelled, or get ring markers on the word that names them ("four doors" -> four rings).
+- **On the count word** ("three"): the running index tags pop onto the labels in order (01, 02, 03). The mascot holds up that many fingers on the same word. When the count is the very first word, the labels are not up yet: the tags land on the word that promises the order ("order") instead.
 - **On "order"** (or the word that promises the sequence): the key-word box lands on it, and part 01 comes forward while the rest soften (`focus:0`). That is the cut into the walkthrough.
 - From then on, each part's index tag reappears on that part when its turn comes, so the viewer always knows where they are in the list.
 
@@ -59,6 +59,19 @@ Hook line: "A memory looks like magic, but it's three steps, in one order." (12 
 | "order." | key-word box on "order"; slab 01 Encode comes forward, the others blur | thumbs-up |
 
 The hook visual shows the payload (three parts, numbered) and frame 0 is mid-burst, so rules 1, 4 and 6 hold. The facts in the labels still need a source in research.md like any other claim.
+
+### Built example: "how your heart pumps blood" (output/how-your-heart-pumps-blood)
+
+Hook line: "Four rooms, four doors, one exact order." (7 words; payload "rooms" at 0.3 s.)
+
+| Word | Picture | Mascot |
+|---|---|---|
+| "Four" (frame 0) | a stylised heart (four chambers, four valves, four vessels over a ghost heart silhouette) just starting to burst into a two-column grid | count-4 |
+| "rooms," | pills on the four chambers: Right atrium, Right ventricle, Left atrium, Left ventricle | (holds) |
+| "doors," | ring markers on the four valves | (holds) |
+| "one" | - | count-1 |
+| "order." | index tags 01-04 pop on in blood-path order (RA, RV, LA, LV); the box is on "rooms," | point |
+| "That's" | the parts lock back into the heart (`assemble`), labels leave | - |
 
 ## What a weak hook looks like (rewrite it)
 

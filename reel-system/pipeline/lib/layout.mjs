@@ -35,44 +35,92 @@ const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b
 const r = (o) => `[${Math.round(o.x)},${Math.round(o.y)} ${Math.round(o.w)}x${Math.round(o.h)}]`;
 
 // Boxes (canvas px) an overlay or exploded part covers, in its shot's own space (the camera is at rest on the shot).
+// In-shot camera views of a shot (mirror of remotion/lib/view.ts): [{ from, to, v: {x, y, z} }] in absolute frames.
+export function shotViews(shot) {
+  const init = shot.props?.view;
+  const out = [{ from: -1e9, v: { x: init?.[0] ?? 540, y: init?.[1] ?? 960, z: init?.[2] ?? 1 } }];
+  for (const b of shot.beats || []) {
+    const [name, arg] = String(b.action || "").split(/:(.*)/s);
+    if (name !== "cam" || !arg) continue;
+    const [x, y, z] = arg.split(",").map(Number);
+    const prev = out[out.length - 1].v;
+    out.push({ from: b.frame ?? 0, v: { x: x ?? prev.x, y: y ?? prev.y, z: z || prev.z } });
+  }
+  return out.map((o, i) => ({ ...o, to: i + 1 < out.length ? out[i + 1].from : 1e9 }));
+}
+const mapPt = (v, x, y) => [540 + (x - v.x) * v.z, 960 + (y - v.y) * v.z];
+const beatFrame = (shot, name, arg) => (shot.beats || []).find((b) => b.action === `${name}:${arg}`)?.frame;
+
+// Boxes (screen pixels) of everything a shot places on the stage, once per in-shot camera view the element is visible in.
 export function shotBoxes(shot, style) {
   const out = [];
+  const views = shotViews(shot);
+  const many = views.length > 1;
+  const during = (a, b) => views.filter((w) => w.to > a && w.from < b);
+  const vtag = (w) => (many ? ` [view ${Math.round(w.v.x)},${Math.round(w.v.y)},${w.v.z}]` : "");
   (shot.overlays || []).forEach((o, k) => {
-    const tag = `${shot.id} overlay ${k} (${o.type}${o.text ? ` "${o.text}"` : ""})`;
-    if (o.type === "pill") {
-      const { w, h } = pillSize(style, o.text || "", o.index);
-      const want = { x: o.x - w / 2, y: o.y - h / 2 };
-      const b = clampBox(style, want.x, want.y, w, h);
-      out.push({ tag, box: { ...b, w, h }, moved: Math.hypot(b.x - want.x, b.y - want.y) });
-      if (o.anchor) out.push({ tag: `${tag} anchor`, box: { x: o.anchor[0] - 10, y: o.anchor[1] - 10, w: 20, h: 20 }, moved: 0 });
-    } else if (o.type === "spec") {
-      const { w, h } = specSize(style, o);
-      const b = clampBox(style, o.x ?? 120, o.y ?? 600, w, h);
-      out.push({ tag, box: { ...b, w, h }, moved: Math.hypot(b.x - (o.x ?? 120), b.y - (o.y ?? 600)) });
-    } else if (o.type === "verdict") {
-      const S = o.size || style.verdict.size;
-      const b = clampBox(style, o.x - S / 2, o.y - S / 2, S, S);
-      out.push({ tag, box: { ...b, w: S, h: S }, moved: Math.hypot(b.x - (o.x - S / 2), b.y - (o.y - S / 2)) });
-    } else if (o.type === "rings") {
-      const R = o.r || style.rings.radius;
-      (o.points || []).forEach(([x, y], j) => out.push({ tag: `${tag} ring ${j}`, box: { x: x - R, y: y - R, w: 2 * R, h: 2 * R }, moved: 0 }));
+    const tag0 = `${shot.id} overlay ${k} (${o.type}${o.text ? ` "${o.text}"` : ""})`;
+    const show = beatFrame(shot, "show", k) ?? -1e9, hide = beatFrame(shot, "hide", k) ?? 1e9;
+    for (const w of during(show, hide)) {
+      const M = (x, y) => mapPt(w.v, x, y);
+      const tag = tag0 + vtag(w);
+      if (o.type === "pill") {
+        const { w: pw, h } = pillSize(style, o.text || "", o.index);
+        const [x, y] = M(o.x, o.y);
+        const want = { x: x - pw / 2, y: y - h / 2 };
+        const b = clampBox(style, want.x, want.y, pw, h);
+        out.push({ tag, box: { ...b, w: pw, h }, moved: Math.hypot(b.x - want.x, b.y - want.y) });
+        if (o.anchor) { const [ax, ay] = M(o.anchor[0], o.anchor[1]); out.push({ tag: `${tag} anchor`, box: { x: ax - 10, y: ay - 10, w: 20, h: 20 }, moved: 0 }); }
+      } else if (o.type === "spec") {
+        const { w: sw, h } = specSize(style, o);
+        const [x, y] = M(o.x ?? 120, o.y ?? 600);
+        const b = clampBox(style, x, y, sw, h);
+        out.push({ tag, box: { ...b, w: sw, h }, moved: Math.hypot(b.x - x, b.y - y) });
+      } else if (o.type === "verdict") {
+        const S = o.size || style.verdict.size;
+        const [x, y] = M(o.x, o.y);
+        const b = clampBox(style, x - S / 2, y - S / 2, S, S);
+        out.push({ tag, box: { ...b, w: S, h: S }, moved: Math.hypot(b.x - (x - S / 2), b.y - (y - S / 2)) });
+      } else if (o.type === "rings") {
+        const R = (o.r || style.rings.radius) * w.v.z;
+        (o.points || []).forEach(([px, py], j) => { const [x, y] = M(px, py); out.push({ tag: `${tag} ring ${j}`, box: { x: x - R, y: y - R, w: 2 * R, h: 2 * R }, moved: 0 }); });
+      } else if (o.type === "flow") {
+        const pts = (o.points || []).map(([px, py]) => M(px, py));
+        if (pts.length) {
+          const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+          out.push({ tag, box: { x: Math.min(...xs) - 12, y: Math.min(...ys) - 12, w: Math.max(...xs) - Math.min(...xs) + 24, h: Math.max(...ys) - Math.min(...ys) + 24 }, moved: 0, path: true });
+        }
+      } else if (o.type === "glyph") {
+        const S = o.size ?? 110;
+        const [x, y] = M(o.x, o.y);
+        const b = clampBox(style, x - S / 2, y - S / 2, S, S + (o.text ? 40 : 0));
+        out.push({ tag, box: { ...b, w: S, h: S + (o.text ? 40 : 0) }, moved: Math.hypot(b.x - (x - S / 2), b.y - (y - S / 2)) });
+      }
     }
   });
   if (shot.type === "exploded") {
     (shot.props?.parts || []).forEach((p, i) => {
-      const w = p.w ?? 300, h = p.h ?? 90, d = p.depth ?? 26;
-      for (const [k, pos] of [["assembled", p.at], ["exploded", p.to]]) {
-        if (!pos) continue;
-        out.push({ tag: `${shot.id} part ${i} "${p.label || ""}" (${k})`, box: { x: pos[0] - w / 2, y: pos[1] - h / 2, w, h: h + d }, moved: 0 });
-      }
-      if (p.label) {
-        const { w: pw, h: ph } = pillSize(style, p.label, p.index);
-        const q = p.to || p.at || [540, 960];
-        const lx = p.label_at ? p.label_at[0] : q[0] + (q[0] < 540 ? -1 : 1) * (w / 2 + 40 + pw / 2);
-        const ly = p.label_at ? p.label_at[1] : q[1] - h / 2 - 20;
-        const want = { x: lx - pw / 2, y: ly - ph / 2 };
-        const b = clampBox(style, want.x, want.y, pw, ph);
-        out.push({ tag: `${shot.id} label "${p.label}"`, box: { ...b, w: pw, h: ph }, moved: Math.hypot(b.x - want.x, b.y - want.y) });
+      const hide = beatFrame(shot, "unlabel", i) ?? 1e9;
+      const lab = beatFrame(shot, "label", i) ?? -1e9;
+      for (const w of views) {
+        const z = w.v.z;
+        const pw0 = (p.w ?? 300) * z, ph0 = (p.h ?? 90) * z, d = (p.depth ?? 26) * z;
+        for (const [k, pos] of [["assembled", p.at], ["exploded", p.to]]) {
+          if (!pos) continue;
+          const [x, y] = mapPt(w.v, pos[0], pos[1]);
+          out.push({ tag: `${shot.id} part ${i} "${p.label || ""}" (${k})${vtag(w)}`, box: { x: x - pw0 / 2, y: y - ph0 / 2, w: pw0, h: ph0 + d }, moved: 0, part: true });
+        }
+        if (p.label && w.to > lab && w.from < hide) {
+          const { w: pw, h: ph } = pillSize(style, p.label, p.index);
+          const q = p.to || p.at || [540, 960];
+          const [qx, qy] = mapPt(w.v, q[0], q[1]);
+          const la = p.label_at ? mapPt(w.v, p.label_at[0], p.label_at[1]) : null;
+          const lx = la ? la[0] : qx + (qx < 540 ? -1 : 1) * (pw0 / 2 + 40 + pw / 2);
+          const ly = la ? la[1] : qy - ph0 / 2 - 20;
+          const want = { x: lx - pw / 2, y: ly - ph / 2 };
+          const b = clampBox(style, want.x, want.y, pw, ph);
+          out.push({ tag: `${shot.id} label "${p.label}"${vtag(w)}`, box: { ...b, w: pw, h: ph }, moved: Math.hypot(b.x - want.x, b.y - want.y) });
+        }
       }
     });
   }

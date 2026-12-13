@@ -45,6 +45,7 @@ Write PASS / FAIL per still with a one-line reason for anything that isn't a cle
 - **Must**: the mascot's reach box (body plus hands, on each side it uses) never meets the caption band, the right Instagram column (x > 940 below y = 1000), the footnote, or any overlay, exploded part, pill label or `focus` point of a shot it is on screen for.
 - **Must**: index numbers are consistent: one number per item, one item per number, across the whole video.
 - **Should**: no label or callout needed the renderer to pull it more than 40 px back inside the safe area (it means the shot list asked for an off-screen position).
+- With in-shot camera moves (`cam:` beats), these checks run once per view an element is on screen for (the box is mapped through the view); look at a still from each view as well, since a label is only checked against the views its show / hide beats cover.
 - **Should**: mascot cues at least 0.25 s apart.
 
 ## 4. Audio

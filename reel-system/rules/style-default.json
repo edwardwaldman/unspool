@@ -67,6 +67,7 @@
     "leadFrames": 2,
     "poseFrames": 7
   },
+  "flow": {"poor": "#7FA6FF", "rich": ["#FF6B5B", "#F5B83D"], "width": 8, "spacing": 64, "speed": 7, "drawFrames": 16},
   "camera": {"moveFrames": 14, "moveLead": 6, "panDistance": 1240, "blurMax": 14, "parallax": 0.18, "dollyDepth": 0.65},
   "grain": {"opacity": 0.07, "tile": 240}
 }

@@ -14,6 +14,7 @@ Picture is cut to the voice, never the other way round. All timing comes from `w
 8. **Mascot pose changes land on their cue word, +/- 2 frames.** Every cue in the shots.json `mascot` track has a `word_index` and `word` like a beat. The renderer starts the move 2 frames before the word so the new pose reads on the word (first overshoot peak within 4 frames after it). A pose change counts as a visual change for the 1.5 s rule, never for the 3 s rule: the stage itself must still change at least every 3 s.
 9. **An index tag lands on the part's name.** The beat that shows "02 Testing" uses the index of the word that names the part ("Test", "testing", "two" when the line counts), not the start of the sentence. When a part's turn comes again, its tag reappears on its name too.
 10. **Verdicts land on the words that judge.** The red cross lands on the word that condemns the wrong way ("stop", "rereading", "mistake", "wrong"), the green check on the word that approves the right way ("instead", "right", "test"). Never put both on the same word; the cross comes first.
+11. **A flow leg starts on the word that names that leg.** "Through the tricuspid valve": the leg from the atrium to the ventricle starts drawing on "tricuspid"; "takes blood from your body": the leg in from the body starts on "body". A valve opens on its own name. In-shot camera moves (`cam:` beats) follow the same centring as camera moves: they start 6 frames before their word.
 
 ## How to place beats
 

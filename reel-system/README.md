@@ -143,7 +143,8 @@ reel-system/
   remotion/
     Root.tsx Reel.tsx       composition: shots, camera moves, transitions
     lib/                    Captions (word-by-word build, key-word selection box), Mascot (Spool), Overlays (pill labels with
-                            index tags, spec callouts, verdicts, ring markers), Background (parallax), Leader labels, Icon set, anim
+                            index tags, spec callouts, verdicts, ring markers, flow arrows, glyphs), view (in-shot camera),
+                            Background (parallax), Leader labels, Icon set, anim
     scenes/                 Stat Curve Bars Split Kinetic Syllables Portrait Timeline Phone Exploded + README.md (props/beats,
                             camera moves, overlays, mascot track)
   music/                    optional music files (see music/README.md)

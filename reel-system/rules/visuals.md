@@ -57,6 +57,13 @@ Two label styles, both allowed in one video:
 - **Spec callouts** (`spec` overlay): a big number + a small unit + a tiny sub-line, on a dark translucent card: "254 studies / > average recall, same study time". Use it when the script states a quantity that is the point of the line. The number is gold (house rule for numbers); a numeric callout counts up unless the in-between values would read as wrong facts (a count of studies, a year), then it pops in whole (`"count": false`).
 - No more than 3 labels, pills or callouts on screen at once (index tags count with their pill).
 
+## Flow arrows (things that move)
+
+- When the script describes something travelling (blood, air, a signal, money), show it travelling: a `flow` overlay along the real path, revealed on the words that describe that leg, with glowing dots streaming along it and an arrowhead at the front. Earlier legs keep running, so by the end the whole circuit is visible.
+- Colour by state only when the state is the point: blue (`flow.poor`) for oxygen-poor blood, red-gold (`flow.rich`) for oxygen-rich. Otherwise use the accent blue.
+- Paths stay clear of labels and callouts (route them round, or move the pill) and never cross the caption band.
+- Organs and anatomy stay stylised: simple 2.5D shapes in the house palette, no gore, no photos, no realistic tissue.
+
 ## Right / wrong verdicts and ring markers
 
 - **Verdicts**: a filled circle with a white cross (soft red `loss`) on the wrong way and a white check (green `good`) on the right way. They land on the words that judge (`timing.md`), pop with one overshoot and a ring pulse, and the wrong side dims. Green appears nowhere else in the series: it means "right".
@@ -67,6 +74,7 @@ Two label styles, both allowed in one video:
 - Shots live in one world; by default the camera **moves** between shots that continue an idea (`pan-left`, `pan-right`, `pan-up`, `pan-down`, `dolly-in`, `dolly-out`) instead of cutting. A pan carries the old shot out of frame as the new one arrives; a dolly flies through the old shot into the next.
 - **Depth of field**: whatever the camera is not looking at is soft. During a move, both shots blur with distance from the camera (up to 14 px); the shot at rest is sharp. Inside an exploded view, focusing a part softens the rest (`focus:<i>`).
 - **Parallax**: the background grid and particles move slower than the shots (style `camera.parallax`), which is what makes the space read as continuous.
+- **In-shot camera**: inside one exploded shot the camera can push in on the part being described and pull back for the total (`cam:<x>,<y>,<z>` beats, z 1.1 to 1.3). This is how a walkthrough moves "through" an object: end the hook on the assembled object, cut invisibly (`camera: "none"`) to the same parts in the next shot, then push from part to part. Labels and callouts keep their size and are clamped in screen space; check each view in the stills. One move per walkthrough beat, never more often than every 1.5 s.
 - **Hard cuts stay available** (`punch`, `slide-*`, `zoom-out`, `none`) and are right when the subject changes completely (a new study, the CTA). Aim for at least a third of shot changes as camera moves, and never more than three cuts in a row.
 - Parts animate into place rather than appearing: drop in from above, tip at an angle, then lock (`drop:<i>`); burst apart and come back together (`burst`, `assemble`).
 - **Texture**: a fine film grain over the picture (style `grain`, 7% overlay) and soft contact shadows under every object. Warm accents (gold, the mascot's cream flanges) against the cool navy background.
@@ -91,6 +99,8 @@ Use these; nothing else without adding it to this list:
 - **Phone / screen mockup**: rounded device frame with a single card of content; content slides up into it.
 - **Line draw**: charts draw left-to-right, eased.
 - **Exploded view / burst**: parts fly apart from the assembled object with a 3-frame stagger and one overshoot, tilting slightly; `assemble` reverses it.
+- **Pulse**: an organ that beats can squeeze gently (3 to 4% scale, upper parts then lower parts, at a resting rate), never a bounce.
+- **Flow**: a path draws on from its start over 16 frames, then dots stream along it.
 - **Drop and lock**: a part drops in from above, tipped about 14 degrees, then rights itself and settles.
 - **Pop with overshoot**: pills, index tags, callouts, verdicts and rings scale in with one overshoot (cubic-bezier 0.34, 1.56, 0.64, 1).
 - **Camera pan / dolly**: 14 frames, eased in-out, centred on the word (see `timing.md`), with depth blur.
