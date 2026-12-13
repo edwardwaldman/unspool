@@ -11,8 +11,17 @@ export const dynamic = "force-dynamic";
 // Pipeline flag inline_process_start: the document is processed after this response, with the job route's time.
 export const maxDuration = 300;
 
-/** A warm-up from the uploader (warmUploads in upload-store.ts), while the file is still being chosen. Nothing is read. */
+/**
+ * A warm-up from the uploader (warmUploads in upload-store.ts), while the file is still being chosen. Nothing is read.
+ * After answering, the processing code and the PDF and photo readers are loaded, so the start that follows (which
+ * processes the file in this route: inline_process_start) doesn't load them on reel 1's path when it lands here.
+ */
 export function GET() {
+  after(() =>
+    import("@/lib/extract")
+      .then((m) => Promise.all([import("@/lib/pipeline"), m.warmReader("warm.pdf"), m.warmReader("warm.jpg")]))
+      .catch(() => undefined),
+  );
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
 

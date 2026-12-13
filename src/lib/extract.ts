@@ -186,6 +186,26 @@ function withinTime<T>(work: Promise<T>, ms: number, message: string): Promise<T
   return Promise.race([work, limit]).finally(() => clearTimeout(timer));
 }
 
+/**
+ * Load the reader a file of this name needs (pdf.js for a PDF, sharp for a photo, the Office readers), so it's ready
+ * when the file has downloaded instead of loading after it: on a fresh server instance pdf.js took ~0.1-0.4 s to set up
+ * and sharp up to ~1 s to load, one after the other with the download on reel 1's path. Nothing is read; never rejects.
+ */
+export function warmReader(fileName: string): Promise<void> {
+  const ext = extensionOf(fileName);
+  const loading =
+    ext === "pdf"
+      ? import("unpdf").then((m) => m.getResolvedPDFJS())
+      : IMAGE_TYPES[ext]
+        ? import("sharp")
+        : ext === "docx"
+          ? Promise.all([import("jszip"), import("mammoth")])
+          : ext === "pptx"
+            ? import("jszip")
+            : Promise.resolve();
+  return loading.then(() => undefined, () => undefined);
+}
+
 /** Pull readable text out of an uploaded file. Falls back to OCR (via Claude vision) for scans and images. */
 export async function extractDocument(
   buf: Buffer,

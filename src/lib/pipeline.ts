@@ -4,7 +4,7 @@ import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel, topupBalance } from "./credits";
 import { PLANS, TRIAL, TRIAL_PAGES_MESSAGE, maxWordsFor } from "./plans";
 import type { DocumentRow, ReelRow } from "./db-types";
-import { ExtractionError, extractDocument } from "./extract";
+import { ExtractionError, extractDocument, warmReader } from "./extract";
 import { isPastedDocument, tidyPrompt } from "./prompt-text";
 import { dispatch } from "./jobs";
 import type { AudioMap, Plan, ReelScript } from "./schema";
@@ -822,6 +822,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
   // The file's download, the attempt count, the switches and the owner's tier don't depend on each other: started
   // together instead of one round trip after another. The same steps and the same failures as before (the tier and the
   // download are still awaited inside the try below, where a failure was always handled).
+  // The file's reader loaded while it downloads (a typed topic's ".prompt" file needs none).
+  void warmReader(doc.file_name);
   const downloadStart = Date.now();
   const downloading = withRetry(async () => {
     const { data, error } = await db.storage.from("documents").download(doc.file_path!);
