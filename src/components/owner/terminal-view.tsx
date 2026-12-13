@@ -99,8 +99,13 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
     }
   };
   const [refreshedAt, setRefreshedAt] = useState(() => Date.now());
-  // Reel 1's speed for the same window, refetched with the rest every minute.
-  const { s: speed } = useSpeed(range, refreshedAt);
+  // Reel 1's speed for the same window, live: refetched every 10 s so each upload shows as it's made (owner, Dec 13).
+  const [speedTick, setSpeedTick] = useState(0);
+  useEffect(() => {
+    const t = window.setInterval(() => setSpeedTick((n) => n + 1), 10_000);
+    return () => window.clearInterval(t);
+  }, []);
+  const { s: speed } = useSpeed(range, refreshedAt + speedTick);
   useEffect(() => {
     const tick = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(tick);
@@ -408,13 +413,15 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           )}
         </Box>
 
-        <Box title={`Uploads timed ${label}`} right={speed ? `${speed.recent.length} newest` : ""}>
+        <Box title={`Uploads live ${label}`} right={speed ? `${speed.recent.filter((u) => u.state === "making").length} making · ${speed.recent.length} newest · 10s` : ""}>
           {speed?.recent.slice(0, 14).map((u, i) => (
             <div key={u.at + i} className="flex gap-2 whitespace-nowrap">
               <span className="text-[#3d8a52]">{mdhm(u.at)}</span>
               <span className="w-[78px] truncate text-[#6fae80]">{u.kind}</span>
               <span className="w-[14px] text-[#7ad7ff]">{u.quick ? "q" : ""}</span>
-              <span className={`w-[56px] text-right ${u.outlier ? "text-[#3d8a52] line-through" : u.ms !== null ? speedTone(u.ms, speed.target) : u.state === "failed" ? "text-[#ff7a6a]" : "text-[#3d8a52]"}`}>{u.ms !== null ? sec(u.ms) : u.state}</span>
+              <span className={`w-[56px] text-right ${u.outlier ? "text-[#3d8a52] line-through" : u.ms !== null ? speedTone(u.ms, speed.target) : u.state === "failed" ? "text-[#ff7a6a]" : u.state === "making" ? "animate-pulse text-[#7ad7ff]" : "text-[#3d8a52]"}`}>
+                {u.ms !== null ? sec(u.ms) : u.state === "making" ? `${Math.max(0, Math.round((now - Date.parse(u.at)) / 1000))}s…` : u.state}
+              </span>
               <span className="truncate text-[#3d8a52]">{u.steps.map((x) => `${x.name.split(" ")[0].toLowerCase()} ${(x.ms / 1000).toFixed(1)}`).join(" · ")}</span>
             </div>
           ))}
