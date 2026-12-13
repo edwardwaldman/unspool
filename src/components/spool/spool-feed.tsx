@@ -63,6 +63,15 @@ export function SpoolFeed({ id }: { id: string }) {
   // The real loading screen is up: the instant "Unspooling" card hands over to it.
   useEffect(() => endLaunch(), []);
   const { spool, viewer, error, reload } = useSpool(id, { keepPolling: uploading });
+  // Reel 1 playable (or the document failed): the card goes now, not at its minimum time. The minimum (12 s for a file,
+  // 20 s for a topic) dates from when reel 1 took a minute or more; with reel 1 now playable in ~9-14 s it kept a ready
+  // reel covered (and playing underneath) for up to ~10 s more, and an error card hidden behind it (Dec 13 visit log).
+  const first = spool?.reels.find((r) => r.index === 1);
+  const reelOneUp = Boolean(first && first.status === "ready" && !first.locked);
+  const stopped = spool?.status === "failed" || upload?.phase === "error";
+  useEffect(() => {
+    if (reelOneUp || stopped) endLaunch(true);
+  }, [reelOneUp, stopped]);
   // Opened (or reopened after the phone closed the tab) while its file never finished uploading: carry on uploading
   // it from the copy kept in the browser, instead of sitting on "Uploading" until it fails.
   const resumed = useRef(false);
