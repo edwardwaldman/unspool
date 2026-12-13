@@ -191,32 +191,30 @@ export const MugUpright: React.FC<{ r: number; id: string; color?: string }> = (
   );
 };
 
-// An architect's desk lamp seen from the side (after the refs: round weighted base, two straight arms with joints, a
-// cone shade pointing down at the desk with the bulb showing in its mouth). Far behind the focus, so it is mostly a
-// silhouette and a glow.
+// A gooseneck desk lamp seen from the side (after the refs: heavy round base, a thin ribbed flexible neck arcing over the
+// work, a dome shade with the bulb glowing in its mouth). Far behind the focus, so it is mostly a silhouette and a glow.
 export const Lamp: React.FC<{ id: string; on?: number }> = ({ id, on = 1 }) => {
-  const metal = "#23272A";
+  const metal = "#1E2124";
+  const neck = "M 0 -40 C -10 -260, -120 -470, -330 -470";
   return (
     <g>
       <defs>
         <radialGradient id={`${id}-glow`}><stop offset="0%" stopColor="#FFF4D8" stopOpacity={0.95} /><stop offset="35%" stopColor="#FFD9A0" stopOpacity={0.45} /><stop offset="100%" stopColor="#FFB060" stopOpacity={0} /></radialGradient>
-        <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#3E4A44" /><stop offset="100%" stopColor="#141A17" /></linearGradient>
+        <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#3A3F44" /><stop offset="100%" stopColor="#111315" /></linearGradient>
       </defs>
       <ellipse cx={20} cy={6} rx={150} ry={30} fill="#000" opacity={0.5} filter="url(#desk-soft16)" />
-      <path d="M -110 0 L -100 -26 L 100 -26 L 110 0 A 110 22 0 0 1 -110 0 Z" fill={metal} />
-      <ellipse cx={0} cy={-26} rx={100} ry={20} fill="#3A4044" />
-      <ellipse cx={-30} cy={-30} rx={50} ry={8} fill="#FFF" opacity={0.12} />
-      <path d="M 0 -30 L -70 -380" stroke={metal} strokeWidth={16} strokeLinecap="round" />
-      <path d="M -70 -380 L -360 -450" stroke={metal} strokeWidth={14} strokeLinecap="round" />
-      <path d="M 6 -40 L -60 -370" stroke="#FFF" strokeOpacity={0.12} strokeWidth={4} />
-      <circle cx={-70} cy={-380} r={16} fill="#3A4044" />
-      <circle cx={0} cy={-30} r={14} fill="#3A4044" />
-      <g transform="translate(-360 -450) rotate(30)">
-        <path d="M -30 -10 L 30 -10 L 120 170 L -120 170 Z" fill={`url(#${id}-shade)`} />
-        <ellipse cx={0} cy={170} rx={120} ry={30} fill="#FFF1CC" opacity={on} />
-        <ellipse cx={0} cy={168} rx={60} ry={16} fill="#FFFFFF" opacity={on} />
+      <path d="M -110 0 L -104 -34 L 104 -34 L 110 0 A 110 22 0 0 1 -110 0 Z" fill={metal} />
+      <ellipse cx={0} cy={-34} rx={104} ry={20} fill="#33383C" />
+      <ellipse cx={-34} cy={-38} rx={52} ry={8} fill="#FFF" opacity={0.12} />
+      <path d={neck} fill="none" stroke={metal} strokeWidth={16} strokeLinecap="round" />
+      <path d={neck} fill="none" stroke="#5A6066" strokeWidth={16} strokeDasharray="3 7" opacity={0.6} />
+      <g transform="translate(-330 -470) rotate(28)">
+        <path d="M -120 150 C -120 20, -60 -20, 0 -20 C 60 -20, 120 20, 120 150 Z" fill={`url(#${id}-shade)`} />
+        <path d="M -90 60 C -70 10, -40 -5, -10 -8" fill="none" stroke="#FFF" strokeOpacity={0.12} strokeWidth={6} />
+        <ellipse cx={0} cy={150} rx={120} ry={30} fill="#FFF1CC" opacity={on} />
+        <ellipse cx={0} cy={146} rx={58} ry={16} fill="#FFFFFF" opacity={on} />
       </g>
-      <circle cx={-445} cy={-303} r={360} fill={`url(#${id}-glow)`} opacity={0.55 * on} style={{ mixBlendMode: "screen" }} />
+      <circle cx={-400} cy={-340} r={360} fill={`url(#${id}-glow)`} opacity={0.55 * on} style={{ mixBlendMode: "screen" }} />
     </g>
   );
 };
@@ -278,7 +276,7 @@ export const NoteOnStand: React.FC<{ size?: number; id: string; children?: React
     <g>
       <defs>
         <linearGradient id={`${id}-paper`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFF3A0" /><stop offset="60%" stopColor="#FBE470" /><stop offset="100%" stopColor="#E9C946" />
+          <stop offset="0%" stopColor="#FFF6B8" /><stop offset="60%" stopColor="#FBEA8C" /><stop offset="100%" stopColor="#EBD15E" />
         </linearGradient>
         <linearGradient id={`${id}-band`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#E8CF55" stopOpacity={0.9} /><stop offset="100%" stopColor="#F7E37A" stopOpacity={0} />

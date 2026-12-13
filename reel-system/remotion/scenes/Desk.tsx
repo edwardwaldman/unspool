@@ -212,10 +212,12 @@ export const Desk: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       <AbsoluteFill style={{ transformOrigin: "0 0", transform: camT }}>
         {plane("blur", dof.maxBlur)}
         {plane("sharp", 0, mask)}
-        <AbsoluteFill style={{ background: `radial-gradient(circle 1100px at ${lampAt.x}px ${lampAt.y}px, ${lamp.color} 0%, rgba(255,200,140,0.35) 35%, rgba(0,0,0,0) 70%)`, mixBlendMode: "soft-light", opacity: lamp.strength * 1.6 }} />
-        <AbsoluteFill style={{ background: `radial-gradient(circle 700px at ${lampAt.x}px ${lampAt.y}px, rgba(255,226,170,0.32) 0%, rgba(0,0,0,0) 70%)`, mixBlendMode: "screen", opacity: lamp.strength }} />
+        <div style={{ position: "absolute", left: -M, top: -M, width: 1080 + 2 * M, height: 1920 + 2 * M, background: `radial-gradient(circle 1100px at ${M + lampAt.x}px ${M + lampAt.y}px, ${lamp.color} 0%, rgba(255,200,140,0.35) 35%, rgba(0,0,0,0) 70%)`, mixBlendMode: "soft-light", opacity: lamp.strength * 1.6 }} />
+        <div style={{ position: "absolute", left: -M, top: -M, width: 1080 + 2 * M, height: 1920 + 2 * M, background: `radial-gradient(circle 700px at ${M + lampAt.x}px ${M + lampAt.y}px, rgba(255,226,170,0.32) 0%, rgba(0,0,0,0) 70%)`, mixBlendMode: "screen", opacity: lamp.strength }} />
         {upright.map((u) => (
-          <div key={u.key} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, overflow: "visible", filter: u.blur > 0.3 ? `blur(${u.blur.toFixed(1)}px)` : undefined }}>{u.el}</div>
+          <div key={u.key} style={{ position: "absolute", left: -M, top: -M, width: 1080 + 2 * M, height: 1920 + 2 * M, filter: u.blur > 0.3 ? `blur(${u.blur.toFixed(1)}px)` : undefined }}>
+            <div style={{ position: "absolute", left: M, top: M, width: 0, height: 0, overflow: "visible" }}>{u.el}</div>
+          </div>
         ))}
         <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           <defs><filter id="desk-ringglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" /></filter></defs>

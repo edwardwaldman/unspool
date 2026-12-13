@@ -33,6 +33,18 @@ Write PASS / FAIL per still with a one-line reason for anything that isn't a cle
 - For every still that shows a real subject: compare it with refs.md and the contact sheets in refs/. Orientation correct (anatomy: the subject's right on the viewer's left), every part in the checklist present and in the right place relative to the others, plausible proportions, labels and flow paths on the right parts. Any mismatch is a FAIL.
 - A video whose subject art was drawn with no refs.md is a FAIL: run `./make-reel --only refs --slug <slug>` first.
 
+## 2c. Real-world desk and chalk explain mode (owner reference #4)
+For videos in the desk + sketch style, also check:
+- **Desk reads as real (must)**: wood, props and light look like a photograph (shallow depth of field, lamp pool, grain), no hard plane edge or empty band anywhere in frame, the props match refs.md (highlighter chisel tip, ruled index cards, sticky note proportions).
+- **Claim on the prop is readable (must)**: the sticky note / stamp text is legible when the camera rests on it, and spells the claim exactly as sourced.
+- **Sharp where it matters (must)**: the thing being talked about is in the sharp band (rack focus done before the word); captions and the footnote stay readable over the desk.
+- **Switch is hard (must)**: the cut between desk and chalk is one frame plus the short flash; no cross-fade, no ghost of the old world.
+- **Chalk lines are stable (must)**: lines do not boil between frames; strokes are drawn on, not popped.
+- **Diagram grows (should)**: finished parts sit in the header strip, thumbnails inside the side margins and not overlapping each other.
+- **Colour code holds (must)**: every gold thing is in the gold meaning, every blue-grey thing in the blue-grey meaning, in every still; captions do not add colour.
+- **Spool**: hidden on the desk, present in chalk mode, never over the diagram.
+- **Loop (should)**: the last frame matches the first frame's framing.
+
 ## 3. Timing (`pipeline/timing-check.mjs`)
 
 - **Must**: every shot/beat `word` matches `words[word_index]`.

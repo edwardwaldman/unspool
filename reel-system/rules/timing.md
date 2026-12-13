@@ -16,6 +16,8 @@ Picture is cut to the voice, never the other way round. All timing comes from `w
 10. **Verdicts land on the words that judge.** The red cross lands on the word that condemns the wrong way ("stop", "rereading", "mistake", "wrong"), the green check on the word that approves the right way ("instead", "right", "test"). Never put both on the same word; the cross comes first.
 11. **A flow leg starts on the word that names that leg.** "Through the tricuspid valve": the leg from the atrium to the ventricle starts drawing on "tricuspid"; "takes blood from your body": the leg in from the body starts on "body". A valve opens on its own name. In-shot camera moves (`cam:` beats) follow the same centring as camera moves: they start 6 frames before their word.
 
+12. **A chalk stroke draws on its word** (sketch mode). A part starts drawing on the word that introduces it; a bar grows and its number counts up on the number word; a grid starts filling on its number; a ring, cross or note lands on the word that judges ("wins", "feels", "doesn't"). A finished part moves to the header strip on the word that starts the next idea, never in the middle of one. The mode switch lands on the first word of the explanation. A beat may use `"at"` (0-1 through the word) to land on a later syllable of a long word; the timing check uses the same frame.
+
 ## How to place beats
 
 - One shot per spoken line is a good default; each shot then gets 1 to 3 in-shot beats on the key words of that line.

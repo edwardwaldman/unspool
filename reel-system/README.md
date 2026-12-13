@@ -62,7 +62,7 @@ last word.
 ./make-reel --slug why-you-forget-most-of-what-you-study --from shots   # redo from a stage, keep earlier files
 ./make-reel --slug <slug> --only render                    # one stage only
 ./make-reel --slug <slug> --from render --music music/bed.mp3          # pick the music for this run
-./make-reel --slug <slug> --style my-style.json            # another style file (default rules/style-default.json)
+./make-reel --slug <slug> --style my-style.json            # another style file (default: shots.json "style", else rules/style-default.json)
 ./make-reel --slug <slug> --from voice --regen-voice       # buy a NEW voice take (paid; never automatic)
 ./make-reel --help
 ```
@@ -74,6 +74,10 @@ last word.
   means paying twice. A slow take (under 2.55 words/s) is sped up by at most 1.15x, and the word times are scaled to match.
 - **Music.** `--music <file>`, else the first file in `music/`, else an original bed generated in code
   (`pipeline/stages/synth.mjs`).
+- **Styles.** A video can name its style in shots.json (`"style": "rules/style-desk-sketch.json"`); `--style` wins. A
+  style file may begin with `"extends": "style-default.json"` and list only what differs. `style-desk-sketch.json` is
+  the real-desk cold open + chalk explain mode look (owner reference #4): quiet captions, colour code, desk and sketch
+  settings.
 - **Studio preview.** `npm run studio` opens Remotion Studio on a demo. To preview a reel, edit the input props.
 
 ### Reference images (the refs stage)
@@ -86,10 +90,17 @@ Every run looks up reference pictures before anything is drawn, so subjects are 
 ```
 
 - **Subjects.** With a Claude key, Claude picks the 1-3 things the video will draw and 3-5 searches each. Without
-  one, pass `--subject` (repeatable), or put a line `subjects: heart, lungs` in research.md.
+  one, pass `--subject` (repeatable), or put a line `subjects: heart, lungs` in research.md. `--subject "sticky
+  note|post-it note|sticky note yellow"` gives a subject its own searches. Running one subject again refreshes only
+  that subject: refs.json and refs.md keep the others.
 - **Sources.** Openverse (`api.openverse.org`, Creative Commons and public-domain images from many collections,
   downloaded through its thumbnail endpoint) and Wikimedia Commons (`commons.wikimedia.org` + `upload.wikimedia.org`,
   one request at a time with back-off). Only free licences are searched. A cloud environment must allow these hosts.
+- **Rate limits.** Anonymous Openverse allows about 100 searches a minute and 1,000 a day; when it answers 429 with a
+  long Retry-After, the run stops asking it and carries on with Commons (and the other way round). Commons downloads
+  are paced 2.5 s apart, a 429 is retried once, and after three 429s in a row the run stops downloading from Commons.
+  Commons thumbnails are fetched from `upload.wikimedia.org` (its new `thumb.wikimedia.org` host may be blocked). The
+  same photo found on both sources is kept once.
 - **Output.** `refs/<subject>/01.jpg ...` and `refs/<subject>/sheet.jpg` (local only, gitignored: these are study
   material, not assets), `refs/refs.json` (committed: source page, licence, creator, attribution per image) and
   `refs.md` (committed: drawing notes per subject, written by Claude vision, or a skeleton to fill in by hand).

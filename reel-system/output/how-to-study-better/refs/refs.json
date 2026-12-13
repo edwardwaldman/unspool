@@ -435,117 +435,6 @@
       ]
     },
     {
-      "name": "desk lamp on wooden desk",
-      "slug": "desk-lamp-on-wooden-desk",
-      "queries": [
-        "desk lamp",
-        "wooden desk"
-      ],
-      "sheet": "refs/desk-lamp-on-wooden-desk/sheet.jpg",
-      "searched_at": "2026-12-13T01:54:27.649Z",
-      "sources_used": [
-        "wikimedia"
-      ],
-      "images": [
-        {
-          "source": "wikimedia",
-          "id": "185623784",
-          "title": "Table lamp Pinhead icon.svg",
-          "page": "https://commons.wikimedia.org/wiki/File:Table_lamp_Pinhead_icon.svg",
-          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Table_lamp_Pinhead_icon.svg/960px-Table_lamp_Pinhead_icon.svg.png",
-          "license": "CC0",
-          "license_version": "",
-          "creator": "Quincy Morgan, Temaki contributors",
-          "attribution": "https://github.com/waysidemapping/pinhead/blob/v16.26.0/icons/table_lamp.svg",
-          "width": 800,
-          "height": 800,
-          "provider": "Wikimedia Commons",
-          "query": "desk lamp",
-          "local": "refs/desk-lamp-on-wooden-desk/01.jpg"
-        },
-        {
-          "source": "wikimedia",
-          "id": "111602652",
-          "title": "Desktop-lamp-2 hg.jpg",
-          "page": "https://commons.wikimedia.org/wiki/File:Desktop-lamp-2_hg.jpg",
-          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Desktop-lamp-2_hg.jpg/960px-Desktop-lamp-2_hg.jpg",
-          "license": "CC BY-SA 4.0",
-          "license_version": "",
-          "creator": "Hannes Grobe",
-          "attribution": "Own work",
-          "width": 800,
-          "height": 683,
-          "provider": "Wikimedia Commons",
-          "query": "desk lamp",
-          "local": "refs/desk-lamp-on-wooden-desk/02.jpg"
-        },
-        {
-          "source": "wikimedia",
-          "id": "163449799",
-          "title": "Exhibition of Rosanjin's original desk lamps 001.png",
-          "page": "https://commons.wikimedia.org/wiki/File:Exhibition_of_Rosanjin%27s_original_desk_lamps_001.png",
-          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Exhibition_of_Rosanjin%27s_original_desk_lamps_001.png/960px-Exhibition_of_Rosanjin%27s_original_desk_lamps_001.png",
-          "license": "Public domain",
-          "license_version": "",
-          "creator": "Rosanjin",
-          "attribution": "https://www.prop.or.jp/works/rosanjin/520107.html",
-          "width": 800,
-          "height": 1175,
-          "provider": "Wikimedia Commons",
-          "query": "desk lamp",
-          "local": "refs/desk-lamp-on-wooden-desk/03.jpg"
-        },
-        {
-          "source": "wikimedia",
-          "id": "82860295",
-          "title": "Shattered light fixture 3.jpg",
-          "page": "https://commons.wikimedia.org/wiki/File:Shattered_light_fixture_3.jpg",
-          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shattered_light_fixture_3.jpg/960px-Shattered_light_fixture_3.jpg",
-          "license": "CC0",
-          "license_version": "",
-          "creator": "W.carter",
-          "attribution": "Own work",
-          "width": 800,
-          "height": 518,
-          "provider": "Wikimedia Commons",
-          "query": "desk lamp",
-          "local": "refs/desk-lamp-on-wooden-desk/04.jpg"
-        },
-        {
-          "source": "wikimedia",
-          "id": "117608568",
-          "title": "Staircase of the BGK Building (26620981474).jpg",
-          "page": "https://commons.wikimedia.org/wiki/File:Staircase_of_the_BGK_Building_(26620981474).jpg",
-          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Staircase_of_the_BGK_Building_%2826620981474%29.jpg/960px-Staircase_of_the_BGK_Building_%2826620981474%29.jpg",
-          "license": "CC0",
-          "license_version": "",
-          "creator": "Bart Lumber",
-          "attribution": "P1200419",
-          "width": 800,
-          "height": 450,
-          "provider": "Wikimedia Commons",
-          "query": "desk lamp",
-          "local": "refs/desk-lamp-on-wooden-desk/05.jpg"
-        },
-        {
-          "source": "wikimedia",
-          "id": "138241243",
-          "title": "Fischerkirche, Born a. Darß, SW view.jpg",
-          "page": "https://commons.wikimedia.org/wiki/File:Fischerkirche,_Born_a._Dar%C3%9F,_SW_view.jpg",
-          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Fischerkirche%2C_Born_a._Dar%C3%9F%2C_SW_view.jpg/960px-Fischerkirche%2C_Born_a._Dar%C3%9F%2C_SW_view.jpg",
-          "license": "CC BY-SA 4.0",
-          "license_version": "",
-          "creator": "Radomianin",
-          "attribution": "Own work",
-          "width": 800,
-          "height": 589,
-          "provider": "Wikimedia Commons",
-          "query": "desk lamp",
-          "local": "refs/desk-lamp-on-wooden-desk/06.jpg"
-        }
-      ]
-    },
-    {
       "name": "open textbook page",
       "slug": "open-textbook-page",
       "queries": [
@@ -686,6 +575,150 @@
           "provider": "Wikimedia Commons",
           "query": "open textbook",
           "local": "refs/open-textbook-page/08.jpg"
+        }
+      ]
+    },
+    {
+      "name": "desk lamp on wooden desk",
+      "slug": "desk-lamp-on-wooden-desk",
+      "queries": [
+        "desk lamp",
+        "desk lamp light",
+        "wooden desk surface"
+      ],
+      "sheet": "refs/desk-lamp-on-wooden-desk/sheet.jpg",
+      "searched_at": "2026-12-13T02:04:55.074Z",
+      "sources_used": [
+        "wikimedia"
+      ],
+      "images": [
+        {
+          "source": "wikimedia",
+          "id": "185623784",
+          "title": "Table lamp Pinhead icon.svg",
+          "page": "https://commons.wikimedia.org/wiki/File:Table_lamp_Pinhead_icon.svg",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Table_lamp_Pinhead_icon.svg/960px-Table_lamp_Pinhead_icon.svg.png",
+          "license": "CC0",
+          "license_version": "",
+          "creator": "Quincy Morgan, Temaki contributors",
+          "attribution": "https://github.com/waysidemapping/pinhead/blob/v16.26.0/icons/table_lamp.svg",
+          "width": 800,
+          "height": 800,
+          "provider": "Wikimedia Commons",
+          "query": "desk lamp",
+          "local": "refs/desk-lamp-on-wooden-desk/01.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "id": "50778205",
+          "title": "Petrol lamp, typewriter, office, light, soldier, desk, interior Fortepan 71318.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Petrol_lamp,_typewriter,_office,_light,_soldier,_desk,_interior_Fortepan_71318.jpg",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Petrol_lamp%2C_typewriter%2C_office%2C_light%2C_soldier%2C_desk%2C_interior_Fortepan_71318.jpg/960px-Petrol_lamp%2C_typewriter%2C_office%2C_light%2C_soldier%2C_desk%2C_interior_Fortepan_71318.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_version": "",
+          "creator": "FOTO:Fortepan — ID 71318: Adományozó/Donor: Lissák Tivadar.",
+          "attribution": "FOTO:FORTEPAN / Lissák Tivadar",
+          "width": 800,
+          "height": 606,
+          "provider": "Wikimedia Commons",
+          "query": "desk lamp light",
+          "local": "refs/desk-lamp-on-wooden-desk/02.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "id": "111602652",
+          "title": "Desktop-lamp-2 hg.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Desktop-lamp-2_hg.jpg",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Desktop-lamp-2_hg.jpg/960px-Desktop-lamp-2_hg.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_version": "",
+          "creator": "Hannes Grobe",
+          "attribution": "Own work",
+          "width": 800,
+          "height": 683,
+          "provider": "Wikimedia Commons",
+          "query": "desk lamp",
+          "local": "refs/desk-lamp-on-wooden-desk/03.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "id": "131795682",
+          "title": "A desk lamp.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:A_desk_lamp.jpg",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/A_desk_lamp.jpg/960px-A_desk_lamp.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_version": "",
+          "creator": "AirbusA330772673",
+          "attribution": "Own work",
+          "width": 800,
+          "height": 1063,
+          "provider": "Wikimedia Commons",
+          "query": "desk lamp",
+          "local": "refs/desk-lamp-on-wooden-desk/04.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "id": "49287362",
+          "title": "Desk, light, ashtray Fortepan 8533.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Desk,_light,_ashtray_Fortepan_8533.jpg",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Desk%2C_light%2C_ashtray_Fortepan_8533.jpg/960px-Desk%2C_light%2C_ashtray_Fortepan_8533.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_version": "",
+          "creator": "FOTO:Fortepan — ID 8533: Adományozó/Donor: Négyesi Pál. archive copy at the Wayback Machine",
+          "attribution": "FOTO:FORTEPAN / Négyesi Pál",
+          "width": 800,
+          "height": 1021,
+          "provider": "Wikimedia Commons",
+          "query": "desk lamp light",
+          "local": "refs/desk-lamp-on-wooden-desk/05.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "id": "130223175",
+          "title": "White desk light.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:White_desk_light.jpg",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/0/09/White_desk_light.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_version": "",
+          "creator": "Thidapa",
+          "attribution": "Own work",
+          "width": 800,
+          "height": 1422,
+          "provider": "Wikimedia Commons",
+          "query": "desk lamp light",
+          "local": "refs/desk-lamp-on-wooden-desk/06.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "id": "8843892",
+          "title": "Interior of antique wooden lap desk.JPG",
+          "page": "https://commons.wikimedia.org/wiki/File:Interior_of_antique_wooden_lap_desk.JPG",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Interior_of_antique_wooden_lap_desk.JPG/960px-Interior_of_antique_wooden_lap_desk.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_version": "",
+          "creator": "Koppas",
+          "attribution": "Own work",
+          "width": 800,
+          "height": 600,
+          "provider": "Wikimedia Commons",
+          "query": "wooden desk surface",
+          "local": "refs/desk-lamp-on-wooden-desk/07.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "id": "191807464",
+          "title": "An Interior View of a Grand, Ornate Chamber Featuring Rows of Wooden Desks and Historical Frescoes (55245630863).jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:An_Interior_View_of_a_Grand,_Ornate_Chamber_Featuring_Rows_of_Wooden_Desks_and_Historical_Frescoes_(55245630863).jpg",
+          "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/An_Interior_View_of_a_Grand%2C_Ornate_Chamber_Featuring_Rows_of_Wooden_Desks_and_Historical_Frescoes_%2855245630863%29.jpg/960px-An_Interior_View_of_a_Grand%2C_Ornate_Chamber_Featuring_Rows_of_Wooden_Desks_and_Historical_Frescoes_%2855245630863%29.jpg",
+          "license": "CC BY 4.0",
+          "license_version": "",
+          "creator": "Michael Gaylard from Horsham, UK",
+          "attribution": "An Interior View of a Grand, Ornate Chamber Featuring Rows of Wooden Desks and Historical Frescoes",
+          "width": 800,
+          "height": 584,
+          "provider": "Wikimedia Commons",
+          "query": "wooden desk surface",
+          "local": "refs/desk-lamp-on-wooden-desk/08.jpg"
         }
       ]
     }

@@ -4,6 +4,16 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - hook.md, visuals.md, timing.md, qa.md, style-desk-sketch.json, scenes README, pipeline (owner reference #4, 2026-12-13)
+- Owner: "Make another video like how to study better with graphically intense stuff like this and reference real things you want to use online." From owner reference #4, 2026-12-13 (a 67 s explainer): techniques only; no footage, stills, art, script, scenes or characters were copied, and nothing from it is in the repo.
+  - New look, `rules/style-desk-sketch.json` (extends the default): a real-world cold open on a painted desk, a hard mode switch, a chalk explain mode with one growing diagram, a two-colour code, quiet captions. Built example: output/how-to-study-better.
+  - hook.md: pattern 12, "real-world cold open + claim on a physical prop", with a beat-by-beat recipe and the built example. Rule 4 explains `at` (a beat on a long first word's later syllable).
+  - visuals.md: "Two worlds" section (the desk, the switch, chalk mode, one growing diagram with a header strip, colour code means one thing, count-up grids, side-by-side comparisons); quiet captions as a caption mode a style can choose (chosen here because gold and blue already carry the colour code, and a quiet line suits a rich picture); Spool hidden on the desk (style `mascot.hideIn`), present in chalk mode.
+  - timing.md: rule 12, chalk strokes draw on their word, header moves on the word that starts the next idea, the switch on the first word of the explanation, `at` beats.
+  - qa.md: section 2c, checks for desk and chalk videos (desk reads as real, claim on the prop readable, focus, hard switch, stable chalk lines, diagram grows, colour code holds, Spool, loop).
+  - Renderer: `desk` and `sketch` scenes, camera `switch`, quiet captions, per-word footnote `sources`, style `extends` and shots.json `style`, font preloading (Patrick Hand, Caveat, Source Serif 4). Pipeline: `at` beats in timing, sketch parts in the layout check, shared desk `worlds`.
+  - refs stage fixes found while making it: Openverse's daily quota answers 429 with a Retry-After of hours (the source is now dropped for the run instead of waiting); Commons thumbnails moved to thumb.wikimedia.org (blocked here, now fetched from upload.wikimedia.org); upload.wikimedia.org 429s on bursts (downloads paced and retried); `--subject "name|query|query"`; one subject can be refreshed without losing the others; the same photo from both sources is kept once; Commons hits whose title names none of the search words are dropped.
+
 ## 2026-12-13 - visuals.md, qa.md, pipeline (owner request 2026-12-13: reference-image agent)
 - Owner: "Can you make some sort of agent that looks on the internet for reference images every time you do a video instead of guessing."
   - New refs stage after research (pipeline/stages/refs.mjs): plans the subjects to draw and 3-5 searches each, searches Openverse and Wikimedia Commons (free licences only), keeps the best 4-8 images per subject (local, gitignored), records sources and licences in refs/refs.json, makes a contact sheet per subject, and writes refs.md (drawing notes) with Claude vision.

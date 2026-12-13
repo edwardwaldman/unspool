@@ -7,7 +7,7 @@ The hook is the first 1.2 seconds. Most viewers decide in that window whether to
 1. **Frame 0 is already moving and already saying something.** The first frame shows the hook visual mid-motion (a number counting, a line falling, an object sliding, parts bursting apart) plus the first caption word (captions build word by word, see `visuals.md`). Never a black frame, a logo, a title card, a channel intro, "hey guys", "in this video", or a slow fade from black.
 2. **The first spoken line is 8 words or fewer.** One sentence. No preamble words ("So,", "Okay,", "Did you know").
 3. **The first line lands inside 1.2 seconds.** Voice starts by 0.2 s, and the payload word of the line (the number, the claim, the question word) starts by 1.2 s. Put the payload early in the sentence: "A day later, two-thirds is gone", not "Here's something about memory that will surprise you".
-4. **A visual change happens within the first 0.5 seconds.** A second beat (punch-in, number lands, line drops, label snaps on) must start before frame 15 at 30 fps.
+4. **A visual change happens within the first 0.5 seconds.** A second beat (punch-in, number lands, line drops, label snaps on) must start before frame 15 at 30 fps. When the first word is long and the second starts after frame 15, put the second beat on the first word's later syllable with `"at"` (0-1 through the word): "High-**light**-ing" at 0.45 lands on frame 8.
 5. **The hook says something surprising**: a number, a bold claim or a question. It must still be true and sourced (see `script.md`).
 6. **The hook visual shows the payload, not decoration.** If the line is a number, the number is the biggest thing on screen. If it is a claim, the claim's subject is the focal point.
 
@@ -23,7 +23,7 @@ Write three hooks using different patterns below. Score each 1 to 5 on:
 
 Pick the highest total; ties go to the one with the earlier payload word. State the scores and the reason in script.md.
 
-## 10 hook patterns
+## Hook patterns
 
 1. **Shocking stat**: lead with the number. "A day later, two-thirds is gone." / "Your phone has 10x more bacteria than... " (only if sourced).
 2. **"You've been doing X wrong"**: "You've been studying the wrong way." / "You're brushing your teeth too soon after coffee."
@@ -36,6 +36,7 @@ Pick the highest total; ties go to the one with the earlier payload word. State 
 9. **Specific scene, POV**: "It's 2 a.m. and you've read page one six times."
 10. **Countdown / list promise**: "Three study habits science says to quit." (only when the video really delivers exactly that many)
 11. **Exploded view + count promise**: the finished thing bursts into its parts on frame 0, and the line promises a count and an order: "It looks hard, but it's only three steps, in one order." The count is the payload word; the order is what makes people stay for the walkthrough. Only for videos built as a numbered walkthrough (`script.md`, "N parts, one order").
+12. **Real-world cold open + claim on a physical prop** (owner reference #4): frame 0 is a macro shot of a real desk (warm wood, shallow depth of field, lamp light) caught mid-action (a highlighter halfway along a line), and the claim is written on a physical thing in the shot: a sticky note in a holder with the paper's title, year and the headline result, or a stamp that slams onto the page on the payload word. The line names something the viewer does ("Highlighting is rated low utility."). Then a hard switch to the chalk explain mode (`visuals.md`) shows why. Best for myth busts about everyday habits.
 
 ## The exploded-view hook, beat by beat
 
@@ -72,6 +73,18 @@ Hook line: "Four rooms, four doors, one exact order." (7 words; payload "rooms" 
 | "one" | - | count-1 |
 | "order." | index tags 01-04 pop on in blood-path order (RA, RV, LA, LV); the box is on "rooms," | point |
 | "That's" | the parts lock back into the heart (`assemble`), labels leave | - |
+
+## The real-world cold open, beat by beat
+
+1. Frame 0 (`preroll` 8): the desk, mid-action. The highlighter is already moving along a line of the open textbook; the sticky note with the claim stands in the background, out of focus but readable as a note. Spool is hidden (it would break the photograph).
+2. Second syllable of the first word (`at`): a glow ring pops round the highlighter tip (rule 4).
+3. Payload word: the claim lands on a physical prop: a stamp ("LOW UTILITY") slams onto the page with a small camera shake and a pop.
+4. Next lines: the camera pulls back, a second stamp for the second claim, then a rack focus to the sticky note (paper title, year, the number), and a marker ring round the number on the word that says it.
+5. On the first word of the explanation: the hard mode switch (camera `switch`) to the chalk diagram.
+6. The end returns to the same desk and the same framing as frame 0 (the highlighter lowered onto the same line), so the loop is seamless.
+
+### Built example: "how to study better" (output/how-to-study-better)
+"Highlighting is rated low utility. So is rereading, in a review of ten study techniques." Frame 0: highlighter mid-stroke, note with "Dunlosky et al. (2013) / 10 techniques / highlighting -> LOW / rereading -> LOW" behind it; ring on "-light-" (frame 8); "LOW UTILITY / HIGHLIGHTING" stamp on "low" (1.11 s); pull back and "REREADING" stamp on "rereading"; rack focus to the note on "review"; ring round "10 techniques" on "ten"; switch to chalk on "Only".
 
 ## What a weak hook looks like (rewrite it)
 
