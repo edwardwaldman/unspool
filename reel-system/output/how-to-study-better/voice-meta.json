@@ -8,12 +8,12 @@
     "similarity_boost": 0.8,
     "style": 0.3
   },
-  "text": "Highlighting is rated low utility. So is rereading, in a review of ten study techniques. Only two were rated high: practice testing and spacing. Testing means closing the book and recalling. A week later, testers remembered 56%. Rereaders, 42%. Spacing means splitting the same hours across days. The best gap gave 64% more recall. Yet 84% of students reread. Only 11% test themselves. Here's the trap: five minutes after studying, rereading wins. It feels like it works. A week later, it doesn't. Unspool turns your notes into quizzes. So before you grab that highlighter...",
-  "characters": 575,
-  "words": 94,
-  "take_wps": 2.24,
+  "text": "Highlighting is rated low utility. So is rereading. Only two were rated high: testing and spacing. A week later, testers remembered 56%. Rereaders, 42%. Spread the same hours over days: the best gap gave 64% more recall. Here's the trap: five minutes after studying, rereading wins. A week later, it doesn't. Unspool turns your notes into reels, then quizzes. So before you grab that highlighter...",
+  "characters": 398,
+  "words": 65,
+  "take_wps": 2.14,
   "stretch": 1.15,
-  "final_wps": 2.57,
-  "duration_s": 36.493,
-  "made_at": "2026-12-13T01:38:42.527Z"
+  "final_wps": 2.46,
+  "duration_s": 26.41,
+  "made_at": "2026-12-13T02:14:35.044Z"
 }

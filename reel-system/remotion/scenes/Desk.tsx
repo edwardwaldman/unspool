@@ -263,31 +263,60 @@ const NoteText: React.FC<{ o: any; f: number; writeAt: number; circles: { frame:
   );
 };
 
-// The phone's live screen (app UI in its own units, centred on the phone): step 0 the app's home card, then the steps
-// named in o.steps (ui:<id>:<n> beats): notes -> quiz card -> answer picked with a check and the score ticking up.
+// The phone's live screen (app UI in its own units, centred on the phone): step 0 the app's home, then the steps named
+// by ui:<id>:<n> beats: 1 the notes card, 2 the notes turn into a short reel (the card becomes a playing vertical
+// video: progress bar, a chalk bar chart growing, a caption, side icons), 3 the quiz card slides up, 4 the right
+// answer is picked with a gold check. (Unspool: notes -> reels -> quizzes.)
 const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: string }[]; style: any }> = ({ o, f, steps, style }) => {
   const w = o.w - 28, h = o.h - 28;
   const stepAt = (n: number) => steps.find((s) => Number(s.arg.split(":")[1]) === n)?.frame ?? (o.step >= n ? -1e9 : 1e9);
-  const s1 = prog(f, stepAt(1), 10, easeOut), s2 = prog(f, stepAt(2), 12, easeOut), s3 = prog(f, stepAt(3), 10, easeOut);
-  const gold = style.code?.high || "#F2B544";
+  const s1 = prog(f, stepAt(1), 10, easeOut), s2 = prog(f, stepAt(2), 14, ease), s3 = prog(f, stepAt(3), 12, easeOut), s4 = prog(f, stepAt(4), 10, easeOut);
+  const gold = style.code?.high || "#F2B544", blue = style.code?.low || "#8EA6C2";
   const x0 = -w / 2 + 34;
   const notes: string[] = o.notes || [];
   const q = o.quiz || { q: "", options: [], correct: 0 };
+  const r = o.reel || {};
+  // the reel: the notes card grows into a tall video card
+  const cardTop = -h / 2 + 180, cardH0 = 300, cardH1 = h - 230;
+  const cardH = cardH0 + (cardH1 - cardH0) * s2;
+  const t2 = f - stepAt(2);
+  const play = Math.max(0, Math.min(1, (t2 - 8) / 40));
+  const bar = (k: number) => Math.max(0, Math.min(1, (t2 - 12 - k * 6) / 14));
   return (
     <g>
       <text x={x0} y={-h / 2 + 110} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={34} fill="#FFFFFF">{o.app || "Unspool"}</text>
       <text x={x0} y={-h / 2 + 146} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={20} fill="#8C97B3">{o.subtitle || ""}</text>
-      {/* notes card */}
-      <g opacity={1 - s2} transform={`translate(0 ${(1 - s1) * 30})`}>
-        <rect x={-w / 2 + 22} y={-h / 2 + 180} width={w - 44} height={300} rx={22} fill="#161B2B" stroke="#2A3350" strokeWidth={2} opacity={0.4 + 0.6 * s1} />
+      {/* notes card -> reel card */}
+      <g opacity={1 - s3} transform={`translate(0 ${(1 - s1) * 30 - s3 * 40})`}>
+        <rect x={-w / 2 + 22} y={cardTop} width={w - 44} height={cardH} rx={22} fill={s2 > 0 ? "#1A1D22" : "#161B2B"} stroke="#2A3350" strokeWidth={2} opacity={0.4 + 0.6 * s1} />
         {notes.map((n, i) => {
           const p = prog(f, stepAt(1) + 3 + i * 4, 8, easeOut);
-          return <g key={i} opacity={p}><circle cx={x0 + 8} cy={-h / 2 + 232 + i * 56} r={5} fill="#8C97B3" />
-            <text x={x0 + 26} y={-h / 2 + 240 + i * 56} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={22} fill="#D9DEEA">{n}</text></g>;
+          return <g key={i} opacity={p * (1 - s2)}><circle cx={x0 + 8} cy={-h / 2 + 232 + i * 56} r={5} fill="#8C97B3" />
+            <text x={x0 + 26} y={-h / 2 + 240 + i * 56} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={21} fill="#D9DEEA">{n}</text></g>;
         })}
+        {s2 > 0 && (
+          <g opacity={s2}>
+            <text x={x0} y={cardTop + 40} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={17} letterSpacing="0.14em" fill={gold}>{r.label || "REEL · 0:24"}</text>
+            <rect x={x0} y={cardTop + 54} width={w - 112} height={5} rx={2.5} fill="#3A3F48" />
+            <rect x={x0} y={cardTop + 54} width={(w - 112) * play} height={5} rx={2.5} fill="#F4F1EA" />
+            {/* a tiny chalk chart playing in the reel */}
+            <line x1={x0 + 10} y1={cardTop + 330} x2={x0 + w - 150} y2={cardTop + 330} stroke="#EEF0F2" strokeWidth={3} strokeLinecap="round" opacity={0.85} />
+            {[0, 1].map((k) => {
+              const hgt = (k === 0 ? 170 : 128) * bar(k);
+              return <g key={k}>
+                <rect x={x0 + 40 + k * 110} y={cardTop + 330 - hgt} width={70} height={hgt} fill={k === 0 ? gold : blue} opacity={0.75} />
+                <text x={x0 + 75 + k * 110} y={cardTop + 360} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={20} fill={k === 0 ? gold : blue}>{k === 0 ? "TEST" : "REREAD"}</text>
+                <text x={x0 + 75 + k * 110} y={cardTop + 320 - hgt} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={22} fill="#EEF0F2" opacity={bar(k)}>{k === 0 ? "56%" : "42%"}</text>
+              </g>;
+            })}
+            <text x={0} y={cardTop + cardH1 - 46} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
+            {/* side icons */}
+            {[0, 1, 2].map((k) => <circle key={k} cx={w / 2 - 58} cy={cardTop + 150 + k * 58} r={17} fill="none" stroke="#D9DEEA" strokeWidth={3} opacity={0.8} />)}
+          </g>
+        )}
       </g>
       {/* quiz card */}
-      <g opacity={s2} transform={`translate(0 ${(1 - s2) * 40})`}>
+      <g opacity={s3} transform={`translate(0 ${(1 - s3) * 60})`}>
         <rect x={-w / 2 + 22} y={-h / 2 + 180} width={w - 44} height={h - 230} rx={22} fill="#161B2B" stroke="#2A3350" strokeWidth={2} />
         <text x={x0} y={-h / 2 + 230} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={18} letterSpacing="0.14em" fill={gold}>{(o.quizLabel || "QUIZ · 1 OF 5")}</text>
         {(q.lines || [q.q]).map((ln: string, i: number) => (
@@ -295,7 +324,7 @@ const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: st
         ))}
         {q.options.map((op: string, i: number) => {
           const y = -h / 2 + 360 + i * 74;
-          const pick = i === q.correct ? s3 : 0;
+          const pick = i === q.correct ? s4 : 0;
           return <g key={i}>
             <rect x={x0 - 8} y={y} width={w - 76} height={58} rx={16} fill={pick ? "rgba(242,181,68,0.18)" : "#0F1320"} stroke={pick ? gold : "#2E3754"} strokeWidth={2.5} />
             <text x={x0 + 14} y={y + 37} fontFamily="Inter, sans-serif" fontWeight={600} fontSize={23} fill="#E6EAF3">{op}</text>

@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, random } from "remotion";
 import { SceneProps } from "../types";
-import { SketchDefs, inkOf, dp } from "../lib/sketch/ink";
+import { SketchDefs, inkOf, dp, Line } from "../lib/sketch/ink";
 import { PARTS, Ev } from "../lib/sketch/parts";
 
 // "sketch" scene: the explain mode of owner reference #4. A charcoal background with soft blurred bokeh, and ONE
@@ -64,7 +64,7 @@ export const Sketch: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   };
   function slot(i: number): Place {
     const sl = H.slots[Math.max(0, Math.min(H.slots.length - 1, i))];
-    return { x: sl[0], y: H.y + H.height / 2 + (sl[1] || 0), s: H.scale, o: 0.78 };
+    return { x: sl[0], y: H.y + H.height / 2 + (sl[1] || 0), s: H.scale, o: H.opacity ?? 0.78 };
   }
   return (
     <AbsoluteFill>
@@ -72,6 +72,13 @@ export const Sketch: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <SketchDefs id="sk" />
         <g filter="url(#sk-chalk)">
+          {/* the header strip: a faint chalk rule under the shrunken parts, drawn when the first part moves up */}
+          {(() => {
+            const first = evs.filter((e) => e.verb === "header").sort((a, b) => a.frame - b.frame)[0];
+            if (!first) return null;
+            const y = H.y + H.height + 18;
+            return <Line pts={[[110, y], [970, y]]} p={dp(f, first.frame + 4, 14)} seed={`${shot.id}-hdr`} ink={ink} color={ink.dim} w={2} j={1.2} />;
+          })()}
           {parts.map((part, k) => {
             const Part = PARTS[part.kind];
             const pl = placeAt(k, part);

@@ -721,6 +721,21 @@
           "local": "refs/desk-lamp-on-wooden-desk/08.jpg"
         }
       ]
+    },
+    {
+      "name": "smartphone quiz app screen",
+      "slug": "smartphone-quiz-app-screen",
+      "queries": [
+        "quiz app screenshot",
+        "smartphone app screen",
+        "mobile quiz",
+        "multiple choice quiz",
+        "phone on desk"
+      ],
+      "sheet": "refs/smartphone-quiz-app-screen/sheet.jpg",
+      "searched_at": "2026-12-13T02:18:31.420Z",
+      "sources_used": [],
+      "images": []
     }
   ]
 }

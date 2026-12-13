@@ -86,7 +86,7 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
   const want = Math.ceil((lastEnd + TAIL_S) * FPS);
   add(Math.abs(end - want) <= 1 ? "PASS" : "FAIL", "ends 0.2 s after the last word", `video ${end} frames, last word ends ${lastEnd.toFixed(2)} s -> expected ${want}`);
   const secs = end / FPS;
-  add(secs >= 30 && secs <= 60 ? "PASS" : "FAIL", "length 30-60 s", `${secs.toFixed(2)} s`);
+  add(secs >= 25 && secs <= 60 ? "PASS" : "FAIL", "length 25-60 s", `${secs.toFixed(2)} s`);
 
   // sfx density
   const sfx = ev.filter((e) => e.sfx).map((e) => e.frame / FPS);

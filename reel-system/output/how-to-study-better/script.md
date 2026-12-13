@@ -10,32 +10,30 @@ Written by Claude Code in this session from research.md, following rules/script.
 **Formula:** hook-setup-payoff (twist / best point last)
 
 ## Script
+Revision 2 (owner feedback 2026-12-13 on the first draft: "Make the unspool main point be notes into reels then quizzes also make the reel shorter"): cut to about 26 s; kept the hook, the 56% vs 42% result, spacing, the 5-minute-vs-week twist and the loop; the CTA now says notes -> reels -> quizzes. Cut: "in a review of ten study techniques" (the sticky note still shows "10 techniques"), "Testing means closing the book and recalling", the 84% / 11% survey line, "It feels like it works".
+
 | # | Role | Line | Sources |
 |---|------|------|---------|
 | 1 | hook | Highlighting is rated low utility. | [1] |
-| 2 | setup | So is rereading, in a review of ten study techniques. | [1] |
-| 3 | beat | Only two were rated high: practice testing and spacing. | [1] |
-| 4 | beat | Testing means closing the book and recalling. | [1][2] |
-| 5 | beat | A week later, testers remembered 56%. Rereaders, 42%. | [2] |
-| 6 | beat | Spacing means splitting the same hours across days. | [1][3] |
-| 7 | beat | The best gap gave 64% more recall. | [3] |
-| 8 | beat | Yet 84% of students reread. Only 11% test themselves. | [4] |
-| 9 | twist | Here's the trap: five minutes after studying, rereading wins. | [2] |
-| 10 | twist | It feels like it works. A week later, it doesn't. | [2] |
-| 11 | cta | Unspool turns your notes into quizzes. | [-] |
-| 12 | loop | So before you grab that highlighter... | [-] |
+| 2 | setup | So is rereading. | [1] |
+| 3 | beat | Only two were rated high: testing and spacing. | [1] |
+| 4 | beat | A week later, testers remembered 56%. Rereaders, 42%. | [2] |
+| 5 | beat | Spread the same hours over days: the best gap gave 64% more recall. | [3] |
+| 6 | twist | Here's the trap: five minutes after studying, rereading wins. | [2] |
+| 7 | twist | A week later, it doesn't. | [2] |
+| 8 | cta | Unspool turns your notes into reels, then quizzes. | [-] |
+| 9 | loop | So before you grab that highlighter... | [-] |
 
 ## Voice text
-Highlighting is rated low utility. So is rereading, in a review of ten study techniques. Only two were rated high: practice testing and spacing. Testing means closing the book and recalling. A week later, testers remembered 56%. Rereaders, 42%. Spacing means splitting the same hours across days. The best gap gave 64% more recall. Yet 84% of students reread. Only 11% test themselves. Here's the trap: five minutes after studying, rereading wins. It feels like it works. A week later, it doesn't. Unspool turns your notes into quizzes. So before you grab that highlighter...
+Highlighting is rated low utility. So is rereading. Only two were rated high: testing and spacing. A week later, testers remembered 56%. Rereaders, 42%. Spread the same hours over days: the best gap gave 64% more recall. Here's the trap: five minutes after studying, rereading wins. A week later, it doesn't. Unspool turns your notes into reels, then quizzes. So before you grab that highlighter...
 
 ## Notes on accuracy
-- Lines 1-3: Dunlosky et al. rated 10 techniques; practice testing and distributed practice "high utility", highlighting and rereading among the five "low utility" (the abstract, verbatim in research.md). "Spacing" is the spoken name for distributed practice; on screen "SPACED PRACTICE". The on-screen chart shows all 10 with their rating (high, moderate, low) exactly as the abstract gives them.
-- Line 4: practice testing = retrieving from memory instead of re-reading (Dunlosky; the Roediger & Karpicke test was free recall with the passage away).
-- Line 5: Roediger & Karpicke 2006, Experiment 1, one week later: tested 56% vs restudied 42% of idea units. On-screen footnote names the study.
-- Line 7: Cepeda et al. 2008: same study time, optimal gap vs zero-day gap, "a 64% increase in final recall". The curve under it is an illustration (footnote "Illustration").
-- Line 8: Karpicke, Butler & Roediger 2009, 177 college students: 84% listed rereading, 11% practised retrieval. Footnote "177 students".
-- Lines 9-10: Roediger & Karpicke 2006: after 5 minutes restudying won (81% vs 75%); repeated studying "increased students' confidence"; after a week the tested group won (56% vs 42%).
-- Line 11: practice testing is exactly what the CTA offers (quizzes from your notes); no claim, no number.
+- Lines 1-3: Dunlosky et al. (2013) rated 10 techniques; practice testing and distributed practice "high utility", highlighting and rereading among the five "low utility" (the abstract, verbatim in research.md). "Testing" and "spacing" are the spoken names for practice testing and distributed practice; the on-screen chart names them in full and shows all 10 ratings.
+- Line 4: Roediger & Karpicke 2006, Experiment 1, one week later: tested 56% vs restudied 42% of idea units. Footnote names the study.
+- Line 5: Cepeda et al. 2008: same total study, optimal gap vs a zero-day gap, "a 64% increase in final recall". The curve is an illustration (footnote "Illustration").
+- Lines 6-7: Roediger & Karpicke 2006: after 5 minutes restudying won (81% vs 75%); after a week the tested group won (56% vs 42%).
+- Line 8: what Unspool does (notes -> study reels -> quizzes, from the brief); no claim, no number.
+- Dropped from revision 1: Karpicke, Butler & Roediger (2009) 84% / 11% (still in research.md, no longer on screen).
 
 ## Sources
 1. Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. Psychological Science in the Public Interest, 14(1), 4-58. https://doi.org/10.1177/1529100612453266

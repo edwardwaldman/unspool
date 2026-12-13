@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { ask, WEB_TOOLS } from "../lib/claude.mjs";
 
 export async function research(topic, P) {
-  const user = `Research this topic for a 30-60 second explainer short: "${topic}".
+  const user = `Research this topic for a 25-35 second explainer short: "${topic}".
 
 Use web search and web fetch. Prefer primary sources (the original paper, a journal page, a university page) over blogs; open the source and read the number in context before you use it.
 

@@ -26,7 +26,7 @@ const RULE_FILES = ["hook.md", "script.md", "timing.md", "visuals.md", "sound.md
 // Frozen, deterministic system prompt: role + every rules file + the style file + scene docs.
 export function systemBlocks() {
   const parts = [
-    "You are the production brain of a reel system that turns a topic into a finished 9:16 short (1080x1920, 30 fps, 30-60 s) with no filming and no manual editing.",
+    "You are the production brain of a reel system that turns a topic into a finished 9:16 short (1080x1920, 30 fps, 25-60 s, usually 25-35 s) with no filming and no manual editing.",
     "You work as a senior motion designer and science writer. Follow the rules below exactly; they are the house rules for every video. Never invent facts or numbers: every claim must come from a source you found.",
   ];
   for (const f of RULE_FILES) parts.push(`\n<rules file="rules/${f}">\n${fs.readFileSync(path.join(RULES, f), "utf8").trim()}\n</rules>`);

@@ -4,6 +4,13 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md, qa.md, script.md, timing check, refs stage, make-reel (owner feedback on the how-to-study-better draft)
+- Owner, after watching the draft: "Make the unspool main point be notes into reels then quizzes also make the reel shorter but this is really good !!! Make sure to always do a lot of internet reference for reels".
+  - Standing rule, visuals.md "Always look it up, a lot": every object, screen and chart type a video shows is a refs subject (usually 4-8 subjects, 5-8 searches each, up to 12 images per subject from Openverse and Wikimedia Commons); refs.md says how the references changed the art. qa.md 2b: "Enough references" check. refs stage defaults raised (12 per subject, 5 default searches per named subject, Claude plans 3-8 subjects incl. screens and charts with 5-8 searches). make-reel refuses the shots stage until refs.md is filled in for every subject (`--no-refs` to skip for a video that draws nothing real).
+  - Shorter: length rule 30-60 s -> 25-60 s, script target 25-35 s (about 60-85 words; cut setup lines before results). Research and script prompts follow.
+  - The Unspool CTA says what the product does, in order: notes -> reels -> quizzes; the desk phone shows the notes card turning into a playing reel, then the quiz (`phone` `ui` steps 1-4, scenes README).
+  - Also from the draft: quiet captions get a soft dark scrim (`captions.quiet.scrim`) so they read over textbook text; the rated chart's labels are larger (36 px, title 36, scale 28); the header strip of shrunken diagrams is clearer (fewer parts, opacity 0.95, a chalk rule under it).
+
 ## 2026-12-13 - hook.md, visuals.md, timing.md, qa.md, style-desk-sketch.json, scenes README, pipeline (owner reference #4, 2026-12-13)
 - Owner: "Make another video like how to study better with graphically intense stuff like this and reference real things you want to use online." From owner reference #4, 2026-12-13 (a 67 s explainer): techniques only; no footage, stills, art, script, scenes or characters were copied, and nothing from it is in the repo.
   - New look, `rules/style-desk-sketch.json` (extends the default): a real-world cold open on a painted desk, a hard mode switch, a chalk explain mode with one growing diagram, a two-colour code, quiet captions. Built example: output/how-to-study-better.

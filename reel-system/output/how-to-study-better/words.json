@@ -2,471 +2,326 @@
   {
     "word": "Highlighting",
     "start": 0,
-    "end": 0.557
+    "end": 0.626
   },
   {
     "word": "is",
-    "start": 0.626,
-    "end": 0.73
+    "start": 0.696,
+    "end": 0.765
   },
   {
     "word": "rated",
-    "start": 0.765,
-    "end": 1.057
+    "start": 0.939,
+    "end": 1.113
   },
   {
     "word": "low",
-    "start": 1.113,
+    "start": 1.252,
     "end": 1.391
   },
   {
     "word": "utility.",
     "start": 1.461,
-    "end": 2.365
+    "end": 2.017
   },
   {
     "word": "So",
-    "start": 2.435,
-    "end": 2.504
+    "start": 2.365,
+    "end": 2.435
   },
   {
     "word": "is",
-    "start": 2.574,
+    "start": 2.504,
     "end": 2.643
   },
   {
-    "word": "rereading,",
-    "start": 2.713,
-    "end": 3.478
-  },
-  {
-    "word": "in",
-    "start": 3.513,
-    "end": 3.548
-  },
-  {
-    "word": "a",
-    "start": 3.617,
-    "end": 3.652
-  },
-  {
-    "word": "review",
-    "start": 3.687,
-    "end": 3.965
-  },
-  {
-    "word": "of",
-    "start": 4.035,
-    "end": 4.104
-  },
-  {
-    "word": "ten",
-    "start": 4.209,
-    "end": 4.313
-  },
-  {
-    "word": "study",
-    "start": 4.383,
-    "end": 4.661
-  },
-  {
-    "word": "techniques.",
-    "start": 4.765,
-    "end": 5.322
+    "word": "rereading.",
+    "start": 2.678,
+    "end": 3.374
   },
   {
     "word": "Only",
-    "start": 5.496,
-    "end": 5.774
+    "start": 3.548,
+    "end": 3.826
   },
   {
     "word": "two",
-    "start": 5.913,
-    "end": 6.052
+    "start": 3.896,
+    "end": 4.104
   },
   {
     "word": "were",
-    "start": 6.122,
-    "end": 6.191
+    "start": 4.174,
+    "end": 4.243
   },
   {
     "word": "rated",
-    "start": 6.33,
-    "end": 6.47
+    "start": 4.383,
+    "end": 4.522
   },
   {
     "word": "high:",
-    "start": 6.539,
-    "end": 7.096
-  },
-  {
-    "word": "practice",
-    "start": 7.27,
-    "end": 7.443
+    "start": 4.591,
+    "end": 5.148
   },
   {
     "word": "testing",
-    "start": 7.513,
-    "end": 7.93
+    "start": 5.391,
+    "end": 5.635
   },
   {
     "word": "and",
-    "start": 8,
-    "end": 8.07
+    "start": 5.704,
+    "end": 5.774
   },
   {
     "word": "spacing.",
-    "start": 8.139,
-    "end": 8.835
-  },
-  {
-    "word": "Testing",
-    "start": 9.043,
-    "end": 9.461
-  },
-  {
-    "word": "means",
-    "start": 9.53,
-    "end": 9.739
-  },
-  {
-    "word": "closing",
-    "start": 9.809,
-    "end": 10.087
-  },
-  {
-    "word": "the",
-    "start": 10.157,
-    "end": 10.191
-  },
-  {
-    "word": "book",
-    "start": 10.226,
-    "end": 10.435
-  },
-  {
-    "word": "and",
-    "start": 10.504,
-    "end": 10.574
-  },
-  {
-    "word": "recalling.",
-    "start": 10.678,
-    "end": 11.339
+    "start": 5.843,
+    "end": 6.47
   },
   {
     "word": "A",
-    "start": 11.409,
-    "end": 11.443
+    "start": 6.609,
+    "end": 6.678
   },
   {
     "word": "week",
-    "start": 11.478,
-    "end": 11.617
+    "start": 6.748,
+    "end": 6.887
   },
   {
     "word": "later,",
-    "start": 11.687,
-    "end": 12.104
+    "start": 6.957,
+    "end": 7.443
   },
   {
     "word": "testers",
-    "start": 12.243,
-    "end": 12.452
+    "start": 7.548,
+    "end": 7.791
   },
   {
     "word": "remembered",
-    "start": 12.522,
-    "end": 12.939
+    "start": 7.861,
+    "end": 8.278
   },
   {
     "word": "56%.",
-    "start": 12.974,
-    "end": 14.122
+    "start": 8.313,
+    "end": 9.461
   },
   {
     "word": "Rereaders,",
-    "start": 14.191,
-    "end": 14.887
+    "start": 9.6,
+    "end": 10.296
   },
   {
     "word": "42%.",
-    "start": 14.991,
-    "end": 16.139
+    "start": 10.365,
+    "end": 11.443
   },
   {
-    "word": "Spacing",
-    "start": 16.417,
-    "end": 16.696
-  },
-  {
-    "word": "means",
-    "start": 16.8,
-    "end": 16.904
-  },
-  {
-    "word": "splitting",
-    "start": 17.043,
-    "end": 17.252
+    "word": "Spread",
+    "start": 11.617,
+    "end": 11.826
   },
   {
     "word": "the",
-    "start": 17.322,
-    "end": 17.461
+    "start": 11.896,
+    "end": 11.965
   },
   {
     "word": "same",
-    "start": 17.565,
-    "end": 17.67
+    "start": 12.035,
+    "end": 12.174
   },
   {
     "word": "hours",
-    "start": 17.809,
-    "end": 17.948
+    "start": 12.243,
+    "end": 12.522
   },
   {
-    "word": "across",
-    "start": 18.017,
-    "end": 18.296
+    "word": "over",
+    "start": 12.591,
+    "end": 12.73
   },
   {
-    "word": "days.",
-    "start": 18.47,
-    "end": 18.922
-  },
-  {
-    "word": "The",
-    "start": 18.991,
-    "end": 19.061
-  },
-  {
-    "word": "best",
-    "start": 19.165,
-    "end": 19.27
-  },
-  {
-    "word": "gap",
-    "start": 19.339,
-    "end": 19.548
-  },
-  {
-    "word": "gave",
-    "start": 19.617,
-    "end": 19.826
-  },
-  {
-    "word": "64%",
-    "start": 19.896,
-    "end": 20.383
-  },
-  {
-    "word": "more",
-    "start": 20.452,
-    "end": 20.939
-  },
-  {
-    "word": "recall.",
-    "start": 21.009,
-    "end": 21.635
-  },
-  {
-    "word": "Yet",
-    "start": 21.739,
-    "end": 21.843
-  },
-  {
-    "word": "84%",
-    "start": 21.913,
-    "end": 22.4
-  },
-  {
-    "word": "of",
-    "start": 22.47,
-    "end": 22.817
-  },
-  {
-    "word": "students",
-    "start": 22.887,
-    "end": 23.235
-  },
-  {
-    "word": "reread.",
-    "start": 23.304,
-    "end": 24
-  },
-  {
-    "word": "Only",
-    "start": 24.139,
-    "end": 24.278
-  },
-  {
-    "word": "11%",
-    "start": 24.383,
-    "end": 25.043
-  },
-  {
-    "word": "test",
-    "start": 25.148,
-    "end": 25.252
-  },
-  {
-    "word": "themselves.",
-    "start": 25.287,
-    "end": 26.087
-  },
-  {
-    "word": "Here's",
-    "start": 26.157,
-    "end": 26.296
+    "word": "days:",
+    "start": 12.8,
+    "end": 13.426
   },
   {
     "word": "the",
-    "start": 26.33,
-    "end": 26.365
+    "start": 13.496,
+    "end": 13.565
+  },
+  {
+    "word": "best",
+    "start": 13.67,
+    "end": 13.774
+  },
+  {
+    "word": "gap",
+    "start": 13.843,
+    "end": 14.052
+  },
+  {
+    "word": "gave",
+    "start": 14.122,
+    "end": 14.33
+  },
+  {
+    "word": "64%",
+    "start": 14.4,
+    "end": 15.304
+  },
+  {
+    "word": "more",
+    "start": 15.374,
+    "end": 15.443
+  },
+  {
+    "word": "recall.",
+    "start": 15.513,
+    "end": 16.07
+  },
+  {
+    "word": "Here's",
+    "start": 16.278,
+    "end": 16.487
+  },
+  {
+    "word": "the",
+    "start": 16.522,
+    "end": 16.557
   },
   {
     "word": "trap:",
-    "start": 26.435,
-    "end": 27.061
+    "start": 16.626,
+    "end": 17.252
   },
   {
     "word": "five",
-    "start": 27.165,
-    "end": 27.27
+    "start": 17.357,
+    "end": 17.461
   },
   {
     "word": "minutes",
-    "start": 27.339,
-    "end": 27.548
+    "start": 17.53,
+    "end": 17.739
   },
   {
     "word": "after",
-    "start": 27.652,
-    "end": 27.757
+    "start": 17.809,
+    "end": 18.017
   },
   {
     "word": "studying,",
-    "start": 27.861,
-    "end": 28.383
+    "start": 18.087,
+    "end": 18.643
   },
   {
     "word": "rereading",
-    "start": 28.452,
-    "end": 28.87
+    "start": 18.713,
+    "end": 19.13
   },
   {
     "word": "wins.",
-    "start": 29.009,
-    "end": 29.565
-  },
-  {
-    "word": "It",
-    "start": 29.67,
-    "end": 29.774
-  },
-  {
-    "word": "feels",
-    "start": 29.809,
-    "end": 30.052
-  },
-  {
-    "word": "like",
-    "start": 30.122,
-    "end": 30.191
-  },
-  {
-    "word": "it",
-    "start": 30.261,
-    "end": 30.33
-  },
-  {
-    "word": "works.",
-    "start": 30.504,
-    "end": 30.957
+    "start": 19.2,
+    "end": 19.826
   },
   {
     "word": "A",
-    "start": 30.991,
-    "end": 31.026
+    "start": 19.861,
+    "end": 19.896
   },
   {
     "word": "week",
-    "start": 31.13,
-    "end": 31.235
+    "start": 19.965,
+    "end": 20.104
   },
   {
     "word": "later,",
-    "start": 31.409,
-    "end": 31.791
+    "start": 20.174,
+    "end": 20.661
   },
   {
     "word": "it",
-    "start": 31.861,
-    "end": 31.93
+    "start": 20.73,
+    "end": 20.8
   },
   {
     "word": "doesn't.",
-    "start": 32.035,
-    "end": 32.626
+    "start": 20.87,
+    "end": 21.496
   },
   {
     "word": "Unspool",
-    "start": 32.73,
-    "end": 33.113
+    "start": 21.6,
+    "end": 22.052
   },
   {
     "word": "turns",
-    "start": 33.183,
-    "end": 33.391
+    "start": 22.157,
+    "end": 22.33
   },
   {
     "word": "your",
-    "start": 33.461,
-    "end": 33.53
+    "start": 22.4,
+    "end": 22.47
   },
   {
     "word": "notes",
-    "start": 33.67,
-    "end": 33.809
+    "start": 22.574,
+    "end": 22.678
   },
   {
     "word": "into",
-    "start": 33.913,
-    "end": 34.017
+    "start": 22.748,
+    "end": 22.957
+  },
+  {
+    "word": "reels,",
+    "start": 23.026,
+    "end": 23.513
+  },
+  {
+    "word": "then",
+    "start": 23.583,
+    "end": 23.791
   },
   {
     "word": "quizzes.",
-    "start": 34.087,
-    "end": 34.713
+    "start": 23.861,
+    "end": 24.557
   },
   {
     "word": "So",
-    "start": 34.852,
-    "end": 34.991
+    "start": 24.696,
+    "end": 24.835
   },
   {
     "word": "before",
-    "start": 35.061,
-    "end": 35.27
+    "start": 24.974,
+    "end": 25.113
   },
   {
     "word": "you",
-    "start": 35.339,
-    "end": 35.409
+    "start": 25.183,
+    "end": 25.252
   },
   {
     "word": "grab",
-    "start": 35.513,
-    "end": 35.617
+    "start": 25.357,
+    "end": 25.461
   },
   {
     "word": "that",
-    "start": 35.687,
-    "end": 35.757
+    "start": 25.53,
+    "end": 25.6
   },
   {
     "word": "highlighter...",
-    "start": 35.93,
-    "end": 36.522
+    "start": 25.67,
+    "end": 26.435
   }
 ]

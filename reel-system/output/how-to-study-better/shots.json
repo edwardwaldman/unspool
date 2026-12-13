@@ -124,6 +124,10 @@
             "Space out your reviews",
             "Rereading fades fast"
           ],
+          "reel": {
+            "label": "REEL · 0:24",
+            "caption": "Testing beats rereading"
+          },
           "quizLabel": "QUIZ · 1 OF 5",
           "quiz": {
             "lines": [
@@ -190,14 +194,16 @@
               "font": "hand",
               "size": 34,
               "y": 66,
-              "color": "#2A2620"
+              "color": "#2A2620",
+              "w": 250
             },
             {
               "text": "rereading → LOW",
               "font": "hand",
               "size": 34,
               "y": 110,
-              "color": "#2A2620"
+              "color": "#2A2620",
+              "w": 225
             }
           ]
         }
@@ -214,7 +220,7 @@
       "preroll": 8,
       "key": true,
       "sfx": "pop",
-      "line": "Highlighting is rated low utility. So is rereading, in a review of ten study techniques.",
+      "line": "Highlighting is rated low utility. So is rereading.",
       "source": "Dunlosky et al., 2013",
       "props": {
         "world": "desk",
@@ -247,8 +253,8 @@
           "action": "stamp:st1",
           "punch": true,
           "sfx": "pop",
-          "frame": 33,
-          "time": 1.113
+          "frame": 38,
+          "time": 1.252
         },
         {
           "word_index": 4,
@@ -260,39 +266,32 @@
         {
           "word_index": 4,
           "word": "utility.",
-          "action": "cam:560,960,1.18",
+          "action": "focus:note",
           "frame": 44,
           "time": 1.461
         },
         {
-          "word_index": 7,
-          "word": "rereading,",
-          "action": "stamp:st2",
-          "sfx": "pop",
-          "frame": 81,
-          "time": 2.713
-        },
-        {
-          "word_index": 10,
-          "word": "review",
-          "action": "focus:note",
-          "frame": 111,
-          "time": 3.687
-        },
-        {
-          "word_index": 10,
-          "word": "review",
+          "word_index": 4,
+          "word": "utility.",
           "action": "cam:905,634,1.75",
           "sfx": "whoosh",
-          "frame": 111,
-          "time": 3.687
+          "frame": 44,
+          "time": 1.461
         },
         {
-          "word_index": 12,
-          "word": "ten",
-          "action": "circle:note:3",
-          "frame": 126,
-          "time": 4.209
+          "word_index": 5,
+          "word": "So",
+          "action": "circle:note:4",
+          "frame": 71,
+          "time": 2.365
+        },
+        {
+          "word_index": 7,
+          "word": "rereading.",
+          "action": "circle:note:5",
+          "sfx": "pop",
+          "frame": 80,
+          "time": 2.678
         }
       ],
       "frame": 0,
@@ -301,7 +300,7 @@
     {
       "id": "s2",
       "type": "sketch",
-      "word_index": 15,
+      "word_index": 8,
       "word": "Only",
       "camera": "switch",
       "sfx": "whoosh",
@@ -309,19 +308,15 @@
       "source": "Dunlosky et al., 2013",
       "sources": [
         {
-          "word_index": 32,
+          "word_index": 16,
           "source": "Roediger & Karpicke, 2006"
         },
         {
-          "word_index": 39,
+          "word_index": 24,
           "source": "Cepeda et al., 2008"
         },
         {
-          "word_index": 54,
-          "source": "Karpicke et al., 2009"
-        },
-        {
-          "word_index": 63,
+          "word_index": 37,
           "source": "Roediger & Karpicke, 2006"
         }
       ],
@@ -329,9 +324,14 @@
         "parts": [
           {
             "kind": "ratings",
-            "x": 525,
+            "x": 540,
             "y": 790,
             "title": "10 techniques, rated",
+            "w": 920,
+            "barX": 20,
+            "barW": 375,
+            "rowH": 58,
+            "labelSize": 36,
             "rows": [
               {
                 "label": "Practice testing",
@@ -376,12 +376,6 @@
             ]
           },
           {
-            "kind": "recall",
-            "x": 540,
-            "y": 810,
-            "scale": 1.15
-          },
-          {
             "kind": "compare",
             "x": 540,
             "y": 760,
@@ -404,310 +398,194 @@
             "x": 560,
             "y": 760,
             "deltaValue": 64
-          },
-          {
-            "kind": "grids",
-            "x": 540,
-            "y": 770,
-            "caption": "177 college students, surveyed",
-            "grids": [
-              {
-                "label": "Reread",
-                "value": 84,
-                "code": "low"
-              },
-              {
-                "label": "Self-test",
-                "value": 11,
-                "code": "high"
-              }
-            ]
           }
         ]
       },
       "beats": [
         {
-          "word_index": 15,
+          "word_index": 8,
           "word": "Only",
           "action": "draw:0",
-          "frame": 165,
-          "time": 5.496
+          "frame": 106,
+          "time": 3.548
         },
         {
-          "word_index": 19,
+          "word_index": 12,
           "word": "high:",
           "action": "pick:0",
           "sfx": "pop",
-          "frame": 196,
-          "time": 6.539
+          "frame": 138,
+          "time": 4.591
+        },
+        {
+          "word_index": 13,
+          "word": "testing",
+          "action": "ring:0:0",
+          "frame": 162,
+          "time": 5.391
+        },
+        {
+          "word_index": 15,
+          "word": "spacing.",
+          "action": "ring:0:1",
+          "frame": 175,
+          "time": 5.843
+        },
+        {
+          "word_index": 16,
+          "word": "A",
+          "action": "header:0:0",
+          "frame": 198,
+          "time": 6.609
+        },
+        {
+          "word_index": 16,
+          "word": "A",
+          "action": "draw:1",
+          "frame": 198,
+          "time": 6.609
+        },
+        {
+          "word_index": 19,
+          "word": "testers",
+          "action": "col:1:0",
+          "frame": 226,
+          "time": 7.548
         },
         {
           "word_index": 21,
-          "word": "testing",
-          "action": "ring:0:0",
-          "frame": 225,
-          "time": 7.513
+          "word": "56%.",
+          "action": "bar:1:0",
+          "sfx": "pop",
+          "frame": 249,
+          "time": 8.313
+        },
+        {
+          "word_index": 22,
+          "word": "Rereaders,",
+          "action": "col:1:1",
+          "frame": 288,
+          "time": 9.6
         },
         {
           "word_index": 23,
-          "word": "spacing.",
-          "action": "ring:0:1",
-          "frame": 244,
-          "time": 8.139
+          "word": "42%.",
+          "action": "bar:1:1",
+          "frame": 311,
+          "time": 10.365
         },
         {
           "word_index": 24,
-          "word": "Testing",
-          "action": "header:0:0",
-          "frame": 271,
-          "time": 9.043
-        },
-        {
-          "word_index": 24,
-          "word": "Testing",
-          "action": "draw:1",
-          "frame": 271,
-          "time": 9.043
-        },
-        {
-          "word_index": 26,
-          "word": "closing",
-          "action": "close:1",
-          "frame": 294,
-          "time": 9.809
-        },
-        {
-          "word_index": 30,
-          "word": "recalling.",
-          "action": "recall:1",
-          "frame": 320,
-          "time": 10.678
-        },
-        {
-          "word_index": 32,
-          "word": "week",
+          "word": "Spread",
           "action": "header:1:1",
-          "frame": 344,
-          "time": 11.478
+          "frame": 349,
+          "time": 11.617
         },
         {
-          "word_index": 32,
-          "word": "week",
+          "word_index": 24,
+          "word": "Spread",
           "action": "draw:2",
-          "frame": 344,
-          "time": 11.478
+          "frame": 349,
+          "time": 11.617
         },
         {
-          "word_index": 34,
-          "word": "testers",
-          "action": "col:2:0",
+          "word_index": 27,
+          "word": "hours",
+          "action": "split:2",
           "frame": 367,
           "time": 12.243
         },
         {
-          "word_index": 36,
-          "word": "56%.",
-          "action": "bar:2:0",
+          "word_index": 29,
+          "word": "days:",
+          "action": "cram:2",
+          "frame": 384,
+          "time": 12.8
+        },
+        {
+          "word_index": 32,
+          "word": "gap",
+          "action": "gap:2",
+          "frame": 415,
+          "time": 13.843
+        },
+        {
+          "word_index": 33,
+          "word": "gave",
+          "action": "spaced:2",
+          "frame": 424,
+          "time": 14.122
+        },
+        {
+          "word_index": 34,
+          "word": "64%",
+          "action": "delta:2",
           "sfx": "pop",
-          "frame": 389,
-          "time": 12.974
+          "frame": 432,
+          "time": 14.4
         },
         {
           "word_index": 37,
-          "word": "Rereaders,",
-          "action": "col:2:1",
-          "frame": 426,
-          "time": 14.191
-        },
-        {
-          "word_index": 38,
-          "word": "42%.",
-          "action": "bar:2:1",
-          "frame": 450,
-          "time": 14.991
-        },
-        {
-          "word_index": 39,
-          "word": "Spacing",
+          "word": "Here's",
           "action": "header:2:2",
-          "frame": 493,
-          "time": 16.417
+          "frame": 488,
+          "time": 16.278
         },
         {
-          "word_index": 39,
-          "word": "Spacing",
-          "action": "draw:3",
-          "frame": 493,
-          "time": 16.417
+          "word_index": 37,
+          "word": "Here's",
+          "action": "main:1",
+          "frame": 488,
+          "time": 16.278
         },
         {
-          "word_index": 41,
-          "word": "splitting",
-          "action": "split:3",
-          "frame": 511,
-          "time": 17.043
+          "word_index": 40,
+          "word": "five",
+          "action": "values:1:75,81|5 minutes later",
+          "sfx": "whoosh",
+          "frame": 521,
+          "time": 17.357
         },
         {
-          "word_index": 46,
-          "word": "days.",
-          "action": "cram:3",
-          "frame": 554,
-          "time": 18.47
+          "word_index": 45,
+          "word": "wins.",
+          "action": "win:1:1",
+          "frame": 576,
+          "time": 19.2
         },
         {
-          "word_index": 49,
-          "word": "gap",
-          "action": "gap:3",
-          "frame": 580,
-          "time": 19.339
+          "word_index": 47,
+          "word": "week",
+          "action": "values:1:56,42|1 week later",
+          "frame": 599,
+          "time": 19.965
+        },
+        {
+          "word_index": 48,
+          "word": "later,",
+          "action": "win:1:0",
+          "frame": 605,
+          "time": 20.174
         },
         {
           "word_index": 50,
-          "word": "gave",
-          "action": "spaced:3",
-          "frame": 589,
-          "time": 19.617
-        },
-        {
-          "word_index": 51,
-          "word": "64%",
-          "action": "delta:3",
-          "sfx": "pop",
-          "frame": 597,
-          "time": 19.896
-        },
-        {
-          "word_index": 53,
-          "word": "recall.",
-          "action": "hide:0",
-          "frame": 630,
-          "time": 21.009
-        },
-        {
-          "word_index": 53,
-          "word": "recall.",
-          "action": "header:1:0",
-          "frame": 630,
-          "time": 21.009
-        },
-        {
-          "word_index": 53,
-          "word": "recall.",
-          "action": "header:2:1",
-          "frame": 630,
-          "time": 21.009
-        },
-        {
-          "word_index": 53,
-          "word": "recall.",
-          "action": "header:3:2",
-          "frame": 630,
-          "time": 21.009
-        },
-        {
-          "word_index": 53,
-          "word": "recall.",
-          "action": "draw:4",
-          "frame": 630,
-          "time": 21.009
-        },
-        {
-          "word_index": 55,
-          "word": "84%",
-          "action": "fill:4:0",
-          "frame": 657,
-          "time": 21.913
-        },
-        {
-          "word_index": 57,
-          "word": "students",
-          "action": "caption:4",
-          "frame": 687,
-          "time": 22.887
-        },
-        {
-          "word_index": 60,
-          "word": "11%",
-          "action": "fill:4:1",
-          "frame": 731,
-          "time": 24.383
-        },
-        {
-          "word_index": 62,
-          "word": "themselves.",
-          "action": "ring:4:1",
-          "frame": 759,
-          "time": 25.287
-        },
-        {
-          "word_index": 65,
-          "word": "trap:",
-          "action": "header:4:1",
-          "frame": 793,
-          "time": 26.435
-        },
-        {
-          "word_index": 65,
-          "word": "trap:",
-          "action": "main:2",
-          "frame": 793,
-          "time": 26.435
-        },
-        {
-          "word_index": 66,
-          "word": "five",
-          "action": "values:2:75,81|5 minutes later",
-          "sfx": "whoosh",
-          "frame": 815,
-          "time": 27.165
-        },
-        {
-          "word_index": 70,
-          "word": "rereading",
-          "action": "win:2:1",
-          "frame": 854,
-          "time": 28.452
-        },
-        {
-          "word_index": 73,
-          "word": "feels",
-          "action": "note:2:1|feels like it works",
-          "frame": 894,
-          "time": 29.809
-        },
-        {
-          "word_index": 78,
-          "word": "week",
-          "action": "values:2:56,42|1 week later",
-          "frame": 934,
-          "time": 31.13
-        },
-        {
-          "word_index": 79,
-          "word": "later,",
-          "action": "win:2:0",
-          "frame": 942,
-          "time": 31.409
-        },
-        {
-          "word_index": 81,
           "word": "doesn't.",
-          "action": "strike:2:1",
-          "frame": 961,
-          "time": 32.035
+          "action": "strike:1:1",
+          "frame": 626,
+          "time": 20.87
         }
       ],
-      "frame": 165,
-      "time": 5.496
+      "frame": 106,
+      "time": 3.548
     },
     {
       "id": "s3",
       "type": "desk",
-      "word_index": 82,
+      "word_index": 51,
       "word": "Unspool",
       "camera": "switch",
       "sfx": "whoosh",
-      "line": "Unspool turns your notes into quizzes. So before you grab that highlighter...",
+      "line": "Unspool turns your notes into reels, then quizzes. So before you grab that highlighter...",
       "props": {
         "world": "desk",
         "view": [
@@ -724,162 +602,163 @@
       },
       "beats": [
         {
-          "word_index": 83,
+          "word_index": 52,
           "word": "turns",
           "action": "ui:phone:1",
           "sfx": "click",
-          "frame": 995,
-          "time": 33.183
+          "frame": 665,
+          "time": 22.157
         },
         {
-          "word_index": 85,
+          "word_index": 54,
           "word": "notes",
           "action": "cam:1000,1900,1.25",
-          "frame": 1010,
-          "time": 33.67
+          "frame": 677,
+          "time": 22.574
         },
         {
-          "word_index": 87,
-          "word": "quizzes.",
+          "word_index": 56,
+          "word": "reels,",
           "action": "ui:phone:2",
-          "frame": 1023,
-          "time": 34.087
+          "sfx": "whoosh",
+          "frame": 691,
+          "time": 23.026
         },
         {
-          "word_index": 87,
+          "word_index": 58,
           "word": "quizzes.",
           "action": "ui:phone:3",
-          "at": 0.6,
           "sfx": "click",
-          "frame": 1034,
-          "time": 34.087
+          "frame": 716,
+          "time": 23.861
         },
         {
-          "word_index": 88,
+          "word_index": 58,
+          "word": "quizzes.",
+          "action": "ui:phone:4",
+          "at": 0.6,
+          "frame": 728,
+          "time": 23.861
+        },
+        {
+          "word_index": 59,
           "word": "So",
           "action": "focus:hl",
-          "frame": 1046,
-          "time": 34.852
+          "frame": 741,
+          "time": 24.696
         },
         {
-          "word_index": 88,
+          "word_index": 59,
           "word": "So",
           "action": "cam:700,900,1.45",
-          "frame": 1046,
-          "time": 34.852
+          "frame": 741,
+          "time": 24.696
         },
         {
-          "word_index": 91,
+          "word_index": 62,
           "word": "grab",
           "action": "lower:hl",
-          "frame": 1065,
-          "time": 35.513
+          "frame": 761,
+          "time": 25.357
         },
         {
-          "word_index": 93,
+          "word_index": 64,
           "word": "highlighter...",
           "action": "ring:hl",
-          "frame": 1078,
-          "time": 35.93
+          "frame": 770,
+          "time": 25.67
         }
       ],
-      "frame": 982,
-      "time": 32.73
+      "frame": 648,
+      "time": 21.6
     }
   ],
   "mascot": [
     {
-      "word_index": 16,
+      "word_index": 9,
       "word": "two",
       "pose": "count-2",
-      "frame": 177,
-      "time": 5.913
+      "frame": 117,
+      "time": 3.896
+    },
+    {
+      "word_index": 13,
+      "word": "testing",
+      "pose": "point",
+      "frame": 162,
+      "time": 5.391
+    },
+    {
+      "word_index": 17,
+      "word": "week",
+      "pose": "point",
+      "frame": 202,
+      "time": 6.748
     },
     {
       "word_index": 21,
-      "word": "testing",
-      "pose": "point",
-      "frame": 225,
-      "time": 7.513
+      "word": "56%.",
+      "pose": "thumbs-up",
+      "frame": 249,
+      "time": 8.313
     },
     {
-      "word_index": 30,
-      "word": "recalling.",
-      "pose": "point-up",
-      "frame": 320,
-      "time": 10.678
+      "word_index": 23,
+      "word": "42%.",
+      "pose": "shrug",
+      "frame": 311,
+      "time": 10.365
+    },
+    {
+      "word_index": 24,
+      "word": "Spread",
+      "pose": "point",
+      "frame": 349,
+      "time": 11.617
+    },
+    {
+      "word_index": 34,
+      "word": "64%",
+      "pose": "thumbs-up",
+      "frame": 432,
+      "time": 14.4
     },
     {
       "word_index": 36,
-      "word": "56%.",
-      "pose": "thumbs-up",
-      "frame": 389,
-      "time": 12.974
-    },
-    {
-      "word_index": 38,
-      "word": "42%.",
-      "pose": "shrug",
-      "frame": 450,
-      "time": 14.991
+      "word": "recall.",
+      "pose": "point-up",
+      "frame": 465,
+      "time": 15.513
     },
     {
       "word_index": 39,
-      "word": "Spacing",
-      "pose": "point",
-      "frame": 493,
-      "time": 16.417
-    },
-    {
-      "word_index": 51,
-      "word": "64%",
-      "pose": "thumbs-up",
-      "frame": 597,
-      "time": 19.896
-    },
-    {
-      "word_index": 55,
-      "word": "84%",
-      "pose": "facepalm",
-      "frame": 657,
-      "time": 21.913
-    },
-    {
-      "word_index": 60,
-      "word": "11%",
-      "pose": "shrug",
-      "frame": 731,
-      "time": 24.383
-    },
-    {
-      "word_index": 65,
       "word": "trap:",
       "pose": "stop",
-      "frame": 793,
-      "time": 26.435
+      "frame": 499,
+      "time": 16.626
     },
     {
-      "word_index": 71,
-      "word": "wins.",
+      "word_index": 44,
+      "word": "rereading",
       "pose": "shrug",
-      "frame": 870,
-      "time": 29.009
+      "frame": 561,
+      "time": 18.713
     },
     {
-      "word_index": 78,
+      "word_index": 47,
       "word": "week",
       "pose": "point",
-      "frame": 934,
-      "time": 31.13
+      "frame": 599,
+      "time": 19.965
     },
     {
-      "word_index": 81,
+      "word_index": 50,
       "word": "doesn't.",
       "pose": "stop",
-      "frame": 961,
-      "time": 32.035
+      "frame": 626,
+      "time": 20.87
     }
   ],
   "fps": 30,
-  "duration_frames": 1102
+  "duration_frames": 800
 }

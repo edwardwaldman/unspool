@@ -197,7 +197,6 @@ Contact sheet: refs/desk-lamp-on-wooden-desk/sheet.jpg (gitignored). Notes writt
 - [x] far behind the focus: mostly silhouette + glow (depth blur)
 - [x] mahogany wood, fine grain, satin sheen
 
-
 ## How the references changed the art
 
 - Highlighter: flat wedge barrel with a lighter top face (not a round pen), dark cone collar, chisel tip; the highlight is as tall as the text line, translucent and multiplied under the text.
@@ -209,3 +208,22 @@ Contact sheet: refs/desk-lamp-on-wooden-desk/sheet.jpg (gitignored). Notes writt
 ## Search log (this video)
 
 Five subjects, 8 images each (40 kept, from 15-55 candidates per subject), over four runs on 2026-12-13. Openverse's anonymous daily quota ran out during the second run (HTTP 429 with Retry-After of 15 hours), so later subjects came from Wikimedia Commons only; Commons answered 429 on bursts of downloads, handled by pacing and retries (pipeline/stages/refs.mjs). Requests carried a generic user agent and only the search words.
+
+## smartphone quiz app screen
+
+Contact sheet: refs/smartphone-quiz-app-screen/sheet.jpg (gitignored). Look at it, then fill in every heading, citing the image file for each point.
+
+
+### Orientation and view
+
+### Silhouette and proportions
+
+### Parts and where each sits (relative to the others)
+
+### Colours, materials, texture
+
+### The inside / section view
+
+### Common mistakes to avoid
+
+### Draw it like this (checklist)

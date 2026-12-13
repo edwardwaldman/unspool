@@ -32,6 +32,7 @@ Write PASS / FAIL per still with a one-line reason for anything that isn't a cle
 ## 2b. Subject art against the references
 - For every still that shows a real subject: compare it with refs.md and the contact sheets in refs/. Orientation correct (anatomy: the subject's right on the viewer's left), every part in the checklist present and in the right place relative to the others, plausible proportions, labels and flow paths on the right parts. Any mismatch is a FAIL.
 - A video whose subject art was drawn with no refs.md is a FAIL: run `./make-reel --only refs --slug <slug>` first.
+- **Enough references (must)**: refs/refs.json covers every object, screen and chart type the stills show (not just the main subject), with several images each from more than one source where the sources allowed it (rate limits are noted in refs.md); refs.md says how the references changed the art. A thing on screen with no refs subject is a FAIL (owner, 2026-12-13: "always do a lot of internet reference").
 
 ## 2c. Real-world desk and chalk explain mode (owner reference #4)
 For videos in the desk + sketch style, also check:
@@ -53,7 +54,7 @@ For videos in the desk + sketch style, also check:
 - **Should**: no gap over 1.5 s.
 - **Must**: a change before 0.5 s; first word starts by 0.2 s; hook payload word by 1.2 s; first line 8 words or fewer.
 - **Must**: video ends 0.2 s (+/- 1 frame) after the last word.
-- **Must**: duration 30 to 60 s.
+- **Must**: duration 25 to 60 s (owner 2026-12-13: "make the reel shorter"; aim for 25-35 s).
 
 ## 3b. Layout (from shots.json + the style file, in the same check)
 

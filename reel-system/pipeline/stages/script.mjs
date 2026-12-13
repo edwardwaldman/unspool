@@ -67,7 +67,7 @@ Write the script for this short, following rules/script.md and rules/hook.md exa
 - Three hook options using three different patterns from hook.md, each scored 1-5 on stop, truth, speed, visual, loop. Pick the strongest (truth must be 5) and say why in one or two sentences.
 - Pick the formula (script.md): "hook-setup-payoff" or, for a process or system with parts, "N parts, one order" (hook = the count and the order; one part per beat in the promised order, each opening on the part's name; then the classic mistake and the fix; CTA; loop).
 - For hook-setup-payoff, the lines in order: hook (the chosen hook, verbatim), setup (1 line), 3-5 payoff beats (1-2 lines each), twist/best point last, an optional CTA (max one short line; if a product is named in the topic brief, mention it there only), and a loop-back last line that leads into the hook.
-- 6-12 words per sentence (fragments allowed), one idea each, contractions, no filler, ~95-120 words total (35-45 s at 2.7 words/s). First line 8 words or fewer with the payload word early.
+- 6-12 words per sentence (fragments allowed), one idea each, contractions, no filler, ~60-85 words total (25-35 s at about 2.5 words/s). First line 8 words or fewer with the payload word early.
 - Write numbers as digits for statistics ("61%", "1885").
 - Every factual line lists the research source numbers it relies on (use the numbers from the research Sources list, S1 -> 1). Lines with no claim get an empty list.
 - The sources array lists every source used: n, full citation, URL.

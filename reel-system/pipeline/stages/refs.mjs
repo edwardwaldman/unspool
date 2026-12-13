@@ -18,7 +18,9 @@ import { ensureDir, slugify, writeJson } from "../lib/paths.mjs";
 import { ffmpeg } from "../lib/proc.mjs";
 
 const UA = "reel-system/1.0 (reference image research)";
-const PER_SUBJECT = 8;
+// Owner, 2026-12-13: "Make sure to always do a lot of internet reference for reels": up to 12 images per subject, from
+// both sources, 5-8 searches each, and every thing the video shows (objects, screens, charts) is a subject.
+const PER_SUBJECT = 12;
 const MIN_SIDE = 300;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -167,17 +169,17 @@ async function planSubjects(topic, P, given) {
   // often need plain photo searches: "yellow highlighter pen|highlighter pen|highlighter marker")
   if (given.length) return given.map((g) => {
     const [name, ...qs] = g.split("|").map((x) => x.trim()).filter(Boolean);
-    return { name, queries: qs.length ? qs : [name, `${name} diagram`, `${name} illustration`] };
+    return { name, queries: qs.length ? qs : [name, `${name} photo`, `${name} close up`, `${name} diagram`, `${name} illustration`] };
   });
   const research = fs.existsSync(P.research) ? fs.readFileSync(P.research, "utf8") : "";
   const line = research.match(/^subjects:\s*(.+)$/im);
   if (line) return planSubjects(topic, P, line[1].split(/[;,]/).map((s) => s.trim()).filter(Boolean));
-  if (!hasClaude()) return [{ name: topic, queries: [`${topic} diagram`, `${topic} illustration`] }];
+  if (!hasClaude()) return [{ name: topic, queries: [topic, `${topic} diagram`, `${topic} illustration`, `${topic} photo`, `${topic} infographic`] }];
   const { json } = await ask({
     label: "refs-plan", effort: "medium", schema: PLAN_SCHEMA,
-    user: `<topic>${topic}</topic>\n<research>\n${research}\n</research>\n\nList the real subjects/objects this video will have to DRAW (rules/visuals.md "Subject art"), 1-3 of them, most important first. For each, give 3-5 short image-search queries that will find clear reference diagrams and illustrations from different views (outside view, cutaway/section, labeled parts, the process in motion). Plain English search terms only.`,
+    user: `<topic>${topic}</topic>\n<research>\n${research}\n</research>\n\nList EVERYTHING this video will have to draw (rules/visuals.md "Subject art", "Always look it up"): 3-8 subjects, most important first: the real objects and props, anything shown on a screen (an app screen, a phone UI, a website), and every kind of chart or diagram it will show (a forgetting curve, a bar chart, a cross-section). For each, give 5-8 short image-search queries that will find clear photos, diagrams and illustrations from different views (outside view, close-up, in use, cutaway/section, labeled parts, the process in motion). Plain English search terms only.`,
   });
-  return json.subjects.slice(0, 3);
+  return json.subjects.slice(0, 8);
 }
 
 // ---------- look ----------
@@ -301,4 +303,15 @@ export async function refs(topic, P, { subjects: given = [], perSubject = PER_SU
   fs.writeFileSync(P.refsMd, head + [...kept, ...now].map((x) => x.trim() + "\n").join("\n"));
   if (!filled) console.log(`  refs.md is a skeleton: look at the sheets in ${path.relative(process.cwd(), root)} and fill it in (no Claude key)`);
   return out;
+}
+
+// Is refs.md filled in? (make-reel runs no shots stage without it, unless --no-refs.) Every subject section needs its
+// "Draw it like this" checklist written, and no section may still carry the skeleton's "fill in every heading" note.
+export function refsReady(P) {
+  if (!fs.existsSync(P.refsMd)) return { ok: false, why: "no refs.md" };
+  const md = fs.readFileSync(P.refsMd, "utf8");
+  const sections = md.split(/^## /m).slice(1).filter((x) => /### Draw it like this/.test(x));
+  if (!sections.length) return { ok: false, why: "refs.md has no subject sections" };
+  const empty = sections.filter((x) => /fill in every heading/.test(x) || !/### Draw it like this[^\n]*\n+\s*\S/.test(x.replace(/\n## [\s\S]*$/, "")));
+  return empty.length ? { ok: false, why: `refs.md not filled in for: ${empty.map((x) => x.split("\n")[0]).join(", ")}` } : { ok: true };
 }

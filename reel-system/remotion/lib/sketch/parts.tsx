@@ -30,9 +30,9 @@ export const Ratings: React.FC<PartProps> = ({ f, P, ink, style, id, at, all }) 
   const lbl = P.labelSize ?? 29;
   return (
     <g>
-      <Label id={`${id}-title`} x={x0} y={top - 44} text={P.title || "Rated"} p={dp(f, t0, 12)} ink={ink} size={30} anchor="start" color={ink.dim} />
+      <Label id={`${id}-title`} x={x0} y={top - 50} text={P.title || "Rated"} p={dp(f, t0, 12)} ink={ink} size={P.titleSize ?? 36} anchor="start" color={ink.dim} />
       {["LOW", "MOD", "HIGH"].map((t, k) => (
-        <Label key={t} id={`${id}-h${k}`} x={barX + barW * (k + 0.5) / 3} y={top - 44} text={t} p={dp(f, t0 + 4 + k * 2, 8)} ink={ink} size={22} color={ink.dim} />
+        <Label key={t} id={`${id}-h${k}`} x={barX + barW * (k + 0.5) / 3} y={top - 50} text={t} p={dp(f, t0 + 4 + k * 2, 8)} ink={ink} size={P.scaleSize ?? 28} color={ink.dim} />
       ))}
       {rows.map((r, i) => {
         const ti = t0 + 6 + i * st;

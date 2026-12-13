@@ -2,7 +2,7 @@
 
 Researched by Claude Code in this session (web search + reading the sources below through the Exa reader, because the session's network blocks journals.sagepub.com directly), standing in for the pipeline's research stage, which needs ANTHROPIC_API_KEY. Every number here was read in the source it cites; quotes are verbatim.
 
-subjects: yellow highlighter pen, open textbook page, index flashcards, sticky note, desk lamp on wooden desk
+subjects: yellow highlighter pen, open textbook page, sticky note, index flashcards, desk lamp on wooden desk, smartphone quiz app screen, short vertical video on phone, forgetting curve graph, chalkboard bar chart
 
 ## Key facts
 

@@ -87,7 +87,15 @@ const QuietCaptions: React.FC<{ words: Word[]; style: any }> = ({ words, style }
   const gStartF = gi === 0 ? 0 : Math.round(g.start * fps);
   const enter = gi === 0 ? 1 : prog(frame, gStartF - 1, 4, easeOut);
   const h = 2 * q.fontSize * q.lineHeight;
+  // scrim (captions.quiet.scrim, 0-1): a soft dark ellipse behind the words, as wide as the chunk, so a quiet caption
+  // stays readable over busy picture (textbook text, a lit desk) without becoming a box
+  const chars = Array.from({ length: g.last - g.first + 1 }).reduce((n: number, _, k) => n + clean(words[g.first + k].word).length + 1, 0);
+  const lines = chars * q.fontSize * 0.5 > q.maxWidth ? 2 : 1;
+  const sw = Math.min(q.maxWidth + 140, (lines === 2 ? q.maxWidth : chars * q.fontSize * 0.5) + 200), sh = lines * q.fontSize * q.lineHeight + 90;
   return (
+    <>
+    {q.scrim ? <div style={{ position: "absolute", left: 540 - sw / 2, width: sw, top: q.y - sh / 2, height: sh, opacity: enter * q.scrim,
+      background: "radial-gradient(ellipse closest-side, rgba(8,6,4,0.85) 0%, rgba(8,6,4,0.6) 55%, rgba(8,6,4,0) 100%)" }} /> : null}
     <div style={{
       position: "absolute", top: q.y - h / 2, height: h, left: (1080 - q.maxWidth) / 2, width: q.maxWidth,
       display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "center", columnGap: q.fontSize * 0.28,
@@ -101,6 +109,7 @@ const QuietCaptions: React.FC<{ words: Word[]; style: any }> = ({ words, style }
         return <span key={i} style={{ opacity: op }}>{clean(words[i].word)}</span>;
       })}
     </div>
+    </>
   );
 };
 

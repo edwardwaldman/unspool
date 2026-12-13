@@ -22,6 +22,7 @@ function parseArgs(argv) {
     else if (a === "--only") o.only = next();
     else if (a === "--subject") o.subjects.push(next());
     else if (a === "--regen-voice") o.regenVoice = true;
+    else if (a === "--no-refs") o.noRefs = true;
     else if (a === "--music") o.music = next();
     else if (a === "--slug") o.slug = next();
     else if (a === "--style") o.style = next();
@@ -40,7 +41,7 @@ function parseArgs(argv) {
 }
 
 const HELP = `usage: ./make-reel "topic" [--from <stage>] [--only <stage>] [--slug <slug>] [--music <file>] [--style <style.json>]
-                    [--subject "thing to draw"]... [--regen-voice] [--vision|--no-vision] [--rounds N (default 4: first render + 3 fixes)] [--round N --fixed "what changed"]
+                    [--subject "thing to draw"]... [--no-refs] [--regen-voice] [--vision|--no-vision] [--rounds N (default 4: first render + 3 fixes)] [--round N --fixed "what changed"]
        ./make-reel --feedback "captions too small" [--slug <slug>]     (update the rules, log it, re-render)
 stages: ${STAGES.join(" -> ")}`;
 
@@ -82,6 +83,10 @@ async function main() {
   const voiceNewer = exists(P.shots) && exists(P.words) && fs.statSync(P.words).mtimeMs > fs.statSync(P.shots).mtimeMs;
   if (shouldRun("shots") || (voiceNewer && o.only !== "render")) {
     if (voiceNewer && !shouldRun("shots")) console.log("  words.json is newer than shots.json: rebuilding the shot list");
+    // rules/visuals.md "Always look it up": no shot list without filled-in reference notes (owner, 2026-12-13)
+    const { refsReady } = await import("./stages/refs.mjs");
+    const rr = refsReady(P);
+    if (!rr.ok && !o.noRefs) throw new Error(`refs first: ${rr.why}. Run ./make-reel --slug ${path.basename(dir)} --only refs, look at the sheets and fill in refs.md (or pass --no-refs for a video that draws nothing real)`);
     needClaude("shots"); console.log("[5/8] shots"); const { shots } = await import("./stages/shots.mjs"); await shots(P);
   } else kept(5, "shots", "shots.json");
 

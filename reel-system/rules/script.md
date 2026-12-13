@@ -11,7 +11,7 @@ The script is what the voice says, word for word. Captions are generated from th
 5. **CTA (optional)**: at most one short line (8 words or fewer). Never "like and subscribe", never a list of features, never more than one product mention.
 6. **Loop-back ending**: the last line leads back into the hook so the cut to the start feels like a continuation. Techniques: end on an unfinished phrase that the hook completes ("Skip that, and a day later..." -> "A day later, two-thirds is gone."); end on the question the hook answers; end on the same image as frame 0.
 
-Total length: 30 to 60 seconds of voice. Target 35 to 45 s. At 2.7 words per second that is about 95 to 120 spoken words.
+Total length: 25 to 60 seconds of voice. Target 25 to 35 s (owner, 2026-12-13: "make the reel shorter"). At 2.5 words per second that is about 60 to 85 spoken words: one hook, two or three results, the twist, the CTA, the loop. Cut setup lines before cutting a result.
 
 ## Second formula: "N parts, one order" (numbered walkthrough)
 

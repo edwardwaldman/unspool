@@ -89,7 +89,10 @@ Every run looks up reference pictures before anything is drawn, so subjects are 
 ./make-reel --slug <slug> --only refs --subject "human heart anterior view" --subject "heart coronal section"
 ```
 
-- **Subjects.** With a Claude key, Claude picks the 1-3 things the video will draw and 3-5 searches each. Without
+- **A lot of references, always** (owner rule): every object, screen and chart type the video shows is a subject;
+  usually 4-8 subjects, 5-8 searches each, up to 12 images per subject from both sources. The shots stage refuses to
+  run until refs.md is filled in for every subject (`--no-refs` skips the check for a video that draws nothing real).
+- **Subjects.** With a Claude key, Claude picks 3-8 things the video will draw (objects, screens, charts) and 5-8 searches each. Without
   one, pass `--subject` (repeatable), or put a line `subjects: heart, lungs` in research.md. `--subject "sticky
   note|post-it note|sticky note yellow"` gives a subject its own searches. Running one subject again refreshes only
   that subject: refs.json and refs.md keep the others.
