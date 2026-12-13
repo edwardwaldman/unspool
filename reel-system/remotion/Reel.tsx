@@ -134,13 +134,17 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
     // exit: a cut fades + shrinks while the next shot enters; a camera move just carries it out of frame
     const x = nextCont ? 0 : prog(frame, end, 5, easeOut);
     opacity *= 1 - x;
+    // labels, callouts and verdicts finish fading out before a camera move carries this shot away, so no blurred ghost
+    // of an old number rides into the next shot (style camera.overlayExit frames, ending as the move starts)
+    const EXIT = cs.overlayExit ?? 8;
+    const exit = nextCont ? prog(frame, moveStart(i + 1) - EXIT, EXIT, ease) : 0;
     const focus = (s as any).focus as [number, number] | undefined;
     const origin = push && focus ? `${focus[0]}px ${focus[1]}px` : "540px 960px";
     return (
       <AbsoluteFill key={s.id} style={{ opacity, transform: `translate(${tx}px, ${ty}px) scale(${sc * (1 - 0.05 * x)})`, transformOrigin: origin,
         filter: blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : undefined }}>
-        <Scene shot={s} f={f} dur={end - start} beats={beats} style={style} />
-        <Overlays shot={s} f={f} beats={beats} style={style} />
+        <Scene shot={s} f={f} dur={end - start} beats={beats} style={style} exit={exit} />
+        {exit < 1 && <AbsoluteFill style={{ opacity: 1 - exit }}><Overlays shot={s} f={f} beats={beats} style={style} /></AbsoluteFill>}
       </AbsoluteFill>
     );
   };

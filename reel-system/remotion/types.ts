@@ -40,4 +40,5 @@ export type SceneProps = {
   dur: number; // frames until the next shot starts
   beats: number[]; // beat frames relative to the shot start, in beats[] order
   style: Style;
+  exit?: number; // 0 -> 1 over the frames before a camera move carries this shot away: labels and callouts fade out first
 };

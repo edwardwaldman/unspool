@@ -5,6 +5,9 @@ import { prog, easeOut, actions, actionAt, color, clamp } from "../lib/anim";
 import { Icon } from "../lib/Icon";
 import { Pill, Verdict, pillSize } from "../lib/Overlays";
 import { viewAt, mapPt } from "../lib/view";
+import { SUBJECTS } from "../lib/art/registry";
+import { SubjectLayer } from "../lib/art/subject";
+import { ArtDefs } from "../lib/art/paint";
 
 // Exploded view: an object made of simple 2.5D parts (layered SVG slabs, cards, discs, orbs with soft shadows) that starts
 // assembled, bursts apart with stagger + one overshoot, then labels and running index tags pop on, one by one. Generic:
@@ -22,7 +25,11 @@ import { viewAt, mapPt } from "../lib/view";
 //          label:<i>, index (running index tags, staggered), focus:<i> (that part forward, the rest dim and soften),
 //          unfocus, drop:<i> (part i drops in from above, tips, then locks), away:<i> (part i flies off and fades),
 //          dim:<i>, check:<i> / cross:<i> (verdict circle on part i), unlabel:<i> (its label leaves), open:<i> (a valve
-//          opens for about half a second, then shuts), cam:<x>,<y>,<z> (in-shot camera move, lib/view.ts)
+//          opens for about half a second, then shuts), cam:<x>,<y>,<z> (in-shot camera move, lib/view.ts),
+//          inside (go inside: `cover` parts fade out and grow slightly while the parts under them settle in)
+// Subject art: a part with `layer` (filled in by pipeline/lib/subjects.mjs: art, scale, at, w, h, anchor_off) is drawn
+// as that layer of a painted subject (remotion/lib/art, e.g. the heart's right atrium) instead of a 2.5D shape. Its
+// label leader lands on the layer's anchor; focus / dim darken the other layers instead of fading them.
 
 const shade = (hex: string, k: number) => {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex);
@@ -32,9 +39,20 @@ const shade = (hex: string, k: number) => {
   return `rgb(${ch((n >> 16) & 255)}, ${ch((n >> 8) & 255)}, ${ch(n & 255)})`;
 };
 
-const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op: number; blur: number; glow: number; style: any; id: string; textOp: number; open?: number }> = ({
-  p, x, y, rot, sc, op, blur, glow, style, id, textOp, open = 0,
+const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op: number; blur: number; glow: number; style: any; id: string; textOp: number; open?: number; bright?: number; f?: number }> = ({
+  p, x, y, rot, sc, op, blur, glow, style, id, textOp, open = 0, bright = 1, f = 0,
 }) => {
+  if (p.art) {
+    const S = SUBJECTS[p.art];
+    const filt = [blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : "", bright < 0.99 || bright > 1.01 ? `brightness(${bright.toFixed(3)})` : "",
+      glow > 0.02 ? `drop-shadow(0 0 ${(16 * glow).toFixed(1)}px ${style.colors.accent})` : ""].filter(Boolean).join(" ");
+    if (op <= 0.003 || !S) return null;
+    return (
+      <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc * (p.scale ?? 1)})`} opacity={Math.min(1, op)} style={{ filter: filt || undefined }}>
+        <SubjectLayer subject={S} layer={p.layer} id={id} open={open} t={f} />
+      </g>
+    );
+  }
   const w = p.w ?? 300, h = p.h ?? 90, d = p.depth ?? (p.shape === "card" ? 10 : p.shape === "block" ? 60 : 26);
   const base = color(style, p.color, "accent");
   const top = shade(base, 0.18), side = shade(base, -0.45), side2 = shade(base, -0.3);
@@ -107,7 +125,7 @@ const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op
   );
 };
 
-export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
+export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style, exit = 0 }) => {
   const P = shot.props || {};
   const parts: any[] = P.parts || [];
   const stagger = P.stagger ?? 3;
@@ -135,6 +153,9 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
     return Math.sin(((beatPhase - a) / (b - a)) * Math.PI);
   };
   const sp = (at: number) => (f < at ? 0 : spring({ frame: f - at, fps, config: { damping: 12, stiffness: 150, mass: 0.7 } }));
+  // "go inside": cover parts (e.g. the outside of an organ) fade out and grow slightly; the rest settle in under them
+  const insideF = actionAt(shot, beats, "inside");
+  const insideP = insideF < 1e8 ? prog(f, insideF - 2, P.insideFrames ?? 18) : 0;
 
   const moving = parts.some((p) => p.to && p.at && (p.to[0] !== p.at[0] || p.to[1] !== p.at[1]));
   const placed = parts.map((p, i) => {
@@ -145,6 +166,7 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
     let x = at[0] + (to[0] - at[0]) * e, y = at[1] + (to[1] - at[1]) * e;
     let rot = (p.rot ?? 0) + (p.tilt ?? 0) * e, op = 1, sc = 1;
     if (p.ghost) op *= 1 - 0.92 * (moving ? e : 0);
+    if (p.burstOnly) op *= clamp(e * 1.6); // shown only while the parts are apart (e.g. the valves between the chambers)
     const drop = drops.find((a) => a.arg === String(i));
     if (drop) {
       const ds = sp(drop.frame);
@@ -159,10 +181,15 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       x += (p.awayDir?.[0] ?? (to[0] < 540 ? -260 : 260)) * ap; y += (p.awayDir?.[1] ?? -160) * ap;
       rot += 25 * ap; op *= 1 - ap; sc *= 1 - 0.3 * ap;
     }
-    if (dims.some((a) => a.arg === String(i) && f >= a.frame)) op *= 0.4;
-    let blur = 0, glow = 0;
+    let blur = 0, glow = 0, bright = 1;
+    if (dims.some((a) => a.arg === String(i) && f >= a.frame)) { if (p.art) bright *= 0.45; else op *= 0.4; }
+    if (insideF < 1e8) {
+      if (p.cover) { op *= 1 - insideP; sc *= 1 + 0.08 * insideP; }
+      else sc *= 0.965 + 0.035 * insideP;
+    }
     if (focusIdx >= 0) {
-      if (i === focusIdx) { sc *= 1 + 0.06 * focusP; glow = 0.8 * focusP; }
+      if (i === focusIdx) { sc *= 1 + (p.art ? 0.025 : 0.06) * focusP; glow = 0.8 * focusP; }
+      else if (p.art) { bright *= 1 - 0.42 * focusP; blur = 1.6 * focusP; }
       else { op *= 1 - 0.55 * focusP; blur = 3 * focusP; }
     }
     // gentle float once exploded
@@ -175,18 +202,26 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
     const open = ow ? prog(f, ow.frame, 5, easeOut) * (1 - prog(f, ow.frame + 14, 8)) : 0;
     // text on a part: always, or (textOnBurst) only once the parts are apart, so a stacked face never shows clipped text
     const textOp = p.textOnBurst ? clamp(e * 1.5) : 1;
-    return { p, i, x, y, rot, op, sc, blur, glow, textOp, open };
+    return { p, i, x, y, rot, op, sc, blur, glow, textOp, open, bright };
   });
   const order = [...placed].sort((a, b) => (a.p.z ?? a.i) - (b.p.z ?? b.i));
+  // a subject-art part's anchor (its layer's anchor point), following the part as it moves, turns and scales
+  const artAnchor = (q: any): [number, number] | null => {
+    const ao = q.p.anchor_off;
+    if (!ao) return null;
+    const r = (q.rot * Math.PI) / 180;
+    return [q.x + (ao[0] * Math.cos(r) - ao[1] * Math.sin(r)) * q.sc, q.y + (ao[0] * Math.sin(r) + ao[1] * Math.cos(r)) * q.sc];
+  };
 
   return (
     <>
       <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible" }}>
+        <ArtDefs />
         <defs>
           <filter id="xshadow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="12" /></filter>
           <filter id="xglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
         </defs>
-        {order.map((q) => <Part key={q.i} id={`${shot.id}-${q.i}`} p={q.p} x={q.x} y={q.y} rot={q.rot} sc={q.sc} op={q.op} blur={q.blur} glow={q.glow} style={style} textOp={q.textOp} open={q.open} />)}
+        {order.map((q) => <Part key={q.i} id={`${shot.id}-${q.i}`} p={q.p} x={q.x} y={q.y} rot={q.rot} sc={q.sc} op={q.op} blur={q.blur} glow={q.glow} style={style} textOp={q.textOp} open={q.open} bright={q.bright} f={f} />)}
       </svg>
       {P.title && (
         <div style={{ position: "absolute", top: 540, width: 1080, textAlign: "center", opacity: prog(f, 0, 10), fontFamily: style.fonts.family,
@@ -208,9 +243,9 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
         const hl = q.i === focusIdx ? focusP : 0;
         const fade = focusIdx >= 0 && q.i !== focusIdx ? 1 - 0.55 * focusP : 1;
         return (
-          <div key={q.i} style={{ position: "absolute", inset: 0, opacity: Math.min(q.op, 1) > 0.05 ? fade * Math.min(1, q.op + 0.4) : 0 }}>
+          <div key={q.i} style={{ position: "absolute", inset: 0, opacity: (1 - exit) * (Math.min(q.op, 1) > 0.05 ? fade * Math.min(1, q.op + 0.4) : 0) }}>
             <Pill f={f} at={at} x={lx} y={ly} text={p.label} index={p.index} indexAt={ia}
-              anchor={p.anchor === false ? null : [q.x, q.y - (p.shape === "disc" || p.shape === "valve" || p.shape === "blob" ? 0 : h / 4)]} highlight={hl} style={style} hideAt={gone} />
+              anchor={p.anchor === false ? null : artAnchor(q) ?? [q.x, q.y - (p.shape === "disc" || p.shape === "valve" || p.shape === "blob" ? 0 : h / 4)]} highlight={hl} style={style} hideAt={gone} />
           </div>
         );
       })}
@@ -219,7 +254,7 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
         if (!q) return null;
         const w = (q.p.w ?? 300) * V.z;
         const gone = aways.find((a) => a.arg === v.arg)?.frame ?? 1e9; // the mark leaves with its part
-        return <Verdict key={k} f={f} at={v.frame} kind={v.kind as any} x={q.x + w / 2 - 10} y={q.y - ((q.p.h ?? 90) * V.z) / 2 - 10} style={style} size={78} hideAt={gone} />;
+        return <div key={k} style={{ position: "absolute", inset: 0, opacity: 1 - exit }}><Verdict f={f} at={v.frame} kind={v.kind as any} x={q.x + w / 2 - 10} y={q.y - ((q.p.h ?? 90) * V.z) / 2 - 10} style={style} size={78} hideAt={gone} /></div>;
       })}
     </>
   );

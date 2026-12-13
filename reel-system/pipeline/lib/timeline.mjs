@@ -1,4 +1,5 @@
 // Shared timing math (render, timing check, QA): everything is derived from words.json.
+import { resolveSubjects } from "./subjects.mjs";
 export const FPS = 30;
 export const TAIL_S = 0.2; // rules/timing.md: 0.2 s of motion after the last word, then cut
 
@@ -9,6 +10,7 @@ export const durationFrames = (words, fps = FPS) => Math.ceil((words[words.lengt
 // Fill frame/word from words.json. Returns {shots, problems}. Does not change word_index.
 export function resolveShots(file, words, fps = FPS) {
   const problems = [];
+  resolveSubjects(file, problems); // subject-art parts and "@name" points (pipeline/lib/subjects.mjs)
   const fix = (o, where) => {
     if (!Number.isInteger(o.word_index) || o.word_index < 0 || o.word_index >= words.length) {
       problems.push(`${where}: word_index ${o.word_index} is out of range (0-${words.length - 1})`);

@@ -108,7 +108,9 @@ export function shotBoxes(shot, style) {
         for (const [k, pos] of [["assembled", p.at], ["exploded", p.to]]) {
           if (!pos) continue;
           const [x, y] = mapPt(w.v, pos[0], pos[1]);
-          out.push({ tag: `${shot.id} part ${i} "${p.label || ""}" (${k})${vtag(w)}`, box: { x: x - pw0 / 2, y: y - ph0 / 2, w: pw0, h: ph0 + d }, moved: 0, part: true });
+          // subject-art parts carry their layer box relative to the part centre (pipeline/lib/subjects.mjs)
+          const bx = p.bbox_off ? x + p.bbox_off[0] * z : x - pw0 / 2, by = p.bbox_off ? y + p.bbox_off[1] * z : y - ph0 / 2;
+          out.push({ tag: `${shot.id} part ${i} "${p.label || p.layer || ""}" (${k})${vtag(w)}`, box: { x: bx, y: by, w: pw0, h: ph0 + d }, moved: 0, part: true });
         }
         if (p.label && w.to > lab && w.from < hide) {
           const { w: pw, h: ph } = pillSize(style, p.label, p.index);

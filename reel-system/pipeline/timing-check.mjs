@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { readJson, outPaths } from "./lib/paths.mjs";
 import { FPS, TAIL_S, norm, events, durationFrames } from "./lib/timeline.mjs";
 import { layoutCheck } from "./lib/layout.mjs";
+import { resolveSubjects } from "./lib/subjects.mjs";
 import { RULES } from "./lib/paths.mjs";
 
 export function timingCheck(dir, { videoFrames, style } = {}) {
@@ -14,7 +15,9 @@ export function timingCheck(dir, { videoFrames, style } = {}) {
   const words = readJson(P.words);
   const file = readJson(P.shots);
   const R = []; // {level: PASS|WARN|FAIL, check, detail}
+  const subjectProblems = resolveSubjects(file); // subject-art parts and "@name" points, as the renderer gets them
   const add = (level, check, detail = "") => R.push({ level, check, detail });
+  if (subjectProblems.length) add("FAIL", "subject art resolves", subjectProblems.join("; "));
   const wf = (i) => Math.round(words[i].start * FPS);
 
   // 1. word identity + 2. frame within 2 of the word
