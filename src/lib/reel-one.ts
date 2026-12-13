@@ -85,6 +85,8 @@ export function startReelOne(input: {
   quizRepair?: boolean;
   structuredJson?: boolean;
   compactJson?: boolean;
+  /** writeReelScript's leanFields (pipeline flag reel_one_lean_fields). */
+  leanFields?: boolean;
   /** The writing call's requests, time and token usage. */
   report?: (r: CallReport) => void;
   /** Voice the script as soon as it's written (pipeline flag prevoice_reel_one). Never started once dropped. */
@@ -118,6 +120,7 @@ export function startReelOne(input: {
     ...(input.quizRepair ? { quizRepair: true } : {}),
     ...(input.structuredJson ? { structuredJson: true } : {}),
     ...(input.compactJson ? { compactJson: true } : {}),
+    ...(input.leanFields ? { leanFields: true } : {}),
     ...(input.voice?.early ? { onBeats: (lines: string[]) => !stop.signal.aborted && input.voice?.early?.(lines) } : {}),
     ...(input.report ? { report: input.report } : {}),
     ...(input.oneShot

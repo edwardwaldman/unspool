@@ -213,12 +213,13 @@ function writerFlags(flags: PipelineFlags) {
     ...(flags.quiz_repair === true ? { quizRepair: true } : {}),
     ...(flags.writer_structured_json === true ? { structuredJson: true } : {}),
     ...(flags.compact_json === true ? { compactJson: true } : {}),
+    ...(flags.reel_one_lean_fields === true ? { leanFields: true } : {}),
   };
 }
 
 /** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
 function writerNote(w: ReturnType<typeof writerFlags>) {
-  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}`;
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}${w.leanFields ? " lf=1" : ""}`;
 }
 
 /** The planner settings the pipeline flags ask for (planner_no_thinking, compact_json). */

@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { toJSONSchema as zToJsonSchema, z } from "zod";
 import { MAX_REELS, MIN_REELS } from "./config";
 import { readPartialObject } from "./json-stream";
+import { stripMarkup } from "./markup";
 import { buildSegments } from "./segments";
 import {
   LeanReelScriptSchema,
@@ -990,6 +991,35 @@ const ONE_SHOT_HEADER = {
 };
 // The header's fields first, so they are written (and can be read from the stream) before the reel itself.
 const OneShotSchema = z.object({ ...ONE_SHOT_HEADER, ...ReelScriptSchema.shape });
+
+/**
+ * Pipeline flag reel_one_lean_fields: reel 1's reply without "index", "title" (both set in code from the plan, as they
+ * always were) and "summary" (built in code from the beats: summaryFromBeats).
+ */
+const LEAN_FIELDS_OMIT = { index: true, title: true, summary: true } as const;
+const LeanFieldsSchema = ReelScriptSchema.omit(LEAN_FIELDS_OMIT);
+const LeanFieldsLeanSchema = LeanReelScriptSchema.omit(LEAN_FIELDS_OMIT);
+const OneShotLeanFieldsSchema = z.object({ ...ONE_SHOT_HEADER, ...LeanFieldsSchema.shape });
+const OneShotLeanFieldsLeanSchema = z.object({ ...ONE_SHOT_HEADER, ...LeanFieldsLeanSchema.shape });
+/** The guide's summary instruction, left out of reel 1's ask with reel_one_lean_fields. */
+const SUMMARY_LINE = `- "summary": 1–2 sentence plain-text caption summarizing the reel (shown under the reel, no markup).\n`;
+const LEAN_FIELDS_NOTE = `Leave out "index", "title" and "summary": they're filled in afterwards.`;
+
+/**
+ * reel_one_lean_fields: the caption under the reel (and the summary sheet) from the lesson itself: the body beats'
+ * spoken lines (the hook is already the headline above it), plain text, whole sentences, up to ~200 characters.
+ */
+export function summaryFromBeats(beats: { say: string }[]): string {
+  const said = (beats.length > 1 ? beats.slice(1) : beats).map((b) => stripMarkup(b.say).replace(/\s+/g, " ").trim()).filter(Boolean);
+  let out = "";
+  for (const line of said) {
+    const next = out ? `${out} ${line}` : line;
+    if (out && next.length > 200) break;
+    out = next;
+  }
+  if (out.length > 240) out = `${out.slice(0, 237).replace(/\s+\S*$/, "")}…`;
+  return out;
+}
 const OneShotLeanSchema = z.object({ ...ONE_SHOT_HEADER, ...LeanReelScriptSchema.shape });
 
 const ONE_SHOT_BRIEF = `This document becomes a series of short reels that together cover the whole of it, in the document's order, roughly one reel per distinct key idea. No plan has been made yet: you decide the first two reels, then write reel 1.
@@ -1093,6 +1123,11 @@ export async function writeReelScript(input: {
   /** Pipeline flag compact_json: the script written as one line of JSON (see COMPACT_JSON). */
   compactJson?: boolean;
   /**
+   * Pipeline flag reel_one_lean_fields (reel 1 only, not an edit): "index", "title" and "summary" aren't asked for.
+   * index and title are set in code below either way; summary is built from the lesson's spoken lines (summaryFromBeats).
+   */
+  leanFields?: boolean;
+  /**
    * Pipeline flag voice_while_writing: told once, as soon as the first request's beats are all written (the reply is
    * streamed for it), with their spoken lines as the finished script will have them (normalized as below, then as
    * buildSegments speaks them), while the quiz and outro are still being written. Only a hint: the finished script is
@@ -1113,7 +1148,10 @@ export async function writeReelScript(input: {
   const oneShot = index === 1 && !input.edit && !input.long ? input.oneShot : undefined;
   const plan = oneShot ? ONE_SHOT_STAND_IN : input.plan;
   const lean = Boolean(input.lean && FLAT_ONLY && LEAN_READY && LEAN_GUIDE);
-  const guide = lean && LEAN_GUIDE ? LEAN_GUIDE : SCRIPT_GUIDE;
+  // reel_one_lean_fields: only where the guide still has the summary line it removes (else asked for as before).
+  const leanFields = Boolean(input.leanFields && index === 1 && !input.edit && !input.long && SCRIPT_GUIDE.includes(SUMMARY_LINE) && (!LEAN_GUIDE || LEAN_GUIDE.includes(SUMMARY_LINE)));
+  const fullGuide = lean && LEAN_GUIDE ? LEAN_GUIDE : SCRIPT_GUIDE;
+  const guide = leanFields ? fullGuide.replace(SUMMARY_LINE, "") : fullGuide;
   // One shot: reel 1's title and language are the writer's own (its header), known once its reply is in.
   let reel = plan.reels[index - 1];
   const outline = plan.reels.map((r) => `${r.index}. ${r.title} — ${r.section}`).join("\n");
@@ -1144,7 +1182,7 @@ ${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
 ${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}. ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LEAN_FIELDS_NOTE : `Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}.`} ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
 
   const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
   const system = systemBlocks(input.fileName, input.text);
@@ -1194,8 +1232,29 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
   // Lean: the two skipped fields filled exactly as the flat player had them (an empty flat scene; no image prompt,
   // which nothing reads while no video is rendered).
   let script: ReelScript;
+  // reel_one_lean_fields: the reply checked as the full script it becomes (the checks read neither field).
+  const asFull = (v: object) => ({ index, title: reel.title, summary: "", ...v }) as ReelScript;
+  const { repair: baseRepair, ...callBase } = call as typeof call & { repair?: ReturnType<typeof quizRepair> };
+  const leanCall = {
+    ...callBase,
+    validate: (v: object) => validate(asFull(v)),
+    ...(baseRepair
+      ? {
+          repair: async <S extends object>(v: S, problems: string[], c: { model: string; track: CallTrack }): Promise<{ value: S } | "failed" | null> => {
+            const r = await baseRepair(asFull(v), problems, c);
+            return r && r !== "failed" ? { value: { ...v, quiz: r.value.quiz } } : r;
+          },
+        }
+      : {}),
+  };
   if (oneShot) {
-    const reply = lean ? await structured({ ...call, schema: OneShotLeanSchema }) : await structured({ ...call, schema: OneShotSchema });
+    const reply = leanFields
+      ? lean
+        ? await structured({ ...leanCall, schema: OneShotLeanFieldsLeanSchema })
+        : await structured({ ...leanCall, schema: OneShotLeanFieldsSchema })
+      : lean
+        ? await structured({ ...call, schema: OneShotLeanSchema })
+        : await structured({ ...call, schema: OneShotSchema });
     const h = oneShotHeader(reply);
     if (!h) throw new InvalidOutput("the one-shot reply has no header");
     // The plan is being made around the header announced while the reply streamed: a reel written to another fails.
@@ -1207,11 +1266,18 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
     reel = { index: 1, title: h.reel.title, hook: h.reel.hook, section: h.reel.section };
     language = h.language.trim();
     // The header's fields are the plan's, not the reel's: never stored with the script.
-    const body = Object.fromEntries(Object.entries(reply).filter(([k]) => !(k in ONE_SHOT_HEADER)));
+    // reel_one_lean_fields: index, title and summary weren't asked for (filled in below, as everywhere).
+    const body: unknown = { ...(leanFields ? { index, title: reel.title, summary: "" } : {}), ...Object.fromEntries(Object.entries(reply).filter(([k]) => !(k in ONE_SHOT_HEADER))) };
     script = lean ? withFlatScenes(body as z.infer<typeof LeanReelScriptSchema>) : (body as ReelScript);
+  } else if (leanFields) {
+    // Without index, title and summary: filled in just below (index and title as always, summary from the beats).
+    const body = lean ? await structured({ ...leanCall, schema: LeanFieldsLeanSchema }) : await structured({ ...leanCall, schema: LeanFieldsSchema });
+    const filled = { ...body, index, title: reel.title, summary: "" };
+    script = lean ? withFlatScenes(filled as z.infer<typeof LeanReelScriptSchema>) : (filled as ReelScript);
   } else {
     script = lean ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema })) : await structured({ ...call, schema: ReelScriptSchema });
   }
+  if (leanFields) script = { ...script, summary: summaryFromBeats(script.beats) };
   const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats })), language);
   // A short reel's quiz line is only its question (segments.ts): the options are on screen.
   if (!input.long) {

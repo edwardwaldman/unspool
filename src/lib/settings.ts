@@ -229,6 +229,14 @@ export type PipelineFlags = {
    * Default off.
    */
   one_shot_reel_one?: boolean;
+  /**
+   * Reel 1's writer isn't asked for "index", "title" or "summary" (fewer output tokens on the reel being waited on).
+   * index and title were already overwritten in code with the plan's (writeReelScript), so those two change nothing the
+   * player shows; summary (the caption under the reel and the summary sheet) is built in code from the lesson's own
+   * spoken lines instead of written by the model. Expected: ~40-60 output tokens less, ~0.2 s off reel 1's writer.
+   * Timing rows: call_write notes carry "lf=1". Default off (the caption text changes).
+   */
+  reel_one_lean_fields?: boolean;
 };
 
 const FLAGS_TTL = 30_000;
