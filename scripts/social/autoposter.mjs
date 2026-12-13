@@ -375,6 +375,14 @@ function postedRecently(log, platform, adId, days) {
 // hand posts (manual_history). Returns a filter that keeps the ads still allowed on the platform.
 // Since 2026-12-07 this is the rule on every platform (config.no_repeats.on, the owner: "no more reposts from now on
 // make that a rule"); a platform's own no_repeats flag still works on its own.
+// An owner-ordered repeat (config.queued_ads[].repeat = { dates: ["YYYY-MM-DD", ...], why }): the owner asked for this
+// one ad to go out again on these plan dates (2026-12-13: "keep it circulation throughout the week just in case low
+// numbers because of the time and day"). Due on a listed date until a live post of it is planned that day. Only for
+// entries the owner asked for; the no-reposts rule still holds for every other ad.
+function repeatDue(log, q, platform, date) {
+  if (!q.repeat || !(q.repeat.dates || []).includes(date)) return false;
+  return !log.posts.some((p) => p.platform === platform && p.video === q.ad && !DEAD.has(p.status) && p.plan_date === date);
+}
 const noRepeatsOn = (log, platform) => Boolean(log.config.no_repeats?.on || log.config.platforms[platform]?.no_repeats);
 function repeatFilter(log, platform, ads) {
   if (!noRepeatsOn(log, platform)) return () => true;
@@ -514,7 +522,7 @@ function chooseMix(log, ads, platform, n, rand, taken, ranking, extra = {}) {
   for (const q of extra.queued || []) {
     if (out.length >= n) break;
     const a = ads.find((x) => x.id === q.ad);
-    if (!a || taken.has(a.id) || fams.has(a.family) || postedRecently(log, platform, a.id, cfg.repost_cooldown_days)) continue;
+    if (!a || taken.has(a.id) || fams.has(a.family) || (!q.repeat && postedRecently(log, platform, a.id, cfg.repost_cooldown_days))) continue;
     out.push({ ad: a, bucket: "queued", pool: q.why || "queued" });
     fams.add(a.family);
     taken.add(a.id);
@@ -846,11 +854,13 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     const trendAds = (tj.ads || []).filter((t) => trendAdOk(tj, t));
     // queued ads (new ads the owner approved, owner uploads) wait while the spam guard is on: a new video gets one first
     // upload per account (a re-upload is a duplicate), so it isn't spent on a feed that isn't showing our posts
-    const queued = breakoutsOnly || guardOn(pc) ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && !(q.done || {})[platform]);
+    const queued = breakoutsOnly || guardOn(pc) ? [] : (cfg.queued_ads || []).filter((q) => (q.platforms || []).includes(platform) && (!(q.done || {})[platform] || repeatDue(log, q, platform, date)));
+    // owner-ordered repeats (queued_ads[].repeat.dates) get past the no-reposts filter on their dates only
+    const repeatIds = new Set(queued.filter((q) => repeatDue(log, q, platform, date)).map((q) => q.ad));
     // replan: formats doing badly on this platform today are left out (a breakout still goes)
     const avoid = opts.avoid?.[platform];
     const notRepeat = repeatFilter(log, platform, allAds);
-    const adsHere = (avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads).filter(notRepeat)
+    const adsHere = (avoid?.size ? ads.filter((a) => !avoid.has(a.format) || breakouts.some((b) => b.ad === a.id)) : ads).filter((a) => notRepeat(a) || repeatIds.has(a.id))
       .filter((a) => !heldOn(a, platform) && onlyOk(pc, a));
     const picks = useMix
       ? chooseMix(log, adsHere, platform, need, rand, taken, ranking, { variants: readJson(VARIANTS, { variants: [] }).variants, breakouts, trendAds, breakoutsOnly, queued,
@@ -897,7 +907,8 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       }
       // keep posts on one platform at least min_gap_minutes apart, and only in slots still ahead today
       // `--at HH:MM` (owner: post this next): the first post planned on each platform goes at exactly that time
-      const at = i === 0 && args.at ? String(args.at) : null;
+      // an owner-ordered repeat can name its time per date (queued_ads[].repeat.at[date]), so it goes out at a different hour each time
+      const at = (i === 0 && args.at ? String(args.at) : null) || (cfg.queued_ads || []).find((q) => q.ad === ad.id && q.repeat)?.repeat?.at?.[date] || null;
       // `--gap M` (owner requests only) lowers the minimum gap between posts for this run
       // a platform's own min_gap_minutes (Instagram 20: the owner, 2026-12-09, "Post the stories 3 times an hour") wins over the global gap
       const gapCfg = args.gap ? { ...cfg, min_gap_minutes: Number(args.gap) } : pc.min_gap_minutes ? { ...cfg, min_gap_minutes: pc.min_gap_minutes } : cfg;
