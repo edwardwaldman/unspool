@@ -63,7 +63,7 @@ Two interleaved sets of diamonds on a 45 degree axis: rows in one teal tint, col
 
 Under the dimmed grid at macro zoom: a fine repeating pattern of small red, green and blue dots, dim so the grid stays the subject.
 
-## Electric field lines (charge arcs)
+## Electric field lines (charge filaments)
 
 ### Images
 
@@ -71,7 +71,7 @@ Under the dimmed grid at macro zoom: a fine repeating pattern of small red, gree
 
 ### Draw it like this
 
-Small amber arcs (#FFB238) springing from each row neck to the column neck at a crossing, three nested arcs per crossing, thin bright core with a soft wider halo. When a finger is near, the arcs nearest it bend upward toward the finger and turn skin coloured (#FF7A59): the field it "steals".
+The only bright accent in the reel: thin gold filaments (#FFC23D, white-gold core #FFF1C2, soft bloom) arching from each drive pad to its sense pad, five nested filaments per crossing, with small sparks running along them so the charge visibly flows. In the top-down grid they are short arcs at a crossing; in the cross-section they rise through the cover glass. When a conductor is near, the filaments closest to it bend toward it and stream into it, and the readings under them dip.
 
 ## Heat map of readings
 
@@ -145,7 +145,96 @@ Two drawn fingertips on the glass, the index coming from the top and the thumb f
 
 ### Draw it like this
 
-Round domed drops: a clear body tinted blue (#4C8DFF), a bright specular highlight on the upper left, a darker refracting rim and a small caustic on the far side. A false tap ripple and a dip appear under each.
+Round domed drops: a clear body tinted pale blue (#9CC4E8), a bright specular highlight on the upper left, a darker refracting rim and a small caustic on the far side. In the cross-section a big drop sits on the glass, gold filaments bend into it and the readings dip, a smaller dip than a finger's.
+
+## Screen cross-section (glass, electrodes, pixels, backplate)
+
+### Images
+
+- [Microchip TB3064, Figures 1-2 (example sensor front and cross-section)](https://ww1.microchip.com/downloads/en/DeviceDoc/93064A.pdf) - manufacturer document, read only (not a free image) - reference: cover lens over insulated drive and sense electrodes
+- [Barrett and Omote, "Projected-Capacitive Touch Technology", Fig. 4](http://large.stanford.edu/courses/2012/ph250/lee2/docs/art6.pdf) - article, read only - reference: order of the layers from the touch surface down
+- [Nexus one screen microscope.jpg](https://commons.wikimedia.org/wiki/File:Nexus_one_screen_microscope.jpg) - CC BY 3.0 - Matthew Rollings - reference: the RGB emitter row under the sensor
+
+### Draw it like this
+
+Our own side-on slice, not to scale: a thick clear cover glass (pale blue-grey #BFD4E6, bevelled rounded edge with a highlight, a faint top reflection and a slow light sweep), a row of thin silver electrode pads just under it (drive and sense pads in pairs, one pair per crossing), a dark gap, a row of tiny red, green and blue pixels, then a graphite backplate and frame. Dim and calm, so the gold filaments are the brightest thing. The camera dives in from the bevelled edge and later zooms to one crossing.
+
+## Readings row (large numbers)
+
+### Images
+
+- [Heatmap.png](https://commons.wikimedia.org/wiki/File:Heatmap.png) - public domain - Miguel Andrade - reference: a value per cell, read as a row
+
+### Draw it like this
+
+Five large monospaced numbers in a row under the cross-section, one per crossing, white at 100; a reading that falls below 97 turns red (#FF4D4D) with a short underline. A small "READINGS" tag at the left and "Values illustrative" in small grey text at the right. The values move in step with the filaments being drawn into the conductor (for example 98 81 62 81 98 under a finger).
+
+## Fingertip (side view, macro)
+
+### Images
+
+- [Fingers.jpg](https://commons.wikimedia.org/wiki/File:Fingers.jpg) - public domain - CT Nehls - reference: nail shape, skin tones, shading
+- [Fingerprints close-up.jpg](https://commons.wikimedia.org/wiki/File:Fingerprints_close-up.jpg) - CC BY 2.0 - Kevin Dooley - reference: ridge spacing on the pad
+
+### Draw it like this
+
+A big sculpted fingertip seen from the side, filling much of the frame: warm skin gradient, a warmer rosy tip where light scatters under the skin, fine ridges drawn as short arcs on the pad only, two soft creases, a specular streak along the top and a short glossy nail on the back edge. When it steals charge its underside glows gold. No hand or person beyond the finger.
+
+## Ballpoint pen (clear barrel)
+
+### Images
+
+- [Ink holder of a ballpen.jpg](https://commons.wikimedia.org/wiki/File:Ink_holder_of_a_ballpen.jpg) - CC0 - Pokéfan95 - reference: the thin ink tube with its ink column
+- [Parts of a ballpoint pen.jpg](https://commons.wikimedia.org/wiki/File:Parts_of_a_ballpoint_pen.jpg) - CC0 - Pokéfan95 - reference: barrel, refill and tip proportions
+- [Tip of a ballpoint pen.jpg](https://commons.wikimedia.org/wiki/File:Tip_of_a_ballpoint_pen.jpg) - CC0 - pandakekok9 - reference: brass cone and steel ball
+
+### Draw it like this
+
+A generic pen in side view, no brand: a clear faceted plastic barrel with edge highlights, a blue ink tube visible inside, a brass cone tip and a small steel ball touching the glass. Nothing bends toward it; the readings stay at 100.
+
+## Knitted wool glove (macro)
+
+### Images
+
+- [Stockinette.jpg](https://commons.wikimedia.org/wiki/File:Stockinette.jpg) - CC BY 2.0 - Mollie Taylor - reference: rows of V-shaped knit loops
+- [Gfp-white-yard-texture.jpg](https://commons.wikimedia.org/wiki/File:Gfp-white-yard-texture.jpg) - public domain - Yinan Chen - reference: yarn plies and loose fibres
+- [Kathmandu gloves.jpg](https://commons.wikimedia.org/wiki/File:Kathmandu_gloves.jpg) - CC BY 2.0 - Lavenderstreak (Flickr) - reference: the colour and bulk of a wool glove
+
+### Draw it like this
+
+A glove fingertip in side view at macro size: rows of tilted knit loops with ply highlights, grey wool, and a halo of fine fuzzy fibres standing off the surface. It sits on the glass and the filaments ignore it.
+
+## Gloved hand holding a phone in snow
+
+### Images
+
+- [Kathmandu gloves.jpg](https://commons.wikimedia.org/wiki/File:Kathmandu_gloves.jpg) - CC BY 2.0 - Lavenderstreak (Flickr) - reference: knitted gloves, cuffs and colour
+- [Smartphone Use.jpg](https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg) - CC0 - Océanos y dados (Flickr, via Pixabay) - reference: how a hand wraps a phone
+
+### Draw it like this
+
+Night scene, drawn: falling snow and soft bokeh lights, a gloved palm and ribbed cuff behind a generic graphite phone, curled knitted fingers around its edge, and a second gloved finger reaching for the green answer button. The tap does nothing (a red cross), and the call keeps ringing. With touchscreen gloves the same reach answers the call with a green ripple. No face or person beyond the hands.
+
+## Incoming call screen (generic)
+
+### Images
+
+- [Smartphone display screen.jpg](https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg) - CC0 - Skitterphoto (Pixabay) - reference: a phone screen's clock and layout, not copied
+
+### Draw it like this
+
+Our own generic layout, not iOS or Android: "INCOMING CALL" in small caps, a round avatar with an initial, an invented first name ("Maya") and "mobile" under it, and two round buttons, red Decline and green Accept, with labels. Once answered, a timer replaces the buttons.
+
+## Phone in the rain (drops on the screen)
+
+### Images
+
+- [Water-wet-smartphone 02.jpg](https://commons.wikimedia.org/wiki/File:Water-wet-smartphone_02.jpg) - CC BY 4.0 - RuinDig/Yuki Uchida - reference: beads of water on a phone screen
+- [Drop-of-water-condensation-pattern-backgrounds-textures.jpg](https://commons.wikimedia.org/wiki/File:Drop-of-water-condensation-pattern-backgrounds-textures.jpg) - CC0 - Rupert Kittinger-Sereinig - reference: bead sizes and highlights
+
+### Draw it like this
+
+The same generic phone on its home screen under drawn rain streaks; small beads sit on the glass, then one big drop lands on a tile. A ring appears under it and a small "GHOST TAP" pill, and the app opens by itself ("Calling Dad..."): water is conductive enough to look like a finger.
 
 ## Phone (Unspool CTA)
 

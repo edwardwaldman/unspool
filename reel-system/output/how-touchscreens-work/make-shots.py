@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-# Writes shots.json for how-touchscreens-work (owner reference #6, "Recreate this too": the reference sets the quality bar,
-# shot types and pacing only; this plan is our own). One world, one continuous camera (remotion/lib/studio/touch.tsx),
-# 3-4 zoom levels (phone -> sensor grid -> one crossing -> the glove's knit), every move landing on its caption word,
-# a slow drift between landings, detail that builds in on arrival, and the "Highlighting a part" rule (rules/visuals.md):
-# one colour per part (touch.tsx HL), the caption box in that colour, the part lights on its word, comes alive, a
-# three-line callout, and a glowing hand-off to the next part.
+# Writes shots.json for how-touchscreens-work (owner reference #6: the reference sets the quality bar, shot types and
+# pacing only; this plan, script and art are our own). Round 2 (owner: "compare why theirs is much better in detail"):
+# - the main explaining shot is a side-on screen cross-section (touchx.tsx XSecWorld): bevelled glass, electrode pads,
+#   RGB pixel row, backplate, gold charge filaments that bend into a conductor, and a large readings row that dips;
+# - the top-down grid world (touch.tsx) stays only for the hook, "grid of wires", "read on its own", the pinch and the loop;
+# - one accent: grid in graphite/silver, charge in gold, red only for a dip;
+# - three real-world shots drawn in code (touchx.tsx HandScene): wool glove fails to answer a call, touchscreen glove
+#   answers it, a raindrop makes a ghost tap;
+# - Spool steps out on macro and cross-section shots and returns for context shots and the CTA.
+# Script, voice take and words.json timing are unchanged from round 1.
 # Run: python3 output/how-touchscreens-work/make-shots.py   (from reel-system/). Word indices: words.json.
 import json, os, subprocess
 D = os.path.dirname(os.path.abspath(__file__))
