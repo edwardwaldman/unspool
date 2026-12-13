@@ -72,30 +72,19 @@
     "enabled": true,
     "per_day": 12,
     "default_slots": [
-     "15:07",
-     "15:30",
-     "16:07",
-     "16:33",
-     "17:07",
-     "17:36",
-     "17:58",
-     "18:36",
-     "19:07",
-     "19:32",
-     "20:08",
-     "20:35",
-     "21:08",
-     "21:32",
-     "22:07",
-     "22:35",
-     "23:07",
-     "23:33",
-     "00:10",
-     "00:33",
-     "01:07",
-     "01:37",
-     "02:02",
-     "02:38"
+     "07:13",
+     "08:41",
+     "09:56",
+     "11:17",
+     "12:34",
+     "13:52",
+     "15:09",
+     "16:26",
+     "17:43",
+     "19:04",
+     "20:22",
+     "21:47",
+     "23:08"
     ],
     "tag_source": "instagram",
     "max_per_day": 12,
@@ -154,7 +143,9 @@
        "bottle-flip",
        "book-stack",
        "sticky-note",
-       "calc-slide"
+       "calc-slide",
+       "why-one-chip-laptops-are-fast",
+       "how-touchscreens-work"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -183,7 +174,9 @@
       "bottle-flip",
       "book-stack",
       "sticky-note",
-      "calc-slide"
+      "calc-slide",
+      "why-one-chip-laptops-are-fast",
+      "how-touchscreens-work"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -203,22 +196,56 @@
      "since": "2026-12-13",
      "why": "owner 2026-12-13: \"for these ai ones that are experimental with the good quality only post them sporadically on insta as a test\""
     },
-    "per_day_was": 24
+    "per_day_was": 24,
+    "default_slots_was": [
+     "15:07",
+     "15:30",
+     "16:07",
+     "16:33",
+     "17:07",
+     "17:36",
+     "17:58",
+     "18:36",
+     "19:07",
+     "19:32",
+     "20:08",
+     "20:35",
+     "21:08",
+     "21:32",
+     "22:07",
+     "22:35",
+     "23:07",
+     "23:33",
+     "00:10",
+     "00:33",
+     "01:07",
+     "01:37",
+     "02:02",
+     "02:38"
+    ],
+    "default_slots_why": "owner 2026-12-13 ~1:40 pm ET: \"Why hasn't Instagram had an upload in about 11 hours?\" The old slots ran 15:07 ET to 02:38 ET (built for 24 a day), so at 12 a day nothing went out between 2:38 am and 3:07 pm. Now 13 slots 07:13-23:08 ET, about 75-85 min apart, odd minutes."
    },
    "youtube": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 12,
     "default_slots": [
-     "06:30",
-     "09:30",
-     "12:00",
-     "15:30",
-     "19:30",
-     "21:30"
+     "07:28",
+     "08:52",
+     "10:11",
+     "11:33",
+     "12:49",
+     "14:06",
+     "15:24",
+     "16:47",
+     "18:02",
+     "19:21",
+     "20:38",
+     "21:56",
+     "23:14"
     ],
     "tag_source": "youtube",
-    "max_per_day": 6,
-    "target_per_day": 6,
+    "max_per_day": 12,
+    "target_per_day": 12,
     "safe_per_day": 3,
     "lineup": {
      "roles": [
@@ -240,7 +267,7 @@
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-13T17:38:02.190Z",
     "spam_guard_until": "2026-12-16T17:38:02.190Z",
-    "per_day_why": "owner 2026-12-13: \"Keep posting the timing things way more on YT tho\": all 6 slots, timing challenges first. safe_per_day stays 3, so a spam-guard trip still drops it back to 3",
+    "per_day_why": "owner 2026-12-13 ~1:40 pm ET: \"Keep YouTube posting at the same rate as Instagram\": 12 a day, 55 min apart, slots offset from Instagram's. The spam guard (on until 2026-12-16 17:38 UTC) still holds it to safe_per_day 3 until then; never loosened. Ayrshare documents YouTube at 10 uploads a day, so posts 11-12 may be refused.",
     "unpaused": {
      "at": "2026-12-08T08:20:00Z",
      "by": "owner",
@@ -251,7 +278,17 @@
       "since": "2026-12-08T04:22:22Z",
       "why": "YouTube is holding our Shorts back (spam guard on until 10 Dec 23:57 UTC; 2 of the last 3 posts under 54 views at 6 h). Under no reposts each ad gets one shot, so none are spent until it ends; the first day back is one test post (owner, 2026-12-08: \"do all\" on the research report)"
      }
-    }
+    },
+    "per_day_was": 3,
+    "min_gap_minutes": 55,
+    "default_slots_was": [
+     "06:30",
+     "09:30",
+     "12:00",
+     "15:30",
+     "19:30",
+     "21:30"
+    ]
    },
    "facebook": {
     "enabled": true,
@@ -357,6 +394,14 @@
   ],
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
+   {
+    "ad": "why-one-chip-laptops-are-fast",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-13 ~1:40 pm ET: \"Make sure the high quality AI videos go out on Instagram, spread out at irregular times.\" Instagram only (AI reel test), each booked by hand at an odd time"
+   },
    {
     "ad": "calc-slide",
     "platforms": [
@@ -1941,6 +1986,16 @@
     ],
     "why": "already on TikTok 3 times (Nov 23); no reposts",
     "at": "2026-12-08T22:10:00Z"
+   }
+  ],
+  "ai_reels_waiting": [
+   {
+    "ad": "how-touchscreens-work",
+    "platforms": [
+     "instagram"
+    ],
+    "queue_after": "2026-12-15",
+    "why": "owner 2026-12-13: AI videos spread out at irregular times; held out of the queue so it doesn't post right after the one-chip reel (which takes the next open Instagram slot)"
    }
   ]
  },
@@ -39986,6 +40041,12 @@
    "kind": "ad",
    "decision": "rage-fundraiser-cash: untested -> bottom",
    "why": "score 0.375 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-13T19:00:00Z",
+   "kind": "owner",
+   "decision": "Instagram slots moved to 07:13-23:08 ET (the 11-hour morning gap came from slots starting 15:07 ET); YouTube to 12 a day like Instagram (spam guard still caps it at 3 until 2026-12-16); one-chip and touchscreen AI reels queued for Instagram at irregular times",
+   "why": "owner 2026-12-13 ~1:40 pm ET (via another chat): keep YouTube at Instagram's rate; high-quality AI videos on Instagram at irregular times; why no Instagram upload in ~11 hours"
   }
  ],
  "breakouts": [
