@@ -16,6 +16,9 @@ export const POSES = [
   // "think": fist under the chin, eyes up; "hold": one hand out holding the cue's `prop` (owner 2026-12-13: a presenter
   // who reacts on most lines and holds props: a RAM stick, a stopwatch, a stack of photocopies, a chip)
   "think", "hold",
+  // round 9 ("match its pose to each line", "look at the object, not the camera"): "open-palm" presents the subject with
+  // an open hand; "arms-wide" for "shared" / "everyone"; "lean" leans the whole spool toward the stage and points
+  "open-palm", "arms-wide", "lean",
   // "off": Spool sinks out of frame (and stays off until the next cue), e.g. for a hook with one thing to read
   "off",
 ] as const;
@@ -47,20 +50,24 @@ const IDLE_L: HandPose = { x: 22, y: 182, a: 200, shape: "fist" };
 const IDLE_R: HandPose = { x: 178, y: 182, a: 160, shape: "fist" };
 
 function poseDef(pose: string, t: number): PoseDef {
-  const base: PoseDef = { L: IDLE_L, R: IDLE_R, look: [0, 0], mouth: "smile", brows: 0 };
+  // eyes rest on the stage (up and toward the subject), not the camera
+  const base: PoseDef = { L: IDLE_L, R: IDLE_R, look: [5, -4], mouth: "smile", brows: 0 };
   const m = /^count-(\d)$/.exec(pose);
   if (m) return { ...base, R: { x: 184, y: 56, a: 6, s: 1.12, shape: (`count${clamp(Number(m[1]), 1, 5)}`) as HandShape }, look: [2, -3], mouth: "grin" };
   switch (pose) {
     case "point-right": return { ...base, R: { x: 210, y: 104, a: 60, s: 1.05, shape: "point" }, look: [5, -3] };
     case "point-left": return { ...base, L: { x: -10, y: 104, a: -60, s: 1.05, shape: "point" }, look: [-5, -3] };
     case "point-up": return { ...base, R: { x: 180, y: 40, a: 8, s: 1.05, shape: "point" }, look: [2, -6] };
-    case "stop": return { ...base, R: { x: 182, y: 92, a: 4, s: 1.4, shape: "flat" }, mouth: "flat", brows: -1, look: [0, 0] };
+    case "stop": return { ...base, R: { x: 182, y: 92, a: 4, s: 1.4, shape: "flat" }, mouth: "flat", brows: -1, look: [4, -3] };
     case "thumbs-up": return { ...base, L: { x: 14, y: 100, a: -4, s: 1.15, shape: "thumb" }, R: { x: 186, y: 100, a: 4, s: 1.15, shape: "thumb" }, mouth: "grin", eyes: "happy" };
     case "facepalm": return { ...base, R: { x: 126, y: 142, a: -18, s: 1.3, shape: "flat" }, mouth: "grimace", eyes: "closed", tilt: -5 };
     case "shrug": return { ...base, L: { x: 10, y: 120, a: -96, s: 1.0, shape: "open" }, R: { x: 190, y: 120, a: 96, s: 1.05, shape: "open" }, mouth: "wavy", brows: 1, look: [0, -2] };
     case "hands-together": return { ...base, L: { x: 93, y: 222, a: 16, s: 1.05, shape: "flat" }, R: { x: 107, y: 222, a: -16, s: 1.05, shape: "flat" }, mouth: "smile", eyes: "happy" };
     // a big stretchy yawn: both arms up and out, eyes squeezed shut, brows up, mouth a tall open oval
     case "yawn": return { ...base, L: { x: 4, y: 34, a: -28, s: 1.05, shape: "open" }, R: { x: 196, y: 34, a: 28, s: 1.05, shape: "open" }, mouth: "yawn", eyes: "closed", brows: 1.2, look: [0, -2], tilt: -3 };
+    case "open-palm": return { ...base, R: { x: 200, y: 112, a: 100, s: 1.12, shape: "open" }, look: [6, -4], mouth: "grin" };
+    case "arms-wide": return { ...base, L: { x: -20, y: 92, a: -110, s: 1.12, shape: "open" }, R: { x: 206, y: 92, a: 110, s: 1.12, shape: "open" }, mouth: "grin", eyes: "happy", brows: 1 };
+    case "lean": return { ...base, R: { x: 222, y: 84, a: 58, s: 1.08, shape: "point" }, look: [7, -3], mouth: "grin", tilt: 9 };
     case "think": return { ...base, R: { x: 120, y: 176, a: -24, s: 1.12, shape: "fist" }, look: [4, -7], mouth: "flat", brows: 1 };
     case "hold": return { ...base, R: { x: 190, y: 132, a: 12, s: 1.12, shape: "fist" }, look: [5, -1], mouth: "grin" };
     case "wave": return { ...base, R: { x: 188, y: 50, a: 10 + 18 * Math.sin(t / 3.2), s: 1.1, shape: "open" }, mouth: "grin" };

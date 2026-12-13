@@ -27,7 +27,9 @@
   },
   "footnote": {
     "left": 500,
-    "fontSize": 22
+    "fontSize": 22,
+    "onlyWithSource": true,
+    "text": "Source"
   },
   "camera": {
     "drift": 0.0005,

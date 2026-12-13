@@ -25,7 +25,7 @@ export const PC_PARTS = {
 };
 export const PC_POINTS = { cpu: [417, 736], gpu: [640, 735], ram: [875, 900], slot: [528, 838], laneMid: [528, 838] };
 
-const Fan: React.FC<{ cx: number; cy: number; r: number; t: number; dir: number }> = ({ cx, cy, r, t, dir }) => (
+export const Fan: React.FC<{ cx: number; cy: number; r: number; t: number; dir: number }> = ({ cx, cy, r, t, dir }) => (
   <g>
     <circle cx={cx} cy={cy} r={r + 10} fill="#0B0C0E" stroke="#2A2D33" strokeWidth={2} />
     <circle cx={cx} cy={cy} r={r} fill="#050506" />
@@ -44,7 +44,7 @@ const Fan: React.FC<{ cx: number; cy: number; r: number; t: number; dir: number 
 );
 
 // a bare die on its substrate (processor / graphics chip): green-black substrate, gold-ringed pads, passives, mirror die
-const ChipOnBoard: React.FC<{ x: number; y: number; w: number; h: number; dw: number; dh: number; t: number; id: string; seed: number }> = ({ x, y, w, h, dw, dh, t, id, seed }) => {
+export const ChipOnBoard: React.FC<{ x: number; y: number; w: number; h: number; dw: number; dh: number; t: number; id: string; seed: number }> = ({ x, y, w, h, dw, dh, t, id, seed }) => {
   const [s0, s1, s2] = sweepStops(t + seed * 40, 120, 0.12);
   const dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
   return (
@@ -65,7 +65,7 @@ const ChipOnBoard: React.FC<{ x: number; y: number; w: number; h: number; dw: nu
   );
 };
 
-const Package: React.FC<{ x: number; y: number; w: number; h: number; lines: string[]; rot?: number }> = ({ x, y, w, h, lines, rot = 0 }) => (
+export const Package: React.FC<{ x: number; y: number; w: number; h: number; lines: string[]; rot?: number }> = ({ x, y, w, h, lines, rot = 0 }) => (
   <g transform={rot ? `rotate(${rot} ${x + w / 2} ${y + h / 2})` : undefined}>
     <rect x={x + 3} y={y + 5} width={w} height={h} rx={2} fill="#000" opacity={0.6} filter="url(#st-blur4)" />
     <rect x={x} y={y} width={w} height={h} rx={2} fill="#141518" stroke="#26282D" strokeWidth={1} />
@@ -211,7 +211,7 @@ export const pkgPt = (u: number, w: number): [number, number] => {
   return [PKG.cx - PKG.len / 2 + PKG.len * u, PKG.cy + th / 2 - th * w];
 };
 
-const Die: React.FC<{ x: number; y: number; w: number; h: number; reveal: number; t: number; hi: string }> = ({ x, y, w, h, reveal, t, hi }) => {
+export const Die: React.FC<{ x: number; y: number; w: number; h: number; reveal: number; t: number; hi: string }> = ({ x, y, w, h, reveal, t, hi }) => {
   if (reveal <= 0.01) return null;
   // die-shot style blocks (refs.md "SoC die"): CPU cluster (gold), GPU cores (violet), caches (teal), memory interfaces
   // along the long edges, fine logic texture everywhere

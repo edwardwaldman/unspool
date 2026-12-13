@@ -24,6 +24,8 @@ type V3 = { x: number; y: number; z: number };
 
 const Footnote: React.FC<{ style: any; source?: string; opacity: number }> = ({ style, source, opacity }) => {
   const fn = style.footnote;
+  // style footnote.onlyWithSource: no "Illustration" line on frames without a logo or a number (round 9: less clutter)
+  if (fn.onlyWithSource && !source) return null;
   return (
     <div style={{ position: "absolute", left: fn.left, top: fn.baseline - fn.fontSize, fontFamily: style.fonts.family, fontWeight: 500,
       fontSize: fn.fontSize, color: fn.color || style.colors.muted, opacity: 0.85 * opacity, letterSpacing: "0.04em", whiteSpace: "nowrap", textShadow: fn.shadow,

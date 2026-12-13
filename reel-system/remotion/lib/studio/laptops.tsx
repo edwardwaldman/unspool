@@ -20,7 +20,7 @@ const PC_SCREEN: Quad = sub(LID, 0.03, 0.05, 0.97, 0.905);
 export const SCREEN: Record<string, Quad> = { mac: MAC_SCREEN, pc: PC_SCREEN };
 
 // keyboard rows: [height share, [width units...], [legends...]]
-const ROWS_MAC: [number, number[], string[]][] = [
+export const ROWS_MAC: [number, number[], string[]][] = [
   [0.62, [1.5, ...Array(12).fill(1), 1.5], ["esc", "☼", "☀", "▦", "⌕", "♪", "☾", "⏪", "⏯", "⏩", "◁", "◁)", "◁))", ""]],
   [1, [...Array(13).fill(1), 2], ["~", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "delete"]],
   [1, [1.5, ...Array(12).fill(1), 1.5], ["tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"]],
@@ -28,7 +28,7 @@ const ROWS_MAC: [number, number[], string[]][] = [
   [1, [2.25, ...Array(10).fill(1), 2.75], ["shift", "Z", "X", "C", "V", "B", "N", "M", "<", ">", "?", "shift"]],
   [1, [1, 1, 1.25, 1.5, 4.5, 1.5, 1.25, 1, 1, 1], ["fn", "control", "option", "command", "", "command", "option", "◀", "▲▼", "▶"]],
 ];
-const ROWS_PC: [number, number[], string[]][] = [
+export const ROWS_PC: [number, number[], string[]][] = [
   [0.62, [1, ...Array(12).fill(1), 1, 1, 1, 1, 1, 1], ["Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "PrtSc", "Ins", "Del", "Home", "End", "PgUp"]],
   [1, [...Array(13).fill(1), 2, 1, 1, 1, 1], ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Back", "Num", "/", "*", "-"]],
   [1, [1.5, ...Array(12).fill(1), 1.5, 1, 1, 1, 1], ["Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\", "7", "8", "9", "+"]],
@@ -37,7 +37,7 @@ const ROWS_PC: [number, number[], string[]][] = [
   [1, [1.25, 1, 1, 1.25, 5, 1.25, 1.25, 1, 1, 1, 2, 1, 1], ["Ctrl", "Fn", "⊞", "Alt", "", "Alt", "Ctrl", "◀", "▲▼", "▶", "0", ".", "↵"]],
 ];
 
-const Keyboard: React.FC<{ q: Quad; rows: [number, number[], string[]][]; total: number; cap: string; legend: string; glow?: string; id: string }> = ({ q, rows, total, cap, legend, glow, id }) => {
+export const Keyboard: React.FC<{ q: Quad; rows: [number, number[], string[]][]; total: number; cap: string; legend: string; glow?: string; id: string }> = ({ q, rows, total, cap, legend, glow, id }) => {
   const hs = rows.reduce((a, r) => a + r[0], 0);
   const out: React.ReactNode[] = [];
   let v = 0;
@@ -68,7 +68,7 @@ const Keyboard: React.FC<{ q: Quad; rows: [number, number[], string[]][]; total:
 };
 
 // dotted speaker grille inside a quad
-const Grille: React.FC<{ q: Quad; cols: number; rows: number; fill: string }> = ({ q, cols, rows, fill }) => {
+export const Grille: React.FC<{ q: Quad; cols: number; rows: number; fill: string }> = ({ q, cols, rows, fill }) => {
   const d: React.ReactNode[] = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const [x, y] = bil(q, (c + 0.5) / cols, (r + 0.5) / rows); d.push(<circle key={`${r}-${c}`} cx={x} cy={y} r={1.6} fill={fill} />); }
   return <>{d}</>;
@@ -143,7 +143,7 @@ export const LaptopBody: React.FC<{ kind: string; id: string; t: number }> = ({ 
 };
 
 // The flat app window put onto the photographed / drawn screen (1280 x 800 before the perspective map).
-const ScreenUI: React.FC<{ kind: string; mode: string; L: any; p: number; col: string; f: number }> = ({ kind, mode, L, p, col, f }) => {
+export const ScreenUI: React.FC<{ kind: string; mode: string; L: any; p: number; col: string; f: number }> = ({ kind, mode, L, p, col, f }) => {
   const W = 1280, H = 800;
   const chrome = kind === "mac"
     ? <div style={{ position: "absolute", left: 28, top: 22, display: "flex", gap: 14 }}>{["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <div key={c} style={{ width: 22, height: 22, borderRadius: 11, background: c }} />)}</div>

@@ -5,6 +5,7 @@ import { prog, ease, easeOut, actions, clamp } from "../lib/anim";
 import { viewAt } from "../lib/view";
 import { WoodDefs, Wood, Book, Stamp, Cards, MugUpright, Lamp, PhoneFlat, Highlighter, NoteOnStand, SERIF, HAND } from "../lib/desk/props";
 import { easeBack } from "../lib/Overlays";
+import { BoardArt } from "../lib/studio/world";
 
 // "desk" scene: the real-world cold open of owner reference #4. A warm wooden desk seen at a low macro angle (the desk
 // is a plane tilted in 3D, style desk.tilt / desk.perspective), painted props lying on it (open textbook, highlighter
@@ -303,7 +304,17 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
             {/* progress as a hairline along the bottom edge, as short-video players draw it (refs.md: vertical video) */}
             <rect x={-w / 2 + 36} y={cardTop + cardH1 - 16} width={w - 72} height={4} rx={2} fill="#3A3F48" />
             <rect x={-w / 2 + 36} y={cardTop + cardH1 - 16} width={(w - 72) * play} height={4} rx={2} fill="#F4F1EA" />
+            {/* reel.art "board": a mini version of the video's own board shot playing in the reel, slowly pushing in,
+                with a caption bar (round 9: the phone was blank while "turns your notes into reels" played) */}
+            {r.art === "board" && (() => {
+              const z = 1 + 0.25 * play, vw = 420 / z, vh = 470 / z, cx = 560, cy = 760;
+              return <g>
+                <svg x={-w / 2 + 24} y={cardTop + 56} width={w - 48} height={cardH1 - 130} viewBox={`${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`} preserveAspectRatio="xMidYMid slice"><BoardArt t={f} lift={1} /></svg>
+                <rect x={-w / 2 + 24} y={cardTop + cardH1 - 120} width={w - 48} height={64} fill="#000" opacity={0.75} />
+              </g>;
+            })()}
             {/* a tiny chalk chart playing in the reel */}
+            {r.art !== "board" && <>
             <line x1={x0 + 10} y1={cardTop + 330} x2={x0 + w - 150} y2={cardTop + 330} stroke="#EEF0F2" strokeWidth={3} strokeLinecap="round" opacity={0.85} />
             {/* reel.bars [{label, value, h (px, max ~170), code: "high" | "low"}] (default: the study-reel chart) */}
             {(r.bars || [{ label: "TEST", value: "56%", h: 170, code: "high" }, { label: "REREAD", value: "42%", h: 128, code: "low" }]).map((bb: any, k: number) => {
@@ -314,7 +325,8 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
                 <text x={x0 + 75 + k * 110} y={cardTop + 320 - hgt} textAnchor="middle" fontFamily="'Patrick Hand', cursive" fontSize={22} fill="#EEF0F2" opacity={bar(k)}>{bb.value}</text>
               </g>;
             })}
-            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
+            </>}
+            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={r.art === "board" || play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
             {/* the action rail on the right, from about 40% down, caption bottom-left */}
             {[0, 1, 2].map((k) => <circle key={k} cx={w / 2 - 58} cy={cardTop + cardH1 * 0.42 + k * 58} r={17} fill="none" stroke="#D9DEEA" strokeWidth={3} opacity={0.8} />)}
           </g>

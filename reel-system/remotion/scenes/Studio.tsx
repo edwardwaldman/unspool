@@ -6,6 +6,8 @@ import { params } from "../lib/studio/common";
 import { StudioLaptop, LaptopLabel, ChipBadge } from "../lib/studio/laptops";
 import { PcWorld, PkgWorld, MacroWorld } from "../lib/studio/world";
 import { DeskWorld, LibraryWorld, HallwayWorld, TableWorld } from "../lib/studio/school";
+import { Stage3D, LaptopOnFloor, Cam } from "../lib/studio/three";
+import { BoardWorld3D, PkgWorld3D, RamWorld3D } from "../lib/studio/iso";
 
 // Studio: extremely realistic animated products on pure black (rules/visuals.md "Real products and real logos", owner
 // 2026-12-13: "extremely realistic animated not photos"). One scene type, several setups; every real thing is drawn and
@@ -35,7 +37,37 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const V = viewAt(shot, beats, f, style);
   const q = params(shot, beats, f);
   const t = f;
-  const world = (() => {
+  // 3D setups: the in-shot camera (cam:x,y,z beats) is the focus point on the plane and the zoom; tilt rx and orbit rz
+  // come from params (set:rx / set:rz beats) plus a slow continuous orbit (props.spin degrees per frame) and push-in.
+  const cam3 = (): Cam => {
+    const d = style.camera?.drift ?? 0;
+    const push = 1 + Math.min(P.pushMax ?? 0.12, (P.push ?? d) * Math.max(0, f));
+    const s = V.z / (1 + Math.min(style.camera?.driftMax ?? 0.05, d * Math.max(0, f))) * push, rx = q.rx ?? P.rx ?? 55;
+    // the near edge of the plane must stay in front of the eye (a point behind it blanks the whole frame in Chrome):
+    // perspective > the plane's reach toward the camera (setup extent `reach`, plane px from the focus) with margin
+    const persp = Math.max(P.persp ?? 2200, s * (P.reach ?? 700) * Math.sin((rx * Math.PI) / 180) * 1.25);
+    return { fx: V.x, fy: V.y, s, rx, rz: (q.rz ?? P.rz ?? 0) + (P.spin ?? 0) * f,
+      ry: (q.ry ?? P.ry ?? 0) + (P.yaw ?? 0) * f, cx: P.cx ?? 540, cy: P.cy ?? 900, persp };
+  };
+  const world3 = (() => {
+    switch (P.setup) {
+      case "race3d": {
+        const mode = P.mode || "race";
+        const go = actions(shot, beats, "go")[0]?.frame ?? P.start ?? 0;
+        const laps: any[] = P.laptops || [];
+        const winner = laps.find((l) => l.win);
+        const winAt = mode !== "race" || !winner ? 1e9 : go + (winner.finish ?? 60);
+        return { stage: <Stage3D cam={cam3()}>{laps.map((L, i) => <LaptopOnFloor key={i} L={L} mode={mode} f={f} t0={go} winAt={winAt} />)}</Stage3D>,
+          over: <>{laps.map((L, i) => L.chip && <ChipBadge key={`b${i}`} L={L} x={L.bx} y={P.badgeY ?? 560} toY={L.by ?? 700} f={f} />)}
+            {laps.map((L, i) => <LaptopLabel key={`l${i}`} L={L} mode={mode} x={L.bx} y={L.ly ?? 1250} f={f} />)}</> };
+      }
+      case "board3d": return { stage: <BoardWorld3D q={q} t={t} cam={cam3()} P={P} /> };
+      case "pkg3d": return { stage: <PkgWorld3D q={q} t={t} cam={cam3()} P={P} /> };
+      case "ram3d": return { stage: <RamWorld3D q={q} t={t} cam={cam3()} P={P} /> };
+      default: return null;
+    }
+  })();
+  const world = world3 ? null : (() => {
     switch (P.setup) {
       case "race": {
         const mode = P.mode || "race";
@@ -62,10 +94,11 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, overflow: "visible" }}>
       <Defs />
+      {world3 ? <>{world3.stage}{world3.over}</> : (
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "0 0",
         transform: `translate(540px, 960px) scale(${V.z}) translate(${-V.x}px, ${-V.y}px)` }}>
         {world}
-      </div>
+      </div>)}
       {/* the top safe zone (y < 250) stays black too: only captions live up there, and nothing bright sits behind them */}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 340,
         background: "linear-gradient(to bottom, #000 0px, #000 200px, rgba(0,0,0,0.85) 260px, rgba(0,0,0,0) 340px)" }} />
