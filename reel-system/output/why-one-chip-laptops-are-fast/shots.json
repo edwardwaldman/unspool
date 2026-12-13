@@ -468,7 +468,6 @@
      "word_index": 18,
      "word": "one,",
      "action": "show:0",
-     "sfx": "pop",
      "frame": 234,
      "time": 7.791
     },
@@ -492,6 +491,20 @@
      "action": "cam:406,1004,1.3",
      "frame": 234,
      "time": 7.791
+    },
+    {
+     "word_index": 20,
+     "word": "processor,",
+     "action": "cam:406,1000,1.42",
+     "frame": 253,
+     "time": 8.417
+    },
+    {
+     "word_index": 22,
+     "word": "thinker.",
+     "action": "set:cpu:0.55:8",
+     "frame": 282,
+     "time": 9.391
     },
     {
      "word_index": 23,
@@ -527,6 +540,13 @@
      "action": "cam:630,1130,1.3",
      "frame": 307,
      "time": 10.226
+    },
+    {
+     "word_index": 26,
+     "word": "card,",
+     "action": "set:gpu:1:8",
+     "frame": 334,
+     "time": 11.13
     },
     {
      "word_index": 31,
@@ -567,6 +587,20 @@
     {
      "word_index": 32,
      "word": "Three,",
+     "action": "set:gpu:0:8",
+     "frame": 392,
+     "time": 13.078
+    },
+    {
+     "word_index": 34,
+     "word": "RAM,",
+     "action": "set:ram:0.6:8",
+     "frame": 411,
+     "time": 13.704
+    },
+    {
+     "word_index": 32,
+     "word": "Three,",
      "action": "cam:600,930,1.3",
      "frame": 392,
      "time": 13.078
@@ -575,6 +609,13 @@
      "word_index": 37,
      "word": "library.",
      "action": "set:ram:1:8",
+     "frame": 440,
+     "time": 14.678
+    },
+    {
+     "word_index": 37,
+     "word": "library.",
+     "action": "cam:600,965,1.36",
      "frame": 440,
      "time": 14.678
     },
@@ -655,6 +696,13 @@
      "action": "cam:530,980,1.15",
      "frame": 573,
      "time": 19.096
+    },
+    {
+     "word_index": 52,
+     "word": "tops.",
+     "action": "cam:530,990,1.22",
+     "frame": 614,
+     "time": 20.452
     },
     {
      "word_index": 55,
@@ -905,7 +953,6 @@
      "word_index": 80,
      "word": "locker",
      "action": "show:0",
-     "sfx": "pop",
      "frame": 914,
      "time": 30.47
     },
@@ -987,7 +1034,6 @@
      "word_index": 85,
      "word": "turns",
      "action": "ui:1",
-     "sfx": "click",
      "frame": 980,
      "time": 32.661
     },
@@ -1124,7 +1170,6 @@
      "word_index": 93,
      "word": "back",
      "action": "show:0",
-     "sfx": "pop",
      "frame": 1120,
      "time": 37.348
     },
