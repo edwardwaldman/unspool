@@ -233,9 +233,9 @@
     "subject": {
      "main": {
       "art": "head-side",
-      "x": 560,
-      "y": 985,
-      "scale": 0.95
+      "x": 580,
+      "y": 1030,
+      "scale": 0.88
      },
      "w1": {
       "art": "head-side",
@@ -290,8 +290,8 @@
      "unit": "",
      "sub": "> yawned watching yawns",
      "count": false,
-     "x": 560,
-     "y": 505
+     "x": 600,
+     "y": 440
     }
    ],
    "beats": [
@@ -384,9 +384,9 @@
     "subject": {
      "ext": {
       "art": "head-side",
-      "x": 560,
-      "y": 985,
-      "scale": 0.95
+      "x": 580,
+      "y": 1030,
+      "scale": 0.88
      },
      "sec": {
       "art": "head-section",
@@ -772,9 +772,9 @@
     "subject": {
      "ext": {
       "art": "head-side",
-      "x": 560,
-      "y": 985,
-      "scale": 0.95
+      "x": 580,
+      "y": 1030,
+      "scale": 0.88
      }
     },
     "params": {
@@ -846,8 +846,8 @@
      "value": "6",
      "unit": "s",
      "sub": "> one yawn, on average",
-     "x": 560,
-     "y": 505
+     "x": 600,
+     "y": 440
     }
    ],
    "beats": [
@@ -1212,9 +1212,9 @@
     "subject": {
      "main": {
       "art": "head-side",
-      "x": 560,
-      "y": 985,
-      "scale": 0.95
+      "x": 580,
+      "y": 1030,
+      "scale": 0.88
      },
      "w1": {
       "art": "head-side",

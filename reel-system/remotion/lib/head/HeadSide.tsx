@@ -65,11 +65,10 @@ const Skin: React.FC<LayerProps> = ({ id, q }) => {
           <path d={smooth(cav)} fill="#2A0A0C" stroke="#5A1C18" strokeWidth={2} />
           <g clipPath={`url(#${id}-mc)`}>
             {/* upper teeth just inside the upper lip; lower teeth ride on the jaw; the tongue low in the mouth */}
-            <path d={smooth([[166, 568], [200, 570], [204, 584], [168, 582]])} fill="#F4EEE2" opacity={0.95} />
-            <path d={smooth(Ms([[166, 586], [200, 588], [204, 576], [168, 574]], jaw))} fill="#EDE5D6" opacity={0.9} />
-            <ellipse cx={0} cy={0} rx={40} ry={16} fill="#C4545A" transform={`translate(${M([196, 590], jaw).join(" ")}) rotate(${JAW_MAX * jaw})`} />
-            <ellipse cx={210} cy={580} rx={26} ry={40} fill="#12020400" />
-            <ellipse cx={214} cy={584} rx={18} ry={30} fill="#000" opacity={0.6} filter="url(#art-soft4)" />
+            <path d={smooth([[166, 568], [222, 572], [224, 584], [168, 584]])} fill="#F4EEE2" opacity={0.95} />
+            <path d={smooth(Ms([[170, 590], [214, 594], [216, 580], [172, 576]], jaw))} fill="#EDE5D6" opacity={0.9} />
+            <ellipse cx={0} cy={0} rx={40} ry={16} fill="#C4545A" transform={`translate(${M([206, 596], jaw).join(" ")}) rotate(${JAW_MAX * jaw})`} />
+            <ellipse cx={0} cy={0} rx={30} ry={46} fill="#000" opacity={0.6} filter="url(#art-soft8)" transform={`translate(${J([226, 600, 0.6], jaw).join(" ")})`} />
           </g>
         </g>
       )}

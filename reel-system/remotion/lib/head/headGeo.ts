@@ -16,7 +16,7 @@ export const TMJ: Pt = [432, 452];
 export const JAW_MAX = -24; // degrees at a full yawn (screen: counter-clockwise, the chin swings down)
 // the jaw joint also glides forward and down as the mouth opens wide (the condyle rides onto the bump in front of the
 // socket), which keeps the chin from swinging back into the throat
-export const GLIDE: Pt = [-34, 10];
+export const GLIDE: Pt = [-58, 4];
 
 export type WPt = [number, number, number]; // x, y, jaw weight
 
@@ -52,8 +52,8 @@ export const LIP_LOW = 25, LIP_UP = 26;
 
 // The mouth cavity seen from the side when the jaw opens: upper inner lip line (fixed), lower inner lip line (rides on
 // the jaw), back to the corner of the mouth (half weight: the corner stretches).
-export const MOUTH_UP: WPt[] = [[170, 572, 0], [186, 571, 0], [204, 574, 0], [214, 580, 0.35]];
-export const MOUTH_LOW: WPt[] = [[170, 577, 1], [186, 584, 1], [204, 586, 0.85], [214, 580, 0.35]];
+export const MOUTH_UP: WPt[] = [[170, 572, 0], [190, 570, 0], [214, 574, 0.05], [238, 586, 0.3]];
+export const MOUTH_LOW: WPt[] = [[170, 577, 1], [190, 586, 1], [214, 590, 0.8], [238, 586, 0.3]];
 
 // Points used by both views (label anchors, flow waypoints). Jaw points move with the jaw: use M() on them.
 export const P = {
