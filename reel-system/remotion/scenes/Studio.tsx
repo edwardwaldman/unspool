@@ -9,6 +9,7 @@ import { DeskWorld, LibraryWorld, HallwayWorld, TableWorld } from "../lib/studio
 import { Stage3D, LaptopOnFloor, Cam } from "../lib/studio/three";
 import { BoardWorld3D, PkgWorld3D, RamWorld3D } from "../lib/studio/iso";
 import { Journey } from "../lib/studio/journey";
+import { TouchJourney } from "../lib/studio/touch";
 import { useCurrentFrame } from "remotion";
 
 // Studio: extremely realistic animated products on pure black (rules/visuals.md "Real products and real logos", owner
@@ -66,6 +67,8 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       }
       // the continuous journey (round 10): one world, one camera on the reel's own clock, shared by every shot that uses it
       case "journey": return { stage: <Journey P={P} T={abs / 30} f={abs} style={style} /> };
+      // the touchscreen journey (how-touchscreens-work): the same one-camera idea in a phone's world (lib/studio/touch.tsx)
+      case "touch": return { stage: <TouchJourney P={P} T={abs / 30} f={abs} style={style} /> };
       case "board3d": return { stage: <BoardWorld3D q={q} t={t} cam={cam3()} P={P} /> };
       case "pkg3d": return { stage: <PkgWorld3D q={q} t={t} cam={cam3()} P={P} /> };
       case "ram3d": return { stage: <RamWorld3D q={q} t={t} cam={cam3()} P={P} /> };
