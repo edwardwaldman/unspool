@@ -306,12 +306,21 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
               {[...Array(Math.floor(ph / 26))].map((_, k) => <line key={k} x1={px} x2={px + pw} y1={py + 40 + k * 26} y2={py + 40 + k * 26} stroke="#9DB6D8" strokeWidth={1.2} />)}
               <line x1={px + 34} x2={px + 34} y1={py} y2={py + ph} stroke="#E08A8A" strokeWidth={1.4} />
               {notes.map((n, i) => <text key={i} x={px + 44} y={py + 62 + i * 52} fontFamily="Caveat, cursive" fontWeight={700} fontSize={26} fill="#24366B">{n}</text>)}
+              {/* o.sketch "server" (what-happens-to-a-new-server): a hand sketch of a server box, a brick firewall and
+                  a key, the open port circled */}
+              {o.sketch === "server" && <g transform={`translate(${px + 40} ${py + 236})`} stroke="#24366B" strokeWidth={1.6} fill="none">
+                <rect x={0} y={20} width={120} height={46} rx={4} /><line x1={8} y1={34} x2={60} y2={34} /><line x1={8} y1={44} x2={60} y2={44} />
+                {[0, 1, 2].map((k) => <rect key={k} x={72 + k * 15} y={42} width={11} height={11} />)}
+                {[0, 1, 2, 3].map((j) => [0, 1].map((i) => <rect key={`${i}-${j}`} x={150 + i * 24 + (j % 2) * 12} y={-6 + j * 22} width={24} height={22} />))}
+                <ellipse cx={78} cy={48} rx={16} ry={14} stroke="#B3362E" strokeWidth={2.2} />
+                <circle cx={22} cy={104} r={10} /><line x1={32} y1={104} x2={80} y2={104} /><line x1={70} y1={104} x2={70} y2={114} /><line x1={60} y1={104} x2={60} y2={112} />
+              </g>}
               {/* a small hand sketch: a grid of crossings with a finger's dip circled */}
-              <g transform={`translate(${px + 60} ${py + 230})`} stroke="#24366B" strokeWidth={1.6} fill="none">
+              {o.sketch !== "server" && <g transform={`translate(${px + 60} ${py + 230})`} stroke="#24366B" strokeWidth={1.6} fill="none">
                 {[0, 1, 2, 3, 4].map((k) => <line key={`h${k}`} x1={0} x2={170} y1={k * 30} y2={k * 30 + (k % 2) * 2} />)}
                 {[0, 1, 2, 3, 4, 5].map((k) => <line key={`v${k}`} y1={-6} y2={126} x1={k * 34} x2={k * 34 + 2} />)}
                 <ellipse cx={86} cy={60} rx={30} ry={24} stroke="#B3362E" strokeWidth={2.2} />
-              </g>
+              </g>}
             </g>
             {/* viewfinder corners and the shutter button */}
             {[[px - 14, py - 14, 1, 1], [px + pw + 14, py - 14, -1, 1], [px - 14, py + ph + 14, 1, -1], [px + pw + 14, py + ph + 14, -1, -1]].map(([x, y, dx, dy], k) =>
@@ -358,8 +367,24 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
                 <ellipse cx={fx} cy={fy + 6} rx={18} ry={22} fill="#F8DCD2" opacity={0.8 * play} />
               </g>;
             })()}
+            {/* reel.art "server" (what-happens-to-a-new-server): a small server behind a brick firewall; packets fly in
+                from the right and bounce off the wall, one gets through the open port */}
+            {r.art === "server" && (() => {
+              const sx = -w / 2 + 60, sy = cardTop + 200, wx = sx + 190;
+              return <g>
+                <rect x={sx} y={sy} width={150} height={70} rx={8} fill="#2B3038" stroke="#5A626E" strokeWidth={2} />
+                {[0, 1, 2, 3].map((k) => <rect key={k} x={sx + 14 + k * 30} y={sy + 40} width={20} height={18} rx={3} fill="#0B0D10" stroke={k === 0 ? "#C6F135" : "#59606B"} strokeWidth={2} />)}
+                <circle cx={sx + 132} cy={sy + 16} r={5} fill="#34D399" opacity={0.5 + 0.5 * Math.sin(t2 / 3)} />
+                {[...Array(6)].map((_, j) => [...Array(2)].map((__, i) => <rect key={`${i}-${j}`} x={wx + i * 30 + (j % 2) * 15} y={sy - 70 + j * 34} width={30} height={34} fill="#8A3B2E" stroke="#3A1A14" strokeWidth={2} opacity={0.9} />))}
+                {[0, 1, 2, 3, 4].map((k) => {
+                  const ph = ((t2 * 2.2 + k * 23) % 100) / 100, y = sy - 40 + k * 32;
+                  const x = wx + 220 - ph * 160;
+                  return <circle key={k} cx={Math.max(wx + 72, x)} cy={y} r={7} fill={x < wx + 80 ? "#F87171" : "#FFB238"} opacity={play} />;
+                })}
+              </g>;
+            })()}
             {/* a tiny chalk chart playing in the reel */}
-            {r.art !== "board" && r.art !== "touch" && <>
+            {r.art !== "board" && r.art !== "touch" && r.art !== "server" && <>
             <line x1={x0 + 10} y1={cardTop + 330} x2={x0 + w - 150} y2={cardTop + 330} stroke="#EEF0F2" strokeWidth={3} strokeLinecap="round" opacity={0.85} />
             {/* reel.bars [{label, value, h (px, max ~170), code: "high" | "low"}] (default: the study-reel chart) */}
             {(r.bars || [{ label: "TEST", value: "56%", h: 170, code: "high" }, { label: "REREAD", value: "42%", h: 128, code: "low" }]).map((bb: any, k: number) => {
@@ -371,7 +396,7 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
               </g>;
             })}
             </>}
-            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={r.art === "board" || r.art === "touch" || play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
+            <text x={x0} y={cardTop + cardH1 - 44} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={22} fill="#FFFFFF" opacity={r.art === "board" || r.art === "touch" || r.art === "server" || play > 0.3 ? 1 : 0}>{r.caption || "Testing beats rereading"}</text>
             {/* the action rail on the right, from about 40% down, caption bottom-left */}
             {[0, 1, 2].map((k) => <circle key={k} cx={w / 2 - 58} cy={cardTop + cardH1 * 0.42 + k * 58} r={17} fill="none" stroke="#D9DEEA" strokeWidth={3} opacity={0.8} />)}
           </g>
