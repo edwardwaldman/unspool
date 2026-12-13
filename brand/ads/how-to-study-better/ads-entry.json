@@ -1,0 +1,34 @@
+{
+ "id": "how-to-study-better",
+ "file": "brand/social/unspool-ad-how-to-study-better.mp4",
+ "family": "how-to-study-better",
+ "title": "Highlighting Is Rated Low. Here’s What Actually Works",
+ "duration_s": 28.47,
+ "size": "1080x1920",
+ "caption_short_form": "highlighting and rereading were rated LOW in a review of 10 study techniques 📚 testing yourself + spacing it out won (Dunlosky et al. 2013). Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+ "caption_instagram": "highlighting and rereading were rated LOW in a review of 10 study techniques 📚 testing yourself + spacing it out won (Dunlosky et al. 2013). Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+ "eligible": true,
+ "format": "trend-explainer",
+ "format_why": "reel-system explainer (reel-system/output/how-to-study-better): painted desk cold open with a sticky note citing Dunlosky et al. 2013, then sketch explain mode (rated chart, 56% vs 42% one-week recall, spacing curve, 5-min vs 1-week twist), Spool mascot, held CTA phone shot notes → reel → quiz",
+ "series": null,
+ "voice": "narrated",
+ "voice_engine": "elevenlabs",
+ "voice_engine_why": "one ElevenLabs take, Teke (eleven_v4), via reel-system voice stage",
+ "says_snap_line": false,
+ "says_snap_line_note": "says \"Unspool turns your notes into reels, then quizzes\" but not \"take a picture of your notes\"",
+ "owner_approved_as_is": {
+  "quote": "Post the highlighting reel at one point bc now instagram trusts with 1k starting views instead of 200",
+  "at": "2026-12-13"
+ },
+ "topic_tags": [
+  "studytok",
+  "learnontiktok",
+  "highschool",
+  "studytips"
+ ],
+ "topic_tags_why": "study-technique explainer: #learnontiktok + #highschool always, #studytok niche, #studytips topic",
+ "music": "original bed generated in code (reel-system/pipeline/stages/synth.mjs)",
+ "ai_generated": true,
+ "ai_generated_why": "realistic AI voiceover (ElevenLabs) and code-made animation; carries the AI label",
+ "family_why": "its own family, so the no-reposts check does not treat it as a repost"
+}
