@@ -120,6 +120,7 @@
     "per_day_why": "owner 2026-12-10 7:20 pm ET: \"Post that as one of the next reels also turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\": one an hour 07:00-23:00 ET plus 01:00, 03:00, 05:00 overnight (20 a day), as on the morning of 2026-12-10",
     "only": {
      "formats": [
+      "story-series",
       "timing-challenge"
      ],
      "why": "owner 2026-12-09: \"Only do stories on insta from now on\" (story-series 2.13x avg on Instagram vs 0.22x-0.81x for every other format)",
@@ -173,7 +174,8 @@
       "locker-slam"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
-     "formats_was": "story-series"
+     "formats_was": "story-series",
+     "why_2026_12_13": "owner 2026-12-12 21:4x ET: \"Also switch to more stories rather than timing\" (stories back on Instagram; timing challenges only as filler)"
     },
     "min_gap_minutes": 22,
     "volume_why": "owner 2026-12-10 2:38 pm ET: \"Only make videos on extra parts on already successful stories look at what's successful and post once every 2 hrs\". One every 2 hours on the odd hours ET (12 a day). Earlier the same day: one an hour; 2026-12-09: 3 an hour.",
@@ -338,6 +340,86 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "rage-prom-queen-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "CmpKXMz4UPeA2ywgnNoh"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-science-fair-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "AKOsENaPN6hMp6aEms0y"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-fake-screenshot-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "ZBuljf1ASxaMD322otl3"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-cheer-tryouts-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "Wa5HYeoUnYSFtenQyFCc"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-chess-cheat-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "dW7eLwn8bu4QBmViE4KR"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-stolen-painting-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "1OWJHYHJfDxtAqM5KnYO"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-college-fund-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "cP3TQsmHJ5p0BL5aqdEY"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
+    "ad": "rage-dance-solo-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {
+     "instagram": "ImoRkpDgbeshoraigOCz"
+    },
+    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
+   },
+   {
     "ad": "cap-flip",
     "platforms": [
      "instagram"
@@ -488,85 +570,14 @@
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
    {
-    "ad": "rage-prom-queen-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
-   },
-   {
-    "ad": "rage-science-fair-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
-   },
-   {
     "ad": "rage-lab-report",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
-   },
-   {
-    "ad": "rage-fake-screenshot-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
-   },
-   {
-    "ad": "rage-cheer-tryouts-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
-   },
-   {
-    "ad": "rage-chess-cheat-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
-   },
-   {
-    "ad": "rage-stolen-painting-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
-   },
-   {
-    "ad": "rage-college-fund-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
-   },
-   {
-    "ad": "rage-dance-solo-part-3",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now (cancelled before posting)"
+    "done": {
+     "instagram": "XlIBRKesk8KD7iE6VNwP"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "pen-click",
@@ -1223,162 +1234,180 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "TgEKbtR4d6BKwGpeOoht"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-thanksgiving-essay",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "VxkTaoJML7buctcP69tn"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-wedding-speech",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "2GOnN1TxNc68Oa3huBUa"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-ai-essay",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "LkIuTjNZQrOEY64NV7Wr"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-anniversary-gift",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "z4CARezGyELVCuq983NC"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-babysitting-money",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "Uphh46CwrUZHqAenD0B2"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-battle-of-bands",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "T7MQnYEY7isvfqAzFBIK"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-beach-house",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "S1jtabicOp5AJoakRo2M"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-food-fight",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "V2Yv1ZQ3HlsZCcg0ujAQ"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-gaming-account",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "HBqTSzRtXG2ZqFAKSJoI"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-grandpa-watch",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "vIXMwYzkpvG9B5CI48Lm"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-hidden-letter",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "M7LAVZGJPP2JYH0FAsPC"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-mock-trial",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "PBQPsXm5N5rcSi7Vj50g"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-new-girl-rumor",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "RhTFEMzHPGr7l13xLwMp"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-paris-trip",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "6jolhD4pJE42qxOucxdo"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-parking-spot",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "E00l3n2GnApc99x4QPyP"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-red-card",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "4wFbukakQ0W7GkkZCVBC"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-secret-crush",
     "platforms": [
      "instagram"
     ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "done": {
+     "instagram": "pNOLndmCHrGrg60VPAnp"
+    },
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-sick-note",
@@ -1386,8 +1415,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-spelling-bee",
@@ -1395,8 +1423,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-tip-jar",
@@ -1404,8 +1431,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-tutor-lie",
@@ -1423,8 +1449,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-viral-trip",
@@ -1432,8 +1457,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-yearbook",
@@ -1441,8 +1465,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-copied-resume",
@@ -1450,8 +1473,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-relay-start",
@@ -1459,8 +1481,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-robotics",
@@ -1468,8 +1489,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-birthday-party",
@@ -1477,8 +1497,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-borrowed-dress",
@@ -1486,8 +1505,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-bought-captain",
@@ -1495,8 +1513,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-broken-trophy",
@@ -1504,8 +1521,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-chores-allowance",
@@ -1513,8 +1529,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-class-hamster",
@@ -1522,8 +1537,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-dented-car",
@@ -1531,8 +1545,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-diner-bill",
@@ -1540,8 +1553,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-dog-reward",
@@ -1549,8 +1561,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-election-posters",
@@ -1558,8 +1569,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-game-night",
@@ -1567,8 +1577,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-garage-sale",
@@ -1586,8 +1595,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-gym-uniform",
@@ -1595,8 +1603,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-hall-pass",
@@ -1604,8 +1611,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-homecoming-ask",
@@ -1613,8 +1619,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-lemonade-copycat",
@@ -1622,8 +1627,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-lunch-thief",
@@ -1631,8 +1635,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-phone-confiscated",
@@ -1640,8 +1643,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-practice-video",
@@ -1649,8 +1651,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-pumpkin-fair",
@@ -1658,8 +1659,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-recipe-contest",
@@ -1667,8 +1667,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-retake-favorite",
@@ -1676,8 +1675,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-short-paycheck",
@@ -1685,8 +1683,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-stage-lights",
@@ -1694,8 +1691,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-study-room",
@@ -1703,8 +1699,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-trip-money",
@@ -1712,8 +1707,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-dance-dj",
@@ -1721,8 +1715,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-lost-earbuds",
@@ -1730,8 +1723,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
     "ad": "rage-stolen-bike",
@@ -1739,8 +1731,7 @@
      "instagram"
     ],
     "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
-    "hold_instagram": "owner 2026-12-11: stories dropped for now"
+    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    }
   ],
   "no_repeats": {
@@ -29125,6 +29116,1059 @@
    "social_id": "7718572094677650702",
    "url": "https://www.tiktok.com/@unspoolccads/video/7718572094677650702",
    "checkpoints": {}
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "instagram",
+   "slot": "22:07",
+   "scheduled_for": "2026-12-13T03:07:00Z",
+   "video": "rage-prom-queen-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d595888c3346780f1db1596504ffa1ce62fc4d29/brand/social/unspool-ad-rage-prom-queen-part-3.mp4",
+   "caption": "part 3: you did BOTH... and Brielle got your post taken down 😤 her mom runs the school board, you got detention for \"lying\", you scored the only 100, and she STILL gets the prom vote AND Student of the Year. A: find the real ballots · B: expose her at Student of the Year. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #prom #friendship #school #storytime",
+   "title": null,
+   "tags": [
+    "prom",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-prom-queen",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "CmpKXMz4UPeA2ywgnNoh",
+   "created_at": "2026-12-13T02:41:23.623Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "instagram",
+   "slot": "23:07",
+   "scheduled_for": "2026-12-13T04:07:00Z",
+   "video": "rage-science-fair-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/46fa57b00a5fff16bf503836cb06540af298b5d4/brand/social/unspool-ad-rage-science-fair-part-3.mp4",
+   "caption": "part 3: you did BOTH... the judge said your photos \"can be faked\" 😤 then your best friend Maya said YOU copied HIM. you quit, got detention, scored a 100 vs his 58... and the teacher STILL sends Tyler to state. A: crash state with your photos · B: make Maya tell the truth. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #science fair #chemistry #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "science fair",
+    "chemistry",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-science-fair",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "AKOsENaPN6hMp6aEms0y",
+   "created_at": "2026-12-13T02:41:24.911Z"
+  },
+  {
+   "plan_date": "2026-12-12",
+   "platform": "instagram",
+   "slot": "23:33",
+   "scheduled_for": "2026-12-13T04:33:00Z",
+   "video": "rage-fake-screenshot-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/aad1d5a3fb96f27a2381ca4c1ec59f09c99411a9/brand/social/unspool-ad-rage-fake-screenshot-part-3.mp4",
+   "caption": "part 3: you told Ms. Ruiz everything... and your BEST FRIEND Bri lied to her face 😤 you're off the trip, Bri got your seat, and now Kayla's trip captain. A: show everyone Bri's real texts · B: get Kayla kicked off the trip. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #group chat #school #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "group chat",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:33"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-fake-screenshot",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "ZBuljf1ASxaMD322otl3",
+   "created_at": "2026-12-13T02:41:26.202Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "15:07",
+   "scheduled_for": "2026-12-13T20:07:00Z",
+   "video": "rage-cheer-tryouts-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b66ee675de1a953f8457e4a5e0d6f07711f4ed58/brand/social/unspool-ad-rage-cheer-tryouts-part-3.mp4",
+   "caption": "part 3: you took the page to the principal... and your BEST FRIEND Jada lied for Skyler 😤 you got suspended, Jada got your spot, and now you're the bottom of the pyramid. A: show the squad Jada's real texts · B: get Skyler kicked off regionals. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #cheer #sports #school #storytime",
+   "title": null,
+   "tags": [
+    "cheer",
+    "sports",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-cheer-tryouts",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Wa5HYeoUnYSFtenQyFCc",
+   "created_at": "2026-12-13T02:41:38.662Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-13T20:30:00Z",
+   "video": "rage-chess-cheat-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d230e732546678dd005e143fa0ac795d3bd38b51/brand/social/unspool-ad-rage-chess-cheat-part-3.mp4",
+   "caption": "part 3: you sent the stream... your OWN coach deleted it and said you choked 😤 you got banned, Viktor got your seat, and when you proved it, he STILL kept his title. A: get his cousin's phone records · B: beat him at nationals, live on stage. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #chess #competition #school #storytime",
+   "title": null,
+   "tags": [
+    "chess",
+    "competition",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-chess-cheat",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "dW7eLwn8bu4QBmViE4KR",
+   "created_at": "2026-12-13T02:41:39.845Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "16:07",
+   "scheduled_for": "2026-12-13T21:07:00Z",
+   "video": "rage-stolen-painting-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/642c3eeff4cc4fcf0bcaa7b23f4d9a0fcf4b5cf5/brand/social/unspool-ad-rage-stolen-painting-part-3.mp4",
+   "caption": "part 3: you did BOTH... your own mom took his side, the whole hall booed YOU 😤 then the head judge was NOAH'S DAD. A: post your time-lapse on Rhodes' page · B: expose his dad in front of the whole school. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #relationships #art #school #storytime",
+   "title": null,
+   "tags": [
+    "relationships",
+    "art",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-stolen-painting",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "1OWJHYHJfDxtAqM5KnYO",
+   "created_at": "2026-12-13T02:41:40.958Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "16:33",
+   "scheduled_for": "2026-12-13T21:33:00Z",
+   "video": "rage-college-fund-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/39ccf5458fa0915ede9eacdf52f1b18c2876eafb/brand/social/unspool-ad-rage-college-fund-part-3.mp4",
+   "caption": "part 3: you moved in with Grandma... so Dad told your scholarship you RAN AWAY 😤 you won it back, then Dad showed up with a LAWYER for Grandma's check and Mom signed. A: report Dad to the bank · B: expose Max at Christmas dinner. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #college #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "college",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:33"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-college-fund",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "cP3TQsmHJ5p0BL5aqdEY",
+   "created_at": "2026-12-13T02:41:42.079Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "17:07",
+   "scheduled_for": "2026-12-13T22:07:00Z",
+   "video": "rage-dance-solo-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/72f72ebb357cc7074394dd1291da1c606540a9de/brand/social/unspool-ad-rage-dance-solo-part-3.mp4",
+   "caption": "part 3: you posted your video AND challenged Maddie... her mom got it taken down and Coach called it BULLYING 😡 you won the dance-off, she faked a doctor's note and you're her understudy. A: prove the note is fake · B: send your video to the judges. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #dance #team #friendship #storytime",
+   "title": null,
+   "tags": [
+    "dance",
+    "team",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-dance-solo",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "ImoRkpDgbeshoraigOCz",
+   "created_at": "2026-12-13T02:41:43.677Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "17:36",
+   "scheduled_for": "2026-12-13T22:36:00Z",
+   "video": "rage-lab-report",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ecfe5a03ee595e98ffa84a2f4654b4a9facbb6d1/brand/social/unspool-ad-rage-lab-report.mp4",
+   "caption": "my best friend copied my lab report word for word... then told the teacher I copied HIM 😡 A: Show Mr. Dorsey your dated drafts · B: Make Marcus explain his report to the class. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #chemistry #best friend #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "chemistry",
+    "best friend",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-lab-report",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "XlIBRKesk8KD7iE6VNwP",
+   "created_at": "2026-12-13T02:41:44.660Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "17:58",
+   "scheduled_for": "2026-12-13T22:58:00Z",
+   "video": "rage-stepsister-room",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/72be2ee30b0ac1f170eb5756f4aff81b17f2b619/brand/social/unspool-ad-rage-stepsister-room.mp4",
+   "caption": "you came home from camp and your parents gave YOUR room to your new stepsister 😡 your stuff is in the garage. A: Take your room back tonight · B: Move in with Dad. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #stepfamily #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "stepfamily",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:58"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-stepsister-room",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "TgEKbtR4d6BKwGpeOoht",
+   "created_at": "2026-12-13T02:41:46.035Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "18:36",
+   "scheduled_for": "2026-12-13T23:36:00Z",
+   "video": "rage-thanksgiving-essay",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b1034c12ceff5e34cf9ab1e5b53fcbf0c2e98bd8/brand/social/unspool-ad-rage-thanksgiving-essay.mp4",
+   "caption": "your aunt bragged your cousin got into Harvard... with YOUR college essay 😡 at Thanksgiving dinner. A: Read your email out loud at the table · B: Report it to Harvard. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #college #thanksgiving #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "college",
+    "thanksgiving",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-thanksgiving-essay",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "VxkTaoJML7buctcP69tn",
+   "created_at": "2026-12-13T02:41:47.198Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "19:07",
+   "scheduled_for": "2026-12-14T00:07:00Z",
+   "video": "rage-wedding-speech",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/945fb7fcd69340b18ac97a13bbee96cf40450321/brand/social/unspool-ad-rage-wedding-speech.mp4",
+   "caption": "my cousin read MY maid of honor speech word for word... then said I copied HER 😡 A: Say it anyway, word for word · B: Show everyone my notes history. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #wedding #cousins #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "wedding",
+    "cousins",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-wedding-speech",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "2GOnN1TxNc68Oa3huBUa",
+   "created_at": "2026-12-13T02:41:48.221Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "19:32",
+   "scheduled_for": "2026-12-14T00:32:00Z",
+   "video": "rage-ai-essay",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/204a3d4bc171607055cfdcdcf62be46c0f48f32b/brand/social/unspool-ad-rage-ai-essay.mp4",
+   "caption": "my teacher gave me a ZERO for 'using AI' on an essay I wrote myself... and the kid who DID use it got an A+ 😡 A: Rewrite it better in front of him · B: Show him Kyle's chat history. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #essays #teachers #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "essays",
+    "teachers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:32"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-ai-essay",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "LkIuTjNZQrOEY64NV7Wr",
+   "created_at": "2026-12-13T02:41:49.248Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "20:08",
+   "scheduled_for": "2026-12-14T01:08:00Z",
+   "video": "rage-anniversary-gift",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ed1b68809b1f1da336bbf636e15fa8bb598271ff/brand/social/unspool-ad-rage-anniversary-gift.mp4",
+   "caption": "I spent 3 months making my parents' anniversary photo book... my sister signed ONLY her name 😡 and they cried. A: Show Mom the drafts on my laptop · B: Let it go for their anniversary. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #gifts #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "gifts",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:08"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-anniversary-gift",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "z4CARezGyELVCuq983NC",
+   "created_at": "2026-12-13T02:41:50.476Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "20:35",
+   "scheduled_for": "2026-12-14T01:35:00Z",
+   "video": "rage-babysitting-money",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/00ee4da5e9ef3aa2513ab05211cb9252d669f32c/brand/social/unspool-ad-rage-babysitting-money.mp4",
+   "caption": "Rosa babysat the neighbors' twins for 10 Saturdays... and they paid her SISTER 😡 her sister kept it. A: Tell Mrs. Miller the truth · B: Make Gabi split the money. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #jobs #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "jobs",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:35"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-babysitting-money",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Uphh46CwrUZHqAenD0B2",
+   "created_at": "2026-12-13T02:41:51.613Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "21:08",
+   "scheduled_for": "2026-12-14T02:08:00Z",
+   "video": "rage-battle-of-bands",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7765acd40e857e00488e1d7edc394fb224610c68/brand/social/unspool-ad-rage-battle-of-bands.mp4",
+   "caption": "my band kicked me out the night before Battle of the Bands... then played MY song and won 😡 A: Post my old voice memo of it · B: Ask a lawyer about the song. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #music #bands #friendship #storytime",
+   "title": null,
+   "tags": [
+    "music",
+    "bands",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:08"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-battle-of-bands",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "T7MQnYEY7isvfqAzFBIK",
+   "created_at": "2026-12-13T02:41:52.936Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "21:32",
+   "scheduled_for": "2026-12-14T02:32:00Z",
+   "video": "rage-beach-house",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4d0d38824b34c4fc7e41a123d35407d42aced555/brand/social/unspool-ad-rage-beach-house.mp4",
+   "caption": "my friends planned spring break at MY family's beach house... and didn't invite me 😡 they asked my mom for the keys. A: Tell Mom and take the keys back · B: Show up at the beach house. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #group chat #spring break #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "group chat",
+    "spring break",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:32"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-beach-house",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "S1jtabicOp5AJoakRo2M",
+   "created_at": "2026-12-13T02:41:54.167Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "22:07",
+   "scheduled_for": "2026-12-14T03:07:00Z",
+   "video": "rage-food-fight",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/973fe703ea776dfdcd5e92727070c12e4bb75274/brand/social/unspool-ad-rage-food-fight.mp4",
+   "caption": "Ryan started the food fight and shoved his tray into Dev's hands... Dev got banned from the class trip 😡 A: Show the principal Ryan's video · B: Let it go and forget the trip. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #cafeteria #unfair #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "cafeteria",
+    "unfair",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-food-fight",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "V2Yv1ZQ3HlsZCcg0ujAQ",
+   "created_at": "2026-12-13T02:41:55.098Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "22:35",
+   "scheduled_for": "2026-12-14T03:35:00Z",
+   "video": "rage-gaming-account",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/000082669cfdce47301465eb3ae4b972c8151bfc/brand/social/unspool-ad-rage-gaming-account.mp4",
+   "caption": "your little brother SOLD your gaming account you built for 4 years... and your parents said share 😡 A: Make Leo pay back every dollar · B: Lock your door forever. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #gaming #siblings #family #storytime",
+   "title": null,
+   "tags": [
+    "gaming",
+    "siblings",
+    "family",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:35"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-gaming-account",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "HBqTSzRtXG2ZqFAKSJoI",
+   "created_at": "2026-12-13T02:41:56.134Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "23:07",
+   "scheduled_for": "2026-12-14T04:07:00Z",
+   "video": "rage-grandpa-watch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/cf5f7507e10a7d4148c15c0b49aba6b5d45315d9/brand/social/unspool-ad-rage-grandpa-watch.mp4",
+   "caption": "Grandpa promised YOU his watch... your cousin got it and sold it online two days later 😡 A: Show Grandpa the listing · B: Buy it back and say nothing. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #cousins #grandparents #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "cousins",
+    "grandparents",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-grandpa-watch",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "vIXMwYzkpvG9B5CI48Lm",
+   "created_at": "2026-12-13T02:41:57.212Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "23:33",
+   "scheduled_for": "2026-12-14T04:33:00Z",
+   "video": "rage-hidden-letter",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d81ae60a45b3f6ba466c2dcd97bd3bf8648ede38/brand/social/unspool-ad-rage-hidden-letter.mp4",
+   "caption": "your best friend HID your scholarship letter until the deadline passed... then she got the scholarship 😡 A: Call the foundation and tell them · B: Show the letter to everyone. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #college #scholarships #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "college",
+    "scholarships",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:33"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-hidden-letter",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "M7LAVZGJPP2JYH0FAsPC",
+   "created_at": "2026-12-13T02:41:58.309Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "00:10",
+   "scheduled_for": "2026-12-13T05:10:00Z",
+   "video": "rage-mock-trial",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/5ba03a9b4d55d1ffdf9d761539d2f0578b279e95/brand/social/unspool-ad-rage-mock-trial.mp4",
+   "caption": "your partner read YOUR closing argument word for word... and won best attorney 😡 plus a scholarship. A: Show the judges your drafts · B: Object right now, in front of everyone. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #mock trial #debate #school #storytime",
+   "title": null,
+   "tags": [
+    "mock trial",
+    "debate",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "00:10"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-mock-trial",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "PBQPsXm5N5rcSi7Vj50g",
+   "created_at": "2026-12-13T02:41:59.356Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "00:33",
+   "scheduled_for": "2026-12-13T05:33:00Z",
+   "video": "rage-new-girl-rumor",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/19f1968a05ca2cd209a83754057267a9a953e85a/brand/social/unspool-ad-rage-new-girl-rumor.mp4",
+   "caption": "Imani's been here 3 days and Brooke told the whole school she got EXPELLED 😡 even the teacher believed it. A: Confront Brooke in front of everyone · B: Show Mr. Grant the group chat. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #new school #rumors #friendship #storytime",
+   "title": null,
+   "tags": [
+    "new school",
+    "rumors",
+    "friendship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "00:33"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-new-girl-rumor",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "RhTFEMzHPGr7l13xLwMp",
+   "created_at": "2026-12-13T02:42:00.489Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "01:07",
+   "scheduled_for": "2026-12-13T06:07:00Z",
+   "video": "rage-paris-trip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f2d3f543c04da526b05332da577d44bb0843aca2/brand/social/unspool-ad-rage-paris-trip.mp4",
+   "caption": "Elena paid for the Paris trip herself... and the teacher gave her seat to HER NIECE 😡 A: Go to the principal with her receipts · B: Post the receipts online. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school trips #teachers #unfair #storytime",
+   "title": null,
+   "tags": [
+    "school trips",
+    "teachers",
+    "unfair",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "01:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-paris-trip",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "6jolhD4pJE42qxOucxdo",
+   "created_at": "2026-12-13T02:42:01.477Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "01:37",
+   "scheduled_for": "2026-12-13T06:37:00Z",
+   "video": "rage-parking-spot",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/91e29b226caf264935e163fcf6ad602cf5def1ba/brand/social/unspool-ad-rage-parking-spot.mp4",
+   "caption": "someone painted the principal's parking spot... he blamed Hana and REFUSED to check the camera 😡 A: Get the camera footage herself · B: Have her parents go to the school board. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #principals #unfair #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "principals",
+    "unfair",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "01:37"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-parking-spot",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "E00l3n2GnApc99x4QPyP",
+   "created_at": "2026-12-13T02:42:02.645Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "02:02",
+   "scheduled_for": "2026-12-13T07:02:00Z",
+   "video": "rage-red-card",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b49dc8901701e946a384852d925e4038a43cd8fb/brand/social/unspool-ad-rage-red-card.mp4",
+   "caption": "the ref's daughter was on the other team... and I got a red card for NOTHING 😡 we lost the final. A: Report him to the league · B: Show everyone the replay. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #soccer #sports #referees #storytime",
+   "title": null,
+   "tags": [
+    "soccer",
+    "sports",
+    "referees",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "02:02"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-red-card",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "4wFbukakQ0W7GkkZCVBC",
+   "created_at": "2026-12-13T02:42:03.620Z"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "02:38",
+   "scheduled_for": "2026-12-13T07:38:00Z",
+   "video": "rage-secret-crush",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9b1f06262a9145f016c04c7eb98c3b8b0b8b4372/brand/social/unspool-ad-rage-secret-crush.mp4",
+   "caption": "I told my best friend ONE secret... she announced it at the party, then said I made it up 😡 A: Show everyone her texts · B: Never speak to her again. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #parties #secrets #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "parties",
+    "secrets",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "02:38"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)",
+   "format": "story-series",
+   "series": "rage-secret-crush",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "pNOLndmCHrGrg60VPAnp",
+   "created_at": "2026-12-13T02:42:05.685Z"
   }
  ],
  "comments": {
@@ -29819,14 +30863,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T11:37:58.147Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-10T11:38:00.042Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-10T11:52:55.578Z",
    "command": "cancel"
@@ -30618,6 +31654,14 @@
   {
    "at": "2026-12-13T01:37:43.980Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-13T02:41:21.261Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-13T02:41:34.950Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -33677,6 +34721,11 @@
    "kind": "post",
    "decision": "added 3 post(s) found on Ayrshare but missing from the log: facebook 2026-12-12 22:30 pen-click; youtube 2026-12-12 19:30 pen-click; tiktok 2026-12-12 19:00 pen-click",
    "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
+  },
+  {
+   "at": "2026-12-13T02:41:15.826Z",
+   "by": "owner",
+   "what": "Instagram: switch to more stories rather than timing; released hold_instagram on 65 queued stories, part 3s first"
   }
  ],
  "breakouts": [
