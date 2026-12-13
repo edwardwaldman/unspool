@@ -189,7 +189,6 @@
      "y": 1060,
      "scale": 0.86
     },
-    "startExploded": true,
     "parts": [
      {
       "layer": "shadow",
@@ -310,7 +309,6 @@
      "y": 1060,
      "scale": 0.86
     },
-    "startExploded": true,
     "parts": [
      {
       "layer": "shadow",
@@ -740,7 +738,6 @@
      "y": 1060,
      "scale": 0.86
     },
-    "startExploded": true,
     "parts": [
      {
       "layer": "shadow",

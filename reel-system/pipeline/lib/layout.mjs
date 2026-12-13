@@ -75,22 +75,23 @@ export function shotBoxes(shot, style) {
     const show = beatFrame(shot, "show", k) ?? -1e9, hide = beatFrame(shot, "hide", k) ?? 1e9;
     for (const w of during(show, hide)) {
       const M = (x, y) => mapPt(w.v, x, y);
+      const MO = (x, y) => (o.fixed ? [x, y] : M(x, y)); // fixed: screen-space position (remotion/lib/Overlays.tsx)
       const tag = tag0 + vtag(w);
       if (o.type === "pill") {
         const { w: pw, h } = pillSize(style, o.text || "", o.index);
-        const [x, y] = M(o.x, o.y);
+        const [x, y] = MO(o.x, o.y);
         const want = { x: x - pw / 2, y: y - h / 2 };
         const b = clampBox(style, want.x, want.y, pw, h);
         out.push({ tag, box: { ...b, w: pw, h }, moved: Math.hypot(b.x - want.x, b.y - want.y) });
         if (o.anchor) { const [ax, ay] = M(o.anchor[0], o.anchor[1]); out.push({ tag: `${tag} anchor`, box: { x: ax - 10, y: ay - 10, w: 20, h: 20 }, moved: 0 }); }
       } else if (o.type === "spec") {
         const { w: sw, h } = specSize(style, o);
-        const [x, y] = M(o.x ?? 120, o.y ?? 600);
+        const [x, y] = MO(o.x ?? 120, o.y ?? 600);
         const b = clampBox(style, x, y, sw, h);
         out.push({ tag, box: { ...b, w: sw, h }, moved: Math.hypot(b.x - x, b.y - y) });
       } else if (o.type === "verdict") {
         const S = o.size || style.verdict.size;
-        const [x, y] = M(o.x, o.y);
+        const [x, y] = MO(o.x, o.y);
         const b = clampBox(style, x - S / 2, y - S / 2, S, S);
         out.push({ tag, box: { ...b, w: S, h: S }, moved: Math.hypot(b.x - (x - S / 2), b.y - (y - S / 2)) });
       } else if (o.type === "rings") {
@@ -104,7 +105,7 @@ export function shotBoxes(shot, style) {
         }
       } else if (o.type === "glyph") {
         const S = o.size ?? 110;
-        const [x, y] = M(o.x, o.y);
+        const [x, y] = MO(o.x, o.y);
         const b = clampBox(style, x - S / 2, y - S / 2, S, S + (o.text ? 40 : 0));
         out.push({ tag, box: { ...b, w: S, h: S + (o.text ? 40 : 0) }, moved: Math.hypot(b.x - (x - S / 2), b.y - (y - S / 2)) });
       }

@@ -266,7 +266,9 @@ export const Glyph: React.FC<{ f: number; at: number; o: any; style: any; hideAt
 // Shot-level overlays: shot.overlays = [{type: "pill"|"spec"|"verdict"|"rings"|"flow"|"glyph", ...}]. Beat actions
 // `show:<k>` and `hide:<k>` reveal / remove overlay k; an overlay with no show beat is there from the shot start.
 // Coordinates are in the shot's world: they go through the in-shot camera (`cam` beats, lib/view.ts) and are then
-// clamped in screen space, so sizes stay the same while the view moves.
+// clamped in screen space, so sizes stay the same while the view moves. A pill, spec, verdict or glyph with
+// `fixed: true` keeps its x, y in screen space instead (a callout that must stay clear of the captions while the camera
+// pushes in); a pill's anchor still goes through the view.
 export const Overlays: React.FC<{ shot: any; f: number; beats: number[]; style: any }> = ({ shot, f, beats, style }) => {
   const list: any[] = shot.overlays || [];
   if (!list.length) return null;
@@ -278,15 +280,18 @@ export const Overlays: React.FC<{ shot: any; f: number; beats: number[]; style: 
       {list.map((o, k) => {
         const at = shows.find((s) => s.arg === String(k))?.frame ?? 0;
         const hideAt = hides.find((s) => s.arg === String(k))?.frame ?? 1e9;
+        // `fixed: true`: the overlay's own position is in screen space (it stays put while cam beats move the view);
+        // its anchor still follows the world, so the leader keeps pointing at the part
+        const MO = (x: number, y: number): [number, number] => (o.fixed ? [x, y] : M(x, y));
         if (o.type === "pill") {
-          const [x, y] = M(o.x, o.y);
+          const [x, y] = MO(o.x, o.y);
           return <Pill key={k} f={f} at={at} x={x} y={y} text={o.text} index={o.index} anchor={o.anchor ? M(o.anchor[0], o.anchor[1]) : null} style={style} hideAt={hideAt} color={o.color} />;
         }
-        if (o.type === "spec") { const [x, y] = M(o.x ?? 120, o.y ?? 600); return <Spec key={k} f={f} at={at} o={{ ...o, x, y }} style={style} hideAt={hideAt} />; }
-        if (o.type === "verdict") { const [x, y] = M(o.x, o.y); return <Verdict key={k} f={f} at={at} kind={o.kind === "check" ? "check" : "cross"} x={x} y={y} size={o.size} style={style} hideAt={hideAt} />; }
+        if (o.type === "spec") { const [x, y] = MO(o.x ?? 120, o.y ?? 600); return <Spec key={k} f={f} at={at} o={{ ...o, x, y }} style={style} hideAt={hideAt} />; }
+        if (o.type === "verdict") { const [x, y] = MO(o.x, o.y); return <Verdict key={k} f={f} at={at} kind={o.kind === "check" ? "check" : "cross"} x={x} y={y} size={o.size} style={style} hideAt={hideAt} />; }
         if (o.type === "rings") return <Rings key={k} f={f} at={at} points={(o.points || []).map((p: number[]) => M(p[0], p[1]))} r={(o.r || style.rings.radius) * V.z} color={o.color} style={style} hideAt={hideAt} />;
         if (o.type === "flow") return <Flow key={k} f={f} at={at} points={(o.points || []).map((p: number[]) => M(p[0], p[1]))} kind={o.kind} dots={o.dots} speed={o.speed} z={V.z} style={style} hideAt={hideAt} />;
-        if (o.type === "glyph") { const [x, y] = M(o.x, o.y); return <Glyph key={k} f={f} at={at} o={o} x={x} y={y} style={style} hideAt={hideAt} />; }
+        if (o.type === "glyph") { const [x, y] = MO(o.x, o.y); return <Glyph key={k} f={f} at={at} o={o} x={x} y={y} style={style} hideAt={hideAt} />; }
         return null;
       })}
     </>
