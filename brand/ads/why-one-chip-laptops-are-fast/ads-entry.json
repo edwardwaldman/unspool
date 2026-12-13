@@ -1,0 +1,36 @@
+{
+ "id": "why-one-chip-laptops-are-fast",
+ "file": "brand/social/unspool-ad-why-one-chip-laptops-are-fast.mp4",
+ "family": "why-one-chip-laptops-are-fast",
+ "title": "Why a 16-gig laptop can beat a 32-gig one",
+ "duration_s": 37.3,
+ "size": "1080x1920",
+ "caption_short_form": "why can a 16-gig laptop beat a 32-gig one? 🤯 one chip, one shared memory pool, no copies down the hallway. Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+ "caption_instagram": "why can a 16-gig laptop beat a 32-gig one? 🤯 one chip, one shared memory pool, no copies down the hallway. Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+ "eligible": true,
+ "format": "trend-explainer",
+ "format_why": "reel-system explainer (reel-system/output/why-one-chip-laptops-are-fast): one-camera journey through two laptops, colour-coded part highlights, school metaphor, Spool; QA round 10 (only FAIL the 9-word hook, kept)",
+ "series": null,
+ "voice": "narrated",
+ "voice_engine": "elevenlabs",
+ "voice_engine_why": "one ElevenLabs take, Teke (eleven_v4), via reel-system voice stage",
+ "says_snap_line": false,
+ "says_snap_line_note": "says \"Unspool turns your notes into reels, then quizzes\" but not \"take a picture of your notes\"",
+ "owner_approved_as_is": {
+  "quote": "Make sure the high quality AI videos go out on Instagram, spread out at irregular times.",
+  "at": "2026-12-13"
+ },
+ "ai_reel_test": true,
+ "ai_reel_test_why": "owner 2026-12-13: reel-system AI explainers go on Instagram only, sporadically, as a test",
+ "topic_tags": [
+  "learnontiktok",
+  "highschool",
+  "studytok",
+  "tech"
+ ],
+ "topic_tags_why": "science explainer: #learnontiktok + #highschool always, #studytok niche, #biology topic (in the TikTok tag bank)",
+ "music": "original bed generated in code (reel-system/pipeline/stages/synth.mjs)",
+ "ai_generated": true,
+ "ai_generated_why": "realistic AI voiceover (ElevenLabs) and code-made animation; carries the AI label",
+ "family_why": "its own family, so the no-reposts check does not treat it as a repost"
+}

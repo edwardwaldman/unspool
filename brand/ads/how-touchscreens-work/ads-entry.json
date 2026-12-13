@@ -1,0 +1,36 @@
+{
+ "id": "how-touchscreens-work",
+ "file": "brand/social/unspool-ad-how-touchscreens-work.mp4",
+ "family": "how-touchscreens-work",
+ "title": "Why your finger works on a touchscreen and a pen doesn't",
+ "duration_s": 42.1,
+ "size": "1080x1920",
+ "caption_short_form": "why does a finger work on your phone but a pen doesn't? 👆 a see-through grid of wires under the glass, and your skin steals less than 1 picofarad of charge. Snap your notes and Unspool turns them into reels and quizzes · unspool.cc (link in bio)",
+ "caption_instagram": "why does a finger work on your phone but a pen doesn't? 👆 a see-through grid of wires under the glass, and your skin steals less than 1 picofarad of charge. Snap your notes and Unspool turns them into reels and quizzes · unspool.cc (link in bio)",
+ "eligible": true,
+ "format": "trend-explainer",
+ "format_why": "reel-system explainer (reel-system/output/how-touchscreens-work): screen layer stack, sensor grid, charge dips under a fingertip, gloves and water, Spool; QA PASS",
+ "series": null,
+ "voice": "narrated",
+ "voice_engine": "elevenlabs",
+ "voice_engine_why": "one ElevenLabs take, Teke (eleven_v4), via reel-system voice stage",
+ "says_snap_line": true,
+ "says_snap_line_note": "says \"Snap your notes, and Unspool turns them into reels and quizzes\"",
+ "owner_approved_as_is": {
+  "quote": "Make sure the high quality AI videos go out on Instagram, spread out at irregular times.",
+  "at": "2026-12-13"
+ },
+ "ai_reel_test": true,
+ "ai_reel_test_why": "owner 2026-12-13: reel-system AI explainers go on Instagram only, sporadically, as a test",
+ "topic_tags": [
+  "learnontiktok",
+  "highschool",
+  "studytok",
+  "physics"
+ ],
+ "topic_tags_why": "science explainer: #learnontiktok + #highschool always, #studytok niche, #biology topic (in the TikTok tag bank)",
+ "music": "original bed generated in code (reel-system/pipeline/stages/synth.mjs)",
+ "ai_generated": true,
+ "ai_generated_why": "realistic AI voiceover (ElevenLabs) and code-made animation; carries the AI label",
+ "family_why": "its own family, so the no-reposts check does not treat it as a repost"
+}
