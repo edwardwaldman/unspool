@@ -9,6 +9,7 @@ import { isPastedDocument, tidyPrompt } from "./prompt-text";
 import { dispatch } from "./jobs";
 import type { AudioMap, Plan, ReelScript } from "./schema";
 import { buildSegments } from "./segments";
+import { warmVoiceSoon, warmWriter } from "./warm";
 import { adminClient } from "./supabase/admin";
 import { estimateDuration, estimateWordFractions } from "./timing";
 import { seedFor, synthesizeReel, ttsProvider, voiceModelFrom, type TtsResult } from "./tts";
@@ -131,6 +132,9 @@ function callTiming(documentId: string, stage: string, opts: { reelId?: string; 
  */
 function prevoiceFor(documentId: string, language: string | null | undefined | (() => string | null | undefined), flags: PipelineFlags, checked?: Promise<unknown>): ReelOneVoicer | undefined {
   if (flags.prevoice_reel_one !== true) return undefined;
+  // The voice's connection, opened as the writer gets near the beats (it writes for ~4-5 s; the beats' take starts
+  // ~0.4 s before the end): the first take then doesn't open it on reel 1's path.
+  if (ttsProvider() === "elevenlabs") warmVoiceSoon(2000);
   // As savePlanAndFund stores it (documents.language), which is what generateReel voices with. A function
   // (one_shot_reel_one): the language the writer decides, read when the voicing starts.
   const langOf = () => ((typeof language === "function" ? language() : language) ?? "").trim().slice(0, 40) || null;
@@ -822,8 +826,10 @@ export async function processDocument(documentId: string, opts: { inline?: boole
   // The file's download, the attempt count, the switches and the owner's tier don't depend on each other: started
   // together instead of one round trip after another. The same steps and the same failures as before (the tier and the
   // download are still awaited inside the try below, where a failure was always handled).
-  // The file's reader loaded while it downloads (a typed topic's ".prompt" file needs none).
+  // The file's reader loaded while it downloads (a typed topic's ".prompt" file needs none), and the connection to the
+  // model API opened for the first call that follows (the reading, the content check, the research or the writer).
   void warmReader(doc.file_name);
+  warmWriter();
   const downloadStart = Date.now();
   const downloading = withRetry(async () => {
     const { data, error } = await db.storage.from("documents").download(doc.file_path!);
