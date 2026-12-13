@@ -234,7 +234,9 @@ function speechWindow(speech: string, a: SegmentAudioDTO | undefined): SpeechWin
   const units = (x: string) => x.replace(/[^\p{L}\p{N}]/gu, "").length + 2;
   const rates = list.slice(0, -1).flatMap((x, i) => (/[.,;:!?…—–-]["')\]]*$/.test(x) ? [] : [((w[i + 1] - w[i]) * D) / units(x)])).sort((x, y) => x - y);
   const perUnit = rates.length ? rates[Math.floor(rates.length / 2)] : (lastStart - first) / (list.slice(0, -1).reduce((n, x) => n + units(x), 0) || 1);
-  const lastLen = Math.min(1.6, Math.max(0.3, perUnit * units(list[list.length - 1]) * 1.3));
+  // At least 0.6 s for the last word: when a clip's word timings come out evenly spaced (seen on the quiz answer,
+  // Dec 13) the pace reads too fast and a 0.3 s floor cut the last word off mid-way.
+  const lastLen = Math.min(1.6, Math.max(0.6, perUnit * units(list[list.length - 1]) * 1.4));
   const start = Math.max(0, first - LEAD);
   const end = Math.min(D, lastStart + lastLen + GAP);
   const said = Math.min(end, lastStart + lastLen / 1.3);
