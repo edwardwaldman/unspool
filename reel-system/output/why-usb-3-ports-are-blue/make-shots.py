@@ -34,7 +34,8 @@ MOUTH = dict(fx=U3, fy=SIDE_Y, fz=PORT_Z + 4, s=8.4, rx=88, rz=0, drift=0.012, s
 TOPJ1 = dict(fx=U3, fy=948, fz=BZ + 6, s=6.6, rx=18, rz=0, drift=0.015, spin=0.2)
 BOARD = dict(fx=590, fy=760, fz=BZ, s=1.62, rx=30, rz=-6, drift=0.012, spin=0.25)
 keys = [
-  K(0, **HOOK),
+  K(0, **{**HOOK, "s": 1.72, "fx": 470, "rz": -16}),
+  K(0.85, 0.85, **HOOK),
   K(t(6), 0.75, **MOUTH),                                                                         # "Blue": face on into the blue port
   K(t(11) + 0.05, 0.8, **TOPJ1),                                                                  # "Every": x-ray, top down onto the receptacle
   K(t(16), 0.5, fx=U3 - 12, fy=935, fz=BZ + 6, s=7.4, rx=20, rz=-3, drift=0.01, spin=0.15),       # "power"
@@ -57,6 +58,7 @@ keys = [
 def E(at, name, to, dur=0.4): return {"t": round(at, 3), "name": name, "to": to, "dur": dur}
 R = t(113) + 0.35   # under the CTA: reset the world for the loop
 ev = [
+  E(0.15, "glow", 0.7, 0.3), E(0.75, "glow", 0, 0.4),
   E(t(5) - 0.15, "glow", 1, 0.35),                                                       # "blue?": the blue insert glows
   E(t(6) - 0.3, "mouth", 1, 0.4), E(t(6) + 0.6, "glow", 0, 0.4),
   # "five extra pins": the front row lights blade by blade, left to right (pins 9 8 7 6 5)
@@ -132,7 +134,7 @@ flows = [
   {"t0": t(54), "t1": t(58), "path": "rxn", "dir": 1, "col": HL["rx"], "n": 4, "speed": 1.2},
 ]
 readouts = [
-  {"t0": t(33), "t1": t(37) - 0.3, "x": 110, "y": 1150, "w": 600, "label": "USB 2.0 · TOP SPEED", "to": 480, "unit": "Mb/s", "sub": "one data pair, half duplex", "run": 0.7, "col": "#FFFFFF", "bar": 0.096},
+  {"t0": t(33), "t1": t(37) - 0.3, "x": 110, "y": 560, "w": 600, "label": "USB 2.0 · TOP SPEED", "to": 480, "unit": "Mb/s", "sub": "one data pair, half duplex", "run": 0.7, "col": "#FFFFFF", "bar": 0.096},
   {"t0": t(68) + 0.1, "t1": t(77) - 0.4, "x": 110, "y": 560, "w": 420, "label": "USB 2.0", "to": 480, "unit": "Mb/s", "run": 0.4, "col": HL["usb2"], "size": 84, "bar": 0.096},
   {"t0": t(69), "t1": t(77) - 0.4, "x": 560, "y": 560, "w": 420, "label": "USB 3.0", "to": 5.0, "dec": 1, "final": "5", "unit": "Gb/s", "run": 0.9, "col": HL["ss"], "size": 84, "bar": 1.0, "sub": "10.4x the signalling rate"},
 ]
@@ -140,7 +142,7 @@ tags = [
   {"t0": t(6), "t1": t(11) - 0.3, "text": "Illustration · not to scale"},
   {"t0": t(11), "t1": t(22) - 0.1, "text": "X-ray view · shell shown as glass"},
   {"t0": t(22), "t1": t(58), "text": "Data shown as dots · not real speed"},
-  {"t0": t(63), "t1": t(77) - 0.4, "text": "Cross-section · spec colours"},
+  {"t0": t(68) + 0.2, "t1": t(77) - 0.4, "text": "Cross-section · spec colours", "x": 110, "y": 860},
   {"t0": t(77), "t1": t(89) - 0.5, "text": "Cutaway · not to scale"},
   {"t0": t(96), "t1": t(101) - 0.4, "text": "Typeset from compliance.usb.org"},
   {"t0": t(105), "t1": t(113), "text": "A maker convention, not a USB rule"},
@@ -154,23 +156,23 @@ def S(id_, wi, line, camera="join", **kw):
     return s
 SPEC = "USB 3.0 spec"
 shots = [
-  S("s1", 0, "Why are some USB ports blue?", camera="punch", key=True, beats=[b(3, "land"), b(5, "glow", sfx="pop")]),
+  S("s1", 0, "Why are some USB ports blue?", camera="punch", key=True, beats=[b(1, "push"), b(3, "land"), b(5, "glow", sfx="pop")]),
   S("s2", 6, "Blue marks five extra pins.", source=SPEC, sfx="whoosh", beats=[b(6, "dive"), b(8, "pins"), b(10, "land")]),
   S("s3", 11, "Every USB-A port has four: power, ground, and one data pair.", source=SPEC, sfx="whoosh",
-    beats=[b(11, "xray"), b(15, "springs", sfx="pop"), b(16, "vbus"), b(17, "gnd"), b(20, "data")]),
+    beats=[b(11, "xray"), b(13, "port"), b(15, "springs", sfx="pop"), b(16, "vbus"), b(17, "gnd"), b(20, "data")]),
   S("s4", 22, "That pair takes turns, one direction at a time.", source=SPEC, beats=[b(22, "back"), b(25, "turns"), b(27, "land")]),
   S("s5", 31, "Top speed: 480 megabits a second.", source=SPEC, beats=[b(33, "count", sfx="pop"), b(36, "land")]),
-  S("s6", 37, "USB 3.0 adds a second row near the opening.", source=SPEC, sfx="whoosh", key=True, beats=[b(37, "blades"), b(41, "row", sfx="pop"), b(45, "land")]),
+  S("s6", 37, "USB 3.0 adds a second row near the opening.", source=SPEC, sfx="whoosh", key=True, beats=[b(37, "blades"), b(39, "adds"), b(41, "row", sfx="pop"), b(45, "land")]),
   S("s7", 46, "Two new pairs: one only sends, one only receives, both at once.", source=SPEC,
-    beats=[b(46, "back"), b(51, "tx"), b(54, "rx"), b(55, "both")]),
+    beats=[b(46, "back"), b(48, "pairs"), b(51, "tx"), b(54, "rx"), b(55, "both")]),
   S("s8", 58, "The fifth pin grounds the drain wires in their shields.", source=SPEC, sfx="whoosh",
-    beats=[b(59, "pin7", sfx="pop"), b(63, "cable"), b(66, "foil")]),
-  S("s9", 68, "That's 5 gigabits a second, about ten times faster.", source=SPEC, beats=[b(68, "count", sfx="pop"), b(74, "ten")]),
+    beats=[b(60, "pin7", sfx="pop"), b(63, "cable"), b(66, "foil")]),
+  S("s9", 68, "That's 5 gigabits a second, about ten times faster.", source=SPEC, beats=[b(68, "count", sfx="pop"), b(70, "gb"), b(72, "second"), b(74, "ten")]),
   S("s10", 77, "Old plugs never touch that row, so you get the old speed.", source=SPEC, sfx="whoosh", beats=[b(77, "cut"), b(80, "touch", sfx="pop"), b(87, "land")]),
   S("s11", 89, "And the blue? Pantone 300 C, a USB-IF recommendation, not a rule.", source="USB-IF, 2011", sfx="whoosh", key=True,
-    beats=[b(89, "port"), b(92, "swatch", sfx="pop"), b(96, "page"), b(97, "hi"), b(98, "info")]),
+    beats=[b(89, "port"), b(92, "swatch", sfx="pop"), b(94, "c"), b(96, "page"), b(97, "hi"), b(98, "info")]),
   S("s12", 101, "Yellow or red ports? Usually the maker's sign for charging while asleep.", source="Extron, 2017", sfx="whoosh",
-    beats=[b(101, "yellow"), b(105, "land"), b(110, "phone", sfx="pop"), b(112, "led")]),
+    beats=[b(101, "yellow"), b(103, "red"), b(105, "land"), b(110, "phone", sfx="pop"), b(112, "led")]),
 ]
 REFSET = ["Laptop side panel and ports", "USB 3.0 receptacle (blue insert)"]
 BOARDR = ["PCB with silkscreen and SMD parts", "USB 3.0 receptacle (contacts)"]

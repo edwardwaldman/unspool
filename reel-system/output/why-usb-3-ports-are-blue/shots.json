@@ -57,6 +57,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -64,7 +75,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -284,6 +296,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -1185,7 +1209,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -1244,9 +1268,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -1268,6 +1294,13 @@
     "cy": 1000
    },
    "beats": [
+    {
+     "word_index": 1,
+     "word": "are",
+     "action": "push",
+     "frame": 9,
+     "time": 0.305
+    },
     {
      "word_index": 3,
      "word": "USB",
@@ -1306,6 +1339,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -1313,7 +1357,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -1533,6 +1578,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -2434,7 +2491,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -2493,9 +2550,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -2562,6 +2621,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -2569,7 +2639,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -2789,6 +2860,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -3690,7 +3773,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -3749,9 +3832,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -3779,6 +3864,13 @@
      "action": "xray",
      "frame": 131,
      "time": 4.371
+    },
+    {
+     "word_index": 13,
+     "word": "port",
+     "action": "port",
+     "frame": 161,
+     "time": 5.362
     },
     {
      "word_index": 15,
@@ -3834,6 +3926,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -3841,7 +3944,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -4061,6 +4165,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -4962,7 +5078,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -5021,9 +5137,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -5089,6 +5207,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -5096,7 +5225,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -5316,6 +5446,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -6217,7 +6359,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -6276,9 +6418,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -6338,6 +6482,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -6345,7 +6500,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -6565,6 +6721,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -7466,7 +7634,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -7525,9 +7693,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -7555,6 +7725,13 @@
      "action": "blades",
      "frame": 443,
      "time": 14.771
+    },
+    {
+     "word_index": 39,
+     "word": "adds",
+     "action": "adds",
+     "frame": 466,
+     "time": 15.533
     },
     {
      "word_index": 41,
@@ -7595,6 +7772,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -7602,7 +7790,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -7822,6 +8011,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -8723,7 +8924,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -8782,9 +8983,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -8812,6 +9015,13 @@
      "action": "back",
      "frame": 542,
      "time": 18.065
+    },
+    {
+     "word_index": 48,
+     "word": "pairs:",
+     "action": "pairs",
+     "frame": 553,
+     "time": 18.446
     },
     {
      "word_index": 51,
@@ -8857,6 +9067,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -8864,7 +9085,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -9084,6 +9306,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -9985,7 +10219,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -10044,9 +10278,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -10069,12 +10305,12 @@
    },
    "beats": [
     {
-     "word_index": 59,
-     "word": "fifth",
+     "word_index": 60,
+     "word": "pin",
      "action": "pin7",
      "sfx": "pop",
-     "frame": 691,
-     "time": 23.044
+     "frame": 698,
+     "time": 23.272
     },
     {
      "word_index": 63,
@@ -10115,6 +10351,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -10122,7 +10369,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -10342,6 +10590,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -11243,7 +11503,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -11302,9 +11562,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -11333,6 +11595,20 @@
      "sfx": "pop",
      "frame": 771,
      "time": 25.71
+    },
+    {
+     "word_index": 70,
+     "word": "gigabits",
+     "action": "gb",
+     "frame": 792,
+     "time": 26.396
+    },
+    {
+     "word_index": 72,
+     "word": "second,",
+     "action": "second",
+     "frame": 810,
+     "time": 27.006
     },
     {
      "word_index": 74,
@@ -11364,6 +11640,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -11371,7 +11658,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -11591,6 +11879,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -12492,7 +12792,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -12551,9 +12851,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -12620,6 +12922,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -12627,7 +12940,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -12847,6 +13161,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -13748,7 +14074,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -13807,9 +14133,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -13845,6 +14173,13 @@
      "sfx": "pop",
      "frame": 993,
      "time": 33.101
+    },
+    {
+     "word_index": 94,
+     "word": "C,",
+     "action": "c",
+     "frame": 1016,
+     "time": 33.863
     },
     {
      "word_index": 96,
@@ -13893,6 +14228,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -13900,7 +14246,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -14120,6 +14467,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -15021,7 +15380,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -15080,9 +15439,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,
@@ -15110,6 +15471,13 @@
      "action": "yellow",
      "frame": 1120,
      "time": 37.336
+    },
+    {
+     "word_index": 103,
+     "word": "red",
+     "action": "red",
+     "frame": 1138,
+     "time": 37.946
     },
     {
      "word_index": 105,
@@ -15242,6 +15610,17 @@
      "keys": [
       {
        "t": 0,
+       "fx": 470,
+       "fy": 1000,
+       "fz": 34,
+       "s": 1.72,
+       "rx": 77,
+       "rz": -16,
+       "drift": 0.02,
+       "spin": 0.35
+      },
+      {
+       "t": 0.85,
        "fx": 440,
        "fy": 1000,
        "fz": 34,
@@ -15249,7 +15628,8 @@
        "rx": 77,
        "rz": -12,
        "drift": 0.02,
-       "spin": 0.35
+       "spin": 0.35,
+       "dur": 0.85
       },
       {
        "t": 2.317,
@@ -15469,6 +15849,18 @@
       }
      ],
      "ev": [
+      {
+       "t": 0.15,
+       "name": "glow",
+       "to": 0.7,
+       "dur": 0.3
+      },
+      {
+       "t": 0.75,
+       "name": "glow",
+       "to": 0,
+       "dur": 0.4
+      },
       {
        "t": 1.45,
        "name": "glow",
@@ -16370,7 +16762,7 @@
        "t0": 12.666,
        "t1": 14.471,
        "x": 110,
-       "y": 1150,
+       "y": 560,
        "w": 600,
        "label": "USB 2.0 · TOP SPEED",
        "to": 480,
@@ -16429,9 +16821,11 @@
        "text": "Data shown as dots · not real speed"
       },
       {
-       "t0": 24.11,
+       "t0": 25.91,
        "t1": 28.75,
-       "text": "Cross-section · spec colours"
+       "text": "Cross-section · spec colours",
+       "x": 110,
+       "y": 860
       },
       {
        "t0": 29.15,

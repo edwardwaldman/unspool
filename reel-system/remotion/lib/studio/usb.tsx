@@ -112,7 +112,7 @@ const DeskArt: React.FC<{ x: number; y: number; w: number; h: number }> = ({ x, 
 // refs.md "laptop side ports": bead-blasted aluminium, a polished chamfer along the top edge, darker lower curve, port
 // cut-outs with a bright machined rim; HDMI, USB-A (black insert = USB 2.0), USB-A (blue insert = USB 3.0), USB-C,
 // 3.5 mm jack, vent slots, two charging ports (yellow, red) with a battery-bolt icon, a sleep LED with a moon icon
-const PW = 1400, NS = 8;
+const PW = 1400, NS = 28;
 const PortA: React.FC<{ x: number; insert: string; glow: number; contacts: number; t: number; id: string }> = ({ x, insert, glow, contacts, t, id }) => {
   const w = 84, h = 40, y = PORT_Z + 0, top = 108 - y - h / 2;
   return (
@@ -533,7 +533,7 @@ const PageArt: React.FC<{ hi: number; info: number }> = ({ hi, info }) => {
       <rect x={0} y={0} width={440} height={300} rx={4} fill="#F4F1EA" />
       <rect x={0} y={0} width={440} height={300} rx={4} fill="none" stroke="#C9C3B6" />
       <text x={22} y={30} fontFamily="'Source Serif 4', Georgia, serif" fontSize={13} fill="#6A6458">compliance.usb.org · Update 78</text>
-      <text x={22} y={66} fontFamily="'Source Serif 4', Georgia, serif" fontWeight={700} fontSize={21} fill="#7A1F1F">Blue Pantone (color) in USB 3.0 Connectors</text>
+      <text x={22} y={66} fontFamily="'Source Serif 4', Georgia, serif" fontWeight={700} fontSize={18.5} fill="#7A1F1F">Blue Pantone (color) in USB 3.0 Connectors</text>
       {info > 0.01 && <rect x={18} y={82} width={206} height={24} rx={3} fill="#FFE36B" opacity={0.75 * info} />}
       <text x={22} y={100} fontFamily="'Source Serif 4', Georgia, serif" fontSize={16} fill="#222"><tspan fontWeight={700}>Mandate:</tspan> Informational</text>
       <text x={22} y={124} fontFamily="'Source Serif 4', Georgia, serif" fontSize={16} fill="#222"><tspan fontWeight={700}>Effective Date:</tspan> June, 2011</text>
@@ -639,13 +639,21 @@ export const UsbJourney: React.FC<{ P: any; T: number; f: number; style: any }> 
           {j1 > 0.01 && <HiLeaf x={J1.x - 55} y={J1.y0 - 5} w={J1.w + 20} h={J1.y1 - J1.y0 + 10} K={14} pre={`translateZ(${BZ + 6}px)`} op={j1}>
             <J1Art lit={lit} id="uj" t={sweep} /></HiLeaf>}
           {/* the laptop base: graphite bottom, aluminium deck with the keyboard (fades to glass for the x-ray) */}
-          <Box3D x={LAP.x0} y={LAP.y0} w={LAP.x1 - LAP.x0} d={SIDE_Y - LAP.y0 - 1.5} h={LAP.TB} op={deckOp} topBg="linear-gradient(170deg, #C9CED5, #A3AAB3 60%, #8E959E)"
+          <Box3D x={LAP.x0} y={LAP.y0} w={LAP.x1 - LAP.x0} d={SIDE_Y - LAP.y0} h={LAP.TB} op={deckOp} topBg="linear-gradient(170deg, #C9CED5, #A3AAB3 60%, #8E959E)"
             top={<div style={{ position: "absolute", left: 260, top: 120, width: 1260, height: 520, borderRadius: 14, background: "#24272C",
               backgroundImage: "repeating-linear-gradient(90deg, transparent 0 6px, #24272C 6px 8px), repeating-linear-gradient(0deg, #3A3E45 0 72px, #24272C 72px 84px)" }} />}
-            sides={{ s: "linear-gradient(#B9C0C8, #6A7079)", w: "#6A7079", e: "#6A7079", n: "#5A6068" }} />
-          {/* the side panel, in four strips (a big upright layer is culled in part on deep push-ins) */}
-          {[...Array(NS)].map((_, k) => <Upright key={k} x={(k + 0.5) * PW / NS} y={SIDE_Y + 0.8} w={PW / NS + 1} h={LAP.TB} K={4} vx={k * PW / NS || 0.001} op={panelOp}>
-            <PanelArt t={sweep} glow={glow} yellow={yel} led={led} id={`up${k}`} /></Upright>)}
+            sides={{ s: "linear-gradient(#B9C0C8, #6A7079)", w: "#6A7079", e: "#6A7079", n: "#5A6068" }}
+            />
+          {/* the side panel in narrow strips, only those near the focus (level of detail): one big upright layer, or
+              strips far off to the side, were dropped in places by the render browser */}
+          {[0, 1].map((L) => [...Array(NS + L)].map((_, k) => {
+            // two staggered sets (the second shifted half a strip, just behind): the render browser sometimes leaves a
+            // slit in one upright layer; the other set fills it
+            const sw = PW / NS, x0 = Math.max(0, k * sw - L * sw / 2), x1 = Math.min(PW, k * sw - L * sw / 2 + sw), near = 620 / pose.s + 120;
+            if (x1 <= x0 || x1 < pose.fx - near || x0 > pose.fx + near) return null;
+            return <Upright key={`${L}-${k}`} x={(x0 + x1) / 2} y={SIDE_Y + 0.8 - L * 0.4} w={x1 - x0 + 1} h={LAP.TB} K={4} vx={x0 || 0.001} op={panelOp}>
+              <PanelArt t={sweep} glow={glow} yellow={yel} led={led} id={`up${L}${k}`} /></Upright>;
+          }))}
           {/* the port mouth, magnified art in its own layer (crisp at macro) */}
           {mouth > 0.01 && <Upright x={PORTS.usb3} y={SIDE_Y + 1.6} z={PORT_Z - 27.5} w={100} h={55} K={16} op={mouth}>
             <g transform="scale(0.8333)"><MouthArt lit={lit} dataT={T} tx={q("mtx")} rx={q("mrx")} t={sweep} id="um" /></g></Upright>}
@@ -716,7 +724,7 @@ export const UsbJourney: React.FC<{ P: any; T: number; f: number; style: any }> 
       {(J.tags || []).map((g: any, i: number) => {
         if (T < g.t0 || T > g.t1 + 0.2) return null;
         const o = clamp((T - g.t0) / 0.2) * (1 - clamp((T - g.t1) / 0.2));
-        return <div key={i} style={{ position: "absolute", left: g.x ?? 520, top: g.y ?? 1316, opacity: o * 0.9, fontFamily: sans, fontSize: 21, color: "#8E959F", letterSpacing: "0.04em", whiteSpace: "nowrap" }}>{g.text}</div>;
+        return <div key={i} style={{ position: "absolute", left: g.x ?? 520, top: g.y ?? 1336, opacity: o * 0.9, fontFamily: sans, fontSize: 21, color: "#8E959F", letterSpacing: "0.04em", whiteSpace: "nowrap" }}>{g.text}</div>;
       })}
     </>
   );
