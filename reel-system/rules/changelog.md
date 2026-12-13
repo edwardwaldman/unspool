@@ -4,6 +4,23 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md "Real 3D for objects", lib/3d kit, pipeline/render3d.mjs (owner: "Why are some of our elements 2d while there's are 3d like in real look at the difference there's is 3d while ours is 2d trying to look 3d. Look at every frame and learn from it"; "Make it again")
+- visuals.md, new section "Real 3D for objects": every physical hero object is a real 3D mesh with PBR materials, real lights, shadows and AO, and a perspective camera. 2D is only for captions, callouts, labels, readouts, tags and diagrams. It lists what made the reference read as 3D (perspective, thickness, materials, key/rim/environment light, contact shadows, depth of field, sub-frame motion blur, glass cutaways), as lessons only.
+- New 3D kit, remotion/lib/3d (three.js, rendered headless with SwiftShader):
+  - spec.js: USB-A dimensions and contact positions.
+  - rig.js: the camera keys and the label projection.
+  - materials.js and post.js: PBR materials, the studio environment, lights, sub-frame motion blur, bokeh and tone mapping.
+  - parts.js: the USB-A receptacle and plug, a cable with every layer, a PCB with mask, traces, vias, 0402 parts and a QFN, the laptop base with its port panel, a phone, a swatch card, a paper page and a desk.
+  - page.html, scenes/usb-ports.js and Layer3D.tsx.
+  - Studio setup `usb3d`.
+- pipeline/render3d.mjs renders the 3D layer. stages/render.mjs and preview.mjs serve `render/public` (3D frames plus assets) as Remotion's public dir.
+- why-usb-3-ports-are-blue remade in real 3D: same script, voice take, words.json timing, facts, captions and CTA.
+- Lessons kept:
+  - Changing `material.transparent` needs `needsUpdate`, or the fade does nothing.
+  - Accumulate motion-blur sub-frames with One/One blending at 1/n; additive blending multiplies by alpha and gives black frames.
+  - A camera-mounted point light blows out anything near the lens; use a directional headlight from above the camera.
+  - Bloom on a black studio haloes every chamfer highlight; keep it off unless an emissive glow needs it.
+
 ## 2026-12-13 - visuals.md "Detail at every frame", studio setup `usb` (owner reference #8: "Use this to practice your detail look at every frame", "Pay attention to every frame and how much detail they add")
 - visuals.md: new section "Detail at every frame": count the details per beat and plan 20+ on macro shots; real anchor then x-ray; true small parts round every hero part (designators, vias, pads, passives, test pads, serpentines); pin tags "NAME n"; highlight with the material; glass housings; readouts beside what they measure; the source shown as a typeset object; one tiny honesty tag per beat; materials; motion blur on fast moves. Taken from a 30 fps study of the reference (lessons only, nothing traced or copied).
 - New reel why-usb-3-ports-are-blue: remotion/lib/studio/usb.tsx (the `usb` world: laptop side panel on a walnut desk, the blue port face on, the receptacle and I/O board in x-ray, the cable's cross-section, a cutaway, the Pantone swatch and the USB-IF page, the charging ports and a phone). Desk.tsx PhoneScreen: `sketch: "usb"` and `reel.art: "usb"`.

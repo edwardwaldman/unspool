@@ -138,6 +138,20 @@ Studied frame by frame at 30 fps: the reference has 10-70 separate small true-lo
 - **Materials everywhere**: wood grain with flecks, bead-blasted aluminium with a polished chamfer, gold with a specular streak, the FR4 edge of a board, braid dots and copper strands in a cable section, a contact shadow under every object.
 - **Camera between subjects**: eased pushes and pulls land on the word; a fast move between two subjects gets a short motion blur; macro shots get the soft edge blur.
 
+## Real 3D for objects (owner, 2026-12-13: "Why are some of our elements 2d while there's are 3d like in real look at the difference there's is 3d while ours is 2d trying to look 3d. Look at every frame and learn from it")
+
+- **Every physical hero object is a real 3D mesh**: connectors, ports, plugs, cables, chips, boards, devices, desks and props. Each one is modelled in three.js with real thickness, bevels and depth, PBR materials, real lights, shadows, ambient occlusion and a perspective camera (remotion/lib/3d, documented in scenes/README.md "3D kit"). Layered SVG/CSS pretending to be 3D (flat cards tilted in CSS, painted gradients standing in for metal, blurred divs standing in for shadows) is no longer used for objects.
+- **2D is only for words and diagrams**: captions, callouts, leader lines, part labels, pin tags, readouts, honesty tags, Spool, the CTA, charts and schematic diagrams. Labels point at projected 3D points (`rig.project`), so they stay on the part while the camera moves.
+- **What made the reference read as 3D** (30 fps study, lessons only, nothing traced or copied):
+  - **Perspective and foreshortening**: a real camera with a field of view of 25-35 degrees. Parallel edges converge, and near parts are bigger than far ones. The camera always orbits slowly (0.3-1.5 degrees per second) and dollies (1-3 % per second), so the parallax proves the depth.
+  - **Thickness and bevels on everything**: the sheet-metal shell is 0.3 mm thick with a flared mouth and retention tabs. Plastic has rounded edges, the board shows its FR4 edge, and the aluminium has a polished chamfer.
+  - **Materials do the work**: gold with an anisotropic streak, glossy blue plastic with a clearcoat, bead-blasted aluminium, nickel steel, solder mask over copper (the traces raised and lighter through the mask), the FR4 edge, the cable jacket, braid and foil.
+  - **Light**: a big soft key, a rim light that separates the object from the black, an environment that metal and glass can reflect (softboxes on black), and a contact shadow under every object.
+  - **Depth of field** on every close shot (the focus on the subject, the background soft), and **motion blur** on fast moves (rendered from sub-frames, not a blur filter).
+  - **Glass cutaways**: the housing fades to tinted glass with a fresnel edge, so the inside and the outside are seen together.
+- **How**: `node pipeline/render3d.mjs output/<slug>` renders the world (`world3d.json`, from make-shots.py) frame by frame into `render/public/3d`, and `--stills t...` gives quick checks. The Studio setup `usb3d` (or another `*3d` world) composites the frames under the 2D layer. Check stills of every beat before the full render; a blown highlight, a black frame or a cropped object is fixed in the scene, not hidden with a gradient.
+- **Detail stays**: the detail count per beat ("Detail at every frame") applies to the 3D models, so model the real small parts (springs, tabs, vias, 0402 parts, designators, braid wires). Do not paint them on.
+
 ## Subject art (real things drawn as layered illustrations)
 
 - A real subject that the video takes apart (an organ, an engine, a flower) is drawn as an **original layered illustration in code**, not as generic blobs or pills: separate named parts (each chamber, vessel, valve) that can move, light up and carry labels, and named anchor points (valves, openings, "left" / "right", flow waypoints) that overlays and flow paths snap to. Recipe and API: `remotion/scenes/README.md`, "Subject art".

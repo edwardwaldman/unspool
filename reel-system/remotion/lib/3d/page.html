@@ -9,7 +9,7 @@
 <script type="module">
 import * as THREE from "three";
 import { createStage } from "./post.js";
-import { camAt, applyPose, speedAt, clamp } from "./rig.js";
+import { camAt, applyPose, speedAt, clamp, viewAt } from "./rig.js";
 import { makeMaterials } from "./materials.js";
 try {
   const q = new URLSearchParams(location.search);
@@ -35,7 +35,7 @@ try {
     S.accum.setSub = (i, nn) => {
       const t = nn > 1 ? T + ((i + 0.5) / nn - 0.5) * shutter / fps : T;
       const p = camAt(t, W.cam);
-      applyPose(S.camera, p, w / h);
+      applyPose(S.camera, p, w / h, viewAt(t, w, h, W.frame));
       world.update(t, p);
       S.lightsFor(p, world.keyDir, world.rimDir);
     };

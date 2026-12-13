@@ -1,6 +1,22 @@
 # References: why USB 3 ports are blue
 
-Owner rule (2026-12-13): every element on screen has a reference recorded here (element -> image or document URL, licence). Everything in the frames is drawn and animated in code (remotion/lib/studio/usb.tsx) from these references; no photo is in a frame and nothing is traced. The owner's reference reel (#8) only set the detail bar, the shot types and the pacing; it is not in the repo and nothing was copied from it. Licences accepted for images: CC0, CC BY, public domain (read on each file page on 2026-12-13). Technical shapes (contact positions, pin numbers, wire colours) come from the USB 3.0 specification (research.md), read only. No logo appears: the laptop, the phone and the controller chip are generic, no USB trident, no maker names. Reference images are not committed.
+Owner rule (2026-12-13): every element on screen has a reference recorded here (element -> image or document URL, licence). Everything in the frames is modelled in real 3D in code (three.js, remotion/lib/3d, remake of 2026-12-13; the first version was 2D in remotion/lib/studio/usb.tsx) from these references; no photo is in a frame and nothing is traced. The owner's reference reel (#8) only set the detail bar, the shot types and the pacing; it is not in the repo and nothing was copied from it. Licences accepted for images: CC0, CC BY, public domain (read on each file page on 2026-12-13). Technical shapes (contact positions, pin numbers, wire colours) come from the USB 3.0 specification (research.md), read only. No logo appears: the laptop, the phone and the controller chip are generic, no USB trident, no maker names. Reference images are not committed.
+
+### 3D models (remake, 2026-12-13): which reference each mesh is built from
+
+Each mesh is our own model, built from the sections below and from the specification's dimensions (research.md). Nothing is traced from a photo or from the owner's reference reel.
+
+| Mesh (remotion/lib/3d) | Built from (sections in this file) |
+|---|---|
+| `laptopBase`: aluminium base, chamfer, side panel with HDMI, USB 2.0, USB 3.0, USB-C, jack, vents, charging ports, LED, keys, lid | Laptop side panel and ports; Charging ports; Sleep LED |
+| `usbAReceptacle`: steel shell, tabs, tongue, 4 springs, 5 SuperSpeed blades, tails, legs | USB 3.0 receptacle (blue insert); USB 3.0 receptacle (contacts) |
+| `usbAPlug` (USB 3.0 blue, USB 2.0 black, the yellow-port plug) | USB 3.0 plug; USB 2.0 plug |
+| `board`, `qfn`, `crystal`, `sot23`, `smdPassives` | PCB with silkscreen and SMD parts; USB host controller (QFN) |
+| `cableEnd`, `cableTube`: jacket, braid, foil, pairs, drain wires, strands | USB 3.0 cable cross-section |
+| The clipped receptacle plus the sliding USB 2.0 plug | Cutaway: USB 2.0 plug in a USB 3.0 receptacle |
+| `swatchCard`, `paperPage` | Pantone 300 C swatch card; USB-IF compliance update page (typeset) |
+| `phone` | Phone lying on a desk |
+| `desk` (walnut grain texture drawn in code) | Walnut desk |
 
 ### Search log
 

@@ -48,16 +48,37 @@ export function eyeOf(p) {
   return [p.tgt[0] + p.dist * Math.cos(el) * Math.sin(az), p.tgt[1] + p.dist * Math.sin(el), p.tgt[2] + p.dist * Math.cos(el) * Math.cos(az)];
 }
 
-// apply a pose to a THREE.PerspectiveCamera (near/far follow the distance so 0.3 mm contacts and a 300 mm laptop share a depth buffer)
-export function applyPose(cam, p, aspect) {
+// apply a pose to a THREE.PerspectiveCamera (near/far follow the distance so 0.3 mm contacts and a 300 mm laptop share a depth buffer).
+// view (optional) {W, H, base, cy}: the frame is W x H, the key's fov is the vertical fov of a `base`-tall frame, and the
+// principal point (where tgt lands) sits at y = cy. A taller frame than `base` adds picture below without reframing the top
+// (the stage under the captions stays as composed); full-height macro beats move cy to the frame's middle (fullAt).
+export function applyPose(cam, p, aspect, view = null) {
   const e = eyeOf(p);
-  cam.fov = p.fov; cam.aspect = aspect;
+  cam.aspect = aspect;
+  if (view && view.base) {
+    const Hf = 2 * Math.max(view.cy, view.H - view.cy);
+    cam.fov = 2 * Math.atan(Math.tan((p.fov * D2R) / 2) * Hf / view.base) / D2R;
+    cam.setViewOffset(view.W, Hf, 0, Hf / 2 - view.cy, view.W, view.H);
+  } else { cam.fov = p.fov; cam.clearViewOffset(); }
   cam.near = Math.max(0.05, p.dist * 0.04); cam.far = p.dist * 60 + 2000;
   cam.position.set(e[0], e[1], e[2]);
   cam.up.set(Math.sin(p.roll * D2R), Math.cos(p.roll * D2R), 0);
   cam.lookAt(p.tgt[0], p.tgt[1], p.tgt[2]);
   cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   return cam;
+}
+
+// 0..1: how far T is inside a full-height window ([[t0, t1], ...], eased in and out over `ramp` s)
+export function fullAt(T, windows = [], ramp = 0.45) {
+  let v = 0;
+  for (const [a, b] of windows) v = Math.max(v, ease(clamp((T - a + ramp) / ramp)) * ease(clamp((b - T) / ramp)));
+  return v;
+}
+// the view for frame size [W, H] at T: base height and the full-height windows come from the world's `layer`/`frame`
+export function viewAt(T, W, H, frame) {
+  if (!frame || !frame.base || frame.base >= H) return null;
+  const f = fullAt(T, frame.full || []);
+  return { W, H, base: frame.base, cy: frame.base / 2 + (H / 2 - frame.base / 2) * f, full: f };
 }
 
 // how fast the picture moves at T (fraction of the frame per frame): drives the motion blur
@@ -84,8 +105,8 @@ export function evAt(T, ev, name, def = 0) {
 // screen position of a world point at T, in the 3D layer's pixels ([x, y, inFront])
 const _cam = new THREE.PerspectiveCamera();
 const _v = new THREE.Vector3();
-export function project(T, keys, pt, W, H) {
-  applyPose(_cam, camAt(T, keys), W / H);
+export function project(T, keys, pt, W, H, frame = null) {
+  applyPose(_cam, camAt(T, keys), W / H, viewAt(T, W, H, frame));
   _v.set(pt[0], pt[1], pt[2]).applyMatrix4(_cam.matrixWorldInverse);
   const front = _v.z < 0;
   _v.applyMatrix4(_cam.projectionMatrix);

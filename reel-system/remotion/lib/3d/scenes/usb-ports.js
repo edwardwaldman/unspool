@@ -138,7 +138,7 @@ export async function build({ S, M, W }) {
   const page = paperPage(M, { w: 150, h: 194, curl: 5, draw: (c, Wd, H) => {
     const s = Wd / 150;
     c.fillStyle = "#7A7F87"; c.font = `500 ${3.2 * s}px Inter`; c.fillText("compliance.usb.org  ·  Compliance Updates  ·  Update 78", 12 * s, 14 * s);
-    c.fillStyle = "#24407A"; c.font = `700 ${7.4 * s}px 'Source Serif 4'`; c.fillText("Blue Pantone (color) in USB 3.0 Connectors", 12 * s, 32 * s);
+    c.fillStyle = "#24407A"; c.font = `700 ${6.0 * s}px 'Source Serif 4'`; c.fillText("Blue Pantone (color) in USB 3.0 Connectors", 12 * s, 32 * s);
     c.fillStyle = "#1E1F22"; c.font = `700 ${4.6 * s}px 'Source Serif 4'`; c.fillText("Mandate:", 12 * s, 46 * s); c.fillText("Effective Date:", 12 * s, 54 * s);
     c.font = `400 ${4.6 * s}px 'Source Serif 4'`; c.fillText("Informational", 36 * s, 46 * s); c.fillText("June, 2011", 50 * s, 54 * s);
     const body = ["Section 5.3.1.3 of the USB 3.0 Specification defines Blue", "(Pantone 300C) as a recommended color for USB 3.0", "A-connectors. The use of blue pantone thermoplastics in", "USB 3.0 connectors is recommended on systems with a mix", "of USB 2.0 and USB 3.0 ports. For certification, the USB-IF", "does require that the user be able to clearly and easily", "distinguish between a USB 3.0 and a USB 2.0 port on a", "system; however, it is left to the system implementer on", "how to accomplish this."];

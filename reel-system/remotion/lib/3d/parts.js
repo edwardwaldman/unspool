@@ -444,3 +444,50 @@ export function desk() {
   m.rotation.x = -Math.PI / 2; m.receiveShadow = true;
   return m;
 }
+
+// ------------------------------------------------------------------------------------------------ a generic hand (owner 2026-12-13:
+// generic made-up 3D hands may hold or plug the cable and stick; not a real person, no photo). Our own simple model:
+// a rounded palm, four fingers and a thumb as tapered capsule chains with nails and knuckle creases, a knit sleeve.
+// Hand frame: wrist at the origin, fingers along +z, back of the hand +y (palm -y), thumb on -x (a right hand seen
+// palm-down). pose({ curl: [i, m, r, l] (0 straight .. 1 a fist), thumb: 0..1, spread }) bends the chains.
+export function hand(M, { scale = 1 } = {}) {
+  const g = new THREE.Group(); g.scale.setScalar(scale);
+  if (!M.skin) {
+    M.skin = new THREE.MeshPhysicalMaterial({ color: "#C98F6E", roughness: 0.52, sheen: 0.7, sheenRoughness: 0.5, sheenColor: new THREE.Color("#FFC9A8"), clearcoat: 0.08, clearcoatRoughness: 0.6 });
+    M.nail = new THREE.MeshPhysicalMaterial({ color: "#E7B9A6", roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.15 });
+    M.crease = new THREE.MeshStandardMaterial({ color: "#9E6550", roughness: 0.7 });
+    M.knit = new THREE.MeshPhysicalMaterial({ color: "#2A3140", roughness: 0.95, sheen: 1, sheenColor: new THREE.Color("#55607A"), sheenRoughness: 0.8 });
+  }
+  const palm = new THREE.Mesh(new RoundedBoxGeometry(80, 24, 86, 4, 10), M.skin); palm.position.set(0, 0, 44); g.add(palm);
+  // the back of the hand slightly domed, tendons as faint ridges
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), M.skin); dome.scale.set(38, 7, 40); dome.position.set(0, 9, 48); g.add(dome);
+  for (const x of [-24, -8, 8, 22]) { const t = new THREE.Mesh(new THREE.CapsuleGeometry(1.6, 50, 4, 8), M.skin); t.rotation.x = Math.PI / 2; t.position.set(x * 0.8, 14.5, 58); t.rotation.y = x * 0.004; g.add(t); }
+  const wrist = new THREE.Mesh(new THREE.CylinderGeometry(30, 32, 40, 32), M.skin); wrist.rotation.x = Math.PI / 2; wrist.scale.set(1.25, 0.72, 1); wrist.position.set(0, -1, -6); g.add(wrist);
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(42, 50, 260, 40, 1, true), M.knit); sleeve.rotation.x = Math.PI / 2; sleeve.scale.set(1.15, 0.85, 1); sleeve.position.set(0, -2, -150); g.add(sleeve);
+  const cuff = new THREE.Mesh(new THREE.TorusGeometry(41, 4.5, 12, 40), M.knit); cuff.scale.set(1.15, 0.85, 1); cuff.position.set(0, -2, -21); g.add(cuff);
+  const chains = [];
+  const finger = (base, yaw, lens, r) => {
+    const root = new THREE.Group(); root.position.set(...base); root.rotation.y = yaw; g.add(root);
+    let parent = root; const joints = [];
+    lens.forEach((L, k) => {
+      const j = new THREE.Group(); parent.add(j); joints.push(j);
+      const rr = r * (1 - k * 0.09);
+      const seg = new THREE.Mesh(new THREE.CapsuleGeometry(rr, L - rr, 6, 16), M.skin); seg.rotation.x = Math.PI / 2; seg.position.z = L / 2; seg.scale.set(1.08, 0.9, 1); j.add(seg);
+      // knuckle crease on the back of each joint
+      if (k > 0) { const c = new THREE.Mesh(new THREE.TorusGeometry(rr * 0.55, 0.35, 4, 12, Math.PI), M.crease); c.position.set(0, rr * 0.86, 1.5); c.rotation.x = -Math.PI / 2; j.add(c); }
+      if (k === lens.length - 1) { const n = new THREE.Mesh(new RoundedBoxGeometry(rr * 1.35, 1.2, L * 0.5, 2, 0.6), M.nail); n.position.set(0, rr * 0.86, L * 0.62); j.add(n); }
+      const nx = new THREE.Group(); nx.position.z = L; j.add(nx); parent = nx;
+    });
+    chains.push(joints); return joints;
+  };
+  const F = [finger([-28, 0, 84], 0.05, [44, 26, 21], 8.6), finger([-9.5, 0, 88], 0.0, [48, 29, 22], 9.0), finger([9.5, 0, 86], -0.04, [45, 27, 21], 8.4), finger([27, -1, 80], -0.1, [36, 21, 18], 7.4)];
+  const thumb = finger([-36, -6, 28], 0.75, [40, 32, 27], 10.5);
+  thumb[0].rotation.z = 0.5;
+  const pose = ({ curl = [0.3, 0.3, 0.3, 0.3], th = 0.3, spread = 0 } = {}) => {
+    F.forEach((j, i) => { const c = curl[i]; j[0].rotation.x = c * 1.2; j[1].rotation.x = c * 1.5; j[2].rotation.x = c * 1.0; j[0].parent.rotation.y = [0.05, 0, -0.04, -0.1][i] * (1 + spread * 3); });
+    thumb[0].rotation.x = th * 0.6; thumb[1].rotation.x = th * 0.7; thumb[2].rotation.x = th * 0.6;
+  };
+  pose();
+  shadowed(g);
+  return { group: g, pose, fingers: F, thumb };
+}

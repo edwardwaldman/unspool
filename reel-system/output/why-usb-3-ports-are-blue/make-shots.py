@@ -126,7 +126,7 @@ cam = [
   K(t(77), 0.9, tgt=[CUTP[0] + 4, PORT_Y + 1.5, CUTP[2] - 2], az=-90, el=12, dist=46, fov=30, orbit=1.0, dolly=0.01, ap=2, focus=46),            # "Old plugs": the cutaway
   K(t(89), 0.8, tgt=[-34, 9, 4], az=16, el=6, dist=78, fov=28, orbit=-0.8, dolly=0.01, ap=5, focus=78),                  # "And the blue?": the port again
   K(t(92), 0.6, tgt=[-20, 30, 18], az=14, el=8, dist=168, fov=28, orbit=-0.6, dolly=0.01, ap=5, focus=160),              # "Pantone": the card
-  K(t(96), 0.7, tgt=[-92, 96, 70], az=6, el=4, dist=650, fov=28, orbit=-0.3, dolly=0.01, ap=2, focus=300),               # "USB-IF": the page
+  K(t(96), 0.7, tgt=[-92, 96, 70], az=6, el=4, dist=650, fov=28, orbit=-0.3, dolly=0.01, ap=1.2, focus=640),               # "USB-IF": the page
   K(t(101), 0.75, tgt=[62, 8.6, 2], az=14, el=5, dist=112, fov=28, orbit=-1.0, dolly=0.02, ap=6, focus=112),            # "Yellow": whip-pan to the charging ports
   K(t(110) - 0.2, 0.8, tgt=[110, 4, 92], az=36, el=30, dist=330, fov=28, orbit=-1.2, dolly=0.01, ap=3, focus=330),       # "charging": the phone on the desk
   K(t(113) + 0.3, 0.3, **HOOK),                                                                                           # (under the CTA) back to frame 0

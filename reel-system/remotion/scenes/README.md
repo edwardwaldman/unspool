@@ -150,5 +150,48 @@ Pure black (style `rules/style-studio-black.json`, background `mode: "studio"`, 
 - `xsec` (remotion/lib/studio/touchx.tsx `XSecWorld`): a side-on screen cross-section: bevelled cover glass, drive/sense electrode pads (one pair per crossing, pitch `XS.Pp` 120), an RGB pixel row, backplate. Gold charge filaments (bloom) arch from pad to pad and bend into any conductor touching the glass; a large readings row (5 numbers, red under 97, "Values illustrative") sits under it. `props.xs`: `keys` (2D camera {t, dur, fx, fy, s}), `ev` (sorted; `arcs`, `read`, `solo`, `readSolo`, `centre`, `tapMark`, `glow`, `metal`, plus any touch gate), `objs` [{id, kind finger|pen|wool|glove|drop, path [{t, x, y lift above glass, a, op}]}], `touches` [{obj, ev (filaments bend), rev (reading dips), d, dx, ty, reach, w}], `labels` (ring + leader + three-line callout), `focusC`, `readC`, `centreX`, `tapAt`, `tapX`. Built example: output/how-touchscreens-work.
 - `hand` (touchx.tsx `HandScene`): a drawn real-world phone shot. `props.hand`: `kind` "snow" (gloved hand, incoming call from an invented `caller`; `conductive` false = the tap fails with a red cross at `failAt`, true = answered with a green ripple) or "rain" (home screen in the rain; a big drop lands on a tile at `ghostAt`, ghost ring and "GHOST TAP" pill, app opens "Calling Dad..."); `ev` gates (reach, press, answered, bigdrop, ghost, open); `t0`. Generic UI only, never iOS/Android look-alikes.
 - `server` (remotion/lib/studio/server.tsx): a generic 2U server on a dark floor and the bots that find it (what-happens-to-a-new-server). Same journey camera (`props.server.keys`, shots joined with camera `join`; the floor is cut to the camera's neighbourhood and the perspective is computed from every drawn point, so nothing reaches behind the eye). `props.server`: `ev` (eased params: `watch`, `wred`, `term`, `map`, `mapLit`, `scan`, `log`, `add`, `read`, `cert`, `web`, `req`, `envIn`, `envHot`, `envOpen`, `hiP`, `hiK`, `box`, `boxLift`, `coins`, `wall`, `solid`, `pipe`, `key`, `home`, `moveEnv`, `dim`), `ports` (state per port over time: 0 off, 1 green, 2 red, 3 capped, 4 blue), `term` / `env` (timed terminal lines), `flights` (screen-space packets between world points; `bounce`, `port` hits), `marks`, `labels` (as `journey`, plus optional `ly`, the label's screen y), `readouts` (count / clock cards), `clock` (stopwatch keys). `globe` {`pin` {lat, lon, label, sub}, `arcs` [{t, lat, lon, dur}], `spin`, `tilt`} with the eased `globe` param: a night-side Earth (Natural Earth land, earth-data.ts) drawn in screen space whose radius follows the camera scale (`GLOBE_K * s`), so pulling the camera out turns the server into a pin with no cut; `camDy` (eased) shifts the camera's screen centre for face-on framings. Deep push-ins: big upright art is split into strips (`Upright` `vx`), as one large 3D layer gets culled in part by the render browser. Built example: output/what-happens-to-a-new-server.
+- `usb3d` (remotion/lib/3d/Layer3D.tsx): **real 3D** (rules/visuals.md "Real 3D for objects"). It shows the pre-rendered three.js frame `render/public/3d/fNNNNN.jpg` for the reel's own frame (1080 x 1500, top-aligned, fading to black from `fade[0]` to `fade[1]`). On top it draws the 2D layer:
+  - `labels`: ring, leader and three lines, as `journey`, plus `ly`.
+  - `pins`: "NAME n" tags with a dot.
+  - `readouts`
+  - `tags`: honesty tags.
+  Every anchor `at` is a world point in mm, projected with the same camera as the render (`rig.project`). Shots set `props: {setup: "usb3d", world: "<name>"}`, and shots.json `worlds.<name>` = {`layer` {`dir`, `size`, `fade`}, `cam` (the same keys as world3d.json), `over` {`labels`, `pins`, `readouts`, `tags`}}. Built example: output/why-usb-3-ports-are-blue (make-shots.py writes both world3d.json and shots.json).
 - PhoneScreen (Desk.tsx, used by `unspool`): `phone.snap: true` makes step 1 a camera viewfinder over a handwritten ruled page (`notes` lines) with a shutter flash (the ad snap moment, brand/ads/README.md); `phone.reel.art: "touch"` plays a mini touch grid whose readings dip under a moving fingertip; `phone.reel.art: "server"` a mini server behind a brick firewall with packets bouncing off it, and `phone.sketch: "server"` draws that sketch on the notes page.
+
+## 3D kit (remotion/lib/3d, rules/visuals.md "Real 3D for objects")
+Physical objects are real three.js meshes (three 0.186 from the root node_modules). They are rendered headless in Chromium with SwiftShader by `node pipeline/render3d.mjs output/<slug> [--workers 4] [--from s --to s] [--stills t ...] [--q "nobloom=1&noap=1"]`, with one browser per worker. Stills go to `render/preview3d/t<sec>.png`; frames go to `render/public/3d` (gitignored), and existing frames are skipped. `render/render3d-stats.json` records the seconds per frame. Remotion then composites the frames (setup `usb3d`); stages/render.mjs and preview.mjs serve `render/public` as the public dir when it exists, and copy `assets/` into it.
+
+- **The world file** `output/<slug>/world3d.json`:
+  - `scene`: a module in lib/3d/scenes.
+  - `size` [w, h] and `dur` (s).
+  - `cam`: camera keys {`t`, `dur`, `tgt` [x, y, z] mm, `az`, `el` (deg), `dist` (mm), `fov`, `roll`, `orbit` (deg/s), `dolly` (fraction/s), `rise`, `focus` (mm, the depth-of-field plane), `ap` (aperture, 0 = no DOF), `hop` (pull-out mid-move), `fill` (headlight)}. The distance is eased on a log scale. Motion blur switches on by itself on fast moves: 3-7 sub-frames over a half-frame shutter.
+  - `ev`: eased events {`t`, `name`, `to`, `dur`}.
+  - Plus whatever the scene reads (`layout`, `traces`, `flows`, `hl`, `pinCol`).
+- **page.html**: loads the fonts (Inter, Source Serif 4 from @fontsource) and the scene, and exposes `window.renderAt(T)`.
+- **post.js `createStage`**:
+  - Renderer: AgX tone mapping, PCF soft shadows, local clipping.
+  - Environment: a PMREM of `studioEnv()` (softboxes and strip lights on black, a warm desk bounce, a dim front card).
+  - Lights: a key with a shadow camera fitted to the view every frame, a rim, a hemisphere fill, and a directional headlight `cfill` above the camera.
+  - Composer: `AccumPass` (sub-frame motion blur, One/One blending at 1/n), bokeh, bloom (off unless a scene asks), output.
+- **materials.js `makeMaterials()`**:
+  - Metals: `alu` and `aluDark` (bead-blasted), `chamfer` (polished, anisotropic), `steel` (nickel, brushed), `gold` (anisotropic streak), `copper`, `tin`.
+  - Plastics: `blue` (Pantone 300 C-like #0A5CC0 with clearcoat), `black`, `yellow`, `red`, `rubber`, `jacket`.
+  - Glass: `glassBlack`, `xglass` (the x-ray glass with a fresnel-like clearcoat edge).
+  - Board and parts: `fr4`, `silicon`, `ceramic`, `ceramicDark`, `paper`.
+  - Helpers: `glowable(base, col)` and `setGlow(m, v, k)` (lit parts glow with their material), `fade(m, v)` (glass x-ray fade; sets needsUpdate), `canvasTex`, `brushTex`, `blastTex`, `walnutTextures`.
+- **parts.js** (millimetres; spec values in spec.js):
+  - `usbAReceptacle(M, {insert, ss, cutX, tails, legs, shellMat})`: a 0.3 mm steel shell with a flared mouth and four retention tabs, and a rounded tongue in the upper half (11.0 x 1.84 mm). The 4 USB 2.0 spring contacts (pins 1-4 at x -3.5, -1, 1, 3.5) are bent strips. The 5 SuperSpeed blades (pins 9, 8, 7, 6, 5 at x -4, -2, 0, 2, 4) sit nearer the mouth. It also has through-hole tails and legs. `cutX` clips it for a cutaway. Returns `pins` (meshes per pin) and `mats` (glowable per pin). `pinPoint(p)` gives a contact's world point for labels.
+  - `usbAPlug(M, {insert, ss, cutX, body, len})`: the steel insert with latch windows, flat contacts (VBUS and GND longer), SuperSpeed spring beams when `ss`, and an overmould with grip ribs and a strain relief. The tip is at z = 0, pointing -z.
+  - `cableTube(mat, pts, r)`: a cable run along a curve.
+  - `cableEnd(M)`: the stripped end. It has a jacket ring, 192 braid wires (instanced), the foil, filler threads, the SDP pairs (blue/yellow and purple/orange, 7-strand cores), each pair in its own foil with a drain wire, the UTP pair (white/green), VBUS (red) and GND (black). `mats` are keyed by id for highlighting.
+  - `board(M, {rect, ppm, draw})`: a PCB. The `draw` callback paints the copper pours, traces, vias and silkscreen on a canvas, which is used as the mask colour and as a bump map so traces stand up under the mask. It has a physical solder mask (clearcoat) and a textured FR4 edge.
+  - Board parts: `smdPassives` (0402/0603 with tin end caps), `qfn` (7 mm with an etched marking and side pads), `crystal`, `sot23`, `ribbon` (a lit trace overlay), `along` (a point along a polyline).
+  - `laptopBase(M, {ports, inserts})`: an aluminium base with the side panel extruded with real holes and a chamfer. It has HDMI, USB 2.0, USB 3.0 (blue), USB-C, a jack, vents, yellow and red charging ports and an LED, plus keys, a trackpad, a lid on its hinge and etched port icons. `setXray(v)` fades the case to glass.
+  - Props: `phone` (a canvas screen texture), `swatchCard`, `paperPage(M, {w, h, draw, curl})` (a typeset page that returns word boxes for highlight quads), and `desk` (walnut with grain and flecks).
+- **rig.js**: `camAt`, `applyPose`, `speedAt`, `evAt`, and `project(T, keys, pt, W, H)`, which Layer3D uses to pin 2D labels to 3D points.
+- **Look checks**:
+  - Render stills of every beat first.
+  - Black frames mean the eye is inside geometry or the sub-frames are not accumulating.
+  - White blobs mean an emissive or headlight is too strong, or bloom is on.
+  - Keep the camera fill a directional headlight: a point light at the lens blows out near parts.
 
