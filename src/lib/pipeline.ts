@@ -960,7 +960,7 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     const readStart = t0;
     const onFirst = (fp: FirstPages) => {
       firstAt = Date.now();
-      logTiming(documentId, "extract", firstAt - readStart, `method=ocr first_pages=${fp.pages} of=${fp.pageCount} words=${fp.wordCount}`);
+      logTiming(documentId, "extract", firstAt - readStart, `method=ocr first_pages=${fp.pages} of=${fp.pageCount} words=${fp.wordCount}${fp.encrypted ? " scan_encrypted=1" : ""}`);
       // The free trial turns this file down once it's read (below): nothing is started for it.
       if (ent.trialing && fp.pageCount > TRIAL.maxPages) return;
       if (fp.wordCount < 120) return logTiming(documentId, "first_pages_thin", 0, `words=${fp.wordCount}`);
@@ -996,7 +996,7 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     if (ent.trialing && typed === null && (extracted.pageCount ?? 0) > TRIAL.maxPages) throw new ExtractionError(TRIAL_PAGES_MESSAGE);
     const researched = "researched" in extracted && extracted.researched;
     // A scan read in parts logged "extract" when its opening pages were in (reel 1's wait), and ocr_rest for the rest.
-    if (firstAt === null) logTiming(documentId, researched ? "research" : "extract", Date.now() - t0, extracted.method ? `method=${extracted.method}` : "");
+    if (firstAt === null) logTiming(documentId, researched ? "research" : "extract", Date.now() - t0, `${extracted.method ? `method=${extracted.method}` : ""}${"scanEncrypted" in extracted && extracted.scanEncrypted ? ` scan_encrypted=${extracted.scanEncrypted}` : ""}`.trim());
     // Postgres refuses text with NUL characters or broken surrogate pairs (PDFs are full of them). The save failed
     // silently, planning carried on, and every reel then failed with "document text missing".
     const saveText = async (text: string) => {
