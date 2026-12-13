@@ -244,6 +244,16 @@ export type PipelineFlags = {
    * is ready. A prompt change to reel 2: the owner's blind A/B decides. Timing notes say saw_r1=1. Default off.
    */
   reel_two_sees_reel_one?: boolean;
+  /**
+   * A scanned PDF longer than this many pages (true: 3; a number: 1-10) has its opening pages read first, on their own,
+   * and reel 1 made from them (the quick pass a typed topic gets), while the rest of the file is read at the same time
+   * in parts (scan_chunk_pages each). The plan for the other reels waits for the whole text and keeps reel 1 and the
+   * reel 2 it promises. Same reader, same pages read; owner's request (Dec 13). Timing rows: extract (the opening
+   * pages), call_ocr / call_ocr_rest, ocr_rest (the whole text). Default off.
+   */
+  scan_first_pages?: boolean | number;
+  /** scan_first_pages: pages per read for the rest of the scan (default 8, 2-30). */
+  scan_chunk_pages?: number;
 };
 
 const FLAGS_TTL = 30_000;

@@ -4,7 +4,7 @@ import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel, topupBalance } from "./credits";
 import { PLANS, TRIAL, TRIAL_PAGES_MESSAGE, maxWordsFor } from "./plans";
 import type { DocumentRow, ReelRow } from "./db-types";
-import { ExtractionError, extractDocument, warmReader } from "./extract";
+import { ExtractionError, extractDocument, warmReader, type FirstPages } from "./extract";
 import { isPastedDocument, tidyPrompt } from "./prompt-text";
 import { dispatch } from "./jobs";
 import type { AudioMap, Plan, ReelScript } from "./schema";
@@ -271,6 +271,28 @@ function knownNotesModel(flags: PipelineFlags): string | true | false {
   return (typeof v === "string" && modelFor(v, "")) || false;
 }
 
+/**
+ * Pipeline flag scan_first_pages: true (the first 3 pages) or how many opening pages (1-10) a long scan's reel 1 is made
+ * from; scan_chunk_pages: how many pages each of the rest's reads gets (default 8, 2-30). Null (off) by default.
+ */
+export function scanFirstPagesFrom(flags: PipelineFlags): { pages: number; chunkPages: number } | null {
+  const v = flags.scan_first_pages;
+  const pages = v === true ? 3 : typeof v === "number" && Number.isFinite(v) ? Math.round(v) : 0;
+  if (pages < 1 || pages > 10) return null;
+  const c = flags.scan_chunk_pages;
+  const chunkPages = typeof c === "number" && Number.isFinite(c) ? Math.min(30, Math.max(2, Math.round(c))) : 8;
+  return { pages, chunkPages };
+}
+
+/**
+ * scan_first_pages: what reel 1's planner and writer read while the rest of a long scan is still being read: the opening
+ * pages, told they are only the opening of a longer document, so reel 1 teaches what they say and never claims to cover
+ * the whole of it (the plan for the other reels is made from the whole text, around reel 1).
+ */
+export function openingPagesNotes(fp: Pick<FirstPages, "text" | "pages" | "pageCount">) {
+  return `[The opening pages (${fp.pages} of ${fp.pageCount}) of a longer document; the rest is still being read. Teach what these pages say: never suggest they are the whole document or that you have seen what comes later, and never mention pages, excerpts or this note. If they are mostly a cover, contents or other front matter, teach the real content they show (such as what the contents say the document covers).]\n\n${fp.text}`;
+}
+
 /** The research model a pipeline flag asks for; undefined keeps the default. */
 const researchModelFrom = (flags: PipelineFlags) => modelFor(flags.research_model, "") || undefined;
 
@@ -400,7 +422,17 @@ type QuickStart = {
 /** Reel 1 written from the quick pass, with the plan and the checked notes it was written from. */
 type QuickHead = { draft: ReelOneDraft; plan: Plan; text: string };
 
-function quickFirstReel(request: string, doc: { id: string; user_id: string | null; ip_hash: string | null; file_name: string }, flags: PipelineFlags = {}, onHead?: (h: QuickHead) => void): QuickStart {
+/**
+ * Where the quick pass's notes come from: a typed topic's quick research (`request`), or notes already in hand
+ * (`notes`: a long scan's opening pages, pipeline flag scan_first_pages), which are checked, planned and written from
+ * the same way. `quick`: writeReelScript's quick (a free account's short reel 1), as generateReel will set it; a typed
+ * topic's quick pass only ever runs for those.
+ */
+type QuickSource = { request: string } | { notes: string; label: string };
+
+function quickFirstReel(source: QuickSource, doc: { id: string; user_id: string | null; ip_hash: string | null; file_name: string }, flags: PipelineFlags = {}, onHead?: (h: QuickHead) => void, opts: { quick?: boolean } = {}): QuickStart {
+  const quick = opts.quick ?? true;
+  const fromLabel = "label" in source ? ` from=${source.label}` : "";
   const stop = new AbortController();
   let head: { draft: ReelOneDraft; keep: KeptReels } | null = null;
   let taken = false;
@@ -409,7 +441,8 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
   // The quick notes' content check (content_check_alongside: still running while reel 1 is planned and written).
   let checked: Promise<boolean> = Promise.resolve(true);
   const alongside = flags.content_check_alongside === true;
-  const run = async () => {
+  /** The quick research's notes (a typed topic), or null when it stopped, came back thin or failed (stage says which). */
+  const research = async (request: string): Promise<string | null> => {
     const ask = request.trim();
     const t0 = Date.now();
     // Pipeline flag quick_research_model: the quick pass on its own model (else research_model's, else the default).
@@ -426,7 +459,7 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
     let from = "";
     if (known) {
       const k = await knownTopicNotes(ask, { ...(known === true ? {} : { model: known }), signal: stop.signal, report: callTiming(doc.id, "call_research_known") }).catch(() => null);
-      if (stop.signal.aborted) return;
+      if (stop.signal.aborted) return null;
       if (k?.notes && k.notes.split(/\s+/).length >= 120) {
         notes = k.notes;
         from = "known";
@@ -434,14 +467,25 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
       } else from = `web(known=${k?.why ?? "failed"})`;
     }
     if (notes === null) ({ notes } = await fromWeb);
-    if (stop.signal.aborted) return;
+    if (stop.signal.aborted) return null;
     if (!notes || notes.split(/\s+/).length < 120) {
       stage = "thin";
-      return;
+      return null;
     }
     logTiming(doc.id, "research_quick", Date.now() - t0, [leanNote, from ? `from=${from}` : ""].filter(Boolean).join(" "));
+    return `Topic requested: ${ask}\n\n${notes}`;
+  };
+  const run = async () => {
+    let notes: string | null;
+    if ("request" in source) notes = await research(source.request);
+    else {
+      // Too little to make a reel from (a cover, a blank page): reel 1 waits for the whole text, as before.
+      notes = source.notes.split(/\s+/).filter(Boolean).length >= 120 ? source.notes : null;
+      if (notes === null) stage = "thin";
+    }
+    if (notes === null || stop.signal.aborted) return;
     stage = "check";
-    const text = cleanText(`Topic requested: ${ask}\n\n${notes}`);
+    const text = cleanText(notes);
     const planning = new AbortController();
     // The writer only ever reads checked text: the quick notes get the same check as the full ones (no strike: the
     // person only typed the topic, which passed). Alongside: reel 1 is planned and written meanwhile, but nothing is
@@ -468,10 +512,10 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
       if (head || stop.signal.aborted || p.reels.length < 2) return;
       const [first, next] = p.reels;
       const wf = writerFlags(flags);
-      const draft = given ?? startReelOne({ fileName: doc.file_name, text, plan: p, quick: true, partial, fromQuickNotes: true, ...wf, voice: prevoiceFor(doc.id, p.language, flags, alongside ? check : undefined), report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick${writerNote(wf)}` }) });
+      const draft = given ?? startReelOne({ fileName: doc.file_name, text, plan: p, quick, partial, fromQuickNotes: true, ...wf, voice: prevoiceFor(doc.id, p.language, flags, alongside ? check : undefined), report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick${fromLabel}${writerNote(wf)}` }) });
       head = { draft, keep: { language: p.language, first: { title: first.title, hook: first.hook, section: first.section }, next: { title: next.title, hook: next.hook } } };
       stage = "written";
-      logTiming(doc.id, "plan_quick", Date.now() - t2, `reels=${p.reels.length}${given ? " one_shot=1" : ""}`);
+      logTiming(doc.id, "plan_quick", Date.now() - t2, `reels=${p.reels.length}${given ? " one_shot=1" : ""}${fromLabel}`);
       const hand = () => {
         try {
           onHead?.({ draft, plan: p, text });
@@ -490,7 +534,7 @@ function quickFirstReel(request: string, doc: { id: string; user_id: string | nu
     if (flags.one_shot_reel_one === true) {
       const wf = writerFlags(flags);
       const shot: { draft: ReelOneDraft | null } = { draft: null };
-      shot.draft = startReelOne({ fileName: doc.file_name, text, plan: ONE_SHOT_BASIS, quick: true, partial: true, fromQuickNotes: true, oneShot: true, ...wf, voice: prevoiceFor(doc.id, () => shot.draft?.basis.plan.language, flags, alongside ? check : undefined), report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick one_shot=1${writerNote(wf)}` }) });
+      shot.draft = startReelOne({ fileName: doc.file_name, text, plan: ONE_SHOT_BASIS, quick, partial: true, fromQuickNotes: true, oneShot: true, ...wf, voice: prevoiceFor(doc.id, () => shot.draft?.basis.plan.language, flags, alongside ? check : undefined), report: callTiming(doc.id, "call_write", { note: `reel=1 ahead=quick one_shot=1${fromLabel}${writerNote(wf)}` }) });
       const draft = shot.draft;
       // Stopped before its header was handed over: nothing else holds it.
       stop.signal.addEventListener("abort", () => head?.draft !== draft && draft.drop(), { once: true });
@@ -883,7 +927,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     }
     // A free account's typed topic (not a pasted document): reel 1 from a quick research pass, alongside the full one.
     const topic = typed !== null ? tidyPrompt(typed) : null;
-    let quickEarly: EarlyReelOne | null = null;
+    // Assigned in a callback too (scan_first_pages), so never narrowed to null below.
+    let quickEarly = null as EarlyReelOne | null;
     if (topic !== null && quickFirst && !isPastedDocument(topic)) {
       // early_reel_one "quick": reel 1 is saved from the quick plan as soon as the quick pass has written it, while the
       // full research is still running.
@@ -892,7 +937,7 @@ export async function processDocument(documentId: string, opts: { inline?: boole
         anyEarly = quickEarly;
       }
       const qe = quickEarly;
-      lead.quick = quickFirstReel(topic, doc, flags, qe ? (h) => qe.fromQuick(h, () => lead.quick?.claim()) : undefined);
+      lead.quick = quickFirstReel({ request: topic }, doc, flags, qe ? (h) => qe.fromQuick(h, () => lead.quick?.claim()) : undefined);
     }
     // The full research failing (or its notes breaking the content rules) after reel 1 was saved from the quick notes:
     // those notes, already checked, stand in for it rather than failing a document whose reel 1 is playing.
@@ -907,6 +952,27 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     const ocrModel = modelFor(flags.ocr_model, "") || undefined;
     // A file's read is timed from its download; a typed topic's research from here.
     if (typed !== null) t0 = Date.now();
+    // Pipeline flag scan_first_pages: a long scan's opening pages are read first and reel 1 is made from them (the quick
+    // pass a typed topic gets, with those pages as its notes), while the rest of the file is read; the plan for the
+    // other reels waits for the whole text, keeping reel 1 and the reel 2 it promises.
+    const firstPages = typed === null ? scanFirstPagesFrom(flags) : null;
+    let firstAt: number | null = null;
+    const readStart = t0;
+    const onFirst = (fp: FirstPages) => {
+      firstAt = Date.now();
+      logTiming(documentId, "extract", firstAt - readStart, `method=ocr first_pages=${fp.pages} of=${fp.pageCount} words=${fp.wordCount}`);
+      // The free trial turns this file down once it's read (below): nothing is started for it.
+      if (ent.trialing && fp.pageCount > TRIAL.maxPages) return;
+      if (fp.wordCount < 120) return logTiming(documentId, "first_pages_thin", 0, `words=${fp.wordCount}`);
+      // early_reel_one "quick": reel 1 saved and paid for as soon as it's written (the free reel or owner test mode only:
+      // earlyReelOne turns anything else down), while the rest of the file is still being read.
+      if (quickFirst && flags.early_reel_one === "quick") {
+        quickEarly = earlyReelOne({ documentId, doc, ent, plan_, text: "", lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: processStart, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS });
+        anyEarly = quickEarly;
+      }
+      const qe = quickEarly;
+      lead.quick = quickFirstReel({ notes: openingPagesNotes(fp), label: "pages" }, doc, flags, qe ? (h) => qe.fromQuick(h, () => lead.quick?.claim()) : undefined, { quick: quickFirst });
+    };
     let extracted = typed !== null
       ? await promptSource(typed, maxWordsFor(ent.tier), { ...(researchModel ? { model: researchModel } : {}), report: callTiming(documentId, "call_research") }).catch(quickNotes)
       : await extractDocument(Buffer.from(await file.arrayBuffer()), doc.file_name, {
@@ -915,11 +981,22 @@ export async function processDocument(documentId: string, opts: { inline?: boole
           ...(ocrModel ? { ocrModel } : {}),
           ...(flags.ocr_no_thinking === true ? { ocrNoThinking: true } : {}),
           onOcr: callTiming(documentId, "call_ocr", flags.ocr_no_thinking === true ? { note: "nothink=1" } : {}),
+          ...(firstPages
+            ? {
+                scanFirst: {
+                  ...firstPages,
+                  onFirst,
+                  onRest: callTiming(documentId, "call_ocr_rest", flags.ocr_no_thinking === true ? { note: "nothink=1" } : {}),
+                  onDone: (r: { ms: number; pages: number; parts: number }) => logTiming(documentId, "ocr_rest", Date.now() - readStart, `pages=${r.pages} parts=${r.parts} read=${r.ms}ms`),
+                },
+              }
+            : {}),
         });
     // The free trial turns long documents down (owner's call, Dec 8 2026): Ultra's 1,000 pages are for paying accounts.
     if (ent.trialing && typed === null && (extracted.pageCount ?? 0) > TRIAL.maxPages) throw new ExtractionError(TRIAL_PAGES_MESSAGE);
     const researched = "researched" in extracted && extracted.researched;
-    logTiming(documentId, researched ? "research" : "extract", Date.now() - t0, extracted.method ? `method=${extracted.method}` : "");
+    // A scan read in parts logged "extract" when its opening pages were in (reel 1's wait), and ocr_rest for the rest.
+    if (firstAt === null) logTiming(documentId, researched ? "research" : "extract", Date.now() - t0, extracted.method ? `method=${extracted.method}` : "");
     // Postgres refuses text with NUL characters or broken surrogate pairs (PDFs are full of them). The save failed
     // silently, planning carried on, and every reel then failed with "document text missing".
     const saveText = async (text: string) => {
@@ -985,6 +1062,12 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     if (head && !savedQuick) lead.draft = head.draft;
     // The quick pass hadn't written reel 1 by now (still going, too thin, failed): reel 1 waits for the full plan.
     else if (!head && lead.quick) logTiming(documentId, "quick_missed", Date.now() - lead.quick.startedAt, `state=${lead.quick.state()}`);
+    // A scan's opening pages whose reel 1 wasn't saved early: that pass is over, and the file goes on as any file does
+    // (early_reel_one_files can still save reel 1 from the plan as it streams in).
+    if (typed === null && quickEarly && !savedQuick && !head) {
+      quickEarly = null;
+      anyEarly = null;
+    }
     let kept = Boolean(head);
     t0 = Date.now();
     const report = plannerNote(flags) ? callTiming(documentId, "call_plan", { note: plannerNote(flags) }) : callTiming(documentId, "call_plan");
