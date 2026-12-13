@@ -1,0 +1,155 @@
+{
+  "note": "Reference images for drawing only: study material, never assets. The image files are gitignored; this file keeps where each came from.",
+  "subjects": [
+    {
+      "name": "head sagittal section",
+      "slug": "head-sagittal-section",
+      "queries": [
+        "midsagittal section head neck",
+        "sagittal section of head anatomy",
+        "human head median section",
+        "nasal cavity pharynx sagittal",
+        "head and neck sagittal MRI"
+      ],
+      "sheet": "refs/head-sagittal-section/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "pharynx airway",
+      "slug": "pharynx-airway",
+      "queries": [
+        "pharynx anatomy",
+        "nasopharynx oropharynx laryngopharynx",
+        "throat anatomy diagram",
+        "soft palate uvula",
+        "upper airway anatomy"
+      ],
+      "sheet": "refs/pharynx-airway/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "jaw muscles",
+      "slug": "jaw-muscles",
+      "queries": [
+        "masseter muscle",
+        "temporalis muscle",
+        "muscles of mastication",
+        "mandible lateral view",
+        "temporomandibular joint"
+      ],
+      "sheet": "refs/jaw-muscles/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "middle ear eustachian tube",
+      "slug": "middle-ear-eustachian-tube",
+      "queries": [
+        "middle ear anatomy",
+        "tympanic membrane eardrum",
+        "eustachian tube",
+        "auditory tube anatomy",
+        "ear anatomy diagram"
+      ],
+      "sheet": "refs/middle-ear-eustachian-tube/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "brain sagittal",
+      "slug": "brain-sagittal",
+      "queries": [
+        "brain midsagittal section",
+        "cerebrum cerebellum brainstem",
+        "brain blood vessels",
+        "cerebral arteries",
+        "brain lateral view"
+      ],
+      "sheet": "refs/brain-sagittal/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "person yawning",
+      "slug": "person-yawning",
+      "queries": [
+        "yawning man",
+        "yawning woman",
+        "yawning child",
+        "yawn",
+        "yawning baby"
+      ],
+      "sheet": "refs/person-yawning/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "human head profile",
+      "slug": "human-head-profile",
+      "queries": [
+        "face profile side view",
+        "head lateral view",
+        "human ear side view",
+        "skull lateral view",
+        "profile portrait drawing"
+      ],
+      "sheet": "refs/human-head-profile/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "thermal image head",
+      "slug": "thermal-image-head",
+      "queries": [
+        "thermogram face",
+        "thermal camera person",
+        "infrared thermography face",
+        "thermal imaging",
+        "heat map"
+      ],
+      "sheet": "refs/thermal-image-head/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "bar chart comparison",
+      "slug": "bar-chart-comparison",
+      "queries": [
+        "bar chart",
+        "bar graph",
+        "column chart",
+        "percentage bar chart",
+        "bar graph two bars"
+      ],
+      "sheet": "refs/bar-chart-comparison/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    },
+    {
+      "name": "smartphone quiz app",
+      "slug": "smartphone-quiz-app",
+      "queries": [
+        "mobile app quiz",
+        "phone screen app",
+        "smartphone app interface",
+        "quiz question multiple choice",
+        "mobile user interface"
+      ],
+      "sheet": "refs/smartphone-quiz-app/sheet.jpg",
+      "searched_at": "2026-12-13T02:47:00.493Z",
+      "sources_used": [],
+      "images": []
+    }
+  ]
+}

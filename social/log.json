@@ -347,7 +347,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "UvyONliUev2R3Sw1HKCK"
+     "instagram": "lr4USFtZAGmceNL4Z2Ov"
     },
     "why": "owner 2026-12-13: \"Post the highlighting reel at one point bc now instagram trusts with 1k starting views instead of 200\""
    },
@@ -30217,9 +30217,50 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "UvyONliUev2R3Sw1HKCK",
-   "created_at": "2026-12-13T02:45:17.610Z"
+   "created_at": "2026-12-13T02:45:17.610Z",
+   "deleted_at": "2026-12-13T02:50:00.832Z",
+   "deleted_why": "swap in the final QA'd cut of the same reel"
+  },
+  {
+   "plan_date": "2026-12-13",
+   "platform": "instagram",
+   "slot": "19:07",
+   "scheduled_for": "2026-12-14T00:07:00Z",
+   "video": "how-to-study-better",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/85ec7616c0a24aca115a89bd7c03b2806fa1f2ef/brand/social/unspool-ad-how-to-study-better.mp4",
+   "caption": "highlighting and rereading were rated LOW in a review of 10 study techniques 📚 testing yourself + spacing it out won (Dunlosky et al. 2013). turn your notes into reels at unspool.cc (link in bio) #studytok #learnontiktok #highschool #studytips",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "studytips"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"Post the highlighting reel at one point bc now instagram trusts with 1k starting views instead of 200\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "lr4USFtZAGmceNL4Z2Ov",
+   "created_at": "2026-12-13T02:50:03.124Z"
   }
  ],
  "comments": {
@@ -30914,14 +30955,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-10T11:52:56.281Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-10T11:52:56.555Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-10T11:52:56.845Z",
    "command": "cancel"
@@ -31712,6 +31745,14 @@
   },
   {
    "at": "2026-12-13T02:45:16.025Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-13T02:50:00.418Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-13T02:50:00.976Z",
    "command": "plan"
   }
  ],
@@ -34783,6 +34824,12 @@
    "kind": "post",
    "decision": "cancelled instagram rage-wedding-speech at 2026-12-14T00:07:00Z",
    "why": "owner 2026-12-13: post the highlighting reel at a prime slot; this story moves later"
+  },
+  {
+   "at": "2026-12-13T02:50:00.832Z",
+   "kind": "post",
+   "decision": "cancelled instagram how-to-study-better at 2026-12-14T00:07:00Z",
+   "why": "swap in the final QA'd cut of the same reel"
   }
  ],
  "breakouts": [
