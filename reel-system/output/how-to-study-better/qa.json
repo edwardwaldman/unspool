@@ -1,0 +1,977 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-13T02:09:30.457Z",
+      "result": "FAIL",
+      "fails": [
+        "pixel check FAIL on a still"
+      ],
+      "fixed": ""
+    }
+  ],
+  "stills": [
+    {
+      "frame": 0,
+      "tag": "start",
+      "file": "00_t0.00_start.png"
+    },
+    {
+      "frame": 5,
+      "tag": "shot-s1-desk",
+      "file": "01_t0.17_shot-s1-desk.png"
+    },
+    {
+      "frame": 13,
+      "tag": "beat-s1.1-ringhl",
+      "file": "02_t0.43_beat-s1.1-ringhl.png"
+    },
+    {
+      "frame": 15,
+      "tag": "0.5s",
+      "file": "03_t0.50_0.5s.png"
+    },
+    {
+      "frame": 30,
+      "tag": "1.0s",
+      "file": "04_t1.00_1.0s.png"
+    },
+    {
+      "frame": 38,
+      "tag": "beat-s1.2-stampst1",
+      "file": "05_t1.27_beat-s1.2-stampst1.png"
+    },
+    {
+      "frame": 49,
+      "tag": "beat-s1.3-lifthl",
+      "file": "06_t1.63_beat-s1.3-lifthl.png"
+    },
+    {
+      "frame": 86,
+      "tag": "beat-s1.5-stampst2",
+      "file": "07_t2.87_beat-s1.5-stampst2.png"
+    },
+    {
+      "frame": 116,
+      "tag": "beat-s1.6-focusnote",
+      "file": "08_t3.87_beat-s1.6-focusnote.png"
+    },
+    {
+      "frame": 131,
+      "tag": "beat-s1.8-circlenote3",
+      "file": "09_t4.37_beat-s1.8-circlenote3.png"
+    },
+    {
+      "frame": 170,
+      "tag": "shot-s2-sketch",
+      "file": "10_t5.67_shot-s2-sketch.png"
+    },
+    {
+      "frame": 185,
+      "tag": "mascot-m0-count2",
+      "file": "11_t6.17_mascot-m0-count2.png"
+    },
+    {
+      "frame": 201,
+      "tag": "beat-s2.1-pick0",
+      "file": "12_t6.70_beat-s2.1-pick0.png"
+    },
+    {
+      "frame": 230,
+      "tag": "beat-s2.2-ring00",
+      "file": "13_t7.67_beat-s2.2-ring00.png"
+    },
+    {
+      "frame": 249,
+      "tag": "beat-s2.3-ring01",
+      "file": "14_t8.30_beat-s2.3-ring01.png"
+    },
+    {
+      "frame": 276,
+      "tag": "beat-s2.4-header00",
+      "file": "15_t9.20_beat-s2.4-header00.png"
+    },
+    {
+      "frame": 299,
+      "tag": "beat-s2.6-close1",
+      "file": "16_t9.97_beat-s2.6-close1.png"
+    },
+    {
+      "frame": 325,
+      "tag": "beat-s2.7-recall1",
+      "file": "17_t10.83_beat-s2.7-recall1.png"
+    },
+    {
+      "frame": 349,
+      "tag": "beat-s2.8-header11",
+      "file": "18_t11.63_beat-s2.8-header11.png"
+    },
+    {
+      "frame": 372,
+      "tag": "beat-s2.10-col20",
+      "file": "19_t12.40_beat-s2.10-col20.png"
+    },
+    {
+      "frame": 394,
+      "tag": "beat-s2.11-bar20",
+      "file": "20_t13.13_beat-s2.11-bar20.png"
+    },
+    {
+      "frame": 431,
+      "tag": "beat-s2.12-col21",
+      "file": "21_t14.37_beat-s2.12-col21.png"
+    },
+    {
+      "frame": 455,
+      "tag": "beat-s2.13-bar21",
+      "file": "22_t15.17_beat-s2.13-bar21.png"
+    },
+    {
+      "frame": 498,
+      "tag": "beat-s2.14-header22",
+      "file": "23_t16.60_beat-s2.14-header22.png"
+    },
+    {
+      "frame": 516,
+      "tag": "beat-s2.16-split3",
+      "file": "24_t17.20_beat-s2.16-split3.png"
+    },
+    {
+      "frame": 559,
+      "tag": "beat-s2.17-cram3",
+      "file": "25_t18.63_beat-s2.17-cram3.png"
+    },
+    {
+      "frame": 585,
+      "tag": "beat-s2.18-gap3",
+      "file": "26_t19.50_beat-s2.18-gap3.png"
+    },
+    {
+      "frame": 594,
+      "tag": "beat-s2.19-spaced3",
+      "file": "27_t19.80_beat-s2.19-spaced3.png"
+    },
+    {
+      "frame": 602,
+      "tag": "beat-s2.20-delta3",
+      "file": "28_t20.07_beat-s2.20-delta3.png"
+    },
+    {
+      "frame": 635,
+      "tag": "beat-s2.21-hide0",
+      "file": "29_t21.17_beat-s2.21-hide0.png"
+    },
+    {
+      "frame": 662,
+      "tag": "beat-s2.26-fill40",
+      "file": "30_t22.07_beat-s2.26-fill40.png"
+    },
+    {
+      "frame": 692,
+      "tag": "beat-s2.27-caption4",
+      "file": "31_t23.07_beat-s2.27-caption4.png"
+    },
+    {
+      "frame": 736,
+      "tag": "beat-s2.28-fill41",
+      "file": "32_t24.53_beat-s2.28-fill41.png"
+    },
+    {
+      "frame": 764,
+      "tag": "beat-s2.29-ring41",
+      "file": "33_t25.47_beat-s2.29-ring41.png"
+    },
+    {
+      "frame": 798,
+      "tag": "beat-s2.30-header41",
+      "file": "34_t26.60_beat-s2.30-header41.png"
+    },
+    {
+      "frame": 820,
+      "tag": "beat-s2.32-values275815minuteslater",
+      "file": "35_t27.33_beat-s2.32-values275815minuteslater.png"
+    },
+    {
+      "frame": 859,
+      "tag": "beat-s2.33-win21",
+      "file": "36_t28.63_beat-s2.33-win21.png"
+    },
+    {
+      "frame": 878,
+      "tag": "mascot-m10-shrug",
+      "file": "37_t29.27_mascot-m10-shrug.png"
+    },
+    {
+      "frame": 899,
+      "tag": "beat-s2.34-note21feelslikeitworks",
+      "file": "38_t29.97_beat-s2.34-note21feelslikeitworks.png"
+    },
+    {
+      "frame": 939,
+      "tag": "beat-s2.35-values256421weeklater",
+      "file": "39_t31.30_beat-s2.35-values256421weeklater.png"
+    },
+    {
+      "frame": 947,
+      "tag": "beat-s2.36-win20",
+      "file": "40_t31.57_beat-s2.36-win20.png"
+    },
+    {
+      "frame": 966,
+      "tag": "beat-s2.37-strike21",
+      "file": "41_t32.20_beat-s2.37-strike21.png"
+    },
+    {
+      "frame": 987,
+      "tag": "shot-s3-desk",
+      "file": "42_t32.90_shot-s3-desk.png"
+    },
+    {
+      "frame": 1000,
+      "tag": "beat-s3.0-uiphone1",
+      "file": "43_t33.33_beat-s3.0-uiphone1.png"
+    },
+    {
+      "frame": 1015,
+      "tag": "beat-s3.1-cam10001900125",
+      "file": "44_t33.83_beat-s3.1-cam10001900125.png"
+    },
+    {
+      "frame": 1028,
+      "tag": "beat-s3.2-uiphone2",
+      "file": "45_t34.27_beat-s3.2-uiphone2.png"
+    },
+    {
+      "frame": 1039,
+      "tag": "beat-s3.3-uiphone3",
+      "file": "46_t34.63_beat-s3.3-uiphone3.png"
+    },
+    {
+      "frame": 1051,
+      "tag": "beat-s3.4-focushl",
+      "file": "47_t35.03_beat-s3.4-focushl.png"
+    },
+    {
+      "frame": 1070,
+      "tag": "beat-s3.6-lowerhl",
+      "file": "48_t35.67_beat-s3.6-lowerhl.png"
+    },
+    {
+      "frame": 1083,
+      "tag": "beat-s3.7-ringhl",
+      "file": "49_t36.10_beat-s3.7-ringhl.png"
+    },
+    {
+      "frame": 1101,
+      "tag": "last",
+      "file": "50_t36.70_last.png"
+    }
+  ],
+  "pixels": {
+    "00_t0.00_start.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6681, bottom 13516)",
+        "bright pixels at the left/right edge (4594): possible cut-off",
+        "bright pixels in the right IG column (41573)"
+      ],
+      "top": 6681,
+      "bottom": 13516,
+      "edge": 4594,
+      "stage": 817320,
+      "ig": 41573,
+      "sd": 73.2
+    },
+    "01_t0.17_shot-s1-desk.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6667, bottom 13526)",
+        "bright pixels at the left/right edge (4591): possible cut-off",
+        "bright pixels in the right IG column (41608)"
+      ],
+      "top": 6667,
+      "bottom": 13526,
+      "edge": 4591,
+      "stage": 817271,
+      "ig": 41608,
+      "sd": 73.1
+    },
+    "02_t0.43_beat-s1.1-ringhl.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6782, bottom 13550)",
+        "bright pixels at the left/right edge (4674): possible cut-off",
+        "bright pixels in the right IG column (41656)"
+      ],
+      "top": 6782,
+      "bottom": 13550,
+      "edge": 4674,
+      "stage": 817557,
+      "ig": 41656,
+      "sd": 73.3
+    },
+    "03_t0.50_0.5s.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6774, bottom 13533)",
+        "bright pixels at the left/right edge (4738): possible cut-off",
+        "bright pixels in the right IG column (41674)"
+      ],
+      "top": 6774,
+      "bottom": 13533,
+      "edge": 4738,
+      "stage": 813756,
+      "ig": 41674,
+      "sd": 73.4
+    },
+    "04_t1.00_1.0s.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6783, bottom 13458)",
+        "bright pixels at the left/right edge (4520): possible cut-off",
+        "bright pixels in the right IG column (37826)"
+      ],
+      "top": 6783,
+      "bottom": 13458,
+      "edge": 4520,
+      "stage": 804778,
+      "ig": 37826,
+      "sd": 74.1
+    },
+    "05_t1.27_beat-s1.2-stampst1.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 11303, bottom 23170)",
+        "bright pixels at the left/right edge (8761): possible cut-off",
+        "bright pixels in the right IG column (40285)"
+      ],
+      "top": 11303,
+      "bottom": 23170,
+      "edge": 8761,
+      "stage": 810066,
+      "ig": 40285,
+      "sd": 72.1
+    },
+    "06_t1.63_beat-s1.3-lifthl.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 5519, bottom 3391)",
+        "bright pixels at the left/right edge (5942): possible cut-off",
+        "bright pixels in the right IG column (27001)"
+      ],
+      "top": 5519,
+      "bottom": 3391,
+      "edge": 5942,
+      "stage": 774903,
+      "ig": 27001,
+      "sd": 74.8
+    },
+    "07_t2.87_beat-s1.5-stampst2.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 5483, bottom 0)",
+        "bright pixels at the left/right edge (6254): possible cut-off",
+        "bright pixels in the right IG column (26368)"
+      ],
+      "top": 5483,
+      "bottom": 0,
+      "edge": 6254,
+      "stage": 772688,
+      "ig": 26368,
+      "sd": 74.6
+    },
+    "08_t3.87_beat-s1.6-focusnote.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 10200, bottom 63509)",
+        "bright pixels at the left/right edge (179): possible cut-off"
+      ],
+      "top": 10200,
+      "bottom": 63509,
+      "edge": 179,
+      "stage": 600639,
+      "ig": 29,
+      "sd": 68.7
+    },
+    "09_t4.37_beat-s1.8-circlenote3.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 1441, bottom 59323)",
+        "bright pixels at the left/right edge (189): possible cut-off"
+      ],
+      "top": 1441,
+      "bottom": 59323,
+      "edge": 189,
+      "stage": 517478,
+      "ig": 0,
+      "sd": 70
+    },
+    "10_t5.67_shot-s2-sketch.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 1815,
+      "ig": 0,
+      "sd": 20.5
+    },
+    "11_t6.17_mascot-m0-count2.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 12512,
+      "ig": 0,
+      "sd": 25
+    },
+    "12_t6.70_beat-s2.1-pick0.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16026,
+      "ig": 0,
+      "sd": 26.8
+    },
+    "13_t7.67_beat-s2.2-ring00.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 12473,
+      "ig": 0,
+      "sd": 25.4
+    },
+    "14_t8.30_beat-s2.3-ring01.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 17932,
+      "ig": 0,
+      "sd": 27
+    },
+    "15_t9.20_beat-s2.4-header00.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 6749,
+      "ig": 0,
+      "sd": 24.1
+    },
+    "16_t9.97_beat-s2.6-close1.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 14755,
+      "ig": 0,
+      "sd": 25.5
+    },
+    "17_t10.83_beat-s2.7-recall1.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 15653,
+      "ig": 0,
+      "sd": 25.1
+    },
+    "18_t11.63_beat-s2.8-header11.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 11220,
+      "ig": 0,
+      "sd": 24.6
+    },
+    "19_t12.40_beat-s2.10-col20.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 4949,
+      "ig": 0,
+      "sd": 23.4
+    },
+    "20_t13.13_beat-s2.11-bar20.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16227,
+      "ig": 0,
+      "sd": 26.1
+    },
+    "21_t14.37_beat-s2.12-col21.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 11956,
+      "ig": 0,
+      "sd": 24.5
+    },
+    "22_t15.17_beat-s2.13-bar21.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 12009,
+      "ig": 0,
+      "sd": 25.2
+    },
+    "23_t16.60_beat-s2.14-header22.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 10074,
+      "ig": 0,
+      "sd": 24.5
+    },
+    "24_t17.20_beat-s2.16-split3.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 13669,
+      "ig": 32,
+      "sd": 25.7
+    },
+    "25_t18.63_beat-s2.17-cram3.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 12702,
+      "ig": 32,
+      "sd": 25
+    },
+    "26_t19.50_beat-s2.18-gap3.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 13581,
+      "ig": 33,
+      "sd": 24.9
+    },
+    "27_t19.80_beat-s2.19-spaced3.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 15927,
+      "ig": 33,
+      "sd": 25.6
+    },
+    "28_t20.07_beat-s2.20-delta3.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 20813,
+      "ig": 33,
+      "sd": 26.3
+    },
+    "29_t21.17_beat-s2.21-hide0.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 11896,
+      "ig": 0,
+      "sd": 24.1
+    },
+    "30_t22.07_beat-s2.26-fill40.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 21320,
+      "ig": 0,
+      "sd": 26.5
+    },
+    "31_t23.07_beat-s2.27-caption4.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 26963,
+      "ig": 0,
+      "sd": 28.1
+    },
+    "32_t24.53_beat-s2.28-fill41.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 26321,
+      "ig": 0,
+      "sd": 28.2
+    },
+    "33_t25.47_beat-s2.29-ring41.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 32736,
+      "ig": 0,
+      "sd": 29.9
+    },
+    "34_t26.60_beat-s2.30-header41.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 15756,
+      "ig": 0,
+      "sd": 27.4
+    },
+    "35_t27.33_beat-s2.32-values275815minuteslater.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 15529,
+      "ig": 0,
+      "sd": 26.9
+    },
+    "36_t28.63_beat-s2.33-win21.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16815,
+      "ig": 0,
+      "sd": 27.3
+    },
+    "37_t29.27_mascot-m10-shrug.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 18714,
+      "ig": 0,
+      "sd": 27.6
+    },
+    "38_t29.97_beat-s2.34-note21feelslikeitworks.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16013,
+      "ig": 0,
+      "sd": 26.8
+    },
+    "39_t31.30_beat-s2.35-values256421weeklater.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 14587,
+      "ig": 0,
+      "sd": 25.8
+    },
+    "40_t31.57_beat-s2.36-win20.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 15199,
+      "ig": 0,
+      "sd": 26
+    },
+    "41_t32.20_beat-s2.37-strike21.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 14905,
+      "ig": 0,
+      "sd": 26.6
+    },
+    "42_t32.90_shot-s3-desk.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 33819, bottom 0)"
+      ],
+      "top": 33819,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 2903,
+      "ig": 0,
+      "sd": 38.1
+    },
+    "43_t33.33_beat-s3.0-uiphone1.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 27342, bottom 0)"
+      ],
+      "top": 27342,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 5268,
+      "ig": 0,
+      "sd": 40
+    },
+    "44_t33.83_beat-s3.1-cam10001900125.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 19806, bottom 0)"
+      ],
+      "top": 19806,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16849,
+      "ig": 0,
+      "sd": 41
+    },
+    "45_t34.27_beat-s3.2-uiphone2.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 17257, bottom 0)"
+      ],
+      "top": 17257,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 20815,
+      "ig": 0,
+      "sd": 40.2
+    },
+    "46_t34.63_beat-s3.3-uiphone3.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 17303, bottom 0)"
+      ],
+      "top": 17303,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 27273,
+      "ig": 0,
+      "sd": 40.4
+    },
+    "47_t35.03_beat-s3.4-focushl.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 15650, bottom 0)",
+        "bright pixels at the left/right edge (4270): possible cut-off",
+        "bright pixels in the right IG column (18819)"
+      ],
+      "top": 15650,
+      "bottom": 0,
+      "edge": 4270,
+      "stage": 780494,
+      "ig": 18819,
+      "sd": 77.8
+    },
+    "48_t35.67_beat-s3.6-lowerhl.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6704, bottom 13540)",
+        "bright pixels at the left/right edge (4568): possible cut-off",
+        "bright pixels in the right IG column (41652)"
+      ],
+      "top": 6704,
+      "bottom": 13540,
+      "edge": 4568,
+      "stage": 816617,
+      "ig": 41652,
+      "sd": 72.7
+    },
+    "49_t36.10_beat-s3.7-ringhl.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6706, bottom 13582)",
+        "bright pixels at the left/right edge (4566): possible cut-off",
+        "bright pixels in the right IG column (41636)"
+      ],
+      "top": 6706,
+      "bottom": 13582,
+      "edge": 4566,
+      "stage": 819973,
+      "ig": 41636,
+      "sd": 72.7
+    },
+    "50_t36.70_last.png": {
+      "level": "FAIL",
+      "issues": [
+        "bright text-like pixels in safe zone (top 6704, bottom 13615)",
+        "bright pixels at the left/right edge (4580): possible cut-off",
+        "bright pixels in the right IG column (41654)"
+      ],
+      "top": 6704,
+      "bottom": 13615,
+      "edge": 4580,
+      "stage": 819953,
+      "ig": 41654,
+      "sd": 72.7
+    }
+  },
+  "timing": [
+    {
+      "level": "PASS",
+      "check": "word match",
+      "detail": "every shot/beat word equals words[word_index]"
+    },
+    {
+      "level": "PASS",
+      "check": "beat on its word (+/-2 frames)",
+      "detail": "max offset 0 frame(s)"
+    },
+    {
+      "level": "PASS",
+      "check": "no static frame > 3 s",
+      "detail": "longest stage gap 1.47 s (from 22.90 s)"
+    },
+    {
+      "level": "PASS",
+      "check": "new beat every 1.5 s",
+      "detail": "no gap over 1.5 s (mascot cues included; stage alone: longest 1.47 s)"
+    },
+    {
+      "level": "PASS",
+      "check": "visual change before 0.5 s",
+      "detail": "at 0.27 s"
+    },
+    {
+      "level": "PASS",
+      "check": "voice starts by 0.2 s",
+      "detail": "first word at 0.00 s"
+    },
+    {
+      "level": "PASS",
+      "check": "first line 8 words or fewer",
+      "detail": "5 words: \"Highlighting is rated low utility.\""
+    },
+    {
+      "level": "PASS",
+      "check": "hook payload word by 1.2 s",
+      "detail": "\"low\" at 1.11 s"
+    },
+    {
+      "level": "PASS",
+      "check": "ends 0.2 s after the last word",
+      "detail": "video 1102 frames, last word ends 36.52 s -> expected 1102"
+    },
+    {
+      "level": "PASS",
+      "check": "length 30-60 s",
+      "detail": "36.73 s"
+    },
+    {
+      "level": "WARN",
+      "check": "sfx no denser than 1 per 1.5 s",
+      "detail": "12 sfx requested, 5 closer than 1.5 s (the mixer drops those); ~1 per 3.1 s"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: mascot poses exist",
+      "detail": "13 cue(s); poses: count-2, point, point-up, thumbs-up, shrug, facepalm, stop"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: mascot cues >= 0.25 s apart",
+      "detail": "ok"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: mascot clear of captions",
+      "detail": "caption band and mascot never meet"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: mascot clear of the right IG column",
+      "detail": "mascot stays left of x 940"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: mascot clear of the footnote",
+      "detail": "ok"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: mascot clear of labels, callouts, parts and focal points",
+      "detail": "no overlay, part, label or focal point under the mascot"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: labels and callouts placed inside the safe area",
+      "detail": "no element needed clamping"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: index numbers consistent",
+      "detail": "no running index in this video"
+    }
+  ],
+  "audio": [
+    {
+      "level": "PASS",
+      "check": "music 18-22 dB under voice",
+      "detail": "voice -25.4 LUFS, music stem -45.4 LUFS -> 20.0 dB under (source: generated (pipeline/stages/synth.mjs))"
+    },
+    {
+      "level": "PASS",
+      "check": "extra duck on key lines",
+      "detail": "1 key-line span(s), -4 dB plus sidechain ducking under the voice"
+    },
+    {
+      "level": "PASS",
+      "check": "sfx placed",
+      "detail": "8 sfx: pop@0s, pop@2.7s, whoosh@5.5s, pop@12.967s, pop@19.9s, whoosh@27.167s, whoosh@32.733s, click@34.467s"
+    },
+    {
+      "level": "PASS",
+      "check": "final loudness about -14 LUFS",
+      "detail": "-15.23 LUFS integrated, true peak -0.83 dBTP"
+    },
+    {
+      "level": "WARN",
+      "check": "true peak below -1 dBTP",
+      "detail": "-0.83 dBTP"
+    }
+  ],
+  "file": [
+    {
+      "level": "PASS",
+      "check": "1080x1920, 30 fps, H.264 yuv420p + AAC",
+      "detail": "1080x1920, 30.000 fps, h264 yuv420p, audio aac 48000 Hz 2ch, 36.73 s"
+    }
+  ]
+}
