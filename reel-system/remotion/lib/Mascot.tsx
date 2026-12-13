@@ -13,11 +13,17 @@ export const POSES = [
   "idle", "point", "point-left", "point-right", "point-up",
   "count-1", "count-2", "count-3", "count-4", "count-5",
   "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave", "yawn",
+  // "think": fist under the chin, eyes up; "hold": one hand out holding the cue's `prop` (owner 2026-12-13: a presenter
+  // who reacts on most lines and holds props: a RAM stick, a stopwatch, a stack of photocopies, a chip)
+  "think", "hold",
   // "off": Spool sinks out of frame (and stays off until the next cue), e.g. for a hook with one thing to read
   "off",
 ] as const;
 export type Pose = (typeof POSES)[number];
-export type MascotCue = { word_index: number; word?: string; frame?: number; pose: string; side?: "left" | "right"; hold?: number };
+export type MascotCue = { word_index: number; word?: string; frame?: number; pose: string; side?: "left" | "right"; hold?: number; prop?: string };
+// Props Spool can hold (cue `prop`, any pose; drawn in the right hand): ram (a memory stick), stopwatch, papers (a stack
+// of photocopies), chip (a processor package). Kept inside the reach box, so the layout check still covers them.
+export const PROPS = ["ram", "stopwatch", "papers", "chip"];
 
 const VB_W = 200, VB_H = 260;
 // arms/hands may reach this far outside the body box (fraction of the box size)
@@ -55,6 +61,8 @@ function poseDef(pose: string, t: number): PoseDef {
     case "hands-together": return { ...base, L: { x: 93, y: 222, a: 16, s: 1.05, shape: "flat" }, R: { x: 107, y: 222, a: -16, s: 1.05, shape: "flat" }, mouth: "smile", eyes: "happy" };
     // a big stretchy yawn: both arms up and out, eyes squeezed shut, brows up, mouth a tall open oval
     case "yawn": return { ...base, L: { x: 4, y: 34, a: -28, s: 1.05, shape: "open" }, R: { x: 196, y: 34, a: 28, s: 1.05, shape: "open" }, mouth: "yawn", eyes: "closed", brows: 1.2, look: [0, -2], tilt: -3 };
+    case "think": return { ...base, R: { x: 120, y: 176, a: -24, s: 1.12, shape: "fist" }, look: [4, -7], mouth: "flat", brows: 1 };
+    case "hold": return { ...base, R: { x: 190, y: 132, a: 12, s: 1.12, shape: "fist" }, look: [5, -1], mouth: "grin" };
     case "wave": return { ...base, R: { x: 188, y: 50, a: 10 + 18 * Math.sin(t / 3.2), s: 1.1, shape: "open" }, mouth: "grin" };
     default: return base;
   }
@@ -148,6 +156,37 @@ const MOUTHS: Record<string, React.ReactNode> = {
   wavy: <path d="M 87 163 Q 93 158 100 163 Q 107 168 113 163" stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />,
 };
 
+const Prop: React.FC<{ kind?: string; h: HandPose; op: number; t: number }> = ({ kind, h, op, t }) => {
+  if (!kind || op <= 0.01) return null;
+  const body = (() => {
+    if (kind === "ram") return (<g transform="rotate(-62) translate(-14 -86)">
+      <rect x={-8} y={0} width={150} height={36} rx={3} fill="#1E7A4A" stroke={INK} strokeWidth={2.5} />
+      {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={4 + i * 22} y={6} width={17} height={16} rx={1.5} fill="#15171C" />)}
+      <rect x={-4} y={27} width={142} height={7} fill="#E5B448" />
+      {[...Array(18)].map((_, i) => <line key={i} x1={-1 + i * 8} y1={27} x2={-1 + i * 8} y2={34} stroke="#9A7423" strokeWidth={1} />)}
+    </g>);
+    if (kind === "stopwatch") return (<g transform="translate(6 -44)">
+      <rect x={-6} y={-46} width={12} height={10} rx={2} fill="#C9CED6" stroke={INK} strokeWidth={2.5} />
+      <circle cx={0} cy={0} r={36} fill="#D9DEE6" stroke={INK} strokeWidth={3} />
+      <circle cx={0} cy={0} r={28} fill="#FFFFFF" stroke="#9AA3B2" strokeWidth={1.5} />
+      {[...Array(12)].map((_, i) => { const a = (i / 12) * Math.PI * 2; return <line key={i} x1={Math.sin(a) * 23} y1={-Math.cos(a) * 23} x2={Math.sin(a) * 27} y2={-Math.cos(a) * 27} stroke={INK} strokeWidth={2} />; })}
+      <line x1={0} y1={0} x2={Math.sin(t / 5) * 22} y2={-Math.cos(t / 5) * 22} stroke="#E5484D" strokeWidth={3} strokeLinecap="round" />
+      <circle cx={0} cy={0} r={3.5} fill={INK} />
+    </g>);
+    if (kind === "papers") return (<g transform="translate(-4 -70) rotate(-8)">
+      {[4, 3, 2, 1, 0].map((k) => <rect key={k} x={-34 + k * 3} y={-44 + k * 4} width={68} height={88} rx={2} fill={k ? "#E7E3D8" : "#FBFAF5"} stroke={INK} strokeWidth={2} />)}
+      {[0, 1, 2, 3, 4, 5].map((j) => <rect key={j} x={-26} y={-34 + j * 12} width={j === 5 ? 30 : 52} height={4.5} rx={2} fill="#8E96A8" />)}
+    </g>);
+    if (kind === "chip") return (<g transform="translate(4 -54)">
+      <rect x={-34} y={-34} width={68} height={68} rx={5} fill="#1F6A44" stroke={INK} strokeWidth={2.5} />
+      <rect x={-22} y={-22} width={44} height={44} rx={3} fill="#C9CED6" stroke="#6B7280" strokeWidth={1.5} />
+      <rect x={-22} y={-22} width={44} height={10} rx={3} fill="#FFFFFF" opacity={0.5} />
+    </g>);
+    return null;
+  })();
+  return <g transform={`translate(${h.x} ${h.y})`} opacity={op}>{body}</g>;
+};
+
 const Eye: React.FC<{ cx: number; look: [number, number]; blink: number; mode: string }> = ({ cx, look, blink, mode }) => {
   const cy = 118;
   if (mode === "closed") return <path d={`M ${cx - 13} ${cy + 2} Q ${cx} ${cy + 10} ${cx + 13} ${cy + 2}`} stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />;
@@ -223,6 +262,10 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
   const bob = 2.2 * Math.sin(frame / 14 + 1);
   const tilt = lerp(A.tilt ?? 0, B.tilt ?? 0, clamp(sp));
   const mouth = sp < 0.5 ? A.mouth : B.mouth;
+  // a prop shows while its cue holds (it appears with the pose change and leaves when Spool relaxes or the next cue
+  // has none)
+  const propNow = k >= 0 && cur !== "idle" && cur !== "off" ? track[k].prop : undefined;
+  const propOp = propNow ? clamp(sp * 1.4) : 0;
   const eyes = sp < 0.5 ? A.eyes || "open" : B.eyes || "open";
   const brows = lerp(A.brows, B.brows, clamp(sp));
   // blink every ~3.3 s for 4 frames (not during closed/happy eyes)
@@ -295,6 +338,7 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
           <path d="M 40 44 Q 70 38 92 40" stroke="#fff" strokeOpacity={0.55} strokeWidth={3} fill="none" strokeLinecap="round" />
           {/* hands last: they may pass in front of the face (facepalm, hands together) */}
           <Hand h={L} />
+          <Prop kind={propNow} h={R} op={propOp} t={t} />
           <Hand h={R} />
         </g>
       </svg>

@@ -7,6 +7,17 @@ export const Background: React.FC<{ style: any; cam?: { x: number; y: number; z:
   const f = useCurrentFrame();
   const n = style.motion.particles;
   const c = style.colors;
+  // "studio" (style background.mode, owner 2026-12-13): a pure black product-photography stage: no grid, no particles,
+  // one soft overhead key light and a faint floor glow, so photoreal products and saturated accents carry the frame
+  if (style.background?.mode === "studio") {
+    const b = style.background;
+    return (
+      <AbsoluteFill style={{ background: "#000" }}>
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 38% at 50% ${b.keyY ?? 40}%, ${b.key ?? "rgba(255,255,255,0.055)"} 0%, rgba(0,0,0,0) 70%)`,
+          transform: `translate(${-cam.x * 0.5}px, ${-cam.y * 0.5}px)` }} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 90% 60% at 50% 46%, ${c.bgInner} 0%, #08112A 45%, ${c.bgOuter} 100%)` }}>
       {/* faint blueprint grid, very low contrast */}

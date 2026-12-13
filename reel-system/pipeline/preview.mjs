@@ -24,7 +24,9 @@ ensureDir(out);
 const guess = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const browserExecutable = process.env.BROWSER_EXECUTABLE || (fs.existsSync(guess) ? guess : null);
 const chromiumOptions = { gl: "swangle" };
-const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion", "index.ts"), onProgress: () => {} });
+// a video's own licensed photos and logo files (output/<slug>/assets, see its LICENSES.md) are served as Remotion's public dir
+const assets = path.join(dir, "assets");
+const serveUrl = await bundle({ entryPoint: path.join(ROOT, "remotion", "index.ts"), onProgress: () => {}, ...(fs.existsSync(assets) ? { publicDir: assets } : {}) });
 const composition = await selectComposition({ serveUrl, id: "Reel", inputProps, browserExecutable, chromiumOptions, logLevel: "error" });
 for (const t of times) {
   const frame = Math.min(durationInFrames - 1, t.startsWith("f") ? Number(t.slice(1)) : Math.round(Number(t) * FPS));
