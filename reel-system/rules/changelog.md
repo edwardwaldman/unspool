@@ -4,6 +4,12 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - studio setup `server`, PartLabels `ly` (owner reference #7: "Recreate this")
+- New reel what-happens-to-a-new-server, built on the same one-camera journey as the touchscreen reel (no rules text changed). The reference only set the quality bar, shot types and pacing; script, hook, numbers (published studies only, "researchers found"), art and voice are our own.
+  - remotion/lib/studio/server.tsx: the `server` world (see scenes/README.md). Lesson kept for the next world: a big floor plane must be cut to the camera's neighbourhood and counted in the perspective reach, or a deep push-in puts its near edge behind the eye and the whole frame renders black.
+  - touch.tsx PartLabels: optional `ly` (screen y of the three-line label, default 500) so a callout can sit below the part when the part fills the upper stage.
+  - Desk.tsx PhoneScreen: `sketch: "server"` and `reel.art: "server"`.
+
 ## 2026-12-13 - timing.md 13 (owner: "There's pause after quizzes")
 - Owner on the one-chip reel: "There's pause after quizzes". This replaces the earlier "let the Unspool shot linger" (rule 13 asked for a 1.5-2 s hold after the CTA).
   - timing.md 13 now reads "No silent hold after the CTA": the product plays out while the CTA sentence is spoken, then the next line follows at a normal sentence gap. To undo an inserted hold, cut exactly the inserted samples, then shift the words and record the edit.
