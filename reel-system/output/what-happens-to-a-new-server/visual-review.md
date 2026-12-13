@@ -1,73 +1,71 @@
-# Visual review: what-happens-to-a-new-server (round 2, globe hook)
+# Visual review: what-happens-to-a-new-server (globe round)
 
-Every still in frames/ looked at by hand, plus 1 fps and 3 fps (0-4.2 s) contact sheets. Everything is drawn in code; no photo or logo appears. Spool bottom-left on every shot after the globe.
+Every still in frames/ and the 3 fps contact sheets looked at by hand (no Claude key). Globe land is Natural Earth (public domain), arcs are illustrative and tagged ILLUSTRATION; all IPs are documentation ranges and all domains example.*.
 
-First frame hooks: yes - frame 0 is the server + running stopwatch with the caption 'How'.
-
-- 00_t0.00_start.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
-- 01_t0.17_shot-s1-studio.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
-- 02_t0.47_beat-s1.0-tick.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
-- 03_t0.50_0.5s.png: PASS - hook wide: drawn 1U server srv-01 + stopwatch, caption word-by-word
-- 04_t0.90_beat-s1.1-strangers.png: PASS - camera pushes out past server; 'strangers' red key word
-- 05_t1.00_1.0s.png: PASS - camera pushes out past server; 'strangers' red key word
-- 06_t1.73_beat-s1.2-land.png: PASS - globe hook: Natural Earth 1:110m night Earth, pin 192.0.2.74 srv-01 eu-west, red scan arcs build up, 'ILLUSTRATION' label; no logos, no real IPs
-- 07_t2.77_shot-s2-studio.png: PASS - globe hook: Natural Earth 1:110m night Earth, pin 192.0.2.74 srv-01 eu-west, red scan arcs build up, 'ILLUSTRATION' label; no logos, no real IPs
-- 08_t3.17_beat-s2.0-land.png: PASS - globe hook: Natural Earth 1:110m night Earth, pin 192.0.2.74 srv-01 eu-west, red scan arcs build up, 'ILLUSTRATION' label; no logos, no real IPs
-- 09_t4.20_beat-s2.1-show0.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
-- 10_t4.77_beat-s2.2-knock.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
-- 11_t5.60_shot-s3-studio.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
-- 12_t6.33_beat-s3.1-show0.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
-- 13_t6.77_beat-s3.2-land.png: PASS - stopwatch 0:52.0 big readout, '52 s' and '13/min' callouts with sources (Sophos 2019); port row lit
-- 14_t8.30_shot-s4-studio.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 15_t8.87_beat-s4.0-map.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 16_t10.13_beat-s4.1-count.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 17_t10.37_beat-s4.2-land.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 18_t12.30_shot-s5-studio.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 19_t13.03_beat-s5.0-scan.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 20_t13.70_beat-s5.1-scan.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 21_t14.33_beat-s5.2-land.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 22_t15.47_shot-s6-studio.png: PASS - IPv4 grid plane, address counter climbs to 4,294,967,296, scanner sweep fills grid in under 45 min (ZMap 2013)
-- 23_t15.80_beat-s6.0-log.png: PASS - certificate log face-on, large: new example.com entry slides in, TLS cert card (RFC 6962)
-- 24_t16.73_beat-s6.1-cert.png: PASS - certificate log face-on, large: new example.com entry slides in, TLS cert card (RFC 6962)
-- 25_t17.93_beat-s6.2-add.png: PASS - certificate log face-on, large: new example.com entry slides in, TLS cert card (RFC 6962)
-- 26_t18.40_shot-s7-studio.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
-- 27_t19.53_beat-s7.1-land.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
-- 28_t19.73_beat-s7.2-visit.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
-- 29_t20.73_beat-s7.3-show0.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
-- 30_t21.73_shot-s8-studio.png: PASS - server angle, '~6 min' first visit callout (Kondracki 2022)
-- 31_t21.87_beat-s8.0-req.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
-- 32_t22.47_beat-s8.1-env.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
-- 33_t23.07_beat-s8.2-open.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
-- 34_t23.83_beat-s8.3-hi.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
-- 35_t24.50_mascot-m15-stop.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
-- 36_t24.83_beat-s8.4-hi.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
-- 37_t25.47_shot-s9-studio.png: PASS - .env request: web folder, access log line, .env card with masked values (SANS ISC / CISA)
-- 38_t25.60_beat-s9.0-box.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
-- 39_t25.83_beat-s9.1-lift.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
-- 40_t27.00_beat-s9.2-show0.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
-- 41_t27.33_beat-s9.3-coins.png: PASS - Docker API 2375 container block, crypto coins, '75%+' callout (Unit 42 2021)
-- 42_t28.30_shot-s10-studio.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
-- 43_t28.40_beat-s10.0-wall.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
-- 44_t28.80_beat-s10.1-pipe.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
-- 45_t29.83_beat-s10.2-skip.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
-- 46_t30.20_beat-s10.3-land.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
-- 47_t31.57_shot-s11-studio.png: PASS - UFW firewall wall, Docker published port pipe routes around it (Docker docs)
-- 48_t31.83_beat-s11.0-key.png: PASS - SSH key id_ed25519 accepted (green), password rejected (red cross)
-- 49_t32.37_beat-s11.1-check.png: PASS - SSH key id_ed25519 accepted (green), password rejected (red cross)
-- 50_t33.37_beat-s11.2-cross.png: PASS - SSH key id_ed25519 accepted (green), password rejected (red cross)
-- 51_t34.10_shot-s12-studio.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 52_t34.83_beat-s12.1-solid.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 53_t35.50_mascot-m24-point.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 54_t35.77_beat-s12.2-close.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 55_t36.60_beat-s12.3-nmap.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 56_t37.13_shot-s13-studio.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 57_t38.03_beat-s13.1-move.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 58_t38.77_beat-s13.2-check.png: PASS - deny-by-default brick wall, auth log terminal, only needed ports open; .env moved out of web folder, green check
-- 59_t39.43_shot-s14-unspool.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
-- 60_t40.43_beat-s14.1-ui2.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
-- 61_t41.87_beat-s14.2-ui3.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
-- 62_t42.50_beat-s14.3-ui4.png: PASS - Unspool phone: snap notes -> reel -> quiz 'Why can a Docker port skip UFW?' (one transition frame has a blank screen between pages, <0.2 s)
-- 63_t42.83_shot-s15-studio.png: PASS - loop back to the opening server + stopwatch, question caption
-- 64_t43.00_beat-s15.0-land.png: PASS - loop back to the opening server + stopwatch, question caption
-- 65_t43.40_beat-s15.1-land.png: PASS - loop back to the opening server + stopwatch, question caption
-- 66_t44.37_last.png: PASS - loop back to the opening server + stopwatch, question caption
+- 00_t0.00_start.png: PASS - frame 0 is a payload frame: rack server and stopwatch, caption 'How' in the band.
+- 01_t0.17_shot-s1-studio.png: PASS - hook shot: server front with port row and stopwatch, nothing clipped.
+- 02_t0.47_beat-s1.0-tick.png: PASS - stopwatch tick on the hook; digits readable.
+- 03_t0.50_0.5s.png: PASS - 0.5 s: hook still moving, no empty frame.
+- 04_t0.90_beat-s1.1-strangers.png: PASS - 'strangers' highlight; camera starts its pull-out toward the globe (no hard cut).
+- 05_t1.00_1.0s.png: PASS - 1.0 s: pull-out continues, server shrinks toward the pin.
+- 06_t1.73_beat-s1.2-land.png: PASS - globe lands: night-side Earth, faint land outlines from Natural Earth, city speckles, blue rim; pin 192.0.2.74 / srv-01 eu-west; ILLUSTRATION tag under the globe.
+- 07_t2.77_shot-s2-studio.png: PASS - globe holds while it turns slowly; first red arcs reach the pin.
+- 08_t3.17_beat-s2.0-land.png: PASS - arc flood starts; pin flashes on hits; arcs in the danger red, ILLUSTRATION still visible.
+- 09_t4.20_beat-s2.1-show0.png: PASS - arcs flood on 'one honeypot'; label clear of the caption band.
+- 10_t4.77_beat-s2.2-knock.png: PASS - camera dives back into the server (no hard cut); black backdrop fades out.
+- 11_t5.60_shot-s3-studio.png: PASS - stopwatch push-in: 52 s card with Sophos 2019 source; no black frames (floor cropped).
+- 12_t6.33_beat-s3.1-show0.png: PASS - 52 s spec card below the stopwatch, clear of the band.
+- 13_t6.77_beat-s3.2-land.png: PASS - stopwatch face reads 0:52.0; server ports at the left edge, deliberate crop.
+- 14_t8.30_shot-s4-studio.png: PASS - pull back to the rack front, 3/4 angle; failed-login terminal fades in behind.
+- 15_t8.87_beat-s4.0-map.png: PASS - 13 / min card with source; terminal lines readable.
+- 16_t10.13_beat-s4.1-count.png: PASS - login macro on port 22 (low, close angle): PORT 22 SSH label, red port.
+- 17_t10.37_beat-s4.2-land.png: PASS - 13 / min stays; failed-password lines scroll behind; no overlap with the caption.
+- 18_t12.30_shot-s5-studio.png: PASS - 'How?' wide shot, server alone; transition to the IPv4 floor.
+- 19_t13.03_beat-s5.0-scan.png: PASS - IPv4 grid floor appears under the server; IPV4 SPACE label.
+- 20_t13.70_beat-s5.1-scan.png: PASS - counter runs up to 4,294,967,296 with RFC 791 source.
+- 21_t14.33_beat-s5.2-land.png: PASS - full IPv4 count lands on 'billion'.
+- 22_t15.47_shot-s6-studio.png: PASS - scanner sweep begins, ONE SCANNER, ONE MACHINE timer.
+- 23_t15.80_beat-s6.0-log.png: PASS - sweep paints the grid red; timer readable.
+- 24_t16.73_beat-s6.1-cert.png: PASS - timer reaches about 45 min on 'minutes'; whole grid swept.
+- 25_t17.93_beat-s6.2-add.png: PASS - cut-free move toward the certificate log on 'domain?'.
+- 26_t18.40_shot-s7-studio.png: PASS - CERTIFICATE LOG panel face-on and frame-filling; example.com/.org/.net rows readable (fix for the dark 16-22 s section).
+- 27_t19.53_beat-s7.1-land.png: PASS - TLS certificate card (Subject example.com) over the log on 'certificate'.
+- 28_t19.73_beat-s7.2-visit.png: PASS - new row 412,983,879 example.com added with NEW tag on 'public log'.
+- 29_t20.73_beat-s7.3-show0.png: PASS - 'Bots watch it': log still large, bot marker travels to the new row.
+- 30_t21.73_shot-s8-studio.png: PASS - 'First visit': server front at a new angle (port macro, rz 10).
+- 31_t21.87_beat-s8.0-req.png: PASS - ~6 min card with source; ports readable.
+- 32_t22.47_beat-s8.1-env.png: PASS - server recedes, folder panels come in for the .env beat.
+- 33_t23.07_beat-s8.2-open.png: PASS - /var/www/html folder and GET /.env request line; .ENV FILE label.
+- 34_t23.83_beat-s8.3-hi.png: PASS - .env file opens: DB_HOST, DB_PASSWORD, API_KEY, MAIL_PASS masked.
+- 35_t24.50_mascot-m15-stop.png: PASS - mascot stop pose; .env card clear of the band.
+- 36_t24.83_beat-s8.4-hi.png: PASS - 'passwords and API keys' highlights on the masked lines.
+- 37_t25.47_shot-s9-studio.png: PASS - 'An open Docker API?': camera on top of the rack, container appears.
+- 38_t25.60_beat-s9.0-box.png: PASS - blue container :2375 rises; DOCKER API 2375 label.
+- 39_t25.83_beat-s9.1-lift.png: PASS - container lifts; label clear of the band.
+- 40_t27.00_beat-s9.2-show0.png: PASS - 75%+ card (Unit 42, 2021) over the rack top.
+- 41_t27.33_beat-s9.3-coins.png: PASS - coins rise beside the container on 'miners'.
+- 42_t28.30_shot-s10-studio.png: PASS - pull back; brick firewall wall in front of the rack.
+- 43_t28.40_beat-s10.0-wall.png: PASS - wall settles; UFW FIREWALL label.
+- 44_t28.80_beat-s10.1-pipe.png: PASS - blue pipe routes round the wall to nat 8080 tag (Docker docs).
+- 45_t29.83_beat-s10.2-skip.png: PASS - 'can skip': pipe lit, red probe dots pass through.
+- 46_t30.20_beat-s10.3-land.png: PASS - UFW highlight; wall and pipe hold, nothing clipped.
+- 47_t31.57_shot-s11-studio.png: PASS - 'Use SSH keys': wall fades, rack front at eye level.
+- 48_t31.83_beat-s11.0-key.png: PASS - key slides into port 22 with id_ed25519 tag; SSH KEY label.
+- 49_t32.37_beat-s11.1-check.png: PASS - green check on the key.
+- 50_t33.37_beat-s11.2-cross.png: PASS - red cross on 'not passwords', placed above the rack, clear of the key.
+- 51_t34.10_shot-s12-studio.png: PASS - terminal face-on (new zoom depth): ufw default deny commands readable.
+- 52_t34.83_beat-s12.1-solid.png: PASS - 'Deny by default': solid wall rises in front of the rack.
+- 53_t35.50_mascot-m24-point.png: PASS - mascot point pose; wall solid.
+- 54_t35.77_beat-s12.2-close.png: PASS - 'Open only ports you need': wall goes translucent, only 22/80/443 shown open.
+- 55_t36.60_beat-s12.3-nmap.png: PASS - nmap-style check; port macro, labels readable.
+- 56_t37.13_shot-s13-studio.png: PASS - 'Keep .env out of your web folder': folders return.
+- 57_t38.03_beat-s13.1-move.png: PASS - .env moves from /var/www/html to /home/app.
+- 58_t38.77_beat-s13.2-check.png: PASS - green check on the move.
+- 59_t39.43_shot-s14-unspool.png: PASS - phone CTA: notes snapped in the Unspool app (our own product).
+- 60_t40.43_beat-s14.1-ui2.png: PASS - reel preview with server art in the phone.
+- 61_t41.87_beat-s14.2-ui3.png: PASS - quiz card 'Why can a Docker port skip UFW?'.
+- 62_t42.50_beat-s14.3-ui4.png: PASS - quiz answer highlighted.
+- 63_t42.83_shot-s15-studio.png: PASS - loop-back: server and stopwatch, matching frame 0.
+- 64_t43.00_beat-s15.0-land.png: PASS - 'server's' caption; stopwatch ticking.
+- 65_t43.40_beat-s15.1-land.png: PASS - 'secret?' caption; nothing clipped.
+- 66_t44.37_last.png: PASS - last frame matches the opening for the loop.
