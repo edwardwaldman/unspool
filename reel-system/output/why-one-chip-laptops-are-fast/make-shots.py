@@ -110,7 +110,8 @@ cta = [s for s in old["shots"] if s["type"] == "unspool"][0]
 cta = {k: v for k, v in cta.items() if k not in ("frame", "time")}
 cta["id"] = "s13"
 cta["refs"] = REFS["s13"]
-cta["beats"] = [{k: v for k, v in x.items() if k not in ("frame", "time")} for x in cta["beats"]]
+# no effect in the brand shot: the answer-tap click read as a beep cutting off "quizzes." (owner 2026-12-13)
+cta["beats"] = [{k: v for k, v in x.items() if k not in ("frame", "time", "sfx")} for x in cta["beats"]]
 shots.append(cta)
 for s_ in shots:
     if s_.get("source", 1) is None: del s_["source"]

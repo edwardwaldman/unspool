@@ -286,8 +286,10 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
     <g>
       <text x={x0} y={-h / 2 + 110} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={34} fill="#FFFFFF">{o.app || "Unspool"}</text>
       <text x={x0} y={-h / 2 + 146} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={20} fill="#8C97B3">{o.subtitle || ""}</text>
-      {/* notes card -> reel card */}
-      <g opacity={1 - s3} transform={`translate(0 ${(1 - s1) * 30 - s3 * 40})`}>
+      {/* the address, in the header for the whole brand shot and never under a card (owner 2026-12-13: "it should say unspool.cc on the phone") */}
+      {o.url !== false && <text x={w / 2 - 34} y={-h / 2 + 110} textAnchor="end" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={24} fill="#C6F135">{o.url || "unspool.cc"}</text>}
+      {/* notes card -> reel card; gone within the first third of the quiz card's slide, so nothing of it ghosts through */}
+      <g opacity={Math.max(0, 1 - s3 * 3)} transform={`translate(0 ${(1 - s1) * 30 - s3 * 40})`}>
         <rect x={-w / 2 + 22} y={cardTop} width={w - 44} height={cardH} rx={22} fill={s2 > 0 ? "#1A1D22" : "#161B2B"} stroke="#2A3350" strokeWidth={2} opacity={0.4 + 0.6 * s1} />
         {notes.map((n, i) => {
           const p = prog(f, stepAt(1) + 3 + i * 4, 8, easeOut);
@@ -319,7 +321,8 @@ export const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; 
         )}
       </g>
       {/* quiz card */}
-      <g opacity={s3} transform={`translate(0 ${(1 - s3) * 60})`}>
+      {/* the card is opaque as soon as it starts to slide, so no earlier text bleeds through it */}
+      <g opacity={Math.min(1, s3 * 3)} transform={`translate(0 ${(1 - s3) * 60})`}>
         <rect x={-w / 2 + 22} y={-h / 2 + 180} width={w - 44} height={h - 230} rx={22} fill="#161B2B" stroke="#2A3350" strokeWidth={2} />
         <text x={x0} y={-h / 2 + 230} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={18} letterSpacing="0.14em" fill={gold}>{(o.quizLabel || "QUIZ · 1 OF 5")}</text>
         {/* segmented progress under the label, the common quiz-app pattern (refs.md: quiz screens) */}

@@ -1094,7 +1094,6 @@
      "word": "quizzes.",
      "action": "ui:4",
      "after": 0.45,
-     "sfx": "click",
      "frame": 1078,
      "time": 34.823
     },

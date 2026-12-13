@@ -4,6 +4,13 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - sound.md, visuals.md, mixer, phone screen, style-studio-black.json (owner: "the voice gets cutoff from the beep ... it should say unspool.cc on the phone")
+- Owner on the CTA quiz frame: "the voice gets cutoff from the beep at this frame also it should say unspool.cc on the phone".
+  - Cause: the 1.8 s held pause after "quizzes." was cut 0.07 s into the onset of "So,", so a sliver of that word played right before digital silence (a clipped-off syllable), and the answer-tap click followed it.
+  - pipeline/stages/mix.mjs: mixes a cleaned copy of the voice (voice.mp3 untouched): fragments between real silence and an inserted silence are muted, and the voice fades in over 15 ms after each inserted silence; every effect is held >= 10 dB under the voice while a word plays (logged per effect in render/mix.json). The CTA's click is dropped.
+  - Phone screen (Desk.tsx PhoneScreen, used by the unspool and desk scenes): "unspool.cc" in lime in the header for the whole brand shot (`url: false` hides it); the reel card is gone in the first third of the quiz card's slide and the quiz card is opaque at once, so "REEL · 0:38" and the reel caption no longer ghost through.
+  - style-studio-black.json: Spool bottom 36 (was 10) so the feet are never cropped.
+
 ## 2026-12-13 - visuals.md, qa.md, style-studio-black.json, scenes README, renderer (owner: "extremely realistic animated not photos")
 - Owner on the studio rebuild: "Good but it should be extremely realistic animated not photos and the Nvidia logo should fit in the element".
   - visuals.md: "extremely realistic animated, not photos; photos are references only" and "a logo fits its element"; qa.md 2b: "No photos in frames" and "Logos fit" (must).
