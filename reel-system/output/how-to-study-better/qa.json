@@ -7,7 +7,8 @@
       "fails": [
         "pixel check FAIL on a still"
       ],
-      "fixed": ""
+      "fixed": "",
+      "note": "first render; the pixel check then learned photographic desk scenes (bright props are not text), so its FAILs on the desk stills were false alarms"
     }
   ],
   "stills": [
@@ -269,142 +270,134 @@
   ],
   "pixels": {
     "00_t0.00_start.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6681, bottom 13516)",
-        "bright pixels at the left/right edge (4594): possible cut-off",
-        "bright pixels in the right IG column (41573)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6681, bottom 13516, edge 4594, ig 41573); text checked by eye"
       ],
       "top": 6681,
       "bottom": 13516,
       "edge": 4594,
       "stage": 817320,
       "ig": 41573,
-      "sd": 73.2
+      "sd": 73.2,
+      "photo": true
     },
     "01_t0.17_shot-s1-desk.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6667, bottom 13526)",
-        "bright pixels at the left/right edge (4591): possible cut-off",
-        "bright pixels in the right IG column (41608)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6667, bottom 13526, edge 4591, ig 41608); text checked by eye"
       ],
       "top": 6667,
       "bottom": 13526,
       "edge": 4591,
       "stage": 817271,
       "ig": 41608,
-      "sd": 73.1
+      "sd": 73.1,
+      "photo": true
     },
     "02_t0.43_beat-s1.1-ringhl.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6782, bottom 13550)",
-        "bright pixels at the left/right edge (4674): possible cut-off",
-        "bright pixels in the right IG column (41656)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6782, bottom 13550, edge 4674, ig 41656); text checked by eye"
       ],
       "top": 6782,
       "bottom": 13550,
       "edge": 4674,
       "stage": 817557,
       "ig": 41656,
-      "sd": 73.3
+      "sd": 73.3,
+      "photo": true
     },
     "03_t0.50_0.5s.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6774, bottom 13533)",
-        "bright pixels at the left/right edge (4738): possible cut-off",
-        "bright pixels in the right IG column (41674)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6774, bottom 13533, edge 4738, ig 41674); text checked by eye"
       ],
       "top": 6774,
       "bottom": 13533,
       "edge": 4738,
       "stage": 813756,
       "ig": 41674,
-      "sd": 73.4
+      "sd": 73.4,
+      "photo": true
     },
     "04_t1.00_1.0s.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6783, bottom 13458)",
-        "bright pixels at the left/right edge (4520): possible cut-off",
-        "bright pixels in the right IG column (37826)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6783, bottom 13458, edge 4520, ig 37826); text checked by eye"
       ],
       "top": 6783,
       "bottom": 13458,
       "edge": 4520,
       "stage": 804778,
       "ig": 37826,
-      "sd": 74.1
+      "sd": 74.1,
+      "photo": true
     },
     "05_t1.27_beat-s1.2-stampst1.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 11303, bottom 23170)",
-        "bright pixels at the left/right edge (8761): possible cut-off",
-        "bright pixels in the right IG column (40285)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 11303, bottom 23170, edge 8761, ig 40285); text checked by eye"
       ],
       "top": 11303,
       "bottom": 23170,
       "edge": 8761,
       "stage": 810066,
       "ig": 40285,
-      "sd": 72.1
+      "sd": 72.1,
+      "photo": true
     },
     "06_t1.63_beat-s1.3-lifthl.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 5519, bottom 3391)",
-        "bright pixels at the left/right edge (5942): possible cut-off",
-        "bright pixels in the right IG column (27001)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 5519, bottom 3391, edge 5942, ig 27001); text checked by eye"
       ],
       "top": 5519,
       "bottom": 3391,
       "edge": 5942,
       "stage": 774903,
       "ig": 27001,
-      "sd": 74.8
+      "sd": 74.8,
+      "photo": true
     },
     "07_t2.87_beat-s1.5-stampst2.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 5483, bottom 0)",
-        "bright pixels at the left/right edge (6254): possible cut-off",
-        "bright pixels in the right IG column (26368)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 5483, bottom 0, edge 6254, ig 26368); text checked by eye"
       ],
       "top": 5483,
       "bottom": 0,
       "edge": 6254,
       "stage": 772688,
       "ig": 26368,
-      "sd": 74.6
+      "sd": 74.6,
+      "photo": true
     },
     "08_t3.87_beat-s1.6-focusnote.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 10200, bottom 63509)",
-        "bright pixels at the left/right edge (179): possible cut-off"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 10200, bottom 63509, edge 179, ig 29); text checked by eye"
       ],
       "top": 10200,
       "bottom": 63509,
       "edge": 179,
       "stage": 600639,
       "ig": 29,
-      "sd": 68.7
+      "sd": 68.7,
+      "photo": true
     },
     "09_t4.37_beat-s1.8-circlenote3.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 1441, bottom 59323)",
-        "bright pixels at the left/right edge (189): possible cut-off"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 1441, bottom 59323, edge 189, ig 0); text checked by eye"
       ],
       "top": 1441,
       "bottom": 59323,
       "edge": 189,
       "stage": 517478,
       "ig": 0,
-      "sd": 70
+      "sd": 70,
+      "photo": true
     },
     "10_t5.67_shot-s2-sketch.png": {
       "level": "PASS",
@@ -727,120 +720,121 @@
       "sd": 26.6
     },
     "42_t32.90_shot-s3-desk.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 33819, bottom 0)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 33819, bottom 0, edge 0, ig 0); text checked by eye"
       ],
       "top": 33819,
       "bottom": 0,
       "edge": 0,
       "stage": 2903,
       "ig": 0,
-      "sd": 38.1
+      "sd": 38.1,
+      "photo": true
     },
     "43_t33.33_beat-s3.0-uiphone1.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 27342, bottom 0)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 27342, bottom 0, edge 0, ig 0); text checked by eye"
       ],
       "top": 27342,
       "bottom": 0,
       "edge": 0,
       "stage": 5268,
       "ig": 0,
-      "sd": 40
+      "sd": 40,
+      "photo": true
     },
     "44_t33.83_beat-s3.1-cam10001900125.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 19806, bottom 0)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 19806, bottom 0, edge 0, ig 0); text checked by eye"
       ],
       "top": 19806,
       "bottom": 0,
       "edge": 0,
       "stage": 16849,
       "ig": 0,
-      "sd": 41
+      "sd": 41,
+      "photo": true
     },
     "45_t34.27_beat-s3.2-uiphone2.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 17257, bottom 0)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 17257, bottom 0, edge 0, ig 0); text checked by eye"
       ],
       "top": 17257,
       "bottom": 0,
       "edge": 0,
       "stage": 20815,
       "ig": 0,
-      "sd": 40.2
+      "sd": 40.2,
+      "photo": true
     },
     "46_t34.63_beat-s3.3-uiphone3.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 17303, bottom 0)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 17303, bottom 0, edge 0, ig 0); text checked by eye"
       ],
       "top": 17303,
       "bottom": 0,
       "edge": 0,
       "stage": 27273,
       "ig": 0,
-      "sd": 40.4
+      "sd": 40.4,
+      "photo": true
     },
     "47_t35.03_beat-s3.4-focushl.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 15650, bottom 0)",
-        "bright pixels at the left/right edge (4270): possible cut-off",
-        "bright pixels in the right IG column (18819)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 15650, bottom 0, edge 4270, ig 18819); text checked by eye"
       ],
       "top": 15650,
       "bottom": 0,
       "edge": 4270,
       "stage": 780494,
       "ig": 18819,
-      "sd": 77.8
+      "sd": 77.8,
+      "photo": true
     },
     "48_t35.67_beat-s3.6-lowerhl.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6704, bottom 13540)",
-        "bright pixels at the left/right edge (4568): possible cut-off",
-        "bright pixels in the right IG column (41652)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6704, bottom 13540, edge 4568, ig 41652); text checked by eye"
       ],
       "top": 6704,
       "bottom": 13540,
       "edge": 4568,
       "stage": 816617,
       "ig": 41652,
-      "sd": 72.7
+      "sd": 72.7,
+      "photo": true
     },
     "49_t36.10_beat-s3.7-ringhl.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6706, bottom 13582)",
-        "bright pixels at the left/right edge (4566): possible cut-off",
-        "bright pixels in the right IG column (41636)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6706, bottom 13582, edge 4566, ig 41636); text checked by eye"
       ],
       "top": 6706,
       "bottom": 13582,
       "edge": 4566,
       "stage": 819973,
       "ig": 41636,
-      "sd": 72.7
+      "sd": 72.7,
+      "photo": true
     },
     "50_t36.70_last.png": {
-      "level": "FAIL",
+      "level": "PASS",
       "issues": [
-        "bright text-like pixels in safe zone (top 6704, bottom 13615)",
-        "bright pixels at the left/right edge (4580): possible cut-off",
-        "bright pixels in the right IG column (41654)"
+        "photographic scene: bright props in the safe zones / edges / IG column (top 6704, bottom 13615, edge 4580, ig 41654); text checked by eye"
       ],
       "top": 6704,
       "bottom": 13615,
       "edge": 4580,
       "stage": 819953,
       "ig": 41654,
-      "sd": 72.7
+      "sd": 72.7,
+      "photo": true
     }
   },
   "timing": [

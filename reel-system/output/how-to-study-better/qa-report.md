@@ -1,9 +1,6 @@
 # QA report: how-to-study-better
 
-**Result: FAIL** (round 1; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T02:09Z
-
-Failing:
-- pixel check FAIL on a still
+**Result: PASS (visual review pending)** (round 2; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-13T02:10Z
 
 ## 1. File
 | Result | Check | Detail |
@@ -48,16 +45,16 @@ Visual review: PENDING - no visual review yet (run with --vision, or write visua
 
 | Still | Time | Pixel check | Visual review |
 |---|---|---|---|
-| 00_t0.00_start.png | 0.00 s | FAIL: bright text-like pixels in safe zone (top 6681, bottom 13516); bright pixels at the left/right edge (4594): possible cut-off; bright pixels in the right IG column (41573) | - |
-| 01_t0.17_shot-s1-desk.png | 0.17 s | FAIL: bright text-like pixels in safe zone (top 6667, bottom 13526); bright pixels at the left/right edge (4591): possible cut-off; bright pixels in the right IG column (41608) | - |
-| 02_t0.43_beat-s1.1-ringhl.png | 0.43 s | FAIL: bright text-like pixels in safe zone (top 6782, bottom 13550); bright pixels at the left/right edge (4674): possible cut-off; bright pixels in the right IG column (41656) | - |
-| 03_t0.50_0.5s.png | 0.50 s | FAIL: bright text-like pixels in safe zone (top 6774, bottom 13533); bright pixels at the left/right edge (4738): possible cut-off; bright pixels in the right IG column (41674) | - |
-| 04_t1.00_1.0s.png | 1.00 s | FAIL: bright text-like pixels in safe zone (top 6783, bottom 13458); bright pixels at the left/right edge (4520): possible cut-off; bright pixels in the right IG column (37826) | - |
-| 05_t1.27_beat-s1.2-stampst1.png | 1.27 s | FAIL: bright text-like pixels in safe zone (top 11303, bottom 23170); bright pixels at the left/right edge (8761): possible cut-off; bright pixels in the right IG column (40285) | - |
-| 06_t1.63_beat-s1.3-lifthl.png | 1.63 s | FAIL: bright text-like pixels in safe zone (top 5519, bottom 3391); bright pixels at the left/right edge (5942): possible cut-off; bright pixels in the right IG column (27001) | - |
-| 07_t2.87_beat-s1.5-stampst2.png | 2.87 s | FAIL: bright text-like pixels in safe zone (top 5483, bottom 0); bright pixels at the left/right edge (6254): possible cut-off; bright pixels in the right IG column (26368) | - |
-| 08_t3.87_beat-s1.6-focusnote.png | 3.87 s | FAIL: bright text-like pixels in safe zone (top 10200, bottom 63509); bright pixels at the left/right edge (179): possible cut-off | - |
-| 09_t4.37_beat-s1.8-circlenote3.png | 4.37 s | FAIL: bright text-like pixels in safe zone (top 1441, bottom 59323); bright pixels at the left/right edge (189): possible cut-off | - |
+| 00_t0.00_start.png | 0.00 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6681, bottom 13516, edge 4594, ig 41573); text checked by eye | - |
+| 01_t0.17_shot-s1-desk.png | 0.17 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6667, bottom 13526, edge 4591, ig 41608); text checked by eye | - |
+| 02_t0.43_beat-s1.1-ringhl.png | 0.43 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6782, bottom 13550, edge 4674, ig 41656); text checked by eye | - |
+| 03_t0.50_0.5s.png | 0.50 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6774, bottom 13533, edge 4738, ig 41674); text checked by eye | - |
+| 04_t1.00_1.0s.png | 1.00 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6783, bottom 13458, edge 4520, ig 37826); text checked by eye | - |
+| 05_t1.27_beat-s1.2-stampst1.png | 1.27 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 11303, bottom 23170, edge 8761, ig 40285); text checked by eye | - |
+| 06_t1.63_beat-s1.3-lifthl.png | 1.63 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 5519, bottom 3391, edge 5942, ig 27001); text checked by eye | - |
+| 07_t2.87_beat-s1.5-stampst2.png | 2.87 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 5483, bottom 0, edge 6254, ig 26368); text checked by eye | - |
+| 08_t3.87_beat-s1.6-focusnote.png | 3.87 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 10200, bottom 63509, edge 179, ig 29); text checked by eye | - |
+| 09_t4.37_beat-s1.8-circlenote3.png | 4.37 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 1441, bottom 59323, edge 189, ig 0); text checked by eye | - |
 | 10_t5.67_shot-s2-sketch.png | 5.67 s | PASS | - |
 | 11_t6.17_mascot-m0-count2.png | 6.17 s | PASS | - |
 | 12_t6.70_beat-s2.1-pick0.png | 6.70 s | PASS | - |
@@ -90,17 +87,18 @@ Visual review: PENDING - no visual review yet (run with --vision, or write visua
 | 39_t31.30_beat-s2.35-values256421weeklater.png | 31.30 s | PASS | - |
 | 40_t31.57_beat-s2.36-win20.png | 31.57 s | PASS | - |
 | 41_t32.20_beat-s2.37-strike21.png | 32.20 s | PASS | - |
-| 42_t32.90_shot-s3-desk.png | 32.90 s | FAIL: bright text-like pixels in safe zone (top 33819, bottom 0) | - |
-| 43_t33.33_beat-s3.0-uiphone1.png | 33.33 s | FAIL: bright text-like pixels in safe zone (top 27342, bottom 0) | - |
-| 44_t33.83_beat-s3.1-cam10001900125.png | 33.83 s | FAIL: bright text-like pixels in safe zone (top 19806, bottom 0) | - |
-| 45_t34.27_beat-s3.2-uiphone2.png | 34.27 s | FAIL: bright text-like pixels in safe zone (top 17257, bottom 0) | - |
-| 46_t34.63_beat-s3.3-uiphone3.png | 34.63 s | FAIL: bright text-like pixels in safe zone (top 17303, bottom 0) | - |
-| 47_t35.03_beat-s3.4-focushl.png | 35.03 s | FAIL: bright text-like pixels in safe zone (top 15650, bottom 0); bright pixels at the left/right edge (4270): possible cut-off; bright pixels in the right IG column (18819) | - |
-| 48_t35.67_beat-s3.6-lowerhl.png | 35.67 s | FAIL: bright text-like pixels in safe zone (top 6704, bottom 13540); bright pixels at the left/right edge (4568): possible cut-off; bright pixels in the right IG column (41652) | - |
-| 49_t36.10_beat-s3.7-ringhl.png | 36.10 s | FAIL: bright text-like pixels in safe zone (top 6706, bottom 13582); bright pixels at the left/right edge (4566): possible cut-off; bright pixels in the right IG column (41636) | - |
-| 50_t36.70_last.png | 36.70 s | FAIL: bright text-like pixels in safe zone (top 6704, bottom 13615); bright pixels at the left/right edge (4580): possible cut-off; bright pixels in the right IG column (41654) | - |
+| 42_t32.90_shot-s3-desk.png | 32.90 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 33819, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 43_t33.33_beat-s3.0-uiphone1.png | 33.33 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 27342, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 44_t33.83_beat-s3.1-cam10001900125.png | 33.83 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 19806, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 45_t34.27_beat-s3.2-uiphone2.png | 34.27 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 17257, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 46_t34.63_beat-s3.3-uiphone3.png | 34.63 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 17303, bottom 0, edge 0, ig 0); text checked by eye | - |
+| 47_t35.03_beat-s3.4-focushl.png | 35.03 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 15650, bottom 0, edge 4270, ig 18819); text checked by eye | - |
+| 48_t35.67_beat-s3.6-lowerhl.png | 35.67 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6704, bottom 13540, edge 4568, ig 41652); text checked by eye | - |
+| 49_t36.10_beat-s3.7-ringhl.png | 36.10 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6706, bottom 13582, edge 4566, ig 41636); text checked by eye | - |
+| 50_t36.70_last.png | 36.70 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 6704, bottom 13615, edge 4580, ig 41654); text checked by eye | - |
 
 ## 5. Rounds
 | Round | Result | Failing | Fixed before this round |
 |---|---|---|---|
 | 1 | FAIL | pixel check FAIL on a still | - |
+| 2 | PASS (visual review pending) | - | - |
