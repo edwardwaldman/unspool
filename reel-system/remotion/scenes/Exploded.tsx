@@ -1,7 +1,7 @@
 import React from "react";
 import { spring } from "remotion";
 import { SceneProps } from "../types";
-import { prog, easeOut, actions, actionAt, color, clamp } from "../lib/anim";
+import { prog, ease, easeOut, actions, actionAt, color, clamp } from "../lib/anim";
 import { Icon } from "../lib/Icon";
 import { Pill, Verdict, pillSize } from "../lib/Overlays";
 import { viewAt, mapPt } from "../lib/view";
@@ -26,7 +26,9 @@ import { ArtDefs } from "../lib/art/paint";
 //          unfocus, drop:<i> (part i drops in from above, tips, then locks), away:<i> (part i flies off and fades),
 //          dim:<i>, check:<i> / cross:<i> (verdict circle on part i), unlabel:<i> (its label leaves), open:<i> (a valve
 //          opens for about half a second, then shuts), cam:<x>,<y>,<z> (in-shot camera move, lib/view.ts),
-//          inside (go inside: `cover` parts fade out and grow slightly while the parts under them settle in)
+//          inside (go inside: `cover` parts fade out and grow slightly while the parts under them settle in),
+//          set:<name>:<value>[:<frames>] (ease a subject-art state value, e.g. set:jaw:1:24 opens a jaw over 24 frames;
+//          set:<placement>.<name>:<value> only for the parts of that placement; start values in props.params)
 // Subject art: a part with `layer` (filled in by pipeline/lib/subjects.mjs: art, scale, at, w, h, anchor_off) is drawn
 // as that layer of a painted subject (remotion/lib/art, e.g. the heart's right atrium) instead of a 2.5D shape. Its
 // label leader lands on the layer's anchor; focus / dim darken the other layers instead of fading them.
@@ -39,8 +41,8 @@ const shade = (hex: string, k: number) => {
   return `rgb(${ch((n >> 16) & 255)}, ${ch((n >> 8) & 255)}, ${ch(n & 255)})`;
 };
 
-const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op: number; blur: number; glow: number; style: any; id: string; textOp: number; open?: number; bright?: number; f?: number }> = ({
-  p, x, y, rot, sc, op, blur, glow, style, id, textOp, open = 0, bright = 1, f = 0,
+const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op: number; blur: number; glow: number; style: any; id: string; textOp: number; open?: number; bright?: number; f?: number; q?: Record<string, number> }> = ({
+  p, x, y, rot, sc, op, blur, glow, style, id, textOp, open = 0, bright = 1, f = 0, q,
 }) => {
   if (p.art) {
     const S = SUBJECTS[p.art];
@@ -49,7 +51,7 @@ const Part: React.FC<{ p: any; x: number; y: number; rot: number; sc: number; op
     if (op <= 0.003 || !S) return null;
     return (
       <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc * (p.scale ?? 1)})`} opacity={Math.min(1, op)} style={{ filter: filt || undefined }}>
-        <SubjectLayer subject={S} layer={p.layer} id={id} open={open} t={f} />
+        <SubjectLayer subject={S} layer={p.layer} id={id} open={open} t={f} q={q} />
       </g>
     );
   }
@@ -157,6 +159,25 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style, exit = 0
   const insideF = actionAt(shot, beats, "inside");
   const insideP = insideF < 1e8 ? prog(f, insideF - 2, P.insideFrames ?? 18) : 0;
 
+  // subject-art state values (set:<name>:<value>[:<frames>]): each eases from where it was to the new value
+  const sets = actions(shot, beats, "set").sort((a, b) => a.frame - b.frame);
+  const params: Record<string, number> = { ...(P.params || {}) };
+  for (const s of sets) {
+    const [name, val, len] = s.arg.split(":");
+    if (f < s.frame) break;
+    const from = params[name] ?? 0;
+    params[name] = from + (Number(val) - from) * prog(f, s.frame, Number(len) || 12, ease);
+  }
+  const qFor = (p: any): Record<string, number> => {
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(params)) {
+      const dot = k.indexOf(".");
+      if (dot < 0) { if (!(k in out)) out[k] = v; }
+      else if (p.subject && k.slice(0, dot) === p.subject) out[k.slice(dot + 1)] = v;
+    }
+    return out;
+  };
+
   const moving = parts.some((p) => p.to && p.at && (p.to[0] !== p.at[0] || p.to[1] !== p.at[1]));
   const placed = parts.map((p, i) => {
     const at = p.at || p.to || [540, 960], to = p.to || at;
@@ -221,7 +242,7 @@ export const Exploded: React.FC<SceneProps> = ({ shot, f, beats, style, exit = 0
           <filter id="xshadow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="12" /></filter>
           <filter id="xglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
         </defs>
-        {order.map((q) => <Part key={q.i} id={`${shot.id}-${q.i}`} p={q.p} x={q.x} y={q.y} rot={q.rot} sc={q.sc} op={q.op} blur={q.blur} glow={q.glow} style={style} textOp={q.textOp} open={q.open} bright={q.bright} f={f} />)}
+        {order.map((q) => <Part key={q.i} id={`${shot.id}-${q.i}`} p={q.p} x={q.x} y={q.y} rot={q.rot} sc={q.sc} op={q.op} blur={q.blur} glow={q.glow} style={style} textOp={q.textOp} open={q.open} bright={q.bright} f={f} q={qFor(q.p)} />)}
       </svg>
       {P.title && (
         <div style={{ position: "absolute", top: 540, width: 1080, textAlign: "center", opacity: prog(f, 0, 10), fontFamily: style.fonts.family,

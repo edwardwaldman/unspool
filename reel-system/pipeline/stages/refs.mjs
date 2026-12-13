@@ -77,16 +77,19 @@ export function commonsFile(u) {
 }
 
 let lastCommons = 0;
+// Commons searches go one at a time, >= 4 s apart (Wikimedia's API answers bursts from a shared address with 429 and
+// a short Retry-After); a 429 is waited out (up to 4 tries) instead of dropping Commons for the run, because when
+// Openverse's daily quota is gone Commons is the only source left.
 async function commons(q) {
-  const gap = Date.now() - lastCommons; // one request at a time, >= 1.5 s apart (Wikimedia rate limits)
-  if (gap < 1500) await sleep(1500 - gap);
+  const gap = Date.now() - lastCommons;
+  if (gap < 4000) await sleep(4000 - gap);
   lastCommons = Date.now();
   const u = new URL("https://commons.wikimedia.org/w/api.php");
   u.search = new URLSearchParams({
     action: "query", format: "json", generator: "search", gsrsearch: `${q} filetype:bitmap|drawing`, gsrnamespace: "6", gsrlimit: "15",
     prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "800",
   });
-  const j = await getJson(u, { tries: 2 });
+  const j = await getJson(u, { tries: 4 });
   const strip = (s) => String(s || "").replace(/<[^>]+>/g, "").trim();
   return Object.values(j.query?.pages || {}).map((p) => {
     const ii = p.imageinfo?.[0] || {}, m = ii.extmetadata || {};
@@ -241,7 +244,7 @@ export async function refs(topic, P, { subjects: given = [], perSubject = PER_SU
           }
         } catch (e) {
           console.log(`  ${src} "${q}": ${e.message} (skipped)`);
-          if (e instanceof QuotaError || /rate-limited/.test(e.message)) sources = sources.filter((x) => x !== src);
+          if (e instanceof QuotaError || (src !== "wikimedia" && /rate-limited/.test(e.message))) sources = sources.filter((x) => x !== src);
         }
       }
     }

@@ -3,7 +3,7 @@
 // across the video, and mascot poses that exist. The geometry mirrors the renderer (remotion/lib/Mascot.tsx mascotBox,
 // remotion/lib/Overlays.tsx pillSize / specSize / clampBox); keep the two in step.
 export const POSES = ["idle", "point", "point-left", "point-right", "point-up", "count-1", "count-2", "count-3", "count-4", "count-5",
-  "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave"];
+  "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave", "yawn"];
 const REACH = { x: 0.32, top: 0.12 };
 
 export function mascotBox(style, side = "left") {

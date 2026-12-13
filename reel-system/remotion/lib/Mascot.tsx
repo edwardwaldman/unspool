@@ -12,7 +12,7 @@ import { clamp } from "./anim";
 export const POSES = [
   "idle", "point", "point-left", "point-right", "point-up",
   "count-1", "count-2", "count-3", "count-4", "count-5",
-  "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave",
+  "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave", "yawn",
 ] as const;
 export type Pose = (typeof POSES)[number];
 export type MascotCue = { word_index: number; word?: string; frame?: number; pose: string; side?: "left" | "right"; hold?: number };
@@ -51,6 +51,8 @@ function poseDef(pose: string, t: number): PoseDef {
     case "facepalm": return { ...base, R: { x: 126, y: 142, a: -18, s: 1.3, shape: "flat" }, mouth: "grimace", eyes: "closed", tilt: -5 };
     case "shrug": return { ...base, L: { x: 10, y: 120, a: -96, s: 1.0, shape: "open" }, R: { x: 190, y: 120, a: 96, s: 1.05, shape: "open" }, mouth: "wavy", brows: 1, look: [0, -2] };
     case "hands-together": return { ...base, L: { x: 93, y: 222, a: 16, s: 1.05, shape: "flat" }, R: { x: 107, y: 222, a: -16, s: 1.05, shape: "flat" }, mouth: "smile", eyes: "happy" };
+    // a big stretchy yawn: both arms up and out, eyes squeezed shut, brows up, mouth a tall open oval
+    case "yawn": return { ...base, L: { x: 4, y: 34, a: -28, s: 1.05, shape: "open" }, R: { x: 196, y: 34, a: 28, s: 1.05, shape: "open" }, mouth: "yawn", eyes: "closed", brows: 1.2, look: [0, -2], tilt: -3 };
     case "wave": return { ...base, R: { x: 188, y: 50, a: 10 + 18 * Math.sin(t / 3.2), s: 1.1, shape: "open" }, mouth: "grin" };
     default: return base;
   }
@@ -136,6 +138,11 @@ const MOUTHS: Record<string, React.ReactNode> = {
   </>),
   flat: <path d="M 88 163 L 112 163" stroke={INK} strokeWidth={4.5} strokeLinecap="round" />,
   grimace: <path d="M 86 166 Q 93 159 100 164 Q 107 169 114 162" stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />,
+  yawn: (<>
+    <ellipse cx={100} cy={166} rx={15} ry={21} fill={INK} stroke={INK} strokeWidth={3} />
+    <ellipse cx={100} cy={178} rx={10} ry={6.5} fill="#F87171" />
+    <path d="M 89 150 Q 100 146 111 150" stroke="#fff" strokeOpacity={0.35} strokeWidth={2} fill="none" strokeLinecap="round" />
+  </>),
   wavy: <path d="M 87 163 Q 93 158 100 163 Q 107 168 113 163" stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" />,
 };
 
