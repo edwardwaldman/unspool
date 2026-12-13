@@ -35,13 +35,13 @@
     "drawFrames": 14,
     "font": "Patrick Hand",
     "labelSize": 34,
-    "header": {"y": 300, "height": 150, "slots": [[200, 0], [540, 0], [880, 0]], "scale": 0.3, "frames": 16},
+    "header": {"y": 300, "height": 150, "slots": [[210, 0], [540, 0], [870, 0]], "scale": 0.28, "frames": 9, "clear": 4},
     "main": {"top": 470, "bottom": 1100}
   },
   "desk": {
     "wood": {"dark": "#3B1E0E", "mid": "#6E3A1A", "light": "#9A5A2C", "grain": 0.55},
     "lamp": {"x": 230, "y": 260, "color": "#FFD9A0", "strength": 0.55},
-    "dof": {"maxBlur": 11, "band": 300},
+    "dof": {"maxBlur": 11, "band": 380},
     "tilt": 34,
     "perspective": 1500
   },

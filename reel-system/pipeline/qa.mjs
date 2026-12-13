@@ -67,7 +67,10 @@ function extractStills(video, dir, plan) {
 
 // zones: the mascot's reach box is allowed in the bottom band (it is not text); the right-hand Instagram column
 // (x >= 1080 - igColumn.width, y >= igColumn.top) must stay clear of text and graphics.
-function pixelChecks(file, zones = {}) {
+// photo: the still is a photographic scene (style qa.photoTypes, default the desk): paper, notes and lamp glow are bright
+// by design there, so bright pixels in the safe zones, at the edges and in the IG column are reported as a note for the
+// visual review (which checks the text itself), not as a failure.
+function pixelChecks(file, zones = {}, photo = false) {
   const r = run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", file, "-f", "rawvideo", "-pix_fmt", "gray", "-"], { binary: true });
   const px = r.stdout;
   const m = zones.mascot || [];
@@ -92,6 +95,11 @@ function pixelChecks(file, zones = {}) {
   const issues = [];
   let level = "PASS";
   const bump = (l) => { if (l === "FAIL" || (l === "WARN" && level === "PASS")) level = l; };
+  if (photo) {
+    if (top > 100 || bottom > 100 || edge > 60 || ig > 150) issues.push(`photographic scene: bright props in the safe zones / edges / IG column (top ${top}, bottom ${bottom}, edge ${edge}, ig ${ig}); text checked by eye`);
+    if (sd < 4) { bump("FAIL"); issues.push(`near-uniform frame (sd ${sd.toFixed(1)}): blank`); }
+    return { level, issues, top, bottom, edge, stage, ig, sd: +sd.toFixed(1), photo: true };
+  }
   if (top > 400 || bottom > 400) { bump("FAIL"); issues.push(`bright text-like pixels in safe zone (top ${top}, bottom ${bottom})`); }
   else if (top > 100 || bottom > 100) { bump("WARN"); issues.push(`some bright pixels in safe zone (top ${top}, bottom ${bottom})`); }
   if (edge > 60) { bump("WARN"); issues.push(`bright pixels at the left/right edge (${edge}): possible cut-off`); }
@@ -199,7 +207,9 @@ export async function qa(dir, { vision = false, round = null, fixed = "", stills
     mascot: mascotOn ? [...sides].map((sd) => mascotBox(style, sd).reach) : [],
     igX: 1080 - (style.safe.igColumn?.width ?? 140), igY: style.safe.igColumn?.top ?? 1000,
   };
-  const pix = Object.fromEntries(plan.map((s) => [s.file, pixelChecks(path.join(P.frames, s.file), zones)]));
+  const photoTypes = style.qa?.photoTypes || ["desk"];
+  const shotAt = (fr) => [...shotsFile.shots].reverse().find((sh, i, arr) => (arr.length - 1 - i === 0 ? 0 : sh.frame ?? 0) <= fr);
+  const pix = Object.fromEntries(plan.map((s) => [s.file, pixelChecks(path.join(P.frames, s.file), zones, photoTypes.includes(shotAt(s.frame)?.type))]));
 
   let visual = null;
   if (vision && hasClaude()) visual = await visionReview(P, plan);

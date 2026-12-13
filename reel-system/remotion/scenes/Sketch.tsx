@@ -44,7 +44,10 @@ export const Sketch: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   });
   const placeAt = (k: number, part: any): Place | null => {
     const home: Place = { x: part.x ?? 540, y: part.y ?? (main.top + main.bottom) / 2, s: part.scale ?? 1, o: 1 };
-    const mine = evs.filter((e) => e.k === k && ["draw", "header", "main", "hide"].includes(e.verb)).sort((a, b) => a.frame - b.frame);
+    // a part coming back to the main area waits until the one leaving it is mostly gone (sketch.header.clear)
+    const leaving = (e: { k: number; frame: number }) => evs.some((o) => o.k !== e.k && ["header", "hide"].includes(o.verb) && Math.abs(o.frame - e.frame) <= 2);
+    const mine = evs.filter((e) => e.k === k && ["draw", "header", "main", "hide"].includes(e.verb))
+      .map((e) => (e.verb === "main" && leaving(e) ? { ...e, frame: e.frame + (H.clear ?? 6) } : e)).sort((a, b) => a.frame - b.frame);
     const start = mine.find((e) => e.verb === "draw")?.frame ?? (part.from === "header" ? 0 : 0);
     if (f < start - 1 && mine.some((e) => e.verb === "draw")) return null;
     let cur: Place = part.slot != null ? slot(part.slot) : home;
@@ -73,7 +76,14 @@ export const Sketch: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
             const Part = PARTS[part.kind];
             const pl = placeAt(k, part);
             if (!Part || !pl || pl.o <= 0.01) return null;
-            const at = (verb: string) => evs.find((e) => e.k === k && e.verb === verb)?.frame ?? (verb === "draw" && !evs.some((e) => e.k === k && e.verb === "draw") ? 0 : 1e9);
+            // a part that starts drawing while another one is leaving for the header waits until that one is mostly out
+            // of the main area (style sketch.header.clear, 6 frames), so the two never draw over each other
+            const clear = H.clear ?? 6;
+            const at = (verb: string) => {
+              const fr = evs.find((e) => e.k === k && e.verb === verb)?.frame ?? (verb === "draw" && !evs.some((e) => e.k === k && e.verb === "draw") ? 0 : 1e9);
+              if (verb === "draw" && evs.some((e) => e.k !== k && ["header", "hide"].includes(e.verb) && Math.abs(e.frame - fr) <= 2)) return fr + clear;
+              return fr;
+            };
             const all = (verb: string): Ev[] => evs.filter((e) => e.k === k && e.verb === verb).map((e) => ({ frame: e.frame, arg: e.arg }));
             return (
               <g key={k} opacity={pl.o} transform={`translate(${pl.x.toFixed(2)} ${pl.y.toFixed(2)}) scale(${pl.s.toFixed(4)})`}>
