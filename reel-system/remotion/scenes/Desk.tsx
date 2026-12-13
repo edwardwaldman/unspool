@@ -291,11 +291,12 @@ const PhoneScreen: React.FC<{ o: any; f: number; steps: { frame: number; arg: st
         <rect x={-w / 2 + 22} y={cardTop} width={w - 44} height={cardH} rx={22} fill={s2 > 0 ? "#1A1D22" : "#161B2B"} stroke="#2A3350" strokeWidth={2} opacity={0.4 + 0.6 * s1} />
         {notes.map((n, i) => {
           const p = prog(f, stepAt(1) + 3 + i * 4, 8, easeOut);
-          return <g key={i} opacity={p * (1 - s2)}><circle cx={x0 + 8} cy={-h / 2 + 232 + i * 56} r={5} fill="#8C97B3" />
+          return <g key={i} opacity={p * Math.max(0, 1 - s2 * 2.5)}><circle cx={x0 + 8} cy={-h / 2 + 232 + i * 56} r={5} fill="#8C97B3" />
             <text x={x0 + 26} y={-h / 2 + 240 + i * 56} fontFamily="Inter, sans-serif" fontWeight={500} fontSize={21} fill="#D9DEEA">{n}</text></g>;
         })}
         {s2 > 0 && (
-          <g opacity={s2}>
+          // the notes are gone before the reel fades in, so the two never sit on top of each other
+          <g opacity={Math.max(0, (s2 - 0.4) / 0.6)}>
             <text x={x0} y={cardTop + 40} fontFamily="Inter, sans-serif" fontWeight={700} fontSize={17} letterSpacing="0.14em" fill={gold}>{r.label || "REEL · 0:24"}</text>
             {/* progress as a hairline along the bottom edge, as short-video players draw it (refs.md: vertical video) */}
             <rect x={-w / 2 + 36} y={cardTop + cardH1 - 16} width={w - 72} height={4} rx={2} fill="#3A3F48" />
