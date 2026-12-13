@@ -1,0 +1,60 @@
+# Visual review: how-do-people-yawn (round 3)
+
+Every still in frames/ looked at by hand (no Claude key), and the subject art checked against refs.md (head sagittal section, pharynx airway, jaw muscles, person yawning, human head profile, ear and Eustachian tube, brain, thermal palette).
+
+- 00_t0.00_start.png: PASS - frame 0 is a payload frame: the main head mid-yawn (jaw half open, eyes closing) facing two smaller watchers; caption 'Most' in the band, Spool pointing. Profile proportions per refs.md 'human head profile' (ear behind centre, between brow and nose base).
+- 01_t0.17_shot-s1-exploded.png: PASS - jaw opening further, eyes squeezing; nothing cut off.
+- 02_t0.43_beat-s1.2-show0.png: PASS - ring markers pop on both watchers' eyes on 'people'.
+- 03_t0.50_0.5s.png: PASS - 0.5 s: the gape keeps widening (slow opening, Barbizet / Smith 1999).
+- 04_t0.80_beat-s1.3-show1.png: PASS - 55% spec card lands on 'yawn' below the caption band, clear of the head; source footnote Provine, 1986 · 2005.
+- 05_t1.00_1.0s.png: PASS - 1.0 s: full gape, brows lifted, eyes shut (Barbizet acme: eyelids close, brows lift).
+- 06_t1.50_beat-s1.5-setw1jaw124.png: PASS - watcher 1 catches the yawn on 'watching' (mouth opens).
+- 07_t1.93_beat-s1.7-setw2jaw124.png: PASS - watcher 2 catches it on 'yawn.'; Spool yawns with arms up.
+- 08_t2.43_beat-s1.9-setmainjaw0120.png: PASS - main head closes; watchers start to fly off.
+- 09_t2.47_beat-s1.11-away1.png: PASS - watchers leaving (soft blurred shapes at the left edge for a few frames: motion, not cut-off text).
+- 10_t2.60_shot-s2-exploded.png: PASS - outside fades and the midsagittal section grows into place (`inside`); same outline, so nothing jumps.
+- 11_t3.10_beat-s2.1-label12.png: PASS - labels 01-05 pop on one by one on 'moves, in' (01 Jaw drops).
+- 12_t3.20_beat-s2.2-label13.png: PASS - 02 Throat widens.
+- 13_t3.30_beat-s2.3-label14.png: PASS - 03 Ear tubes click.
+- 14_t3.60_beat-s2.4-label15.png: PASS - 04 Peak stretch.
+- 15_t3.63_beat-s2.5-label16.png: PASS - 05 Breath out: all five numbered stages placed on the section; indices consistent.
+- 16_t4.63_shot-s3-exploded.png: PASS - walkthrough starts: camera eases onto the jaw; 01 label.
+- 17_t5.43_beat-s3.2-setjaw134.png: PASS - jaw drops (skinned mandible, jaw ghost shows the closed position).
+- 18_t6.27_beat-s3.4-show0.png: PASS - breath-in flow from the open mouth down through the throat into the trachea (refs: pharynx-airway 04, head-sagittal-section 10).
+- 19_t7.13_beat-s3.5-label12.png: PASS - 02 Throat widens; camera on the throat.
+- 20_t7.73_beat-s3.7-setphx136.png: PASS - throat widening: front wall moves forward, tongue and larynx drop (Barbizet radiographs: 3-4x, hyoid to C6-7).
+- 21_t8.93_beat-s3.8-show1.png: PASS - '4x wider' callout below the caption band (round-1 collision fixed).
+- 22_t10.03_beat-s3.9-label13.png: PASS - 03 Ear tubes click; full framing (round-2 push into the bottom zone removed).
+- 23_t10.73_beat-s3.13-setinset112.png: PASS - ear inset 1.5x: canal, eardrum, ossicles, cochlea, tube sloping down to the throat; dashed leader to the tube opening behind the conchae (refs: TeachMeAnatomy, StatPearls, pharynx-airway 04).
+- 24_t11.47_beat-s3.14-settube18.png: PASS - tube opens with click arcs on 'click' (sfx click).
+- 25_t12.33_shot-s4-exploded.png: PASS - back outside (dolly-out), jaw still open; 04 Peak stretch.
+- 26_t13.17_beat-s4.1-setmus114.png: PASS - x-ray muscles fade in: temporalis fan from behind the eye to above the ear, converging under the cheekbone arch; masseter over the ramus (refs: jaw-muscles, Kenhub, head-sagittal-section 11).
+- 27_t13.57_beat-s4.3-label3.png: PASS - Temporalis and Masseter labels; nothing over the face.
+- 28_t14.13_beat-s4.4-seteyes110.png: PASS - eyes squeeze shut, brows up, crow's feet.
+- 29_t15.43_beat-s4.6-label4.png: PASS - 05 Breath out; 04 and the muscle labels leave.
+- 30_t15.93_beat-s4.11-show0.png: PASS - breath-out flow leaves the mouth.
+- 31_t16.17_beat-s4.12-setjaw030.png: PASS - jaw closing (faster than it opened).
+- 32_t17.07_beat-s4.15-show1.png: PASS - '6 s, one yawn, on average' spec below the caption band.
+- 33_t18.53_shot-s5-exploded.png: PASS - 'Why?': cut-away again, plain brain.
+- 34_t19.17_beat-s5.1-cam560100011.png: PASS - thermal heat overlay on the brain (theory diagram, labelled as a theory in the voice).
+- 35_t20.10_beat-s5.2-label11.png: PASS - Brain label, clear of the caption band.
+- 36_t20.27_beat-s5.3-focus5.png: PASS - brain focus.
+- 37_t21.00_beat-s5.4-show0.png: PASS - warm blood out: red/gold flow down the back of the neck.
+- 38_t21.87_beat-s5.5-show1.png: PASS - cool blood in: blue flow up the front; cool front starts rising.
+- 39_t22.43_beat-s5.7-setheat01536.png: PASS - brain cools to blue; whole head stays above the bottom safe zone (round-2 zoom fail fixed); mascot hidden in this shot so it never covers the neck.
+- 40_t23.03_shot-s6-bars.png: PASS - bars: the warm/room bar grows on the shot word (round-1 empty first beat fixed); cold slot dashed.
+- 41_t23.20_beat-s6.1-show0.png: PASS - snowflake glyph '4 °C pack' on 'pack'.
+- 42_t24.33_beat-s6.2-title.png: PASS - title 'Yawned while watching yawns' on 'Contagious'.
+- 43_t25.77_mascot-m10-count4.png: PASS - 41% held, Spool count gesture.
+- 44_t26.73_beat-s6.3-bar1.png: PASS - cold bar grows to 9% on '9%.' (0-based axis, no truncation).
+- 45_t27.73_shot-s7-desk.png: PASS - desk brand shot: phone fully below the caption band (round-1 overprint fixed), book moved out of the caption area.
+- 46_t28.20_beat-s7.0-uiphone1.png: PASS - notes card (notes -> reel -> quiz, house CTA).
+- 47_t28.70_beat-s7.1-cam10001740102.png: PASS - three note lines readable.
+- 48_t28.93_beat-s7.2-uiphone2.png: PASS - the notes card grows into the reel card (reel chart shows this video's 41% / 9%).
+- 49_t29.93_beat-s7.3-uiphone3.png: PASS - quiz card: 'What did a cold pack on the forehead do?'
+- 50_t31.10_beat-s7.4-uiphone4.png: PASS - hold: caption cleared (captions.holdClear), 'Fewer yawns' checked in gold, 'Why: 41% fell to 9%'.
+- 51_t31.63_beat-s7.5-cam1000176011.png: PASS - camera eases in on the answer through the hold.
+- 52_t32.53_shot-s8-exploded.png: PASS - loop shot: back to the opening heads, mouth closed.
+- 53_t32.73_beat-s8.0-setmainjaw05530.png: PASS - jaw starts to open again on 'watch'.
+- 54_t33.27_beat-s8.2-setmainbrow0512.png: PASS - Spool yawns on 'yawn.'
+- 55_t33.83_last.png: PASS - last frame: the head mid-way into the yawn of frame 0, so the loop reads; nothing cut off.
