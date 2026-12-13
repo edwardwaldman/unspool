@@ -53,6 +53,15 @@
         "first line 8 words or fewer: 9 words: \"Why can a 16-gig laptop beat a 32-gig one?\""
       ],
       "fixed": "studio scene keeps the top safe zone black; loop shot pulls back to the frame-0 framing; footnote band fades to black"
+    },
+    {
+      "round": 7,
+      "at": "2026-12-13T06:55:34.050Z",
+      "result": "FAIL",
+      "fails": [
+        "first line 8 words or fewer: 9 words: \"Why can a 16-gig laptop beat a 32-gig one?\""
+      ],
+      "fixed": "extremely realistic animated rebuild: no photos (drawn laptops, laptop mainboard, package, SO-DIMM macro), NVIDIA full mark on the tile, Spool 340 px, camera drift"
     }
   ],
   "stills": [
@@ -127,256 +136,263 @@
       "file": "13_t7.13_shot-s3-studio.png"
     },
     {
+      "frame": 226,
+      "tag": "beat-s3.0-setlift128",
+      "file": "14_t7.53_beat-s3.0-setlift128.png"
+    },
+    {
       "frame": 229,
-      "tag": "beat-s3.0-cam540900108",
-      "file": "14_t7.63_beat-s3.0-cam540900108.png"
+      "tag": "beat-s3.1-cam520880108",
+      "file": "15_t7.63_beat-s3.1-cam520880108.png"
     },
     {
       "frame": 254,
-      "tag": "beat-s3.1-cam52080014",
-      "file": "15_t8.47_beat-s3.1-cam52080014.png"
+      "tag": "beat-s3.2-cam430740155",
+      "file": "16_t8.47_beat-s3.2-cam430740155.png"
     },
     {
       "frame": 272,
-      "tag": "beat-s3.3-show0",
-      "file": "16_t9.07_beat-s3.3-show0.png"
+      "tag": "beat-s3.4-show0",
+      "file": "17_t9.07_beat-s3.4-show0.png"
     },
     {
       "frame": 302,
       "tag": "shot-s4-studio",
-      "file": "17_t10.07_shot-s4-studio.png"
+      "file": "18_t10.07_shot-s4-studio.png"
     },
     {
       "frame": 327,
       "tag": "shot-s5-studio",
-      "file": "18_t10.90_shot-s5-studio.png"
+      "file": "19_t10.90_shot-s5-studio.png"
     },
     {
       "frame": 354,
       "tag": "beat-s5.1-setgpu18",
-      "file": "19_t11.80_beat-s5.1-setgpu18.png"
+      "file": "20_t11.80_beat-s5.1-setgpu18.png"
     },
     {
       "frame": 391,
       "tag": "beat-s5.3-setvram124",
-      "file": "20_t13.03_beat-s5.3-setvram124.png"
+      "file": "21_t13.03_beat-s5.3-setvram124.png"
     },
     {
       "frame": 412,
       "tag": "shot-s6-studio",
-      "file": "21_t13.73_shot-s6-studio.png"
+      "file": "22_t13.73_shot-s6-studio.png"
     },
     {
       "frame": 431,
       "tag": "beat-s6.1-setram18",
-      "file": "22_t14.37_beat-s6.1-setram18.png"
+      "file": "23_t14.37_beat-s6.1-setram18.png"
     },
     {
       "frame": 460,
       "tag": "shot-s7-studio",
-      "file": "23_t15.33_shot-s7-studio.png"
+      "file": "24_t15.33_shot-s7-studio.png"
     },
     {
       "frame": 484,
       "tag": "shot-s8-studio",
-      "file": "24_t16.13_shot-s8-studio.png"
+      "file": "25_t16.13_shot-s8-studio.png"
     },
     {
       "frame": 494,
       "tag": "beat-s8.0-settravel130",
-      "file": "25_t16.47_beat-s8.0-settravel130.png"
+      "file": "26_t16.47_beat-s8.0-settravel130.png"
     },
     {
       "frame": 528,
       "tag": "beat-s8.1-setcopy110",
-      "file": "26_t17.60_beat-s8.1-setcopy110.png"
+      "file": "27_t17.60_beat-s8.1-setcopy110.png"
     },
     {
       "frame": 554,
       "tag": "beat-s8.2-settravel340",
-      "file": "27_t18.47_beat-s8.2-settravel340.png"
+      "file": "28_t18.47_beat-s8.2-settravel340.png"
     },
     {
       "frame": 560,
       "tag": "beat-s8.3-setnarrow114",
-      "file": "28_t18.67_beat-s8.3-setnarrow114.png"
+      "file": "29_t18.67_beat-s8.3-setnarrow114.png"
     },
     {
       "frame": 593,
       "tag": "beat-s8.5-show1",
-      "file": "29_t19.77_beat-s8.5-show1.png"
+      "file": "30_t19.77_beat-s8.5-show1.png"
     },
     {
       "frame": 615,
       "tag": "beat-s8.7-settravel645",
-      "file": "30_t20.50_beat-s8.7-settravel645.png"
+      "file": "31_t20.50_beat-s8.7-settravel645.png"
     },
     {
       "frame": 633,
       "tag": "beat-s8.8-cam540920115",
-      "file": "31_t21.10_beat-s8.8-cam540920115.png"
+      "file": "32_t21.10_beat-s8.8-cam540920115.png"
     },
     {
       "frame": 651,
       "tag": "shot-s9-studio",
-      "file": "32_t21.70_shot-s9-studio.png"
+      "file": "33_t21.70_shot-s9-studio.png"
     },
     {
       "frame": 665,
       "tag": "beat-s9.0-setheat114",
-      "file": "33_t22.17_beat-s9.0-setheat114.png"
+      "file": "34_t22.17_beat-s9.0-setheat114.png"
     },
     {
       "frame": 679,
       "tag": "beat-s9.1-show0",
-      "file": "34_t22.63_beat-s9.1-show0.png"
+      "file": "35_t22.63_beat-s9.1-show0.png"
     },
     {
       "frame": 693,
       "tag": "beat-s9.2-cam400105013",
-      "file": "35_t23.10_beat-s9.2-cam400105013.png"
+      "file": "36_t23.10_beat-s9.2-cam400105013.png"
     },
     {
       "frame": 713,
       "tag": "shot-s10-studio",
-      "file": "36_t23.77_shot-s10-studio.png"
+      "file": "37_t23.77_shot-s10-studio.png"
     },
     {
       "frame": 729,
       "tag": "beat-s10.0-setmerge126",
-      "file": "37_t24.30_beat-s10.0-setmerge126.png"
+      "file": "38_t24.30_beat-s10.0-setmerge126.png"
     },
     {
       "frame": 746,
       "tag": "beat-s10.1-setdie118",
-      "file": "38_t24.87_beat-s10.1-setdie118.png"
+      "file": "39_t24.87_beat-s10.1-setdie118.png"
     },
     {
       "frame": 757,
       "tag": "beat-s10.3-sethiCpu16",
-      "file": "39_t25.23_beat-s10.3-sethiCpu16.png"
+      "file": "40_t25.23_beat-s10.3-sethiCpu16.png"
     },
     {
       "frame": 766,
       "tag": "beat-s10.5-sethiGpu16",
-      "file": "40_t25.53_beat-s10.5-sethiGpu16.png"
+      "file": "41_t25.53_beat-s10.5-sethiGpu16.png"
     },
     {
       "frame": 774,
       "tag": "beat-s10.7-sethiMem16",
-      "file": "41_t25.80_beat-s10.7-sethiMem16.png"
+      "file": "42_t25.80_beat-s10.7-sethiMem16.png"
     },
     {
       "frame": 789,
       "tag": "shot-s11-studio",
-      "file": "42_t26.30_shot-s11-studio.png"
+      "file": "43_t26.30_shot-s11-studio.png"
     },
     {
       "frame": 796,
       "tag": "beat-s11.0-show0",
-      "file": "43_t26.53_beat-s11.0-show0.png"
+      "file": "44_t26.53_beat-s11.0-show0.png"
     },
     {
       "frame": 829,
       "tag": "beat-s11.1-hide0",
-      "file": "44_t27.63_beat-s11.1-hide0.png"
+      "file": "45_t27.63_beat-s11.1-hide0.png"
     },
     {
       "frame": 845,
       "tag": "beat-s11.5-show3",
-      "file": "45_t28.17_beat-s11.5-show3.png"
+      "file": "46_t28.17_beat-s11.5-show3.png"
     },
     {
       "frame": 867,
       "tag": "beat-s11.6-setgone116",
-      "file": "46_t28.90_beat-s11.6-setgone116.png"
+      "file": "47_t28.90_beat-s11.6-setgone116.png"
     },
     {
       "frame": 873,
       "tag": "beat-s11.7-cam5401080112",
-      "file": "47_t29.10_beat-s11.7-cam5401080112.png"
+      "file": "48_t29.10_beat-s11.7-cam5401080112.png"
     },
     {
       "frame": 894,
       "tag": "shot-s12-studio",
-      "file": "48_t29.80_shot-s12-studio.png"
+      "file": "49_t29.80_shot-s12-studio.png"
     },
     {
       "frame": 905,
       "tag": "mascot-m20-shrug",
-      "file": "49_t30.17_mascot-m20-shrug.png"
+      "file": "50_t30.17_mascot-m20-shrug.png"
     },
     {
       "frame": 921,
       "tag": "beat-s12.0-cam540940106",
-      "file": "50_t30.70_beat-s12.0-cam540940106.png"
+      "file": "51_t30.70_beat-s12.0-cam540940106.png"
     },
     {
       "frame": 949,
       "tag": "beat-s12.1-cam56096010",
-      "file": "51_t31.63_beat-s12.1-cam56096010.png"
+      "file": "52_t31.63_beat-s12.1-cam56096010.png"
     },
     {
       "frame": 980,
       "tag": "shot-s13-unspool",
-      "file": "52_t32.67_shot-s13-unspool.png"
+      "file": "53_t32.67_shot-s13-unspool.png"
     },
     {
       "frame": 1000,
       "tag": "beat-s13.0-ui1",
-      "file": "53_t33.33_beat-s13.0-ui1.png"
+      "file": "54_t33.33_beat-s13.0-ui1.png"
     },
     {
       "frame": 1021,
       "tag": "beat-s13.1-ui2",
-      "file": "54_t34.03_beat-s13.1-ui2.png"
+      "file": "55_t34.03_beat-s13.1-ui2.png"
     },
     {
       "frame": 1050,
       "tag": "beat-s13.2-ui3",
-      "file": "55_t35.00_beat-s13.2-ui3.png"
+      "file": "56_t35.00_beat-s13.2-ui3.png"
     },
     {
       "frame": 1083,
       "tag": "beat-s13.3-ui4",
-      "file": "56_t36.10_beat-s13.3-ui4.png"
+      "file": "57_t36.10_beat-s13.3-ui4.png"
     },
     {
       "frame": 1100,
       "tag": "beat-s13.4-ui4",
-      "file": "57_t36.67_beat-s13.4-ui4.png"
+      "file": "58_t36.67_beat-s13.4-ui4.png"
     },
     {
       "frame": 1128,
       "tag": "shot-s14-studio",
-      "file": "58_t37.60_shot-s14-studio.png"
+      "file": "59_t37.60_shot-s14-studio.png"
     },
     {
       "frame": 1140,
       "tag": "beat-s14.0-cam600930106",
-      "file": "59_t38.00_beat-s14.0-cam600930106.png"
+      "file": "60_t38.00_beat-s14.0-cam600930106.png"
     },
     {
       "frame": 1153,
       "tag": "beat-s14.1-cam54096010",
-      "file": "60_t38.43_beat-s14.1-cam54096010.png"
+      "file": "61_t38.43_beat-s14.1-cam54096010.png"
     },
     {
       "frame": 1172,
       "tag": "last",
-      "file": "61_t39.07_last.png"
+      "file": "62_t39.07_last.png"
     }
   ],
   "pixels": {
     "00_t0.00_start.png": {
-      "level": "PASS",
-      "issues": [],
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (208)"
+      ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 85374,
-      "ig": 45,
-      "sd": 42.4
+      "stage": 135668,
+      "ig": 208,
+      "sd": 48.7
     },
     "01_t0.17_shot-s1-studio.png": {
       "level": "PASS",
@@ -384,71 +400,81 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 86370,
-      "ig": 47,
-      "sd": 43
+      "stage": 137213,
+      "ig": 105,
+      "sd": 49.3
     },
     "02_t0.43_beat-s1.0-go.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 87178,
-      "ig": 47,
-      "sd": 42.3
-    },
-    "03_t0.50_0.5s.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 87548,
-      "ig": 47,
-      "sd": 42.4
-    },
-    "04_t1.00_1.0s.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 89246,
-      "ig": 47,
-      "sd": 42.9
-    },
-    "05_t1.90_beat-s1.1-win.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 96668,
-      "ig": 50,
-      "sd": 44.4
-    },
-    "06_t2.23_beat-s1.2-cam540930104.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 97633,
-      "ig": 49,
-      "sd": 44.7
-    },
-    "07_t3.73_shot-s2-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (8600)"
+        "bright pixels in the right IG column (214)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 217213,
-      "ig": 8600,
-      "sd": 64
+      "stage": 138228,
+      "ig": 214,
+      "sd": 48.8
+    },
+    "03_t0.50_0.5s.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (216)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 138449,
+      "ig": 216,
+      "sd": 49
+    },
+    "04_t1.00_1.0s.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (223)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 143922,
+      "ig": 223,
+      "sd": 49.5
+    },
+    "05_t1.90_beat-s1.1-win.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (236)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 44,
+      "stage": 155131,
+      "ig": 236,
+      "sd": 51.7
+    },
+    "06_t2.23_beat-s1.2-cam540930104.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (377): possible cut-off"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 377,
+      "stage": 161910,
+      "ig": 138,
+      "sd": 52.2
+    },
+    "07_t3.73_shot-s2-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (7814)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 232283,
+      "ig": 7814,
+      "sd": 68.7
     },
     "08_t3.87_beat-s2.0-setinside122.png": {
       "level": "PASS",
@@ -456,9 +482,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 109328,
-      "ig": 12,
-      "sd": 46.4
+      "stage": 138333,
+      "ig": 0,
+      "sd": 52.3
     },
     "09_t5.03_beat-s2.1-show0.png": {
       "level": "PASS",
@@ -466,9 +492,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 36260,
+      "stage": 118838,
       "ig": 0,
-      "sd": 40.3
+      "sd": 51.5
     },
     "10_t5.33_beat-s2.2-setshared110.png": {
       "level": "PASS",
@@ -476,9 +502,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 49026,
+      "stage": 128090,
       "ig": 0,
-      "sd": 42.8
+      "sd": 53.8
     },
     "11_t5.73_beat-s2.3-show1.png": {
       "level": "PASS",
@@ -486,9 +512,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 60099,
+      "stage": 141393,
       "ig": 0,
-      "sd": 43.8
+      "sd": 54.8
     },
     "12_t6.43_beat-s2.4-cam540860112.png": {
       "level": "PASS",
@@ -496,9 +522,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 67971,
+      "stage": 168083,
       "ig": 0,
-      "sd": 44.9
+      "sd": 57.4
     },
     "13_t7.13_shot-s3-studio.png": {
       "level": "PASS",
@@ -506,506 +532,538 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 292234,
-      "ig": 0,
-      "sd": 63.2
+      "stage": 22971,
+      "ig": 49,
+      "sd": 39.8
     },
-    "14_t7.63_beat-s3.0-cam540900108.png": {
+    "14_t7.53_beat-s3.0-setlift128.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 323806,
-      "ig": 1,
-      "sd": 64.5
+      "stage": 23134,
+      "ig": 44,
+      "sd": 39.5
     },
-    "15_t8.47_beat-s3.1-cam52080014.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 210567,
-      "ig": 0,
-      "sd": 56.8
-    },
-    "16_t9.07_beat-s3.3-show0.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 258070,
-      "ig": 0,
-      "sd": 60.8
-    },
-    "17_t10.07_shot-s4-studio.png": {
+    "15_t7.63_beat-s3.1-cam520880108.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (217)"
+        "bright pixels in the right IG column (262)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 105180,
-      "ig": 217,
-      "sd": 53.9
+      "stage": 20739,
+      "ig": 262,
+      "sd": 39
     },
-    "18_t10.90_shot-s5-studio.png": {
+    "16_t8.47_beat-s3.2-cam430740155.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 338078,
-      "ig": 32,
-      "sd": 63.9
+      "stage": 4178,
+      "ig": 0,
+      "sd": 34.5
     },
-    "19_t11.80_beat-s5.1-setgpu18.png": {
+    "17_t9.07_beat-s3.4-show0.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 150141,
-      "ig": 27,
-      "sd": 51.9
+      "stage": 7253,
+      "ig": 0,
+      "sd": 37.3
     },
-    "20_t13.03_beat-s5.3-setvram124.png": {
+    "18_t10.07_shot-s4-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels in the right IG column (250)"
+        "bright pixels in the right IG column (213)"
       ],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 134558,
-      "ig": 250,
-      "sd": 52
+      "stage": 106423,
+      "ig": 213,
+      "sd": 55.6
     },
-    "21_t13.73_shot-s6-studio.png": {
+    "19_t10.90_shot-s5-studio.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (3107): possible cut-off"
+        "bright pixels in the right IG column (291)"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 3107,
-      "stage": 328063,
-      "ig": 0,
-      "sd": 65.7
+      "edge": 20,
+      "stage": 14588,
+      "ig": 291,
+      "sd": 37.5
     },
-    "22_t14.37_beat-s6.1-setram18.png": {
+    "20_t11.80_beat-s5.1-setgpu18.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 87180,
+      "stage": 8894,
       "ig": 0,
-      "sd": 47.1
+      "sd": 36
     },
-    "23_t15.33_shot-s7-studio.png": {
+    "21_t13.03_beat-s5.3-setvram124.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 84672,
+      "stage": 15911,
       "ig": 0,
-      "sd": 49.7
+      "sd": 38.2
     },
-    "24_t16.13_shot-s8-studio.png": {
+    "22_t13.73_shot-s6-studio.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 9835,
+      "stage": 20019,
       "ig": 0,
-      "sd": 39.9
+      "sd": 39.6
     },
-    "25_t16.47_beat-s8.0-settravel130.png": {
-      "level": "WARN",
-      "issues": [
-        "bright pixels at the left/right edge (72): possible cut-off"
-      ],
+    "23_t14.37_beat-s6.1-setram18.png": {
+      "level": "PASS",
+      "issues": [],
       "top": 0,
       "bottom": 0,
-      "edge": 72,
-      "stage": 8971,
+      "edge": 0,
+      "stage": 16432,
+      "ig": 0,
+      "sd": 36.7
+    },
+    "24_t15.33_shot-s7-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 84982,
+      "ig": 0,
+      "sd": 51
+    },
+    "25_t16.13_shot-s8-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 9702,
       "ig": 0,
       "sd": 42.2
     },
-    "26_t17.60_beat-s8.1-setcopy110.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 15844,
-      "ig": 0,
-      "sd": 41.8
-    },
-    "27_t18.47_beat-s8.2-settravel340.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 34,
-      "stage": 20551,
-      "ig": 0,
-      "sd": 38
-    },
-    "28_t18.67_beat-s8.3-setnarrow114.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 17139,
-      "ig": 0,
-      "sd": 41.9
-    },
-    "29_t19.77_beat-s8.5-show1.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 24276,
-      "ig": 0,
-      "sd": 41.4
-    },
-    "30_t20.50_beat-s8.7-settravel645.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 23855,
-      "ig": 0,
-      "sd": 44.1
-    },
-    "31_t21.10_beat-s8.8-cam540920115.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 23327,
-      "ig": 0,
-      "sd": 42.9
-    },
-    "32_t21.70_shot-s9-studio.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 51,
-      "stage": 8170,
-      "ig": 51,
-      "sd": 42.5
-    },
-    "33_t22.17_beat-s9.0-setheat114.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 8169,
-      "ig": 0,
-      "sd": 44.1
-    },
-    "34_t22.63_beat-s9.1-show0.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 19909,
-      "ig": 0,
-      "sd": 45
-    },
-    "35_t23.10_beat-s9.2-cam400105013.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 23546,
-      "ig": 0,
-      "sd": 44.1
-    },
-    "36_t23.77_shot-s10-studio.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 113005,
-      "ig": 0,
-      "sd": 47.2
-    },
-    "37_t24.30_beat-s10.0-setmerge126.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 105059,
-      "ig": 0,
-      "sd": 48.1
-    },
-    "38_t24.87_beat-s10.1-setdie118.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 47888,
-      "ig": 0,
-      "sd": 41.4
-    },
-    "39_t25.23_beat-s10.3-sethiCpu16.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 61404,
-      "ig": 0,
-      "sd": 44.9
-    },
-    "40_t25.53_beat-s10.5-sethiGpu16.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 63939,
-      "ig": 0,
-      "sd": 44.5
-    },
-    "41_t25.80_beat-s10.7-sethiMem16.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 60834,
-      "ig": 0,
-      "sd": 44.4
-    },
-    "42_t26.30_shot-s11-studio.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 52267,
-      "ig": 0,
-      "sd": 46.8
-    },
-    "43_t26.53_beat-s11.0-show0.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 57009,
-      "ig": 0,
-      "sd": 48.8
-    },
-    "44_t27.63_beat-s11.1-hide0.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 75481,
-      "ig": 0,
-      "sd": 51.8
-    },
-    "45_t28.17_beat-s11.5-show3.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 85325,
-      "ig": 0,
-      "sd": 53.1
-    },
-    "46_t28.90_beat-s11.6-setgone116.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 86666,
-      "ig": 0,
-      "sd": 52.1
-    },
-    "47_t29.10_beat-s11.7-cam5401080112.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 75943,
-      "ig": 0,
-      "sd": 52.8
-    },
-    "48_t29.80_shot-s12-studio.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 76201,
-      "ig": 45,
-      "sd": 47.4
-    },
-    "49_t30.17_mascot-m20-shrug.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 97106,
-      "ig": 48,
-      "sd": 51.6
-    },
-    "50_t30.70_beat-s12.0-cam540940106.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 106811,
-      "ig": 73,
-      "sd": 54
-    },
-    "51_t31.63_beat-s12.1-cam56096010.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 99781,
-      "ig": 40,
-      "sd": 51.7
-    },
-    "52_t32.67_shot-s13-unspool.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 3502,
-      "ig": 0,
-      "sd": 32.5
-    },
-    "53_t33.33_beat-s13.0-ui1.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 4715,
-      "ig": 0,
-      "sd": 29.4
-    },
-    "54_t34.03_beat-s13.1-ui2.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 3707,
-      "ig": 0,
-      "sd": 29.4
-    },
-    "55_t35.00_beat-s13.2-ui3.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 16996,
-      "ig": 0,
-      "sd": 36.5
-    },
-    "56_t36.10_beat-s13.3-ui4.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 18587,
-      "ig": 0,
-      "sd": 36.9
-    },
-    "57_t36.67_beat-s13.4-ui4.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 18273,
-      "ig": 0,
-      "sd": 36.8
-    },
-    "58_t37.60_shot-s14-studio.png": {
-      "level": "PASS",
-      "issues": [],
-      "top": 0,
-      "bottom": 0,
-      "edge": 0,
-      "stage": 88778,
-      "ig": 38,
-      "sd": 46.9
-    },
-    "59_t38.00_beat-s14.0-cam600930106.png": {
+    "26_t16.47_beat-s8.0-settravel130.png": {
       "level": "WARN",
       "issues": [
-        "bright pixels at the left/right edge (1173): possible cut-off"
+        "bright pixels at the left/right edge (82): possible cut-off"
       ],
       "top": 0,
       "bottom": 0,
-      "edge": 1173,
-      "stage": 92999,
-      "ig": 27,
-      "sd": 49.5
+      "edge": 82,
+      "stage": 8622,
+      "ig": 0,
+      "sd": 44.3
     },
-    "60_t38.43_beat-s14.1-cam54096010.png": {
+    "27_t17.60_beat-s8.1-setcopy110.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 88665,
-      "ig": 43,
+      "stage": 16674,
+      "ig": 0,
+      "sd": 44.8
+    },
+    "28_t18.47_beat-s8.2-settravel340.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 25,
+      "stage": 19600,
+      "ig": 0,
+      "sd": 40.2
+    },
+    "29_t18.67_beat-s8.3-setnarrow114.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16560,
+      "ig": 0,
+      "sd": 44.3
+    },
+    "30_t19.77_beat-s8.5-show1.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 25605,
+      "ig": 0,
+      "sd": 44.2
+    },
+    "31_t20.50_beat-s8.7-settravel645.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (216): possible cut-off"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 216,
+      "stage": 24487,
+      "ig": 0,
+      "sd": 46.8
+    },
+    "32_t21.10_beat-s8.8-cam540920115.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 24644,
+      "ig": 0,
+      "sd": 44.7
+    },
+    "33_t21.70_shot-s9-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (262): possible cut-off",
+        "bright pixels in the right IG column (214)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 262,
+      "stage": 71285,
+      "ig": 214,
+      "sd": 50.4
+    },
+    "34_t22.17_beat-s9.0-setheat114.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 79708,
+      "ig": 0,
+      "sd": 52.5
+    },
+    "35_t22.63_beat-s9.1-show0.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 93362,
+      "ig": 0,
+      "sd": 54.3
+    },
+    "36_t23.10_beat-s9.2-cam400105013.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (74): possible cut-off",
+        "bright pixels in the right IG column (2318)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 74,
+      "stage": 124364,
+      "ig": 2318,
+      "sd": 56.4
+    },
+    "37_t23.77_shot-s10-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (839): possible cut-off"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 839,
+      "stage": 18252,
+      "ig": 0,
+      "sd": 39.6
+    },
+    "38_t24.30_beat-s10.0-setmerge126.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16239,
+      "ig": 0,
+      "sd": 39.7
+    },
+    "39_t24.87_beat-s10.1-setdie118.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 121809,
+      "ig": 0,
+      "sd": 49.8
+    },
+    "40_t25.23_beat-s10.3-sethiCpu16.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 30435,
+      "ig": 0,
+      "sd": 43.3
+    },
+    "41_t25.53_beat-s10.5-sethiGpu16.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 32781,
+      "ig": 0,
       "sd": 42.8
     },
-    "61_t39.07_last.png": {
+    "42_t25.80_beat-s10.7-sethiMem16.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 86449,
-      "ig": 47,
-      "sd": 42.4
+      "stage": 30291,
+      "ig": 0,
+      "sd": 42.8
+    },
+    "43_t26.30_shot-s11-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 52864,
+      "ig": 0,
+      "sd": 49.2
+    },
+    "44_t26.53_beat-s11.0-show0.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 58075,
+      "ig": 0,
+      "sd": 51
+    },
+    "45_t27.63_beat-s11.1-hide0.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 79347,
+      "ig": 0,
+      "sd": 54.4
+    },
+    "46_t28.17_beat-s11.5-show3.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 90353,
+      "ig": 0,
+      "sd": 55.7
+    },
+    "47_t28.90_beat-s11.6-setgone116.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 93272,
+      "ig": 0,
+      "sd": 55.1
+    },
+    "48_t29.10_beat-s11.7-cam5401080112.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 81790,
+      "ig": 0,
+      "sd": 55.9
+    },
+    "49_t29.80_shot-s12-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 126041,
+      "ig": 102,
+      "sd": 55.2
+    },
+    "50_t30.17_mascot-m20-shrug.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 148070,
+      "ig": 106,
+      "sd": 58.4
+    },
+    "51_t30.70_beat-s12.0-cam540940106.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (261): possible cut-off",
+        "bright pixels in the right IG column (268)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 261,
+      "stage": 164711,
+      "ig": 268,
+      "sd": 60.8
+    },
+    "52_t31.63_beat-s12.1-cam56096010.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (439): possible cut-off"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 439,
+      "stage": 157263,
+      "ig": 108,
+      "sd": 59.4
+    },
+    "53_t32.67_shot-s13-unspool.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 3511,
+      "ig": 0,
+      "sd": 36.8
+    },
+    "54_t33.33_beat-s13.0-ui1.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 4741,
+      "ig": 0,
+      "sd": 34
+    },
+    "55_t34.03_beat-s13.1-ui2.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 3708,
+      "ig": 0,
+      "sd": 33.9
+    },
+    "56_t35.00_beat-s13.2-ui3.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 16981,
+      "ig": 0,
+      "sd": 39.8
+    },
+    "57_t36.10_beat-s13.3-ui4.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 18648,
+      "ig": 0,
+      "sd": 40.2
+    },
+    "58_t36.67_beat-s13.4-ui4.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 18185,
+      "ig": 0,
+      "sd": 40.1
+    },
+    "59_t37.60_shot-s14-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (232)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 138169,
+      "ig": 232,
+      "sd": 54
+    },
+    "60_t38.00_beat-s14.0-cam600930106.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (1909): possible cut-off",
+        "bright pixels in the right IG column (158)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 1909,
+      "stage": 147399,
+      "ig": 158,
+      "sd": 56.7
+    },
+    "61_t38.43_beat-s14.1-cam54096010.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (87): possible cut-off"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 87,
+      "stage": 143222,
+      "ig": 105,
+      "sd": 49.5
+    },
+    "62_t39.07_last.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (232)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 142526,
+      "ig": 232,
+      "sd": 49.6
     }
   },
   "timing": [
     {
       "level": "PASS",
       "check": "every element has a reference",
-      "detail": "60 element(s) across 14 shot(s) found in refs.md"
+      "detail": "65 element(s) across 14 shot(s) found in refs.md"
     },
     {
       "level": "PASS",
@@ -1030,7 +1088,7 @@
     {
       "level": "WARN",
       "check": "beats >= 0.25 s apart",
-      "detail": "3.57/3.70 s; 18.30/18.50 s; 26.13/26.37 s; 28.73/28.93 s"
+      "detail": "3.57/3.70 s; 7.37/7.47 s; 18.30/18.50 s; 26.13/26.37 s; 28.73/28.93 s"
     },
     {
       "level": "PASS",

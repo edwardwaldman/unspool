@@ -7,7 +7,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:A_2021_14-inch_Silver_MacBook_Pro.jpg",
     "license": "CC BY-SA 4.0",
     "author": "Oops4321",
-    "use": "used in the render (assets/macbook-pro-14.png: cut out, graded neutral silver)"
+    "use": "reference (main): proportions, keyboard well, grilles, trackpad, notch; not shown in frames"
    },
    {
     "title": "M3 Macbook Pro 14 inch Space Grey model.jpg",
@@ -79,11 +79,11 @@
     "use": "reference: the chip name printed on the real package"
    },
    {
-    "title": "Nvidia logo.svg",
-    "url": "https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg",
-    "license": "Public domain (trademark)",
+    "title": "NVIDIA logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+    "license": "Apache License 2.0 (trademark)",
     "author": "Nvidia",
-    "use": "reference: NVIDIA's own green badge"
+    "use": "used: eye mark + wordmark on the RTX tile"
    }
   ],
   "Apple logo": [
@@ -97,84 +97,144 @@
   ],
   "NVIDIA logo": [
    {
+    "title": "NVIDIA logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+    "license": "Apache License 2.0 (trademark of NVIDIA)",
+    "author": "Nvidia",
+    "use": "used in the render (assets/nvidia-logo-full.svg, paths inline in common.tsx)"
+   },
+   {
     "title": "Nvidia logo.svg",
     "url": "https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg",
     "license": "Public domain (trademark)",
     "author": "Nvidia",
-    "use": "used in the render (assets/nvidia-logo.svg, inline path in common.tsx)"
+    "use": "reference: wordmark"
    }
   ],
-  "PC interior and motherboard": [
+  "Gaming laptop interior": [
    {
-    "title": "Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png",
-    "url": "https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png",
-    "license": "CC BY 4.0",
-    "author": "PantheraLeo1359531",
-    "use": "used in the render (assets/pc-inside.jpg: cropped, feathered to black)"
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: laptop heat pipes, copper cold plates, fin stack"
    },
    {
-    "title": "Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08241 RAW-Export 20220714004133.png",
-    "url": "https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08241_RAW-Export_20220714004133.png",
-    "license": "CC BY 4.0",
-    "author": "PantheraLeo1359531",
-    "use": "reference: other angle"
+    "title": "ThinkPad X220 CPU cooling system (fan and heatsink assembly)",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=178324803",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "Siarhei Besarab",
+    "use": "reference: blower fan + heat pipe assembly in a laptop"
    },
    {
     "title": "A790GXH-128M-Motherboard.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
     "license": "CC BY-SA 3.0",
     "author": "Evan-Amos",
-    "use": "reference: top-down board layout"
+    "use": "reference: solder mask, traces, passives, silkscreen"
    }
   ],
-  "Processor (CPU and cooler)": [
+  "Laptop fans and heat pipes": [
+   {
+    "title": "Centrifugal Cooling Fan.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Centrifugal_Cooling_Fan.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: blower blades and hub"
+   },
+   {
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: three flattened copper pipes"
+   }
+  ],
+  "Processor (bare die on the laptop board)": [
    {
     "title": "Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png",
     "url": "https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png",
     "license": "CC BY 4.0",
     "author": "PantheraLeo1359531",
-    "use": "used (same photo): tower cooler over the CPU socket"
+    "use": "reference: where the processor sits relative to RAM and graphics"
+   },
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: the die's look"
    }
   ],
-  "Graphics card": [
+  "Graphics chip and its GDDR memory": [
    {
-    "title": "Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png",
-    "url": "https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png",
-    "license": "CC BY 4.0",
-    "author": "PantheraLeo1359531",
-    "use": "used (same photo): GeForce RTX card"
+    "title": "RTX 3060 12GB GDDR6 with GA104.png",
+    "url": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png",
+    "license": "CC0",
+    "author": "Inobump",
+    "use": "reference: GDDR packages placed tight round the GPU die"
    },
    {
     "title": "MSI GeForce RTX 3070 VENTUS 3X OC.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
     "license": "CC BY 4.0",
     "author": "TheStriker",
-    "use": "reference: shroud, fans, PCIe edge"
+    "use": "reference: GPU board components"
+   },
+   {
+    "title": "Micron GDDR7 product page",
+    "url": "https://www.micron.com/products/memory/graphics-memory/gddr7",
+    "license": "web page, read only",
+    "author": "Micron",
+    "use": "reference: GDDR7 package look"
    }
   ],
-  "RAM stick (DDR5 module)": [
+  "RAM stick (DDR5 SO-DIMM)": [
    {
     "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
     "license": "CC BY-SA 4.0",
     "author": "ITEagle Europe - Sebastiaan Broekhoven",
-    "use": "used in the render (assets/ddr5-module.jpg: cropped) for the macro"
+    "use": "reference (macro): DRAM packages, PMIC, label, gold fingers, notch"
    },
    {
     "title": "RAM Module (SDRAM-DDR4).jpg",
     "url": "https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg",
     "license": "CC BY-SA 4.0",
     "author": "ElooKoN",
-    "use": "reference: Spool's RAM prop (green PCB, black chips, gold fingers, notch)"
+    "use": "reference: Spool's RAM prop"
    }
   ],
-  "PCIe slot": [
+  "PCIe lanes": [
    {
     "title": "Pci Express Slot.png",
     "url": "https://commons.wikimedia.org/wiki/File:Pci_Express_Slot.png",
     "license": "CC0",
     "author": "Lucianolll",
-    "use": "reference: x16 slot under the graphics card"
+    "use": "reference: PCIe as the link to graphics"
+   },
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: parallel copper trace bundles"
+   }
+  ],
+  "M.2 SSD and battery": [
+   {
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: laptop interior context"
+   },
+   {
+    "title": "Lenovo Legion Y7000P Eclipse Gray Laptop.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Y7000P_Eclipse_Gray_Laptop.jpg",
+    "license": "CC0",
+    "author": "HuangWending18072009",
+    "use": "reference: 16-inch chassis proportions"
    }
   ],
   "Apple M-series package": [
@@ -183,7 +243,7 @@
     "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
     "license": "CC0",
     "author": "Henriok",
-    "use": "used in the render (assets/apple-m1-pro-package.png, rotated 90°)"
+    "use": "reference: layout of SoC + memory packages, markings; not shown in frames"
    }
   ],
   "Die (core blocks)": [
@@ -273,22 +333,6 @@
     "license": "CC BY 2.0 (Openverse metadata)",
     "author": "dave_mcmt",
     "use": "reference: a row of school lockers"
-   }
-  ],
-  "Graphics memory chips (GDDR)": [
-   {
-    "title": "RTX 3060 12GB GDDR6 with GA104.png",
-    "url": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png",
-    "license": "CC0",
-    "author": "Inobump",
-    "use": "reference: GDDR chips around the GPU die"
-   },
-   {
-    "title": "Micron GDDR7 product page",
-    "url": "https://www.micron.com/products/memory/graphics-memory/gddr7",
-    "license": "web page, read only",
-    "author": "Micron",
-    "use": "reference: GDDR7 package look"
    }
   ],
   "Library bookshelves": [

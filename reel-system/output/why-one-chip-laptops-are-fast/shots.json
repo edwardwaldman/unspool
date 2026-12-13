@@ -31,7 +31,7 @@
    "key": true,
    "camera": "punch",
    "line": "Why ... one?",
-   "source": "Not a benchmark · MacBook photo: Oops4321, CC BY-SA 4.0",
+   "source": "Not a benchmark",
    "props": {
     "setup": "race",
     "mode": "race",
@@ -107,7 +107,7 @@
    "camera": "dolly-in",
    "sfx": "whoosh",
    "line": "The one-chip laptop? One shared 16-gig pool.",
-   "source": "Apple M5 specs · Photo: Apple M1 Pro package, Henriok, CC0",
+   "source": "Apple M5 specs",
    "props": {
     "setup": "pkg",
     "intro": true,
@@ -192,9 +192,11 @@
    "camera": "pan-left",
    "sfx": "whoosh",
    "line": "Inside the PC: one, the processor,",
-   "source": "Photo: PantheraLeo1359531, CC BY 4.0",
    "props": {
-    "setup": "pc"
+    "setup": "pc",
+    "params": {
+     "lift": 0
+    }
    },
    "overlays": [
     {
@@ -204,24 +206,31 @@
      "x": 300,
      "y": 600,
      "anchor": [
-      535,
-      755
+      417,
+      736
      ],
      "fixed": true
     }
    ],
    "beats": [
     {
+     "word_index": 17,
+     "word": "the",
+     "action": "set:lift:1:28",
+     "frame": 221,
+     "time": 7.38
+    },
+    {
      "word_index": 18,
      "word": "PC:",
-     "action": "cam:540,900,1.08",
+     "action": "cam:520,880,1.08",
      "frame": 224,
      "time": 7.45
     },
     {
      "word_index": 19,
      "word": "one,",
-     "action": "cam:520,800,1.4",
+     "action": "cam:430,740,1.55",
      "frame": 249,
      "time": 8.284
     },
@@ -241,11 +250,13 @@
     }
    ],
    "refs": [
-    "PC interior and motherboard",
-    "Processor (CPU and cooler)",
-    "Graphics card",
-    "RAM stick (DDR5 module)",
-    "PCIe slot"
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery"
    ],
    "word": "Inside",
    "frame": 209,
@@ -258,7 +269,6 @@
    "camera": "dolly-in",
    "sfx": "whoosh",
    "line": "the thinker.",
-   "source": "Drawn from reference photos (refs.md)",
    "props": {
     "setup": "desk",
     "view": [
@@ -305,7 +315,6 @@
    "camera": "dolly-out",
    "sfx": "whoosh",
    "line": "Two, the graphics card, with its own small locker.",
-   "source": "Photo: PantheraLeo1359531, CC BY 4.0",
    "props": {
     "setup": "pc"
    },
@@ -314,11 +323,11 @@
      "type": "pill",
      "text": "Graphics card",
      "index": 2,
-     "x": 600,
-     "y": 1420,
+     "x": 620,
+     "y": 1300,
      "anchor": [
-      548,
-      1196
+      640,
+      735
      ],
      "fixed": true
     },
@@ -337,7 +346,7 @@
     {
      "word_index": 24,
      "word": "Two,",
-     "action": "cam:560,1000,1.2",
+     "action": "cam:620,770,1.45",
      "frame": 322,
      "time": 10.719
     },
@@ -372,13 +381,14 @@
     }
    ],
    "refs": [
-    "PC interior and motherboard",
-    "Processor (CPU and cooler)",
-    "Graphics card",
-    "RAM stick (DDR5 module)",
-    "PCIe slot",
-    "Locker",
-    "Graphics memory chips (GDDR)"
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery",
+    "Locker"
    ],
    "word": "Two,",
    "frame": 322,
@@ -391,13 +401,12 @@
    "camera": "pan-right",
    "sfx": "whoosh",
    "line": "Three, the RAM,",
-   "source": "Photo: PantheraLeo1359531, CC BY 4.0",
    "props": {
     "setup": "pc",
     "view": [
-     700,
-     900,
-     1.15
+     620,
+     800,
+     1.45
     ]
    },
    "overlays": [
@@ -405,11 +414,11 @@
      "type": "pill",
      "text": "RAM",
      "index": 3,
-     "x": 560,
-     "y": 1400,
+     "x": 620,
+     "y": 1300,
      "anchor": [
-      808,
-      833
+      875,
+      900
      ],
      "fixed": true
     }
@@ -418,7 +427,7 @@
     {
      "word_index": 33,
      "word": "Three,",
-     "action": "cam:800,850,1.45",
+     "action": "cam:860,880,1.7",
      "frame": 407,
      "time": 13.571
     },
@@ -438,11 +447,13 @@
     }
    ],
    "refs": [
-    "PC interior and motherboard",
-    "Processor (CPU and cooler)",
-    "Graphics card",
-    "RAM stick (DDR5 module)",
-    "PCIe slot",
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery",
     "Spool (house mascot)"
    ],
    "word": "Three,",
@@ -456,7 +467,6 @@
    "camera": "dolly-in",
    "sfx": "whoosh",
    "line": "the main library.",
-   "source": "Drawn from reference photos (refs.md)",
    "props": {
     "setup": "library",
     "view": [
@@ -470,7 +480,7 @@
      "type": "pill",
      "text": "The main library",
      "x": 540,
-     "y": 1420,
+     "y": 1300,
      "anchor": null,
      "fixed": true
     }
@@ -486,7 +496,7 @@
    ],
    "refs": [
     "Library bookshelves",
-    "RAM stick (DDR5 module)"
+    "RAM stick (DDR5 SO-DIMM)"
    ],
    "word": "library.",
    "frame": 455,
@@ -502,7 +512,7 @@
    "sources": [
     {
      "word_index": 39,
-     "source": "NVIDIA CUDA guide"
+     "source": "NVIDIA docs"
     },
     {
      "word_index": 49,
@@ -521,7 +531,7 @@
      "type": "pill",
      "text": "The hallway · PCIe",
      "x": 540,
-     "y": 1400,
+     "y": 1300,
      "anchor": null,
      "fixed": true
     },
@@ -619,7 +629,7 @@
    "camera": "dolly-in",
    "sfx": "whoosh",
    "line": "And every copy burns energy.",
-   "source": "Horowitz, 2014 · Photo: ITEagle Europe, CC BY-SA 4.0",
+   "source": "Horowitz, 2014",
    "props": {
     "setup": "macro",
     "view": [
@@ -665,7 +675,7 @@
     }
    ],
    "refs": [
-    "RAM stick (DDR5 module)"
+    "RAM stick (DDR5 SO-DIMM)"
    ],
    "word": "And",
    "frame": 646,
@@ -678,7 +688,7 @@
    "camera": "dolly-out",
    "sfx": "whoosh",
    "line": "One chip packs all three side by side.",
-   "source": "Apple M1 · Arm · Photo: Apple M1 Pro, Henriok, CC0",
+   "source": "Apple M1 · Arm",
    "props": {
     "setup": "pkg",
     "thumbs": true,
@@ -703,7 +713,7 @@
      "type": "pill",
      "text": "Graphics",
      "x": 560,
-     "y": 1380,
+     "y": 1300,
      "anchor": [
       540,
       921
@@ -792,7 +802,7 @@
     "Apple M-series package",
     "Die (core blocks)",
     "BGA solder balls",
-    "PC interior and motherboard",
+    "Gaming laptop interior",
     "Processor chip on the desk"
    ],
    "word": "One",
@@ -933,7 +943,7 @@
    "camera": "punch",
    "sfx": "whoosh",
    "line": "The catch: that graphics locker is still faster.",
-   "source": "NVIDIA RTX 5060 Laptop specs · Apple M5 specs",
+   "source": "NVIDIA, Apple",
    "props": {
     "setup": "race",
     "mode": "bars",
@@ -1112,7 +1122,7 @@
    "camera": "dolly-out",
    "sfx": "whoosh",
    "line": "So, back to that PC...",
-   "source": "Not a benchmark · MacBook photo: Oops4321, CC BY-SA 4.0",
+   "source": "Not a benchmark",
    "props": {
     "setup": "race",
     "mode": "idle",

@@ -1,6 +1,6 @@
 # References: why one-chip laptops are fast
 
-Owner rule (2026-12-13): every element on screen has a reference image recorded here (element -> image URL, licence). Real products are photoreal from these references or composited from the free-licensed photos in `assets/` (see assets/LICENSES.md); real logos only on the real brand's product, from Commons vector files.
+Owner rule (2026-12-13): every element on screen has a reference image recorded here (element -> image URL, licence). Owner, same day: "extremely realistic animated, not photos": every product is drawn and animated in code from these references; no photo appears in a frame. Real logos only on the real brand's product, from Commons vector files (assets/LICENSES.md).
 
 
 ### Search log
@@ -12,18 +12,18 @@ Owner rule (2026-12-13): every element on screen has a reference image recorded 
 
 ### Images
 
-- [A 2021 14-inch Silver MacBook Pro.jpg](https://commons.wikimedia.org/wiki/File:A_2021_14-inch_Silver_MacBook_Pro.jpg) - CC BY-SA 4.0 - Oops4321 - used in the render (assets/macbook-pro-14.png: cut out, graded neutral silver)
+- [A 2021 14-inch Silver MacBook Pro.jpg](https://commons.wikimedia.org/wiki/File:A_2021_14-inch_Silver_MacBook_Pro.jpg) - CC BY-SA 4.0 - Oops4321 - reference (main): proportions, keyboard well, grilles, trackpad, notch; not shown in frames
 - [M3 Macbook Pro 14 inch Space Grey model.jpg](https://commons.wikimedia.org/wiki/File:M3_Macbook_Pro_14_inch_Space_Grey_model.jpg) - CC BY-SA 4.0 - Kyu3a - reference: same 14-inch body, notch and bezel
 - [Apple Macbook Pro 14" 2021 - Keyboard.png](https://commons.wikimedia.org/wiki/File:Apple_Macbook_Pro_14%22_2021_-_Keyboard.png) - CC BY 3.0 - Gyasi Linje - reference: keyboard, Touch ID key, speaker grilles
 - [Apple Macbook Pro 14" 2021 - Back cover.png](https://commons.wikimedia.org/wiki/File:Apple_Macbook_Pro_14%22_2021_-_Back_cover.png) - CC BY 3.0 - Gyasi Linje - reference: lid and logo position
 
 ### Draw it like this
 
-Silver aluminium unibody, open about 110°, seen from the front a little above. Black glass bezel with a notch, full black keyboard well with speaker grilles either side, wide trackpad. The 14-inch M5 model keeps this body, so the 2021 photo is factual. Neutral silver (the source photo is warm; we graded it).
+Silver aluminium unibody, open about 110°, seen from the front a little above. Black glass bezel with a notch, full black keyboard well with speaker grilles either side, wide trackpad. The 14-inch M5 model keeps this body, so the 2021 photo is factual. Neutral silver aluminium with a fine brushed grain and a slow light sweep; black keycaps with white legends; a thin aluminium rim round the black glass.
 
 ### How the references changed the art
 
-Replaced our flat cartoon laptop with the real photo cut out on black; the screen UI is mapped onto the photographed glass with a homography so the bezel and notch stay real.
+Drawn in code from these photos (owner: animated, not photos): the keyboard layout, grille width, trackpad size and the notch follow the photos; the screen UI is mapped onto the drawn glass with a homography.
 
 ## Gaming laptop (RTX 5060 Laptop)
 
@@ -35,11 +35,11 @@ Replaced our flat cartoon laptop with the real photo cut out on black; the scree
 
 ### Draw it like this
 
-Dark-grey (not black) chassis, thicker than the Mac, a full keyboard with number pad and a white/blue backlight, a large offset trackpad, rear and side vents, a GeForce sticker on the palm rest. No maker logo (we draw a generic body, so only the GPU's own sticker appears).
+Dark-grey (not black) chassis, thicker than the Mac, a full keyboard with number pad and a white/blue backlight, a large offset trackpad, rear and side vents, a vented hinge bar. As bright and detailed as the Mac: light Eclipse-grey metal with the same light sweep. No maker logo and no sticker (the NVIDIA mark is on its chip badge).
 
 ### How the references changed the art
 
-Drawn in code as a layered photoreal body (lid, deck, keys in perspective, trackpad, vents) because the free photos are cropped or angled; the backlight, vents and sticker come straight from these references.
+Drawn in code (lid, deck, backlit keys with legends, trackpad, vents); the backlight, number pad and vents come from these references.
 
 ## Laptop screen app UI
 
@@ -61,7 +61,7 @@ Open-licence libraries hold no app screenshots, so the layout follows the platfo
 ### Images
 
 - [Apple M1 Pro.png](https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png) - CC0 - Henriok - reference: the chip name printed on the real package
-- [Nvidia logo.svg](https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg) - Public domain (trademark) - Nvidia - reference: NVIDIA's own green badge
+- [NVIDIA logo.svg](https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg) - Apache License 2.0 (trademark) - Nvidia - used: eye mark + wordmark on the RTX tile
 
 ### Draw it like this
 
@@ -69,7 +69,7 @@ A glossy glass tile above each laptop on a thin leader line: the maker's mark, t
 
 ### How the references changed the art
 
-Chip names and marks match what is printed on the real parts; the sub-lines are facts from research.md.
+Both tiles share one style: the mark at the same height in the inner box (Apple mark 54 px, NVIDIA eye 52 px), the NVIDIA wordmark left-aligned with the chip name; sub-lines are facts from research.md.
 
 ## Apple logo
 
@@ -79,7 +79,7 @@ Chip names and marks match what is printed on the real parts; the sub-lines are 
 
 ### Draw it like this
 
-Only on the Apple chip's badge and on Apple's own package photo. White on the dark tile. Never next to Unspool.
+Only on the Apple chip's badge and etched on Apple's own package lid. White on the dark tile. Never next to Unspool.
 
 ### How the references changed the art
 
@@ -89,95 +89,129 @@ Official mark from Commons, not redrawn.
 
 ### Images
 
-- [Nvidia logo.svg](https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg) - Public domain (trademark) - Nvidia - used in the render (assets/nvidia-logo.svg, inline path in common.tsx)
+- [NVIDIA logo.svg](https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg) - Apache License 2.0 (trademark of NVIDIA) - Nvidia - used in the render (assets/nvidia-logo-full.svg, paths inline in common.tsx)
+- [Nvidia logo.svg](https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg) - Public domain (trademark) - Nvidia - reference: wordmark
 
 ### Draw it like this
 
-Only on the RTX 5060 Laptop's badge and its GeForce sticker on the gaming laptop. White wordmark on NVIDIA green.
+Only on the RTX 5060 Laptop's badge tile: the green (#76B900) eye mark at the Apple mark's height, the white wordmark above the chip name, in the file's own proportions. No sticker, no squashing.
 
 ### How the references changed the art
 
-Official wordmark from Commons.
+Owner 2026-12-13: "the Nvidia logo should fit in the element": replaced the green sticker patch with the full official mark.
 
-## PC interior and motherboard
+## Gaming laptop interior
 
 ### Images
 
-- [Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png](https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png) - CC BY 4.0 - PantheraLeo1359531 - used in the render (assets/pc-inside.jpg: cropped, feathered to black)
-- [Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08241 RAW-Export 20220714004133.png](https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08241_RAW-Export_20220714004133.png) - CC BY 4.0 - PantheraLeo1359531 - reference: other angle
-- [A790GXH-128M-Motherboard.jpg](https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg) - CC BY-SA 3.0 - Evan-Amos - reference: top-down board layout
+- [Laptop Heatsink.jpg](https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg) - CC BY-SA 4.0 - Saud - reference: laptop heat pipes, copper cold plates, fin stack
+- [ThinkPad X220 CPU cooling system (fan and heatsink assembly)](https://commons.wikimedia.org/w/index.php?curid=178324803) - CC BY-SA 4.0 (Openverse metadata) - Siarhei Besarab - reference: blower fan + heat pipe assembly in a laptop
+- [A790GXH-128M-Motherboard.jpg](https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg) - CC BY-SA 3.0 - Evan-Amos - reference: solder mask, traces, passives, silkscreen
 
 ### Draw it like this
 
-Top-down into a real tower: CPU cooler upper left, RAM slots to its right, the graphics card across the lower half in the top PCIe x16 slot. Parts are lit with dashed outlines in their colours (gold CPU, teal RAM, violet GPU); the rest dims.
+Top-down into a 16-inch gaming laptop with the bottom cover off: magnesium tray with screw posts; the mainboard across the rear half (dark green-black solder mask, copper traces, vias, passives, silkscreen); a blower fan in each rear corner with copper fin stacks at the vents; the processor and the graphics chip as bare dies on their substrates in the middle; the battery across the front half; speakers in the front corners.
 
 ### How the references changed the art
 
-Replaced the isometric drawn board with the real photo; part positions for labels come from the photo itself.
+Replaces the desktop photo (and its GIGABYTE / GEFORCE branding): the script compares laptops, so the inside is a laptop. Fans, heat pipes and fin stacks follow the heatsink photos; the cooler lifts off on "PC" to show the chips.
 
-## Processor (CPU and cooler)
+## Laptop fans and heat pipes
 
 ### Images
 
-- [Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png](https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png) - CC BY 4.0 - PantheraLeo1359531 - used (same photo): tower cooler over the CPU socket
+- [Centrifugal Cooling Fan.jpg](https://commons.wikimedia.org/wiki/File:Centrifugal_Cooling_Fan.jpg) - CC BY-SA 4.0 - Saud - reference: blower blades and hub
+- [Laptop Heatsink.jpg](https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg) - CC BY-SA 4.0 - Saud - reference: three flattened copper pipes
 
 ### Draw it like this
 
-Tower cooler with fan over the socket, upper left of the board; outlined gold.
+31 curved blades round a dark hub, spinning; three copper heat pipes from the cold plates to both fin stacks.
 
 ### How the references changed the art
 
-Label anchor on the cooler, as in the photo.
+Blade count and curve, pipe colour and routing.
 
-## Graphics card
+## Processor (bare die on the laptop board)
 
 ### Images
 
-- [Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png](https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png) - CC BY 4.0 - PantheraLeo1359531 - used (same photo): GeForce RTX card
-- [MSI GeForce RTX 3070 VENTUS 3X OC.jpg](https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg) - CC BY 4.0 - TheStriker - reference: shroud, fans, PCIe edge
+- [Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png](https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png) - CC BY 4.0 - PantheraLeo1359531 - reference: where the processor sits relative to RAM and graphics
+- [Intel Core i9-13900K Labelled Die Shot.jpg](https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg) - CC0 - JmsDoug and Fritzchens Fritz - reference: the die's look
 
 ### Draw it like this
 
-Long card across the lower board, shroud and heatsink fins visible; outlined violet. Its own memory is shown as a locker.
+A mirror-like rectangular die on a green substrate with gold pads and passives round it; outlined gold when named.
 
 ### How the references changed the art
 
-Thumbnails cropped from the real card in the merge shot.
+Bare die (as laptop chips are) instead of a desktop tower cooler.
 
-## RAM stick (DDR5 module)
+## Graphics chip and its GDDR memory
 
 ### Images
 
-- [SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg](https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg) - CC BY-SA 4.0 - ITEagle Europe - Sebastiaan Broekhoven - used in the render (assets/ddr5-module.jpg: cropped) for the macro
-- [RAM Module (SDRAM-DDR4).jpg](https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg) - CC BY-SA 4.0 - ElooKoN - reference: Spool's RAM prop (green PCB, black chips, gold fingers, notch)
+- [RTX 3060 12GB GDDR6 with GA104.png](https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png) - CC0 - Inobump - reference: GDDR packages placed tight round the GPU die
+- [MSI GeForce RTX 3070 VENTUS 3X OC.jpg](https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg) - CC BY 4.0 - TheStriker - reference: GPU board components
+- [Micron GDDR7 product page](https://www.micron.com/products/memory/graphics-memory/gddr7) - web page, read only - Micron - reference: GDDR7 package look
 
 ### Draw it like this
 
-Green PCB, a row of black DRAM packages with printed part numbers, the PMIC, gold contact fingers with the key notch off-centre. Macro: shallow depth of field, chips heat up red on "burns energy".
+A larger bare die on its own substrate with four black GDDR7 packages (16 Gb each = 8 GB) round it, etched "GDDR7 16Gb"; outlined violet; its own memory is also drawn as a locker.
 
 ### How the references changed the art
 
-The macro is the real module photo; Spool's prop copies its proportions and the off-centre notch.
+GDDR placement copies the RTX 3060 board.
 
-## PCIe slot
+## RAM stick (DDR5 SO-DIMM)
 
 ### Images
 
-- [Pci Express Slot.png](https://commons.wikimedia.org/wiki/File:Pci_Express_Slot.png) - CC0 - Lucianolll - reference: x16 slot under the graphics card
+- [SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg](https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg) - CC BY-SA 4.0 - ITEagle Europe - Sebastiaan Broekhoven - reference (macro): DRAM packages, PMIC, label, gold fingers, notch
+- [RAM Module (SDRAM-DDR4).jpg](https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg) - CC BY-SA 4.0 - ElooKoN - reference: Spool's RAM prop
 
 ### Draw it like this
 
-Long black x16 slot with the latch at one end; the hallway stands in for it on screen.
+Laptop RAM: two SO-DIMMs stacked in their slots with metal latches; in the macro a green solder-mask PCB, four black DRAM packages with etched markings, a row of passives, the PMIC, a white label, gold contact fingers with the off-centre notch, shallow depth of field; chips heat red on "burns energy".
 
 ### How the references changed the art
 
-Hallway width narrows on "narrow"; the slot itself stays in the photo.
+Drawn in code from the module photo (no vendor names), as a SO-DIMM to match the laptop.
+
+## PCIe lanes
+
+### Images
+
+- [Pci Express Slot.png](https://commons.wikimedia.org/wiki/File:Pci_Express_Slot.png) - CC0 - Lucianolll - reference: PCIe as the link to graphics
+- [A790GXH-128M-Motherboard.jpg](https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg) - CC BY-SA 3.0 - Evan-Amos - reference: parallel copper trace bundles
+
+### Draw it like this
+
+In a laptop there is no slot: the processor reaches the graphics chip over a bundle of parallel copper traces; they light gold and carry the photocopies; the hallway stands in for them.
+
+### How the references changed the art
+
+Trace bundle routed under the chips like the board photo's buses.
+
+## M.2 SSD and battery
+
+### Images
+
+- [Laptop Heatsink.jpg](https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg) - CC BY-SA 4.0 - Saud - reference: laptop interior context
+- [Lenovo Legion Y7000P Eclipse Gray Laptop.jpg](https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Y7000P_Eclipse_Gray_Laptop.jpg) - CC0 - HuangWending18072009 - reference: 16-inch chassis proportions
+
+### Draw it like this
+
+An M.2 2280 SSD with controller and two NAND packages; a black three-cell battery across the front half with a printed rating label; generic, no brand.
+
+### How the references changed the art
+
+Proportions of a 16-inch chassis.
 
 ## Apple M-series package
 
 ### Images
 
-- [Apple M1 Pro.png](https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png) - CC0 - Henriok - used in the render (assets/apple-m1-pro-package.png, rotated 90°)
+- [Apple M1 Pro.png](https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png) - CC0 - Henriok - reference: layout of SoC + memory packages, markings; not shown in frames
 
 ### Draw it like this
 
@@ -185,7 +219,7 @@ The SoC under a metal lid in the middle, two memory packages beside it on one su
 
 ### How the references changed the art
 
-Replaced our drawn SoC with the real package; the die is revealed by a wipe over the lid.
+Drawn in code: substrate with gold pads and passives, two LPDDR packages with etched markings, the SoC under a polished brushed lid with the Apple mark; the die is revealed by a wipe over the lid; light sweeps across.
 
 ## Die (core blocks)
 
@@ -275,21 +309,6 @@ A tall steel locker, blue-grey, with three vent slots at the top, a handle, and 
 ### How the references changed the art
 
 Vent slots and door handle from the photos.
-
-## Graphics memory chips (GDDR)
-
-### Images
-
-- [RTX 3060 12GB GDDR6 with GA104.png](https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png) - CC0 - Inobump - reference: GDDR chips around the GPU die
-- [Micron GDDR7 product page](https://www.micron.com/products/memory/graphics-memory/gddr7) - web page, read only - Micron - reference: GDDR7 package look
-
-### Draw it like this
-
-Small black rectangular packages with printed markings, on the locker's shelves.
-
-### How the references changed the art
-
-Chips on the locker shelves copy the GDDR package look.
 
 ## Library bookshelves
 

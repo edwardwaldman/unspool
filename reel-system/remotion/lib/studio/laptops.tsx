@@ -1,79 +1,143 @@
 import React from "react";
-import { Img, staticFile } from "remotion";
 import { prog, easeOut } from "../anim";
-import { Quad, quadMatrix, bil, quadPath, sub, AppleLogo, NvidiaWordmark, C } from "./common";
+import { Quad, quadMatrix, bil, quadPath, sub, AppleLogo, NvidiaWordmark, NvidiaEye, NvidiaWord, sweepStops, C } from "./common";
 
-// Two real laptops on a black studio floor, same camera angle (slightly above, straight on):
-//  - "mac": the photograph assets/macbook-pro-14.png (Wikimedia Commons, "A 2021 14-inch Silver MacBook Pro.jpg",
-//    Oops4321, CC BY-SA 4.0; cut out on black). The 14-inch M5 MacBook Pro keeps this 2021 body.
-//  - "pc": a 16-inch PC gaming laptop drawn photoreal in code after the references in refs.md ("PC laptop": Lenovo
-//    Legion Y7000P, CC0; Lenovo Legion top, CC BY-SA 4.0; MSI gaming laptop, CC0): Eclipse-grey aluminium, thick
-//    hinge bar, full keyboard with a number pad, and the GeForce RTX sticker such laptops carry (NVIDIA wordmark from
-//    Commons, the real brand of its graphics chip). No PC maker's logo is drawn.
-// Both share one 1145 x 1112 box so they sit on the same floor at the same angle.
+// Two laptops on a black studio floor, same camera angle (slightly above, straight on), both drawn in code as
+// extremely realistic animated art (owner 2026-12-13: "extremely realistic animated not photos"); the photos in refs.md
+// are references only, never in frames:
+//  - "mac": a 14-inch MacBook Pro (refs.md "MacBook Pro 14"): silver brushed aluminium with a moving anisotropic
+//    highlight, black glass display with a notch and thin bezel, black keyboard well with white legends, speaker
+//    grilles either side, a wide glass trackpad, the front finger scoop.
+//  - "pc": a 16-inch gaming laptop (refs.md "Gaming laptop"): Eclipse-grey aluminium as bright as the Mac, a thicker
+//    lid and chin, a vented hinge bar, a full keyboard with number pad and a white backlight glowing round the caps,
+//    a large trackpad. No maker's logo or sticker (its chip badge carries the NVIDIA mark).
+// Both share one 1145 x 1112 box and one geometry, so they sit on the same floor at the same angle.
 export const BOX = { w: 1145, h: 1112 };
-const MAC_SCREEN: Quad = [[188, 51], [1046, 55], [1005, 556], [245, 555]];
-const PC_LID: Quad = [[118, 26], [1098, 30], [1058, 594], [176, 592]];
-const PC_SCREEN: Quad = [[142, 52], [1074, 56], [1036, 542], [196, 540]];
-const PC_DECK: Quad = [[168, 600], [1068, 602], [1145, 1068], [0, 1066]];
+const LID: Quad = [[132, 20], [1013, 20], [972, 588], [173, 588]];
+const DECK: Quad = [[173, 600], [972, 600], [1135, 1066], [10, 1066]];
+const MAC_SCREEN: Quad = sub(LID, 0.016, 0.03, 0.984, 0.968);
+const PC_SCREEN: Quad = sub(LID, 0.03, 0.05, 0.97, 0.905);
 export const SCREEN: Record<string, Quad> = { mac: MAC_SCREEN, pc: PC_SCREEN };
 
-const PcLaptop: React.FC<{ id: string }> = ({ id }) => {
-  const keys: React.ReactNode[] = [];
-  const kb: Quad = sub(PC_DECK, 0.085, 0.09, 0.915, 0.5);
-  const rows = 6, cols = 19;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      if (c === 15) continue; // gap before the number pad
-      let u0 = c / cols, u1 = (c + 1) / cols;
-      if (r === 5 && c >= 4 && c <= 9) { if (c > 4) continue; u1 = 10 / cols; } // space bar
-      const v0 = r / rows, v1 = (r + 1) / rows;
-      const q = sub(kb, u0 + 0.006, v0 + 0.03, u1 - 0.006, v1 - 0.03);
-      const top = sub(q, 0.08, 0.06, 0.92, 0.7);
-      keys.push(<g key={`${r}-${c}`}>
-        <path d={quadPath(q)} fill="#0E1014" />
-        <path d={quadPath(top)} fill={`url(#${id}-key)`} />
+// keyboard rows: [height share, [width units...], [legends...]]
+const ROWS_MAC: [number, number[], string[]][] = [
+  [0.62, [1.5, ...Array(12).fill(1), 1.5], ["esc", "☼", "☀", "▦", "⌕", "♪", "☾", "⏪", "⏯", "⏩", "◁", "◁)", "◁))", ""]],
+  [1, [...Array(13).fill(1), 2], ["~", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "delete"]],
+  [1, [1.5, ...Array(12).fill(1), 1.5], ["tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"]],
+  [1, [1.75, ...Array(11).fill(1), 2.25], ["caps lock", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "return"]],
+  [1, [2.25, ...Array(10).fill(1), 2.75], ["shift", "Z", "X", "C", "V", "B", "N", "M", "<", ">", "?", "shift"]],
+  [1, [1, 1, 1.25, 1.5, 4.5, 1.5, 1.25, 1, 1, 1], ["fn", "control", "option", "command", "", "command", "option", "◀", "▲▼", "▶"]],
+];
+const ROWS_PC: [number, number[], string[]][] = [
+  [0.62, [1, ...Array(12).fill(1), 1, 1, 1, 1, 1, 1], ["Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "PrtSc", "Ins", "Del", "Home", "End", "PgUp"]],
+  [1, [...Array(13).fill(1), 2, 1, 1, 1, 1], ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Back", "Num", "/", "*", "-"]],
+  [1, [1.5, ...Array(12).fill(1), 1.5, 1, 1, 1, 1], ["Tab", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\", "7", "8", "9", "+"]],
+  [1, [1.75, ...Array(11).fill(1), 2.25, 1, 1, 1, 1], ["Caps", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "Enter", "4", "5", "6", "+"]],
+  [1, [2.25, ...Array(10).fill(1), 2.75, 1, 1, 1, 1], ["Shift", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "Shift", "1", "2", "3", "↵"]],
+  [1, [1.25, 1, 1, 1.25, 5, 1.25, 1.25, 1, 1, 1, 2, 1, 1], ["Ctrl", "Fn", "⊞", "Alt", "", "Alt", "Ctrl", "◀", "▲▼", "▶", "0", ".", "↵"]],
+];
+
+const Keyboard: React.FC<{ q: Quad; rows: [number, number[], string[]][]; total: number; cap: string; legend: string; glow?: string; id: string }> = ({ q, rows, total, cap, legend, glow, id }) => {
+  const hs = rows.reduce((a, r) => a + r[0], 0);
+  const out: React.ReactNode[] = [];
+  let v = 0;
+  rows.forEach(([h, ws, ls], r) => {
+    const v0 = v / hs, v1 = (v + h) / hs; v += h;
+    const scale = ws.reduce((a, b) => a + b, 0) / total;
+    let u = 0;
+    ws.forEach((w, c) => {
+      const u0 = (u / total) / scale * (scale), u1 = ((u + w) / total); u += w;
+      const k = sub(q, u0 + 0.0035, v0 + 0.05, u1 - 0.0035, v1 - 0.05);
+      const top = sub(k, 0.05, 0.02, 0.95, 0.8);
+      const [cx, cy] = bil(top, 0.5, 0.5);
+      const kh = Math.abs(bil(top, 0.5, 1)[1] - bil(top, 0.5, 0)[1]);
+      const kw = Math.abs(bil(top, 1, 0.5)[0] - bil(top, 0, 0.5)[0]);
+      const label = ls[c] ?? "";
+      const fs = Math.min(kh * (label.length > 2 ? 0.34 : 0.5), (kw * 1.6) / Math.max(1, label.length));
+      out.push(<g key={`${r}-${c}`}>
+        {glow && <path d={quadPath(k)} fill={glow} opacity={0.55} filter={`url(#${id}-kglow)`} />}
+        <path d={quadPath(k)} fill="#050506" />
+        <path d={quadPath(top)} fill={cap} />
+        <path d={quadPath(sub(top, 0, 0, 1, 0.12))} fill="#fff" opacity={0.08} />
+        {label && <text x={cx} y={cy + fs * 0.35} fontSize={fs} fill={legend} textAnchor="middle" fontFamily="Inter, Helvetica, Arial, sans-serif" fontWeight={500}
+          style={glow ? { filter: `drop-shadow(0 0 2px ${glow})` } : undefined}>{label}</text>}
       </g>);
-    }
-  }
-  const pad = sub(PC_DECK, 0.33, 0.6, 0.66, 0.93);
-  const sticker = sub(PC_DECK, 0.8, 0.62, 0.9, 0.72);
-  const [sx, sy] = bil(sticker, 0.5, 0.5);
+    });
+  });
+  return <>{out}</>;
+};
+
+// dotted speaker grille inside a quad
+const Grille: React.FC<{ q: Quad; cols: number; rows: number; fill: string }> = ({ q, cols, rows, fill }) => {
+  const d: React.ReactNode[] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const [x, y] = bil(q, (c + 0.5) / cols, (r + 0.5) / rows); d.push(<circle key={`${r}-${c}`} cx={x} cy={y} r={1.6} fill={fill} />); }
+  return <>{d}</>;
+};
+
+export const LaptopBody: React.FC<{ kind: string; id: string; t: number }> = ({ kind, id, t }) => {
+  const mac = kind === "mac";
+  const [s0, s1, s2] = sweepStops(t + (mac ? 0 : 60), 170, 0.13);
+  const metal = mac
+    ? { hi: "#F4F5F7", mid: "#D3D6DB", lo: "#A9AEB6", edge: "#8E939B", deck0: "#E3E5E9", deck1: "#C9CCD2" }
+    : { hi: "#A9AFB9", mid: "#7C838E", lo: "#565C66", edge: "#3E434B", deck0: "#8A919B", deck1: "#6C727C" };
+  const lidIn = sub(LID, 0.006, 0.008, 0.994, 0.996);
+  const screen = SCREEN[kind];
+  const well = mac ? sub(DECK, 0.085, 0.045, 0.915, 0.47) : sub(DECK, 0.05, 0.045, 0.95, 0.5);
+  const pad = mac ? sub(DECK, 0.29, 0.535, 0.71, 0.965) : sub(DECK, 0.27, 0.57, 0.63, 0.955);
   return (
     <svg width={BOX.w} height={BOX.h} viewBox={`0 0 ${BOX.w} ${BOX.h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>
-        <linearGradient id={`${id}-lid`} x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#4A4F58" /><stop offset="50%" stopColor="#2A2E35" /><stop offset="100%" stopColor="#1C1F24" /></linearGradient>
-        <linearGradient id={`${id}-deck`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3E434B" /><stop offset="55%" stopColor="#4C525B" /><stop offset="100%" stopColor="#3A3F47" /></linearGradient>
-        <linearGradient id={`${id}-front`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#8E949E" /><stop offset="30%" stopColor="#3B3F46" /><stop offset="100%" stopColor="#15171B" /></linearGradient>
-        <linearGradient id={`${id}-key`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#24272D" /><stop offset="100%" stopColor="#17191D" /></linearGradient>
-        <radialGradient id={`${id}-sheen`} cx="0.3" cy="0.2" r="0.9"><stop offset="0%" stopColor="#fff" stopOpacity={0.16} /><stop offset="100%" stopColor="#fff" stopOpacity={0} /></radialGradient>
-        <linearGradient id={`${id}-pad`} x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#50565F" /><stop offset="100%" stopColor="#3E434B" /></linearGradient>
+        <linearGradient id={`${id}-deck`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={metal.deck1} /><stop offset="35%" stopColor={metal.deck0} /><stop offset="100%" stopColor={metal.mid} /></linearGradient>
+        <linearGradient id={`${id}-rim`} x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor={metal.lo} /><stop offset="50%" stopColor={metal.hi} /><stop offset="100%" stopColor={metal.lo} /></linearGradient>
+        <linearGradient id={`${id}-front`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={metal.hi} /><stop offset="22%" stopColor={metal.mid} /><stop offset="100%" stopColor={mac ? "#5E636B" : "#25282D"} /></linearGradient>
+        <linearGradient id={`${id}-sweep`} x1="0" y1="0" x2="1" y2="0.35">
+          <stop offset={s0} stopColor="#fff" stopOpacity={0} /><stop offset={s1} stopColor="#fff" stopOpacity={mac ? 0.32 : 0.22} /><stop offset={s2} stopColor="#fff" stopOpacity={0} />
+        </linearGradient>
+        <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#1A1D22" /><stop offset="100%" stopColor="#050608" /></linearGradient>
+        <linearGradient id={`${id}-pad`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={mac ? "#D8DBE0" : "#5F6670"} /><stop offset="100%" stopColor={mac ? "#C3C7CD" : "#4E545D"} /></linearGradient>
+        <linearGradient id={`${id}-cap`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={mac ? "#1C1D20" : "#2B2F36"} /><stop offset="100%" stopColor={mac ? "#0E0F11" : "#1D2026"} /></linearGradient>
+        <filter id={`${id}-brush`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.006" numOctaves={2} seed={7} /><feColorMatrix type="saturate" values="0" /></filter>
+        <filter id={`${id}-kglow`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={3.5} /></filter>
+        <clipPath id={`${id}-deckclip`}><path d={quadPath(DECK)} /></clipPath>
       </defs>
-      {/* lid: aluminium frame, then the glass */}
-      <path d={quadPath(PC_LID)} fill={`url(#${id}-lid)`} stroke="#0C0D10" strokeWidth={3} strokeLinejoin="round" />
-      <path d={quadPath(sub(PC_LID, 0.004, 0.006, 0.996, 0.994))} fill="none" stroke="#6E747E" strokeWidth={2} opacity={0.7} />
-      <path d={quadPath(PC_SCREEN)} fill="#05070A" />
-      <circle cx={608} cy={40} r={4.5} fill="#0A0B0D" stroke="#3A3E45" strokeWidth={1.5} />
-      {/* hinge bar (the thick rear bar of a gaming laptop) */}
-      <path d={quadPath([[176, 592], [1058, 594], [1062, 612], [172, 610]])} fill="#1A1C20" />
-      <path d={quadPath([[300, 596], [930, 598], [932, 606], [298, 604]])} fill="#5A6069" opacity={0.6} />
-      {/* deck */}
-      <path d={quadPath(PC_DECK)} fill={`url(#${id}-deck)`} stroke="#121317" strokeWidth={3} strokeLinejoin="round" />
-      <path d={quadPath(PC_DECK)} fill={`url(#${id}-sheen)`} />
-      <path d={quadPath(sub(PC_DECK, 0.075, 0.075, 0.925, 0.515))} fill="#15171B" />
-      {keys}
-      {/* key legends hint: a faint white glyph line on the home row */}
-      <path d={quadPath(pad)} fill={`url(#${id}-pad)`} stroke="#2A2E34" strokeWidth={2} />
-      <path d={quadPath(sub(pad, 0, 0, 1, 0.04))} fill="#9AA0AA" opacity={0.5} />
-      {/* GeForce RTX sticker: black with the green stripe, NVIDIA wordmark */}
-      <path d={quadPath(sticker)} fill="#0B0C0E" stroke="#2D3036" strokeWidth={1} />
-      <path d={quadPath(sub(sticker, 0, 0, 0.18, 1))} fill="#76B900" />
-      <g transform={`translate(${sx + 6} ${sy}) scale(0.11)`}><g transform="translate(-631 -93)"><path fill="#fff" d="M578.2 34v118h33.3V34h-33.3zm-262-.2v118.1h33.6V60.2l26.2.1c8.6 0 14.6 2.1 18.7 6.5 5.3 5.6 7.4 14.7 7.4 31.2v53.9h32.6V86.7c0-46.6-29.7-52.9-58.7-52.9h-59.8zm315.7.2v118h54c28.8 0 38.2-4.8 48.3-15.5 7.2-7.5 11.8-24.1 11.8-42.2 0-16.6-3.9-31.4-10.8-40.6C723 37.2 705.2 34 678.6 34h-46.7zm33 25.6h14.3c20.8 0 34.2 9.3 34.2 33.5s-13.4 33.6-34.2 33.6h-14.3V59.6zM530.2 34l-27.8 93.5L475.8 34h-36l38 118h48l38.4-118h-34zm231.4 118h33.3V34h-33.3v118zM855 34l-46.5 117.9h32.8l7.4-20.9h55l7 20.8h35.7L899.5 34H855zm21.6 21.5l20.2 55.2h-41l20.8-55.2z" /></g></g>
-      {/* front edge (the slab's thickness) with a bright chamfer */}
-      <path d={quadPath([[0, 1066], [1145, 1068], [1132, 1100], [12, 1098]])} fill={`url(#${id}-front)`} />
-      <path d={quadPath([[4, 1066], [1141, 1068], [1141, 1071], [4, 1069]])} fill="#B9BEC6" opacity={0.7} />
-      {/* rear vents on the deck edge */}
-      {[...Array(14)].map((_, k) => <path key={k} d={quadPath(sub(PC_DECK, 0.12 + k * 0.055, 0.015, 0.15 + k * 0.055, 0.045))} fill="#0D0E11" opacity={0.85} />)}
+      {/* ---- display assembly: aluminium rim, black glass, the bezel and camera ---- */}
+      <path d={quadPath(LID)} fill={`url(#${id}-rim)`} stroke="#0B0C0E" strokeWidth={2} strokeLinejoin="round" />
+      <path d={quadPath(lidIn)} fill={`url(#${id}-glass)`} />
+      <path d={quadPath(screen)} fill="#030405" />
+      {mac
+        ? <path d={`M ${572.5 - 46} ${bil(lidIn, 0.5, 0)[1]} L ${572.5 + 46} ${bil(lidIn, 0.5, 0)[1]} L ${572.5 + 42} ${screen[0][1] + 10} Q ${572.5 + 40} ${screen[0][1] + 14} ${572.5 + 34} ${screen[0][1] + 14} L ${572.5 - 34} ${screen[0][1] + 14} Q ${572.5 - 40} ${screen[0][1] + 14} ${572.5 - 42} ${screen[0][1] + 10} Z`} fill="#030405" />
+        : <text x={572.5} y={bil(lidIn, 0.5, 0.965)[1]} fontSize={13} fill="#6A707A" textAnchor="middle" fontFamily="Inter, sans-serif" letterSpacing={6}>· · ·</text>}
+      <circle cx={572.5} cy={bil(lidIn, 0.5, 0)[1] + (mac ? 9 : 16)} r={4} fill="#11161E" stroke="#2A3444" strokeWidth={1.2} />
+      <circle cx={571} cy={bil(lidIn, 0.5, 0)[1] + (mac ? 8 : 15)} r={1.2} fill="#5B7BA6" opacity={0.8} />
+      {!mac && <path d={quadPath(sub(LID, 0.03, 0.915, 0.97, 0.985))} fill="#0A0B0D" />}
+      {/* hinge: the Mac's black hinge cover; the gaming laptop's vented bar */}
+      <path d={quadPath([[173, 586], [972, 586], [976, 604], [169, 604]])} fill={mac ? "#1A1B1E" : "#202328"} />
+      {!mac && [...Array(36)].map((_, k) => <rect key={k} x={250 + k * 18} y={590} width={9} height={11} rx={2} fill="#08090B" />)}
+      <path d={quadPath([[180, 586], [965, 586], [965, 588], [180, 588]])} fill={metal.hi} opacity={0.5} />
+      {/* ---- the deck: brushed aluminium with a moving highlight ---- */}
+      <path d={quadPath(DECK)} fill={`url(#${id}-deck)`} />
+      <g clipPath={`url(#${id}-deckclip)`}>
+        <rect x={0} y={590} width={BOX.w} height={490} filter={`url(#${id}-brush)`} opacity={mac ? 0.07 : 0.09} style={{ mixBlendMode: "overlay" }} />
+        <rect x={0} y={590} width={BOX.w} height={490} fill={`url(#${id}-sweep)`} />
+      </g>
+      <path d={quadPath(DECK)} fill="none" stroke={metal.hi} strokeWidth={1.5} opacity={0.65} />
+      {/* keyboard well and keys */}
+      <path d={quadPath(well)} fill="#060607" stroke={mac ? "#8C9097" : "#3A3F46"} strokeWidth={1.4} />
+      {mac
+        ? <Keyboard q={sub(well, 0.012, 0.03, 0.988, 0.975)} rows={ROWS_MAC} total={15} cap={`url(#${id}-cap)`} legend="#E9EBEF" id={id} />
+        : <Keyboard q={sub(well, 0.01, 0.03, 0.99, 0.975)} rows={ROWS_PC} total={19} cap={`url(#${id}-cap)`} legend="#EAF4FF" glow="#BFDFFF" id={id} />}
+      {/* speaker grilles (Mac) */}
+      {mac && <><Grille q={sub(DECK, 0.032, 0.05, 0.07, 0.465)} cols={5} rows={34} fill="#6E737B" /><Grille q={sub(DECK, 0.93, 0.05, 0.968, 0.465)} cols={5} rows={34} fill="#6E737B" /></>}
+      {/* trackpad: glass with a fine bevel */}
+      <path d={quadPath(pad)} fill={`url(#${id}-pad)`} stroke={mac ? "#A3A8B0" : "#3C424A"} strokeWidth={1.6} />
+      <path d={quadPath(sub(pad, 0.01, 0.02, 0.99, 0.1))} fill="#fff" opacity={mac ? 0.25 : 0.12} />
+      {/* front edge: the slab's thickness, a bright chamfer, the finger scoop (Mac) or a status light strip (PC) */}
+      <path d={quadPath([[10, 1066], [1135, 1066], [1124, 1098], [21, 1098]])} fill={`url(#${id}-front)`} />
+      <path d={quadPath([[12, 1066], [1133, 1066], [1133, 1069.5], [12, 1069.5]])} fill="#fff" opacity={0.75} />
+      {mac && <path d="M 512 1067 Q 572.5 1080 633 1067 Z" fill="#7C8188" />}
+      {!mac && [0, 1, 2].map((k) => <rect key={k} x={540 + k * 22} y={1078} width={12} height={4} rx={2} fill="#E9F3FF" opacity={0.85} />)}
+      {/* aluminium sheen sweeping the lid rim */}
+      <path d={quadPath(LID)} fill={`url(#${id}-sweep)`} opacity={0.6} />
     </svg>
   );
 };
@@ -133,9 +197,7 @@ export const StudioLaptop: React.FC<{ L: any; mode: string; f: number; t0: numbe
   const glow = L.win && mode === "race" ? prog(f, winAt, 10, easeOut) : 0;
   const pop = L.win && mode === "race" ? 1 + 0.035 * Math.sin(Math.min(1, Math.max(0, (f - winAt) / 10)) * Math.PI) : 1;
   const q = SCREEN[kind];
-  const body = kind === "mac"
-    ? <Img src={staticFile("macbook-pro-14.png")} style={{ position: "absolute", left: 0, top: 0, width: BOX.w, height: BOX.h }} />
-    : <PcLaptop id={`pc-${L.label}`} />;
+  const body = <LaptopBody kind={kind} id={`lt-${kind}-${String(L.label).replace(/\W/g, "")}`} t={f} />;
   const screen = (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1280, height: 800, transformOrigin: "0 0", transform: quadMatrix(1280, 800, q) }}>
       <ScreenUI kind={kind} mode={mode} L={L} p={p} col={col} f={f} />
@@ -148,9 +210,9 @@ export const StudioLaptop: React.FC<{ L: any; mode: string; f: number; t0: numbe
       {/* contact shadow */}
       <div style={{ position: "absolute", left: 40, top: 1050, width: 1060, height: 90, borderRadius: "50%", background: "#000", opacity: 0.9, filter: "blur(28px)" }} />
       {/* floor reflection */}
-      <div style={{ position: "absolute", left: 0, top: BOX.h - 6, width: BOX.w, height: BOX.h, transform: "scaleY(-1)", transformOrigin: "50% 0", opacity: 0.16,
+      <div style={{ position: "absolute", left: 0, top: BOX.h - 6, width: BOX.w, height: BOX.h, transform: "scaleY(-1)", transformOrigin: "50% 50%", opacity: 0.16,
         WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 30%)", maskImage: "linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 30%)" }}>
-        <div style={{ position: "absolute", inset: 0 }}>{body}</div>
+        <div style={{ position: "absolute", inset: 0 }}><LaptopBody kind={kind} id={`rf-${kind}-${String(L.label).replace(/\W/g, "")}`} t={f} /></div>
       </div>
       {body}
       {screen}
@@ -186,14 +248,15 @@ export const ChipBadge: React.FC<{ L: any; x: number; y: number; toY: number; f:
         <line x1={x} y1={y + 52} x2={x} y2={y + 52 + (toY - y - 52) * inP} stroke="rgba(255,255,255,0.55)" strokeWidth={2} />
         <circle cx={x} cy={toY} r={5} fill="#fff" />
       </svg>
-      <div style={{ position: "absolute", left: x - 200, top: y - 52, width: 400, height: 104, borderRadius: 24, transform: `scale(${0.9 + 0.1 * inP})`,
+      <div style={{ position: "absolute", left: x, top: y - 56, height: 112, padding: "0 28px", boxSizing: "border-box", borderRadius: 24, transform: `translateX(-50%) scale(${0.9 + 0.1 * inP})`,
         background: "linear-gradient(145deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.03) 100%)",
         border: "1.5px solid rgba(255,255,255,0.3)", boxShadow: `0 18px 40px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.4), 0 0 34px ${L.chipColor || "#4C8DFF"}55`,
-        display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontFamily: "Inter, sans-serif", color: "#fff" }}>
+        display: "flex", alignItems: "center", justifyContent: "center", gap: 18, fontFamily: "Inter, sans-serif", color: "#fff" }}>
         {L.chipLogo === "apple" && <AppleLogo size={54} />}
-        {L.chipLogo === "nvidia" && <div style={{ background: "#76B900", borderRadius: 10, padding: "8px 10px" }}><NvidiaWordmark height={20} color="#000" /></div>}
+        {L.chipLogo === "nvidia" && <NvidiaEye height={52} />}
         <div style={{ lineHeight: 1.08 }}>
-          <div style={{ fontSize: 38, fontWeight: 800, whiteSpace: "nowrap" }}>{L.chip}</div>
+          {L.chipLogo === "nvidia" && <div style={{ marginBottom: 5 }}><NvidiaWord height={17} /></div>}
+          <div style={{ fontSize: L.chipLogo === "nvidia" ? 34 : 38, fontWeight: 800, whiteSpace: "nowrap" }}>{L.chip}</div>
           {L.chipSub && <div style={{ fontSize: 21, fontWeight: 600, color: "#AEB6C6", whiteSpace: "nowrap" }}>{L.chipSub}</div>}
         </div>
       </div>

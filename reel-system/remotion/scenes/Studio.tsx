@@ -7,9 +7,9 @@ import { StudioLaptop, LaptopLabel, ChipBadge } from "../lib/studio/laptops";
 import { PcWorld, PkgWorld, MacroWorld } from "../lib/studio/world";
 import { DeskWorld, LibraryWorld, HallwayWorld, TableWorld } from "../lib/studio/school";
 
-// Studio: the photoreal look on pure black (rules/visuals.md "Real products, real references", owner 2026-12-13).
-// One scene type, several setups; every real thing is a licensed photo (output/<slug>/assets, LICENSES.md) or drawn
-// photoreal in code from the references recorded in the video's refs.md.
+// Studio: extremely realistic animated products on pure black (rules/visuals.md "Real products and real logos", owner
+// 2026-12-13: "extremely realistic animated not photos"). One scene type, several setups; every real thing is drawn and
+// animated in code from the reference photos recorded in the video's refs.md (photos are references only).
 // props: setup ("race" | "pc" | "pkg" | "desk" | "library" | "hallway" | "macro" | "table"), params {name: value},
 //        view [x, y, z] (in-shot camera start; `cam:x,y,z` beats move it, lib/view.ts)
 //   race: mode ("race" | "idle" | "bars"), laptops [{ kind ("mac" | "pc"), x, y (bottom centre), scale, label, logo,
@@ -17,7 +17,7 @@ import { DeskWorld, LibraryWorld, HallwayWorld, TableWorld } from "../lib/studio
 //         barLabel, barLogo }], start
 //   pkg: intro (true: starts on the MacBook and pushes into its chip with set:inside:1), thumbs (true: the PC's three
 //        parts fly into the package with set:merge:1)
-// actions: go (race start), set:<name>:<value>[:<frames>] (pc: cpu, gpu, ram, vram (the locker), lane, copy, heat;
+// actions: go (race start), set:<name>:<value>[:<frames>] (pc: lift, cpu, gpu, ram, vram (the locker), lane, copy, heat;
 //          pkg: inside, merge, shared, die, read, hiCpu, hiGpu, hiMem; hallway: copy, narrow, heat, travel;
 //          macro: heat; table: read, gone; library: scan; desk: think), cam:<x>,<y>,<z>
 const Defs = () => (

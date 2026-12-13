@@ -18,6 +18,9 @@ export function viewAt(shot: any, beats: number[], f: number, style: any): View 
     if (p <= 0) break;
     v = { x: v.x + ((x ?? v.x) - v.x) * p, y: v.y + ((y ?? v.y) - v.y) * p, z: v.z + ((z || v.z) - v.z) * p };
   }
+  // slow continuous push-in (style camera.drift per frame, capped at camera.driftMax), so a held shot never sits still
+  const d = style.camera?.drift ?? 0;
+  if (d) v = { ...v, z: v.z * (1 + Math.min(style.camera?.driftMax ?? 0.05, d * Math.max(0, f))) };
   return v;
 }
 
