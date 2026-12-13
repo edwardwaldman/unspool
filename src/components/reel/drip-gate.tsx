@@ -22,7 +22,17 @@ const reels = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "reel" : 
 /** The owner's own account has a million credits a week: that reads as "Unlimited", not 1000000. */
 const UNLIMITED = 1_000_000;
 
-function Modal({ label, onClose, children, compact = false, closeButton = true }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean; /** The round X, a tap outside and Escape. Off for the trial offer (owner's call, Dec 9 2026): only its own "Keep waiting free" closes it. */ closeButton?: boolean }) {
+/** How long the card "thinks" before the offer shows (owner's call, Dec 13 2026: scrolling onto a locked reel threw the
+ * offer up at once and read as spammy; a very short load first, then the offer). */
+const THINK_MS = 1100;
+
+function Modal({ label, onClose, children, compact = false, closeButton = true, thinking: thinkLabel }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean; /** The round X, a tap outside and Escape. Off for the trial offer (owner's call, Dec 9 2026): only its own "Keep waiting free" closes it. */ closeButton?: boolean; /** Show this short loading line in the card for THINK_MS before its contents. */ thinking?: string }) {
+  const [thinking, setThinking] = useState(Boolean(thinkLabel));
+  useEffect(() => {
+    if (!thinking) return;
+    const t = window.setTimeout(() => setThinking(false), THINK_MS);
+    return () => window.clearTimeout(t);
+  }, [thinking]);
   useEffect(() => {
     if (!closeButton) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -77,12 +87,31 @@ function Modal({ label, onClose, children, compact = false, closeButton = true }
         transition={{ duration: 0.45, ease, opacity: { duration: 0.3, ease } }}
         data-testid="unlock-sheet"
       >
-        {closeButton && (
-          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
+        {closeButton && !thinking && (
+          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
             <X size={18} strokeWidth={1.5} />
           </button>
         )}
-        {children}
+        {/* While it "thinks", the offer is laid out but hidden, so the card is already its full size and nothing jumps
+            when the offer fades in over the loader. */}
+        <motion.div
+          style={{ visibility: thinking ? "hidden" : "visible" }}
+          aria-hidden={thinking || undefined}
+          initial={false}
+          animate={{ opacity: thinking ? 0 : 1 }}
+          transition={{ duration: 0.3, ease }}
+        >
+          {children}
+        </motion.div>
+        {thinking && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6" role="status" data-testid="gate-thinking">
+            <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-line border-t-thread" aria-hidden />
+            <p className="text-center font-display text-[19px] leading-tight text-ink">{thinkLabel}</p>
+            <div className="h-1.5 w-40 overflow-hidden rounded-full bg-line" aria-hidden>
+              <motion.div className="h-full rounded-full bg-thread" initial={{ width: "8%" }} animate={{ width: "92%" }} transition={{ duration: THINK_MS / 1000, ease: "easeOut" }} />
+            </div>
+          </div>
+        )}
       </motion.div>
     </motion.div>,
     document.body,
@@ -185,7 +214,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   // their own document), spells out the trial (card needed, $0 today, the dates, the reminder), and the free wait
   // becomes a small line with a clear "keep waiting" way out.
   return (
-    <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible}>
+    <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible} thinking={`Unspooling reel ${reel}…`}>
       {/* The trial offer (owner's call, Dec 9 2026): no X and no "Unlock the rest of your reels"; the heading is what's
           locked in their own document. Only "Keep waiting free" at the bottom closes it (no tap outside, no Escape). */}
       {usage.trialEligible ? (
