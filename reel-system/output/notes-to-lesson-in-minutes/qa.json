@@ -1,0 +1,919 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-13T20:39:06.432Z",
+      "result": "FAIL",
+      "fails": [
+        "ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671",
+        "length 25-60 s: 23.13 s",
+        "pixel check FAIL on a still"
+      ],
+      "fixed": ""
+    },
+    {
+      "round": 2,
+      "at": "2026-12-13T20:42:14.482Z",
+      "result": "FAIL",
+      "fails": [
+        "ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671",
+        "length 25-60 s: 23.13 s"
+      ],
+      "fixed": ""
+    },
+    {
+      "round": 3,
+      "at": "2026-12-13T20:46:52.986Z",
+      "result": "FAIL",
+      "fails": [
+        "ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671",
+        "length 25-60 s: 23.13 s"
+      ],
+      "fixed": ""
+    },
+    {
+      "round": 4,
+      "at": "2026-12-13T20:47:50.081Z",
+      "result": "FAIL",
+      "fails": [
+        "ends 0.2 s after the last word: video 694 frames, last word ends 22.16 s -> expected 671",
+        "length 25-60 s: 23.13 s"
+      ],
+      "fixed": ""
+    }
+  ],
+  "stills": [
+    {
+      "frame": 0,
+      "tag": "start",
+      "file": "00_t0.00_start.png"
+    },
+    {
+      "frame": 5,
+      "tag": "shot-s0-studio",
+      "file": "01_t0.17_shot-s0-studio.png"
+    },
+    {
+      "frame": 10,
+      "tag": "beat-s0.0-burstlandsapprises",
+      "file": "02_t0.33_beat-s0.0-burstlandsapprises.png"
+    },
+    {
+      "frame": 15,
+      "tag": "0.5s",
+      "file": "03_t0.50_0.5s.png"
+    },
+    {
+      "frame": 18,
+      "tag": "shot-s1-studio",
+      "file": "04_t0.60_shot-s1-studio.png"
+    },
+    {
+      "frame": 30,
+      "tag": "1.0s",
+      "file": "05_t1.00_1.0s.png"
+    },
+    {
+      "frame": 44,
+      "tag": "beat-s1.0-Mayapops",
+      "file": "06_t1.47_beat-s1.0-Mayapops.png"
+    },
+    {
+      "frame": 62,
+      "tag": "beat-s1.1-graphdraws",
+      "file": "07_t2.07_beat-s1.1-graphdraws.png"
+    },
+    {
+      "frame": 77,
+      "tag": "shot-s2-studio",
+      "file": "08_t2.57_shot-s2-studio.png"
+    },
+    {
+      "frame": 93,
+      "tag": "shot-s3-studio",
+      "file": "09_t3.10_shot-s3-studio.png"
+    },
+    {
+      "frame": 107,
+      "tag": "beat-s3.0-Xmarks",
+      "file": "10_t3.57_beat-s3.0-Xmarks.png"
+    },
+    {
+      "frame": 121,
+      "tag": "beat-s3.1-circle",
+      "file": "11_t4.03_beat-s3.1-circle.png"
+    },
+    {
+      "frame": 128,
+      "tag": "shot-s4-studio",
+      "file": "12_t4.27_shot-s4-studio.png"
+    },
+    {
+      "frame": 145,
+      "tag": "beat-s4.0-counterslamsin",
+      "file": "13_t4.83_beat-s4.0-counterslamsin.png"
+    },
+    {
+      "frame": 176,
+      "tag": "beat-s4.1-61653locksringflash",
+      "file": "14_t5.87_beat-s4.1-61653locksringflash.png"
+    },
+    {
+      "frame": 185,
+      "tag": "beat-s4.2-countershrinks",
+      "file": "15_t6.17_beat-s4.2-countershrinks.png"
+    },
+    {
+      "frame": 201,
+      "tag": "shot-s5-studio",
+      "file": "16_t6.70_shot-s5-studio.png"
+    },
+    {
+      "frame": 213,
+      "tag": "shot-s6-studio",
+      "file": "17_t7.10_shot-s6-studio.png"
+    },
+    {
+      "frame": 229,
+      "tag": "beat-s6.0-highlightersweep",
+      "file": "18_t7.63_beat-s6.0-highlightersweep.png"
+    },
+    {
+      "frame": 247,
+      "tag": "shot-s7-studio",
+      "file": "19_t8.23_shot-s7-studio.png"
+    },
+    {
+      "frame": 251,
+      "tag": "beat-s7.0-shutterflash",
+      "file": "20_t8.37_beat-s7.0-shutterflash.png"
+    },
+    {
+      "frame": 275,
+      "tag": "beat-s7.1-cursorclicks",
+      "file": "21_t9.17_beat-s7.1-cursorclicks.png"
+    },
+    {
+      "frame": 282,
+      "tag": "shot-s7b-studio",
+      "file": "22_t9.40_shot-s7b-studio.png"
+    },
+    {
+      "frame": 305,
+      "tag": "beat-s7b.0-reelslistbuilds",
+      "file": "23_t10.17_beat-s7b.0-reelslistbuilds.png"
+    },
+    {
+      "frame": 318,
+      "tag": "shot-s8-studio",
+      "file": "24_t10.60_shot-s8-studio.png"
+    },
+    {
+      "frame": 334,
+      "tag": "beat-s8.0-pushintoreel1",
+      "file": "25_t11.13_beat-s8.0-pushintoreel1.png"
+    },
+    {
+      "frame": 349,
+      "tag": "shot-s9-studio",
+      "file": "26_t11.63_shot-s9-studio.png"
+    },
+    {
+      "frame": 365,
+      "tag": "beat-s9.0-slidetothecaption",
+      "file": "27_t12.17_beat-s9.0-slidetothecaption.png"
+    },
+    {
+      "frame": 378,
+      "tag": "shot-s10-studio",
+      "file": "28_t12.60_shot-s10-studio.png"
+    },
+    {
+      "frame": 384,
+      "tag": "beat-s10.0-termsboxonebyone",
+      "file": "29_t12.80_beat-s10.0-termsboxonebyone.png"
+    },
+    {
+      "frame": 404,
+      "tag": "shot-s11-studio",
+      "file": "30_t13.47_shot-s11-studio.png"
+    },
+    {
+      "frame": 426,
+      "tag": "beat-s11.0-levelsofflabel",
+      "file": "31_t14.20_beat-s11.0-levelsofflabel.png"
+    },
+    {
+      "frame": 438,
+      "tag": "shot-s12-studio",
+      "file": "32_t14.60_shot-s12-studio.png"
+    },
+    {
+      "frame": 463,
+      "tag": "beat-s12.0-tapShare",
+      "file": "33_t15.43_beat-s12.0-tapShare.png"
+    },
+    {
+      "frame": 466,
+      "tag": "shot-s13-studio",
+      "file": "34_t15.53_shot-s13-studio.png"
+    },
+    {
+      "frame": 484,
+      "tag": "beat-s13.0-Copiedlink",
+      "file": "35_t16.13_beat-s13.0-Copiedlink.png"
+    },
+    {
+      "frame": 502,
+      "tag": "shot-s14-studio",
+      "file": "36_t16.73_shot-s14-studio.png"
+    },
+    {
+      "frame": 508,
+      "tag": "shot-s15-studio",
+      "file": "37_t16.93_shot-s15-studio.png"
+    },
+    {
+      "frame": 523,
+      "tag": "beat-s15.0-quizcardin",
+      "file": "38_t17.43_beat-s15.0-quizcardin.png"
+    },
+    {
+      "frame": 545,
+      "tag": "beat-s15.1-tapWater",
+      "file": "39_t18.17_beat-s15.1-tapWater.png"
+    },
+    {
+      "frame": 554,
+      "tag": "beat-s15.2-Correctconfetti",
+      "file": "40_t18.47_beat-s15.2-Correctconfetti.png"
+    },
+    {
+      "frame": 564,
+      "tag": "shot-s16-studio",
+      "file": "41_t18.80_shot-s16-studio.png"
+    },
+    {
+      "frame": 587,
+      "tag": "beat-s16.0-whytyping",
+      "file": "42_t19.57_beat-s16.0-whytyping.png"
+    },
+    {
+      "frame": 611,
+      "tag": "beat-s16.1-Upnext",
+      "file": "43_t20.37_beat-s16.1-Upnext.png"
+    },
+    {
+      "frame": 632,
+      "tag": "shot-s17-studio",
+      "file": "44_t21.07_shot-s17-studio.png"
+    },
+    {
+      "frame": 662,
+      "tag": "beat-s17.0-pinnedunspoolccglows",
+      "file": "45_t22.07_beat-s17.0-pinnedunspoolccglows.png"
+    },
+    {
+      "frame": 683,
+      "tag": "shot-s18-studio",
+      "file": "46_t22.77_shot-s18-studio.png"
+    },
+    {
+      "frame": 693,
+      "tag": "last",
+      "file": "47_t23.10_last.png"
+    }
+  ],
+  "pixels": {
+    "00_t0.00_start.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 7601,
+      "ig": 0,
+      "sd": 19.2
+    },
+    "01_t0.17_shot-s0-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 32643,
+      "ig": 0,
+      "sd": 28.8
+    },
+    "02_t0.33_beat-s0.0-burstlandsapprises.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 54597,
+      "ig": 0,
+      "sd": 34.9
+    },
+    "03_t0.50_0.5s.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 34256,
+      "ig": 0,
+      "sd": 31.3
+    },
+    "04_t0.60_shot-s1-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 24493,
+      "ig": 0,
+      "sd": 29.8
+    },
+    "05_t1.00_1.0s.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 11010,
+      "ig": 0,
+      "sd": 22.2
+    },
+    "06_t1.47_beat-s1.0-Mayapops.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 24065,
+      "ig": 0,
+      "sd": 25.9
+    },
+    "07_t2.07_beat-s1.1-graphdraws.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 31799,
+      "ig": 0,
+      "sd": 28.6
+    },
+    "08_t2.57_shot-s2-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (4977): possible cut-off",
+        "bright pixels in the right IG column (29799)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 4977,
+      "stage": 594356,
+      "ig": 29799,
+      "sd": 97.6
+    },
+    "09_t3.10_shot-s3-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 655103,
+      "ig": 0,
+      "sd": 108.6
+    },
+    "10_t3.57_beat-s3.0-Xmarks.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 661156,
+      "ig": 0,
+      "sd": 108.7
+    },
+    "11_t4.03_beat-s3.1-circle.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 667917,
+      "ig": 0,
+      "sd": 109.3
+    },
+    "12_t4.27_shot-s4-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 449039,
+      "ig": 0,
+      "sd": 92.8
+    },
+    "13_t4.83_beat-s4.0-counterslamsin.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (207)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 83365,
+      "ig": 207,
+      "sd": 48.8
+    },
+    "14_t5.87_beat-s4.1-61653locksringflash.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 73353,
+      "ig": 87,
+      "sd": 52.1
+    },
+    "15_t6.17_beat-s4.2-countershrinks.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 54801,
+      "ig": 0,
+      "sd": 47.6
+    },
+    "16_t6.70_shot-s5-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 575662,
+      "ig": 0,
+      "sd": 81.1
+    },
+    "17_t7.10_shot-s6-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 674039,
+      "ig": 0,
+      "sd": 104.1
+    },
+    "18_t7.63_beat-s6.0-highlightersweep.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 675775,
+      "ig": 0,
+      "sd": 112.8
+    },
+    "19_t8.23_shot-s7-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (418)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 10,
+      "stage": 993600,
+      "ig": 418,
+      "sd": 106.3
+    },
+    "20_t8.37_beat-s7.0-shutterflash.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 468584,
+      "ig": 0,
+      "sd": 98.9
+    },
+    "21_t9.17_beat-s7.1-cursorclicks.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (591)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 23394,
+      "ig": 591,
+      "sd": 28.2
+    },
+    "22_t9.40_shot-s7b-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 13643,
+      "ig": 0,
+      "sd": 25.4
+    },
+    "23_t10.17_beat-s7b.0-reelslistbuilds.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 25270,
+      "ig": 0,
+      "sd": 30.5
+    },
+    "24_t10.60_shot-s8-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (95): possible cut-off",
+        "bright pixels in the right IG column (1064)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 95,
+      "stage": 22230,
+      "ig": 1064,
+      "sd": 28.2
+    },
+    "25_t11.13_beat-s8.0-pushintoreel1.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (136): possible cut-off",
+        "bright pixels in the right IG column (545)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 136,
+      "stage": 25388,
+      "ig": 545,
+      "sd": 26.4
+    },
+    "26_t11.63_shot-s9-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 34607,
+      "ig": 0,
+      "sd": 30.9
+    },
+    "27_t12.17_beat-s9.0-slidetothecaption.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 41846,
+      "ig": 0,
+      "sd": 35.8
+    },
+    "28_t12.60_shot-s10-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 55211,
+      "ig": 0,
+      "sd": 33.4
+    },
+    "29_t12.80_beat-s10.0-termsboxonebyone.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (96): possible cut-off",
+        "bright pixels in the right IG column (1120)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 96,
+      "stage": 59845,
+      "ig": 1120,
+      "sd": 37.3
+    },
+    "30_t13.47_shot-s11-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels in the right IG column (897)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 8280,
+      "ig": 897,
+      "sd": 33
+    },
+    "31_t14.20_beat-s11.0-levelsofflabel.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (559): possible cut-off"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 559,
+      "stage": 63792,
+      "ig": 114,
+      "sd": 45
+    },
+    "32_t14.60_shot-s12-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (347): possible cut-off"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 347,
+      "stage": 30344,
+      "ig": 0,
+      "sd": 32.6
+    },
+    "33_t15.43_beat-s12.0-tapShare.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 23296,
+      "ig": 0,
+      "sd": 27
+    },
+    "34_t15.53_shot-s13-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 14773,
+      "ig": 0,
+      "sd": 24.8
+    },
+    "35_t16.13_beat-s13.0-Copiedlink.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 20095,
+      "ig": 0,
+      "sd": 26
+    },
+    "36_t16.73_shot-s14-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 993600,
+      "ig": 0,
+      "sd": 59.7
+    },
+    "37_t16.93_shot-s15-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 27070,
+      "ig": 0,
+      "sd": 30.6
+    },
+    "38_t17.43_beat-s15.0-quizcardin.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 22594,
+      "ig": 0,
+      "sd": 25.4
+    },
+    "39_t18.17_beat-s15.1-tapWater.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (131): possible cut-off",
+        "bright pixels in the right IG column (1229)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 131,
+      "stage": 40599,
+      "ig": 1229,
+      "sd": 32.6
+    },
+    "40_t18.47_beat-s15.2-Correctconfetti.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (550): possible cut-off",
+        "bright pixels in the right IG column (4103)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 550,
+      "stage": 56678,
+      "ig": 4103,
+      "sd": 35
+    },
+    "41_t18.80_shot-s16-studio.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (447): possible cut-off",
+        "bright pixels in the right IG column (4045)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 447,
+      "stage": 64112,
+      "ig": 4045,
+      "sd": 35.8
+    },
+    "42_t19.57_beat-s16.0-whytyping.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (556): possible cut-off",
+        "bright pixels in the right IG column (4160)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 556,
+      "stage": 57848,
+      "ig": 4160,
+      "sd": 36.4
+    },
+    "43_t20.37_beat-s16.1-Upnext.png": {
+      "level": "WARN",
+      "issues": [
+        "bright pixels at the left/right edge (661): possible cut-off",
+        "bright pixels in the right IG column (5695)"
+      ],
+      "top": 0,
+      "bottom": 0,
+      "edge": 661,
+      "stage": 61730,
+      "ig": 5695,
+      "sd": 34.8
+    },
+    "44_t21.07_shot-s17-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 10511,
+      "ig": 0,
+      "sd": 24.9
+    },
+    "45_t22.07_beat-s17.0-pinnedunspoolccglows.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 25614,
+      "ig": 0,
+      "sd": 25.4
+    },
+    "46_t22.77_shot-s18-studio.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 47111,
+      "ig": 0,
+      "sd": 33.4
+    },
+    "47_t23.10_last.png": {
+      "level": "PASS",
+      "issues": [],
+      "top": 0,
+      "bottom": 0,
+      "edge": 0,
+      "stage": 49508,
+      "ig": 0,
+      "sd": 34.1
+    }
+  },
+  "timing": [
+    {
+      "level": "PASS",
+      "check": "word match",
+      "detail": "every shot/beat word equals words[word_index]"
+    },
+    {
+      "level": "PASS",
+      "check": "beat on its word (+/-2 frames)",
+      "detail": "max offset 0 frame(s)"
+    },
+    {
+      "level": "PASS",
+      "check": "no static frame > 3 s",
+      "detail": "longest stage gap 1.03 s (from 4.67 s)"
+    },
+    {
+      "level": "PASS",
+      "check": "new beat every 1.5 s",
+      "detail": "no gap over 1.5 s (mascot cues included; stage alone: longest 1.03 s)"
+    },
+    {
+      "level": "WARN",
+      "check": "beats >= 0.25 s apart",
+      "detail": "0.00/0.17 s; 3.87/4.10 s; 8.07/8.20 s; 9.00/9.23 s; 12.43/12.63 s; 15.27/15.37 s; 16.57/16.77 s"
+    },
+    {
+      "level": "PASS",
+      "check": "visual change before 0.5 s",
+      "detail": "at 0.17 s"
+    },
+    {
+      "level": "PASS",
+      "check": "voice starts by 0.2 s",
+      "detail": "first word at 0.00 s"
+    },
+    {
+      "level": "PASS",
+      "check": "first line 8 words or fewer",
+      "detail": "8 words: \"Your notes can teach you like a class.\""
+    },
+    {
+      "level": "PASS",
+      "check": "hook payload word by 1.2 s",
+      "detail": "\"notes\" at 0.24 s"
+    },
+    {
+      "level": "FAIL",
+      "check": "ends 0.2 s after the last word",
+      "detail": "video 694 frames, last word ends 22.16 s -> expected 671"
+    },
+    {
+      "level": "FAIL",
+      "check": "length 25-60 s",
+      "detail": "23.13 s"
+    },
+    {
+      "level": "WARN",
+      "check": "sfx no denser than 1 per 1.5 s",
+      "detail": "12 sfx requested, 2 closer than 1.5 s (the mixer drops those); ~1 per 1.9 s"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: mascot",
+      "detail": "off for this video"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: labels and callouts placed inside the safe area",
+      "detail": "no element needed clamping"
+    },
+    {
+      "level": "PASS",
+      "check": "layout: index numbers consistent",
+      "detail": "no running index in this video"
+    }
+  ],
+  "audio": [
+    {
+      "level": "PASS",
+      "check": "music 18-22 dB under voice",
+      "detail": "voice -23.26 LUFS, music stem -43.26 LUFS -> 20.0 dB under (source: generated (pipeline/stages/synth.mjs))"
+    },
+    {
+      "level": "WARN",
+      "check": "extra duck on key lines",
+      "detail": "0 key-line span(s), -4 dB plus sidechain ducking under the voice"
+    },
+    {
+      "level": "PASS",
+      "check": "sfx placed",
+      "detail": "11 sfx: whoosh@2.4s, whoosh@4.1s, pop@5.7s, pop@8.2s, whoosh@10.433s, whoosh@12.433s, pop@14.433s, whoosh@16.567s, pop@18.3s, whoosh@20.9s, pop@22.6s"
+    },
+    {
+      "level": "PASS",
+      "check": "final loudness about -14 LUFS",
+      "detail": "-14.29 LUFS integrated, true peak -1.94 dBTP"
+    },
+    {
+      "level": "PASS",
+      "check": "true peak below -1 dBTP",
+      "detail": "-1.94 dBTP"
+    }
+  ],
+  "file": [
+    {
+      "level": "PASS",
+      "check": "1080x1920, 30 fps, H.264 yuv420p + AAC",
+      "detail": "1080x1920, 30.000 fps, h264 yuv420p, audio aac 48000 Hz 2ch, 23.13 s"
+    }
+  ]
+}

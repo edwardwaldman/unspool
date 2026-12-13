@@ -12,6 +12,7 @@ import { Journey } from "../lib/studio/journey";
 import { TouchJourney } from "../lib/studio/touch";
 import { XSecWorld, HandScene } from "../lib/studio/touchx";
 import { ServerJourney } from "../lib/studio/server";
+import { LessonAd } from "../lib/studio/lesson";
 import { useCurrentFrame } from "remotion";
 
 // Studio: extremely realistic animated products on pure black (rules/visuals.md "Real products and real logos", owner
@@ -42,6 +43,8 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const P = shot.props || {};
   const V = viewAt(shot, beats, f, style);
   const q = params(shot, beats, f);
+  // the product ad notes-to-lesson-in-minutes (lib/studio/lesson.tsx): its own full-frame stage on the reel clock, no top/bottom bands
+  if (P.setup === "lesson") return <LessonAd T={abs / 30} />;
   const t = f;
   // 3D setups: the in-shot camera (cam:x,y,z beats) is the focus point on the plane and the zoom; tilt rx and orbit rz
   // come from params (set:rx / set:rz beats) plus a slow continuous orbit (props.spin degrees per frame) and push-in.

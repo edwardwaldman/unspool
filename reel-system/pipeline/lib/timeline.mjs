@@ -42,7 +42,9 @@ export function resolveShots(file, words, fps = FPS) {
   if (Array.isArray(file.mascot)) file.mascot.forEach((c, k) => fix(c, `mascot cue ${k} (${c.pose})`));
   if (file.shots.length) { file.shots[0].frame = 0; }
   file.fps = fps;
-  file.duration_frames = durationFrames(words, fps);
+  // "hold_to_s" (optional): a product ad matched to a reference's length holds its end card to that time (owner request
+  // for notes-to-lesson-in-minutes: same total length as the reference); otherwise last word + 0.2 s
+  file.duration_frames = Math.max(durationFrames(words, fps), file.hold_to_s ? Math.round(file.hold_to_s * fps) : 0);
   return { shots: file, problems };
 }
 
