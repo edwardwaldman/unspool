@@ -87,7 +87,7 @@ async function commons(q) {
   const u = new URL("https://commons.wikimedia.org/w/api.php");
   u.search = new URLSearchParams({
     action: "query", format: "json", generator: "search", gsrsearch: `${q} filetype:bitmap|drawing`, gsrnamespace: "6", gsrlimit: "15",
-    prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "800",
+    prop: "imageinfo", iiprop: "url|size|extmetadata", iiurlwidth: "960", // a standard thumbnail width: odd widths are throttled harder
   });
   const j = await getJson(u, { tries: 4 });
   const strip = (s) => String(s || "").replace(/<[^>]+>/g, "").trim();
@@ -128,21 +128,21 @@ function sameImage(a, b) {
 }
 
 // Image downloads. upload.wikimedia.org throttles bursts hard (HTTP 429), so Commons files are fetched one at a time,
-// 2.5 s apart, a 429 is retried once after its Retry-After (at most 60 s), and after three 429s in a row the run stops
-// asking Commons for files (the candidates from Openverse are still tried).
+// 5 s apart, a 429 is retried up to three times after its Retry-After (15-60 s), and after eight 429s in a row the run
+// stops asking Commons for files (the candidates from Openverse are still tried).
 let lastUpload = 0, upload429 = 0;
 async function download(r) {
   if (r.source === "wikimedia") {
-    if (upload429 >= 3) throw new Error("skipped: upload.wikimedia.org kept answering 429 in this run");
+    if (upload429 >= 8) throw new Error("skipped: upload.wikimedia.org kept answering 429 in this run");
     const gap = Date.now() - lastUpload;
-    if (gap < 2500) await sleep(2500 - gap);
+    if (gap < 5000) await sleep(5000 - gap);
   }
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 4; i++) {
     if (r.source === "wikimedia") lastUpload = Date.now();
     const res = await fetch(r.file, { headers: { "User-Agent": UA } });
     if (res.ok) { if (r.source === "wikimedia") upload429 = 0; return res; }
-    if (res.status === 429 && i === 0) {
-      const wait = Math.min(Number(res.headers.get("retry-after")) * 1000 || 15000, 60000);
+    if (res.status === 429 && i < 3) {
+      const wait = Math.min(Math.max(Number(res.headers.get("retry-after")) * 1000 || 15000, 15000), 60000);
       console.log(`  ${new URL(r.file).host}: HTTP 429 on a download, waiting ${Math.round(wait / 1000)} s`);
       await sleep(wait);
       continue;
