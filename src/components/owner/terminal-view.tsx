@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Account, Arrival, Data, DeviceCounts, Doc, VideoRow, Visit } from "./owner-panel";
+import { pct, sec, useSpeed } from "./speed-data";
 
 // The owner panel as one screen on a desktop: every section packed into a terminal-style grid, no page scroll, a live
 // clock, and a refresh every minute. Opened from the panel's "Terminal" button; Esc or "exit" goes back.
@@ -72,6 +73,9 @@ function Bars({ rows }: { rows: [string, number][] }) {
   );
 }
 
+/** Green at or under the goal, yellow up to 1.5x, red past it. */
+const speedTone = (ms: number | null, target: number) => (ms === null ? "text-[#3d8a52]" : ms <= target ? "text-[#5fd27a]" : ms <= target * 1.5 ? "text-[#e9ff70]" : "text-[#ff7a6a]");
+
 type Range = 1 | 7 | 30;
 const RANGES: Range[] = [1, 7, 30];
 
@@ -95,6 +99,8 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
     }
   };
   const [refreshedAt, setRefreshedAt] = useState(() => Date.now());
+  // Reel 1's speed for the same window, refetched with the rest every minute.
+  const { s: speed } = useSpeed(range, refreshedAt);
   useEffect(() => {
     const tick = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(tick);
@@ -201,7 +207,7 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
         </button>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-4 grid-rows-3 gap-2">
+      <div className="grid min-h-0 flex-1 grid-cols-4 grid-rows-4 gap-2">
         <Box title="Status">
           <Kv k="accounts" v={data.stats.accounts} />
           <Kv k="paying" v={data.stats.paying} tone="text-[#e9ff70]" />
@@ -338,6 +344,80 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
             </div>
           ))}
           <Kv k="open access" v={data.openAccess ? "ON" : "off"} tone={data.openAccess ? "text-[#e9ff70]" : "text-[#6fae80]"} />
+        </Box>
+
+        {/* Reel 1 speed (upload to playable), real uploads, outliers over 3 min left out */}
+        <Box title={`Reel speed ${label}`} right={speed ? `goal ${sec(speed.target)}` : "loading"}>
+          {speed && (
+            <>
+              <Kv k="average" v={sec(speed.now.mean)} tone={speedTone(speed.now.mean, speed.target)} />
+              <Kv k="median" v={sec(speed.now.median)} tone={speedTone(speed.now.median, speed.target)} />
+              <Kv k="p90" v={sec(speed.now.p90)} />
+              <Kv k="fastest / slowest" v={`${sec(speed.now.fastest)} / ${sec(speed.now.slowest)}`} />
+              <Kv k="hit goal" v={pct(speed.now.underTarget)} tone="text-[#e9ff70]" />
+              <Kv
+                k={`vs ${label} before`}
+                v={speed.now.mean !== null && speed.before.mean !== null ? `${speed.now.mean <= speed.before.mean ? "▼" : "▲"} ${sec(Math.abs(speed.now.mean - speed.before.mean))}` : "–"}
+                tone={speed.now.mean !== null && speed.before.mean !== null && speed.now.mean <= speed.before.mean ? "text-[#5fd27a]" : "text-[#ff7a6a]"}
+              />
+              <Kv k="uploads · timed" v={`${speed.uploads} · ${speed.now.count}`} />
+              <Kv k="failed · no reel" v={`${speed.failed} · ${speed.noReel}`} tone={speed.failed ? "text-[#ff7a6a]" : ""} />
+              <Kv k="outliers (>3m, left out)" v={speed.outliers.length} />
+              <div className="mt-1 text-[10px] text-[#3d8a52]">avg by {range === 1 ? "hour" : "day"}</div>
+              <Spark values={speed.series.map((d) => (d.mean ?? 0) / 1000)} color="#e9ff70" h={26} />
+            </>
+          )}
+        </Box>
+
+        <Box title={`Speed by kind ${label}`} right="avg · med · p90 · ≤goal">
+          {speed?.kinds.map((k) => (
+            <div key={k.kind} className="flex gap-2 whitespace-nowrap">
+              <span className="w-[78px] truncate text-[#6fae80]">{k.kind}</span>
+              <span className="w-[26px] text-right text-[#3d8a52]">{k.count}</span>
+              <span className={`w-[48px] text-right ${speedTone(k.mean, speed.target)}`}>{sec(k.mean)}</span>
+              <span className="w-[48px] text-right text-[#c8ffd4]">{sec(k.median)}</span>
+              <span className="w-[48px] text-right text-[#9effb0]">{sec(k.p90)}</span>
+              <span className="w-[34px] text-right text-[#e9ff70]">{pct(k.underTarget)}</span>
+              {k.failed > 0 && <span className="text-[#ff7a6a]">{k.failed}✗</span>}
+            </div>
+          ))}
+          {speed && !speed.kinds.length && <div className="text-[#3d8a52]">no uploads in this window</div>}
+          {speed?.paths.map((p) => (
+            <Kv key={p.path} k={p.path.replace(" (reel 1 written straight away)", "")} v={`${sec(p.mean)} avg · ${p.count}`} />
+          ))}
+        </Box>
+
+        <Box title={`Where reel 1's time goes ${label}`} right="avg per step">
+          {speed?.steps.map((st) => {
+            const max = Math.max(1, ...speed.steps.map((x) => x.mean ?? 0));
+            const w = Math.round(((st.mean ?? 0) / max) * 14);
+            return (
+              <div key={st.name} className="flex gap-1.5 whitespace-nowrap">
+                <span className="w-[104px] truncate text-[#6fae80]">{st.name}</span>
+                <span className="text-[#e9ff70]">{"█".repeat(w)}</span>
+                <span className="text-[#1f4a2b]">{"░".repeat(14 - w)}</span>
+                <span className="text-[#c8ffd4]">{pad(sec(st.mean), 6)}</span>
+                <span className="text-[#3d8a52]">×{st.count}</span>
+              </div>
+            );
+          })}
+          {speed?.last && (
+            <div className="mt-1 text-[#6fae80]">
+              last: {speed.last.kind} {speed.last.ms !== null ? sec(speed.last.ms) : speed.last.state} · {mdhm(speed.last.at)}
+            </div>
+          )}
+        </Box>
+
+        <Box title={`Uploads timed ${label}`} right={speed ? `${speed.recent.length} newest` : ""}>
+          {speed?.recent.slice(0, 14).map((u, i) => (
+            <div key={u.at + i} className="flex gap-2 whitespace-nowrap">
+              <span className="text-[#3d8a52]">{mdhm(u.at)}</span>
+              <span className="w-[78px] truncate text-[#6fae80]">{u.kind}</span>
+              <span className="w-[14px] text-[#7ad7ff]">{u.quick ? "q" : ""}</span>
+              <span className={`w-[56px] text-right ${u.outlier ? "text-[#3d8a52] line-through" : u.ms !== null ? speedTone(u.ms, speed.target) : u.state === "failed" ? "text-[#ff7a6a]" : "text-[#3d8a52]"}`}>{u.ms !== null ? sec(u.ms) : u.state}</span>
+              <span className="truncate text-[#3d8a52]">{u.steps.map((x) => `${x.name.split(" ")[0].toLowerCase()} ${(x.ms / 1000).toFixed(1)}`).join(" · ")}</span>
+            </div>
+          ))}
         </Box>
       </div>
     </div>

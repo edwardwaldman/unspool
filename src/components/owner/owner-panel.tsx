@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { TerminalView } from "./terminal-view";
+import { pct as speedPct, sec, useSpeed, type SpeedRange } from "./speed-data";
 import type { PaywallHit } from "@/lib/visits";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -2029,45 +2030,39 @@ type AiService = { id: string; name: string; role: string; state: "ok" | "bad_ke
 type AiStatus = { services: AiService[]; failed24h: number; rejected24h?: number; lastFailure: { at: string; reason: string; message: string } | null; checkedAt: string };
 
 /** The AI services that make reels: does each key work, what's left (where the provider reports it), and direct links to top up. */
-type SpeedSummary = { count: number; mean: number | null; median: number | null; underTarget: number | null };
-type SpeedUpload = { at: string; kind: string; pages: number | null; ms: number | null; state: "playable" | "failed" | "making" | "no reel"; quick: boolean; steps: { name: string; ms: number }[] };
-type Speed = { target: number; last: SpeedUpload | null; recent: SpeedUpload[]; days: (SpeedSummary & { day: string })[]; kinds: (SpeedSummary & { kind: string })[]; now: SpeedSummary; before: SpeedSummary };
-
 /**
- * Owner's call (Dec 13): how fast reel 1 is ready on real uploads, against the 7 s goal: the last upload with its
- * steps, last 24 h against the 24 h before (getting faster?), each day this week, each kind of upload, and the recent
- * ones. Read from the pipeline's own timings (api/owner/speed).
+ * Owner's call (Dec 13): how fast reel 1 is ready on real uploads, against the 7 s goal, over 1, 7 or 30 days: the
+ * window against the one before (getting faster?), a chart by hour or day, each kind of upload, where the time goes,
+ * the quick path against plan-first, and every upload. Uploads over 3 minutes (a late start, a stuck job) are listed
+ * apart and left out of the averages. Read from the pipeline's own timings (api/owner/speed).
  */
 function SpeedCard() {
-  const [s, setS] = useState<Speed | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const load = useCallback(async () => {
-    setLoading(true);
-    const res = await fetch("/api/owner/speed", { cache: "no-store" }).catch(() => null);
-    const body = res ? await res.json().catch(() => ({})) : {};
-    setLoading(false);
-    if (!res || !res.ok) return setErr(body.error ?? "Couldn't read reel speed");
-    setErr(null);
-    setS(body);
-  }, []);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void load();
-  }, [load]);
-  const sec = (ms: number | null) => (ms === null ? "–" : `${(ms / 1000).toFixed(1)}s`);
-  const pct = (x: number | null) => (x === null ? "–" : `${Math.round(x * 100)}%`);
+  const [range, setRange] = useState<SpeedRange>(1);
+  const { s, err, loading, load } = useSpeed(range);
+  const [showAll, setShowAll] = useState(false);
   const tone = (ms: number | null, target: number) => (ms === null ? "text-muted" : ms <= target ? "text-sage" : ms <= target * 1.5 ? "text-thread" : "text-coral");
-  const when = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  const when = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", month: range === 30 ? "short" : undefined, day: range === 30 ? "numeric" : undefined, hour: "numeric", minute: "2-digit" });
+  const win = range === 1 ? "24h" : `${range} days`;
   const trend = s && s.now.mean !== null && s.before.mean !== null ? s.now.mean - s.before.mean : null;
-  const maxDay = s ? Math.max(s.target, ...s.days.map((d) => d.mean ?? 0)) : 1;
+  const maxBar = s ? Math.max(s.target * 1.3, ...s.series.map((d) => d.mean ?? 0)) : 1;
+  const maxStep = s ? Math.max(1, ...s.steps.map((x) => x.mean ?? 0)) : 1;
+  const list = s ? (showAll ? s.recent : s.recent.slice(0, 12)) : [];
   return (
     <section className={card} data-testid="speed-card">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="label">Reel speed (upload to reel 1 playing)</div>
-        <button type="button" onClick={() => void load()} disabled={loading} className="text-[13px] text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50">
-          {loading ? "Loading…" : "Refresh"}
-        </button>
+        <div className="flex items-center gap-2">
+          <div className="flex overflow-hidden rounded-full border border-line text-[12.5px]" role="tablist" aria-label="Time window">
+            {([1, 7, 30] as SpeedRange[]).map((r) => (
+              <button key={r} type="button" role="tab" aria-selected={range === r} onClick={() => setRange(r)} className={`px-3 py-1 ${range === r ? "bg-thread font-semibold text-paper" : "text-muted hover:text-ink"}`}>
+                {r === 1 ? "1D" : `${r}D`}
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={() => void load()} disabled={loading} className="text-[13px] text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50">
+            {loading ? "Loading…" : "Refresh"}
+          </button>
+        </div>
       </div>
       {err && <p className="mt-3 text-[13.5px] text-coral">{err}</p>}
       {!s && !err && <p className="mt-3 text-[13.5px] text-muted">Reading the timings…</p>}
@@ -2075,21 +2070,25 @@ function SpeedCard() {
         <>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="border border-line p-3">
-              <div className="text-[12.5px] text-muted">Average, last 24h</div>
+              <div className="text-[12.5px] text-muted">Average, {win}</div>
               <div className={`mt-1 font-mono text-[22px] ${tone(s.now.mean, s.target)}`}>{sec(s.now.mean)}</div>
               <div className="text-[12px] text-muted">
-                {trend === null ? "no day before to compare" : trend < 0 ? `▼ ${sec(-trend)} faster than the day before` : trend > 0 ? `▲ ${sec(trend)} slower than the day before` : "same as the day before"}
+                {trend === null ? "nothing before to compare" : trend < 0 ? `▼ ${sec(-trend)} faster than the ${win} before` : trend > 0 ? `▲ ${sec(trend)} slower than the ${win} before` : `same as the ${win} before`}
               </div>
             </div>
             <div className="border border-line p-3">
-              <div className="text-[12.5px] text-muted">Median, last 24h</div>
+              <div className="text-[12.5px] text-muted">Median · slowest 10%</div>
               <div className={`mt-1 font-mono text-[22px] ${tone(s.now.median, s.target)}`}>{sec(s.now.median)}</div>
-              <div className="text-[12px] text-muted">{s.now.count} upload{s.now.count === 1 ? "" : "s"}</div>
+              <div className="text-[12px] text-muted">
+                p90 {sec(s.now.p90)} · {s.now.count} timed
+              </div>
             </div>
             <div className="border border-line p-3">
-              <div className="text-[12.5px] text-muted">Goal</div>
-              <div className="mt-1 font-mono text-[22px]">{sec(s.target)}</div>
-              <div className="text-[12px] text-muted">{pct(s.now.underTarget)} hit it today</div>
+              <div className="text-[12.5px] text-muted">Goal {sec(s.target)}</div>
+              <div className={`mt-1 font-mono text-[22px] ${s.now.underTarget !== null && s.now.underTarget >= 0.5 ? "text-sage" : "text-thread"}`}>{speedPct(s.now.underTarget)}</div>
+              <div className="text-[12px] text-muted">
+                hit it · fastest {sec(s.now.fastest)} · slowest {sec(s.now.slowest)}
+              </div>
             </div>
             <div className="border border-line p-3">
               <div className="text-[12.5px] text-muted">Last upload</div>
@@ -2097,18 +2096,77 @@ function SpeedCard() {
               <div className="text-[12px] text-muted">{s.last ? `${s.last.kind}, ${when(s.last.at)}` : "none yet"}</div>
             </div>
           </div>
+          <p className="mt-2 text-[12px] text-muted" data-testid="speed-counts">
+            {s.uploads} upload{s.uploads === 1 ? "" : "s"} in the last {win}: {s.now.count} timed
+            {s.failed ? `, ${s.failed} failed` : ""}
+            {s.noReel ? `, ${s.noReel} with no reel` : ""}
+            {s.outliers.length ? `, ${s.outliers.length} left out as outliers (over ${Math.round(s.outlierMs / 60000)} min: ${s.outliers.map((o) => `${o.kind} ${sec(o.ms)}`).join(", ")})` : ""}.
+          </p>
 
           {s.last && s.last.steps.length > 0 && (
             <div className="mt-4" data-testid="speed-last-steps">
-              <div className="text-[12.5px] text-muted">
-                Last upload, step by step{s.last.quick ? " (quick path: reel 1 written straight away)" : ""}
-              </div>
+              <div className="text-[12.5px] text-muted">Last upload, step by step{s.last.quick ? " (quick path: reel 1 written straight away)" : ""}</div>
               <ul className="mt-1.5 space-y-1 text-[13px]">
                 {s.last.steps.map((st, i) => (
                   <li key={st.name + i} className="flex items-center gap-2">
-                    <span className="w-[110px] shrink-0 text-muted">{st.name}</span>
-                    <span className="h-2 rounded-full bg-thread" style={{ width: `${Math.max(2, Math.min(100, (st.ms / Math.max(s.last!.ms ?? 1, ...s.last!.steps.map((x) => x.ms))) * 100))}%` }} aria-hidden />
+                    <span className="w-[120px] shrink-0 text-muted">{st.name}</span>
+                    <span className="h-2 rounded-full bg-thread" style={{ width: `${Math.max(2, Math.min(70, (st.ms / Math.max(1, ...s.last!.steps.map((x) => x.ms))) * 70))}%` }} aria-hidden />
                     <span className="shrink-0 font-mono">{sec(st.ms)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="mt-4">
+            <div className="text-[12.5px] text-muted">
+              Average {range === 1 ? "each hour" : "each day"} (dashed line = {sec(s.target)} goal)
+            </div>
+            <div className="relative mt-2 h-[120px]">
+              <div className="absolute inset-x-0 border-t border-dashed border-sage/70" style={{ bottom: `${(s.target / maxBar) * 100}%` }} aria-hidden />
+              <div className="absolute inset-0 flex items-end gap-[2px]">
+                {s.series.map((d) => (
+                  <div key={d.start} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end" title={`${new Date(d.start).toLocaleString()} · ${d.count} uploads · avg ${sec(d.mean)} · median ${sec(d.median)}`}>
+                    {range === 7 && <span className="font-mono text-[10px] text-muted">{d.mean === null ? "" : sec(d.mean)}</span>}
+                    <div className={`w-full rounded-t-[3px] ${d.mean === null ? "" : d.mean <= s.target ? "bg-sage" : "bg-thread"}`} style={{ height: d.mean === null ? 0 : `${Math.min(100, (d.mean / maxBar) * 100)}%` }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-1 flex justify-between text-[10.5px] text-muted">
+              <span>{s.series[0] ? (range === 1 ? new Date(s.series[0].start).toLocaleTimeString(undefined, { hour: "numeric" }) : new Date(s.series[0].start).toLocaleDateString(undefined, { month: "short", day: "numeric" })) : ""}</span>
+              <span>now</span>
+            </div>
+          </div>
+
+          {s.kinds.length > 0 && (
+            <div className="mt-4">
+              <div className="text-[12.5px] text-muted">By kind of upload ({win})</div>
+              <ul className="mt-1.5 divide-y divide-line border-t border-line text-[13px]">
+                {s.kinds.map((k) => (
+                  <li key={k.kind} className="flex flex-wrap items-baseline justify-between gap-x-3 py-1.5">
+                    <span>
+                      {k.kind} <span className="text-muted">({k.count}{k.failed ? `, ${k.failed} failed` : ""})</span>
+                    </span>
+                    <span className="font-mono text-[12.5px]">
+                      <span className={tone(k.mean, s.target)}>avg {sec(k.mean)}</span> <span className="text-muted">· med {sec(k.median)} · p90 {sec(k.p90)} · {speedPct(k.underTarget)} ≤ goal</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {s.steps.length > 0 && (
+            <div className="mt-4">
+              <div className="text-[12.5px] text-muted">Where the time goes ({win}, average per step)</div>
+              <ul className="mt-1.5 space-y-1 text-[13px]">
+                {s.steps.map((st) => (
+                  <li key={st.name} className="flex items-center gap-2">
+                    <span className="w-[120px] shrink-0 text-muted">{st.name}</span>
+                    <span className="h-2 rounded-full bg-thread" style={{ width: `${Math.max(2, ((st.mean ?? 0) / maxStep) * 60)}%` }} aria-hidden />
+                    <span className="shrink-0 font-mono">{sec(st.mean)}</span>
+                    <span className="shrink-0 text-[11.5px] text-muted">×{st.count}</span>
                   </li>
                 ))}
               </ul>
@@ -2116,31 +2174,17 @@ function SpeedCard() {
             </div>
           )}
 
-          <div className="mt-4">
-            <div className="text-[12.5px] text-muted">Average each day (line = {sec(s.target)} goal)</div>
-            <div className="relative mt-2 flex h-[110px] items-end gap-2">
-              <div className="absolute inset-x-0 border-t border-dashed border-sage/70" style={{ bottom: `${(s.target / maxDay) * 100}%` }} aria-hidden />
-              {s.days.map((d) => (
-                <div key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                  <span className="font-mono text-[10.5px] text-muted">{d.mean === null ? "" : sec(d.mean)}</span>
-                  <div className={`w-full rounded-t-[4px] ${d.mean === null ? "" : d.mean <= s.target ? "bg-sage" : "bg-thread"}`} style={{ height: d.mean === null ? 0 : `${(d.mean / maxDay) * 80}%` }} />
-                  <span className="text-[10.5px] text-muted">{new Date(`${d.day}T12:00:00Z`).toLocaleDateString(undefined, { weekday: "short" })}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {s.kinds.length > 0 && (
+          {s.paths.length > 0 && (
             <div className="mt-4">
-              <div className="text-[12.5px] text-muted">By kind of upload (last 3 days)</div>
+              <div className="text-[12.5px] text-muted">By path</div>
               <ul className="mt-1.5 divide-y divide-line border-t border-line text-[13px]">
-                {s.kinds.map((k) => (
-                  <li key={k.kind} className="flex items-baseline justify-between gap-3 py-1.5">
+                {s.paths.map((p) => (
+                  <li key={p.path} className="flex flex-wrap items-baseline justify-between gap-x-3 py-1.5">
                     <span>
-                      {k.kind} <span className="text-muted">({k.count})</span>
+                      {p.path} <span className="text-muted">({p.count})</span>
                     </span>
-                    <span className="font-mono">
-                      <span className={tone(k.mean, s.target)}>avg {sec(k.mean)}</span> <span className="text-muted">· median {sec(k.median)} · {pct(k.underTarget)} ≤ goal</span>
+                    <span className="font-mono text-[12.5px]">
+                      <span className={tone(p.mean, s.target)}>avg {sec(p.mean)}</span> <span className="text-muted">· med {sec(p.median)}</span>
                     </span>
                   </li>
                 ))}
@@ -2150,18 +2194,24 @@ function SpeedCard() {
 
           {s.recent.length > 0 && (
             <div className="mt-4">
-              <div className="text-[12.5px] text-muted">Recent uploads</div>
+              <div className="text-[12.5px] text-muted">Uploads ({win})</div>
               <ul className="mt-1.5 divide-y divide-line border-t border-line text-[13px]">
-                {s.recent.map((u, i) => (
+                {list.map((u, i) => (
                   <li key={u.at + i} className="flex items-baseline justify-between gap-3 py-1.5">
                     <span className="min-w-0 truncate">
                       {u.kind}
-                      {u.pages && u.pages > 1 ? `, ${u.pages} pages` : ""} <span className="text-muted">{when(u.at)}</span>
+                      {u.pages && u.pages > 1 ? `, ${u.pages} pages` : ""}
+                      {u.quick ? " · quick" : ""} <span className="text-muted">{when(u.at)}</span>
                     </span>
-                    <span className={`shrink-0 font-mono ${u.ms !== null ? tone(u.ms, s.target) : u.state === "failed" ? "text-coral" : "text-muted"}`}>{u.ms !== null ? sec(u.ms) : u.state}</span>
+                    <span className={`shrink-0 font-mono ${u.outlier ? "text-muted line-through" : u.ms !== null ? tone(u.ms, s.target) : u.state === "failed" ? "text-coral" : "text-muted"}`}>{u.ms !== null ? sec(u.ms) : u.state}</span>
                   </li>
                 ))}
               </ul>
+              {s.recent.length > 12 && (
+                <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-1 text-[12.5px] text-muted underline underline-offset-4 hover:text-ink">
+                  {showAll ? "Show fewer" : `Show all ${s.recent.length}`}
+                </button>
+              )}
             </div>
           )}
         </>
