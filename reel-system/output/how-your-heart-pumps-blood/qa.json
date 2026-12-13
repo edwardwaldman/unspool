@@ -6,6 +6,13 @@
       "result": "PASS",
       "fails": [],
       "fixed": "first render"
+    },
+    {
+      "round": 2,
+      "at": "2026-12-13T01:20:03.602Z",
+      "result": "PASS",
+      "fails": [],
+      "fixed": "owner reference #3: heart redrawn as painted layered subject art (exterior + coronal section with 4 chambers, septum, 4 valves), walkthrough flows rerouted through the real chambers, heart scaled up to fill the middle, overlays fade before camera moves (no 5-6 L/min ghost)"
     }
   ],
   "stills": [
@@ -71,8 +78,8 @@
     },
     {
       "frame": 255,
-      "tag": "beat-s2.1-label1",
-      "file": "12_t8.50_beat-s2.1-label1.png"
+      "tag": "beat-s2.2-label1",
+      "file": "12_t8.50_beat-s2.2-label1.png"
     },
     {
       "frame": 296,
@@ -81,13 +88,13 @@
     },
     {
       "frame": 312,
-      "tag": "beat-s2.3-show0",
-      "file": "14_t10.40_beat-s2.3-show0.png"
+      "tag": "beat-s2.4-show0",
+      "file": "14_t10.40_beat-s2.4-show0.png"
     },
     {
       "frame": 343,
-      "tag": "beat-s2.4-show6",
-      "file": "15_t11.43_beat-s2.4-show6.png"
+      "tag": "beat-s2.5-show6",
+      "file": "15_t11.43_beat-s2.5-show6.png"
     },
     {
       "frame": 384,
@@ -96,48 +103,48 @@
     },
     {
       "frame": 408,
-      "tag": "beat-s2.9-label2",
-      "file": "17_t13.60_beat-s2.9-label2.png"
+      "tag": "beat-s2.10-label2",
+      "file": "17_t13.60_beat-s2.10-label2.png"
     },
     {
       "frame": 442,
-      "tag": "beat-s2.11-cam47082011",
-      "file": "18_t14.73_beat-s2.11-cam47082011.png"
+      "tag": "beat-s2.12-cam60096010",
+      "file": "18_t14.73_beat-s2.12-cam60096010.png"
     },
     {
       "frame": 451,
-      "tag": "beat-s2.15-show8",
-      "file": "19_t15.03_beat-s2.15-show8.png"
+      "tag": "beat-s2.16-show8",
+      "file": "19_t15.03_beat-s2.16-show8.png"
     },
     {
       "frame": 492,
-      "tag": "beat-s2.20-show10",
-      "file": "20_t16.40_beat-s2.20-show10.png"
+      "tag": "beat-s2.21-show10",
+      "file": "20_t16.40_beat-s2.21-show10.png"
     },
     {
       "frame": 516,
-      "tag": "beat-s2.21-cam62096012",
-      "file": "21_t17.20_beat-s2.21-cam62096012.png"
+      "tag": "beat-s2.22-cam60097010",
+      "file": "21_t17.20_beat-s2.22-cam60097010.png"
     },
     {
       "frame": 547,
-      "tag": "beat-s2.25-label3",
-      "file": "22_t18.23_beat-s2.25-label3.png"
+      "tag": "beat-s2.26-label3",
+      "file": "22_t18.23_beat-s2.26-label3.png"
     },
     {
       "frame": 577,
-      "tag": "beat-s2.27-show3",
-      "file": "23_t19.23_beat-s2.27-show3.png"
+      "tag": "beat-s2.28-show3",
+      "file": "23_t19.23_beat-s2.28-show3.png"
     },
     {
       "frame": 607,
-      "tag": "beat-s2.28-hide10",
-      "file": "24_t20.23_beat-s2.28-hide10.png"
+      "tag": "beat-s2.29-hide10",
+      "file": "24_t20.23_beat-s2.29-hide10.png"
     },
     {
       "frame": 617,
-      "tag": "beat-s2.29-show11",
-      "file": "25_t20.57_beat-s2.29-show11.png"
+      "tag": "beat-s2.30-show11",
+      "file": "25_t20.57_beat-s2.30-show11.png"
     },
     {
       "frame": 649,
@@ -146,23 +153,23 @@
     },
     {
       "frame": 677,
-      "tag": "beat-s2.34-label4",
-      "file": "27_t22.57_beat-s2.34-label4.png"
+      "tag": "beat-s2.35-label4",
+      "file": "27_t22.57_beat-s2.35-label4.png"
     },
     {
       "frame": 712,
-      "tag": "beat-s2.40-cam54094010",
-      "file": "28_t23.73_beat-s2.40-cam54094010.png"
+      "tag": "beat-s2.41-cam5901000095",
+      "file": "28_t23.73_beat-s2.41-cam5901000095.png"
     },
     {
       "frame": 720,
-      "tag": "beat-s2.42-show14",
-      "file": "29_t24.00_beat-s2.42-show14.png"
+      "tag": "beat-s2.43-show14",
+      "file": "29_t24.00_beat-s2.43-show14.png"
     },
     {
       "frame": 754,
-      "tag": "beat-s2.48-show16",
-      "file": "30_t25.13_beat-s2.48-show16.png"
+      "tag": "beat-s2.49-show16",
+      "file": "30_t25.13_beat-s2.49-show16.png"
     },
     {
       "frame": 790,
@@ -176,8 +183,8 @@
     },
     {
       "frame": 843,
-      "tag": "beat-s3.0-focus1",
-      "file": "33_t28.10_beat-s3.0-focus1.png"
+      "tag": "beat-s3.0-focus0",
+      "file": "33_t28.10_beat-s3.0-focus0.png"
     },
     {
       "frame": 879,
@@ -246,8 +253,8 @@
     },
     {
       "frame": 1179,
-      "tag": "beat-s5.0-focus4",
-      "file": "47_t39.30_beat-s5.0-focus4.png"
+      "tag": "beat-s5.0-focus3",
+      "file": "47_t39.30_beat-s5.0-focus3.png"
     },
     {
       "frame": 1200,
@@ -267,9 +274,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 141372,
+      "stage": 87998,
       "ig": 0,
-      "sd": 43
+      "sd": 40.8
     },
     "01_t0.17_shot-s1-exploded.png": {
       "level": "PASS",
@@ -277,9 +284,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 143154,
+      "stage": 93861,
       "ig": 0,
-      "sd": 42.3
+      "sd": 41.3
     },
     "02_t0.50_0.5s.png": {
       "level": "PASS",
@@ -287,9 +294,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 151346,
+      "stage": 100807,
       "ig": 0,
-      "sd": 43.5
+      "sd": 43.3
     },
     "03_t1.00_1.0s.png": {
       "level": "PASS",
@@ -297,9 +304,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 163747,
+      "stage": 105974,
       "ig": 0,
-      "sd": 45.3
+      "sd": 45.1
     },
     "04_t1.53_beat-s1.1-show0.png": {
       "level": "PASS",
@@ -307,9 +314,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 168052,
+      "stage": 107881,
       "ig": 0,
-      "sd": 46.1
+      "sd": 45.7
     },
     "05_t2.33_mascot-m1-count1.png": {
       "level": "PASS",
@@ -317,9 +324,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 170475,
+      "stage": 110138,
       "ig": 0,
-      "sd": 45.8
+      "sd": 45.4
     },
     "06_t3.13_beat-s1.2-index.png": {
       "level": "PASS",
@@ -327,9 +334,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 170568,
+      "stage": 109990,
       "ig": 0,
-      "sd": 46.7
+      "sd": 46.2
     },
     "07_t3.93_beat-s1.3-assemble.png": {
       "level": "PASS",
@@ -337,9 +344,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 152222,
+      "stage": 95959,
       "ig": 0,
-      "sd": 43.2
+      "sd": 42.2
     },
     "08_t4.43_mascot-m3-thumbsup.png": {
       "level": "PASS",
@@ -347,9 +354,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 149783,
+      "stage": 92404,
       "ig": 0,
-      "sd": 42.8
+      "sd": 41.2
     },
     "09_t5.30_beat-s1.9-show1.png": {
       "level": "PASS",
@@ -357,9 +364,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 167568,
+      "stage": 97916,
       "ig": 0,
-      "sd": 47.2
+      "sd": 44.1
     },
     "10_t6.83_mascot-m5-thumbsup.png": {
       "level": "PASS",
@@ -367,9 +374,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 166883,
+      "stage": 97203,
       "ig": 0,
-      "sd": 46.9
+      "sd": 43.8
     },
     "11_t7.53_shot-s2-exploded.png": {
       "level": "PASS",
@@ -377,19 +384,19 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 201136,
+      "stage": 32426,
       "ig": 0,
-      "sd": 49
+      "sd": 36.4
     },
-    "12_t8.50_beat-s2.1-label1.png": {
+    "12_t8.50_beat-s2.2-label1.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 42423,
+      "stage": 5580,
       "ig": 0,
-      "sd": 38.3
+      "sd": 28.8
     },
     "13_t9.87_mascot-m7-point.png": {
       "level": "PASS",
@@ -397,29 +404,29 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 41665,
+      "stage": 6611,
       "ig": 0,
-      "sd": 38.5
+      "sd": 29.8
     },
-    "14_t10.40_beat-s2.3-show0.png": {
+    "14_t10.40_beat-s2.4-show0.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 41208,
+      "stage": 8753,
       "ig": 0,
-      "sd": 38.3
+      "sd": 29.9
     },
-    "15_t11.43_beat-s2.4-show6.png": {
+    "15_t11.43_beat-s2.5-show6.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 14340,
+      "stage": 10424,
       "ig": 0,
-      "sd": 37.9
+      "sd": 30.6
     },
     "16_t12.80_mascot-m8-count2.png": {
       "level": "PASS",
@@ -427,99 +434,99 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 13786,
+      "stage": 10556,
       "ig": 0,
-      "sd": 37.1
+      "sd": 29.9
     },
-    "17_t13.60_beat-s2.9-label2.png": {
+    "17_t13.60_beat-s2.10-label2.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 55281,
+      "stage": 13101,
       "ig": 0,
-      "sd": 40
+      "sd": 31
     },
-    "18_t14.73_beat-s2.11-cam47082011.png": {
+    "18_t14.73_beat-s2.12-cam60096010.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 43188,
+      "stage": 8327,
       "ig": 0,
-      "sd": 37.1
+      "sd": 28.6
     },
-    "19_t15.03_beat-s2.15-show8.png": {
+    "19_t15.03_beat-s2.16-show8.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 15157,
+      "stage": 12413,
       "ig": 0,
-      "sd": 38
+      "sd": 32.4
     },
-    "20_t16.40_beat-s2.20-show10.png": {
+    "20_t16.40_beat-s2.21-show10.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 17797,
+      "stage": 14465,
       "ig": 0,
-      "sd": 37.5
+      "sd": 31.9
     },
-    "21_t17.20_beat-s2.21-cam62096012.png": {
+    "21_t17.20_beat-s2.22-cam60097010.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 16212,
+      "stage": 9443,
       "ig": 0,
-      "sd": 37.4
+      "sd": 29.8
     },
-    "22_t18.23_beat-s2.25-label3.png": {
+    "22_t18.23_beat-s2.26-label3.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 47624,
+      "stage": 11617,
       "ig": 0,
-      "sd": 39.6
+      "sd": 29.8
     },
-    "23_t19.23_beat-s2.27-show3.png": {
+    "23_t19.23_beat-s2.28-show3.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 53736,
+      "stage": 13540,
       "ig": 0,
-      "sd": 40.5
+      "sd": 30.9
     },
-    "24_t20.23_beat-s2.28-hide10.png": {
+    "24_t20.23_beat-s2.29-hide10.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 51126,
+      "stage": 12076,
       "ig": 0,
-      "sd": 41
+      "sd": 31.7
     },
-    "25_t20.57_beat-s2.29-show11.png": {
+    "25_t20.57_beat-s2.30-show11.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 24314,
+      "stage": 14459,
       "ig": 0,
-      "sd": 38.9
+      "sd": 30.9
     },
     "26_t21.63_mascot-m12-count4.png": {
       "level": "PASS",
@@ -527,49 +534,49 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 23674,
+      "stage": 14118,
       "ig": 0,
-      "sd": 38.9
+      "sd": 31.2
     },
-    "27_t22.57_beat-s2.34-label4.png": {
+    "27_t22.57_beat-s2.35-label4.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 102765,
+      "stage": 14265,
       "ig": 0,
-      "sd": 42.9
+      "sd": 31.7
     },
-    "28_t23.73_beat-s2.40-cam54094010.png": {
+    "28_t23.73_beat-s2.41-cam5901000095.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 70163,
+      "stage": 12745,
       "ig": 0,
-      "sd": 38.4
+      "sd": 29.3
     },
-    "29_t24.00_beat-s2.42-show14.png": {
+    "29_t24.00_beat-s2.43-show14.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 19028,
+      "stage": 14372,
       "ig": 0,
-      "sd": 36.4
+      "sd": 31.2
     },
-    "30_t25.13_beat-s2.48-show16.png": {
+    "30_t25.13_beat-s2.49-show16.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 147081,
+      "stage": 39779,
       "ig": 0,
-      "sd": 44.8
+      "sd": 35.1
     },
     "31_t26.33_mascot-m14-point.png": {
       "level": "PASS",
@@ -577,9 +584,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 144968,
+      "stage": 40470,
       "ig": 0,
-      "sd": 47.8
+      "sd": 39.2
     },
     "32_t27.53_shot-s3-exploded.png": {
       "level": "PASS",
@@ -587,19 +594,19 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 115226,
+      "stage": 70103,
       "ig": 0,
-      "sd": 40.6
+      "sd": 37.3
     },
-    "33_t28.10_beat-s3.0-focus1.png": {
+    "33_t28.10_beat-s3.0-focus0.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 23038,
+      "stage": 27608,
       "ig": 0,
-      "sd": 33.9
+      "sd": 33.2
     },
     "34_t29.30_beat-s3.1-show0.png": {
       "level": "PASS",
@@ -607,9 +614,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 23411,
+      "stage": 28579,
       "ig": 0,
-      "sd": 34.7
+      "sd": 34.4
     },
     "35_t30.03_mascot-m16-stop.png": {
       "level": "PASS",
@@ -617,9 +624,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 23374,
+      "stage": 28631,
       "ig": 0,
-      "sd": 34.4
+      "sd": 33.9
     },
     "36_t31.03_beat-s3.2-show1.png": {
       "level": "PASS",
@@ -627,9 +634,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 31724,
+      "stage": 37331,
       "ig": 0,
-      "sd": 35.6
+      "sd": 35.3
     },
     "37_t31.80_mascot-m17-point.png": {
       "level": "PASS",
@@ -637,9 +644,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 29411,
+      "stage": 35151,
       "ig": 0,
-      "sd": 36.3
+      "sd": 35.9
     },
     "38_t32.23_beat-s3.3-show2.png": {
       "level": "PASS",
@@ -647,9 +654,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 132576,
+      "stage": 81298,
       "ig": 0,
-      "sd": 43.7
+      "sd": 40.4
     },
     "39_t33.60_beat-s3.5-hide0.png": {
       "level": "PASS",
@@ -657,9 +664,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 122715,
+      "stage": 71013,
       "ig": 0,
-      "sd": 41.8
+      "sd": 38.2
     },
     "40_t34.10_beat-s3.9-show5.png": {
       "level": "PASS",
@@ -667,9 +674,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 125656,
+      "stage": 73075,
       "ig": 0,
-      "sd": 41.6
+      "sd": 38
     },
     "41_t34.57_beat-s3.10-show4.png": {
       "level": "PASS",
@@ -677,9 +684,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 131691,
+      "stage": 81481,
       "ig": 0,
-      "sd": 43.3
+      "sd": 39.9
     },
     "42_t35.33_shot-s4-cta.png": {
       "level": "PASS",
@@ -687,7 +694,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 1946,
+      "stage": 1916,
       "ig": 0,
       "sd": 27.5
     },
@@ -697,7 +704,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 5756,
+      "stage": 5765,
       "ig": 0,
       "sd": 30.4
     },
@@ -707,7 +714,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 20656,
+      "stage": 20642,
       "ig": 0,
       "sd": 34.3
     },
@@ -717,7 +724,7 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 23497,
+      "stage": 23532,
       "ig": 0,
       "sd": 34.9
     },
@@ -727,19 +734,19 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 142740,
+      "stage": 91387,
       "ig": 0,
-      "sd": 42.8
+      "sd": 39.6
     },
-    "47_t39.30_beat-s5.0-focus4.png": {
+    "47_t39.30_beat-s5.0-focus3.png": {
       "level": "PASS",
       "issues": [],
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 58874,
+      "stage": 6557,
       "ig": 0,
-      "sd": 37.6
+      "sd": 31.7
     },
     "48_t40.00_beat-s5.1-unfocus.png": {
       "level": "PASS",
@@ -747,9 +754,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 152662,
+      "stage": 94068,
       "ig": 0,
-      "sd": 44.9
+      "sd": 41.5
     },
     "49_t40.90_last.png": {
       "level": "PASS",
@@ -757,9 +764,9 @@
       "top": 0,
       "bottom": 0,
       "edge": 0,
-      "stage": 153369,
+      "stage": 94835,
       "ig": 0,
-      "sd": 45.8
+      "sd": 42.3
     }
   },
   "timing": [
