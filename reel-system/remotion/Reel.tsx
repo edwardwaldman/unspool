@@ -211,7 +211,7 @@ export const Reel: React.FC<ReelProps> = ({ shots, words, style }) => {
           <Mascot style={style} track={track} words={words} />
         </AbsoluteFill>
       )}
-      <Captions words={words} style={style} icons={shots.caption_icons} keys={(shots as any).caption_keys} hook={(shots as any).hook_payload_index} />
+      <Captions words={words} style={style} icons={shots.caption_icons} keys={(shots as any).caption_keys} hook={(shots as any).hook_payload_index} colours={(shots as any).caption_colors} />
     </AbsoluteFill>
   );
 };

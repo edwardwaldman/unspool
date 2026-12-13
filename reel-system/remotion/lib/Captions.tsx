@@ -39,12 +39,15 @@ export function keySet(words: Word[], keys?: number[], icons: Record<string, str
   return s;
 }
 
-const SelectionBox: React.FC<{ p: number; style: any }> = ({ p, style }) => {
-  const cs = style.captions, accent = style.colors.accent, hs = cs.handleSize;
+// colour (optional): a per-word colour (shots.json caption_colors, word index -> hex) so the box matches the part that
+// lights up on that word (processor purple, graphics green, RAM amber, shared memory lime); default the style accent.
+const SelectionBox: React.FC<{ p: number; style: any; colour?: string }> = ({ p, style, colour }) => {
+  const cs = style.captions, accent = colour || style.colors.accent, hs = cs.handleSize;
+  const soft = colour ? colour + "33" : style.colors.accentSoft;
   return (
     <span style={{
       position: "absolute", inset: 0, border: `${cs.boxStroke}px solid ${accent}`, borderRadius: 3,
-      background: style.colors.accentSoft, opacity: p, transform: `scale(${1.08 - 0.08 * p})`, boxShadow: `0 0 24px ${style.colors.accentSoft}`,
+      background: soft, opacity: p, transform: `scale(${1.08 - 0.08 * p})`, boxShadow: `0 0 24px ${soft}`,
     }}>
       {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y], j) => (
         <span key={j} style={{
@@ -62,12 +65,12 @@ const SelectionBox: React.FC<{ p: number; style: any }> = ({ p, style }) => {
 // line never reflows); spoken words turn dim grey and lighter; the current word is bright white bold; key words keep the
 // blue selection box from their first frame to the end of the group.
 // mode "box": the older look, all words of the group visible, the box follows every word.
-export const Captions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string>; keys?: number[]; hook?: number }> = ({
-  words, style, icons = {}, keys, hook,
+export const Captions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string>; keys?: number[]; hook?: number; colours?: Record<string, string> }> = ({
+  words, style, icons = {}, keys, hook, colours,
 }) => {
   const cs = style.captions;
   if (cs.mode === "quiet") return <QuietCaptions words={words} style={style} />;
-  return <BuildCaptions words={words} style={style} icons={icons} keys={keys} hook={hook} />;
+  return <BuildCaptions words={words} style={style} icons={icons} keys={keys} hook={hook} colours={colours} />;
 };
 
 // mode "quiet" (owner reference #4): short sentence chunks (up to captions.quiet.maxWords words, broken at punctuation),
@@ -118,8 +121,8 @@ const QuietCaptions: React.FC<{ words: Word[]; style: any }> = ({ words, style }
   );
 };
 
-const BuildCaptions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string>; keys?: number[]; hook?: number }> = ({
-  words, style, icons = {}, keys, hook,
+const BuildCaptions: React.FC<{ words: Word[]; style: any; icons?: Record<string, string>; keys?: number[]; hook?: number; colours?: Record<string, string> }> = ({
+  words, style, icons = {}, keys, hook, colours = {},
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -178,7 +181,7 @@ const BuildCaptions: React.FC<{ words: Word[]; style: any; icons?: Record<string
               <span style={{ visibility: "hidden" }}>{w}</span>
               <span style={{ position: "absolute", left: 0, right: 0, top: 0, textAlign: "center", color: col, fontWeight: weight }}>{w}</span>
             </span>
-            {boxP > 0 && <SelectionBox p={boxP} style={style} />}
+            {boxP > 0 && <SelectionBox p={boxP} style={style} colour={colours[String(i)]} />}
           </span>
         );
       })}
