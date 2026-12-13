@@ -19,7 +19,7 @@ export type MascotCue = { word_index: number; word?: string; frame?: number; pos
 
 const VB_W = 200, VB_H = 260;
 // arms/hands may reach this far outside the body box (fraction of the box size)
-export const REACH = { x: 0.16, top: 0.12 };
+export const REACH = { x: 0.32, top: 0.12 };
 
 export function mascotBox(style: any, side: "left" | "right" = "left") {
   const m = style.mascot;
@@ -28,7 +28,7 @@ export function mascotBox(style: any, side: "left" | "right" = "left") {
   const pad = w * REACH.x;
   const igW = style.safe?.igColumn?.width ?? 140;
   const x = side === "left" ? m.left : 1080 - igW - (m.rightGap ?? 24) - pad - w;
-  return { x, y, w, h, reach: { x: x - pad, y: y - h * REACH.top, w: w + 2 * pad, h: h * (1 + REACH.top) } };
+  return { x, y, w, h, reach: { x: x - pad, y: y - h * REACH.top, w: w + 2 * pad, h: h * (1 + REACH.top) + (m.bottom ?? 0) } };
 }
 
 type HandShape = "fist" | "open" | "flat" | "point" | "thumb" | "count1" | "count2" | "count3" | "count4" | "count5";

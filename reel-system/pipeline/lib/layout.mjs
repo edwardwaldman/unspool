@@ -4,7 +4,7 @@
 // remotion/lib/Overlays.tsx pillSize / specSize / clampBox); keep the two in step.
 export const POSES = ["idle", "point", "point-left", "point-right", "point-up", "count-1", "count-2", "count-3", "count-4", "count-5",
   "stop", "thumbs-up", "facepalm", "shrug", "hands-together", "wave"];
-const REACH = { x: 0.16, top: 0.12 };
+const REACH = { x: 0.32, top: 0.12 };
 
 export function mascotBox(style, side = "left") {
   const m = style.mascot;
@@ -13,7 +13,7 @@ export function mascotBox(style, side = "left") {
   const pad = w * REACH.x;
   const igW = style.safe?.igColumn?.width ?? 140;
   const x = side === "left" ? m.left : 1080 - igW - (m.rightGap ?? 24) - pad - w;
-  return { x, y, w, h, reach: { x: x - pad, y: y - h * REACH.top, w: w + 2 * pad, h: h * (1 + REACH.top) } };
+  return { x, y, w, h, reach: { x: x - pad, y: y - h * REACH.top, w: w + 2 * pad, h: h * (1 + REACH.top) + (m.bottom ?? 0) } };
 }
 
 const pillSize = (style, text, index) => {
