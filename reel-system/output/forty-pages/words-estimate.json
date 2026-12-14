@@ -1,0 +1,477 @@
+[
+ {
+  "word": "Forty",
+  "start": 0.15,
+  "end": 0.545
+ },
+ {
+  "word": "pages.",
+  "start": 0.615,
+  "end": 1.01
+ },
+ {
+  "word": "Due",
+  "start": 1.36,
+  "end": 1.645
+ },
+ {
+  "word": "tomorrow.",
+  "start": 1.715,
+  "end": 2.275
+ },
+ {
+  "word": "You've",
+  "start": 2.625,
+  "end": 3.02
+ },
+ {
+  "word": "read",
+  "start": 3.09,
+  "end": 3.43
+ },
+ {
+  "word": "one.",
+  "start": 3.5,
+  "end": 3.785
+ },
+ {
+  "word": "Be",
+  "start": 4.135,
+  "end": 4.365
+ },
+ {
+  "word": "honest.",
+  "start": 4.435,
+  "end": 4.885
+ },
+ {
+  "word": "You'll",
+  "start": 5.235,
+  "end": 5.63
+ },
+ {
+  "word": "skim",
+  "start": 5.7,
+  "end": 6.04
+ },
+ {
+  "word": "it,",
+  "start": 6.11,
+  "end": 6.34
+ },
+ {
+  "word": "highlight",
+  "start": 6.53,
+  "end": 7.145
+ },
+ {
+  "word": "half,",
+  "start": 7.215,
+  "end": 7.555
+ },
+ {
+  "word": "and",
+  "start": 7.745,
+  "end": 8.03
+ },
+ {
+  "word": "forget",
+  "start": 8.1,
+  "end": 8.55
+ },
+ {
+  "word": "the",
+  "start": 8.62,
+  "end": 8.905
+ },
+ {
+  "word": "rest.",
+  "start": 8.975,
+  "end": 9.315
+ },
+ {
+  "word": "Here's",
+  "start": 9.665,
+  "end": 10.06
+ },
+ {
+  "word": "the",
+  "start": 10.13,
+  "end": 10.415
+ },
+ {
+  "word": "fix.",
+  "start": 10.485,
+  "end": 10.77
+ },
+ {
+  "word": "Snap",
+  "start": 11.12,
+  "end": 11.46
+ },
+ {
+  "word": "your",
+  "start": 11.53,
+  "end": 11.87
+ },
+ {
+  "word": "notes,",
+  "start": 11.94,
+  "end": 12.335
+ },
+ {
+  "word": "and",
+  "start": 12.525,
+  "end": 12.81
+ },
+ {
+  "word": "Unspool",
+  "start": 12.88,
+  "end": 13.385
+ },
+ {
+  "word": "turns",
+  "start": 13.455,
+  "end": 13.85
+ },
+ {
+  "word": "them",
+  "start": 13.92,
+  "end": 14.26
+ },
+ {
+  "word": "into",
+  "start": 14.33,
+  "end": 14.67
+ },
+ {
+  "word": "reels",
+  "start": 14.74,
+  "end": 15.135
+ },
+ {
+  "word": "and",
+  "start": 15.205,
+  "end": 15.49
+ },
+ {
+  "word": "quizzes.",
+  "start": 15.56,
+  "end": 16.065
+ },
+ {
+  "word": "This",
+  "start": 16.415,
+  "end": 16.755
+ },
+ {
+  "word": "chapter",
+  "start": 16.825,
+  "end": 17.33
+ },
+ {
+  "word": "just",
+  "start": 17.4,
+  "end": 17.74
+ },
+ {
+  "word": "became",
+  "start": 17.81,
+  "end": 18.26
+ },
+ {
+  "word": "ten",
+  "start": 18.33,
+  "end": 18.615
+ },
+ {
+  "word": "reels.",
+  "start": 18.685,
+  "end": 19.08
+ },
+ {
+  "word": "Each",
+  "start": 19.43,
+  "end": 19.77
+ },
+ {
+  "word": "one",
+  "start": 19.84,
+  "end": 20.125
+ },
+ {
+  "word": "narrated,",
+  "start": 20.195,
+  "end": 20.755
+ },
+ {
+  "word": "captioned,",
+  "start": 20.945,
+  "end": 21.56
+ },
+ {
+  "word": "and",
+  "start": 21.75,
+  "end": 22.035
+ },
+ {
+  "word": "made",
+  "start": 22.105,
+  "end": 22.445
+ },
+ {
+  "word": "to",
+  "start": 22.515,
+  "end": 22.745
+ },
+ {
+  "word": "swipe.",
+  "start": 22.815,
+  "end": 23.21
+ },
+ {
+  "word": "And",
+  "start": 23.56,
+  "end": 23.845
+ },
+ {
+  "word": "every",
+  "start": 23.915,
+  "end": 24.31
+ },
+ {
+  "word": "reel",
+  "start": 24.38,
+  "end": 24.72
+ },
+ {
+  "word": "ends",
+  "start": 24.79,
+  "end": 25.13
+ },
+ {
+  "word": "with",
+  "start": 25.2,
+  "end": 25.54
+ },
+ {
+  "word": "a",
+  "start": 25.61,
+  "end": 25.785
+ },
+ {
+  "word": "quick",
+  "start": 25.855,
+  "end": 26.25
+ },
+ {
+  "word": "quiz,",
+  "start": 26.32,
+  "end": 26.66
+ },
+ {
+  "word": "so",
+  "start": 26.85,
+  "end": 27.08
+ },
+ {
+  "word": "you",
+  "start": 27.15,
+  "end": 27.435
+ },
+ {
+  "word": "know",
+  "start": 27.505,
+  "end": 27.845
+ },
+ {
+  "word": "you",
+  "start": 27.915,
+  "end": 28.2
+ },
+ {
+  "word": "got",
+  "start": 28.27,
+  "end": 28.555
+ },
+ {
+  "word": "it.",
+  "start": 28.625,
+  "end": 28.855
+ },
+ {
+  "word": "Not",
+  "start": 29.205,
+  "end": 29.49
+ },
+ {
+  "word": "a",
+  "start": 29.56,
+  "end": 29.735
+ },
+ {
+  "word": "student?",
+  "start": 29.805,
+  "end": 30.31
+ },
+ {
+  "word": "Same",
+  "start": 30.66,
+  "end": 31.0
+ },
+ {
+  "word": "trick",
+  "start": 31.07,
+  "end": 31.465
+ },
+ {
+  "word": "for",
+  "start": 31.535,
+  "end": 31.82
+ },
+ {
+  "word": "that",
+  "start": 31.89,
+  "end": 32.23
+ },
+ {
+  "word": "report",
+  "start": 32.3,
+  "end": 32.75
+ },
+ {
+  "word": "from",
+  "start": 32.82,
+  "end": 33.16
+ },
+ {
+  "word": "your",
+  "start": 33.23,
+  "end": 33.57
+ },
+ {
+  "word": "boss.",
+  "start": 33.64,
+  "end": 33.98
+ },
+ {
+  "word": "You",
+  "start": 34.33,
+  "end": 34.615
+ },
+ {
+  "word": "were",
+  "start": 34.685,
+  "end": 35.025
+ },
+ {
+  "word": "going",
+  "start": 35.095,
+  "end": 35.49
+ },
+ {
+  "word": "to",
+  "start": 35.56,
+  "end": 35.79
+ },
+ {
+  "word": "scroll",
+  "start": 35.86,
+  "end": 36.31
+ },
+ {
+  "word": "tonight",
+  "start": 36.38,
+  "end": 36.885
+ },
+ {
+  "word": "anyway.",
+  "start": 36.955,
+  "end": 37.405
+ },
+ {
+  "word": "Forty",
+  "start": 37.755,
+  "end": 38.15
+ },
+ {
+  "word": "pages.",
+  "start": 38.22,
+  "end": 38.615
+ },
+ {
+  "word": "Ten",
+  "start": 38.965,
+  "end": 39.25
+ },
+ {
+  "word": "reels.",
+  "start": 39.32,
+  "end": 39.715
+ },
+ {
+  "word": "Done",
+  "start": 40.065,
+  "end": 40.405
+ },
+ {
+  "word": "before",
+  "start": 40.475,
+  "end": 40.925
+ },
+ {
+  "word": "bed.",
+  "start": 40.995,
+  "end": 41.28
+ },
+ {
+  "word": "Try",
+  "start": 41.63,
+  "end": 41.915
+ },
+ {
+  "word": "your",
+  "start": 41.985,
+  "end": 42.325
+ },
+ {
+  "word": "first",
+  "start": 42.395,
+  "end": 42.79
+ },
+ {
+  "word": "reel",
+  "start": 42.86,
+  "end": 43.2
+ },
+ {
+  "word": "free",
+  "start": 43.27,
+  "end": 43.61
+ },
+ {
+  "word": "at",
+  "start": 43.68,
+  "end": 43.91
+ },
+ {
+  "word": "unspool",
+  "start": 43.98,
+  "end": 44.485
+ },
+ {
+  "word": "dot",
+  "start": 44.555,
+  "end": 44.84
+ },
+ {
+  "word": "c",
+  "start": 44.91,
+  "end": 45.085
+ },
+ {
+  "word": "c.",
+  "start": 45.155,
+  "end": 45.33
+ }
+]

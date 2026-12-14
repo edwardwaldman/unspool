@@ -85,11 +85,11 @@ export async function build({ S, M, W }) {
   ph.screen.rotation = W.screenRot ?? 0; ph.screen.needsUpdate = true;
   drawScreen(screenImg);
   ph.glass.emissiveIntensity = 0.9;
-  const screenGlow = new THREE.PointLight("#c9f070", 0, 420, 2); screenGlow.position.set(PH0.pos[0], 30, PH0.pos[2] + 150); scene.add(screenGlow);
+  const screenGlow = new THREE.PointLight("#c9f070", 0, 420, 2); screenGlow.position.set(PH0.pos[0], 14, PH0.pos[2] + 170); scene.add(screenGlow);
 
   const cards = imgs.map((img, i) => {
     const tex = canvasTex(360, 780, (c, w, h) => { c.fillStyle = "#0b0f0d"; c.fillRect(0, 0, w, h); if (img) c.drawImage(img, 0, 0, w, w * img.height / img.width); });
-    const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: "#ffffff", emissiveIntensity: 0.55, roughness: 0.15, clearcoat: 1 });
+    const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: "#ffffff", emissiveIntensity: 0.45, roughness: 0.35, clearcoat: 0.4 });
     const rim = new THREE.MeshPhysicalMaterial({ color: "#2b2e32", metalness: 0.8, roughness: 0.3 });
     const m = new THREE.Mesh(new RoundedBoxGeometry(54, 117, 2.4, 3, 1.1), [rim, rim, rim, rim, face, rim]);
     m.castShadow = true; m.visible = false; scene.add(m);
@@ -106,7 +106,7 @@ export async function build({ S, M, W }) {
       S.key.intensity = 0.35 + 0.5 * lampOn; S.rim.intensity = 0.9; S.fill.intensity = 0.12;
       spot.intensity = 9e5 * lampOn; bulbMat.emissiveIntensity = 3 * lampOn + 0.05;
       ph.glass.emissiveIntensity = 0.9 + 0.25 * q(T, "glow");
-      screenGlow.intensity = 9e3 * (0.3 + q(T, "glow"));
+      screenGlow.intensity = 2.5e3 * (0.3 + q(T, "glow"));
       // the ten cards rise out of the screen and fan into an arc ("fan"), or settle above the stack ("fan2")
       const f1 = q(T, "fan"), f2 = q(T, "fan2");
       const src = new THREE.Vector3(PH0.pos[0], 9, PH0.pos[2]);

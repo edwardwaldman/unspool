@@ -17,7 +17,7 @@ t = lambda ref: W[idx(ref)]["start"]
 
 # lines (first word of each) and the scene look for each line: d3 = dark real-3D desk, white, green = brand forest
 LINES = [("forty", "hook", "d3"), ("be", "honest", "white"), ("here's", "fix", "white"), ("snap", "snap", "green"),
-         ("this", "fan", "d3"), ("each", "player", "green"), ("and#4", "quiz", "green"), ("not", "office", "white"),
+         ("this", "fan", "d3"), ("each", "player", "green"), ("and#5", "quiz", "green"), ("not", "office", "white"),
          ("you#3", "night", "d3"), ("forty#2", "callback", "d3"), ("try", "cta", "green")]
 CUES = {name: t(ref) for ref, name, _ in LINES}
 for ref in ["tomorrow", "one", "skim", "highlight", "forget", "notes", "unspool", "reels", "quizzes", "chapter", "ten",
