@@ -342,7 +342,14 @@
      "15:30",
      "19:30",
      "21:30"
-    ]
+    ],
+    "pattern": {
+     "cycle": [
+      "timing"
+     ],
+     "since": "2026-12-14",
+     "why": "owner 2026-12-14 ~1:45 pm ET: \"Keep posting timing stuff on yt\". Every YouTube slot is a timing challenge (owner queue first, then the best-scoring one not yet on YouTube); a proven story fills a slot only when no timing ad is left."
+    }
    },
    "facebook": {
     "enabled": true,
@@ -42037,6 +42044,123 @@
    "status": "scheduled",
    "ayrshare_id": "sDWfVPZvmwJ8hNuqjmqp",
    "created_at": "2026-12-14T16:14:25.178Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "07:28",
+   "scheduled_for": "2026-12-15T12:28:00Z",
+   "video": "phone-catch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d41b019972567b972c9ffe81d4703a4a9d46bd39/brand/social/unspool-ad-phone-catch.mp4",
+   "caption": "pause it before the phone hits the floor 📱 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before The Phone Hits The Floor (0 ms Challenge)",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:28"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "RZ4vFWTmsmuDW87mHeDR",
+   "created_at": "2026-12-14T17:39:40.773Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "08:52",
+   "scheduled_for": "2026-12-15T13:52:00Z",
+   "video": "rubber-band",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2e5b5639b6248c3e235515b20a78722727ffcf77/brand/social/unspool-ad-rubber-band.mp4",
+   "caption": "pause it right before the rubber band snaps 💥 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before The Band Snaps! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "08:52"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "hxo3lemWxzuAcpPYbKLg",
+   "created_at": "2026-12-14T17:39:42.005Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "10:11",
+   "scheduled_for": "2026-12-15T15:11:00Z",
+   "video": "volcano-erupt",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9b1053294786bd3cc14d0b2bfb3251e1b48b7e25/brand/social/unspool-ad-volcano-erupt.mp4",
+   "caption": "pause it right before the volcano erupts 🌋 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Erupts! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "10:11"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "Lbdb0JhKtjStjzYn3oBY",
+   "created_at": "2026-12-14T17:39:42.717Z"
   }
  ],
  "comments": {
@@ -42783,10 +42907,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-13T01:37:39.523Z",
-   "command": "sync"
-  },
   {
    "at": "2026-12-13T01:37:43.980Z",
    "command": "collect"
@@ -43582,6 +43702,10 @@
   {
    "at": "2026-12-14T17:37:53.631Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-14T17:39:39.612Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -47426,6 +47550,13 @@
    "kind": "post",
    "decision": "cancelled instagram bite-force-cats-bears at 2026-12-16T02:26:00Z",
    "why": "owner 2026-12-14: black at the start hurt retention; replaced by the re-render with a bright hook from frame 1, same slot"
+  },
+  {
+   "at": "2026-12-14T17:39:32.276Z",
+   "kind": "rule",
+   "platform": "youtube",
+   "decision": "YouTube posts timing challenges in every slot",
+   "why": "owner 2026-12-14: \"Keep posting timing stuff on yt\""
   }
  ],
  "breakouts": [
