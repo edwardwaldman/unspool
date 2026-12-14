@@ -18,12 +18,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { oneShotPlan, planSpool, writeReelScript, type CallReport, type OneShotHeader } from "../../src/lib/claude";
 import { buildSegments } from "../../src/lib/segments";
+import { openingWords, openingWordsNotes } from "../../src/lib/opening-words";
+// A copy of openingPagesNotes in src/lib/pipeline.ts (which can't load under strip-only TypeScript); keep in step.
+const openingPagesNotes = (fp: { text: string; pages: number; pageCount: number }) =>
+  `[The opening pages (${fp.pages} of ${fp.pageCount}) of a longer document; the rest is still being read. Teach what these pages say: never suggest they are the whole document or that you have seen what comes later, and never mention pages, excerpts or this note. If they are mostly a cover, contents or other front matter, teach the real content they show (such as what the contents say the document covers).]\n\n${fp.text}`;
 
 if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set: the A/B runs the real writer");
 const DOCS = "scripts/reel-lab/docs";
 const args = process.argv.slice(2);
-const which = (args.find((a) => a.startsWith("--switch="))?.slice(9) ?? "compact_json") as "compact_json" | "one_shot" | "reel_two";
-if (which !== "compact_json" && which !== "one_shot" && which !== "reel_two") throw new Error("--switch is compact_json, one_shot or reel_two");
+const which = (args.find((a) => a.startsWith("--switch="))?.slice(9) ?? "compact_json") as "compact_json" | "one_shot" | "reel_two" | "first_words";
+if (!["compact_json", "one_shot", "reel_two", "first_words"].includes(which)) throw new Error("--switch is compact_json, one_shot, reel_two or first_words");
 const named = args.filter((a) => !a.startsWith("--"));
 const files = named.length ? named : fs.readdirSync(DOCS).filter((f) => f.endsWith(".md")).map((f) => path.join(DOCS, f));
 const production = { lean: true, noThinking: true, plausibleDistractors: true, quizRepair: true } as const;
@@ -33,6 +37,41 @@ for (const file of files) {
   const name = path.basename(file).replace(/\.[^.]+$/, "");
   const out = path.join("scripts/reel-lab/out/ab", which, name);
   fs.mkdirSync(out, { recursive: true });
+  if (which === "first_words") {
+    // text_first_words and scan_first_pages: reel 1 (one shot, as production writes it) from the whole text, from its
+    // opening 1500 words, and from its first 3 "pages" (~450 words each, as a scan's opening pages); then the plan made
+    // around each reel 1 from the whole text, and reel 2 from that plan. Saved blind as A/B/C (reel1 + reel2 each).
+    const words = [...text.matchAll(/\S+/g)];
+    const pageEnd = words[Math.min(words.length - 1, 3 * 450 - 1)];
+    const pages = { text: text.slice(0, pageEnd.index! + pageEnd[0].length), pages: 3, pageCount: Math.ceil(words.length / 450) };
+    const opening = openingWords(text, 1500);
+    const variants = [
+      { variant: "whole", read: text },
+      { variant: "text_first_words", read: opening ? openingWordsNotes(opening) : text },
+      { variant: "scan_first_pages", read: openingPagesNotes(pages) },
+    ].sort(() => Math.random() - 0.5);
+    const keyF: Record<string, unknown> = {};
+    for (const [i, v] of variants.entries()) {
+      const label = "ABC"[i];
+      let header: OneShotHeader | null = null;
+      let rep: CallReport | null = null;
+      const t0 = Date.now();
+      const r1 = await writeReelScript({ fileName: path.basename(file), text: v.read, plan: { language: "", title: "", doc_type: "other", sensitive: false, reels: [] }, index: 1, quick: true, partial: true, ...production, compactJson: true, oneShot: { onHeader: (h: OneShotHeader) => (header = h) }, report: (r) => (rep = r) });
+      const ms = Date.now() - t0;
+      const h = header as OneShotHeader | null;
+      if (!h) throw new Error("reel 1 came back without its header");
+      const kept = oneShotPlan(h);
+      const planned = await planSpool(path.basename(file), text, { noThinking: true, compact: true, keep: { language: h.language, first: kept.reels[0], next: { title: h.next.title, hook: h.next.hook }, header: { doc_type: h.doc_type, sensitive: h.sensitive } } });
+      const r2 = await writeReelScript({ fileName: path.basename(file), text, plan: planned, index: 2, ...production, compactJson: true });
+      fs.writeFileSync(path.join(out, `${label}-reel1.json`), JSON.stringify(r1, null, 2));
+      fs.writeFileSync(path.join(out, `${label}-reel2.json`), JSON.stringify(r2, null, 2));
+      const r = rep as CallReport | null;
+      keyF[label] = { variant: v.variant, reel1_ms: ms, input_tokens: r?.input_tokens, output_tokens: r?.output_tokens, plan: planned.reels.map((x) => `${x.index}. ${x.title} | ${x.section}`) };
+    }
+    fs.writeFileSync(path.join(out, "key.json"), JSON.stringify(keyF, null, 2));
+    console.log(`${name}: A/B/C reel1+reel2 written (key.json says which is which)`);
+    continue;
+  }
   if (which === "reel_two") {
     let header: OneShotHeader | null = null;
     const r1 = await writeReelScript({ fileName: path.basename(file), text, plan: { language: "", title: "", doc_type: "other", sensitive: false, reels: [] }, index: 1, quick: true, partial: true, ...production, compactJson: true, oneShot: { onHeader: (h: OneShotHeader) => (header = h) } });

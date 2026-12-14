@@ -847,6 +847,66 @@ export function trimSay(say: string, max: number): string {
   return /[.!?]["')\]]?$/.test(cut) ? cut : `${cut}.`;
 }
 
+/**
+ * Pipeline flag clean_trim: one spoken line cut to at most `max` words only where a sentence ends (else where a clause
+ * ends, at a comma, colon, semicolon or dash), never mid-phrase; null when no such cut leaves at least `min` words.
+ * trimSay's fallback (cutting at the word limit) left lines like "The cell is the smallest piece that can still do all."
+ * in ~1 beat in 10 and ~1 outro in 3 (Dec 14 reel-lab A/B, every variant).
+ */
+export function cleanTrimSay(say: string, max: number, min = 4): string | null {
+  const words = say.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= max) return say;
+  const top = Math.min(max, words.length - 1);
+  const at = (re: RegExp) => {
+    for (let k = top; k >= min; k--) if (re.test(words[k - 1].replace(/["')\]*^#~]+$/, ""))) return k;
+    return -1;
+  };
+  const sentence = at(/[.!?]$/);
+  const k = sentence >= 0 ? sentence : at(/[,;:—–]$/);
+  if (k < 0) return null;
+  let cut = words.slice(0, k).join(" ").replace(/[\s,;:\-–—]+$/, "");
+  for (const ch of ["*", "#", "^", "~"]) {
+    const esc = `\\${ch}`;
+    const opens = (cut.match(new RegExp(`(^|\\s)${esc}\\S`, "g")) ?? []).length;
+    const closes = (cut.match(new RegExp(`\\S${esc}(?=$|\\s|[.,!?;:])`, "g")) ?? []).length;
+    if (opens > closes) cut = cut.replace(/([.!?]*)$/, `${ch}$1`);
+  }
+  return /[.!?]["')\]]?$/.test(cut) ? cut : `${cut}.`;
+}
+
+/**
+ * clean_trim: beats trimmed (longest first) toward `cap` only where a sentence or clause ends; a beat with no clean cut
+ * is kept whole, so the lesson can run a few words over the cap rather than say half a phrase.
+ */
+export function cleanCapBeatWords<B extends { say: string }>(beats: B[], cap: number): B[] {
+  const count = (b: B) => b.say.trim().split(/\s+/).filter(Boolean).length;
+  const out = beats.map((b) => ({ ...b }));
+  const stuck = new Set<number>();
+  for (let guard = 0; guard < 60; guard++) {
+    const total = out.reduce((n, b) => n + count(b), 0);
+    if (total <= cap) break;
+    let longest = -1;
+    for (let i = 0; i < out.length; i++) if (!stuck.has(i) && count(out[i]) > 6 && (longest < 0 || count(out[i]) > count(out[longest]))) longest = i;
+    if (longest < 0) break;
+    const before = count(out[longest]);
+    const cut = cleanTrimSay(out[longest].say, before - 1, 6);
+    if (!cut || cut.split(/\s+/).filter(Boolean).length >= before) stuck.add(longest);
+    else out[longest] = { ...out[longest], say: cut };
+  }
+  return out;
+}
+
+/** clean_trim: the outro kept to ~9 words with no half phrase: a clean cut, else whole up to 14, else "Next: <title>." */
+export function cleanOutroSay(say: string, nextTitle: string): string {
+  const words = say.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 9) return say;
+  const cut = cleanTrimSay(say, 9, 3);
+  if (cut) return cut;
+  if (words.length <= 14 || !nextTitle.trim()) return say;
+  const t = nextTitle.trim().toLowerCase();
+  return `Next: ${t}.`;
+}
+
 /** The lesson's word cap on a short reel (capBeatWords): reel 1 keeps a little more room (it's the free one). */
 export const beatWordCap = (index: number) => (index === 1 ? 46 : 44);
 
@@ -1149,6 +1209,8 @@ export async function writeReelScript(input: {
    * doesn't teach them again.
    */
   reelOneLines?: string[];
+  /** Pipeline flag clean_trim: a short reel's lines and outro are only cut where a sentence or clause ends. */
+  cleanTrim?: boolean;
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
 }): Promise<ReelScript> {
@@ -1222,7 +1284,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LE
           }
           if (!onBeats || told || !closed.includes("beats") || !items.beats?.length) return;
           told = true;
-          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long });
+          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long, clean: input.cleanTrim });
           if (lines?.length) onBeats(lines);
         }
       : undefined;
@@ -1297,10 +1359,12 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LE
     out.answer_only = true;
     // The ending names the next big part ("Next: why ATP runs out."), never "keep scrolling"; the writer often runs
     // over its word cap, so 6 are asked; one a few words over is kept whole (cutting it mid-phrase read worse, Dec 13 audit), past 9 it is cut cleanly (trimSay: no dangling "and", no ",.").
-    if (out.outro?.say) out.outro = { ...out.outro, say: trimSay(out.outro.say.replace(/\s*keep scrolling[.!]*\s*$/i, "").trim(), 9) };
+    // clean_trim: never a half phrase (cleanOutroSay, cleanCapBeatWords).
+    const outroSay = out.outro?.say?.replace(/\s*keep scrolling[.!]*\s*$/i, "").trim();
+    if (out.outro?.say) out.outro = { ...out.outro, say: input.cleanTrim ? cleanOutroSay(outroSay!, out.outro.next_title ?? "") : trimSay(outroSay!, 9) };
     // The writer also runs ~40-50% over the lesson's word cap (35 words where 24 were asked, Dec 12): trim the
     // longest beats until the reel fits ~15 s with its quiz. Reel 1 keeps a little more room (it's the free one).
-    out.beats = capBeatWords(out.beats, beatWordCap(index));
+    out.beats = (input.cleanTrim ? cleanCapBeatWords : capBeatWords)(out.beats, beatWordCap(index));
   }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
@@ -1312,7 +1376,7 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LE
  * the same normalizing as writeReelScript (with a stand-in quiz and outro, which don't touch the beats), then
  * buildSegments' speech. Null when they don't parse as beats yet (the finished script is voiced as usual).
  */
-function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean }): string[] | null {
+function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean; clean?: boolean }): string[] | null {
   try {
     const beatSchema = p.lean ? LeanReelScriptSchema.shape.beats : ReelScriptSchema.shape.beats;
     const parsed = beatSchema.safeParse(p.beats);
@@ -1332,7 +1396,7 @@ function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index
     // A short reel's lesson is trimmed to its word cap after it's written (writeReelScript): the same trim here, or a
     // writer that ran over the cap (most do) left lines that didn't match, and the take started early went unused
     // (Dec 13: 12 of 37 reel 1s, each a wasted beats take and ~0.24 s more before the first line was voiced).
-    const shaped = p.short ? { ...normalized, beats: capBeatWords(normalized.beats, beatWordCap(p.index)) } : normalized;
+    const shaped = p.short ? { ...normalized, beats: (p.clean ? cleanCapBeatWords : capBeatWords)(normalized.beats, beatWordCap(p.index)) } : normalized;
     return buildSegments(shaped)
       .filter((s) => s.kind === "beat")
       .map((s) => s.speech);

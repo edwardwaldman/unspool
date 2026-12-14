@@ -261,6 +261,12 @@ export type PipelineFlags = {
    * call_write: first_words=<n>/<total>. Default off.
    */
   text_first_words?: boolean | number;
+  /**
+   * A short reel's spoken lines and outro, when over their word caps, are cut only where a sentence or clause ends;
+   * a line with no clean cut is kept whole (a few words over the cap) instead of being cut mid-phrase (~1 beat in 10
+   * and ~1 outro in 3 read "…that can still do all." in the Dec 14 reel-lab run). Timing note on call_write: ct=1.
+   */
+  clean_trim?: boolean;
 };
 
 const FLAGS_TTL = 30_000;
