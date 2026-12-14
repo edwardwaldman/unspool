@@ -1,0 +1,436 @@
+{
+ "id": "rage-fake-screenshot-part-4",
+ "title": "The Fake Screenshot · Part 4",
+ "hook": "part 4: I showed everyone Bri's REAL texts... and she still did THIS 😡",
+ "tags": [
+  "friendship",
+  "school",
+  "spanish",
+  "storytime"
+ ],
+ "tags_why": "the series' fake screenshot, your best friend Bri, Kayla, Ms. Ruiz and the Spanish class trip to Madrid",
+ "narrator": "Teke",
+ "char_voice": "Sarah",
+ "tempo": 1.15,
+ "set": "classroom",
+ "subject": "spanish",
+ "snapper": "zoe",
+ "key": [
+  "real",
+  "texts",
+  "Kayla",
+  "hacked",
+  "believes",
+  "captain",
+  "banned",
+  "ninety-eight",
+  "full",
+  "airport"
+ ],
+ "boards": {
+  "classroom": [
+   "MADRID TRIP ✈️",
+   "CAPTAIN: KAYLA"
+  ]
+ },
+ "cast": {
+  "zoe": {
+   "name": "Zoe",
+   "skin": "c",
+   "hair": "#6a3a1a",
+   "style": "bun",
+   "shirt": "#16a085",
+   "tagcol": "#16a085"
+  },
+  "kayla": {
+   "name": "Kayla",
+   "skin": "b",
+   "hair": "#f0d080",
+   "style": "long",
+   "shirt": "#f2a7c0",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#d35d7a"
+  },
+  "bri": {
+   "name": "Bri",
+   "skin": "e",
+   "hair": "#1a120c",
+   "style": "ponytail",
+   "shirt": "#f0b429",
+   "tagcol": "#c08a10"
+  },
+  "ms": {
+   "name": "Ms. Ruiz",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "bun",
+   "shirt": "#5a6a8a",
+   "outfit": "blazer",
+   "glasses": true,
+   "tagcol": "#3a4a6a"
+  },
+  "kmom": {
+   "name": "Kayla's mom",
+   "skin": "b",
+   "hair": "#cdb27a",
+   "style": "short",
+   "shirt": "#d35d7a",
+   "outfit": "blazer",
+   "tagcol": "#d35d7a",
+   "glasses": true
+  }
+ },
+ "prev": {
+  "title": "THE FAKE SCREENSHOT · PART 3",
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Show everyone Bri's real texts",
+  "b": "Get Kayla kicked off the trip",
+  "pick": "both"
+ },
+ "opener_line": "You guys chose: do both.",
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: do both."
+  },
+  {
+   "who": "n",
+   "gap": 0.12,
+   "text": "So you post Bri's real texts in the class chat. Proof she sent you Kayla's chat.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "kayla",
+      "bri"
+     ],
+     "face": {
+      "kayla": "smug",
+      "bri": "smug"
+     },
+     "crowd": "neutral",
+     "names": {
+      "kayla": "KAYLA · TRIP CAPTAIN",
+      "bri": "BRI"
+     }
+    },
+    {
+     "w": 4,
+     "type": "phone",
+     "who": [
+      "zoe"
+     ],
+     "screen": {
+      "kind": "chat",
+      "title": "Spanish 3 · class chat",
+      "sub": "32 members",
+      "msgs": [
+       [
+        "Zoe",
+        "Bri's REAL texts 👇"
+       ],
+       [
+        "Bri",
+        "omg look what kayla sent me 💀"
+       ],
+       [
+        "Bri",
+        "📷 kayla_chat.png"
+       ]
+      ],
+      "colors": {
+       "Zoe": "#16a085",
+       "Bri": "#f0b429"
+      }
+     },
+     "face": {
+      "zoe": "determined"
+     },
+     "flash": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then you tell Ms. Ruiz: Kayla made the fake. Take her off the trip.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "zoe",
+      "ms"
+     ],
+     "face": {
+      "zoe": "determined",
+      "ms": "neutral"
+     },
+     "pose": {
+      "zoe": "point"
+     },
+     "crowd": "stare"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "But Bri stands up in front of everyone.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "low",
+     "who": [
+      "bri"
+     ],
+     "face": {
+      "bri": "smug"
+     },
+     "crowd": "shock",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "bri",
+   "gap": 0.12,
+   "text": "She took my phone. I never sent those.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "bri"
+     ],
+     "face": {
+      "bri": "hurt"
+     },
+     "pose": {
+      "bri": "point"
+     },
+     "crowd": "whisper"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.12,
+   "text": "And Ms. Ruiz believes her. Kayla stays trip captain.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "ms",
+      "kayla"
+     ],
+     "face": {
+      "ms": "happy",
+      "kayla": "grin"
+     },
+     "pose": {
+      "ms": "clap"
+     },
+     "crowd": "clap",
+     "red": true,
+     "hit": true
+    },
+    {
+     "w": 5,
+     "type": "cu",
+     "who": [
+      "zoe"
+     ],
+     "face": {
+      "zoe": "cry"
+     },
+     "crowd": "none",
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then Kayla reports your post. Your account: banned.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "zoe"
+     ],
+     "screen": {
+      "kind": "notif",
+      "app": "ACCOUNT BANNED",
+      "from": "Reported: harassment",
+      "msg": "Your account has been suspended."
+     },
+     "face": {
+      "zoe": "shock"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "One last seat on the trip: the top score on the Spanish final.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "board",
+     "who": [],
+     "board": [
+      "SPANISH FINAL",
+      "TOP SCORE = LAST SEAT"
+     ],
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "snap": true,
+   "text": "So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "gap": 0.16,
+   "text": "You get a ninety-eight. The top score.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "zoe"
+     ],
+     "screen": {
+      "kind": "grade",
+      "title": "SPANISH FINAL",
+      "name": "Zoe",
+      "grade": "98",
+      "note": "TOP SCORE 🏆"
+     },
+     "face": {
+      "zoe": "happy"
+     },
+     "flash": true
+    },
+    {
+     "w": 4,
+     "type": "cu",
+     "who": [
+      "kayla"
+     ],
+     "face": {
+      "kayla": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "But Kayla's mom is the chaperone. And she says the bus is full.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "kmom",
+      "kayla"
+     ],
+     "face": {
+      "kmom": "smug",
+      "kayla": "smug"
+     },
+     "pose": {
+      "kmom": "cross"
+     },
+     "crowd": "laugh",
+     "names": {
+      "kmom": "CHAPERONE · KAYLA'S MOM"
+     },
+     "red": true,
+     "hit": true
+    },
+    {
+     "w": 7,
+     "type": "cu",
+     "who": [
+      "zoe"
+     ],
+     "face": {
+      "zoe": "angry"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then Kayla texts you from the airport: \"wish you were here lol.\"",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "zoe"
+     ],
+     "screen": {
+      "kind": "text",
+      "time": "6:12",
+      "app": "MESSAGES",
+      "from": "Kayla",
+      "msg": "📷 wish you were here lol ✈️😘"
+     },
+     "face": {
+      "zoe": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Do you expose Kayla's mom to the principal... or get Bri to confess on camera?",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "zoe"
+     ],
+     "face": {
+      "zoe": "determined"
+     },
+     "crowd": "none"
+    }
+   ]
+  }
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Expose Kayla's mom to the principal",
+  "b": "Get Bri to confess on camera"
+ }
+}

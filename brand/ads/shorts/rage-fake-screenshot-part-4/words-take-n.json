@@ -1,0 +1,702 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 736,
+ "made_at": "2026-12-14T00:31:54+00:00",
+ "text": "You guys chose: do both.\n\nSo you post Bri's real texts in the class chat. Proof she sent you Kayla's chat.\n\nThen you tell Ms. Ruiz: Kayla made the fake. Take her off the trip.\n\nBut Bri stands up in front of everyone.\n\nAnd Ms. Ruiz believes her. Kayla stays trip captain.\n\nThen Kayla reports your post. Your account: banned.\n\nOne last seat on the trip: the top score on the Spanish final.\n\nSo every night, you take a picture of your notes, and Unspool turns them into reels and quizzes.\n\nYou get a ninety-eight. The top score.\n\nBut Kayla's mom is the chaperone. And she says the bus is full.\n\nThen Kayla texts you from the airport: \"wish you were here lol.\"\n\nDo you expose Kayla's mom to the principal... or get Bri to confess on camera?",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "text": "chose:",
+   "start": 0.48,
+   "end": 0.96
+  },
+  {
+   "text": "do",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "both.",
+   "start": 1.52,
+   "end": 2.0
+  },
+  {
+   "text": "So",
+   "start": 2.32,
+   "end": 2.56
+  },
+  {
+   "text": "you",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "post",
+   "start": 2.96,
+   "end": 3.2
+  },
+  {
+   "text": "Bri's",
+   "start": 3.28,
+   "end": 3.6
+  },
+  {
+   "text": "real",
+   "start": 3.68,
+   "end": 3.84
+  },
+  {
+   "text": "texts",
+   "start": 3.92,
+   "end": 4.32
+  },
+  {
+   "text": "in",
+   "start": 4.36,
+   "end": 4.4
+  },
+  {
+   "text": "the",
+   "start": 4.44,
+   "end": 4.48
+  },
+  {
+   "text": "class",
+   "start": 4.56,
+   "end": 4.8
+  },
+  {
+   "text": "chat.",
+   "start": 4.88,
+   "end": 5.36
+  },
+  {
+   "text": "Proof",
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "text": "she",
+   "start": 5.84,
+   "end": 5.92
+  },
+  {
+   "text": "sent",
+   "start": 6.0,
+   "end": 6.16
+  },
+  {
+   "text": "you",
+   "start": 6.24,
+   "end": 6.32
+  },
+  {
+   "text": "Kayla's",
+   "start": 6.4,
+   "end": 6.8
+  },
+  {
+   "text": "chat.",
+   "start": 6.96,
+   "end": 7.2
+  },
+  {
+   "text": "Then",
+   "start": 7.44,
+   "end": 7.68
+  },
+  {
+   "text": "you",
+   "start": 7.76,
+   "end": 7.84
+  },
+  {
+   "text": "tell",
+   "start": 7.92,
+   "end": 8.0
+  },
+  {
+   "text": "Ms.",
+   "start": 8.12,
+   "end": 8.293
+  },
+  {
+   "text": "Ruiz:",
+   "start": 8.347,
+   "end": 8.72
+  },
+  {
+   "text": "Kayla",
+   "start": 8.88,
+   "end": 9.2
+  },
+  {
+   "text": "made",
+   "start": 9.28,
+   "end": 9.44
+  },
+  {
+   "text": "the",
+   "start": 9.48,
+   "end": 9.52
+  },
+  {
+   "text": "fake.",
+   "start": 9.6,
+   "end": 10.04
+  },
+  {
+   "text": "Take",
+   "start": 10.16,
+   "end": 10.32
+  },
+  {
+   "text": "her",
+   "start": 10.4,
+   "end": 10.48
+  },
+  {
+   "text": "off",
+   "start": 10.56,
+   "end": 10.64
+  },
+  {
+   "text": "the",
+   "start": 10.68,
+   "end": 10.72
+  },
+  {
+   "text": "trip.",
+   "start": 10.8,
+   "end": 11.24
+  },
+  {
+   "text": "But",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "Bri",
+   "start": 11.52,
+   "end": 11.84
+  },
+  {
+   "text": "stands",
+   "start": 12.0,
+   "end": 12.16
+  },
+  {
+   "text": "up",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "in",
+   "start": 12.36,
+   "end": 12.4
+  },
+  {
+   "text": "front",
+   "start": 12.48,
+   "end": 12.64
+  },
+  {
+   "text": "of",
+   "start": 12.68,
+   "end": 12.72
+  },
+  {
+   "text": "everyone.",
+   "start": 12.88,
+   "end": 13.56
+  },
+  {
+   "text": "And",
+   "start": 13.68,
+   "end": 13.76
+  },
+  {
+   "text": "Ms.",
+   "start": 13.88,
+   "end": 14.053
+  },
+  {
+   "text": "Ruiz",
+   "start": 14.107,
+   "end": 14.32
+  },
+  {
+   "text": "believes",
+   "start": 14.4,
+   "end": 14.8
+  },
+  {
+   "text": "her.",
+   "start": 14.88,
+   "end": 15.2
+  },
+  {
+   "text": "Kayla",
+   "start": 15.36,
+   "end": 15.76
+  },
+  {
+   "text": "stays",
+   "start": 15.84,
+   "end": 16.16
+  },
+  {
+   "text": "trip",
+   "start": 16.24,
+   "end": 16.48
+  },
+  {
+   "text": "captain.",
+   "start": 16.6,
+   "end": 16.96
+  },
+  {
+   "text": "Then",
+   "start": 17.2,
+   "end": 17.52
+  },
+  {
+   "text": "Kayla",
+   "start": 17.68,
+   "end": 18.0
+  },
+  {
+   "text": "reports",
+   "start": 18.2,
+   "end": 18.4
+  },
+  {
+   "text": "your",
+   "start": 18.48,
+   "end": 18.56
+  },
+  {
+   "text": "post.",
+   "start": 18.76,
+   "end": 19.04
+  },
+  {
+   "text": "Your",
+   "start": 19.28,
+   "end": 19.36
+  },
+  {
+   "text": "account:",
+   "start": 19.6,
+   "end": 19.92
+  },
+  {
+   "text": "banned.",
+   "start": 20.24,
+   "end": 20.92
+  },
+  {
+   "text": "One",
+   "start": 21.12,
+   "end": 21.28
+  },
+  {
+   "text": "last",
+   "start": 21.36,
+   "end": 21.52
+  },
+  {
+   "text": "seat",
+   "start": 21.6,
+   "end": 21.76
+  },
+  {
+   "text": "on",
+   "start": 21.8,
+   "end": 21.84
+  },
+  {
+   "text": "the",
+   "start": 21.92,
+   "end": 21.96
+  },
+  {
+   "text": "trip:",
+   "start": 22.0,
+   "end": 22.56
+  },
+  {
+   "text": "the",
+   "start": 22.64,
+   "end": 22.72
+  },
+  {
+   "text": "top",
+   "start": 22.8,
+   "end": 23.04
+  },
+  {
+   "text": "score",
+   "start": 23.12,
+   "end": 23.44
+  },
+  {
+   "text": "on",
+   "start": 23.52,
+   "end": 23.6
+  },
+  {
+   "text": "the",
+   "start": 23.64,
+   "end": 23.68
+  },
+  {
+   "text": "Spanish",
+   "start": 23.76,
+   "end": 24.16
+  },
+  {
+   "text": "final.",
+   "start": 24.36,
+   "end": 24.76
+  },
+  {
+   "text": "So",
+   "start": 24.96,
+   "end": 25.12
+  },
+  {
+   "text": "every",
+   "start": 25.2,
+   "end": 25.44
+  },
+  {
+   "text": "night,",
+   "start": 25.52,
+   "end": 25.8
+  },
+  {
+   "text": "you",
+   "start": 25.84,
+   "end": 25.92
+  },
+  {
+   "text": "take",
+   "start": 26.0,
+   "end": 26.08
+  },
+  {
+   "text": "a",
+   "start": 26.12,
+   "end": 26.16
+  },
+  {
+   "text": "picture",
+   "start": 26.24,
+   "end": 26.48
+  },
+  {
+   "text": "of",
+   "start": 26.56,
+   "end": 26.64
+  },
+  {
+   "text": "your",
+   "start": 26.72,
+   "end": 26.8
+  },
+  {
+   "text": "notes,",
+   "start": 27.0,
+   "end": 27.28
+  },
+  {
+   "text": "and",
+   "start": 27.36,
+   "end": 27.44
+  },
+  {
+   "text": "Unspool",
+   "start": 27.52,
+   "end": 28.08
+  },
+  {
+   "text": "turns",
+   "start": 28.2,
+   "end": 28.36
+  },
+  {
+   "text": "them",
+   "start": 28.4,
+   "end": 28.48
+  },
+  {
+   "text": "into",
+   "start": 28.6,
+   "end": 28.72
+  },
+  {
+   "text": "reels",
+   "start": 28.8,
+   "end": 29.12
+  },
+  {
+   "text": "and",
+   "start": 29.2,
+   "end": 29.28
+  },
+  {
+   "text": "quizzes.",
+   "start": 29.36,
+   "end": 30.08
+  },
+  {
+   "text": "You",
+   "start": 30.12,
+   "end": 30.16
+  },
+  {
+   "text": "get",
+   "start": 30.24,
+   "end": 30.32
+  },
+  {
+   "text": "a",
+   "start": 30.36,
+   "end": 30.4
+  },
+  {
+   "text": "ninety-eight.",
+   "start": 30.56,
+   "end": 31.44
+  },
+  {
+   "text": "The",
+   "start": 31.48,
+   "end": 31.52
+  },
+  {
+   "text": "top",
+   "start": 31.68,
+   "end": 31.92
+  },
+  {
+   "text": "score.",
+   "start": 32.0,
+   "end": 32.72
+  },
+  {
+   "text": "But",
+   "start": 32.76,
+   "end": 32.8
+  },
+  {
+   "text": "Kayla's",
+   "start": 32.88,
+   "end": 33.28
+  },
+  {
+   "text": "mom",
+   "start": 33.4,
+   "end": 33.52
+  },
+  {
+   "text": "is",
+   "start": 33.6,
+   "end": 33.68
+  },
+  {
+   "text": "the",
+   "start": 33.72,
+   "end": 33.76
+  },
+  {
+   "text": "chaperone.",
+   "start": 33.84,
+   "end": 34.56
+  },
+  {
+   "text": "And",
+   "start": 34.64,
+   "end": 34.72
+  },
+  {
+   "text": "she",
+   "start": 34.8,
+   "end": 34.88
+  },
+  {
+   "text": "says",
+   "start": 34.96,
+   "end": 35.2
+  },
+  {
+   "text": "the",
+   "start": 35.28,
+   "end": 35.36
+  },
+  {
+   "text": "bus",
+   "start": 35.44,
+   "end": 35.52
+  },
+  {
+   "text": "is",
+   "start": 35.6,
+   "end": 35.76
+  },
+  {
+   "text": "full.",
+   "start": 35.88,
+   "end": 36.32
+  },
+  {
+   "text": "Then",
+   "start": 36.44,
+   "end": 36.56
+  },
+  {
+   "text": "Kayla",
+   "start": 36.72,
+   "end": 36.96
+  },
+  {
+   "text": "texts",
+   "start": 37.04,
+   "end": 37.36
+  },
+  {
+   "text": "you",
+   "start": 37.4,
+   "end": 37.44
+  },
+  {
+   "text": "from",
+   "start": 37.52,
+   "end": 37.6
+  },
+  {
+   "text": "the",
+   "start": 37.64,
+   "end": 37.68
+  },
+  {
+   "text": "airport:",
+   "start": 37.76,
+   "end": 38.4
+  },
+  {
+   "text": "\"wish",
+   "start": 38.48,
+   "end": 38.64
+  },
+  {
+   "text": "you",
+   "start": 38.72,
+   "end": 38.76
+  },
+  {
+   "text": "were",
+   "start": 38.8,
+   "end": 38.96
+  },
+  {
+   "text": "here",
+   "start": 39.12,
+   "end": 39.28
+  },
+  {
+   "text": "lol.\"",
+   "start": 39.52,
+   "end": 40.4
+  },
+  {
+   "text": "Do",
+   "start": 40.44,
+   "end": 40.48
+  },
+  {
+   "text": "you",
+   "start": 40.56,
+   "end": 40.64
+  },
+  {
+   "text": "expose",
+   "start": 40.76,
+   "end": 41.12
+  },
+  {
+   "text": "Kayla's",
+   "start": 41.2,
+   "end": 41.6
+  },
+  {
+   "text": "mom",
+   "start": 41.72,
+   "end": 41.84
+  },
+  {
+   "text": "to",
+   "start": 41.88,
+   "end": 41.92
+  },
+  {
+   "text": "the",
+   "start": 42.0,
+   "end": 42.08
+  },
+  {
+   "text": "principal...",
+   "start": 42.32,
+   "end": 42.96
+  },
+  {
+   "text": "or",
+   "start": 43.08,
+   "end": 43.2
+  },
+  {
+   "text": "get",
+   "start": 43.44,
+   "end": 43.6
+  },
+  {
+   "text": "Bri",
+   "start": 43.68,
+   "end": 43.84
+  },
+  {
+   "text": "to",
+   "start": 43.92,
+   "end": 44.0
+  },
+  {
+   "text": "confess",
+   "start": 44.16,
+   "end": 44.48
+  },
+  {
+   "text": "on",
+   "start": 44.56,
+   "end": 44.64
+  },
+  {
+   "text": "camera?",
+   "start": 44.72,
+   "end": 45.36
+  }
+ ]
+}
