@@ -494,7 +494,7 @@
      "youtube"
     ],
     "done": {
-     "instagram": "Jsz5QJX2koNW34uj6vFw"
+     "instagram": "CiR8h9jKuc955SX86xoq"
     },
     "why": "owner 2026-12-14 ~12:53 am ET (via another chat): \"Tell claude to make this and publish it today\" and \"Make sure to add unspool to it\""
    },
@@ -39851,9 +39851,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "Jsz5QJX2koNW34uj6vFw",
-   "created_at": "2026-12-14T09:23:42.386Z"
+   "created_at": "2026-12-14T09:23:42.386Z",
+   "deleted_at": "2026-12-14T09:25:20.385Z",
+   "deleted_why": "owner 2026-12-14 4:23 am ET: \"Post bite video now\" (one-time exception to the 3 PM-3 AM window)"
   },
   {
    "plan_date": "2026-12-14",
@@ -40454,6 +40456,47 @@
    "status": "scheduled",
    "ayrshare_id": "Nu1GFR8T983NMkSrsTZx",
    "created_at": "2026-12-14T09:24:26.062Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "04:25",
+   "video": "bite-force",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/62512f15a4233241d06dc6ba58a8cf49df90eb6e/brand/social/unspool-ad-bite-force.mp4",
+   "caption": "which bite hurts most? 🦈 10 real bite forces ranked, pet dog to megalodon, every number from a published study (sources: Lindner 1995, Grubich 2012, Bates & Falkingham 2012, Wroe 2008, Erickson 2003 & 2012). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "04:25"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 ~12:53 am ET (via another chat): \"Tell claude to make this and publish it today\" and \"Make sure to add unspool to it\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "posted",
+   "ayrshare_id": "CiR8h9jKuc955SX86xoq",
+   "created_at": "2026-12-14T09:26:22.791Z",
+   "social_id": "18621746263067715",
+   "url": "https://www.instagram.com/reel/Dg7IIJzvGpj/"
   }
  ],
  "comments": {
@@ -41174,18 +41217,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-12T10:05:52.493Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-12T10:06:09.263Z",
-   "command": "backfill"
-  },
-  {
-   "at": "2026-12-12T10:07:00.438Z",
-   "command": "rank"
-  },
   {
    "at": "2026-12-12T10:07:03.797Z",
    "command": "daily"
@@ -41973,6 +42004,18 @@
   {
    "at": "2026-12-14T09:24:23.595Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:25:19.271Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:25:26.717Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:27:07.908Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
@@ -45810,6 +45853,12 @@
    "platform": "instagram",
    "decision": "Instagram window flipped: posts only 15:00-03:00 ET (quiet_hours 03:00-15:00); slots 15:07-23:36 ET, 9 a day; all Dec 14 and Dec 15 posts re-timed into the window; notes-to-lesson repeats moved to 20:22 / 17:13 / 19:19",
    "why": "owner 2026-12-14 4:22 am ET (correction, via another chat with their Allow): \"Post to Instagram only between 3 PM and 3 AM ET, and post nothing between 3 AM and 3 PM\""
+  },
+  {
+   "at": "2026-12-14T09:25:20.385Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force at 2026-12-15T00:19:00Z",
+   "why": "owner 2026-12-14 4:23 am ET: \"Post bite video now\" (one-time exception to the 3 PM-3 AM window)"
   }
  ],
  "breakouts": [

@@ -5,7 +5,7 @@
 //   node scripts/social/autoposter.mjs <command> [--flags]
 //
 //   status                 linked accounts, how Instagram is linked, tag-bank age, what's scheduled
-//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM] [--over-max] [--gap M] [--max N] [--ad ID (a queued ad the owner named)]
+//   plan [--date D] [--dry] [--platforms a,b] [--breakouts] [--extra N] [--at HH:MM] [--over-max] [--gap M] [--max N] [--ad ID (a queued ad the owner named)] [--now (with --ad: post it right away, owner request only)]
 //                          pick today's videos (originals and variants) and schedule them (default: today,
 //                          America/New_York); --breakouts only pushes breakout ads to the platforms they're not on
 //   sync                   update scheduled posts with their live status, ids and URLs; tag live YouTube
@@ -995,8 +995,10 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       if (pc.quiet_hours) gapCfg = { ...gapCfg, quiet_hours: pc.quiet_hours };
       // replan puts each new post in the slot of a post it took out
       const want = opts.slots?.[platform]?.[i];
-      const slot = (want && pickSlot(gapCfg, date, want, [], slotsUsed, true)) || pickSlot(gapCfg, date, at || setting.slot, pc.default_slots, slotsUsed);
-      if (at && slot !== at) {
+      // --now with --ad: the owner asked for this one queued ad to go up right away (outside slots and quiet hours, once)
+      const nowSlot = args.now && args.ad ? new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()) : null;
+      const slot = nowSlot || (want && pickSlot(gapCfg, date, want, [], slotsUsed, true)) || pickSlot(gapCfg, date, at || setting.slot, pc.default_slots, slotsUsed);
+      if (!nowSlot && at && slot !== at) {
         results.push({ platform, video: ad.id, skipped: `--at ${at} is under 15 minutes away or within ${gapCfg.min_gap_minutes || 90} minutes of another post on ${date}` });
         continue;
       }
@@ -1007,7 +1009,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       if (variable === "slot" && slot !== setting.slot) { variable = "none"; variant = null; }
       setting.slot = slot;
       slotsUsed.add(setting.slot);
-      const when = zonedToUtc(date, setting.slot);
+      const when = nowSlot ? new Date() : zonedToUtc(date, setting.slot);
       const { tags, source } = pickTags(bank, platform, cfg, setting, ad);
       if (!tags.length) {
         results.push({ platform, skipped: `no bank tags for ${source}` });
@@ -1036,6 +1038,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
         idempotencyKey: `unspool-${date}-${platform}-${idx}-${vr ? vr.id : ad.id}-${createHash("sha1").update(mediaUrl).digest("hex").slice(0, 8)}${opts.keySuffix || (args.ad ? `-a${Date.now().toString(36)}` : "")}`, // --ad re-times an ad already sent once: a fresh key
         notes: `autoposter ${vr ? vr.id : ad.id} ${variable}=${variant ?? "-"}`,
       };
+      if (nowSlot) delete body.scheduleDate; // posts immediately
       if (platform !== "twitter") body.firstComment = { comment: firstComment(platform, ad) };
       if (platform === "youtube") {
         const ytTags = [...new Set(source === "topic" ? tags : [...tags, ...youtubeKeywords(bank)])]; // study keywords only on study ads
