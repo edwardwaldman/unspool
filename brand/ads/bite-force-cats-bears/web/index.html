@@ -189,7 +189,7 @@ function hook(t) {
     const nm = wt("hook", w), d = t - nm + 0.1;
     const p = outBack(t / 0.35) * (d > 0 && d < 0.4 ? 1 + 0.14 * Math.sin(Math.PI * d / 0.4) : 1); if (p <= 0) return;
     const open = 24 + Math.sin(t * 5 + k * 2) * 6;
-    s += `<svg class="a" viewBox="0 0 600 480" style="left:${x}px;top:${y}px;width:380px;height:304px;transform:scale(${p.toFixed(3)});transform-origin:50% 60%;filter:brightness(.42) contrast(1.25) saturate(.6)">${head(id, open)}</svg>`;
+    s += `<svg class="a" viewBox="0 0 600 480" style="left:${x}px;top:${y}px;width:380px;height:304px;transform:scale(${p.toFixed(3)});transform-origin:50% 60%">${head(id, open)}</svg>`;
     s += `<div class="a" style="left:${x + 250}px;top:${y + 10}px;font:700 64px/1 Unb;color:${PAPER};transform:rotate(${k % 2 ? -8 : 8}deg) scale(${outBack((t - 0.1) / 0.3).toFixed(3)})">?</div>`;
   });
   s += `</div>`;
@@ -277,7 +277,6 @@ window.renderAt = (t) => {
     if (!pv && sl < 1) st = `<div style="opacity:${sl}">${st}</div>`;
     s = st + frame(i, t, nameEl(a.name, a.t0, t), a.sub, `${pad(i + 1)} <span style="color:${MUTED}">/ ${pad(NA)}</span>`) + panel(i, t) + footer();
   }
-  if (t < 0.08) s += `<div class="a" style="inset:0;background:#000;opacity:${1 - t / 0.08}"></div>`;
   ov.innerHTML = `<svg width="0" height="0" style="position:absolute">${DEFS}${OBJ_DEFS}</svg>` + s;
 };
 await Promise.all(["lockup-horizontal.svg", "maya-phone.png", "maya-cheer.png", "mito.jpg", "dna.jpg", "r1.jpg"].map((src) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = src; })));
