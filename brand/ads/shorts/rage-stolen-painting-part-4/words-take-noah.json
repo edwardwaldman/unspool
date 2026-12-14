@@ -1,0 +1,47 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "noah",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 33,
+ "made_at": "2026-12-14T00:54:27+00:00",
+ "text": "Nice video. Did a robot paint it?",
+ "words": [
+  {
+   "text": "Nice",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "video.",
+   "start": 0.4,
+   "end": 1.08
+  },
+  {
+   "text": "Did",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "a",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "robot",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "paint",
+   "start": 2.0,
+   "end": 2.24
+  },
+  {
+   "text": "it?",
+   "start": 2.32,
+   "end": 2.72
+  }
+ ]
+}

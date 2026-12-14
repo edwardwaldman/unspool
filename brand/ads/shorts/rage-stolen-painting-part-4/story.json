@@ -1,0 +1,409 @@
+{
+ "id": "rage-stolen-painting-part-4",
+ "title": "The Painting · Part 4",
+ "hook": "part 4: I posted my time-lapse AND exposed his dad in front of the whole school... then THIS 😡",
+ "tags": [
+  "art",
+  "school",
+  "scholarship",
+  "storytime"
+ ],
+ "tags_why": "the series' stolen sunset painting, Noah, his dad the head judge and the Rhodes art scholarship",
+ "narrator": "Teke",
+ "char_voice": "Will",
+ "tempo": 1.15,
+ "set": "stage",
+ "subject": "history",
+ "snapper": "me",
+ "key": [
+  "time-lapse",
+  "brushstroke",
+  "dad",
+  "deletes",
+  "AI",
+  "apologize",
+  "ninety-eight",
+  "sixty",
+  "original"
+ ],
+ "boards": {
+  "stage": [
+   "RHODES ART SCHOLARSHIP",
+   "WINNER: NOAH"
+  ]
+ },
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "f",
+   "hair": "#2a1a12",
+   "style": "curly",
+   "shirt": "#e67e22",
+   "tagcol": "#e67e22"
+  },
+  "noah": {
+   "name": "Noah",
+   "skin": "b",
+   "hair": "#3a2416",
+   "style": "short",
+   "shirt": "#2c3e50",
+   "outfit": "hoodie",
+   "tagcol": "#c0392b"
+  },
+  "dad": {
+   "name": "Noah's dad",
+   "skin": "b",
+   "hair": "#bdbdbd",
+   "style": "short",
+   "shirt": "#2a2f3a",
+   "outfit": "suit",
+   "glasses": true,
+   "badge": true,
+   "tagcol": "#8a1f2e"
+  },
+  "principal": {
+   "name": "Principal",
+   "skin": "g",
+   "hair": "#bdbdbd",
+   "style": "white",
+   "shirt": "#3a3f48",
+   "outfit": "suit",
+   "tagcol": "#3a3f48"
+  }
+ },
+ "prev": {
+  "title": "THE PAINTING · PART 3",
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Post your time-lapse on Rhodes",
+  "b": "Expose his dad to the school",
+  "pick": "both"
+ },
+ "opener_line": "You guys chose: do both.",
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: do both."
+  },
+  {
+   "who": "n",
+   "gap": 0.12,
+   "text": "So you post your time-lapse on Rhodes' page. Every brushstroke of your sunset.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "noah",
+      "dad"
+     ],
+     "face": {
+      "noah": "smug",
+      "dad": "smug"
+     },
+     "pose": {
+      "noah": "holdup"
+     },
+     "prop": {
+      "noah": "trophy"
+     },
+     "crowd": "neutral",
+     "names": {
+      "noah": "NOAH",
+      "dad": "HIS DAD · HEAD JUDGE"
+     }
+    },
+    {
+     "w": 4,
+     "type": "phone",
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "post",
+      "user": "rhodesartinstitute",
+      "ucol": "#8a1f2e",
+      "emoji": "🌅",
+      "art": "MY SUNSET · TIME-LAPSE",
+      "likes": 1240,
+      "caption": "every brushstroke, Oct 3 to Oct 21",
+      "c1": "#f39c12",
+      "c2": "#8e44ad"
+     },
+     "face": {
+      "me": "determined"
+     },
+     "flash": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then at the assembly, you put it on the big screen. And say: the head judge is Noah's dad.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "wide",
+     "who": [
+      "me"
+     ],
+     "face": {
+      "me": "determined"
+     },
+     "pose": {
+      "me": "hold"
+     },
+     "prop": {
+      "me": "mic"
+     },
+     "crowd": "stare",
+     "tag": "SCHOOL ASSEMBLY"
+    },
+    {
+     "w": 10,
+     "type": "cu",
+     "who": [
+      "dad"
+     ],
+     "face": {
+      "dad": "smug"
+     },
+     "crowd": "shock",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "But by lunch, Rhodes deletes your post. Flagged: AI-generated.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "notif",
+      "app": "POST REMOVED",
+      "from": "rhodesartinstitute",
+      "msg": "Flagged: AI-generated content."
+     },
+     "face": {
+      "me": "shock"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "gap": 0.12,
+   "text": "Nice video. Did a robot paint it?",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "noah"
+     ],
+     "face": {
+      "noah": "grin"
+     },
+     "pose": {
+      "noah": "point"
+     },
+     "crowd": "laugh"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.04,
+   "text": "And the principal makes you apologize to Noah's dad. On stage.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "principal",
+      "me"
+     ],
+     "face": {
+      "principal": "angry",
+      "me": "cry"
+     },
+     "pose": {
+      "principal": "point"
+     },
+     "crowd": "laugh",
+     "red": true,
+     "hit": true
+    },
+    {
+     "w": 7,
+     "type": "two",
+     "who": [
+      "dad",
+      "me"
+     ],
+     "face": {
+      "dad": "smug",
+      "me": "cry"
+     },
+     "pose": {
+      "dad": "cross"
+     },
+     "crowd": "laugh"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "One last chance: a portfolio review, plus an art history exam.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "board",
+     "who": [],
+     "board": [
+      "LAST CHANCE",
+      "PORTFOLIO + ART HISTORY EXAM"
+     ],
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "snap": true,
+   "text": "So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "gap": 0.16,
+   "text": "You get a ninety-eight. Noah gets a sixty.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "board",
+     "who": [],
+     "board": [
+      "ART HISTORY EXAM",
+      "YOU 98 · NOAH 60"
+     ],
+     "crowd": "none",
+     "hit": true
+    },
+    {
+     "w": 5,
+     "type": "cu",
+     "who": [
+      "noah"
+     ],
+     "face": {
+      "noah": "worried"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "But Noah's dad signs the portfolio review. Yours: \"not original.\"",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "dad",
+      "noah"
+     ],
+     "face": {
+      "dad": "smug",
+      "noah": "grin"
+     },
+     "pose": {
+      "dad": "cross"
+     },
+     "crowd": "none",
+     "red": true
+    },
+    {
+     "w": 7,
+     "type": "board",
+     "who": [],
+     "board": [
+      "PORTFOLIO REVIEW · SIGNED BY NOAH'S DAD",
+      "YOURS: NOT ORIGINAL ❌"
+     ],
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then Noah texts you: \"dad says try painting your own stuff.\"",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "text",
+      "time": "7:33",
+      "app": "MESSAGES",
+      "from": "Noah",
+      "msg": "dad says try painting your own stuff 🎨😂"
+     },
+     "face": {
+      "me": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Do you report Noah's dad to Rhodes... or make Noah paint live, next to you?",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "me"
+     ],
+     "face": {
+      "me": "determined"
+     },
+     "crowd": "none"
+    }
+   ]
+  }
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Report Noah's dad to Rhodes",
+  "b": "Make Noah paint live next to you"
+ }
+}

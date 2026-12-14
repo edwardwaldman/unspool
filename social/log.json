@@ -2031,6 +2031,14 @@
     ],
     "done": {},
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+   },
+   {
+    "ad": "rage-stolen-painting-part-4",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    }
   ],
   "no_repeats": {
@@ -41320,6 +41328,13 @@
    "kind": "schedule",
    "platform": "instagram",
    "decision": "added rage-concert-ticket-part-3 (The Concert Ticket · Part 3) to the library and the Instagram queue",
+   "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+  },
+  {
+   "at": "2026-12-14T00:59:04.581Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added rage-stolen-painting-part-4 (The Painting · Part 4) to the library and the Instagram queue",
    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
   }
  ],
