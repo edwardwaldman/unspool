@@ -19,6 +19,22 @@ import { ReelView } from "./reel-view";
 import { ShareSheet } from "./share-sheet";
 import { HomeScreenTip } from "./home-screen-tip";
 import { useMakeAhead } from "../spool/use-make-ahead";
+import { useExperiments } from "../analytics/experiments";
+import { PAYWALL_ONCE_MS, type ExperimentKey } from "@/lib/experiments-shared";
+
+/** The A/B tests a free (or signed-out) viewer of a document's reels takes part in; logged as seen when the feed opens. */
+const FEED_TESTS: ExperimentKey[] = ["price_week", "card_note", "paywall_once"];
+const NO_TESTS: ExperimentKey[] = [];
+/** paywall_once: when each paywall reason last showed in this tab (shared across documents). */
+const paywallLastShown = new Map<string, number>();
+/** Why a locked reel's paywall shows (the same reasons UnlockSheet logs). "free": a free reel that is ready, not an ask. */
+function paywallWhy(spool: SpoolDTO, viewer: ViewerDTO | null) {
+  const usage = viewer?.usage;
+  if (spool.demo || !viewer?.signedIn || !usage) return "signin";
+  if (usage.tier !== "free") return "upgrade";
+  if (usage.freeUsedToday >= usage.freePerDay) return "cap";
+  return spool.nextFreeUnlockAt && Date.parse(spool.nextFreeUnlockAt) > Date.now() ? "wait" : "free";
+}
 
 export type FeedItem = { key: string; spool: SpoolDTO | null; reel: ReelDTO | null };
 
@@ -270,6 +286,10 @@ export function Feed({
 
   // Swiping onto a locked reel slides up the paywall (once per reel, unless tapped again).
   const active = items[index];
+  // A/B tests (lib/experiments-shared.ts). paywall_once "test": swiping onto a locked reel opens the paywall for a given
+  // reason at most once a minute (control: every locked reel, as before). Tapping a locked reel always opens it.
+  const exp = useExperiments(!viewer?.signedIn || viewer.usage?.tier === "free" ? FEED_TESTS : NO_TESTS);
+  const paywallOnce = (viewer?.usage?.exp?.paywall_once ?? exp?.variants.paywall_once) === "test";
   // A paid document's later reels are made as the viewer gets near them.
   useMakeAhead(active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
   // Only a reel that's actually playable counts as viewed: the loading screen has the same reel id, so counting it there
@@ -308,7 +328,10 @@ export function Feed({
       dismissedPaywall.current.clear();
       lastLockedId.current = r?.id ?? null;
     }
-    if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id)) {
+    const why = active?.spool ? paywallWhy(active.spool, viewer) : null;
+    const last = why ? paywallLastShown.get(why) : undefined;
+    const tooSoon = paywallOnce && why !== "free" && last !== undefined && Date.now() - last < PAYWALL_ONCE_MS;
+    if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id) && !tooSoon) {
       const t = setTimeout(() => setPaywallFor(index), 350);
       return () => clearTimeout(t);
     }
@@ -328,6 +351,9 @@ export function Feed({
     track("unlock_bar_shown", lockedCount);
   }, [unlockAt, lockedCount]);
   const paywallItem = paywallFor !== null ? items[paywallFor] : null;
+  useEffect(() => {
+    if (paywallItem?.spool) paywallLastShown.set(paywallWhy(paywallItem.spool, viewer), Date.now());
+  }, [paywallItem?.spool, paywallFor]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     // A 9:16 frame, centred: on phones it is the whole screen; on a tablet it stays a vertical video with

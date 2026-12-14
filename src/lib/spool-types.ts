@@ -1,3 +1,4 @@
+import type { Assignments } from "./experiments-shared";
 import type { DocumentStatus, ReelStatus } from "./db-types";
 import type { ReelStyle } from "./reel-style";
 import type { ReelScript } from "./schema";
@@ -80,6 +81,8 @@ export type UsageDTO = {
   prices: Record<"plus" | "pro" | "ultra", { cents: number; credits: number }>;
   topupCents: number;
   topupCredits: number;
+  /** This account's A/B test arms (server-decided; prices above already follow price_week). */
+  exp?: Assignments;
 };
 
 export type ViewerDTO = {

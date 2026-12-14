@@ -10,7 +10,7 @@ export async function GET() {
   if (!supabaseConfigured) return notConfigured();
   const viewer = await getViewer();
   if (!viewer.userId) return error(401, "Sign in first");
-  const usage = await usageFor(entitlementFor(viewer.profile), viewer.profile).catch(() => null);
+  const usage = await usageFor(entitlementFor(viewer.profile), viewer.profile, viewer).catch(() => null);
   if (!usage) return error(503, "Couldn't load your credits.");
   return json({ usage }, { headers: { "Cache-Control": "no-store" } });
 }

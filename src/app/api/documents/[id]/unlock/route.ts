@@ -23,7 +23,7 @@ export async function POST(req: Request, ctx: RouteContext<"/api/documents/[id]/
   const ent = entitlementFor(viewer.profile);
 
   const result = body.mode === "credits" || ent.tier !== "free" ? await unlockWithCredits(doc, ent) : await unlockFreeReel(doc, ent, viewer.ownerUnlimited ? null : await clientIpHash());
-  const usage = await usageFor(ent, viewer.profile).catch(() => null);
+  const usage = await usageFor(ent, viewer.profile, viewer).catch(() => null);
   if (result.status === "error") return error(503, "Couldn't unlock right now. Try again in a minute.");
   return json({ ...result, usage });
 }

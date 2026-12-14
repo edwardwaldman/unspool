@@ -1,4 +1,7 @@
-import { formatCents, PLANS, TRIAL } from "@/lib/plans";
+"use client";
+
+import { PLANS, TRIAL } from "@/lib/plans";
+import { PlusWeekPrice } from "./plus-price";
 
 /**
  * The trial's terms in one line, under every button that starts it: card needed but $0 today, TRIAL.days with Ultra's
@@ -7,7 +10,7 @@ import { formatCents, PLANS, TRIAL } from "@/lib/plans";
 export function TrialTerms({ className = "" }: { className?: string }) {
   return (
     <p className={className} data-testid="trial-terms">
-      Card needed, $0 today. {TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra free, then {PLANS[TRIAL.tier].name} at {formatCents(PLANS[TRIAL.tier].priceCents)}/week until you cancel. We&apos;ll email you before you&apos;re charged.
+      Card needed, $0 today. {TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra free, then {PLANS[TRIAL.tier].name} at <PlusWeekPrice />/week until you cancel. We&apos;ll email you before you&apos;re charged.
     </p>
   );
 }

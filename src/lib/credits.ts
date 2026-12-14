@@ -4,6 +4,8 @@ import type { UsageDTO } from "./spool-types";
 import { LIMITS } from "./config";
 import { claimRate } from "./rate";
 import { adminClient } from "./supabase/admin";
+import { resolveExperiments, whoFromProfile, type ExperimentWho } from "./experiments";
+import { plusWeekCents } from "./experiments-shared";
 import { isSubscribed, ownerUnlimited, withStoredView, type Profile } from "./viewer";
 
 // Server-side credit accounting. All checks and writes happen in SQL (claim_credits, claim_free_reel,
@@ -111,11 +113,13 @@ export async function topupBalance(subject: string): Promise<number> {
 }
 
 /** What the usage meter shows. */
-export async function usageFor(ent: Entitlement, profile: Profile | null): Promise<UsageDTO> {
+export async function usageFor(ent: Entitlement, profile: Profile | null, who?: ExperimentWho): Promise<UsageDTO> {
   const db = adminClient();
-  const [{ data: bal }, { data: freeUsed }] = await Promise.all([
+  const [{ data: bal }, { data: freeUsed }, exp] = await Promise.all([
     db.rpc("credit_balance", { p_subject: ent.subject, p_period_start: ent.periodStart }),
     db.rpc("free_reels_used", { p_subject: ent.subject }),
+    // The A/B arms (price_week sets Plus's weekly price below: the same one the checkout charges).
+    resolveExperiments(who ?? whoFromProfile(profile)),
   ]);
   const row = (Array.isArray(bal) ? bal[0] : bal) as { used?: number; topup?: number } | null;
   const used = Math.max(0, row?.used ?? 0);
@@ -134,12 +138,13 @@ export async function usageFor(ent: Entitlement, profile: Profile | null): Promi
     freePerDay: FREE_REELS_PER_DAY,
     freeIntervalMin: FREE_REEL_INTERVAL_MIN,
     prices: {
-      plus: { cents: PLANS.plus.priceCents, credits: PLANS.plus.credits },
+      plus: { cents: plusWeekCents(exp.variants.price_week), credits: PLANS.plus.credits },
       pro: { cents: PLANS.pro.priceCents, credits: PLANS.pro.credits },
       ultra: { cents: PLANS.ultra.priceCents, credits: PLANS.ultra.credits },
     },
     topupCents: TOPUP.priceCents,
     topupCredits: TOPUP.credits,
+    exp: exp.variants,
   };
 }
 
@@ -262,7 +267,7 @@ export async function refundReel(reelId: string) {
 /** The client view of the viewer, with their usage meter. */
 export async function viewerDTO(viewer: import("./viewer").Viewer): Promise<import("./spool-types").ViewerDTO> {
   const [usage, madeReel] = await Promise.all([
-    viewer.userId ? usageFor(entitlementFor(viewer.profile), viewer.profile).catch(() => null) : null,
+    viewer.userId ? usageFor(entitlementFor(viewer.profile), viewer.profile, viewer).catch(() => null) : null,
     viewer.userId ? hasMadeReel(viewer.userId) : Promise.resolve(false),
   ]);
   return { signedIn: Boolean(viewer.userId), email: viewer.email, subscribed: viewer.subscribed, usage, madeReel };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HowSteps } from "@/components/shell/how-steps";
 import { MarketingPage } from "@/components/shell/marketing-page";
+import { PlusWeekPrice } from "@/components/billing/plus-price";
 import { formatCents, FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TOPUP } from "@/lib/plans";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import { buildSegments } from "@/lib/segments";
@@ -125,7 +126,7 @@ export default function AboutPage() {
         <div>
           <div className="label">Pricing</div>
           <p className="mt-2 font-display text-[30px] leading-tight">
-            Your first reel is free, then 1 every {FREE_REEL_INTERVAL_MIN} min. Plus from {formatCents(PLANS.plus.priceCents)}/week
+            Your first reel is free, then 1 every {FREE_REEL_INTERVAL_MIN} min. Plus from <PlusWeekPrice />/week
           </p>
         </div>
         <Link href="/pricing" className="text-[14px] text-thread underline underline-offset-4">

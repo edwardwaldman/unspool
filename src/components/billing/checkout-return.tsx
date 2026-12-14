@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { PLANS, TRIAL, formatCents } from "@/lib/plans";
 import { track } from "../analytics/track";
 import { startCheckout, type CheckoutRequest } from "./checkout";
+import { usePlusWeekCents } from "./plus-price";
 
 /** Set when a checkout opens (startCheckout), cleared on a successful return: tells a back-button return apart. */
 export const CHECKOUT_OUT_KEY = "unspool_checkout_out";
@@ -43,6 +44,8 @@ export function CheckoutReturn() {
   const [answered, setAnswered] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  // Plus's price for this visitor (price_week A/B test): left out of the sentence until it's known.
+  const plusCents = usePlusWeekCents();
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -100,7 +103,7 @@ export function CheckoutReturn() {
         <h2 className="font-display text-[24px] leading-[1.1]">No charge was made</h2>
         <p className="mt-2 text-[14.5px] leading-snug text-muted">
           {trial
-            ? `Your free reels are still here. The Ultra trial is $0 today: Stripe asks for a card only so ${PLANS[TRIAL.tier].name} can carry on after ${TRIAL.days === 1 ? "a day" : `${TRIAL.days} days`}, at ${formatCents(PLANS[TRIAL.tier].priceCents)}/week, if you don't cancel. We email you before you're charged.`
+            ? `Your free reels are still here. The Ultra trial is $0 today: Stripe asks for a card only so ${PLANS[TRIAL.tier].name} can carry on after ${TRIAL.days === 1 ? "a day" : `${TRIAL.days} days`}${plusCents !== null ? `, at ${formatCents(plusCents)}/week,` : ""} if you don't cancel. We email you before you're charged.`
             : "Your free reels are still here, and nothing was charged."}
         </p>
 

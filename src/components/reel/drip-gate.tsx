@@ -14,6 +14,7 @@ import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { nextEasternMidnight } from "@/lib/eastern";
 import { PaywallSheet } from "./paywall-sheet";
 import { track } from "../analytics/track";
+import { CARD_NOTE } from "@/lib/experiments-shared";
 
 const NAME: Record<Tier, string> = { free: "Free", plus: "Plus", pro: "Pro", ultra: "Ultra" };
 
@@ -247,7 +248,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         <p className="mt-4 rounded-[14px] border border-line py-3 text-center text-[14px] font-semibold text-thread" data-testid="drip-countdown">Open part {nextReel} to unspool it free</p>
       ) : null}
 
-      {usage.trialEligible ? <UltraCard /> : <PlusCard sample={false} />}
+      {usage.trialEligible ? <UltraCard /> : <PlusCard sample={false} cents={usage.prices.plus.cents} />}
 
       <button
         type="button"
@@ -256,10 +257,17 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         className="mt-3 min-h-[62px] w-full rounded-full bg-thread px-4 text-[19px] font-bold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock My A+ Free" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock My A+ Free" : `Get Plus · ${formatCents(usage.prices.plus.cents)}/week`}
       </button>
       {/* No terms under the trial button (owner's call, Dec 9 2026): the price after the trial and the card are spelled out on
           Stripe's page before a card is entered, and the trial emails (confirmation, reminder 3 hours before) repeat them. */}
+      {/* card_note A/B test: one small, true line under the trial button (TRIAL: card required, $0 today, a day of Ultra,
+          cancel any time in Plan & billing). Control keeps the button bare, as before. */}
+      {usage.trialEligible && usage.exp?.card_note === "test" && (
+        <p className="mt-2 text-center text-[12.5px] leading-snug text-muted" data-testid="card-note">
+          {CARD_NOTE}
+        </p>
+      )}
       {usage.trialEligible ? null : (
         <>
           <p className="mt-2 text-center text-[12px] leading-snug text-muted">Card needed. Cancel any time in Plan & billing.</p>
@@ -386,7 +394,8 @@ function UltraCard() {
  * The paywall sells Plus instead of only pushing a button (owner's call, Dec 8 2026): what you get, big and bold, then
  * the offer. With the sample still unused the offer is 3 reels free with no card; after it, Plus itself.
  */
-function PlusCard({ sample }: { sample: boolean }) {
+/** `cents`: Plus's weekly price from the server (the price_week A/B arm), the one the checkout charges. */
+function PlusCard({ sample, cents }: { sample: boolean; cents: number }) {
   return (
     <div className="mt-4 rounded-[16px] border border-line bg-paper p-3.5" data-testid="plus-card">
       <div className="flex items-center justify-between gap-2">
@@ -405,7 +414,7 @@ function PlusCard({ sample }: { sample: boolean }) {
         ))}
       </ul>
       <div className="mt-3 border-t border-line pt-2.5 text-[13px] font-semibold text-ink">
-        {sample ? `Try it now: your next ${TRIAL.maxReels} reels free. No card.` : `${formatCents(PLANS.plus.priceCents)}/week. Cancel any time.`}
+        {sample ? `Try it now: your next ${TRIAL.maxReels} reels free. No card.` : `${formatCents(cents)}/week. Cancel any time.`}
       </div>
     </div>
   );

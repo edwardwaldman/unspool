@@ -30,8 +30,10 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
   if ((await searchParams).reset === "1") redirect("/reset");
   const viewer = supabaseConfigured ? await getViewer() : null;
   const tier = tierOf(viewer?.profile ?? null);
-  const usage = viewer?.userId ? await usageFor(entitlementFor(viewer.profile), viewer.profile).catch(() => null) : null;
+  const usage = viewer?.userId ? await usageFor(entitlementFor(viewer.profile), viewer.profile, viewer).catch(() => null) : null;
   const up = nextTier(tier);
+  // Plus's weekly price follows this account's price_week A/B arm (usageFor applies it; the checkout charges the same).
+  const weekOf = (t: Exclude<typeof tier, "free">) => (t === "plus" ? (usage?.prices.plus.cents ?? PLANS.plus.priceCents) : PLANS[t].priceCents);
   return (
     <AppShell active="profile">
       <Suspense>
@@ -68,14 +70,14 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
               {usage?.trialEligible && (
                 <div>
                   <BillingButton mode="trial" label="Try Ultra free" />
-                  <p className="mt-2 text-center text-[12.5px] text-muted">Card needed, $0 today. {TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra, then {PLANS[TRIAL.tier].name} at {formatCents(PLANS[TRIAL.tier].priceCents)}/week unless you cancel. We&apos;ll email you before you&apos;re charged.</p>
+                  <p className="mt-2 text-center text-[12.5px] text-muted">Card needed, $0 today. {TRIAL.days === 1 ? "1 day" : `${TRIAL.days} days`} of Ultra, then {PLANS[TRIAL.tier].name} at {formatCents(weekOf(TRIAL.tier))}/week unless you cancel. We&apos;ll email you before you&apos;re charged.</p>
                 </div>
               )}
               {up && (
                 <div>
-                  <BillingButton mode="subscribe" tier={up} label={`${tier === "free" ? "Get" : "Upgrade to"} ${PLANS[up].name}, ${formatCents(PLANS[up].priceCents)}/week`} />
+                  <BillingButton mode="subscribe" tier={up} label={`${tier === "free" ? "Get" : "Upgrade to"} ${PLANS[up].name}, ${formatCents(weekOf(up))}/week`} />
                   <p className="mt-2 text-center text-[12.5px] text-muted">
-                    {PLANS[up].credits.toLocaleString("en-US")} reels a week ({approxMonthly(PLANS[up].priceCents)})
+                    {PLANS[up].credits.toLocaleString("en-US")} reels a week ({approxMonthly(weekOf(up))})
                   </p>
                 </div>
               )}

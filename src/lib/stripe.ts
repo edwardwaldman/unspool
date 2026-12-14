@@ -7,6 +7,7 @@ import { adminClient } from "./supabase/admin";
 import { thankForInvoice, thankForTopup } from "./thank-you";
 import { trialNotices } from "./trial-notice";
 import { withStoredView, type Profile } from "./viewer";
+import { PLUS_TEST_CENTS } from "./experiments-shared";
 
 let stripe: Stripe | null = null;
 
@@ -104,7 +105,7 @@ function periodStart(sub: Stripe.Subscription): string | null {
   return starts.length ? new Date(Math.max(...starts) * 1000).toISOString() : null;
 }
 
-const lookupKey = (tier: Exclude<Tier, "free">, billing: Billing) => `unspool_${tier}_${priceFor(tier, billing)}_${billing}`;
+const lookupKey = (tier: Exclude<Tier, "free">, billing: Billing, cents: number) => `unspool_${tier}_${cents}_${billing}`;
 const envFor = (tier: Exclude<Tier, "free">, billing: Billing) => (billing === "year" ? `${PLANS[tier].priceEnv}_YEARLY` : PLANS[tier].priceEnv);
 
 /**
@@ -130,27 +131,35 @@ async function ensureTaxCode(product: string | Stripe.Product | Stripe.DeletedPr
  * The Stripe price id for a paid tier: STRIPE_PRICE_<TIER> when set, else a price found by lookup key,
  * else one created on the spot (same amount as PLANS, so plan switching in the portal can use it).
  */
-export async function priceIdFor(tier: Exclude<Tier, "free">, billing: Billing = "week"): Promise<string> {
+export async function priceIdFor(tier: Exclude<Tier, "free">, billing: Billing = "week", cents?: number): Promise<string> {
   const env = envFor(tier, billing);
   const stripe = getStripe();
-  if (env && process.env[env]) {
+  // An A/B test price (lib/experiments-shared.ts: Plus at $5.99/week) is its own price on the plan's usual product.
+  const amount = cents ?? priceFor(tier, billing);
+  const variant = amount !== priceFor(tier, billing);
+  if (!variant && env && process.env[env]) {
     const fixed = process.env[env]!;
     await ensureTaxCode((await stripe.prices.retrieve(fixed)).product);
     return fixed;
   }
-  const key = lookupKey(tier, billing);
+  const key = lookupKey(tier, billing, amount);
   const found = await stripe.prices.list({ lookup_keys: [key], active: true, limit: 1 });
   if (found.data[0]) {
     await ensureTaxCode(found.data[0].product);
     return found.data[0].id;
   }
+  let product: string | null = null;
+  if (variant) {
+    const base = await stripe.prices.retrieve(await priceIdFor(tier, billing));
+    product = typeof base.product === "string" ? base.product : base.product.id;
+  }
   const price = await stripe.prices.create({
     currency: CURRENCY,
-    unit_amount: priceFor(tier, billing),
+    unit_amount: amount,
     recurring: { interval: billing },
     lookup_key: key,
-    metadata: { tier, billing },
-    product_data: { name: `Unspool ${PLANS[tier].name}${billing === "year" ? " (yearly)" : ""}`, metadata: { tier }, tax_code: TAX_CODE },
+    metadata: { tier, billing, ...(variant ? { experiment: "price_week" } : {}) },
+    ...(product ? { product } : { product_data: { name: `Unspool ${PLANS[tier].name}${billing === "year" ? " (yearly)" : ""}`, metadata: { tier }, tax_code: TAX_CODE } }),
   });
   return price.id;
 }
@@ -272,6 +281,20 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   else await db.from("profiles").update(update).eq("stripe_customer_id", customerId);
   // The trial emails: a confirmation and a reminder before the first charge, or calling the reminder off.
   if (userId && (sub.trial_end || sub.status === "trialing")) await trialNotices(sub, userId);
+  // For the A/B results: a trial called off before it turned paid (cancelled in the portal, or ended unpaid).
+  if (userId && sub.trial_end && sub.trial_end * 1000 > Date.now() - 60_000 && (sub.cancel_at_period_end || sub.cancel_at || sub.status === "canceled")) {
+    await logBillingEvent({ user_id: userId, event: "trial_cancelled", ref: `trial_cancel:${sub.id}` });
+  }
+}
+
+/** One row of public.billing_events (A/B results). `ref` makes a retried webhook a no-op. Never throws. */
+export async function logBillingEvent(row: { user_id: string; event: "paid" | "trial_cancelled" | "checkout_started"; amount?: number; currency?: string | null; ref?: string | null }) {
+  try {
+    const { error } = await adminClient().from("billing_events").insert({ amount: 0, ...row });
+    if (error && error.code !== "23505") console.error("[stripe] billing event failed", row.event, error);
+  } catch (err) {
+    console.error("[stripe] billing event failed", row.event, err);
+  }
 }
 
 /**
@@ -427,6 +450,8 @@ export async function invoicePaid(inv: Stripe.Invoice) {
     userId = data?.id ?? null;
   }
   if (!userId) return;
+  // For the A/B results (revenue per arm): every subscription payment, once per invoice.
+  await logBillingEvent({ user_id: userId, event: "paid", amount: inv.amount_paid, currency: inv.currency, ref: `inv:${inv.id}` });
   // First payment: no earlier invoice on this subscription took money (a trial's $0 invoice doesn't count).
   const paid = await stripe.invoices.list({ subscription: subId, status: "paid", limit: 20 });
   const earlier = paid.has_more || paid.data.some((i) => i.id !== inv.id && i.amount_paid > 0 && i.created <= inv.created);
@@ -459,13 +484,14 @@ const CANCEL_REASON = {
   enabled: true,
   options: ["too_expensive", "unused", "low_quality", "missing_features", "too_complex", "switched_service", "customer_service", "other"] as ("too_expensive" | "unused" | "low_quality" | "missing_features" | "too_complex" | "switched_service" | "customer_service" | "other")[],
 };
-const PLAN_SWITCH_VERSION = "2";
+const PLAN_SWITCH_VERSION = "3";
 let planSwitch: Promise<string> | null = null;
 export function planSwitchConfiguration(origin: string): Promise<string> {
   planSwitch ??= (async () => {
     const stripe = getStripe();
     // Every paid plan, weekly and yearly (missing prices are created, as checkout would).
-    const ids = await Promise.all(PAID_TIERS.flatMap((t) => (["week", "year"] as const).map((b) => priceIdFor(t, b))));
+    // Plus's A/B test price too, so someone in that arm can switch onto it.
+    const ids = [...(await Promise.all(PAID_TIERS.flatMap((t) => (["week", "year"] as const).map((b) => priceIdFor(t, b))))), await priceIdFor("plus", "week", PLUS_TEST_CENTS)];
     const byProduct = new Map<string, string[]>();
     for (const id of ids) {
       const price = await stripe.prices.retrieve(id);

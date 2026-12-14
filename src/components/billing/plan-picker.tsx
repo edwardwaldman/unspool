@@ -6,6 +6,7 @@ import { track } from "../analytics/track";
 import { Sheet } from "../ui/sheet";
 import { toast } from "../ui/toast";
 import { startCheckout } from "./checkout";
+import { usePlusWeekCents } from "./plus-price";
 
 const PERKS: Record<Exclude<Tier, "free">, string> = {
   plus: "reel style, no watermark, up to 60 pages",
@@ -46,6 +47,9 @@ export function SeeAllPlans({ returnTo, trialEligible, inline = false }: { retur
 export function PlanPicker({ open, onClose, returnTo, trialEligible = false }: { open: boolean; onClose: () => void; returnTo?: "/studio"; trialEligible?: boolean }) {
   const [billing, setBilling] = useState<Billing>("week");
   const [busy, setBusy] = useState<Tier | null>(null);
+  // Plus's weekly price follows this visitor's price_week arm (the same one the checkout charges).
+  const plus = usePlusWeekCents();
+  const weeklyOf = (t: Tier) => (t === "plus" ? (plus ?? undefined) : undefined);
   const pick = async (tier: Exclude<Tier, "free">) => {
     setBusy(tier);
     const trial = trialEligible && tier === TRIAL.tier && billing === "week";
@@ -70,14 +74,15 @@ export function PlanPicker({ open, onClose, returnTo, trialEligible = false }: {
               onClick={() => setBilling(b)}
               className={`rounded-full px-4 py-1.5 text-[13.5px] font-semibold ${billing === b ? "bg-ink text-paper" : "text-muted"}`}
             >
-              {b === "week" ? "Weekly" : `Yearly (save up to ${Math.max(...PAID_TIERS.map(yearlySavingsPct))}%)`}
+              {b === "week" ? "Weekly" : `Yearly (save up to ${Math.max(...PAID_TIERS.map((t) => yearlySavingsPct(t, weeklyOf(t))))}%)`}
             </button>
           ))}
         </div>
         <ul className="mt-4 space-y-2.5">
           {PAID_TIERS.map((tier) => {
             const p = PLANS[tier];
-            const cents = priceFor(tier, billing);
+            const cents = priceFor(tier, billing, weeklyOf(tier));
+            const unknown = tier === "plus" && billing === "week" && plus === null;
             return (
               <li key={tier}>
                 <button
@@ -98,7 +103,7 @@ export function PlanPicker({ open, onClose, returnTo, trialEligible = false }: {
                       {p.credits} reels a week, {PERKS[tier]}
                     </div>
                   </div>
-                  <div className="shrink-0 text-right">
+                  <div className={`shrink-0 text-right ${unknown ? "invisible" : ""}`}>
                     <div className="font-mono text-[17px] font-bold text-ink">{busy === tier ? "…" : formatCents(cents)}</div>
                     <div className="text-[11.5px] text-muted">{billing === "week" ? `/week (${approxMonthly(cents)})` : "/year"}</div>
                   </div>

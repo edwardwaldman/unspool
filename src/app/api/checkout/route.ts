@@ -3,7 +3,9 @@ import { tierOf } from "@/lib/credits";
 import { MAX_REELS, siteUrl, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { CURRENCY, DEAL, dealActive, isBilling, isTier, TIERS, TRIAL, topupPack } from "@/lib/plans";
-import { ensureCustomer, planSwitchConfiguration, getStripe, priceIdFor, stripeConfigured, TAX_CODE, wrongStripeAccount } from "@/lib/stripe";
+import { ensureCustomer, logBillingEvent, planSwitchConfiguration, getStripe, priceIdFor, stripeConfigured, TAX_CODE, wrongStripeAccount } from "@/lib/stripe";
+import { resolveExperiments } from "@/lib/experiments";
+import { plusWeekCents } from "@/lib/experiments-shared";
 import { claimRate } from "@/lib/rate";
 import { getViewer } from "@/lib/viewer";
 
@@ -45,6 +47,11 @@ async function checkout(req: Request) {
   const kind = body.kind === "topup" ? "topup" : body.kind === "trial" ? "trial" : "subscription";
   const tier = kind === "trial" ? TRIAL.tier : isTier(body.tier) && body.tier !== "free" ? body.tier : "plus";
   const billing = kind === "subscription" && isBilling(body.billing) ? body.billing : "week";
+  // The price_week A/B test, read here on the server (never from the request): weekly Plus, the trial included, is
+  // charged at this visitor's arm, the same price their paywall and /pricing showed. Other tiers and yearly never change.
+  const { variants } = await resolveExperiments(viewer);
+  const cents = tier === "plus" && billing === "week" ? plusWeekCents(variants.price_week) : undefined;
+  const planPrice = () => priceIdFor(tier, billing, cents);
 
   const origin = siteUrl(new URL(req.url).origin);
   const asked = Number(body.reel ?? 2);
@@ -91,7 +98,7 @@ async function checkout(req: Request) {
       return_url: `${origin}${returnPath}`,
       flow_data: {
         type: "subscription_update_confirm",
-        subscription_update_confirm: { subscription: sub.id, items: [{ id: item.id, price: await priceIdFor(tier, billing), quantity: 1 }] },
+        subscription_update_confirm: { subscription: sub.id, items: [{ id: item.id, price: await planPrice(), quantity: 1 }] },
         after_completion: { type: "redirect", redirect: { return_url: `${origin}${returnPath}` } },
       },
     });
@@ -150,13 +157,15 @@ async function checkout(req: Request) {
   }
 
   const deal = dealActive();
+  const price = await planPrice();
+  await logBillingEvent({ user_id: viewer.userId, event: "checkout_started", amount: cents ?? 0, ref: null });
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer,
     client_reference_id: viewer.userId,
     metadata,
     subscription_data: {
-      metadata: { user_id: viewer.userId, tier, billing },
+      metadata: { user_id: viewer.userId, tier, billing, ...(cents !== undefined ? { price_week: variants.price_week } : {}) },
       // The trial: TRIAL.days with Ultra's features in the app, on the Pro price it turns into.
       ...(kind === "trial" ? { trial_period_days: TRIAL.days } : {}),
     },
@@ -164,7 +173,7 @@ async function checkout(req: Request) {
     // No custom_text here: Stripe refuses it on accounts with Managed Payments ("custom_text cannot be used with
     // Managed Payments"), and that refusal broke every trial checkout from Nov 25. The "nothing charged today" line
     // lives on our own paywall, right under the button, instead.
-    line_items: [{ price: await priceIdFor(tier, billing), quantity: 1 }],
+    line_items: [{ price, quantity: 1 }],
     // Black Friday: the discount rides on the new subscription (after the trial, if there is one). Stripe refuses
     // promotion codes alongside a discount, so the code box is hidden while the deal runs.
     ...(deal ? { discounts: [{ coupon: DEAL.coupon[billing] }] } : { allow_promotion_codes: kind !== "trial" }),

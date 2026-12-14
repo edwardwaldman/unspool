@@ -3,17 +3,17 @@ import { supabaseConfigured } from "@/lib/config";
 import { claimRate } from "@/lib/rate";
 import { adminClient } from "@/lib/supabase/admin";
 import { clientIpHash, getViewer } from "@/lib/viewer";
+import { VISITOR_COOKIE } from "@/lib/experiments";
 
 export const dynamic = "force-dynamic";
 
 // The visit log behind the owner panel's "What people did". The browser only sends a visit id and its
 // events; who the user is, the IP and the country always come from the server.
 
-const VISITOR_COOKIE = "unspool_vid";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NAMES = new Set([
   "open", "page", "upload_started", "upload_done", "upload_queued", "signup_shown", "signup_closed", "signup_done", "login_shown", "login", "auth_social",
-  "checkout_clicked", "checkout_cancelled", "checkout_reason", "checkout_retry", "paywall_shown", "paywall_closed", "demo_gate", "watch_demo", "reel_viewed", "loading_shown", "loading_left", "loading_done", "game_start", "game_over", "share_opened", "share_copied", "share_native", "share_app", "share_prompt_shown", "share_prompt_tapped", "keep_scrolling_shown", "keep_scrolling_signup", "keep_scrolling_skip", "starter_topic", "push_enabled", "push_denied", "push_disabled", "push_card_dismissed", "push_popup_shown", "scroll_demo", "demo_click", "cue_tap", "game_daily_done", "game_open", "follow_tiktok", "refresh_shown", "refresh_answered", "refresh_rewatch", "style_upsell_shown", "style_upsell_tapped", "plans_opened", "plan_picked", "unlock_bar_shown", "unlock_bar_tapped", "idle", "close",
+  "checkout_clicked", "checkout_cancelled", "checkout_reason", "checkout_retry", "paywall_shown", "paywall_closed", "demo_gate", "watch_demo", "reel_viewed", "loading_shown", "loading_left", "loading_done", "game_start", "game_over", "share_opened", "share_copied", "share_native", "share_app", "share_prompt_shown", "share_prompt_tapped", "keep_scrolling_shown", "keep_scrolling_signup", "keep_scrolling_skip", "starter_topic", "push_enabled", "push_denied", "push_disabled", "push_card_dismissed", "push_popup_shown", "scroll_demo", "demo_click", "cue_tap", "game_daily_done", "game_open", "follow_tiktok", "refresh_shown", "refresh_answered", "refresh_rewatch", "style_upsell_shown", "style_upsell_tapped", "plans_opened", "plan_picked", "unlock_bar_shown", "unlock_bar_tapped", "exp", "idle", "close",
 ]);
 const MAX_BODY = 16_384;
 const MAX_BATCH = 50;

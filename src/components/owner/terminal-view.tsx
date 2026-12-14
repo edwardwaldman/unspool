@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Account, Arrival, Data, DeviceCounts, Doc, VideoRow, Visit } from "./owner-panel";
 import { pct, sec, useSpeed } from "./speed-data";
+import { money, rate, useExperimentResults } from "./experiments-data";
 
 // The owner panel as one screen on a desktop: every section packed into a terminal-style grid, no page scroll, a live
 // clock, and a refresh every minute. Opened from the panel's "Terminal" button; Esc or "exit" goes back.
@@ -106,6 +107,8 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
     return () => window.clearInterval(t);
   }, []);
   const { s: speed } = useSpeed(range, refreshedAt + speedTick);
+  // The A/B tests, refreshed with the rest of the page.
+  const { d: exps } = useExperimentResults(refreshedAt);
   useEffect(() => {
     const tick = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(tick);
@@ -425,6 +428,29 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
               <span className="truncate text-[#3d8a52]">{u.steps.map((x) => `${x.name.split(" ")[0].toLowerCase()} ${(x.ms / 1000).toFixed(1)}`).join(" · ")}</span>
             </div>
           ))}
+        </Box>
+
+        {/* A/B tests: per arm, people exposed → trial → paid, and revenue per exposed person (decides the price test) */}
+        <Box title="Experiments" right="ctl | test · exp › trial › paid · $/exposed">
+          {exps?.results.map((r) => (
+            <div key={r.key} className="mb-1">
+              <div className="flex gap-2 whitespace-nowrap">
+                <span className="text-[#9effb0]">{r.key}</span>
+                <span className={r.enabled ? (r.forced ? "text-[#e9ff70]" : "text-[#5fd27a]") : "text-[#3d8a52]"}>{r.enabled ? (r.forced ? `forced ${r.forced}` : "on") : "off"}</span>
+                <span className="truncate text-[#3d8a52]">{r.call.ready ? r.call.note : "too early to call"}</span>
+              </div>
+              {r.arms.map((a) => (
+                <div key={a.variant} className="flex gap-2 whitespace-nowrap pl-2">
+                  <span className="w-[44px] text-[#6fae80]">{a.variant === "control" ? "ctl" : "test"}</span>
+                  <span className="text-[#c8ffd4]">{a.exposed}</span>
+                  <span className="text-[#3d8a52]">› pw {a.paywallSeen} › tap {a.tappedTrial} › trial {a.trialStarted} ({rate(a.trialStarted, a.exposed)}) › paid {a.paid}</span>
+                  <span className="text-[#e9ff70]">{money(a.revenuePerExposedCents)}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+          {exps?.prices && <div className="text-[#3d8a52]">stripe: {exps.prices.map((p) => `${p.variant} ${p.unitAmount !== null ? money(p.unitAmount) : "?"}${p.ok ? " ok" : " FAIL"}`).join(" · ")}</div>}
+          {!exps && <div className="text-[#3d8a52]">loading</div>}
         </Box>
       </div>
     </div>
