@@ -180,14 +180,14 @@ const footer = () => `<div class="a" style="left:0;right:0;top:1176px;text-align
 // --- hook: how hard can a megalodon bite?
 function hook(t) {
   let s = frame(-1, t, "", "", `<span style="color:${MUTED}">${NA} BITES</span>`);
-  const q = outBack(t / 0.35);
+  const q = (0.85 + 0.15 * outBack(t / 0.35));
   s += `<div class="a" style="left:28px;top:116px;width:664px;transform:scale(${q.toFixed(3)});transform-origin:0 50%;font:700 42px/1.08 Unb;color:${INK};letter-spacing:-1px"><span style="color:${BUTTER}">TIGER</span>, <span style="color:${CORAL}">LION</span> OR <span style="color:${SAGE}">BEAR</span>: WHO BITES HARDER?</div>`;
   s += `<div class="a" style="left:${STG.x}px;top:${STG.y}px;width:${STG.w}px;height:${STG.h}px;background:#f3e2c4;overflow:hidden;outline:4px solid #08110d"><div class="a" style="inset:0;background:radial-gradient(circle at 70% 40%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)"></div>`;
   // the three contenders pop in, darkened, as each is named
   [["tiger", "tiger", -40, 10], ["lion", "lion", 330, 30], ["bear", "brownbear", 140, 262]].forEach(([w, id, x, y], k) => {
     // all three are on screen from the first frame (a blank stage loses the scroll); each pulses when it is named
     const nm = wt("hook", w), d = t - nm + 0.1;
-    const p = outBack(t / 0.35) * (d > 0 && d < 0.4 ? 1 + 0.14 * Math.sin(Math.PI * d / 0.4) : 1); if (p <= 0) return;
+    const p = (0.85 + 0.15 * outBack(t / 0.35)) * (d > 0 && d < 0.4 ? 1 + 0.14 * Math.sin(Math.PI * d / 0.4) : 1); if (p <= 0) return;
     const open = 24 + Math.sin(t * 5 + k * 2) * 6;
     s += `<svg class="a" viewBox="0 0 600 480" style="left:${x}px;top:${y}px;width:380px;height:304px;transform:scale(${p.toFixed(3)});transform-origin:50% 60%">${head(id, open)}</svg>`;
     s += `<div class="a" style="left:${x + 250}px;top:${y + 10}px;font:700 64px/1 Unb;color:${PAPER};transform:rotate(${k % 2 ? -8 : 8}deg) scale(${outBack((t - 0.1) / 0.3).toFixed(3)})">?</div>`;

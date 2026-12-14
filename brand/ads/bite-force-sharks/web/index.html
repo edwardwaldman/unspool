@@ -178,7 +178,7 @@ const footer = () => `<div class="a" style="left:0;right:0;top:1176px;text-align
 // --- hook: how hard can a megalodon bite?
 function hook(t) {
   let s = frame(-1, t, "", "", `<span style="color:${MUTED}">${NA} SHARKS</span>`);
-  const q = outBack(t / 0.35);
+  const q = (0.85 + 0.15 * outBack(t / 0.35));
   s += `<div class="a" style="left:28px;top:118px;width:664px;transform:scale(${q.toFixed(3)});transform-origin:0 50%;font:700 46px/1.08 Unb;color:${INK};letter-spacing:-1px">WHICH <span style="color:${CORAL}">SHARK</span> BITES THE HARDEST?</div>`;
   const m = A[NA - 1], open = 30 + Math.sin(t * 5) * 6;
   s += `<div class="a" style="left:${STG.x}px;top:${STG.y}px;width:${STG.w}px;height:${STG.h}px;background:#cde7ea;overflow:hidden;outline:4px solid #08110d"><div class="a" style="inset:0;background:radial-gradient(circle at 70% 40%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)"></div>`;
