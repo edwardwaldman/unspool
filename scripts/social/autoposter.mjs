@@ -765,7 +765,7 @@ const toMin = (s) => { const [h, m] = String(s).split(":").map(Number); return h
 // First of `wanted`, then the platform's slots, then every slot, that is still ahead today and at least
 // config.min_gap_minutes from the platform's other posts that day.
 // config.platforms.<p>.quiet_hours {from, to} (ET, may wrap midnight): no post is planned in that window.
-// Instagram: owner 2026-12-14 3:37 am ET, "From now on, nothing posts to Instagram between 3 PM and 3 AM ET".
+// Instagram: owner 2026-12-14 4:22 am ET (correcting 3:37 am): posts only 3 PM-3 AM ET, so quiet_hours is 03:00-15:00.
 function inQuiet(q, s) {
   if (!q?.from || !q?.to || !s) return false;
   const m = toMin(s), a = toMin(q.from), b = toMin(q.to);
