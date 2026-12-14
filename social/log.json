@@ -70,16 +70,17 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 8,
+    "per_day": 9,
     "default_slots": [
-     "06:04",
-     "07:13",
-     "08:41",
-     "09:56",
-     "11:17",
-     "12:34",
-     "13:52",
-     "14:50"
+     "15:07",
+     "16:09",
+     "17:13",
+     "18:16",
+     "19:19",
+     "20:22",
+     "21:26",
+     "22:31",
+     "23:36"
     ],
     "tag_source": "instagram",
     "max_per_day": 12,
@@ -273,9 +274,9 @@
      "proven_why": "owner 2026-12-13 ~6:45 pm ET: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\". A story slot takes only a part of a series that already reached 5,000+ views on one Instagram post (from 2026-12-13 stats: The Text/Jake 55,399 on Part 2; Science Fair 9,295; College Fund 7,850; Prom Queen 7,176; MVP 6,828; Fake Screenshot 6,722; Library Ban 6,151; Concert Ticket 5,895; Stolen Painting 5,601). New, untested stories are not planned on Instagram."
     },
     "quiet_hours": {
-     "from": "15:00",
-     "to": "03:00",
-     "why": "owner 2026-12-14 3:37 am ET: \"From now on, nothing posts to Instagram between 3 PM and 3 AM ET\""
+     "from": "03:00",
+     "to": "15:00",
+     "why": "owner 2026-12-14 4:22 am ET (correction, via another chat with their Allow): \"Post to Instagram only between 3 PM and 3 AM ET, and post nothing between 3 AM and 3 PM\""
     }
    },
    "youtube": {
@@ -452,7 +453,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "AcWMsc6x6x5lhO77mgmZ"
+     "instagram": "3ZBZeTsnwCU032zjpZgH"
     },
     "why": "held from 2026-12-14 17:43 by the owner quiet hours; owner asked for the timing ones with the biting videos on 2026-12-15"
    },
@@ -462,7 +463,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "1c9Qprtw56CDHeDcSxjN"
+     "instagram": "Nu1GFR8T983NMkSrsTZx"
     },
     "why": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\""
    },
@@ -472,7 +473,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "IAJGdciWuhc8yiaKEpJY"
+     "instagram": "kdE2ZVN61pUCeiM8N6YU"
     },
     "why": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\""
    },
@@ -482,7 +483,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "taNO473SdLgjyxhYzmJT"
+     "instagram": "GaPU7cFEz1Hmh6yCRMJo"
     },
     "why": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\""
    },
@@ -493,7 +494,7 @@
      "youtube"
     ],
     "done": {
-     "instagram": "fq2HTPPZLNqyd38p4ZgX"
+     "instagram": "Jsz5QJX2koNW34uj6vFw"
     },
     "why": "owner 2026-12-14 ~12:53 am ET (via another chat): \"Tell claude to make this and publish it today\" and \"Make sure to add unspool to it\""
    },
@@ -503,7 +504,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "5hWm5GhpCYwYNOYaHjK8"
+     "instagram": "i82wDU1BZCH36qOu7Cts"
     },
     "why": "owner 2026-12-13 ~5:15 pm ET: \"Ok post that at one point today and keep it circulation throughout the week just in case low numbers because of the time and day\"",
     "repeat": {
@@ -513,9 +514,9 @@
       "2026-12-19"
      ],
      "at": {
-      "2026-12-15": "12:34",
-      "2026-12-17": "13:52",
-      "2026-12-19": "09:56"
+      "2026-12-15": "20:22",
+      "2026-12-17": "17:13",
+      "2026-12-19": "19:19"
      },
      "why": "owner-ordered repeats on different days and times (Mon lunch, Wed after school, Sat morning), Instagram only; the no-reposts rule still holds for every other ad"
     }
@@ -556,7 +557,7 @@
      "tiktok": "0ro5XsSWcO8eiLtKlXoE",
      "facebook": "1eCCWf1vfJrOCNxMFrqR",
      "youtube": "bZ5rr6t9hSh5j9Z4f4Ml",
-     "instagram": "W16RCxOl0qRqcgOU2Ojq"
+     "instagram": "wtA2bRUb0nnmbvtSReEO"
     },
     "why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)"
    },
@@ -571,7 +572,7 @@
     "done": {
      "facebook": "TxIMM5P8dQOgH94K4q2c",
      "youtube": "5LrDI46kIMgvdoj8izd4",
-     "instagram": "hGx8RykxlbascKcf0vRC"
+     "instagram": "dxkEPDeCGF2cA8qZaTur"
     },
     "why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)"
    },
@@ -586,7 +587,7 @@
     "done": {
      "facebook": "KeVTEaipHmiIbP4JB51b",
      "youtube": "ILtG2HzwavVv8N33ZybB",
-     "instagram": "ZPWRa1U7zBZuFILup1NV"
+     "instagram": "5SEexaCMpGxRxvtOyHlc"
     },
     "why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)"
    },
@@ -930,7 +931,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "KIzgoTgsONR6ruEEiRgG"
+     "instagram": "6mp1sYSPyoukL172YLhx"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
     "retry_note": "2026-12-14: IG post OV8MT9atwHO9R4FfumYi failed (Meta error 293, temporary); requeued, never posted"
@@ -2051,7 +2052,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "oUmdMtyfmrXxGWHJK78J"
+     "instagram": "YEkxhzS0THW14l5e2cba"
     },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
@@ -2061,7 +2062,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "R0NePBSj48zESSw3sdFd"
+     "instagram": "bO8HaHeAChjLgqEaEHtc"
     },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
@@ -2071,7 +2072,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "CEay34ghRELBa3U1TEef"
+     "instagram": "3N8mEhsi6vMDi9qNUfJa"
     },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
@@ -2081,7 +2082,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "gFCNlMy8hkigzyw4Tic3"
+     "instagram": "EAmw7aYwCfF6naOTzHHI"
     },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
@@ -2091,7 +2092,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "M0m1lqO428LIgXJDXOlh"
+     "instagram": "TbYcIhwRk1Ty10EXXlna"
     },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
@@ -38150,9 +38151,11 @@
    "series": "the-text",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "oUmdMtyfmrXxGWHJK78J",
-   "created_at": "2026-12-14T03:38:44.491Z"
+   "created_at": "2026-12-14T03:38:44.491Z",
+   "deleted_at": "2026-12-14T09:23:23.325Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-14",
@@ -38192,9 +38195,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "W16RCxOl0qRqcgOU2Ojq",
-   "created_at": "2026-12-14T03:38:46.013Z"
+   "created_at": "2026-12-14T03:38:46.013Z",
+   "deleted_at": "2026-12-14T09:23:23.845Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-14",
@@ -38231,9 +38236,11 @@
    "series": "rage-science-fair",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "R0NePBSj48zESSw3sdFd",
-   "created_at": "2026-12-14T03:38:47.555Z"
+   "created_at": "2026-12-14T03:38:47.555Z",
+   "deleted_at": "2026-12-14T09:23:24.179Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-14",
@@ -38273,9 +38280,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "hGx8RykxlbascKcf0vRC",
-   "created_at": "2026-12-14T03:38:48.655Z"
+   "created_at": "2026-12-14T03:38:48.655Z",
+   "deleted_at": "2026-12-14T09:23:24.533Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-14",
@@ -38312,9 +38321,11 @@
    "series": "rage-prom-queen",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "CEay34ghRELBa3U1TEef",
-   "created_at": "2026-12-14T03:38:50.231Z"
+   "created_at": "2026-12-14T03:38:50.231Z",
+   "deleted_at": "2026-12-14T09:23:24.950Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-14",
@@ -39158,9 +39169,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "fq2HTPPZLNqyd38p4ZgX",
-   "created_at": "2026-12-14T06:16:26.416Z"
+   "created_at": "2026-12-14T06:16:26.416Z",
+   "deleted_at": "2026-12-14T09:23:25.274Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-14",
@@ -39296,9 +39309,11 @@
    "series": "rage-mvp",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "gFCNlMy8hkigzyw4Tic3",
-   "created_at": "2026-12-14T08:40:14.134Z"
+   "created_at": "2026-12-14T08:40:14.134Z",
+   "deleted_at": "2026-12-14T09:23:25.597Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39335,9 +39350,11 @@
    "series": "rage-college-fund",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "KIzgoTgsONR6ruEEiRgG",
-   "created_at": "2026-12-14T09:09:46.471Z"
+   "created_at": "2026-12-14T09:09:46.471Z",
+   "deleted_at": "2026-12-14T09:23:26.233Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39375,9 +39392,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "taNO473SdLgjyxhYzmJT",
-   "created_at": "2026-12-14T09:09:48.332Z"
+   "created_at": "2026-12-14T09:09:48.332Z",
+   "deleted_at": "2026-12-14T09:23:26.574Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39415,9 +39434,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "IAJGdciWuhc8yiaKEpJY",
-   "created_at": "2026-12-14T09:09:49.800Z"
+   "created_at": "2026-12-14T09:09:49.800Z",
+   "deleted_at": "2026-12-14T09:23:27.362Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39454,9 +39475,11 @@
    "series": "rage-fake-screenshot",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "M0m1lqO428LIgXJDXOlh",
-   "created_at": "2026-12-14T09:09:52.558Z"
+   "created_at": "2026-12-14T09:09:52.558Z",
+   "deleted_at": "2026-12-14T09:23:27.674Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39494,9 +39517,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "1c9Qprtw56CDHeDcSxjN",
-   "created_at": "2026-12-14T09:09:54.554Z"
+   "created_at": "2026-12-14T09:09:54.554Z",
+   "deleted_at": "2026-12-14T09:23:28.004Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39533,9 +39558,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "5hWm5GhpCYwYNOYaHjK8",
-   "created_at": "2026-12-14T09:10:08.647Z"
+   "created_at": "2026-12-14T09:10:08.647Z",
+   "deleted_at": "2026-12-14T09:23:28.323Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39575,9 +39602,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "9cvyYzsuFk8lAabriTBn",
-   "created_at": "2026-12-14T09:10:10.630Z"
+   "created_at": "2026-12-14T09:10:10.630Z",
+   "deleted_at": "2026-12-14T09:23:28.669Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
   },
   {
    "plan_date": "2026-12-15",
@@ -39617,9 +39646,814 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "AcWMsc6x6x5lhO77mgmZ",
-   "created_at": "2026-12-14T09:10:18.879Z"
+   "created_at": "2026-12-14T09:10:18.879Z",
+   "deleted_at": "2026-12-14T09:23:28.974Z",
+   "deleted_why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "15:07",
+   "scheduled_for": "2026-12-14T20:07:00Z",
+   "video": "the-text-part-9",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/5c4536f12b4dbe0cc7f31c8f0e06068024fc4226/brand/social/unspool-ad-the-text-part-9.mp4",
+   "caption": "part 9: you exposed Mia AND made Jake pay back your $140... then Jake texted THIS 😤 A: show Mr. Hale Jake's text · B: team up with Mia against Jake. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #friendship #quiz #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "quiz",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-14T09:23:36.655Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "16:09",
+   "scheduled_for": "2026-12-14T21:09:00Z",
+   "video": "sticky-note",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ad912a8dc59642474bdbbfab1920cd0049400e68/brand/social/unspool-ad-sticky-note.mp4",
+   "caption": "pause it right as the sticky note touches down 📝 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:09"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "wtA2bRUb0nnmbvtSReEO",
+   "created_at": "2026-12-14T09:23:38.014Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "17:13",
+   "scheduled_for": "2026-12-14T22:13:00Z",
+   "video": "rage-science-fair-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/88164401878cc66417260452fef9c60f10f6e1a5/brand/social/unspool-ad-rage-science-fair-part-4.mp4",
+   "caption": "part 4: you crashed state finals with your photos... then Maya showed up with FAKE ones and they disqualified ME 😡 I beat Tyler 10 to 4 and he STILL got the medal. A: show the whole school the quiz video · B: make Maya admit she faked the dates. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #science fair #chemistry #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "science fair",
+    "chemistry",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:13"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-science-fair",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "bO8HaHeAChjLgqEaEHtc",
+   "created_at": "2026-12-14T09:23:39.446Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "18:16",
+   "scheduled_for": "2026-12-14T23:16:00Z",
+   "video": "book-stack",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ad912a8dc59642474bdbbfab1920cd0049400e68/brand/social/unspool-ad-book-stack.mp4",
+   "caption": "pause it right as the textbooks hit the desk 📚 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:16"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "dxkEPDeCGF2cA8qZaTur",
+   "created_at": "2026-12-14T09:23:41.072Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "19:19",
+   "scheduled_for": "2026-12-15T00:19:00Z",
+   "video": "bite-force",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/62512f15a4233241d06dc6ba58a8cf49df90eb6e/brand/social/unspool-ad-bite-force.mp4",
+   "caption": "which bite hurts most? 🦈 10 real bite forces ranked, pet dog to megalodon, every number from a published study (sources: Lindner 1995, Grubich 2012, Bates & Falkingham 2012, Wroe 2008, Erickson 2003 & 2012). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:19"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 ~12:53 am ET (via another chat): \"Tell claude to make this and publish it today\" and \"Make sure to add unspool to it\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Jsz5QJX2koNW34uj6vFw",
+   "created_at": "2026-12-14T09:23:42.386Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "20:22",
+   "scheduled_for": "2026-12-15T01:22:00Z",
+   "video": "rage-prom-queen-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9f33dc5fee71704d1164010e4b83d1c4d07b4482/brand/social/unspool-ad-rage-prom-queen-part-4.mp4",
+   "caption": "part 4: you found the REAL ballots and exposed her at Student of the Year... and YOU got suspended 😡 then she texted me THIS. A: report the stolen score to the state · B: get her mom kicked off the board. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #prom #friendship #school #storytime",
+   "title": null,
+   "tags": [
+    "prom",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:22"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-prom-queen",
+   "utm_source": null,
+   "link": null,
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-14T09:23:43.171Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "21:26",
+   "scheduled_for": "2026-12-15T02:26:00Z",
+   "video": "rage-mvp-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/51bc06ea1bb2d171c2aa38b8d0850d37778f4474/brand/social/unspool-ad-rage-mvp-part-3.mp4",
+   "caption": "part 3: I posted the FULL tape... then my best friend called it a fake edit 😡 and the ref was the coach's BROTHER. A: prove the shot beat the buzzer · B: make Marcus admit he lied. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #basketball #sports #school #storytime",
+   "title": null,
+   "tags": [
+    "basketball",
+    "sports",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:26"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-mvp",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "EAmw7aYwCfF6naOTzHHI",
+   "created_at": "2026-12-14T09:23:44.546Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "15:07",
+   "scheduled_for": "2026-12-15T20:07:00Z",
+   "video": "rage-college-fund-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/39ccf5458fa0915ede9eacdf52f1b18c2876eafb/brand/social/unspool-ad-rage-college-fund-part-3.mp4",
+   "caption": "part 3: you moved in with Grandma... so Dad told your scholarship you RAN AWAY 😤 you won it back, then Dad showed up with a LAWYER for Grandma's check and Mom signed. A: report Dad to the bank · B: expose Max at Christmas dinner. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #college #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "college",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-college-fund",
+   "utm_source": null,
+   "link": null,
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-14T09:23:45.235Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "16:09",
+   "scheduled_for": "2026-12-15T21:09:00Z",
+   "video": "bite-force-sharks",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/61a1379d522013684d2050952867284e18fdd80a/brand/social/unspool-ad-bite-force-sharks.mp4",
+   "caption": "which shark bites hardest? 🦈 8 sharks ranked by their front-teeth bite, spiny dogfish to megalodon, every number from a published study (sources: Huber & Motta 2004, Mara et al. 2010, Huber et al. 2005, 2006 & 2009, Habegger et al. 2012, Wroe et al. 2008). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:09"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "GaPU7cFEz1Hmh6yCRMJo",
+   "created_at": "2026-12-14T09:23:46.261Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "17:13",
+   "scheduled_for": "2026-12-15T22:13:00Z",
+   "video": "bottle-flip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/679b7132cd7c846f57ecb32277a84e7860b4c180/brand/social/unspool-ad-bottle-flip.mp4",
+   "caption": "pause it right as the water bottle lands 💧 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:13"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "5SEexaCMpGxRxvtOyHlc",
+   "created_at": "2026-12-14T09:23:47.467Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "18:16",
+   "scheduled_for": "2026-12-15T23:16:00Z",
+   "video": "bite-force-prehistoric",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/61a1379d522013684d2050952867284e18fdd80a/brand/social/unspool-ad-bite-force-prehistoric.mp4",
+   "caption": "was T. rex really the hardest biter ever? 🦖 8 prehistoric bites ranked, dire wolf to Deinosuchus, every number a published model estimate (sources: Wroe 2005, McHenry 2007, Anderson & Westneat 2007, Bates & Falkingham 2012, Aureliano 2015, Erickson 2012). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #dinosaurs #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "dinosaurs",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:16"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-14T09:23:47.989Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "19:19",
+   "scheduled_for": "2026-12-16T00:19:00Z",
+   "video": "rage-fake-screenshot-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ef5c7dfbf7974b616f076a6fc0fba3251768c0dd/brand/social/unspool-ad-rage-fake-screenshot-part-4.mp4",
+   "caption": "part 4: I showed everyone Bri's REAL texts... and she said I stole her phone 😡 I got the top score and STILL lost my seat. A: expose Kayla's mom to the principal · B: get Bri to confess on camera. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #school #spanish #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "school",
+    "spanish",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:19"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-fake-screenshot",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "TbYcIhwRk1Ty10EXXlna",
+   "created_at": "2026-12-14T09:23:49.304Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "20:22",
+   "scheduled_for": "2026-12-16T01:22:00Z",
+   "video": "notes-to-lesson-in-minutes",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4aacfe56278031f7d75393f66beb30b2132d0bb3/brand/social/unspool-ad-notes-to-lesson-in-minutes.mp4",
+   "caption": "bad test? 📉 turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:22"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13 ~5:15 pm ET: \"Ok post that at one point today and keep it circulation throughout the week just in case low numbers because of the time and day\"",
+   "format": "product-demo",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "i82wDU1BZCH36qOu7Cts",
+   "created_at": "2026-12-14T09:23:50.455Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "21:26",
+   "scheduled_for": "2026-12-16T02:26:00Z",
+   "video": "bite-force-cats-bears",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/61a1379d522013684d2050952867284e18fdd80a/brand/social/unspool-ad-bite-force-cats-bears.mp4",
+   "caption": "tiger, lion or bear: who bites harder? 🦁 8 big cats and bears ranked by estimated bite force, house cat to lion, every number from one published study (source: Wroe, McHenry & Thomason 2005, Proc. R. Soc. B, skull-model estimates). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:26"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-14T09:23:51.027Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "22:31",
+   "scheduled_for": "2026-12-16T03:31:00Z",
+   "video": "rubber-band",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2e5b5639b6248c3e235515b20a78722727ffcf77/brand/social/unspool-ad-rubber-band.mp4",
+   "caption": "pause it right before the rubber band snaps 💥 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:31"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "held from 2026-12-14 17:43 by the owner quiet hours; owner asked for the timing ones with the biting videos on 2026-12-15",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "3ZBZeTsnwCU032zjpZgH",
+   "created_at": "2026-12-14T09:23:52.131Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "15:07",
+   "scheduled_for": "2026-12-14T20:07:00Z",
+   "video": "the-text-part-9",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/5c4536f12b4dbe0cc7f31c8f0e06068024fc4226/brand/social/unspool-ad-the-text-part-9.mp4",
+   "caption": "part 9: you exposed Mia AND made Jake pay back your $140... then Jake texted THIS 😤 A: show Mr. Hale Jake's text · B: team up with Mia against Jake. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #friendship #quiz #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "friendship",
+    "quiz",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "YEkxhzS0THW14l5e2cba",
+   "created_at": "2026-12-14T09:24:19.203Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "20:22",
+   "scheduled_for": "2026-12-15T01:22:00Z",
+   "video": "rage-prom-queen-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9f33dc5fee71704d1164010e4b83d1c4d07b4482/brand/social/unspool-ad-rage-prom-queen-part-4.mp4",
+   "caption": "part 4: you found the REAL ballots and exposed her at Student of the Year... and YOU got suspended 😡 then she texted me THIS. A: report the stolen score to the state · B: get her mom kicked off the board. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #prom #friendship #school #storytime",
+   "title": null,
+   "tags": [
+    "prom",
+    "friendship",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:22"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-prom-queen",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "3N8mEhsi6vMDi9qNUfJa",
+   "created_at": "2026-12-14T09:24:20.676Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "15:07",
+   "scheduled_for": "2026-12-15T20:07:00Z",
+   "video": "rage-college-fund-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/39ccf5458fa0915ede9eacdf52f1b18c2876eafb/brand/social/unspool-ad-rage-college-fund-part-3.mp4",
+   "caption": "part 3: you moved in with Grandma... so Dad told your scholarship you RAN AWAY 😤 you won it back, then Dad showed up with a LAWYER for Grandma's check and Mom signed. A: report Dad to the bank · B: expose Max at Christmas dinner. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #siblings #college #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "siblings",
+    "college",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:07"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-college-fund",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "6mp1sYSPyoukL172YLhx",
+   "created_at": "2026-12-14T09:24:21.923Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "18:16",
+   "scheduled_for": "2026-12-15T23:16:00Z",
+   "video": "bite-force-prehistoric",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/61a1379d522013684d2050952867284e18fdd80a/brand/social/unspool-ad-bite-force-prehistoric.mp4",
+   "caption": "was T. rex really the hardest biter ever? 🦖 8 prehistoric bites ranked, dire wolf to Deinosuchus, every number a published model estimate (sources: Wroe 2005, McHenry 2007, Anderson & Westneat 2007, Bates & Falkingham 2012, Aureliano 2015, Erickson 2012). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #dinosaurs #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "dinosaurs",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:16"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "kdE2ZVN61pUCeiM8N6YU",
+   "created_at": "2026-12-14T09:24:23.441Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "21:26",
+   "scheduled_for": "2026-12-16T02:26:00Z",
+   "video": "bite-force-cats-bears",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/61a1379d522013684d2050952867284e18fdd80a/brand/social/unspool-ad-bite-force-cats-bears.mp4",
+   "caption": "tiger, lion or bear: who bites harder? 🦁 8 big cats and bears ranked by estimated bite force, house cat to lion, every number from one published study (source: Wroe, McHenry & Thomason 2005, Proc. R. Soc. B, skull-model estimates). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:26"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Nu1GFR8T983NMkSrsTZx",
+   "created_at": "2026-12-14T09:24:26.062Z"
   }
  ],
  "comments": {
@@ -40341,150 +41175,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-11T22:43:17.359Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-11T22:43:17.651Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-11T23:05:36.132Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-11T23:08:18.649Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-11T23:11:04.339Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-11T23:37:37.067Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-11T23:37:37.802Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T01:38:05.397Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T01:38:08.047Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T01:53:31.319Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-12T01:53:32.531Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-12T01:53:32.871Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T01:53:40.750Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T01:53:42.566Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T02:18:44.067Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T02:18:44.922Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T02:18:46.474Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T02:18:46.583Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T02:18:48.183Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T02:18:55.349Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-12T03:37:40.141Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T03:37:51.423Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T03:50:59.632Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T03:51:03.588Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T03:51:04.026Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-12T03:51:19.294Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-12T03:51:46.530Z",
-   "command": "nightly"
-  },
-  {
-   "at": "2026-12-12T05:37:51.282Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T05:37:52.893Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T07:38:05.635Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T07:38:06.323Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T09:37:59.275Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T09:37:59.910Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T10:05:43.972Z",
-   "command": "status"
-  },
-  {
-   "at": "2026-12-12T10:05:44.727Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T10:05:45.166Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-12T10:05:52.493Z",
    "command": "snapshot"
   },
@@ -41138,6 +41828,150 @@
   },
   {
    "at": "2026-12-14T09:10:16.625Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:22.297Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-14T09:23:23.094Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:23.485Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:24.021Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:24.354Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:24.696Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:25.112Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:25.428Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:25.749Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:26.388Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:26.723Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:27.518Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:27.835Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:28.159Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:28.494Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:28.803Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T09:23:36.043Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:36.806Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:38.156Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:39.572Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:41.188Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:42.516Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:43.329Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:44.715Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:45.360Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:46.403Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:47.650Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:48.117Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:49.431Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:50.585Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:23:51.195Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:24:17.743Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:24:19.343Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:24:20.819Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:24:22.054Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T09:24:23.595Z",
    "command": "plan"
   }
  ],
@@ -44879,6 +45713,103 @@
    "platform": "instagram",
    "decision": "Instagram quiet hours 15:00-03:00 ET (planner enforces quiet_hours); slots now 06:04-14:50 ET, 8 a day (was 12: 07:13,08:41,09:56,11:17,12:34,13:52,15:09,16:26,17:43,19:04,20:22,21:47,23:08); 8 posts in the window cancelled and requeued; MVP Part 3 moved to 14:50 ET today; notes-to-lesson Dec 17 repeat moved 16:26 -> 13:52",
    "why": "owner 2026-12-14 3:37 am ET (via another chat, with their Allow): \"Don't post anything to Instagram right now. From now on, nothing posts to Instagram between 3 PM and 3 AM ET\""
+  },
+  {
+   "at": "2026-12-14T09:23:23.325Z",
+   "kind": "post",
+   "decision": "cancelled instagram the-text-part-9 at 2026-12-14T12:13:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:23.845Z",
+   "kind": "post",
+   "decision": "cancelled instagram sticky-note at 2026-12-14T13:41:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:24.179Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-science-fair-part-4 at 2026-12-14T14:56:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:24.533Z",
+   "kind": "post",
+   "decision": "cancelled instagram book-stack at 2026-12-14T16:17:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:24.950Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-prom-queen-part-4 at 2026-12-14T17:34:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:25.274Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force at 2026-12-14T18:52:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:25.597Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-mvp-part-3 at 2026-12-14T19:50:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:26.233Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-college-fund-part-3 at 2026-12-15T11:04:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:26.574Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-sharks at 2026-12-15T12:13:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:27.362Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-prehistoric at 2026-12-15T14:56:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:27.674Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-fake-screenshot-part-4 at 2026-12-15T16:17:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:28.004Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-cats-bears at 2026-12-15T18:52:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:28.323Z",
+   "kind": "post",
+   "decision": "cancelled instagram notes-to-lesson-in-minutes at 2026-12-15T17:34:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:28.669Z",
+   "kind": "post",
+   "decision": "cancelled instagram bottle-flip at 2026-12-15T13:41:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:28.974Z",
+   "kind": "post",
+   "decision": "cancelled instagram rubber-band at 2026-12-15T19:50:00Z",
+   "why": "owner 2026-12-14 4:22 am ET: Instagram posts only 3 PM-3 AM ET; re-timed into that window"
+  },
+  {
+   "at": "2026-12-14T09:23:35.915Z",
+   "kind": "owner",
+   "platform": "instagram",
+   "decision": "Instagram window flipped: posts only 15:00-03:00 ET (quiet_hours 03:00-15:00); slots 15:07-23:36 ET, 9 a day; all Dec 14 and Dec 15 posts re-timed into the window; notes-to-lesson repeats moved to 20:22 / 17:13 / 19:19",
+   "why": "owner 2026-12-14 4:22 am ET (correction, via another chat with their Allow): \"Post to Instagram only between 3 PM and 3 AM ET, and post nothing between 3 AM and 3 PM\""
   }
  ],
  "breakouts": [

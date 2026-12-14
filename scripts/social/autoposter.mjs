@@ -1033,7 +1033,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
         mediaUrls: [mediaUrl],
         scheduleDate: when.toISOString().replace(/\.\d{3}Z$/, "Z"),
         // the media URL is in the key: a re-cut of the same ad (new commit) in the same slot is a different request
-        idempotencyKey: `unspool-${date}-${platform}-${idx}-${vr ? vr.id : ad.id}-${createHash("sha1").update(mediaUrl).digest("hex").slice(0, 8)}${opts.keySuffix || ""}`,
+        idempotencyKey: `unspool-${date}-${platform}-${idx}-${vr ? vr.id : ad.id}-${createHash("sha1").update(mediaUrl).digest("hex").slice(0, 8)}${opts.keySuffix || (args.ad ? `-a${Date.now().toString(36)}` : "")}`, // --ad re-times an ad already sent once: a fresh key
         notes: `autoposter ${vr ? vr.id : ad.id} ${variable}=${variant ?? "-"}`,
       };
       if (platform !== "twitter") body.firstComment = { comment: firstComment(platform, ad) };
