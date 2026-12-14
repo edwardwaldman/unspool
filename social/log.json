@@ -596,7 +596,8 @@
     ],
     "done": {
      "instagram": "4RyigjXMPND6KSEkLRqc",
-     "youtube": "MxPf4uUXdVfmY5LHxoO1"
+     "youtube": "MxPf4uUXdVfmY5LHxoO1",
+     "facebook": "9imWQ3Y13ET9QvEEC9H1"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -610,7 +611,8 @@
     ],
     "done": {
      "instagram": "EnC8f15DRdKdhNw6tkKv",
-     "youtube": "EidHhFCt4Ali01URT85l"
+     "youtube": "EidHhFCt4Ali01URT85l",
+     "facebook": "0WKLv5rG9leZD1AbFQMP"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -624,7 +626,8 @@
     ],
     "done": {
      "instagram": "Eq7majjlZ5VczlAunOrq",
-     "youtube": "hw5fMI09ZEbEBmoNNLQr"
+     "youtube": "hw5fMI09ZEbEBmoNNLQr",
+     "facebook": "LYAUgRQ5Yp4oJyZeX14R"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -37894,6 +37897,514 @@
    "status": "scheduled",
    "ayrshare_id": "rSn8sZqw3xHXqVUwmzPN",
    "created_at": "2026-12-14T03:39:03.332Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "tiktok",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-14T12:00:00Z",
+   "video": "backpack-zip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/115e12fb8dd8cd60646588903eabffea79c7236e/brand/social/unspool-ad-backpack-zip.mp4",
+   "caption": "pause it right before the backpack zip bursts open 🎒 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from youtube",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "gp9DD19T9UgHrajxvFPQ",
+   "created_at": "2026-12-14T03:51:54.434Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "tiktok",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-14T17:30:00Z",
+   "video": "rage-lost-earbuds",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/86083d662057d7323dbcf94d46f3601542ddd155/brand/social/unspool-ad-rage-lost-earbuds.mp4",
+   "caption": "my friend borrowed my earbuds... and now swears they're HIS 😡 A: Show Ms. Ruiz the Bluetooth name · B: Buy new ones and never lend again. comment A or B 👇 turn your notes into study reels at unspool.cc #friendship #school #earbuds #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "school",
+    "earbuds",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from facebook",
+   "format": "story-series",
+   "series": "rage-lost-earbuds",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "TccsjjQKaDbL2O4WME1H",
+   "created_at": "2026-12-14T03:51:56.770Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "tiktok",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-15T00:00:00Z",
+   "video": "cap-flip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b66dd7cdd1e56687bed7e539f7401f2d780dd6b8/brand/social/unspool-ad-cap-flip.mp4",
+   "caption": "pause it right as the bottle cap lands upright 🧢 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "2Z75NtsdCGu9GpxKjnvm",
+   "created_at": "2026-12-14T03:51:58.749Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "youtube",
+   "slot": "07:28",
+   "scheduled_for": "2026-12-14T12:28:00Z",
+   "video": "rage-lost-earbuds",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/86083d662057d7323dbcf94d46f3601542ddd155/brand/social/unspool-ad-rage-lost-earbuds.mp4",
+   "caption": "my friend borrowed my earbuds... and now swears they're HIS 😡 A: Show Ms. Ruiz the Bluetooth name · B: Buy new ones and never lend again. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#friendship #school #earbuds #storytime",
+   "title": "The Earbuds",
+   "tags": [
+    "friendship",
+    "school",
+    "earbuds",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:28"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from facebook",
+   "format": "story-series",
+   "series": "rage-lost-earbuds",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "xgYxq00dzOh7p6aADEvF",
+   "created_at": "2026-12-14T03:51:59.310Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "youtube",
+   "slot": "08:52",
+   "scheduled_for": "2026-12-14T13:52:00Z",
+   "video": "stock-market",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-stock-market.mp4",
+   "caption": "how the stock market ACTUALLY works 📈\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#stockmarket #investing #stocks #finance #money",
+   "title": "How Does the Stock Market ACTUALLY Work?",
+   "tags": [
+    "stockmarket",
+    "investing",
+    "stocks",
+    "finance",
+    "money"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "08:52"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "top",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "LBJ5PJ3eTtFF5iMYSELl",
+   "created_at": "2026-12-14T03:52:00.268Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "youtube",
+   "slot": "10:11",
+   "scheduled_for": "2026-12-14T15:11:00Z",
+   "video": "rage-stepsister-room",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/72be2ee30b0ac1f170eb5756f4aff81b17f2b619/brand/social/unspool-ad-rage-stepsister-room.mp4",
+   "caption": "you came home from camp and your parents gave YOUR room to your new stepsister 😡 your stuff is in the garage. A: Take your room back tonight · B: Move in with Dad. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#family #siblings #stepfamily #storytime",
+   "title": "The Room",
+   "tags": [
+    "family",
+    "siblings",
+    "stepfamily",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "10:11"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-stepsister-room",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "saQpuywiRa9jZV26jPhQ",
+   "created_at": "2026-12-14T03:52:01.227Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "09:00",
+   "scheduled_for": "2026-12-14T14:00:00Z",
+   "video": "backpack-zip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/115e12fb8dd8cd60646588903eabffea79c7236e/brand/social/unspool-ad-backpack-zip.mp4",
+   "caption": "pause it right before the backpack zip bursts open 🎒 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right before the backpack zip bursts open 🎒 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "09:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from youtube",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "MQZZ6eZ4k2aa5f6Au4X6",
+   "created_at": "2026-12-14T03:52:02.720Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "11:00",
+   "scheduled_for": "2026-12-14T16:00:00Z",
+   "video": "cap-flip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b66dd7cdd1e56687bed7e539f7401f2d780dd6b8/brand/social/unspool-ad-cap-flip.mp4",
+   "caption": "pause it right as the bottle cap lands upright 🧢 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right as the bottle cap lands upright 🧢 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "11:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "1AEksiKU35Yhk8iaJjzm",
+   "created_at": "2026-12-14T03:52:05.975Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-14T17:30:00Z",
+   "video": "paper-plane",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/87f004d7210fcdc57d701e573bf1cdf5fe90555d/brand/social/unspool-ad-paper-plane.mp4",
+   "caption": "pause it right as the paper plane hits the teacher’s mug ✈️☕ what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right as the paper plane hits the teacher’s mug ✈️☕ what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "ESADqElUNxgLFQmwZByB",
+   "created_at": "2026-12-14T03:52:06.985Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "14:30",
+   "scheduled_for": "2026-12-14T19:30:00Z",
+   "video": "locker-slam",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/358ea97ae1a3c7771e3c1e3cddd22af07e775879/brand/social/unspool-ad-locker-slam.mp4",
+   "caption": "pause it right before the locker door slams 🚪 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right before the locker door slams 🚪 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "BOWu4DyG7YdhTBHqATLj",
+   "created_at": "2026-12-14T03:52:07.892Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-14T21:30:00Z",
+   "video": "ice-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/20b0843b511e5fbc05887d500ed4cf4ae1a8e218/brand/social/unspool-ad-ice-drop.mp4",
+   "caption": "pause it right before the ice hits the drink 🧊 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right before the ice hits the drink 🧊 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "9imWQ3Y13ET9QvEEC9H1",
+   "created_at": "2026-12-14T03:52:08.973Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-15T00:30:00Z",
+   "video": "egg-crack",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/70315060aeb64c1efbda994b079fd2cf3db5d55d/brand/social/unspool-ad-egg-crack.mp4",
+   "caption": "pause it right before the egg cracks 🥚 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right before the egg cracks 🥚 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "0WKLv5rG9leZD1AbFQMP",
+   "created_at": "2026-12-14T03:52:10.509Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-15T03:30:00Z",
+   "video": "phone-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3e989be7b0c6cfea7e8103564347426cd83cc62e/brand/social/unspool-ad-phone-drop.mp4",
+   "caption": "pause it right before the phone lands face down 📱 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right before the phone lands face down 📱 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "LYAUgRQ5Yp4oJyZeX14R",
+   "created_at": "2026-12-14T03:52:11.385Z"
   }
  ],
  "comments": {
@@ -38588,52 +39099,32 @@
   },
   "2026-12-13": {
    "tiktok": {
-    "followers": 23,
+    "followers": 25,
     "total_views": 25757,
-    "total_likes": 678,
-    "posts": 55
+    "total_likes": 701,
+    "posts": 57
    },
    "instagram": {
-    "followers": 466,
+    "followers": 484,
     "total_views": null,
-    "total_likes": 12038,
-    "posts": 96
+    "total_likes": 12817,
+    "posts": 102
    },
    "youtube": {
-    "followers": 54,
-    "total_views": 20665,
-    "total_likes": 180,
+    "followers": 76,
+    "total_views": 28429,
+    "total_likes": 263,
     "posts": 46
    },
    "facebook": {
-    "followers": 2,
-    "total_views": 6916,
+    "followers": 3,
+    "total_views": 9078,
     "total_likes": null,
     "posts": null
    }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-11T15:04:13.437Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-11T15:04:15.350Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-11T15:04:43.809Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-11T15:04:56.672Z",
-   "command": "backfill"
-  },
-  {
-   "at": "2026-12-11T15:05:52.143Z",
-   "command": "rank"
-  },
   {
    "at": "2026-12-11T15:06:37.239Z",
    "command": "plan"
@@ -39413,6 +39904,26 @@
   {
    "at": "2026-12-14T03:38:42.545Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-14T03:50:48.284Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-14T03:50:49.198Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-14T03:50:49.326Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-14T03:51:03.066Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-14T03:51:52.835Z",
+   "command": "nightly"
   }
  ],
  "manual_matches": {
@@ -40453,35 +40964,39 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-13T18:11:01.215Z",
-  "tested": 74,
-  "untested": 131,
+  "at": "2026-12-14T03:51:03.070Z",
+  "tested": 85,
+  "untested": 141,
   "top": [
    "the-text-part-2-walk",
    "the-text-part-6",
    "locked-in",
+   "splat-drop",
+   "ball-hoop",
+   "pen-click",
    "the-text-part-5",
    "the-text-part-2-slap",
    "hypergamy",
+   "rage-college-fund-part-2",
    "rage-mvp-part-2",
    "the-text-part-7",
-   "rage-college-fund-part-2",
-   "rage-concert-ticket-part-2",
-   "stock-market",
    "type-a-topic",
-   "rage-fake-screenshot-part-2",
+   "stock-market",
+   "rage-concert-ticket-part-2",
    "rage-tutor-lie",
-   "the-text-part-3",
+   "rage-fake-screenshot-part-2",
+   "rage-short-paycheck",
    "rage-parking-spot",
    "rage-class-hamster",
    "rage-prom-queen-part-2",
-   "rage-college-fund",
    "the-text-part-2",
+   "rage-yearbook",
    "rage-wrong-kid-part-2",
-   "the-group-project",
+   "rage-college-fund",
+   "the-text-part-3",
+   "speak-now-part-1",
    "derby-magnet",
-   "rage-science-fair",
-   "oh-you-dont-want-to-read"
+   "the-group-project"
   ],
   "retired": [
    "pdf-to-reels"
@@ -40614,6 +41129,22 @@
    "units_used": 1212,
    "organic_50k_plus": 146,
    "wrote": "social/trends/2026-12-13.json"
+  },
+  {
+   "at": "2026-12-14T03:52:23.455Z",
+   "source": "youtube",
+   "purpose": "trend research",
+   "units_used": 1212,
+   "organic_50k_plus": 146,
+   "wrote": "social/trends/2026-12-14.json"
+  },
+  {
+   "at": "2026-12-14T03:52:29.037Z",
+   "source": "youtube",
+   "purpose": "trend research (animated)",
+   "units_used": 1212,
+   "organic_50k_plus": 205,
+   "wrote": "social/trends/2026-12-14-animated.json"
   }
  ],
  "decisions": [
@@ -42964,6 +43495,96 @@
    "platform": "instagram",
    "decision": "added rage-stolen-painting-part-4 (The Painting · Part 4) to the library and the Instagram queue",
    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "splat-drop: untested -> top",
+   "why": "score 2.896 over 3 post(s) on instagram+facebook+youtube; more top slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "ball-hoop: untested -> top",
+   "why": "score 2.895 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "pen-click: untested -> top",
+   "why": "score 2.562 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "rage-short-paycheck: untested -> top",
+   "why": "score 1.105 over 1 post(s) on facebook; more top slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "rage-yearbook: untested -> top",
+   "why": "score 0.951 over 1 post(s) on facebook; more top slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "speak-now-part-1: bottom -> top",
+   "why": "score 0.878 over 4 post(s) on facebook+instagram+tiktok+youtube; more top slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "oh-you-dont-want-to-read: top -> middle",
+   "why": "score 0.768 over 6 post(s) on tiktok+instagram+facebook+youtube; normal rotation"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "rage-science-fair: top -> middle",
+   "why": "score 0.674 over 4 post(s) on instagram+facebook+tiktok+youtube; normal rotation"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "ice-drop: untested -> middle",
+   "why": "score 0.596 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "phone-drop: untested -> bottom",
+   "why": "score 0.466 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "phone-catch: untested -> bottom",
+   "why": "score 0.458 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "locked-in-2: untested -> bottom",
+   "why": "score 0.448 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "egg-crack: untested -> bottom",
+   "why": "score 0.43 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-14T03:51:03.277Z",
+   "kind": "ad",
+   "decision": "rage-wedding-speech: untested -> bottom",
+   "why": "score 0.198 over 1 post(s) on facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-14T03:52:11.390Z",
+   "kind": "plan",
+   "decision": "planned 2026-12-14 at the end of 2026-12-13",
+   "why": "tiktok: no format left out; instagram: left out direct-pitch; youtube: left out product-demo; facebook: left out direct-pitch"
   }
  ],
  "breakouts": [
@@ -43299,7 +43920,10 @@
    "checkpoint": "6h",
    "score": 3.985,
    "views_ratio": 3.65,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "facebook"
+   ]
   },
   {
    "at": "2026-12-13T13:38:16.069Z",
@@ -43323,7 +43947,10 @@
    "checkpoint": "24h",
    "score": 1.547,
    "views_ratio": 3.16,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "at": "2026-12-13T23:37:22.901Z",
@@ -43335,7 +43962,10 @@
    "checkpoint": "24h",
    "score": 2.077,
    "views_ratio": 3.77,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "facebook"
+   ]
   },
   {
    "at": "2026-12-14T01:39:19.042Z",
@@ -43347,7 +43977,9 @@
    "checkpoint": "24h",
    "score": 1.888,
    "views_ratio": 3.19,
-   "pushed": []
+   "pushed": [
+    "facebook"
+   ]
   },
   {
    "at": "2026-12-14T03:37:59.709Z",
@@ -43359,7 +43991,9 @@
    "checkpoint": "24h",
    "score": 2.887,
    "views_ratio": 4.28,
-   "pushed": []
+   "pushed": [
+    "facebook"
+   ]
   }
  ],
  "snapshot_series": [
@@ -43996,6 +44630,35 @@
     "facebook": {
      "followers": 2,
      "total_views": 6916,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T03:51:02.940Z",
+   "snap": {
+    "tiktok": {
+     "followers": 25,
+     "total_views": 25757,
+     "total_likes": 701,
+     "posts": 57
+    },
+    "instagram": {
+     "followers": 484,
+     "total_views": null,
+     "total_likes": 12817,
+     "posts": 102
+    },
+    "youtube": {
+     "followers": 76,
+     "total_views": 28429,
+     "total_likes": 263,
+     "posts": 46
+    },
+    "facebook": {
+     "followers": 3,
+     "total_views": 9078,
      "total_likes": null,
      "posts": null
     }
