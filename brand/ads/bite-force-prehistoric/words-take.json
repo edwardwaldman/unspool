@@ -1,0 +1,708 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 693,
+ "made_at": "2026-12-14T08:49:37+00:00",
+ "text": "Was T. rex the hardest biter ever? Let's work our way up. A dire wolf: an estimated ninety-one kilos. A saber-toothed cat? Only about one hundred ten. Huge fangs, weak jaws. A marsupial lion: an estimated one hundred seventy. Dunkleosteus, an armored fish: around five hundred fifty. Studying this for bio? Take a picture of your notes, and Unspool turns them into reels and quizzes. Back to it. Allosaurus: an estimated six hundred ninety. T. rex: around four thousand five hundred eighty. But a giant caiman, Purussaurus, beats it: about seven thousand forty. And Deinosuchus? An estimated ten thousand four hundred eighty kilos. More than double T. rex. Try Unspool free at unspool dot c c.",
+ "words": [
+  {
+   "text": "Was",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "T.",
+   "start": 0.32,
+   "end": 0.587,
+   "type": "word"
+  },
+  {
+   "text": "rex",
+   "start": 0.693,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.88,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "hardest",
+   "start": 1.04,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "biter",
+   "start": 1.52,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "ever?",
+   "start": 1.92,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "Let's",
+   "start": 2.72,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "work",
+   "start": 2.96,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "our",
+   "start": 3.2,
+   "end": 3.28,
+   "type": "word"
+  },
+  {
+   "text": "way",
+   "start": 3.36,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "up.",
+   "start": 3.52,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 4.08,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "dire",
+   "start": 4.24,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "wolf:",
+   "start": 4.56,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 5.16,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 5.28,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "ninety-one",
+   "start": 5.92,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "kilos.",
+   "start": 6.56,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 7.36,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "saber-toothed",
+   "start": 7.52,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "cat?",
+   "start": 8.08,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "Only",
+   "start": 8.72,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "about",
+   "start": 8.96,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 9.2,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 9.36,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "ten.",
+   "start": 9.68,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "Huge",
+   "start": 10.4,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "fangs,",
+   "start": 10.72,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "weak",
+   "start": 11.48,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "jaws.",
+   "start": 11.68,
+   "end": 12.28,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 12.48,
+   "end": 12.52,
+   "type": "word"
+  },
+  {
+   "text": "marsupial",
+   "start": 12.56,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "lion:",
+   "start": 13.2,
+   "end": 13.68,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 13.72,
+   "end": 13.76,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 13.84,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 14.48,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 14.64,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "seventy.",
+   "start": 14.96,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "Dunkleosteus,",
+   "start": 15.84,
+   "end": 16.88,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 16.92,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "armored",
+   "start": 17.12,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "fish:",
+   "start": 17.52,
+   "end": 18.08,
+   "type": "word"
+  },
+  {
+   "text": "around",
+   "start": 18.24,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 18.56,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 18.72,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "fifty.",
+   "start": 19.04,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "Studying",
+   "start": 19.92,
+   "end": 20.16,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 20.24,
+   "end": 20.32,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 20.4,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "bio?",
+   "start": 20.56,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 21.2,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 21.387,
+   "end": 21.413,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 21.44,
+   "end": 21.68,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 21.76,
+   "end": 21.84,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 21.88,
+   "end": 21.92,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 22.0,
+   "end": 22.36,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 22.4,
+   "end": 22.48,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 22.56,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 23.24,
+   "end": 23.4,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 23.44,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 23.64,
+   "end": 23.76,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 23.84,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 24.24,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 24.4,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "Back",
+   "start": 25.2,
+   "end": 25.36,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 25.44,
+   "end": 25.52,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 25.6,
+   "end": 25.96,
+   "type": "word"
+  },
+  {
+   "text": "Allosaurus:",
+   "start": 26.16,
+   "end": 27.04,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 27.08,
+   "end": 27.12,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 27.2,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "six",
+   "start": 27.84,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 28.08,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "ninety.",
+   "start": 28.4,
+   "end": 29.2,
+   "type": "word"
+  },
+  {
+   "text": "T.",
+   "start": 29.28,
+   "end": 29.4,
+   "type": "word"
+  },
+  {
+   "text": "rex:",
+   "start": 29.44,
+   "end": 30.0,
+   "type": "word"
+  },
+  {
+   "text": "around",
+   "start": 30.16,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 30.4,
+   "end": 30.48,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 30.64,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 31.12,
+   "end": 31.28,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 31.36,
+   "end": 31.52,
+   "type": "word"
+  },
+  {
+   "text": "eighty.",
+   "start": 31.68,
+   "end": 32.24,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 32.28,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 32.4,
+   "end": 32.44,
+   "type": "word"
+  },
+  {
+   "text": "giant",
+   "start": 32.48,
+   "end": 32.72,
+   "type": "word"
+  },
+  {
+   "text": "caiman,",
+   "start": 32.8,
+   "end": 33.44,
+   "type": "word"
+  },
+  {
+   "text": "Purussaurus,",
+   "start": 33.48,
+   "end": 34.32,
+   "type": "word"
+  },
+  {
+   "text": "beats",
+   "start": 34.4,
+   "end": 34.64,
+   "type": "word"
+  },
+  {
+   "text": "it:",
+   "start": 34.72,
+   "end": 35.04,
+   "type": "word"
+  },
+  {
+   "text": "about",
+   "start": 35.2,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "seven",
+   "start": 35.44,
+   "end": 35.6,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 35.76,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "forty.",
+   "start": 36.24,
+   "end": 36.88,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 36.92,
+   "end": 36.96,
+   "type": "word"
+  },
+  {
+   "text": "Deinosuchus?",
+   "start": 37.04,
+   "end": 38.08,
+   "type": "word"
+  },
+  {
+   "text": "An",
+   "start": 38.12,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 38.24,
+   "end": 38.8,
+   "type": "word"
+  },
+  {
+   "text": "ten",
+   "start": 38.88,
+   "end": 39.04,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 39.2,
+   "end": 39.6,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 39.68,
+   "end": 39.76,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 39.84,
+   "end": 40.08,
+   "type": "word"
+  },
+  {
+   "text": "eighty",
+   "start": 40.24,
+   "end": 40.48,
+   "type": "word"
+  },
+  {
+   "text": "kilos.",
+   "start": 40.56,
+   "end": 41.28,
+   "type": "word"
+  },
+  {
+   "text": "More",
+   "start": 41.36,
+   "end": 41.44,
+   "type": "word"
+  },
+  {
+   "text": "than",
+   "start": 41.56,
+   "end": 41.68,
+   "type": "word"
+  },
+  {
+   "text": "double",
+   "start": 41.76,
+   "end": 42.0,
+   "type": "word"
+  },
+  {
+   "text": "T.",
+   "start": 42.16,
+   "end": 42.32,
+   "type": "word"
+  },
+  {
+   "text": "rex.",
+   "start": 42.52,
+   "end": 43.04,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 43.16,
+   "end": 43.28,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 43.36,
+   "end": 43.76,
+   "type": "word"
+  },
+  {
+   "text": "free",
+   "start": 43.84,
+   "end": 44.16,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 44.24,
+   "end": 44.32,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 44.44,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 44.96,
+   "end": 45.04,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 45.2,
+   "end": 45.36,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 45.48,
+   "end": 45.84,
+   "type": "word"
+  }
+ ]
+}

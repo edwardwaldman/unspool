@@ -1,0 +1,642 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 618,
+ "made_at": "2026-12-14T08:50:26+00:00",
+ "text": "Which shark bites the hardest? Let's work our way up. A spiny dogfish bites with about two kilos. A bonnethead, the mini hammerhead: an estimated three. A horn shark, the shell cracker: nineteen. A blacktip shark: an estimated forty-three. Studying this for bio? Take a picture of your notes, and Unspool turns them into reels and quizzes. Back to it. A bull shark: an estimated two hundred twenty. A great hammerhead edges past it: an estimated two hundred fifty. A great white: an estimated nine hundred fifty. And megalodon? An estimated nine thousand four hundred ninety kilos. Try Unspool free at unspool dot c c.",
+ "words": [
+  {
+   "text": "Which",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "shark",
+   "start": 0.32,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "bites",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.92,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "hardest?",
+   "start": 1.04,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "Let's",
+   "start": 2.0,
+   "end": 2.2,
+   "type": "word"
+  },
+  {
+   "text": "work",
+   "start": 2.24,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "our",
+   "start": 2.44,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "way",
+   "start": 2.56,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "up.",
+   "start": 2.72,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 3.28,
+   "end": 3.32,
+   "type": "word"
+  },
+  {
+   "text": "spiny",
+   "start": 3.36,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "dogfish",
+   "start": 3.92,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "bites",
+   "start": 4.4,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 4.68,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "about",
+   "start": 4.8,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 5.2,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "kilos.",
+   "start": 5.44,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 6.24,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "bonnethead,",
+   "start": 6.4,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.24,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "mini",
+   "start": 7.36,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "hammerhead:",
+   "start": 7.6,
+   "end": 8.32,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 8.36,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 8.48,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "three.",
+   "start": 9.2,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 9.92,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "horn",
+   "start": 10.08,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "shark,",
+   "start": 10.4,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 10.92,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "shell",
+   "start": 11.04,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "cracker:",
+   "start": 11.36,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "nineteen.",
+   "start": 12.08,
+   "end": 13.04,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 13.2,
+   "end": 13.24,
+   "type": "word"
+  },
+  {
+   "text": "blacktip",
+   "start": 13.28,
+   "end": 13.76,
+   "type": "word"
+  },
+  {
+   "text": "shark:",
+   "start": 13.84,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 14.36,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 14.48,
+   "end": 15.04,
+   "type": "word"
+  },
+  {
+   "text": "forty-three.",
+   "start": 15.2,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "Studying",
+   "start": 16.32,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 16.72,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 16.88,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "bio?",
+   "start": 17.04,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 17.68,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 17.84,
+   "end": 17.88,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 17.92,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 18.2,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 18.32,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 18.48,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 18.96,
+   "end": 19.04,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 19.12,
+   "end": 19.52,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 19.6,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 19.92,
+   "end": 20.0,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 20.12,
+   "end": 20.24,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 20.32,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 20.72,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 20.88,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "Back",
+   "start": 21.6,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 21.84,
+   "end": 21.92,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 22.0,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 22.4,
+   "end": 22.44,
+   "type": "word"
+  },
+  {
+   "text": "bull",
+   "start": 22.48,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "shark:",
+   "start": 22.8,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 23.32,
+   "end": 23.36,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 23.44,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 24.16,
+   "end": 24.24,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 24.32,
+   "end": 24.56,
+   "type": "word"
+  },
+  {
+   "text": "twenty.",
+   "start": 24.72,
+   "end": 25.36,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 25.44,
+   "end": 25.48,
+   "type": "word"
+  },
+  {
+   "text": "great",
+   "start": 25.52,
+   "end": 25.76,
+   "type": "word"
+  },
+  {
+   "text": "hammerhead",
+   "start": 25.84,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "edges",
+   "start": 26.4,
+   "end": 26.72,
+   "type": "word"
+  },
+  {
+   "text": "past",
+   "start": 26.8,
+   "end": 27.12,
+   "type": "word"
+  },
+  {
+   "text": "it:",
+   "start": 27.2,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 27.48,
+   "end": 27.52,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 27.6,
+   "end": 28.16,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 28.24,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 28.4,
+   "end": 28.64,
+   "type": "word"
+  },
+  {
+   "text": "fifty.",
+   "start": 28.8,
+   "end": 29.44,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 29.48,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "great",
+   "start": 29.6,
+   "end": 29.76,
+   "type": "word"
+  },
+  {
+   "text": "white:",
+   "start": 29.92,
+   "end": 30.4,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 30.44,
+   "end": 30.48,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 30.56,
+   "end": 31.12,
+   "type": "word"
+  },
+  {
+   "text": "nine",
+   "start": 31.28,
+   "end": 31.52,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 31.68,
+   "end": 32.0,
+   "type": "word"
+  },
+  {
+   "text": "fifty.",
+   "start": 32.16,
+   "end": 32.88,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 32.92,
+   "end": 32.96,
+   "type": "word"
+  },
+  {
+   "text": "megalodon?",
+   "start": 33.04,
+   "end": 33.84,
+   "type": "word"
+  },
+  {
+   "text": "An",
+   "start": 33.88,
+   "end": 33.92,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 34.0,
+   "end": 34.56,
+   "type": "word"
+  },
+  {
+   "text": "nine",
+   "start": 34.72,
+   "end": 34.88,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 35.04,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 35.6,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 35.84,
+   "end": 36.08,
+   "type": "word"
+  },
+  {
+   "text": "ninety",
+   "start": 36.32,
+   "end": 36.64,
+   "type": "word"
+  },
+  {
+   "text": "kilos.",
+   "start": 36.8,
+   "end": 37.6,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 37.72,
+   "end": 37.84,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 37.92,
+   "end": 38.24,
+   "type": "word"
+  },
+  {
+   "text": "free",
+   "start": 38.4,
+   "end": 38.72,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 38.8,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 39.04,
+   "end": 39.52,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 39.6,
+   "end": 39.68,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 39.76,
+   "end": 39.92,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 40.0,
+   "end": 40.48,
+   "type": "word"
+  }
+ ]
+}

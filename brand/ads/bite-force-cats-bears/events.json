@@ -1,0 +1,74 @@
+{
+ "cards": [
+  {
+   "shot": "cat",
+   "t0": 4.526,
+   "drop": 4.846,
+   "tb": 6.089,
+   "count": 0.6,
+   "sticker": 6.509
+  },
+  {
+   "shot": "leopard",
+   "t0": 7.117,
+   "drop": 7.437,
+   "tb": 8.135,
+   "count": 0.6,
+   "sticker": 8.555
+  },
+  {
+   "shot": "blackbear",
+   "t0": 8.955,
+   "drop": 9.275,
+   "tb": 11.545,
+   "count": 0.6,
+   "sticker": 11.965
+  },
+  {
+   "shot": "clouded",
+   "t0": 12.37,
+   "drop": 12.69,
+   "tb": 13.54,
+   "count": 0.6,
+   "sticker": 13.96
+  },
+  {
+   "shot": "brown",
+   "t0": 20.436,
+   "drop": 20.756,
+   "tb": 22.499,
+   "count": 0.6,
+   "sticker": 22.919
+  },
+  {
+   "shot": "jaguar",
+   "t0": 23.468,
+   "drop": 23.788,
+   "tb": 24.281,
+   "count": 0.6,
+   "sticker": 24.701
+  },
+  {
+   "shot": "tiger",
+   "t0": 27.761,
+   "drop": 28.081,
+   "tb": 28.824,
+   "count": 0.6,
+   "sticker": 29.244
+  },
+  {
+   "shot": "lion",
+   "t0": 29.917,
+   "drop": 30.237,
+   "tb": 31.364,
+   "count": 1,
+   "sticker": 31.784
+  }
+ ],
+ "snap0": 15.827,
+ "shutter": 18.242,
+ "reels0": 18.542,
+ "gator0": 20.436,
+ "cta0": 34.901,
+ "dur": 38.715
+}

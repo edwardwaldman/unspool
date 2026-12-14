@@ -1,0 +1,93 @@
+{
+ "allo": {
+  "first_sound": 0.07,
+  "cuts": [
+   [
+    0.62,
+    0.22
+   ],
+   [
+    3.7,
+    0.24
+   ]
+  ]
+ },
+ "cta": {
+  "first_sound": 0.0,
+  "cuts": []
+ },
+ "deino": {
+  "first_sound": 0.02,
+  "cuts": [
+   [
+    5.69,
+    0.33
+   ]
+  ]
+ },
+ "dunk": {
+  "first_sound": 0.04,
+  "cuts": [
+   [
+    2.11,
+    0.05
+   ],
+   [
+    3.66,
+    0.27
+   ]
+  ]
+ },
+ "hook": {
+  "first_sound": 0.08,
+  "cuts": [
+   [
+    2.37,
+    0.23
+   ]
+  ]
+ },
+ "puru": {
+  "first_sound": 0.02,
+  "cuts": []
+ },
+ "saber": {
+  "first_sound": 0.09,
+  "cuts": [
+   [
+    1.1,
+    0.16
+   ],
+   [
+    2.71,
+    0.27
+   ]
+  ]
+ },
+ "snap": {
+  "first_sound": 0.0,
+  "cuts": [
+   [
+    1.15,
+    0.05
+   ]
+  ]
+ },
+ "thyla": {
+  "first_sound": 0.04,
+  "cuts": []
+ },
+ "trex": {
+  "first_sound": 0.0,
+  "cuts": []
+ },
+ "wolf": {
+  "first_sound": 0.08,
+  "cuts": [
+   [
+    0.78,
+    0.21
+   ]
+  ]
+ }
+}
