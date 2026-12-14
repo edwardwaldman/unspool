@@ -29,7 +29,7 @@ const openingPagesNotes = (fp: { text: string; pages: number; pageCount: number 
 if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set: the A/B runs the real writer");
 const DOCS = "scripts/reel-lab/docs";
 const args = process.argv.slice(2);
-const SWITCHES = ["compact_json", "one_shot", "reel_two", "rules_first", "first_words", "opening3", "lean_fields", "length"] as const;
+const SWITCHES = ["compact_json", "one_shot", "reel_two", "rules_first", "first_words", "opening3", "lean_fields", "length", "short_header"] as const;
 const which = (args.find((a) => a.startsWith("--switch="))?.slice(9) ?? "compact_json") as (typeof SWITCHES)[number];
 if (!SWITCHES.includes(which)) throw new Error(`--switch is one of ${SWITCHES.join(", ")}`);
 const named = args.filter((a) => !a.startsWith("--"));
@@ -41,10 +41,36 @@ for (const file of files) {
   const name = path.basename(file).replace(/\.[^.]+$/, "");
   const out = path.join("scripts/reel-lab/out/ab", which, name);
   fs.mkdirSync(out, { recursive: true });
+  if (which === "short_header") {
+    // short_header: reel 1 in one shot with and without the shorter section notes, then the plan around it and reel 2
+    // from that plan. Judge reel 2 for repeating reel 1, and both for the usual rules. Saved as X-/Y-reel1.json, -reel2.json.
+    const runs = [{ variant: "off", opts: {} }, { variant: "short_header", opts: { shortHeader: true } }].sort(() => Math.random() - 0.5);
+    const keyS: Record<string, unknown> = {};
+    for (const [i, run] of runs.entries()) {
+      const label = i === 0 ? "X" : "Y";
+      let header: OneShotHeader | null = null;
+      let rep: CallReport | null = null;
+      const t0 = Date.now();
+      const r1 = await writeReelScript({ fileName: path.basename(file), text, plan: { language: "", title: "", doc_type: "other", sensitive: false, reels: [] }, index: 1, quick: true, partial: true, ...production, compactJson: true, cleanTrim: true, ...run.opts, oneShot: { onHeader: (h: OneShotHeader) => (header = h) }, report: (r) => (rep = r) });
+      const ms = Date.now() - t0;
+      const h = header as OneShotHeader | null;
+      if (!h) throw new Error("reel 1 came back without its header");
+      const kept = oneShotPlan(h);
+      const planned = await planSpool(path.basename(file), text, { noThinking: true, compact: true, keep: { language: h.language, first: kept.reels[0], next: { title: h.next.title, hook: h.next.hook }, header: { doc_type: h.doc_type, sensitive: h.sensitive } } });
+      const r2 = await writeReelScript({ fileName: path.basename(file), text, plan: planned, index: 2, ...production, compactJson: true, cleanTrim: true, reelOneLines: buildSegments(r1).map((x) => x.speech) });
+      fs.writeFileSync(path.join(out, `${label}-reel1.json`), JSON.stringify(r1, null, 2));
+      fs.writeFileSync(path.join(out, `${label}-reel2.json`), JSON.stringify(r2, null, 2));
+      const r = rep as CallReport | null;
+      keyS[label] = { variant: run.variant, reel1_ms: ms, output_tokens: r?.output_tokens, sections: [h.reel.section, h.next.section] };
+    }
+    fs.writeFileSync(path.join(out, "key.json"), JSON.stringify(keyS, null, 2));
+    console.log(`${name}: X/Y reel1+reel2 written (key.json says which is which)`);
+    continue;
+  }
   if (which === "lean_fields" || which === "length") {
     // reel_one_lean_fields: reel 1 in one shot, as production writes it, with and without "index", "title" and "summary"
     // asked for (summary then built from the spoken lines). Judge the summary caption and the reel as usual.
-    const runs = [{ variant: "off", opts: {} }, which === "length" ? { variant: "length", opts: { lengthReminder: true } } : { variant: "lean_fields", opts: { leanFields: true } }].sort(() => Math.random() - 0.5);
+    const runs = [{ variant: "off", opts: {} }, which === "length" ? { variant: "length", opts: { lengthReminder: true } } :  { variant: "lean_fields", opts: { leanFields: true } }].sort(() => Math.random() - 0.5);
     const keyL: Record<string, unknown> = {};
     for (const [i, run] of runs.entries()) {
       let rep: CallReport | null = null;

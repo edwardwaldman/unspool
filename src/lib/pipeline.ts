@@ -221,13 +221,14 @@ function writerFlags(flags: PipelineFlags) {
     ...(flags.reel_one_lean_fields === true ? { leanFields: true } : {}),
     ...(flags.clean_trim === true ? { cleanTrim: true } : {}),
     ...(flags.reel_length_reminder === true ? { lengthReminder: true } : {}),
+    ...(flags.short_header === true ? { shortHeader: true } : {}),
     ...(flags.writer_rules_first === true || flags.writer_rules_first === "1h" ? { rulesFirst: flags.writer_rules_first } : {}),
   };
 }
 
 /** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
 function writerNote(w: ReturnType<typeof writerFlags>) {
-  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}${w.leanFields ? " lf=1" : ""}${w.cleanTrim ? " ct=1" : ""}${w.lengthReminder ? " len=1" : ""}${w.rulesFirst ? ` rules_first=${w.rulesFirst === true ? 1 : w.rulesFirst}` : ""}`;
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}${w.leanFields ? " lf=1" : ""}${w.cleanTrim ? " ct=1" : ""}${w.lengthReminder ? " len=1" : ""}${w.shortHeader ? " sh=1" : ""}${w.rulesFirst ? ` rules_first=${w.rulesFirst === true ? 1 : w.rulesFirst}` : ""}`;
 }
 
 /** The planner settings the pipeline flags ask for (planner_no_thinking, compact_json). */

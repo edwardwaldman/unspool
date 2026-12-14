@@ -286,6 +286,11 @@ export type PipelineFlags = {
    * note on call_write: len=1. Default off.
    */
   reel_length_reminder?: boolean;
+  /**
+   * One-shot reel 1 (one_shot_reel_one): the header's two section notes, read only by the plan and reel 2's writer,
+   * asked for in at most 12 words each (they ran ~20-25). Timing note on call_write: sh=1. Default off.
+   */
+  short_header?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

@@ -1133,6 +1133,19 @@ Your JSON starts with these fields, in this order, before the reel itself:
 
 Then write reel 1: titled "reel_title", opening on "reel_hook" (you may tighten it), covering "reel_section" and nothing that reel 2 covers. Its "outro.next_title" is "next_reel_title", and its outro teases what "next_reel_hook" promises. The document type and sensitivity are as you set them above.`;
 
+/**
+ * Pipeline flag short_header: the one-shot header's two section notes (read only by the plan and reel 2's writer, never
+ * shown or voiced) asked for in at most 12 words each. They ran ~20-25 words each: ~0.2 s of reel 1's output.
+ */
+const SECTION_RULE = '- "reel_section": a precise note of which part of the document reel 1 covers (headings, page numbers, key terms).';
+const ONE_SHOT_BRIEF_SHORT = ONE_SHOT_BRIEF.includes(SECTION_RULE)
+  ? ONE_SHOT_BRIEF.replace(SECTION_RULE, '- "reel_section": at most 12 words: which part of the document reel 1 covers (its heading or page, then the key terms, no full sentences).').replace(
+      '"next_reel_section": reel 2, the document\'s next key idea, by the same rules,',
+      '"next_reel_section": reel 2, the document\'s next key idea, by the same rules (its section note at most 12 words too),',
+    )
+  : ONE_SHOT_BRIEF;
+if (ONE_SHOT_BRIEF_SHORT === ONE_SHOT_BRIEF) console.warn("[claude] the one-shot brief no longer fits: short_header is off until it's updated");
+
 /** Reel 1 written in one shot is written without a plan: a stand-in so the writer's shared steps have one to read. */
 const ONE_SHOT_STAND_IN: Plan = { language: "", title: "", doc_type: "other", sensitive: false, reels: [{ index: 1, title: "", hook: "", section: "" }] };
 
@@ -1243,6 +1256,8 @@ export async function writeReelScript(input: {
    * doesn't teach them again.
    */
   reelOneLines?: string[];
+  /** Pipeline flag short_header: the one-shot header's section notes at most 12 words each (ONE_SHOT_BRIEF_SHORT). */
+  shortHeader?: boolean;
   /** Pipeline flag reel_length_reminder: a short reel's exact beat and word count said again, last (lengthReminder). */
   lengthReminder?: boolean;
   /** Pipeline flag clean_trim: a short reel's lines and outro are only cut where a sentence or clause ends. */
@@ -1272,7 +1287,9 @@ export async function writeReelScript(input: {
       ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
       : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
   const planBrief = oneShot
-    ? ONE_SHOT_BRIEF
+    ? input.shortHeader
+      ? ONE_SHOT_BRIEF_SHORT
+      : ONE_SHOT_BRIEF
     : `Document type: ${plan.doc_type}${plan.sensitive ? " (sensitive: stick to what the document literally says)" : ""}.
 
 ${partial ? "The plan so far (its first reels: more follow after these and cover the rest of the document, so keep this reel to its own part):" : "The full plan (for context and to avoid overlap):"}
