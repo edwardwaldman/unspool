@@ -156,7 +156,8 @@
        "blind-snap",
        "water-fountain",
        "high-five",
-       "stapler-slam"
+       "stapler-slam",
+       "bite-force"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -198,7 +199,8 @@
       "blind-snap",
       "water-fountain",
       "high-five",
-      "stapler-slam"
+      "stapler-slam",
+      "bite-force"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -439,6 +441,17 @@
   "volume_note": "Owner 2026-12-06 (evening): \"be more aggressive with posting but don't do it too much that we risk getting shadow banned for spam\". Per day: TikTok 5 (max 6), YouTube 5 (max 6), Instagram 4 (max 5), Facebook 4 (max 5), LinkedIn 1 once linked; at least 90 minutes apart. TikTok stays at 5: already above the 1-4 a day TikTok's creator guidance is reported to suggest, and it has the least fresh content. rank steps a platform up by 1 (to max_per_day) only when 6+ scored posts average 1.2x+ with no throttling, and back by 1 when median views halve week on week or 2+ posts are rejected in 3 days. Spam guard (collect, plan, rank): 2 of the last 3 posts at 0 views after 6 h, or the last 3 at a fifth or less of usual views after 24 h, drops the platform to safe_per_day (TikTok 3, YouTube 3, Instagram 2, Facebook 2) for 72 h and flags it for the owner. Every change is logged in decisions.",
   "queued_ads": [
    {
+    "ad": "bite-force",
+    "platforms": [
+     "instagram",
+     "youtube"
+    ],
+    "done": {
+     "instagram": "fq2HTPPZLNqyd38p4ZgX"
+    },
+    "why": "owner 2026-12-14 ~12:53 am ET (via another chat): \"Tell claude to make this and publish it today\" and \"Make sure to add unspool to it\""
+   },
+   {
     "ad": "notes-to-lesson-in-minutes",
     "platforms": [
      "instagram"
@@ -466,9 +479,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "hNmTSViZ48HqNrC1r2Jf"
-    },
+    "done": {},
     "why": "owner 2026-12-13 ~1:40 pm ET: \"Make sure the high quality AI videos go out on Instagram, spread out at irregular times.\" Instagram only (AI reel test), each booked by hand at an odd time"
    },
    {
@@ -38151,9 +38162,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "hNmTSViZ48HqNrC1r2Jf",
-   "created_at": "2026-12-14T03:38:51.903Z"
+   "created_at": "2026-12-14T03:38:51.903Z",
+   "deleted_at": "2026-12-14T06:16:01.239Z",
+   "deleted_why": "owner 2026-12-14 ~12:53 am ET: make the bite-force reel and publish it today; slot given to it, ad requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -38590,9 +38603,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "LBJ5PJ3eTtFF5iMYSELl",
-   "created_at": "2026-12-14T03:52:00.268Z"
+   "created_at": "2026-12-14T03:52:00.268Z",
+   "deleted_at": "2026-12-14T06:16:01.701Z",
+   "deleted_why": "owner 2026-12-14 ~12:53 am ET: make the bite-force reel and publish it today; slot given to it, ad requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -38905,6 +38920,86 @@
    "status": "scheduled",
    "ayrshare_id": "LYAUgRQ5Yp4oJyZeX14R",
    "created_at": "2026-12-14T03:52:11.385Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "13:52",
+   "scheduled_for": "2026-12-14T18:52:00Z",
+   "video": "bite-force",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/62512f15a4233241d06dc6ba58a8cf49df90eb6e/brand/social/unspool-ad-bite-force.mp4",
+   "caption": "which bite hurts most? 🦈 10 real bite forces ranked, pet dog to megalodon, every number from a published study (sources: Lindner 1995, Grubich 2012, Bates & Falkingham 2012, Wroe 2008, Erickson 2003 & 2012). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "13:52"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 ~12:53 am ET (via another chat): \"Tell claude to make this and publish it today\" and \"Make sure to add unspool to it\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "fq2HTPPZLNqyd38p4ZgX",
+   "created_at": "2026-12-14T06:16:26.416Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "youtube",
+   "slot": "08:52",
+   "scheduled_for": "2026-12-14T13:52:00Z",
+   "video": "stock-market",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-stock-market.mp4",
+   "caption": "how the stock market ACTUALLY works 📈\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#stockmarket #investing #stocks #finance #money",
+   "title": "How Does the Stock Market ACTUALLY Work?",
+   "tags": [
+    "stockmarket",
+    "investing",
+    "stocks",
+    "finance",
+    "money"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "08:52"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "top",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "MrGOeVXkWIF7TdGAHlvx",
+   "created_at": "2026-12-14T06:16:27.521Z"
   }
  ],
  "comments": {
@@ -39625,22 +39720,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-11T15:17:08.186Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-11T15:37:35.377Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-11T15:37:38.643Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-11T16:03:49.024Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-11T16:10:27.098Z",
    "command": "plan"
@@ -40424,6 +40503,22 @@
   {
    "at": "2026-12-14T05:37:59.659Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-14T06:16:00.837Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T06:16:01.385Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T06:16:24.817Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T06:16:26.529Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -44085,6 +44180,24 @@
    "kind": "plan",
    "decision": "planned 2026-12-14 at the end of 2026-12-13",
    "why": "tiktok: no format left out; instagram: left out direct-pitch; youtube: left out product-demo; facebook: left out direct-pitch"
+  },
+  {
+   "at": "2026-12-14T06:16:01.239Z",
+   "kind": "post",
+   "decision": "cancelled instagram why-one-chip-laptops-are-fast at 2026-12-14T18:52:00Z",
+   "why": "owner 2026-12-14 ~12:53 am ET: make the bite-force reel and publish it today; slot given to it, ad requeued"
+  },
+  {
+   "at": "2026-12-14T06:16:01.701Z",
+   "kind": "post",
+   "decision": "cancelled youtube stock-market at 2026-12-14T13:52:00Z",
+   "why": "owner 2026-12-14 ~12:53 am ET: make the bite-force reel and publish it today; slot given to it, ad requeued"
+  },
+  {
+   "at": "2026-12-14T06:16:01.782Z",
+   "kind": "owner",
+   "decision": "bite-force reel made; given today 13:52 ET on Instagram (one-chip requeued). YouTube: the spam guard (on until 2026-12-16) blocks queued ads, so stock-market went back in its 08:52 slot and bite-force waits for YouTube",
+   "why": "owner asked for it published today"
   }
  ],
  "breakouts": [
