@@ -460,7 +460,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "Nu1GFR8T983NMkSrsTZx"
+     "instagram": "sDWfVPZvmwJ8hNuqjmqp"
     },
     "why": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\""
    },
@@ -470,7 +470,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "kdE2ZVN61pUCeiM8N6YU"
+     "instagram": "noeObAH6RluhKYBhEGL2"
     },
     "why": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\""
    },
@@ -480,7 +480,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "GaPU7cFEz1Hmh6yCRMJo"
+     "instagram": "zDPU2gk7ki0Y37bvVrqI"
     },
     "why": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\""
    },
@@ -40940,9 +40940,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "GaPU7cFEz1Hmh6yCRMJo",
-   "created_at": "2026-12-14T09:23:46.261Z"
+   "created_at": "2026-12-14T09:23:46.261Z",
+   "deleted_at": "2026-12-14T16:14:15.646Z",
+   "deleted_why": "owner 2026-12-14: black at the start hurt retention; replaced by the re-render with a bright hook from frame 1, same slot"
   },
   {
    "plan_date": "2026-12-15",
@@ -41341,9 +41343,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "kdE2ZVN61pUCeiM8N6YU",
-   "created_at": "2026-12-14T09:24:23.441Z"
+   "created_at": "2026-12-14T09:24:23.441Z",
+   "deleted_at": "2026-12-14T16:14:21.187Z",
+   "deleted_why": "owner 2026-12-14: black at the start hurt retention; replaced by the re-render with a bright hook from frame 1, same slot"
   },
   {
    "plan_date": "2026-12-15",
@@ -41381,9 +41385,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "Nu1GFR8T983NMkSrsTZx",
-   "created_at": "2026-12-14T09:24:26.062Z"
+   "created_at": "2026-12-14T09:24:26.062Z",
+   "deleted_at": "2026-12-14T16:14:23.404Z",
+   "deleted_why": "owner 2026-12-14: black at the start hurt retention; replaced by the re-render with a bright hook from frame 1, same slot"
   },
   {
    "plan_date": "2026-12-14",
@@ -41506,6 +41512,126 @@
    "status": "scheduled",
    "ayrshare_id": "YLrVU5ZRvmxksaCCaumX",
    "created_at": "2026-12-14T09:38:03.889Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "16:09",
+   "scheduled_for": "2026-12-15T21:09:00Z",
+   "video": "bite-force-sharks",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/501f377da832f5ad95940cb0fe70a5db99bbdde0/brand/social/unspool-ad-bite-force-sharks.mp4",
+   "caption": "which shark bites hardest? 🦈 8 sharks ranked by their front-teeth bite, spiny dogfish to megalodon, every number from a published study (sources: Huber & Motta 2004, Mara et al. 2010, Huber et al. 2005, 2006 & 2009, Habegger et al. 2012, Wroe et al. 2008). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:09"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "zDPU2gk7ki0Y37bvVrqI",
+   "created_at": "2026-12-14T16:14:20.766Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "18:16",
+   "scheduled_for": "2026-12-15T23:16:00Z",
+   "video": "bite-force-prehistoric",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/501f377da832f5ad95940cb0fe70a5db99bbdde0/brand/social/unspool-ad-bite-force-prehistoric.mp4",
+   "caption": "was T. rex really the hardest biter ever? 🦖 8 prehistoric bites ranked, dire wolf to Deinosuchus, every number a published model estimate (sources: Wroe 2005, McHenry 2007, Anderson & Westneat 2007, Bates & Falkingham 2012, Aureliano 2015, Erickson 2012). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #dinosaurs #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "dinosaurs",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:16"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "noeObAH6RluhKYBhEGL2",
+   "created_at": "2026-12-14T16:14:22.781Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "21:26",
+   "scheduled_for": "2026-12-16T02:26:00Z",
+   "video": "bite-force-cats-bears",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/501f377da832f5ad95940cb0fe70a5db99bbdde0/brand/social/unspool-ad-bite-force-cats-bears.mp4",
+   "caption": "tiger, lion or bear: who bites harder? 🦁 8 big cats and bears ranked by estimated bite force, house cat to lion, every number from one published study (source: Wroe, McHenry & Thomason 2005, Proc. R. Soc. B, skull-model estimates). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:26"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-14 3:45 am ET (via another chat): \"I want multiple biting videos with the timing ones tomorrow and a couple successful proven stories\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "sDWfVPZvmwJ8hNuqjmqp",
+   "created_at": "2026-12-14T16:14:25.178Z"
   }
  ],
  "comments": {
@@ -42252,30 +42378,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-12T18:10:52.968Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-12T18:11:12.161Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-12T19:37:59.701Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T19:38:00.493Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-12T21:37:41.508Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-12T21:37:42.600Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-12T23:37:27.693Z",
    "command": "sync"
@@ -43051,6 +43153,30 @@
   {
    "at": "2026-12-14T15:38:36.054Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-14T16:14:15.104Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T16:14:15.913Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T16:14:20.940Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T16:14:21.420Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-14T16:14:22.962Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T16:14:23.579Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -46877,6 +47003,24 @@
    "decision": "spam guard: cancelled 6 scheduled facebook post(s) on 2026-12-14 to stay at 2 that day (phone-drop, egg-crack, ice-drop, locker-slam, paper-plane, cap-flip)",
    "why": "the guard is on until 2026-12-17T10:07:02.952Z; queued ads among them wait in the queue",
    "needs_owner": true
+  },
+  {
+   "at": "2026-12-14T16:14:15.647Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-sharks at 2026-12-15T21:09:00Z",
+   "why": "owner 2026-12-14: black at the start hurt retention; replaced by the re-render with a bright hook from frame 1, same slot"
+  },
+  {
+   "at": "2026-12-14T16:14:21.187Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-prehistoric at 2026-12-15T23:16:00Z",
+   "why": "owner 2026-12-14: black at the start hurt retention; replaced by the re-render with a bright hook from frame 1, same slot"
+  },
+  {
+   "at": "2026-12-14T16:14:23.404Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-cats-bears at 2026-12-16T02:26:00Z",
+   "why": "owner 2026-12-14: black at the start hurt retention; replaced by the re-render with a bright hook from frame 1, same slot"
   }
  ],
  "breakouts": [
