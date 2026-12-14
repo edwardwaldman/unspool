@@ -126,8 +126,8 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 340,
         background: "linear-gradient(to bottom, #000 0px, #000 200px, rgba(0,0,0,0.85) 260px, rgba(0,0,0,0) 340px)" }} />
       {/* the footnote band stays black, so the source line reads over photos (rules/visuals.md, studio style) */}
-      <div style={{ position: "absolute", left: 0, top: 1360, width: 1080, height: 560,
-        background: "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.92) 100px, #000 150px)" }} />
+      {P.setup !== "usb3d" && <div style={{ position: "absolute", left: 0, top: 1360, width: 1080, height: 560,
+        background: "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.92) 100px, #000 150px)" }} />}
     </div>
   );
 };

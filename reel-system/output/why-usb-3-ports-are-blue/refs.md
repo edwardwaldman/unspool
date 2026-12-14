@@ -17,12 +17,13 @@ Each mesh is our own model, built from the sections below and from the specifica
 | `swatchCard`, `paperPage` | Pantone 300 C swatch card; USB-IF compliance update page (typeset) |
 | `phone` | Phone lying on a desk |
 | `desk` (walnut grain texture drawn in code) | Walnut desk |
+| `hand` (generic hand with a knit sleeve, our own model) | Hand (generic 3D model) |
 
 ### Search log
 
 - The pipeline refs stage (Commons api.php + Openverse) ran first; both answered HTTP 429 for almost every request this session (Openverse: "quota exhausted"), so it was stopped after one subject and its downloads were not used or kept.
 - Commons was then queried by hand, slowly (User-Agent `reel-system/1.0 (reference image research)`), and each file page's licence read from its metadata.
-- CC BY-SA files were skipped (owner rule: CC0, CC BY or PD only). That ruled out the to-scale USB connector illustrations on Commons (CC BY-SA 4.0), so the receptacle and the cable section are drawn from the specification's figures and tables instead.
+- CC BY-SA files were skipped at the time (owner rule then: CC0, CC BY or PD only; owner decision 2026-12-13: CC BY-SA is now allowed as a reference only, never shown or committed). That ruled out the to-scale USB connector illustrations on Commons (CC BY-SA 4.0), so the receptacle and the cable section are drawn from the specification's figures and tables instead.
 
 ## Laptop side panel and ports
 
@@ -206,6 +207,19 @@ The house CTA phone (remotion/scenes/Desk.tsx PhoneScreen), unchanged apart from
 ### Draw it like this
 
 A cream ruled page with a red margin line and our own handwritten notes in blue ink (Caveat font): "New server = found / in minutes. Keys, / default deny, no .env", with a tiny sketch of a server, a brick wall and a key. No name on the page.
+
+## Hand (generic 3D model)
+
+Owner decision 2026-12-13: generic, made-up 3D hands may hold or plug the cable and stick, as the reference reel does. Nobody's likeness is used.
+
+### Images
+
+- [Gray219.png, "Bones of the left hand. Volar surface." (Gray's Anatomy, 1918, plate 219, H. V. Carter)](https://commons.wikimedia.org/wiki/File:Gray219.png) - public domain (licence read on the file page 2026-12-13) - reference: the bone lengths of the phalanges and metacarpals, used for the finger segment ratios. Not shown, not committed.
+
+### Draw it like this
+
+- A palm-down right hand gripping the plug's overmould. The thumb sits on the side nearest the port; index to little finger curl under it, each finger a tapered three-segment chain with knuckle creases and a glossy nail. Skin is a warm mid tone with sheen. There is a dark knit sleeve with a ribbed cuff, and no rings, watch or tattoos.
+- Only in the hook and the closing question. It never covers the blue port, and it pulls out of frame before the camera dives into the port.
 
 ## Spool (house mascot)
 

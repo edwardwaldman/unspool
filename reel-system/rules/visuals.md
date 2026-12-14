@@ -150,6 +150,10 @@ Studied frame by frame at 30 fps: the reference has 10-70 separate small true-lo
   - **Depth of field** on every close shot (the focus on the subject, the background soft), and **motion blur** on fast moves (rendered from sub-frames, not a blur filter).
   - **Glass cutaways**: the housing fades to tinted glass with a fresnel edge, so the inside and the outside are seen together.
 - **How**: `node pipeline/render3d.mjs output/<slug>` renders the world (`world3d.json`, from make-shots.py) frame by frame into `render/public/3d`, and `--stills t...` gives quick checks. The Studio setup `usb3d` (or another `*3d` world) composites the frames under the 2D layer. Check stills of every beat before the full render; a blown highlight, a black frame or a cropped object is fixed in the scene, not hidden with a gradient.
+- **Owner decisions (2026-12-13, "3 yes all good")**:
+  1. **Hands**: generic, made-up 3D hands may hold or plug in a cable, plug or stick, as in the reference. They are our own model (lib/3d/parts.js `hand`, a knit sleeve, no jewellery or identifying marks), never a real person and never a photo.
+  2. **Full frame height on macro beats**: close-up beats may use the whole 1080 x 1920 frame. The 3D layer is rendered 1920 tall, with the camera keys composed for the top 1500 px. Inside the world's `frame.full` windows the subject moves to the frame's middle and the bottom band fades away. Spool is hidden on those beats (shot `"mascot": false`). Captions keep the top safe zone, and the footnote sits on a soft shade.
+  3. **CC BY-SA images as references only**: a CC BY-SA image may be studied as a reference and recorded in refs.md with its licence. It is never shown in a frame and never committed. Files shown or committed stay CC0, CC BY or public domain.
 - **Detail stays**: the detail count per beat ("Detail at every frame") applies to the 3D models, so model the real small parts (springs, tabs, vias, 0402 parts, designators, braid wires). Do not paint them on.
 
 ## Subject art (real things drawn as layered illustrations)

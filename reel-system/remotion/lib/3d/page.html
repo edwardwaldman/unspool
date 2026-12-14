@@ -30,7 +30,7 @@ try {
     const pose = camAt(T, W.cam);
     const sp = speedAt(T, W.cam, fps);
     // motion blur: sub-frame renders over the shutter when the picture moves more than ~1.5 % of the frame per frame
-    const n = sp > 0.015 ? Math.min(W.maxBlurSamples ?? 7, Math.max(3, Math.round(sp * 90))) : 1;
+    const n = sp > 0.015 ? Math.min(W.maxBlurSamples ?? 7, Math.max(3, Math.round(sp * (W.blurK ?? 90)))) : 1;
     S.accum.n = n;
     S.accum.setSub = (i, nn) => {
       const t = nn > 1 ? T + ((i + 0.5) / nn - 0.5) * shutter / fps : T;

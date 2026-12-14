@@ -109,9 +109,9 @@ def K(at, dur=None, **p):
     k = {"t": round(at, 3), **p}
     if dur: k["dur"] = dur
     return k
-HOOK = dict(tgt=[-50, 9.0, 6], az=18, el=7, dist=150, fov=27, orbit=-1.2, dolly=0.03, ap=4, focus=150, fill=0.5)
+HOOK = dict(tgt=[-30, 10.0, 14], az=-24, el=9, dist=200, fov=27, orbit=-1.2, dolly=0.03, ap=4, focus=150, fill=0.5)
 cam = [
-  K(0, **{**HOOK, "dist": 190, "az": 30}),
+  K(0, **{**HOOK, "dist": 235, "az": -28}),
   K(0.85, 0.85, **HOOK),
   K(t(6), 0.75, tgt=[-38, 8.6, -3.5], az=0, el=-17, dist=21, fov=34, orbit=0.5, dolly=0.02, ap=3, focus=21, fill=0.8),              # "Blue": into the port
   K(t(11) + 0.05, 0.8, tgt=[-38, 6.0, -11], az=0, el=62, dist=58, fov=30, orbit=1.0, dolly=0.01),                       # "Every": x-ray onto J1
@@ -171,6 +171,10 @@ for n in ["yellow", "screen", "led", "touch", "touchOff", "cutIn", "hiRec", "hiI
           *[f"l{p}" for p in range(1, 10)], *[f"c{p}" for p in range(1, 10)]]:
     ev.append(E(R, n, 0, 0.05))
 ev.append(E(R, "pct", 41, 0.05))
+# the hand with the blue plug (owner 2026-12-13: generic made-up 3D hands allowed): it brings the plug up to the blue port in the
+# hook, pulls away as the camera dives in, and comes back for the closing question
+ev += [E(0, "handOut", 0, 0.01), E(0.1, "hold", 1, 2.0), E(t(6) - 0.45, "handOut", 1, 0.55),
+       E(t(124) - 0.8, "hold", 0, 0.05), E(t(124) - 0.6, "handOut", 0, 0.7), E(t(124) - 0.2, "hold", 1, 1.6)]
 ev.sort(key=lambda e: e["t"])
 pinCol = {1: "vbus", 2: "data", 3: "data", 4: "gnd", 9: "tx", 8: "tx", 7: "drain", 6: "rx", 5: "rx"}
 
@@ -183,7 +187,11 @@ flows = [
   {"t0": t(54), "t1": t(58), "path": "rxn", "dir": 1, "col": HL["rx"], "n": 4, "speed": 1.2},
 ]
 # flow direction: +1 runs from the port to the controller (the trace's own order)
-world3d = {"scene": "usb-ports", "size": [1080, 1500], "fps": 30, "dur": round(W[-1]["end"] + 0.2, 3), "shutter": 0.5, "maxBlurSamples": 7,
+# full-height macro beats (owner 2026-12-13): the 3D frame is 1080 x 1920; the keys are composed for its top 1500 px, and inside
+# these windows the picture uses the whole height (the principal point moves to the middle, Spool is hidden)
+FULL = [[t(6), t(22)], [t(37), t(46)], [t(58), t(68)], [t(77), t(89)]]
+FRAME = {"base": 1500, "full": [[round(a, 3), round(b_, 3)] for a, b_ in FULL]}
+world3d = {"scene": "usb-ports", "size": [1080, 1920], "frame": FRAME, "fps": 30, "dur": round(W[-1]["end"] + 0.2, 3), "shutter": 0.4, "maxBlurSamples": 14, "blurK": 170,
            "cam": cam, "ev": ev, "layout": layout, "traces": traces, "traceCol": traceCol, "flows": flows, "hl": HL, "pinCol": {str(k): v for k, v in pinCol.items()}}
 
 # ------------------------------------------------------------------------------------------------ overlays (Remotion, projected on the 3D)
@@ -280,6 +288,12 @@ cta = {"id": "s13", "type": "unspool", "word_index": 113, "camera": "slide-up", 
 shots.append(cta)
 shots.append(S("s14", 124, "Now, which of your ports is blue?", camera="punch", beats=[b(125, "land"), b(130, "land")]))
 for s_ in shots: s_["refs"] = REFS[s_["id"]]
+# macro beats use the full frame height, so Spool steps out (owner 2026-12-13, "3 yes all good")
+for s_ in shots:
+    if s_["id"] in ("s2", "s3", "s6", "s8", "s10"): s_["mascot"] = False; s_["photo"] = True
+REFS_HAND = "Hand (generic 3D model)"
+for s_ in shots:
+    if s_["id"] in ("s1", "s14"): s_["refs"] = s_["refs"] + [REFS_HAND]
 
 def m(i, pose, **kw): return {"word_index": i, "word": W[i]["word"], "pose": pose, **kw}
 mascot = [m(0, "off"), m(3, "think"), m(6, "point"), m(8, "open-palm"), m(11, "point"), m(15, "point-up"), m(17, "point"), m(20, "open-palm"),
@@ -293,7 +307,7 @@ out = {"fps": 30, "style": "rules/style-studio-black.json", "hook_payload_index"
        "caption_colors": {"5": HL["blue"], "8": HL["ss"], "15": HL["usb2"], "16": HL["vbus"], "17": HL["gnd"], "21": HL["data"], "25": HL["data"],
                           "42": HL["ss"], "51": HL["tx"], "54": HL["rx"], "63": HL["drain"], "69": HL["ss"], "80": HL["red"], "93": HL["blue"],
                           "97": HL["blue"], "101": HL["yellow"], "103": HL["red"], "110": HL["yellow"]},
-       "worlds": {"usb": {"layer": {"dir": "3d", "size": [1080, 1500], "fade": [1290, 1500]}, "cam": cam, "over": over}},
+       "worlds": {"usb": {"layer": {"dir": "3d", "size": [1080, 1920], "fade": [1290, 1500], "frame": FRAME}, "cam": cam, "over": over}},
        "shots": shots, "mascot": mascot}
 json.dump(world3d, open(os.path.join(D, "world3d.json"), "w"), indent=1)
 json.dump(out, open(os.path.join(D, "shots.json"), "w"), indent=1, ensure_ascii=False)

@@ -50,24 +50,45 @@
     "dir": "3d",
     "size": [
      1080,
-     1500
+     1920
     ],
     "fade": [
      1290,
      1500
-    ]
+    ],
+    "frame": {
+     "base": 1500,
+     "full": [
+      [
+       2.317,
+       8.99
+      ],
+      [
+       14.771,
+       18.065
+      ],
+      [
+       22.815,
+       25.71
+      ],
+      [
+       29.15,
+       32.225
+      ]
+     ]
+    }
    },
    "cam": [
     {
      "t": 0,
      "tgt": [
-      -50,
-      9,
-      6
+      -30,
+      10,
+      14
      ],
-     "az": 30,
-     "el": 7,
-     "dist": 190,
+     "az": -28,
+     "el": 9,
+     "dist": 235,
      "fov": 27,
      "orbit": -1.2,
      "dolly": 0.03,
@@ -78,13 +99,13 @@
     {
      "t": 0.85,
      "tgt": [
-      -50,
-      9,
-      6
+      -30,
+      10,
+      14
      ],
-     "az": 18,
-     "el": 7,
-     "dist": 150,
+     "az": -24,
+     "el": 9,
+     "dist": 200,
      "fov": 27,
      "orbit": -1.2,
      "dolly": 0.03,
@@ -355,13 +376,13 @@
     {
      "t": 41.845,
      "tgt": [
-      -50,
-      9,
-      6
+      -30,
+      10,
+      14
      ],
-     "az": 18,
-     "el": 7,
-     "dist": 150,
+     "az": -24,
+     "el": 9,
+     "dist": 200,
      "fov": 27,
      "orbit": -1.2,
      "dolly": 0.03,
@@ -373,13 +394,13 @@
     {
      "t": 47.097,
      "tgt": [
-      -50,
-      9,
-      6
+      -30,
+      10,
+      14
      ],
-     "az": 18,
-     "el": 7,
-     "dist": 150,
+     "az": -24,
+     "el": 9,
+     "dist": 200,
      "fov": 27,
      "orbit": -1.2,
      "dolly": 0.03,
@@ -785,7 +806,8 @@
     "Laptop side panel and ports",
     "USB 3.0 receptacle (blue insert)",
     "Walnut desk",
-    "USB 3.0 plug"
+    "USB 3.0 plug",
+    "Hand (generic 3D model)"
    ],
    "word": "Why",
    "frame": 0,
@@ -831,6 +853,8 @@
     "USB 3.0 receptacle (blue insert)",
     "USB 3.0 receptacle (contacts)"
    ],
+   "mascot": false,
+   "photo": true,
    "word": "Blue",
    "frame": 70,
    "time": 2.317
@@ -898,6 +922,8 @@
     "PCB with silkscreen and SMD parts",
     "USB 3.0 receptacle (contacts)"
    ],
+   "mascot": false,
+   "photo": true,
    "word": "Every",
    "frame": 131,
    "time": 4.371
@@ -1030,6 +1056,8 @@
     "PCB with silkscreen and SMD parts",
     "USB 3.0 receptacle (contacts)"
    ],
+   "mascot": false,
+   "photo": true,
    "word": "USB",
    "frame": 443,
    "time": 14.771
@@ -1133,6 +1161,8 @@
     "USB 3.0 cable cross-section",
     "USB 3.0 plug"
    ],
+   "mascot": false,
+   "photo": true,
    "word": "The",
    "frame": 684,
    "time": 22.815
@@ -1227,6 +1257,8 @@
     "Cutaway: USB 2.0 plug in a USB 3.0 receptacle",
     "USB 2.0 plug"
    ],
+   "mascot": false,
+   "photo": true,
    "word": "Old",
    "frame": 875,
    "time": 29.15
@@ -1472,7 +1504,8 @@
    "refs": [
     "Laptop side panel and ports",
     "USB 3.0 receptacle (blue insert)",
-    "Walnut desk"
+    "Walnut desk",
+    "Hand (generic 3D model)"
    ],
    "word": "Now,",
    "frame": 1355,

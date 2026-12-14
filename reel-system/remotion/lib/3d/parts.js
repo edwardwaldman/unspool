@@ -439,7 +439,7 @@ export function paperPage(M, { w = 150, h = 194, draw, curl = 6 }) {
 export function desk() {
   const { map, rough } = walnutTextures();
   map.repeat.set(5, 10); rough.repeat.set(5, 10);
-  const mat = new THREE.MeshPhysicalMaterial({ map, roughnessMap: rough, roughness: 0.62, clearcoat: 0.35, clearcoatRoughness: 0.45, color: "#ffffff" });
+  const mat = new THREE.MeshPhysicalMaterial({ map, roughnessMap: rough, roughness: 0.7, clearcoat: 0.15, clearcoatRoughness: 0.6, specularIntensity: 0.35, color: "#ffffff" });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1800, 1800), mat);
   m.rotation.x = -Math.PI / 2; m.receiveShadow = true;
   return m;

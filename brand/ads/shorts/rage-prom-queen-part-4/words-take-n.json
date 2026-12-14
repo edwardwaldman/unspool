@@ -1,0 +1,752 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 798,
+ "made_at": "2026-12-14T00:12:22+00:00",
+ "text": "You guys chose: do both.\n\nSo first, you find the real ballots. In the recycling bin behind the office.\n\nTwo hundred twelve. All with your name.\n\nSo at Student of the Year, Brielle walks up for her trophy. And you grab the mic.\n\nYou hold up the ballots. The whole gym goes silent.\n\nAnd her mom cuts your mic. The principal walks you out.\n\nSuspended. Three days. For lying, again.\n\nBut the state civics exam is still Monday.\n\nSo every night, you take a picture of your notes, and Unspool turns them into reels and quizzes.\n\nMonday, you score a hundred. Top in the state.\n\nBut the school newsletter says Brielle got the top score. A typo, says her mom.\n\nThen Brielle texts you a photo. Your ballots. In the shredder.\n\nDo you report the stolen score to the state... or get her mom kicked off the board?",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "do",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "both.",
+   "start": 1.52,
+   "end": 2.0
+  },
+  {
+   "text": "So",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "text": "first,",
+   "start": 2.56,
+   "end": 3.12
+  },
+  {
+   "text": "you",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "text": "find",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "text": "the",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "real",
+   "start": 3.76,
+   "end": 4.0
+  },
+  {
+   "text": "ballots.",
+   "start": 4.08,
+   "end": 4.72
+  },
+  {
+   "text": "In",
+   "start": 4.88,
+   "end": 4.96
+  },
+  {
+   "text": "the",
+   "start": 5.0,
+   "end": 5.04
+  },
+  {
+   "text": "recycling",
+   "start": 5.16,
+   "end": 5.6
+  },
+  {
+   "text": "bin",
+   "start": 5.68,
+   "end": 5.84
+  },
+  {
+   "text": "behind",
+   "start": 5.92,
+   "end": 6.16
+  },
+  {
+   "text": "the",
+   "start": 6.2,
+   "end": 6.24
+  },
+  {
+   "text": "office.",
+   "start": 6.32,
+   "end": 7.04
+  },
+  {
+   "text": "Two",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "hundred",
+   "start": 7.44,
+   "end": 7.6
+  },
+  {
+   "text": "twelve.",
+   "start": 7.76,
+   "end": 8.24
+  },
+  {
+   "text": "All",
+   "start": 8.56,
+   "end": 8.8
+  },
+  {
+   "text": "with",
+   "start": 8.88,
+   "end": 9.04
+  },
+  {
+   "text": "your",
+   "start": 9.12,
+   "end": 9.28
+  },
+  {
+   "text": "name.",
+   "start": 9.36,
+   "end": 9.76
+  },
+  {
+   "text": "So",
+   "start": 10.16,
+   "end": 10.4
+  },
+  {
+   "text": "at",
+   "start": 10.56,
+   "end": 10.72
+  },
+  {
+   "text": "Student",
+   "start": 10.88,
+   "end": 11.04
+  },
+  {
+   "text": "of",
+   "start": 11.12,
+   "end": 11.2
+  },
+  {
+   "text": "the",
+   "start": 11.24,
+   "end": 11.28
+  },
+  {
+   "text": "Year,",
+   "start": 11.36,
+   "end": 11.76
+  },
+  {
+   "text": "Brielle",
+   "start": 11.8,
+   "end": 12.16
+  },
+  {
+   "text": "walks",
+   "start": 12.24,
+   "end": 12.48
+  },
+  {
+   "text": "up",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "for",
+   "start": 12.72,
+   "end": 12.8
+  },
+  {
+   "text": "her",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "trophy.",
+   "start": 13.04,
+   "end": 13.56
+  },
+  {
+   "text": "And",
+   "start": 13.68,
+   "end": 13.84
+  },
+  {
+   "text": "you",
+   "start": 14.0,
+   "end": 14.16
+  },
+  {
+   "text": "grab",
+   "start": 14.32,
+   "end": 14.56
+  },
+  {
+   "text": "the",
+   "start": 14.6,
+   "end": 14.64
+  },
+  {
+   "text": "mic.",
+   "start": 14.72,
+   "end": 15.2
+  },
+  {
+   "text": "You",
+   "start": 15.36,
+   "end": 15.44
+  },
+  {
+   "text": "hold",
+   "start": 15.52,
+   "end": 15.68
+  },
+  {
+   "text": "up",
+   "start": 15.76,
+   "end": 15.84
+  },
+  {
+   "text": "the",
+   "start": 15.88,
+   "end": 15.92
+  },
+  {
+   "text": "ballots.",
+   "start": 16.0,
+   "end": 16.56
+  },
+  {
+   "text": "The",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "whole",
+   "start": 17.04,
+   "end": 17.28
+  },
+  {
+   "text": "gym",
+   "start": 17.36,
+   "end": 17.68
+  },
+  {
+   "text": "goes",
+   "start": 17.76,
+   "end": 18.0
+  },
+  {
+   "text": "silent.",
+   "start": 18.16,
+   "end": 18.76
+  },
+  {
+   "text": "And",
+   "start": 18.88,
+   "end": 18.96
+  },
+  {
+   "text": "her",
+   "start": 19.04,
+   "end": 19.12
+  },
+  {
+   "text": "mom",
+   "start": 19.2,
+   "end": 19.52
+  },
+  {
+   "text": "cuts",
+   "start": 19.68,
+   "end": 19.92
+  },
+  {
+   "text": "your",
+   "start": 20.0,
+   "end": 20.08
+  },
+  {
+   "text": "mic.",
+   "start": 20.24,
+   "end": 20.48
+  },
+  {
+   "text": "The",
+   "start": 20.72,
+   "end": 20.8
+  },
+  {
+   "text": "principal",
+   "start": 20.88,
+   "end": 21.36
+  },
+  {
+   "text": "walks",
+   "start": 21.44,
+   "end": 21.72
+  },
+  {
+   "text": "you",
+   "start": 21.76,
+   "end": 21.84
+  },
+  {
+   "text": "out.",
+   "start": 21.92,
+   "end": 22.16
+  },
+  {
+   "text": "Suspended.",
+   "start": 22.4,
+   "end": 23.28
+  },
+  {
+   "text": "Three",
+   "start": 23.36,
+   "end": 23.52
+  },
+  {
+   "text": "days.",
+   "start": 23.6,
+   "end": 24.12
+  },
+  {
+   "text": "For",
+   "start": 24.24,
+   "end": 24.4
+  },
+  {
+   "text": "lying,",
+   "start": 24.48,
+   "end": 25.12
+  },
+  {
+   "text": "again.",
+   "start": 25.36,
+   "end": 25.8
+  },
+  {
+   "text": "But",
+   "start": 26.0,
+   "end": 26.08
+  },
+  {
+   "text": "the",
+   "start": 26.16,
+   "end": 26.2
+  },
+  {
+   "text": "state",
+   "start": 26.24,
+   "end": 26.48
+  },
+  {
+   "text": "civics",
+   "start": 26.56,
+   "end": 26.88
+  },
+  {
+   "text": "exam",
+   "start": 27.08,
+   "end": 27.28
+  },
+  {
+   "text": "is",
+   "start": 27.36,
+   "end": 27.44
+  },
+  {
+   "text": "still",
+   "start": 27.56,
+   "end": 27.68
+  },
+  {
+   "text": "Monday.",
+   "start": 27.76,
+   "end": 28.48
+  },
+  {
+   "text": "So",
+   "start": 28.6,
+   "end": 28.72
+  },
+  {
+   "text": "every",
+   "start": 28.8,
+   "end": 28.96
+  },
+  {
+   "text": "night,",
+   "start": 29.04,
+   "end": 29.32
+  },
+  {
+   "text": "you",
+   "start": 29.36,
+   "end": 29.44
+  },
+  {
+   "text": "take",
+   "start": 29.52,
+   "end": 29.6
+  },
+  {
+   "text": "a",
+   "start": 29.68,
+   "end": 29.76
+  },
+  {
+   "text": "picture",
+   "start": 29.88,
+   "end": 30.0
+  },
+  {
+   "text": "of",
+   "start": 30.08,
+   "end": 30.16
+  },
+  {
+   "text": "your",
+   "start": 30.24,
+   "end": 30.32
+  },
+  {
+   "text": "notes,",
+   "start": 30.48,
+   "end": 30.72
+  },
+  {
+   "text": "and",
+   "start": 30.8,
+   "end": 30.88
+  },
+  {
+   "text": "Unspool",
+   "start": 30.96,
+   "end": 31.44
+  },
+  {
+   "text": "turns",
+   "start": 31.52,
+   "end": 31.68
+  },
+  {
+   "text": "them",
+   "start": 31.72,
+   "end": 31.76
+  },
+  {
+   "text": "into",
+   "start": 31.84,
+   "end": 32.08
+  },
+  {
+   "text": "reels",
+   "start": 32.16,
+   "end": 32.48
+  },
+  {
+   "text": "and",
+   "start": 32.52,
+   "end": 32.56
+  },
+  {
+   "text": "quizzes.",
+   "start": 32.72,
+   "end": 33.52
+  },
+  {
+   "text": "Monday,",
+   "start": 33.72,
+   "end": 34.08
+  },
+  {
+   "text": "you",
+   "start": 34.12,
+   "end": 34.16
+  },
+  {
+   "text": "score",
+   "start": 34.24,
+   "end": 34.48
+  },
+  {
+   "text": "a",
+   "start": 34.56,
+   "end": 34.64
+  },
+  {
+   "text": "hundred.",
+   "start": 34.68,
+   "end": 35.28
+  },
+  {
+   "text": "Top",
+   "start": 35.36,
+   "end": 35.6
+  },
+  {
+   "text": "in",
+   "start": 35.68,
+   "end": 35.76
+  },
+  {
+   "text": "the",
+   "start": 35.813,
+   "end": 35.867
+  },
+  {
+   "text": "state.",
+   "start": 35.92,
+   "end": 36.56
+  },
+  {
+   "text": "But",
+   "start": 36.6,
+   "end": 36.64
+  },
+  {
+   "text": "the",
+   "start": 36.68,
+   "end": 36.72
+  },
+  {
+   "text": "school",
+   "start": 36.88,
+   "end": 37.04
+  },
+  {
+   "text": "newsletter",
+   "start": 37.12,
+   "end": 37.6
+  },
+  {
+   "text": "says",
+   "start": 37.68,
+   "end": 37.84
+  },
+  {
+   "text": "Brielle",
+   "start": 37.92,
+   "end": 38.32
+  },
+  {
+   "text": "got",
+   "start": 38.4,
+   "end": 38.48
+  },
+  {
+   "text": "the",
+   "start": 38.52,
+   "end": 38.56
+  },
+  {
+   "text": "top",
+   "start": 38.64,
+   "end": 38.8
+  },
+  {
+   "text": "score.",
+   "start": 38.88,
+   "end": 39.44
+  },
+  {
+   "text": "A",
+   "start": 39.48,
+   "end": 39.52
+  },
+  {
+   "text": "typo,",
+   "start": 39.6,
+   "end": 40.16
+  },
+  {
+   "text": "says",
+   "start": 40.24,
+   "end": 40.4
+  },
+  {
+   "text": "her",
+   "start": 40.48,
+   "end": 40.56
+  },
+  {
+   "text": "mom.",
+   "start": 40.68,
+   "end": 41.12
+  },
+  {
+   "text": "Then",
+   "start": 41.24,
+   "end": 41.36
+  },
+  {
+   "text": "Brielle",
+   "start": 41.52,
+   "end": 41.84
+  },
+  {
+   "text": "texts",
+   "start": 42.0,
+   "end": 42.16
+  },
+  {
+   "text": "you",
+   "start": 42.2,
+   "end": 42.24
+  },
+  {
+   "text": "a",
+   "start": 42.32,
+   "end": 42.4
+  },
+  {
+   "text": "photo.",
+   "start": 42.56,
+   "end": 43.12
+  },
+  {
+   "text": "Your",
+   "start": 43.2,
+   "end": 43.28
+  },
+  {
+   "text": "ballots.",
+   "start": 43.4,
+   "end": 44.053
+  },
+  {
+   "text": "In",
+   "start": 44.107,
+   "end": 44.16
+  },
+  {
+   "text": "the",
+   "start": 44.213,
+   "end": 44.267
+  },
+  {
+   "text": "shredder.",
+   "start": 44.32,
+   "end": 45.12
+  },
+  {
+   "text": "Do",
+   "start": 45.16,
+   "end": 45.2
+  },
+  {
+   "text": "you",
+   "start": 45.24,
+   "end": 45.28
+  },
+  {
+   "text": "report",
+   "start": 45.36,
+   "end": 45.76
+  },
+  {
+   "text": "the",
+   "start": 45.8,
+   "end": 45.84
+  },
+  {
+   "text": "stolen",
+   "start": 45.92,
+   "end": 46.24
+  },
+  {
+   "text": "score",
+   "start": 46.32,
+   "end": 46.56
+  },
+  {
+   "text": "to",
+   "start": 46.64,
+   "end": 46.72
+  },
+  {
+   "text": "the",
+   "start": 46.773,
+   "end": 46.827
+  },
+  {
+   "text": "state...",
+   "start": 46.88,
+   "end": 47.6
+  },
+  {
+   "text": "or",
+   "start": 47.76,
+   "end": 47.92
+  },
+  {
+   "text": "get",
+   "start": 48.08,
+   "end": 48.16
+  },
+  {
+   "text": "her",
+   "start": 48.28,
+   "end": 48.4
+  },
+  {
+   "text": "mom",
+   "start": 48.52,
+   "end": 48.64
+  },
+  {
+   "text": "kicked",
+   "start": 48.72,
+   "end": 48.88
+  },
+  {
+   "text": "off",
+   "start": 48.96,
+   "end": 49.12
+  },
+  {
+   "text": "the",
+   "start": 49.16,
+   "end": 49.2
+  },
+  {
+   "text": "board?",
+   "start": 49.28,
+   "end": 49.84
+  }
+ ]
+}

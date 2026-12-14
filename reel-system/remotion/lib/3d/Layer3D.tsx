@@ -1,7 +1,7 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
 // @ts-ignore plain JS module shared with the 3D page (lib/3d/page.html): the same camera maths projects the labels
-import { project, clamp } from "./rig.js";
+import { project, clamp, fullAt } from "./rig.js";
 // @ts-ignore
 import { PIN_NAME } from "./spec.js";
 
@@ -19,14 +19,20 @@ export const Layer3D: React.FC<{ W: any; f: number }> = ({ W, f }) => {
   const dir = L.dir || "3d";
   const src = staticFile(`${dir}/f${String(f).padStart(5, "0")}.jpg`);
   const O = W.over || {};
-  const pr = (pt: number[]) => project(T, W.cam, pt, w, h) as [number, number, boolean];
+  const pr = (pt: number[]) => project(T, W.cam, pt, w, h, L.frame) as [number, number, boolean];
+  // full-height macro beats (owner 2026-12-13): inside L.frame.full the picture runs to the bottom and the band below fades away
+  const full = L.frame ? fullAt(T, L.frame.full || []) : 0;
   const [f0, f1] = L.fade || [h - 200, h];
   return (
     <>
       <Img src={src} style={{ position: "absolute", left: 0, top: 0, width: w, height: h }} />
-      {/* the frame's bottom edge melts into the black band (Spool and the footnote live below it) */}
-      <div style={{ position: "absolute", left: 0, top: f0, width: w, height: f1 - f0 + 2, background: "linear-gradient(to bottom, rgba(0,0,0,0), #000)" }} />
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1500, background: "radial-gradient(ellipse 80% 55% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%)" }} />
+      {/* the frame's bottom edge melts into the black band (Spool and the footnote live below it); on full-height beats
+          the band fades away and only a soft shade stays under the footnote */}
+      <div style={{ position: "absolute", left: 0, top: f0, width: 1080, height: f1 - f0 + 2, opacity: 1 - full, background: "linear-gradient(to bottom, rgba(0,0,0,0), #000)" }} />
+      <div style={{ position: "absolute", left: 0, top: f1, width: 1080, height: 1920 - f1, opacity: 1 - full, background: "#000" }} />
+      <div style={{ position: "absolute", left: 0, top: 1400, width: 1080, height: 160, opacity: 0.5 * full, background: "linear-gradient(to bottom, rgba(0,0,0,0), #000 45%, rgba(0,0,0,0))" }} />
+      <div style={{ position: "absolute", left: 0, top: 1700, width: 1080, height: 220, opacity: full, background: "linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.7))" }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, background: `radial-gradient(ellipse 80% 55% at 50% ${48 + 2 * full}%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%)` }} />
       {(O.labels || []).map((lb: any, i: number) => {
         if (T < lb.t0 - 0.1 || T > lb.t1 + 0.4) return null;
         const a = clamp((T - lb.t0) / 0.25) * (1 - clamp((T - lb.t1) / 0.35));
@@ -60,7 +66,11 @@ export const Layer3D: React.FC<{ W: any; f: number }> = ({ W, f }) => {
         const o = clamp((T - pt.t0) / 0.2) * (1 - clamp((T - pt.t1) / 0.3));
         const [x, y, front] = pr(pt.at);
         if (!front) return null;
-        const dx = pt.dx ?? 0, dy = pt.dy ?? -70, col = pt.col || "#fff";
+        // keep the tag inside the stage: above the bottom safe zone (tags end above y 1500) and clear of the side edges, flipping the
+        // leader upward when the full-height picture puts the contact low in the frame
+        let dx = pt.dx ?? 0, dy = pt.dy ?? -70; const col = pt.col || "#fff";
+        if (y + dy > 1470) dy = -Math.abs(dy);
+        dx = Math.max(140 - x, Math.min(940 - x, dx));
         return <div key={`p${i}`} style={{ position: "absolute", left: 0, top: 0, opacity: o }}>
           <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
             <line x1={x} y1={y} x2={x + dx} y2={y + dy} stroke="rgba(255,255,255,0.75)" strokeWidth={1.5} />
@@ -89,7 +99,7 @@ export const Layer3D: React.FC<{ W: any; f: number }> = ({ W, f }) => {
       {(O.tags || []).map((g: any, i: number) => {
         if (T < g.t0 || T > g.t1 + 0.2) return null;
         const o = clamp((T - g.t0) / 0.2) * (1 - clamp((T - g.t1) / 0.2));
-        return <div key={`t${i}`} style={{ position: "absolute", left: g.x ?? 520, top: g.y ?? 1336, opacity: o * 0.9, fontFamily: sans, fontSize: 21, color: "#8E959F", letterSpacing: "0.04em", whiteSpace: "nowrap" }}>{g.text}</div>;
+        return <div key={`t${i}`} style={{ position: "absolute", left: g.x ?? 520, top: (g.y ?? 1336) + 260 * full, opacity: o * 0.9, fontFamily: sans, fontSize: 21, color: "#8E959F", letterSpacing: "0.04em", whiteSpace: "nowrap" }}>{g.text}</div>;
       })}
     </>
   );

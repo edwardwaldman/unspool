@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { evAt } from "../rig.js";
 import { USBA, LAPTOP } from "../spec.js";
 import { glowable, setGlow, canvasTex, rnd, fade } from "../materials.js";
-import { laptopBase, usbAReceptacle, usbAPlug, cableTube, cableEnd, board, smdPassives, qfn, crystal, sot23, ribbon, along, phone, swatchCard, paperPage, desk, boxX, shadowed } from "../parts.js";
+import { laptopBase, usbAReceptacle, usbAPlug, cableTube, cableEnd, board, smdPassives, qfn, crystal, sot23, ribbon, along, phone, swatchCard, paperPage, desk, boxX, shadowed, hand } from "../parts.js";
 
 export async function build({ S, M, W }) {
   const scene = S.scene, L = W.layout, HL = W.hl;
@@ -102,6 +102,19 @@ export async function build({ S, M, W }) {
   pl.group.position.y = 4.2;
   const pc = L.plug.cable;
   scene.add(cableTube(M.jacket, pc));
+
+  // ---------------------------------------------------------------- the hand holding a blue USB 3.0 plug up to the port (hook and end;
+  // owner 2026-12-13: generic made-up 3D hands allowed). The plug, a stiff run of its cable and the hand move as one group.
+  const HL_ = L.held || { pos: [-38, 8.1, 9], from: 20, out: [170, 10, 90], hand: { pos: [100, 19, 42], z: [-1, -0.18, 0.05], y: [0, 1, 0] } };
+  const held = new THREE.Group(); scene.add(held);
+  const hp = usbAPlug(M, { insert: M.blue, ss: true, bodyMat: M.jacket }); held.add(hp.group);
+  held.add(cableTube(M.jacket, [[0, 0, 33], [0, -0.5, 44], [3, -3, 60], [14, -8, 92], [30, -8, 150], [40, -8, 240]]));
+  const hd = hand(M);
+  { const z = new THREE.Vector3(...HL_.hand.z).normalize(), y0 = new THREE.Vector3(...HL_.hand.y);
+    const y = y0.sub(z.clone().multiplyScalar(y0.dot(z))).normalize(), x = new THREE.Vector3().crossVectors(y, z);
+    hd.group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); hd.group.position.set(...HL_.hand.pos); }
+  hd.pose(HL_.hand.pose || { curl: [0.62, 0.72, 0.85, 0.95], th: 0.15 });
+  held.add(hd.group);
 
   // ---------------------------------------------------------------- the cut sample of the cable (cross-section)
   const xs = L.xsec;
@@ -202,6 +215,9 @@ export async function build({ S, M, W }) {
     keyDir: [-0.5, 0.9, 0.7], rimDir: [0.6, 0.45, -0.8],
     bloom: (T) => 0.3 * q(T, "bloomUp"),
     update(T) {
+      { const a = q(T, "hold"), o = q(T, "handOut", 1);
+        held.visible = o < 0.999;
+        held.position.set(HL_.pos[0] + HL_.out[0] * o, HL_.pos[1] + HL_.out[1] * o, HL_.pos[2] + HL_.from * (1 - a) + HL_.out[2] * o); }
       // laptop x-ray: shell parts fade, J1's shell turns to glass and its tongue to tinted glass
       const xr = q(T, "xray");
       lap.setXray(xr);

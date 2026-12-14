@@ -4,6 +4,13 @@ Every change to a rules file or the style file goes here, newest first, with the
 
 Format: `## YYYY-MM-DD - <file(s)>` then what changed and why (quote the feedback).
 
+## 2026-12-13 - visuals.md "Real 3D for objects": three owner decisions (owner, via the coordinator: "3 yes all good")
+- (a) Generic, made-up 3D hands may hold or plug the cable and stick (our own model, lib/3d/parts.js `hand`; no real person, no photo). why-usb-3-ports-are-blue: a hand brings the blue plug up to the blue port in the hook and again in the closing question.
+- (b) Macro and close-up beats may use the full frame height, with Spool hidden on those beats.
+  - The 3D layer is now 1080 x 1920. rig.js `applyPose` takes a view (`base` 1500, principal point `cy`), so the top 1500 px are framed exactly as composed. `frame.full` windows move the subject to the middle, and Layer3D fades the bottom band away inside them.
+  - Shots s2, s3, s6, s8 and s10 set `"mascot": false`.
+- (c) CC BY-SA images may be used as references only (recorded in refs.md with the licence, never in a frame, never committed). This relaxes the earlier "CC0, CC BY or PD only" for references.
+
 ## 2026-12-13 - visuals.md "Real 3D for objects", lib/3d kit, pipeline/render3d.mjs (owner: "Why are some of our elements 2d while there's are 3d like in real look at the difference there's is 3d while ours is 2d trying to look 3d. Look at every frame and learn from it"; "Make it again")
 - visuals.md, new section "Real 3D for objects": every physical hero object is a real 3D mesh with PBR materials, real lights, shadows and AO, and a perspective camera. 2D is only for captions, callouts, labels, readouts, tags and diagrams. It lists what made the reference read as 3D (perspective, thickness, materials, key/rim/environment light, contact shadows, depth of field, sub-frame motion blur, glass cutaways), as lessons only.
 - New 3D kit, remotion/lib/3d (three.js, rendered headless with SwiftShader):

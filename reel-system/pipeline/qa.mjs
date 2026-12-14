@@ -69,7 +69,8 @@ function extractStills(video, dir, plan) {
 // (x >= 1080 - igColumn.width, y >= igColumn.top) must stay clear of text and graphics.
 // photo: the still is a photographic scene (style qa.photoTypes, default the desk): paper, notes and lamp glow are bright
 // by design there, so bright pixels in the safe zones, at the edges and in the IG column are reported as a note for the
-// visual review (which checks the text itself), not as a failure.
+// visual review (which checks the text itself), not as a failure. A shot can also set "photo": true (full-height 3D macro
+// beats, rules/visuals.md "Real 3D for objects": the rendered picture runs through the bottom band; text stays out by design).
 function pixelChecks(file, zones = {}, photo = false) {
   const r = run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-i", file, "-f", "rawvideo", "-pix_fmt", "gray", "-"], { binary: true });
   const px = r.stdout;
@@ -209,7 +210,7 @@ export async function qa(dir, { vision = false, round = null, fixed = "", stills
   };
   const photoTypes = style.qa?.photoTypes || ["desk"];
   const shotAt = (fr) => [...shotsFile.shots].reverse().find((sh, i, arr) => (arr.length - 1 - i === 0 ? 0 : sh.frame ?? 0) <= fr);
-  const pix = Object.fromEntries(plan.map((s) => [s.file, pixelChecks(path.join(P.frames, s.file), zones, photoTypes.includes(shotAt(s.frame)?.type))]));
+  const pix = Object.fromEntries(plan.map((s) => [s.file, pixelChecks(path.join(P.frames, s.file), zones, photoTypes.includes(shotAt(s.frame)?.type) || !!shotAt(s.frame)?.photo)]));
 
   let visual = null;
   if (vision && hasClaude()) visual = await visionReview(P, plan);
