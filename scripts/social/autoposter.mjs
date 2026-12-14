@@ -764,10 +764,17 @@ function dailyLineup(log, ads, platform, n, rand, taken, extra, m) {
 const toMin = (s) => { const [h, m] = String(s).split(":").map(Number); return h * 60 + m; };
 // First of `wanted`, then the platform's slots, then every slot, that is still ahead today and at least
 // config.min_gap_minutes from the platform's other posts that day.
+// config.platforms.<p>.quiet_hours {from, to} (ET, may wrap midnight): no post is planned in that window.
+// Instagram: owner 2026-12-14 3:37 am ET, "From now on, nothing posts to Instagram between 3 PM and 3 AM ET".
+function inQuiet(q, s) {
+  if (!q?.from || !q?.to || !s) return false;
+  const m = toMin(s), a = toMin(q.from), b = toMin(q.to);
+  return a <= b ? m >= a && m < b : m >= a || m < b;
+}
 function pickSlot(cfg, date, wanted, platformSlots, used, only = false) {
   const gap = cfg.min_gap_minutes || 90;
   const future = (s) => zonedToUtc(date, s).getTime() >= Date.now() + 15 * 60000;
-  const ok = (s) => future(s) && [...used].every((u) => Math.abs(toMin(u) - toMin(s)) >= gap);
+  const ok = (s) => future(s) && !inQuiet(cfg.quiet_hours, s) && [...used].every((u) => Math.abs(toMin(u) - toMin(s)) >= gap);
   for (const s of only ? [wanted] : [wanted, ...platformSlots, ...cfg.slots]) if (s && ok(s)) return s;
   return null;
 }
@@ -984,7 +991,8 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
       const at = (i === 0 && args.at ? String(args.at) : null) || (cfg.queued_ads || []).find((q) => q.ad === ad.id && q.repeat)?.repeat?.at?.[date] || null;
       // `--gap M` (owner requests only) lowers the minimum gap between posts for this run
       // a platform's own min_gap_minutes (Instagram 20: the owner, 2026-12-09, "Post the stories 3 times an hour") wins over the global gap
-      const gapCfg = args.gap ? { ...cfg, min_gap_minutes: Number(args.gap) } : pc.min_gap_minutes ? { ...cfg, min_gap_minutes: pc.min_gap_minutes } : cfg;
+      let gapCfg = args.gap ? { ...cfg, min_gap_minutes: Number(args.gap) } : pc.min_gap_minutes ? { ...cfg, min_gap_minutes: pc.min_gap_minutes } : cfg;
+      if (pc.quiet_hours) gapCfg = { ...gapCfg, quiet_hours: pc.quiet_hours };
       // replan puts each new post in the slot of a post it took out
       const want = opts.slots?.[platform]?.[i];
       const slot = (want && pickSlot(gapCfg, date, want, [], slotsUsed, true)) || pickSlot(gapCfg, date, at || setting.slot, pc.default_slots, slotsUsed);
@@ -1754,8 +1762,8 @@ function updateWinners(log) {
     for (const p of scored) (bySlot[p.setting.slot] ||= []).push(p.score);
     const ranked = Object.entries(bySlot).filter(([, s]) => s.length >= 3).map(([slot, s]) => [slot, s.reduce((a, b) => a + b, 0) / s.length]).sort((a, b) => b[1] - a[1]);
     const pc = log.config.platforms[platform];
-    if (ranked.length >= pc.per_day) {
-      const best = ranked.slice(0, pc.per_day).map((r) => r[0]).sort();
+    if (ranked.filter((r) => !inQuiet(pc.quiet_hours, r[0])).length >= pc.per_day) {
+      const best = ranked.filter((r) => !inQuiet(pc.quiet_hours, r[0])).slice(0, pc.per_day).map((r) => r[0]).sort();
       if (best.join() !== [...pc.default_slots].sort().join()) {
         changes.push({ platform, slots: { from: pc.default_slots, to: best } });
         pc.default_slots = best;

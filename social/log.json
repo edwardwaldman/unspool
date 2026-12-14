@@ -70,21 +70,16 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 12,
+    "per_day": 8,
     "default_slots": [
+     "06:04",
      "07:13",
      "08:41",
      "09:56",
      "11:17",
      "12:34",
      "13:52",
-     "15:09",
-     "16:26",
-     "17:43",
-     "19:04",
-     "20:22",
-     "21:47",
-     "23:08"
+     "14:50"
     ],
     "tag_source": "instagram",
     "max_per_day": 12,
@@ -270,6 +265,11 @@
       "the-text"
      ],
      "proven_why": "owner 2026-12-13 ~6:45 pm ET: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\". A story slot takes only a part of a series that already reached 5,000+ views on one Instagram post (from 2026-12-13 stats: The Text/Jake 55,399 on Part 2; Science Fair 9,295; College Fund 7,850; Prom Queen 7,176; MVP 6,828; Fake Screenshot 6,722; Library Ban 6,151; Concert Ticket 5,895; Stolen Painting 5,601). New, untested stories are not planned on Instagram."
+    },
+    "quiet_hours": {
+     "from": "15:00",
+     "to": "03:00",
+     "why": "owner 2026-12-14 3:37 am ET: \"From now on, nothing posts to Instagram between 3 PM and 3 AM ET\""
     }
    },
    "youtube": {
@@ -468,7 +468,7 @@
      ],
      "at": {
       "2026-12-15": "12:34",
-      "2026-12-17": "16:26",
+      "2026-12-17": "13:52",
       "2026-12-19": "09:56"
      },
      "why": "owner-ordered repeats on different days and times (Mon lunch, Wed after school, Sat morning), Instagram only; the no-reposts rule still holds for every other ad"
@@ -549,9 +549,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "j9IICHhrLFAwmAkgFVQ4"
-    },
+    "done": {},
     "why": "owner 2026-12-13: \"for these ai ones that are experimental with the good quality only post them sporadically on insta as a test\" (Instagram only)"
    },
    {
@@ -1988,9 +1986,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "q829LaIzjsrmEgoAYIjA"
-    },
+    "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -2037,7 +2033,7 @@
      "instagram"
     ],
     "done": {
-     "instagram": "ZTiBcBN09MPzpSNYNbqv"
+     "instagram": "gFCNlMy8hkigzyw4Tic3"
     },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
@@ -2046,9 +2042,7 @@
     "platforms": [
      "instagram"
     ],
-    "done": {
-     "instagram": "8k9Nq0ggrbBH3zRFoxeG"
-    },
+    "done": {},
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
    {
@@ -36227,9 +36221,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "j9IICHhrLFAwmAkgFVQ4",
-   "created_at": "2026-12-13T03:33:46.843Z"
+   "created_at": "2026-12-13T03:33:46.843Z",
+   "deleted_at": "2026-12-14T08:38:50.524Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-13",
@@ -38349,9 +38345,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "ZPWRa1U7zBZuFILup1NV",
-   "created_at": "2026-12-14T03:38:53.050Z"
+   "created_at": "2026-12-14T03:38:53.050Z",
+   "deleted_at": "2026-12-14T08:38:42.728Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -38388,9 +38386,11 @@
    "series": "rage-mvp",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "ZTiBcBN09MPzpSNYNbqv",
-   "created_at": "2026-12-14T03:38:54.987Z"
+   "created_at": "2026-12-14T03:38:54.987Z",
+   "deleted_at": "2026-12-14T08:38:44.233Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -38430,9 +38430,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "BDMbcqVvqJluSGTOsXg1",
-   "created_at": "2026-12-14T03:38:56.019Z"
+   "created_at": "2026-12-14T03:38:56.019Z",
+   "deleted_at": "2026-12-14T08:38:45.553Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -38469,9 +38471,11 @@
    "series": "rage-fake-screenshot",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "8k9Nq0ggrbBH3zRFoxeG",
-   "created_at": "2026-12-14T03:38:57.519Z"
+   "created_at": "2026-12-14T03:38:57.519Z",
+   "deleted_at": "2026-12-14T08:38:47.086Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -38511,9 +38515,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "5frvZ6DMLqrsbDgSDcUS",
-   "created_at": "2026-12-14T03:38:58.651Z"
+   "created_at": "2026-12-14T03:38:58.651Z",
+   "deleted_at": "2026-12-14T08:38:47.940Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -38550,9 +38556,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "rSn8sZqw3xHXqVUwmzPN",
-   "created_at": "2026-12-14T03:39:03.332Z"
+   "created_at": "2026-12-14T03:39:03.332Z",
+   "deleted_at": "2026-12-14T08:38:48.553Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -39159,9 +39167,11 @@
    "is_experiment": false,
    "bucket": null,
    "ayrshare_id": "q829LaIzjsrmEgoAYIjA",
-   "status": "scheduled",
+   "status": "deleted",
    "created_at": "2026-12-14T05:42:40Z",
-   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved",
+   "deleted_at": "2026-12-14T08:38:49.336Z",
+   "deleted_why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
   },
   {
    "plan_date": "2026-12-14",
@@ -39200,6 +39210,45 @@
    "status": "scheduled",
    "created_at": "2026-12-14T05:42:41Z",
    "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "14:50",
+   "scheduled_for": "2026-12-14T19:50:00Z",
+   "video": "rage-mvp-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/51bc06ea1bb2d171c2aa38b8d0850d37778f4474/brand/social/unspool-ad-rage-mvp-part-3.mp4",
+   "caption": "part 3: I posted the FULL tape... then my best friend called it a fake edit 😡 and the ref was the coach's BROTHER. A: prove the shot beat the buzzer · B: make Marcus admit he lied. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #basketball #sports #school #storytime",
+   "title": null,
+   "tags": [
+    "basketball",
+    "sports",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:50"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-mvp",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "gFCNlMy8hkigzyw4Tic3",
+   "created_at": "2026-12-14T08:40:14.134Z"
   }
  ],
  "comments": {
@@ -39920,46 +39969,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-11T16:48:20.363Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-11T16:50:55.960Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-11T17:37:57.242Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-11T17:37:59.979Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-11T18:10:44.129Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-11T18:10:45.018Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-11T18:10:55.530Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-11T18:11:07.363Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-11T18:11:24.111Z",
-   "command": "replan"
-  },
-  {
-   "at": "2026-12-11T19:37:48.660Z",
-   "command": "sync"
-  },
   {
    "at": "2026-12-11T19:37:50.499Z",
    "command": "collect"
@@ -40719,6 +40728,46 @@
   {
    "at": "2026-12-14T07:38:13.215Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-14T08:38:24.000Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-14T08:38:41.684Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:38:43.277Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:38:44.631Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:38:46.173Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:38:47.215Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:38:48.074Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:38:48.735Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:38:49.490Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-14T08:40:12.428Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -44404,6 +44453,61 @@
    "kind": "post",
    "decision": "added 3 post(s) found on Ayrshare but missing from the log: instagram 2026-12-14 23:08 rage-lost-earbuds; tiktok 2026-12-14 15:30 paper-plane; facebook 2026-12-14 06:30 bubble-pop",
    "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
+  },
+  {
+   "at": "2026-12-14T08:38:42.728Z",
+   "kind": "post",
+   "decision": "cancelled instagram bottle-flip at 2026-12-14T20:09:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:38:44.233Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-mvp-part-3 at 2026-12-14T21:26:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:38:45.553Z",
+   "kind": "post",
+   "decision": "cancelled instagram rubber-band at 2026-12-14T22:43:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:38:47.086Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-fake-screenshot-part-4 at 2026-12-15T00:04:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:38:47.940Z",
+   "kind": "post",
+   "decision": "cancelled instagram volcano-erupt at 2026-12-15T01:22:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:38:48.553Z",
+   "kind": "post",
+   "decision": "cancelled instagram how-touchscreens-work at 2026-12-15T02:47:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:38:49.336Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-lost-earbuds at 2026-12-15T04:08:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:38:50.524Z",
+   "kind": "post",
+   "decision": "cancelled instagram how-do-people-yawn at 2026-12-16T00:07:00Z",
+   "why": "owner 2026-12-14 3:37 am ET: nothing posts to Instagram between 3 PM and 3 AM ET; held and requeued"
+  },
+  {
+   "at": "2026-12-14T08:39:48.952Z",
+   "kind": "owner",
+   "platform": "instagram",
+   "decision": "Instagram quiet hours 15:00-03:00 ET (planner enforces quiet_hours); slots now 06:04-14:50 ET, 8 a day (was 12: 07:13,08:41,09:56,11:17,12:34,13:52,15:09,16:26,17:43,19:04,20:22,21:47,23:08); 8 posts in the window cancelled and requeued; MVP Part 3 moved to 14:50 ET today; notes-to-lesson Dec 17 repeat moved 16:26 -> 13:52",
+   "why": "owner 2026-12-14 3:37 am ET (via another chat, with their Allow): \"Don't post anything to Instagram right now. From now on, nothing posts to Instagram between 3 PM and 3 AM ET\""
   }
  ],
  "breakouts": [
