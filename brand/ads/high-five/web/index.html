@@ -149,7 +149,7 @@ box(30, 14, 0.3, M("#201b2c"), 0, 7, -2.6, sc);
 // the two friends (invented): Jay runs in from the left, Lina from the right
 const JAY = blocky({ skin: "#e8b48a", shirt: "#3aa85a", pants: "#2a3350", hair: "#3a2010", style: "short", iris: "#2a4a6a" }); sc.add(JAY.g); hood(JAY, "#2a8a4a");
 const LINA = blocky({ skin: "#8a5a3a", shirt: "#f2c230", pants: "#3a3a5a", hair: "#1a1010", style: "long", iris: "#3a2a1a" }); sc.add(LINA.g);
-JAY.g.rotation.y = Math.PI / 2 - 0.35; LINA.g.rotation.y = -Math.PI / 2 + 0.35;
+JAY.g.rotation.y = Math.PI / 2 - 0.75; LINA.g.rotation.y = -Math.PI / 2 + 0.75;
 // their graded tests in their other hands (an A on each)
 const testTex = canvasTex(256, 330, (g) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 256, 330); g.fillStyle = "rgba(31,42,90,.35)"; for (let i = 0; i < 7; i++) g.fillRect(20, 110 + i * 28, 200 - (i % 3) * 40, 9); g.strokeStyle = "#d8302a"; g.lineWidth = 6; g.beginPath(); g.arc(190, 60, 40, 0, 7); g.stroke(); g.fillStyle = "#d8302a"; g.font = "56px Arc"; g.textAlign = "center"; g.fillText("A", 190, 80); });
 const TESTS = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.54), new THREE.MeshStandardMaterial({ map: testTex, roughness: 0.9, side: THREE.DoubleSide })); sc.add(m); return m; });
@@ -201,7 +201,7 @@ cam.add(PHONE); sc.add(cam); PHONE.position.set(0.86, 0.42, -4); PHONE.rotation.
 
 const HAND = new THREE.Vector3(0, -1.12, 0.02), MEET = new THREE.Vector3(-0.4, 3.55, 0.35);
 // raised arms toward each other: Jay's near arm is arms[0], Lina's is arms[1]
-const UP = { jay: { la: [-2.2, -0.1], ra: [-0.6, 0.15] }, lina: { la: [-0.6, -0.15], ra: [-2.2, 0.1] } };
+const UP = { jay: { la: [-2.0, 0.9], ra: [-0.6, 0.15] }, lina: { la: [-0.6, -0.15], ra: [-2.0, -0.9] } };
 function placeFor(P, rx, gap, y) {   // put a body so that its raised hand is at MEET + (gap, y)
   P.g.position.set(0, 0, 0); P.g.updateMatrixWorld(true); const h = P.arms[P === JAY ? 0 : 1].localToWorld(HAND.clone());
   P.g.position.set(MEET.x + gap - h.x, y, MEET.z - h.z); }
