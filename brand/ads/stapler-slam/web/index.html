@@ -147,7 +147,7 @@ box(30, 14, 0.3, M("#201b2c"), 0, 7, -2.6, sc);
 // bookshelves behind
 const BOOKC = ["#d83a4a", "#2a6ad8", "#f2c230", "#2a8a6a", "#8a4ad8", "#e8742a", "#e8e2d4"];
 for (const sx of [-2.6, 2.6]) { box(2.0, 4.2, 0.6, M("#5a3a22"), sx, 2.1, -2.2, sc); for (let r = 0; r < 4; r++) { box(1.9, 0.06, 0.55, M("#4a2e1a"), sx, 0.5 + r * 1.0, -2.1, sc); for (let k = 0; k < 9; k++) box(0.16, 0.6 + (k * 7 % 3) * 0.1, 0.45, M(BOOKC[(k + r * 3) % 7]), sx - 0.8 + k * 0.2, 0.85 + r * 1.0 + (k * 7 % 3) * 0.05, -2.1, sc); } }
-{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#1f3a30"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "rgba(244,244,234,.85)"; g.font = "70px Arc"; g.fillText("Economics · essay due", 60, 120); g.font = "56px Arc"; g.fillText("supply & demand", 60, 230); g.fillStyle = "rgba(244,244,234,.42)"; g.font = "44px Arc"; g.fillText("(quiet please. library.)", 60, 330); });
+{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#1f3a30"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "rgba(244,244,234,.85)"; g.font = "56px Arc"; g.fillText("Economics · essay due", 250, 120); g.font = "48px Arc"; g.fillText("supply & demand", 250, 225); g.fillStyle = "rgba(244,244,234,.42)"; g.font = "38px Arc"; g.fillText("(quiet please. library.)", 250, 320); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.25), new THREE.MeshStandardMaterial({ map: b, roughness: 0.9 })); m.position.set(-0.6, 3.45, -2.43); sc.add(m); box(3.4, 1.42, 0.06, M("#6a5232"), -0.6, 3.45, -2.48, sc); }
 // the table
 const TY = 1.2;
