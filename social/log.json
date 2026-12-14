@@ -1995,6 +1995,14 @@
     ],
     "done": {},
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+   },
+   {
+    "ad": "rage-library-ban-part-3",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    }
   ],
   "no_repeats": {
@@ -41270,6 +41278,13 @@
    "kind": "schedule",
    "platform": "instagram",
    "decision": "added rage-fake-screenshot-part-4 (The Fake Screenshot · Part 4) to the library and the Instagram queue",
+   "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+  },
+  {
+   "at": "2026-12-14T00:49:05.423Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added rage-library-ban-part-3 (The Library Ban · Part 3) to the library and the Instagram queue",
    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
   }
  ],

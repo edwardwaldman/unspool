@@ -1,0 +1,602 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 666,
+ "made_at": "2026-12-14T00:41:19+00:00",
+ "text": "You guys chose: do both.\n\nSo you ask for the library's camera footage. The afternoon the key went missing.\n\nBut that hour is gone. Deleted.\n\nAnd only one person has the password: the librarian.\n\nSo you ask to retake the test. In the library, in front of everyone.\n\nSo every night, you take a picture of your notes, and Unspool turns them into reels and quizzes.\n\nRetake day: a hundred. Every answer, out loud.\n\nBut your teacher says: \"Anyone can memorize a stolen key.\" The zero stays.\n\nThen Maya posts a photo with Chloe: \"new study buddy.\"\n\nAnd Chloe texts you: \"nice try, thief.\"\n\nDo you prove the librarian deleted the footage... or get Chloe's award taken back?",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.6,
+   "end": 1.04
+  },
+  {
+   "text": "do",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "text": "both.",
+   "start": 1.52,
+   "end": 2.0
+  },
+  {
+   "text": "So",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "text": "you",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "text": "ask",
+   "start": 2.88,
+   "end": 3.12
+  },
+  {
+   "text": "for",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "text": "the",
+   "start": 3.32,
+   "end": 3.36
+  },
+  {
+   "text": "library's",
+   "start": 3.44,
+   "end": 3.92
+  },
+  {
+   "text": "camera",
+   "start": 4.08,
+   "end": 4.24
+  },
+  {
+   "text": "footage.",
+   "start": 4.32,
+   "end": 4.96
+  },
+  {
+   "text": "The",
+   "start": 5.12,
+   "end": 5.2
+  },
+  {
+   "text": "afternoon",
+   "start": 5.4,
+   "end": 5.76
+  },
+  {
+   "text": "the",
+   "start": 5.84,
+   "end": 5.92
+  },
+  {
+   "text": "key",
+   "start": 6.0,
+   "end": 6.16
+  },
+  {
+   "text": "went",
+   "start": 6.24,
+   "end": 6.4
+  },
+  {
+   "text": "missing.",
+   "start": 6.48,
+   "end": 7.04
+  },
+  {
+   "text": "But",
+   "start": 7.2,
+   "end": 7.36
+  },
+  {
+   "text": "that",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "hour",
+   "start": 7.6,
+   "end": 7.84
+  },
+  {
+   "text": "is",
+   "start": 7.92,
+   "end": 8.0
+  },
+  {
+   "text": "gone.",
+   "start": 8.08,
+   "end": 8.64
+  },
+  {
+   "text": "Deleted.",
+   "start": 8.8,
+   "end": 9.56
+  },
+  {
+   "text": "And",
+   "start": 9.76,
+   "end": 9.92
+  },
+  {
+   "text": "only",
+   "start": 10.0,
+   "end": 10.24
+  },
+  {
+   "text": "one",
+   "start": 10.4,
+   "end": 10.56
+  },
+  {
+   "text": "person",
+   "start": 10.64,
+   "end": 11.04
+  },
+  {
+   "text": "has",
+   "start": 11.16,
+   "end": 11.28
+  },
+  {
+   "text": "the",
+   "start": 11.32,
+   "end": 11.36
+  },
+  {
+   "text": "password:",
+   "start": 11.44,
+   "end": 12.24
+  },
+  {
+   "text": "the",
+   "start": 12.28,
+   "end": 12.32
+  },
+  {
+   "text": "librarian.",
+   "start": 12.44,
+   "end": 13.2
+  },
+  {
+   "text": "So",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "text": "you",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "ask",
+   "start": 14.04,
+   "end": 14.16
+  },
+  {
+   "text": "to",
+   "start": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "retake",
+   "start": 14.4,
+   "end": 14.8
+  },
+  {
+   "text": "the",
+   "start": 14.84,
+   "end": 14.88
+  },
+  {
+   "text": "test.",
+   "start": 14.96,
+   "end": 15.52
+  },
+  {
+   "text": "In",
+   "start": 15.68,
+   "end": 15.76
+  },
+  {
+   "text": "the",
+   "start": 15.84,
+   "end": 15.88
+  },
+  {
+   "text": "library,",
+   "start": 15.92,
+   "end": 16.64
+  },
+  {
+   "text": "in",
+   "start": 16.68,
+   "end": 16.72
+  },
+  {
+   "text": "front",
+   "start": 16.88,
+   "end": 17.12
+  },
+  {
+   "text": "of",
+   "start": 17.16,
+   "end": 17.2
+  },
+  {
+   "text": "everyone.",
+   "start": 17.44,
+   "end": 18.12
+  },
+  {
+   "text": "So",
+   "start": 18.32,
+   "end": 18.48
+  },
+  {
+   "text": "every",
+   "start": 18.56,
+   "end": 18.8
+  },
+  {
+   "text": "night,",
+   "start": 18.88,
+   "end": 19.28
+  },
+  {
+   "text": "you",
+   "start": 19.32,
+   "end": 19.36
+  },
+  {
+   "text": "take",
+   "start": 19.48,
+   "end": 19.6
+  },
+  {
+   "text": "a",
+   "start": 19.653,
+   "end": 19.707
+  },
+  {
+   "text": "picture",
+   "start": 19.76,
+   "end": 20.0
+  },
+  {
+   "text": "of",
+   "start": 20.08,
+   "end": 20.16
+  },
+  {
+   "text": "your",
+   "start": 20.2,
+   "end": 20.24
+  },
+  {
+   "text": "notes,",
+   "start": 20.32,
+   "end": 20.88
+  },
+  {
+   "text": "and",
+   "start": 20.96,
+   "end": 21.04
+  },
+  {
+   "text": "Unspool",
+   "start": 21.16,
+   "end": 21.68
+  },
+  {
+   "text": "turns",
+   "start": 21.76,
+   "end": 22.0
+  },
+  {
+   "text": "them",
+   "start": 22.08,
+   "end": 22.16
+  },
+  {
+   "text": "into",
+   "start": 22.28,
+   "end": 22.4
+  },
+  {
+   "text": "reels",
+   "start": 22.48,
+   "end": 22.8
+  },
+  {
+   "text": "and",
+   "start": 22.88,
+   "end": 22.96
+  },
+  {
+   "text": "quizzes.",
+   "start": 23.04,
+   "end": 23.72
+  },
+  {
+   "text": "Retake",
+   "start": 23.92,
+   "end": 24.32
+  },
+  {
+   "text": "day:",
+   "start": 24.4,
+   "end": 24.88
+  },
+  {
+   "text": "a",
+   "start": 24.96,
+   "end": 25.04
+  },
+  {
+   "text": "hundred.",
+   "start": 25.12,
+   "end": 25.68
+  },
+  {
+   "text": "Every",
+   "start": 25.84,
+   "end": 26.16
+  },
+  {
+   "text": "answer,",
+   "start": 26.4,
+   "end": 26.76
+  },
+  {
+   "text": "out",
+   "start": 26.88,
+   "end": 27.04
+  },
+  {
+   "text": "loud.",
+   "start": 27.12,
+   "end": 27.6
+  },
+  {
+   "text": "But",
+   "start": 27.76,
+   "end": 27.84
+  },
+  {
+   "text": "your",
+   "start": 27.92,
+   "end": 28.0
+  },
+  {
+   "text": "teacher",
+   "start": 28.08,
+   "end": 28.32
+  },
+  {
+   "text": "says:",
+   "start": 28.4,
+   "end": 28.88
+  },
+  {
+   "text": "\"Anyone",
+   "start": 29.04,
+   "end": 29.44
+  },
+  {
+   "text": "can",
+   "start": 29.52,
+   "end": 29.6
+  },
+  {
+   "text": "memorize",
+   "start": 29.68,
+   "end": 30.08
+  },
+  {
+   "text": "a",
+   "start": 30.12,
+   "end": 30.16
+  },
+  {
+   "text": "stolen",
+   "start": 30.24,
+   "end": 30.56
+  },
+  {
+   "text": "key.\"",
+   "start": 30.72,
+   "end": 31.36
+  },
+  {
+   "text": "The",
+   "start": 31.4,
+   "end": 31.44
+  },
+  {
+   "text": "zero",
+   "start": 31.6,
+   "end": 31.92
+  },
+  {
+   "text": "stays.",
+   "start": 32.0,
+   "end": 32.68
+  },
+  {
+   "text": "Then",
+   "start": 32.88,
+   "end": 33.12
+  },
+  {
+   "text": "Maya",
+   "start": 33.2,
+   "end": 33.44
+  },
+  {
+   "text": "posts",
+   "start": 33.52,
+   "end": 33.76
+  },
+  {
+   "text": "a",
+   "start": 33.8,
+   "end": 33.84
+  },
+  {
+   "text": "photo",
+   "start": 33.92,
+   "end": 34.16
+  },
+  {
+   "text": "with",
+   "start": 34.24,
+   "end": 34.32
+  },
+  {
+   "text": "Chloe:",
+   "start": 34.4,
+   "end": 35.12
+  },
+  {
+   "text": "\"new",
+   "start": 35.16,
+   "end": 35.28
+  },
+  {
+   "text": "study",
+   "start": 35.36,
+   "end": 35.68
+  },
+  {
+   "text": "buddy.\"",
+   "start": 35.72,
+   "end": 36.32
+  },
+  {
+   "text": "And",
+   "start": 36.36,
+   "end": 36.4
+  },
+  {
+   "text": "Chloe",
+   "start": 36.48,
+   "end": 36.8
+  },
+  {
+   "text": "texts",
+   "start": 37.0,
+   "end": 37.2
+  },
+  {
+   "text": "you:",
+   "start": 37.28,
+   "end": 37.68
+  },
+  {
+   "text": "\"nice",
+   "start": 37.76,
+   "end": 38.0
+  },
+  {
+   "text": "try,",
+   "start": 38.08,
+   "end": 38.48
+  },
+  {
+   "text": "thief.\"",
+   "start": 38.56,
+   "end": 39.08
+  },
+  {
+   "text": "Do",
+   "start": 39.28,
+   "end": 39.36
+  },
+  {
+   "text": "you",
+   "start": 39.44,
+   "end": 39.6
+  },
+  {
+   "text": "prove",
+   "start": 39.76,
+   "end": 39.92
+  },
+  {
+   "text": "the",
+   "start": 39.96,
+   "end": 40.0
+  },
+  {
+   "text": "librarian",
+   "start": 40.08,
+   "end": 40.64
+  },
+  {
+   "text": "deleted",
+   "start": 40.72,
+   "end": 41.12
+  },
+  {
+   "text": "the",
+   "start": 41.2,
+   "end": 41.28
+  },
+  {
+   "text": "footage...",
+   "start": 41.4,
+   "end": 42.08
+  },
+  {
+   "text": "or",
+   "start": 42.2,
+   "end": 42.32
+  },
+  {
+   "text": "get",
+   "start": 42.56,
+   "end": 42.72
+  },
+  {
+   "text": "Chloe's",
+   "start": 42.8,
+   "end": 43.12
+  },
+  {
+   "text": "award",
+   "start": 43.32,
+   "end": 43.52
+  },
+  {
+   "text": "taken",
+   "start": 43.6,
+   "end": 43.84
+  },
+  {
+   "text": "back?",
+   "start": 43.92,
+   "end": 44.48
+  }
+ ]
+}
