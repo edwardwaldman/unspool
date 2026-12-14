@@ -139,6 +139,28 @@ function systemBlocks(fileName: string, text: string): Anthropic.Beta.BetaTextBl
   ];
 }
 
+/** SYSTEM's closing paragraph (the document follows), split off so the writer's rules can sit before the document. */
+const DOC_INTRO_AT = SYSTEM.lastIndexOf("\n\nThe user's document follows.");
+const SYSTEM_HEAD = DOC_INTRO_AT > 0 ? SYSTEM.slice(0, DOC_INTRO_AT) : null;
+const SYSTEM_DOC_INTRO = DOC_INTRO_AT > 0 ? SYSTEM.slice(DOC_INTRO_AT + 2) : null;
+if (!SYSTEM_HEAD) console.warn("[claude] the writer's system prompt no longer splits: writer_rules_first is off until it's updated");
+
+/**
+ * Pipeline flag writer_rules_first: the writer's fixed rules (guide, flat rules, quiz reminder; ~14.6k tokens, the same
+ * for every document) in the system prompt before the document, with a cache breakpoint after them and another after
+ * the document. A new document then reads the rules from the cache (written by any upload within the cache's life)
+ * instead of sending them uncached after the document on every call. Null when SYSTEM no longer splits (the flag is
+ * then a no-op). `ttl`: "1h" keeps the rules cached for an hour (dearer to write, read by more uploads).
+ */
+function rulesFirstBlocks(fileName: string, text: string, rules: string, ttl?: "1h"): Anthropic.Beta.BetaTextBlockParam[] | null {
+  if (!SYSTEM_HEAD || !SYSTEM_DOC_INTRO) return null;
+  const cache = ttl ? ({ type: "ephemeral", ttl } as const) : ({ type: "ephemeral" } as const);
+  return [
+    { type: "text", text: `${SYSTEM_HEAD}\n\nHow to write each reel (these rules apply to every reel you write):\n\n${rules.trim()}`, cache_control: cache },
+    { type: "text", text: `${SYSTEM_DOC_INTRO}\n\n${documentBlock(fileName, text)}`, cache_control: { type: "ephemeral" } },
+  ];
+}
+
 class InvalidOutput extends Error {}
 
 /**
@@ -1151,6 +1173,8 @@ export async function writeReelScript(input: {
   reelOneLines?: string[];
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
+  /** Pipeline flag writer_rules_first (see rulesFirstBlocks): true (5-minute cache) or "1h". */
+  rulesFirst?: boolean | "1h";
 }): Promise<ReelScript> {
   const { index } = input;
   const oneShot = index === 1 && !input.edit && !input.long ? input.oneShot : undefined;
@@ -1186,18 +1210,31 @@ ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "T
   const reelOneBrief = seen
     ? `\nReel 1 is already made and the viewer has just watched it. Everything it says, in order:\n${seen.map((l, i) => `${i + 1}. ${l.replace(/\s+/g, " ").trim()}`).join("\n")}\nNever teach any of that again in this reel: start from what reel 1 didn't cover and build on it.\n`
     : "";
-  const prompt = `${inLanguage}
-
-${planBrief}
-${reelOneBrief}${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
-
-${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
+  // The parts of the request that are the same for every document (writer_rules_first moves them before it).
+  const firstReelRules = index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : "";
+  const rules = `${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${leanFields ? LEAN_FIELDS_NOTE : `Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}.`} ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}`;
+  const closing = `${leanFields ? LEAN_FIELDS_NOTE : `Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}.`} ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
+  const rulesFirst = input.rulesFirst ? rulesFirstBlocks(input.fileName, input.text, `${firstReelRules}\n\n${rules}`, input.rulesFirst === "1h" ? "1h" : undefined) : null;
+  const prompt = rulesFirst
+    ? `${inLanguage}
+
+${planBrief}
+${reelOneBrief}
+Write it following the rules in the system prompt.
+
+${closing}`
+    : `${inLanguage}
+
+${planBrief}
+${reelOneBrief}${firstReelRules}
+
+${rules}${closing}`;
 
   const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
-  const system = systemBlocks(input.fileName, input.text);
+  const system = rulesFirst ?? systemBlocks(input.fileName, input.text);
   const maxBeats = input.long ? 12 : index === 1 ? 4 : 3;
   // voice_while_writing: the beats' lines, once, from the first request's reply as it streams in.
   const onBeats = input.onBeats;

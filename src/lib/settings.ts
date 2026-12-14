@@ -261,6 +261,12 @@ export type PipelineFlags = {
    * call_write: first_words=<n>/<total>. Default off.
    */
   text_first_words?: boolean | number;
+  /**
+   * The writer's fixed rules (~14.6k tokens, the same for every document) sent in the system prompt before the
+   * document, cached, instead of uncached after it: a new upload reads them from the cache. true: 5-minute cache;
+   * "1h": an hour (dearer to write). Timing note rules_first=1|1h on call_write; compare cache_read. Default off.
+   */
+  writer_rules_first?: boolean | "1h";
 };
 
 const FLAGS_TTL = 30_000;

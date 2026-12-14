@@ -1,5 +1,5 @@
 // Reel lab: a blind A/B of reel 1 with a writer switch off and on, on the lab's sample docs.
-//   node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/reel-lab/ab.ts [--switch=compact_json|one_shot|reel_two] [docs...]
+//   node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/reel-lab/ab.ts [--switch=compact_json|one_shot|reel_two|rules_first|first_words] [docs...]
 //   (default: compact_json, every doc in scripts/reel-lab/docs/)
 // Needs ANTHROPIC_API_KEY (and ANTHROPIC_WORKSPACE_ID for org-level keys). Real requests on the script model: about
 // $0.05 a doc (one plan, two reel-1 writes). No voice is made.
@@ -11,6 +11,9 @@
 // reel_two (reel_two_sees_reel_one): reel 1 written once in one shot (as production writes it, saved as reel1.json),
 // then reel 2 written twice from the plan made around it, once shown reel 1's spoken lines; judge X and Y for overlap
 // with reel1.json as well as the usual rules.
+// rules_first (writer_rules_first) and first_words (text_first_words, 1500 words): reel 1 written twice in one shot, as
+// production writes it, once with the switch; first_words skips docs too short to be cut (under ~1950 words). Judge
+// first_words for anything reel 1 says that only the rest of the doc could tell it, and for a reel 2 tease that fits.
 // The two scripts are saved as X.json and Y.json under scripts/reel-lab/out/ab/<switch>/<doc>/, with the time and output
 // tokens of each in key.json (which is which). Judge X and Y first (reel-critic rules: accuracy against the doc, hook,
 // clarity, captions, quiz, visuals, length), then open key.json.
@@ -18,12 +21,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { oneShotPlan, planSpool, writeReelScript, type CallReport, type OneShotHeader } from "../../src/lib/claude";
 import { buildSegments } from "../../src/lib/segments";
+import { openingWords, openingWordsNotes } from "../../src/lib/opening-words";
 
 if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set: the A/B runs the real writer");
 const DOCS = "scripts/reel-lab/docs";
 const args = process.argv.slice(2);
-const which = (args.find((a) => a.startsWith("--switch="))?.slice(9) ?? "compact_json") as "compact_json" | "one_shot" | "reel_two";
-if (which !== "compact_json" && which !== "one_shot" && which !== "reel_two") throw new Error("--switch is compact_json, one_shot or reel_two");
+const SWITCHES = ["compact_json", "one_shot", "reel_two", "rules_first", "first_words"] as const;
+const which = (args.find((a) => a.startsWith("--switch="))?.slice(9) ?? "compact_json") as (typeof SWITCHES)[number];
+if (!SWITCHES.includes(which)) throw new Error(`--switch is one of ${SWITCHES.join(", ")}`);
 const named = args.filter((a) => !a.startsWith("--"));
 const files = named.length ? named : fs.readdirSync(DOCS).filter((f) => f.endsWith(".md")).map((f) => path.join(DOCS, f));
 const production = { lean: true, noThinking: true, plausibleDistractors: true, quizRepair: true } as const;
@@ -58,6 +63,31 @@ for (const file of files) {
     }
     fs.writeFileSync(path.join(out, "key.json"), JSON.stringify(key2, null, 2));
     console.log(`${name}: reel1.json, X.json, Y.json written (key.json says which is which)`);
+    continue;
+  }
+  if (which === "rules_first" || which === "first_words") {
+    const opening = which === "first_words" ? openingWords(text, 1500) : null;
+    if (which === "first_words" && !opening) {
+      console.log(`${name}: too short to cut, skipped`);
+      continue;
+    }
+    const runs = [
+      { variant: "off", text, opts: {} },
+      which === "rules_first" ? { variant: "rules_first", text, opts: { rulesFirst: true } } : { variant: "first_words", text: openingWordsNotes(opening!), opts: {} },
+    ].sort(() => Math.random() - 0.5);
+    const key: Record<string, unknown> = opening ? { first_words: `${opening.words}/${opening.total}` } : {};
+    for (const [i, run] of runs.entries()) {
+      let report: CallReport | null = null;
+      let header: OneShotHeader | null = null;
+      const t0 = Date.now();
+      const script = await writeReelScript({ fileName: path.basename(file), text: run.text, plan: { language: "", title: "", doc_type: "other", sensitive: false, reels: [] }, index: 1, quick: true, partial: true, ...production, compactJson: true, ...run.opts, oneShot: { onHeader: (h: OneShotHeader) => (header = h) }, report: (r) => (report = r) });
+      const label = i === 0 ? "X" : "Y";
+      fs.writeFileSync(path.join(out, `${label}.json`), JSON.stringify(script, null, 2));
+      const r = report as CallReport | null;
+      key[label] = { variant: run.variant, ms: Date.now() - t0, report: r, its_reels_1_2: header };
+    }
+    fs.writeFileSync(path.join(out, "key.json"), JSON.stringify(key, null, 2));
+    console.log(`${name}: X.json, Y.json written (key.json says which is which)`);
     continue;
   }
   const t = Date.now();
