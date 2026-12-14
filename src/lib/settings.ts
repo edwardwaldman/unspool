@@ -273,6 +273,13 @@ export type PipelineFlags = {
    * "1h": an hour (dearer to write). Timing note rules_first=1|1h on call_write; compare cache_read. Default off.
    */
   writer_rules_first?: boolean | "1h";
+  /**
+   * A typed topic's known notes (quick_notes_from_knowledge) get a lower output cap (true: 480 tokens; a number:
+   * 250-1200) instead of 1500: they ran ~600 tokens (2.6 s p50) though 200-300 words are asked, and reel 1 only teaches
+   * their first idea. A reply that hits the cap keeps its whole paragraphs (keepWholeParagraphs); under 120 words left
+   * means the web pass, as before. Timing note on call_research_known: cap=<n>. Default off.
+   */
+  known_notes_cap?: boolean | number;
 };
 
 const FLAGS_TTL = 30_000;

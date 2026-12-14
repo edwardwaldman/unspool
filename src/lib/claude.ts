@@ -870,8 +870,8 @@ export function trimSay(say: string, max: number): string {
 }
 
 /**
- * Pipeline flag clean_trim: one spoken line cut to at most `max` words only where a sentence ends (else where a clause
- * ends, at a comma, colon, semicolon or dash), never mid-phrase; null when no such cut leaves at least `min` words.
+ * Pipeline flag clean_trim: one spoken line cut to at most `max` words only where a sentence ends (else at a colon,
+ * semicolon or dash), never mid-phrase or at a comma; null when no such cut leaves at least `min` words.
  * trimSay's fallback (cutting at the word limit) left lines like "The cell is the smallest piece that can still do all."
  * in ~1 beat in 10 and ~1 outro in 3 (Dec 14 reel-lab A/B, every variant).
  */
@@ -884,7 +884,8 @@ export function cleanTrimSay(say: string, max: number, min = 4): string | null {
     return -1;
   };
   const sentence = at(/[.!?]$/);
-  const k = sentence >= 0 ? sentence : at(/[,;:—–]$/);
+  // Not at a comma: a comma inside a list or a clause left "...where fuel from carbs." (reel lab, Dec 14).
+  const k = sentence >= 0 ? sentence : at(/[;:—–]$/);
   if (k < 0) return null;
   let cut = words.slice(0, k).join(" ").replace(/[\s,;:\-–—]+$/, "");
   for (const ch of ["*", "#", "^", "~"]) {
@@ -1765,7 +1766,23 @@ if (!KNOWN_NOTES_SYSTEM) console.warn("[claude] the known-notes prompt no longer
  * the model asked for a search, said it isn't a topic, or the prompt couldn't be built (the caller then uses the web
  * quick pass). One request, no retries of its own: anything that goes wrong means the web quick pass, as before.
  */
-export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void } = {}): Promise<{ notes: string | null; why: string }> {
+/**
+ * Pipeline flag known_notes_cap: notes cut off by the lower output cap, kept up to their last full paragraph (else
+ * sentence), or null when that leaves under 120 words (the caller then takes the web pass, as for thin notes).
+ */
+export function keepWholeParagraphs(text: string): string | null {
+  const t = text.trimEnd();
+  const para = t.lastIndexOf("\n\n");
+  let cut = para > 0 ? t.slice(0, para) : "";
+  if (cut.split(/\s+/).filter(Boolean).length < 120) {
+    const m = [...t.matchAll(/[.!?](?=\s|$)/g)].pop();
+    cut = m ? t.slice(0, m.index! + 1) : "";
+  }
+  cut = cut.trimEnd().replace(/\n#+[^\n]*$/, "").trimEnd();
+  return cut.split(/\s+/).filter(Boolean).length >= 120 ? cut : null;
+}
+
+export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void; maxTokens?: number } = {}): Promise<{ notes: string | null; why: string }> {
   if (!KNOWN_NOTES_SYSTEM) return { notes: null, why: "no_prompt" };
   const model = opts.model ?? SCRIPT_MODEL;
   const started = Date.now();
@@ -1776,7 +1793,7 @@ export async function knownTopicNotes(request: string, opts: { model?: string; s
     const msg = await anthropic().beta.messages.create(
       {
         model,
-        max_tokens: 1500,
+        max_tokens: opts.maxTokens ?? 1500,
         ...fallbackFor(model),
         output_config: { effort: "low" },
         // A Haiku-class model writes without thinking (the notes are short and plain); others keep their default.
@@ -1791,9 +1808,12 @@ export async function knownTopicNotes(request: string, opts: { model?: string; s
       throw err;
     });
     addUsage(usage, msg.usage);
-    const text = replyText(msg).trim();
+    let text = replyText(msg).trim();
+    // known_notes_cap: a reply stopped by the lower cap keeps its whole paragraphs (reel 1 only reads the first ideas).
+    const capped = opts.maxTokens && msg.stop_reason === "max_tokens" ? keepWholeParagraphs(text) : null;
+    if (capped) text = capped;
     if (msg.stop_reason === "refusal") why = "refusal";
-    else if (msg.stop_reason === "max_tokens") why = "max_tokens";
+    else if (msg.stop_reason === "max_tokens" && !capped) why = "max_tokens";
     else if (/NEED_SEARCH/.test(text)) why = "need_search";
     else if (/^NOT_A_TOPIC/.test(text)) why = "not_a_topic";
     else if (!text) why = "empty";
