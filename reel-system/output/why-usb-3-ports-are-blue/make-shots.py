@@ -122,13 +122,13 @@ cam = [
   K(t(46), 0.8, tgt=[-38, 5.4, -36], az=-12, el=50, dist=112, fov=30, orbit=1.6, dolly=0.01),                            # "Two": both pairs
   K(t(58), 0.7, tgt=[-38, 7.0, -3.8], az=0, el=52, dist=28, fov=30, orbit=0.6, dolly=0.01),                              # "The fifth": pin 7
   K(t(63), 0.95, tgt=[XS_END[0], XS_END[1] - 0.6, XS_END[2] + 1.2], az=-6, el=21, dist=19, fov=30, orbit=2.0, dolly=0.01, ap=2.5, focus=19),   # "drain": whip to the cut end
-  K(t(68), 0.7, tgt=[XS_END[0], XS_END[1] - 4.5, XS_END[2] + 1.0], az=-4, el=21, dist=40, fov=30, orbit=1.0, dolly=0.005, ap=3, focus=40),      # "That's": room for the readouts
+  K(t(68), 0.7, tgt=[XS_END[0], XS_END[1] + 1.5, XS_END[2] + 1.0], az=-4, el=21, dist=36, fov=30, orbit=1.0, dolly=0.005, ap=3, focus=40),      # "That's": room for the readouts
   K(t(77), 0.9, tgt=[CUTP[0] + 4, PORT_Y + 1.5, CUTP[2] - 2], az=-90, el=12, dist=46, fov=30, orbit=1.0, dolly=0.01, ap=2, focus=46),            # "Old plugs": the cutaway
   K(t(89), 0.8, tgt=[-34, 9, 4], az=16, el=6, dist=78, fov=28, orbit=-0.8, dolly=0.01, ap=5, focus=78),                  # "And the blue?": the port again
   K(t(92), 0.6, tgt=[-20, 30, 18], az=14, el=8, dist=168, fov=28, orbit=-0.6, dolly=0.01, ap=5, focus=160),              # "Pantone": the card
   K(t(96), 0.7, tgt=[-92, 96, 70], az=6, el=4, dist=650, fov=28, orbit=-0.3, dolly=0.01, ap=1.2, focus=640),               # "USB-IF": the page
   K(t(101), 0.75, tgt=[62, 8.6, 2], az=14, el=5, dist=112, fov=28, orbit=-1.0, dolly=0.02, ap=6, focus=112),            # "Yellow": whip-pan to the charging ports
-  K(t(110) - 0.2, 0.8, tgt=[110, 4, 92], az=36, el=30, dist=330, fov=28, orbit=-1.2, dolly=0.01, ap=3, focus=330),       # "charging": the phone on the desk
+  K(t(110) - 0.2, 0.8, tgt=[138, 6, 118], az=30, el=36, dist=400, fov=28, orbit=-1.2, dolly=0.01, ap=3, focus=400),       # "charging": the phone on the desk
   K(t(113) + 0.3, 0.3, **HOOK),                                                                                           # (under the CTA) back to frame 0
   K(t(130) + 0.6, 0.1, **HOOK),
 ]

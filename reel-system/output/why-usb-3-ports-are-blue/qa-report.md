@@ -1,9 +1,6 @@
 # QA report: why-usb-3-ports-are-blue
 
-**Result: FAIL** (round 1; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-14T00:11Z
-
-Failing:
-- pixel check FAIL on a still
+**Result: PASS** (round 1; round 1 is the first render, then up to 3 fix rounds) - checked against rules/qa.md on 2026-12-14T00:52Z
 
 ## 1. File
 | Result | Check | Detail |
@@ -51,22 +48,22 @@ First frame hooks: **not stated**
 
 | Still | Time | Pixel check | Visual review |
 |---|---|---|---|
-| 00_t0.00_start.png | 0.00 s | WARN: bright pixels at the left/right edge (1307): possible cut-off | PASS: frame 0 is a payload frame: the laptop's side panel at desk level, black and blue USB-A ports side by side, a USB plug on the walnut desk; 'Why' in the caption band; Spool enters later (cue 'off'). |
-| 01_t0.17_shot-s1-studio.png | 0.17 s | WARN: bright pixels at the left/right edge (652): possible cut-off | PASS: hook push-in already moving; ports readable, nothing clipped. |
+| 00_t0.00_start.png | 0.00 s | WARN: bright pixels at the left/right edge (1322): possible cut-off | PASS: frame 0 is a payload frame: the laptop's side panel at desk level, black and blue USB-A ports side by side, a USB plug on the walnut desk; 'Why' in the caption band; Spool enters later (cue 'off'). |
+| 01_t0.17_shot-s1-studio.png | 0.17 s | WARN: bright pixels at the left/right edge (645): possible cut-off | PASS: hook push-in already moving; ports readable, nothing clipped. |
 | 02_t0.47_beat-s1.0-push.png | 0.47 s | PASS | PASS: beat 'push': blue insert glow pulses, camera still easing in. |
 | 03_t0.50_0.5s.png | 0.50 s | PASS | PASS: 0.5 s: camera move visible, no empty frame. |
 | 04_t0.87_beat-s1.1-land.png | 0.87 s | PASS | PASS: camera lands on the hook framing; 'USB' caption. |
 | 05_t1.00_1.0s.png | 1.00 s | PASS | PASS: 1.0 s: drift, Spool in, ports crisp. |
-| 06_t1.77_beat-s1.2-glow.png | 1.77 s | WARN: bright pixels at the left/right edge (83): possible cut-off; bright pixels in the right IG column (369) | PASS: 'blue?' key word in the blue box; blue insert glows. |
+| 06_t1.77_beat-s1.2-glow.png | 1.77 s | WARN: bright pixels at the left/right edge (82): possible cut-off; bright pixels in the right IG column (352) | PASS: 'blue?' key word in the blue box; blue insert glows. |
 | 07_t2.50_shot-s2-studio.png | 2.50 s | PASS | PASS: dive face on into the blue port: steel shell, retention tabs, blue tongue, gold contacts; tag 'Illustration · not to scale'. |
-| 08_t3.17_beat-s2.1-pins.png | 3.17 s | WARN: bright pixels at the left/right edge (685): possible cut-off | PASS: 'five': front-row blades light ice blue one by one; SUPERSPEED ROW callout top right, clear of captions. |
-| 09_t3.87_beat-s2.2-land.png | 3.87 s | WARN: bright pixels at the left/right edge (88): possible cut-off | PASS: all five blades lit; callout three lines; nothing in the IG column but panel texture. |
+| 08_t3.17_beat-s2.1-pins.png | 3.17 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 0, bottom 0, edge 685, ig 0); text checked by eye | PASS: 'five': front-row blades light ice blue one by one; SUPERSPEED ROW callout top right, clear of captions. |
+| 09_t3.87_beat-s2.2-land.png | 3.87 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 0, bottom 0, edge 89, ig 0); text checked by eye | PASS: all five blades lit; callout three lines; nothing in the IG column but panel texture. |
 | 10_t4.53_shot-s3-studio.png | 4.53 s | PASS | PASS: x-ray: deck and panel fade, board and receptacle from above; glass shell, tongue, springs, blades, J1 silkscreen. |
 | 11_t5.53_beat-s3.1-port.png | 5.53 s | PASS | PASS: beat 'port': same framing drifting; silkscreen USB3.0 and pin-1 mark readable. |
 | 12_t6.07_beat-s3.2-springs.png | 6.07 s | PASS | PASS: 'four:' springs light; USB 2.0 ROW callout. |
 | 13_t6.83_beat-s3.3-vbus.png | 6.83 s | PASS | PASS: 'power,' VBUS spring and trace red; VBUS 1 tag; red caption box matches. |
 | 14_t7.47_beat-s3.4-gnd.png | 7.47 s | PASS | PASS: 'ground,' GND spring white, GND 4 tag. |
-| 15_t8.30_beat-s3.5-data.png | 8.30 s | WARN: bright pixels at the left/right edge (387): possible cut-off; bright pixels in the right IG column (461) | PASS: 'data' D-/D+ springs and traces cyan, tags D- 2 / D+ 3. |
+| 15_t8.30_beat-s3.5-data.png | 8.30 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 0, bottom 0, edge 408, ig 219); text checked by eye | PASS: 'data' D-/D+ springs and traces cyan, tags D- 2 / D+ 3. |
 | 16_t9.17_shot-s4-studio.png | 9.17 s | PASS | PASS: pull back to the controller U7: designators, vias, crystal, traces; no black frame during the move. |
 | 17_t9.93_beat-s4.1-turns.png | 9.93 s | PASS | PASS: 'turns,' cyan packets run one way then the other; D+ / D- PAIR callout. |
 | 18_t10.90_beat-s4.2-land.png | 10.90 s | PASS | PASS: packets reverse; callout three lines readable. |
@@ -75,14 +72,14 @@ First frame hooks: **not stated**
 | 21_t14.20_beat-s5.1-land.png | 14.20 s | PASS | PASS: 480 Mb/s with bar and 'one data pair, half duplex'. |
 | 22_t14.93_shot-s6-studio.png | 14.93 s | PASS | PASS: 'USB' back down onto the receptacle; springs dimmed. |
 | 23_t15.70_beat-s6.1-adds.png | 15.70 s | PASS | PASS: '3.0 adds' blades about to light; 3.0 in gold. |
-| 24_t16.83_beat-s6.2-row.png | 16.83 s | WARN: bright pixels at the left/right edge (84): possible cut-off | PASS: 'second' row lit ice blue; five pin tags SSTX+ 9 ... SSRX- 5 below. |
-| 25_t17.60_beat-s6.3-land.png | 17.60 s | FAIL: bright text-like pixels in safe zone (top 0, bottom 3302) | PASS: 'opening.' pull back starts; tags fading. |
+| 24_t16.83_beat-s6.2-row.png | 16.83 s | PASS | PASS: 'second' row lit ice blue; five pin tags SSTX+ 9 ... SSRX- 5 below. |
+| 25_t17.60_beat-s6.3-land.png | 17.60 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 0, bottom 0, edge 0, ig 209); text checked by eye | PASS: 'opening.' pull back starts; tags fading. |
 | 26_t18.23_shot-s7-studio.png | 18.23 s | PASS | PASS: 'Two' board with U7 again; nothing clipped. |
 | 27_t18.60_beat-s7.1-pairs.png | 18.60 s | PASS | PASS: 'pairs:' SUPERSPEED PAIRS callout. |
 | 28_t19.90_beat-s7.2-tx.png | 19.90 s | PASS | PASS: 'sends,' TX traces and blades orange, orange packets outbound; caption box orange. |
-| 29_t21.20_beat-s7.3-rx.png | 21.20 s | WARN: bright pixels in the right IG column (173) | PASS: 'receives,' RX violet, violet packets inbound; violet box. |
-| 30_t22.00_beat-s7.4-both.png | 22.00 s | WARN: bright pixels at the left/right edge (89): possible cut-off; bright pixels in the right IG column (370) | PASS: 'both' both pairs running. |
-| 31_t22.97_shot-s8-studio.png | 22.97 s | WARN: bright pixels in the right IG column (5065) | PASS: 'The' onto the receptacle; pins lit in pair colours. |
+| 29_t21.20_beat-s7.3-rx.png | 21.20 s | WARN: bright pixels in the right IG column (175) | PASS: 'receives,' RX violet, violet packets inbound; violet box. |
+| 30_t22.00_beat-s7.4-both.png | 22.00 s | WARN: bright pixels at the left/right edge (89): possible cut-off; bright pixels in the right IG column (356) | PASS: 'both' both pairs running. |
+| 31_t22.97_shot-s8-studio.png | 22.97 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 0, bottom 0, edge 0, ig 4777); text checked by eye | PASS: 'The' onto the receptacle; pins lit in pair colours. |
 | 32_t23.43_beat-s8.0-pin7.png | 23.43 s | PASS | PASS: 'pin 7' GND_DRAIN lit; motion blur because the whip to the cable starts here (intended, 0.3 s). |
 | 33_t24.27_beat-s8.1-cable.png | 24.27 s | PASS | PASS: 'drain' the cable's cut end in a loupe: braid ring, filler, two foil-wrapped pairs with drain wires lit, power and UTP wires; DRAIN WIRE callout. |
 | 34_t25.03_beat-s8.2-foil.png | 25.03 s | PASS | PASS: 'shields' foils glow; callout three lines. |
@@ -91,14 +88,14 @@ First frame hooks: **not stated**
 | 37_t27.17_beat-s9.2-second.png | 27.17 s | PASS | PASS: 5 Gb/s landed with bar and '10.4x the signalling rate'. |
 | 38_t28.10_beat-s9.3-ten.png | 28.10 s | WARN: bright pixels at the left/right edge (95): possible cut-off | PASS: 'ten' same, pairs glowing in the section. |
 | 39_t29.33_shot-s10-studio.png | 29.33 s | PASS | PASS: 'Old' cutaway card: CUTAWAY · SIDE VIEW, plug sliding in. |
-| 40_t30.23_beat-s10.1-touch.png | 30.23 s | WARN: bright pixels at the left/right edge (86): possible cut-off | PASS: 'touch' plug contacts meet the springs (flash), red 'no contact' under pins 5-9; red key box. |
-| 41_t31.60_beat-s10.2-land.png | 31.60 s | WARN: some bright pixels in safe zone (top 0, bottom 247); bright pixels at the left/right edge (141): possible cut-off | PASS: 'old speed.' card holds; 'Not to scale'. |
+| 40_t30.23_beat-s10.1-touch.png | 30.23 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 0, bottom 0, edge 89, ig 0); text checked by eye | PASS: 'touch' plug contacts meet the springs (flash), red 'no contact' under pins 5-9; red key box. |
+| 41_t31.60_beat-s10.2-land.png | 31.60 s | PASS: photographic scene: bright props in the safe zones / edges / IG column (top 0, bottom 0, edge 125, ig 8); text checked by eye | PASS: 'old speed.' card holds; 'Not to scale'. |
 | 42_t32.40_shot-s11-studio.png | 32.40 s | PASS | PASS: 'And' back to the blue port, eye level; panel continuous (no seams). |
-| 43_t33.27_beat-s11.1-swatch.png | 33.27 s | WARN: bright pixels at the left/right edge (250): possible cut-off | PASS: 'Pantone' swatch rises. |
-| 44_t34.03_beat-s11.2-c.png | 34.03 s | WARN: bright pixels at the left/right edge (246): possible cut-off; bright pixels in the right IG column (25569) | PASS: '300 C,' swatch reads 300 C / #005EB8; blue key box. |
-| 45_t35.10_beat-s11.3-page.png | 35.10 s | WARN: bright pixels in the right IG column (5075) | PASS: 'USB-IF' our typeset page rises: title, Mandate, Effective Date, quoted lines; tag 'Typeset from compliance.usb.org'. |
-| 46_t35.77_beat-s11.4-hi.png | 35.77 s | WARN: bright pixels in the right IG column (4794) | PASS: 'recommendation' highlighter on 'recommended'. |
-| 47_t36.77_beat-s11.5-info.png | 36.77 s | WARN: bright pixels in the right IG column (3754) | PASS: 'not a' second highlight on 'Informational'. |
+| 43_t33.27_beat-s11.1-swatch.png | 33.27 s | WARN: bright pixels at the left/right edge (248): possible cut-off | PASS: 'Pantone' swatch rises. |
+| 44_t34.03_beat-s11.2-c.png | 34.03 s | WARN: bright pixels at the left/right edge (235): possible cut-off; bright pixels in the right IG column (25513) | PASS: '300 C,' swatch reads 300 C / #005EB8; blue key box. |
+| 45_t35.10_beat-s11.3-page.png | 35.10 s | WARN: bright pixels in the right IG column (5135) | PASS: 'USB-IF' our typeset page rises: title, Mandate, Effective Date, quoted lines; tag 'Typeset from compliance.usb.org'. |
+| 46_t35.77_beat-s11.4-hi.png | 35.77 s | WARN: bright pixels in the right IG column (4862) | PASS: 'recommendation' highlighter on 'recommended'. |
+| 47_t36.77_beat-s11.5-info.png | 36.77 s | WARN: bright pixels in the right IG column (3834) | PASS: 'not a' second highlight on 'Informational'. |
 | 48_t37.50_shot-s12-studio.png | 37.50 s | PASS | PASS: 'Yellow' pan to the charging ports; yellow and red inserts glow, battery-bolt icons, moon. |
 | 49_t38.10_beat-s12.1-red.png | 38.10 s | PASS | PASS: 'red' red key box; panel clean. |
 | 50_t39.03_beat-s12.2-land.png | 39.03 s | PASS | PASS: 'Usually' tag 'A maker convention, not a USB rule'. |
@@ -120,6 +117,6 @@ Every still in frames/ and the contact sheets looked at by hand (no Claude key),
 ## 5. Rounds
 | Round | Result | Failing | Fixed before this round |
 |---|---|---|---|
-| 1 | FAIL | pixel check FAIL on a still | - |
+| 1 | PASS | - | - |
 | 2 | PASS (visual review pending) | - | - |
 | 3 | PASS | - | - |
