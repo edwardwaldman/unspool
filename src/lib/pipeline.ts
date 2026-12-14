@@ -6,6 +6,7 @@ import { PLANS, TRIAL, TRIAL_PAGES_MESSAGE, maxWordsFor } from "./plans";
 import type { DocumentRow, ReelRow } from "./db-types";
 import { ExtractionError, extractDocument, warmReader, type FirstPages } from "./extract";
 import { isPastedDocument, tidyPrompt } from "./prompt-text";
+import { openingWords, openingWordsNotes, textFirstWordsFrom } from "./opening-words";
 import { dispatch } from "./jobs";
 import type { AudioMap, Plan, ReelScript } from "./schema";
 import { buildSegments } from "./segments";
@@ -1095,7 +1096,13 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     if (fromStream && flags.one_shot_reel_one === true && !blocked.signal.aborted) {
       const wf = writerFlags(flags);
       const shot: { draft: ReelOneDraft | null } = { draft: null };
-      shot.draft = startReelOne({ fileName: doc.file_name, text, plan: ONE_SHOT_BASIS, quick: quickFirst, partial: true, oneShot: true, ...wf, voice: prevoiceFor(documentId, () => shot.draft?.basis.plan.language, flags, alongside ? checked : undefined), report: callTiming(documentId, "call_write", { note: `reel=1 ahead=one_shot${writerNote(wf)}` }) });
+      // Pipeline flag text_first_words: a long text's reel 1 written from its opening words (the plan and later reels
+      // read it all). Written from notes, not the saved text, so generateReel doesn't compare the two (fromQuickNotes).
+      const firstWords = textFirstWordsFrom(flags.text_first_words);
+      const opening = firstWords ? openingWords(text, firstWords) : null;
+      const shotText = opening ? openingWordsNotes(opening) : text;
+      const firstNote = opening ? ` first_words=${opening.words}/${opening.total}` : "";
+      shot.draft = startReelOne({ fileName: doc.file_name, text: shotText, plan: ONE_SHOT_BASIS, quick: quickFirst, partial: true, oneShot: true, ...(opening ? { fromQuickNotes: true } : {}), ...wf, voice: prevoiceFor(documentId, () => shot.draft?.basis.plan.language, flags, alongside ? checked : undefined), report: callTiming(documentId, "call_write", { note: `reel=1 ahead=one_shot${firstNote}${writerNote(wf)}` }) });
       const draft = shot.draft;
       const h = await Promise.race([draft.header ?? Promise.resolve(null), new Promise<null>((ok) => setTimeout(() => ok(null), ONE_SHOT_HEADER_MS))]);
       if (h && !blocked.signal.aborted) {

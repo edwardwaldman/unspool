@@ -254,6 +254,13 @@ export type PipelineFlags = {
   scan_first_pages?: boolean | number;
   /** scan_first_pages: pages per read for the rest of the scan (default 8, 2-30). */
   scan_chunk_pages?: number;
+  /**
+   * A text file (PDF with text, DOCX, PPTX, TXT, MD, paste) much longer than this many words (true: 1500; a number:
+   * 500-5000) has reel 1 written (one_shot_reel_one) from its opening words only, told it is the opening of a longer
+   * document; the plan and every later reel still read the whole text. src/lib/opening-words.ts. Timing note on
+   * call_write: first_words=<n>/<total>. Default off.
+   */
+  text_first_words?: boolean | number;
 };
 
 const FLAGS_TTL = 30_000;

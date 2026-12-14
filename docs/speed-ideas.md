@@ -34,6 +34,35 @@ Writer prompt caching today: the cached prefix is `SYSTEM` plus the document (on
 writer's fixed ~14k-token instructions and schema come after the document in the user turn, so a new document never
 gets a cache hit: reel 1 always shows `cache_read=0`.
 
+## Hard audit, 7 days to 2026-12-14 (real uploads, outliers over 3 min left out)
+
+| Kind | n (7 d) | Mean (s) | p50 (s) | n / mean last 24 h | Critical path for reel 1 (mean s) |
+|---|---|---|---|---|---|
+| pdf | 38 | 20.6 | 13.2 | 12 / 26.4 | start 3.5 + extract 7.5 (p50 0.9; scans' OCR 50 s) + header 1.9 + write 4.5 + voice 2.6 |
+| photo | 32 | 19.0 | 18.2 | 9 / ~14.6 | start 5.2 + extract 5.3 (OCR 4.8) + header 1.6 + write 4.2 + voice 2.8 |
+| typed topic | 22 | 20.2 | 18.3 | 3 / 11.0 | notes 3 (known) or 7 (web) + check 0.6 + plan_quick 2.1 + write 4.0 + voice 2.2 |
+| paste | 9 | 9.3 | 8.0 | 4 / 6.4 | header 1.5 + write 4.1 + voice 2.3 |
+| pptx | 5 | 13.1 | 10.6 | 4 / 10.8 | start 3.6 + extract 0.7 + write 3.6 + voice 1.5 |
+| docx | 3 | 17.7 | 17.8 | 0 / – | start 4.7 + extract 1.0 + write 4.1 + voice 1.4 |
+| md / txt | 2 / 1 | 9.0 / 11.1 | | 2 / 9.0 | start 1.9 + header 2.0 + write 5.9 + voice 2.1 |
+
+Findings:
+- The writer's `in=` is ~14.6k tokens on every reel 1 whatever the document's size: that is the fixed rules and
+  schema, sent uncached after the document. The document itself is the cache write (1k to 20k+ tokens). Idea 6
+  (rules first, cached across documents) would turn those 14.6k into cache reads on every upload.
+- Typed topics with `from=known` notes are already ~9.5 s; the slow ones are `known=not_a_topic` / `need_search`,
+  which wait for the web pass (7 s). The known-notes call writes ~550 tokens (3 s) before reel 1 is planned and
+  written: capping those notes at ~250 words, or writing reel 1 straight from the topic, saves 1.5-3 s.
+- Photos: `start` (5.2 s) is the browser shrinking and sending the photo plus /api/uploads and /start. A new
+  `uploaded` timing row splits it (only 1 row so far): measure before changing the client.
+- Reel 1 is written in one shot (header 1.5-2 s, then the rest): the header is on the critical path because voice
+  waits for the language it decides.
+
+New, built and off: **text_first_words** (true = 1500 words): a long text file's one-shot reel 1 is written from its
+opening words only (cut at a paragraph or sentence end, told it is the opening of a longer document); the plan and
+later reels read everything. Saves prefill on big documents (an 8.5k-word PDF is ~20k tokens of document before the
+first word). Needs the reel-lab A/B (cut-off sentences, reel 2 repeating reel 1, facts) before it is switched on.
+
 ## Ideas, ranked by expected saving on reel 1 and by risk
 
 | # | Idea | Saves (reel 1) | Risk | Notes |
