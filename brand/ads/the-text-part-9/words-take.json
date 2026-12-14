@@ -1,0 +1,978 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 854,
+ "made_at": "2026-12-13T23:50:32+00:00",
+ "text": "You guys chose: do both. So you put Mia's chat with Jake on the projector. Every photo of your notes. Forwarded. Every night. Mia goes red. The whole class turns to Jake. And this time, Mr. Hale sees it. He takes Jake's test off the wall. \"Jake. Pay back every dollar. Today.\" So Jake counts it out on your desk. A hundred and forty dollars. In fives. Then Mr. Hale says: \"Retest Monday. No sharing notes.\" So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. And this time, you send them to no one. Monday: you get a hundred. Jake gets a forty. Mr. Hale reads it out loud. The whole class laughs. But that night, Mia texts you: \"my wallet's empty. A hundred and forty dollars.\" Then Jake texts you: \"paid you back with her money, partner.\" Do you show Mr. Hale Jake's text... or team up with Mia against Jake?",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "chose:",
+   "start": 0.6,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 1.2,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "both.",
+   "start": 1.44,
+   "end": 2.04,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 2.24,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 2.4,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "put",
+   "start": 2.56,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "Mia's",
+   "start": 2.72,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "chat",
+   "start": 3.12,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 3.44,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 3.6,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 3.96,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 4.04,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "projector.",
+   "start": 4.16,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 5.12,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "photo",
+   "start": 5.6,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 6.0,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 6.2,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "notes.",
+   "start": 6.32,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "Forwarded.",
+   "start": 7.12,
+   "end": 7.96,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 8.16,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "night.",
+   "start": 8.56,
+   "end": 9.08,
+   "type": "word"
+  },
+  {
+   "text": "Mia",
+   "start": 9.28,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 9.68,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "red.",
+   "start": 10.08,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 10.72,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 10.96,
+   "end": 11.2,
+   "type": "word"
+  },
+  {
+   "text": "class",
+   "start": 11.28,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 11.68,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 12.04,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "Jake.",
+   "start": 12.16,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 12.88,
+   "end": 13.04,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 13.12,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "time,",
+   "start": 13.28,
+   "end": 13.76,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 13.84,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "Hale",
+   "start": 14.16,
+   "end": 14.48,
+   "type": "word"
+  },
+  {
+   "text": "sees",
+   "start": 14.56,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 14.88,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "He",
+   "start": 15.36,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "takes",
+   "start": 15.56,
+   "end": 15.68,
+   "type": "word"
+  },
+  {
+   "text": "Jake's",
+   "start": 15.76,
+   "end": 16.08,
+   "type": "word"
+  },
+  {
+   "text": "test",
+   "start": 16.24,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "off",
+   "start": 16.48,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 16.72,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "wall.",
+   "start": 16.92,
+   "end": 17.24,
+   "type": "word"
+  },
+  {
+   "text": "\"Jake.",
+   "start": 17.44,
+   "end": 18.08,
+   "type": "word"
+  },
+  {
+   "text": "Pay",
+   "start": 18.16,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 18.32,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 18.8,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "dollar.",
+   "start": 19.04,
+   "end": 19.6,
+   "type": "word"
+  },
+  {
+   "text": "Today.\"",
+   "start": 19.8,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 20.48,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 20.64,
+   "end": 20.88,
+   "type": "word"
+  },
+  {
+   "text": "counts",
+   "start": 21.04,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 21.24,
+   "end": 21.28,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 21.36,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 21.52,
+   "end": 21.6,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 21.68,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "desk.",
+   "start": 21.96,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 22.48,
+   "end": 22.56,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 22.64,
+   "end": 22.96,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 23.04,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "forty",
+   "start": 23.4,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "dollars.",
+   "start": 23.68,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "In",
+   "start": 24.44,
+   "end": 24.56,
+   "type": "word"
+  },
+  {
+   "text": "fives.",
+   "start": 24.6,
+   "end": 25.36,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 25.44,
+   "end": 25.52,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 25.6,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "Hale",
+   "start": 25.92,
+   "end": 26.16,
+   "type": "word"
+  },
+  {
+   "text": "says:",
+   "start": 26.32,
+   "end": 26.8,
+   "type": "word"
+  },
+  {
+   "text": "\"Retest",
+   "start": 26.88,
+   "end": 27.28,
+   "type": "word"
+  },
+  {
+   "text": "Monday.",
+   "start": 27.48,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "No",
+   "start": 28.08,
+   "end": 28.16,
+   "type": "word"
+  },
+  {
+   "text": "sharing",
+   "start": 28.32,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "notes.\"",
+   "start": 28.64,
+   "end": 29.44,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 29.52,
+   "end": 29.6,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 29.68,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 30.0,
+   "end": 30.28,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 30.32,
+   "end": 30.4,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 30.48,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 30.64,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 30.88,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 31.12,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 31.24,
+   "end": 31.28,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 31.36,
+   "end": 31.84,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.92,
+   "end": 32.0,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 32.08,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 32.64,
+   "end": 32.88,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 32.92,
+   "end": 32.96,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 33.04,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 33.36,
+   "end": 33.68,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.76,
+   "end": 33.84,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 33.92,
+   "end": 34.64,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 34.72,
+   "end": 34.8,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 34.88,
+   "end": 34.96,
+   "type": "word"
+  },
+  {
+   "text": "time,",
+   "start": 35.04,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 35.6,
+   "end": 35.68,
+   "type": "word"
+  },
+  {
+   "text": "send",
+   "start": 35.76,
+   "end": 35.84,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 35.92,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 36.08,
+   "end": 36.16,
+   "type": "word"
+  },
+  {
+   "text": "no",
+   "start": 36.24,
+   "end": 36.4,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 36.48,
+   "end": 37.04,
+   "type": "word"
+  },
+  {
+   "text": "Monday:",
+   "start": 37.28,
+   "end": 37.84,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 37.88,
+   "end": 37.92,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 38.0,
+   "end": 38.08,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 38.16,
+   "end": 38.2,
+   "type": "word"
+  },
+  {
+   "text": "hundred.",
+   "start": 38.24,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 39.12,
+   "end": 39.28,
+   "type": "word"
+  },
+  {
+   "text": "gets",
+   "start": 39.44,
+   "end": 39.6,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 39.64,
+   "end": 39.68,
+   "type": "word"
+  },
+  {
+   "text": "forty.",
+   "start": 39.76,
+   "end": 40.4,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 40.44,
+   "end": 40.64,
+   "type": "word"
+  },
+  {
+   "text": "Hale",
+   "start": 40.72,
+   "end": 40.96,
+   "type": "word"
+  },
+  {
+   "text": "reads",
+   "start": 41.04,
+   "end": 41.28,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 41.32,
+   "end": 41.36,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 41.44,
+   "end": 41.52,
+   "type": "word"
+  },
+  {
+   "text": "loud.",
+   "start": 41.6,
+   "end": 42.16,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 42.24,
+   "end": 42.32,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 42.4,
+   "end": 42.64,
+   "type": "word"
+  },
+  {
+   "text": "class",
+   "start": 42.72,
+   "end": 43.12,
+   "type": "word"
+  },
+  {
+   "text": "laughs.",
+   "start": 43.2,
+   "end": 44.0,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 44.08,
+   "end": 44.16,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 44.28,
+   "end": 44.4,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 44.52,
+   "end": 44.8,
+   "type": "word"
+  },
+  {
+   "text": "Mia",
+   "start": 44.88,
+   "end": 45.12,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 45.32,
+   "end": 45.52,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 45.6,
+   "end": 46.0,
+   "type": "word"
+  },
+  {
+   "text": "\"my",
+   "start": 46.053,
+   "end": 46.16,
+   "type": "word"
+  },
+  {
+   "text": "wallet's",
+   "start": 46.32,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "empty.",
+   "start": 46.64,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 47.36,
+   "end": 47.44,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 47.48,
+   "end": 47.76,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 47.84,
+   "end": 48.0,
+   "type": "word"
+  },
+  {
+   "text": "forty",
+   "start": 48.08,
+   "end": 48.32,
+   "type": "word"
+  },
+  {
+   "text": "dollars.\"",
+   "start": 48.4,
+   "end": 49.28,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 49.36,
+   "end": 49.44,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 49.52,
+   "end": 49.76,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 49.96,
+   "end": 50.16,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 50.24,
+   "end": 50.64,
+   "type": "word"
+  },
+  {
+   "text": "\"paid",
+   "start": 50.68,
+   "end": 50.88,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 50.96,
+   "end": 51.0,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 51.04,
+   "end": 51.2,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 51.28,
+   "end": 51.36,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 51.44,
+   "end": 51.52,
+   "type": "word"
+  },
+  {
+   "text": "money,",
+   "start": 51.6,
+   "end": 51.84,
+   "type": "word"
+  },
+  {
+   "text": "partner.\"",
+   "start": 51.92,
+   "end": 52.64,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 52.68,
+   "end": 52.72,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 52.8,
+   "end": 52.88,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 52.96,
+   "end": 53.12,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 53.2,
+   "end": 53.44,
+   "type": "word"
+  },
+  {
+   "text": "Hale",
+   "start": 53.52,
+   "end": 53.76,
+   "type": "word"
+  },
+  {
+   "text": "Jake's",
+   "start": 53.92,
+   "end": 54.24,
+   "type": "word"
+  },
+  {
+   "text": "text...",
+   "start": 54.48,
+   "end": 55.12,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 55.24,
+   "end": 55.36,
+   "type": "word"
+  },
+  {
+   "text": "team",
+   "start": 55.6,
+   "end": 55.84,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 55.92,
+   "end": 56.0,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 56.08,
+   "end": 56.16,
+   "type": "word"
+  },
+  {
+   "text": "Mia",
+   "start": 56.24,
+   "end": 56.56,
+   "type": "word"
+  },
+  {
+   "text": "against",
+   "start": 56.76,
+   "end": 56.96,
+   "type": "word"
+  },
+  {
+   "text": "Jake?",
+   "start": 57.04,
+   "end": 57.68,
+   "type": "word"
+  }
+ ]
+}

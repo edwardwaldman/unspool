@@ -1955,6 +1955,14 @@
     ],
     "done": {},
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
+   },
+   {
+    "ad": "the-text-part-9",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    }
   ],
   "no_repeats": {
@@ -41196,6 +41204,13 @@
    "kind": "owner",
    "decision": "Instagram story slots: proven series only (a series with a 5,000+ view Instagram post, or The Text/Jake). Cancelled tonight's 4 untested new stories (anniversary-gift, battle-of-bands, food-fight, grandpa-watch). Making 10 new timing videos and the next parts of the proven stories, The Text Part 9 first.",
    "why": "owner 2026-12-13 ~6:45 pm ET: \"1 yes 2 only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones 3 yes all good\""
+  },
+  {
+   "at": "2026-12-14T00:04:01.890Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added the-text-part-9 (The Text · Part 9) to the library and the Instagram queue",
+   "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
   }
  ],
  "breakouts": [
