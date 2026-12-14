@@ -328,35 +328,49 @@
    "shots": [
     {
      "w": 0,
+     "type": "cu",
+     "who": [
+      "lexi"
+     ],
+     "face": {
+      "lexi": "smug"
+     },
+     "pose": {
+      "lexi": "holdup"
+     },
+     "prop": {
+      "lexi": "paper:DOCTOR'S NOTE"
+     },
+     "crowd": "none"
+    },
+    {
+     "w": 6,
      "type": "two",
      "who": [
       "senora",
       "lexi"
      ],
      "face": {
-      "lexi": "smug",
-      "senora": "happy"
+      "senora": "happy",
+      "lexi": "grin"
      },
      "pose": {
-      "lexi": "holdup"
+      "senora": "clap"
      },
-     "prop": {
-      "lexi": "paper:100"
-     },
-     "crowd": "clap",
-     "red": true,
-     "hit": true
+     "crowd": "none",
+     "red": true
     },
     {
      "w": 10,
-     "type": "cu",
-     "who": [
-      "me"
+     "type": "board",
+     "who": [],
+     "board": [
+      "EXAMEN ORAL · AT HOME",
+      "LEXI 100 · YOU 99"
      ],
-     "face": {
-      "me": "angry"
-     },
-     "crowd": "none"
+     "crowd": "none",
+     "red": true,
+     "hit": true
     }
    ]
   },
