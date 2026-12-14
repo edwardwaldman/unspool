@@ -2101,7 +2101,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "OmN1FJq1Pm7bpc2ZHdjg"
+    },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
    {
@@ -37089,6 +37091,25 @@
       "comments": 2.38
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-14T09:37:41.436Z",
+     "age_h": 25.6,
+     "metrics": {
+      "views": 3127,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 10,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.923,
+     "ratios": {
+      "views": 0.8,
+      "comments": 1.28
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -37154,6 +37175,25 @@
       "comments": 0.89
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-14T09:37:41.929Z",
+     "age_h": 25.1,
+     "metrics": {
+      "views": 1349,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.356,
+     "ratios": {
+      "views": 0.35,
+      "comments": 0.38
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -37219,6 +37259,25 @@
       "comments": 0.89
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-14T09:37:43.299Z",
+     "age_h": 24.6,
+     "metrics": {
+      "views": 6166,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.605,
+     "ratios": {
+      "views": 1.59,
+      "comments": 1.66
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -37284,6 +37343,25 @@
       "comments": 0.89
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-14T09:37:43.792Z",
+     "age_h": 24.1,
+     "metrics": {
+      "views": 1857,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.518,
+     "ratios": {
+      "views": 0.48,
+      "comments": 0.64
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -37900,7 +37978,26 @@
    "posted_at": "2026-12-14T03:30:00Z",
    "social_id": "1580024547284444",
    "url": "https://www.facebook.com/reel/1580024547284444",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-14T09:37:45.399Z",
+     "age_h": 6.1,
+     "metrics": {
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 0
+     },
+     "score": 0.198,
+     "ratios": {
+      "views": 0.01,
+      "likes": 0,
+      "comments": 0.97
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-13",
@@ -38065,7 +38162,32 @@
    "posted_at": "2026-12-14T02:47:00Z",
    "social_id": "18100609478162072",
    "url": "https://www.instagram.com/reel/Dg6aojehgDV/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-14T09:37:46.487Z",
+     "age_h": 6.8,
+     "metrics": {
+      "views": 5105,
+      "watch": 10.121,
+      "avg_watch_s": 10.121,
+      "likes": 84,
+      "comments": 11,
+      "shares": 0,
+      "saves": 1,
+      "reach": 2032
+     },
+     "score": 0.713,
+     "ratios": {
+      "views": 0.58,
+      "watch": 0.99,
+      "likes": 0.7,
+      "comments": 1.68,
+      "shares": 0,
+      "saves": 0.33
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-13",
@@ -40497,6 +40619,87 @@
    "created_at": "2026-12-14T09:26:22.791Z",
    "social_id": "18621746263067715",
    "url": "https://www.instagram.com/reel/Dg7IIJzvGpj/"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "22:31",
+   "scheduled_for": "2026-12-15T03:31:00Z",
+   "video": "rage-library-ban-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2b115cced2be3fe261bcf12ed84fdb9efe37128e/brand/social/unspool-ad-rage-library-ban-part-3.mp4",
+   "caption": "part 3: the camera footage was DELETED... I got 100 on the retake in front of everyone and they STILL gave me a zero 😡 A: prove the librarian deleted the footage · B: get Chloe's award taken back. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #library #history #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "library",
+    "history",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:31"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "story (queued) owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-library-ban",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "OmN1FJq1Pm7bpc2ZHdjg",
+   "created_at": "2026-12-14T09:38:02.841Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "23:36",
+   "scheduled_for": "2026-12-15T04:36:00Z",
+   "video": "volcano-erupt",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9b1053294786bd3cc14d0b2bfb3251e1b48b7e25/brand/social/unspool-ad-volcano-erupt.mp4",
+   "caption": "pause it right before the volcano erupts 🌋 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "YLrVU5ZRvmxksaCCaumX",
+   "created_at": "2026-12-14T09:38:03.889Z"
   }
  ],
  "comments": {
@@ -41217,18 +41420,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-12T10:07:03.797Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-12T10:07:07.646Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-12T10:07:12.527Z",
-   "command": "daily"
-  },
   {
    "at": "2026-12-12T11:37:54.770Z",
    "command": "sync"
@@ -42016,6 +42207,18 @@
   {
    "at": "2026-12-14T09:27:07.908Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-14T09:37:40.149Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-14T09:37:40.870Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-14T09:38:01.006Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
