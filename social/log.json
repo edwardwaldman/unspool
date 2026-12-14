@@ -680,7 +680,8 @@
     ],
     "done": {
      "instagram": "FVMvNwAs8Ron8nuvDA8e",
-     "youtube": "j7Ap4ct1i46zAPWOK8uC"
+     "youtube": "j7Ap4ct1i46zAPWOK8uC",
+     "facebook": "SYNApfwMbtDHlc4IgLfS"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -710,7 +711,8 @@
     ],
     "done": {
      "instagram": "fMDGLvMtJXb1Kuwo73yx",
-     "youtube": "fwVU73t9pORq6E0mzOHM"
+     "youtube": "fwVU73t9pORq6E0mzOHM",
+     "tiktok": "oMEW3tor6a3URkXHXLCO"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -1986,7 +1988,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "q829LaIzjsrmEgoAYIjA"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -34814,6 +34818,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-14T07:38:13.699Z",
+     "age_h": 25,
+     "metrics": {
+      "views": 2241,
+      "watch": 8.464,
+      "avg_watch_s": 8.464,
+      "likes": 13,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "reach": 1860
+     },
+     "score": 0.265,
+     "ratios": {
+      "views": 0.12,
+      "watch": 0.9,
+      "likes": 0.05,
+      "comments": 0.19,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -34923,6 +34951,30 @@
       "saves": 0.57
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-14T07:38:14.784Z",
+     "age_h": 24,
+     "metrics": {
+      "views": 2097,
+      "watch": 7.381,
+      "avg_watch_s": 7.381,
+      "likes": 15,
+      "comments": 3,
+      "shares": 0,
+      "saves": 2,
+      "reach": 1707
+     },
+     "score": 0.274,
+     "ratios": {
+      "views": 0.11,
+      "watch": 0.78,
+      "likes": 0.06,
+      "comments": 0.19,
+      "shares": 0,
+      "saves": 0.32
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -35008,7 +35060,32 @@
    "posted_at": "2026-12-14T00:07:00Z",
    "social_id": "18166814983496678",
    "url": "https://www.instagram.com/reel/Dg6IZBKKtHk/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-14T07:38:15.720Z",
+     "age_h": 7.5,
+     "metrics": {
+      "views": 210,
+      "watch": 3.252,
+      "avg_watch_s": 3.252,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 171
+     },
+     "score": 0.095,
+     "ratios": {
+      "views": 0.02,
+      "watch": 0.31,
+      "likes": 0.01,
+      "comments": 0.15,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-13",
@@ -36337,7 +36414,35 @@
    "posted_at": "2026-12-14T00:00:00Z",
    "social_id": "7718943431992577293",
    "url": "https://www.tiktok.com/@unspoolccads/video/7718943431992577293",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-14T07:38:16.787Z",
+     "age_h": 7.6,
+     "metrics": {
+      "views": 506,
+      "watch": 0.0882,
+      "avg_watch_s": 4.2,
+      "likes": 5,
+      "comments": 5,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 9.614
+     },
+     "score": 0.997,
+     "ratios": {
+      "views": 1.98,
+      "watch": 0.83,
+      "likes": 0.89,
+      "comments": 1.5,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-13",
@@ -36770,7 +36875,26 @@
    "posted_at": "2026-12-14T00:30:00Z",
    "social_id": "1045091611174839",
    "url": "https://www.facebook.com/reel/1045091611174839",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-14T07:38:20.597Z",
+     "age_h": 7.1,
+     "metrics": {
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 0
+     },
+     "score": 0.198,
+     "ratios": {
+      "views": 0.01,
+      "likes": 0,
+      "comments": 0.97
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-13",
@@ -36834,6 +36958,25 @@
       "comments": 0.56
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-14T07:38:21.338Z",
+     "age_h": 24.1,
+     "metrics": {
+      "views": 4044,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.893,
+     "ratios": {
+      "views": 1.07,
+      "comments": 0.37
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -39000,6 +39143,63 @@
    "status": "scheduled",
    "ayrshare_id": "MrGOeVXkWIF7TdGAHlvx",
    "created_at": "2026-12-14T06:16:27.521Z"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "instagram",
+   "slot": "23:08",
+   "scheduled_for": "2026-12-15T04:08:00Z",
+   "video": "rage-lost-earbuds",
+   "variant_id": null,
+   "format": "story-series",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/86083d662057d7323dbcf94d46f3601542ddd155/brand/social/unspool-ad-rage-lost-earbuds.mp4",
+   "caption": "my friend borrowed my earbuds... and now swears they're HIS 😡 A: Show Ms. Ruiz the Bluetooth name · B: Buy new ones and never lend again. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #school #earbuds #storytime",
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": null,
+   "ayrshare_id": "q829LaIzjsrmEgoAYIjA",
+   "status": "scheduled",
+   "created_at": "2026-12-14T05:42:40Z",
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "tiktok",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-14T20:30:00Z",
+   "video": "paper-plane",
+   "variant_id": null,
+   "format": "trend-explainer",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/87f004d7210fcdc57d701e573bf1cdf5fe90555d/brand/social/unspool-ad-paper-plane.mp4",
+   "caption": "pause it right as the paper plane hits the teacher’s mug ✈️☕ what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": null,
+   "ayrshare_id": "oMEW3tor6a3URkXHXLCO",
+   "status": "scheduled",
+   "created_at": "2026-12-14T05:42:38Z",
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-14",
+   "platform": "facebook",
+   "slot": "06:30",
+   "scheduled_for": "2026-12-14T11:30:00Z",
+   "video": "bubble-pop",
+   "variant_id": null,
+   "format": "trend-explainer",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a3568988b5012f2280338dcb9ec80c14d1443b30/brand/social/unspool-ad-bubble-pop.mp4",
+   "caption": "pause it right before the bubble pops 🫧 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": null,
+   "ayrshare_id": "SYNApfwMbtDHlc4IgLfS",
+   "status": "scheduled",
+   "created_at": "2026-12-14T05:42:41Z",
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
   }
  ],
  "comments": {
@@ -39720,14 +39920,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-11T16:10:27.098Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-11T16:40:04.353Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-11T16:48:20.363Z",
    "command": "plan"
@@ -40519,6 +40711,14 @@
   {
    "at": "2026-12-14T06:16:26.529Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-14T07:38:12.582Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-14T07:38:13.215Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
@@ -44198,6 +44398,12 @@
    "kind": "owner",
    "decision": "bite-force reel made; given today 13:52 ET on Instagram (one-chip requeued). YouTube: the spam guard (on until 2026-12-16) blocks queued ads, so stock-market went back in its 08:52 slot and bite-force waits for YouTube",
    "why": "owner asked for it published today"
+  },
+  {
+   "at": "2026-12-14T07:38:13.104Z",
+   "kind": "post",
+   "decision": "added 3 post(s) found on Ayrshare but missing from the log: instagram 2026-12-14 23:08 rage-lost-earbuds; tiktok 2026-12-14 15:30 paper-plane; facebook 2026-12-14 06:30 bubble-pop",
+   "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
   }
  ],
  "breakouts": [
@@ -44562,7 +44768,8 @@
    "views_ratio": 3.16,
    "pushed": [
     "tiktok",
-    "youtube"
+    "youtube",
+    "instagram"
    ]
   },
   {
@@ -44591,7 +44798,8 @@
    "score": 1.888,
    "views_ratio": 3.19,
    "pushed": [
-    "facebook"
+    "facebook",
+    "tiktok"
    ]
   },
   {
@@ -44630,7 +44838,9 @@
    "checkpoint": "24h",
    "score": 4.568,
    "views_ratio": 5,
-   "pushed": []
+   "pushed": [
+    "facebook"
+   ]
   }
  ],
  "snapshot_series": [
