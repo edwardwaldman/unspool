@@ -1,0 +1,726 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 722,
+ "made_at": "2026-12-14T05:59:43+00:00",
+ "text": "How hard can a megalodon bite? Let's work our way up. An average pet dog bites with about twenty-six kilos. A black piranha: thirty-three, from a one-kilo fish. You? Around seventy-six. A lion: an estimated three hundred forty. A spotted hyena beats it: four hundred sixty. Studying this for bio? Take a picture of your notes, and Unspool turns them into reels and quizzes. Back to it. An American alligator: nine hundred sixty. A saltwater crocodile: sixteen hundred seventy. The strongest bite ever measured. A great white shark: an estimated eighteen hundred sixty. T. rex: around four thousand five hundred eighty. And megalodon? Up to eighteen thousand five hundred seventy kilos. Try Unspool free at unspool dot c c.",
+ "words": [
+  {
+   "text": "How",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "hard",
+   "start": 0.32,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 0.64,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 0.8,
+   "end": 0.84,
+   "type": "word"
+  },
+  {
+   "text": "megalodon",
+   "start": 0.88,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "bite?",
+   "start": 1.52,
+   "end": 2.12,
+   "type": "word"
+  },
+  {
+   "text": "Let's",
+   "start": 2.32,
+   "end": 2.52,
+   "type": "word"
+  },
+  {
+   "text": "work",
+   "start": 2.56,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "our",
+   "start": 2.76,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "way",
+   "start": 2.88,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "up.",
+   "start": 3.04,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "An",
+   "start": 3.6,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "average",
+   "start": 3.76,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "pet",
+   "start": 4.16,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "dog",
+   "start": 4.4,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "bites",
+   "start": 4.72,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 5.0,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "about",
+   "start": 5.12,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "twenty-six",
+   "start": 5.44,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "kilos.",
+   "start": 6.24,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 7.0,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "black",
+   "start": 7.12,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "piranha:",
+   "start": 7.36,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "thirty-three,",
+   "start": 8.24,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 9.2,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 9.32,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "one-kilo",
+   "start": 9.44,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "fish.",
+   "start": 10.0,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "You?",
+   "start": 10.84,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "Around",
+   "start": 11.36,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "seventy-six.",
+   "start": 11.76,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 12.84,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "lion:",
+   "start": 12.96,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 13.64,
+   "end": 13.68,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 13.76,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "three",
+   "start": 14.48,
+   "end": 14.64,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 14.72,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "forty.",
+   "start": 15.2,
+   "end": 15.92,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 15.96,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "spotted",
+   "start": 16.08,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "hyena",
+   "start": 16.48,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "beats",
+   "start": 16.88,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "it:",
+   "start": 17.28,
+   "end": 17.68,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 17.76,
+   "end": 17.92,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 18.0,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "sixty.",
+   "start": 18.48,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "Studying",
+   "start": 19.36,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 19.76,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 19.92,
+   "end": 20.0,
+   "type": "word"
+  },
+  {
+   "text": "bio?",
+   "start": 20.2,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 20.72,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 20.88,
+   "end": 20.92,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 20.96,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 21.24,
+   "end": 21.28,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 21.36,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 21.52,
+   "end": 21.88,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 21.92,
+   "end": 22.0,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 22.08,
+   "end": 22.48,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 22.56,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 22.84,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 22.96,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 23.2,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 23.56,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 23.76,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "Back",
+   "start": 24.48,
+   "end": 24.56,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 24.64,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 24.88,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "An",
+   "start": 25.28,
+   "end": 25.36,
+   "type": "word"
+  },
+  {
+   "text": "American",
+   "start": 25.56,
+   "end": 25.76,
+   "type": "word"
+  },
+  {
+   "text": "alligator:",
+   "start": 25.84,
+   "end": 26.64,
+   "type": "word"
+  },
+  {
+   "text": "nine",
+   "start": 26.72,
+   "end": 26.88,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 26.96,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "sixty.",
+   "start": 27.36,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 28.04,
+   "end": 28.08,
+   "type": "word"
+  },
+  {
+   "text": "saltwater",
+   "start": 28.16,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "crocodile:",
+   "start": 28.64,
+   "end": 29.44,
+   "type": "word"
+  },
+  {
+   "text": "sixteen",
+   "start": 29.52,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 30.0,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "seventy.",
+   "start": 30.48,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 31.24,
+   "end": 31.28,
+   "type": "word"
+  },
+  {
+   "text": "strongest",
+   "start": 31.36,
+   "end": 31.84,
+   "type": "word"
+  },
+  {
+   "text": "bite",
+   "start": 31.92,
+   "end": 32.16,
+   "type": "word"
+  },
+  {
+   "text": "ever",
+   "start": 32.32,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "measured.",
+   "start": 32.64,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 33.32,
+   "end": 33.36,
+   "type": "word"
+  },
+  {
+   "text": "great",
+   "start": 33.44,
+   "end": 33.6,
+   "type": "word"
+  },
+  {
+   "text": "white",
+   "start": 33.68,
+   "end": 33.92,
+   "type": "word"
+  },
+  {
+   "text": "shark:",
+   "start": 33.96,
+   "end": 34.48,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 34.52,
+   "end": 34.56,
+   "type": "word"
+  },
+  {
+   "text": "estimated",
+   "start": 34.64,
+   "end": 35.2,
+   "type": "word"
+  },
+  {
+   "text": "eighteen",
+   "start": 35.36,
+   "end": 35.6,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 35.76,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "sixty.",
+   "start": 36.24,
+   "end": 36.96,
+   "type": "word"
+  },
+  {
+   "text": "T.",
+   "start": 37.04,
+   "end": 37.253,
+   "type": "word"
+  },
+  {
+   "text": "rex:",
+   "start": 37.387,
+   "end": 37.76,
+   "type": "word"
+  },
+  {
+   "text": "around",
+   "start": 37.92,
+   "end": 38.08,
+   "type": "word"
+  },
+  {
+   "text": "four",
+   "start": 38.16,
+   "end": 38.24,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 38.4,
+   "end": 38.8,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 38.88,
+   "end": 39.04,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 39.12,
+   "end": 39.36,
+   "type": "word"
+  },
+  {
+   "text": "eighty.",
+   "start": 39.52,
+   "end": 40.16,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 40.2,
+   "end": 40.24,
+   "type": "word"
+  },
+  {
+   "text": "megalodon?",
+   "start": 40.32,
+   "end": 41.2,
+   "type": "word"
+  },
+  {
+   "text": "Up",
+   "start": 41.28,
+   "end": 41.36,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 41.48,
+   "end": 41.6,
+   "type": "word"
+  },
+  {
+   "text": "eighteen",
+   "start": 41.68,
+   "end": 42.0,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 42.16,
+   "end": 42.64,
+   "type": "word"
+  },
+  {
+   "text": "five",
+   "start": 42.72,
+   "end": 42.88,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 42.96,
+   "end": 43.2,
+   "type": "word"
+  },
+  {
+   "text": "seventy",
+   "start": 43.44,
+   "end": 43.84,
+   "type": "word"
+  },
+  {
+   "text": "kilos.",
+   "start": 43.92,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 44.84,
+   "end": 44.96,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 45.04,
+   "end": 45.44,
+   "type": "word"
+  },
+  {
+   "text": "free",
+   "start": 45.64,
+   "end": 45.84,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 45.92,
+   "end": 46.0,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 46.12,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 46.64,
+   "end": 46.72,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 46.8,
+   "end": 46.96,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 47.04,
+   "end": 47.52,
+   "type": "word"
+  }
+ ]
+}
