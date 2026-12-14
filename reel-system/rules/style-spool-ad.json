@@ -1,0 +1,7 @@
+{
+  "extends": "style-product-ad.json",
+  "name": "spool-ad",
+  "description": "Unspool explainer ad with Spool presenting (forty-pages, 2026-12-14): the stage (remotion/lib/studio/spoolad.tsx) alternates bright white explainer scenes, the brand's forest green #0f1d18 with the real app on a phone, and dark real-3D desk beats; it draws its own kinetic captions (1-4 words, the key word in a lime box with forest ink), so the shared captions are off. Spool wears lime thread.",
+  "mascot": { "enabled": true, "width": 300, "left": 44, "bottom": 40, "thread": ["#7E9A17", "#EAFF96", "#D3F05A", "#8DAA22"], "glow": "rgba(211,240,90,0.28)" },
+  "captions": { "mode": "none" }
+}

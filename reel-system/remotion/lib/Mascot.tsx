@@ -289,15 +289,17 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
   const scale = box.w / VB_W;
   // enter/exit (hidden shots)
   const vis = hidden ? 0 : 1 - offAmt;
+  // thread colours: style mascot.thread (4 stops, dark -> light -> mid -> dark); default the series blue
+  const TH: string[] = m.thread ?? ["#1E4FB8", "#4B8DF8", "#3B82F6", "#1D4AAE"];
   // thread tail sway
   const sw = Math.sin(frame / 11) * 5, sw2 = Math.cos(frame / 13) * 4;
   return (
     <div style={{ position: "absolute", left: x, top: box.y + hop, width: box.w, height: box.h, opacity: vis,
       transform: `translateY(${bob + offAmt * 420}px)`, pointerEvents: "none" }}>
-      <svg width={box.w} height={box.h} viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ overflow: "visible", filter: "drop-shadow(0 0 16px rgba(59,130,246,0.30))" }}>
+      <svg width={box.w} height={box.h} viewBox={`0 0 ${VB_W} ${VB_H}`} style={{ overflow: "visible", filter: `drop-shadow(0 0 16px ${m.glow ?? "rgba(59,130,246,0.30)"})` }}>
         <defs>
           <linearGradient id="spool-thread" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#1E4FB8" /><stop offset="40%" stopColor="#4B8DF8" /><stop offset="70%" stopColor="#3B82F6" /><stop offset="100%" stopColor="#1D4AAE" />
+            <stop offset="0%" stopColor={TH[0]} /><stop offset="40%" stopColor={TH[1]} /><stop offset="70%" stopColor={TH[2]} /><stop offset="100%" stopColor={TH[3]} />
           </linearGradient>
           <radialGradient id="spool-shadow"><stop offset="0%" stopColor="#000" stopOpacity={0.55} /><stop offset="100%" stopColor="#000" stopOpacity={0} /></radialGradient>
         </defs>
@@ -308,7 +310,7 @@ export const Mascot: React.FC<{ style: any; track: MascotCue[]; words: any[]; hi
           <path d={`M 158 206 C ${188 + sw} 206, ${198 + sw2} 232, ${180 + sw} 244 C ${170 + sw2} 252, ${186 + sw} 262, ${204 + sw2} 254`}
             stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
           <path d={`M 158 206 C ${188 + sw} 206, ${198 + sw2} 232, ${180 + sw} 244 C ${170 + sw2} 252, ${186 + sw} 262, ${204 + sw2} 254`}
-            stroke="#4B8DF8" strokeWidth={4.5} fill="none" strokeLinecap="round" />
+            stroke={TH[1]} strokeWidth={4.5} fill="none" strokeLinecap="round" />
           {/* bottom flange */}
           <ellipse cx={100} cy={238} rx={82} ry={16} fill={WOOD_SIDE} stroke={INK} strokeWidth={3} />
           <rect x={18} y={226} width={164} height={12} fill={WOOD_SIDE} />

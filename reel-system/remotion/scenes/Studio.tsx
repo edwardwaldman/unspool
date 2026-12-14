@@ -14,6 +14,7 @@ import { XSecWorld, HandScene } from "../lib/studio/touchx";
 import { ServerJourney } from "../lib/studio/server";
 import { UsbJourney } from "../lib/studio/usb";
 import { LessonAd } from "../lib/studio/lesson";
+import { SpoolAd } from "../lib/studio/spoolad";
 import { Layer3D } from "../lib/3d/Layer3D";
 import { useCurrentFrame } from "remotion";
 
@@ -47,6 +48,8 @@ export const Studio: React.FC<SceneProps> = ({ shot, f, beats, style }) => {
   const q = params(shot, beats, f);
   // the product ad notes-to-lesson-in-minutes (lib/studio/lesson.tsx): its own full-frame stage on the reel clock, no top/bottom bands
   if (P.setup === "lesson") return <LessonAd T={abs / 30} />;
+  // the Spool explainer ad forty-pages (lib/studio/spoolad.tsx): its own stage on the reel clock, data from make-shots.py
+  if (P.setup === "spoolad") return <SpoolAd T={abs / 30} ad={P.ad} />;
   const t = f;
   // 3D setups: the in-shot camera (cam:x,y,z beats) is the focus point on the plane and the zoom; tilt rx and orbit rz
   // come from params (set:rx / set:rz beats) plus a slow continuous orbit (props.spin degrees per frame) and push-in.

@@ -69,6 +69,8 @@ export const Captions: React.FC<{ words: Word[]; style: any; icons?: Record<stri
   words, style, icons = {}, keys, hook, colours,
 }) => {
   const cs = style.captions;
+  // mode "none": the scene draws its own captions (the spool-ad stage, lib/studio/spoolad.tsx)
+  if (cs.mode === "none") return null;
   if (cs.mode === "quiet") return <QuietCaptions words={words} style={style} />;
   return <BuildCaptions words={words} style={style} icons={icons} keys={keys} hook={hook} colours={colours} />;
 };
