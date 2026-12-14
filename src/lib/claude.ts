@@ -976,6 +976,17 @@ export function placeQuizAnswer(s: ReelScript, random: () => number = Math.rando
 }
 
 /**
+ * Pipeline flag reel_length_reminder: said last, right before the writer starts. A short reel's writer still wrote 5
+ * beats and ~90 spoken words where 4 and 42 were asked (Dec 14 reel lab): the code keeps the first beats and trims the
+ * words, so the rest was output paid for (~4.5 ms a token) and thrown away, often the payoff beat.
+ */
+export function lengthReminder(index: number) {
+  const beats = index === 1 ? 4 : 3;
+  const words = index === 1 ? 42 : 40;
+  return `Length check before you write "beats": exactly ${beats} beats (the hook, then ${beats - 1}), ONE sentence each, at most ${words} spoken words across all of them; the last beat is the payoff. Anything past ${beats} beats or ${words} words is cut before anyone sees it, so never write it.`;
+}
+
+/**
  * Pipeline flag quiz_plausible_distractors: said last, right before the writer starts, because a writer without
  * thinking sometimes filled the quiz with a joke option despite the guide's quiz rules (1 of 3 live reels).
  */
@@ -1232,6 +1243,8 @@ export async function writeReelScript(input: {
    * doesn't teach them again.
    */
   reelOneLines?: string[];
+  /** Pipeline flag reel_length_reminder: a short reel's exact beat and word count said again, last (lengthReminder). */
+  lengthReminder?: boolean;
   /** Pipeline flag clean_trim: a short reel's lines and outro are only cut where a sentence or clause ends. */
   cleanTrim?: boolean;
   /** Requests, time and token usage, once the call is over. */
@@ -1278,7 +1291,7 @@ ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "T
   const rules = `${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${input.lengthReminder && !input.long && !input.edit ? `${lengthReminder(index)}\n` : ""}`;
   const closing = `${leanFields ? LEAN_FIELDS_NOTE : `Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}.`} ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
   const rulesFirst = input.rulesFirst ? rulesFirstBlocks(input.fileName, input.text, `${firstReelRules}\n\n${rules}`, input.rulesFirst === "1h" ? "1h" : undefined) : null;
   const prompt = rulesFirst

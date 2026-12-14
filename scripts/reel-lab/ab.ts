@@ -29,7 +29,7 @@ const openingPagesNotes = (fp: { text: string; pages: number; pageCount: number 
 if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set: the A/B runs the real writer");
 const DOCS = "scripts/reel-lab/docs";
 const args = process.argv.slice(2);
-const SWITCHES = ["compact_json", "one_shot", "reel_two", "rules_first", "first_words", "opening3"] as const;
+const SWITCHES = ["compact_json", "one_shot", "reel_two", "rules_first", "first_words", "opening3", "lean_fields", "length"] as const;
 const which = (args.find((a) => a.startsWith("--switch="))?.slice(9) ?? "compact_json") as (typeof SWITCHES)[number];
 if (!SWITCHES.includes(which)) throw new Error(`--switch is one of ${SWITCHES.join(", ")}`);
 const named = args.filter((a) => !a.startsWith("--"));
@@ -41,6 +41,24 @@ for (const file of files) {
   const name = path.basename(file).replace(/\.[^.]+$/, "");
   const out = path.join("scripts/reel-lab/out/ab", which, name);
   fs.mkdirSync(out, { recursive: true });
+  if (which === "lean_fields" || which === "length") {
+    // reel_one_lean_fields: reel 1 in one shot, as production writes it, with and without "index", "title" and "summary"
+    // asked for (summary then built from the spoken lines). Judge the summary caption and the reel as usual.
+    const runs = [{ variant: "off", opts: {} }, which === "length" ? { variant: "length", opts: { lengthReminder: true } } : { variant: "lean_fields", opts: { leanFields: true } }].sort(() => Math.random() - 0.5);
+    const keyL: Record<string, unknown> = {};
+    for (const [i, run] of runs.entries()) {
+      let rep: CallReport | null = null;
+      const t0 = Date.now();
+      const script = await writeReelScript({ fileName: path.basename(file), text, plan: { language: "", title: "", doc_type: "other", sensitive: false, reels: [] }, index: 1, quick: true, partial: true, ...production, compactJson: true, cleanTrim: true, ...run.opts, oneShot: { onHeader: () => undefined }, report: (r) => (rep = r) });
+      const label = i === 0 ? "X" : "Y";
+      fs.writeFileSync(path.join(out, `${label}.json`), JSON.stringify(script, null, 2));
+      const r = rep as CallReport | null;
+      keyL[label] = { variant: run.variant, ms: Date.now() - t0, output_tokens: r?.output_tokens };
+    }
+    fs.writeFileSync(path.join(out, "key.json"), JSON.stringify(keyL, null, 2));
+    console.log(`${name}: X.json, Y.json written (key.json says which is which)`);
+    continue;
+  }
   if (which === "opening3") {
     // opening3 (text_first_words and scan_first_pages together): reel 1 (one shot, as production writes it) from the whole text, from its
     // opening 1500 words, and from its first 3 "pages" (~450 words each, as a scan's opening pages); then the plan made

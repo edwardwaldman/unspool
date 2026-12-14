@@ -280,6 +280,12 @@ export type PipelineFlags = {
    * means the web pass, as before. Timing note on call_research_known: cap=<n>. Default off.
    */
   known_notes_cap?: boolean | number;
+  /**
+   * A short reel's writer is told its exact beat count and word limit once more, last (lengthReminder in claude.ts):
+   * it wrote ~5 beats and ~90 words where 4 and 42 were asked, and the extra was output paid for and then cut. Timing
+   * note on call_write: len=1. Default off.
+   */
+  reel_length_reminder?: boolean;
 };
 
 const FLAGS_TTL = 30_000;
