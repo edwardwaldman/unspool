@@ -1971,6 +1971,14 @@
     ],
     "done": {},
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+   },
+   {
+    "ad": "rage-prom-queen-part-4",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    }
   ],
   "no_repeats": {
@@ -41225,6 +41233,13 @@
    "kind": "schedule",
    "platform": "instagram",
    "decision": "added rage-science-fair-part-4 (The Science Fair · Part 4) to the library and the Instagram queue",
+   "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+  },
+  {
+   "at": "2026-12-14T00:20:49.791Z",
+   "kind": "schedule",
+   "platform": "instagram",
+   "decision": "added rage-prom-queen-part-4 (Prom Queen · Part 4) to the library and the Instagram queue",
    "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
   }
  ],
