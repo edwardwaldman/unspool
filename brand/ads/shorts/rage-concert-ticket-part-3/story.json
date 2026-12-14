@@ -1,0 +1,416 @@
+{
+ "id": "rage-concert-ticket-part-3",
+ "title": "The Concert Ticket · Part 3",
+ "hook": "part 3: I made her present it in Spanish in front of the class... then THIS 😡",
+ "tags": [
+  "friendship",
+  "school",
+  "spanish",
+  "storytime"
+ ],
+ "tags_why": "the series' concert ticket, your best friend Lexi, Bree, Señora Ruiz and the Spanish project",
+ "narrator": "Teke",
+ "char_voice": "Jessica",
+ "tempo": 1.15,
+ "set": "classroom",
+ "subject": "spanish",
+ "snapper": "me",
+ "key": [
+  "Spanish",
+  "perfectly",
+  "Bree",
+  "detention",
+  "ninety-nine",
+  "fifty-two",
+  "hundred",
+  "seat"
+ ],
+ "boards": {
+  "classroom": [
+   "ESPAÑOL 3",
+   "PROYECTO FINAL"
+  ]
+ },
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "d",
+   "hair": "#6a3a1a",
+   "style": "curly",
+   "shirt": "#3a68c8",
+   "outfit": "hoodie",
+   "tagcol": "#3a68c8"
+  },
+  "lexi": {
+   "name": "Lexi",
+   "skin": "b",
+   "hair": "#2a1a12",
+   "style": "ponytail",
+   "shirt": "#e84a7a",
+   "tagcol": "#e84a7a"
+  },
+  "bree": {
+   "name": "Bree",
+   "skin": "a",
+   "hair": "#b0442a",
+   "style": "long",
+   "shirt": "#8e5bd6",
+   "tagcol": "#8e5bd6"
+  },
+  "senora": {
+   "name": "Señora Ruiz",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "bun",
+   "shirt": "#16a085",
+   "glasses": true,
+   "tagcol": "#16a085"
+  }
+ },
+ "prev": {
+  "title": "THE CONCERT TICKET · PART 2",
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Show Señora Ruiz your notes",
+  "b": "Make Lexi present it in Spanish",
+  "pick": "b"
+ },
+ "opener_line": "You guys chose: make Lexi present it in Spanish.",
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: make Lexi present it in Spanish."
+  },
+  {
+   "who": "n",
+   "gap": 0.12,
+   "text": "So you tell Señora Ruiz: let Lexi present her half. In front of the class.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "lexi",
+      "bree"
+     ],
+     "face": {
+      "lexi": "smug",
+      "bree": "smug"
+     },
+     "crowd": "neutral",
+     "names": {
+      "lexi": "LEXI",
+      "bree": "BREE"
+     }
+    },
+    {
+     "w": 5,
+     "type": "two",
+     "who": [
+      "me",
+      "senora"
+     ],
+     "face": {
+      "me": "determined",
+      "senora": "neutral"
+     },
+     "pose": {
+      "me": "point"
+     },
+     "crowd": "stare",
+     "names": {
+      "senora": "SEÑORA RUIZ"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Lexi walks up. And reads it perfectly. Every word.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "low",
+     "who": [
+      "lexi"
+     ],
+     "face": {
+      "lexi": "smug"
+     },
+     "pose": {
+      "lexi": "present"
+     },
+     "crowd": "stare"
+    },
+    {
+     "w": 5,
+     "type": "cu",
+     "who": [
+      "me"
+     ],
+     "face": {
+      "me": "shock"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Because Bree is texting her the lines. Under the desk.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "bree"
+     ],
+     "screen": {
+      "kind": "chat",
+      "title": "Lexi 💕",
+      "sub": "typing...",
+      "msgs": [
+       [
+        "Bree",
+        "slide 3: El proyecto trata de..."
+       ],
+       [
+        "Bree",
+        "slide 4: La conclusión es..."
+       ],
+       [
+        "Lexi",
+        "ty 😘"
+       ]
+      ],
+      "colors": {
+       "Bree": "#8e5bd6",
+       "Lexi": "#e84a7a"
+      }
+     },
+     "face": {
+      "bree": "smug"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "lexi",
+   "gap": 0.12,
+   "text": "See? Half of it is mine.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "lexi"
+     ],
+     "face": {
+      "lexi": "grin"
+     },
+     "pose": {
+      "lexi": "shrug"
+     },
+     "crowd": "laugh"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.12,
+   "text": "Señora Ruiz claps. And gives you detention, for wasting class time.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "senora",
+      "lexi"
+     ],
+     "face": {
+      "senora": "happy",
+      "lexi": "grin"
+     },
+     "pose": {
+      "senora": "clap"
+     },
+     "crowd": "clap",
+     "red": true
+    },
+    {
+     "w": 5,
+     "type": "two",
+     "who": [
+      "senora",
+      "me"
+     ],
+     "face": {
+      "senora": "angry",
+      "me": "cry"
+     },
+     "pose": {
+      "senora": "point"
+     },
+     "prop": {
+      "senora": "paper:DETENTION"
+     },
+     "crowd": "laugh",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then she announces the oral final. No notes. No phones.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "board",
+     "who": [],
+     "board": [
+      "EXAMEN ORAL",
+      "NO NOTES · NO PHONES"
+     ],
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "snap": true,
+   "text": "So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "gap": 0.16,
+   "text": "Monday: you get a ninety-nine. Lexi gets a fifty-two.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "board",
+     "who": [],
+     "board": [
+      "EXAMEN ORAL",
+      "YOU 99 · LEXI 52"
+     ],
+     "crowd": "none",
+     "hit": true
+    },
+    {
+     "w": 6,
+     "type": "cu",
+     "who": [
+      "lexi"
+     ],
+     "face": {
+      "lexi": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "But Lexi brings a doctor's note. Retakes it at home. And gets a hundred.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "senora",
+      "lexi"
+     ],
+     "face": {
+      "lexi": "smug",
+      "senora": "happy"
+     },
+     "pose": {
+      "lexi": "holdup"
+     },
+     "prop": {
+      "lexi": "paper:100"
+     },
+     "crowd": "clap",
+     "red": true,
+     "hit": true
+    },
+    {
+     "w": 10,
+     "type": "cu",
+     "who": [
+      "me"
+     ],
+     "face": {
+      "me": "angry"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then Lexi texts you from the concert. With Bree. In your seat.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "me"
+     ],
+     "screen": {
+      "kind": "text",
+      "time": "9:26",
+      "app": "MESSAGES",
+      "from": "Lexi",
+      "msg": "📷 great seat btw 🎤😘"
+     },
+     "face": {
+      "me": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Do you show Señora Bree's texts... or make Lexi retake it in front of you?",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "me"
+     ],
+     "face": {
+      "me": "determined"
+     },
+     "crowd": "none"
+    }
+   ]
+  }
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Show Señora Bree's texts",
+  "b": "Make Lexi retake it in front of you"
+ }
+}

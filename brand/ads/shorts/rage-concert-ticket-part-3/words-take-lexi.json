@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "lexi",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 24,
+ "made_at": "2026-12-14T00:49:52+00:00",
+ "text": "See? Half of it is mine.",
+ "words": [
+  {
+   "text": "See?",
+   "start": 0.0,
+   "end": 0.56
+  },
+  {
+   "text": "Half",
+   "start": 0.72,
+   "end": 0.96
+  },
+  {
+   "text": "of",
+   "start": 1.0,
+   "end": 1.04
+  },
+  {
+   "text": "it",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "text": "is",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "mine.",
+   "start": 1.36,
+   "end": 2.0
+  }
+ ]
+}
