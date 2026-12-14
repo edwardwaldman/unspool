@@ -1,0 +1,682 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 769,
+ "made_at": "2026-12-14T00:05:45+00:00",
+ "text": "You guys chose: crash state with your photos.\n\nSo you walk into the state finals, phone up.\n\nThree photos of your notes, dated weeks before Tyler's.\n\nBut Maya steps up first. With her own photos.\n\nYour notes. Your handwriting. With earlier dates.\n\nThe judge disqualifies you, for false claims. And the whole hall boos.\n\nThen the judge allows one challenge: a live chemistry quiz, you against Tyler.\n\nSo every night, you take a picture of your notes, and Unspool turns them into reels and quizzes.\n\nSaturday, you answer all ten. Tyler gets four.\n\nBut the judges give Tyler the state medal anyway: \"The project counts, not the quiz.\"\n\nThen Tyler texts you: \"state champ says hi lol.\"\n\nDo you show the whole school the quiz video... or make Maya admit she faked the dates?",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "crash",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "state",
+   "start": 1.76,
+   "end": 2.0
+  },
+  {
+   "text": "with",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "your",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "text": "photos.",
+   "start": 2.4,
+   "end": 2.96
+  },
+  {
+   "text": "So",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "text": "you",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "walk",
+   "start": 3.8,
+   "end": 3.92
+  },
+  {
+   "text": "into",
+   "start": 4.0,
+   "end": 4.16
+  },
+  {
+   "text": "the",
+   "start": 4.2,
+   "end": 4.24
+  },
+  {
+   "text": "state",
+   "start": 4.32,
+   "end": 4.56
+  },
+  {
+   "text": "finals,",
+   "start": 4.64,
+   "end": 5.36
+  },
+  {
+   "text": "phone",
+   "start": 5.48,
+   "end": 5.6
+  },
+  {
+   "text": "up.",
+   "start": 5.68,
+   "end": 5.92
+  },
+  {
+   "text": "Three",
+   "start": 6.32,
+   "end": 6.48
+  },
+  {
+   "text": "photos",
+   "start": 6.56,
+   "end": 6.88
+  },
+  {
+   "text": "of",
+   "start": 6.92,
+   "end": 6.96
+  },
+  {
+   "text": "your",
+   "start": 7.04,
+   "end": 7.12
+  },
+  {
+   "text": "notes,",
+   "start": 7.2,
+   "end": 7.76
+  },
+  {
+   "text": "dated",
+   "start": 7.92,
+   "end": 8.08
+  },
+  {
+   "text": "weeks",
+   "start": 8.16,
+   "end": 8.48
+  },
+  {
+   "text": "before",
+   "start": 8.56,
+   "end": 8.8
+  },
+  {
+   "text": "Tyler's.",
+   "start": 8.88,
+   "end": 9.6
+  },
+  {
+   "text": "But",
+   "start": 9.76,
+   "end": 9.84
+  },
+  {
+   "text": "Maya",
+   "start": 9.92,
+   "end": 10.24
+  },
+  {
+   "text": "steps",
+   "start": 10.32,
+   "end": 10.56
+  },
+  {
+   "text": "up",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "text": "first.",
+   "start": 10.8,
+   "end": 11.28
+  },
+  {
+   "text": "With",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "her",
+   "start": 11.72,
+   "end": 11.84
+  },
+  {
+   "text": "own",
+   "start": 11.92,
+   "end": 12.08
+  },
+  {
+   "text": "photos.",
+   "start": 12.16,
+   "end": 12.72
+  },
+  {
+   "text": "Your",
+   "start": 13.04,
+   "end": 13.2
+  },
+  {
+   "text": "notes.",
+   "start": 13.28,
+   "end": 13.84
+  },
+  {
+   "text": "Your",
+   "start": 14.0,
+   "end": 14.16
+  },
+  {
+   "text": "handwriting.",
+   "start": 14.24,
+   "end": 15.0
+  },
+  {
+   "text": "With",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "earlier",
+   "start": 15.36,
+   "end": 15.68
+  },
+  {
+   "text": "dates.",
+   "start": 15.76,
+   "end": 16.24
+  },
+  {
+   "text": "The",
+   "start": 16.56,
+   "end": 16.64
+  },
+  {
+   "text": "judge",
+   "start": 16.72,
+   "end": 16.96
+  },
+  {
+   "text": "disqualifies",
+   "start": 17.04,
+   "end": 17.84
+  },
+  {
+   "text": "you,",
+   "start": 17.92,
+   "end": 18.16
+  },
+  {
+   "text": "for",
+   "start": 18.24,
+   "end": 18.32
+  },
+  {
+   "text": "false",
+   "start": 18.4,
+   "end": 18.64
+  },
+  {
+   "text": "claims.",
+   "start": 18.72,
+   "end": 19.28
+  },
+  {
+   "text": "And",
+   "start": 19.44,
+   "end": 19.52
+  },
+  {
+   "text": "the",
+   "start": 19.56,
+   "end": 19.6
+  },
+  {
+   "text": "whole",
+   "start": 19.76,
+   "end": 20.0
+  },
+  {
+   "text": "hall",
+   "start": 20.08,
+   "end": 20.4
+  },
+  {
+   "text": "boos.",
+   "start": 20.64,
+   "end": 21.28
+  },
+  {
+   "text": "Then",
+   "start": 21.6,
+   "end": 21.76
+  },
+  {
+   "text": "the",
+   "start": 21.8,
+   "end": 21.84
+  },
+  {
+   "text": "judge",
+   "start": 21.92,
+   "end": 22.16
+  },
+  {
+   "text": "allows",
+   "start": 22.24,
+   "end": 22.56
+  },
+  {
+   "text": "one",
+   "start": 22.72,
+   "end": 22.88
+  },
+  {
+   "text": "challenge:",
+   "start": 22.96,
+   "end": 23.68
+  },
+  {
+   "text": "a",
+   "start": 23.76,
+   "end": 23.84
+  },
+  {
+   "text": "live",
+   "start": 23.92,
+   "end": 24.16
+  },
+  {
+   "text": "chemistry",
+   "start": 24.24,
+   "end": 24.64
+  },
+  {
+   "text": "quiz,",
+   "start": 24.72,
+   "end": 25.36
+  },
+  {
+   "text": "you",
+   "start": 25.44,
+   "end": 25.68
+  },
+  {
+   "text": "against",
+   "start": 25.84,
+   "end": 26.16
+  },
+  {
+   "text": "Tyler.",
+   "start": 26.24,
+   "end": 26.96
+  },
+  {
+   "text": "So",
+   "start": 27.04,
+   "end": 27.12
+  },
+  {
+   "text": "every",
+   "start": 27.2,
+   "end": 27.36
+  },
+  {
+   "text": "night,",
+   "start": 27.44,
+   "end": 27.76
+  },
+  {
+   "text": "you",
+   "start": 27.84,
+   "end": 27.92
+  },
+  {
+   "text": "take",
+   "start": 28.0,
+   "end": 28.08
+  },
+  {
+   "text": "a",
+   "start": 28.12,
+   "end": 28.16
+  },
+  {
+   "text": "picture",
+   "start": 28.24,
+   "end": 28.48
+  },
+  {
+   "text": "of",
+   "start": 28.56,
+   "end": 28.64
+  },
+  {
+   "text": "your",
+   "start": 28.72,
+   "end": 28.8
+  },
+  {
+   "text": "notes,",
+   "start": 29.0,
+   "end": 29.28
+  },
+  {
+   "text": "and",
+   "start": 29.36,
+   "end": 29.44
+  },
+  {
+   "text": "Unspool",
+   "start": 29.56,
+   "end": 30.0
+  },
+  {
+   "text": "turns",
+   "start": 30.08,
+   "end": 30.24
+  },
+  {
+   "text": "them",
+   "start": 30.32,
+   "end": 30.4
+  },
+  {
+   "text": "into",
+   "start": 30.52,
+   "end": 30.64
+  },
+  {
+   "text": "reels",
+   "start": 30.72,
+   "end": 31.12
+  },
+  {
+   "text": "and",
+   "start": 31.16,
+   "end": 31.2
+  },
+  {
+   "text": "quizzes.",
+   "start": 31.36,
+   "end": 32.08
+  },
+  {
+   "text": "Saturday,",
+   "start": 32.16,
+   "end": 32.8
+  },
+  {
+   "text": "you",
+   "start": 32.88,
+   "end": 32.96
+  },
+  {
+   "text": "answer",
+   "start": 33.12,
+   "end": 33.28
+  },
+  {
+   "text": "all",
+   "start": 33.36,
+   "end": 33.52
+  },
+  {
+   "text": "ten.",
+   "start": 33.6,
+   "end": 34.16
+  },
+  {
+   "text": "Tyler",
+   "start": 34.36,
+   "end": 34.56
+  },
+  {
+   "text": "gets",
+   "start": 34.64,
+   "end": 34.8
+  },
+  {
+   "text": "four.",
+   "start": 34.88,
+   "end": 35.52
+  },
+  {
+   "text": "But",
+   "start": 35.56,
+   "end": 35.6
+  },
+  {
+   "text": "the",
+   "start": 35.68,
+   "end": 35.72
+  },
+  {
+   "text": "judges",
+   "start": 35.76,
+   "end": 36.16
+  },
+  {
+   "text": "give",
+   "start": 36.24,
+   "end": 36.32
+  },
+  {
+   "text": "Tyler",
+   "start": 36.4,
+   "end": 36.64
+  },
+  {
+   "text": "the",
+   "start": 36.72,
+   "end": 36.8
+  },
+  {
+   "text": "state",
+   "start": 36.92,
+   "end": 37.04
+  },
+  {
+   "text": "medal",
+   "start": 37.12,
+   "end": 37.36
+  },
+  {
+   "text": "anyway:",
+   "start": 37.48,
+   "end": 38.08
+  },
+  {
+   "text": "\"The",
+   "start": 38.16,
+   "end": 38.24
+  },
+  {
+   "text": "project",
+   "start": 38.44,
+   "end": 38.64
+  },
+  {
+   "text": "counts,",
+   "start": 38.72,
+   "end": 39.28
+  },
+  {
+   "text": "not",
+   "start": 39.36,
+   "end": 39.44
+  },
+  {
+   "text": "the",
+   "start": 39.48,
+   "end": 39.52
+  },
+  {
+   "text": "quiz.\"",
+   "start": 39.6,
+   "end": 40.4
+  },
+  {
+   "text": "Then",
+   "start": 40.48,
+   "end": 40.56
+  },
+  {
+   "text": "Tyler",
+   "start": 40.64,
+   "end": 40.96
+  },
+  {
+   "text": "texts",
+   "start": 41.12,
+   "end": 41.28
+  },
+  {
+   "text": "you:",
+   "start": 41.36,
+   "end": 41.76
+  },
+  {
+   "text": "\"state",
+   "start": 41.8,
+   "end": 42.08
+  },
+  {
+   "text": "champ",
+   "start": 42.16,
+   "end": 42.4
+  },
+  {
+   "text": "says",
+   "start": 42.52,
+   "end": 42.64
+  },
+  {
+   "text": "hi",
+   "start": 42.72,
+   "end": 42.96
+  },
+  {
+   "text": "lol.\"",
+   "start": 43.2,
+   "end": 44.16
+  },
+  {
+   "text": "Do",
+   "start": 44.2,
+   "end": 44.24
+  },
+  {
+   "text": "you",
+   "start": 44.32,
+   "end": 44.4
+  },
+  {
+   "text": "show",
+   "start": 44.48,
+   "end": 44.64
+  },
+  {
+   "text": "the",
+   "start": 44.72,
+   "end": 44.8
+  },
+  {
+   "text": "whole",
+   "start": 44.88,
+   "end": 45.04
+  },
+  {
+   "text": "school",
+   "start": 45.12,
+   "end": 45.44
+  },
+  {
+   "text": "the",
+   "start": 45.52,
+   "end": 45.6
+  },
+  {
+   "text": "quiz",
+   "start": 45.68,
+   "end": 45.84
+  },
+  {
+   "text": "video...",
+   "start": 45.92,
+   "end": 46.64
+  },
+  {
+   "text": "or",
+   "start": 46.72,
+   "end": 46.8
+  },
+  {
+   "text": "make",
+   "start": 46.88,
+   "end": 47.04
+  },
+  {
+   "text": "Maya",
+   "start": 47.12,
+   "end": 47.36
+  },
+  {
+   "text": "admit",
+   "start": 47.48,
+   "end": 47.84
+  },
+  {
+   "text": "she",
+   "start": 47.92,
+   "end": 48.08
+  },
+  {
+   "text": "faked",
+   "start": 48.12,
+   "end": 48.32
+  },
+  {
+   "text": "the",
+   "start": 48.4,
+   "end": 48.48
+  },
+  {
+   "text": "dates?",
+   "start": 48.72,
+   "end": 49.28
+  }
+ ]
+}
