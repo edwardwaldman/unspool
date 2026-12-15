@@ -918,7 +918,7 @@ async function cmdPlan(log, bank, allAds, ranking, opts = {}) {
     if (opts.refill) cap = already.length + (opts.refill[platform] || 0);
     if (firstDayBack(pc, date)) cap = Math.min(cap, pc.paused.first_day_posts);
     // the spam guard is on (posts stopped being seen): nothing over safe_per_day, not even breakouts; only an owner --over-max
-    if (guardOn(pc) && !args["over-max"]) cap = Math.min(cap, pc.safe_per_day || pc.per_day);
+    if (guardOn(pc) && !args["over-max"]) cap = Math.min(cap, guardDayCap(pc, date));
     // `--max N`: plan at most N posts on this run (the rest of the day's slots stay open for parts still being made); never more than the cap
     const need0 = breakoutsOnly ? Math.min(1, cap - already.length) : cap - already.length;
     const need = args.max != null ? Math.max(0, Math.min(need0, Number(args.max) || 0)) : need0;
@@ -2232,6 +2232,14 @@ ${blocks}
 // While a platform's spam guard is on, no day keeps more than safe_per_day posts there: scheduled posts past it are
 // cancelled, latest first (never one due in the next 15 minutes). A queued ad that was in one of them goes back in the
 // queue for that platform (it waits there until the guard ends). Returns what it cancelled.
+// guard_owner_allow {date: n, why}: the owner's own yes to more posts on a day while the spam guard is on (only ever set
+// from the owner's words, never by the agent alone). The guard then holds the platform at n that day instead of safe_per_day.
+function guardDayCap(pc, day) {
+  const safe = pc.safe_per_day || pc.per_day;
+  const allow = Number(pc.guard_owner_allow?.[day]) || 0;
+  return Math.max(safe, allow);
+}
+
 async function enforceGuard(log, decisions = []) {
   const out = [];
   const today = tzParts(new Date()).date;
@@ -2252,19 +2260,19 @@ async function enforceGuard(log, decisions = []) {
     const days = [...new Set(log.posts.filter((p) => p.platform === pl && p.plan_date >= today && p.status === "scheduled").map((p) => p.plan_date))];
     for (const day of days) {
       const live = log.posts.filter((p) => p.platform === pl && p.plan_date === day && !DEAD.has(p.status));
-      const over = live.length - pc.safe_per_day;
+      const over = live.length - guardDayCap(pc, day);
       if (over <= 0) continue;
       const cut = live.filter((p) => p.status === "scheduled" && new Date(p.scheduled_for).getTime() > Date.now() + 15 * 60000)
         .sort((a, b) => b.scheduled_for.localeCompare(a.scheduled_for)).slice(0, over);
       for (const p of cut) {
         const id = p.ayrshare_id;
-        const err = await cancelPost(p, `spam guard on until ${pc.spam_guard_until}: ${pl} held at ${pc.safe_per_day} a day`);
+        const err = await cancelPost(p, `spam guard on until ${pc.spam_guard_until}: ${pl} held at ${guardDayCap(pc, day)} a day`);
         if (err) { out.push({ platform: pl, video: p.variant_id || p.video, at: p.scheduled_for, error: err }); continue; }
         for (const q of log.config.queued_ads || []) if ((q.done || {})[pl] === id) delete q.done[pl];
         out.push({ platform: pl, video: p.variant_id || p.video, at: p.scheduled_for, cancelled: true });
       }
       const done = out.filter((x) => x.platform === pl && x.cancelled && cut.some((p) => p.scheduled_for === x.at));
-      if (done.length) decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `spam guard: cancelled ${done.length} scheduled ${pl} post(s) on ${day} to stay at ${pc.safe_per_day} that day (${done.map((x) => x.video).join(", ")})`, why: `the guard is on until ${pc.spam_guard_until}; queued ads among them wait in the queue`, needs_owner: true });
+      if (done.length) decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `spam guard: cancelled ${done.length} scheduled ${pl} post(s) on ${day} to stay at ${guardDayCap(pc, day)} that day (${done.map((x) => x.video).join(", ")})`, why: `the guard is on until ${pc.spam_guard_until}; queued ads among them wait in the queue`, needs_owner: true });
     }
   }
   return out;

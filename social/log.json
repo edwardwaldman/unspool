@@ -352,6 +352,11 @@
      ],
      "since": "2026-12-14",
      "why": "owner 2026-12-14 ~1:45 pm ET: \"Keep posting timing stuff on yt\". Every YouTube slot is a timing challenge (owner queue first, then the best-scoring one not yet on YouTube); a proven story fills a slot only when no timing ad is left."
+    },
+    "guard_owner_allow": {
+     "2026-12-15": 6,
+     "2026-12-16": 6,
+     "why": "Owner said 'Yes extra timing ads' on 2026-12-15: 6 YouTube posts a day (3 extra timing ads) while the spam guard is on, until it lifts 2026-12-16 12:38 pm ET."
     }
    },
    "facebook": {
@@ -45916,6 +45921,243 @@
    "created_at": "2026-12-15T13:46:08.088Z",
    "deleted_at": "2026-12-15T15:38:36.277Z",
    "deleted_why": "spam guard on until 2026-12-16T17:38:02.190Z: youtube held at 3 a day"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "14:06",
+   "scheduled_for": "2026-12-15T19:06:00Z",
+   "video": "sneeze",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d4845c4a97149bbe30d47667f2ff3538eab87df7/brand/social/unspool-ad-sneeze.mp4",
+   "caption": "pause it right before he sneezes 🤧 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before He Sneezes! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:06"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "7Zbtpe9NytStj9y4neag",
+   "created_at": "2026-12-15T15:40:57.976Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "12:49",
+   "scheduled_for": "2026-12-15T17:49:00Z",
+   "video": "bell-ring",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/736965724a98ee922ffb723eb6d46c0d127c5e3e/brand/social/unspool-ad-bell-ring.mp4",
+   "caption": "pause it right as the clock hits three 🔔 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Right As It Hits 3:00! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:49"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-15T15:40:58.772Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "11:33",
+   "scheduled_for": "2026-12-15T16:33:00Z",
+   "video": "juice-squirt",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f7b7e0a20cb0b3ff830625537c977d931c9fda6e/brand/social/unspool-ad-juice-squirt.mp4",
+   "caption": "pause it right before the juice box squirts 🧃 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Squirts! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "11:33"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-15T15:40:59.213Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "17:47",
+   "scheduled_for": "2026-12-15T22:47:00Z",
+   "video": "bell-ring",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/736965724a98ee922ffb723eb6d46c0d127c5e3e/brand/social/unspool-ad-bell-ring.mp4",
+   "caption": "pause it right as the clock hits three 🔔 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Right As It Hits 3:00! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:47"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "WRlq8EP5PVUgFA0H2sHh",
+   "created_at": "2026-12-15T15:41:00.150Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "11:33",
+   "scheduled_for": "2026-12-15T16:33:00Z",
+   "video": "juice-squirt",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f7b7e0a20cb0b3ff830625537c977d931c9fda6e/brand/social/unspool-ad-juice-squirt.mp4",
+   "caption": "pause it right before the juice box squirts 🧃 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Squirts! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "11:33"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "error",
+   "ayrshare_id": null,
+   "error": "This idempotency key was already used with a different request payload. An idempotency key must be reused only with an identical request. Use a new idempotency key for a different post.",
+   "created_at": "2026-12-15T15:41:00.446Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "21:56",
+   "scheduled_for": "2026-12-16T02:56:00Z",
+   "video": "juice-squirt",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f7b7e0a20cb0b3ff830625537c977d931c9fda6e/brand/social/unspool-ad-juice-squirt.mp4",
+   "caption": "pause it right before the juice box squirts 🧃 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Squirts! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:56"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "bTBzXma63i8MC2NtSkcT",
+   "created_at": "2026-12-15T15:41:01.440Z"
   }
  ],
  "comments": {
@@ -46688,22 +46930,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-13T07:05:28.424Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-13T07:05:29.285Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-13T07:05:31.256Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-13T07:05:32.235Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-13T07:05:33.152Z",
    "command": "plan"
@@ -47486,6 +47712,22 @@
   },
   {
    "at": "2026-12-15T15:38:28.125Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-15T15:40:53.650Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T15:40:59.343Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T15:41:00.574Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T15:41:15.303Z",
    "command": "collect"
   }
  ],
