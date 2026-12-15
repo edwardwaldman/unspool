@@ -39,7 +39,7 @@ for e in PL["events"]:
     for k in range(4): add(sfx, e["release"] + d * (0.35 + 0.65 * (k / 4) ** 0.7), glide(420, 300, 0.05, 1) * np.exp(-np.arange(int(SR * 0.05)) / SR * 50), 0.03)   # the can creaks
     if e["win"]: continue
     add(sfx, e["t"], hp(noise(0.012, 300), 2), 0.4); add(sfx, e["t"], tone(note(88), 0.05, 80, (1, .5)), 0.12)                # the tab cracks
-    n = int(SR * 0.7); tt = np.arange(n) / SR; add(sfx, e["t"] + 0.01, hp(hp(rng.standard_normal(n), 2), 2) * np.minimum(1, tt / 0.01) * np.exp(-tt * 4.5), 0.3)   # psssht
+    n = int(SR * 0.7); tt = np.arange(n) / SR; add(sfx, e["t"] + 0.01, hp(hp(rng.standard_normal(n), 2), 2) * np.minimum(1, tt / 0.01) * np.exp(-tt * 9), 0.2)   # psssht
     n = int(SR * 0.6); add(sfx, e["t"] + 0.08, 6 * hp(rng.standard_normal(n) * (rng.random(n) < 0.003), 2) * np.exp(-np.arange(n) / SR * 4), 0.06)       # fizz pops
     add(sfx, e["t"] + 0.22, lp(noise(0.1, 30), 5), 0.14)                                                                      # it lands on the notes
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
@@ -49,7 +49,7 @@ gate = np.clip(np.minimum(T - U0, U1 - T) / 0.03, 0, 1); sfx *= 1 - gate; bed *=
 vw, vsr = sf.read(f"{D}/vo.wav"); vw = vw if vw.ndim == 1 else vw.mean(1); assert vsr == SR
 v = np.zeros(N); v[:min(N, len(vw))] = vw[:N]
 env = lp(np.abs(v), 2205); duck = 1 - 0.5 * np.clip(env / (env.max() * 0.3), 0, 1)
-m = np.tanh(bed * 1.3) / np.tanh(1.3) * duck * 0.55 + sfx * (0.6 + 0.4 * duck) + v
+m = np.tanh(bed * 1.3) / np.tanh(1.3) * duck * 0.55 + sfx * (0.3 + 0.7 * duck) + v
 m /= np.abs(m).max() / 0.9
 sf.write(f"{D}/pre.wav", m.astype(np.float32), SR)
 def lufs(path):
