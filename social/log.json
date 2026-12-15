@@ -39926,8 +39926,63 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T19:37:47.743Z",
+     "age_h": 48.1,
+     "metrics": {
+      "views": 249,
+      "watch": 12.213836734693878,
+      "avg_watch_s": 12.213836734693878,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "reach": 214
+     },
+     "score": 0.786,
+     "ratios": {
+      "views": 0.85,
+      "watch": 0.82,
+      "likes": 1.2,
+      "comments": 0.88,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 249,
+    "watch": 12.213836734693878,
+    "avg_watch_s": 12.213836734693878,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "reach": 214
+   },
+   "stats_age_hours": 48.1,
+   "not_measured": [
+    "saves",
+    "follows"
+   ],
+   "score": 0.786,
+   "score_ratios": {
+    "views": 0.85,
+    "watch": 0.82,
+    "likes": 1.2,
+    "comments": 0.88,
+    "shares": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 292.13,
+     "watch": 14.84,
+     "likes": 0.83,
+     "comments": 1.13,
+     "shares": 0.03
+    }
+   },
+   "scored_at": "2026-12-15T19:37:47.743Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -45737,7 +45792,27 @@
    "url": "https://youtu.be/sqCfZJMzhR8",
    "link_tries": 1,
    "link_tagged_at": "2026-12-15T13:38:31.918Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-15T19:37:48.500Z",
+     "age_h": 7.2,
+     "metrics": {
+      "views": 1348,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.238,
+     "ratios": {
+      "views": 1.55,
+      "comments": 0.3
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -46257,7 +46332,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d4845c4a97149bbe30d47667f2ff3538eab87df7/brand/social/unspool-ad-sneeze.mp4",
-   "caption": "pause it right before he sneezes 🤧 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right before he sneezes 🤧 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-7zbtpe9n\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause Before He Sneezes! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -46281,11 +46356,17 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-7zbtpe9n",
+   "link": "https://unspool.cc/go?utm_source=youtube-7zbtpe9n",
+   "status": "posted",
    "ayrshare_id": "7Zbtpe9NytStj9y4neag",
-   "created_at": "2026-12-15T15:40:57.976Z"
+   "created_at": "2026-12-15T15:40:57.976Z",
+   "posted_at": "2026-12-15T19:06:00Z",
+   "social_id": "P2XDWJyM3WQ",
+   "url": "https://youtu.be/P2XDWJyM3WQ",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-15T19:37:47.164Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -47257,14 +47338,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T07:05:40.770Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-13T07:05:41.636Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-13T07:05:42.555Z",
    "command": "plan"
   },
@@ -48055,6 +48128,14 @@
   {
    "at": "2026-12-15T18:11:06.154Z",
    "command": "rank"
+  },
+  {
+   "at": "2026-12-15T19:37:45.125Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-15T19:37:47.309Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
