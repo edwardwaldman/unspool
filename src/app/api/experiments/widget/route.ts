@@ -21,6 +21,7 @@ function publicReason(r: ExperimentResult): string {
     case "paused":
       return "Paused: everyone sees the original.";
     case "winner":
+      if (r.forced && r.forcedUntil) return `Everyone sees ${r.forced === "test" ? "the new version" : "the original"} for now, then it switches back on its own.`;
       return r.forced ? `You picked ${arm ?? "a winner"}; everyone sees it now.` : `${arm ? `${arm[0].toUpperCase()}${arm.slice(1)}` : "One version"} does clearly better, and it's unlikely to be chance.`;
     case "leading":
       return `${arm ? `${arm[0].toUpperCase()}${arm.slice(1)} is ahead so far` : "One version is ahead so far"}, but there isn't enough data yet.`;

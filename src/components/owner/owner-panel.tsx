@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { TerminalView } from "./terminal-view";
 import { ExperimentsTile } from "./experiments-dashboard";
+import { PurchasesCard } from "./purchases";
 import { pct as speedPct, sec, useSpeed, type SpeedRange } from "./speed-data";
 import type { PaywallHit } from "@/lib/visits";
 import { useRouter } from "next/navigation";
@@ -487,6 +488,8 @@ export function OwnerPanel() {
       {data.funnel && <PaywallFunnel data={data.funnel} />}
 
       <PremiumCard data={data} />
+
+      <PurchasesCard />
 
       <ExperimentsTile />
 

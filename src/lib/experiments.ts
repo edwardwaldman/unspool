@@ -35,14 +35,17 @@ export function excludedFromResults(email: string | null | undefined) {
   return isOwnerEmail(email) || isOwnerTestEmail(email) || ownerHash(email) === OWNER_HASH;
 }
 
-export type ExperimentRow = { key: string; name: string; variants: string[]; enabled: boolean; forced_variant: string | null; started_at: string | null; note: string | null; updated_at: string };
+/** forced_until: a forced arm (or the whole test) ends on its own at this moment, back to the site as before. */
+export type ExperimentRow = { key: string; name: string; variants: string[]; enabled: boolean; forced_variant: string | null; forced_until: string | null; started_at: string | null; note: string | null; updated_at: string };
+/** Past its forced_until: off for everyone, as if the owner had switched it off. */
+export const expired = (r: Pick<ExperimentRow, "forced_until"> | undefined, now = Date.now()) => Boolean(r?.forced_until && now >= Date.parse(r.forced_until));
 let cache: { at: number; rows: Map<string, ExperimentRow> } | null = null;
 const TTL_MS = 30_000;
 
 /** The experiments table, at most 30 s old. A read that fails means every test is off (the site as it was). */
 export async function experimentConfig(): Promise<Map<string, ExperimentRow>> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.rows;
-  const { data, error } = await adminClient().from("experiments").select("key,name,variants,enabled,forced_variant,started_at,note,updated_at");
+  const { data, error } = await adminClient().from("experiments").select("key,name,variants,enabled,forced_variant,forced_until,started_at,note,updated_at");
   if (error) {
     console.error("[experiments] config read failed", error);
     return cache?.rows ?? new Map();
@@ -127,7 +130,7 @@ export async function resolveExperiments(who: ExperimentWho, opts: { record?: Ex
       variants[key] = preview[key]!;
       continue;
     }
-    if (!c?.enabled) continue; // off: control for everyone
+    if (!c?.enabled || expired(c)) continue; // off (or past its end date): control for everyone
     if (c.forced_variant && isVariant(c.forced_variant)) {
       variants[key] = c.forced_variant; // a winner forced by the owner
       continue;

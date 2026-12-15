@@ -1,6 +1,6 @@
 import "server-only";
 import { parseDevice } from "./device";
-import { excludedFromResults, type ExperimentRow } from "./experiments";
+import { excludedFromResults, expired, type ExperimentRow } from "./experiments";
 import { EXPERIMENT_INFO, EXPERIMENT_KIND, isExperimentKey, isVariant, type ExperimentKey, type Variant } from "./experiments-shared";
 import { adminClient } from "./supabase/admin";
 
@@ -40,6 +40,8 @@ export type ExperimentResult = {
   name: string;
   enabled: boolean;
   forced: Variant | null;
+  /** A forced arm (or the test) ends on its own at this moment. */
+  forcedUntil: string | null;
   startedAt: string | null;
   decides: string;
   kind: "paywall" | "loading";
@@ -211,8 +213,9 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     return {
       key,
       name: EXPERIMENT_INFO[key].name,
-      enabled: row.enabled,
-      forced: isVariant(row.forced_variant) ? row.forced_variant : null,
+      enabled: row.enabled && !expired(row),
+      forced: isVariant(row.forced_variant) && !expired(row) ? row.forced_variant : null,
+      forcedUntil: row.forced_until,
       startedAt: row.started_at,
       decides: EXPERIMENT_INFO[key].decides,
       kind,
@@ -242,8 +245,12 @@ function verdictFor(
   ready: boolean,
   significance: { metric: string; control: number; test: number; p: number | null }[],
 ): Verdict {
-  const forced = isVariant(row.forced_variant) ? row.forced_variant : null;
+  const ended = expired(row);
+  const forced = isVariant(row.forced_variant) && !ended ? row.forced_variant : null;
+  const until = row.forced_until ? new Date(row.forced_until).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET" : null;
+  if (forced && until) return { tone: "winner", label: `Everyone sees ${forced} until ${until}`, reason: `Set by you: ${EXPERIMENT_INFO[key][forced]} for all new visitors, then it switches back on its own.` };
   if (forced) return { tone: "winner", label: `Winner: ${forced} (set by you)`, reason: `Everyone now sees ${EXPERIMENT_INFO[key][forced]}. Unforce it to split visitors 50/50 again.` };
+  if (ended) return { tone: "paused", label: "Ended", reason: `It ended ${until} and everyone sees the original again.` };
   if (!row.enabled) return { tone: "paused", label: "Paused", reason: "Everyone sees the control (the site as before). Results below are from when it ran." };
   const [c, t] = arms;
   if (!c.exposed && !t.exposed) return { tone: "early", label: "Too early to call", reason: "Nobody has been in this test yet in this range." };

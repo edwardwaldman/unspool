@@ -84,6 +84,7 @@ export async function POST(req: Request) {
   if ("forced" in body) {
     if (body.forced !== null && !isVariant(body.forced)) return error(400, "Unknown variant");
     update.forced_variant = body.forced;
+    update.forced_until = null; // a winner picked here has no end date
   }
   const db = adminClient();
   if (update.enabled === true) {
