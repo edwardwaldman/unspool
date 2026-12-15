@@ -45592,6 +45592,123 @@
    "status": "scheduled",
    "ayrshare_id": "3t1QBLvU1cPkwcIjyzWK",
    "created_at": "2026-12-15T12:05:13.625Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "14:06",
+   "scheduled_for": "2026-12-15T19:06:00Z",
+   "video": "sneeze",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d4845c4a97149bbe30d47667f2ff3538eab87df7/brand/social/unspool-ad-sneeze.mp4",
+   "caption": "pause it right before he sneezes 🤧 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before He Sneezes! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:06"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "j82NhGjT9LpmJ9aC1LfU",
+   "created_at": "2026-12-15T13:46:06.270Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "17:47",
+   "scheduled_for": "2026-12-15T22:47:00Z",
+   "video": "bell-ring",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/736965724a98ee922ffb723eb6d46c0d127c5e3e/brand/social/unspool-ad-bell-ring.mp4",
+   "caption": "pause it right as the clock hits three 🔔 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Right As It Hits 3:00! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:47"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "dn4fg85kypYyzoW1OVy1",
+   "created_at": "2026-12-15T13:46:07.186Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "21:56",
+   "scheduled_for": "2026-12-16T02:56:00Z",
+   "video": "juice-squirt",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f7b7e0a20cb0b3ff830625537c977d931c9fda6e/brand/social/unspool-ad-juice-squirt.mp4",
+   "caption": "pause it right before the juice box squirts 🧃 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Squirts! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:56"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "BqbvemjMv5tW1NYCM2yP",
+   "created_at": "2026-12-15T13:46:08.088Z"
   }
  ],
  "comments": {
@@ -46364,18 +46481,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-13T07:05:20.658Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-13T07:05:21.013Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-13T07:05:21.548Z",
-   "command": "cancel"
-  },
   {
    "at": "2026-12-13T07:05:21.952Z",
    "command": "cancel"
@@ -47163,6 +47268,18 @@
   {
    "at": "2026-12-15T13:38:32.591Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-15T13:46:05.131Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T13:46:06.392Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T13:46:07.307Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -51175,6 +51292,14 @@
    "kind": "post",
    "decision": "cancelled instagram bottle-flip at 2026-12-15T22:13:00Z",
    "why": "owner 2026-12-15: \"Also video is good send that out 5 pm today\": the bee-sting reel takes the 5 pm slot; bottle-flip stays unposted for a later day"
+  },
+  {
+   "at": "2026-12-15T13:46:16Z",
+   "kind": "volume",
+   "platform": "youtube",
+   "decision": "owner-approved: 3 extra YouTube timing ads on 2026-12-15 past the spam guard's 3 a day (sneeze 2:06 pm, bell-ring 5:47 pm, juice-squirt 9:56 pm ET); 6 on 2026-12-15",
+   "why": "owner 2026-12-15 ~8:40 am ET: \"Yes extra timing ads\" (answering the proposal: 6 a day on YouTube while the guard is on, until it lifts 2026-12-16 12:38 pm ET); risk told: YouTube was holding back our posts (6, 4, 4 views at 6 h)",
+   "needs_owner": false
   }
  ],
  "breakouts": [
