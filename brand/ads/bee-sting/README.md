@@ -20,4 +20,4 @@ This is the owner's request of 2026-12-14: remake a trending finals reel's shape
 ## Known
 
 - The bee stings with its front end, not its abdomen. That's the AI clip.
-- `says_snap_line` is still false. No final transcript yet: scribe ran out of ElevenLabs credits, and `final-audio.mp3` is the audio to transcribe.
+- `says_snap_line` is true: checked in the final transcript (`scribe-final.json`, snap line at 9.06 s).

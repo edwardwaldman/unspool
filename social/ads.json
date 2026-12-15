@@ -7995,8 +7995,8 @@
    "voice_engine": "elevenlabs",
    "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), one take, voice-take.mp3 + words-take.json in brand/ads/bee-sting",
    "voice_why": "one take cut per line in the silence (tools/take.py), silence-only trims (trim-vo.py), files_tempo 1.12 with pitch kept; no word moved, no take regenerated",
-   "says_snap_line": false,
-   "says_snap_line_note": "not yet checked in a final transcript: scribe_v1 could not run (ElevenLabs credits at 1, HTTP 401 on the direct API, huggingface.co blocked for a local model). Supporting check only: the snap line's own audio (\"Take a picture of your notes, and Unspool turns them into reels and quizzes.\") matches the final mix at 9.01 s (envelope correlation 0.72 under the music). Set true only after a transcript reads it",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the posted mp4's audio, brand/ads/bee-sting/scribe-final.json): \"Take a picture of your notes and Unspool turns them into Reels and quizzes.\" at 9.06-12.32 s; the video ends on the cream Unspool end card (unspool.cc)",
    "ai_reel_test": true,
    "ai_reel_test_why": "AI-video hook (Seedance) posted on Instagram as an AI reel",
    "topic_tags": [
@@ -8016,7 +8016,8 @@
     "date": "2026-12-15",
     "quote": "Also video is good send that out 5 pm today",
     "note": "the owner watched the final file and approved it as is; the snap line's own audio is in the final mix at 9.01 s (correlation 0.72). says_snap_line stays false until a transcript reads it (ElevenLabs credits at 1)"
-   }
+   },
+   "transcript_final": "When a bee stings you, it's not actually the stinger that hurts. What actually hurts is knowing you've got finals this week and you're still scrolling Reels. So make the scroll count. Take a picture of your notes and Unspool turns them into Reels and quizzes. Same scroll, except every Reel is your class with a quick quiz at the end. Stop rereading your slides. Watch them. Unspool.cc. Which class are you cramming for? Comment it."
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
