@@ -156,7 +156,8 @@
        "bite-force",
        "bite-force-sharks",
        "bite-force-prehistoric",
-       "bite-force-cats-bears"
+       "bite-force-cats-bears",
+       "bee-sting"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -202,11 +203,13 @@
       "bite-force",
       "bite-force-sharks",
       "bite-force-prehistoric",
-      "bite-force-cats-bears"
+      "bite-force-cats-bears",
+      "bee-sting"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
-     "why_2026_12_13": "owner 2026-12-12 21:4x ET: \"Also switch to more stories rather than timing\" (stories back on Instagram; timing challenges only as filler)"
+     "why_2026_12_13": "owner 2026-12-12 21:4x ET: \"Also switch to more stories rather than timing\" (stories back on Instagram; timing challenges only as filler)",
+     "bee_sting_why": "owner 2026-12-15 ~7:03 am ET, after watching it: \"Also video is good send that out 5 pm today\""
     },
     "min_gap_minutes": 55,
     "volume_why": "owner 2026-12-10 2:38 pm ET: \"Only make videos on extra parts on already successful stories look at what's successful and post once every 2 hrs\". One every 2 hours on the odd hours ET (12 a day). Earlier the same day: one an hour; 2026-12-09: 3 an hour.",
@@ -2123,6 +2126,14 @@
     ],
     "done": {},
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
+   },
+   {
+    "ad": "bee-sting",
+    "platforms": [
+     "instagram"
+    ],
+    "done": {},
+    "why": "owner 2026-12-15: \"Also video is good send that out 5 pm today\" (Instagram only, his exact caption)"
    }
   ],
   "no_repeats": {
@@ -44034,9 +44045,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "5SEexaCMpGxRxvtOyHlc",
-   "created_at": "2026-12-14T09:23:47.467Z"
+   "created_at": "2026-12-14T09:23:47.467Z",
+   "deleted_at": "2026-12-15T12:04:56.084Z",
+   "deleted_why": "owner 2026-12-15: \"Also video is good send that out 5 pm today\": the bee-sting reel takes the 5 pm slot; bottle-flip stays unposted for a later day"
   },
   {
    "plan_date": "2026-12-15",
@@ -45883,10 +45896,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T05:37:38.543Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-13T05:37:42.250Z",
    "command": "collect"
   },
@@ -46681,6 +46690,10 @@
   {
    "at": "2026-12-15T11:38:42.724Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-15T12:04:55.646Z",
+   "command": "cancel"
   }
  ],
  "manual_matches": {
@@ -50687,6 +50700,12 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-15T12:04:56.084Z",
+   "kind": "post",
+   "decision": "cancelled instagram bottle-flip at 2026-12-15T22:13:00Z",
+   "why": "owner 2026-12-15: \"Also video is good send that out 5 pm today\": the bee-sting reel takes the 5 pm slot; bottle-flip stays unposted for a later day"
   }
  ],
  "breakouts": [

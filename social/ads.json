@@ -7985,8 +7985,8 @@
     "instagram": "Finals are coming and you're still scrolling. Which class are you cramming for? Comment your answer.\n\nTurn your notes into reels on unspool.cc (link in bio)\n\n#explore #finals #studytok #apclasses #studymotivation"
    },
    "caption_exact_why": "owner 2026-12-14 (relayed with his own words): \"use these tags exactly this is full desc\"; the reference reel's caption, posted word for word",
-   "eligible": false,
-   "eligible_why": "held for the owner's review: \"I want the video to be sent to me when done by you for review and public for tonight\"; set true (Instagram only) on his OK",
+   "eligible": true,
+   "eligible_why": "owner 2026-12-15 ~7:03 am ET, after watching it: \"Also video is good send that out 5 pm today\" (Instagram, caption_exact)",
    "format": "trend-explainer",
    "format_why": "owner-requested remake of a trending finals reel's shape (brand/ads/bee-sting): photoreal AI bee-sting hook with small white words on teal boxes, a black beat with big white caps, fast cuts over real Unspool reel screens with white caps, a WATCH THEM. stamp, then a cream end card; no LOVE ME stamps (owner: \"it doesn't need cringy love mes\")",
    "format_source_note": "the shape of a public reel by another study app; our own script, words, voice, music, art and screens (real Unspool player recordings from public/demo). Not their name, logo, screens, audio or footage",
@@ -8011,7 +8011,12 @@
    "music": "original, synthesized in code (brand/ads/bee-sting/mix.py): bee buzz, low hit, 96 bpm pulse, whooshes on cuts, stamp thud, end chord; no song",
    "ai_generated": true,
    "ai_generated_why": "photoreal AI video hook (ElevenLabs Seedance 2.5, flow UsHhi8u2ss6gwoGSXe5f) and a realistic AI voiceover; carries the AI label",
-   "family_why": "its own family, so the no-reposts check does not treat it as a repost"
+   "family_why": "its own family, so the no-reposts check does not treat it as a repost",
+   "owner_approved_as_is": {
+    "date": "2026-12-15",
+    "quote": "Also video is good send that out 5 pm today",
+    "note": "the owner watched the final file and approved it as is; the snap line's own audio is in the final mix at 9.01 s (correlation 0.72). says_snap_line stays false until a transcript reads it (ElevenLabs credits at 1)"
+   }
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
