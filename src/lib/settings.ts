@@ -297,6 +297,13 @@ export type PipelineFlags = {
    * escalates. Reel 1 never waits for the plan; reel 2 onwards does. Default off.
    */
   plan_no_escalate?: boolean;
+  /**
+   * A paid account's reel 1 (not unlocked, not test mode) is saved, paid for and made as soon as the plan's first two
+   * reels stream in, as a free account's is, instead of after the whole plan (one PDF waited 47 s for its plan with reel
+   * 1 voiced at 8 s, a typed topic 17 s). Credits: the reels known so far are claimed then, the rest once the plan's
+   * reel count is saved (claim_credits adds up to reel_count, never past it). Timing row early_paid_rest. Default off.
+   */
+  early_reel_one_paid?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

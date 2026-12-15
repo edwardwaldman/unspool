@@ -629,6 +629,13 @@ function earlyReelOne(ctx: {
   doc: Pick<DocumentRow, "file_name" | "ip_hash" | "unlocked" | "test_mode">;
   ent: Awaited<ReturnType<typeof ownerEntitlement>>;
   plan_: PlanTier;
+  /**
+   * Pipeline flag early_reel_one_paid: funding that depends on the plan's reel count (a paid account, or a free one
+   * with top-up credits) no longer stops reel 1 being saved early. Its reels known so far are paid for then, from those
+   * credits (claim_credits: one each, capped at what's left), and the rest in finish() once the plan's reel count is
+   * saved (claim_credits adds up to reel_count minus what the document already has, never past it).
+   */
+  paid?: boolean;
   text: string;
   /** processDocument's written-ahead reel 1 (handed to generateReel once paid for). */
   lead: { draft: ReelOneDraft | null };
@@ -655,6 +662,8 @@ function earlyReelOne(ctx: {
   const { documentId, doc } = ctx;
   let attempt: Promise<boolean> | null = null;
   let funded = 0;
+  // early_reel_one_paid: reel 1 paid for from count-based credits, so finish() pays for the rest of the plan.
+  let fundedByCount = false;
   let saved: Plan | null = null;
   let reel: Promise<void> | null = null;
   let longest: Plan | null = null;
@@ -687,7 +696,9 @@ function earlyReelOne(ctx: {
     if (!("script" in written)) return skip("draft_failed");
     const unfit = draftMismatch(draft, { fileName: doc.file_name, text: ctx.text, plan: p, quick: ctx.quick }, { looseQuick: ctx.looseQuick });
     if (unfit.length) return skip(`unfit=${unfit.join("+")}`);
-    if (await countFunded) return skip("count_funding");
+    // early_reel_one_paid: funded by count, from the account's own credits (top-up included), instead of skipped.
+    const byCount = await countFunded;
+    if (byCount && !ctx.paid) return skip("count_funding");
     if (!fromQuick && ctx.lead.draft !== draft) return skip("dropped");
     // The text's content check, if it's still running (content_check_alongside): nothing is saved before it passes.
     if (ctx.checked && !(await passed(ctx.checked))) return skip("check");
@@ -722,7 +733,8 @@ function earlyReelOne(ctx: {
     const saveMs = Date.now() - w0;
     try {
       // A free account with no top-up credits (checked above): its balance isn't read again.
-      funded = doc.test_mode ? 1 : await fundPlannedDocument(documentId, ctx.ent, p.reels.length, doc.ip_hash, { noTopup: true });
+      funded = doc.test_mode ? 1 : await fundPlannedDocument(documentId, ctx.ent, p.reels.length, doc.ip_hash, { noTopup: !byCount });
+      fundedByCount = byCount;
     } catch (err) {
       console.error("[pipeline] paying for an early reel 1 failed, waiting for the whole plan", documentId, err);
       return skip("fund_failed");
@@ -823,6 +835,17 @@ function earlyReelOne(ctx: {
             .eq("id", documentId);
           if (error) throw error;
         }).catch((err) => console.error("[pipeline] settling the plan after an early reel 1 failed (the self-healer finishes it)", documentId, err));
+        // early_reel_one_paid: the reels after the ones paid for early, now that reel_count is saved (claim_credits caps
+        // it at reel_count minus what this document already has, so nothing is paid twice), before any is queued.
+        if (fundedByCount && funded > 0) {
+          const more = await fundPlannedDocument(documentId, ctx.ent, count, doc.ip_hash).catch((err) => {
+            console.error("[pipeline] paying for the rest of an early paid plan failed", documentId, err);
+            return 0;
+          });
+          funded += more;
+          if (!ctx.plan_.watermark) await db.from("documents").update({ paid_reels: Math.min(funded, 32767) }).eq("id", documentId).then(() => undefined, () => undefined);
+          logTiming(documentId, "early_paid_rest", Date.now() - ctx.planStart, `funded=${funded} reels=${count}`);
+        }
         await reel;
         // Reel 1's own run couldn't settle the document while it was "planning": done here, as runReel would.
         if (funded > 0 && !(await settleDocument(documentId))) await queueRemainingReels(documentId, { pendingOnly: true });
@@ -941,7 +964,7 @@ export async function processDocument(documentId: string, opts: { inline?: boole
       // early_reel_one "quick": reel 1 is saved from the quick plan as soon as the quick pass has written it, while the
       // full research is still running.
       if (flags.early_reel_one === "quick") {
-        quickEarly = earlyReelOne({ documentId, doc, ent, plan_, text: "", lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: processStart, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS });
+        quickEarly = earlyReelOne({ documentId, doc, ent, plan_, ...(flags.early_reel_one_paid === true ? { paid: true } : {}), text: "", lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: processStart, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS });
         anyEarly = quickEarly;
       }
       const qe = quickEarly;
@@ -975,7 +998,7 @@ export async function processDocument(documentId: string, opts: { inline?: boole
       // early_reel_one "quick": reel 1 saved and paid for as soon as it's written (the free reel or owner test mode only:
       // earlyReelOne turns anything else down), while the rest of the file is still being read.
       if (quickFirst && flags.early_reel_one === "quick") {
-        quickEarly = earlyReelOne({ documentId, doc, ent, plan_, text: "", lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: processStart, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS });
+        quickEarly = earlyReelOne({ documentId, doc, ent, plan_, ...(flags.early_reel_one_paid === true ? { paid: true } : {}), text: "", lead, quick: quickFirst, looseQuick: flags.quick_draft_loose_fit === true, planStart: processStart, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS });
         anyEarly = quickEarly;
       }
       const qe = quickEarly;
@@ -1086,9 +1109,11 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     // whose quick pass missed) is saved, paid for and made as soon as its script is written, while the rest of the plan
     // streams in, instead of once the whole plan is saved. Only for the free reel or owner test mode (funding that doesn't
     // depend on the plan's reel count; a free account with top-up credits is turned down inside, as early_reel_one is).
+    // Pipeline flag early_reel_one_paid: a paid account's reel 1 too (see earlyReelOne's ctx.paid).
+    const paidEarly = flags.early_reel_one_paid === true && ent.tier !== "free" && !doc.unlocked && !doc.test_mode;
     const fromStream =
-      !head && !quickEarly && quickFirst && flags.early_reel_one_files === true && (doc.test_mode || (ent.tier === "free" && !doc.unlocked))
-        ? earlyReelOne({ documentId, doc, ent, plan_, text, lead, quick: quickFirst, looseQuick: false, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS, holdCommitted: true, ...(alongside ? { checked } : {}) })
+      !head && !quickEarly && flags.early_reel_one_files === true && ((quickFirst && (doc.test_mode || (ent.tier === "free" && !doc.unlocked))) || paidEarly)
+        ? earlyReelOne({ documentId, doc, ent, plan_, ...(paidEarly ? { paid: true } : {}), text, lead, quick: quickFirst, looseQuick: false, planStart: t0, inlineUntil: processStart + HEAD_START_INLINE_MS, deadline: processStart + REEL_BUDGET_MS, planCutoff: processStart + PLAN_CUTOFF_MS, holdCommitted: true, ...(alongside ? { checked } : {}) })
         : null;
     // Pipeline flag early_reel_one: the kept reel 1 is saved and paid for once the plan's first two entries are in.
     const early = quickEarly ?? (head && quickFirst && (flags.early_reel_one === true || flags.early_reel_one === "quick")
@@ -1100,7 +1125,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     // sensitivity) instead of reel 1 waiting for the plan's first entries. Only where reel 1 is then saved early
     // (early_reel_one_files); if the header doesn't come in time, it's dropped and planning goes on as usual.
     let shotKeep: KeptReels | null = null;
-    if (fromStream && flags.one_shot_reel_one === true && !blocked.signal.aborted) {
+    // Not for a paid account's reel 1 (early_reel_one_paid): it's a full-length reel, which the one-shot writer doesn't write.
+    if (fromStream && !paidEarly && flags.one_shot_reel_one === true && !blocked.signal.aborted) {
       const wf = writerFlags(flags);
       const shot: { draft: ReelOneDraft | null } = { draft: null };
       // Pipeline flag text_first_words: a long text's reel 1 written from its opening words (the plan and later reels
