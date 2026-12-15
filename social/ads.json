@@ -7971,6 +7971,47 @@
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and code-made animation; carries the AI label. No AI image or video generation.",
    "family_why": "its own family, so the no-reposts check does not treat it as a repost",
    "transcript_final": "Which bites harder, a tiger, a lion, or a bear? Let's work our way up. A house cat, an estimated 6 kilos. A leopard, about 48. A black bear, more than twice the leopard's weight, just 55. A clouded leopard, 61 from a 34-kilo cat. Studying this for bio? Take a picture of your notes and Unspool turns them into reels and quizzes. Back to it. A brown bear, an estimated 77. A jaguar, 103 from a cat less than a third the lion's size. A tiger, around 155. And the lion, an estimated 180 kilos, the top bite on this list. Try Unspool free at unspool.cc."
+  },
+  {
+   "id": "bee-sting",
+   "file": "brand/social/unspool-ad-bee-sting.mp4",
+   "family": "bee-sting",
+   "title": "When a bee stings you, it's not the stinger that hurts",
+   "duration_s": 23.4,
+   "size": "1080x1920",
+   "caption_short_form": "Finals are coming and you're still scrolling. Which class are you cramming for? Comment your answer.\n\nTurn your notes into reels on unspool.cc (link in bio)\n\n#explore #finals #studytok #apclasses #studymotivation",
+   "caption_instagram": "Finals are coming and you're still scrolling. Which class are you cramming for? Comment your answer.\n\nTurn your notes into reels on unspool.cc (link in bio)\n\n#explore #finals #studytok #apclasses #studymotivation",
+   "caption_exact": {
+    "instagram": "Finals are coming and you're still scrolling. Which class are you cramming for? Comment your answer.\n\nTurn your notes into reels on unspool.cc (link in bio)\n\n#explore #finals #studytok #apclasses #studymotivation"
+   },
+   "caption_exact_why": "owner 2026-12-14 (relayed with his own words): \"use these tags exactly this is full desc\"; the reference reel's caption, posted word for word",
+   "eligible": false,
+   "eligible_why": "held for the owner's review: \"I want the video to be sent to me when done by you for review and public for tonight\"; set true (Instagram only) on his OK",
+   "format": "trend-explainer",
+   "format_why": "owner-requested remake of a trending finals reel's shape (brand/ads/bee-sting): photoreal AI bee-sting hook with small white words on teal boxes, a black beat with big white caps, fast cuts over real Unspool reel screens with white caps, a WATCH THEM. stamp, then a cream end card; no LOVE ME stamps (owner: \"it doesn't need cringy love mes\")",
+   "format_source_note": "the shape of a public reel by another study app; our own script, words, voice, music, art and screens (real Unspool player recordings from public/demo). Not their name, logo, screens, audio or footage",
+   "series": null,
+   "voice": "narrated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), one take, voice-take.mp3 + words-take.json in brand/ads/bee-sting",
+   "voice_why": "one take cut per line in the silence (tools/take.py), silence-only trims (trim-vo.py), files_tempo 1.12 with pitch kept; no word moved, no take regenerated",
+   "says_snap_line": false,
+   "says_snap_line_note": "not yet checked in a final transcript: scribe_v1 could not run (ElevenLabs credits at 1, HTTP 401 on the direct API, huggingface.co blocked for a local model). Supporting check only: the snap line's own audio (\"Take a picture of your notes, and Unspool turns them into reels and quizzes.\") matches the final mix at 9.01 s (envelope correlation 0.72 under the music). Set true only after a transcript reads it",
+   "ai_reel_test": true,
+   "ai_reel_test_why": "AI-video hook (Seedance) posted on Instagram as an AI reel",
+   "topic_tags": [
+    "explore",
+    "finals",
+    "studytok",
+    "apclasses",
+    "studymotivation"
+   ],
+   "topic_tags_why": "the owner's exact tags, already inside caption_exact",
+   "elevenlabs_characters": 440,
+   "music": "original, synthesized in code (brand/ads/bee-sting/mix.py): bee buzz, low hit, 96 bpm pulse, whooshes on cuts, stamp thud, end chord; no song",
+   "ai_generated": true,
+   "ai_generated_why": "photoreal AI video hook (ElevenLabs Seedance 2.5, flow UsHhi8u2ss6gwoGSXe5f) and a realistic AI voiceover; carries the AI label",
+   "family_why": "its own family, so the no-reposts check does not treat it as a repost"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
