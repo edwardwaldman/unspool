@@ -365,9 +365,14 @@
      "why": "owner 2026-12-14 ~1:45 pm ET: \"Keep posting timing stuff on yt\". Every YouTube slot is a timing challenge (owner queue first, then the best-scoring one not yet on YouTube); a proven story fills a slot only when no timing ad is left."
     },
     "guard_owner_allow": {
-     "2026-12-15": 6,
-     "2026-12-16": 6,
-     "why": "Owner said 'Yes extra timing ads' on 2026-12-15: 6 YouTube posts a day (3 extra timing ads) while the spam guard is on, until it lifts 2026-12-16 12:38 pm ET."
+     "2026-12-15": 16,
+     "2026-12-16": 12,
+     "why": "Owner said 'Yes extra timing ads' on 2026-12-15: 6 YouTube posts a day (3 extra timing ads) while the spam guard is on, until it lifts 2026-12-16 12:38 pm ET.",
+     "why_2": "Owner 2026-12-15 5:29 pm ET: \"Nah I went 10 more timing posts until 3 am for yt\" (10 more timing ads tonight past the guard, on top of the 6)."
+    },
+    "owner_rule_2026_12_15": {
+     "quote": "ALSO INSTAGRAM SHOULD BE 2x an HOUR AND SO SBOULD YOUTUBE STOP YOUTUBE ONLY TOMINGS",
+     "at": "2026-12-15T22:21:51Z"
     }
    },
    "facebook": {
@@ -36540,8 +36545,67 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T22:30:48.158Z",
+     "age_h": 48.4,
+     "metrics": {
+      "views": 1080,
+      "watch": 11.991,
+      "avg_watch_s": 11.991,
+      "likes": 5,
+      "comments": 4,
+      "shares": 0,
+      "saves": 0,
+      "reach": 881
+     },
+     "score": 0.309,
+     "ratios": {
+      "views": 0.09,
+      "watch": 1.13,
+      "likes": 0.02,
+      "comments": 0.25,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 1080,
+    "watch": 11.991,
+    "avg_watch_s": 11.991,
+    "likes": 5,
+    "comments": 4,
+    "shares": 0,
+    "saves": 0,
+    "reach": 881
+   },
+   "stats_age_hours": 48.4,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.309,
+   "score_ratios": {
+    "views": 0.09,
+    "watch": 1.13,
+    "likes": 0.02,
+    "comments": 0.25,
+    "shares": 0,
+    "saves": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 12574.73,
+     "watch": 10.63,
+     "likes": 251.33,
+     "comments": 15.87,
+     "shares": 13.57,
+     "saves": 6.07
+    }
+   },
+   "scored_at": "2026-12-15T22:30:48.158Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -45121,6 +45185,30 @@
       "saves": 0.79
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-15T22:30:49.407Z",
+     "age_h": 24.3,
+     "metrics": {
+      "views": 773,
+      "watch": 10.71,
+      "avg_watch_s": 10.71,
+      "likes": 4,
+      "comments": 5,
+      "shares": 0,
+      "saves": 2,
+      "reach": 632
+     },
+     "score": 0.335,
+     "ratios": {
+      "views": 0.04,
+      "watch": 1.09,
+      "likes": 0.02,
+      "comments": 0.33,
+      "shares": 0,
+      "saves": 0.38
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -46766,7 +46854,8 @@
    "created_at": "2026-12-15T12:05:13.625Z",
    "posted_at": "2026-12-15T22:05:00Z",
    "social_id": "17999061753062067",
-   "url": "https://www.instagram.com/reel/Dg_D-kAuFjd/"
+   "url": "https://www.instagram.com/reel/Dg_D-kAuFjd/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -47706,6 +47795,318 @@
    "status": "scheduled",
    "ayrshare_id": "Q4xfjFkjFkywSPixFkKg",
    "created_at": "2026-12-15T22:24:18.064Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "18:40",
+   "scheduled_for": "2026-12-15T23:40:00Z",
+   "video": "teacher-turn",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/081d11b145cca8132b7bbaba5ac6283f13c7bd0f/brand/social/unspool-ad-teacher-turn.mp4",
+   "caption": "pause it right before the teacher turns around 👀 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before He Turns Around! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:40"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "0U73xZVTEOGpPL3d07mu",
+   "created_at": "2026-12-15T22:30:30.312Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-16T00:30:00Z",
+   "video": "blind-snap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b23f6976bb642aa075be5ae4bed245e147cf19b0/brand/social/unspool-ad-blind-snap.mp4",
+   "caption": "pause it right before the blind snaps up 🪟 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before The Blind Snaps Up! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "xtrLIsDh8o1sqw5zSG4r",
+   "created_at": "2026-12-15T22:30:31.151Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "20:20",
+   "scheduled_for": "2026-12-16T01:20:00Z",
+   "video": "water-fountain",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ecb6aac35a59d4efe2797a5a74f89dba64150884/brand/social/unspool-ad-water-fountain.mp4",
+   "caption": "pause it right before the fountain hits his face 💦 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before It Hits His Face! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "8F8UbS15wKLOYtSX9RVr",
+   "created_at": "2026-12-15T22:30:31.864Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "21:08",
+   "scheduled_for": "2026-12-16T02:08:00Z",
+   "video": "high-five",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/375b846af57094153cf267d351bc43d51057bef7/brand/social/unspool-ad-high-five.mp4",
+   "caption": "pause it right as the high five lands 🙌 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Right As They High-Five! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:08"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "DVuHlMscjdGo8BCc9mvL",
+   "created_at": "2026-12-15T22:30:32.609Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "22:45",
+   "scheduled_for": "2026-12-16T03:45:00Z",
+   "video": "stapler-slam",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9d40ae796dfdb70c1317d82b082f221a619d8bf1/brand/social/unspool-ad-stapler-slam.mp4",
+   "caption": "pause it right as the stapler slams down 📎 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Right As It Staples! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:45"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "XylbmpqYemaUq8H3kepR",
+   "created_at": "2026-12-15T22:30:33.738Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "youtube",
+   "slot": "23:35",
+   "scheduled_for": "2026-12-16T04:35:00Z",
+   "video": "popcorn-pop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/335374ad80eda0e40165d759af7fe7d1694469f2/brand/social/unspool-ad-popcorn-pop.mp4",
+   "caption": "pause it right before the popcorn pops 🍿 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before The Popcorn Pops! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:35"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "bGiQOgWEx2pMmSkHqgGI",
+   "created_at": "2026-12-15T22:30:34.746Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "00:25",
+   "scheduled_for": "2026-12-16T05:25:00Z",
+   "video": "toast-pop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1346480d24cbf61069b32b77055a735594dc1a7f/brand/social/unspool-ad-toast-pop.mp4",
+   "caption": "pause it right before the toast pops 🍞 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before The Toast Pops! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "00:25"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "BIyqe6fQ5owFvuXEFJie",
+   "created_at": "2026-12-15T22:30:35.571Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "01:15",
+   "scheduled_for": "2026-12-16T06:15:00Z",
+   "video": "vending-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/14a9cf0e1117414ed99aefb419f3af404c4840b4/brand/social/unspool-ad-vending-drop.mp4",
+   "caption": "pause it right before the snack drops 🍿 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause Before The Snack Drops! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "01:15"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "lPx56FFqy3E05h8BTDdu",
+   "created_at": "2026-12-15T22:30:36.312Z"
   }
  ],
  "comments": {
@@ -48479,42 +48880,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T17:37:51.522Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T17:38:17.813Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T18:10:36.554Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T18:10:37.326Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T18:10:43.481Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-13T18:11:01.211Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-13T19:37:48.395Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T19:37:49.634Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T21:37:40.109Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-13T21:37:41.575Z",
    "command": "collect"
   },
@@ -49277,6 +49642,42 @@
   {
    "at": "2026-12-15T22:24:23.912Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-15T22:30:26.064Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:30.433Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:31.275Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:31.991Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:32.742Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:33.896Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:34.887Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:35.694Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:30:43.281Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {

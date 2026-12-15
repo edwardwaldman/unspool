@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-15T22:24:24.418Z",
+ "updated_at": "2026-12-15T22:30:49.435Z",
  "date_et": "2026-12-15",
  "note": "Posts that went live (Ayrshare status posted), by platform. today and date_et use New York time. Refreshed every time the autoposter syncs (at least every 2 hours).",
  "totals": {
   "today": 11,
-  "scheduled_today": 15,
+  "scheduled_today": 21,
   "last_7_days": 197,
   "all_time": 243
  },
@@ -30,7 +30,7 @@
   "youtube": {
    "name": "YouTube",
    "today": 4,
-   "scheduled_today": 2,
+   "scheduled_today": 8,
    "last_7_days": 40,
    "all_time": 51,
    "last_post_at": "2026-12-15T19:06:00Z",
