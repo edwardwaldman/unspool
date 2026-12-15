@@ -157,7 +157,10 @@
        "bite-force-sharks",
        "bite-force-prehistoric",
        "bite-force-cats-bears",
-       "bee-sting"
+       "bee-sting",
+       "popcorn-pop",
+       "toast-pop",
+       "vending-drop"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -204,7 +207,10 @@
       "bite-force-sharks",
       "bite-force-prehistoric",
       "bite-force-cats-bears",
-      "bee-sting"
+      "bee-sting",
+      "popcorn-pop",
+      "toast-pop",
+      "vending-drop"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -280,6 +286,11 @@
      "from": "03:00",
      "to": "15:00",
      "why": "owner 2026-12-14 4:22 am ET (correction, via another chat with their Allow): \"Post to Instagram only between 3 PM and 3 AM ET, and post nothing between 3 AM and 3 PM\""
+    },
+    "owner_rule_2026_12_15": {
+     "quote": "ALSO INSTAGRAM SHOULD BE 2x an HOUR AND SO SBOULD YOUTUBE STOP YOUTUBE ONLY TOMINGS AND INSTAHRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES",
+     "at": "2026-12-15T22:21:51Z",
+     "meaning": "Instagram 2 posts an hour, only proven stories (5,000+ views series) and timing ads; YouTube 2 an hour, timing ads only."
     }
    },
    "youtube": {
@@ -600,7 +611,7 @@
     "done": {
      "facebook": "KeVTEaipHmiIbP4JB51b",
      "youtube": "ILtG2HzwavVv8N33ZybB",
-     "instagram": "5SEexaCMpGxRxvtOyHlc"
+     "instagram": "e6K9IddYuWMr34TeebXO"
     },
     "why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)"
    },
@@ -2121,7 +2132,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "HgBRLKEvSohdkF0K41Es"
+    },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
    {
@@ -2129,7 +2142,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "MgseqIQXvmKLiql5S2JW"
+    },
     "why": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)"
    },
    {
@@ -2141,6 +2156,116 @@
      "instagram": "3t1QBLvU1cPkwcIjyzWK"
     },
     "why": "owner 2026-12-15: \"Also video is good send that out 5 pm today\" (Instagram only, his exact caption)"
+   },
+   {
+    "ad": "sneeze",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "Tcgg0a9NLWaFBn2Vhzqc"
+    }
+   },
+   {
+    "ad": "bell-ring",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "gfGmd0mVdsQZxKjqdu7e"
+    }
+   },
+   {
+    "ad": "juice-squirt",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "Pmv6C23fGYN02eS2wYEh"
+    }
+   },
+   {
+    "ad": "teacher-turn",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "K7bl0o63R3C6talJnyES"
+    }
+   },
+   {
+    "ad": "blind-snap",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "2egG0u5laKkag25Gy2bu"
+    }
+   },
+   {
+    "ad": "water-fountain",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "IMTndQBa1J8LtOO8ZNS6"
+    }
+   },
+   {
+    "ad": "high-five",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "lD7IiZDEIcaaS6qE20V2"
+    }
+   },
+   {
+    "ad": "stapler-slam",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "X5436OJLYAWQNVrwC77i"
+    }
+   },
+   {
+    "ad": "popcorn-pop",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "GwAXwWLkhB7LWC4gfjuO"
+    }
+   },
+   {
+    "ad": "toast-pop",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "TMqXPf080o4M1VzbQr5y"
+    }
+   },
+   {
+    "ad": "vending-drop",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+    "done": {
+     "instagram": "Q4xfjFkjFkywSPixFkKg"
+    }
    }
   ],
   "no_repeats": {
@@ -45461,9 +45586,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "i82wDU1BZCH36qOu7Cts",
-   "created_at": "2026-12-14T09:23:50.455Z"
+   "created_at": "2026-12-14T09:23:50.455Z",
+   "deleted_at": "2026-12-15T22:23:14.336Z",
+   "deleted_why": "owner 2026-12-15 5:21 pm ET: \"INSTAGRAM SHOULD BE 2x an HOUR ... INSTAGRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES\""
   },
   {
    "plan_date": "2026-12-15",
@@ -46095,9 +46222,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "noeObAH6RluhKYBhEGL2",
-   "created_at": "2026-12-14T16:14:22.781Z"
+   "created_at": "2026-12-14T16:14:22.781Z",
+   "deleted_at": "2026-12-15T22:23:13.969Z",
+   "deleted_why": "owner 2026-12-15 5:21 pm ET: \"INSTAGRAM SHOULD BE 2x an HOUR ... INSTAGRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES\""
   },
   {
    "plan_date": "2026-12-15",
@@ -46135,9 +46264,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "sDWfVPZvmwJ8hNuqjmqp",
-   "created_at": "2026-12-14T16:14:25.178Z"
+   "created_at": "2026-12-14T16:14:25.178Z",
+   "deleted_at": "2026-12-15T22:23:15.518Z",
+   "deleted_why": "owner 2026-12-15 5:21 pm ET: \"INSTAGRAM SHOULD BE 2x an HOUR ... INSTAGRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES\""
   },
   {
    "plan_date": "2026-12-15",
@@ -46630,9 +46761,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "3t1QBLvU1cPkwcIjyzWK",
-   "created_at": "2026-12-15T12:05:13.625Z"
+   "created_at": "2026-12-15T12:05:13.625Z",
+   "posted_at": "2026-12-15T22:05:00Z",
+   "social_id": "17999061753062067",
+   "url": "https://www.instagram.com/reel/Dg_D-kAuFjd/"
   },
   {
    "plan_date": "2026-12-15",
@@ -46999,6 +47133,579 @@
    "status": "scheduled",
    "ayrshare_id": "bTBzXma63i8MC2NtSkcT",
    "created_at": "2026-12-15T15:41:01.440Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "17:45",
+   "scheduled_for": "2026-12-15T22:45:00Z",
+   "video": "rage-concert-ticket-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bb2e76eb9ce2e8318c88957e73c6e19f17bb46b8/brand/social/unspool-ad-rage-concert-ticket-part-3.mp4",
+   "caption": "part 3: I made her present it in Spanish in front of the class... and her new bestie texted her every line 😡 then she went to the concert in MY seat. A: show Señora Bree's texts · B: make Lexi retake it in front of you. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #friendship #school #spanish #storytime",
+   "title": null,
+   "tags": [
+    "friendship",
+    "school",
+    "spanish",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:45"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-concert-ticket",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "HgBRLKEvSohdkF0K41Es",
+   "created_at": "2026-12-15T22:23:56.143Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "18:15",
+   "scheduled_for": "2026-12-15T23:15:00Z",
+   "video": "sneeze",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d4845c4a97149bbe30d47667f2ff3538eab87df7/brand/social/unspool-ad-sneeze.mp4",
+   "caption": "pause it right before he sneezes 🤧 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:15"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Tcgg0a9NLWaFBn2Vhzqc",
+   "created_at": "2026-12-15T22:23:58.243Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "18:48",
+   "scheduled_for": "2026-12-15T23:48:00Z",
+   "video": "bell-ring",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/736965724a98ee922ffb723eb6d46c0d127c5e3e/brand/social/unspool-ad-bell-ring.mp4",
+   "caption": "pause it right as the clock hits three 🔔 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:48"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "gfGmd0mVdsQZxKjqdu7e",
+   "created_at": "2026-12-15T22:23:59.597Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "19:50",
+   "scheduled_for": "2026-12-16T00:50:00Z",
+   "video": "juice-squirt",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f7b7e0a20cb0b3ff830625537c977d931c9fda6e/brand/social/unspool-ad-juice-squirt.mp4",
+   "caption": "pause it right before the juice box squirts 🧃 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:50"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Pmv6C23fGYN02eS2wYEh",
+   "created_at": "2026-12-15T22:24:01.943Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "20:20",
+   "scheduled_for": "2026-12-16T01:20:00Z",
+   "video": "rage-stolen-painting-part-4",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/765c5ca50a32cc9aaf648423daa4f1452f185499/brand/social/unspool-ad-rage-stolen-painting-part-4.mp4",
+   "caption": "part 4: I posted my time-lapse AND exposed his dad in front of the whole school... they called it AI 😡 and made ME apologize. A: report Noah's dad to Rhodes · B: make Noah paint live next to you. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #art #school #scholarship #storytime",
+   "title": null,
+   "tags": [
+    "art",
+    "school",
+    "scholarship",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\" (next part of a proven series, continuing its winning poll choice)",
+   "format": "story-series",
+   "series": "rage-stolen-painting",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "MgseqIQXvmKLiql5S2JW",
+   "created_at": "2026-12-15T22:24:03.280Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "20:50",
+   "scheduled_for": "2026-12-16T01:50:00Z",
+   "video": "bottle-flip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/679b7132cd7c846f57ecb32277a84e7860b4c180/brand/social/unspool-ad-bottle-flip.mp4",
+   "caption": "pause it right as the water bottle lands 💧 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:50"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "e6K9IddYuWMr34TeebXO",
+   "created_at": "2026-12-15T22:24:04.584Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "21:20",
+   "scheduled_for": "2026-12-16T02:20:00Z",
+   "video": "teacher-turn",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/081d11b145cca8132b7bbaba5ac6283f13c7bd0f/brand/social/unspool-ad-teacher-turn.mp4",
+   "caption": "pause it right before the teacher turns around 👀 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:20"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "K7bl0o63R3C6talJnyES",
+   "created_at": "2026-12-15T22:24:06.135Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "21:58",
+   "scheduled_for": "2026-12-16T02:58:00Z",
+   "video": "blind-snap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b23f6976bb642aa075be5ae4bed245e147cf19b0/brand/social/unspool-ad-blind-snap.mp4",
+   "caption": "pause it right before the blind snaps up 🪟 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:58"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "2egG0u5laKkag25Gy2bu",
+   "created_at": "2026-12-15T22:24:07.609Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-16T04:00:00Z",
+   "video": "water-fountain",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ecb6aac35a59d4efe2797a5a74f89dba64150884/brand/social/unspool-ad-water-fountain.mp4",
+   "caption": "pause it right before the fountain hits his face 💦 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "IMTndQBa1J8LtOO8ZNS6",
+   "created_at": "2026-12-15T22:24:08.847Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "23:30",
+   "scheduled_for": "2026-12-16T04:30:00Z",
+   "video": "high-five",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/375b846af57094153cf267d351bc43d51057bef7/brand/social/unspool-ad-high-five.mp4",
+   "caption": "pause it right as the high five lands 🙌 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "lD7IiZDEIcaaS6qE20V2",
+   "created_at": "2026-12-15T22:24:11.140Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "00:00",
+   "scheduled_for": "2026-12-16T05:00:00Z",
+   "video": "stapler-slam",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9d40ae796dfdb70c1317d82b082f221a619d8bf1/brand/social/unspool-ad-stapler-slam.mp4",
+   "caption": "pause it right as the stapler slams down 📎 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable #capybara #pixelart #cozyvibes",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable",
+    "capybara",
+    "pixelart",
+    "cozyvibes"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "00:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "X5436OJLYAWQNVrwC77i",
+   "created_at": "2026-12-15T22:24:12.565Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "00:30",
+   "scheduled_for": "2026-12-16T05:30:00Z",
+   "video": "popcorn-pop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/335374ad80eda0e40165d759af7fe7d1694469f2/brand/social/unspool-ad-popcorn-pop.mp4",
+   "caption": "pause it right before the popcorn pops 🍿 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "00:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "GwAXwWLkhB7LWC4gfjuO",
+   "created_at": "2026-12-15T22:24:13.982Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "01:00",
+   "scheduled_for": "2026-12-16T06:00:00Z",
+   "video": "toast-pop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1346480d24cbf61069b32b77055a735594dc1a7f/brand/social/unspool-ad-toast-pop.mp4",
+   "caption": "pause it right before the toast pops 🍞 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "01:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "TMqXPf080o4M1VzbQr5y",
+   "created_at": "2026-12-15T22:24:15.824Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "01:30",
+   "scheduled_for": "2026-12-16T06:30:00Z",
+   "video": "vending-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/14a9cf0e1117414ed99aefb419f3af404c4840b4/brand/social/unspool-ad-vending-drop.mp4",
+   "caption": "pause it right before the snack drops 🍿 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "01:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15 5:21 pm ET: Instagram 2 an hour, proven stories + timing ads only",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Q4xfjFkjFkywSPixFkKg",
+   "created_at": "2026-12-15T22:24:18.064Z"
   }
  ],
  "comments": {
@@ -47772,78 +48479,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T07:38:07.634Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T09:37:42.441Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T09:37:48.152Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T10:05:41.598Z",
-   "command": "status"
-  },
-  {
-   "at": "2026-12-13T10:05:42.657Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-13T10:05:54.393Z",
-   "command": "backfill"
-  },
-  {
-   "at": "2026-12-13T10:06:37.692Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-13T10:06:40.274Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-13T10:10:11.001Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-13T10:10:16.642Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-13T10:10:21.585Z",
-   "command": "daily"
-  },
-  {
-   "at": "2026-12-13T11:37:58.333Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T11:38:04.567Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T13:38:03.714Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T13:38:12.802Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T15:38:02.218Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T15:38:04.151Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-13T17:37:50.019Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-13T17:37:51.522Z",
    "command": "collect"
   },
@@ -48570,6 +49205,78 @@
   {
    "at": "2026-12-15T21:38:41.848Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-15T22:23:13.401Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-15T22:23:14.129Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-15T22:23:14.479Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-15T22:23:54.328Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:23:56.270Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:23:58.386Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:23:59.726Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:02.106Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:03.422Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:04.724Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:06.262Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:07.746Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:08.988Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:11.269Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:12.684Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:14.113Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:15.950Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:24:23.912Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
@@ -49572,24 +50279,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-06T09:40:27.130Z",
-   "kind": "post",
-   "decision": "cancelled facebook stock-market at 2026-12-06T23:30:00Z",
-   "why": "caption link had no utm tag (the owner, 2026-12-06: every link tagged per post); rescheduled with a tagged link"
-  },
-  {
-   "at": "2026-12-06T09:44:06.464Z",
-   "kind": "ad",
-   "decision": "queued the-essay-part-3b on TikTok, YouTube, Instagram, Facebook",
-   "why": "The Essay Part 3 already exists (path B: explain every page, the most-voted path) and was never posted; the owner asked to continue the series. Part 4 waits for real votes on Part 3."
-  },
-  {
-   "at": "2026-12-06T09:44:06.464Z",
-   "kind": "rule",
-   "decision": "only narrated ads are planned; 10 voiceless + 3 demo-only ads left out",
-   "why": "the owner, 2026-12-06: voiceless ads don't work"
-  },
   {
    "at": "2026-12-06T09:44:06.464Z",
    "kind": "rule",
@@ -52666,6 +53355,24 @@
    "decision": "instagram stepped back to 4 a day",
    "why": "6 posts rejected in 3 days",
    "needs_owner": true
+  },
+  {
+   "at": "2026-12-15T22:23:13.969Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-prehistoric at 2026-12-15T23:16:00Z",
+   "why": "owner 2026-12-15 5:21 pm ET: \"INSTAGRAM SHOULD BE 2x an HOUR ... INSTAGRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES\""
+  },
+  {
+   "at": "2026-12-15T22:23:14.336Z",
+   "kind": "post",
+   "decision": "cancelled instagram notes-to-lesson-in-minutes at 2026-12-16T01:22:00Z",
+   "why": "owner 2026-12-15 5:21 pm ET: \"INSTAGRAM SHOULD BE 2x an HOUR ... INSTAGRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES\""
+  },
+  {
+   "at": "2026-12-15T22:23:15.519Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-cats-bears at 2026-12-16T02:26:00Z",
+   "why": "owner 2026-12-15 5:21 pm ET: \"INSTAGRAM SHOULD BE 2x an HOUR ... INSTAGRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES\""
   }
  ],
  "breakouts": [
