@@ -293,6 +293,11 @@ const replyText = (res: Anthropic.Beta.BetaMessage) => res.content.flatMap((b) =
  * If the API rejects the schema, the same call is made as prompted JSON with the schema in the prompt.
  */
 type StructuredOpts<T extends z.ZodType> = {
+  /**
+   * Whether the last try moves to the stronger model, given the problem the try before it had (default: always).
+   * Pipeline flag plan_no_escalate: the planner escalates only for a plan with too few reels.
+   */
+  escalate?: (lastProblem: string) => boolean;
   model?: string;
   effort?: Effort;
   schema: T;
@@ -374,7 +379,7 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
   let repaired = false;
   for (let attempt = 0; attempt < tries; attempt++) {
     // Last try: a stronger model, which follows the format far more reliably.
-    if (attempt === tries - 1 && model !== MODEL) { model = MODEL; effort = opts.lastEffort ?? EFFORT; }
+    if (attempt === tries - 1 && model !== MODEL && (opts.escalate?.(lastProblem) ?? true)) { model = MODEL; effort = opts.lastEffort ?? EFFORT; }
     track.prompted = prompted;
     const asked = lastProblem
       ? `${opts.prompt}\n\nYour previous answer was invalid (${lastProblem}). Return corrected output.${amend ? `\n\n${amend}` : ""}`
@@ -534,6 +539,12 @@ export async function planSpool(
      * reels 1 and 2 kept (as `keep` keeps them), since reel 1 may already be being written from them. No effect with `keep`.
      */
     keepOnRetry?: boolean;
+    /**
+     * Pipeline flag plan_no_escalate: a plan with too many reels is never sent to the stronger model (12-52 s, 7 of
+     * 143 plans in a week): its third try stays on the planner's model and, still too long, it is cut to MAX_REELS as
+     * before. A plan with too few reels gets the stronger model on its third try, as before.
+     */
+    noEscalate?: boolean;
   } = {},
 ): Promise<Plan> {
   const { keep, onProgress } = opts;
@@ -570,6 +581,9 @@ Rules:
     : undefined;
 
   const countProblem = (n: number) => (n >= MIN_REELS && n <= MAX_REELS ? null : `expected ${MIN_REELS}–${MAX_REELS} reels, got ${n}`);
+  // plan_no_escalate: from the third reply on, too many reels is accepted (the plan is cut to MAX_REELS below).
+  let replies = 0;
+  const tooMany = (n: number) => n > MAX_REELS;
   const plan = await structured({
     schema: PlanSchema,
     system: systemBlocks(fileName, text),
@@ -580,8 +594,10 @@ Rules:
     report: opts.report,
     ...(opts.noThinking ? { noThinking: true } : {}),
     ...(opts.compact ? { compact: true } : {}),
+    ...(opts.noEscalate ? { escalate: (problem: string) => /reels, got [0-2]$/.test(problem) } : {}),
     validate: (p) => {
-      const count = countProblem(p.reels.length);
+      replies++;
+      const count = opts.noEscalate && replies >= 3 && tooMany(p.reels.length) ? null : countProblem(p.reels.length);
       const problems = count ? [count] : [];
       const k = keeping();
       if (k && !sameTitle(p.reels[0]?.title ?? "", k.first.title)) problems.push(`reel 1 must be titled ${JSON.stringify(k.first.title)}`);

@@ -232,8 +232,8 @@ function writerNote(w: ReturnType<typeof writerFlags>) {
 }
 
 /** The planner settings the pipeline flags ask for (planner_no_thinking, compact_json). */
-const plannerFlags = (flags: PipelineFlags) => ({ ...(flags.planner_no_thinking === true ? { noThinking: true } : {}), ...(flags.compact_json === true ? { compact: true } : {}) });
-const plannerNote = (flags: PipelineFlags) => [flags.planner_no_thinking === true ? "nothink=1" : "", flags.compact_json === true ? "compact=1" : ""].filter(Boolean).join(" ");
+const plannerFlags = (flags: PipelineFlags) => ({ ...(flags.planner_no_thinking === true ? { noThinking: true } : {}), ...(flags.compact_json === true ? { compact: true } : {}), ...(flags.plan_no_escalate === true ? { noEscalate: true } : {}) });
+const plannerNote = (flags: PipelineFlags) => [flags.planner_no_thinking === true ? "nothink=1" : "", flags.compact_json === true ? "compact=1" : "", flags.plan_no_escalate === true ? "noesc=1" : ""].filter(Boolean).join(" ");
 
 /**
  * Pipeline flag voice_split_take: the line reel 1's second voice take starts at. true: the quiz question (the reel's

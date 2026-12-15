@@ -291,6 +291,12 @@ export type PipelineFlags = {
    * asked for in at most 12 words each (they ran ~20-25). Timing note on call_write: sh=1. Default off.
    */
   short_header?: boolean;
+  /**
+   * The planner's third try stays on its own model for a plan with too many reels (which is then cut to 15, as
+   * before) instead of moving to the strongest model (12-52 s; 7 of 143 plans in a week). Too few reels still
+   * escalates. Reel 1 never waits for the plan; reel 2 onwards does. Default off.
+   */
+  plan_no_escalate?: boolean;
 };
 
 const FLAGS_TTL = 30_000;
