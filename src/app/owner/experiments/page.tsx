@@ -7,7 +7,7 @@ import { ownerNeedsUnlock } from "@/lib/owner-passkey";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "A/B tests", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Tests & experiments", robots: { index: false, follow: false } };
 
 /** The owner's A/B test results and switches. ?view=terminal: the terminal view's look. Owner only, Face ID unlocked. */
 export default async function ExperimentsPage({ searchParams }: PageProps<"/owner/experiments">) {
@@ -26,7 +26,7 @@ export default async function ExperimentsPage({ searchParams }: PageProps<"/owne
             terminal view ↗
           </Link>
         </div>
-        <h1 className="mt-3 font-display text-[32px] leading-none">A/B tests</h1>
+        <h1 className="mt-3 font-display text-[32px] leading-none">Tests &amp; experiments</h1>
         <div className="mt-5">
           <ExperimentsDashboard />
         </div>

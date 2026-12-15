@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Feed } from "@/components/reel/feed";
+import { AuthModal } from "@/components/auth/auth-modal";
+import { openAuth } from "@/components/auth/auth-store";
+import { Feed, type FeedItem, type PlayGateState } from "@/components/reel/feed";
+import { PREVIEW_REASON } from "@/components/spool/spool-feed";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import type { ReelScript } from "@/lib/schema";
 import { buildSegments } from "@/lib/segments";
@@ -21,7 +24,7 @@ function tone(freq: number, seconds = 2.5) {
   return `data:audio/wav;base64,${btoa(bin)}`;
 }
 
-export function LabPlayer({ script, gate = false, multi = false, net = false, speech, siblings = [] }: { script: ReelScript; gate?: boolean; /** Three reels with tone "voices", to test that only one plays. */ multi?: boolean; /** Multi with signed-looking network URLs (re-signed every rebuild), served by the test's own route. */ net?: boolean; /** ?speech=1: a spoken stand-in voiceover made locally (./speech), with exact word timings; lead/tail = silence around each clip. */ speech?: { lead?: number; tail?: number }; /** The document's other reels (title and hook only), as the real spool sends them: the outro teases the next one. */ siblings?: { index: number; title: string; hook: string }[] }) {
+export function LabPlayer({ script, gate = false, multi = false, net = false, speech, siblings = [] }: { script: ReelScript; gate?: boolean | "old"; /** Three reels with tone "voices", to test that only one plays. */ multi?: boolean; /** Multi with signed-looking network URLs (re-signed every rebuild), served by the test's own route. */ net?: boolean; /** ?speech=1: a spoken stand-in voiceover made locally (./speech), with exact word timings; lead/tail = silence around each clip. */ speech?: { lead?: number; tail?: number }; /** The document's other reels (title and hook only), as the real spool sends them: the outro teases the next one. */ siblings?: { index: number; title: string; hook: string }[] }) {
   // ?multi=1 re-creates the reels every 2 s, like the spool page's polling while later reels are still being made.
   const [tick, setTick] = useState(0);
   useEffect(() => {
@@ -75,7 +78,35 @@ export function LabPlayer({ script, gate = false, multi = false, net = false, sp
   const spool = { ...SAMPLE_SPOOL, id: "lab", demo: false, title: script.title, totalReels: Math.max(1, script.index, ...others.map((r) => r.index)), freeReels: 1, reels: [{ id: "lab-1", index: script.index, title: script.title, hook: "", status: "ready" as const, locked: false, script, ...(voices ? { audio: voices[0] } : {}) }, ...others] };
   return (
     <div style={{ height: "100dvh" }}>
-      <Feed items={[{ key: "lab-1", spool, reel: spool.reels[0] }]} viewer={null} tab="doc" onPlayGate={gate ? () => alert("sign up") : undefined} />
+      <LabGateFeed items={[{ key: "lab-1", spool, reel: spool.reels[0] }]} gate={gate} />
     </div>
+  );
+}
+
+/**
+ * ?gate=1: the signed-out preview as the spool page runs it (play pill, 5 seconds, paused under the sign-up button, the
+ * sign-up sheet with its reason). ?gate=old: the screen before Dec 15 2026 (the pill opened sign-up at once).
+ */
+function LabGateFeed({ items, gate }: { items: FeedItem[]; gate: boolean | "old" }) {
+  const [phase, setPhase] = useState<PlayGateState["phase"]>("poster");
+  const ask = () => openAuth("signup", gate === "old" ? {} : { reason: PREVIEW_REASON });
+  const g: PlayGateState | undefined = !gate
+    ? undefined
+    : gate === "old"
+      ? { phase: "poster", play: ask, reached: ask, signUp: ask }
+      : {
+          phase,
+          play: () => setPhase("preview"),
+          reached: () => {
+            setPhase("paused");
+            ask();
+          },
+          signUp: ask,
+        };
+  return (
+    <>
+      <Feed items={items} viewer={null} tab="doc" gate={g} />
+      <AuthModal />
+    </>
   );
 }

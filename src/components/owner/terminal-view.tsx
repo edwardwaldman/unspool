@@ -434,10 +434,10 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           <PurchasesLines tick={refreshedAt} />
         </Box>
 
-        {/* A/B tests: the results live on their own page (/owner/experiments?view=terminal) */}
-        <Box title="Experiments">
+        {/* A/B tests and the signed-out preview: everything lives on its own page (/owner/experiments?view=terminal) */}
+        <div className="border border-[#1d3b25] bg-[#060b08] px-2 py-1 text-[11.5px]">
           <ExperimentsLine />
-        </Box>
+        </div>
       </div>
     </div>
   );

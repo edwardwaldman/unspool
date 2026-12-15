@@ -84,6 +84,7 @@ export function ReelView({
   poster = false,
   unlockAll,
   replayGate,
+  previewLimit,
 }: {
   spool: SpoolDTO;
   reel: ReelDTO;
@@ -112,6 +113,8 @@ export function ReelView({
   unlockAll?: () => void;
   /** Free plan: a free reel plays once, and playing it again (replay, coming back to it) calls this: the paywall. */
   replayGate?: () => void;
+  /** Signed-out preview: after this many seconds of the reel actually playing, `onReached` runs (once). */
+  previewLimit?: { seconds: number; onReached: () => void };
 }) {
   // Old reels get today's visual repairs too (nothing said or timed changes).
   const script = useMemo(() => repairVisuals(reel.script!), [reel.script]);
@@ -133,6 +136,27 @@ export function ReelView({
     if (!active || preview || record) return;
     writeResume(pb.ended || pb.seg === 0 ? null : { id: reel.id, seg: pb.seg });
   }, [active, preview, record, pb.seg, pb.ended, reel.id]);
+  // Signed-out preview: counted in the reel's own time (a slow clip or a pause doesn't eat into it).
+  const limitRef = useRef(previewLimit);
+  useEffect(() => {
+    limitRef.current = previewLimit;
+  });
+  const limitFired = useRef(false);
+  const limitOn = Boolean(previewLimit);
+  useEffect(() => {
+    if (!limitOn) limitFired.current = false;
+    else if (!limitFired.current && pb.elapsed >= limitRef.current!.seconds) {
+      limitFired.current = true;
+      limitRef.current!.onReached();
+    }
+  }, [limitOn, pb.elapsed]);
+  // Visit log: the reel really playing (not the preview, not the landing page's silent loop), once per reel here.
+  const playedLogged = useRef<string | null>(null);
+  useEffect(() => {
+    if (preview || record || limitOn || !active || !pb.playing || pb.elapsed < 1 || playedLogged.current === reel.id) return;
+    playedLogged.current = reel.id;
+    track("reel_played", reel.index);
+  }, [preview, record, limitOn, active, pb.playing, pb.elapsed, reel.id, reel.index]);
   // Free reels play once: finished here, remembered (watched-once.ts); gated once it leaves the screen.
   const endedHere = useRef(false);
   useEffect(() => {

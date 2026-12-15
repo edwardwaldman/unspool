@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { supabaseConfigured } from "@/lib/config";
 import { experimentResults, isResultRange } from "@/lib/experiment-results";
+import { previewCompare } from "@/lib/preview-results";
 import { clearExperimentCache, EXP_PREVIEW_COOKIE, experimentConfig } from "@/lib/experiments";
 import { EXPERIMENT_KEYS, isExperimentKey, isVariant, PLUS_TEST_CENTS } from "@/lib/experiments-shared";
 import { error, json, notConfigured } from "@/lib/http";
@@ -53,8 +54,16 @@ export async function GET(req: Request) {
   const range = isResultRange(asked) ? asked : "start";
   // The Stripe price check only matters while the price test is on (it makes the test price if it's missing).
   const priceOn = Boolean(cfg.get("price_week")?.enabled);
-  const [results, prices] = await Promise.all([experimentResults(rows, range), priceOn ? stripePrices() : Promise.resolve(null)]);
-  return json({ range, results, prices, preview: previewOf((await cookies()).get(EXP_PREVIEW_COOKIE)?.value), at: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
+  // The signed-out preview's before vs after (shipped to everyone, not a split test): lib/preview-results.ts.
+  const [results, prices, signedOut] = await Promise.all([
+    experimentResults(rows, range),
+    priceOn ? stripePrices() : Promise.resolve(null),
+    previewCompare().catch((err) => {
+      console.error("[owner/experiments] preview compare failed", err);
+      return null;
+    }),
+  ]);
+  return json({ range, results, prices, signedOut, preview: previewOf((await cookies()).get(EXP_PREVIEW_COOKIE)?.value), at: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
 }
 
 /**
