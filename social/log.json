@@ -48107,6 +48107,45 @@
    "status": "scheduled",
    "ayrshare_id": "lPx56FFqy3E05h8BTDdu",
    "created_at": "2026-12-15T22:30:36.312Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "02:05",
+   "scheduled_for": "2026-12-16T07:05:00Z",
+   "video": "ruler-twang",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6faf89d15969ee00ebf24280a525161b7663b46e/brand/social/unspool-ad-ruler-twang.mp4",
+   "caption": "pause it right when the ruler twangs 📏 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Ruler Twangs! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "02:05"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "CSAB9VpPnLN20wLtFYal",
+   "created_at": "2026-12-15T22:40:15.677Z"
   }
  ],
  "comments": {
@@ -48879,10 +48918,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-13T21:37:41.575Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-13T22:18:17.653Z",
    "command": "cancel"
@@ -49678,6 +49713,10 @@
   {
    "at": "2026-12-15T22:30:43.281Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-15T22:40:14.528Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
