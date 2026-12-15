@@ -291,6 +291,15 @@ const fresh = () => {
   loadingRow.enabled = true;
 }
 
+// 3c. The public widget feed: names, on/off, days, verdict and reason only, with no numbers at all
+{
+  const { GET: widgetGET } = await import("../src/app/api/experiments/widget/route.ts");
+  const body = (await (await widgetGET()).json()) as { tests: Record<string, unknown>[] };
+  const keys = new Set(body.tests.flatMap((t) => Object.keys(t)));
+  check(body.tests.length === 5 && [...keys].every((k) => ["name", "on", "daysRunning", "verdict", "reason"].includes(k)), `widget fields are only name/on/daysRunning/verdict/reason (${[...keys].join(",")})`);
+  check(body.tests.every((t) => !/\d|\$/.test(`${t.verdict} ${t.reason}`)), "widget verdicts and reasons carry no numbers or money");
+}
+
 // 4. The checkout charges the arm read on the server
 async function checkoutAs(variant: "control" | "test", body: Record<string, unknown>) {
   fresh();
