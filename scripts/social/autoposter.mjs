@@ -2714,7 +2714,45 @@ async function main() {
     log.runs.push({ at: run.at, command: cmd });
     log.runs = log.runs.slice(-200);
     writeJson(LOG, log);
+    writeWidget(log);
   }
+}
+
+// social/widget.json: the owner's iPhone Home Screen widget (2026-12-15: "replace it with how many things have been posted").
+// Public and read-only (served from GitHub raw), so it holds counts and times only: no views, ids, links or keys.
+// Rewritten every time a command saves the log (sync runs at least every 2 hours).
+const WIDGET = path.join(ROOT, "social/widget.json");
+function writeWidget(log) {
+  const dayEt = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+  const now = Date.now();
+  const today = dayEt(new Date(now).toISOString());
+  const weekAgo = now - 7 * 864e5;
+  const names = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube", facebook: "Facebook" };
+  const when = (p) => p.posted_at || p.scheduled_for;
+  const platforms = {};
+  for (const [k, name] of Object.entries(names)) {
+    const posts = (log.posts || []).filter((p) => p.platform === k && when(p));
+    const live = posts.filter((p) => p.status === "posted");
+    const upcoming = posts.filter((p) => p.status === "scheduled" && Date.parse(p.scheduled_for) > now).map((p) => p.scheduled_for).sort();
+    const lastLive = live.map(when).sort().pop() || null;
+    platforms[k] = {
+      name,
+      today: live.filter((p) => dayEt(when(p)) === today).length,
+      scheduled_today: upcoming.filter((t) => dayEt(t) === today).length,
+      last_7_days: live.filter((p) => Date.parse(when(p)) >= weekAgo).length,
+      all_time: live.length,
+      last_post_at: lastLive,
+      next_post_at: upcoming[0] || null,
+    };
+  }
+  const sum = (f) => Object.values(platforms).reduce((n, p) => n + p[f], 0);
+  writeJson(WIDGET, {
+    updated_at: new Date(now).toISOString(),
+    date_et: today,
+    note: "Posts that went live (Ayrshare status posted), by platform. today and date_et use New York time. Refreshed every time the autoposter syncs (at least every 2 hours).",
+    totals: { today: sum("today"), scheduled_today: sum("scheduled_today"), last_7_days: sum("last_7_days"), all_time: sum("all_time") },
+    platforms,
+  });
 }
 
 main().catch((e) => {
