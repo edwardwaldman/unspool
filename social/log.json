@@ -12272,6 +12272,30 @@
       "saves": 1.88
      },
      "baseline": "rolling: our last 10 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-15T17:39:56.382Z",
+     "age_h": 168.2,
+     "metrics": {
+      "views": 4958,
+      "watch": 7.598,
+      "avg_watch_s": 7.598,
+      "likes": 18,
+      "comments": 3,
+      "shares": 1,
+      "saves": 4,
+      "reach": 3510
+     },
+     "score": 0.761,
+     "ratios": {
+      "views": 1.05,
+      "watch": 1.2,
+      "likes": 0.45,
+      "comments": 0.11,
+      "shares": 0.16,
+      "saves": 0.59
+     },
+     "baseline": "rolling: our last 10 posts at 7d"
     }
    },
    "stats48h": {
@@ -13069,6 +13093,27 @@
       "comments": 1
      },
      "baseline": "rolling: our last 10 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-15T17:39:57.354Z",
+     "age_h": 168.2,
+     "metrics": {
+      "views": 272,
+      "watch": 38.21,
+      "avg_watch_s": 38.21,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 254
+     },
+     "score": 1.645,
+     "ratios": {
+      "views": 2.38,
+      "watch": 1.68,
+      "likes": 0,
+      "comments": 1
+     },
+     "baseline": "rolling: our last 10 posts at 7d"
     }
    },
    "stats48h": {
@@ -39037,8 +39082,72 @@
       "follows": 2.64
      },
      "baseline": "rolling: our last 29 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T17:39:57.691Z",
+     "age_h": 48.2,
+     "metrics": {
+      "views": 1249,
+      "watch": 0.1936,
+      "avg_watch_s": 7.25,
+      "likes": 34,
+      "comments": 6,
+      "shares": 0,
+      "saves": 2,
+      "follows": 1,
+      "reach": 0,
+      "duration_s": 9.614
+     },
+     "score": 2.835,
+     "ratios": {
+      "views": 4.51,
+      "watch": 2.03,
+      "likes": 5,
+      "comments": 1.25,
+      "shares": 0,
+      "saves": 1.87,
+      "follows": 2.64
+     },
+     "baseline": "rolling: our last 29 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 1249,
+    "watch": 0.1936,
+    "avg_watch_s": 7.25,
+    "likes": 34,
+    "comments": 6,
+    "shares": 0,
+    "saves": 2,
+    "follows": 1,
+    "reach": 0,
+    "duration_s": 9.614
+   },
+   "stats_age_hours": 48.2,
+   "not_measured": [],
+   "score": 2.835,
+   "score_ratios": {
+    "views": 4.51,
+    "watch": 2.03,
+    "likes": 5,
+    "comments": 1.25,
+    "shares": 0,
+    "saves": 1.87,
+    "follows": 2.64
+   },
+   "baseline": {
+    "source": "rolling: our last 29 posts at 48h",
+    "avg": {
+     "views": 276.79,
+     "watch": 0.1,
+     "likes": 5.62,
+     "comments": 4.79,
+     "shares": 0.1,
+     "saves": 1.07,
+     "follows": 0.38
+    }
+   },
+   "scored_at": "2026-12-15T17:39:57.691Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -39506,8 +39615,63 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T17:39:57.914Z",
+     "age_h": 49.7,
+     "metrics": {
+      "views": 80,
+      "watch": 17.134428571428572,
+      "avg_watch_s": 17.134428571428572,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 75
+     },
+     "score": 0.497,
+     "ratios": {
+      "views": 0.3,
+      "watch": 1.09,
+      "likes": 0,
+      "comments": 0.88,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 80,
+    "watch": 17.134428571428572,
+    "avg_watch_s": 17.134428571428572,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "reach": 75
+   },
+   "stats_age_hours": 49.7,
+   "not_measured": [
+    "saves",
+    "follows"
+   ],
+   "score": 0.497,
+   "score_ratios": {
+    "views": 0.3,
+    "watch": 1.09,
+    "likes": 0,
+    "comments": 0.88,
+    "shares": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 265.77,
+     "watch": 15.66,
+     "likes": 0.63,
+     "comments": 1.13,
+     "shares": 0.03
+    }
+   },
+   "scored_at": "2026-12-15T17:39:57.914Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -39593,8 +39757,63 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T17:39:58.310Z",
+     "age_h": 48.2,
+     "metrics": {
+      "views": 738,
+      "watch": 14.096543046357615,
+      "avg_watch_s": 14.096543046357615,
+      "likes": 6,
+      "comments": 1,
+      "shares": 0,
+      "reach": 563
+     },
+     "score": 2.002,
+     "ratios": {
+      "views": 2.78,
+      "watch": 0.9,
+      "likes": 5,
+      "comments": 0.88,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 738,
+    "watch": 14.096543046357615,
+    "avg_watch_s": 14.096543046357615,
+    "likes": 6,
+    "comments": 1,
+    "shares": 0,
+    "reach": 563
+   },
+   "stats_age_hours": 48.2,
+   "not_measured": [
+    "saves",
+    "follows"
+   ],
+   "score": 2.002,
+   "score_ratios": {
+    "views": 2.78,
+    "watch": 0.9,
+    "likes": 5,
+    "comments": 0.88,
+    "shares": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 265.77,
+     "watch": 15.66,
+     "likes": 0.63,
+     "comments": 1.13,
+     "shares": 0.03
+    }
+   },
+   "scored_at": "2026-12-15T17:39:58.310Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -42880,6 +43099,33 @@
       "follows": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-15T17:39:59.745Z",
+     "age_h": 24.2,
+     "metrics": {
+      "views": 286,
+      "watch": 0.1893,
+      "avg_watch_s": 10.76,
+      "likes": 6,
+      "comments": 5,
+      "shares": 0,
+      "saves": 3,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 24.823
+     },
+     "score": 1.071,
+     "ratios": {
+      "views": 0.84,
+      "watch": 1.79,
+      "likes": 0.83,
+      "comments": 1.13,
+      "shares": 0,
+      "saves": 2.65,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -45634,9 +45880,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "444uyeRWiFaB1Um5Lf90",
-   "created_at": "2026-12-15T03:58:29.866Z"
+   "created_at": "2026-12-15T03:58:29.866Z",
+   "posted_at": "2026-12-15T17:30:00Z",
+   "social_id": "7719584599680011533",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7719584599680011533",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -46931,14 +47181,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T07:05:33.152Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-13T07:05:34.013Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-13T07:05:35.048Z",
    "command": "plan"
   },
@@ -47728,6 +47970,14 @@
   },
   {
    "at": "2026-12-15T15:41:15.303Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-15T17:39:49.741Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-15T17:39:55.370Z",
    "command": "collect"
   }
  ],
