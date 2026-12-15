@@ -843,6 +843,15 @@ function earlyReelOne(ctx: {
             return 0;
           });
           funded += more;
+          // More reels paid for early than the plan ended with (never expected: a plan has at least the 2 it streamed):
+          // the extra ones are refunded (refund_reel_credit, once per reel) instead of being paid for and never shown.
+          const extra = overClaimedReels(funded, count);
+          if (extra.length) {
+            const { data: rowsOver } = await db.from("reels").select("id,index").eq("document_id", documentId).in("index", extra);
+            for (const r of (rowsOver ?? []) as { id: string; index: number }[]) await refundReel(r.id);
+            funded = Math.min(funded, count);
+            logTiming(documentId, "early_paid_refund", Date.now() - ctx.planStart, `refunded=${rowsOver?.length ?? 0} reels=${count}`);
+          }
           if (!ctx.plan_.watermark) await db.from("documents").update({ paid_reels: Math.min(funded, 32767) }).eq("id", documentId).then(() => undefined, () => undefined);
           logTiming(documentId, "early_paid_rest", Date.now() - ctx.planStart, `funded=${funded} reels=${count}`);
         }
@@ -861,6 +870,16 @@ function earlyReelOne(ctx: {
  * own kept reels are), when a plan sent again changed it. Reel 1's row is never rewritten after it's saved. The same
  * plan object when nothing differs.
  */
+/**
+ * early_reel_one_paid: the reel indexes paid for early beyond the plan's final reel count (refunded in finish()).
+ * Empty in every normal case (a plan keeps at least the 2 reels it streamed before reel 1 was paid for).
+ */
+export function overClaimedReels(funded: number, count: number): number[] {
+  const out: number[] = [];
+  for (let i = Math.max(count, 0) + 1; i <= funded; i++) out.push(i);
+  return out;
+}
+
 function holdReelTwo(plan: Plan, saved: Plan): Plan {
   const want = saved.reels[1];
   const got = plan.reels[1];
