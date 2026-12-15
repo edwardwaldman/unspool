@@ -2,15 +2,19 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { SpoolDTO } from "@/lib/spool-types";
 import { useLaunching, type UploadState } from "../upload/upload-store";
-import { searchesFor, subjectOf } from "../upload/launch-card";
-import { reelAccent, reelVars } from "./accent";
 import { ParticleField } from "./particle-field";
-import { ThreadGame } from "./thread-game";
 import { track } from "../analytics/track";
 import { NotifyWhenReady } from "../push/notify-ui";
+import { useExperiments } from "../analytics/experiments";
+import { LOADING_SWITCH_MS, type ExperimentKey } from "@/lib/experiments-shared";
+import { stripMarkup } from "@/lib/markup";
+
+/** The loading_5s A/B test: logged as seen when a real upload's loading card shows. */
+const LOADING_TESTS: ExperimentKey[] = ["loading_5s"];
+const NO_TESTS: ExperimentKey[] = [];
 
 const STAGES = ["Upload", "Read", "Plan", "Write"] as const;
 
@@ -59,7 +63,7 @@ const MOST_READY_BY_S = { doc: 75, topic: 115 };
  * 2026): reels now arrive while a paced number still read about 20-35%, so it looked stuck. Only after the usual
  * time for this kind of upload does a line say bigger files take a little longer.
  */
-function WaitClock({ since, topic, pool, jobs }: { since?: string; topic: boolean; pool: TickerPool; jobs: string[] }) {
+function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
   // Starts empty and fills on the first tick, so the server and browser render the same thing.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -71,99 +75,48 @@ function WaitClock({ since, topic, pool, jobs }: { since?: string; topic: boolea
   const elapsed = Math.max(0, (now - start) / 1000);
   const slow = elapsed >= (topic ? MOST_READY_BY_S.topic : MOST_READY_BY_S.doc);
   return (
-    <div className="mt-3 max-w-[320px]" aria-live="off" data-testid="wait-clock">
+    <div className="mt-2" aria-live="off" data-testid="wait-clock">
       {/* No bar and no percentage (the owner's calls): just the jobs racing, plus a line if it runs long. */}
-      <div className="flex items-center gap-2 text-[12.5px] text-white/70">
+      <div className="flex items-center gap-2 text-[12.5px] text-muted">
         {slow && <span className="shrink-0">Almost there, bigger files take a little longer</span>}
-        {/* Restarts when the real stage changes, so the jobs always match what's actually happening. */}
-        <TaskTicker key={`${topic}-${pool}`} jobs={jobs} />
       </div>
     </div>
   );
 }
 
-type TickerPool = "research" | "read" | "plan" | "write";
+/** The loading card stays up at least this long, ticking through every step (owner, Dec 13). */
+export const LOADING_MIN_MS = 8000;
 
-// The small jobs racing to 100% under the heading, one pool per real stage. Each pool is long enough that, at
-// about 1.4 s a job, nothing comes round again during a normal wait (the old list of ten looped every 13 s). Labels
-// stay short so they fit beside "Almost there, ..." on a phone without being cut off.
-const TICKS: Record<TickerPool, string[]> = {
-  research: [
-    "Planning the searches", "Searching the web", "Opening top results", "Reading a .edu page", "Checking who wrote it", "Skipping ads and spam",
-    "Reading a .org page", "Checking the dates", "Reading a textbook page", "Skipping thin pages", "Reading a study guide", "Finding definitions",
-    "Reading course notes", "Finding key terms", "Pulling out numbers", "Comparing two sources", "Finding examples", "Cross-checking facts",
-    "Settling a disagreement", "Checking it's current", "Noting key dates", "Finding the basics", "Finding the big ideas", "Finding common mistakes",
-    "Spotting myths", "Finding exam questions", "Finding the harder bits", "Dropping duplicates", "Summing up each source", "Saving the best sources",
-    "Searching once more", "Filling in the gaps", "Ordering what to learn", "Double-checking facts",
-  ],
-  read: [
-    "Opening the file", "Checking the format", "Finding the pages", "Reading the title", "Finding headings", "Splitting sections",
-    "Removing page numbers", "Reading the intro", "Finding key terms", "Marking bold words", "Underlining definitions", "Spotting dates",
-    "Pulling out numbers", "Reading tables", "Reading figure labels", "Reading captions", "Noting formulas", "Checking units",
-    "Spotting names", "Finding examples", "Reading lists", "Reading footnotes", "Finding the main idea", "Spotting cause and effect",
-    "Finding comparisons", "Noting exceptions", "Spotting steps in order", "Finding vocab words", "Expanding acronyms", "Linking terms to meanings",
-    "Noting what's repeated", "Spotting likely test bits", "Reading the summary", "Cleaning up the text", "Counting the words", "Double-checking terms",
-  ],
-  plan: [
-    "Listing every idea", "Ranking ideas", "Grouping related ideas", "Merging duplicates", "Cutting filler", "Finding the hardest idea",
-    "Putting basics first", "Ordering the lessons", "One idea per reel", "Sizing each reel", "Choosing reel 1", "Linking reels together",
-    "Checking nothing's missed", "Picking examples", "Matching examples to ideas", "Spotting test questions", "Planning the quizzes", "Planning recaps",
-    "Naming each reel", "Choosing visuals", "Picking 2D or 3D", "Planning diagrams", "Picking colors", "Setting the pace",
-    "Balancing reel lengths", "Checking the order", "Checking coverage", "Locking the plan",
-  ],
-  write: [
-    "Writing the hook", "Writing line 1", "Writing line 2", "Writing line 3", "Writing the payoff", "Trimming extra words",
-    "Making it punchier", "Checking facts", "Checking every number", "Checking definitions", "Simplifying jargon", "Adding an example",
-    "Adding a comparison", "Adding a memory trick", "Writing the recap", "Writing the quiz question", "Writing wrong answers", "Checking the answer",
-    "Shuffling the choices", "Writing the explanation", "Timing captions", "Splitting caption phrases", "Highlighting key words", "Picking visuals",
-    "Drawing the diagram", "Labelling the diagram", "Placing the arrows", "Picking icons", "Choosing colors", "Setting the layout",
-    "Sizing the text", "Centering the frame", "Choosing a voice", "Recording the voice", "Checking pronunciation", "Adding pauses",
-    "Matching voice to captions", "Syncing the visuals", "Adding motion", "Smoothing transitions", "Setting the beat", "Building the end card",
-    "Checking the length", "Checking it reads well", "Proofreading", "Checking for repeats", "Final fact check", "Saving the reel",
-  ],
-};
-
-/** This stage's jobs, with the real page count and reel count woven in where they're known. */
-function tickerJobs(pool: TickerPool, pages: number | null, reels: number) {
-  const base = TICKS[pool];
-  const extra =
-    pool === "read" && pages && pages > 1
-      ? Array.from({ length: Math.min(pages, 40) }, (_, i) => `Reading page ${i + 1} of ${pages}`)
-      : pool === "plan" && reels > 1
-        ? Array.from({ length: Math.min(reels, 20) }, (_, i) => `Outlining reel ${i + 1}`)
-        : [];
-  if (!extra.length) return base;
-  // One of the specific ones after every two general ones, in order, so it reads like real progress.
-  const out: string[] = [];
-  base.forEach((job, i) => {
-    out.push(job);
-    if (i % 2 === 1 && extra.length) out.push(extra.shift()!);
-  });
-  return [...out, ...extra];
-}
+/** When each feed slot first showed its loading card, and the slots whose hold is over (module-wide: survives re-renders). */
+const firstShown = new Map<string, number>();
+const holdDone = new Set<string>();
 
 /**
- * One small job after another racing from 0 to 100% (each takes 0.8 to 2 s, so the rhythm isn't mechanical), so it
- * feels like a lot is happening.
+ * Keeps a slot's loading card up until LOADING_MIN_MS after it first showed, even once its reel is ready. A reel that
+ * was ready before the card was ever on screen (a slot rendered off screen, the next reel written in the background)
+ * is never held.
  */
-/** Ticks for job i: 14 to 34 (at 60 ms), the last 4 held at 100%. */
-const jobTicks = (i: number) => 14 + ((i * 7919 + 13) % 21);
-
-function TaskTicker({ jobs }: { jobs: string[] }) {
-  const [s, setS] = useState({ job: 0, tick: 0 });
+export function useLoadingHold(key: string, loading: boolean, onScreen: boolean): { held: boolean } {
+  const [, bump] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setS((p) => (p.tick + 1 >= jobTicks(p.job) ? { job: p.job + 1, tick: 0 } : { job: p.job, tick: p.tick + 1 })), 60);
-    return () => clearInterval(id);
-  }, []);
-  const k = s.tick / (jobTicks(s.job) - 4);
-  const pct = Math.min(100, Math.round(100 * (1 - Math.pow(1 - Math.min(1, k), 2))));
-  return (
-    <span className="flex min-w-0 items-center gap-1.5 text-white/55" aria-hidden data-testid="task-ticker">
-      <span className="h-1 w-1 shrink-0 rounded-full bg-thread/70" />
-      <span className="truncate">{jobs[s.job % jobs.length]}</span>
-      <span className={`shrink-0 font-mono tabular-nums ${pct === 100 ? "text-thread" : "text-white/80"}`}>{pct}%</span>
-    </span>
-  );
+    if (loading) {
+      // No re-render needed: the steps read this on their own 250 ms tick.
+      if (onScreen && !firstShown.has(key)) {
+        firstShown.set(key, Date.now());
+        holdDone.delete(key);
+      }
+      return;
+    }
+    const at = firstShown.get(key);
+    if (at === undefined || holdDone.has(key)) return;
+    const end = () => {
+      holdDone.add(key);
+      bump((n) => n + 1);
+    };
+    const t = window.setTimeout(end, Math.max(0, at + LOADING_MIN_MS - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [key, loading, onScreen]);
+  return { held: !loading && firstShown.has(key) && !holdDone.has(key) };
 }
 
 /** The reel shown in the feed while generation runs: real pipeline stage + the status of each planned reel. */
@@ -174,6 +127,8 @@ export function LoadingReel({
   failed,
   onRetry,
   bottomInset,
+  finishing = false,
+  holdKey,
 }: {
   spool: SpoolDTO | null;
   upload: UploadState | null;
@@ -181,6 +136,10 @@ export function LoadingReel({
   failed?: boolean;
   onRetry?: () => void;
   bottomInset: number;
+  /** The reel is ready but the card is held to LOADING_MIN_MS: the steps finish ticking off. */
+  finishing?: boolean;
+  /** The feed slot's key: the steps tick off over LOADING_MIN_MS from when that slot first showed the card. */
+  holdKey?: string;
 }) {
   const launching = useLaunching();
   const reels = spool?.reels ?? [];
@@ -191,13 +150,11 @@ export function LoadingReel({
   // Broke the content rules: retrying the same thing would only add a strike.
   const blocked = /content rules/i.test(errorText);
   const name = spool?.title ?? spool?.fileName ?? upload?.fileName ?? "Your document";
-  const stage = stageIndex(spool, upload);
+  const stage = finishing ? 4 : stageIndex(spool, upload);
   const ready = reels.filter((r) => r.status === "ready").length;
   const line = stageLine(spool, upload);
   const topic = spool?.fileType === "prompt";
-  const pool: TickerPool = stage >= 3 ? "write" : stage === 2 ? "plan" : topic ? "research" : "read";
   const totalReels = spool?.totalReels || reels.length;
-  const jobs = useMemo(() => tickerJobs(pool, spool?.pageCount ?? null, totalReels), [pool, spool?.pageCount, totalReels]);
   // How long people watch the loading screen (owner panel): shown, then how long and how far it got when it goes.
   const seen = useRef({ at: 0, stage: 0 });
   useEffect(() => {
@@ -210,23 +167,84 @@ export function LoadingReel({
     return () => track("loading_left", `${Math.round((Date.now() - it.at) / 1000)}s, ${STAGES[it.stage] ?? ""}`);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // loading_5s A/B test. "test": 5 s after the card shows, it changes to keep people watching: reel N's own title and
+  // opening line from their plan as soon as they exist, else a short "almost there" with the real current step. Only
+  // real content from their upload is ever shown. "control": the card as before.
+  const realUpload = Boolean(spool) && !spool!.id.startsWith("share-") && !spool!.demo;
+  const exp = useExperiments(realUpload && !isError ? LOADING_TESTS : NO_TESTS);
+  const [past5, setPast5] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setPast5(true), LOADING_SWITCH_MS);
+    return () => window.clearTimeout(t);
+  }, []);
+  const teaser = realUpload && past5 && exp?.variants.loading_5s === "test";
+  const mine = reels.find((r) => r.index === reelIndex);
+  const teaserTitle = mine?.title ? stripMarkup(mine.title).trim() : "";
+  const teaserHook = mine?.hook ? stripMarkup(mine.hook).trim() : "";
+
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden px-6 text-white" style={{ ...reelVars(reelIndex), paddingBottom: bottomInset + 28 }}>
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-paper text-ink" style={{ paddingBottom: bottomInset }}>
       <ParticleField active pulse={stage} />
 
+      {/* Owner's call (Dec 13 2026): the loading isn't the whole screen. A card, like the Full Access one, over the
+          reel's dimmed background: what it's writing, the short checklist, how many are ready, and the ways out. */}
       {!isError && (
-      <div className="relative z-10 pt-[64px]">
-        <div className="truncate text-[13px] font-medium text-white/70">{name}</div>
-        <h2 className="mt-4 font-display text-[32px] leading-[1.02]">
-          {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}.` : "Unspooling your doc."}
-        </h2>
-        <p className="mt-2 text-[14.5px] text-muted">
-          {`${stage < 3 ? (spool?.fileType === "prompt" ? "Usually a minute or two: it researches the topic first. " : "Usually about a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
-        </p>
-        <WaitClock since={spool?.createdAt} topic={topic} pool={pool} jobs={jobs} />
-        {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
-        {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
-      </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+          className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto bg-black/40 px-6 py-6"
+          style={{ paddingBottom: bottomInset + 24 }}
+          data-testid="loading-card-backdrop"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[350px] rounded-[28px] bg-surface p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
+            data-testid="loading-card"
+          >
+            {teaser ? (
+              <LoadingTeaser reelIndex={reelIndex} title={teaserTitle} hook={teaserHook} line={finishing ? "Ready" : line} />
+            ) : (
+              <>
+                <h2 className="font-display text-[24px] leading-[1.05] text-ink">
+                  {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}` : "Unspooling your doc"}
+                </h2>
+                <p className="mt-1.5 text-[13.5px] leading-snug text-muted">
+                  {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
+                </p>
+                <WaitClock since={spool?.createdAt} topic={topic} />
+                {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} holdKey={holdKey} finishing={finishing} />}
+              </>
+            )}
+            {reels.length > 0 && (
+              <div className="mt-4" aria-live="polite">
+                <div className="mb-2 flex items-baseline justify-between text-[12px] text-muted">
+                  <span>Your {reels.length} reels</span>
+                  <span className="font-mono">
+                    {ready}/{reels.length} ready
+                  </span>
+                </div>
+                <div className="flex gap-1">
+                  {reels.map((r) => (
+                    <div
+                      key={r.id}
+                      className="h-1 flex-1 rounded-full"
+                      style={{
+                        background:
+                          r.status === "ready" ? "var(--thread)" : r.status === "generating" ? "color-mix(in srgb, var(--thread) 40%, transparent)" : "rgba(255,255,255,.08)",
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+            <span className="sr-only" aria-live="polite">{line}</span>
+            {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
+            {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
+          </motion.div>
+        </motion.div>
       )}
       {/* Failed: a pop-up card over the dimmed particles, with a clear way forward */}
       {isError && (
@@ -286,80 +304,96 @@ export function LoadingReel({
         </motion.div>
       )}
 
-      {/* Something to watch while it's made: the document turning into reels */}
-      {/* Something to do while it's made: the catch-the-key-ideas mini game */}
-      {/* The game waits for the "Unspooling" card to finish: it used to start (and score, and lose lives) underneath it. */}
-      {!isError && <div className="relative z-10">{launching ? <div className="mt-6 h-[250px]" aria-hidden /> : <ThreadGame />}</div>}
-      {!isError && (
-        <div className="relative z-10 mt-6 grid grid-cols-4 gap-1.5">
-          {STAGES.map((s, i) => (
-            <div key={s}>
-              <div className="h-[3px] overflow-hidden bg-white/15">
-                <div
-                  className={`h-full ${i === stage ? "animate-pulse" : ""}`}
-                  style={{ width: i <= stage ? "100%" : "0%", background: i < stage ? "#fff" : "var(--thread)" }}
-                />
-              </div>
-              <div className="mt-2 text-[13px] font-medium" style={{ color: i === stage ? "var(--thread)" : i < stage ? "#fff" : "rgba(255,255,255,.5)" }}>
-                {s}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-      {!isError && (
-        <div className="relative z-10 mt-4 flex items-center gap-2.5 font-mono text-[12px] text-ink/85" aria-live="polite">
-          <span className="h-2 w-2 shrink-0 animate-pulse bg-thread" />
-          {line}
-        </div>
-      )}
-
-      <div className="relative z-10 mt-auto pt-5">
-        {reels.length > 0 ? (
-          <>
-            <div className="mb-3 flex items-baseline justify-between">
-              <span className="label">Your {reels.length} reels</span>
-              <span className="font-mono text-[11px] text-muted">
-                {ready}/{reels.length} ready
-              </span>
-            </div>
-            <div className="mb-4 flex gap-1">
-              {reels.map((r) => (
-                <div
-                  key={r.id}
-                  className="h-1 flex-1"
-                  style={{
-                    background:
-                      r.status === "ready" ? "var(--thread)" : r.status === "generating" ? "color-mix(in srgb, var(--thread) 40%, transparent)" : "var(--border)",
-                  }}
-                />
-              ))}
-            </div>
-            <div className="space-y-1">
-              {/* The first few, so the animation keeps the room; the bar above shows them all */}
-              {reels.slice(0, 5).map((r, i) => (
-                <motion.div
-                  key={r.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: i * 0.06 }}
-                  className="flex items-center gap-3 border-b border-white/[0.08] px-0.5 py-1.5 text-[13px]"
-                >
-                  <span className="h-[18px] w-[10px] shrink-0" style={{ background: reelAccent(r.index), opacity: r.status === "ready" ? 1 : 0.4 }} aria-hidden />
-                  <span className={`truncate ${r.index === reelIndex ? "text-thread" : "text-white/85"}`}>{r.title}</span>
-                  <span className="ml-auto text-[11px] font-medium text-white/60">
-                    {r.status === "ready" ? "ready" : r.status === "generating" ? "writing" : r.locked ? "locked" : r.status === "failed" ? "failed" : "queued"}
-                  </span>
-                </motion.div>
-              ))}
-              {reels.length > 5 && <div className="pt-1 text-[12px] text-white/50">+ {reels.length - 5} more</div>}
-            </div>
-          </>
-        ) : (
-          !isError && <WorkLog name={spool?.title ?? spool?.fileName ?? upload?.fileName ?? ""} topic={spool?.fileType === "prompt"} />
-        )}
-      </div>
     </div>
+  );
+}
+
+/**
+ * While the reel is made: four or five short steps that tick off as the real pipeline moves (Upload, Read, Plan,
+ * Write), the current one with a spool unwinding beside it. Replaces the mini game and the long research log: the
+ * owner wanted it concise (Dec 13).
+ */
+function UnspoolSteps({ stage, topic, pages, reels, reelIndex, holdKey, finishing }: { stage: number; topic: boolean; pages: number | null; reels: number; reelIndex: number; holdKey?: string; finishing?: boolean }) {
+  // Steps also tick off on a clock (one every LOADING_MIN_MS / steps), never ahead of the real stage by more than the
+  // last one: it stays on "Writing and voicing" until the reel is really ready, then finishes.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(t);
+  }, []);
+  const steps: [string, number][] = [
+    [topic ? "Got your topic" : "Uploading", 0],
+    [topic ? "Looking up your topic" : pages && pages > 1 ? `Reading ${pages} pages` : "Reading your document", 1],
+    ["Picking the key ideas", 2],
+    [reels > 1 ? `Planning ${reels} reels` : "Planning your reels", 2],
+    [`Writing and voicing reel ${reelIndex}`, 3],
+  ];
+  // Once the reel is ready (finishing) the last steps still tick off on the clock rather than all at once.
+  const realDone = steps.filter(([, at]) => at < (finishing ? Math.min(stage, 3) : stage)).length;
+  const per = LOADING_MIN_MS / steps.length;
+  const shownAt = holdKey ? firstShown.get(holdKey) : undefined;
+  const clockDone = shownAt ? Math.floor((now - shownAt) / per) : 0;
+  const doneCount = Math.max(realDone, Math.min(clockDone, finishing ? steps.length : steps.length - 1));
+  const current = doneCount < steps.length ? doneCount : -1;
+  return (
+    <div className="mt-4" data-testid="unspool-steps">
+      <ul className="space-y-2.5">
+        {steps.map(([label], i) => {
+          const done = i < doneCount;
+          const active = !done && i === current;
+          return (
+            <li key={label} className={`flex items-center gap-3 text-[14px] ${done ? "text-muted" : active ? "font-semibold text-ink" : "text-muted opacity-40"}`}>
+              <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${done ? "bg-thread text-paper" : active ? "border-2 border-thread" : "border-2 border-white/15"}`} aria-hidden>
+                {done ? (
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12l5 5 9-10" />
+                  </svg>
+                ) : active ? (
+                  <motion.span className="h-1.5 w-1.5 rounded-full bg-thread" animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 0.9, repeat: Infinity }} />
+                ) : null}
+              </span>
+              <span className="truncate">
+                {label}
+                {active ? "…" : ""}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * loading_5s "test" arm, from 5 s on: reel N's real title and opening line (its hook) from the plan once it exists;
+ * until then a short "almost there" with the real current step. Never invented text.
+ */
+function LoadingTeaser({ reelIndex, title, hook, line }: { reelIndex: number; title: string; hook: string; line: string }) {
+  const dots = (
+    <span className="inline-flex gap-1 align-middle" aria-hidden>
+      {[0, 1, 2].map((i) => (
+        <motion.span key={i} className="h-1.5 w-1.5 rounded-full bg-thread" animate={{ opacity: [0.25, 1, 0.25] }} transition={{ duration: 1, repeat: Infinity, delay: i * 0.18 }} />
+      ))}
+    </span>
+  );
+  if (!title) {
+    return (
+      <div data-testid="loading-teaser" data-teaser="almost">
+        <h2 className="font-display text-[26px] leading-[1.05] text-ink">Almost there {dots}</h2>
+        <p className="mt-2 text-[14px] leading-snug text-muted">{line}. Reel {reelIndex} plays here the moment it&apos;s ready.</p>
+      </div>
+    );
+  }
+  return (
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} data-testid="loading-teaser" data-teaser="reel">
+      <div className="text-[12.5px] font-semibold uppercase tracking-wide text-thread">Reel {reelIndex}, up next</div>
+      <h2 className="mt-1.5 font-display text-[25px] leading-[1.08] text-ink">{title}</h2>
+      {hook && <p className="mt-3 border-l-2 border-thread pl-3 text-[15px] italic leading-snug text-ink/85">{hook}</p>}
+      <p className="mt-4 flex items-center gap-2 text-[13px] text-muted">
+        {dots}
+        <span>{line}</span>
+      </p>
+    </motion.div>
   );
 }
 
@@ -378,113 +412,10 @@ function StopButton({ id }: { id: string }) {
         setState("idle");
         window.dispatchEvent(new Event("unspool:reload"));
       }}
-      className="mt-3 block text-[13px] text-white/60 underline underline-offset-4 hover:text-white disabled:opacity-50"
+      className="mt-3 block text-[13px] text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50"
       data-testid="stop-reels"
     >
       {state === "busy" ? "Stopping…" : state === "err" ? "Couldn't stop. Try again" : "Stop making reels"}
     </button>
-  );
-}
-
-/** What the work log says it's doing, specific to this document or topic. */
-function workLines(name: string, topic: boolean) {
-  if (topic) {
-    const [, ...follow] = searchesFor(name || "your topic");
-    return [
-      ...follow.slice(0, 3).map((q) => `Searching "${q}"`),
-      "Reading a .edu source",
-      "Reading a .org source",
-      "Checking who published each source",
-      ...follow.slice(3).map((q) => `Searching "${q}"`),
-      "Skipping pages that are mostly ads",
-      "Making sure nothing is out of date",
-      "Reading a textbook chapter on it",
-      "Cross-checking facts between sources",
-      "Settling where two sources disagree",
-      "Collecting the definitions",
-      "Pulling out the key numbers and dates",
-      "Finding the mistakes people usually make",
-      "Finding questions that come up in exams",
-      "Pulling out the key ideas",
-      "Putting the basics before the harder parts",
-      "Grouping them into short lessons",
-      "Picking an example for each lesson",
-      "Planning a quiz question for each reel",
-      "Writing a hook for each reel",
-      "Timing the captions to the voice",
-      "Drawing the diagrams",
-    ];
-  }
-  const subj = subjectOf(name);
-  return [
-    subj ? `Reading ${subj}` : "Reading every page",
-    "Finding the headings and sections",
-    subj ? `Marking key terms in ${subj}` : "Marking key terms",
-    "Underlining definitions",
-    "Checking definitions against textbooks",
-    "Pulling out dates and numbers",
-    "Reading the tables and figure labels",
-    "Noting formulas and units",
-    subj ? `Finding examples in ${subj}` : "Finding worked examples",
-    "Spotting what the document repeats",
-    "Spotting likely test questions",
-    "Cutting out filler and repeats",
-    "Ranking the ideas by importance",
-    "Putting the basics before the harder parts",
-    "Grouping ideas into short lessons",
-    "Picking an example for each lesson",
-    "Planning a quiz question for each reel",
-    "Writing a hook for each reel",
-    "Timing the captions to the voice",
-    "Drawing the diagrams",
-  ];
-}
-
-/**
- * Before the reel list exists: a little log of the work, typed out one line at a time (the finished ones tick
- * off above it). It replaces three grey shimmer bars that said nothing about the document.
- */
-function WorkLog({ name, topic }: { name: string; topic: boolean }) {
-  const lines = workLines(name, topic).join("\n");
-  const [done, setDone] = useState<string[]>([]);
-  const [typed, setTyped] = useState("");
-  useEffect(() => {
-    const list = lines.split("\n");
-    let i = 0, n = 0, id = 0;
-    const tick = () => {
-      const line = list[i % list.length];
-      n++;
-      setTyped(line.slice(0, n));
-      if (n < line.length) return (id = window.setTimeout(tick, 32));
-      // Hold the finished line, then tick it off and start the next (looping, if it's still working).
-      id = window.setTimeout(() => {
-        setDone((d) => [...d, line].slice(-2));
-        setTyped("");
-        i++;
-        n = 0;
-        id = window.setTimeout(tick, 250);
-      }, 1700);
-    };
-    id = window.setTimeout(tick, 300);
-    return () => window.clearTimeout(id);
-  }, [lines]);
-  return (
-    <div className="space-y-1.5 font-mono text-[12px]" aria-hidden data-testid="work-log">
-      {done.map((l, k) => (
-        <motion.div key={`${k}-${l}`} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 text-white/45">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--thread)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-            <path d="M5 12l5 5 9-10" />
-          </svg>
-          <span className="truncate">{l}</span>
-        </motion.div>
-      ))}
-      <div className="flex items-center gap-2 text-white/85">
-        <span className="h-[11px] w-[11px] shrink-0 rounded-full border-2 border-thread/70" />
-        <span className="flex min-w-0 items-center">
-          <span className="truncate">{typed}</span>
-          <span className="typing-caret ml-px inline-block h-[1.1em] w-[1.5px] shrink-0 bg-thread" />
-        </span>
-      </div>
-    </div>
   );
 }

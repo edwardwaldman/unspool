@@ -8,7 +8,7 @@ import { getSessionUser, useSessionUser } from "../auth/use-session";
 import { toast } from "../ui/toast";
 import { sweepStash, RESUME_PARAM, takeStashedFile } from "./file-stash";
 import { isHeic, shrinkImage } from "./shrink-image";
-import { beginLaunch, endLaunch, holdFile, isPromptFile, startPrompt, startUpload, validateFile } from "./upload-store";
+import { beginLaunch, endLaunch, holdFile, isPromptFile, startPrompt, startUpload, validateFile, warmUploads } from "./upload-store";
 
 /**
  * Upload a file and jump straight into its feed. The file always comes first. Signed-out visitors get one
@@ -21,6 +21,20 @@ export type UploadOutcome = "started" | "queued" | "signup" | "error" | "invalid
 
 export function useUploader() {
   const router = useRouter();
+  // The upload routes warmed as someone starts choosing a file or typing a topic (warmUploads): the first tap, key or
+  // focus on a page with an uploader, then again after a while.
+  useEffect(() => {
+    const warm = () => warmUploads();
+    const opts = { capture: true, passive: true } as const;
+    window.addEventListener("pointerdown", warm, opts);
+    window.addEventListener("keydown", warm, opts);
+    window.addEventListener("focusin", warm, opts);
+    return () => {
+      window.removeEventListener("pointerdown", warm, opts);
+      window.removeEventListener("keydown", warm, opts);
+      window.removeEventListener("focusin", warm, opts);
+    };
+  }, []);
   return useCallback(
     async (picked: File) => {
       // An iPhone HEIC photo the browser can decode (Safari) is turned into a JPEG first, so it's accepted; one it

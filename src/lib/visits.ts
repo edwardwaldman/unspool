@@ -101,11 +101,11 @@ const PAYWALL_WHY: Record<string, string> = {
 export type PaywallHit = { visitId: string; at: string; why: string; reel: number | null; country: string | null; device: string | null; then: string };
 
 /**
- * The owner panel's "Paywall hits": every time someone was asked to pay (paywall_shown), newest first, with what they
+ * The owner panel's "Paywall hits": each person asked to pay (paywall_shown), once per day, newest first, with what they
  * did next in the same visit. "free:N" is left out: that is a free reel that was ready, not an ask.
  */
 function paywallHits(visits: VisitRow[]) {
-  const hits: PaywallHit[] = [];
+  const raw: (PaywallHit & { person: string })[] = [];
   for (const v of visits) {
     const device = v.user_agent ? parseDevice(v.user_agent) : null;
     if (device?.kind === "Bot") continue;
@@ -123,9 +123,22 @@ function paywallHits(visits: VisitRow[]) {
         : did("paywall_closed")
           ? "Closed it"
           : "Left with it open";
-      hits.push({ visitId: v.id, at: new Date(Date.parse(v.started_at) + e.t).toISOString(), why: PAYWALL_WHY[why] ?? why ?? "?", reel: Number(n) || null, country: v.country, device: device?.label ?? null, then });
+      raw.push({ person: v.visitor_id, visitId: v.id, at: new Date(Date.parse(v.started_at) + e.t).toISOString(), why: PAYWALL_WHY[why] ?? why ?? "?", reel: Number(n) || null, country: v.country, device: device?.label ?? null, then });
     });
   }
+  // One hit per person per day (owner's call, Dec 11): the paywall reopens on every locked reel, so one person
+  // swiping logged 5 hits in a minute. Keep their first ask that day, with the furthest they got (tapped > closed > left).
+  const rank = (t: string) => (t.startsWith("Tapped the trial, came") ? 3 : t.startsWith("Tapped") ? 2 : t === "Closed it" ? 1 : 0);
+  const byPerson = new Map<string, PaywallHit>();
+  for (const h of raw.sort((a, b) => a.at.localeCompare(b.at))) {
+    const key = `${h.person}|${h.at.slice(0, 10)}`;
+    const { person: _p, ...hit } = h;
+    void _p;
+    const prev = byPerson.get(key);
+    if (!prev) byPerson.set(key, hit);
+    else if (rank(hit.then) > rank(prev.then)) prev.then = hit.then;
+  }
+  const hits = [...byPerson.values()];
   hits.sort((a, b) => b.at.localeCompare(a.at));
   const day = new Date(Date.now() - 864e5).toISOString();
   const count = (since: string) => {
@@ -135,6 +148,45 @@ function paywallHits(visits: VisitRow[]) {
   // Nobody asked in 12 hours: shown in red, worth a look (traffic, or something stopping people before the paywall).
   const stale = !hits[0] || Date.now() - Date.parse(hits[0].at) > 12 * 3600_000;
   return { stale, last24h: count(day), sinceUpdate: { since: COUNT_FROM, ...count(COUNT_FROM) }, recent: hits.slice(0, 15) };
+}
+
+export type FunnelGroup = { people: number; tapped: number };
+/**
+ * Sign-up to paywall to "Unlock" funnel, per person (visitor cookie) since COUNT_FROM, plus the acceptance rate split by
+ * how many reels a person watched before their first paywall: tells whether seeing more proof makes people pay.
+ */
+function paywallFunnel(visits: VisitRow[]) {
+  const people = new Map<string, VisitRow[]>();
+  for (const v of visits) {
+    if (v.started_at < COUNT_FROM) continue;
+    if (v.user_agent && parseDevice(v.user_agent).kind === "Bot") continue;
+    const list = people.get(v.visitor_id) ?? [];
+    list.push(v);
+    people.set(v.visitor_id, list);
+  }
+  let signups = 0, signupsPaywall = 0, signupsTapped = 0, sawPaywall = 0, tapped = 0;
+  const byProof: Record<"one" | "two" | "three", FunnelGroup> = { one: { people: 0, tapped: 0 }, two: { people: 0, tapped: 0 }, three: { people: 0, tapped: 0 } };
+  for (const vs of people.values()) {
+    const evs = vs
+      .sort((a, b) => a.started_at.localeCompare(b.started_at))
+      .flatMap((v) => v.events.map((e) => ({ ...e, at: Date.parse(v.started_at) + e.t })));
+    const firstWall = evs.find((e) => e.name === "paywall_shown" && !(e.detail ?? "").startsWith("free"));
+    const didTap = evs.some((e) => e.name === "checkout_clicked");
+    const signed = vs.some((v) => v.signed_up);
+    if (signed) {
+      signups++;
+      if (firstWall) signupsPaywall++;
+      if (firstWall && didTap) signupsTapped++;
+    }
+    if (!firstWall) continue;
+    sawPaywall++;
+    if (didTap) tapped++;
+    const watched = new Set(evs.filter((e) => e.name === "reel_viewed" && e.at <= firstWall.at).map((e) => `${e.detail}`)).size;
+    const g = byProof[watched >= 3 ? "three" : watched === 2 ? "two" : "one"];
+    g.people++;
+    if (didTap) g.tapped++;
+  }
+  return { since: COUNT_FROM, signups, signupsPaywall, signupsTapped, sawPaywall, tapped, byProof };
 }
 
 export async function visitAnalytics() {
@@ -231,6 +283,7 @@ export async function visitAnalytics() {
     social: await socialAttribution(visits.filter((v) => !isMine(v))),
     arrivals: arrivalsOf(visits.filter((v) => !isMine(v))),
     paywall: paywallHits(visits.filter((v) => !isMine(v))),
+    funnel: paywallFunnel(visits.filter((v) => !isMine(v))),
     ...(await dailyVisitors(since, ownerVisitors, ownerIps)),
     beforeSignup: {
       visits: anon.length,

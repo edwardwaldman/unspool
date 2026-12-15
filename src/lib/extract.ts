@@ -8,9 +8,48 @@ export type Extracted = {
   wordCount: number;
   truncated: boolean;
   method: "text" | "ocr";
+  /** scan_first_pages: the scan is encrypted ("first": its opening pages were still read first; "whole": read whole). */
+  scanEncrypted?: "first" | "whole";
 };
 
 export class ExtractionError extends Error {}
+
+/** Pipeline flag scan_first_pages: a long scan's opening pages, read on their own and handed on before the rest is read. */
+export type FirstPages = {
+  /** The opening pages' transcription, cleaned and capped like a document's text. */
+  text: string;
+  /** How many pages it covers. */
+  pages: number;
+  /** The whole file's page count. */
+  pageCount: number;
+  wordCount: number;
+  /**
+   * The file is encrypted (usually a permissions password: no copying or printing), so it couldn't be split: the opening
+   * pages' scans were taken out with pdf.js (which decrypts) and read as photos, and the whole file is read for the rest.
+   */
+  encrypted?: boolean;
+};
+
+/**
+ * Pipeline flag scan_first_pages: a scanned PDF longer than `pages` is read in parts instead of whole. Its opening pages
+ * are one read, handed to `onFirst` as soon as they're in (reel 1 can start from them), and the rest are read at the
+ * same time in parts of `chunkPages` (a 65-page scan read whole took 122 s, Dec 13: the reading is paid and timed per
+ * word it writes, so parts written side by side finish in the time of one part). Same pages, same reader, same request
+ * per part; the parts' text joined in page order is the document's text. A file that can't be split is read whole.
+ */
+export type ScanFirstPages = {
+  pages: number;
+  chunkPages?: number;
+  /** The opening pages, once read (never called when the file is read whole). Must not throw. */
+  onFirst: (first: FirstPages) => void;
+  /** Each later part's reading call: requests, time and token usage. */
+  onRest?: (r: CallReport) => void;
+  /** Every part read: how long since the reading started, the pages after the opening ones and how many parts they took. */
+  onDone?: (r: { ms: number; pages: number; parts: number }) => void;
+};
+
+/** How many parts of a scan are read at once (pipeline flag scan_first_pages). */
+const SCAN_PARTS_AT_ONCE = 8;
 
 const IMAGE_TYPES: Record<string, "image/png" | "image/jpeg" | "image/webp"> = {
   png: "image/png",
@@ -186,6 +225,26 @@ function withinTime<T>(work: Promise<T>, ms: number, message: string): Promise<T
   return Promise.race([work, limit]).finally(() => clearTimeout(timer));
 }
 
+/**
+ * Load the reader a file of this name needs (pdf.js for a PDF, sharp for a photo, the Office readers), so it's ready
+ * when the file has downloaded instead of loading after it: on a fresh server instance pdf.js took ~0.1-0.4 s to set up
+ * and sharp up to ~1 s to load, one after the other with the download on reel 1's path. Nothing is read; never rejects.
+ */
+export function warmReader(fileName: string): Promise<void> {
+  const ext = extensionOf(fileName);
+  const loading =
+    ext === "pdf"
+      ? Promise.all([import("unpdf").then((m) => m.getResolvedPDFJS()), import("pdf-lib")])
+      : IMAGE_TYPES[ext]
+        ? import("sharp")
+        : ext === "docx"
+          ? Promise.all([import("jszip"), import("mammoth")])
+          : ext === "pptx"
+            ? import("jszip")
+            : Promise.resolve();
+  return loading.then(() => undefined, () => undefined);
+}
+
 /** Pull readable text out of an uploaded file. Falls back to OCR (via Claude vision) for scans and images. */
 export async function extractDocument(
   buf: Buffer,
@@ -195,17 +254,25 @@ export async function extractDocument(
     maxWords?: number;
     /** The reading model for scans and photos (pipeline flag ocr_model); the default reader when not given. */
     ocrModel?: string;
-    /** The reading call's requests, time and token usage. */
+    /** Pipeline flag ocr_no_thinking: the reading request with thinking off. */
+    ocrNoThinking?: boolean;
+    /** The reading call's requests, time and token usage (a scan read in parts: its opening pages' read). */
     onOcr?: (r: CallReport) => void;
+    /** Pipeline flag scan_first_pages (see ScanFirstPages). */
+    scanFirst?: ScanFirstPages;
+    /** A stand-in for the reading call (tests). */
+    transcribe?: typeof transcribeWithClaude;
   } = {},
 ): Promise<Extracted> {
-  const ocr = { ...(limits.ocrModel ? { model: limits.ocrModel } : {}), ...(limits.onOcr ? { report: limits.onOcr } : {}) };
+  const transcribe = limits.transcribe ?? transcribeWithClaude;
+  const ocr = { ...(limits.ocrModel ? { model: limits.ocrModel } : {}), ...(limits.ocrNoThinking ? { noThinking: true } : {}), ...(limits.onOcr ? { report: limits.onOcr } : {}) };
   const maxPages = Math.min(limits.maxPages ?? 20, MAX_PAGES);
   const ext = extensionOf(fileName);
   let text = "";
   let pageCount: number | null = null;
   let truncated = false;
   let method: Extracted["method"] = "text";
+  let scanEncrypted: Extracted["scanEncrypted"];
 
   assertContentMatches(buf, ext);
   if (ext === "docx" || ext === "pptx") await assertSafeZip(buf);
@@ -230,7 +297,10 @@ export async function extractDocument(
           );
         }
       } else {
-        const read = await transcribeWithClaude({ kind: "pdf", data: buf.toString("base64"), pages: pdf.pageCount }, ocr);
+        const seen: { encrypted?: "first" | "whole" } = {};
+        const parts = limits.scanFirst && pdf.pageCount > limits.scanFirst.pages ? await readScanInParts(buf, pdf.pageCount, limits.scanFirst, transcribe, ocr, limits.maxWords ?? MAX_WORDS, seen) : null;
+        scanEncrypted = seen.encrypted;
+        const read = parts ?? (await transcribe({ kind: "pdf", data: buf.toString("base64"), pages: pdf.pageCount }, ocr));
         if (countWords(read) > pdf.plainWords) {
           text = read;
           method = "ocr";
@@ -251,7 +321,7 @@ export async function extractDocument(
   } else if (IMAGE_TYPES[ext]) {
     // Phone photos are often 6-15 MB, over what the reader takes (about 5 MB): shrink them instead of refusing.
     const img = await fitImage(buf, IMAGE_TYPES[ext]);
-    text = await transcribeWithClaude({ kind: "image", mediaType: img.mediaType, data: img.data.toString("base64") }, ocr);
+    text = await transcribe({ kind: "image", mediaType: img.mediaType, data: img.data.toString("base64") }, ocr);
     // An unreadable photo: the reader says so (UNREADABLE), or it slipped and wrote about the photo instead of its
     // contents ("the photo is too blurry"), which once got made into reels titled "Your Photo Needs a Retake".
     const t = text.trim();
@@ -281,7 +351,233 @@ export async function extractDocument(
     wordCount: capped.words,
     truncated: truncated || capped.truncated,
     method,
+    ...(scanEncrypted ? { scanEncrypted } : {}),
   };
+}
+
+/**
+ * A maker of separate PDFs from the file's pages (pages [from, to), 0-based), so the opening pages can be sent off before
+ * the other parts are made. Null when pdf-lib doesn't see the file the way pdf.js did (a different page count); throws
+ * when it can't open it (encrypted, damaged): either way the caller reads it whole, as before.
+ */
+async function pdfParts(buf: Buffer, pageCount: number) {
+  const { PDFDocument } = await import("pdf-lib");
+  const src = await PDFDocument.load(buf, { updateMetadata: false });
+  if (src.getPageCount() !== pageCount) return null;
+  return async (from: number, to: number) => {
+    const part = await PDFDocument.create({ updateMetadata: false });
+    const pages = await part.copyPages(src, Array.from({ length: to - from }, (_, i) => from + i));
+    for (const page of pages) part.addPage(page);
+    return Buffer.from(await part.save());
+  };
+}
+
+/**
+ * scan_first_pages: the scan read in parts (see ScanFirstPages), the opening pages handed on as soon as they're read.
+ * Null when the file can't be split: it's read whole instead (nothing paid for yet, or only the opening pages' read when
+ * the other parts couldn't be made). A part that fails quickly is read once more; one that still fails fails the read,
+ * as the whole file's read failing did.
+ */
+async function readScanInParts(
+  buf: Buffer,
+  pageCount: number,
+  opts: ScanFirstPages,
+  transcribe: typeof transcribeWithClaude,
+  ocr: Parameters<typeof transcribeWithClaude>[1],
+  maxWords: number,
+  seen: { encrypted?: "first" | "whole" } = {},
+): Promise<string | null> {
+  const first = Math.max(1, Math.floor(opts.pages));
+  const size = Math.max(1, Math.floor(opts.chunkPages ?? 8));
+  const ranges: [number, number][] = [[0, first]];
+  for (let from = first; from < pageCount; from += size) ranges.push([from, Math.min(pageCount, from + size)]);
+  const started = Date.now();
+  let make: Awaited<ReturnType<typeof pdfParts>>;
+  let opening: Buffer;
+  try {
+    make = await withinTime(pdfParts(buf, pageCount), 20_000, "splitting took too long");
+    opening = make ? await make(0, first) : Buffer.alloc(0);
+  } catch (err) {
+    const message = (err as Error)?.message ?? "";
+    if (/encrypt/i.test(message)) {
+      const text = await readEncryptedScan(buf, pageCount, first, opts, transcribe, ocr, maxWords, started);
+      seen.encrypted = text === null ? "whole" : "first";
+      return text;
+    }
+    console.warn("[extract] couldn't split the scan, reading it whole:", message.slice(0, 200));
+    return null;
+  }
+  if (!make) return null;
+  const readPart = (data: Buffer, pages: number, report: typeof ocr) => {
+    const t0 = Date.now();
+    const once = () => transcribe({ kind: "pdf", data: data.toString("base64"), pages }, report);
+    // A quick failure (a dropped connection, an overloaded moment) is read once more; a slow one isn't (no time left).
+    return once().catch((err) => {
+      if (err instanceof ExtractionError || Date.now() - t0 > 60_000) throw err;
+      return once();
+    });
+  };
+  // The later parts never report as the opening pages' read (call_ocr): onRest, or nothing.
+  const restOcr: typeof ocr = { ...ocr, report: opts.onRest };
+  // The opening pages first, then the other parts as they're made (a few at a time: the reader's rate limits).
+  const head = readPart(opening, first, ocr);
+  head.catch(() => undefined);
+  const announced = head.then((text) => {
+    const capped = capWords(clean(text), maxWords);
+    try {
+      opts.onFirst({ text: capped.text, pages: first, pageCount, wordCount: capped.words });
+    } catch (err) {
+      console.warn("[extract] the opening pages' listener failed", (err as Error)?.message?.slice(0, 200));
+    }
+  });
+  announced.catch(() => undefined);
+  const rest = ranges.slice(1);
+  // Every other part made now, before any is read: one that can't be made means reading the file whole (the opening
+  // pages, already sent, still start reel 1), never a text with pages missing.
+  let parts: Buffer[];
+  try {
+    parts = [];
+    for (const [from, to] of rest) parts.push(await make(from, to));
+  } catch (err) {
+    console.warn("[extract] couldn't split the rest of the scan, reading it whole:", (err as Error)?.message?.slice(0, 200));
+    return null;
+  }
+  const texts: string[] = new Array(rest.length);
+  let next = 0;
+  let failed: unknown = null;
+  // The opening pages failing fails the read: the other parts stop being sent.
+  head.catch((err) => (failed ??= err));
+  const worker = async () => {
+    while (next < rest.length && failed === null) {
+      const i = next++;
+      try {
+        texts[i] = await readPart(parts[i], rest[i][1] - rest[i][0], restOcr);
+      } catch (err) {
+        failed ??= err;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(SCAN_PARTS_AT_ONCE, rest.length) }, worker));
+  const opened = await head;
+  if (failed !== null) throw failed;
+  opts.onDone?.({ ms: Date.now() - started, pages: pageCount - first, parts: rest.length });
+  return [opened, ...texts].join("\n\n");
+}
+
+/**
+ * scan_first_pages for an encrypted scan (pdf-lib can't open it, so it can't be split): the opening pages' scanned
+ * images are taken out with pdf.js, which decrypts, and read as photos side by side; reel 1 starts from them. The whole
+ * file is read for the document's text as before (it was always sent whole). Null when an opening page has no scan to
+ * take out (vector pages, an image pdf.js can't decode): the file is read whole, as before.
+ */
+async function readEncryptedScan(
+  buf: Buffer,
+  pageCount: number,
+  first: number,
+  opts: ScanFirstPages,
+  transcribe: typeof transcribeWithClaude,
+  ocr: Parameters<typeof transcribeWithClaude>[1],
+  maxWords: number,
+  started: number,
+): Promise<string | null> {
+  let images: Buffer[] | null;
+  try {
+    images = await withinTime(openingScans(buf, first), 20_000, "taking the scans out took too long");
+  } catch (err) {
+    console.warn("[extract] couldn't take the encrypted scan's pages out, reading it whole:", (err as Error)?.message?.slice(0, 200));
+    return null;
+  }
+  if (!images) {
+    console.warn("[extract] an encrypted scan's opening page has no scan to take out, reading it whole");
+    return null;
+  }
+  const restOcr: typeof ocr = { ...ocr, report: opts.onRest };
+  // Sent at once with the opening pages' reads: the whole file's read is the slow one, and it starts now too.
+  const whole = transcribe({ kind: "pdf", data: buf.toString("base64"), pages: pageCount }, restOcr);
+  whole.catch(() => undefined);
+  try {
+    const texts = await Promise.all(images.map((img) => transcribe({ kind: "image", mediaType: "image/jpeg", data: img.toString("base64") }, ocr)));
+    const capped = capWords(clean(texts.join("\n\n")), maxWords);
+    try {
+      opts.onFirst({ text: capped.text, pages: images.length, pageCount, wordCount: capped.words, encrypted: true });
+    } catch (err) {
+      console.warn("[extract] the opening pages' listener failed", (err as Error)?.message?.slice(0, 200));
+    }
+  } catch (err) {
+    // The opening pages unread: reel 1 waits for the whole file's read, as before.
+    console.warn("[extract] couldn't read the encrypted scan's opening pages:", (err as Error)?.message?.slice(0, 200));
+  }
+  const text = await whole;
+  opts.onDone?.({ ms: Date.now() - started, pages: pageCount, parts: 1 });
+  return text;
+}
+
+/**
+ * The scanned image on each of the first `count` pages, as a JPEG at most 2400 px on its long side (what a photo is read
+ * at), taken out with pdf.js (it decrypts a file pdf-lib refuses). A page's largest image is its scan. Null when a page
+ * has none.
+ */
+export async function openingScans(buf: Buffer, count: number): Promise<Buffer[] | null> {
+  const [{ getDocumentProxy, getResolvedPDFJS }, sharpLib] = await Promise.all([import("unpdf"), import("sharp").then((m) => m.default)]);
+  const { OPS } = await getResolvedPDFJS();
+  const pdf = await getDocumentProxy(new Uint8Array(buf));
+  try {
+    const out: Buffer[] = [];
+    for (let n = 1; n <= Math.min(count, pdf.numPages); n++) {
+      const page = await pdf.getPage(n);
+      const ops = await page.getOperatorList();
+      type Img = { width: number; height: number; kind?: number; data?: Uint8Array | Uint8ClampedArray };
+      let best: Img | null = null;
+      for (let i = 0; i < ops.fnArray.length; i++) {
+        const fn = ops.fnArray[i];
+        let img: Img | null = null;
+        if (fn === OPS.paintImageXObject) {
+          const name = ops.argsArray[i][0] as string;
+          img = await new Promise<Img | null>((resolve) => {
+            try {
+              (page.objs.has(name) ? page.objs : page.commonObjs).get(name, (v: Img | null) => resolve(v ?? null));
+            } catch {
+              resolve(null);
+            }
+          });
+        } else if (fn === OPS.paintInlineImageXObject) {
+          img = ops.argsArray[i][0] as Img;
+        }
+        if (img?.data && img.width > 0 && img.height > 0 && (!best || img.width * img.height > best.width * best.height)) best = img;
+      }
+      page.cleanup();
+      if (!best?.data) return null;
+      const raw = rawPixels(best as Required<Img>);
+      if (!raw) return null;
+      out.push(
+        await sharpLib(raw.data, { raw: { width: best.width, height: best.height, channels: raw.channels }, limitInputPixels: 60_000_000 })
+          .resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true })
+          .flatten({ background: "#ffffff" })
+          .jpeg({ quality: 82, mozjpeg: true })
+          .toBuffer(),
+      );
+    }
+    return out.length ? out : null;
+  } finally {
+    await pdf.loadingTask.destroy().catch(() => undefined);
+  }
+}
+
+/** pdf.js's decoded image as plain pixels: 1-bit grey unpacked (a set bit is white), RGB and RGBA as they are. */
+function rawPixels(img: { width: number; height: number; kind: number; data: Uint8Array | Uint8ClampedArray }): { data: Buffer; channels: 1 | 3 | 4 } | null {
+  const { width, height, data } = img;
+  const pixels = width * height;
+  if (data.length === pixels * 4) return { data: Buffer.from(data.buffer, data.byteOffset, data.length), channels: 4 };
+  if (data.length === pixels * 3) return { data: Buffer.from(data.buffer, data.byteOffset, data.length), channels: 3 };
+  const rowBytes = Math.ceil(width / 8);
+  if (data.length === rowBytes * height) {
+    const grey = Buffer.alloc(pixels);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) grey[y * width + x] = data[y * rowBytes + (x >> 3)] & (128 >> (x & 7)) ? 255 : 0;
+    }
+    return { data: grey, channels: 1 };
+  }
+  return null;
 }
 
 /**

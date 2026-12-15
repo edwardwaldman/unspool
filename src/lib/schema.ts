@@ -243,6 +243,8 @@ export type ReelScript = Omit<z.infer<typeof ReelScriptSchema>, "beats"> & {
    * "A, ...; B, ...; or C, ...?" took 5-8 s of a 20-second reel). Reels voiced before this keep the line their clip says.
    */
   quiet_options?: boolean;
+  /** ~15 s reels (Dec 11): the quiz has no "Quick check" lead-in and only the right answer is spoken; the explanation is shown, not voiced. */
+  answer_only?: boolean;
   /** Rewritten on its owner's request: that person's version, never handed on to someone else's topic. */
   edited?: boolean;
 };

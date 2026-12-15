@@ -1,7 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { toJSONSchema as zToJsonSchema, type z } from "zod";
+import { toJSONSchema as zToJsonSchema, z } from "zod";
 import { MAX_REELS, MIN_REELS } from "./config";
 import { readPartialObject } from "./json-stream";
+import { stripMarkup } from "./markup";
+import { buildSegments } from "./segments";
 import {
   LeanReelScriptSchema,
   ORGANS,
@@ -137,7 +139,36 @@ function systemBlocks(fileName: string, text: string): Anthropic.Beta.BetaTextBl
   ];
 }
 
+/** SYSTEM's closing paragraph (the document follows), split off so the writer's rules can sit before the document. */
+const DOC_INTRO_AT = SYSTEM.lastIndexOf("\n\nThe user's document follows.");
+const SYSTEM_HEAD = DOC_INTRO_AT > 0 ? SYSTEM.slice(0, DOC_INTRO_AT) : null;
+const SYSTEM_DOC_INTRO = DOC_INTRO_AT > 0 ? SYSTEM.slice(DOC_INTRO_AT + 2) : null;
+if (!SYSTEM_HEAD) console.warn("[claude] the writer's system prompt no longer splits: writer_rules_first is off until it's updated");
+
+/**
+ * Pipeline flag writer_rules_first: the writer's fixed rules (guide, flat rules, quiz reminder; ~14.6k tokens, the same
+ * for every document) in the system prompt before the document, with a cache breakpoint after them and another after
+ * the document. A new document then reads the rules from the cache (written by any upload within the cache's life)
+ * instead of sending them uncached after the document on every call. Null when SYSTEM no longer splits (the flag is
+ * then a no-op). `ttl`: "1h" keeps the rules cached for an hour (dearer to write, read by more uploads).
+ */
+function rulesFirstBlocks(fileName: string, text: string, rules: string, ttl?: "1h"): Anthropic.Beta.BetaTextBlockParam[] | null {
+  if (!SYSTEM_HEAD || !SYSTEM_DOC_INTRO) return null;
+  const cache = ttl ? ({ type: "ephemeral", ttl } as const) : ({ type: "ephemeral" } as const);
+  return [
+    { type: "text", text: `${SYSTEM_HEAD}\n\nHow to write each reel (these rules apply to every reel you write):\n\n${rules.trim()}`, cache_control: cache },
+    { type: "text", text: `${SYSTEM_DOC_INTRO}\n\n${documentBlock(fileName, text)}`, cache_control: { type: "ephemeral" } },
+  ];
+}
+
 class InvalidOutput extends Error {}
+
+/**
+ * Pipeline flag compact_json. Prompted JSON comes back laid out over many indented lines; written on one line it is the
+ * same fields in fewer tokens, and the writer's time is almost all output (Dec 11: ~4.5 ms per output token on reel 1,
+ * 690-1000 tokens). Only how the JSON is laid out is asked for: nothing about what goes in it.
+ */
+const COMPACT_JSON = "Write the JSON compactly on a single line: no indentation, no line breaks and no spaces between keys and values.";
 
 type JsonSchema = Record<string, unknown>;
 
@@ -262,6 +293,11 @@ const replyText = (res: Anthropic.Beta.BetaMessage) => res.content.flatMap((b) =
  * If the API rejects the schema, the same call is made as prompted JSON with the schema in the prompt.
  */
 type StructuredOpts<T extends z.ZodType> = {
+  /**
+   * Whether the last try moves to the stronger model, given the problem the try before it had (default: always).
+   * Pipeline flag plan_no_escalate: the planner escalates only for a plan with too few reels.
+   */
+  escalate?: (lastProblem: string) => boolean;
   model?: string;
   effort?: Effort;
   schema: T;
@@ -288,6 +324,11 @@ type StructuredOpts<T extends z.ZodType> = {
   prompted?: boolean;
   /** The effort of a last try moved to MODEL (EFFORT by default). */
   lastEffort?: Effort;
+  /**
+   * Pipeline flag compact_json: the reply asked for on one line, without indentation or line breaks (COMPACT_JSON), so
+   * fewer tokens are written for the same fields. Same schema, same checks.
+   */
+  compact?: boolean;
   /**
    * A reply that parsed but broke `validate`'s rules: more to say in the retry, after the problems (`text`), with a
    * code for the timing log. Kept for every later retry of this call. Nothing (undefined) changes nothing.
@@ -338,11 +379,13 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
   let repaired = false;
   for (let attempt = 0; attempt < tries; attempt++) {
     // Last try: a stronger model, which follows the format far more reliably.
-    if (attempt === tries - 1 && model !== MODEL) { model = MODEL; effort = opts.lastEffort ?? EFFORT; }
+    if (attempt === tries - 1 && model !== MODEL && (opts.escalate?.(lastProblem) ?? true)) { model = MODEL; effort = opts.lastEffort ?? EFFORT; }
     track.prompted = prompted;
-    const prompt = lastProblem
+    const asked = lastProblem
       ? `${opts.prompt}\n\nYour previous answer was invalid (${lastProblem}). Return corrected output.${amend ? `\n\n${amend}` : ""}`
       : opts.prompt;
+    // compact_json: after the schema when prompted (the schema is the last thing said), else at the end of the ask.
+    const prompt = opts.compact && !prompted ? `${asked}\n\n${COMPACT_JSON}` : asked;
     let res: Anthropic.Beta.BetaMessage;
     const params: Anthropic.Beta.Messages.MessageCreateParamsNonStreaming = {
       model,
@@ -355,7 +398,7 @@ async function structuredTries<T extends z.ZodType>(opts: StructuredOpts<T>, tra
         {
           role: "user",
           content: prompted
-            ? `${prompt}\n\nRespond with only a single JSON object matching this JSON schema, no prose and no code fences:\n${JSON.stringify(jsonSchema)}`
+            ? `${prompt}\n\nRespond with only a single JSON object matching this JSON schema, no prose and no code fences:\n${JSON.stringify(jsonSchema)}${opts.compact ? `\n\n${COMPACT_JSON}` : ""}`
             : prompt,
         },
       ],
@@ -457,6 +500,11 @@ export type KeptReels = {
   language: string;
   first: Pick<PlanReel, "title" | "hook" | "section">;
   next?: Pick<PlanReel, "title" | "hook">;
+  /**
+   * Pipeline flag one_shot_reel_one: the document's type and sensitivity as reel 1's writer judged them, kept by the
+   * plan too (reel 1 was written to them, and a plan that judged otherwise would no longer fit it).
+   */
+  header?: Pick<Plan, "doc_type" | "sensitive">;
 };
 
 const sameTitle = (a: string, b: string) => a.replace(/\s+/g, " ").trim().toLowerCase() === b.replace(/\s+/g, " ").trim().toLowerCase();
@@ -484,11 +532,19 @@ export async function planSpool(
     report?: (r: CallReport) => void;
     /** Plan without thinking (pipeline flag planner_no_thinking; Haiku-class planner only). */
     noThinking?: boolean;
+    /** Pipeline flag compact_json: the plan written as one line of JSON (see COMPACT_JSON). */
+    compact?: boolean;
     /**
      * Pipeline flag plan_retry_keeps_reel_one: a plan sent back only for its reel count is asked again with its own
      * reels 1 and 2 kept (as `keep` keeps them), since reel 1 may already be being written from them. No effect with `keep`.
      */
     keepOnRetry?: boolean;
+    /**
+     * Pipeline flag plan_no_escalate: a plan with too many reels is never sent to the stronger model (12-52 s, 7 of
+     * 143 plans in a week): its third try stays on the planner's model and, still too long, it is cut to MAX_REELS as
+     * before. A plan with too few reels gets the stronger model on its third try, as before.
+     */
+    noEscalate?: boolean;
   } = {},
 ): Promise<Plan> {
   const { keep, onProgress } = opts;
@@ -525,6 +581,9 @@ Rules:
     : undefined;
 
   const countProblem = (n: number) => (n >= MIN_REELS && n <= MAX_REELS ? null : `expected ${MIN_REELS}–${MAX_REELS} reels, got ${n}`);
+  // plan_no_escalate: from the third reply on, too many reels is accepted (the plan is cut to MAX_REELS below).
+  let replies = 0;
+  const tooMany = (n: number) => n > MAX_REELS;
   const plan = await structured({
     schema: PlanSchema,
     system: systemBlocks(fileName, text),
@@ -534,8 +593,11 @@ Rules:
     signal: opts.signal,
     report: opts.report,
     ...(opts.noThinking ? { noThinking: true } : {}),
+    ...(opts.compact ? { compact: true } : {}),
+    ...(opts.noEscalate ? { escalate: (problem: string) => /reels, got [0-2]$/.test(problem) } : {}),
     validate: (p) => {
-      const count = countProblem(p.reels.length);
+      replies++;
+      const count = opts.noEscalate && replies >= 3 && tooMany(p.reels.length) ? null : countProblem(p.reels.length);
       const problems = count ? [count] : [];
       const k = keeping();
       if (k && !sameTitle(p.reels[0]?.title ?? "", k.first.title)) problems.push(`reel 1 must be titled ${JSON.stringify(k.first.title)}`);
@@ -564,7 +626,7 @@ Rules:
 function keptBrief(keep: KeptReels) {
   return `Reel 1 is already written, and its last line promises reel 2. Keep both:
 - reel 1: title ${JSON.stringify(keep.first.title)}, hook ${JSON.stringify(keep.first.hook)}. It covers: ${keep.first.section}. Use exactly this title and hook for reel 1, and never teach what it covers again in a later reel.${keep.next ? `\n- reel 2: title ${JSON.stringify(keep.next.title)}, hook ${JSON.stringify(keep.next.hook)}. Use exactly this title and hook for reel 2, and write its "section" from this document.` : ""}
-Plan every other reel around them, so that together the reels still cover the whole document. "language" is ${JSON.stringify(keep.language)}.`;
+Plan every other reel around them, so that together the reels still cover the whole document. "language" is ${JSON.stringify(keep.language)}.${keep.header ? ` "doc_type" is ${JSON.stringify(keep.header.doc_type)} and "sensitive" is ${keep.header.sensitive}.` : ""}`;
 }
 
 /** A plan's own reels 1 and 2 (and language) as reels to keep in a new try. */
@@ -578,7 +640,7 @@ function withKept(plan: Plan, keep: KeptReels): Plan {
   const reels = [...plan.reels];
   reels[0] = { index: 1, title: keep.first.title, hook: keep.first.hook, section: keep.first.section };
   if (keep.next && reels[1]) reels[1] = { ...reels[1], title: keep.next.title, hook: keep.next.hook };
-  return { ...plan, language: keep.language, reels };
+  return { ...plan, language: keep.language, ...(keep.header ? { doc_type: keep.header.doc_type, sensitive: keep.header.sensitive } : {}), reels };
 }
 
 // ---------------------------------------------------------------------------
@@ -764,15 +826,144 @@ if (!LEAN_READY) console.warn("[claude] the lean writer's guide no longer fits S
  */
 function shortReelGuide(guide: string) {
   return guide
-    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~15 seconds when spoken. HARD LIMIT: at most 34 words across all beats, count them before you answer (SHORT but rich, never rushed)")
-    .replace("a beat = one or two short spoken sentences (at most 25 words) + one visual", "a beat = ONE short spoken sentence (at most 11 words) + one visual")
+    .replace("~30–45 seconds when spoken (about 90–120 words in all)", "~15 seconds when spoken INCLUDING the quiz and outro. Almost all of it is the lesson: the quiz and outro are a few words each. HARD LIMIT: at most 40 words across all beats, count them before you answer (SHORT but rich, never rushed)")
+    .replace("a beat = one or two short spoken sentences (at most 25 words) + one visual", "a beat = ONE spoken sentence (at most 15 words) + one visual")
     .replace("5–8 BODY beats", "exactly 2 BODY beats, never more (only the strongest: every one teaches a concrete thing)")
     .replace("A thin section gets fewer (3 at least)", "A thin section still gets 2")
     .replace("one multiple-choice question (3 options, at most 4)", "one multiple-choice question (exactly 3 options)")
-    .replace("(about 14 words at most: the case and the ask in one sentence)", "(about 8 words at most: the case and the ask in one sentence)")
-    .replace("each option is plain text of at most 8 words", "each option is plain text of at most 4 words")
-    .replace("then one short sentence why", "then at most 4 more words why")
-    .replace("At most 20 words, only what the document and the plan say", "At most 6 words, only what the document and the plan say");
+    .replace("(about 14 words at most: the case and the ask in one sentence)", "(at most 4 words: a bare, direct ask, e.g. \"Which bone protects lungs?\", no set-up clause)")
+    .replace("each option is plain text of at most 8 words", "each option is plain text of 1–2 words")
+    .replace("then one short sentence why", "then at most 4 more words why (shown on screen, not read out)")
+    .replace("At most 20 words, only what the document and the plan say", "At most 6 words including \"Next:\", only what the document and the plan say")
+    // Owner (Dec 13): the ending names the NEXT big part, so the viewer has to watch it to finish the picture.
+    .replace(
+      'and end with "Keep scrolling.", e.g. "Up next: the poll that got a president wrong by two million votes. Keep scrolling."',
+      'in the form "Next: <the next reel\'s big part, as a promise>", e.g. "Next: the poll that fooled America." Never say "keep scrolling".',
+    )
+    .replace(
+      "- Build to a PAYOFF:",
+      "- Cover ONE main part of the section and nail it; leave the next main part for the next reel (don't summarise it here), so the viewer needs the next reel to complete the picture.\n- Build to a PAYOFF:",
+    );
+}
+
+/**
+ * Reel 1 is the only free reel, so it gets more room than the ~15 s reels after it (owner's call, Dec 11): ~15 s with the quiz like the rest, but
+ * three short body beats instead of two, every one a strong visual. Still short: no filler, one sentence a beat.
+ */
+function firstReelGuide(guide: string) {
+  return shortReelGuide(guide)
+    .replace("~15 seconds when spoken INCLUDING the quiz and outro. Almost all of it is the lesson: the quiz and outro are a few words each. HARD LIMIT: at most 40 words across all beats", "~15 seconds when spoken INCLUDING the quiz and outro. Almost all of it is the lesson: the quiz and outro are a few words each. HARD LIMIT: at most 42 words across all beats (rich in visuals, not in words: 3 short beats, each a striking picture)")
+    .replace("exactly 2 BODY beats, never more", "exactly 3 BODY beats, never more")
+    .replace("A thin section still gets 2", "A thin section still gets 3");
+}
+
+const STOP_END = /\s+(and|or|but|so|to|the|a|an|of|with|for|in|on|at|by|is|are|was|that|which|its|their|your|this|these|from|into|as)$/i;
+
+/**
+ * One spoken line cut to at most `max` words: at a clause break (comma, colon, dash) when one sits late enough, else
+ * at the word limit without a dangling "and"/"the". A highlight mark left open by the cut is closed, so no stray
+ * "*" shows on screen. Lines already short enough come back unchanged.
+ */
+export function trimSay(say: string, max: number): string {
+  const words = say.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= max) return say;
+  let k = max;
+  for (let i = max; i >= Math.ceil(max * 0.6); i--) {
+    if (/[,;:—–]$/.test(words[i - 1]) || words[i] === "—" || words[i] === "–") {
+      k = i;
+      break;
+    }
+  }
+  let cut = words.slice(0, k).join(" ").replace(/[\s,;:\-–—]+$/, "");
+  while (STOP_END.test(cut)) cut = cut.replace(STOP_END, "");
+  for (const ch of ["*", "#", "^", "~"]) {
+    const esc = `\\${ch}`;
+    const opens = (cut.match(new RegExp(`(^|\\s)${esc}\\S`, "g")) ?? []).length;
+    const closes = (cut.match(new RegExp(`\\S${esc}(?=$|\\s|[.,!?;:])`, "g")) ?? []).length;
+    if (opens > closes) cut = cut.replace(/([.!?]*)$/, `${ch}$1`);
+  }
+  return /[.!?]["')\]]?$/.test(cut) ? cut : `${cut}.`;
+}
+
+/**
+ * Pipeline flag clean_trim: one spoken line cut to at most `max` words only where a sentence ends (else at a colon,
+ * semicolon or dash), never mid-phrase or at a comma; null when no such cut leaves at least `min` words.
+ * trimSay's fallback (cutting at the word limit) left lines like "The cell is the smallest piece that can still do all."
+ * in ~1 beat in 10 and ~1 outro in 3 (Dec 14 reel-lab A/B, every variant).
+ */
+export function cleanTrimSay(say: string, max: number, min = 4): string | null {
+  const words = say.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= max) return say;
+  const top = Math.min(max, words.length - 1);
+  const at = (re: RegExp) => {
+    for (let k = top; k >= min; k--) if (re.test(words[k - 1].replace(/["')\]*^#~]+$/, ""))) return k;
+    return -1;
+  };
+  const sentence = at(/[.!?]$/);
+  // Not at a comma: a comma inside a list or a clause left "...where fuel from carbs." (reel lab, Dec 14).
+  const k = sentence >= 0 ? sentence : at(/[;:—–]$/);
+  if (k < 0) return null;
+  let cut = words.slice(0, k).join(" ").replace(/[\s,;:\-–—]+$/, "");
+  for (const ch of ["*", "#", "^", "~"]) {
+    const esc = `\\${ch}`;
+    const opens = (cut.match(new RegExp(`(^|\\s)${esc}\\S`, "g")) ?? []).length;
+    const closes = (cut.match(new RegExp(`\\S${esc}(?=$|\\s|[.,!?;:])`, "g")) ?? []).length;
+    if (opens > closes) cut = cut.replace(/([.!?]*)$/, `${ch}$1`);
+  }
+  return /[.!?]["')\]]?$/.test(cut) ? cut : `${cut}.`;
+}
+
+/**
+ * clean_trim: beats trimmed (longest first) toward `cap` only where a sentence or clause ends; a beat with no clean cut
+ * is kept whole, so the lesson can run a few words over the cap rather than say half a phrase.
+ */
+export function cleanCapBeatWords<B extends { say: string }>(beats: B[], cap: number): B[] {
+  const count = (b: B) => b.say.trim().split(/\s+/).filter(Boolean).length;
+  const out = beats.map((b) => ({ ...b }));
+  const stuck = new Set<number>();
+  for (let guard = 0; guard < 60; guard++) {
+    const total = out.reduce((n, b) => n + count(b), 0);
+    if (total <= cap) break;
+    let longest = -1;
+    for (let i = 0; i < out.length; i++) if (!stuck.has(i) && count(out[i]) > 6 && (longest < 0 || count(out[i]) > count(out[longest]))) longest = i;
+    if (longest < 0) break;
+    const before = count(out[longest]);
+    const cut = cleanTrimSay(out[longest].say, before - 1, 6);
+    if (!cut || cut.split(/\s+/).filter(Boolean).length >= before) stuck.add(longest);
+    else out[longest] = { ...out[longest], say: cut };
+  }
+  return out;
+}
+
+/** clean_trim: the outro kept to ~9 words with no half phrase: a clean cut, else whole up to 14, else "Next: <title>." */
+export function cleanOutroSay(say: string, nextTitle: string): string {
+  const words = say.trim().split(/\s+/).filter(Boolean);
+  if (words.length <= 9) return say;
+  const cut = cleanTrimSay(say, 9, 3);
+  if (cut) return cut;
+  if (words.length <= 14 || !nextTitle.trim()) return say;
+  const t = nextTitle.trim().toLowerCase();
+  return `Next: ${t}.`;
+}
+
+/** The lesson's word cap on a short reel (capBeatWords): reel 1 keeps a little more room (it's the free one). */
+export const beatWordCap = (index: number) => (index === 1 ? 46 : 44);
+
+/** Beats trimmed, longest first, until their spoken words fit `cap` (no beat below 6 words). */
+export function capBeatWords<B extends { say: string }>(beats: B[], cap: number): B[] {
+  const count = (b: B) => b.say.trim().split(/\s+/).filter(Boolean).length;
+  const out = beats.map((b) => ({ ...b }));
+  for (let guard = 0; guard < 60; guard++) {
+    const total = out.reduce((n, b) => n + count(b), 0);
+    if (total <= cap) break;
+    let longest = -1;
+    for (let i = 0; i < out.length; i++) if (count(out[i]) > 6 && (longest < 0 || count(out[i]) > count(out[longest]))) longest = i;
+    if (longest < 0) break;
+    const before = count(out[longest]);
+    out[longest] = { ...out[longest], say: trimSay(out[longest].say, before - 1) };
+    if (count(out[longest]) >= before) break;
+  }
+  return out;
 }
 
 /** Reel 1 is every new user's free first reel: the one that decides whether they keep going. */
@@ -798,6 +989,17 @@ export function placeQuizAnswer(s: ReelScript, random: () => number = Math.rando
   const moved = [...options];
   [moved[answer], moved[target]] = [moved[target], moved[answer]];
   return { ...s, quiz: { ...s.quiz, options: moved, answer: target } };
+}
+
+/**
+ * Pipeline flag reel_length_reminder: said last, right before the writer starts. A short reel's writer still wrote 5
+ * beats and ~90 spoken words where 4 and 42 were asked (Dec 14 reel lab): the code keeps the first beats and trims the
+ * words, so the rest was output paid for (~4.5 ms a token) and thrown away, often the payoff beat.
+ */
+export function lengthReminder(index: number) {
+  const beats = index === 1 ? 4 : 3;
+  const words = index === 1 ? 42 : 40;
+  return `Length check before you write "beats": exactly ${beats} beats (the hook, then ${beats - 1}), ONE sentence each, at most ${words} spoken words across all of them; the last beat is the payoff. Anything past ${beats} beats or ${words} words is cut before anyone sees it, so never write it.`;
 }
 
 /**
@@ -872,6 +1074,136 @@ function withFlatScenes(s: z.infer<typeof LeanReelScriptSchema>): ReelScript {
   return { ...s, beats: s.beats.map((b) => ({ ...b, scene: { camera: "front" as const, objects: [] }, image_prompt: "" })) };
 }
 
+/**
+ * Pipeline flag one_shot_reel_one: reel 1 written straight from the document, without waiting for the plan's first two
+ * entries (2.0-3.5 s on reel 1's path, Dec 10-11). The writer decides reel 1 and reel 2 in fields it writes first (the
+ * planner's own rules for language, document type, titles, hooks and sections, copied from planSpool's prompt), then
+ * writes reel 1; the plan is made around those two reels (kept word for word, with the document type and sensitivity)
+ * while reel 1 is written.
+ */
+export type OneShotHeader = {
+  language: string;
+  title: string;
+  doc_type: Plan["doc_type"];
+  sensitive: boolean;
+  reel: Pick<PlanReel, "title" | "hook" | "section">;
+  next: Pick<PlanReel, "title" | "hook" | "section">;
+};
+
+const ONE_SHOT_HEADER = {
+  language: z.string(),
+  doc_title: z.string(),
+  doc_type: z.enum(["study", "work", "other"]),
+  sensitive: z.boolean(),
+  reel_title: z.string(),
+  reel_hook: z.string(),
+  reel_section: z.string(),
+  next_reel_title: z.string(),
+  next_reel_hook: z.string(),
+  next_reel_section: z.string(),
+};
+// The header's fields first, so they are written (and can be read from the stream) before the reel itself.
+const OneShotSchema = z.object({ ...ONE_SHOT_HEADER, ...ReelScriptSchema.shape });
+
+/**
+ * Pipeline flag reel_one_lean_fields: reel 1's reply without "index", "title" (both set in code from the plan, as they
+ * always were) and "summary" (built in code from the beats: summaryFromBeats).
+ */
+const LEAN_FIELDS_OMIT = { index: true, title: true, summary: true } as const;
+const LeanFieldsSchema = ReelScriptSchema.omit(LEAN_FIELDS_OMIT);
+const LeanFieldsLeanSchema = LeanReelScriptSchema.omit(LEAN_FIELDS_OMIT);
+const OneShotLeanFieldsSchema = z.object({ ...ONE_SHOT_HEADER, ...LeanFieldsSchema.shape });
+const OneShotLeanFieldsLeanSchema = z.object({ ...ONE_SHOT_HEADER, ...LeanFieldsLeanSchema.shape });
+/** The guide's summary instruction, left out of reel 1's ask with reel_one_lean_fields. */
+const SUMMARY_LINE = `- "summary": 1–2 sentence plain-text caption summarizing the reel (shown under the reel, no markup).\n`;
+const LEAN_FIELDS_NOTE = `Leave out "index", "title" and "summary": they're filled in afterwards.`;
+
+/**
+ * reel_one_lean_fields: the caption under the reel (and the summary sheet) from the lesson itself: the body beats'
+ * spoken lines (the hook is already the headline above it), plain text, whole sentences, up to ~200 characters.
+ */
+export function summaryFromBeats(beats: { say: string }[]): string {
+  const said = (beats.length > 1 ? beats.slice(1) : beats).map((b) => stripMarkup(b.say).replace(/\s+/g, " ").trim()).filter(Boolean);
+  let out = "";
+  for (const line of said) {
+    const next = out ? `${out} ${line}` : line;
+    if (out && next.length > 200) break;
+    out = next;
+  }
+  if (out.length > 240) out = `${out.slice(0, 237).replace(/\s+\S*$/, "")}…`;
+  return out;
+}
+const OneShotLeanSchema = z.object({ ...ONE_SHOT_HEADER, ...LeanReelScriptSchema.shape });
+
+const ONE_SHOT_BRIEF = `This document becomes a series of short reels that together cover the whole of it, in the document's order, roughly one reel per distinct key idea. No plan has been made yet: you decide the first two reels, then write reel 1.
+
+Your JSON starts with these fields, in this order, before the reel itself:
+- "language" (decide it first): the language most of the document's text is written in, in English, e.g. "Slovak", "Spanish", "English". If the document asks for another language (a line like "make it in Slovak"), that language instead. Write every title, hook and the whole reel in this language, never in English unless it is "English": these instructions being in English doesn't count, nor do headings in another language (translate, never copy one as a title).
+- "doc_title": a short friendly name for the whole document (max 6 words).
+- "doc_type": "study" for learning material, "work" for workplace/policy/contract/financial/legal documents, otherwise "other".
+- "sensitive": true if it is a contract, legal, medical, tax or financial document where a reader might take the summary as professional advice. When true, stick to what the document literally says.
+- "reel_title": reel 1's title: 2–5 words, at most about 24 characters (longer is cut off on screen), ALL CAPS, names the concept (e.g. "POPULATION vs SAMPLE", "THE DEPOSIT CLAUSE"). It must read as a natural name a person would say, never words lifted out of a sentence ("THE PROMPT BOX", not "THE OR TYPE PROMPT BOX").
+- "reel_hook": one scroll-stopping spoken sentence (max ~16 words) that opens reel 1. It is shown as a free preview, so make it irresistible and specific to the content: the surprise, stake or question only this reel answers, never a classification read out ("Rocks come in three kinds.") or a question for any topic ("Ever wondered how it works?").
+- "reel_section": a precise note of which part of the document reel 1 covers (headings, page numbers, key terms). Reel 1 is the document's first key idea, and it teaches at least two specific things: a one-line definition or overview never gets its own reel (it opens the reel of the idea it introduces).
+- "next_reel_title", "next_reel_hook", "next_reel_section": reel 2, the document's next key idea, by the same rules, with no overlap with reel 1.
+
+Then write reel 1: titled "reel_title", opening on "reel_hook" (you may tighten it), covering "reel_section" and nothing that reel 2 covers. Its "outro.next_title" is "next_reel_title", and its outro teases what "next_reel_hook" promises. The document type and sensitivity are as you set them above.`;
+
+/**
+ * Pipeline flag short_header: the one-shot header's two section notes (read only by the plan and reel 2's writer, never
+ * shown or voiced) asked for in at most 12 words each. They ran ~20-25 words each: ~0.2 s of reel 1's output.
+ */
+const SECTION_RULE = '- "reel_section": a precise note of which part of the document reel 1 covers (headings, page numbers, key terms).';
+const ONE_SHOT_BRIEF_SHORT = ONE_SHOT_BRIEF.includes(SECTION_RULE)
+  ? ONE_SHOT_BRIEF.replace(SECTION_RULE, '- "reel_section": at most 12 words: which part of the document reel 1 covers (its heading or page, then the key terms, no full sentences).').replace(
+      '"next_reel_section": reel 2, the document\'s next key idea, by the same rules,',
+      '"next_reel_section": reel 2, the document\'s next key idea, by the same rules (its section note at most 12 words too),',
+    )
+  : ONE_SHOT_BRIEF;
+if (ONE_SHOT_BRIEF_SHORT === ONE_SHOT_BRIEF) console.warn("[claude] the one-shot brief no longer fits: short_header is off until it's updated");
+
+/** Reel 1 written in one shot is written without a plan: a stand-in so the writer's shared steps have one to read. */
+const ONE_SHOT_STAND_IN: Plan = { language: "", title: "", doc_type: "other", sensitive: false, reels: [{ index: 1, title: "", hook: "", section: "" }] };
+
+/** The one-shot header from a reply (or the fields of one still streaming in), once every field of it is there. */
+function oneShotHeader(f: Record<string, unknown>): OneShotHeader | null {
+  const str = (k: string) => (typeof f[k] === "string" ? (f[k] as string).trim() : "");
+  const type = f.doc_type;
+  if (type !== "study" && type !== "work" && type !== "other") return null;
+  if (typeof f.sensitive !== "boolean") return null;
+  const h: OneShotHeader = {
+    language: str("language"),
+    title: str("doc_title"),
+    doc_type: type,
+    sensitive: f.sensitive,
+    reel: { title: str("reel_title"), hook: str("reel_hook"), section: str("reel_section") },
+    next: { title: str("next_reel_title"), hook: str("next_reel_hook"), section: str("next_reel_section") },
+  };
+  if (!h.language || !h.reel.title || !h.reel.hook || !h.next.title || !h.next.hook || typeof f.next_reel_section !== "string") return null;
+  return h;
+}
+
+const sameHeader = (a: OneShotHeader, b: OneShotHeader) => JSON.stringify(a) === JSON.stringify(b);
+
+/** A one-shot retry: the header the plan is being made around, kept word for word. */
+function keepHeaderBrief(h: OneShotHeader) {
+  return `Keep the first fields exactly as you wrote them: ${JSON.stringify({ language: h.language, doc_title: h.title, doc_type: h.doc_type, sensitive: h.sensitive, reel_title: h.reel.title, reel_hook: h.reel.hook, reel_section: h.reel.section, next_reel_title: h.next.title, next_reel_hook: h.next.hook, next_reel_section: h.next.section })}`;
+}
+
+/** The plan's first two reels as a one-shot header decided them (for the pipeline: reel 1's draft and its funding). */
+export function oneShotPlan(h: OneShotHeader): Plan {
+  return {
+    language: h.language,
+    title: h.title || h.reel.title,
+    doc_type: h.doc_type,
+    sensitive: h.sensitive,
+    reels: [
+      { index: 1, title: h.reel.title, hook: h.reel.hook, section: h.reel.section },
+      { index: 2, title: h.next.title, hook: h.next.hook, section: h.next.section },
+    ],
+  };
+}
+
 /** The owner's change request, with the current version for reference. */
 function editBrief(edit: { request: string; previous: ReelScript | null }) {
   const prev = edit.previous ? JSON.stringify({ headline: edit.previous.headline, beats: edit.previous.beats }).slice(0, 6000) : "";
@@ -914,23 +1246,67 @@ export async function writeReelScript(input: {
    * prompted request that followed is the one sent now, byte for byte, so the reply and its checks are unchanged.
    */
   structuredJson?: boolean;
+  /** Pipeline flag compact_json: the script written as one line of JSON (see COMPACT_JSON). */
+  compactJson?: boolean;
+  /**
+   * Pipeline flag reel_one_lean_fields (reel 1 only, not an edit): "index", "title" and "summary" aren't asked for.
+   * index and title are set in code below either way; summary is built from the lesson's spoken lines (summaryFromBeats).
+   */
+  leanFields?: boolean;
+  /**
+   * Pipeline flag voice_while_writing: told once, as soon as the first request's beats are all written (the reply is
+   * streamed for it), with their spoken lines as the finished script will have them (normalized as below, then as
+   * buildSegments speaks them), while the quiz and outro are still being written. Only a hint: the finished script is
+   * what counts (a retry, or a normalizer change, can make its lines differ, and the caller compares).
+   */
+  onBeats?: (lines: string[]) => void;
+  /**
+   * Pipeline flag one_shot_reel_one (reel 1 only): no plan yet. The writer decides reel 1 and reel 2 itself (the
+   * planner's rules, ONE_SHOT_BRIEF) in fields it writes first, then writes reel 1 to them; `plan` is ignored.
+   * `onHeader` is told those decisions as soon as they're written (the reply is streamed for it), so the plan can be
+   * made around them while reel 1 is still being written. A reply whose header then changes (a retry) fails the call.
+   */
+  oneShot?: { onHeader: (h: OneShotHeader) => void };
+  /**
+   * Pipeline flag reel_two_sees_reel_one (reel 2 only, not an edit): reel 1's spoken lines, in order, so this reel
+   * doesn't teach them again.
+   */
+  reelOneLines?: string[];
+  /** Pipeline flag short_header: the one-shot header's section notes at most 12 words each (ONE_SHOT_BRIEF_SHORT). */
+  shortHeader?: boolean;
+  /** Pipeline flag reel_length_reminder: a short reel's exact beat and word count said again, last (lengthReminder). */
+  lengthReminder?: boolean;
+  /** Pipeline flag clean_trim: a short reel's lines and outro are only cut where a sentence or clause ends. */
+  cleanTrim?: boolean;
   /** Requests, time and token usage, once the call is over. */
   report?: (r: CallReport) => void;
+  /** Pipeline flag writer_rules_first (see rulesFirstBlocks): true (5-minute cache) or "1h". */
+  rulesFirst?: boolean | "1h";
 }): Promise<ReelScript> {
-  const { plan, index } = input;
+  const { index } = input;
+  const oneShot = index === 1 && !input.edit && !input.long ? input.oneShot : undefined;
+  const plan = oneShot ? ONE_SHOT_STAND_IN : input.plan;
   const lean = Boolean(input.lean && FLAT_ONLY && LEAN_READY && LEAN_GUIDE);
-  const guide = lean && LEAN_GUIDE ? LEAN_GUIDE : SCRIPT_GUIDE;
-  const reel = plan.reels[index - 1];
+  // reel_one_lean_fields: only where the guide still has the summary line it removes (else asked for as before).
+  const leanFields = Boolean(input.leanFields && index === 1 && !input.edit && !input.long && SCRIPT_GUIDE.includes(SUMMARY_LINE) && (!LEAN_GUIDE || LEAN_GUIDE.includes(SUMMARY_LINE)));
+  const fullGuide = lean && LEAN_GUIDE ? LEAN_GUIDE : SCRIPT_GUIDE;
+  const guide = leanFields ? fullGuide.replace(SUMMARY_LINE, "") : fullGuide;
+  // One shot: reel 1's title and language are the writer's own (its header), known once its reply is in.
+  let reel = plan.reels[index - 1];
   const outline = plan.reels.map((r) => `${r.index}. ${r.title} — ${r.section}`).join("\n");
   const partial = Boolean(input.partial && plan.reels[index]);
   const next = plan.reels[index];
-  const language = plan.language?.trim();
-  const inLanguage = language
-    ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
-    : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
-  const prompt = `${inLanguage}
-
-Document type: ${plan.doc_type}${plan.sensitive ? " (sensitive: stick to what the document literally says)" : ""}.
+  let language = plan.language?.trim();
+  const inLanguage = oneShot
+    ? 'Write this whole reel (voiceover, on-screen words, quiz) in the language you named in "language".'
+    : language
+      ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
+      : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
+  const planBrief = oneShot
+    ? input.shortHeader
+      ? ONE_SHOT_BRIEF_SHORT
+      : ONE_SHOT_BRIEF
+    : `Document type: ${plan.doc_type}${plan.sensitive ? " (sensitive: stick to what the document literally says)" : ""}.
 
 ${partial ? "The plan so far (its first reels: more follow after these and cover the rest of the document, so keep this reel to its own part):" : "The full plan (for context and to avoid overlap):"}
 ${outline}
@@ -938,16 +1314,64 @@ ${outline}
 Write reel ${index}${partial ? "" : ` of ${plan.reels.length}`}: "${reel.title}".
 Planned hook: ${reel.hook}
 Covers: ${reel.section}
-${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}
-${index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : ""}
-
-${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : shortReelGuide(guide)}
+${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "This is the final reel."}`;
+  const seen = index === 2 && !input.edit && input.reelOneLines?.length ? input.reelOneLines : null;
+  const reelOneBrief = seen
+    ? `\nReel 1 is already made and the viewer has just watched it. Everything it says, in order:\n${seen.map((l, i) => `${i + 1}. ${l.replace(/\s+/g, " ").trim()}`).join("\n")}\nNever teach any of that again in this reel: start from what reel 1 didn't cover and build on it.\n`
+    : "";
+  // The parts of the request that are the same for every document (writer_rules_first moves them before it).
+  const firstReelRules = index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : "";
+  const rules = `${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${index} and "title" to "${reel.title}". ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${input.lengthReminder && !input.long && !input.edit ? `${lengthReminder(index)}\n` : ""}`;
+  const closing = `${leanFields ? LEAN_FIELDS_NOTE : `Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}.`} ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
+  const rulesFirst = input.rulesFirst ? rulesFirstBlocks(input.fileName, input.text, `${firstReelRules}\n\n${rules}`, input.rulesFirst === "1h" ? "1h" : undefined) : null;
+  const prompt = rulesFirst
+    ? `${inLanguage}
+
+${planBrief}
+${reelOneBrief}
+Write it following the rules in the system prompt.
+
+${closing}`
+    : `${inLanguage}
+
+${planBrief}
+${reelOneBrief}${firstReelRules}
+
+${rules}${closing}`;
 
   const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
-  const system = systemBlocks(input.fileName, input.text);
+  const system = rulesFirst ?? systemBlocks(input.fileName, input.text);
+  const maxBeats = input.long ? 12 : index === 1 ? 4 : 3;
+  // voice_while_writing: the beats' lines, once, from the first request's reply as it streams in.
+  const onBeats = input.onBeats;
+  let told = false;
+  // one_shot_reel_one: the header, once, from the first request's reply as it streams in.
+  let announced: OneShotHeader | null = null;
+  const onText =
+    onBeats || oneShot
+      ? (snapshot: string, request: number) => {
+          if (request !== 0 || ((told || !onBeats) && (announced || !oneShot))) return;
+          const { fields, items, closed } = readPartialObject(snapshot);
+          if (oneShot && !announced) {
+            const h = oneShotHeader(fields);
+            if (h) {
+              announced = h;
+              try {
+                oneShot.onHeader(h);
+              } catch (err) {
+                console.warn("[claude] one-shot header listener failed", (err as Error)?.message);
+              }
+            }
+          }
+          if (!onBeats || told || !closed.includes("beats") || !items.beats?.length) return;
+          told = true;
+          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long, clean: input.cleanTrim });
+          if (lines?.length) onBeats(lines);
+        }
+      : undefined;
   const call = {
     system,
     prompt,
@@ -956,24 +1380,119 @@ ${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}Set "index" to ${
     signal: input.signal,
     ...(input.structuredJson ? {} : { prompted: true }),
     ...(input.noThinking ? { noThinking: true } : {}),
+    ...(input.compactJson ? { compact: true } : {}),
+    ...(onText ? { onText } : {}),
     ...(input.report ? { report: input.report } : {}),
-    ...(input.quizRepair ? { repair: quizRepair({ system, index, title: reel.title, language, validate, plausibleDistractors: input.plausibleDistractors, noThinking: input.noThinking, signal: input.signal }) } : {}),
+    ...(input.quizRepair ? { repair: quizRepair({ system, index, title: reel.title, language, validate, plausibleDistractors: input.plausibleDistractors, noThinking: input.noThinking, short: !input.long, signal: input.signal }) } : {}),
+    // One shot: a retry keeps the header the plan is already being made around.
+    ...(oneShot ? { onInvalid: () => (announced ? { text: keepHeaderBrief(announced), code: "kept_header" } : undefined) } : {}),
   };
   // Lean: the two skipped fields filled exactly as the flat player had them (an empty flat scene; no image prompt,
   // which nothing reads while no video is rendered).
-  const script: ReelScript = lean
-    ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema }))
-    : await structured({ ...call, schema: ReelScriptSchema });
-  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats: input.long ? 12 : 3 })), language);
+  let script: ReelScript;
+  // reel_one_lean_fields: the reply checked as the full script it becomes (the checks read neither field).
+  const asFull = (v: object) => ({ index, title: reel.title, summary: "", ...v }) as ReelScript;
+  const { repair: baseRepair, ...callBase } = call as typeof call & { repair?: ReturnType<typeof quizRepair> };
+  const leanCall = {
+    ...callBase,
+    validate: (v: object) => validate(asFull(v)),
+    ...(baseRepair
+      ? {
+          repair: async <S extends object>(v: S, problems: string[], c: { model: string; track: CallTrack }): Promise<{ value: S } | "failed" | null> => {
+            const r = await baseRepair(asFull(v), problems, c);
+            return r && r !== "failed" ? { value: { ...v, quiz: r.value.quiz } } : r;
+          },
+        }
+      : {}),
+  };
+  if (oneShot) {
+    const reply = leanFields
+      ? lean
+        ? await structured({ ...leanCall, schema: OneShotLeanFieldsLeanSchema })
+        : await structured({ ...leanCall, schema: OneShotLeanFieldsSchema })
+      : lean
+        ? await structured({ ...call, schema: OneShotLeanSchema })
+        : await structured({ ...call, schema: OneShotSchema });
+    const h = oneShotHeader(reply);
+    if (!h) throw new InvalidOutput("the one-shot reply has no header");
+    // The plan is being made around the header announced while the reply streamed: a reel written to another fails.
+    if (announced && !sameHeader(announced, h)) throw new InvalidOutput("the one-shot header changed on a retry");
+    if (!announced) {
+      announced = h;
+      oneShot.onHeader(h);
+    }
+    reel = { index: 1, title: h.reel.title, hook: h.reel.hook, section: h.reel.section };
+    language = h.language.trim();
+    // The header's fields are the plan's, not the reel's: never stored with the script.
+    // reel_one_lean_fields: index, title and summary weren't asked for (filled in below, as everywhere).
+    const body: unknown = { ...(leanFields ? { index, title: reel.title, summary: "" } : {}), ...Object.fromEntries(Object.entries(reply).filter(([k]) => !(k in ONE_SHOT_HEADER))) };
+    script = lean ? withFlatScenes(body as z.infer<typeof LeanReelScriptSchema>) : (body as ReelScript);
+  } else if (leanFields) {
+    // Without index, title and summary: filled in just below (index and title as always, summary from the beats).
+    const body = lean ? await structured({ ...leanCall, schema: LeanFieldsLeanSchema }) : await structured({ ...leanCall, schema: LeanFieldsSchema });
+    const filled = { ...body, index, title: reel.title, summary: "" };
+    script = lean ? withFlatScenes(filled as z.infer<typeof LeanReelScriptSchema>) : (filled as ReelScript);
+  } else {
+    script = lean ? withFlatScenes(await structured({ ...call, schema: LeanReelScriptSchema })) : await structured({ ...call, schema: ReelScriptSchema });
+  }
+  if (leanFields) script = { ...script, summary: summaryFromBeats(script.beats) };
+  const out = tidyQuizAndOutro(placeQuizAnswer(normalizeReelScript({ ...script, index, title: reel.title }, { maxBeats })), language);
   // A short reel's quiz line is only its question (segments.ts): the options are on screen.
-  if (!input.long) out.quiet_options = true;
+  if (!input.long) {
+    out.quiet_options = true;
+    out.answer_only = true;
+    // The ending names the next big part ("Next: why ATP runs out."), never "keep scrolling"; the writer often runs
+    // over its word cap, so 6 are asked; one a few words over is kept whole (cutting it mid-phrase read worse, Dec 13 audit), past 9 it is cut cleanly (trimSay: no dangling "and", no ",.").
+    // clean_trim: never a half phrase (cleanOutroSay, cleanCapBeatWords).
+    const outroSay = out.outro?.say?.replace(/\s*keep scrolling[.!]*\s*$/i, "").trim();
+    if (out.outro?.say) out.outro = { ...out.outro, say: input.cleanTrim ? cleanOutroSay(outroSay!, out.outro.next_title ?? "") : trimSay(outroSay!, 9) };
+    // The writer also runs ~40-50% over the lesson's word cap (35 words where 24 were asked, Dec 12): trim the
+    // longest beats until the reel fits ~15 s with its quiz. Reel 1 keeps a little more room (it's the free one).
+    out.beats = (input.cleanTrim ? cleanCapBeatWords : capBeatWords)(out.beats, beatWordCap(index));
+  }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
   return out;
 }
 
+/**
+ * voice_while_writing: the spoken lines of beats that have just been written, as the finished script will speak them:
+ * the same normalizing as writeReelScript (with a stand-in quiz and outro, which don't touch the beats), then
+ * buildSegments' speech. Null when they don't parse as beats yet (the finished script is voiced as usual).
+ */
+function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean; clean?: boolean }): string[] | null {
+  try {
+    const beatSchema = p.lean ? LeanReelScriptSchema.shape.beats : ReelScriptSchema.shape.beats;
+    const parsed = beatSchema.safeParse(p.beats);
+    if (!parsed.success) return null;
+    const beats = p.lean ? withFlatScenes({ beats: parsed.data } as z.infer<typeof LeanReelScriptSchema>).beats : (parsed.data as ReelScript["beats"]);
+    const stand: ReelScript = {
+      index: p.index,
+      title: p.title,
+      headline: typeof p.fields.headline === "string" ? p.fields.headline : "",
+      summary: typeof p.fields.summary === "string" ? p.fields.summary : "",
+      stats: [],
+      beats,
+      quiz: { question: "?", options: ["a", "b", "c"], answer: 0, explain: "" },
+      outro: { next_title: "", say: "" },
+    };
+    const normalized = normalizeReelScript(stand, { maxBeats: p.maxBeats });
+    // A short reel's lesson is trimmed to its word cap after it's written (writeReelScript): the same trim here, or a
+    // writer that ran over the cap (most do) left lines that didn't match, and the take started early went unused
+    // (Dec 13: 12 of 37 reel 1s, each a wasted beats take and ~0.24 s more before the first line was voiced).
+    const shaped = p.short ? { ...normalized, beats: (p.clean ? cleanCapBeatWords : capBeatWords)(normalized.beats, beatWordCap(p.index)) } : normalized;
+    return buildSegments(shaped)
+      .filter((s) => s.kind === "beat")
+      .map((s) => s.speech);
+  } catch {
+    return null;
+  }
+}
+
 /** The guide's quiz rule, word for word (the quiz repair holds the new quiz to the same rule). */
 const QUIZ_RULE = SCRIPT_GUIDE.split("\n").find((l) => l.startsWith("- quiz: one multiple-choice question")) ?? "";
+/** The same rule as a short reel's writer gets (4-word question, 3 options of 1-2 words): repairs used to come back long. */
+const SHORT_QUIZ_RULE = shortReelGuide(QUIZ_RULE);
 if (!QUIZ_RULE) console.warn("[claude] the guide's quiz rule wasn't found: quiz_repair is off until it's updated");
 /** The validator's quiz rules (every one starts "quiz"); any other problem means the reel itself is rewritten. */
 const isQuizProblem = (p: string) => /^quiz\b/.test(p);
@@ -995,6 +1514,7 @@ function quizRepair(ctx: {
   validate: (s: ReelScript) => string[];
   plausibleDistractors?: boolean;
   noThinking?: boolean;
+  short?: boolean;
   signal?: AbortSignal;
 }) {
   return async <S extends ReelScript>(value: S, problems: string[], { model, track }: { model: string; track: CallTrack }): Promise<{ value: S } | "failed" | null> => {
@@ -1029,7 +1549,7 @@ function quizRepair(ctx: {
   };
 }
 
-function quizRepairPrompt(s: { beats: { say: string }[]; quiz: Quiz }, problems: string[], ctx: { index: number; title: string; language?: string; plausibleDistractors?: boolean }) {
+function quizRepairPrompt(s: { beats: { say: string }[]; quiz: Quiz }, problems: string[], ctx: { index: number; title: string; language?: string; plausibleDistractors?: boolean; short?: boolean }) {
   const lines = s.beats.map((b, i) => `${i + 1}. ${b.say.trim()}`).join("\n");
   return `Reel ${ctx.index}, "${ctx.title}", is written: here is everything it says, in order (line 1 is its hook).
 ${lines}
@@ -1039,7 +1559,7 @@ ${JSON.stringify(s.quiz)}
 What's wrong with it: ${problems.join("; ")}
 
 Write a new quiz for this reel that fixes that. The rule for the quiz:
-${QUIZ_RULE}
+${ctx.short ? SHORT_QUIZ_RULE : QUIZ_RULE}
 ${ctx.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}It checks what this reel taught (above), from the document; never anything the reel didn't teach. ${ctx.language ? `Write it in ${ctx.language}, the reel's language.` : "Write it in the reel's language."} Return only the quiz: "question", "options", "answer" (the 0-based index of the right option) and "explain".`;
 }
 
@@ -1054,11 +1574,18 @@ export async function transcribeWithClaude(
   opts: {
     /** The reading model (pipeline flag ocr_model); MODEL when not given. */
     model?: string;
+    /**
+     * Pipeline flag ocr_no_thinking: the reading request sent with thinking off. A transcription has nothing to reason
+     * out, yet dense handwritten pages came back with ~3 output tokens a word (859 words: 2,532 tokens, 12.6 s, Dec 10),
+     * about twice what the text itself takes. A model that refuses thinking off is sent the usual request (remembered).
+     */
+    noThinking?: boolean;
     report?: (r: CallReport) => void;
   } = {},
 ): Promise<string> {
   const model = opts.model ?? MODEL;
   const started = Date.now();
+  const thinkingOff = Boolean(opts.noThinking) && !thinkingRefusedFor(`${model}:ocr`);
   // What a page can hold, with room to spare (a dense handwritten page is ~1,000 words): a fixed 64k allowance let a
   // short scan be made to write pages of filler at the most expensive rate.
   const maxTokens = file.kind === "pdf" ? Math.min(64000, Math.max(4000, file.pages * 1800)) : 6000;
@@ -1067,11 +1594,12 @@ export async function transcribeWithClaude(
       ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: file.data } }
       : { type: "image", source: { type: "base64", media_type: file.mediaType, data: file.data } };
 
-  const stream = anthropic().beta.messages.stream({
+  const read = (noThinking: boolean) => anthropic().beta.messages.stream({
     model,
     max_tokens: maxTokens,
     ...fallbackFor(model),
     output_config: { effort: "low" },
+    ...(noThinking ? { thinking: { type: "disabled" as const } } : {}),
     messages: [
       {
         role: "user",
@@ -1091,13 +1619,24 @@ export async function transcribeWithClaude(
     // Inside the 300 s job, with time left to save the failure: a stuck read is cut off, not left to run.
     { signal: AbortSignal.timeout(200_000) },
   );
-  const msg = await stream.finalMessage().catch((err) => {
-    sendReport(opts.report, { model, tries: 1, ms: Date.now() - started, ok: false, ...noUsage() });
-    throw err;
-  });
+  let tries = 1;
+  const msg = await read(thinkingOff)
+    .finalMessage()
+    .catch((err) => {
+      // Thinking off refused for this model (ocr_no_thinking): the usual request instead, and remembered.
+      if (!thinkingOff || !(err instanceof Anthropic.BadRequestError) || !/thinking/i.test(err.message)) throw err;
+      console.warn("[claude] reading with thinking off was refused, sending it as usual:", err.message);
+      refusedThinking.set(`${model}:ocr`, Date.now());
+      tries = 2;
+      return read(false).finalMessage();
+    })
+    .catch((err) => {
+      sendReport(opts.report, { model, tries, ms: Date.now() - started, ok: false, ...noUsage() });
+      throw err;
+    });
   const usage = noUsage();
   addUsage(usage, msg.usage);
-  sendReport(opts.report, { model, tries: 1, ms: Date.now() - started, ok: msg.stop_reason !== "refusal", ...usage });
+  sendReport(opts.report, { model, tries, ms: Date.now() - started, ok: msg.stop_reason !== "refusal", ...usage, ...(thinkingOff ? { why: tries > 1 ? "thinking_rejected" : "nothink" } : {}) });
   return msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n");
 }
 
@@ -1247,6 +1786,91 @@ async function research(request: string, opts: { quick?: boolean; lean?: boolean
     .trim();
   if (/^NOT_A_TOPIC/.test(notes)) return { notes: null, notATopic: true };
   return { notes: notes || null, notATopic: false };
+}
+
+/**
+ * Pipeline flag quick_notes_from_knowledge: reel 1's quick notes written from what the model already knows, with no web
+ * search (a search and reading its results was most of the quick pass: 4.5-8.7 s, Dec 11). The lean quick pass's own
+ * rules and length, with the search rule swapped for "only what you're sure of", and a way out: a topic it doesn't know
+ * well (recent, niche, local, a particular site, app, product, company or person) comes back NEED_SEARCH, and the web
+ * quick pass (started alongside) is used as before. Null (the flag does nothing) if the lean prompt no longer fits.
+ */
+const KNOWN_NOTES_SYSTEM = ((): string | null => {
+  if (!LEAN_QUICK_RESEARCH_SYSTEM) return null;
+  const search = LEAN_QUICK_RESEARCH_SYSTEM.split("\n").find((l) => l.startsWith("- Use web search to check facts:"));
+  const intro = "Run one web search with one well-chosen query, then write the study notes Unspool will turn into short study reels from its results.";
+  if (!search || !LEAN_QUICK_RESEARCH_SYSTEM.includes(intro)) return null;
+  return LEAN_QUICK_RESEARCH_SYSTEM.replace(intro, "You have no web search: write the study notes Unspool will turn into short study reels from what you already know.").replace(
+    search,
+    "- Only well-established facts you are certain of, as a textbook states them. Never state a number, date, name or rule you are not sure of: leave it out. If you don't know this topic well, or it is recent, niche or local, or about a particular website, app, product, company or person, or it depends on current facts, output exactly: NEED_SEARCH",
+  );
+})();
+if (!KNOWN_NOTES_SYSTEM) console.warn("[claude] the known-notes prompt no longer fits: quick_notes_from_knowledge is off until it's updated");
+
+/**
+ * quick_notes_from_knowledge: a typed topic's quick notes without searching (see KNOWN_NOTES_SYSTEM). `notes` null when
+ * the model asked for a search, said it isn't a topic, or the prompt couldn't be built (the caller then uses the web
+ * quick pass). One request, no retries of its own: anything that goes wrong means the web quick pass, as before.
+ */
+/**
+ * Pipeline flag known_notes_cap: notes cut off by the lower output cap, kept up to their last full paragraph (else
+ * sentence), or null when that leaves under 120 words (the caller then takes the web pass, as for thin notes).
+ */
+export function keepWholeParagraphs(text: string): string | null {
+  const t = text.trimEnd();
+  const para = t.lastIndexOf("\n\n");
+  let cut = para > 0 ? t.slice(0, para) : "";
+  if (cut.split(/\s+/).filter(Boolean).length < 120) {
+    const m = [...t.matchAll(/[.!?](?=\s|$)/g)].pop();
+    cut = m ? t.slice(0, m.index! + 1) : "";
+  }
+  cut = cut.trimEnd().replace(/\n#+[^\n]*$/, "").trimEnd();
+  return cut.split(/\s+/).filter(Boolean).length >= 120 ? cut : null;
+}
+
+export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void; maxTokens?: number } = {}): Promise<{ notes: string | null; why: string }> {
+  if (!KNOWN_NOTES_SYSTEM) return { notes: null, why: "no_prompt" };
+  const model = opts.model ?? SCRIPT_MODEL;
+  const started = Date.now();
+  const usage = noUsage();
+  let ok = false;
+  let why = "";
+  try {
+    const msg = await anthropic().beta.messages.create(
+      {
+        model,
+        max_tokens: opts.maxTokens ?? 1500,
+        ...fallbackFor(model),
+        output_config: { effort: "low" },
+        // A Haiku-class model writes without thinking (the notes are short and plain); others keep their default.
+        ...(/haiku/i.test(model) && !thinkingRefusedFor(`${model}:known`) ? { thinking: { type: "disabled" as const } } : {}),
+        system: KNOWN_NOTES_SYSTEM,
+        messages: [{ role: "user", content: `<request>${request.replace(/[<>]/g, "")}</request>` }],
+      },
+      { ...(opts.signal ? { signal: opts.signal } : {}), maxRetries: 0 },
+    ).catch((err) => {
+      // Thinking off refused for this model: remembered, so the next one is sent without it.
+      if (err instanceof Anthropic.BadRequestError && /thinking/i.test(err.message)) refusedThinking.set(`${model}:known`, Date.now());
+      throw err;
+    });
+    addUsage(usage, msg.usage);
+    let text = replyText(msg).trim();
+    // known_notes_cap: a reply stopped by the lower cap keeps its whole paragraphs (reel 1 only reads the first ideas).
+    const capped = opts.maxTokens && msg.stop_reason === "max_tokens" ? keepWholeParagraphs(text) : null;
+    if (capped) text = capped;
+    if (msg.stop_reason === "refusal") why = "refusal";
+    else if (msg.stop_reason === "max_tokens" && !capped) why = "max_tokens";
+    else if (/NEED_SEARCH/.test(text)) why = "need_search";
+    else if (/^NOT_A_TOPIC/.test(text)) why = "not_a_topic";
+    else if (!text) why = "empty";
+    ok = !why;
+    return { notes: ok ? text : null, why: why || "ok" };
+  } catch (err) {
+    why = `end:${endCode(err, opts.signal)}`;
+    throw err;
+  } finally {
+    sendReport(opts.report, { model, tries: 1, ms: Date.now() - started, ok, ...usage, ...(why ? { why } : {}) });
+  }
 }
 
 /**

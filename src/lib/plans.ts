@@ -154,13 +154,14 @@ export const BILLING_INTERVAL = "week" as const;
 export type Billing = "week" | "year";
 export const isBilling = (v: unknown): v is Billing => v === "week" || v === "year";
 
-export function priceFor(tier: Tier, billing: Billing) {
-  return billing === "year" ? PLANS[tier].yearlyCents : PLANS[tier].priceCents;
+/** `weekly`: this visitor's weekly price when an A/B test sets one (Plus, lib/experiments-shared.ts); else the plan's. */
+export function priceFor(tier: Tier, billing: Billing, weekly?: number) {
+  return billing === "year" ? PLANS[tier].yearlyCents : (weekly ?? PLANS[tier].priceCents);
 }
 
 /** How much a year costs on the yearly plan vs 52 weekly payments, in whole percent. */
-export function yearlySavingsPct(tier: Tier) {
-  const weekly = PLANS[tier].priceCents * 52;
+export function yearlySavingsPct(tier: Tier, weeklyCents?: number) {
+  const weekly = (weeklyCents ?? PLANS[tier].priceCents) * 52;
   return weekly ? Math.round((1 - PLANS[tier].yearlyCents / weekly) * 100) : 0;
 }
 

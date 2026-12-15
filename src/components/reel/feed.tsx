@@ -5,12 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReelDTO, SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { MAX_REELS } from "@/lib/config";
 import { track } from "../analytics/track";
-import { markStudied } from "../studio/streak";
 import { ChevronDown, ChevronUp, FilterIcon, HomeIcon, PlayIcon } from "../ui/icons";
 import { toast } from "../ui/toast";
 import { useIsDesktop } from "../ui/use-media";
 import type { UploadState } from "../upload/upload-store";
-import { LoadingReel } from "./loading-reel";
+import { LoadingReel, useLoadingHold } from "./loading-reel";
 import { LockedReel } from "./locked-reel";
 import { MoreSheet } from "./more-sheet";
 import { freeAtFor } from "../ui/use-countdown";
@@ -19,6 +18,23 @@ import { ReelView } from "./reel-view";
 import { ShareSheet } from "./share-sheet";
 import { HomeScreenTip } from "./home-screen-tip";
 import { useMakeAhead } from "../spool/use-make-ahead";
+import { useExperiments } from "../analytics/experiments";
+import { useReelViewTracking } from "./use-view-tracking";
+import { PAYWALL_ONCE_MS, type ExperimentKey } from "@/lib/experiments-shared";
+
+/** The A/B tests a free (or signed-out) viewer of a document's reels takes part in; logged as seen when the feed opens. */
+const FEED_TESTS: ExperimentKey[] = ["price_week", "card_note", "paywall_once"];
+const NO_TESTS: ExperimentKey[] = [];
+/** paywall_once: when each paywall reason last showed in this tab (shared across documents). */
+const paywallLastShown = new Map<string, number>();
+/** Why a locked reel's paywall shows (the same reasons UnlockSheet logs). "free": a free reel that is ready, not an ask. */
+function paywallWhy(spool: SpoolDTO, viewer: ViewerDTO | null) {
+  const usage = viewer?.usage;
+  if (spool.demo || !viewer?.signedIn || !usage) return "signin";
+  if (usage.tier !== "free") return "upgrade";
+  if (usage.freeUsedToday >= usage.freePerDay) return "cap";
+  return spool.nextFreeUnlockAt && Date.parse(spool.nextFreeUnlockAt) > Date.now() ? "wait" : "free";
+}
 
 export type FeedItem = { key: string; spool: SpoolDTO | null; reel: ReelDTO | null };
 
@@ -75,10 +91,19 @@ export function ReelSlot({
   trialEligible?: boolean;
 }) {
   const r = item.reel;
-  // A ready reel with no script (a broken row) shows as failed with a retry, instead of crashing the whole feed.
-  if (!r || (!r.locked && (r.status !== "ready" || !r.script))) {
-    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r?.index ?? 1} failed={r?.status === "failed" || (r?.status === "ready" && !r.script)} onRetry={onRetry} bottomInset={bottomInset} />;
+  // Owner's call (Dec 13): once the loading card is up, it stays at least LOADING_MIN_MS and ticks through every step,
+  // even when the reel is ready sooner, so it reads as real work. A reel that was ready before its slot ever showed
+  // the card plays at once.
+  const loading = !r || (!r.locked && (r.status !== "ready" || !r.script));
+  const hold = useLoadingHold(item.key, loading, active || onScreen || visible);
+  if (hold.held && r && !r.locked) {
+    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r.index} finishing holdKey={item.key} bottomInset={bottomInset} />;
   }
+  // A ready reel with no script (a broken row) shows as failed with a retry, instead of crashing the whole feed.
+  if (loading) {
+    return <LoadingReel spool={item.spool} upload={upload} reelIndex={r?.index ?? 1} failed={r?.status === "failed" || (r?.status === "ready" && !r?.script)} onRetry={onRetry} holdKey={item.key} bottomInset={bottomInset} />;
+  }
+  if (!r) return null;
   if (r.locked) {
     const s = item.spool;
     return <LockedReel reel={r} total={total} bottomInset={bottomInset} topInset={topInset} onUnlock={onUnlock} gateOpen={onScreen && (!active || held)} trialEligible={trialEligible} freeAt={s ? freeAtFor(r.index, s.freeReels, s.nextFreeUnlockAt) : null} />;
@@ -261,34 +286,14 @@ export function Feed({
 
   // Swiping onto a locked reel slides up the paywall (once per reel, unless tapped again).
   const active = items[index];
+  // A/B tests (lib/experiments-shared.ts). paywall_once "test": swiping onto a locked reel opens the paywall for a given
+  // reason at most once a minute (control: every locked reel, as before). Tapping a locked reel always opens it.
+  const exp = useExperiments(!viewer?.signedIn || viewer.usage?.tier === "free" ? FEED_TESTS : NO_TESTS);
+  const paywallOnce = (viewer?.usage?.exp?.paywall_once ?? exp?.variants.paywall_once) === "test";
   // A paid document's later reels are made as the viewer gets near them.
   useMakeAhead(active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
-  // Only a reel that's actually playable counts as viewed: the loading screen has the same reel id, so counting it there
-  // meant the reel turning ready in place was never logged as viewed.
-  // A reel still streaming in its voice counts once it's saved ready (only ready reels are recorded as watched).
-  const viewedId = active?.reel && !active.reel.locked && active.reel.status === "ready" && !active.reel.streaming && active.reel.script ? active.reel.id : null;
-  // The loading screen turning into the reel ("loading_left" fires then too): logged so the visit log can tell a reel
-  // that arrived from someone who gave up waiting.
-  const wasLoading = useRef<string | null>(null);
-  const activeStatus = active?.reel && !active.reel.locked ? `${active.reel.id}:${active.reel.status === "ready" ? "ready" : "loading"}` : null;
-  useEffect(() => {
-    if (!activeStatus) return;
-    const [id, state] = activeStatus.split(":");
-    if (state === "loading") wasLoading.current = id;
-    else if (wasLoading.current === id) {
-      wasLoading.current = null;
-      track("loading_done", active?.reel?.index);
-    }
-  }, [activeStatus]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (viewedId) {
-      track("reel_viewed", active?.reel?.index);
-      markStudied();
-      // Teams progress: signed-in people's watched reels (their own documents, or their team's training)
-      const sid = active?.spool?.id ?? "";
-      if (viewer?.signedIn && /^[0-9a-f-]{36}$/i.test(viewedId) && !sid.startsWith("share-")) void fetch("/api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reelId: viewedId }), keepalive: true }).catch(() => undefined);
-    }
-  }, [viewedId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Visit log: loading_done and reel_viewed (shared with the desktop workbench).
+  useReelViewTracking(active, viewer);
   useEffect(() => {
     const r = active?.reel;
     // Never for reel 1 while its document is still being made: a locked reel 1 there is the moment before it's paid
@@ -299,7 +304,10 @@ export function Feed({
       dismissedPaywall.current.clear();
       lastLockedId.current = r?.id ?? null;
     }
-    if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id)) {
+    const why = active?.spool ? paywallWhy(active.spool, viewer) : null;
+    const last = why ? paywallLastShown.get(why) : undefined;
+    const tooSoon = paywallOnce && why !== "free" && last !== undefined && Date.now() - last < PAYWALL_ONCE_MS;
+    if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id) && !tooSoon) {
       const t = setTimeout(() => setPaywallFor(index), 350);
       return () => clearTimeout(t);
     }
@@ -319,6 +327,9 @@ export function Feed({
     track("unlock_bar_shown", lockedCount);
   }, [unlockAt, lockedCount]);
   const paywallItem = paywallFor !== null ? items[paywallFor] : null;
+  useEffect(() => {
+    if (paywallItem?.spool) paywallLastShown.set(paywallWhy(paywallItem.spool, viewer), Date.now());
+  }, [paywallItem?.spool, paywallFor]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     // A 9:16 frame, centred: on phones it is the whole screen; on a tablet it stays a vertical video with

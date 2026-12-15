@@ -25,6 +25,8 @@ export type TrackName =
   | "plan_picked"
   | "unlock_bar_shown"
   | "unlock_bar_tapped"
+  /** First exposure to an A/B test: "key:variant" (once per visitor, from /api/exp). */
+  | "exp"
   | "open"
   | "page"
   | "upload_started"

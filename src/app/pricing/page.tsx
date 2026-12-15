@@ -4,6 +4,7 @@ import { BillingButton } from "@/components/shell/billing-button";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { PricingTable } from "@/components/billing/pricing-table";
 import { DealBanner } from "@/components/billing/deal-banner";
+import { PlusWeekPrice } from "@/components/billing/plus-price";
 import { formatCents, FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TOPUP, TRIAL } from "@/lib/plans";
 
 export const metadata: Metadata = {
@@ -59,7 +60,7 @@ export default function PricingPage() {
           <div className="label">Try it free</div>
           <p className="mt-3 text-[14px] text-ink/85">
             {TRIAL.days === 1 ? "One day" : `${TRIAL.days} days`} of Ultra free, one per account (up to {TRIAL.maxReels} reels). Card required, $0 today; it becomes {PLANS[TRIAL.tier].name} at{" "}
-            {formatCents(PLANS[TRIAL.tier].priceCents)}/week unless you cancel before it ends. We&apos;ll email you before you&apos;re charged.
+            <PlusWeekPrice />/week unless you cancel before it ends. We&apos;ll email you before you&apos;re charged.
           </p>
           <div className="mt-5">
             <BillingButton mode="trial" label="Try Ultra free" />

@@ -9,6 +9,8 @@ export type PartialObject = {
   fields: Record<string, unknown>;
   /** Top-level arrays, holding only the items that are complete so far. */
   items: Record<string, unknown[]>;
+  /** Top-level arrays whose closing bracket has arrived: every item they will ever hold is in `items`. */
+  closed: string[];
 };
 
 const isSpace = (c: string | undefined) => c === " " || c === "\n" || c === "\r" || c === "\t";
@@ -58,7 +60,7 @@ function valueEnd(t: string, i: number): number {
 
 /** What has fully arrived of the first JSON object in `text` (prose before it, as in a prompted reply, is skipped). */
 export function readPartialObject(text: string): PartialObject {
-  const out: PartialObject = { fields: {}, items: {} };
+  const out: PartialObject = { fields: {}, items: {}, closed: [] };
   let i = text.indexOf("{");
   if (i < 0) return out;
   i++;
@@ -85,7 +87,11 @@ export function readPartialObject(text: string): PartialObject {
       for (;;) {
         i = skipSpace(text, i);
         if (text[i] === ",") { i++; continue; }
-        if (text[i] === "]") { i++; break; }
+        if (text[i] === "]") {
+          i++;
+          out.closed.push(key);
+          break;
+        }
         const end = valueEnd(text, i);
         if (end < 0) return out;
         try {

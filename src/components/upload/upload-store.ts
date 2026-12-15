@@ -5,7 +5,8 @@ import { ACCEPTED_EXTENSIONS, MAX_FILE_BYTES, extensionOf } from "@/lib/config";
 import { PROMPT_MAX_CHARS, isPastedDocument, promptTitle, tidyPrompt } from "@/lib/prompt-text";
 import { supabaseBrowser } from "../auth/supabase-browser";
 import { dropUpload, stashUpload, takeUpload } from "./file-stash";
-import { shrinkImage } from "./shrink-image";
+import { shrinkImage, shrunkName } from "./shrink-image";
+import { isOfficeFile, slimOffice } from "./slim-office";
 
 // Uploads live in a module-level store so they keep going while we navigate straight into the feed.
 
@@ -82,15 +83,23 @@ export async function startUpload(picked: File, onCreated: (documentId: string) 
   emit();
   // A big photo goes up at the size the reader uses (2400 px, JPEG): seconds less on a phone connection. The original
   // when it's small already or anything fails. Checked again: the smaller copy is what's declared and sent.
-  const shrunk = await shrinkImage(picked);
-  const file = shrunk !== picked && !validateFile(shrunk) ? shrunk : picked;
+  // A JPEG keeps its name whether it's made smaller or not (shrunkName), so its document is created while it shrinks
+  // (Dec 8-11, tap to document: photos 0.9-11.6 s, PDFs 0.7-2.7 s, the difference mostly the shrink). It's
+  // declared at the original's size, the larger of the two: the server only checks that against the 50 MB limit, and
+  // /start saves the size that actually arrived. Any other photo is renamed .jpg when it shrinks, so it's shrunk first.
+  // A big Word or PowerPoint file goes up without its pictures (slim-office.ts: the reader only uses its text, and the
+  // pictures are most of the bytes), under the same name, so its document is created meanwhile too.
+  const office = isOfficeFile(picked.name);
+  const sameName = office || shrunkName(picked.name) === picked.name;
+  const shrinking = (office ? slimOffice(picked) : shrinkImage(picked)).then((shrunk) => (shrunk !== picked && !validateFile(shrunk) ? shrunk : picked));
+  const declared = sameName ? picked : await shrinking;
 
   let res: Response;
   try {
     res = await fetch("/api/uploads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fileName: file.name, size: file.size, type: file.type, ...(opts.testOne ? { testOne: true } : {}) }),
+      body: JSON.stringify({ fileName: declared.name, size: declared.size, type: declared.type, ...(opts.testOne ? { testOne: true } : {}) }),
     });
   } catch {
     pending = null;
@@ -108,6 +117,8 @@ export async function startUpload(picked: File, onCreated: (documentId: string) 
   // A queued upload (free account past its free document) has no feed to open yet: it finishes uploading here and
   // the uploader sends them to the Studio, where it waits its turn.
   if (!body.queued) onCreated(id);
+  // The JPEG still shrinking (see above): the feed is open meanwhile. Never rejects (the original on any failure).
+  const file = await shrinking;
   const job: Job = { id, file, path: body.path, token: body.token, tries: 0 };
   jobs.set(id, job);
   // Kept in the browser's storage until it has started, so it can carry on if the phone closes the tab mid-upload.
@@ -209,6 +220,22 @@ export async function resumeUpload(documentId: string): Promise<boolean> {
   void stashUpload(documentId, saved.file, saved.path, saved.token);
   void sendFile(job);
   return true;
+}
+
+/**
+ * Warm the upload routes before they're needed: the tap that starts an unspool used to wait 1-5 s for the document to
+ * be created (visit log, Dec 10-13: tap to document 1.0-5.3 s, while the server's own checks took 0.1-0.5 s), most of
+ * it a server instance starting up after a quiet spell. Asked for when someone starts choosing a file or typing a topic
+ * (any tap, key or focus on a page with an uploader), at most once every 90 s. Nothing is read or written.
+ */
+const WARM_EVERY_MS = 90_000;
+let warmedAt = 0;
+export function warmUploads() {
+  if (typeof window === "undefined" || Date.now() - warmedAt < WARM_EVERY_MS) return;
+  warmedAt = Date.now();
+  for (const url of ["/api/uploads", "/api/documents/warm", "/api/documents/warm/start"]) {
+    void fetch(url, { method: "GET", cache: "no-store" }).catch(() => undefined);
+  }
 }
 
 // A typed topic travels as a small text "file" named <topic>.prompt, so it can wait through sign-up

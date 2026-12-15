@@ -39,7 +39,7 @@ export function buildSegments(script: ReelScript): Segment[] {
   const quizBeat = script.beats.length;
   // Non-English reels (marked by the writer step) have no English lead-in; older reels keep the line their clip says.
   const english = !script.plain_quiz;
-  const lead = english ? "Quick check: " : "";
+  const lead = english && !script.answer_only ? "Quick check: " : "";
   // A short reel's quiz line is just the question (quiet_options): the options are on screen.
   const options = script.quiet_options ? "" : joinOptions(script.quiz.options, english);
   segs.push({
@@ -54,7 +54,8 @@ export function buildSegments(script: ReelScript): Segment[] {
     key: "quiz_a",
     kind: "explain",
     text: script.quiz.explain,
-    speech: stripMarkup(script.quiz.explain),
+    // ~15 s reels speak only the right answer; the explanation stays on screen.
+    speech: script.answer_only && script.quiz.options[script.quiz.answer] ? `${stripMarkup(script.quiz.options[script.quiz.answer])}.` : stripMarkup(script.quiz.explain),
     visual: { type: "quiz" },
     beatIndex: quizBeat,
   });

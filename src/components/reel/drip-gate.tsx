@@ -14,6 +14,12 @@ import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { nextEasternMidnight } from "@/lib/eastern";
 import { PaywallSheet } from "./paywall-sheet";
 import { track } from "../analytics/track";
+import { CARD_NOTE, headlineTest, type ExperimentKey } from "@/lib/experiments-shared";
+import { useExperiments } from "../analytics/experiments";
+
+/** The A/B tests this paywall shows: logged as seen when it opens (once per visitor). */
+const GATE_TESTS: ExperimentKey[] = ["paywall_headline"];
+const NO_TESTS: ExperimentKey[] = [];
 
 const NAME: Record<Tier, string> = { free: "Free", plus: "Plus", pro: "Pro", ultra: "Ultra" };
 
@@ -22,7 +28,17 @@ const reels = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "reel" : 
 /** The owner's own account has a million credits a week: that reads as "Unlimited", not 1000000. */
 const UNLIMITED = 1_000_000;
 
-function Modal({ label, onClose, children, compact = false, closeButton = true }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean; /** The round X, a tap outside and Escape. Off for the trial offer (owner's call, Dec 9 2026): only its own "Keep waiting free" closes it. */ closeButton?: boolean }) {
+/** How long the card "thinks" before the offer shows (owner's call, Dec 13 2026: scrolling onto a locked reel threw the
+ * offer up at once and read as spammy; a very short load first, then the offer). */
+const THINK_MS = 1100;
+
+function Modal({ label, onClose, children, compact = false, closeButton = true, thinking: thinkLabel }: { label: string; onClose: () => void; children: React.ReactNode; /** A small centred pop-up over the reel, on every screen size. */ compact?: boolean; /** The round X, a tap outside and Escape. Off for the trial offer (owner's call, Dec 9 2026): only its own "Keep waiting free" closes it. */ closeButton?: boolean; /** Show this short loading line in the card for THINK_MS before its contents. */ thinking?: string }) {
+  const [thinking, setThinking] = useState(Boolean(thinkLabel));
+  useEffect(() => {
+    if (!thinking) return;
+    const t = window.setTimeout(() => setThinking(false), THINK_MS);
+    return () => window.clearTimeout(t);
+  }, [thinking]);
   useEffect(() => {
     if (!closeButton) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -77,12 +93,31 @@ function Modal({ label, onClose, children, compact = false, closeButton = true }
         transition={{ duration: 0.45, ease, opacity: { duration: 0.3, ease } }}
         data-testid="unlock-sheet"
       >
-        {closeButton && (
-          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
+        {closeButton && !thinking && (
+          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
             <X size={18} strokeWidth={1.5} />
           </button>
         )}
-        {children}
+        {/* While it "thinks", the offer is laid out but hidden, so the card is already its full size and nothing jumps
+            when the offer fades in over the loader. */}
+        <motion.div
+          style={{ visibility: thinking ? "hidden" : "visible" }}
+          aria-hidden={thinking || undefined}
+          initial={false}
+          animate={{ opacity: thinking ? 0 : 1 }}
+          transition={{ duration: 0.3, ease }}
+        >
+          {children}
+        </motion.div>
+        {thinking && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6" role="status" data-testid="gate-thinking">
+            <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-line border-t-thread" aria-hidden />
+            <p className="text-center font-display text-[19px] leading-tight text-ink">{thinkLabel}</p>
+            <div className="h-1.5 w-40 overflow-hidden rounded-full bg-line" aria-hidden>
+              <motion.div className="h-full rounded-full bg-thread" initial={{ width: "8%" }} animate={{ width: "92%" }} transition={{ duration: THINK_MS / 1000, ease: "easeOut" }} />
+            </div>
+          </div>
+        )}
       </motion.div>
     </motion.div>,
     document.body,
@@ -115,6 +150,9 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   const [unlocking, setUnlocking] = useState(false);
   const tried = useRef(false);
   const capped = usage.freeUsedToday >= usage.freePerDay;
+  // paywall_headline A/B test: the arm comes from the server (usage.exp); opening the paywall logs it as seen.
+  useExperiments(open ? GATE_TESTS : NO_TESTS);
+  const headlineArm = usage.exp?.paywall_headline === "test";
   // Free reels reset at 12:00 AM Eastern.
   const resetLeft = useCountdown(nextEasternMidnight());
   const nextReel = spool.freeReels + 1;
@@ -185,18 +223,18 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   // their own document), spells out the trial (card needed, $0 today, the dates, the reminder), and the free wait
   // becomes a small line with a clear "keep waiting" way out.
   return (
-    <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible}>
+    <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible} thinking={`Unspooling reel ${reel}…`}>
       {/* The trial offer (owner's call, Dec 9 2026): no X and no "Unlock the rest of your reels"; the heading is what's
           locked in their own document. Only "Keep waiting free" at the bottom closes it (no tap outside, no Escape). */}
       {usage.trialEligible ? (
         <h2 className="flex items-center gap-2 font-display text-[21px] leading-[1.1]" data-testid="drip-headline">
           {/* Bold and red, like an error (owner's call): a true red, not the coral of the A+ stamp. */}
           <Lock size={21} strokeWidth={3} className="shrink-0 text-[#ff4545]" aria-hidden />
-          {locked.length > 0 ? `${locked.length} ${locked.length === 1 ? "reel" : "reels"} locked in this document` : "Unlock the rest of your reels"}
+          {headlineArm ? headlineTest(locked.length) : locked.length > 0 ? `${locked.length} ${locked.length === 1 ? "reel" : "reels"} locked in this document` : "Unlock the rest of your reels"}
         </h2>
       ) : (
         <h2 className="mr-10 font-display text-[24px] leading-[1.08]" data-testid="drip-headline">
-          {locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
+          {headlineArm ? headlineTest(locked.length) : locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
         </h2>
       )}
       {!usage.trialEligible && upNext.length > 0 && (
@@ -218,7 +256,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         <p className="mt-4 rounded-[14px] border border-line py-3 text-center text-[14px] font-semibold text-thread" data-testid="drip-countdown">Open part {nextReel} to unspool it free</p>
       ) : null}
 
-      {usage.trialEligible ? <UltraCard /> : <PlusCard sample={false} />}
+      {usage.trialEligible ? <UltraCard /> : <PlusCard sample={false} cents={usage.prices.plus.cents} />}
 
       <button
         type="button"
@@ -227,10 +265,17 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         className="mt-3 min-h-[62px] w-full rounded-full bg-thread px-4 text-[19px] font-bold text-paper hover:opacity-90 disabled:opacity-60"
         data-testid="trial-cta"
       >
-        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock My A+ Free" : `Get Plus · ${formatCents(PLANS.plus.priceCents)}/week`}
+        {busy === "trial" || busy === "plus" ? "Loading..." : usage.trialEligible ? "Unlock My A+ Free" : `Get Plus · ${formatCents(usage.prices.plus.cents)}/week`}
       </button>
       {/* No terms under the trial button (owner's call, Dec 9 2026): the price after the trial and the card are spelled out on
           Stripe's page before a card is entered, and the trial emails (confirmation, reminder 3 hours before) repeat them. */}
+      {/* card_note A/B test: one small, true line under the trial button (TRIAL: card required, $0 today, a day of Ultra,
+          cancel any time in Plan & billing). Control keeps the button bare, as before. */}
+      {usage.trialEligible && usage.exp?.card_note === "test" && (
+        <p className="mt-2 text-center text-[12.5px] leading-snug text-muted" data-testid="card-note">
+          {CARD_NOTE}
+        </p>
+      )}
       {usage.trialEligible ? null : (
         <>
           <p className="mt-2 text-center text-[12px] leading-snug text-muted">Card needed. Cancel any time in Plan & billing.</p>
@@ -357,7 +402,8 @@ function UltraCard() {
  * The paywall sells Plus instead of only pushing a button (owner's call, Dec 8 2026): what you get, big and bold, then
  * the offer. With the sample still unused the offer is 3 reels free with no card; after it, Plus itself.
  */
-function PlusCard({ sample }: { sample: boolean }) {
+/** `cents`: Plus's weekly price from the server (the price_week A/B arm), the one the checkout charges. */
+function PlusCard({ sample, cents }: { sample: boolean; cents: number }) {
   return (
     <div className="mt-4 rounded-[16px] border border-line bg-paper p-3.5" data-testid="plus-card">
       <div className="flex items-center justify-between gap-2">
@@ -376,7 +422,7 @@ function PlusCard({ sample }: { sample: boolean }) {
         ))}
       </ul>
       <div className="mt-3 border-t border-line pt-2.5 text-[13px] font-semibold text-ink">
-        {sample ? `Try it now: your next ${TRIAL.maxReels} reels free. No card.` : `${formatCents(PLANS.plus.priceCents)}/week. Cancel any time.`}
+        {sample ? `Try it now: your next ${TRIAL.maxReels} reels free. No card.` : `${formatCents(cents)}/week. Cancel any time.`}
       </div>
     </div>
   );

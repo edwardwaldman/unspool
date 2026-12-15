@@ -164,6 +164,146 @@ export type PipelineFlags = {
    * again (e.g. once the API accepts the schema). Default off.
    */
   writer_structured_json?: boolean;
+  /**
+   * A document's processing (reading, research, planning, reel 1) runs after the response of the request that started
+   * it (the upload's start, or a typed topic's upload), instead of in a job invocation of its own reached by a second
+   * HTTP request: the job's dispatch round trip and the new invocation's start-up are skipped. Same work, same code,
+   * same 300 s limit (those routes allow it); later reels are still dispatched as jobs of their own. Measured in the
+   * "start" timing (note inline=1). Default off.
+   */
+  inline_process_start?: boolean;
+  /**
+   * The model for a free typed topic's quick research pass only (reel 1's notes): "haiku", "sonnet" or "opus". Unset
+   * keeps research_model's (else the default). The full research is unchanged. Haiku writes about twice as fast as
+   * Sonnet (Dec 11: reel 1's writer ~4.5 ms per output token; the Sonnet quick pass ~8 ms), and the quick pass was 4.5-8.7 s
+   * of every typed reel 1's wait. Untested on the web search tool's lean settings: a refused request makes the quick pass
+   * fail, and reel 1 then waits for the full research (about 30 s), so try it on a few topics first. Default off.
+   */
+  quick_research_model?: string;
+  /**
+   * A free typed topic's quick notes (reel 1's) are written from what the model already knows, with no web search, in
+   * the lean quick pass's length (200-300 words): true = the script model (Haiku-class), or "sonnet" / "opus". A topic it
+   * doesn't know well (recent, niche, local, a particular site, app, product, company or person) comes back asking for a
+   * search, and the web quick pass, started alongside, is used as before; when it isn't needed it's stopped (its search
+   * and input are usually paid for by then: about $0.03 a topic). Reel 1's facts then rest on the model's knowledge, not
+   * on sources it read, so the owner's A/B decides (scripts/reel-lab/ab-quick-notes.ts). The full research, the plan and
+   * every later reel are unchanged. Expected: reel 1 about 5 s sooner for typed topics. Default off.
+   */
+  quick_notes_from_knowledge?: boolean | string;
+  /**
+   * The writer and the planner are asked for their JSON on one line (no indentation or line breaks): the same fields in
+   * fewer output tokens, and both are on reel 1's path (the writer is ~4.5 ms per output token, 690-1000 tokens). Only
+   * the layout of the JSON is asked for, but it is a prompt change, so the owner's A/B decides (scripts/reel-lab/ab.ts).
+   * Timing notes say compact=1. Default off.
+   */
+  compact_json?: boolean;
+  /**
+   * Photos and scanned PDFs are read with thinking off. Reading is copying text out, with nothing to reason about, yet
+   * dense pages came back at ~3 output tokens a word (a 651-word photo: 1,938 tokens, 10.1 s; 859 words: 2,532 tokens,
+   * 12.6 s; Dec 10), about twice what the words themselves take, and a photo's reading is all on reel 1's path.
+   * Expected: dense photos about 4-6 s sooner. It changes what the reader writes, so compare first (word-level diffs on
+   * the same photos: scripts/reel-lab/ocr-compare.ts). Timing notes say nothink=1. Default off.
+   */
+  ocr_no_thinking?: boolean;
+  /**
+   * Reel 1's beats (the hook and body lines, voice_split_take's first take) are voiced as soon as the writer has written
+   * them, while it is still writing the quiz and outro (the writer's reply is streamed for it), instead of once the whole
+   * script is done. Same lines, voice, model, seed and characters billed; the one difference is that take is read
+   * without the quiz and outro as what follows (ElevenLabs next_text), as they aren't written yet. The quiz and outro
+   * take is the same request as before. Used only when the finished script's beats are those exact lines (a rewrite,
+   * say, makes them differ: then voiced as usual and the early take is wasted). Needs prevoice_reel_one and
+   * voice_split_take true; ElevenLabs only. Expected: reel 1 about 0.5 s sooner, every input type. Timing notes say
+   * early=1 head_start=..ms (or early=unused). Default off.
+   */
+  voice_while_writing?: boolean;
+  /**
+   * Reel 1 is written straight from the text instead of waiting for the plan's first two entries (2.0-3.5 s, Dec 10-11),
+   * or for a typed topic, the quick plan's (about 2.2 s): its writer first decides reel 1 and reel 2 itself, in fields it
+   * writes before the reel (the planner's own rules for the language, document type, sensitivity, titles, hooks and
+   * sections), then writes reel 1 to them. The plan is asked for as soon as those fields are in (about 1 s), keeping the
+   * two reels word for word (and, for a file, the document type and sensitivity), exactly as a typed topic's quick
+   * reel 1 is kept. For files only where reel 1 is saved early (early_reel_one_files: the free reel, owner test mode).
+   * If the fields don't come within 5 s, planning goes on as before. What changes is who picks reel 1 and reel 2 (the
+   * writer, with the whole text in view, instead of the planner), so the owner's A/B decides. Expected: reel 1 about
+   * 2 s sooner for files and typed topics. Timing rows: one_shot_header / one_shot_missed, plan "kept=one-shot".
+   * Default off.
+   */
+  one_shot_reel_one?: boolean;
+  /**
+   * Reel 1's writer isn't asked for "index", "title" or "summary" (fewer output tokens on the reel being waited on).
+   * index and title were already overwritten in code with the plan's (writeReelScript), so those two change nothing the
+   * player shows; summary (the caption under the reel and the summary sheet) is built in code from the lesson's own
+   * spoken lines instead of written by the model. Expected: ~40-60 output tokens less, ~0.2 s off reel 1's writer.
+   * Timing rows: call_write notes carry "lf=1". Default off (the caption text changes).
+   */
+  reel_one_lean_fields?: boolean;
+  /**
+   * Reel 2's writer is shown everything reel 1 (already made) says, line by line, and told not to teach it again. With
+   * one_shot_reel_one, reel 1's writer picks its own part of the text and the plan only knows that part by a one-line
+   * section note, so reel 2 sometimes retaught reel 1 (Dec 13 audit). Reel 2 only, never an edit, and only when reel 1
+   * is ready. A prompt change to reel 2: the owner's blind A/B decides. Timing notes say saw_r1=1. Default off.
+   */
+  reel_two_sees_reel_one?: boolean;
+  /**
+   * A scanned PDF longer than this many pages (true: 3; a number: 1-10) has its opening pages read first, on their own,
+   * and reel 1 made from them (the quick pass a typed topic gets), while the rest of the file is read at the same time
+   * in parts (scan_chunk_pages each). The plan for the other reels waits for the whole text and keeps reel 1 and the
+   * reel 2 it promises. Same reader, same pages read; owner's request (Dec 13). Timing rows: extract (the opening
+   * pages), call_ocr / call_ocr_rest, ocr_rest (the whole text). Default off.
+   */
+  scan_first_pages?: boolean | number;
+  /** scan_first_pages: pages per read for the rest of the scan (default 8, 2-30). */
+  scan_chunk_pages?: number;
+  /**
+   * A text file (PDF with text, DOCX, PPTX, TXT, MD, paste) much longer than this many words (true: 1500; a number:
+   * 500-5000) has reel 1 written (one_shot_reel_one) from its opening words only, told it is the opening of a longer
+   * document; the plan and every later reel still read the whole text. src/lib/opening-words.ts. Timing note on
+   * call_write: first_words=<n>/<total>. Default off.
+   */
+  text_first_words?: boolean | number;
+  /**
+   * A short reel's spoken lines and outro, when over their word caps, are cut only where a sentence or clause ends;
+   * a line with no clean cut is kept whole (a few words over the cap) instead of being cut mid-phrase (~1 beat in 10
+   * and ~1 outro in 3 read "…that can still do all." in the Dec 14 reel-lab run). Timing note on call_write: ct=1.
+   */
+  clean_trim?: boolean;
+  /**
+   * The writer's fixed rules (~14.6k tokens, the same for every document) sent in the system prompt before the
+   * document, cached, instead of uncached after it: a new upload reads them from the cache. true: 5-minute cache;
+   * "1h": an hour (dearer to write). Timing note rules_first=1|1h on call_write; compare cache_read. Default off.
+   */
+  writer_rules_first?: boolean | "1h";
+  /**
+   * A typed topic's known notes (quick_notes_from_knowledge) get a lower output cap (true: 480 tokens; a number:
+   * 250-1200) instead of 1500: they ran ~600 tokens (2.6 s p50) though 200-300 words are asked, and reel 1 only teaches
+   * their first idea. A reply that hits the cap keeps its whole paragraphs (keepWholeParagraphs); under 120 words left
+   * means the web pass, as before. Timing note on call_research_known: cap=<n>. Default off.
+   */
+  known_notes_cap?: boolean | number;
+  /**
+   * A short reel's writer is told its exact beat count and word limit once more, last (lengthReminder in claude.ts):
+   * it wrote ~5 beats and ~90 words where 4 and 42 were asked, and the extra was output paid for and then cut. Timing
+   * note on call_write: len=1. Default off.
+   */
+  reel_length_reminder?: boolean;
+  /**
+   * One-shot reel 1 (one_shot_reel_one): the header's two section notes, read only by the plan and reel 2's writer,
+   * asked for in at most 12 words each (they ran ~20-25). Timing note on call_write: sh=1. Default off.
+   */
+  short_header?: boolean;
+  /**
+   * The planner's third try stays on its own model for a plan with too many reels (which is then cut to 15, as
+   * before) instead of moving to the strongest model (12-52 s; 7 of 143 plans in a week). Too few reels still
+   * escalates. Reel 1 never waits for the plan; reel 2 onwards does. Default off.
+   */
+  plan_no_escalate?: boolean;
+  /**
+   * A paid account's reel 1 (not unlocked, not test mode) is saved, paid for and made as soon as the plan's first two
+   * reels stream in, as a free account's is, instead of after the whole plan (one PDF waited 47 s for its plan with reel
+   * 1 voiced at 8 s, a typed topic 17 s). Credits: the reels known so far are claimed then, the rest once the plan's
+   * reel count is saved (claim_credits adds up to reel_count, never past it). Timing row early_paid_rest. Default off.
+   */
+  early_reel_one_paid?: boolean;
 };
 
 const FLAGS_TTL = 30_000;

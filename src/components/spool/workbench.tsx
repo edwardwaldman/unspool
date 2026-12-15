@@ -23,6 +23,7 @@ import { FILE_ACCEPT, useUploader } from "../upload/use-uploader";
 import { FREE_REEL_INTERVAL_MIN } from "@/lib/plans";
 import { ReadyNotify } from "./ready-notify";
 import { useMakeAhead } from "./use-make-ahead";
+import { useReelViewTracking } from "../reel/use-view-tracking";
 
 type ReelState = "ready" | "generating" | "queued" | "failed" | "locked";
 
@@ -608,6 +609,8 @@ export function Workbench({
   const reel = item?.reel ?? null;
   // A paid document's later reels are made as the viewer gets near them.
   useMakeAhead(spool, reel?.index ?? null, reel);
+  // Visit log: loading_done and reel_viewed, as in the phone feed (desktop logged neither before Dec 15 2026).
+  useReelViewTracking(item, viewer);
   const lockedCount = reels.filter((r) => r.locked).length;
   const ready = reels.filter((r) => r.status === "ready").length;
   const writing = reels.filter((r) => r.status === "generating").length;

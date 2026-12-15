@@ -34,6 +34,8 @@ export type Profile = {
   allowance_period?: string | null;
   /** Pro/Ultra reel look (see lib/reel-style.ts); raw JSON, parse before use. */
   reel_style?: unknown;
+  /** A/B test arms copied onto the account (lib/experiments.ts): { key: "control" | "test" }. */
+  experiments?: unknown;
   /** Set (never stored) when the owner's profile is standing in for a real user of this tier. */
   view_as?: TestTier;
 };

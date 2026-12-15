@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { BillingButton } from "@/components/shell/billing-button";
+import { usePlusWeekCents } from "./plus-price";
 import { approxMonthly, formatCents, FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, maxWordsFor, PLANS, yearlySavingsPct, type Billing, type Tier } from "@/lib/plans";
 
 // The plan table, with a Yearly / Weekly switch. Yearly is the default and shows the discounted price per week;
@@ -28,11 +29,13 @@ const ROWS: [string, (t: Tier) => string][] = [
 
 /** The headline price is always per week: on Yearly it's the yearly price spread over 52 weeks. */
 function PriceCell({ tier, billing }: { tier: Tier; billing: Billing }) {
+  // Plus's weekly price follows this visitor's price_week arm; hidden until it's known.
+  const plus = usePlusWeekCents();
   if (tier === "free") return <div className="font-display text-[34px] leading-none">$0</div>;
-  const weekly = PLANS[tier].priceCents;
+  const weekly = tier === "plus" ? (plus ?? PLANS.plus.priceCents) : PLANS[tier].priceCents;
   const yearlyPerWeek = Math.round(PLANS[tier].yearlyCents / 52);
   return (
-    <div>
+    <div className={tier === "plus" && plus === null ? "invisible" : undefined}>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
         <span className="font-display text-[34px] leading-none">{formatCents(billing === "year" ? yearlyPerWeek : weekly)}</span>
         <span className="text-[14px] text-muted">/week</span>
@@ -41,7 +44,7 @@ function PriceCell({ tier, billing }: { tier: Tier; billing: Billing }) {
       {billing === "year" ? (
         <div className="mt-1.5 text-[12.5px] text-muted">
           billed {formatCents(PLANS[tier].yearlyCents)} yearly{" "}
-          <span className="whitespace-nowrap rounded-full bg-thread px-2 py-[1px] font-mono text-[11px] font-semibold text-paper">save {yearlySavingsPct(tier)}%</span>
+          <span className="whitespace-nowrap rounded-full bg-thread px-2 py-[1px] font-mono text-[11px] font-semibold text-paper">save {yearlySavingsPct(tier, weekly)}%</span>
         </div>
       ) : (
         <div className="mt-1.5 font-mono text-[11.5px] text-muted">billed weekly ({approxMonthly(weekly)})</div>
@@ -60,10 +63,11 @@ function Cta({ tier, billing }: { tier: Tier; billing: Billing }) {
   return <BillingButton key={billing} mode="subscribe" tier={tier} billing={billing} label={`Get ${PLANS[tier].name}${billing === "year" ? " yearly" : ""}`} />;
 }
 
-const MAX_SAVE = Math.max(...(["plus", "pro", "ultra"] as const).map(yearlySavingsPct));
 
 export function PricingTable() {
   const [billing, setBilling] = useState<Billing>("year");
+  const plus = usePlusWeekCents();
+  const maxSave = Math.max(...(["plus", "pro", "ultra"] as const).map((t) => yearlySavingsPct(t, t === "plus" ? (plus ?? undefined) : undefined)));
   return (
     <>
       <div className="mt-10 flex justify-center md:justify-start" role="tablist" aria-label="Billing">
@@ -77,7 +81,7 @@ export function PricingTable() {
             className={`-ml-px flex items-center gap-2 border px-5 py-2.5 text-[14px] font-medium first:rounded-l-full last:rounded-r-full ${billing === b ? "border-ink bg-ink text-paper" : "border-line text-muted hover:text-ink"}`}
           >
             {b === "year" ? "Yearly" : "Weekly"}
-            {b === "year" && <span className={`font-mono text-[11px] font-semibold ${billing === b ? "text-paper/80" : "text-thread"}`}>save up to {MAX_SAVE}%</span>}
+            {b === "year" && <span className={`font-mono text-[11px] font-semibold ${billing === b ? "text-paper/80" : "text-thread"}`}>save up to {maxSave}%</span>}
           </button>
         ))}
       </div>
