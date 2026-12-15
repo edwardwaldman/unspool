@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Unb;src:url(Unbounded-700.ttf)} @font-face{font-family:Ins;src:url(InstrumentSans-600.ttf)} @font-face{font-family:Ins5;src:url(InstrumentSans-500.ttf)}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#000}
+#s{position:absolute;inset:0;overflow:hidden} .a{position:absolute}
+</style></head><body><div id="s"></div>
+<script src="screens.js"></script><script>
+// Bee-sting ad (owner 2026-12-14): the format of a finals reel the owner sent (bee-sting hook, black caption beats,
+// fast cuts over the app's own screens, end card), made with our own clip, words, screens and sound.
+const PAPER = "#0f1d18", INK = "#e9f0e4", LIME = "#d3f05a", CORAL = "#ff8b6c", CREAM = "#f6f2e7", TEAL = "#127c7a";
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const A_END = 4.43, B_END = 7.72, C_END = 18.9; window.DUR = 23.4;
+// hook captions on the bee: small bold white words on teal boxes, one phrase at a time
+const HOOK = [[0, "When a bee"], [0.72, "stings you"], [1.47, "it's not actually"], [2.11, "the stinger"], [2.72, "that hurts."], [3.43, "What actually hurts"]];
+// black beats: big white caps, one phrase per beat
+const BLACK = [[4.43, "IS KNOWING"], [4.82, "YOU'VE GOT<br>FINALS"], [5.64, "THIS WEEK"], [6.1, "AND YOU'RE<br>STILL"], [6.71, "SCROLLING<br>REELS"]];
+// fast cuts over the real reel player, one screen per phrase
+const CUTS = [[7.72, "SO MAKE"], [8.05, "THE SCROLL<br>COUNT"], [9.03, "TAKE A<br>PICTURE"], [9.57, "OF YOUR<br>NOTES"], [10.21, "UNSPOOL<br>TURNS THEM"],
+  [11.1, "INTO REELS"], [11.82, "AND QUIZZES"], [12.52, "SAME SCROLL"], [13.3, "EXCEPT<br>EVERY REEL"], [14.23, "IS YOUR<br>CLASS"],
+  [15.05, "WITH A<br>QUICK QUIZ"], [15.69, "AT THE END"], [16.47, "STOP<br>REREADING"], [17.4, "YOUR SLIDES"]];
+const STAMP = 18.26;
+const pre = []; const img = (src) => { const i = new Image(); i.src = src; pre.push(i); return src; };
+for (let k = 1; k <= 133; k++) img(`bee/f${String(k).padStart(4, "0")}.jpg`);
+SCREENS.forEach(img); img("lockup-horizontal.svg"); img("lockup-horizontal-light.svg");
+const cur = (list, t) => { let k = -1; for (let i = 0; i < list.length; i++) if (t >= list[i][0]) k = i; return k; };
+const mark = () => `<img class="a" src="lockup-horizontal.svg" style="left:30px;top:44px;width:150px;opacity:.95">`;
+function hook(t) {
+  const f = clamp(Math.floor(t * 30) + 1, 1, 133);
+  let s = `<img class="a" src="bee/f${String(f).padStart(4, "0")}.jpg" style="left:0;top:0;width:720px;height:1280px">`;
+  const k = cur(HOOK, t);
+  if (k >= 0) { const p = back((t - HOOK[k][0]) / 0.18);
+    s += `<div class="a" style="left:0;right:0;top:790px;text-align:center;transform:scale(${(0.9 + 0.1 * p).toFixed(3)})"><span style="display:inline-block;background:${TEAL};color:#fff;font:700 44px/1.15 Ins;padding:10px 22px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25)">${HOOK[k][1]}</span></div>`; }
+  return s + mark();
+}
+function black(t) {
+  const k = cur(BLACK, t), p = back((t - BLACK[k][0]) / 0.16);
+  return `<div class="a" style="inset:0;background:#000"></div><div class="a" style="left:40px;right:40px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;transform:scale(${(0.86 + 0.14 * p).toFixed(3)});font:700 76px/1.08 Unb;color:#fff;letter-spacing:-2px">${BLACK[k][1]}</div>` + mark();
+}
+const screen = (src, z, x = 0, y = 0, w = 720, rot = 0) => {
+  const h = w * 1280 / 720;
+  return `<div class="a" style="left:${(360 - w / 2 + x).toFixed(1)}px;top:${(640 - h / 2 + y).toFixed(1)}px;width:${w}px;height:${h.toFixed(1)}px;transform:rotate(${rot}deg) scale(${z.toFixed(4)});overflow:hidden;border-radius:${w < 700 ? 28 : 0}px;box-shadow:0 18px 50px rgba(0,0,0,.45)"><img src="${src}" style="width:100%;height:100%;display:block"></div>`;
+};
+function cuts(t) {
+  let s = `<div class="a" style="inset:0;background:${PAPER}"></div>`;
+  if (t < STAMP) {
+    const k = cur(CUTS, t), lt = t - CUTS[k][0];
+    s += screen(SCREENS[k % SCREENS.length], 1.0 + 0.04 * clamp(lt / 1.0) + 0.05 * (1 - back(lt / 0.12)), 0, 172, 520);
+    const p = back(lt / 0.14);
+    s += `<div class="a" style="left:24px;right:24px;top:118px;height:220px;display:flex;align-items:center;justify-content:center;text-align:center;transform:scale(${(0.85 + 0.15 * p).toFixed(3)});font:700 66px/1.06 Unb;color:#fff;letter-spacing:-2px;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000">${CUTS[k][1]}</div>`;
+  } else {
+    // three of the reel screens fanned out, "WATCH THEM." stamped over them
+    const lt = t - STAMP, n = SCREENS.length;
+    [[-210, 40, -8, n - 3], [210, 40, 8, n - 2], [0, 0, 0, n - 1]].forEach(([x, y, r, i], j) => {
+      const q = back((lt - j * 0.07) / 0.25); if (q > 0) s += screen(SCREENS[(i + n) % n], 0.42 + 0.0 * q, x * q, y, 720 * q, r);
+    });
+    const q = back((lt - 0.3) / 0.22);
+    if (q > 0) s += `<div class="a" style="left:0;right:0;top:560px;text-align:center;transform:rotate(-6deg) scale(${(2.2 - 1.2 * q).toFixed(3)});opacity:${clamp(q * 1.5)}"><span style="display:inline-block;font:700 96px/1 Unb;color:${CORAL};letter-spacing:-3px;border:8px solid ${CORAL};padding:14px 26px;background:rgba(15,29,24,.82)">WATCH<br>THEM.</span></div>`;
+  }
+  return s + mark();
+}
+function endCard(t) {
+  const lt = t - C_END, f = (d) => clamp((lt - d) / 0.25);
+  let s = `<div class="a" style="inset:0;background:${CREAM}"></div>`;
+  s += `<div class="a" style="left:0;right:0;top:330px;text-align:center;opacity:${f(0)};font:700 26px Ins;letter-spacing:6px;color:#d9533a">FINALS SEASON SURVIVAL</div>`;
+  s += `<img class="a" src="lockup-horizontal-light.svg" style="left:110px;top:400px;width:500px;opacity:${f(0.05)};transform:scale(${(0.9 + 0.1 * back((lt - 0.05) / 0.3)).toFixed(3)})">`;
+  s += `<div class="a" style="left:0;right:0;top:560px;text-align:center;opacity:${f(0.25)};font:500 44px 'DejaVu Sans Mono',monospace;color:${PAPER}">unspool.cc</div>`;
+  s += `<div class="a" style="left:60px;right:60px;top:660px;text-align:center;opacity:${f(0.45)}"><span style="display:inline-block;background:${LIME};color:${PAPER};font:700 24px Unb;padding:14px 22px;white-space:nowrap">snap your notes → reels + quizzes</span></div>`;
+  s += `<div class="a" style="left:70px;right:70px;top:820px;text-align:center;opacity:${f(1.35)};font:600 40px/1.25 Ins;color:${PAPER}">Which class are you cramming for? <span style="color:#d9533a">Comment it.</span></div>`;
+  return s;
+}
+window.renderAt = (t) => {
+  document.getElementById("s").innerHTML = t < A_END ? hook(t) : t < B_END ? black(t) : t < C_END ? cuts(t) : endCard(t);
+};
+Promise.all([document.fonts.ready, ...pre.map((i) => i.decode().catch(() => {}))]).then(() => { window.renderAt(0); window.ready = true; });
+</script></body></html>

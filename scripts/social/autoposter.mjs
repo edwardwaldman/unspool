@@ -304,6 +304,10 @@ function stripCta(s) {
 }
 
 function buildPost(ad, platform, setting, tags) {
+  // caption_exact {platform: text}: the owner's own description, posted word for word with its own tags (owner
+  // 2026-12-14, bee-sting: "use these tags exactly this is full desc"); no hook line, CTA or bank tags are added.
+  const exact = ad.caption_exact?.[platform];
+  if (typeof exact === "string" && exact.trim()) return { text: exact, title: platform === "youtube" || platform === "facebook" ? [...firstSentence(exact)].slice(0, 95).join("").trim() : null };
   const isMeta = platform === "instagram" || platform === "facebook";
   let body = isMeta ? ad.caption_instagram : ad.caption_short_form;
   const hasCta = /unspool\.cc/i.test(body);
