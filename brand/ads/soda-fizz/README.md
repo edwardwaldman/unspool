@@ -48,3 +48,15 @@ node brand/ads/tools/render-fresh.mjs $D 6 --gl        # 288 frames
 bash brand/ads/tools/encode.sh $D soda-fizz
 brand/ads/tools/.venv/bin/python $D/scribe.py brand/social/unspool-ad-soda-fizz.mp4 $D/scribe-final.json
 ```
+
+## Checks (final files)
+
+- `brand/social/unspool-ad-soda-fizz.mp4` (posted) and `brand/social/full-frame/unspool-ad-soda-fizz.mp4`:
+  9.600 s, 720x1280, 30 fps, 288 frames, H.264 + AAC (ffprobe).
+- Loudness -14.2 LUFS on the posted mp4 (mix peak -2.95 dBFS).
+- **Exactly one winning frame:** `dump-plan.mjs` reports "frames at 0 ms: 1" (the page also refuses to build unless exactly one
+  frame reads 0 ms and its neighbours read −33 / +33), and every frame of the full-frame mp4 was scanned for the lime frame:
+  only frame 204.
+- Looked at: `check/sheet-loop.jpg` (every 6th frame), `check/win-frame-204.jpg`, `check/near-and-seam.jpg` (0, 203, 205, 287).
+- **scribe_v1 on the mp4** (`scribe-final.json`): "Pause it right when the sort of tab pops, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes." (`says_snap_line: true`). Scribe hears the narrator's "soda" as "sort of"; scribe on the voice track alone (vo.wav) hears "Sorta", so it is how the one take says it, not the mix (the round-2 psssht under "soda tab" was shortened and the effects duck further under the voice anyway). Not regenerated (one take).
+- Not posted or scheduled; `ads-entry.json` is the entry for `social/ads.json`; `social/log.json` untouched.
