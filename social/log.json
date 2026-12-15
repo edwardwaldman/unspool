@@ -38328,9 +38328,67 @@
       "comments": 5
      },
      "baseline": "rolling: our last 26 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T09:38:28.132Z",
+     "age_h": 53.1,
+     "metrics": {
+      "views": 25030,
+      "watch": 215.34,
+      "avg_watch_s": 21,
+      "comments": 71,
+      "shares": 0,
+      "saves": 5,
+      "follows": 5
+     },
+     "score": 4.444,
+     "ratios": {
+      "views": 5,
+      "watch": 5,
+      "comments": 5,
+      "shares": 0,
+      "saves": 5,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 29 posts at 48h"
     }
    },
-   "analytics_error": "YouTube API rate limit reached. This is a temporary limit, not a permissions problem — please wait a few minutes and retry."
+   "analytics_error": "YouTube API rate limit reached. This is a temporary limit, not a permissions problem — please wait a few minutes and retry.",
+   "stats48h": {
+    "views": 25030,
+    "watch": 215.34,
+    "avg_watch_s": 21,
+    "comments": 71,
+    "shares": 0,
+    "saves": 5,
+    "follows": 5
+   },
+   "stats_age_hours": 53.1,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 4.444,
+   "score_ratios": {
+    "views": 5,
+    "watch": 5,
+    "comments": 5,
+    "shares": 0,
+    "saves": 5,
+    "follows": 5
+   },
+   "baseline": {
+    "source": "rolling: our last 29 posts at 48h",
+    "avg": {
+     "views": 3142.66,
+     "watch": 37.18,
+     "likes": 1,
+     "comments": 7.17,
+     "shares": 0.1,
+     "saves": 0.69,
+     "follows": 0.38
+    }
+   },
+   "scored_at": "2026-12-15T09:38:28.132Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -38413,9 +38471,67 @@
       "comments": 3.27
      },
      "baseline": "rolling: our last 26 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T09:38:28.677Z",
+     "age_h": 52.6,
+     "metrics": {
+      "views": 23580,
+      "watch": 134.43,
+      "avg_watch_s": 13,
+      "comments": 24,
+      "shares": 0,
+      "saves": 2,
+      "follows": 0
+     },
+     "score": 3.164,
+     "ratios": {
+      "views": 5,
+      "watch": 3.62,
+      "comments": 3.35,
+      "shares": 0,
+      "saves": 2.9,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 29 posts at 48h"
     }
    },
-   "analytics_error": "YouTube API rate limit reached. This is a temporary limit, not a permissions problem — please wait a few minutes and retry."
+   "analytics_error": "YouTube API rate limit reached. This is a temporary limit, not a permissions problem — please wait a few minutes and retry.",
+   "stats48h": {
+    "views": 23580,
+    "watch": 134.43,
+    "avg_watch_s": 13,
+    "comments": 24,
+    "shares": 0,
+    "saves": 2,
+    "follows": 0
+   },
+   "stats_age_hours": 52.6,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 3.164,
+   "score_ratios": {
+    "views": 5,
+    "watch": 3.62,
+    "comments": 3.35,
+    "shares": 0,
+    "saves": 2.9,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 29 posts at 48h",
+    "avg": {
+     "views": 3142.66,
+     "watch": 37.18,
+     "likes": 1,
+     "comments": 7.17,
+     "shares": 0.1,
+     "saves": 0.69,
+     "follows": 0.38
+    }
+   },
+   "scored_at": "2026-12-15T09:38:28.677Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -39720,8 +39836,66 @@
       "comments": 1.28
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T09:38:29.373Z",
+     "age_h": 49.6,
+     "metrics": {
+      "views": 3127,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 10,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.487,
+     "ratios": {
+      "views": 1,
+      "watch": 0,
+      "comments": 1.39,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 29 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 3127,
+    "watch": 0,
+    "avg_watch_s": 0,
+    "comments": 10,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 49.6,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.487,
+   "score_ratios": {
+    "views": 1,
+    "watch": 0,
+    "comments": 1.39,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 29 posts at 48h",
+    "avg": {
+     "views": 3142.66,
+     "watch": 37.18,
+     "likes": 1,
+     "comments": 7.17,
+     "shares": 0.1,
+     "saves": 0.69,
+     "follows": 0.38
+    }
+   },
+   "scored_at": "2026-12-15T09:38:29.373Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -39804,8 +39978,66 @@
       "comments": 0.38
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T09:38:30.127Z",
+     "age_h": 49.1,
+     "metrics": {
+      "views": 1349,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.19,
+     "ratios": {
+      "views": 0.43,
+      "watch": 0,
+      "comments": 0.42,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 29 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 1349,
+    "watch": 0,
+    "avg_watch_s": 0,
+    "comments": 3,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 49.1,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.19,
+   "score_ratios": {
+    "views": 0.43,
+    "watch": 0,
+    "comments": 0.42,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 29 posts at 48h",
+    "avg": {
+     "views": 3142.66,
+     "watch": 37.18,
+     "likes": 1,
+     "comments": 7.17,
+     "shares": 0.1,
+     "saves": 0.69,
+     "follows": 0.38
+    }
+   },
+   "scored_at": "2026-12-15T09:38:30.128Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -39888,8 +40120,66 @@
       "comments": 1.66
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T09:38:30.895Z",
+     "age_h": 48.6,
+     "metrics": {
+      "views": 6166,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.855,
+     "ratios": {
+      "views": 1.96,
+      "watch": 0,
+      "comments": 1.81,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 29 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 6166,
+    "watch": 0,
+    "avg_watch_s": 0,
+    "comments": 13,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 48.6,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.855,
+   "score_ratios": {
+    "views": 1.96,
+    "watch": 0,
+    "comments": 1.81,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 29 posts at 48h",
+    "avg": {
+     "views": 3142.66,
+     "watch": 37.18,
+     "likes": 1,
+     "comments": 7.17,
+     "shares": 0.1,
+     "saves": 0.69,
+     "follows": 0.38
+    }
+   },
+   "scored_at": "2026-12-15T09:38:30.895Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -39972,8 +40262,66 @@
       "comments": 0.64
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T09:38:32.133Z",
+     "age_h": 48.1,
+     "metrics": {
+      "views": 2281,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 12,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.428,
+     "ratios": {
+      "views": 0.73,
+      "watch": 0,
+      "comments": 1.67,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 29 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 2281,
+    "watch": 0,
+    "avg_watch_s": 0,
+    "comments": 12,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 48.1,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.428,
+   "score_ratios": {
+    "views": 0.73,
+    "watch": 0,
+    "comments": 1.67,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 29 posts at 48h",
+    "avg": {
+     "views": 3142.66,
+     "watch": 37.18,
+     "likes": 1,
+     "comments": 7.17,
+     "shares": 0.1,
+     "saves": 0.69,
+     "follows": 0.38
+    }
+   },
+   "scored_at": "2026-12-15T09:38:32.133Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -43292,7 +43640,32 @@
    "posted_at": "2026-12-15T02:26:00Z",
    "social_id": "18047875586653449",
    "url": "https://www.instagram.com/reel/Dg89GiMhR3V/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-15T09:38:33.718Z",
+     "age_h": 7.2,
+     "metrics": {
+      "views": 780,
+      "watch": 13.55,
+      "avg_watch_s": 13.55,
+      "likes": 7,
+      "comments": 2,
+      "shares": 0,
+      "saves": 1,
+      "reach": 645
+     },
+     "score": 0.4,
+     "ratios": {
+      "views": 0.12,
+      "watch": 1.25,
+      "likes": 0.08,
+      "comments": 0.28,
+      "shares": 0,
+      "saves": 0.39
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -43961,7 +44334,32 @@
    "posted_at": "2026-12-15T03:31:00Z",
    "social_id": "18224208277360064",
    "url": "https://www.instagram.com/reel/Dg9ElY7BkET/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-15T09:38:35.312Z",
+     "age_h": 6.1,
+     "metrics": {
+      "views": 336,
+      "watch": 66.547,
+      "avg_watch_s": 66.547,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "saves": 2,
+      "reach": 277
+     },
+     "score": 1.233,
+     "ratios": {
+      "views": 0.05,
+      "watch": 5,
+      "likes": 0.02,
+      "comments": 0.14,
+      "shares": 0,
+      "saves": 0.78
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-14",
@@ -45187,14 +45585,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T04:38:44.670Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T04:39:19.915Z",
-   "command": "cancel"
-  },
-  {
    "at": "2026-12-13T04:39:20.466Z",
    "command": "cancel"
   },
@@ -45984,6 +46374,14 @@
   },
   {
    "at": "2026-12-15T07:38:30.513Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-15T09:38:23.494Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-15T09:38:27.309Z",
    "command": "collect"
   }
  ],
