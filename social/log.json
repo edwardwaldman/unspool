@@ -2132,7 +2132,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "3t1QBLvU1cPkwcIjyzWK"
+    },
     "why": "owner 2026-12-15: \"Also video is good send that out 5 pm today\" (Instagram only, his exact caption)"
    }
   ],
@@ -45123,6 +45125,46 @@
    "status": "scheduled",
    "ayrshare_id": "1XOlHw41vkQLouuHzmal",
    "created_at": "2026-12-15T03:58:33.737Z"
+  },
+  {
+   "plan_date": "2026-12-15",
+   "platform": "instagram",
+   "slot": "17:05",
+   "scheduled_for": "2026-12-15T22:05:00Z",
+   "video": "bee-sting",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f6c9dfe75d9dbff2e9867a1d7eff83f2e1affef0/brand/social/unspool-ad-bee-sting.mp4",
+   "caption": "Finals are coming and you're still scrolling. Which class are you cramming for? Comment your answer.\n\nTurn your notes into reels on unspool.cc (link in bio)\n\n#explore #finals #studytok #apclasses #studymotivation",
+   "title": null,
+   "tags": [
+    "explore",
+    "finals",
+    "studytok",
+    "apclasses",
+    "studymotivation"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:05"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-15: \"Also video is good send that out 5 pm today\" (Instagram only, his exact caption)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "3t1QBLvU1cPkwcIjyzWK",
+   "created_at": "2026-12-15T12:05:13.625Z"
   }
  ],
  "comments": {
@@ -45895,10 +45937,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-13T05:37:42.250Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-13T07:05:04.364Z",
    "command": "sync"
@@ -46694,6 +46732,10 @@
   {
    "at": "2026-12-15T12:04:55.646Z",
    "command": "cancel"
+  },
+  {
+   "at": "2026-12-15T12:05:11.186Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
