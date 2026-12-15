@@ -45669,10 +45669,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T04:39:22.939Z",
-   "command": "cancel"
-  },
-  {
    "at": "2026-12-13T04:39:23.375Z",
    "command": "cancel"
   },
@@ -46466,6 +46462,10 @@
   },
   {
    "at": "2026-12-15T10:12:02.997Z",
+   "command": "daily"
+  },
+  {
+   "at": "2026-12-15T10:12:10.996Z",
    "command": "daily"
   }
  ],
@@ -50464,6 +50464,12 @@
   },
   {
    "at": "2026-12-15T10:12:03.362Z",
+   "kind": "report",
+   "decision": "daily report emailed to the owner",
+   "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-15T10:12:11.180Z",
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
