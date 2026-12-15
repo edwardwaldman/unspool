@@ -41,3 +41,8 @@ insert into public.experiments (key, name, note) values
   ('card_note', 'Card line under the trial button', 'control: none, test: "Card needed · $0 today, cancel anytime"'),
   ('paywall_once', 'Wait paywall frequency', 'control: reopens on every locked reel, test: each reason at most once a minute')
 on conflict (key) do nothing;
+-- Dec 15 2026: the loading-card and paywall-headline tests (added off; switched on after the deploy).
+insert into public.experiments (key, name, note) values
+  ('loading_5s', 'Loading card at 5 seconds', 'control: steps tick for 8 s; test: at 5 s reel N''s real title and hook, else "almost there"'),
+  ('paywall_headline', 'Paywall headline', 'control: "N reels locked in this document"; test: "Don''t stop now: N more reels in this document"')
+on conflict (key) do nothing;

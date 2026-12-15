@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { supabaseConfigured } from "@/lib/config";
-import { experimentResults } from "@/lib/experiment-results";
+import { experimentResults, isResultRange } from "@/lib/experiment-results";
 import { clearExperimentCache, EXP_PREVIEW_COOKIE, experimentConfig } from "@/lib/experiments";
 import { EXPERIMENT_KEYS, isExperimentKey, isVariant, PLUS_TEST_CENTS } from "@/lib/experiments-shared";
 import { error, json, notConfigured } from "@/lib/http";
@@ -41,15 +41,20 @@ async function stripePrices() {
 
 const previewOf = (raw: string | undefined) => Object.fromEntries((raw ?? "").split(",").map((p) => p.split("=")).filter(([k, v]) => isExperimentKey(k) && isVariant(v)));
 
-export async function GET() {
+/** ?range=1d|7d|30d|start (default "start": since each test began). */
+export async function GET(req: Request) {
   if (!supabaseConfigured) return notConfigured();
   const o = await owner();
   if (o.fail) return o.fail;
   clearExperimentCache();
   const cfg = await experimentConfig();
   const rows = EXPERIMENT_KEYS.map((k) => cfg.get(k)).filter((r): r is NonNullable<typeof r> => Boolean(r));
-  const [results, prices] = await Promise.all([experimentResults(rows), stripePrices()]);
-  return json({ results, prices, preview: previewOf((await cookies()).get(EXP_PREVIEW_COOKIE)?.value), at: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
+  const asked = new URL(req.url).searchParams.get("range");
+  const range = isResultRange(asked) ? asked : "start";
+  // The Stripe price check only matters while the price test is on (it makes the test price if it's missing).
+  const priceOn = Boolean(cfg.get("price_week")?.enabled);
+  const [results, prices] = await Promise.all([experimentResults(rows, range), priceOn ? stripePrices() : Promise.resolve(null)]);
+  return json({ range, results, prices, preview: previewOf((await cookies()).get(EXP_PREVIEW_COOKIE)?.value), at: new Date().toISOString() }, { headers: { "Cache-Control": "no-store" } });
 }
 
 /**

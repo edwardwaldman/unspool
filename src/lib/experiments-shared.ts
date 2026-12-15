@@ -6,7 +6,7 @@ import { PLANS } from "./plans";
 // Traffic is small (about 20 paywall visitors and 1-3 trials a day), so: at most 3 tests at once, each on its own
 // step, every one split 50/50 between "control" (the site as it was) and "test".
 
-export const EXPERIMENT_KEYS = ["price_week", "card_note", "paywall_once"] as const;
+export const EXPERIMENT_KEYS = ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline"] as const;
 export type ExperimentKey = (typeof EXPERIMENT_KEYS)[number];
 export type Variant = "control" | "test";
 export type Assignments = Record<ExperimentKey, Variant>;
@@ -19,10 +19,28 @@ export const EXPERIMENT_INFO: Record<ExperimentKey, { name: string; control: str
   price_week: { name: "Plus price after the trial", control: "$3.99/week", test: "$5.99/week", decides: "revenue per exposed visitor" },
   card_note: { name: "Card line under the trial button", control: "no card line", test: "“Card needed · $0 today, cancel anytime”", decides: "trials started per paywall visitor" },
   paywall_once: { name: "Wait paywall frequency", control: "reopens on every locked reel", test: "each reason at most once a minute", decides: "trials started per exposed visitor" },
+  loading_5s: { name: "Loading card at 5 seconds", control: "steps tick for 8 s, as before", test: "at 5 s: reel 1's real title and hook, else “almost there”", decides: "loading screens that turn into a watched reel" },
+  paywall_headline: { name: "Paywall headline", control: "“N reels locked in this document”", test: "“Don't stop now: N more reels in this document”", decides: "trials started per paywall visitor" },
 };
 
+/** Which funnel decides a test: the paywall one (trials, revenue) or the loading one (watched reel after loading). */
+export const EXPERIMENT_KIND: Record<ExperimentKey, "paywall" | "loading"> = { price_week: "paywall", card_note: "paywall", paywall_once: "paywall", loading_5s: "loading", paywall_headline: "paywall" };
+
+/** loading_5s: when the card changes. */
+export const LOADING_SWITCH_MS = 5000;
+
+/** paywall_headline's test wording. Only counts of the visitor's own locked reels: nothing claimed that isn't true. */
+export const headlineTest = (n: number) => (n > 0 ? `Don't stop now: ${n} more ${n === 1 ? "reel" : "reels"} in this document` : "Don't stop now: keep watching");
+
+/** The experiments still to try (owner's queue, shown on /owner/experiments). At most 3 run at once, on separate steps. */
+export const NEXT_EXPERIMENTS = [
+  { key: "trial_no_card", what: "A free trial with no card (a capped sample) vs the card trial", step: "paywall" },
+  { key: "trial_length", what: "Trial length: 1 day vs 3 days", step: "paywall" },
+  { key: "paywall_timing", what: "Paywall after reel 1 vs after the first free-reel wait", step: "paywall" },
+] as const;
+
 /** Everyone outside a test (or before it starts) sees the site as it was. */
-export const CONTROL: Assignments = { price_week: "control", card_note: "control", paywall_once: "control" };
+export const CONTROL: Assignments = { price_week: "control", card_note: "control", paywall_once: "control", loading_5s: "control", paywall_headline: "control" };
 
 /** Plus's weekly price (cents) for a price_week variant. Yearly Plus and the other tiers never change. */
 export const PLUS_TEST_CENTS = 599;

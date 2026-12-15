@@ -8,6 +8,13 @@ import { useLaunching, type UploadState } from "../upload/upload-store";
 import { ParticleField } from "./particle-field";
 import { track } from "../analytics/track";
 import { NotifyWhenReady } from "../push/notify-ui";
+import { useExperiments } from "../analytics/experiments";
+import { LOADING_SWITCH_MS, type ExperimentKey } from "@/lib/experiments-shared";
+import { stripMarkup } from "@/lib/markup";
+
+/** The loading_5s A/B test: logged as seen when a real upload's loading card shows. */
+const LOADING_TESTS: ExperimentKey[] = ["loading_5s"];
+const NO_TESTS: ExperimentKey[] = [];
 
 const STAGES = ["Upload", "Read", "Plan", "Write"] as const;
 
@@ -160,6 +167,21 @@ export function LoadingReel({
     return () => track("loading_left", `${Math.round((Date.now() - it.at) / 1000)}s, ${STAGES[it.stage] ?? ""}`);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // loading_5s A/B test. "test": 5 s after the card shows, it changes to keep people watching: reel N's own title and
+  // opening line from their plan as soon as they exist, else a short "almost there" with the real current step. Only
+  // real content from their upload is ever shown. "control": the card as before.
+  const realUpload = Boolean(spool) && !spool!.id.startsWith("share-") && !spool!.demo;
+  const exp = useExperiments(realUpload && !isError ? LOADING_TESTS : NO_TESTS);
+  const [past5, setPast5] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setPast5(true), LOADING_SWITCH_MS);
+    return () => window.clearTimeout(t);
+  }, []);
+  const teaser = realUpload && past5 && exp?.variants.loading_5s === "test";
+  const mine = reels.find((r) => r.index === reelIndex);
+  const teaserTitle = mine?.title ? stripMarkup(mine.title).trim() : "";
+  const teaserHook = mine?.hook ? stripMarkup(mine.hook).trim() : "";
+
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-paper text-ink" style={{ paddingBottom: bottomInset }}>
       <ParticleField active pulse={stage} />
@@ -182,14 +204,20 @@ export function LoadingReel({
             className="w-full max-w-[350px] rounded-[28px] bg-surface p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
             data-testid="loading-card"
           >
-            <h2 className="font-display text-[24px] leading-[1.05] text-ink">
-              {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}` : "Unspooling your doc"}
-            </h2>
-            <p className="mt-1.5 text-[13.5px] leading-snug text-muted">
-              {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
-            </p>
-            <WaitClock since={spool?.createdAt} topic={topic} />
-            {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} holdKey={holdKey} finishing={finishing} />}
+            {teaser ? (
+              <LoadingTeaser reelIndex={reelIndex} title={teaserTitle} hook={teaserHook} line={finishing ? "Ready" : line} />
+            ) : (
+              <>
+                <h2 className="font-display text-[24px] leading-[1.05] text-ink">
+                  {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}` : "Unspooling your doc"}
+                </h2>
+                <p className="mt-1.5 text-[13.5px] leading-snug text-muted">
+                  {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
+                </p>
+                <WaitClock since={spool?.createdAt} topic={topic} />
+                {launching ? <div className="mt-4 h-[180px]" aria-hidden /> : <UnspoolSteps stage={stage} topic={topic} pages={spool?.pageCount ?? null} reels={totalReels} reelIndex={reelIndex} holdKey={holdKey} finishing={finishing} />}
+              </>
+            )}
             {reels.length > 0 && (
               <div className="mt-4" aria-live="polite">
                 <div className="mb-2 flex items-baseline justify-between text-[12px] text-muted">
@@ -333,6 +361,39 @@ function UnspoolSteps({ stage, topic, pages, reels, reelIndex, holdKey, finishin
         })}
       </ul>
     </div>
+  );
+}
+
+/**
+ * loading_5s "test" arm, from 5 s on: reel N's real title and opening line (its hook) from the plan once it exists;
+ * until then a short "almost there" with the real current step. Never invented text.
+ */
+function LoadingTeaser({ reelIndex, title, hook, line }: { reelIndex: number; title: string; hook: string; line: string }) {
+  const dots = (
+    <span className="inline-flex gap-1 align-middle" aria-hidden>
+      {[0, 1, 2].map((i) => (
+        <motion.span key={i} className="h-1.5 w-1.5 rounded-full bg-thread" animate={{ opacity: [0.25, 1, 0.25] }} transition={{ duration: 1, repeat: Infinity, delay: i * 0.18 }} />
+      ))}
+    </span>
+  );
+  if (!title) {
+    return (
+      <div data-testid="loading-teaser" data-teaser="almost">
+        <h2 className="font-display text-[26px] leading-[1.05] text-ink">Almost there {dots}</h2>
+        <p className="mt-2 text-[14px] leading-snug text-muted">{line}. Reel {reelIndex} plays here the moment it&apos;s ready.</p>
+      </div>
+    );
+  }
+  return (
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} data-testid="loading-teaser" data-teaser="reel">
+      <div className="text-[12.5px] font-semibold uppercase tracking-wide text-thread">Reel {reelIndex}, up next</div>
+      <h2 className="mt-1.5 font-display text-[25px] leading-[1.08] text-ink">{title}</h2>
+      {hook && <p className="mt-3 border-l-2 border-thread pl-3 text-[15px] italic leading-snug text-ink/85">{hook}</p>}
+      <p className="mt-4 flex items-center gap-2 text-[13px] text-muted">
+        {dots}
+        <span>{line}</span>
+      </p>
+    </motion.div>
   );
 }
 

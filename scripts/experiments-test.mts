@@ -54,7 +54,7 @@ const db = {
 };
 const resetDb = () => {
   for (const k of Object.keys(db) as (keyof typeof db)[]) db[k] = [];
-  for (const key of ["price_week", "card_note", "paywall_once"]) db.experiments.push({ key, name: key, variants: ["control", "test"], enabled: true, forced_variant: null, started_at: "2026-12-14T00:00:00Z", note: null, updated_at: "2026-12-14T00:00:00Z" });
+  for (const key of ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline"]) db.experiments.push({ key, name: key, variants: ["control", "test"], enabled: true, forced_variant: null, started_at: "2026-12-14T00:00:00Z", note: null, updated_at: "2026-12-14T00:00:00Z" });
 };
 /** PostgREST filters this test needs: eq., in.(...), is.null, gt. */
 function matches(row: Row, params: URLSearchParams) {
@@ -192,7 +192,7 @@ const fresh = () => {
 // 2. An even split, independent tests
 {
   const n = 20_000;
-  const counts: Record<string, number> = { price_week: 0, card_note: 0, paywall_once: 0 };
+  const counts: Record<string, number> = { price_week: 0, card_note: 0, paywall_once: 0, loading_5s: 0, paywall_headline: 0 };
   let both = 0;
   for (let i = 0; i < n; i++) {
     const id = uuid();
@@ -201,6 +201,8 @@ const fresh = () => {
     if (p) counts.price_week++;
     if (c) counts.card_note++;
     if (bucket("paywall_once", id) === "test") counts.paywall_once++;
+    if (bucket("loading_5s", id) === "test") counts.loading_5s++;
+    if (bucket("paywall_headline", id) === "test") counts.paywall_headline++;
     if (p && c) both++;
   }
   for (const [k, x] of Object.entries(counts)) check(Math.abs(x / n - 0.5) < 0.015, `${k}: ${((x / n) * 100).toFixed(1)}% in test (50/50 within 1.5 points)`);
@@ -251,6 +253,42 @@ const fresh = () => {
   check(test.paywallSeen === 1 && test.tappedTrial === 1 && test.trialStarted === 1 && test.paid === 1, "their funnel steps are counted");
   check(test.revenueCents === 599 && test.revenuePerExposedCents === 599, "revenue leaves out the owner's payment");
   check(!res.call.ready && /too early/i.test(res.call.note), "too early to call with 1 person");
+}
+
+// 3b. The loading funnel (loading_5s): a loading screen that turns into a watched reel vs one left with none
+{
+  fresh();
+  const now = Date.now();
+  const iso = (ms: number) => new Date(ms).toISOString();
+  const loadingRow = db.experiments.find((e) => e.key === "loading_5s")!;
+  db.experiment_assignments.push(
+    { experiment: "loading_5s", visitor_id: "v-stay", user_id: null, variant: "test", assigned_at: iso(now) },
+    { experiment: "loading_5s", visitor_id: "v-gone", user_id: null, variant: "test", assigned_at: iso(now) },
+    { experiment: "loading_5s", visitor_id: "v-ctl", user_id: null, variant: "control", assigned_at: iso(now - 9 * 864e5) },
+  );
+  db.visits.push(
+    { visitor_id: "v-stay", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(now), events: [{ t: 10, name: "loading_shown" }, { t: 9000, name: "loading_done", detail: "1" }, { t: 9100, name: "reel_viewed", detail: "1" }] },
+    { visitor_id: "v-gone", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(now), events: [{ t: 10, name: "loading_shown" }, { t: 3000, name: "loading_left", detail: "3s, Plan" }] },
+    { visitor_id: "v-ctl", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(now - 9 * 864e5), events: [{ t: 10, name: "loading_shown" }, { t: 9000, name: "reel_viewed", detail: "1" }] },
+  );
+  const [all] = await experimentResults([loadingRow as never], "start");
+  const t = all.arms.find((a) => a.variant === "test")!;
+  const c = all.arms.find((a) => a.variant === "control")!;
+  check(all.kind === "loading" && t.loadingSeen === 2 && t.reelAfterLoading === 1 && t.leftNoReel === 1, `loading_5s counts loading screens, watched reels and leavers (${t.loadingSeen}/${t.reelAfterLoading}/${t.leftNoReel})`);
+  check(c.loadingSeen === 1 && c.reelAfterLoading === 1, "control's watched reel is counted too");
+  check(all.daily.reduce((n, d) => n + d.test.exposed, 0) === 2 && all.daily.reduce((n, d) => n + d.test.converted, 0) === 1, "the daily series adds up to the arm's totals");
+  const [week] = await experimentResults([loadingRow as never], "7d");
+  check(week.arms.find((a) => a.variant === "control")!.exposed === 0 && week.arms.find((a) => a.variant === "test")!.exposed === 2, "the 7D range leaves out people first exposed 9 days ago");
+  check(/too early/i.test(all.call.note) && /loading screens/.test(all.call.note), "too early to call until ~100 loading screens per arm");
+  check(all.verdict.tone === "leading" && /too early to call: control is ahead/i.test(all.verdict.label) && /loading screens/.test(all.verdict.reason), `verdict: "${all.verdict.label}" (${all.verdict.reason})`);
+  loadingRow.forced_variant = "test";
+  const [forced] = await experimentResults([loadingRow as never], "start");
+  check(forced.verdict.tone === "winner" && /Winner: test/.test(forced.verdict.label), `forced winner reads "${forced.verdict.label}"`);
+  loadingRow.forced_variant = null;
+  loadingRow.enabled = false;
+  const [paused] = await experimentResults([loadingRow as never], "start");
+  check(paused.verdict.label === "Paused", "a paused test reads Paused");
+  loadingRow.enabled = true;
 }
 
 // 4. The checkout charges the arm read on the server

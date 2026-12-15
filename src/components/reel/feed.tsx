@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReelDTO, SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { MAX_REELS } from "@/lib/config";
 import { track } from "../analytics/track";
-import { markStudied } from "../studio/streak";
 import { ChevronDown, ChevronUp, FilterIcon, HomeIcon, PlayIcon } from "../ui/icons";
 import { toast } from "../ui/toast";
 import { useIsDesktop } from "../ui/use-media";
@@ -20,6 +19,7 @@ import { ShareSheet } from "./share-sheet";
 import { HomeScreenTip } from "./home-screen-tip";
 import { useMakeAhead } from "../spool/use-make-ahead";
 import { useExperiments } from "../analytics/experiments";
+import { useReelViewTracking } from "./use-view-tracking";
 import { PAYWALL_ONCE_MS, type ExperimentKey } from "@/lib/experiments-shared";
 
 /** The A/B tests a free (or signed-out) viewer of a document's reels takes part in; logged as seen when the feed opens. */
@@ -292,32 +292,8 @@ export function Feed({
   const paywallOnce = (viewer?.usage?.exp?.paywall_once ?? exp?.variants.paywall_once) === "test";
   // A paid document's later reels are made as the viewer gets near them.
   useMakeAhead(active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
-  // Only a reel that's actually playable counts as viewed: the loading screen has the same reel id, so counting it there
-  // meant the reel turning ready in place was never logged as viewed.
-  // A reel still streaming in its voice counts once it's saved ready (only ready reels are recorded as watched).
-  const viewedId = active?.reel && !active.reel.locked && active.reel.status === "ready" && !active.reel.streaming && active.reel.script ? active.reel.id : null;
-  // The loading screen turning into the reel ("loading_left" fires then too): logged so the visit log can tell a reel
-  // that arrived from someone who gave up waiting.
-  const wasLoading = useRef<string | null>(null);
-  const activeStatus = active?.reel && !active.reel.locked ? `${active.reel.id}:${active.reel.status === "ready" ? "ready" : "loading"}` : null;
-  useEffect(() => {
-    if (!activeStatus) return;
-    const [id, state] = activeStatus.split(":");
-    if (state === "loading") wasLoading.current = id;
-    else if (wasLoading.current === id) {
-      wasLoading.current = null;
-      track("loading_done", active?.reel?.index);
-    }
-  }, [activeStatus]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (viewedId) {
-      track("reel_viewed", active?.reel?.index);
-      markStudied();
-      // Teams progress: signed-in people's watched reels (their own documents, or their team's training)
-      const sid = active?.spool?.id ?? "";
-      if (viewer?.signedIn && /^[0-9a-f-]{36}$/i.test(viewedId) && !sid.startsWith("share-")) void fetch("/api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reelId: viewedId }), keepalive: true }).catch(() => undefined);
-    }
-  }, [viewedId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Visit log: loading_done and reel_viewed (shared with the desktop workbench).
+  useReelViewTracking(active, viewer);
   useEffect(() => {
     const r = active?.reel;
     // Never for reel 1 while its document is still being made: a locked reel 1 there is the moment before it's paid

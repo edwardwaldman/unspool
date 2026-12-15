@@ -14,7 +14,12 @@ import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { nextEasternMidnight } from "@/lib/eastern";
 import { PaywallSheet } from "./paywall-sheet";
 import { track } from "../analytics/track";
-import { CARD_NOTE } from "@/lib/experiments-shared";
+import { CARD_NOTE, headlineTest, type ExperimentKey } from "@/lib/experiments-shared";
+import { useExperiments } from "../analytics/experiments";
+
+/** The A/B tests this paywall shows: logged as seen when it opens (once per visitor). */
+const GATE_TESTS: ExperimentKey[] = ["paywall_headline"];
+const NO_TESTS: ExperimentKey[] = [];
 
 const NAME: Record<Tier, string> = { free: "Free", plus: "Plus", pro: "Pro", ultra: "Ultra" };
 
@@ -145,6 +150,9 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   const [unlocking, setUnlocking] = useState(false);
   const tried = useRef(false);
   const capped = usage.freeUsedToday >= usage.freePerDay;
+  // paywall_headline A/B test: the arm comes from the server (usage.exp); opening the paywall logs it as seen.
+  useExperiments(open ? GATE_TESTS : NO_TESTS);
+  const headlineArm = usage.exp?.paywall_headline === "test";
   // Free reels reset at 12:00 AM Eastern.
   const resetLeft = useCountdown(nextEasternMidnight());
   const nextReel = spool.freeReels + 1;
@@ -222,11 +230,11 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
         <h2 className="flex items-center gap-2 font-display text-[21px] leading-[1.1]" data-testid="drip-headline">
           {/* Bold and red, like an error (owner's call): a true red, not the coral of the A+ stamp. */}
           <Lock size={21} strokeWidth={3} className="shrink-0 text-[#ff4545]" aria-hidden />
-          {locked.length > 0 ? `${locked.length} ${locked.length === 1 ? "reel" : "reels"} locked in this document` : "Unlock the rest of your reels"}
+          {headlineArm ? headlineTest(locked.length) : locked.length > 0 ? `${locked.length} ${locked.length === 1 ? "reel" : "reels"} locked in this document` : "Unlock the rest of your reels"}
         </h2>
       ) : (
         <h2 className="mr-10 font-display text-[24px] leading-[1.08]" data-testid="drip-headline">
-          {locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
+          {headlineArm ? headlineTest(locked.length) : locked.length > 1 ? `${locked.length} more reels in this document` : locked.length === 1 ? "1 more reel in this document" : "Watch every reel"}
         </h2>
       )}
       {!usage.trialEligible && upNext.length > 0 && (

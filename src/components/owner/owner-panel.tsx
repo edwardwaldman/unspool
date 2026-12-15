@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { TerminalView } from "./terminal-view";
-import { ExperimentsCard } from "./experiments-card";
+import { ExperimentsTile } from "./experiments-dashboard";
 import { pct as speedPct, sec, useSpeed, type SpeedRange } from "./speed-data";
 import type { PaywallHit } from "@/lib/visits";
 import { useRouter } from "next/navigation";
@@ -488,7 +488,7 @@ export function OwnerPanel() {
 
       <PremiumCard data={data} />
 
-      <ExperimentsCard />
+      <ExperimentsTile />
 
       <SpeedCard />
 
