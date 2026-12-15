@@ -48146,6 +48146,45 @@
    "status": "scheduled",
    "ayrshare_id": "CSAB9VpPnLN20wLtFYal",
    "created_at": "2026-12-15T22:40:15.677Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "02:55",
+   "scheduled_for": "2026-12-16T07:55:00Z",
+   "video": "soda-fizz",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d35161c2e21573035228f619939236f82a89df7f/brand/social/unspool-ad-soda-fizz.mp4",
+   "caption": "pause it right when the soda tab pops 🥤 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Soda Tab Pops! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "02:55"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "fuHexJ9AuG1c1gk87Mxe",
+   "created_at": "2026-12-15T22:41:55.236Z"
   }
  ],
  "comments": {
@@ -48918,14 +48957,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-13T22:18:17.653Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-13T22:18:53.492Z",
-   "command": "plan"
-  },
   {
    "at": "2026-12-13T23:37:20.284Z",
    "command": "sync"
@@ -49717,6 +49748,14 @@
   {
    "at": "2026-12-15T22:40:14.528Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:41:53.526Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-15T22:41:55.366Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
