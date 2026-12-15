@@ -42857,8 +42857,67 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-15T23:37:39.790Z",
+     "age_h": 48.5,
+     "metrics": {
+      "views": 548,
+      "watch": 2.174,
+      "avg_watch_s": 2.174,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 474
+     },
+     "score": 0.067,
+     "ratios": {
+      "views": 0.04,
+      "watch": 0.2,
+      "likes": 0.01,
+      "comments": 0.06,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 548,
+    "watch": 2.174,
+    "avg_watch_s": 2.174,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0,
+    "reach": 474
+   },
+   "stats_age_hours": 48.5,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.067,
+   "score_ratios": {
+    "views": 0.04,
+    "watch": 0.2,
+    "likes": 0.01,
+    "comments": 0.06,
+    "shares": 0,
+    "saves": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 12532.43,
+     "watch": 10.81,
+     "likes": 250.83,
+     "comments": 15.63,
+     "shares": 13.57,
+     "saves": 6
+    }
+   },
+   "scored_at": "2026-12-15T23:37:39.790Z"
   },
   {
    "plan_date": "2026-12-13",
@@ -45280,6 +45339,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-15T23:37:41.018Z",
+     "age_h": 24.4,
+     "metrics": {
+      "views": 5138,
+      "watch": 9.605,
+      "avg_watch_s": 9.605,
+      "likes": 50,
+      "comments": 1,
+      "shares": 2,
+      "saves": 2,
+      "reach": 2711
+     },
+     "score": 0.402,
+     "ratios": {
+      "views": 0.29,
+      "watch": 0.96,
+      "likes": 0.21,
+      "comments": 0.07,
+      "shares": 0.18,
+      "saves": 0.38
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -46664,7 +46747,34 @@
    "posted_at": "2026-12-15T17:30:00Z",
    "social_id": "7719584599680011533",
    "url": "https://www.tiktok.com/@unspoolccads/video/7719584599680011533",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-15T23:37:42.308Z",
+     "age_h": 6.1,
+     "metrics": {
+      "views": 7361,
+      "watch": 0.2107,
+      "avg_watch_s": 6.78,
+      "likes": 122,
+      "comments": 16,
+      "shares": 0,
+      "saves": 9,
+      "follows": 10,
+      "reach": 0,
+      "duration_s": 9.614
+     },
+     "score": 4.24,
+     "ratios": {
+      "views": 5,
+      "watch": 1.61,
+      "likes": 5,
+      "comments": 4.95,
+      "saves": 5,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -47114,7 +47224,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/736965724a98ee922ffb723eb6d46c0d127c5e3e/brand/social/unspool-ad-bell-ring.mp4",
-   "caption": "pause it right as the clock hits three 🔔 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right as the clock hits three 🔔 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-wrlq8ep5\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause Right As It Hits 3:00! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -47138,11 +47248,17 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-wrlq8ep5",
+   "link": "https://unspool.cc/go?utm_source=youtube-wrlq8ep5",
+   "status": "posted",
    "ayrshare_id": "WRlq8EP5PVUgFA0H2sHh",
-   "created_at": "2026-12-15T15:41:00.150Z"
+   "created_at": "2026-12-15T15:41:00.150Z",
+   "posted_at": "2026-12-15T22:47:00Z",
+   "social_id": "mxtki0kNBEk",
+   "url": "https://youtu.be/mxtki0kNBEk",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-15T23:37:39.283Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -47258,9 +47374,13 @@
    "series": "rage-concert-ticket",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "HgBRLKEvSohdkF0K41Es",
-   "created_at": "2026-12-15T22:23:56.143Z"
+   "created_at": "2026-12-15T22:23:56.143Z",
+   "posted_at": "2026-12-15T22:45:00Z",
+   "social_id": "18178495474460170",
+   "url": "https://www.instagram.com/reel/Dg_InztweoY/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -47300,9 +47420,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "Tcgg0a9NLWaFBn2Vhzqc",
-   "created_at": "2026-12-15T22:23:58.243Z"
+   "created_at": "2026-12-15T22:23:58.243Z",
+   "posted_at": "2026-12-15T23:15:00Z",
+   "social_id": "18035115362692085",
+   "url": "https://www.instagram.com/reel/Dg_MFTtw1NV/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -48958,14 +49082,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-13T23:37:20.284Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-13T23:37:21.215Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-13T23:47:13.323Z",
    "command": "cancel"
   },
@@ -49755,6 +49871,14 @@
   },
   {
    "at": "2026-12-15T22:41:55.366Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-15T23:37:36.696Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-15T23:37:39.457Z",
    "command": "collect"
   }
  ],
@@ -54354,6 +54478,18 @@
    "checkpoint": "24h",
    "score": 2.617,
    "views_ratio": 3.06,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-15T23:37:42.308Z",
+   "ad": "pencil-snap",
+   "variant_id": null,
+   "platform": "tiktok",
+   "post_id": "444uyeRWiFaB1Um5Lf90",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7719584599680011533",
+   "checkpoint": "6h",
+   "score": 4.24,
+   "views_ratio": 5,
    "pushed": []
   }
  ],
