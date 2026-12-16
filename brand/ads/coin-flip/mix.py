@@ -1,7 +1,7 @@
 # Original music + sound for coin-flip, all made here (no outside audio, no song, nothing modelled on any track).
 # The 9.6 s loop = 16 beats at 100 bpm = 8 rounds of 2 beats, so it repeats seamlessly with the video: every sound is added
 # circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked C major -> A minor -> F -> G bass and pads,
-# a wooden creak that builds as she presses the ruler down, a snap + a buzzing TWANG + a thump on the desk on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
+# a flick, a spinning shimmer and a little whoosh as the coin flies, a metal CLINK + a settling rattle on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
 # name; no impact sound on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
 # 4x-oversampled limiter at -3.3 dBFS.
 #   brand/ads/tools/.venv/bin/python brand/ads/coin-flip/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
@@ -28,20 +28,18 @@ for b in range(NB):
 for i, (root, third) in enumerate([(48, 4), (45, 3), (41, 4), (43, 4)]):   # C -> A minor -> F -> G, 4 beats each
     for s in range(8): add(bed, (i * 4 + s * 0.5) * BEAT, tone(note(root + (12 if s % 4 == 3 else 0)), 0.28, 12, (1, .5, .2)), 0.13)
     for m in [root + 24, root + 24 + third, root + 31]: add(bed, i * 4 * BEAT, tone(note(m), 2.2, 1.8, (1, .2), 0.08), 0.02)
-def twang(d=0.55, f0=118.0):   # the ruler buzzing against the desk edge: a bright buzz, a little pitch drop, slaps on each swing
-    t = np.arange(int(SR * d)) / SR; f = f0 * (1 + 0.06 * np.exp(-t * 9)); ph = 2 * np.pi * np.cumsum(f) / SR
-    x = sum(np.sin(ph * k) / k ** 0.9 for k in range(1, 9)) * np.exp(-t * 6.5)
-    slap = np.maximum(0, np.sin(ph)) ** 24 * np.exp(-t * 8); x += 0.8 * hp(slap, 3)
-    return x * np.minimum(1, t / 0.002)
+def clink(d=0.5, f0=2350.0):   # a metal coin hitting the desk: a few bright inharmonic partials, a short decay, a tick on top
+    t = np.arange(int(SR * d)) / SR
+    x = sum(a * np.sin(2 * np.pi * f0 * r * t) * np.exp(-t * dc) for r, a, dc in [(1, 1, 9), (1.62, .7, 12), (2.37, .5, 16), (3.11, .3, 22)])
+    return x * np.minimum(1, t / 0.0015)
 for e in PL["events"]:
-    d = e["t"] - e["release"]; n = int(SR * d)
-    cr = lp(rng.standard_normal(n), 30) * (np.arange(n) / n) ** 1.2                                                            # the wood creaks as she presses it down
-    cr *= 1 + 2.5 * (np.sin(2 * np.pi * 9 * np.arange(n) / SR) > 0.85)
-    add(sfx, e["release"], cr, 0.5)
-    for k in range(4): add(sfx, e["release"] + d * (0.3 + 0.7 * k / 4), hp(noise(0.03, 120), 2), 0.03 + 0.015 * k)   # little creak ticks
+    d = e["t"] - e["release"]
+    add(sfx, e["release"], hp(noise(0.03, 150), 2), 0.25)                                                                     # the flick off her thumb
+    for k in range(int(d / 0.045)): add(sfx, e["release"] + 0.02 + k * 0.045, tone(3400 + 300 * (k % 2), 0.03, 90, (1,)), 0.025 * (0.4 + 0.6 * np.sin(np.pi * k * 0.045 / d)))   # the spin shimmer
+    add(sfx, e["release"], glide(500, 900, d * 0.5, 0.7) * np.exp(-np.arange(int(SR * d * 0.5)) / SR * 4), 0.02)                     # a little whoosh up
     if e["win"]: continue
-    add(sfx, e["t"], hp(noise(0.02, 200), 2), 0.3)                                                                            # the snap as she lets go
-    add(sfx, e["t"], twang(), 0.2); add(sfx, e["t"] + 0.01, kick(0.12), 0.18)                                                 # TWANG + a thump on the desk
+    add(sfx, e["t"], clink(), 0.22); add(sfx, e["t"], hp(noise(0.01, 300), 2), 0.25)                                            # CLINK as it lands flat
+    for k in range(7): add(sfx, e["t"] + sum(0.09 * 0.78 ** j for j in range(k + 1)), clink(0.12, 2350 + 90 * k), 0.07 * 0.8 ** k)   # it settles: faster, softer rattles
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, u["end"] + j * 0.04, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)
 U0, U1 = u["start"] - 0.08, u["end"]

@@ -8,27 +8,27 @@ canvas { position: absolute; left: 0; top: 0; }
 <body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
 <script src="tl.js"></script>
 <script type="module">
-// "Ruler Twang" (ruler-twang): a timing challenge ("pause it right when the ruler twangs, can you stop at 0 ms?"), our own
-// words, look and models, in the splat-drop / popcorn-pop pipeline. Eight rounds ("TWANG 1/8" ... "TWANG 8/8"), 36 frames each: in
-// her dorm study corner our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) holds a wooden ruler over the edge
-// of her desk (its other end pinned under a stack of textbooks), presses the free end down further and further, and lets it go:
-// it springs back and twangs, buzzing up and down. Her physics notes are on the desk (why a ruler twangs: all correct). The bottom
-// panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the twang on every frame. Each round's twang
-// falls between two frames (so no frame reads 0 ms) except round 6, whose twang is exactly ONE frame (WIN, on the word "Unspool"):
-// "0 ms ✓ PERFECT", the ruler bent as far as it goes, and a phone held up in front shows her notes as an Unspool reel + quiz. The
-// product band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard
-// into each other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn here: no outside art.
+// "Coin Flip" (coin-flip): a timing challenge ("pause it right when the coin lands flat, can you stop at 0 ms?"), our own
+// words, look and models, in the splat-drop / popcorn-pop / ruler-twang pipeline. Eight rounds ("FLIP 1/8" ... "FLIP 8/8"), 36
+// frames each: in her dorm study corner our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) flicks a big
+// made-up coin (a star on one side, a "1" on the other: no real money) off her thumb; it spins up in an arc and lands flat on the
+// desk next to her math notes (coin flip odds: all correct). The bottom panel (verdict, signed ms readout, Early -> 0 ms -> Late
+// bar) follows the time to the landing on every frame. Each round's landing falls between two frames (so no frame reads 0 ms)
+// except round 6, whose landing is exactly ONE frame (WIN, on the word "Unspool"): "0 ms ✓ PERFECT", the coin just landing flat,
+// and a phone held up in front shows her notes as an Unspool reel + quiz. The product band ("snap your notes or upload a PDF →
+// reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard into each other and round 8 runs straight into
+// round 1, so the loop is seamless. Everything is drawn here: no outside art.
 import * as THREE from "./three/three.module.js";
-const TITLE = "Pause When The Ruler Twangs!", LABEL = "TWANG";
-const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of bending to the twang
-const WIN_ROUND = 5;                                   // "TWANG 6/8"
+const TITLE = "Pause When The Coin Lands Flat!", LABEL = "FLIP";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of flight to the landing
+const WIN_ROUND = 5;                                   // "FLIP 6/8"
 const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
 window.DUR = LOOP; window.WIN = WIN;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 await document.fonts.load("40px Arc");
-// each round's twang, in (fractional) frames after the round starts: off the frame grid except the win round
+// each round's landing, in (fractional) frames after the round starts: off the frame grid except the win round
 const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
-const LATE = ["TWANG! 📏", "boing boing boing 😭", "you blinked", "ruler: 1, Imani: 0", "physics wins", "unspool has a copy tho", "twanged. again.", "too late, it's buzzing 💀"];
+const LATE = ["CLINK! 🪙", "heads. and late 😭", "you blinked", "coin: 1, Imani: 0", "50/50 and still late", "unspool has a copy tho", "landed. again.", "too late, it's flat 💀"];
 const EARLY = ["too early", "early", "hold it…", "almost…"];
 const PLAN = [];
 for (let f = 0; f < NF; f++) {
@@ -47,7 +47,7 @@ if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WI
 window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
 window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL + FALL + o - FT) / FPS, win: r === WIN_ROUND }));
 const CAP = { x: 360, y: 900 };   // where the late caption sticker sits (page px)
-function caption(g, P) {   // a sticker on the late frames of a round ("TWANG! 📏" ...), not on the near miss
+function caption(g, P) {   // a sticker on the late frames of a round ("CLINK! 🪙" ...), not on the near miss
   if (P.st !== "late" || P.f === WIN + 1) return; const s = 0.82 + 0.18 * clamp((P.a - P.imp) / 2);
   g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.06); g.scale(s, s); g.font = "34px Arc"; const w = g.measureText(P.cap).width + 36;
   g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
@@ -135,7 +135,7 @@ function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair =
 const FACEALIAS = {};
 const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
 
-// ---------------- the scene: a dorm study corner, our student at her desk with a ruler held over the desk's edge ----------------
+// ---------------- the scene: a dorm study corner, our student at her desk flipping a coin ----------------
 const sc = new THREE.Scene(); sc.background = new THREE.Color("#1a1724");
 sc.add(new THREE.HemisphereLight("#e8dcff", "#2a2430", 1.05));
 const spot = new THREE.SpotLight("#fff0dc", 190, 30, 0.62, 0.5, 1.5); spot.position.set(1.0, 9.0, 6.5); spot.target.position.set(0.5, 1.6, 0.4); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
@@ -145,17 +145,17 @@ planks.wrapS = planks.wrapT = THREE.RepeatWrapping; planks.repeat.set(4, 4);
 box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.6 }), 0, -0.1, 0, sc);
 box(30, 14, 0.3, M("#3c4a6e"), 0, 7, -2.6, sc);
 // the poster on the wall
-{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "#2a9a8a"; g.fillRect(0, 0, 1024, 26); g.fillRect(0, 374, 1024, 26); g.fillStyle = "#1f2a5a"; g.font = "70px Arc"; g.fillText("Physics · unit 4", 60, 130); g.font = "56px Arc"; g.fillText("waves + sound: quiz Friday", 60, 235); g.fillStyle = "#c03030"; g.font = "44px Arc"; g.fillText("(a ruler is not an instrument)", 60, 330); });
+{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "#2a9a8a"; g.fillRect(0, 0, 1024, 26); g.fillRect(0, 374, 1024, 26); g.fillStyle = "#1f2a5a"; g.font = "70px Arc"; g.fillText("Math · unit 5", 60, 130); g.font = "56px Arc"; g.fillText("probability: quiz Friday", 60, 235); g.fillStyle = "#c03030"; g.font = "44px Arc"; g.fillText("(no coin flips on the quiz)", 60, 330); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.8), new THREE.MeshStandardMaterial({ map: b, roughness: 0.9 })); m.position.set(0.9, 3.4, -2.43); sc.add(m); }
 // a shelf of books and a string of little lights
 box(1.9, 0.08, 0.4, M("#c89a64"), -2.4, 3.0, -2.25, sc);
 ["#d8483a", "#3a7ad8", "#e8b030", "#4ab07a", "#8a5ac8", "#e87a3a"].forEach((c, i) => box(0.18, 0.5 + (i % 3) * 0.08, 0.32, M(c), -3.1 + i * 0.22, 3.04 + (0.5 + (i % 3) * 0.08) / 2, -2.25, sc));
 const BULB = new THREE.MeshStandardMaterial({ color: "#ffe6a0", emissive: "#ffcc60", emissiveIntensity: 1.2 });
 for (let i = 0; i < 16; i++) { const x = -3.4 + i * 0.5, y = 5.75 - 0.35 * Math.sin((i / 15) * Math.PI); const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), BULB); m.position.set(x, y, -2.4); sc.add(m); }
-// the desk (its right edge is where the ruler hangs over) and a chair
-const TY = 1.15, EDGE = 1.6, DX = -0.1;
-box(3.4, 0.1, 1.5, M("#c89a64", { roughness: 0.55 }), DX, TY - 0.05, 0.85, sc);
-for (const sx of [DX - 1.65, DX + 1.65]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#a07a4a"), sx, (TY - 0.1) / 2, sz, sc);
+// the desk and a chair
+const TY = 1.15, DX = 0.2;
+box(4.0, 0.1, 1.5, M("#c89a64", { roughness: 0.55 }), DX, TY - 0.05, 0.85, sc);
+for (const sx of [DX - 1.95, DX + 1.95]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#a07a4a"), sx, (TY - 0.1) / 2, sz, sc);
 const KX = 1.05;   // where she sits
 box(1.0, 0.1, 0.9, M("#3a3a44"), KX, 0.55, -0.35, sc); box(1.0, 1.3, 0.1, M("#3a3a44"), KX, 1.2, -0.9, sc);
 // a mug of pens and a desk lamp
@@ -163,43 +163,43 @@ box(1.0, 0.1, 0.9, M("#3a3a44"), KX, 0.55, -0.35, sc); box(1.0, 1.3, 0.1, M("#3a
   ["#d8302a", "#2a5ad8", "#1d1d22"].forEach((c, i) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4, 6), M(c)); p.position.set(0.21 + i * 0.04, TY + 0.38, 0.3); p.rotation.z = (i - 1) * 0.15; sc.add(p); }); }
 { const mk = M("#2a9a8a", { roughness: 0.4 }); const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.06, 20), mk); base.position.set(-1.5, TY + 0.03, 0.35); sc.add(base);
   const arm = box(0.05, 1.0, 0.05, mk, -1.5, TY + 0.55, 0.35, sc); const shade = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.3, 20, 1, true), mk); shade.position.set(-1.35, TY + 1.05, 0.5); shade.rotation.z = -0.6; sc.add(shade); }
-// the ruler: a wooden 30 cm ruler lying across the desk, its end pinned under a stack of textbooks, the rest hanging over the edge
-const RL_IN = 1.0, RL_OUT = 0.95, RZ = 0.95, RY = TY + 0.018, BEND = 0.4;   // on the desk / over the edge (world units); BEND: how far she presses the tip down
-const rulerTex = canvasTex(1700, 160, (g) => { g.fillStyle = "#e9c46a"; g.fillRect(0, 0, 1700, 160); g.fillStyle = "rgba(150,100,40,.18)"; for (let i = 0; i < 14; i++) g.fillRect(0, 8 + i * 11, 1700, 2);
-  g.fillStyle = "#3a2a14"; for (let mm = 0; mm <= 300; mm++) { const x = 20 + mm * 5.5, h = mm % 10 === 0 ? 46 : mm % 5 === 0 ? 32 : 18; g.fillRect(x, 0, 2, h); }
-  g.font = "30px Arc"; g.textAlign = "center"; for (let cm = 0; cm <= 30; cm++) g.fillText(String(cm), 20 + cm * 55, 84); g.font = "26px Arc"; g.fillText("30 cm", 1500, 136); });
-const RMAT = new THREE.MeshStandardMaterial({ map: rulerTex, roughness: 0.55 }), RSIDE = M("#c9a24e", { roughness: 0.6 });
-const rulerMesh = (mats) => { const geo = new THREE.BoxGeometry(RL_IN + RL_OUT, 0.035, 0.24, 60, 1, 1); geo.translate((RL_OUT - RL_IN) / 2, 0, 0);
-  const m = new THREE.Mesh(geo, mats); m.position.set(EDGE, RY, RZ); m.castShadow = m.receiveShadow = true; m.userData.base = geo.attributes.position.array.slice(); sc.add(m); return m; };
-const RULER = rulerMesh([RSIDE, RSIDE, RMAT, RSIDE, RSIDE, RSIDE]);
-const GHOST = new THREE.MeshStandardMaterial({ color: "#e9c46a", transparent: true, opacity: 0.32, roughness: 0.6, depthWrite: false });
-const GHOSTS = [rulerMesh(GHOST), rulerMesh(GHOST)];
-const shape = (x) => { if (x <= 0) return 0; const s = Math.min(1, x / RL_OUT); return s * s * (3 - s) / 2; };   // a clamped beam's bend, 1 at the tip
-const bend = (m, d) => { const a = m.geometry.attributes.position, b = m.userData.base; for (let i = 0; i < a.count; i++) a.array[i * 3 + 1] = b[i * 3 + 1] - d * shape(b[i * 3]); a.needsUpdate = true; m.geometry.computeVertexNormals(); };
-// the stack of textbooks pinning the ruler's end to the desk
-[["#d8483a", 0.0], ["#3a7ad8", 0.04], ["#4ab07a", -0.03]].forEach(([c, dx], i) => box(0.62, 0.1, 0.5, M(c, { roughness: 0.7 }), EDGE - RL_IN + 0.38 + dx, RY + 0.018 + 0.05 + i * 0.1, RZ - 0.02, sc).rotation.y = (i - 1) * 0.06);
+// the coin: a big made-up coin (a star on one side, a "1" on the other; no real money), flicked off her thumb, spinning up in an arc
+const CR = 0.24, CH = 0.04;
+const face = (front) => canvasTex(512, 512, (g) => { const r = g.createRadialGradient(220, 200, 30, 256, 256, 256); r.addColorStop(0, "#ffe9a0"); r.addColorStop(1, "#d39a2a"); g.fillStyle = r; g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = "#a8741a"; g.lineWidth = 14; g.beginPath(); g.arc(256, 256, 222, 0, 7); g.stroke(); g.lineWidth = 4; g.beginPath(); g.arc(256, 256, 196, 0, 7); g.stroke();
+  g.fillStyle = "#a8741a"; g.textAlign = "center";
+  if (front) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 58 : 140; g.lineTo(256 + Math.cos(a) * rr, 262 + Math.sin(a) * rr); } g.closePath(); g.fill(); }
+  else { g.font = "250px Arc"; g.fillText("1", 256, 345); } });
+const CSIDE = M("#c8902a", { roughness: 0.35, metalness: 0.6 });
+const coinMesh = (mats) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR, CH, 48), mats); m.castShadow = m.receiveShadow = true; sc.add(m); return m; };
+const COIN = coinMesh([CSIDE, new THREE.MeshStandardMaterial({ map: face(true), roughness: 0.35, metalness: 0.45 }), new THREE.MeshStandardMaterial({ map: face(false), roughness: 0.35, metalness: 0.45 })]);
+const GHOSTM = new THREE.MeshStandardMaterial({ color: "#f0c050", transparent: true, opacity: 0.3, roughness: 0.5, depthWrite: false });
+const GHOSTS = [coinMesh(GHOSTM), coinMesh(GHOSTM)];   // a see-through trail behind it in flight
+const S0 = new THREE.Vector3(1.55, TY + 0.4, 0.7), L0 = new THREE.Vector3(1.95, TY + CH / 2, 1.0), ARC = 1.6, TURNS = 3;   // thumb, landing spot, arc height, spins
+const SPOT = new THREE.Vector3();
+const flight = (u, out) => out.lerpVectors(S0, L0, u).setY(S0.y + (L0.y - S0.y) * u + ARC * 4 * u * (1 - u));
+// a little coaster where it lands, so the spot reads
+{ const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.008, 40), M("#3a4a7a", { roughness: 0.9 })); m.position.set(L0.x, TY + 0.004, L0.z); m.receiveShadow = true; sc.add(m); }
 // our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, sitting at the desk facing us
 const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
 sit(KID, true); KID.g.position.set(KX, KID.g.position.y + 0.08, -0.1);
-// her notebook on the desk: why a ruler twangs (all correct)
+// her notebook on the desk: coin flip odds (all correct)
 const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
   g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
   g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
-  g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Why a ruler twangs", 50, 100);
-  g.font = "38px Arc"; ["press the free end down: it bends", "let go → it springs back", "it overshoots, then swings back", "→ vibrates up and down, fast", "the ruler shakes the air"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
-  g.fillStyle = "#c03030"; g.fillText("= a sound wave: TWANG", 50, 560);
-  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("pitch", 760, 100); g.font = "36px Arc"; ["frequency = vibrations", "   per second (Hz)", "shorter overhang → faster", "   → higher pitch"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
-  g.fillStyle = "#c03030"; g.fillText("bigger swing = louder", 760, 500); g.fillText("(amplitude)", 760, 560); });
+  g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Coin flip odds", 50, 100);
+  g.font = "38px Arc"; ["fair coin: heads or tails", "P(heads) = 1/2 = 50%", "each flip is independent", "→ the coin has no memory", "P(2 heads) = 1/2 × 1/2"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText("= 1/4 (25%)", 50, 560);
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("gambler's fallacy", 760, 100); g.font = "36px Arc"; ["3 heads in a row?", "   tails is NOT \"due\"", "next flip: still 1/2", "10 flips: about 5 heads"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText("(not always exactly 5)", 760, 500); });
 const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.75, TY + 0.06, 1.0); NB.rotation.set(0.3, 0.1, 0);
 box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
 const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
 pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
-const REEL = { title: "Why a ruler twangs", lines: ["let go: it springs back and overshoots", "→ vibrates fast and shakes the air"], hl: "shorter overhang = higher pitch", q: "A shorter overhang makes the twang…", opts: ["lower", "higher", "silent"], right: 1,
-  illus: (g) => { g.strokeStyle = "#e9c46a"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.moveTo(40, 156); g.lineTo(150, 156); g.stroke(); g.fillStyle = "#cfe8f2"; g.fillRect(36, 162, 118, 40);
-    g.globalAlpha = 0.45; for (const d of [-26, 26]) { g.beginPath(); g.moveTo(150, 156); g.quadraticCurveTo(190, 156, 222, 156 + d); g.stroke(); } g.globalAlpha = 1; g.beginPath(); g.moveTo(150, 156); g.lineTo(222, 156); g.stroke();
-    g.strokeStyle = "#b6f24a"; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(232, 156, 18 + k * 14, -0.7, 0.7); g.stroke(); }
-    g.font = "800 20px Arc"; g.fillStyle = "#b6f24a"; g.fillText("vibration", 268, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ sound", 268, 172); } };
+const REEL = { title: "Coin flip odds", lines: ["fair coin: P(heads) = 1/2", "each flip is independent: no memory"], hl: "2 heads in a row = 1/2 × 1/2 = 1/4", q: "Two heads in a row: the chance is…", opts: ["1/2", "1/4", "1/3"], right: 1,
+  illus: (g) => { for (const [x, t] of [[70, "★"], [160, "1"]]) { g.fillStyle = "#e9c46a"; g.beginPath(); g.arc(x, 156, 36, 0, 7); g.fill(); g.strokeStyle = "#a8741a"; g.lineWidth = 4; g.stroke(); g.fillStyle = "#a8741a"; g.font = "800 34px Arc"; g.textAlign = "center"; g.fillText(t, x, 168); }
+    g.textAlign = "left"; g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("1/2 × 1/2", 222, 146); g.fillStyle = "#cfe8f2"; g.fillText("= 1/4", 222, 176); } };
 // the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
 const PH_W = 0.86, PH_H = PH_W * 740 / 360;
 const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
@@ -224,38 +224,39 @@ const VP = { y: 236, h: 754 };
 const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(0.7, 2.85, 6.0); cam.lookAt(1.25, 1.75, 0.5);
 cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
 
-const TIP = new THREE.Vector3(), LV = new THREE.Vector3(), AP = new THREE.Vector3();   // the ruler's tip in world space
+const HAND = new THREE.Vector3(), LV = new THREE.Vector3(), AP = new THREE.Vector3();
 const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
   KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
   return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
+const placeCoin = (m, u) => { flight(clamp(u), SPOT); m.position.copy(SPOT); m.rotation.set(-2 * Math.PI * TURNS * (1 - clamp(u)), 0, 0.15 * Math.sin(Math.PI * clamp(u))); };
 function stage(P) {
   const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
   PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
-  const u = clamp((P.a - start) / FT), e = P.a <= start ? 0 : u ** 1.3;
-  const press = late ? 0 : win ? 1 : e;   // how far she has pressed the tip down
-  // the ruler: pressed down further and further, then let go: it springs back and buzzes up and down (blurred swing)
-  let d = BEND * press, env = 0;
-  if (late) { const t = age / FPS; env = BEND * Math.exp(-t / 0.32); d = -env * Math.cos(2 * Math.PI * 13.7 * t); }
-  bend(RULER, d); GHOSTS.forEach((g, i) => { g.visible = late && env > 0.03; if (g.visible) bend(g, i ? env : -env * 0.85); });
-  RULER.updateMatrixWorld(true); TIP.set(EDGE + RL_OUT - 0.06, RY + 0.07 - BEND * press * shape(RL_OUT - 0.06), RZ);
-  // she leans over, her left hand on the books, her right finger pressing the tip down; on the twang she jumps back, hands up
-  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.08 + 0.06 * press; KID.g.updateMatrixWorld(true);
-  let pose = { la: [-1.05, -0.62], ra: reach(KID.arms[1], TIP), headTurn: 0.35 };
+  const u = clamp((P.a - start) / FT), fly = !late && P.a > start;   // u: 0 on her thumb -> 1 landing flat
+  // the coin: on her thumb, then spinning up in an arc and down flat on the coaster; after it lands it settles with a little wobble
+  GHOSTS.forEach((g) => (g.visible = false));
+  if (late) { const t = age / FPS, A = 0.1 * Math.exp(-t / 0.25), ph = 2 * Math.PI * (4 * t + 6 * t * t);
+    COIN.position.copy(L0); COIN.rotation.set(A * Math.cos(ph), 0, A * Math.sin(ph)); }
+  else { placeCoin(COIN, u); if (fly && u < 1) GHOSTS.forEach((g, i) => { const v = u - 0.07 * (i + 1); if (v > 0) { g.visible = true; placeCoin(g, v); } }); }
+  // she flicks it off her right thumb, then watches it fly; on the landing she jumps back, hands up
+  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.1; KID.g.updateMatrixWorld(true);
+  HAND.copy(S0); if (fly) HAND.y += 0.35 * clamp(u * 4);   // the flick lifts her hand
+  let pose = { la: [-0.95, -0.55], ra: reach(KID.arms[1], HAND), headTurn: 0.3 };
   if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: 0.35 - 0.25 * b }; }
-  KID.pose(pose); KID.head.rotation.x = late ? 0.3 - 0.45 * clamp(age / 3) : 0.3 + 0.1 * press;
-  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= start ? "happy" : u > 0.55 ? "worried" : "determined");
+  KID.pose(pose); KID.head.rotation.x = late ? 0.3 - 0.45 * clamp(age / 3) : fly ? 0.25 - 0.55 * Math.sin(Math.PI * u) : 0.25;
+  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : !fly ? "happy" : u > 0.55 ? "worried" : "determined");
 }
 const V = new THREE.Vector3();
 const toScreen = (p) => { V.copy(p).project(cam); return { x: (V.x + 1) / 2 * 720, y: VP.y + (1 - V.y) / 2 * VP.h }; };
-const TIPW = new THREE.Vector3(EDGE + RL_OUT, RY, RZ);
-function overlay(g, P) {   // a quick comic "TWANG!" burst at the ruler's tip plus buzz lines, on the first late frames
+function overlay(g, P) {   // a quick comic "CLINK!" burst where the coin lands plus little sparkle lines, on the first late frames
   if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 5) return;
-  const { x, y } = toScreen(TIPW), k = clamp(age / 5), R = 54 + 66 * k;
+  const { x, y } = toScreen(L0), k = clamp(age / 5), R = 54 + 66 * k;
   g.save(); g.globalAlpha = 1 - 0.7 * k; g.strokeStyle = "#ffe14a"; g.lineWidth = 5; g.lineCap = "round";
-  for (const s of [-1, 1]) for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(x + 10, y, 22 + j * 16, s > 0 ? -0.6 : Math.PI - 0.6, s > 0 ? 0.6 : Math.PI + 0.6); g.stroke(); }
-  g.translate(Math.min(x - 70, 720 - R * 1.25 - 16), y - 115); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
+  for (let j = 0; j < 8; j++) { const a = Math.PI + (j / 7) * Math.PI, r0 = 30 + 14 * k, r1 = 52 + 22 * k; g.beginPath(); g.moveTo(x + Math.cos(a) * r0 * 1.4, y + Math.sin(a) * r0); g.lineTo(x + Math.cos(a) * r1 * 1.4, y + Math.sin(a) * r1); g.stroke(); }
+  g.translate(Math.min(x - 40, 720 - R * 1.25 - 16), y - 130); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
   for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.25, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = "#e0342a"; g.font = `${Math.round(28 + 12 * k)}px Arc`; g.textAlign = "center"; g.fillText("TWANG!", 0, 11); g.restore(); }
+  g.fillStyle = "#e0342a"; g.font = `${Math.round(28 + 12 * k)}px Arc`; g.textAlign = "center"; g.fillText("CLINK!", 0, 11); g.restore(); }
+
 
 // ---------------- the 2D layer ----------------
 const ui = document.getElementById("ui").getContext("2d");
