@@ -2543,21 +2543,30 @@
     "platforms": [
      "instagram"
     ],
-    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post"
+    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+    "done": {
+     "instagram": "PLxkaekOwy7yH71oTd9u"
+    }
    },
    {
     "ad": "laptop-slam",
     "platforms": [
      "instagram"
     ],
-    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post"
+    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+    "done": {
+     "instagram": "5jgmlLwm3YDihdjIFOBG"
+    }
    },
    {
     "ad": "textbook-drop",
     "platforms": [
      "instagram"
     ],
-    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post"
+    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+    "done": {
+     "instagram": "lY5AKfOqmFeJeGNn5aP8"
+    }
    }
   ],
   "no_repeats": {
@@ -53056,6 +53065,123 @@
    "status": "scheduled",
    "ayrshare_id": "Syoz0m4Tj3CXaNEOB5SL",
    "created_at": "2026-12-16T23:18:59.455Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "22:00",
+   "scheduled_for": "2026-12-17T03:00:00Z",
+   "video": "coffee-spill",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-coffee-spill.mp4",
+   "caption": "pause it right when the coffee spills ☕ comment your closest time 👇 I got +41 ms 😩 what's yours? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "PLxkaekOwy7yH71oTd9u",
+   "created_at": "2026-12-16T23:32:43.329Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-17T03:30:00Z",
+   "video": "laptop-slam",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-laptop-slam.mp4",
+   "caption": "pause it right when the laptop slams shut 💻 comment your closest time 👇 I got −27 ms 😩 what's yours? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "5jgmlLwm3YDihdjIFOBG",
+   "created_at": "2026-12-16T23:32:44.839Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-17T04:00:00Z",
+   "video": "textbook-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-textbook-drop.mp4",
+   "caption": "pause it right when the textbook hits the floor 📕 comment your closest time 👇 I got +33 ms 😩 what's yours? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "lY5AKfOqmFeJeGNn5aP8",
+   "created_at": "2026-12-16T23:32:50.172Z"
   }
  ],
  "comments": {
@@ -53855,18 +53981,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T09:23:49.431Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T09:23:50.585Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T09:23:51.195Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-14T09:24:17.743Z",
    "command": "plan"
   },
@@ -54652,6 +54766,18 @@
   },
   {
    "at": "2026-12-16T23:18:58.207Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:32:40.633Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:32:43.452Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:32:44.965Z",
    "command": "plan"
   }
  ],
