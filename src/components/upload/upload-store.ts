@@ -81,7 +81,7 @@ export async function startUpload(picked: File, onCreated: (documentId: string) 
   if (invalid) return { error: invalid };
   pending = { phase: "creating", fileName: picked.name };
   emit();
-  // A big photo goes up at the size the reader uses (2400 px, JPEG): seconds less on a phone connection. The original
+  // A big photo goes up at the size the reader needs (about 1600 x 1200 px, JPEG): seconds less on a phone connection. The original
   // when it's small already or anything fails. Checked again: the smaller copy is what's declared and sent.
   // A JPEG keeps its name whether it's made smaller or not (shrunkName), so its document is created while it shrinks
   // (Dec 8-11, tap to document: photos 0.9-11.6 s, PDFs 0.7-2.7 s, the difference mostly the shrink). It's
