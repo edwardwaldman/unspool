@@ -184,7 +184,8 @@
        "lightning-flash",
        "coffee-spill",
        "laptop-slam",
-       "textbook-drop"
+       "textbook-drop",
+       "ruler-twang"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -258,7 +259,8 @@
       "lightning-flash",
       "coffee-spill",
       "laptop-slam",
-      "textbook-drop"
+      "textbook-drop",
+      "ruler-twang"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -994,7 +996,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "7Rs2RmZKR47S1KnLCo1j"
+    },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
    {
@@ -2511,61 +2515,89 @@
    {
     "ad": "marker-cap",
     "platforms": [
-     "instagram"
+     "instagram",
+     "youtube"
     ],
     "why": "owner 2026-12-16 ~1 pm ET: \"No 15 posts for insta and 12 for yt like before\" (2026-12-17)",
     "done": {
-     "instagram": "biqr7HxNSUQRSHqsulcQ"
-    }
+     "instagram": "biqr7HxNSUQRSHqsulcQ",
+     "youtube": "Yuccj85vQb9Sga07lhuI"
+    },
+    "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
    },
    {
     "ad": "dice-roll",
     "platforms": [
-     "instagram"
+     "instagram",
+     "youtube"
     ],
     "why": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
     "done": {
-     "instagram": "mobhzol5OM04iXXFan7v"
-    }
+     "instagram": "mobhzol5OM04iXXFan7v",
+     "youtube": "FbnwXl5fW8XXsUrIXRMb"
+    },
+    "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
    },
    {
     "ad": "lightning-flash",
     "platforms": [
-     "instagram"
+     "instagram",
+     "youtube"
     ],
     "why": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
     "done": {
-     "instagram": "Syoz0m4Tj3CXaNEOB5SL"
-    }
+     "instagram": "Syoz0m4Tj3CXaNEOB5SL",
+     "youtube": "qfMYJFZ8XbMkOlP93WqY"
+    },
+    "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
    },
    {
     "ad": "coffee-spill",
     "platforms": [
-     "instagram"
+     "instagram",
+     "youtube"
     ],
     "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
     "done": {
-     "instagram": "PLxkaekOwy7yH71oTd9u"
-    }
+     "instagram": "PLxkaekOwy7yH71oTd9u",
+     "youtube": "ihPgeQ181mTRUjtDrhSm"
+    },
+    "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
    },
    {
     "ad": "laptop-slam",
     "platforms": [
-     "instagram"
+     "instagram",
+     "youtube"
     ],
     "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
     "done": {
-     "instagram": "5jgmlLwm3YDihdjIFOBG"
-    }
+     "instagram": "5jgmlLwm3YDihdjIFOBG",
+     "youtube": "S06fqna7Ie3xlKde6wxW"
+    },
+    "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
    },
    {
     "ad": "textbook-drop",
     "platforms": [
-     "instagram"
+     "instagram",
+     "youtube"
     ],
     "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
     "done": {
-     "instagram": "lY5AKfOqmFeJeGNn5aP8"
+     "instagram": "lY5AKfOqmFeJeGNn5aP8",
+     "youtube": "Jry6uXTVpXU7nX2K80Qm"
+    },
+    "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
+   },
+   {
+    "ad": "ruler-twang",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)",
+    "done": {
+     "instagram": "WCyb1cywfXIGTQKpMWdN"
     }
    }
   ],
@@ -53341,6 +53373,318 @@
    "status": "scheduled",
    "ayrshare_id": "lY5AKfOqmFeJeGNn5aP8",
    "created_at": "2026-12-16T23:32:50.172Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "20:00",
+   "scheduled_for": "2026-12-17T01:00:00Z",
+   "video": "marker-cap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a9a33fb88bafc7ef7f21efbc85afd7410dfb76d6/brand/social/unspool-ad-marker-cap.mp4",
+   "caption": "pause it right when the cap clicks on 🖊️ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Cap Clicks On! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 ~1 pm ET: \"No 15 posts for insta and 12 for yt like before\" (2026-12-17)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "Yuccj85vQb9Sga07lhuI",
+   "created_at": "2026-12-16T23:49:51.863Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "20:45",
+   "scheduled_for": "2026-12-17T01:45:00Z",
+   "video": "dice-roll",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0f8ad6b4065881f1988fb36e2f64a253c1939e41/brand/social/unspool-ad-dice-roll.mp4",
+   "caption": "pause it right when the die lands on six 🎲 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Die Lands On Six! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:45"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "FbnwXl5fW8XXsUrIXRMb",
+   "created_at": "2026-12-16T23:49:52.701Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-17T02:30:00Z",
+   "video": "lightning-flash",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0f8ad6b4065881f1988fb36e2f64a253c1939e41/brand/social/unspool-ad-lightning-flash.mp4",
+   "caption": "pause it right when the lightning flashes ⚡ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Lightning Flashes! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "qfMYJFZ8XbMkOlP93WqY",
+   "created_at": "2026-12-16T23:49:53.442Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "22:15",
+   "scheduled_for": "2026-12-17T03:15:00Z",
+   "video": "coffee-spill",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-coffee-spill.mp4",
+   "caption": "pause it right when the coffee spills ☕ comment your closest time 👇 I got +41 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Coffee Spills! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:15"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "ihPgeQ181mTRUjtDrhSm",
+   "created_at": "2026-12-16T23:49:54.260Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-17T04:00:00Z",
+   "video": "laptop-slam",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-laptop-slam.mp4",
+   "caption": "pause it right when the laptop slams shut 💻 comment your closest time 👇 I got −27 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Laptop Slams Shut! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "S06fqna7Ie3xlKde6wxW",
+   "created_at": "2026-12-16T23:49:55.169Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "23:45",
+   "scheduled_for": "2026-12-17T04:45:00Z",
+   "video": "textbook-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-textbook-drop.mp4",
+   "caption": "pause it right when the textbook hits the floor 📕 comment your closest time 👇 I got +33 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Textbook Hits The Floor! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:45"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "Jry6uXTVpXU7nX2K80Qm",
+   "created_at": "2026-12-16T23:49:56.041Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "instagram",
+   "slot": "23:30",
+   "scheduled_for": "2026-12-17T04:30:00Z",
+   "video": "ruler-twang",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6faf89d15969ee00ebf24280a525161b7663b46e/brand/social/unspool-ad-ruler-twang.mp4",
+   "caption": "pause it right when the ruler twangs 📏 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "WCyb1cywfXIGTQKpMWdN",
+   "created_at": "2026-12-16T23:49:57.492Z"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "00:00",
+   "scheduled_for": "2026-12-17T05:00:00Z",
+   "video": "rage-chess-cheat-part-3",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d230e732546678dd005e143fa0ac795d3bd38b51/brand/social/unspool-ad-rage-chess-cheat-part-3.mp4",
+   "caption": "part 3: you sent the stream... your OWN coach deleted it and said you choked 😤 you got banned, Viktor got your seat, and when you proved it, he STILL kept his title. A: get his cousin's phone records · B: beat him at nationals, live on stage. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #chess #competition #school #storytime",
+   "title": null,
+   "tags": [
+    "chess",
+    "competition",
+    "school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "00:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "story-series",
+   "series": "rage-chess-cheat",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "7Rs2RmZKR47S1KnLCo1j",
+   "created_at": "2026-12-16T23:49:59.458Z"
   }
  ],
  "comments": {
@@ -54140,38 +54484,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T09:24:20.819Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T09:24:22.054Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T09:24:23.595Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T09:25:19.271Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-14T09:25:26.717Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T09:27:07.908Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T09:37:40.149Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T09:37:40.870Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-14T09:38:01.006Z",
    "command": "plan"
   },
@@ -54938,6 +55250,38 @@
   {
    "at": "2026-12-16T23:37:27.394Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-16T23:49:50.926Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:49:51.983Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:49:52.823Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:49:53.569Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:49:54.377Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:49:55.294Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:49:56.155Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:49:57.619Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
