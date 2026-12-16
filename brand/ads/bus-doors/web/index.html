@@ -8,18 +8,20 @@ canvas { position: absolute; left: 0; top: 0; }
 <body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
 <script src="tl.js"></script>
 <script type="module">
-// "Door Close" (door-close): a timing challenge ("pause it right when the door slams, can you stop at 0 ms?"), our own words,
-// look and models, in the splat-drop / popcorn-pop / ruler-twang pipeline. Eight rounds ("SLAM 1/8" ... "SLAM 8/8"), 36 frames
-// each: in an empty classroom after class our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) sits at her desk
-// while a draft swings the classroom door behind her shut, faster and faster, until it slams: the room shakes, the door bounces
-// in its frame and she jumps, hands up. Her physics notes are on the desk and the whiteboard (momentum: all correct). The bottom
-// panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the slam on every frame. Each round's slam
-// falls between two frames (so no frame reads 0 ms) except round 6, whose slam is exactly ONE frame (WIN, on the word
-// "Unspool"): "0 ms ✓ PERFECT", the door exactly shut, and a phone held up in front shows her notes as an Unspool reel + quiz. The
-// product band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard
-// into each other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn here: no outside art.
+// "Bus Doors" (bus-doors): a timing challenge ("pause it right when the bus doors open, can you stop at 0 ms?"), our own words,
+// look and models, in the splat-drop / popcorn-pop / ruler-twang / door-close pipeline. Eight rounds ("DOORS 1/8" ... "DOORS 8/8"),
+// 36 frames each: on a sidewalk outside school in the morning, our student (Imani, teal sweatshirt, glasses, hair in a bun,
+// invented) waits at the bus stop with her notes open on the bench. A yellow school bus rolls in, brakes, blinks its amber
+// lights, and on frame 24 of the round its two front doors swing open with a PSSHH of air: the red lights flash and she jumps,
+// hands up. Her physics notes on the bench (pressure, compressed air: all correct). The bottom panel (verdict, signed ms
+// readout, Early -> 0 ms -> Late bar) follows the time to the doors opening on every frame. Each round's opening falls between
+// two frames (so no frame reads 0 ms) except round 6, whose opening is exactly ONE frame (WIN, on the word "Unspool"):
+// "0 ms ✓ PERFECT", the doors just parting, and a phone held up in front shows her notes as an Unspool reel + quiz. The product
+// band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard into
+// each other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn here: no outside art.
 import * as THREE from "./three/three.module.js";
-const TITLE = "Pause When The Door Slams!", LABEL = "SLAM";
+const TITLE = "Pause When The Bus Doors Open!", LABEL = "DOORS";
+const LATE = ["PSSHH! 🚌", "she wasn't ready 😭", "you blinked", "bus: 1, Imani: 0", "the driver did not wait", "unspool has a copy tho", "missed it. again.", "too late, they're open 💀"];
 const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of bending to the twang
 const WIN_ROUND = 5;                                   // "TWANG 6/8"
 const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
@@ -28,7 +30,6 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 await document.fonts.load("40px Arc");
 // each round's twang, in (fractional) frames after the round starts: off the frame grid except the win round
 const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
-const LATE = ["SLAM! 🚪", "the whole hall heard that 😭", "you blinked", "door: 1, Imani: 0", "who opened the window", "unspool has a copy tho", "slammed. again.", "too late, it's shut 💀"];
 const EARLY = ["too early", "early", "hold it…", "almost…"];
 const PLAN = [];
 for (let f = 0; f < NF; f++) {
@@ -136,68 +137,94 @@ function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair =
 const FACEALIAS = {};
 const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
 
-// ---------------- the scene: a classroom after class, our student at her desk, the door behind her swinging shut ----------------
-const sc = new THREE.Scene(); sc.background = new THREE.Color("#1a1724");
-sc.add(new THREE.HemisphereLight("#e8dcff", "#2a2430", 1.05));
-const spot = new THREE.SpotLight("#fff0dc", 190, 30, 0.62, 0.5, 1.5); spot.position.set(1.0, 9.0, 6.5); spot.target.position.set(0.5, 1.6, 0.4); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
-const fill = new THREE.DirectionalLight("#a8b4ff", 0.5); fill.position.set(-5, 4, 3); sc.add(fill);
-const planks = canvasTex(1024, 1024, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#8a6240" : "#7a5536"; g.fillRect(0, i * 128, 1024, 128); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, i * 128, 1024, 4); g.fillRect(((i * 397) % 900) + 60, i * 128, 4, 128); } });
-planks.wrapS = planks.wrapT = THREE.RepeatWrapping; planks.repeat.set(4, 4);
-box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.6 }), 0, -0.1, 0, sc);
-box(30, 14, 0.3, M("#4a6a62"), 0, 7, -2.6, sc);
-// the whiteboard on the wall: her physics notes (all correct)
-const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(1.25, 3.45, -2.43);
-{ const b = canvasTex(1100, 520, (g) => { g.fillStyle = "#f6f7f4"; g.fillRect(0, 0, 1100, 520); g.fillStyle = "#1f2a5a"; g.font = "62px Arc"; g.fillText("Physics · momentum", 50, 95);
-    g.font = "46px Arc"; g.fillText("p = m × v  (mass × velocity)", 50, 185); g.fillText("the faster it moves, the more p", 50, 255); g.fillStyle = "#2a8a5a"; g.fillText("quiz Friday!", 50, 340);
-    g.fillStyle = "#c03030"; g.font = "40px Arc"; g.fillText("(close the door GENTLY please)", 50, 450); });
-  box(3.95, 1.95, 0.06, M("#9aa0a8", { roughness: 0.4, metalness: 0.4 }), 0, 0, -0.02, BOARD);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.75, 1.77), new THREE.MeshStandardMaterial({ map: b, roughness: 0.5 })); m.position.z = 0.015; BOARD.add(m);
-  box(1.6, 0.06, 0.14, M("#9aa0a8"), 0, -0.98, 0.06, BOARD); }
-// the classroom door, on the back wall to the right, hinged on its right edge; a dark hallway behind it
-const HX = 3.75, DWD = 1.15, DHT = 2.5, WZ = -2.44;
-{ const hall = new THREE.Mesh(new THREE.PlaneGeometry(DWD, DHT), M("#141218", { roughness: 1 })); hall.position.set(HX - DWD / 2, DHT / 2, WZ - 0.005); sc.add(hall);
-  const fr = M("#e8e2d4", { roughness: 0.6 }); box(0.12, DHT + 0.12, 0.08, fr, HX - DWD - 0.06, DHT / 2, WZ, sc); box(0.12, DHT + 0.12, 0.08, fr, HX + 0.06, DHT / 2, WZ, sc); box(DWD + 0.36, 0.12, 0.08, fr, HX - DWD / 2, DHT + 0.06, WZ, sc); }
-const DOOR = new THREE.Group(); DOOR.position.set(HX, 0, WZ + 0.04); sc.add(DOOR);
-{ const wood = M("#a8743e", { roughness: 0.6 }); box(DWD - 0.02, DHT - 0.02, 0.06, wood, -DWD / 2, DHT / 2, 0, DOOR);
-  for (const s of [-1, 1]) box(DWD - 0.3, 0.6, 0.02, M("#946232", { roughness: 0.6 }), -DWD / 2, DHT / 2 - 0.55, s * 0.035, DOOR);
-  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.6), new THREE.MeshStandardMaterial({ color: "#a8d0e8", roughness: 0.1, metalness: 0.3, side: THREE.DoubleSide })); w.position.set(-DWD / 2, DHT / 2 + 0.55, s * 0.032); DOOR.add(w); }
-  for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), M("#c8ccd4", { metalness: 0.8, roughness: 0.25 })); h.position.set(-DWD + 0.12, 1.05, s * 0.07); DOOR.add(h); }
-  const sign = canvasTex(256, 128, (g) => { g.fillStyle = "#2a3a6a"; g.fillRect(0, 0, 256, 128); g.fillStyle = "#fff"; g.font = "64px Arc"; g.textAlign = "center"; g.fillText("214", 128, 88); });
-  const sg = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.15), new THREE.MeshStandardMaterial({ map: sign })); sg.position.set(-DWD / 2, DHT / 2 + 0.05, 0.035); DOOR.add(sg); }
-const OPEN = 1.35;   // how far the door stands open (radians, swung into the room)
-// a shelf of books
-box(1.9, 0.08, 0.4, M("#c89a64"), -2.4, 3.0, -2.25, sc);
-["#d8483a", "#3a7ad8", "#e8b030", "#4ab07a", "#8a5ac8", "#e87a3a"].forEach((c, i) => box(0.18, 0.5 + (i % 3) * 0.08, 0.32, M(c), -3.1 + i * 0.22, 3.04 + (0.5 + (i % 3) * 0.08) / 2, -2.25, sc));
-// the desk and a chair
-const TY = 1.15, DX = -0.1, DW = 3.4;
-box(DW, 0.1, 1.5, M("#c89a64", { roughness: 0.55 }), DX, TY - 0.05, 0.85, sc);
-for (const sx of [DX - DW / 2 + 0.05, DX + DW / 2 - 0.05]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#a07a4a"), sx, (TY - 0.1) / 2, sz, sc);
-const KX = 1.05;   // where she sits
-box(1.0, 0.1, 0.9, M("#3a3a44"), KX, 0.55, -0.35, sc); box(1.0, 1.3, 0.1, M("#3a3a44"), KX, 1.2, -0.9, sc);
-// a mug of pens
-{ const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.3, 20), M("#e8e4da", { roughness: 0.4 })); mug.position.set(0.25, TY + 0.15, 0.3); mug.castShadow = true; sc.add(mug);
-  ["#d8302a", "#2a5ad8", "#1d1d22"].forEach((c, i) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4, 6), M(c)); p.position.set(0.21 + i * 0.04, TY + 0.38, 0.3); p.rotation.z = (i - 1) * 0.15; sc.add(p); }); }
-// our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, sitting at the desk facing us
+// ---------------- the scene: a sidewalk outside school, a bus stop, a yellow school bus pulling in ----------------
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#a9d4f2");
+sc.add(new THREE.HemisphereLight("#eaf4ff", "#5a6050", 1.25));
+const sun = new THREE.DirectionalLight("#fff2d8", 2.4); sun.position.set(4, 10, 7); sun.target.position.set(0, 0, 0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 }); sc.add(sun, sun.target);
+const fill = new THREE.DirectionalLight("#b8c4ff", 0.45); fill.position.set(-5, 4, 3); sc.add(fill);
+// the road, a curb, the sidewalk (concrete slabs), a strip of grass and the school behind
+const slabs = canvasTex(1024, 1024, (g) => { g.fillStyle = "#c9c6bd"; g.fillRect(0, 0, 1024, 1024); g.fillStyle = "rgba(0,0,0,.18)"; for (let i = 0; i < 4; i++) { g.fillRect(i * 256, 0, 5, 1024); g.fillRect(0, i * 256, 1024, 5); }
+  for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(0,0,0,${0.03 + (i % 5) * 0.01})`; g.fillRect((i * 337) % 1024, (i * 211) % 1024, 3, 3); } });
+slabs.wrapS = slabs.wrapT = THREE.RepeatWrapping; slabs.repeat.set(6, 1.2);
+box(40, 0.3, 5, new THREE.MeshStandardMaterial({ map: slabs, roughness: 0.9 }), 0, -0.15, 2.6, sc);                 // sidewalk, top at y = 0
+box(40, 0.3, 0.2, M("#d8d4ca", { roughness: 0.8 }), 0, -0.15, 0.05, sc);                                                // curb
+box(40, 0.2, 5.2, M("#3a3c42", { roughness: 0.95 }), 0, -0.3, -2.55, sc);                                               // road, top at y = -0.2
+for (let i = -6; i < 6; i++) box(1.4, 0.01, 0.12, M("#e8c838"), i * 3, -0.195, -4.3, sc);                              // centre line
+box(40, 0.2, 3, M("#5f9a48", { roughness: 1 }), 0, -0.25, -6.6, sc);                                                    // grass
+{ const brick = canvasTex(1024, 512, (g) => { g.fillStyle = "#a8543e"; g.fillRect(0, 0, 1024, 512); g.fillStyle = "rgba(255,255,255,.12)"; for (let y = 0; y < 512; y += 24) { g.fillRect(0, y, 1024, 2); for (let x = (y / 24) % 2 ? 0 : 30; x < 1024; x += 60) g.fillRect(x, y, 2, 24); } });
+  brick.wrapS = brick.wrapT = THREE.RepeatWrapping; brick.repeat.set(4, 1);
+  box(40, 7, 1, new THREE.MeshStandardMaterial({ map: brick, roughness: 0.9 }), 0, 3.3, -8.6, sc);
+  for (let i = -6; i <= 6; i++) for (const y of [2.2, 4.6]) { box(1.3, 1.2, 0.05, M("#cfe4f2", { roughness: 0.15, metalness: 0.3 }), i * 2.4, y, -8.08, sc); box(1.45, 0.1, 0.1, M("#efe9dc"), i * 2.4, y - 0.65, -8.05, sc); } }
+// a little tree on the grass
+for (const [x, z] of [[-4.6, -6.2], [5.6, -6.6]]) { box(0.3, 2.2, 0.3, M("#6a4a2e"), x, 0.9, z, sc);
+  for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.9 - i * 0.08, 14, 10), M(i % 2 ? "#4f8a3a" : "#5c9c44")); s.position.set(x + Math.cos(i * 1.3) * 0.5, 2.5 + (i % 3) * 0.35, z + Math.sin(i * 1.3) * 0.4); s.castShadow = true; sc.add(s); } }
+// the bus stop sign
+{ box(0.08, 3.0, 0.08, M("#8a9098", { metalness: 0.6, roughness: 0.4 }), -2.9, 1.5, 0.55, sc);
+  const st = canvasTex(256, 320, (g) => { g.fillStyle = "#1f6a3a"; g.fillRect(0, 0, 256, 320); g.strokeStyle = "#fff"; g.lineWidth = 8; g.strokeRect(10, 10, 236, 300); g.fillStyle = "#fff"; g.textAlign = "center";
+    g.font = "62px Arc"; g.fillText("BUS", 128, 100); g.fillText("STOP", 128, 170); g.font = "34px Arc"; g.fillText("school bus", 128, 232); g.fillText("7:40 AM", 128, 278); });
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.78), new THREE.MeshStandardMaterial({ map: st, roughness: 0.5 })); s.position.set(-2.9, 2.62, 0.6); sc.add(s); }
+// the school bus (ours: plain yellow, no name, no logo), facing +x, its door side toward us
+const BUS = new THREE.Group(); sc.add(BUS); const BZ = -1.2;   // centre line of the bus
+const YEL = M("#f2b51c", { roughness: 0.45 }), BLK = M("#1c1c20", { roughness: 0.5 }), GLASS = new THREE.MeshStandardMaterial({ color: "#2a3e58", roughness: 0.12, metalness: 0.5 });
+box(7.0, 2.3, 2.1, YEL, -1.6, 1.55, BZ, BUS);                       // body, x from -5.1 to 1.9
+box(1.25, 1.1, 1.95, YEL, 2.5, 0.95, BZ, BUS);                      // hood
+box(0.08, 0.3, 1.7, M("#d8dadf", { metalness: 0.7, roughness: 0.3 }), 3.15, 0.55, BZ, BUS);   // bumper
+box(0.04, 0.9, 1.9, GLASS, 1.92, 2.15, BZ, BUS);                    // windshield
+for (const y of [1.15, 1.6]) box(7.0, 0.07, 0.02, BLK, -1.6, y, BZ + 1.06, BUS);   // black rub rails
+for (let i = 0; i < 6; i++) box(0.82, 0.6, 0.02, GLASS, -4.55 + i * 0.95, 2.25, BZ + 1.06, BUS);   // side windows
+box(7.02, 0.08, 2.12, BLK, -1.6, 2.72, BZ, BUS);                    // window line
+const LIGHTS = [];   // warning lights on the front corner: amber while it stops, red once the doors open
+for (const [c, x] of [["#ffb020", 1.55], ["#ff2a1a", 1.25]]) { const m = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0, roughness: 0.3 }); const l = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), m); l.position.set(x, 2.86, BZ + 0.95); BUS.add(l); LIGHTS.push(m); }
+{ const sign = canvasTex(512, 96, (g) => { g.fillStyle = "#f2b51c"; g.fillRect(0, 0, 512, 96); g.fillStyle = "#111"; g.font = "70px Arc"; g.textAlign = "center"; g.fillText("SCHOOL BUS", 256, 76); });
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.42), new THREE.MeshStandardMaterial({ map: sign, roughness: 0.5 })); s.position.set(-0.15, 2.98, BZ + 1.07); BUS.add(s);
+  const num = canvasTex(128, 96, (g) => { g.fillStyle = "#f2b51c"; g.fillRect(0, 0, 128, 96); g.fillStyle = "#111"; g.font = "72px Arc"; g.textAlign = "center"; g.fillText("12", 64, 76); });
+  const n = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.3), new THREE.MeshStandardMaterial({ map: num })); n.position.set(-4.7, 1.38, BZ + 1.07); BUS.add(n); }
+const WHEELS = [];
+for (const x of [2.35, -3.6]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.36, 24), BLK); w.rotation.x = Math.PI / 2; w.position.set(x, 0.3, BZ + 0.92); w.castShadow = true; BUS.add(w);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.38, 6), M("#b8bcc4", { metalness: 0.7, roughness: 0.3 })); hub.rotation.x = Math.PI / 2; hub.position.copy(w.position); BUS.add(hub); WHEELS.push(hub); }
+// the doorway (dark inside, two steps) and the two glass door leaves, hinged on their outer edges, swinging out toward us
+const DX0 = 0.55, DX1 = 1.65, DY0 = 0.25, DY1 = 2.6, DZ = BZ + 1.06, LW = (DX1 - DX0) / 2;
+box(DX1 - DX0, DY1 - DY0, 0.02, M("#cfc6b0", { roughness: 0.9, emissive: "#6a6250", emissiveIntensity: 0.5 }), (DX0 + DX1) / 2, (DY0 + DY1) / 2, DZ + 0.005, BUS);
+for (const [y, z] of [[0.42, 0.18], [0.82, 0.06]]) box(DX1 - DX0 - 0.08, 0.06, 0.3, M("#2a2a30"), (DX0 + DX1) / 2, y, DZ - 0.12 + z, BUS);
+box(DX1 - DX0, 0.08, 0.02, M("#e8c838"), (DX0 + DX1) / 2, 0.47, DZ + 0.07, BUS);   // yellow step edge
+box(0.05, 0.9, 0.05, M("#c8ccd4", { metalness: 0.8 }), DX1 - 0.12, 1.5, DZ + 0.03, BUS);   // the handrail inside
+const LEAVES = [];
+for (const s of [-1, 1]) { const hinge = new THREE.Group(); hinge.position.set(s < 0 ? DX0 : DX1, 0, DZ + 0.04); BUS.add(hinge);
+  const cx = -s * LW / 2; box(LW, DY1 - DY0, 0.05, BLK, cx, (DY0 + DY1) / 2, 0, hinge);
+  for (const [y, h] of [[1.75, 1.3], [0.7, 0.6]]) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.1, h), new THREE.MeshStandardMaterial({ color: "#3e5a74", roughness: 0.08, metalness: 0.4 })); gl.position.set(cx, y, 0.03); hinge.add(gl); }
+  LEAVES.push({ hinge, s }); }
+box(0.06, DY1 - DY0 + 0.1, 0.1, BLK, DX0 - 0.03, (DY0 + DY1) / 2, DZ + 0.02, BUS); box(0.06, DY1 - DY0 + 0.1, 0.1, BLK, DX1 + 0.03, (DY0 + DY1) / 2, DZ + 0.02, BUS);
+BUS.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+const DOORC = new THREE.Vector3((DX0 + DX1) / 2, 1.5, DZ);   // the doors' centre, in the bus's frame (it stops at x = 0)
+// the bench, her notes open on it
+const TY = 0.95;
+box(2.9, 0.1, 0.8, M("#a8743e", { roughness: 0.6 }), -1.45, TY - 0.05, 1.7, sc);
+for (const sx of [-2.7, -0.2]) box(0.12, TY - 0.1, 0.6, M("#4a4e56", { metalness: 0.5, roughness: 0.4 }), sx, (TY - 0.1) / 2, 1.7, sc);
+// her backpack on the bench
+{ const bp = box(0.62, 0.7, 0.34, M("#d8483a", { roughness: 0.7 }), -2.35, TY + 0.35, 1.55, sc); bp.rotation.y = -0.3; box(0.5, 0.3, 0.06, M("#b83a2e"), 0, -0.12, 0.2, bp); }
+// our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, waiting at the stop
+const KX = -1.65;
 const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
-sit(KID, true); KID.g.position.set(KX, KID.g.position.y + 0.08, -0.1);
-// her notebook on the desk: why a door slams (all correct)
+KID.g.position.set(KX, 0, 0.85);
+// her notebook on the bench: why bus doors go PSSHH (all correct)
 const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
   g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
   g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
-  g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Why a door slams", 50, 100);
-  g.font = "38px Arc"; ["a draft pushes on the door", "it speeds up as it swings", "→ it gains momentum", "momentum p = mass × velocity", "the frame stops it all at once"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
-  g.fillStyle = "#c03030"; g.fillText("= a big force, fast: SLAM", 50, 560);
-  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("impulse", 760, 100); g.font = "36px Arc"; ["force × time = change", "   in momentum", "stop it slower (smaller", "   force, longer time) → softer"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
-  g.fillStyle = "#c03030"; g.fillText("sound in air:", 760, 500); g.fillText("about 343 m/s", 760, 560); });
-const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.75, TY + 0.06, 1.0); NB.rotation.set(0.3, 0.1, 0);
+  g.fillStyle = "#1f2a5a"; g.font = "54px Arc"; g.fillText("Why bus doors go PSSHH", 50, 100);
+  g.font = "38px Arc"; ["many bus doors run on air", "the driver flips a switch", "→ compressed air pushes", "   a piston", "→ the piston swings the doors"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText("air let out fast: PSSHH!", 50, 560);
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("pressure", 760, 100); g.font = "36px Arc"; ["pressure = force ÷ area", "squeeze a gas into less", "   space → more pressure", "Boyle: P × V stays the same", "   (same temperature)"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText("air at sea level:", 760, 560); g.fillText("about 101 kPa", 760, 620); });
+const NB = new THREE.Group(); sc.add(NB); NB.position.set(-1.05, TY + 0.02, 1.8); NB.rotation.set(0.5, 0.12, 0);
 box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
 const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
 pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
-const REEL = { title: "Why a door slams", lines: ["a draft pushes it: it speeds up", "→ momentum p = mass × velocity"], hl: "stopped all at once = a big force: SLAM", q: "Momentum equals…", opts: ["mass + speed", "mass × velocity", "force ÷ time"], right: 1,
-  illus: (g) => { g.fillStyle = "#a8743e"; g.save(); g.translate(150, 112); g.transform(1, 0.18, 0, 1, 0, 0); g.fillRect(-60, 0, 60, 90); g.restore(); g.fillStyle = "#e8e2d4"; g.fillRect(150, 108, 8, 108);
-    g.strokeStyle = "#cfe8f2"; g.lineWidth = 3; g.beginPath(); g.arc(150, 200, 84, Math.PI * 1.05, Math.PI * 1.35); g.stroke();
-    g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("p = m × v", 196, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ SLAM", 196, 176); } };
+const REEL = { title: "Why bus doors go PSSHH", lines: ["compressed air pushes a piston", "→ the piston swings the doors open"], hl: "air let out fast = PSSHH", q: "Pressure equals…", opts: ["force × area", "force ÷ area", "mass × speed"], right: 1,
+  illus: (g) => { g.fillStyle = "#f2b51c"; g.fillRect(40, 110, 130, 96); g.fillStyle = "#16161c"; g.fillRect(70, 120, 70, 86); g.fillStyle = "#9cc8e0";
+    g.save(); g.translate(70, 120); g.transform(0.55, 0.12, 0, 1, 0, 0); g.fillRect(-60, 4, 56, 78); g.restore(); g.save(); g.translate(140, 120); g.transform(0.55, 0.12, 0, 1, 0, 0); g.fillRect(4, 4, 56, 78); g.restore();
+    g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("P = F ÷ A", 196, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ PSSHH", 196, 176); } };
 // the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
 const PH_W = 0.86, PH_H = PH_W * 740 / 360;
 const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
@@ -217,46 +244,58 @@ const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyl
     g.fillStyle = right ? "#08110e" : "#f4f4ea"; fit(g, right ? o + " ✓" : o, 40, y + 34, 280, 24); });
   g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
 const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.034; PHONE.add(scr);
-const winGlow = new THREE.PointLight("#b6f24a", 0, 5, 1.4); winGlow.position.set(1.2, 2.6, 2.0); sc.add(winGlow);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 5, 1.4); winGlow.position.set(KX + 0.2, 2.6, 2.4); sc.add(winGlow);
 const VP = { y: 236, h: 754 };
-const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(0.7, 2.85, 6.0); cam.lookAt(1.25, 1.75, 0.5);
-cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
+const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); const CAMT = new THREE.Vector3(0.1, 1.5, -0.3);
+cam.position.set(0.2, 2.9, 8.9); cam.lookAt(CAMT);
+cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.7, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
 const CAM0 = cam.position.clone();
+// the bus's timing in each round: it rolls in (slowing down) until STOPF frames before the doors open, waits with its amber
+// lights blinking, then the doors swing open on the moment
+const STOPF = 8, ROLL = 13;   // ROLL: how far left it starts (units)
+window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL) / FPS, stop: (r * RL + FALL + o - STOPF) / FPS, win: r === WIN_ROUND }));
 
 const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector3();
 const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
   KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
   return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
 function stage(P) {
-  const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
+  const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, stopA = P.imp - STOPF;
   PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
-  const u = clamp((P.a - start) / FT), e = P.a <= start ? 0 : u ** 1.7;
-  // the door: standing open, then swinging shut faster and faster; on the slam it bounces a little in its frame
-  DOOR.rotation.y = late ? 0.06 * Math.exp(-age / 2.5) * Math.abs(Math.sin(age * 1.3)) : win ? 0 : OPEN * (1 - e);
-  // the room shakes on the slam (the camera jolts, the whiteboard rattles)
-  const sh = late ? Math.exp(-age / 2) : 0;
-  cam.position.set(CAM0.x + 0.05 * sh * Math.sin(age * 2.9), CAM0.y + 0.04 * sh * Math.cos(age * 3.7), CAM0.z); cam.lookAt(1.25, 1.75, 0.5);
-  BOARD.rotation.z = 0.02 * sh * Math.sin(age * 2.3);
-  // she sits at her desk, watching the door swing over her shoulder; on the slam she jumps, hands up
-  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.06; KID.g.position.y = -0.42 + 0.08 + (late ? 0.12 * Math.exp(-age / 2) : 0); KID.g.updateMatrixWorld(true);
-  let pose = { la: reach(KID.arms[0], TGT.set(KX - 0.55, TY + 0.12, 0.55)), ra: reach(KID.arms[1], TGT.set(KX + 0.55, TY + 0.12, 0.55)), headTurn: P.a <= start ? 0 : 0.55 * clamp(u * 2) };
-  if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: -0.2 * (1 - b) }; }
-  if (win) pose.headTurn = 0;
-  KID.pose(pose); KID.head.rotation.x = late ? -0.15 : 0.15;
-  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= start ? "happy" : u > 0.55 ? "worried" : "look6");
+  // the bus rolls in, slowing to a stop (a little dip of the nose as it brakes), then waits
+  const u = clamp(P.a / stopA), off = late || win ? 0 : -ROLL * (1 - u) ** 2;
+  BUS.position.x = off; const brake = P.a > stopA && !late && !win ? Math.exp(-(P.a - stopA) / 2) * Math.sin((P.a - stopA) * 1.2) : 0;
+  BUS.rotation.z = -0.012 * brake; WHEELS.forEach((w) => (w.rotation.y = off / 0.5));
+  // the doors: shut while it comes in; on the moment they swing open (fast, then easing to wide open)
+  const th = late ? 1.3 * (1 - Math.exp(-age / 1.6)) : win ? 0.1 : 0;
+  for (const { hinge, s } of LEAVES) hinge.rotation.y = s < 0 ? -th : th;
+  // the warning lights: amber blinking while it stops and waits, red blinking once the doors are open
+  const waiting = !late && !win && P.a > stopA - 4, blink = Math.floor(P.f / 3) % 2 === 0;
+  LIGHTS[0].emissiveIntensity = waiting && blink ? 2.2 : 0; LIGHTS[1].emissiveIntensity = (late && blink) || win ? 2.2 : 0;
+  // a small jolt of the view when the doors bang open
+  const sh = late ? Math.exp(-age / 1.5) : 0;
+  cam.position.set(CAM0.x + 0.03 * sh * Math.sin(age * 2.9), CAM0.y + 0.025 * sh * Math.cos(age * 3.7), CAM0.z); cam.lookAt(CAMT);
+  // she waits by the bench, watching the bus come in; when the doors open she jumps, hands up
+  KID.g.position.y = late ? 0.18 * Math.exp(-age / 2) * Math.abs(Math.sin(age * 0.8 + 0.6)) : 0; KID.g.rotation.x = 0; KID.g.updateMatrixWorld(true);
+  const look = clamp(-0.6 + 1.2 * u);   // her head follows the bus from the left to the door
+  let pose = { la: [-0.15, 0.12], ra: [-0.15, -0.12], headTurn: P.a <= 2 ? 0 : 0.6 * (2 * look - 1) * clamp((P.a - 2) / 4) + (P.a > stopA ? 0.5 * clamp((P.a - stopA) / 3) * (1 - (2 * look - 1)) : 0) };
+  pose.headTurn = clamp(pose.headTurn, -0.6, 0.6);
+  if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: 0.45 * (1 - b) }; }
+  if (win) pose = { la: [-0.15, 0.12], ra: [-2.6, 0.3], headTurn: 0 };
+  KID.pose(pose); KID.head.rotation.x = late ? -0.15 : 0.05;
+  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= 3 ? "happy" : P.a > stopA ? "worried" : "look6");
 }
 const V = new THREE.Vector3();
 const toScreen = (p) => { V.copy(p).project(cam); return { x: (V.x + 1) / 2 * 720, y: VP.y + (1 - V.y) / 2 * VP.h }; };
-const DOORW = new THREE.Vector3(HX - DWD * 0.5, DHT * 0.62, WZ);
-function overlay(g, P) {   // a comic "SLAM!" burst on the door, impact lines and a puff of dust, on the first late frames
+function overlay(g, P) {   // a comic "PSSHH!" burst at the doors, puffs of air and motion lines, on the first late frames
   if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 6) return;
-  const { x, y } = toScreen(DOORW), k = clamp(age / 6), R = 58 + 52 * k;
-  g.save(); g.strokeStyle = "#ffe14a"; g.lineWidth = 5; g.lineCap = "round"; g.globalAlpha = 1 - 0.6 * k;
-  for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i - 3.5) * 0.42, r0 = 70 + 20 * k, r1 = r0 + 34; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0 * 1.4); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1 * 1.4); g.stroke(); }
-  g.fillStyle = "rgba(220,210,190,.5)"; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(x - 50 + i * 20, y + 150 + 8 * Math.sin(i), 10 + 14 * k, 0, 7); g.fill(); }
-  g.globalAlpha = 1; g.translate(Math.min(x, 720 - R * 1.3 - 16), y - 40); g.rotate(-0.06); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
+  BUS.updateMatrixWorld(true); const { x, y } = toScreen(V.copy(DOORC).applyMatrix4(BUS.matrixWorld)), k = clamp(age / 6), R = 62 + 50 * k;
+  g.save(); g.strokeStyle = "#ffffff"; g.lineWidth = 5; g.lineCap = "round"; g.globalAlpha = 1 - 0.6 * k;
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const yy = y - 90 + i * 60, x0 = x + s * (70 + 30 * k); g.beginPath(); g.moveTo(x0, yy); g.lineTo(x0 + s * 40, yy - 8); g.stroke(); }
+  g.fillStyle = "rgba(240,244,250,.6)"; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(x - 70 + i * 24, y + 150 - 6 * Math.sin(i * 1.7) - 30 * k, 12 + 16 * k, 0, 7); g.fill(); }
+  g.globalAlpha = 1; g.translate(Math.max(R * 1.3 + 16, Math.min(x, 720 - R * 1.3 - 16)), y - 150); g.rotate(-0.06); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
   for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = "#e0342a"; g.font = `${Math.round(30 + 10 * k)}px Arc`; g.textAlign = "center"; g.fillText("SLAM!", 0, 11); g.restore(); }
+  g.fillStyle = "#e0342a"; g.font = `${Math.round(28 + 8 * k)}px Arc`; g.textAlign = "center"; g.fillText("PSSHH!", 0, 11); g.restore(); }
 
 // ---------------- the 2D layer ----------------
 const ui = document.getElementById("ui").getContext("2d");

@@ -1,0 +1,43 @@
+{
+ "id": "bus-doors",
+ "file": "brand/social/unspool-ad-bus-doors.mp4",
+ "family": "bus-doors",
+ "title": "Pause When The Bus Doors Open! Can You Actually Stop at 0 ms?",
+ "duration_s": 9.6,
+ "size": "720x1280",
+ "caption_short_form": "pause it right when the bus doors open 🚌 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+ "caption_instagram": "pause it right when the bus doors open 🚌 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+ "eligible": true,
+ "format": "trend-explainer",
+ "format_why": "a 0 ms timing challenge (\"Pause When The Bus Doors Open! Can you actually stop at 0 ms?\") in the splat-drop / popcorn-pop / door-close layout: 8 rounds (DOORS 1/8 … 8/8) of our student Imani waiting at a bus stop outside school while a yellow school bus rolls in, brakes, blinks its lights and swings its two front doors open with a PSSHH of air, next to her physics notes on the bench (bus doors run on compressed air; pressure = force ÷ area), a bottom panel with the verdict, a signed ms readout and an Early → 0 ms → Late bar on every frame, and a product band (\"snap your notes or upload a PDF → reels + quizzes · unspool.cc\") on every frame; on exactly one frame (204 of 288, 6.8 s, on \"Unspool\") it reads 0 ms ✓ PERFECT, the doors just parting, Imani grinning, and a phone held up in front shows the same notes as an Unspool reel + quiz (pressure equals force ÷ area); near misses −33 / +33 ms 😩; a seamless 9.6 s loop (brand/ads/bus-doors/README.md)",
+ "format_source_note": "a common 0 ms pause challenge, in the same pipeline and layout as splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+ "series": null,
+ "voice": "narrated",
+ "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4, stability 0.5 / similarity 0.8 / style 0.3, as popcorn-pop / door-close): the silence between the two sentences trimmed (0.23 s cut at 2.10–2.33 s of the take) and the comma pause after \"PDF\" trimmed from 0.39 s to 0.25 s (0.14 s cut at 5.78–5.92 s), both checked silent below −40 dBFS, a 1.291 s lead-in, sped up 1.08x with rubberband (pitch and formants kept); no word moved, no take regenerated; longest pause in the speech 0.30 s",
+ "voice_engine": "elevenlabs",
+ "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/bus-doors",
+ "says_snap_line": true,
+ "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right when the bus doors open, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\". The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
+ "topic_tags": [
+  "studytok",
+  "learnontiktok",
+  "highschool",
+  "challenge"
+ ],
+ "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+ "elevenlabs_characters": 141,
+ "elevenlabs_characters_why": "one take of the 141-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
+ "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per round), kick + snap, plucked C → A minor → F → G bass and pads, the bus's engine rumbling in and slowing, a brake squeal and the warning lights ticking, a PSSHH of air and a clack as the doors open on each late round and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
+ "ai_generated": true,
+ "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+ "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+ "topic_tags_by_platform": {
+  "instagram": [
+   "pausegame",
+   "pausechallenge",
+   "reelschallenge",
+   "relatable"
+  ]
+ },
+ "transcript_final": "Pause it right when the bus doors open, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes."
+}
