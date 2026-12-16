@@ -1,8 +1,9 @@
 # Original music + sound for paper-tear, all made here (no outside audio, no song, nothing modelled on any track).
 # The 9.6 s loop = 16 beats at 100 bpm = 8 rounds of 2 beats, so it repeats seamlessly with the video: every sound is added
 # circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked C major -> A minor -> F -> G bass and pads,
-# a wooden creak that builds as she presses the ruler down, a snap + a buzzing TWANG + a thump on the desk on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
-# name; no impact sound on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
+# a papery crinkle that builds as she pulls the page and the tear runs down, a sharp RIIIP (dense crackle in a falling band) + a
+# flutter of the halves on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
+# name; no rip on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
 # 4x-oversampled limiter at -3.3 dBFS.
 #   brand/ads/tools/.venv/bin/python brand/ads/paper-tear/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
@@ -28,20 +29,21 @@ for b in range(NB):
 for i, (root, third) in enumerate([(48, 4), (45, 3), (41, 4), (43, 4)]):   # C -> A minor -> F -> G, 4 beats each
     for s in range(8): add(bed, (i * 4 + s * 0.5) * BEAT, tone(note(root + (12 if s % 4 == 3 else 0)), 0.28, 12, (1, .5, .2)), 0.13)
     for m in [root + 24, root + 24 + third, root + 31]: add(bed, i * 4 * BEAT, tone(note(m), 2.2, 1.8, (1, .2), 0.08), 0.02)
-def twang(d=0.55, f0=118.0):   # the ruler buzzing against the desk edge: a bright buzz, a little pitch drop, slaps on each swing
-    t = np.arange(int(SR * d)) / SR; f = f0 * (1 + 0.06 * np.exp(-t * 9)); ph = 2 * np.pi * np.cumsum(f) / SR
-    x = sum(np.sin(ph * k) / k ** 0.9 for k in range(1, 9)) * np.exp(-t * 6.5)
-    slap = np.maximum(0, np.sin(ph)) ** 24 * np.exp(-t * 8); x += 0.8 * hp(slap, 3)
-    return x * np.minimum(1, t / 0.002)
+def crackle(d, density, sharp=2):   # paper: sparse random clicks (fibres giving way), each a tiny high burst
+    n = int(SR * d); x = np.zeros(n); dens = density(np.arange(n) / SR)
+    hits = np.nonzero(rng.random(n) < dens / SR)[0]
+    for h in hits: c = hp(rng.standard_normal(60), sharp) * np.exp(-np.arange(60) / 12); x[h:h + 60] += c[:n - h] * (0.5 + rng.random())
+    return x
+def rip(d=0.3):   # the page ripping in two: a dense crackle in a band that falls, then gone
+    t = np.arange(int(SR * d)) / SR; x = crackle(d, lambda t: 2500 * np.exp(-t * 6)) + 0.6 * hp(lp(rng.standard_normal(len(t)), 3), 4) * np.exp(-t * 14)
+    return x * np.minimum(1, t / 0.004)
 for e in PL["events"]:
-    d = e["t"] - e["release"]; n = int(SR * d)
-    cr = lp(rng.standard_normal(n), 30) * (np.arange(n) / n) ** 1.2                                                            # the wood creaks as she presses it down
-    cr *= 1 + 2.5 * (np.sin(2 * np.pi * 9 * np.arange(n) / SR) > 0.85)
-    add(sfx, e["release"], cr, 0.5)
-    for k in range(4): add(sfx, e["release"] + d * (0.3 + 0.7 * k / 4), hp(noise(0.03, 120), 2), 0.03 + 0.015 * k)   # little creak ticks
+    d = e["t"] - e["release"]
+    add(sfx, e["release"], crackle(d, lambda t: 40 + 900 * (t / d) ** 2) * (np.arange(int(SR * d)) / (SR * d)) ** 0.7, 0.35)   # the tear running down
     if e["win"]: continue
-    add(sfx, e["t"], hp(noise(0.02, 200), 2), 0.3)                                                                            # the snap as she lets go
-    add(sfx, e["t"], twang(), 0.2); add(sfx, e["t"] + 0.01, kick(0.12), 0.18)                                                 # TWANG + a thump on the desk
+    add(sfx, e["t"], rip(), 0.55)                                                                                               # RIIIP
+    fl = lp(rng.standard_normal(int(SR * 0.3)), 8) * np.abs(np.sin(2 * np.pi * 11 * np.arange(int(SR * 0.3)) / SR)) * np.exp(-np.arange(int(SR * 0.3)) / SR * 9)
+    add(sfx, e["t"] + 0.08, fl, 0.25)                                                                                           # the halves flutter
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, u["end"] + j * 0.04, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)
 U0, U1 = u["start"] - 0.08, u["end"]

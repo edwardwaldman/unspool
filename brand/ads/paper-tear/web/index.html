@@ -8,18 +8,19 @@ canvas { position: absolute; left: 0; top: 0; }
 <body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
 <script src="tl.js"></script>
 <script type="module">
-// "Ruler Twang" (ruler-twang): a timing challenge ("pause it right when the ruler twangs, can you stop at 0 ms?"), our own
-// words, look and models, in the splat-drop / popcorn-pop pipeline. Eight rounds ("TWANG 1/8" ... "TWANG 8/8"), 36 frames each: in
-// her dorm study corner our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) holds a wooden ruler over the edge
-// of her desk (its other end pinned under a stack of textbooks), presses the free end down further and further, and lets it go:
-// it springs back and twangs, buzzing up and down. Her physics notes are on the desk (why a ruler twangs: all correct). The bottom
-// panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the twang on every frame. Each round's twang
-// falls between two frames (so no frame reads 0 ms) except round 6, whose twang is exactly ONE frame (WIN, on the word "Unspool"):
-// "0 ms ✓ PERFECT", the ruler bent as far as it goes, and a phone held up in front shows her notes as an Unspool reel + quiz. The
-// product band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard
-// into each other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn here: no outside art.
+// "Paper Tear" (paper-tear): a timing challenge ("pause it right when the paper rips, can you stop at 0 ms?"), our own words,
+// look and models, in the splat-drop / popcorn-pop / ruler-twang pipeline. Eight rounds ("RIP 1/8" ... "RIP 8/8"), 36 frames
+// each: in her dorm study corner our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) holds up her bad first
+// draft by its top corners and pulls: the tear opens from the top down, and when it reaches the bottom the page rips in two
+// and the halves fly apart in her hands, with a few scraps of paper. Her chemistry notes are on the desk (why paper tears: all
+// correct). The bottom panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the rip on every frame.
+// Each round's rip falls between two frames (so no frame reads 0 ms) except round 6, whose rip is exactly ONE frame (WIN, on
+// the word "Unspool"): "0 ms ✓ PERFECT", the tear right at the bottom edge, and a phone held up in front shows her notes as an
+// Unspool reel + quiz. The product band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the
+// whole time. Rounds cut hard into each other and round 8 runs straight into round 1, so the loop is seamless. Everything is
+// drawn here: no outside art.
 import * as THREE from "./three/three.module.js";
-const TITLE = "Pause When The Ruler Twangs!", LABEL = "TWANG";
+const TITLE = "Pause When The Paper Rips!", LABEL = "RIP";
 const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of bending to the twang
 const WIN_ROUND = 5;                                   // "TWANG 6/8"
 const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
@@ -28,7 +29,7 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 await document.fonts.load("40px Arc");
 // each round's twang, in (fractional) frames after the round starts: off the frame grid except the win round
 const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
-const LATE = ["TWANG! 📏", "boing boing boing 😭", "you blinked", "ruler: 1, Imani: 0", "physics wins", "unspool has a copy tho", "twanged. again.", "too late, it's buzzing 💀"];
+const LATE = ["RRRIP! 📄", "it's in two 😭", "you blinked", "paper: 1, Imani: 0", "draft #1: gone", "unspool has a copy tho", "ripped. again.", "too late, it's torn 💀"];
 const EARLY = ["too early", "early", "hold it…", "almost…"];
 const PLAN = [];
 for (let f = 0; f < NF; f++) {
@@ -97,6 +98,7 @@ const drawExpr = (g, kind, iris) => {
     case "presneeze": lid(90, 112); lid(166, 112); brow(90, 70, -4, 12); brow(166, 70, -4, 12); mouth("o"); break;
     case "squint": lid(90, 118); lid(166, 118); brow(90, 92, -8); brow(166, 92, 8); mouth("wavy"); break;
     case "busted": eye(90, 112, { r: 25, open: 1.1, look: -6 }); eye(166, 112, { r: 25, open: 1.1, look: -6 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("small"); sweat(); break;
+    case "sleep": lid(90, 120); lid(166, 120); brow(90, 92, 0); brow(166, 92, 0); mouth("small"); break;
     default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
   } };
 const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
@@ -135,7 +137,7 @@ function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair =
 const FACEALIAS = {};
 const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
 
-// ---------------- the scene: a dorm study corner, our student at her desk with a ruler held over the desk's edge ----------------
+// ---------------- the scene: a dorm study corner, our student at her desk tearing a page in two ----------------
 const sc = new THREE.Scene(); sc.background = new THREE.Color("#1a1724");
 sc.add(new THREE.HemisphereLight("#e8dcff", "#2a2430", 1.05));
 const spot = new THREE.SpotLight("#fff0dc", 190, 30, 0.62, 0.5, 1.5); spot.position.set(1.0, 9.0, 6.5); spot.target.position.set(0.5, 1.6, 0.4); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
@@ -145,61 +147,64 @@ planks.wrapS = planks.wrapT = THREE.RepeatWrapping; planks.repeat.set(4, 4);
 box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.6 }), 0, -0.1, 0, sc);
 box(30, 14, 0.3, M("#3c4a6e"), 0, 7, -2.6, sc);
 // the poster on the wall
-{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "#2a9a8a"; g.fillRect(0, 0, 1024, 26); g.fillRect(0, 374, 1024, 26); g.fillStyle = "#1f2a5a"; g.font = "70px Arc"; g.fillText("Physics · unit 4", 60, 130); g.font = "56px Arc"; g.fillText("waves + sound: quiz Friday", 60, 235); g.fillStyle = "#c03030"; g.font = "44px Arc"; g.fillText("(a ruler is not an instrument)", 60, 330); });
+{ const b = canvasTex(1024, 400, (g) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1024, 400); g.fillStyle = "#2a9a8a"; g.fillRect(0, 0, 1024, 26); g.fillRect(0, 374, 1024, 26); g.fillStyle = "#1f2a5a"; g.font = "70px Arc"; g.fillText("Chemistry · unit 3", 60, 130); g.font = "56px Arc"; g.fillText("bonds: quiz Friday", 60, 235); g.fillStyle = "#c03030"; g.font = "44px Arc"; g.fillText("(paper is just fibers?? wow)", 60, 330); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.8), new THREE.MeshStandardMaterial({ map: b, roughness: 0.9 })); m.position.set(0.9, 3.4, -2.43); sc.add(m); }
 // a shelf of books and a string of little lights
 box(1.9, 0.08, 0.4, M("#c89a64"), -2.4, 3.0, -2.25, sc);
 ["#d8483a", "#3a7ad8", "#e8b030", "#4ab07a", "#8a5ac8", "#e87a3a"].forEach((c, i) => box(0.18, 0.5 + (i % 3) * 0.08, 0.32, M(c), -3.1 + i * 0.22, 3.04 + (0.5 + (i % 3) * 0.08) / 2, -2.25, sc));
 const BULB = new THREE.MeshStandardMaterial({ color: "#ffe6a0", emissive: "#ffcc60", emissiveIntensity: 1.2 });
 for (let i = 0; i < 16; i++) { const x = -3.4 + i * 0.5, y = 5.75 - 0.35 * Math.sin((i / 15) * Math.PI); const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), BULB); m.position.set(x, y, -2.4); sc.add(m); }
-// the desk (its right edge is where the ruler hangs over) and a chair
-const TY = 1.15, EDGE = 1.6, DX = -0.1;
-box(3.4, 0.1, 1.5, M("#c89a64", { roughness: 0.55 }), DX, TY - 0.05, 0.85, sc);
-for (const sx of [DX - 1.65, DX + 1.65]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#a07a4a"), sx, (TY - 0.1) / 2, sz, sc);
+// the desk and a chair
+const TY = 1.15, DX = -0.1, DW = 3.4;
+box(DW, 0.1, 1.5, M("#c89a64", { roughness: 0.55 }), DX, TY - 0.05, 0.85, sc);
+for (const sx of [DX - DW / 2 + 0.05, DX + DW / 2 - 0.05]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#a07a4a"), sx, (TY - 0.1) / 2, sz, sc);
 const KX = 1.05;   // where she sits
 box(1.0, 0.1, 0.9, M("#3a3a44"), KX, 0.55, -0.35, sc); box(1.0, 1.3, 0.1, M("#3a3a44"), KX, 1.2, -0.9, sc);
 // a mug of pens and a desk lamp
-{ const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.3, 20), M("#e8e4da", { roughness: 0.4 })); mug.position.set(0.25, TY + 0.15, 0.3); mug.castShadow = true; sc.add(mug);
-  ["#d8302a", "#2a5ad8", "#1d1d22"].forEach((c, i) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4, 6), M(c)); p.position.set(0.21 + i * 0.04, TY + 0.38, 0.3); p.rotation.z = (i - 1) * 0.15; sc.add(p); }); }
+{ const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.3, 20), M("#e8e4da", { roughness: 0.4 })); mug.position.set(0.15, TY + 0.15, 0.3); mug.castShadow = true; sc.add(mug);
+  ["#d8302a", "#2a5ad8", "#1d1d22"].forEach((c, i) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4, 6), M(c)); p.position.set(0.11 + i * 0.04, TY + 0.38, 0.3); p.rotation.z = (i - 1) * 0.15; sc.add(p); }); }
 { const mk = M("#2a9a8a", { roughness: 0.4 }); const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.06, 20), mk); base.position.set(-1.5, TY + 0.03, 0.35); sc.add(base);
   const arm = box(0.05, 1.0, 0.05, mk, -1.5, TY + 0.55, 0.35, sc); const shade = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.3, 20, 1, true), mk); shade.position.set(-1.35, TY + 1.05, 0.5); shade.rotation.z = -0.6; sc.add(shade); }
-// the ruler: a wooden 30 cm ruler lying across the desk, its end pinned under a stack of textbooks, the rest hanging over the edge
-const RL_IN = 1.0, RL_OUT = 0.95, RZ = 0.95, RY = TY + 0.018, BEND = 0.4;   // on the desk / over the edge (world units); BEND: how far she presses the tip down
-const rulerTex = canvasTex(1700, 160, (g) => { g.fillStyle = "#e9c46a"; g.fillRect(0, 0, 1700, 160); g.fillStyle = "rgba(150,100,40,.18)"; for (let i = 0; i < 14; i++) g.fillRect(0, 8 + i * 11, 1700, 2);
-  g.fillStyle = "#3a2a14"; for (let mm = 0; mm <= 300; mm++) { const x = 20 + mm * 5.5, h = mm % 10 === 0 ? 46 : mm % 5 === 0 ? 32 : 18; g.fillRect(x, 0, 2, h); }
-  g.font = "30px Arc"; g.textAlign = "center"; for (let cm = 0; cm <= 30; cm++) g.fillText(String(cm), 20 + cm * 55, 84); g.font = "26px Arc"; g.fillText("30 cm", 1500, 136); });
-const RMAT = new THREE.MeshStandardMaterial({ map: rulerTex, roughness: 0.55 }), RSIDE = M("#c9a24e", { roughness: 0.6 });
-const rulerMesh = (mats) => { const geo = new THREE.BoxGeometry(RL_IN + RL_OUT, 0.035, 0.24, 60, 1, 1); geo.translate((RL_OUT - RL_IN) / 2, 0, 0);
-  const m = new THREE.Mesh(geo, mats); m.position.set(EDGE, RY, RZ); m.castShadow = m.receiveShadow = true; m.userData.base = geo.attributes.position.array.slice(); sc.add(m); return m; };
-const RULER = rulerMesh([RSIDE, RSIDE, RMAT, RSIDE, RSIDE, RSIDE]);
-const GHOST = new THREE.MeshStandardMaterial({ color: "#e9c46a", transparent: true, opacity: 0.32, roughness: 0.6, depthWrite: false });
-const GHOSTS = [rulerMesh(GHOST), rulerMesh(GHOST)];
-const shape = (x) => { if (x <= 0) return 0; const s = Math.min(1, x / RL_OUT); return s * s * (3 - s) / 2; };   // a clamped beam's bend, 1 at the tip
-const bend = (m, d) => { const a = m.geometry.attributes.position, b = m.userData.base; for (let i = 0; i < a.count; i++) a.array[i * 3 + 1] = b[i * 3 + 1] - d * shape(b[i * 3]); a.needsUpdate = true; m.geometry.computeVertexNormals(); };
-// the stack of textbooks pinning the ruler's end to the desk
-[["#d8483a", 0.0], ["#3a7ad8", 0.04], ["#4ab07a", -0.03]].forEach(([c, dx], i) => box(0.62, 0.1, 0.5, M(c, { roughness: 0.7 }), EDGE - RL_IN + 0.38 + dx, RY + 0.018 + 0.05 + i * 0.1, RZ - 0.02, sc).rotation.y = (i - 1) * 0.06);
+// the page she rips: her bad first draft, held up by its top corners; two halves that meet along a jagged tear line
+const PW = 1.0, PH = 1.3, PCX = KX + 0.05, PCY = 2.02, PCZ = 0.85;
+const pageTex = canvasTex(800, 1040, (g) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 800, 1040);
+  g.strokeStyle = "rgba(70,120,200,.3)"; g.lineWidth = 3; for (let y = 150; y < 1020; y += 58) { g.beginPath(); g.moveTo(0, y); g.lineTo(800, y); g.stroke(); }
+  g.strokeStyle = "rgba(220,80,80,.45)"; g.beginPath(); g.moveTo(90, 0); g.lineTo(90, 1040); g.stroke();
+  g.fillStyle = "#1f2a5a"; g.font = "62px Arc"; g.fillText("draft #1", 120, 110); g.fillStyle = "#c03030"; g.font = "44px Arc"; g.fillText("(it's bad)", 420, 110);
+  g.strokeStyle = "#1f2a5a"; g.lineWidth = 6; g.lineCap = "round";
+  for (let i = 0; i < 12; i++) { const y = 196 + i * 58, x1 = 120 + 560 * (0.55 + 0.45 * ((i * 37) % 10) / 10); g.beginPath(); g.moveTo(120, y); for (let x = 120; x < x1; x += 16) g.lineTo(x, y - 10 + ((x * 7 + i * 13) % 17)); g.stroke(); }
+  g.strokeStyle = "rgba(192,48,48,.85)"; g.lineWidth = 12; g.beginPath(); g.moveTo(130, 180); g.lineTo(690, 860); g.moveTo(690, 180); g.lineTo(130, 860); g.stroke(); });
+const JAG = []; for (let i = 0; i <= 14; i++) JAG.push([0.035 * Math.sin(i * 2.7) + 0.02 * Math.sin(i * 5.3), PH / 2 - (i / 14) * PH]);   // the tear line, top to bottom
+const halfGeo = (side) => {   // side -1: left half, +1: right half; pivot at the bottom of the tear line
+  const s = new THREE.Shape(), ox = JAG[14][0], oy = -PH / 2;
+  s.moveTo(side * PW / 2 - ox, PH / 2 - oy); JAG.forEach(([x, y]) => s.lineTo(x - ox, y - oy)); s.lineTo(side * PW / 2 - ox, -PH / 2 - oy); s.closePath();
+  const geo = new THREE.ShapeGeometry(s); const p = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + ox + PW / 2) / PW, (p.getY(i) + oy + PH / 2) / PH);
+  return geo; };
+const PAGE = new THREE.Group(); PAGE.position.set(PCX + JAG[14][0], PCY - PH / 2, PCZ); PAGE.rotation.set(-0.1, -0.06, 0); sc.add(PAGE);
+const PMAT = new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.85, side: THREE.DoubleSide });
+const HALVES = [-1, 1].map((side) => { const m = new THREE.Mesh(halfGeo(side), PMAT); m.castShadow = true; PAGE.add(m); return m; });
 // our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, sitting at the desk facing us
 const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
 sit(KID, true); KID.g.position.set(KX, KID.g.position.y + 0.08, -0.1);
-// her notebook on the desk: why a ruler twangs (all correct)
+// her notebook on the desk: why paper tears (all correct)
 const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
   g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
   g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
-  g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Why a ruler twangs", 50, 100);
-  g.font = "38px Arc"; ["press the free end down: it bends", "let go → it springs back", "it overshoots, then swings back", "→ vibrates up and down, fast", "the ruler shakes the air"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
-  g.fillStyle = "#c03030"; g.fillText("= a sound wave: TWANG", 50, 560);
-  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("pitch", 760, 100); g.font = "36px Arc"; ["frequency = vibrations", "   per second (Hz)", "shorter overhang → faster", "   → higher pitch"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
-  g.fillStyle = "#c03030"; g.fillText("bigger swing = louder", 760, 500); g.fillText("(amplitude)", 760, 560); });
+  g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Why paper tears", 50, 100);
+  g.font = "38px Arc"; ["paper = a mesh of plant fibers", "   (cellulose)", "fibers stick by hydrogen bonds", "tearing pulls fibers apart", "   and breaks the bonds"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText("a nick starts a tear: stress", 50, 560); g.fillText("piles up at its tip", 50, 620);
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("the grain", 760, 100); g.font = "36px Arc"; ["most fibers line up", "   one way", "→ tears straighter and", "   easier along the grain"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText("wet paper tears easier", 760, 500); g.fillText("(water weakens the bonds)", 760, 560); });
 const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.75, TY + 0.06, 1.0); NB.rotation.set(0.3, 0.1, 0);
 box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
 const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
 pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
-const REEL = { title: "Why a ruler twangs", lines: ["let go: it springs back and overshoots", "→ vibrates fast and shakes the air"], hl: "shorter overhang = higher pitch", q: "A shorter overhang makes the twang…", opts: ["lower", "higher", "silent"], right: 1,
-  illus: (g) => { g.strokeStyle = "#e9c46a"; g.lineWidth = 8; g.lineCap = "round"; g.beginPath(); g.moveTo(40, 156); g.lineTo(150, 156); g.stroke(); g.fillStyle = "#cfe8f2"; g.fillRect(36, 162, 118, 40);
-    g.globalAlpha = 0.45; for (const d of [-26, 26]) { g.beginPath(); g.moveTo(150, 156); g.quadraticCurveTo(190, 156, 222, 156 + d); g.stroke(); } g.globalAlpha = 1; g.beginPath(); g.moveTo(150, 156); g.lineTo(222, 156); g.stroke();
-    g.strokeStyle = "#b6f24a"; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(232, 156, 18 + k * 14, -0.7, 0.7); g.stroke(); }
-    g.font = "800 20px Arc"; g.fillStyle = "#b6f24a"; g.fillText("vibration", 268, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ sound", 268, 172); } };
+const REEL = { title: "Why paper tears", lines: ["paper = a mesh of cellulose fibers", "→ a tear pulls them apart, breaks bonds"], hl: "it tears easiest along the grain", q: "Paper tears easiest…", opts: ["across the grain", "along the grain", "it's always the same"], right: 1,
+  illus: (g) => { g.strokeStyle = "#cfe8f2"; g.lineWidth = 3; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(30, 116 + i * 12); g.bezierCurveTo(80, 110 + i * 12, 120, 124 + i * 12, 170, 116 + i * 12); g.stroke(); }
+    g.strokeStyle = "#b6f24a"; g.lineWidth = 4; g.beginPath(); g.moveTo(186, 156); g.lineTo(236, 156); g.lineTo(224, 146); g.moveTo(236, 156); g.lineTo(224, 166); g.stroke();
+    g.font = "800 20px Arc"; g.fillStyle = "#b6f24a"; g.fillText("along the", 250, 150); g.fillStyle = "#cfe8f2"; g.fillText("grain", 250, 176); } };
 // the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
 const PH_W = 0.86, PH_H = PH_W * 740 / 360;
 const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
@@ -224,38 +229,36 @@ const VP = { y: 236, h: 754 };
 const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(0.7, 2.85, 6.0); cam.lookAt(1.25, 1.75, 0.5);
 cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
 
-const TIP = new THREE.Vector3(), LV = new THREE.Vector3(), AP = new THREE.Vector3();   // the ruler's tip in world space
+const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector3();
 const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
   KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
   return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
+const corner = (i, out) => { HALVES[i].updateMatrixWorld(true); const ox = JAG[14][0]; out.set((i ? 1 : -1) * PW * 0.42 - ox, PH - 0.12, 0); return HALVES[i].localToWorld(out); };
 function stage(P) {
   const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
   PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
   const u = clamp((P.a - start) / FT), e = P.a <= start ? 0 : u ** 1.3;
-  const press = late ? 0 : win ? 1 : e;   // how far she has pressed the tip down
-  // the ruler: pressed down further and further, then let go: it springs back and buzzes up and down (blurred swing)
-  let d = BEND * press, env = 0;
-  if (late) { const t = age / FPS; env = BEND * Math.exp(-t / 0.32); d = -env * Math.cos(2 * Math.PI * 13.7 * t); }
-  bend(RULER, d); GHOSTS.forEach((g, i) => { g.visible = late && env > 0.03; if (g.visible) bend(g, i ? env : -env * 0.85); });
-  RULER.updateMatrixWorld(true); TIP.set(EDGE + RL_OUT - 0.06, RY + 0.07 - BEND * press * shape(RL_OUT - 0.06), RZ);
-  // she leans over, her left hand on the books, her right finger pressing the tip down; on the twang she jumps back, hands up
-  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.08 + 0.06 * press; KID.g.updateMatrixWorld(true);
-  let pose = { la: [-1.05, -0.62], ra: reach(KID.arms[1], TIP), headTurn: 0.35 };
-  if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: 0.35 - 0.25 * b }; }
-  KID.pose(pose); KID.head.rotation.x = late ? 0.3 - 0.45 * clamp(age / 3) : 0.3 + 0.1 * press;
-  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= start ? "happy" : u > 0.55 ? "worried" : "determined");
+  const tear = late || win ? 1 : e;   // how far down the tear has run
+  // the page: pulled apart from the top as the tear runs down; on the rip the halves fly apart, turning
+  const fly = late ? clamp(age / 4) ** 0.6 : 0;
+  HALVES.forEach((h, i) => { const s = i ? 1 : -1; h.rotation.z = -s * (0.13 * tear + 0.25 * fly); h.position.x = s * (0.006 * tear + 0.32 * fly); h.position.y = 0.12 * fly; h.rotation.y = s * 0.35 * fly; });
+  // she holds the two top corners and pulls; on the rip her hands fly apart with the halves
+  KID.g.rotation.x = 0.06; KID.g.updateMatrixWorld(true);
+  KID.pose({ la: reach(KID.arms[0], corner(0, TGT)), ra: reach(KID.arms[1], corner(1, TGT)), headTurn: 0 });
+  KID.head.rotation.x = late ? -0.12 : 0.12;
+  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= start ? "happy" : u > 0.55 ? "squint" : "determined");
 }
 const V = new THREE.Vector3();
 const toScreen = (p) => { V.copy(p).project(cam); return { x: (V.x + 1) / 2 * 720, y: VP.y + (1 - V.y) / 2 * VP.h }; };
-const TIPW = new THREE.Vector3(EDGE + RL_OUT, RY, RZ);
-function overlay(g, P) {   // a quick comic "TWANG!" burst at the ruler's tip plus buzz lines, on the first late frames
-  if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 5) return;
-  const { x, y } = toScreen(TIPW), k = clamp(age / 5), R = 54 + 66 * k;
-  g.save(); g.globalAlpha = 1 - 0.7 * k; g.strokeStyle = "#ffe14a"; g.lineWidth = 5; g.lineCap = "round";
-  for (const s of [-1, 1]) for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(x + 10, y, 22 + j * 16, s > 0 ? -0.6 : Math.PI - 0.6, s > 0 ? 0.6 : Math.PI + 0.6); g.stroke(); }
-  g.translate(Math.min(x - 70, 720 - R * 1.25 - 16), y - 115); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
-  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.25, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = "#e0342a"; g.font = `${Math.round(28 + 12 * k)}px Arc`; g.textAlign = "center"; g.fillText("TWANG!", 0, 11); g.restore(); }
+const TOPW = new THREE.Vector3(), BITS = Array.from({ length: 9 }, (_, i) => ({ vx: Math.sin(i * 2.3) * 9, vy: -6 - (i % 4) * 2.5, r: i * 0.9, s: 8 + (i % 3) * 4 }));
+function overlay(g, P) {   // scraps of paper flying off the tear and a comic "RRRIP!" burst, on the first late frames
+  if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 6) return;
+  PAGE.updateMatrixWorld(true); TOPW.set(0, PH * 0.7, 0); PAGE.localToWorld(TOPW); const { x, y } = toScreen(TOPW), k = clamp(age / 6);
+  g.save(); g.fillStyle = "#fbf8ee"; g.strokeStyle = "rgba(60,60,80,.6)"; g.lineWidth = 2;
+  BITS.forEach((b) => { const t = age + 1; g.save(); g.translate(x + b.vx * t, y + b.vy * t + 0.9 * t * t); g.rotate(b.r + t * 0.5); g.beginPath(); g.moveTo(-b.s, -b.s * 0.6); g.lineTo(b.s, -b.s * 0.3); g.lineTo(b.s * 0.6, b.s * 0.7); g.lineTo(-b.s * 0.8, b.s * 0.4); g.closePath(); g.fill(); g.stroke(); g.restore(); });
+  const R = 54 + 56 * k; g.globalAlpha = 1 - 0.6 * k; g.translate(Math.min(Math.max(x + 150, R * 1.3 + 16), 720 - R * 1.3 - 16), y - 70); g.rotate(0.08); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#e0342a"; g.font = `${Math.round(28 + 10 * k)}px Arc`; g.textAlign = "center"; g.fillText("RRRIP!", 0, 11); g.restore(); }
 
 // ---------------- the 2D layer ----------------
 const ui = document.getElementById("ui").getContext("2d");
