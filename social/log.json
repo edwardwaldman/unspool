@@ -46349,7 +46349,32 @@
    "posted_at": "2026-12-16T03:31:00Z",
    "social_id": "17956068993053553",
    "url": "https://www.instagram.com/reel/Dg_pYS8BC_V/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:31.643Z",
+     "age_h": 6.1,
+     "metrics": {
+      "views": 26858,
+      "watch": 13.423,
+      "avg_watch_s": 13.423,
+      "likes": 370,
+      "comments": 12,
+      "shares": 2,
+      "saves": 11,
+      "reach": 11323
+     },
+     "score": 3.563,
+     "ratios": {
+      "views": 5,
+      "watch": 1.04,
+      "likes": 5,
+      "comments": 2.26,
+      "shares": 2.73,
+      "saves": 5
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-14",
@@ -48088,7 +48113,27 @@
    "url": "https://youtu.be/59dqQ_6Xwyc",
    "link_tries": 1,
    "link_tagged_at": "2026-12-16T03:37:44.360Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:33.007Z",
+     "age_h": 6.7,
+     "metrics": {
+      "views": 918,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.839,
+     "ratios": {
+      "views": 0.99,
+      "comments": 0.39
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -48483,7 +48528,32 @@
    "posted_at": "2026-12-16T01:50:00Z",
    "social_id": "18034987163860327",
    "url": "https://www.instagram.com/reel/Dg_d0gwBMKN/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:34.836Z",
+     "age_h": 7.8,
+     "metrics": {
+      "views": 7758,
+      "watch": 9.792,
+      "avg_watch_s": 9.792,
+      "likes": 76,
+      "comments": 1,
+      "shares": 4,
+      "saves": 1,
+      "reach": 3965
+     },
+     "score": 2.395,
+     "ratios": {
+      "views": 3.84,
+      "watch": 0.76,
+      "likes": 2.85,
+      "comments": 0.19,
+      "shares": 5,
+      "saves": 0.48
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -48529,7 +48599,32 @@
    "posted_at": "2026-12-16T02:20:00Z",
    "social_id": "17920633476491130",
    "url": "https://www.instagram.com/reel/Dg_hIG4BiPi/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:36.228Z",
+     "age_h": 7.3,
+     "metrics": {
+      "views": 3763,
+      "watch": 11.37,
+      "avg_watch_s": 11.37,
+      "likes": 48,
+      "comments": 5,
+      "shares": 2,
+      "saves": 1,
+      "reach": 1787
+     },
+     "score": 1.478,
+     "ratios": {
+      "views": 1.86,
+      "watch": 0.88,
+      "likes": 1.8,
+      "comments": 0.94,
+      "shares": 2.73,
+      "saves": 0.48
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -48575,7 +48670,32 @@
    "posted_at": "2026-12-16T02:58:00Z",
    "social_id": "18085082708721076",
    "url": "https://www.instagram.com/reel/Dg_lmnRyJ8S/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:37.798Z",
+     "age_h": 6.7,
+     "metrics": {
+      "views": 3442,
+      "watch": 9.875,
+      "avg_watch_s": 9.875,
+      "likes": 27,
+      "comments": 2,
+      "shares": 1,
+      "saves": 1,
+      "reach": 1811
+     },
+     "score": 1.097,
+     "ratios": {
+      "views": 1.7,
+      "watch": 0.76,
+      "likes": 1.01,
+      "comments": 0.38,
+      "shares": 1.36,
+      "saves": 0.48
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -48952,7 +49072,27 @@
    "url": "https://youtu.be/p42s6Z6avrg",
    "link_tries": 1,
    "link_tagged_at": "2026-12-16T01:38:30.402Z",
-   "checkpoints": {},
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:38.930Z",
+     "age_h": 9.1,
+     "metrics": {
+      "views": 4121,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 4.578,
+     "ratios": {
+      "views": 4.44,
+      "comments": 5
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   },
    "analytics_error": "YouTube API rate limit reached. This is a temporary limit, not a permissions problem — please wait a few minutes and retry."
   },
   {
@@ -48998,7 +49138,27 @@
    "url": "https://youtu.be/GC39yiTtWy4",
    "link_tries": 1,
    "link_tagged_at": "2026-12-16T01:38:32.761Z",
-   "checkpoints": {},
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:40.125Z",
+     "age_h": 8.3,
+     "metrics": {
+      "views": 2322,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 7,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 2.557,
+     "ratios": {
+      "views": 2.5,
+      "comments": 2.73
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   },
    "analytics_error": "YouTube API rate limit reached. This is a temporary limit, not a permissions problem — please wait a few minutes and retry."
   },
   {
@@ -49044,7 +49204,27 @@
    "url": "https://youtu.be/81DckSWDcw4",
    "link_tries": 1,
    "link_tagged_at": "2026-12-16T03:37:47.020Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T09:38:41.143Z",
+     "age_h": 7.5,
+     "metrics": {
+      "views": 1191,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 2,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.157,
+     "ratios": {
+      "views": 1.28,
+      "comments": 0.78
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -49280,7 +49460,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d35161c2e21573035228f619939236f82a89df7f/brand/social/unspool-ad-soda-fizz.mp4",
-   "caption": "pause it right when the soda tab pops 🥤 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right when the soda tab pops 🥤 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-fuhexj9a\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause When The Soda Tab Pops! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -49304,11 +49484,17 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-fuhexj9a",
+   "link": "https://unspool.cc/go?utm_source=youtube-fuhexj9a",
+   "status": "posted",
    "ayrshare_id": "fuHexJ9AuG1c1gk87Mxe",
-   "created_at": "2026-12-15T22:41:55.236Z"
+   "created_at": "2026-12-15T22:41:55.236Z",
+   "posted_at": "2026-12-16T07:55:00Z",
+   "social_id": "vwX7PO1TWRk",
+   "url": "https://youtu.be/vwX7PO1TWRk",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-16T09:38:28.293Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-16",
@@ -49504,6 +49690,25 @@
    "status": "scheduled",
    "ayrshare_id": "uDoekkSUdmdzp6okMVFr",
    "created_at": "2026-12-16T03:51:12.480Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "tiktok",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-16T20:30:00Z",
+   "video": "blind-snap",
+   "variant_id": null,
+   "format": "trend-explainer",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b23f6976bb642aa075be5ae4bed245e147cf19b0/brand/social/unspool-ad-blind-snap.mp4",
+   "caption": "pause it right before the blind snaps up 🪟 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": null,
+   "ayrshare_id": "oQZm8KXgJWQgDJcPIbSl",
+   "status": "scheduled",
+   "created_at": "2026-12-16T08:40:49Z",
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
   }
  ],
  "comments": {
@@ -50276,14 +50481,6 @@
   }
  },
  "runs": [
-  {
-   "at": "2026-12-14T03:51:03.066Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-14T03:51:52.835Z",
-   "command": "nightly"
-  },
   {
    "at": "2026-12-14T05:37:58.480Z",
    "command": "sync"
@@ -51074,6 +51271,14 @@
   },
   {
    "at": "2026-12-16T07:38:51.559Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-16T09:38:20.065Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-16T09:38:29.031Z",
    "command": "collect"
   }
  ],
@@ -52086,12 +52291,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-06T14:46:57.015Z",
-   "kind": "post",
-   "decision": "cancelled youtube teen-sleep-clock at 2026-12-06T20:30:00Z",
-   "why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
-  },
   {
    "at": "2026-12-06T14:46:57.358Z",
    "kind": "post",
@@ -55182,6 +55381,12 @@
    "kind": "plan",
    "decision": "planned 2026-12-16 at the end of 2026-12-15",
    "why": "tiktok: no format left out; instagram: left out trend-explainer; youtube: left out product-demo; facebook: left out direct-pitch"
+  },
+  {
+   "at": "2026-12-16T09:38:25.303Z",
+   "kind": "post",
+   "decision": "added 1 post(s) found on Ayrshare but missing from the log: tiktok 2026-12-16 15:30 blind-snap",
+   "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
   }
  ],
  "breakouts": [
@@ -55696,6 +55901,42 @@
    "checkpoint": "6h",
    "score": 4.24,
    "views_ratio": 5,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-16T09:38:31.643Z",
+   "ad": "rubber-band",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "3ZBZeTsnwCU032zjpZgH",
+   "url": "https://www.instagram.com/reel/Dg_pYS8BC_V/",
+   "checkpoint": "6h",
+   "score": 3.563,
+   "views_ratio": 5,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-16T09:38:34.836Z",
+   "ad": "bottle-flip",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "e6K9IddYuWMr34TeebXO",
+   "url": "https://www.instagram.com/reel/Dg_d0gwBMKN/",
+   "checkpoint": "6h",
+   "score": 2.395,
+   "views_ratio": 3.84,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-16T09:38:38.930Z",
+   "ad": "blind-snap",
+   "variant_id": null,
+   "platform": "youtube",
+   "post_id": "xtrLIsDh8o1sqw5zSG4r",
+   "url": "https://youtu.be/p42s6Z6avrg",
+   "checkpoint": "6h",
+   "score": 4.578,
+   "views_ratio": 4.44,
    "pushed": []
   }
  ],
