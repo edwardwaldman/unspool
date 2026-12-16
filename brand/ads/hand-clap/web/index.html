@@ -8,27 +8,28 @@ canvas { position: absolute; left: 0; top: 0; }
 <body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
 <script src="tl.js"></script>
 <script type="module">
-// "Door Close" (door-close): a timing challenge ("pause it right when the door slams, can you stop at 0 ms?"), our own words,
-// look and models, in the splat-drop / popcorn-pop / ruler-twang pipeline. Eight rounds ("SLAM 1/8" ... "SLAM 8/8"), 36 frames
-// each: in an empty classroom after class our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) sits at her desk
-// while a draft swings the classroom door behind her shut, faster and faster, until it slams: the room shakes, the door bounces
-// in its frame and she jumps, hands up. Her physics notes are on the desk and the whiteboard (momentum: all correct). The bottom
-// panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the slam on every frame. Each round's slam
-// falls between two frames (so no frame reads 0 ms) except round 6, whose slam is exactly ONE frame (WIN, on the word
-// "Unspool"): "0 ms ✓ PERFECT", the door exactly shut, and a phone held up in front shows her notes as an Unspool reel + quiz. The
+// "Hand Clap" (hand-clap): a timing challenge ("pause it right when her hands clap, can you stop at 0 ms?"), our own words,
+// look and models, in the splat-drop / popcorn-pop / door-close pipeline. Eight rounds ("CLAP 1/8" ... "CLAP 8/8"), 36 frames
+// each: in the music room after school our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) stands by a music
+// stand with her notes, pulls her hands wide apart and swings them together, faster and faster, until they meet: CLAP, rings of
+// sound spread out and she shakes off the sting. Her physics notes are on the music stand and the chalkboard (why a clap is loud,
+// Newton's 3rd law: all correct). The bottom panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the
+// clap on every frame. Each round's clap falls between two frames (so no frame reads 0 ms) except round 6, whose clap is exactly
+// ONE frame (WIN, on the word "Unspool"): "0 ms ✓ PERFECT", her palms just touching, and a phone held up in front shows her notes
+// as an Unspool reel + quiz. The
 // product band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard
 // into each other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn here: no outside art.
 import * as THREE from "./three/three.module.js";
-const TITLE = "Pause When The Door Slams!", LABEL = "SLAM";
-const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of bending to the twang
-const WIN_ROUND = 5;                                   // "TWANG 6/8"
+const TITLE = "Pause When Her Hands Clap!", LABEL = "CLAP";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 10;   // FT: frames of the swing together
+const WIN_ROUND = 5;                                   // "CLAP 6/8"
 const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
 window.DUR = LOOP; window.WIN = WIN;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 await document.fonts.load("40px Arc");
-// each round's twang, in (fractional) frames after the round starts: off the frame grid except the win round
+// each round's clap, in (fractional) frames after the round starts: off the frame grid except the win round
 const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
-const LATE = ["SLAM! 🚪", "the whole hall heard that 😭", "you blinked", "door: 1, Imani: 0", "who opened the window", "unspool has a copy tho", "slammed. again.", "too late, it's shut 💀"];
+const LATE = ["CLAP! 👏", "the whole class heard that 😭", "you blinked", "hands: 1, Imani: 0", "ow, that stung", "unspool has a copy tho", "clapped. again.", "too late, it's over 💀"];
 const EARLY = ["too early", "early", "hold it…", "almost…"];
 const PLAN = [];
 for (let f = 0; f < NF; f++) {
@@ -47,7 +48,7 @@ if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WI
 window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
 window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL + FALL + o - FT) / FPS, win: r === WIN_ROUND }));
 const CAP = { x: 360, y: 900 };   // where the late caption sticker sits (page px)
-function caption(g, P) {   // a sticker on the late frames of a round ("TWANG! 📏" ...), not on the near miss
+function caption(g, P) {   // a sticker on the late frames of a round ("CLAP! 👏" ...), not on the near miss
   if (P.st !== "late" || P.f === WIN + 1) return; const s = 0.82 + 0.18 * clamp((P.a - P.imp) / 2);
   g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.06); g.scale(s, s); g.font = "34px Arc"; const w = g.measureText(P.cap).width + 36;
   g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
@@ -136,68 +137,59 @@ function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair =
 const FACEALIAS = {};
 const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
 
-// ---------------- the scene: a classroom after class, our student at her desk, the door behind her swinging shut ----------------
+// ---------------- the scene: the music room after school, our student standing by a music stand, clapping ----------------
 const sc = new THREE.Scene(); sc.background = new THREE.Color("#1a1724");
-sc.add(new THREE.HemisphereLight("#e8dcff", "#2a2430", 1.05));
-const spot = new THREE.SpotLight("#fff0dc", 190, 30, 0.62, 0.5, 1.5); spot.position.set(1.0, 9.0, 6.5); spot.target.position.set(0.5, 1.6, 0.4); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
+sc.add(new THREE.HemisphereLight("#ffe8f4", "#2a2430", 1.05));
+const spot = new THREE.SpotLight("#fff0dc", 200, 30, 0.6, 0.5, 1.5); spot.position.set(0.8, 9.0, 6.5); spot.target.position.set(0.4, 2.0, 0.6); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
 const fill = new THREE.DirectionalLight("#a8b4ff", 0.5); fill.position.set(-5, 4, 3); sc.add(fill);
-const planks = canvasTex(1024, 1024, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#8a6240" : "#7a5536"; g.fillRect(0, i * 128, 1024, 128); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, i * 128, 1024, 4); g.fillRect(((i * 397) % 900) + 60, i * 128, 4, 128); } });
+const planks = canvasTex(1024, 1024, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#9a6a40" : "#8a5c36"; g.fillRect(0, i * 128, 1024, 128); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, i * 128, 1024, 4); g.fillRect(((i * 397) % 900) + 60, i * 128, 4, 128); } });
 planks.wrapS = planks.wrapT = THREE.RepeatWrapping; planks.repeat.set(4, 4);
 box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.6 }), 0, -0.1, 0, sc);
-box(30, 14, 0.3, M("#4a6a62"), 0, 7, -2.6, sc);
-// the whiteboard on the wall: her physics notes (all correct)
-const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(1.25, 3.45, -2.43);
-{ const b = canvasTex(1100, 520, (g) => { g.fillStyle = "#f6f7f4"; g.fillRect(0, 0, 1100, 520); g.fillStyle = "#1f2a5a"; g.font = "62px Arc"; g.fillText("Physics · momentum", 50, 95);
-    g.font = "46px Arc"; g.fillText("p = m × v  (mass × velocity)", 50, 185); g.fillText("the faster it moves, the more p", 50, 255); g.fillStyle = "#2a8a5a"; g.fillText("quiz Friday!", 50, 340);
-    g.fillStyle = "#c03030"; g.font = "40px Arc"; g.fillText("(close the door GENTLY please)", 50, 450); });
-  box(3.95, 1.95, 0.06, M("#9aa0a8", { roughness: 0.4, metalness: 0.4 }), 0, 0, -0.02, BOARD);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.75, 1.77), new THREE.MeshStandardMaterial({ map: b, roughness: 0.5 })); m.position.z = 0.015; BOARD.add(m);
-  box(1.6, 0.06, 0.14, M("#9aa0a8"), 0, -0.98, 0.06, BOARD); }
-// the classroom door, on the back wall to the right, hinged on its right edge; a dark hallway behind it
-const HX = 3.75, DWD = 1.15, DHT = 2.5, WZ = -2.44;
-{ const hall = new THREE.Mesh(new THREE.PlaneGeometry(DWD, DHT), M("#141218", { roughness: 1 })); hall.position.set(HX - DWD / 2, DHT / 2, WZ - 0.005); sc.add(hall);
-  const fr = M("#e8e2d4", { roughness: 0.6 }); box(0.12, DHT + 0.12, 0.08, fr, HX - DWD - 0.06, DHT / 2, WZ, sc); box(0.12, DHT + 0.12, 0.08, fr, HX + 0.06, DHT / 2, WZ, sc); box(DWD + 0.36, 0.12, 0.08, fr, HX - DWD / 2, DHT + 0.06, WZ, sc); }
-const DOOR = new THREE.Group(); DOOR.position.set(HX, 0, WZ + 0.04); sc.add(DOOR);
-{ const wood = M("#a8743e", { roughness: 0.6 }); box(DWD - 0.02, DHT - 0.02, 0.06, wood, -DWD / 2, DHT / 2, 0, DOOR);
-  for (const s of [-1, 1]) box(DWD - 0.3, 0.6, 0.02, M("#946232", { roughness: 0.6 }), -DWD / 2, DHT / 2 - 0.55, s * 0.035, DOOR);
-  for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.6), new THREE.MeshStandardMaterial({ color: "#a8d0e8", roughness: 0.1, metalness: 0.3, side: THREE.DoubleSide })); w.position.set(-DWD / 2, DHT / 2 + 0.55, s * 0.032); DOOR.add(w); }
-  for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), M("#c8ccd4", { metalness: 0.8, roughness: 0.25 })); h.position.set(-DWD + 0.12, 1.05, s * 0.07); DOOR.add(h); }
-  const sign = canvasTex(256, 128, (g) => { g.fillStyle = "#2a3a6a"; g.fillRect(0, 0, 256, 128); g.fillStyle = "#fff"; g.font = "64px Arc"; g.textAlign = "center"; g.fillText("214", 128, 88); });
-  const sg = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.15), new THREE.MeshStandardMaterial({ map: sign })); sg.position.set(-DWD / 2, DHT / 2 + 0.05, 0.035); DOOR.add(sg); }
-const OPEN = 1.35;   // how far the door stands open (radians, swung into the room)
-// a shelf of books
-box(1.9, 0.08, 0.4, M("#c89a64"), -2.4, 3.0, -2.25, sc);
-["#d8483a", "#3a7ad8", "#e8b030", "#4ab07a", "#8a5ac8", "#e87a3a"].forEach((c, i) => box(0.18, 0.5 + (i % 3) * 0.08, 0.32, M(c), -3.1 + i * 0.22, 3.04 + (0.5 + (i % 3) * 0.08) / 2, -2.25, sc));
-// the desk and a chair
-const TY = 1.15, DX = -0.1, DW = 3.4;
-box(DW, 0.1, 1.5, M("#c89a64", { roughness: 0.55 }), DX, TY - 0.05, 0.85, sc);
-for (const sx of [DX - DW / 2 + 0.05, DX + DW / 2 - 0.05]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#a07a4a"), sx, (TY - 0.1) / 2, sz, sc);
-const KX = 1.05;   // where she sits
-box(1.0, 0.1, 0.9, M("#3a3a44"), KX, 0.55, -0.35, sc); box(1.0, 1.3, 0.1, M("#3a3a44"), KX, 1.2, -0.9, sc);
-// a mug of pens
-{ const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.3, 20), M("#e8e4da", { roughness: 0.4 })); mug.position.set(0.25, TY + 0.15, 0.3); mug.castShadow = true; sc.add(mug);
-  ["#d8302a", "#2a5ad8", "#1d1d22"].forEach((c, i) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4, 6), M(c)); p.position.set(0.21 + i * 0.04, TY + 0.38, 0.3); p.rotation.z = (i - 1) * 0.15; sc.add(p); }); }
-// our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, sitting at the desk facing us
-const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
-sit(KID, true); KID.g.position.set(KX, KID.g.position.y + 0.08, -0.1);
-// her notebook on the desk: why a door slams (all correct)
+// a plum wall with sound-foam panels
+box(30, 14, 0.3, M("#5a3a5e"), 0, 7, -2.6, sc);
+const foam = canvasTex(256, 256, (g) => { g.fillStyle = "#3a2a44"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const gr = g.createLinearGradient(i * 64, 0, i * 64 + 64, 0); const v = (i + j) % 2; gr.addColorStop(0, v ? "#2a1e32" : "#4a3656"); gr.addColorStop(1, v ? "#4a3656" : "#2a1e32"); g.fillStyle = gr; g.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); } });
+for (const x of [-3.3, 3.7]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.4), new THREE.MeshStandardMaterial({ map: foam, roughness: 1 })); m.position.set(x, 3.0, -2.44); sc.add(m); }
+// the chalkboard: her physics notes (all correct)
+const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(2.05, 3.75, -2.42); BOARD.scale.setScalar(0.78);
+{ const b = canvasTex(1100, 520, (g) => { g.fillStyle = "#24402e"; g.fillRect(0, 0, 1100, 520); g.fillStyle = "#f4f4ea"; g.font = "60px Arc"; g.fillText("Physics · sound", 50, 92);
+    g.font = "44px Arc"; g.fillText("a clap squeezes air out fast", 50, 175); g.fillText("→ a pressure wave = sound", 50, 240); g.fillText("Newton's 3rd law: forces in pairs", 50, 305);
+    g.fillStyle = "#ffe14a"; g.font = "40px Arc"; g.fillText("concert Friday! (clap ON the beat)", 50, 440); });
+  box(3.95, 1.95, 0.06, M("#8a6240", { roughness: 0.6 }), 0, 0, -0.02, BOARD);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.75, 1.77), new THREE.MeshStandardMaterial({ map: b, roughness: 0.9 })); m.position.z = 0.015; BOARD.add(m); }
+// a bass drum on its side and a cymbal stand on the right
+{ const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.5, 32), M("#c0302a", { roughness: 0.35 })); shell.rotation.x = Math.PI / 2; shell.position.set(2.75, 0.64, -1.2); shell.castShadow = true; sc.add(shell);
+  const head = new THREE.Mesh(new THREE.CircleGeometry(0.58, 32), M("#f4f0e6", { roughness: 0.7 })); head.position.set(2.75, 0.64, -0.94); sc.add(head);
+  for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.03, 8, 32), M("#c8ccd4", { metalness: 0.8, roughness: 0.3 })); r.position.set(2.75, 0.64, -1.2 + s * 0.25); sc.add(r); }
+  box(0.04, 2.0, 0.04, M("#c8ccd4", { metalness: 0.8 }), 3.4, 1.0, -1.6, sc);
+  const cy = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.02, 0.04, 28), M("#d8b04a", { metalness: 0.9, roughness: 0.3 })); cy.position.set(3.4, 2.02, -1.6); cy.rotation.z = 0.15; sc.add(cy); }
+// her music stand on the left, holding her open notebook facing us
+const KX = -0.05, KZ = 0.3;   // where she stands
+const NB = new THREE.Group(); sc.add(NB);
+{ const mt = M("#1d1d22", { metalness: 0.5, roughness: 0.4 }); box(0.04, 1.6, 0.04, mt, -1.75, 0.8, 0.5, sc);
+  for (let i = 0; i < 3; i++) { const l = box(0.03, 0.03, 0.5, mt, -1.75 + 0.2 * Math.sin(i * 2.1), 0.02, 0.5 + 0.2 * Math.cos(i * 2.1), sc); l.rotation.y = i * 2.1; } }
 const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
   g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
   g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
-  g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Why a door slams", 50, 100);
-  g.font = "38px Arc"; ["a draft pushes on the door", "it speeds up as it swings", "→ it gains momentum", "momentum p = mass × velocity", "the frame stops it all at once"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
-  g.fillStyle = "#c03030"; g.fillText("= a big force, fast: SLAM", 50, 560);
-  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("impulse", 760, 100); g.font = "36px Arc"; ["force × time = change", "   in momentum", "stop it slower (smaller", "   force, longer time) → softer"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Why a clap is loud", 50, 100);
+  g.font = "38px Arc"; ["hands rush together", "they squeeze the air between", "the air bursts out, fast", "→ a pressure wave spreads", "your ears hear it as sound"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText("= CLAP", 50, 560);
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("Newton's 3rd law", 760, 100); g.font = "36px Arc"; ["each hand pushes the other", "   just as hard: equal +", "   opposite forces", "(that's why BOTH hands sting)"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
   g.fillStyle = "#c03030"; g.fillText("sound in air:", 760, 500); g.fillText("about 343 m/s", 760, 560); });
-const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.75, TY + 0.06, 1.0); NB.rotation.set(0.3, 0.1, 0);
+NB.position.set(-1.75, 1.95, 0.55); NB.rotation.set(Math.PI / 2 - 0.35, 0, 0);
 box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
+box(1.8, 0.1, 0.06, M("#1d1d22", { metalness: 0.5 }), 0, 0.03, 0.6, NB);
 const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
 pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
-const REEL = { title: "Why a door slams", lines: ["a draft pushes it: it speeds up", "→ momentum p = mass × velocity"], hl: "stopped all at once = a big force: SLAM", q: "Momentum equals…", opts: ["mass + speed", "mass × velocity", "force ÷ time"], right: 1,
-  illus: (g) => { g.fillStyle = "#a8743e"; g.save(); g.translate(150, 112); g.transform(1, 0.18, 0, 1, 0, 0); g.fillRect(-60, 0, 60, 90); g.restore(); g.fillStyle = "#e8e2d4"; g.fillRect(150, 108, 8, 108);
-    g.strokeStyle = "#cfe8f2"; g.lineWidth = 3; g.beginPath(); g.arc(150, 200, 84, Math.PI * 1.05, Math.PI * 1.35); g.stroke();
-    g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("p = m × v", 196, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ SLAM", 196, 176); } };
+// our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, standing and facing us
+const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
+sit(KID, false); KID.g.position.set(KX, 0, KZ);
+// flat palms (the kit's round hands, flattened side to side) so the two hands meet palm to palm
+const HANDS = KID.arms.map((a) => a.children[2]); HANDS.forEach((h) => h.scale.set(0.58, 1.25, 1.05));
+const REEL = { title: "Why a clap is loud", lines: ["hands squeeze the air out, fast", "→ a pressure wave: you hear CLAP"], hl: "each hand pushes the other just as hard", q: "Clapping, the left hand pushes the right…", opts: ["harder", "just as hard", "not at all"], right: 1,
+  illus: (g) => { g.fillStyle = "#c98a5a"; g.beginPath(); g.ellipse(146, 156, 16, 36, -0.2, 0, 7); g.fill(); g.beginPath(); g.ellipse(176, 156, 16, 36, 0.2, 0, 7); g.fill();
+    g.strokeStyle = "#b6f24a"; g.lineWidth = 3; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(161, 156, 50 + k * 16, -0.6, 0.6); g.stroke(); g.beginPath(); g.arc(161, 156, 50 + k * 16, Math.PI - 0.6, Math.PI + 0.6); g.stroke(); }
+    g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("pressure wave", 236, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ CLAP", 236, 176); } };
 // the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
 const PH_W = 0.86, PH_H = PH_W * 740 / 360;
 const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
@@ -217,9 +209,10 @@ const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyl
     g.fillStyle = right ? "#08110e" : "#f4f4ea"; fit(g, right ? o + " ✓" : o, 40, y + 34, 280, 24); });
   g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
 const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.034; PHONE.add(scr);
-const winGlow = new THREE.PointLight("#b6f24a", 0, 5, 1.4); winGlow.position.set(1.2, 2.6, 2.0); sc.add(winGlow);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 5, 1.4); winGlow.position.set(0.8, 2.6, 2.0); sc.add(winGlow);
 const VP = { y: 236, h: 754 };
-const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(0.7, 2.85, 6.0); cam.lookAt(1.25, 1.75, 0.5);
+const LOOK = new THREE.Vector3(0.3, 2.1, 0.4);
+const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(0.35, 2.65, 7.0); cam.lookAt(LOOK);
 cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
 const CAM0 = cam.position.clone();
 
@@ -227,36 +220,41 @@ const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector
 const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
   KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
   return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
+// where each hand aims: s = 0 palms touching in front of her chest, s = 1 pulled wide apart (ready to clap)
+const HY0 = 2.1, HZ0 = KZ + 0.945, HX0 = 0.115;   // palms touching: 1.12 (the arm) from each shoulder
+const aim = (side, s) => TGT.set(KX + side * (HX0 + 0.95 * s), HY0 + 0.15 * s, HZ0 - 0.4 * s);
+const smooth = (x) => x * x * (3 - 2 * x);
 function stage(P) {
   const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
   PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
-  const u = clamp((P.a - start) / FT), e = P.a <= start ? 0 : u ** 1.7;
-  // the door: standing open, then swinging shut faster and faster; on the slam it bounces a little in its frame
-  DOOR.rotation.y = late ? 0.06 * Math.exp(-age / 2.5) * Math.abs(Math.sin(age * 1.3)) : win ? 0 : OPEN * (1 - e);
-  // the room shakes on the slam (the camera jolts, the whiteboard rattles)
-  const sh = late ? Math.exp(-age / 2) : 0;
-  cam.position.set(CAM0.x + 0.05 * sh * Math.sin(age * 2.9), CAM0.y + 0.04 * sh * Math.cos(age * 3.7), CAM0.z); cam.lookAt(1.25, 1.75, 0.5);
-  BOARD.rotation.z = 0.02 * sh * Math.sin(age * 2.3);
-  // she sits at her desk, watching the door swing over her shoulder; on the slam she jumps, hands up
-  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.06; KID.g.position.y = -0.42 + 0.08 + (late ? 0.12 * Math.exp(-age / 2) : 0); KID.g.updateMatrixWorld(true);
-  let pose = { la: reach(KID.arms[0], TGT.set(KX - 0.55, TY + 0.12, 0.55)), ra: reach(KID.arms[1], TGT.set(KX + 0.55, TY + 0.12, 0.55)), headTurn: P.a <= start ? 0 : 0.55 * clamp(u * 2) };
-  if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: -0.2 * (1 - b) }; }
-  if (win) pose.headTurn = 0;
-  KID.pose(pose); KID.head.rotation.x = late ? -0.15 : 0.15;
-  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= start ? "happy" : u > 0.55 ? "worried" : "look6");
+  const u = clamp((P.a - start) / FT);
+  // her hands: pulled wide apart (ready), then swung together faster and faster (s = 1 − u²) until the palms meet;
+  // after the clap they bounce apart a little and she shakes off the sting
+  let s = P.a < start ? 0.3 + 0.7 * smooth(clamp(P.a / (start - 2))) : 1 - u * u;
+  if (late) s = 0.1 * Math.exp(-age / 4) * Math.abs(Math.sin(age * 0.8)) + (age > 6 ? 0.08 * smooth(clamp((age - 6) / 4)) : 0);
+  if (win) s = 0;
+  KID.g.rotation.x = 0; KID.g.position.y = late ? 0.04 * Math.exp(-age / 2) : 0; KID.g.updateMatrixWorld(true);
+  const pose = { la: reach(KID.arms[0], aim(-1, s)), ra: reach(KID.arms[1], aim(1, s)), headTilt: late ? 0.06 * Math.sin(age * 1.3) * Math.exp(-age / 5) : 0 };
+  KID.pose(pose); KID.head.rotation.x = 0.12 + (P.a >= start && !late ? 0.1 * u : 0);
+  // the hands turn palm to palm as they close
+  HANDS.forEach((h, i) => (h.rotation.y = (i ? -1 : 1) * 0.25 * (1 - s)));
+  KID.setFace(win ? "grin" : late ? (age < 3 ? "squint" : P.r % 2 ? "busted" : "cry") : P.a < start ? "happy" : "determined");
+  // a tiny jolt of the view on the clap
+  const sh = late ? Math.exp(-age / 1.5) : 0;
+  cam.position.set(CAM0.x + 0.02 * sh * Math.sin(age * 2.9), CAM0.y + 0.02 * sh * Math.cos(age * 3.7), CAM0.z); cam.lookAt(LOOK);
 }
 const V = new THREE.Vector3();
 const toScreen = (p) => { V.copy(p).project(cam); return { x: (V.x + 1) / 2 * 720, y: VP.y + (1 - V.y) / 2 * VP.h }; };
-const DOORW = new THREE.Vector3(HX - DWD * 0.5, DHT * 0.62, WZ);
-function overlay(g, P) {   // a comic "SLAM!" burst on the door, impact lines and a puff of dust, on the first late frames
-  if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 6) return;
-  const { x, y } = toScreen(DOORW), k = clamp(age / 6), R = 58 + 52 * k;
-  g.save(); g.strokeStyle = "#ffe14a"; g.lineWidth = 5; g.lineCap = "round"; g.globalAlpha = 1 - 0.6 * k;
-  for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i - 3.5) * 0.42, r0 = 70 + 20 * k, r1 = r0 + 34; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0 * 1.4); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1 * 1.4); g.stroke(); }
-  g.fillStyle = "rgba(220,210,190,.5)"; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(x - 50 + i * 20, y + 150 + 8 * Math.sin(i), 10 + 14 * k, 0, 7); g.fill(); }
-  g.globalAlpha = 1; g.translate(Math.min(x, 720 - R * 1.3 - 16), y - 40); g.rotate(-0.06); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
+const CLAPW = new THREE.Vector3(KX, HY0, HZ0);
+function overlay(g, P) {   // rings of sound spreading from her hands and a comic "CLAP!" burst, on the first late frames
+  if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 8) return;
+  const { x, y } = toScreen(CLAPW), k = clamp(age / 8), R = 54 + 46 * clamp(age / 6);
+  g.save(); g.lineCap = "round";
+  for (let j = 0; j < 3; j++) { const r = 40 + 42 * age - j * 38; if (r < 30) continue; g.globalAlpha = clamp(1 - r / 360) * 0.9; g.strokeStyle = j % 2 ? "#ffffff" : "#ffe14a"; g.lineWidth = 6 - j;
+    for (const sd of [0, Math.PI]) { g.beginPath(); g.arc(x, y, r, sd - 0.75, sd + 0.75); g.stroke(); } }
+  g.globalAlpha = 1 - 0.5 * k; g.translate(Math.min(x + 200, 720 - R * 1.3 - 16), y + 30); g.rotate(-0.06); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
   for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = "#e0342a"; g.font = `${Math.round(30 + 10 * k)}px Arc`; g.textAlign = "center"; g.fillText("SLAM!", 0, 11); g.restore(); }
+  g.fillStyle = "#e0342a"; g.font = `${Math.round(30 + 8 * clamp(age / 6))}px Arc`; g.textAlign = "center"; g.fillText("CLAP!", 0, 11); g.restore(); }
 
 // ---------------- the 2D layer ----------------
 const ui = document.getElementById("ui").getContext("2d");
