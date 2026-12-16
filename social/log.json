@@ -70,7 +70,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 4,
+    "per_day": 3,
     "default_slots": [
      "15:07",
      "16:09",
@@ -616,7 +616,8 @@
     "done": {
      "facebook": "KeVTEaipHmiIbP4JB51b",
      "youtube": "ILtG2HzwavVv8N33ZybB",
-     "instagram": "e6K9IddYuWMr34TeebXO"
+     "instagram": "e6K9IddYuWMr34TeebXO",
+     "tiktok": "EWtXUFuyJpFu4hPh8p7V"
     },
     "why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)"
    },
@@ -667,7 +668,8 @@
     "done": {
      "instagram": "d26cPT2ADIPBnvjNEIf8",
      "facebook": "iemDgm4FnR86iS0egyM7",
-     "youtube": "qdbcb68DH4GCpGi4p2KC"
+     "youtube": "qdbcb68DH4GCpGi4p2KC",
+     "tiktok": "4pXuTd6Bi8hGAkbZh3Au"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -681,7 +683,8 @@
     ],
     "done": {
      "instagram": "4RyigjXMPND6KSEkLRqc",
-     "youtube": "MxPf4uUXdVfmY5LHxoO1"
+     "youtube": "MxPf4uUXdVfmY5LHxoO1",
+     "tiktok": "89KTvCgT7VfOoAkAIWzb"
     },
     "why": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")"
    },
@@ -48760,7 +48763,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9d40ae796dfdb70c1317d82b082f221a619d8bf1/brand/social/unspool-ad-stapler-slam.mp4",
-   "caption": "pause it right as the stapler slams down 📎 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right as the stapler slams down 📎 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-xylbmpqy\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause Right As It Staples! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -48784,11 +48787,17 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-xylbmpqy",
+   "link": "https://unspool.cc/go?utm_source=youtube-xylbmpqy",
+   "status": "posted",
    "ayrshare_id": "XylbmpqYemaUq8H3kepR",
-   "created_at": "2026-12-15T22:30:33.738Z"
+   "created_at": "2026-12-15T22:30:33.738Z",
+   "posted_at": "2026-12-16T03:45:00Z",
+   "social_id": "Vxg1sAx9HLE",
+   "url": "https://youtu.be/Vxg1sAx9HLE",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-16T03:50:43.265Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -48984,6 +48993,201 @@
    "status": "scheduled",
    "ayrshare_id": "fuHexJ9AuG1c1gk87Mxe",
    "created_at": "2026-12-15T22:41:55.236Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "tiktok",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-16T12:00:00Z",
+   "video": "bottle-flip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/679b7132cd7c846f57ecb32277a84e7860b4c180/brand/social/unspool-ad-bottle-flip.mp4",
+   "caption": "pause it right as the water bottle lands 💧 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" / \"post timing videos every 30 min on yt\" (new timing challenges)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "EWtXUFuyJpFu4hPh8p7V",
+   "created_at": "2026-12-16T03:51:06.508Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "tiktok",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-16T17:30:00Z",
+   "video": "domino-fall",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7daeade062ea23dbe05529ae90c67d8d77900cca/brand/social/unspool-ad-domino-fall.mp4",
+   "caption": "pause it right before the last domino hits the textbook 📚 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "4pXuTd6Bi8hGAkbZh3Au",
+   "created_at": "2026-12-16T03:51:07.575Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "tiktok",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-17T00:00:00Z",
+   "video": "ice-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/20b0843b511e5fbc05887d500ed4cf4ae1a8e218/brand/social/unspool-ad-ice-drop.mp4",
+   "caption": "pause it right before the ice hits the drink 🧊 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-10 7:20 pm ET: \"turn back into hourly and make it more angering reels using the data you have from the last reels you posted by engagement\" (next part of a top-engagement story, built to STORY-RULES.md \"More anger\")",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "89KTvCgT7VfOoAkAIWzb",
+   "created_at": "2026-12-16T03:51:10.379Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "facebook",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-16T12:00:00Z",
+   "video": "rage-lemonade-copycat",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/66b940b1577f48d4e1daa9167a2b0dba457bf5c0/brand/social/unspool-ad-rage-lemonade-copycat.mp4",
+   "caption": "Pia's lemonade stand made $300... then the neighbor copied her recipe right next door 😡 A: Show everyone her recipe card · B: Drop her price to 25 cents. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#business #neighbors #summer #storytime",
+   "title": "Pia's lemonade stand made $300...",
+   "tags": [
+    "business",
+    "neighbors",
+    "summer",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-lemonade-copycat",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "kW0TlPlm8opZrzgd0YYP",
+   "created_at": "2026-12-16T03:51:11.590Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-16T21:30:00Z",
+   "video": "rage-anniversary-gift",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ed1b68809b1f1da336bbf636e15fa8bb598271ff/brand/social/unspool-ad-rage-anniversary-gift.mp4",
+   "caption": "I spent 3 months making my parents' anniversary photo book... my sister signed ONLY her name 😡 and they cried. A: Show Mom the drafts on my laptop · B: Let it go for their anniversary. comment A or B 👇\n\nturn your notes into study reels at unspool.cc\n\n#family #siblings #gifts #storytime",
+   "title": "I spent 3 months making my parents' anniversary photo book...",
+   "tags": [
+    "family",
+    "siblings",
+    "gifts",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-anniversary-gift",
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "uDoekkSUdmdzp6okMVFr",
+   "created_at": "2026-12-16T03:51:12.480Z"
   }
  ],
  "comments": {
@@ -49730,52 +49934,32 @@
   },
   "2026-12-15": {
    "tiktok": {
-    "followers": 29,
+    "followers": 148,
     "total_views": 33792,
-    "total_likes": 830,
-    "posts": 63
+    "total_likes": 4760,
+    "posts": 64
    },
    "instagram": {
-    "followers": 511,
+    "followers": 514,
     "total_views": null,
-    "total_likes": 14558,
-    "posts": 111
+    "total_likes": 14911,
+    "posts": 124
    },
    "youtube": {
-    "followers": 95,
-    "total_views": 76316,
-    "total_likes": 808,
-    "posts": 52
+    "followers": 101,
+    "total_views": 159217,
+    "total_likes": 2283,
+    "posts": 60
    },
    "facebook": {
     "followers": 6,
-    "total_views": 16626,
+    "total_views": 16940,
     "total_likes": null,
     "posts": null
    }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-14T01:39:13.051Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T01:39:14.876Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-14T01:39:50.553Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T03:37:48.612Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T03:37:52.144Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-14T03:38:42.545Z",
    "command": "plan"
@@ -50555,6 +50739,26 @@
   {
    "at": "2026-12-16T03:37:47.200Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-16T03:50:40.416Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-16T03:50:43.429Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-16T03:50:43.586Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-16T03:50:53.662Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-16T03:51:04.868Z",
+   "command": "nightly"
   }
  ],
  "manual_matches": {
@@ -51341,46 +51545,47 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-15T18:11:06.160Z",
-  "tested": 109,
-  "untested": 125,
+  "at": "2026-12-16T03:50:53.669Z",
+  "tested": 114,
+  "untested": 122,
   "top": [
    "the-text-part-2-walk",
    "backpack-zip",
    "locked-in",
    "splat-drop",
    "the-text-part-2-slap",
+   "calc-slide",
    "hypergamy",
+   "bubble-pop",
    "ball-hoop",
    "cap-flip",
-   "bubble-pop",
-   "calc-slide",
    "locker-slam",
-   "the-text-part-6",
-   "book-stack",
-   "type-a-topic",
    "the-text-part-8",
+   "type-a-topic",
+   "the-text-part-6",
    "the-text-part-5",
+   "book-stack",
    "rage-mvp-part-2",
    "pen-click",
-   "rage-college-fund-part-2",
-   "the-text-part-7",
-   "stock-market",
+   "pencil-snap",
    "rage-concert-ticket-part-2",
-   "chair-tip",
-   "rage-lost-earbuds",
-   "rage-thanksgiving-essay",
+   "the-text-part-7",
+   "rage-college-fund-part-2",
+   "stock-market",
    "paper-plane",
    "the-text-part-2",
+   "chair-tip",
    "rage-science-fair-part-3",
-   "rage-hall-pass",
+   "rage-lost-earbuds",
    "rage-fake-screenshot-part-2",
+   "rage-thanksgiving-essay",
    "rage-prom-queen-part-2",
    "speak-now-part-1",
    "first-day-at-unspool",
-   "the-text-part-3",
    "rage-wrong-kid-part-2",
-   "rage-short-paycheck",
+   "the-text-part-3",
+   "rage-hall-pass",
+   "rage-fake-screenshot-part-3",
    "rage-college-fund"
   ],
   "retired": [
@@ -51554,87 +51759,17 @@
    "units_used": 1212,
    "organic_50k_plus": 199,
    "wrote": "social/trends/2026-12-15-animated.json"
+  },
+  {
+   "at": "2026-12-16T03:51:03.208Z",
+   "source": "youtube",
+   "purpose": "trend research",
+   "units_used": 1212,
+   "organic_50k_plus": 157,
+   "wrote": "social/trends/2026-12-16.json"
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-06T09:44:06.464Z",
-   "kind": "rule",
-   "decision": "every caption/description/comment link is /go?utm_source=<platform>(-<code>)",
-   "why": "the owner, 2026-12-06: the owner panel matches visits to posts by the code or by release time"
-  },
-  {
-   "at": "2026-12-06T10:12:19.288Z",
-   "kind": "trend-ads",
-   "decision": "batch 1 emailed to the owner for approval: the-text-part-3, teen-sleep-clock",
-   "why": "owner rule: the first batch of new trend ads is emailed and posts only after the owner replies approve"
-  },
-  {
-   "at": "2026-12-06T10:15:43.408Z",
-   "kind": "trend-ads",
-   "decision": "batch 1 approved by the owner: the-text-part-3, teen-sleep-clock; first_batch_approved set, so later trend ads that pass the checklist may post on their own",
-   "why": "the owner replied \"i approve both ads\" in the Claude session"
-  },
-  {
-   "at": "2026-12-06T10:24:51.961Z",
-   "kind": "post",
-   "decision": "cancelled tiktok spool-skit at 2026-12-06T21:00:00Z",
-   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
-  },
-  {
-   "at": "2026-12-06T10:24:52.405Z",
-   "kind": "post",
-   "decision": "cancelled tiktok type-a-topic at 2026-12-07T01:30:00Z",
-   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
-  },
-  {
-   "at": "2026-12-06T10:24:52.843Z",
-   "kind": "post",
-   "decision": "cancelled instagram snap-a-page at 2026-12-06T17:30:00Z",
-   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
-  },
-  {
-   "at": "2026-12-06T10:24:53.228Z",
-   "kind": "post",
-   "decision": "cancelled instagram all-nighter at 2026-12-06T23:30:00Z",
-   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
-  },
-  {
-   "at": "2026-12-06T10:24:53.666Z",
-   "kind": "post",
-   "decision": "cancelled youtube uranus at 2026-12-06T20:30:00Z",
-   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
-  },
-  {
-   "at": "2026-12-06T10:24:53.948Z",
-   "kind": "post",
-   "decision": "cancelled facebook hypergamy at 2026-12-07T02:00:00Z",
-   "why": "the owner asked for the two approved trend ads to go out today (2026-12-06); replaced by them"
-  },
-  {
-   "at": "2026-12-06T10:53:08.722Z",
-   "kind": "ad",
-   "decision": "future-girl-recall added (experiment ad, 3D character by FERUL) and queued on TikTok, YouTube, Instagram and Facebook",
-   "why": "the owner supplied the character and asked for an experiment ad; it passed the brand/ads/README.md checks"
-  },
-  {
-   "at": "2026-12-06T14:44:09.636Z",
-   "kind": "tags",
-   "decision": "topic tags: story ads and non-study explainers post with tags that match the video (topic_tags in social/ads.json) on every platform; The Text and hypergamy use the owner's own sets",
-   "why": "the owner pointed out their #relationship #cheating tags; their topic-tagged posts beat our study-tagged ones (Part 2 slap 680 views and 7 comments vs 321/323; hypergamy 2,713)"
-  },
-  {
-   "at": "2026-12-06T14:44:09.636Z",
-   "kind": "approval",
-   "decision": "all ads approved: new ads post once they pass the checklist, no approval email",
-   "why": "the owner: \"I approve all ads\""
-  },
-  {
-   "at": "2026-12-06T14:44:09.636Z",
-   "kind": "volume",
-   "decision": "per day: TikTok 3 → 5, YouTube 3 → 4, Instagram 2 → 3, Facebook 2 → 3 (max 6/5/4/4)",
-   "why": "the owner: \"you can be more aggressive with posting\""
-  },
   {
    "at": "2026-12-06T14:46:56.732Z",
    "kind": "post",
@@ -54651,6 +54786,92 @@
    "kind": "post",
    "decision": "cancelled instagram bite-force-cats-bears at 2026-12-16T02:26:00Z",
    "why": "owner 2026-12-15 5:21 pm ET: \"INSTAGRAM SHOULD BE 2x an HOUR ... INSTAGRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES\""
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "pencil-snap: middle -> top",
+   "why": "score 1.307 over 3 post(s) on instagram+facebook+youtube; more top slots"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "rage-fake-screenshot-part-3: middle -> top",
+   "why": "score 0.729 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "rage-short-paycheck: top -> middle",
+   "why": "score 0.647 over 1 post(s) on facebook; normal rotation"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "rage-stolen-painting-part-3: untested -> middle",
+   "why": "score 0.628 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "bottle-flip: bottom -> middle",
+   "why": "score 0.569 over 2 post(s) on facebook+youtube; normal rotation"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "rage-cheer-tryouts-part-3: untested -> middle",
+   "why": "score 0.542 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "sticky-note: bottom -> middle",
+   "why": "score 0.456 over 3 post(s) on tiktok+facebook+youtube; normal rotation"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "rage-cheer-tryouts-part-2: bottom -> middle",
+   "why": "score 0.438 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "every-students-problem: middle -> bottom",
+   "why": "score 0.397 over 4 post(s) on tiktok+instagram+youtube+facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "rage-dance-solo-part-3: untested -> bottom",
+   "why": "score 0.318 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "how-to-study-better: untested -> bottom",
+   "why": "score 0.092 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-16T03:50:53.678Z",
+   "kind": "ad",
+   "decision": "notes-to-lesson-in-minutes: untested -> bottom",
+   "why": "score 0.074 over 1 post(s) on instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-16T03:50:53.689Z",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "instagram stepped back to 3 a day",
+   "why": "6 posts rejected in 3 days",
+   "needs_owner": true
+  },
+  {
+   "at": "2026-12-16T03:51:12.485Z",
+   "kind": "plan",
+   "decision": "planned 2026-12-16 at the end of 2026-12-15",
+   "why": "tiktok: no format left out; instagram: left out trend-explainer; youtube: left out product-demo; facebook: left out direct-pitch"
   }
  ],
  "breakouts": [
@@ -55976,6 +56197,35 @@
     "facebook": {
      "followers": 6,
      "total_views": 16626,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-16T03:50:53.516Z",
+   "snap": {
+    "tiktok": {
+     "followers": 148,
+     "total_views": 33792,
+     "total_likes": 4760,
+     "posts": 64
+    },
+    "instagram": {
+     "followers": 514,
+     "total_views": null,
+     "total_likes": 14911,
+     "posts": 124
+    },
+    "youtube": {
+     "followers": 101,
+     "total_views": 159217,
+     "total_likes": 2283,
+     "posts": 60
+    },
+    "facebook": {
+     "followers": 6,
+     "total_views": 16940,
      "total_likes": null,
      "posts": null
     }
