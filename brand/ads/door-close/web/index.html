@@ -146,13 +146,13 @@ planks.wrapS = planks.wrapT = THREE.RepeatWrapping; planks.repeat.set(4, 4);
 box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.6 }), 0, -0.1, 0, sc);
 box(30, 14, 0.3, M("#4a6a62"), 0, 7, -2.6, sc);
 // the whiteboard on the wall: her physics notes (all correct)
-const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(0.3, 3.4, -2.43);
+const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(1.25, 3.45, -2.43);
 { const b = canvasTex(1100, 520, (g) => { g.fillStyle = "#f6f7f4"; g.fillRect(0, 0, 1100, 520); g.fillStyle = "#1f2a5a"; g.font = "62px Arc"; g.fillText("Physics · momentum", 50, 95);
     g.font = "46px Arc"; g.fillText("p = m × v  (mass × velocity)", 50, 185); g.fillText("the faster it moves, the more p", 50, 255); g.fillStyle = "#2a8a5a"; g.fillText("quiz Friday!", 50, 340);
     g.fillStyle = "#c03030"; g.font = "40px Arc"; g.fillText("(close the door GENTLY please)", 50, 450); });
-  box(4.9, 2.0, 0.06, M("#9aa0a8", { roughness: 0.4, metalness: 0.4 }), 0, 0, -0.02, BOARD);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(4.7, 1.8), new THREE.MeshStandardMaterial({ map: b, roughness: 0.5 })); m.position.z = 0.015; BOARD.add(m);
-  box(1.6, 0.06, 0.14, M("#9aa0a8"), 0, -1.0, 0.06, BOARD); }
+  box(3.95, 1.95, 0.06, M("#9aa0a8", { roughness: 0.4, metalness: 0.4 }), 0, 0, -0.02, BOARD);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.75, 1.77), new THREE.MeshStandardMaterial({ map: b, roughness: 0.5 })); m.position.z = 0.015; BOARD.add(m);
+  box(1.6, 0.06, 0.14, M("#9aa0a8"), 0, -0.98, 0.06, BOARD); }
 // the classroom door, on the back wall to the right, hinged on its right edge; a dark hallway behind it
 const HX = 3.75, DWD = 1.15, DHT = 2.5, WZ = -2.44;
 { const hall = new THREE.Mesh(new THREE.PlaneGeometry(DWD, DHT), M("#141218", { roughness: 1 })); hall.position.set(HX - DWD / 2, DHT / 2, WZ - 0.005); sc.add(hall);
@@ -188,7 +188,7 @@ const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#1f2a5a"; g.font = "58px Arc"; g.fillText("Why a door slams", 50, 100);
   g.font = "38px Arc"; ["a draft pushes on the door", "it speeds up as it swings", "→ it gains momentum", "momentum p = mass × velocity", "the frame stops it all at once"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
   g.fillStyle = "#c03030"; g.fillText("= a big force, fast: SLAM", 50, 560);
-  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("impulse", 760, 100); g.font = "36px Arc"; ["force × time = change", "   in momentum", "stop it slower (shorter", "   force, longer time) → softer"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("impulse", 760, 100); g.font = "36px Arc"; ["force × time = change", "   in momentum", "stop it slower (smaller", "   force, longer time) → softer"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
   g.fillStyle = "#c03030"; g.fillText("sound in air:", 760, 500); g.fillText("about 343 m/s", 760, 560); });
 const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.75, TY + 0.06, 1.0); NB.rotation.set(0.3, 0.1, 0);
 box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
@@ -223,7 +223,10 @@ const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.
 cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
 const CAM0 = cam.position.clone();
 
-const LV = new THREE.Vector3(), AP = new THREE.Vector3();
+const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector3();
+const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
+  KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
+  return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
 function stage(P) {
   const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
   PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
@@ -235,10 +238,10 @@ function stage(P) {
   cam.position.set(CAM0.x + 0.05 * sh * Math.sin(age * 2.9), CAM0.y + 0.04 * sh * Math.cos(age * 3.7), CAM0.z); cam.lookAt(1.25, 1.75, 0.5);
   BOARD.rotation.z = 0.02 * sh * Math.sin(age * 2.3);
   // she sits at her desk, watching the door swing over her shoulder; on the slam she jumps, hands up
-  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.06; KID.g.position.y = -0.42 + 0.08 + (late ? 0.12 * Math.exp(-age / 2) : 0);
-  let pose = { la: [-0.5, 0.05], ra: [-0.5, -0.05], headTurn: P.a <= start ? 0 : -0.5 * clamp(u * 2) };
+  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.06; KID.g.position.y = -0.42 + 0.08 + (late ? 0.12 * Math.exp(-age / 2) : 0); KID.g.updateMatrixWorld(true);
+  let pose = { la: reach(KID.arms[0], TGT.set(KX - 0.55, TY + 0.12, 0.55)), ra: reach(KID.arms[1], TGT.set(KX + 0.55, TY + 0.12, 0.55)), headTurn: P.a <= start ? 0 : 0.55 * clamp(u * 2) };
   if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: -0.2 * (1 - b) }; }
-  if (win) pose = { la: [-0.5, 0.05], ra: [-1.1, 0.45], headTurn: 0 };
+  if (win) pose.headTurn = 0;
   KID.pose(pose); KID.head.rotation.x = late ? -0.15 : 0.15;
   KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= start ? "happy" : u > 0.55 ? "worried" : "look6");
 }
