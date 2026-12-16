@@ -46863,6 +46863,30 @@
       "saves": 0.86
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-16T05:38:35.727Z",
+     "age_h": 25,
+     "metrics": {
+      "views": 4398,
+      "watch": 10.074,
+      "avg_watch_s": 10.074,
+      "likes": 63,
+      "comments": 5,
+      "shares": 1,
+      "saves": 2,
+      "reach": 2203
+     },
+     "score": 0.431,
+     "ratios": {
+      "views": 0.26,
+      "watch": 0.95,
+      "likes": 0.28,
+      "comments": 0.39,
+      "shares": 0.09,
+      "saves": 0.42
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -47569,7 +47593,32 @@
    "posted_at": "2026-12-15T22:05:00Z",
    "social_id": "17999061753062067",
    "url": "https://www.instagram.com/reel/Dg_D-kAuFjd/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T05:38:37.839Z",
+     "age_h": 7.6,
+     "metrics": {
+      "views": 1095,
+      "watch": 8.8,
+      "avg_watch_s": 8.8,
+      "likes": 20,
+      "comments": 1,
+      "shares": 9,
+      "saves": 4,
+      "reach": 925
+     },
+     "score": 0.659,
+     "ratios": {
+      "views": 0.18,
+      "watch": 0.69,
+      "likes": 0.24,
+      "comments": 0.15,
+      "shares": 1.97,
+      "saves": 1.64
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -47882,7 +47931,27 @@
    "url": "https://youtu.be/mxtki0kNBEk",
    "link_tries": 1,
    "link_tagged_at": "2026-12-15T23:37:39.283Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T05:38:38.530Z",
+     "age_h": 6.9,
+     "metrics": {
+      "views": 1846,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 2,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.71,
+     "ratios": {
+      "views": 2.02,
+      "comments": 0.77
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -48010,7 +48079,32 @@
    "posted_at": "2026-12-15T22:45:00Z",
    "social_id": "18178495474460170",
    "url": "https://www.instagram.com/reel/Dg_InztweoY/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T05:38:39.806Z",
+     "age_h": 6.9,
+     "metrics": {
+      "views": 1521,
+      "watch": 15.239,
+      "avg_watch_s": 15.239,
+      "likes": 16,
+      "comments": 1,
+      "shares": 0,
+      "saves": 3,
+      "reach": 1283
+     },
+     "score": 0.525,
+     "ratios": {
+      "views": 0.25,
+      "watch": 1.19,
+      "likes": 0.19,
+      "comments": 0.15,
+      "shares": 0,
+      "saves": 1.23
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -48056,7 +48150,32 @@
    "posted_at": "2026-12-15T23:15:00Z",
    "social_id": "18035115362692085",
    "url": "https://www.instagram.com/reel/Dg_MFTtw1NV/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T05:38:40.925Z",
+     "age_h": 6.4,
+     "metrics": {
+      "views": 2729,
+      "watch": 9.983,
+      "avg_watch_s": 9.983,
+      "likes": 33,
+      "comments": 5,
+      "shares": 0,
+      "saves": 1,
+      "reach": 1422
+     },
+     "score": 0.5,
+     "ratios": {
+      "views": 0.46,
+      "watch": 0.78,
+      "likes": 0.39,
+      "comments": 0.77,
+      "shares": 0,
+      "saves": 0.41
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -48369,9 +48488,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "IMTndQBa1J8LtOO8ZNS6",
-   "created_at": "2026-12-15T22:24:08.847Z"
+   "created_at": "2026-12-15T22:24:08.847Z",
+   "posted_at": "2026-12-16T04:00:00Z",
+   "social_id": "17925643830531092",
+   "url": "https://www.instagram.com/reel/Dg_slHzhy7A/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-15",
@@ -48411,9 +48534,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "lD7IiZDEIcaaS6qE20V2",
-   "created_at": "2026-12-15T22:24:11.140Z"
+   "created_at": "2026-12-15T22:24:11.140Z",
+   "posted_at": "2026-12-16T04:30:00Z",
+   "social_id": "17952261093072135",
+   "url": "https://www.instagram.com/reel/Dg_wDxlhJ0z/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-16",
@@ -48453,9 +48580,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "X5436OJLYAWQNVrwC77i",
-   "created_at": "2026-12-15T22:24:12.565Z"
+   "created_at": "2026-12-15T22:24:12.565Z",
+   "posted_at": "2026-12-16T05:00:00Z",
+   "social_id": "18125701751281680",
+   "url": "https://www.instagram.com/reel/Dg_ziKNhKQH/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-16",
@@ -48492,9 +48623,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "GwAXwWLkhB7LWC4gfjuO",
-   "created_at": "2026-12-15T22:24:13.982Z"
+   "created_at": "2026-12-15T22:24:13.982Z",
+   "posted_at": "2026-12-16T05:30:00Z",
+   "social_id": "18225219250349362",
+   "url": "https://www.instagram.com/reel/Dg_27PCqHMC/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-16",
@@ -48808,7 +48943,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/335374ad80eda0e40165d759af7fe7d1694469f2/brand/social/unspool-ad-popcorn-pop.mp4",
-   "caption": "pause it right before the popcorn pops 🍿 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right before the popcorn pops 🍿 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-bgiqogwe\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause Before The Popcorn Pops! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -48832,11 +48967,17 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-bgiqogwe",
+   "link": "https://unspool.cc/go?utm_source=youtube-bgiqogwe",
+   "status": "posted",
    "ayrshare_id": "bGiQOgWEx2pMmSkHqgGI",
-   "created_at": "2026-12-15T22:30:34.746Z"
+   "created_at": "2026-12-15T22:30:34.746Z",
+   "posted_at": "2026-12-16T04:35:00Z",
+   "social_id": "zILQF1Jqq2c",
+   "url": "https://youtu.be/zILQF1Jqq2c",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-16T05:38:30.279Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-16",
@@ -48847,7 +48988,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1346480d24cbf61069b32b77055a735594dc1a7f/brand/social/unspool-ad-toast-pop.mp4",
-   "caption": "pause it right before the toast pops 🍞 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right before the toast pops 🍞 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-biyqe6fq\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause Before The Toast Pops! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -48871,11 +49012,17 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-biyqe6fq",
+   "link": "https://unspool.cc/go?utm_source=youtube-biyqe6fq",
+   "status": "posted",
    "ayrshare_id": "BIyqe6fQ5owFvuXEFJie",
-   "created_at": "2026-12-15T22:30:35.571Z"
+   "created_at": "2026-12-15T22:30:35.571Z",
+   "posted_at": "2026-12-16T05:25:00Z",
+   "social_id": "ls4X_zTsk2c",
+   "url": "https://youtu.be/ls4X_zTsk2c",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-16T05:38:33.793Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-16",
@@ -49961,14 +50108,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T03:38:42.545Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T03:50:48.284Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-14T03:50:49.198Z",
    "command": "collect"
   },
@@ -50759,6 +50898,14 @@
   {
    "at": "2026-12-16T03:51:04.868Z",
    "command": "nightly"
+  },
+  {
+   "at": "2026-12-16T05:38:20.852Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-16T05:38:34.846Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
@@ -51770,12 +51917,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-06T14:46:56.732Z",
-   "kind": "post",
-   "decision": "cancelled instagram teen-sleep-clock at 2026-12-06T17:30:00Z",
-   "why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
-  },
   {
    "at": "2026-12-06T14:46:57.015Z",
    "kind": "post",
