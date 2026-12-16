@@ -181,7 +181,10 @@
        "cookie-snap",
        "marker-cap",
        "dice-roll",
-       "lightning-flash"
+       "lightning-flash",
+       "coffee-spill",
+       "laptop-slam",
+       "textbook-drop"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -252,7 +255,10 @@
       "cookie-snap",
       "marker-cap",
       "dice-roll",
-      "lightning-flash"
+      "lightning-flash",
+      "coffee-spill",
+      "laptop-slam",
+      "textbook-drop"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -2531,6 +2537,27 @@
     "done": {
      "instagram": "Syoz0m4Tj3CXaNEOB5SL"
     }
+   },
+   {
+    "ad": "coffee-spill",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post"
+   },
+   {
+    "ad": "laptop-slam",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post"
+   },
+   {
+    "ad": "textbook-drop",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post"
    }
   ],
   "no_repeats": {
