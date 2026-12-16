@@ -9050,6 +9050,92 @@
     ]
    },
    "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "id": "dice-roll",
+   "file": "brand/social/unspool-ad-dice-roll.mp4",
+   "family": "dice-roll",
+   "title": "Pause When The Die Lands On Six! Can You Actually Stop at 0 ms?",
+   "duration_s": 9.6,
+   "size": "720x1280",
+   "caption_short_form": "pause it right when the die lands on six 🎲 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "pause it right when the die lands on six 🎲 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a 0 ms timing challenge (\"Pause When The Die Lands On Six! Can you actually stop at 0 ms?\") in the splat-drop / popcorn-pop / door-close layout: 8 rounds (ROLL 1/8 … 8/8) where our student tosses a big white die that tumbles in an arc and lands on a mat, six up, a bottom panel with the verdict, a signed ms readout and an Early → 0 ms → Late bar, and the product band on every frame; on exactly one frame (204 of 288, 6.8 s, on \"Unspool\") it reads 0 ms ✓ PERFECT and a phone shows the same notes as an Unspool reel + quiz (P(six) = 1/6; two sixes in a row = 1/36); a seamless 9.6 s loop (brand/ads/dice-roll)",
+   "format_source_note": "a common 0 ms pause challenge, in the same pipeline and layout as splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4, as door-close / water-balloon), trimmed and sped up within the rules by build-vo.py (see README); no take regenerated; longest pause 0.32 s",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/dice-roll",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"Pause it right when the die lands on six, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 143,
+   "elevenlabs_characters_why": "one take of the 143-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, sound effects ducked under the words, a chime for the 0 ms round; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the die lands on six, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "id": "lightning-flash",
+   "file": "brand/social/unspool-ad-lightning-flash.mp4",
+   "family": "lightning-flash",
+   "title": "Pause When The Lightning Flashes! Can You Actually Stop at 0 ms?",
+   "duration_s": 9.6,
+   "size": "720x1280",
+   "caption_short_form": "pause it right when the lightning flashes ⚡ what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "pause it right when the lightning flashes ⚡ what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a 0 ms timing challenge (\"Pause When The Lightning Flashes! Can you actually stop at 0 ms?\") in the splat-drop / popcorn-pop / door-close layout: 8 rounds (FLASH 1/8 … 8/8) where on a stormy night the clouds flicker behind our student until lightning strikes and the room flashes, a bottom panel with the verdict, a signed ms readout and an Early → 0 ms → Late bar, and the product band on every frame; on exactly one frame (204 of 288, 6.8 s, on \"Unspool\") it reads 0 ms ✓ PERFECT and a phone shows the same notes as an Unspool reel + quiz (light is faster than sound: you see the flash before the thunder); a seamless 9.6 s loop (brand/ads/lightning-flash)",
+   "format_source_note": "a common 0 ms pause challenge, in the same pipeline and layout as splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4, as door-close / water-balloon), trimmed and sped up within the rules by build-vo.py (see README); no take regenerated; longest pause 0.32 s",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/lightning-flash",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"Pause it right when the lightning flashes, or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 144,
+   "elevenlabs_characters_why": "one take of the 144-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, sound effects ducked under the words, a chime for the 0 ms round; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the lightning flashes, or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes."
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
