@@ -1,9 +1,9 @@
 # Original music + sound for tray-drop, all made here (no outside audio, no song, nothing modelled on any track).
 # The 9.6 s loop = 16 beats at 100 bpm = 8 rounds of 2 beats, so it repeats seamlessly with the video: every sound is added
 # circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked C major -> A minor -> F -> G bass and pads,
-# a hinge creak and a rising whoosh of air as the door swings shut faster and faster, a SLAM (a deep thud, a wooden knock and the
-# door's window rattling) on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
-# name; no slam on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
+# a soft scrape as she pushes the tray along the table and a rising whoosh of air as it falls, faster and faster, a CLANG (a sharp knock,
+# a hollow plastic ring, a thud and the food clattering down) on every late round, and a bright chime for the one 0 ms frame (started at the end
+# of "Unspool", so nothing plays over the name; no clang on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
 # 4x-oversampled limiter at -3.3 dBFS.
 #   brand/ads/tools/.venv/bin/python brand/ads/tray-drop/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
@@ -29,22 +29,25 @@ for b in range(NB):
 for i, (root, third) in enumerate([(48, 4), (45, 3), (41, 4), (43, 4)]):   # C -> A minor -> F -> G, 4 beats each
     for s in range(8): add(bed, (i * 4 + s * 0.5) * BEAT, tone(note(root + (12 if s % 4 == 3 else 0)), 0.28, 12, (1, .5, .2)), 0.13)
     for m in [root + 24, root + 24 + third, root + 31]: add(bed, i * 4 * BEAT, tone(note(m), 2.2, 1.8, (1, .2), 0.08), 0.02)
-def creak(d):   # a door hinge: a scratchy tone gliding up, rough (pulsed) like metal rubbing
-    t = np.arange(int(SR * d)) / SR; f = 420 + 260 * (t / d) ** 1.5; ph = 2 * np.pi * np.cumsum(f) / SR
-    x = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3.1 * ph)) * (0.6 + 0.4 * (np.sin(2 * np.pi * 37 * t) > 0))
-    return x * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.03)
-def slam(d=0.5):   # the door hitting its frame: a deep thud, a wooden knock, then the window rattling
+def scrape(d):   # the tray pushed along the table: a soft rough scrape
+    n = int(SR * d); t = np.arange(n) / SR
+    return hp(lp(rng.standard_normal(n), 6), 3) * (0.7 + 0.3 * np.sin(2 * np.pi * 23 * t)) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.03)
+def clang(d=0.7):   # a plastic tray hitting a tile floor: a sharp knock, a hollow clatter and the food rattling and rolling
     t = np.arange(int(SR * d)) / SR
-    thud = np.sin(2 * np.pi * (48 + 90 * np.exp(-t * 40)) * t) * np.exp(-t * 9)
-    knock = lp(rng.standard_normal(len(t)), 4) * np.exp(-t * 45) + 0.6 * np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30)
-    rattle = hp(rng.standard_normal(len(t)), 2) * (np.sin(2 * np.pi * 26 * t) > 0.3) * np.exp(-t * 12) * 0.35
-    return 1.1 * thud + 0.8 * knock + rattle
+    knock = lp(rng.standard_normal(len(t)), 3) * np.exp(-t * 50)
+    body = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in [(310, 1, 22), (587, .7, 28), (1130, .45, 34), (1870, .3, 40)])
+    thud = np.sin(2 * np.pi * (70 + 80 * np.exp(-t * 40)) * t) * np.exp(-t * 14)
+    clatter = np.zeros(len(t))
+    for j in range(9):   # the apple, the carton and the peas landing one after another
+        s0 = int(SR * (0.04 + 0.05 * j + 0.02 * rng.random())); m = int(SR * 0.04)
+        if s0 + m < len(t): clatter[s0:s0 + m] += hp(rng.standard_normal(m), 2) * np.exp(-np.arange(m) / SR * 90) * (0.8 - 0.06 * j)
+    return 0.9 * knock + 0.6 * body + 0.9 * thud + 0.5 * clatter
 for e in PL["events"]:
     d = e["t"] - e["release"]; n = int(SR * d)
-    add(sfx, e["release"], creak(d), 0.05)                                                                                     # the hinge creaks as it swings
-    add(sfx, e["release"], lp(rng.standard_normal(n), 12) * (np.arange(n) / n) ** 2, 0.35)                                     # whoosh of air, faster and faster
+    add(sfx, e["push"], scrape(e["release"] - e["push"]), 0.12)                                                                 # pushed along the table
+    add(sfx, e["release"], lp(rng.standard_normal(n), 12) * (np.arange(n) / n) ** 2, 0.3)                                       # whoosh of air as it falls, faster and faster
     if e["win"]: continue
-    add(sfx, e["t"], slam(), 0.5)                                                                                               # SLAM
+    add(sfx, e["t"], clang(), 0.55)                                                                                             # CLANG
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, u["end"] + j * 0.04, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)
 U0, U1 = u["start"] - 0.08, u["end"]
