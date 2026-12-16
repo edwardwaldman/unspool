@@ -303,7 +303,8 @@
      "quote": "ALSO INSTAGRAM SHOULD BE 2x an HOUR AND SO SBOULD YOUTUBE STOP YOUTUBE ONLY TOMINGS AND INSTAHRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES",
      "at": "2026-12-15T22:21:51Z",
      "meaning": "Instagram 2 posts an hour, only proven stories (5,000+ views series) and timing ads; YouTube 2 an hour, timing ads only."
-    }
+    },
+    "owner_rule_2026_12_16": "Owner 2026-12-16 ~10:45 am ET: \"Same amount as yesterday for both platforms do everything the same\" (YouTube 16 timing ads on 2026-12-17, as on 2026-12-15; Instagram 2 an hour, timings + successful stories, as on 2026-12-15)."
    },
    "youtube": {
     "enabled": true,
@@ -380,7 +381,9 @@
      "2026-12-15": 16,
      "2026-12-16": 12,
      "why": "Owner said 'Yes extra timing ads' on 2026-12-15: 6 YouTube posts a day (3 extra timing ads) while the spam guard is on, until it lifts 2026-12-16 12:38 pm ET.",
-     "why_2": "Owner 2026-12-15 5:29 pm ET: \"Nah I went 10 more timing posts until 3 am for yt\" (10 more timing ads tonight past the guard, on top of the 6)."
+     "why_2": "Owner 2026-12-15 5:29 pm ET: \"Nah I went 10 more timing posts until 3 am for yt\" (10 more timing ads tonight past the guard, on top of the 6).",
+     "2026-12-17": 16,
+     "why_3": "Owner 2026-12-16 ~10:45 am ET: \"Same amount as yesterday for both platforms do everything the same\" (YouTube 16 timing ads on 2026-12-17, as on 2026-12-15; Instagram 2 an hour, timings + successful stories, as on 2026-12-15)."
     },
     "owner_rule_2026_12_15": {
      "quote": "ALSO INSTAGRAM SHOULD BE 2x an HOUR AND SO SBOULD YOUTUBE STOP YOUTUBE ONLY TOMINGS",
@@ -56724,6 +56727,11 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-16T15:45:00Z",
+   "what": "16 new timing ads ordered for 2026-12-17 (YouTube 16, Instagram same as 2026-12-15)",
+   "why": "Owner 2026-12-16 ~10:45 am ET: \"Same amount as yesterday for both platforms do everything the same\" (YouTube 16 timing ads on 2026-12-17, as on 2026-12-15; Instagram 2 an hour, timings + successful stories, as on 2026-12-15)."
   }
  ],
  "breakouts": [
