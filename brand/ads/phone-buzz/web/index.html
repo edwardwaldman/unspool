@@ -1,0 +1,329 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Phone Buzz" (phone-buzz): a timing challenge ("pause it right when the phone lights up, can you stop at 0 ms?"), our own
+// words, look and models, in the splat-drop / popcorn-pop / door-close pipeline. Eight rounds ("BUZZ 1/8" ... "BUZZ 8/8"), 36
+// frames each: late at night in her room our student (Imani, teal sweatshirt, glasses, hair in a bun, invented) studies at her
+// desk by a lamp, her phone dark on a little stand beside her notes. It starts to buzz, harder and harder (it rattles on the
+// stand, buzz lines), and on frame 24 of the round its screen lights up with a message: the light hits her face and she jumps,
+// hands up. Her physics notes on the desk (how a phone buzzes, mixing light: all correct). The bottom panel (verdict, signed
+// ms readout, Early -> 0 ms -> Late bar) follows the time to the screen lighting up on every frame. Each round's light-up falls
+// between two frames (so no frame reads 0 ms) except round 6, whose light-up is exactly ONE frame (WIN, on the word "Unspool"):
+// "0 ms ✓ PERFECT", the screen lit with "your reel + quiz are ready", and a phone held up in front shows her notes as an Unspool
+// reel + quiz. The product band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the whole
+// time. Rounds cut hard into each other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn
+// here: no outside art.
+import * as THREE from "./three/three.module.js";
+const TITLE = "Pause When The Phone Lights Up!", LABEL = "BUZZ";
+const LATE = ["DING! 📱", "it's Maya again 😭", "you blinked", "phone: 1, Imani: 0", "focus mode: off", "unspool has a copy tho", "distracted. again.", "too late, it lit up 💀"];
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of bending to the twang
+const WIN_ROUND = 5;                                   // "TWANG 6/8"
+const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+// each round's twang, in (fractional) frames after the round starts: off the frame grid except the win round
+const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
+const EARLY = ["too early", "early", "hold it…", "almost…"];
+const PLAN = [];
+for (let f = 0; f < NF; f++) {
+  const r = Math.floor(f / RL), a = f - r * RL, imp = FALL + OFF[r];
+  const ms = Math.round((a - imp) * 1000 / FPS);
+  const P = { f, r, a, imp, ms, st: f === WIN ? "win" : a < imp ? "fall" : "late" };
+  P.p = ms === 0 ? 0.5 : 0.5 + Math.sign(ms) * (0.02 + 0.45 * Math.min(1, Math.abs(ms) / 600));
+  if (P.st === "fall") P.txt = `−${Math.abs(ms)} ms · ` + (Math.abs(ms) > 400 ? EARLY[0] : Math.abs(ms) > 150 ? EARLY[1] : Math.abs(ms) > 50 ? EARLY[2] : EARLY[3]);
+  if (P.st === "late") { P.txt = `+${ms} ms · ` + LATE[r]; P.cap = LATE[r]; }
+  if (f === WIN - 1) P.txt = "−33 ms";
+  if (f === WIN + 1) P.txt = "+33 ms 😩";
+  if (f === WIN) P.txt = "0 ms ✓ PERFECT";
+  PLAN.push(P);
+}
+if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WIN - 1].ms !== -33 || PLAN[WIN + 1].ms !== 33 || PLAN[WIN + 1].st !== "late") throw new Error("plan: not exactly one 0 ms frame");
+window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
+window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL + FALL + o - FT) / FPS, win: r === WIN_ROUND }));
+const CAP = { x: 360, y: 900 };   // where the late caption sticker sits (page px)
+function caption(g, P) {   // a sticker on the late frames of a round ("TWANG! 📏" ...), not on the near miss
+  if (P.st !== "late" || P.f === WIN + 1) return; const s = 0.82 + 0.18 * clamp((P.a - P.imp) / 2);
+  g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.06); g.scale(s, s); g.font = "34px Arc"; const w = g.measureText(P.cap).width + 36;
+  g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
+  g.shadowBlur = 0; g.fillStyle = "#e0342a"; g.textAlign = "center"; g.fillText(P.cap, 0, 10); g.restore(); }
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true;
+renderer.setScissorTest(true);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+// ---------------- our low-poly cast (the same kit as brand/ads/the-text-part-5/web) ----------------
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  if (kind.startsWith("look")) { const lk = parseFloat(kind.slice(4)); eye(90, 120, { open: 0.82, look: lk }); eye(166, 120, { open: 0.82, look: lk }); brow(90, 90, -5); brow(166, 90, 5); mouth(); return; }
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    case "presneeze": lid(90, 112); lid(166, 112); brow(90, 70, -4, 12); brow(166, 70, -4, 12); mouth("o"); break;
+    case "squint": lid(90, 118); lid(166, 118); brow(90, 92, -8); brow(166, 92, 8); mouth("wavy"); break;
+    case "busted": eye(90, 112, { r: 25, open: 1.1, look: -6 }); eye(166, 112, { r: 25, open: 1.1, look: -6 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("small"); sweat(); break;
+    case "sleep": lid(90, 120); lid(166, 120); brow(90, 92, 0); brow(166, 92, 0); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+
+// ---------------- the scene: her room at night, a desk lamp, her notes, her phone dark on a little stand ----------------
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#141428");
+sc.add(new THREE.HemisphereLight("#9aa4e8", "#1a1620", 0.6));
+const fill = new THREE.DirectionalLight("#8a94ff", 0.35); fill.position.set(-5, 4, 4); sc.add(fill);
+const planks = canvasTex(1024, 1024, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#6a4a32" : "#5e422c"; g.fillRect(0, i * 128, 1024, 128); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, i * 128, 1024, 4); g.fillRect(((i * 397) % 900) + 60, i * 128, 4, 128); } });
+planks.wrapS = planks.wrapT = THREE.RepeatWrapping; planks.repeat.set(4, 4);
+box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.6 }), 0, -0.1, 0, sc);
+box(30, 14, 0.3, M("#3a3f6a"), 0, 7, -2.6, sc);
+// the window: a night sky, a moon and stars
+{ const sky = canvasTex(512, 512, (g) => { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#0a1030"); gr.addColorStop(1, "#24306a"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+    g.fillStyle = "#fff"; for (let i = 0; i < 40; i++) { g.globalAlpha = 0.4 + (i % 3) * 0.2; g.beginPath(); g.arc((i * 131) % 512, (i * 211) % 400, 1.5 + (i % 2), 0, 7); g.fill(); }
+    g.globalAlpha = 1; g.fillStyle = "#f4efd2"; g.beginPath(); g.arc(380, 120, 46, 0, 7); g.fill(); g.fillStyle = "#0e1538"; g.beginPath(); g.arc(400, 108, 44, 0, 7); g.fill(); });
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.6), new THREE.MeshBasicMaterial({ map: sky })); w.position.set(-1.9, 3.5, -2.44); sc.add(w);
+  const fr = M("#e8e2d4"); box(1.95, 0.08, 0.08, fr, -1.9, 4.32, -2.42, sc); box(1.95, 0.08, 0.08, fr, -1.9, 2.68, -2.42, sc); box(0.08, 1.7, 0.08, fr, -2.86, 3.5, -2.42, sc); box(0.08, 1.7, 0.08, fr, -0.94, 3.5, -2.42, sc); box(0.05, 1.6, 0.05, fr, -1.9, 3.5, -2.41, sc); }
+// a corkboard: her physics topic
+const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(1.5, 3.45, -2.43);
+{ const b = canvasTex(900, 560, (g) => { g.fillStyle = "#b8875a"; g.fillRect(0, 0, 900, 560); g.fillStyle = "#fbf8ee"; g.save(); g.translate(60, 50); g.rotate(-0.03); g.fillRect(0, 0, 520, 300);
+    g.fillStyle = "#1f2a5a"; g.font = "50px Arc"; g.fillText("Physics · light", 30, 75); g.font = "38px Arc"; g.fillText("R + G + B = white", 30, 150); g.fillStyle = "#2a8a5a"; g.fillText("quiz Friday!", 30, 230); g.restore();
+    g.fillStyle = "#ffe14a"; g.save(); g.translate(620, 90); g.rotate(0.06); g.fillRect(0, 0, 230, 200); g.fillStyle = "#1f2a5a"; g.font = "36px Arc"; g.fillText("phone", 30, 80); g.fillText("away!!", 30, 140); g.restore();
+    g.fillStyle = "#e0342a"; for (const [x, y] of [[80, 60], [640, 100]]) { g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); } });
+  box(2.5, 1.56, 0.06, M("#7a5a3a"), 0, 0, -0.02, BOARD); const m = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.48), new THREE.MeshStandardMaterial({ map: b, roughness: 0.8 })); m.position.z = 0.015; BOARD.add(m); }
+// a shelf of books
+box(1.9, 0.08, 0.4, M("#c89a64"), 3.6, 3.0, -2.25, sc);
+["#d8483a", "#3a7ad8", "#e8b030", "#4ab07a", "#8a5ac8", "#e87a3a"].forEach((c, i) => box(0.18, 0.5 + (i % 3) * 0.08, 0.32, M(c), 2.9 + i * 0.22, 3.04 + (0.5 + (i % 3) * 0.08) / 2, -2.25, sc));
+// the desk and a chair
+const TY = 1.15, DX = -0.1, DW = 3.4;
+box(DW, 0.1, 1.5, M("#c89a64", { roughness: 0.55 }), DX, TY - 0.05, 0.85, sc);
+for (const sx of [DX - DW / 2 + 0.05, DX + DW / 2 - 0.05]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#a07a4a"), sx, (TY - 0.1) / 2, sz, sc);
+const KX = 0.35;   // where she sits
+box(1.0, 0.1, 0.9, M("#3a3a44"), KX, 0.55, -0.35, sc); box(1.0, 1.3, 0.1, M("#3a3a44"), KX, 1.2, -0.9, sc);
+// the desk lamp (warm), on the left
+{ const lm = M("#e8e4da", { roughness: 0.4 }); box(0.4, 0.05, 0.3, lm, -1.45, TY + 0.025, 0.35, sc); const arm = box(0.05, 0.9, 0.05, lm, -1.45, TY + 0.47, 0.35, sc); arm.rotation.z = -0.25;
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.32, 20, 1, true), new THREE.MeshStandardMaterial({ color: "#e8b030", roughness: 0.5, side: THREE.DoubleSide })); shade.position.set(-1.2, TY + 0.95, 0.4); shade.rotation.z = -0.5; sc.add(shade);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff4d0" })); bulb.position.set(-1.16, TY + 0.86, 0.4); sc.add(bulb); }
+const lamp = new THREE.PointLight("#ffd9a0", 9, 9, 1.2); lamp.position.set(-1.05, TY + 0.85, 0.5); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); sc.add(lamp);
+const top = new THREE.SpotLight("#c8c8ff", 40, 30, 0.6, 0.6, 1.5); top.position.set(1.0, 9.0, 6.5); top.target.position.set(0.4, 1.6, 0.4); sc.add(top, top.target);
+// a mug of pens
+{ const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.3, 20), M("#e8e4da", { roughness: 0.4 })); mug.position.set(-0.05, TY + 0.15, 0.3); mug.castShadow = true; sc.add(mug);
+  ["#d8302a", "#2a5ad8", "#1d1d22"].forEach((c, i) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4, 6), M(c)); p.position.set(-0.09 + i * 0.04, TY + 0.38, 0.3); p.rotation.z = (i - 1) * 0.15; sc.add(p); }); }
+// our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, sitting at the desk facing us
+const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
+sit(KID, true); KID.g.position.set(KX, KID.g.position.y + 0.08, -0.1);
+// her notebook on the desk: why a phone buzzes and lights up (all correct)
+const notesTex = canvasTex(1400, 920, (g) => {
+  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
+  g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
+  g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
+  g.fillStyle = "#1f2a5a"; g.font = "52px Arc"; g.fillText("Why a phone buzzes", 50, 100);
+  g.font = "38px Arc"; ["a tiny motor shakes a weight", "→ the whole phone vibrates: BZZ", "the screen: millions of pixels", "each pixel mixes red,", "   green and blue light"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText("= the light you see", 50, 560);
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("mixing light", 760, 100); g.font = "36px Arc"; ["red + green + blue → white", "red + green → yellow", "red + blue → magenta", "green + blue → cyan"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText("light: about", 760, 500); g.fillText("300,000 km/s", 760, 560); });
+const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.55, TY + 0.06, 1.0); NB.rotation.set(0.3, 0.1, 0);
+box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
+const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
+pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
+// her phone, standing on a little stand on the right of the desk, screen toward us: dark until it lights up
+const PX = 1.2, PZ = 0.95, PW = 0.52, PHH = 1.04;
+box(0.5, 0.05, 0.36, M("#2a2a30"), PX, TY + 0.025, PZ - 0.05, sc); box(0.08, 0.45, 0.08, M("#2a2a30"), PX, TY + 0.2, PZ - 0.2, sc);
+const DPH = new THREE.Group(); sc.add(DPH); DPH.position.set(PX, TY + 0.06, PZ); DPH.rotation.x = -0.35;
+box(PW + 0.05, PHH + 0.05, 0.05, M("#22242c", { roughness: 0.3, metalness: 0.4 }), 0, PHH / 2, -0.03, DPH);
+const lockTex = (draw) => canvasTex(360, 720, (g) => { const gr = g.createLinearGradient(0, 0, 0, 720); gr.addColorStop(0, "#3a5ad8"); gr.addColorStop(1, "#8a4ac8"); g.fillStyle = gr; g.fillRect(0, 0, 360, 720);
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "96px Arc"; g.fillText("11:42", 180, 170); g.font = "28px Arc"; g.fillText("Thursday", 180, 214); draw(g); });
+const card = (g, who, msg, col) => { g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.roundRect(18, 300, 324, 150, 22); g.fill(); g.fillStyle = col; g.beginPath(); g.roundRect(36, 320, 44, 44, 10); g.fill();
+  g.textAlign = "left"; g.fillStyle = "#14141c"; g.font = "30px Arc"; g.fillText(who, 94, 352); g.font = "27px Arc"; msg.forEach((s, i) => g.fillText(s, 36, 402 + i * 34)); };
+const SCR_OFF = new THREE.MeshStandardMaterial({ color: "#07080c", roughness: 0.15, metalness: 0.6 });
+const SCR_MSG = new THREE.MeshBasicMaterial({ map: lockTex((g) => card(g, "Maya", ["did you finish the", "bio notes?? 😭"], "#4ab07a")) });
+const SCR_UNS = new THREE.MeshBasicMaterial({ map: lockTex((g) => card(g, "unspool", ["your reel + quiz", "are ready ✓"], "#b6f24a")) });
+const SCREEN = new THREE.Mesh(new THREE.PlaneGeometry(PW - 0.02, PHH - 0.04), SCR_OFF); SCREEN.position.set(0, PHH / 2, 0.0); DPH.add(SCREEN);
+const phoneLight = new THREE.PointLight("#b8c8ff", 0, 4, 1.3); phoneLight.position.set(PX - 0.1, TY + 0.6, PZ + 0.4); sc.add(phoneLight);
+const PHONEW = new THREE.Vector3(PX, TY + 0.5, PZ);
+const REEL = { title: "Why a phone buzzes + lights up", lines: ["a tiny motor shakes a weight: BZZ", "→ pixels mix red, green and blue"], hl: "red + green + blue light = white", q: "Red + green + blue light makes…", opts: ["black", "white", "brown"], right: 1,
+  illus: (g) => { g.globalCompositeOperation = "lighter"; for (const [c, x, y] of [["#ff3030", 92, 140], ["#30ff30", 132, 140], ["#3050ff", 112, 176]]) { g.fillStyle = c; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill(); } g.globalCompositeOperation = "source-over";
+    g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("R + G + B", 196, 146); g.fillStyle = "#cfe8f2"; g.fillText("= white", 196, 176); } };
+// the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
+const PH_W = 0.86, PH_H = PH_W * 740 / 360;
+const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
+box(PH_W + 0.08, 0.06, PH_H + 0.1, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0, 0, PHONE);
+const SW = 360, SH = 740;
+const fit = (g, s, x, y, max, px) => { g.font = `800 ${px}px Arc`; const w = g.measureText(s).width; if (w > max) g.font = `800 ${Math.floor(px * max / w)}px Arc`; g.fillText(s, x, y); };
+const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = "#b6f24a"; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120); g.save(); REEL.illus(g); g.restore(); g.textAlign = "left";
+  g.fillStyle = "#cfe0d4"; fit(g, REEL.title, 24, 260, 312, 30);
+  g.fillStyle = "#f4f4ea"; fit(g, REEL.lines[0], 24, 300, 312, 22); fit(g, REEL.lines[1], 24, 332, 312, 22);
+  g.fillStyle = "#b6f24a"; fit(g, REEL.hl, 24, 370, 312, 22);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 394, 312, 3);
+  g.fillStyle = "#b6f24a"; g.font = "800 24px Arc"; g.fillText("QUIZ", 24, 436); g.fillStyle = "#f4f4ea"; fit(g, REEL.q, 24, 474, 312, 25);
+  REEL.opts.forEach((o, i) => { const y = 494 + i * 62, right = i === REEL.right; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 52, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; fit(g, right ? o + " ✓" : o, 40, y + 34, 280, 24); });
+  g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.034; PHONE.add(scr);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 5, 1.4); winGlow.position.set(KX, 2.6, 2.0); sc.add(winGlow);
+const VP = { y: 236, h: 754 };
+const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); const CAMT = new THREE.Vector3(0.4, 1.85, 0.4);
+cam.position.set(0.35, 3.1, 6.9); cam.lookAt(CAMT);
+cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
+const CAM0 = cam.position.clone();
+
+const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector3();
+const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
+  KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
+  return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
+// the buzz: three pulses that get stronger (the phone rattles on its stand) over the FT frames before the screen lights up
+const buzzAt = (P) => { const start = P.imp - FT; if (P.st !== "fall" || P.a <= start) return 0; const u = (P.a - start) / FT; const pulse = (u * 3) % 1 < 0.7 ? 1 : 0; return pulse * (0.35 + 0.65 * u); };
+function stage(P) {
+  const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
+  PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
+  const u = clamp((P.a - start) / FT), bz = buzzAt(P);
+  // the phone buzzes (jitters on its stand), then lights up on the moment
+  DPH.position.set(PX + 0.02 * bz * Math.sin(P.f * 7.3), TY + 0.06 + 0.008 * bz * Math.abs(Math.sin(P.f * 5.1)), PZ); DPH.rotation.set(-0.35, 0, 0.05 * bz * Math.sin(P.f * 9.7));
+  const lit = late || win; SCREEN.material = win ? SCR_UNS : late ? SCR_MSG : SCR_OFF; phoneLight.intensity = lit ? 6 : 0;
+  // a small jolt of the view when it lights up
+  const sh = late ? Math.exp(-age / 1.5) : 0;
+  cam.position.set(CAM0.x + 0.025 * sh * Math.sin(age * 2.9), CAM0.y + 0.02 * sh * Math.cos(age * 3.7), CAM0.z); cam.lookAt(CAMT);
+  // she studies; when it buzzes she glances over at it, worried; when it lights up she jumps, hands up
+  KID.g.rotation.x = late ? 0.06 - 0.12 * clamp(age / 3) : 0.06; KID.g.position.y = -0.42 + 0.08 + (late ? 0.12 * Math.exp(-age / 2) : 0); KID.g.updateMatrixWorld(true);
+  let pose = { la: reach(KID.arms[0], TGT.set(KX - 0.75, TY + 0.12, 0.65)), ra: reach(KID.arms[1], TGT.set(KX + 0.35, TY + 0.12, 0.65)), headTurn: P.a <= start ? 0 : 0.55 * clamp(u * 2.5) };
+  if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: 0.4 * (1 - b) }; }
+  if (win) pose.headTurn = 0;
+  KID.pose(pose); KID.head.rotation.x = late ? -0.15 : 0.15;
+  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= start ? "happy" : u > 0.55 ? "worried" : "look6");
+}
+const V = new THREE.Vector3();
+const toScreen = (p) => { V.copy(p).project(cam); return { x: (V.x + 1) / 2 * 720, y: VP.y + (1 - V.y) / 2 * VP.h }; };
+function overlay(g, P) {   // buzz lines while it buzzes; when it lights up, rays of light and a comic "DING!" burst
+  const { x, y } = toScreen(PHONEW);
+  const bz = buzzAt(P);
+  if (bz > 0) { g.save(); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 4; g.lineCap = "round";
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const xx = x + s * (52 + i * 14), yy = y - 30 + i * 30; g.beginPath(); g.moveTo(xx, yy - 14 * bz); g.lineTo(xx + s * 8, yy); g.lineTo(xx, yy + 14 * bz); g.stroke(); }
+    g.fillStyle = "#fff"; g.font = "26px Arc"; g.textAlign = "center"; g.globalAlpha = bz; g.fillText("bzz", x, y - 92); g.restore(); }
+  if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 6) return;
+  const k = clamp(age / 6), R = 58 + 48 * k;
+  g.save(); g.strokeStyle = "#fff6c8"; g.lineWidth = 5; g.lineCap = "round"; g.globalAlpha = 1 - 0.6 * k;
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2, r0 = 70 + 20 * k, r1 = r0 + 34; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0 * 1.2); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1 * 1.2); g.stroke(); }
+  g.globalAlpha = 1; g.translate(Math.max(R * 1.3 + 16, Math.min(x + 20, 720 - R * 1.3 - 16)), y - 205); g.rotate(-0.06); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#e0342a"; g.font = `${Math.round(30 + 10 * k)}px Arc`; g.textAlign = "center"; g.fillText("DING!", 0, 11); g.restore(); }
+
+// ---------------- the 2D layer ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a", GOLD = "#ffc93c";
+function headline(g) {
+  g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillStyle = "#fff"; g.font = "52px Arc"; const tw = g.measureText(TITLE).width; if (tw > 670) g.font = `${Math.floor(52 * 670 / tw)}px Arc`; g.fillText(TITLE, 360, 66);
+  g.fillStyle = GOLD; g.font = "38px Arc"; g.fillText("Can you actually stop at 0 ms?", 360, 116); g.restore(); }
+function band(g, win) {   // the product band, on every frame
+  const y = 138, h = 88;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 36);
+  g.font = "28px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 47, w, 34, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 74); g.restore(); }
+function panel(g, P) {   // the bottom panel: round, verdict, ms readout, Early -> 0 ms -> Late bar
+  const x0 = 30, y0 = 1002, w0 = 660, h0 = 196;
+  g.save(); g.fillStyle = "rgba(14,13,20,.94)"; g.strokeStyle = P.st === "win" ? LIME : "rgba(255,255,255,.14)"; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.6)"; g.font = "22px Arc"; g.textAlign = "left"; g.fillText(`${LABEL} ${P.r + 1}/8`, x0 + 28, y0 + 38);
+  const am = Math.abs(P.ms);
+  let verdict, col;
+  if (P.st === "win") { verdict = "0 ms ✓ PERFECT"; col = LIME; }
+  else if (P.f === WIN - 1 || P.f === WIN + 1) { verdict = "SO CLOSE"; col = "#ff9a3d"; }
+  else if (P.st === "late") { verdict = "TOO LATE"; col = "#ff4b3e"; }
+  else if (am > 60) { verdict = "TOO EARLY"; col = GOLD; }
+  else { verdict = "ALMOST…"; col = "#ff9a3d"; }
+  g.fillStyle = col; g.font = (P.st === "win" ? "50px" : "54px") + " Arc"; g.fillText(verdict, x0 + 26, y0 + 96);
+  const ro = P.f === WIN + 1 ? "+33 ms 😩" : P.ms === 0 ? "0 ms" : (P.ms > 0 ? "+" : "−") + am + " ms";
+  g.textAlign = "right"; g.fillStyle = P.st === "win" ? LIME : "#fff"; g.font = "50px Arc"; if (P.st !== "win") g.fillText(ro, x0 + w0 - 26, y0 + 96);
+  // the bar
+  const bx = x0 + 28, bw = w0 - 56, by = y0 + 118, bh = 26, ZA = 0.488, ZB = 0.512;
+  const gr = g.createLinearGradient(bx, 0, bx + bw, 0); gr.addColorStop(0, GOLD); gr.addColorStop(0.44, "#ff9a3d"); gr.addColorStop(ZA, "#7ad04a"); gr.addColorStop(0.5, LIME); gr.addColorStop(ZB, "#7ad04a"); gr.addColorStop(0.56, "#ff7a3d"); gr.addColorStop(1, "#ff3b3b");
+  g.fillStyle = gr; g.beginPath(); g.roundRect(bx, by, bw, bh, 13); g.fill(); g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke();
+  g.font = "19px Arc"; g.fillStyle = "rgba(255,255,255,.7)"; g.textAlign = "left"; g.fillText("Early", bx, by + bh + 24); g.textAlign = "right"; g.fillText("Late", bx + bw, by + bh + 24); g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", bx + bw / 2, by + bh + 24);
+  const px = bx + bw * P.p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(px - 5, by - 8, 10, bh + 16, 5); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.4)"; g.font = "20px Arc"; g.textAlign = "center"; g.fillText("0 ms challenge", 360, y0 + h0 + 30); g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
+  stage(P);
+  renderer.setClearColor("#0c0b12"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  renderer.setViewport(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.setScissor(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.render(sc, cam);
+  const g = ui; g.clearRect(0, 0, 720, 1280);
+  g.fillStyle = "#0c0b12"; g.fillRect(0, 0, 720, VP.y);
+  { const gr = g.createLinearGradient(0, VP.y + VP.h - 120, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 120, 720, 120); }
+  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8); g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, VP.y + VP.h - 26); g.restore(); }
+  overlay(g, P); caption(g, P); headline(g); band(g, P.st === "win"); panel(g, P);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>

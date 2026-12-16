@@ -1,11 +1,11 @@
-# Original music + sound for door-close, all made here (no outside audio, no song, nothing modelled on any track).
+# Original music + sound for cookie-snap, all made here (no outside audio, no song, nothing modelled on any track).
 # The 9.6 s loop = 16 beats at 100 bpm = 8 rounds of 2 beats, so it repeats seamlessly with the video: every sound is added
 # circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked C major -> A minor -> F -> G bass and pads,
-# a hinge creak and a rising whoosh of air as the door swings shut faster and faster, a SLAM (a deep thud, a wooden knock and the
-# door's window rattling) on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
-# name; no slam on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
+# tiny dry crackles coming faster as she bends the cookie, a SNAP (a crisp crunchy crack) and crumbs pattering on the table on
+# every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
+# name; no snap on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
 # 4x-oversampled limiter at -3.3 dBFS.
-#   brand/ads/tools/.venv/bin/python brand/ads/door-close/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
+#   brand/ads/tools/.venv/bin/python brand/ads/cookie-snap/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
 D = os.path.dirname(os.path.abspath(__file__)); SR = 44100
 TL = json.loads(open(f"{D}/web/tl.js").read().split("=", 1)[1].strip().rstrip(";")); PL = json.load(open(f"{D}/plan.json"))
@@ -29,22 +29,23 @@ for b in range(NB):
 for i, (root, third) in enumerate([(48, 4), (45, 3), (41, 4), (43, 4)]):   # C -> A minor -> F -> G, 4 beats each
     for s in range(8): add(bed, (i * 4 + s * 0.5) * BEAT, tone(note(root + (12 if s % 4 == 3 else 0)), 0.28, 12, (1, .5, .2)), 0.13)
     for m in [root + 24, root + 24 + third, root + 31]: add(bed, i * 4 * BEAT, tone(note(m), 2.2, 1.8, (1, .2), 0.08), 0.02)
-def creak(d):   # a door hinge: a scratchy tone gliding up, rough (pulsed) like metal rubbing
-    t = np.arange(int(SR * d)) / SR; f = 420 + 260 * (t / d) ** 1.5; ph = 2 * np.pi * np.cumsum(f) / SR
-    x = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3.1 * ph)) * (0.6 + 0.4 * (np.sin(2 * np.pi * 37 * t) > 0))
-    return x * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.03)
-def slam(d=0.5):   # the door hitting its frame: a deep thud, a wooden knock, then the window rattling
-    t = np.arange(int(SR * d)) / SR
-    thud = np.sin(2 * np.pi * (48 + 90 * np.exp(-t * 40)) * t) * np.exp(-t * 9)
-    knock = lp(rng.standard_normal(len(t)), 4) * np.exp(-t * 45) + 0.6 * np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30)
-    rattle = hp(rng.standard_normal(len(t)), 2) * (np.sin(2 * np.pi * 26 * t) > 0.3) * np.exp(-t * 12) * 0.35
-    return 1.1 * thud + 0.8 * knock + rattle
+def strain(d):   # the cookie being bent: tiny dry crackles, closer and closer together as it nears breaking
+    n = int(SR * d); x = np.zeros(n); t = 0.0
+    while t < d: x0 = int(t * SR); k = hp(rng.standard_normal(min(300, n - x0)), 2) * np.exp(-np.arange(min(300, n - x0)) / 40); x[x0:x0 + len(k)] += k * (0.3 + 0.7 * t / d); t += 0.09 * (1 - 0.8 * t / d) + 0.01
+    return x
+def snap(d=0.35):   # the cookie breaking: a crisp crunchy crack, a burst of crackles and a soft low knock
+    t = np.arange(int(SR * d)) / SR; crunch = hp(rng.standard_normal(len(t)), 2) * np.exp(-t * 35) * (0.4 + 0.6 * (rng.random(len(t)) > 0.7))
+    return 1.1 * hp(rng.standard_normal(len(t)), 2) * np.exp(-t * 110) + 0.8 * crunch + 0.4 * np.sin(2 * np.pi * 220 * t) * np.exp(-t * 40)
+def patter(d=0.5):   # crumbs landing on the table
+    n = int(SR * d); x = np.zeros(n)
+    for j in range(14): x0 = int(rng.random() * (n - 200)); x[x0:x0 + 200] += hp(rng.standard_normal(200), 2) * np.exp(-np.arange(200) / 25) * (0.3 + 0.7 * rng.random())
+    return x
 for e in PL["events"]:
-    d = e["t"] - e["release"]; n = int(SR * d)
-    add(sfx, e["release"], creak(d), 0.05)                                                                                     # the hinge creaks as it swings
-    add(sfx, e["release"], lp(rng.standard_normal(n), 12) * (np.arange(n) / n) ** 2, 0.35)                                     # whoosh of air, faster and faster
+    d = e["t"] - e["release"]
+    add(sfx, e["release"], strain(d), 0.12)                                                                                     # crackles as it bends
     if e["win"]: continue
-    add(sfx, e["t"], slam(), 0.5)                                                                                               # SLAM
+    add(sfx, e["t"], snap(), 0.55)                                                                                              # SNAP
+    add(sfx, e["t"] + 0.15, patter(), 0.12)                                                                                     # crumbs on the table
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, u["end"] + j * 0.04, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)
 U0, U1 = u["start"] - 0.08, u["end"]

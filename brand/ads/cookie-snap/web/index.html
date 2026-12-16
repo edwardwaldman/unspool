@@ -232,7 +232,7 @@ const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector
 const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
   KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
   return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
-const CPOS = new THREE.Vector3(KX + 0.05, 2.0, 0.85), EDGE = new THREE.Vector3();
+const CPOS = new THREE.Vector3(KX + 0.05, 2.0, 1.0), EDGE = new THREE.Vector3();
 function stage(P) {
   const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
   PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
@@ -244,7 +244,7 @@ function stage(P) {
   HALF[0].position.set(sep, late ? -0.03 * clamp(age / 4) : 0, 0); HALF[0].rotation.set(0, -bend, late ? -0.35 * clamp(age / 4) : 0);
   HALF[1].position.set(-sep, late ? -0.03 * clamp(age / 4) : 0, 0); HALF[1].rotation.set(0, bend, late ? 0.35 * clamp(age / 4) : 0);
   // crumbs and chips spraying out of the break, then falling to the table
-  CRUMBS.forEach((c, k) => { c.visible = late; if (!late) return; const t = age / 30, vx = ((k * 37) % 11 - 5) * 0.12, vy = 0.6 + ((k * 13) % 7) * 0.18, vz = 0.3 + ((k * 7) % 5) * 0.12;
+  CRUMBS.forEach((c, k) => { c.visible = late; if (!late) return; const t = age / 30, vx = ((k * 37) % 11 - 5) * 0.45, vy = 0.6 + ((k * 13) % 7) * 0.18, vz = 0.3 + ((k * 7) % 5) * 0.12;
     c.position.set(CPOS.x + vx * t, Math.max(TY + 0.03, CPOS.y + (k % 9 - 4) * 0.06 + vy * t - 4.9 * t * t), CPOS.z + vz * t); c.rotation.set(age * 0.4 + k, k, age * 0.3); });
   // she sits at the table, cookie held up in both hands at the edges; she leans in as she bends it; on the break she gasps
   KID.g.rotation.x = 0.06 + (late ? -0.05 : 0.04 * u); KID.g.position.y = -0.42 + 0.08 + (late ? 0.08 * Math.exp(-age / 2) : 0); KID.g.updateMatrixWorld(true);
