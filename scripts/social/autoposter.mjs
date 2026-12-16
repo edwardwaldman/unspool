@@ -1451,7 +1451,7 @@ function throttleCheck(log) {
     const prev = posts.filter((p) => p.stats48h && inDays(p, 9, 16));
     const curViews = med(cur.map((p) => p.stats48h.views).filter((v) => typeof v === "number"));
     const prevViews = med(prev.map((p) => p.stats48h.views).filter((v) => typeof v === "number"));
-    const rejected = posts.filter((p) => p.status === "error" && daysAgo(p.created_at || p.scheduled_for) < 3).length;
+    const rejected = posts.filter((p) => p.status === "error" && !ownRequestError(p) && daysAgo(p.created_at || p.scheduled_for) < 3).length;
     const curScore = cur.length ? cur.reduce((a, p) => a + (p.score || 0), 0) / cur.length : null;
     const volUp = cur.length > prev.length;
     const drop = curViews !== null && prevViews ? curViews / prevViews : null;
@@ -1492,7 +1492,7 @@ function spamGuard(log, decisions = []) {
     // at 6 h, or one post rejected by the platform in the last 24 h, stops the platform: it is paused until the owner
     // lifts it and enforceGuard cancels every scheduled post there
     // our own request errors (a reused idempotency key, a bad file link) are not the platform rejecting a post
-    const ownErr = (p) => /idempotency|mediaUrls|not on the pushed branch|404/i.test(String(p.error || ""));
+    const ownErr = ownRequestError;
     const rejected24 = log.posts.filter((p) => p.platform === pl && p.status === "error" && !ownErr(p) && p.created_at && hoursAgo(p.created_at) < 24 && new Date(p.created_at).getTime() > since);
     // any post that reached its 6 h checkpoint in the last 12 h counts, not just the last 3 (at 3 posts an hour several reach it between checks)
     const held12 = mine.filter((p) => typeof views(p, "6h") === "number" && hoursAgo(p.posted_at) < 12 && views(p, "6h") <= heldMax);
@@ -2238,6 +2238,12 @@ function guardDayCap(pc, day) {
   const safe = pc.safe_per_day || pc.per_day;
   const allow = Number(pc.guard_owner_allow?.[day]) || 0;
   return Math.max(safe, allow);
+}
+
+// our own request errors (a reused idempotency key, a bad file link) are not the platform rejecting a post: they never
+// count as rejections for the spam guard or the volume step-back (on 2026-12-16 six re-plan key clashes stepped Instagram down)
+function ownRequestError(p) {
+  return /idempotency|mediaUrls|not on the pushed branch|404/i.test(String(p.error || ""));
 }
 
 async function enforceGuard(log, decisions = []) {

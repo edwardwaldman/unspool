@@ -70,7 +70,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 2,
+    "per_day": 4,
     "default_slots": [
      "15:07",
      "16:09",
@@ -50787,18 +50787,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T08:38:24.000Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T08:38:41.684Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-14T08:38:43.277Z",
-   "command": "cancel"
-  },
-  {
    "at": "2026-12-14T08:38:44.631Z",
    "command": "cancel"
   },
@@ -51585,6 +51573,18 @@
   {
    "at": "2026-12-16T10:07:06.996Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-16T10:07:15.499Z",
+   "command": "daily"
+  },
+  {
+   "at": "2026-12-16T10:07:58.895Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-16T10:07:59.078Z",
+   "command": "daily"
   }
  ],
  "manual_matches": {
@@ -52305,7 +52305,7 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-16T10:06:53.756Z",
+  "at": "2026-12-16T10:07:58.900Z",
   "tested": 114,
   "untested": 128,
   "top": [
@@ -52530,12 +52530,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-06T14:46:57.640Z",
-   "kind": "post",
-   "decision": "cancelled facebook the-essay-part-3b at 2026-12-06T21:30:00Z",
-   "why": "held: the owner said the voice was choppy (word-by-word edit); re-voicing with one clean ElevenLabs take"
-  },
   {
    "at": "2026-12-06T14:48:34.278Z",
    "kind": "comments",
@@ -55628,6 +55622,20 @@
    "decision": "instagram stepped back to 2 a day",
    "why": "6 posts rejected in 3 days",
    "needs_owner": true
+  },
+  {
+   "at": "2026-12-16T10:07:58.772903Z",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "instagram back to 4 a day (undo the two 2026-12-16 step-backs)",
+   "why": "the 6 'rejected' posts were our own re-plan idempotency-key clashes, not Instagram rejecting posts; the counter now leaves our own request errors out",
+   "needs_owner": false
+  },
+  {
+   "at": "2026-12-16T10:07:59.529Z",
+   "kind": "report",
+   "decision": "daily report emailed to the owner",
+   "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
   }
  ],
  "breakouts": [

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:06:53.756Z",
+ "generated_at": "2026-12-16T10:07:58.900Z",
  "baseline": "each account's own average across all its posts",
  "baselines": {
   "tiktok": {
@@ -7025,9 +7025,9 @@
    "median_views_last7": 3247,
    "median_views_prev7": 213,
    "views_ratio": 15.24,
-   "rejected_3d": 6,
+   "rejected_3d": 1,
    "avg_score_last7": 1.08,
-   "throttled": true,
+   "throttled": false,
    "spam_guard": null
   },
   "youtube": {
@@ -7036,9 +7036,9 @@
    "median_views_last7": 1262,
    "median_views_prev7": 1234,
    "views_ratio": 1.02,
-   "rejected_3d": 3,
+   "rejected_3d": 0,
    "avg_score_last7": 0.89,
-   "throttled": true,
+   "throttled": false,
    "spam_guard": {
     "usual_views": 1236,
     "watching": true,
