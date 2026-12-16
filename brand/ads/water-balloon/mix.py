@@ -3,7 +3,7 @@
 # circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked C major -> A minor -> F -> G bass and pads,
 # a rubbery squeak as the balloon rolls off the sill and a falling whistle as it drops, a SPLASH (a rubber pop, a wet slap of
 # water and drops pattering) on every late round, and a bright chime for the one 0 ms frame (started at the end of
-# "Unspool", so nothing plays over the name; no splash on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
+# "Unspool", so nothing plays over the name; no splash on that round). The voice on top, the bed ducks under it (the effects duck further, so no word is masked) and dips on "Unspool". -14 LUFS with a
 # 4x-oversampled limiter at -3.3 dBFS.
 #   brand/ads/tools/.venv/bin/python brand/ads/water-balloon/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
 import json, os, subprocess, numpy as np, soundfile as sf
@@ -32,16 +32,16 @@ for i, (root, third) in enumerate([(48, 4), (45, 3), (41, 4), (43, 4)]):   # C -
 def splash(d=0.7):   # the balloon bursting: a rubber pop, a wet slap of water, then drops pattering down
     t = np.arange(int(SR * d)) / SR
     pop = hp(rng.standard_normal(len(t)), 2) * np.exp(-t * 90)
-    slap = lp(rng.standard_normal(len(t)), 3) * np.exp(-t * 9) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t))
+    slap = lp(rng.standard_normal(len(t)), 3) * np.exp(-t * 16) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t))
     x = 0.9 * pop + 1.0 * slap
-    for k in range(14):   # little drops: short bubbly blips gliding up
-        t0 = 0.08 + 0.5 * rng.random(); n = int(0.05 * SR); i = int(t0 * SR)
+    for k in range(10):   # little drops: short bubbly blips gliding up
+        t0 = 0.06 + 0.22 * rng.random(); n = int(0.05 * SR); i = int(t0 * SR)
         if i + n < len(x): tt = np.arange(n) / SR; x[i:i + n] += 0.35 * np.sin(2 * np.pi * np.cumsum(900 + 1400 * tt / 0.05 + 300 * rng.random()) / SR) * np.exp(-tt * 70)
     return x
 for e in PL["events"]:
     d = e["t"] - e["release"]
     add(sfx, e["release"] - 0.05, glide(700, 1100, 0.06), 0.03)                                                               # a rubbery squeak as it rolls off the sill
-    add(sfx, e["release"], glide(1500, 520, d, 0.8) * np.minimum(1, (d - np.arange(int(SR * d)) / SR) / 0.02), 0.045)        # the falling whistle
+    add(sfx, e["release"], glide(1500, 520, d, 0.8) * np.minimum(1, (d - np.arange(int(SR * d)) / SR) / 0.02), 0.022)        # the falling whistle
     if e["win"]: continue
     add(sfx, e["t"], splash(), 0.5)                                                                                            # SPLASH
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
@@ -51,7 +51,8 @@ gate = np.clip(np.minimum(T - U0, U1 - T) / 0.03, 0, 1); sfx *= 1 - gate; bed *=
 vw, vsr = sf.read(f"{D}/vo.wav"); vw = vw if vw.ndim == 1 else vw.mean(1); assert vsr == SR
 v = np.zeros(N); v[:min(N, len(vw))] = vw[:N]
 env = lp(np.abs(v), 2205); duck = 1 - 0.5 * np.clip(env / (env.max() * 0.3), 0, 1)
-m = np.tanh(bed * 1.3) / np.tanh(1.3) * duck * 0.55 + sfx * (0.6 + 0.4 * duck) + v
+sduck = 1 - 0.92 * np.clip(env / (env.max() * 0.3), 0, 1)   # the splash and whistle step well back under the words, so every word stays clear
+m = np.tanh(bed * 1.3) / np.tanh(1.3) * duck * 0.5 + sfx * (0.1 + 0.9 * sduck) + v
 m /= np.abs(m).max() / 0.9
 sf.write(f"{D}/pre.wav", m.astype(np.float32), SR)
 def lufs(path):
