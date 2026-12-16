@@ -1,7 +1,7 @@
 # Original music + sound for light-switch, all made here (no outside audio, no song, nothing modelled on any track).
 # The 9.6 s loop = 16 beats at 100 bpm = 8 rounds of 2 beats, so it repeats seamlessly with the video: every sound is added
 # circularly (anything ringing past the end wraps to the start). A light kick + snap groove, a plucked C major -> A minor -> F -> G bass and pads,
-# a wooden creak that builds as she presses the ruler down, a snap + a buzzing TWANG + a thump on the desk on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
+# a soft rustle and a low rising hum as her finger creeps onto the switch, a CLICK + the lamp's warm buzz on every late round, and a bright chime for the one 0 ms frame (started at the end of "Unspool", so nothing plays over the
 # name; no impact sound on that round). The voice on top, the bed ducks under it and dips on "Unspool". -14 LUFS with a
 # 4x-oversampled limiter at -3.3 dBFS.
 #   brand/ads/tools/.venv/bin/python brand/ads/light-switch/mix.py   (reads vo.wav, web/tl.js, plan.json; writes mix.wav)
@@ -28,20 +28,19 @@ for b in range(NB):
 for i, (root, third) in enumerate([(48, 4), (45, 3), (41, 4), (43, 4)]):   # C -> A minor -> F -> G, 4 beats each
     for s in range(8): add(bed, (i * 4 + s * 0.5) * BEAT, tone(note(root + (12 if s % 4 == 3 else 0)), 0.28, 12, (1, .5, .2)), 0.13)
     for m in [root + 24, root + 24 + third, root + 31]: add(bed, i * 4 * BEAT, tone(note(m), 2.2, 1.8, (1, .2), 0.08), 0.02)
-def twang(d=0.55, f0=118.0):   # the ruler buzzing against the desk edge: a bright buzz, a little pitch drop, slaps on each swing
-    t = np.arange(int(SR * d)) / SR; f = f0 * (1 + 0.06 * np.exp(-t * 9)); ph = 2 * np.pi * np.cumsum(f) / SR
-    x = sum(np.sin(ph * k) / k ** 0.9 for k in range(1, 9)) * np.exp(-t * 6.5)
-    slap = np.maximum(0, np.sin(ph)) ** 24 * np.exp(-t * 8); x += 0.8 * hp(slap, 3)
-    return x * np.minimum(1, t / 0.002)
+def click():   # the toggle snapping over: two sharp plastic ticks and a short body
+    x = np.zeros(int(SR * 0.08)); t1 = hp(noise(0.006, 700), 2); x[:len(t1)] += t1; t2 = hp(noise(0.01, 500), 2) * 0.7; o = int(SR * 0.012); x[o:o + len(t2)] += t2
+    return x + 0.6 * tone(1900, 0.08, 70, (1, .3))
 for e in PL["events"]:
     d = e["t"] - e["release"]; n = int(SR * d)
-    cr = lp(rng.standard_normal(n), 30) * (np.arange(n) / n) ** 1.2                                                            # the wood creaks as she presses it down
-    cr *= 1 + 2.5 * (np.sin(2 * np.pi * 9 * np.arange(n) / SR) > 0.85)
-    add(sfx, e["release"], cr, 0.5)
-    for k in range(4): add(sfx, e["release"] + d * (0.3 + 0.7 * k / 4), hp(noise(0.03, 120), 2), 0.03 + 0.015 * k)   # little creak ticks
+    sw = lp(rng.standard_normal(n), 40) * (np.arange(n) / n) ** 1.6                                                              # a soft rising rustle as her finger creeps down
+    add(sfx, e["release"], sw, 0.35)
+    add(sfx, e["release"], glide(180, 260, d, 1.0) * np.minimum(1, np.arange(n) / n * 1.5) ** 2 * 0.6, 0.03)                      # a low rising hum of suspense
     if e["win"]: continue
-    add(sfx, e["t"], hp(noise(0.02, 200), 2), 0.3)                                                                            # the snap as she lets go
-    add(sfx, e["t"], twang(), 0.2); add(sfx, e["t"] + 0.01, kick(0.12), 0.18)                                                 # TWANG + a thump on the desk
+    add(sfx, e["t"], click(), 0.5)                                                                                            # CLICK
+    m = int(SR * 0.7); hum = (np.sin(2 * np.pi * 120 * np.arange(m) / SR) + 0.4 * np.sin(2 * np.pi * 240 * np.arange(m) / SR)) * np.exp(-np.arange(m) / SR * 5) * np.minimum(1, np.arange(m) / SR / 0.02)
+    add(sfx, e["t"] + 0.01, hum, 0.06)                                                                                        # the lamp's warm buzz as it comes on
+    add(sfx, e["t"] + 0.01, glide(700, 1400, 0.25, 0.5) * np.exp(-np.arange(int(SR * 0.25)) / SR * 10), 0.04)                  # a bright "on" shimmer
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, u["end"] + j * 0.04, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)
 U0, U1 = u["start"] - 0.08, u["end"]
