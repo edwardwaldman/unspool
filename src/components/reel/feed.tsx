@@ -118,7 +118,10 @@ export function ReelSlot({
   // even when the reel is ready sooner, so it reads as real work. A reel that was ready before its slot ever showed
   // the card plays at once.
   const loading = !r || (!r.locked && (r.status !== "ready" || !r.script));
-  const hold = useLoadingHold(item.key, loading, active || onScreen || visible);
+  // Real work earns the hold: a reel row still being made, an upload in flight, or a spool still being read/planned.
+  // A slot whose card only covered the feed fetching an already-finished reel (back from checkout, a reload) doesn't.
+  const working = r ? r.status !== "ready" : !!upload || (!!item.spool && item.spool.status !== "ready" && item.spool.status !== "failed");
+  const hold = useLoadingHold(item.key, loading, active || onScreen || visible, working);
   if (hold.held && r && !r.locked) {
     return <LoadingReel spool={item.spool} upload={upload} reelIndex={r.index} finishing holdKey={item.key} bottomInset={bottomInset} />;
   }

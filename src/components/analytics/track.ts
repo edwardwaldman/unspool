@@ -55,6 +55,9 @@ export type TrackName =
   | "preview_paused"
   /** Signed-out preview: tapped "Sign up free to keep watching" on the paused reel. */
   | "preview_signup_tapped"
+  | "loading_back_asked"
+  | "loading_back_stay"
+  | "loading_back_leave"
   | "loading_shown"
   | "loading_left"
   | "loading_done"
