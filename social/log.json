@@ -70,7 +70,7 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 2,
     "default_slots": [
      "15:07",
      "16:09",
@@ -86,7 +86,7 @@
     "max_per_day": 12,
     "target_per_day": 24,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
-    "link_checked_at": "2026-12-15T10:05:37.095Z",
+    "link_checked_at": "2026-12-16T10:05:44.334Z",
     "safe_per_day": 2,
     "lineup": {
      "roles": [
@@ -48741,7 +48741,32 @@
    "posted_at": "2026-12-16T04:00:00Z",
    "social_id": "17925643830531092",
    "url": "https://www.instagram.com/reel/Dg_slHzhy7A/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T10:05:46.554Z",
+     "age_h": 6.1,
+     "metrics": {
+      "views": 2790,
+      "watch": 10.06,
+      "avg_watch_s": 10.06,
+      "likes": 43,
+      "comments": 2,
+      "shares": 0,
+      "saves": 1,
+      "reach": 1481
+     },
+     "score": 0.75,
+     "ratios": {
+      "views": 0.99,
+      "watch": 0.83,
+      "likes": 1.2,
+      "comments": 0.41,
+      "shares": 0,
+      "saves": 0.5
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -49269,7 +49294,27 @@
    "url": "https://youtu.be/Vxg1sAx9HLE",
    "link_tries": 1,
    "link_tagged_at": "2026-12-16T03:50:43.265Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-16T10:05:47.762Z",
+     "age_h": 6.3,
+     "metrics": {
+      "views": 1043,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.829,
+     "ratios": {
+      "views": 0.99,
+      "comments": 0.34
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-15",
@@ -49709,6 +49754,240 @@
    "status": "scheduled",
    "created_at": "2026-12-16T08:40:49Z",
    "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "12:49",
+   "scheduled_for": "2026-12-16T17:49:00Z",
+   "video": "coin-flip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f37ca69eb21330a4dc57e7ea00bd3471da7a7af3/brand/social/unspool-ad-coin-flip.mp4",
+   "caption": "pause it right when the coin lands flat 🪙 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Coin Lands Flat! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:49"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "mIzBsH8kYovQSrM6odIi",
+   "created_at": "2026-12-16T10:07:02.348Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "14:06",
+   "scheduled_for": "2026-12-16T19:06:00Z",
+   "video": "light-switch",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/69c9ce647fcff15770c64ca123cc82258a80cb7d/brand/social/unspool-ad-light-switch.mp4",
+   "caption": "pause it right when the light snaps on 💡 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Light Snaps On! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:06"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "isvzfNy1cGN7ou7ZqY8l",
+   "created_at": "2026-12-16T10:07:03.144Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "15:24",
+   "scheduled_for": "2026-12-16T20:24:00Z",
+   "video": "cup-stack",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f70c91022b650f61730f0834a225b09dddf998c8/brand/social/unspool-ad-cup-stack.mp4",
+   "caption": "pause it right when the last cup lands on top 🥤 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Last Cup Lands On Top! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:24"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "4LjMkb23XNRlKL3JjIPk",
+   "created_at": "2026-12-16T10:07:03.812Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "16:47",
+   "scheduled_for": "2026-12-16T21:47:00Z",
+   "video": "alarm-clock",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/51eea14315928100b74c4a0f90f5471dd5c24c47/brand/social/unspool-ad-alarm-clock.mp4",
+   "caption": "pause it right when the alarm goes off ⏰ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Alarm Goes Off! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:47"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "y3vdIPastZHxieC7OJND",
+   "created_at": "2026-12-16T10:07:04.872Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "18:02",
+   "scheduled_for": "2026-12-16T23:02:00Z",
+   "video": "paper-tear",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9fe7ed6d09be0b52f1d174511c7a190a253c91c4/brand/social/unspool-ad-paper-tear.mp4",
+   "caption": "pause it right when the paper rips 📄 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Paper Rips! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:02"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "TbbiyMSS03IW0RqFqxll",
+   "created_at": "2026-12-16T10:07:06.123Z"
+  },
+  {
+   "plan_date": "2026-12-16",
+   "platform": "youtube",
+   "slot": "19:21",
+   "scheduled_for": "2026-12-17T00:21:00Z",
+   "video": "door-close",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/2c73707464aef8c4864a767b8232da470faa073b/brand/social/unspool-ad-door-close.mp4",
+   "caption": "pause it right when the door slams 🚪 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Door Slams! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:21"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "GJPuIDSU5n8YCpkdatG0",
+   "created_at": "2026-12-16T10:07:06.878Z"
   }
  ],
  "comments": {
@@ -50478,41 +50757,35 @@
     "total_likes": null,
     "posts": null
    }
+  },
+  "2026-12-16": {
+   "tiktok": {
+    "followers": 182,
+    "total_views": 33792,
+    "total_likes": 5964,
+    "posts": 64
+   },
+   "instagram": {
+    "followers": 529,
+    "total_views": null,
+    "total_likes": 15635,
+    "posts": 130
+   },
+   "youtube": {
+    "followers": 118,
+    "total_views": 159217,
+    "total_likes": 2283,
+    "posts": 65
+   },
+   "facebook": {
+    "followers": 6,
+    "total_views": 16947,
+    "total_likes": null,
+    "posts": null
+   }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-14T05:37:58.480Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T05:37:59.659Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-14T06:16:00.837Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-14T06:16:01.385Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-14T06:16:24.817Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T06:16:26.529Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T07:38:12.582Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T07:38:13.215Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-14T08:38:24.000Z",
    "command": "sync"
@@ -51280,6 +51553,38 @@
   {
    "at": "2026-12-16T09:38:29.031Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-16T10:05:43.446Z",
+   "command": "status"
+  },
+  {
+   "at": "2026-12-16T10:05:44.490Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-16T10:05:45.318Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-16T10:05:47.895Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-16T10:06:09.424Z",
+   "command": "backfill"
+  },
+  {
+   "at": "2026-12-16T10:06:53.750Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-16T10:07:01.576Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T10:07:06.996Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
@@ -51311,18 +51616,18 @@
    "match": "video length",
    "confidence": "high",
    "metrics": {
-    "views": 1850,
-    "watch": 0.1356,
-    "avg_watch_s": 22.1,
-    "likes": 28,
-    "comments": 15,
+    "views": 2306,
+    "watch": 0.1349,
+    "avg_watch_s": 22.24,
+    "likes": 33,
+    "comments": 17,
     "shares": 0,
     "saves": 9,
     "follows": 1,
-    "reach": 1450,
+    "reach": 1682,
     "duration_s": 62.927
    },
-   "fetched_at": "2026-12-15T10:05:56.610Z"
+   "fetched_at": "2026-12-16T10:06:16.518Z"
   },
   {
    "platform": "tiktok",
@@ -51334,18 +51639,18 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 516,
-    "watch": 0.034,
-    "avg_watch_s": 3.94,
+    "views": 526,
+    "watch": 0.0337,
+    "avg_watch_s": 3.9,
     "likes": 13,
     "comments": 2,
     "shares": 9,
     "saves": 3,
     "follows": 0,
-    "reach": 437,
+    "reach": 441,
     "duration_s": 20.003
    },
-   "fetched_at": "2026-12-15T10:05:56.806Z"
+   "fetched_at": "2026-12-16T10:06:16.681Z"
   },
   {
    "platform": "tiktok",
@@ -51357,18 +51662,18 @@
    "match": "video length",
    "confidence": "high",
    "metrics": {
-    "views": 205,
-    "watch": 0.1181,
-    "avg_watch_s": 3.21,
+    "views": 214,
+    "watch": 0.1162,
+    "avg_watch_s": 3.16,
     "likes": 7,
     "comments": 0,
     "shares": 0,
     "saves": 2,
     "follows": 0,
-    "reach": 190,
+    "reach": 192,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-15T10:05:57.060Z"
+   "fetched_at": "2026-12-16T10:06:18.154Z"
   },
   {
    "platform": "tiktok",
@@ -51391,7 +51696,7 @@
     "reach": 396,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-15T10:05:58.241Z"
+   "fetched_at": "2026-12-16T10:06:18.530Z"
   },
   {
    "platform": "tiktok",
@@ -51414,7 +51719,7 @@
     "reach": 405,
     "duration_s": 8.576
    },
-   "fetched_at": "2026-12-15T10:05:59.907Z"
+   "fetched_at": "2026-12-16T10:06:18.979Z"
   },
   {
    "platform": "tiktok",
@@ -51437,7 +51742,7 @@
     "reach": 477,
     "duration_s": 49.11
    },
-   "fetched_at": "2026-12-15T10:06:01.005Z"
+   "fetched_at": "2026-12-16T10:06:19.348Z"
   },
   {
    "platform": "tiktok",
@@ -51449,7 +51754,7 @@
    "match": "video length",
    "confidence": "high",
    "metrics": {
-    "views": 329,
+    "views": 330,
     "watch": 0.0304,
     "avg_watch_s": 4.54,
     "likes": 8,
@@ -51460,7 +51765,7 @@
     "reach": 287,
     "duration_s": 27.265
    },
-   "fetched_at": "2026-12-15T10:06:02.119Z"
+   "fetched_at": "2026-12-16T10:06:20.398Z"
   },
   {
    "platform": "tiktok",
@@ -51472,7 +51777,7 @@
    "match": "video length",
    "confidence": "high",
    "metrics": {
-    "views": 329,
+    "views": 331,
     "watch": 0.0886,
     "avg_watch_s": 6.64,
     "likes": 8,
@@ -51483,7 +51788,7 @@
     "reach": 310,
     "duration_s": 27.265
    },
-   "fetched_at": "2026-12-15T10:06:02.321Z"
+   "fetched_at": "2026-12-16T10:06:21.484Z"
   },
   {
    "platform": "tiktok",
@@ -51506,7 +51811,7 @@
     "reach": 48,
     "duration_s": 92.886
    },
-   "fetched_at": "2026-12-15T10:06:04.215Z"
+   "fetched_at": "2026-12-16T10:06:22.189Z"
   },
   {
    "platform": "tiktok",
@@ -51519,18 +51824,18 @@
    "confidence": "none",
    "match_note": "caption matches why-do-you-suck-at-tests but the video is 15.105s, not 15.724s (an earlier version)",
    "metrics": {
-    "views": 374,
-    "watch": 0.0985,
-    "avg_watch_s": 4.96,
+    "views": 376,
+    "watch": 0.1007,
+    "avg_watch_s": 4.99,
     "likes": 21,
     "comments": 0,
     "shares": 0,
     "saves": 6,
     "follows": 1,
-    "reach": 299,
+    "reach": 300,
     "duration_s": 15.105
    },
-   "fetched_at": "2026-12-15T10:06:04.629Z"
+   "fetched_at": "2026-12-16T10:06:22.428Z"
   },
   {
    "platform": "tiktok",
@@ -51542,7 +51847,7 @@
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 311,
+    "views": 312,
     "watch": 0.0545,
     "avg_watch_s": 3.17,
     "likes": 11,
@@ -51553,7 +51858,7 @@
     "reach": 297,
     "duration_s": 15.105
    },
-   "fetched_at": "2026-12-15T10:06:07.141Z"
+   "fetched_at": "2026-12-16T10:06:22.620Z"
   },
   {
    "platform": "tiktok",
@@ -51576,7 +51881,7 @@
     "reach": 584,
     "duration_s": 14.08
    },
-   "fetched_at": "2026-12-15T10:06:08.778Z"
+   "fetched_at": "2026-12-16T10:06:22.821Z"
   },
   {
    "platform": "tiktok",
@@ -51600,7 +51905,7 @@
     "reach": 369,
     "duration_s": 33.92
    },
-   "fetched_at": "2026-12-15T10:06:09.860Z"
+   "fetched_at": "2026-12-16T10:06:24.205Z"
   },
   {
    "platform": "tiktok",
@@ -51624,7 +51929,7 @@
     "reach": 594,
     "duration_s": 29.099
    },
-   "fetched_at": "2026-12-15T10:06:11.234Z"
+   "fetched_at": "2026-12-16T10:06:24.371Z"
   },
   {
    "platform": "tiktok",
@@ -51639,16 +51944,16 @@
    "metrics": {
     "views": 963,
     "watch": 0.0406,
-    "avg_watch_s": 8.16,
+    "avg_watch_s": 8.15,
     "likes": 78,
     "comments": 2,
     "shares": 2,
     "saves": 15,
     "follows": 4,
-    "reach": 833,
+    "reach": 834,
     "duration_s": 29.099
    },
-   "fetched_at": "2026-12-15T10:06:11.484Z"
+   "fetched_at": "2026-12-16T10:06:24.530Z"
   },
   {
    "platform": "tiktok",
@@ -51672,7 +51977,7 @@
     "reach": 106,
     "duration_s": 33.323
    },
-   "fetched_at": "2026-12-15T10:06:12.517Z"
+   "fetched_at": "2026-12-16T10:06:24.758Z"
   },
   {
    "platform": "tiktok",
@@ -51696,7 +52001,7 @@
     "reach": 842,
     "duration_s": 24.534
    },
-   "fetched_at": "2026-12-15T10:06:13.677Z"
+   "fetched_at": "2026-12-16T10:06:24.894Z"
   },
   {
    "platform": "tiktok",
@@ -51719,7 +52024,7 @@
     "reach": 631,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-15T10:06:14.748Z"
+   "fetched_at": "2026-12-16T10:06:25.638Z"
   },
   {
    "platform": "tiktok",
@@ -51742,7 +52047,7 @@
     "reach": 94,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-15T10:06:16.537Z"
+   "fetched_at": "2026-12-16T10:06:25.949Z"
   },
   {
    "platform": "tiktok",
@@ -51765,7 +52070,7 @@
     "reach": 248,
     "duration_s": 24.107
    },
-   "fetched_at": "2026-12-15T10:06:17.593Z"
+   "fetched_at": "2026-12-16T10:06:26.109Z"
   },
   {
    "platform": "tiktok",
@@ -51788,7 +52093,7 @@
     "reach": 145,
     "duration_s": 24.705
    },
-   "fetched_at": "2026-12-15T10:06:18.212Z"
+   "fetched_at": "2026-12-16T10:06:27.204Z"
   },
   {
    "platform": "tiktok",
@@ -51811,7 +52116,7 @@
     "reach": 589,
     "duration_s": 31.186
    },
-   "fetched_at": "2026-12-15T10:06:19.069Z"
+   "fetched_at": "2026-12-16T10:06:29.608Z"
   },
   {
    "platform": "tiktok",
@@ -51823,18 +52128,18 @@
    "match": "video length",
    "confidence": "high",
    "metrics": {
-    "views": 533,
-    "watch": 0.0245,
-    "avg_watch_s": 2.1,
+    "views": 561,
+    "watch": 0.0233,
+    "avg_watch_s": 2.05,
     "likes": 3,
     "comments": 0,
     "shares": 0,
     "saves": 0,
     "follows": 1,
-    "reach": 269,
+    "reach": 284,
     "duration_s": 12.075
    },
-   "fetched_at": "2026-12-15T10:06:19.497Z"
+   "fetched_at": "2026-12-16T10:06:31.654Z"
   },
   {
    "platform": "tiktok",
@@ -51847,9 +52152,9 @@
    "confidence": "high",
    "match_note": "caption is all #hypergamy tags and the video is 24.15 s; hypergamy.mp4 is 24.113 s (the other 24.1 s ad, make-your-scroll-count, has nothing to do with hypergamy)",
    "metrics": {
-    "views": 2754,
-    "watch": 0.0359,
-    "avg_watch_s": 8.47,
+    "views": 2763,
+    "watch": 0.0357,
+    "avg_watch_s": 8.46,
     "likes": 56,
     "comments": 3,
     "shares": 12,
@@ -51858,7 +52163,7 @@
     "reach": 2310,
     "duration_s": 24.15
    },
-   "fetched_at": "2026-12-15T10:06:20.418Z"
+   "fetched_at": "2026-12-16T10:06:32.703Z"
   },
   {
    "platform": "tiktok",
@@ -51878,94 +52183,28 @@
     "shares": 0,
     "saves": 0,
     "follows": 1,
-    "reach": 1369,
+    "reach": 1370,
     "duration_s": 14.867
    },
-   "fetched_at": "2026-12-15T10:06:20.646Z"
+   "fetched_at": "2026-12-16T10:06:33.609Z"
   },
   {
    "platform": "instagram",
-   "social_id": "17902211190395832",
-   "url": "https://www.instagram.com/reel/DgQOLJGicQR/",
-   "created": "2026-11-27T17:31:37Z",
-   "caption": "What do you do? #relationship #howitworks #couplehumor #relationshipgoals #couples",
+   "social_id": "18029627000949010",
+   "url": "https://www.instagram.com/stories/unspoolcc/4053109372659420455",
+   "created": "2026-12-16T02:32:22Z",
+   "caption": "",
    "ad": null,
    "match": "none",
    "confidence": "none",
    "metrics": {
-    "views": 1518,
-    "watch": 23.205,
-    "avg_watch_s": 23.205,
-    "likes": 12,
-    "comments": 0,
+    "views": 124,
+    "likes": 0,
+    "comments": 1,
     "shares": 0,
-    "saves": 1,
-    "reach": 1033
+    "reach": 87
    },
-   "fetched_at": "2026-12-15T10:06:23.175Z"
-  },
-  {
-   "platform": "instagram",
-   "social_id": "18354259909264117",
-   "url": "https://www.instagram.com/reel/DgNzu4fiXZd/",
-   "created": "2026-11-26T19:02:30Z",
-   "caption": "He thought the meter was at 100%.\nOne buzz on the rooftop and it hit zero. The only one who walked away with respect? The friend who made th",
-   "ad": null,
-   "match": "none",
-   "confidence": "none",
-   "metrics": {
-    "views": 2743,
-    "watch": 11.114,
-    "avg_watch_s": 11.114,
-    "likes": 19,
-    "comments": 5,
-    "shares": 0,
-    "saves": 2,
-    "reach": 1905
-   },
-   "fetched_at": "2026-12-15T10:06:24.010Z"
-  },
-  {
-   "platform": "instagram",
-   "social_id": "17932832649430056",
-   "url": "https://www.instagram.com/reel/DgNnCN1Mf-B/",
-   "created": "2026-11-26T17:10:03Z",
-   "caption": "POV: you clip through the floor and just... keep going e\nwait for day 1,000\n#whatif #funnymemes #earth #science #reels",
-   "ad": null,
-   "match": "none",
-   "confidence": "none",
-   "metrics": {
-    "views": 595,
-    "watch": 2.892,
-    "avg_watch_s": 2.892,
-    "likes": 2,
-    "comments": 0,
-    "shares": 7,
-    "saves": 2,
-    "reach": 461
-   },
-   "fetched_at": "2026-12-15T10:06:24.980Z"
-  },
-  {
-   "platform": "instagram",
-   "social_id": "18468552946137078",
-   "url": "https://www.instagram.com/reel/DgGdSPsit9m/",
-   "created": "2026-11-23T22:30:58Z",
-   "caption": "What If Your Homeboy Turned Into an Anime Girl?\nImagine your homeboy waking up one morning and discovering he’s turned into a cute anime gir",
-   "ad": null,
-   "match": "none",
-   "confidence": "none",
-   "metrics": {
-    "views": 1815,
-    "watch": 7.111,
-    "avg_watch_s": 7.111,
-    "likes": 18,
-    "comments": 2,
-    "shares": 34,
-    "saves": 2,
-    "reach": 1518
-   },
-   "fetched_at": "2026-12-15T10:06:25.164Z"
+   "fetched_at": "2026-12-16T10:06:37.780Z"
   },
   {
    "platform": "youtube",
@@ -51979,7 +52218,7 @@
    "match_note": "description opens \"Most of you said slap him\", which is the slap cut's voiceover",
    "metrics": {
     "views": 1145,
-    "watch": 56.85,
+    "watch": 56.879999999999995,
     "avg_watch_s": 35,
     "likes": 10,
     "comments": 12,
@@ -51987,7 +52226,7 @@
     "saves": 3,
     "follows": 1
    },
-   "fetched_at": "2026-12-15T10:06:25.917Z"
+   "fetched_at": "2026-12-16T10:06:39.946Z"
   },
   {
    "platform": "youtube",
@@ -52008,7 +52247,7 @@
     "saves": 2,
     "follows": 0
    },
-   "fetched_at": "2026-12-15T10:06:26.146Z"
+   "fetched_at": "2026-12-16T10:06:40.103Z"
   },
   {
    "platform": "facebook",
@@ -52026,7 +52265,7 @@
     "shares": 0,
     "reach": 2
    },
-   "fetched_at": "2026-12-15T10:06:45.313Z"
+   "fetched_at": "2026-12-16T10:06:52.996Z"
   },
   {
    "platform": "facebook",
@@ -52044,7 +52283,7 @@
     "shares": 0,
     "reach": 1
    },
-   "fetched_at": "2026-12-15T10:06:45.524Z"
+   "fetched_at": "2026-12-16T10:06:53.250Z"
   },
   {
    "platform": "facebook",
@@ -52062,27 +52301,27 @@
     "shares": 0,
     "reach": 1
    },
-   "fetched_at": "2026-12-15T10:06:45.825Z"
+   "fetched_at": "2026-12-16T10:06:53.602Z"
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-16T03:50:53.669Z",
+  "at": "2026-12-16T10:06:53.756Z",
   "tested": 114,
-  "untested": 122,
+  "untested": 128,
   "top": [
    "the-text-part-2-walk",
    "backpack-zip",
    "locked-in",
-   "splat-drop",
    "the-text-part-2-slap",
+   "splat-drop",
    "calc-slide",
    "hypergamy",
    "bubble-pop",
    "ball-hoop",
    "cap-flip",
    "locker-slam",
-   "the-text-part-8",
    "type-a-topic",
+   "the-text-part-8",
    "the-text-part-6",
    "the-text-part-5",
    "book-stack",
@@ -52091,8 +52330,8 @@
    "pencil-snap",
    "rage-concert-ticket-part-2",
    "the-text-part-7",
-   "rage-college-fund-part-2",
    "stock-market",
+   "rage-college-fund-part-2",
    "paper-plane",
    "the-text-part-2",
    "chair-tip",
@@ -52291,12 +52530,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-06T14:46:57.358Z",
-   "kind": "post",
-   "decision": "cancelled tiktok teen-sleep-clock at 2026-12-07T02:00:00Z",
-   "why": "held: the owner said the voice was choppy; re-voicing with ElevenLabs, then it goes out again"
-  },
   {
    "at": "2026-12-06T14:46:57.640Z",
    "kind": "post",
@@ -55387,6 +55620,14 @@
    "kind": "post",
    "decision": "added 1 post(s) found on Ayrshare but missing from the log: tiktok 2026-12-16 15:30 blind-snap",
    "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
+  },
+  {
+   "at": "2026-12-16T10:06:53.822Z",
+   "kind": "volume",
+   "platform": "instagram",
+   "decision": "instagram stepped back to 2 a day",
+   "why": "6 posts rejected in 3 days",
+   "needs_owner": true
   }
  ],
  "breakouts": [
@@ -56777,6 +57018,35 @@
     "facebook": {
      "followers": 6,
      "total_views": 16940,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-16T10:06:09.295Z",
+   "snap": {
+    "tiktok": {
+     "followers": 182,
+     "total_views": 33792,
+     "total_likes": 5964,
+     "posts": 64
+    },
+    "instagram": {
+     "followers": 529,
+     "total_views": null,
+     "total_likes": 15635,
+     "posts": 130
+    },
+    "youtube": {
+     "followers": 118,
+     "total_views": 159217,
+     "total_likes": 2283,
+     "posts": 65
+    },
+    "facebook": {
+     "followers": 6,
+     "total_views": 16947,
      "total_likes": null,
      "posts": null
     }
