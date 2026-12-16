@@ -179,7 +179,9 @@
        "chalk-snap",
        "phone-buzz",
        "cookie-snap",
-       "marker-cap"
+       "marker-cap",
+       "dice-roll",
+       "lightning-flash"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -248,7 +250,9 @@
       "chalk-snap",
       "phone-buzz",
       "cookie-snap",
-      "marker-cap"
+      "marker-cap",
+      "dice-roll",
+      "lightning-flash"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -2506,6 +2510,26 @@
     "why": "owner 2026-12-16 ~1 pm ET: \"No 15 posts for insta and 12 for yt like before\" (2026-12-17)",
     "done": {
      "instagram": "biqr7HxNSUQRSHqsulcQ"
+    }
+   },
+   {
+    "ad": "dice-roll",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
+    "done": {
+     "instagram": "mobhzol5OM04iXXFan7v"
+    }
+   },
+   {
+    "ad": "lightning-flash",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
+    "done": {
+     "instagram": "Syoz0m4Tj3CXaNEOB5SL"
     }
    }
   ],
@@ -52927,6 +52951,84 @@
    "status": "scheduled",
    "ayrshare_id": "biqr7HxNSUQRSHqsulcQ",
    "created_at": "2026-12-16T22:46:34.595Z"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "21:30",
+   "scheduled_for": "2026-12-18T02:30:00Z",
+   "video": "dice-roll",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0f8ad6b4065881f1988fb36e2f64a253c1939e41/brand/social/unspool-ad-dice-roll.mp4",
+   "caption": "pause it right when the die lands on six 🎲 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "mobhzol5OM04iXXFan7v",
+   "created_at": "2026-12-16T23:18:58.079Z"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "22:00",
+   "scheduled_for": "2026-12-18T03:00:00Z",
+   "video": "lightning-flash",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0f8ad6b4065881f1988fb36e2f64a253c1939e41/brand/social/unspool-ad-lightning-flash.mp4",
+   "caption": "pause it right when the lightning flashes ⚡ what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-16: \"Post everything same amount of videos as yesterday for both platforms\" (Instagram 15 on 2026-12-17)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Syoz0m4Tj3CXaNEOB5SL",
+   "created_at": "2026-12-16T23:18:59.455Z"
   }
  ],
  "comments": {
@@ -53726,14 +53828,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T09:23:47.650Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-14T09:23:48.117Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-14T09:23:49.431Z",
    "command": "plan"
   },
@@ -54524,6 +54618,14 @@
   {
    "at": "2026-12-16T22:46:45.844Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-16T23:18:56.186Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-16T23:18:58.207Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
