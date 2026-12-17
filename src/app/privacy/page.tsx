@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LegalH3, LegalHeader, LegalSection, LegalSummary, LegalTable, LegalToc, type TocItem } from "@/components/legal/legal-doc";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { LIMITS } from "@/lib/config";
+import { FREE_STORAGE, RETENTION_NOTICE_DAYS } from "@/lib/free-retention-letter";
 import { STRIKE_DAYS, STRIKE_LIMIT } from "@/lib/moderation";
 
 export const metadata: Metadata = {
@@ -283,7 +284,7 @@ export default function PrivacyPage() {
               ["Accounts and sign-in", "Email, hashed password, Google or Apple profile (if used), display name, sign-in times and IP in sign-in logs, session cookies", "Create and secure your account", "Contract", "Until you delete your account; sign-in logs per our provider’s settings"],
               ["Recording agreement to our terms", "Version, time, method, hashed network address, browser user-agent; product-updates choice", "Evidence of agreement; honoring your email choice", "Legal obligation and legitimate interests (evidence); consent (product updates)", "Until you delete your account"],
               ["Signed-out previews", "Document, anonymous ID, hashed network address", "Let you try Unspool before signing up", "Legitimate interests", `${ANON_DAYS} days unless attached to an account`],
-              ["Making reels", "Documents, topics, pasted text, extracted text, research notes, scripts, audio, images, videos, edit requests, reel style", "Provide the Service you asked for", "Contract (and explicit consent for any special-category data you choose to upload)", "Until you delete the document or your account"],
+              ["Making reels", "Documents, topics, pasted text, extracted text, research notes, scripts, audio, images, videos, edit requests, reel style", "Provide the Service you asked for", "Contract (and explicit consent for any special-category data you choose to upload)", "Until you delete the document or your account; on the free plan, see section " + sec("retention")],
               ["Content checks and strikes", "Text you upload, type, paste or write as an edit; strike records", "Keep the Service safe and lawful; meet our providers’ policies", "Legitimate interests; legal obligation where illegal content is involved", "Strike records about 31 days"],
               ["Share Links", "Link code, reel, title setting, view counts, hashed network address for view counting", "Show a reel to people you choose; count views", "Contract", "Until you delete the document or your account; view-count records 2 days"],
               ["Teams", "Membership, role, display name, masked email, progress and quiz answers on training", "Run Teams for organizations", "Contract (with you); the organization’s legitimate interests for the progress it sees", "Until you leave, the Team is deleted, or you delete your account"],
@@ -478,13 +479,13 @@ export default function PrivacyPage() {
         </Section>
 
         <Section id="retention">
-          <LegalSummary>We keep your documents and reels until you delete them or your account. Records needed for security, abuse prevention, billing and legal reasons are kept for the periods below, then deleted or anonymized.</LegalSummary>
+          <LegalSummary>On a paid plan we keep your documents and reels until you delete them or your account. On the free plan they are kept for a limited time, with an email at least {RETENTION_NOTICE_DAYS} days before anything is deleted. Records needed for security, abuse prevention, billing and legal reasons are kept for the periods below, then deleted or anonymized.</LegalSummary>
           <p>We keep personal information only for as long as we need it for the purposes in this policy, then delete it or remove what identifies you. The periods below are our standard schedule. We may keep information longer where the law requires it, to resolve a dispute, to enforce our Terms, or where it’s part of an investigation of fraud or abuse, and only for as long as that need lasts.</p>
           <LegalTable
             head={["Information", "How long we keep it"]}
             rows={[
               ["Your account (email, sign-in details, profile, plan)", "Until you delete your account"],
-              ["Documents, extracted text, reels, voiceovers, images, videos and edit history", "Until you delete the document or your account"],
+              ["Documents, extracted text, reels, voiceovers, images, videos and edit history", `On a paid plan or trial: until you delete the document or your account. On the free plan: also deleted when the account has more than ${FREE_STORAGE.keepNewest} documents (the older ones), when a document is more than ${FREE_STORAGE.keepDays} days old, or when the account hasn’t been signed in to for ${FREE_STORAGE.inactiveDays} days (all of them), always after an email at least ${RETENTION_NOTICE_DAYS} days ahead`],
               [`Signed-out preview documents (not attached to an account)`, `${ANON_DAYS} days, then deleted with their files`],
               ["Share Links", "Until you revoke them, delete the reel’s document or delete your account"],
               ["Teams memberships and training progress", "Until you leave, are removed, the Team or document is deleted, or you delete your account"],
@@ -637,7 +638,7 @@ export default function PrivacyPage() {
               ["Commercial information", "Plan, subscription status, purchases, credits, trial use", "You; Stripe", "Providing paid plans, preventing abuse, accounting", "Stripe; database provider", "See section " + sec("retention")],
               ["Internet or other electronic network activity", "Pages and actions in the visit log, browser user-agent, referrer origin, usage of features", "Your device", "Security, abuse prevention, improving the product", "Hosting and database providers", "90 days"],
               ["Geolocation data (approximate only)", "Country derived from your IP address", "Your device", "Security, abuse prevention, understanding where users are", "Hosting and database providers", "90 days"],
-              ["Audio, electronic and visual information", "Photos of pages you upload; the voiceovers, images and videos generated for your reels", "You; generated by the Service", "Providing the Service", "AI, voice, image, hosting and database providers", "Until you delete the document or your account"],
+              ["Audio, electronic and visual information", "Photos of pages you upload; the voiceovers, images and videos generated for your reels", "You; generated by the Service", "Providing the Service", "AI, voice, image, hosting and database providers", "Until you delete the document or your account; on the free plan, see section " + sec("retention")],
               ["Professional or employment information", "Company and team size in a demo request; Teams membership and role", "You; your Team’s Managers", "Responding to demo requests; running Teams", "Email, alert and database providers", "See section " + sec("retention")],
               ["Education information", "Study material and progress you choose to upload or create (we don’t receive education records from schools)", "You", "Providing the Service", "AI, voice and database providers", "Until you delete it or your account"],
               ["Sensitive personal information", "Account login (email and password); and any sensitive information that happens to be in documents you upload", "You", "Only to provide the Service you asked for and keep it secure; never to infer characteristics about you", "Database and AI providers, as needed", "Until you delete it or your account"],

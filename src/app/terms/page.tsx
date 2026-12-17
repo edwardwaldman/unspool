@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LegalH3, LegalHeader, LegalSection, LegalSummary, LegalTable, LegalToc, type TocItem } from "@/components/legal/legal-doc";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { ACCEPTED_EXTENSIONS, LIMITS } from "@/lib/config";
+import { FREE_STORAGE, RETENTION_NOTICE_DAYS } from "@/lib/free-retention-letter";
 import { JOIN_CODE_LENGTH } from "@/lib/teams";
 
 export const metadata: Metadata = {
@@ -511,7 +512,7 @@ export default function TermsPage() {
         </Section>
 
         <Section id="free-plan">
-          <LegalSummary>The free plan gives you one free document, then a queue for more, and a few free reels a day that unlock one at a time and reset at midnight US Eastern. Some limits are shared by everyone on the same network.</LegalSummary>
+          <LegalSummary>The free plan gives you one free document, then a queue for more, and a few free reels a day that unlock one at a time and reset at midnight US Eastern. Free documents are stored for a limited time, and we email you at least {RETENTION_NOTICE_DAYS} days before any are deleted. Some limits are shared by everyone on the same network.</LegalSummary>
           <p>You can use Unspool for free with a free account and no payment card. The free plan is offered at our discretion, it has no guaranteed level of service, and its limits are designed to keep the Service affordable while stopping abuse. On the free plan:</p>
           <LegalH3>One free document</LegalH3>
           <p>A free account can unspool one document for free: the first document it makes (including a signed-out preview that moves into the account when you sign up). Deleting that document doesn’t give it back. If a file can’t be read at all, its upload is normally given back as described in <See id="service" />, but an upload blocked by the content rules is not.</p>
@@ -532,6 +533,14 @@ export default function TermsPage() {
             <li>Starting many documents in a short time is limited on every plan (per account, or per network connection when signed out), because every start runs paid AI services. If you reach the limit, the app tells you how long to wait.</li>
             <li>Uploads paused under the content rules stay paused as described in <See id="content-rules" />.</li>
           </ul>
+          <LegalH3>How long free documents are kept</LegalH3>
+          <p>Storage on the free plan is limited. While your account is on the free plan (including after a paid plan or trial ends), a document and everything made from it (its reels, voiceovers, videos and Share Links) can be deleted when any of these applies:</p>
+          <ul>
+            <li><strong>Only your newest {FREE_STORAGE.keepNewest} are kept.</strong> If your account has more than {FREE_STORAGE.keepNewest} documents, the older ones can be deleted.</li>
+            <li><strong>Each document is kept for {FREE_STORAGE.keepDays} days.</strong> A document can be deleted once it is more than {FREE_STORAGE.keepDays} days old.</li>
+            <li><strong>Inactive accounts.</strong> If you haven’t signed in for {FREE_STORAGE.inactiveDays} days, all of your documents can be deleted. Your account itself stays open.</li>
+          </ul>
+          <p>Before we delete anything under these rules, we email the address on your account at least {RETENTION_NOTICE_DAYS} full days ahead, saying which documents are affected and the earliest date and time they can be deleted. To keep them, move to a paid plan before that date: while a paid plan or trial is active, these rules don’t apply. Deleted documents can’t be recovered, and deleting them doesn’t give back a free document, an upload or Free Reels you used. Keep your own copies of anything you need (<See id="your-content" />).</p>
           <LegalH3>Top-ups on the free plan</LegalH3>
           <p>A free account can buy top-up credits (<See id="credits" />). Top-up credits are spent before Free Reels and can pay for every reel of a document, and while you have top-up credits you can upload without joining the queue (within the daily upload limit).</p>
           <LegalH3>Changes and abuse</LegalH3>

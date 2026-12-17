@@ -1,10 +1,19 @@
 import { letter, type Mail } from "./email-layout";
 
-// "Keep your reels": the notice a free account gets before its documents and reels are deleted under a free-plan
-// storage rule. DRAFT (Dec 17 2026): nothing sends this yet and nothing deletes free accounts' reels. The Terms and
-// Privacy Policy still say documents and reels are kept until the user deletes them, so both need the new rule, and
-// the owner's yes, before any sender or cleanup step is added. Kept apart from the sender so it can be previewed
-// without the server (scripts/free-retention-preview.mts).
+// "Keep your reels": the notice a free account gets before some of its documents and reels are deleted under the free
+// plan storage rules below. DRAFT (Dec 17 2026): nothing sends this yet and nothing deletes free accounts' reels. The
+// owner chose the three rules on Dec 17; the Terms and Privacy Policy wording for them is on this branch, unpublished.
+// Kept apart from the sender so it can be previewed without the server (scripts/free-retention-preview.mts).
+
+/** The free plan storage rules (owner, Dec 17 2026). A document is deleted when any one of them applies. */
+export const FREE_STORAGE = {
+  /** A free account keeps only its newest this-many documents. */
+  keepNewest: 3,
+  /** Each free document is kept this many days after it's made. */
+  keepDays: 60,
+  /** A free account that hasn't signed in for this many days loses all its documents. */
+  inactiveDays: 90,
+};
 
 /** Minimum notice before anything is deleted: the date shown is at least this many full days after the email. */
 export const RETENTION_NOTICE_DAYS = 30;
@@ -24,18 +33,30 @@ const when = (at: Date) =>
     .format(at)
     .replace(/, (\d+:\d+)/, " at $1");
 
-/** The email itself (no address). `documents` is how many of the account's documents the rule would delete. */
-export function retentionLetter(opts: { deleteAt: Date; documents: number; pricingUrl: string }): Omit<Mail, "to"> {
-  const docs = opts.documents === 1 ? "your document and its reels" : `your ${opts.documents} documents and their reels`;
+const quote = (t: string) => `\u201c${t.replace(/\s+/g, " ").trim().slice(0, 80)}\u201d`;
+
+/** "“A”, “B” and 2 more": the documents' titles, at most three named. */
+function titles(names: string[]) {
+  const shown = names.slice(0, 3).map(quote);
+  const more = names.length - shown.length;
+  if (more > 0) return `${shown.join(", ")} and ${more} more`;
+  return shown.length > 1 ? `${shown.slice(0, -1).join(", ")} and ${shown.at(-1)}` : shown[0];
+}
+
+/** The email itself (no address). `documents` are the titles of the account's documents the rules would delete. */
+export function retentionLetter(opts: { deleteAt: Date; documents: string[]; pricingUrl: string }): Omit<Mail, "to"> {
+  const n = opts.documents.length;
+  const what = n === 1 ? `1 document and its reels: ${titles(opts.documents)}` : `${n} documents and their reels: ${titles(opts.documents)}`;
   const date = when(opts.deleteAt);
+  const { keepNewest, keepDays, inactiveDays } = FREE_STORAGE;
   return letter({
     subject: "Action needed: keep your Unspool reels",
-    preview: `Your free plan reels are scheduled to be deleted. You have until ${date} US Eastern Time to keep them.`,
+    preview: `Some of your free plan reels are scheduled to be deleted. You have until ${date} US Eastern Time to keep them.`,
     hero: "brand",
     heroAlt: "Unspool turns documents into reels",
     headline: "Keep your reels",
     body: [
-      `Your reels on the free plan are scheduled to be deleted under our free plan storage policy. This covers ${docs}. You have at least ${RETENTION_NOTICE_DAYS} full days after this email to keep them.`,
+      `Some of your reels are scheduled to be deleted under our free plan storage policy. This covers ${what}. You have at least ${RETENTION_NOTICE_DAYS} full days after this email to keep them.`,
       "To keep them, move to any paid plan before the date below. Your documents and reels then stay for as long as your plan is active.",
     ],
     notice: {
@@ -45,7 +66,8 @@ export function retentionLetter(opts: { deleteAt: Date; documents: number; prici
     tone: "alert",
     button: { label: "Keep my reels", url: opts.pricingUrl },
     after: [
-      "If you do nothing, they'll be deleted on or after that date and can't be brought back. Your account stays open and you can keep using the free plan.",
+      `On the free plan, each account keeps its ${keepNewest} newest documents, each document is kept for ${keepDays} days after it's made, and an account that hasn't signed in for ${inactiveDays} days loses all of them.`,
+      "If you do nothing, these will be deleted on or after that date and can't be brought back. Your account stays open and you can keep using the free plan.",
       "Questions? Just reply to this email.",
     ],
     footer: `You're getting this because your Unspool account is on the free plan and has documents stored. We always send this notice at least ${RETENTION_NOTICE_DAYS} days before anything is deleted.`,
