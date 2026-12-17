@@ -21183,6 +21183,30 @@
       "saves": 0.24
      },
      "baseline": "rolling: our last 29 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-17T09:38:39.695Z",
+     "age_h": 169.1,
+     "metrics": {
+      "views": 3474,
+      "watch": 4.145,
+      "avg_watch_s": 4.145,
+      "likes": 17,
+      "comments": 7,
+      "shares": 1,
+      "saves": 3,
+      "reach": 2863
+     },
+     "score": 0.337,
+     "ratios": {
+      "views": 0.43,
+      "watch": 0.55,
+      "likes": 0.17,
+      "comments": 0.17,
+      "shares": 0.13,
+      "saves": 0.19
+     },
+     "baseline": "rolling: our last 29 posts at 7d"
     }
    },
    "stats48h": {
@@ -52591,6 +52615,25 @@
       "comments": 0.47
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-17T09:38:40.706Z",
+     "age_h": 25.7,
+     "metrics": {
+      "views": 2553,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.618,
+     "ratios": {
+      "views": 0.77,
+      "comments": 0.18
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -53691,7 +53734,32 @@
    "posted_at": "2026-12-17T02:00:00Z",
    "social_id": "18182006743455421",
    "url": "https://www.instagram.com/reel/DhCDudnpqSC/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-17T09:39:02.122Z",
+     "age_h": 7.6,
+     "metrics": {
+      "views": 14226,
+      "watch": 10.149,
+      "avg_watch_s": 10.149,
+      "likes": 163,
+      "comments": 6,
+      "shares": 0,
+      "saves": 1,
+      "reach": 7010
+     },
+     "score": 2.198,
+     "ratios": {
+      "views": 4.17,
+      "watch": 0.78,
+      "likes": 3.9,
+      "comments": 1.36,
+      "shares": 0,
+      "saves": 0.46
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-16",
@@ -53734,7 +53802,32 @@
    "posted_at": "2026-12-17T02:30:00Z",
    "social_id": "18191533729418352",
    "url": "https://www.instagram.com/reel/DhCHI1ABnmc/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-17T09:39:04.700Z",
+     "age_h": 7.2,
+     "metrics": {
+      "views": 6560,
+      "watch": 9.548,
+      "avg_watch_s": 9.548,
+      "likes": 81,
+      "comments": 5,
+      "shares": 0,
+      "saves": 1,
+      "reach": 3331
+     },
+     "score": 1.196,
+     "ratios": {
+      "views": 1.92,
+      "watch": 0.73,
+      "likes": 1.94,
+      "comments": 1.14,
+      "shares": 0,
+      "saves": 0.46
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-17",
@@ -54830,7 +54923,32 @@
    "posted_at": "2026-12-17T03:00:00Z",
    "social_id": "18118895396152479",
    "url": "https://www.instagram.com/reel/DhCKhzWzbhR/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-17T09:39:06.902Z",
+     "age_h": 6.7,
+     "metrics": {
+      "views": 10713,
+      "watch": 9.768,
+      "avg_watch_s": 9.768,
+      "likes": 108,
+      "comments": 1,
+      "shares": 4,
+      "saves": 2,
+      "reach": 4775
+     },
+     "score": 2.087,
+     "ratios": {
+      "views": 3.14,
+      "watch": 0.75,
+      "likes": 2.59,
+      "comments": 0.23,
+      "shares": 4.14,
+      "saves": 0.92
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-16",
@@ -54873,7 +54991,32 @@
    "posted_at": "2026-12-17T03:30:00Z",
    "social_id": "18165597547503160",
    "url": "https://www.instagram.com/reel/DhCN6ABt4dL/",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-17T09:39:08.652Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 3541,
+      "watch": 8.95,
+      "avg_watch_s": 8.95,
+      "likes": 50,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 1913
+     },
+     "score": 0.656,
+     "ratios": {
+      "views": 1.04,
+      "watch": 0.68,
+      "likes": 1.2,
+      "comments": 0.23,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-16",
@@ -55026,7 +55169,27 @@
    "url": "https://youtu.be/HNAQWLCcgYc",
    "link_tries": 1,
    "link_tagged_at": "2026-12-17T03:38:22.581Z",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-17T09:39:10.701Z",
+     "age_h": 7.9,
+     "metrics": {
+      "views": 1253,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.065,
+     "ratios": {
+      "views": 1.26,
+      "comments": 0.48
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-16",
@@ -56290,14 +56453,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T13:38:33.174Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-14T13:38:43.336Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-14T15:38:22.085Z",
    "command": "sync"
   },
@@ -57087,6 +57242,14 @@
   },
   {
    "at": "2026-12-17T07:38:01.921Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-17T09:38:31.668Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-17T09:38:38.646Z",
    "command": "collect"
   }
  ],
@@ -61734,6 +61897,30 @@
    "pushed": [
     "tiktok"
    ]
+  },
+  {
+   "at": "2026-12-17T09:39:02.122Z",
+   "ad": "paper-tear",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "DBzl23R7CzcgVQA1j4sm",
+   "url": "https://www.instagram.com/reel/DhCDudnpqSC/",
+   "checkpoint": "6h",
+   "score": 2.198,
+   "views_ratio": 4.17,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-17T09:39:06.902Z",
+   "ad": "coffee-spill",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "PLxkaekOwy7yH71oTd9u",
+   "url": "https://www.instagram.com/reel/DhCKhzWzbhR/",
+   "checkpoint": "6h",
+   "score": 2.087,
+   "views_ratio": 3.14,
+   "pushed": []
   }
  ],
  "snapshot_series": [
