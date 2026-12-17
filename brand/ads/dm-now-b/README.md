@@ -10,3 +10,4 @@ Owner 2026-12-17: "Make dm to respond longer and more prominent and ab test that
 
 Build (empty frames/ first: render-fresh.mjs skips frames that already exist): gen-take.py (done once) → build-vo.py → dump-plan.mjs → mix.py → render-fresh.mjs (2D, no --gl) → encode.sh → scribe.py <mp4> scribe-final.json.
 - **Look (B, owner 2026-12-17 "Use much brighter eye catching colors and make the text a bit smaller"):** cyan wall, yellow floor, sunny window, hot-pink frame, blue jeans; captions 46px (owner "Smaller text").
+- **Start (owner 2026-12-17 "Make the voice start at 0:00"):** vo-config lead 0.0; first word at 0.06 s in the final transcript.
