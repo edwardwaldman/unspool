@@ -7,7 +7,7 @@ import { TeamsFlow } from "@/components/go/teams-flow";
 import { DemoRequestForm } from "@/components/go/demo-request";
 import { Toaster } from "@/components/ui/toast";
 import { ResumeStashedUpload } from "@/components/upload/use-uploader";
-import { onSite } from "@/components/analytics/site";
+import { onSite, SITE_URL } from "@/components/analytics/site";
 
 // The landing page for the corporate-training ads (link it as /teams?utm_source=tiktok-teams).
 // Same one-job hero as /go, worded for training managers, plus a few sections below it for the people who open it on a
@@ -42,12 +42,12 @@ const jsonLd = {
     {
       "@type": "SoftwareApplication",
       name: "Unspool Teams",
-      url: "https://unspool.cc/teams",
+      url: `${SITE_URL}/teams`,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description: "Turns training documents (handbooks, SOPs, policies) into short videos with a voiceover, captions and a quiz.",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "First reel of a document free" },
-      publisher: { "@id": "https://unspool.cc/#org" },
+      publisher: { "@id": `${SITE_URL}/#org` },
     },
     { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ],

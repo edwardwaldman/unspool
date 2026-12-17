@@ -3,9 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/learn/json-ld";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { SUBJECTS, TOPICS } from "@/lib/topics";
-import { onSite } from "@/components/analytics/site";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://unspool.cc";
+import { onSite, SITE_URL as SITE } from "@/components/analytics/site";
 
 export const metadata: Metadata = onSite({
   title: "Learn: study topics explained simply",

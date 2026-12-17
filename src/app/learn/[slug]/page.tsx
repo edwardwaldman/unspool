@@ -5,9 +5,7 @@ import { JsonLd } from "@/components/learn/json-ld";
 import { TopicQuiz } from "@/components/learn/topic-quiz";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { relatedTopics, topicBySlug, TOPICS } from "@/lib/topics";
-import { onSite } from "@/components/analytics/site";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://unspool.cc";
+import { onSite, SITE_URL as SITE } from "@/components/analytics/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
