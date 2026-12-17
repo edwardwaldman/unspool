@@ -3,13 +3,14 @@
 
 export type TocItem = { id: string; title: string };
 
-export function LegalHeader({ title, effective, intro }: { title: string; effective: string; intro: React.ReactNode }) {
+/** `updated` is the date of the latest wording fix when it differs from the date the document took effect. */
+export function LegalHeader({ title, effective, updated, intro }: { title: string; effective: string; updated?: string; intro: React.ReactNode }) {
   return (
     <header>
       <div className="label">Legal</div>
       <h1 className="mt-3 font-display text-[42px] leading-none">{title}</h1>
       <p className="font-mono !text-[12px] !text-muted">
-        Effective {effective}, last updated {effective}
+        Effective {effective}, last updated {updated ?? effective}
       </p>
       {intro}
     </header>
