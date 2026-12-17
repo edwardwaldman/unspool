@@ -537,8 +537,11 @@ export function planSwitchConfiguration(origin: string): Promise<string> {
  * A payment was refunded or disputed: what it paid for stops. A subscription payment cancels the subscription at once
  * (the account goes back to free through the usual sync); a top-up takes its credits back off the balance. Refunds and
  * chargebacks used to leave access and credits in place, so pay, use, then dispute was free.
+ *
+ * `previouslyRefunded`: how much of the charge had been refunded before this refund (the charge.refunded event's
+ * previous_attributes.amount_refunded), so a second partial refund takes back its own share of a top-up.
  */
-export async function revokePayment(charge: Stripe.Charge, why: "refund" | "dispute") {
+export async function revokePayment(charge: Stripe.Charge, why: "refund" | "dispute", opts: { previouslyRefunded?: number | null } = {}) {
   const stripe = getStripe();
   const db = adminClient();
   const pi = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
@@ -551,16 +554,31 @@ export async function revokePayment(charge: Stripe.Charge, why: "refund" | "disp
       const credits = Number(session.metadata.credits) || 0;
       // A partial refund takes back that share of the pack (rounded up), a dispute the whole pack.
       const share = why === "dispute" || !charge.amount ? 1 : Math.min(1, (charge.amount_refunded ?? 0) / charge.amount);
-      const back = Math.ceil(credits * share);
+      // What earlier refunds of this charge already took back. A second partial refund used to take back nothing (its
+      // ledger key was the first one's), and a dispute after a partial refund took the whole pack again.
+      let taken = 0;
+      if (why === "refund") {
+        const before = charge.amount ? Math.min(1, Math.max(0, opts.previouslyRefunded ?? 0) / charge.amount) : 0;
+        taken = Math.ceil(credits * before);
+      } else {
+        const { data: prior } = await db.from("credit_events").select("topup_delta").eq("kind", "topup").like("stripe_session_id", `${session.id.replace(/[\\%_]/g, "\\$&")}:refund%`);
+        taken = -(prior ?? []).reduce((n, r) => n + Math.min(0, Number((r as { topup_delta?: unknown }).topup_delta) || 0), 0);
+      }
+      const back = Math.max(0, Math.ceil(credits * share) - taken);
+      // The first refund keeps its key (a retried event stays a no-op); a later partial refund is keyed by the running
+      // refunded amount, so each one is taken back once, in whatever order the events come.
+      const key = why === "refund" && taken > 0 ? `${session.id}:refund:${charge.amount_refunded ?? 0}` : `${session.id}:${why}`;
       if (userId && back > 0) {
         const { error } = await db
           .from("credit_events")
-          .insert({ subject: await topupSubject(userId), kind: "topup", topup_delta: -back, stripe_session_id: `${session.id}:${why}` });
+          .insert({ subject: await topupSubject(userId), kind: "topup", topup_delta: -back, stripe_session_id: key });
         if (error && error.code !== "23505") console.error("[stripe] couldn't take back top-up credits", error);
       }
       return;
     }
   }
+  // The first-payment bonus goes back with the payment that earned it (also when the subscription has ended since).
+  await takeBackBonus(charge, why);
   // A subscription payment: end the subscription now.
   const invoiceId = (charge as unknown as { invoice?: string | { id: string } | null }).invoice;
   const invId = typeof invoiceId === "string" ? invoiceId : invoiceId?.id;
@@ -583,6 +601,32 @@ export async function revokePayment(charge: Stripe.Charge, why: "refund" | "disp
   console.warn(`[stripe] ${why}: cancelling subscription`, subId);
   const ended = await stripe.subscriptions.cancel(subId, { prorate: false, invoice_now: false });
   await syncSubscription(ended);
+}
+
+/**
+ * The first-payment bonus (top-up credits given with an account's first plan payment, invoicePaid) is taken back when
+ * that payment is refunded or disputed: pay, get the bonus, then take the money back used to keep the bonus. Only the
+ * payment that earned it: the bonus is written once that charge is paid, so a charge made after the bonus was given (a
+ * renewal) leaves it. Once per account (the ledger's one-row-per-key index).
+ */
+async function takeBackBonus(charge: Stripe.Charge, why: "refund" | "dispute") {
+  const customerId = typeof charge.customer === "string" ? charge.customer : charge.customer?.id;
+  if (!customerId) return;
+  const db = adminClient();
+  const { data: p } = await db.from("profiles").select("id").eq("stripe_customer_id", customerId).maybeSingle<{ id: string }>();
+  if (!p) return;
+  const { data: bonus } = await db
+    .from("credit_events")
+    .select("subject,topup_delta,created_at")
+    .eq("kind", "topup")
+    .eq("stripe_session_id", `bonus:${p.id}`)
+    .maybeSingle<{ subject: string; topup_delta: number; created_at: string }>();
+  if (!bonus || !(bonus.topup_delta > 0)) return;
+  // Ten minutes' slack for the two clocks; renewals come a week or more after the bonus.
+  if (Date.parse(bonus.created_at) < charge.created * 1000 - 10 * 60e3) return;
+  console.warn(`[stripe] ${why}: taking back the first-payment bonus`, charge.id);
+  const { error } = await db.from("credit_events").insert({ subject: bonus.subject, kind: "topup", topup_delta: -bonus.topup_delta, stripe_session_id: `bonus:${p.id}:revoked` });
+  if (error && error.code !== "23505") console.error("[stripe] couldn't take back the first-payment bonus", error);
 }
 
 /**
