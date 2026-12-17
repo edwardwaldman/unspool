@@ -1,4 +1,4 @@
-import { paidVisitKinds, signupVisitIds, type CompletedCheckout, type CreditVisit } from "@/components/analytics/visit-credit";
+import { paidVisitKinds, signupVisitIds, withSignupStep, type CompletedCheckout, type CreditVisit } from "@/components/analytics/visit-credit";
 import { parseDevice } from "./device";
 import { socialAttribution } from "./social-attribution";
 import { cameFrom } from "./signup-source";
@@ -207,7 +207,7 @@ function paywallFunnel(visits: VisitRow[]) {
  * (public.checkout_events, from Stripe's webhook). See components/analytics/visit-credit.ts for the rules. If either
  * read fails the rows keep what was stored: the panel never fails over it.
  */
-async function creditVisits(rows: (CreditVisit & { paid?: string | null })[]) {
+async function creditVisits(rows: (CreditVisit & { paid?: string | null; events?: VisitEvent[] })[]) {
   const users = [...new Set(rows.map((v) => v.user_id).filter((x): x is string => Boolean(x)))];
   if (!users.length) return;
   try {
@@ -227,7 +227,12 @@ async function creditVisits(rows: (CreditVisit & { paid?: string | null })[]) {
     const signups = signupVisitIds(rows, createdAt);
     const paid = paidVisitKinds(rows, checkouts);
     for (const v of rows) {
-      if (signups.has(v.id)) v.signed_up = true;
+      if (signups.has(v.id)) {
+        v.signed_up = true;
+        // The trail shows "Account created" where it happened, as it does for email sign-ups.
+        const made = v.user_id ? createdAt.get(v.user_id) : undefined;
+        if (v.events && made) v.events = withSignupStep(v.events, v.started_at, made);
+      }
       v.paid = paid.get(v.id) ?? null;
     }
   } catch (err) {
@@ -402,7 +407,7 @@ export async function visitById(id: string) {
   if (!v) return null;
   const { data: earlier } = await db.from("visits").select("id").eq("visitor_id", v.visitor_id).lt("started_at", v.started_at).limit(1);
   // Whether this was the visit its account was made in, or a checkout completed in it: decided among the account's visits.
-  const mine = { id: v.id as string, user_id: (v.user_id as string | null) ?? null, started_at: v.started_at as string, last_seen_at: v.last_seen_at as string, signed_up: Boolean(v.signed_up), paid: null as string | null };
+  const mine = { id: v.id as string, user_id: (v.user_id as string | null) ?? null, started_at: v.started_at as string, last_seen_at: v.last_seen_at as string, signed_up: Boolean(v.signed_up), paid: null as string | null, events: (v.events as VisitEvent[]) ?? [] };
   if (mine.user_id) {
     const { data: theirs } = await db.from("visits").select("id,user_id,started_at,last_seen_at,signed_up").eq("user_id", mine.user_id).neq("id", mine.id).order("started_at", { ascending: false }).limit(500);
     await creditVisits([mine, ...((theirs ?? []) as CreditVisit[])]);
@@ -421,7 +426,7 @@ export async function visitById(id: string) {
     at: v.started_at as string,
     referrer: (v.referrer as string | null) ?? null,
     device: (v.user_agent as string | null) ?? null,
-    events: (v.events as VisitEvent[]) ?? [],
+    events: mine.events,
   };
 }
 

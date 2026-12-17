@@ -54,6 +54,21 @@ export function signupVisitIds(visits: CreditVisit[], createdAt: Map<string, str
   return ids;
 }
 
+type TrailEvent = { t: number; name: string; detail?: string };
+
+/**
+ * A credited sign-up visit's trail with its "Account created" step (signup_done) put in at the moment the account was
+ * made, naming the provider from the "Continue with" tap before it when there is one. Unchanged if it already has one.
+ */
+export function withSignupStep<E extends TrailEvent>(events: E[], startedAt: string, createdAt: string): (E | TrailEvent)[] {
+  if (events.some((e) => e.name === "signup_done")) return events;
+  const t = Math.max(0, ms(createdAt) - ms(startedAt));
+  const tap = events.filter((e) => e.name === "auth_social" && e.t <= t).pop();
+  const step: TrailEvent = tap?.detail ? { t, name: "signup_done", detail: tap.detail } : { t, name: "signup_done" };
+  const at = events.findIndex((e) => e.t > t);
+  return at < 0 ? [...events, step] : [...events.slice(0, at), step, ...events.slice(at)];
+}
+
 /** "trial" < anything that took money: a visit with both shows the payment. */
 const rank = (kind: string) => (kind === "trial" ? 1 : 2);
 
