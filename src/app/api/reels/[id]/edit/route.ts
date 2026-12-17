@@ -7,10 +7,14 @@ import { loadReelWithDoc, ownerCanPlay } from "@/lib/shares";
 import { canEditReels } from "@/lib/studio";
 import { adminClient } from "@/lib/supabase/admin";
 import { claimRate } from "@/lib/rate";
+import { limitPaidWork } from "@/lib/rate-guard";
 import { dropDownload } from "@/lib/reel-download";
-import { getViewer } from "@/lib/viewer";
+import { clientIpHash, getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
+// Can start a reel or a document (src/lib/jobs.ts dispatch); when the job route can't be reached, the job runs after
+// this response, in this function: given the job route's time, so it isn't cut off part way and left stuck.
+export const maxDuration = 300;
 
 const MAX_LEN = 300;
 /** Edits a day per account. A failed edit gives its credit back, so without this one account could keep the writer
@@ -37,6 +41,9 @@ export async function POST(req: Request, ctx: RouteContext<"/api/reels/[id]/edit
   const allowed = viewer.ownerUnlimited ? true : await claimRate(`edit:${viewer.userId}`, EDITS_PER_DAY, 86400);
   if (allowed === null) return error(503, "Editing is briefly unavailable. Try again in a minute.");
   if (!allowed) return error(429, "That's a lot of edits for one day. Try again tomorrow.", { code: "limit" });
+  // And per network: several accounts on one connection don't multiply the daily edits.
+  const net = await limitPaidWork("edit", viewer, await clientIpHash());
+  if (!net.ok) return error(net.status, net.message, { code: "limit" });
   // The request goes to the writer and then the voice: it gets the same content check as an upload.
   try {
     await enforceContentRules(request, { id: doc.id, user_id: viewer.userId, ip_hash: null });

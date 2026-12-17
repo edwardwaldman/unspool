@@ -4,6 +4,9 @@ import { claimRate } from "@/lib/rate";
 import { getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
+// Can start a reel or a document (src/lib/jobs.ts dispatch); when the job route can't be reached, the job runs after
+// this response, in this function: given the job route's time, so it isn't cut off part way and left stuck.
+export const maxDuration = 300;
 
 /** Fast path after redirect back from Checkout, so the user doesn't wait on the webhook. */
 export async function POST(req: Request) {
