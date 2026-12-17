@@ -2597,7 +2597,7 @@
     ],
     "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"",
     "done": {
-     "instagram": "krfA3LwwnMmrKo3vIZjd"
+     "instagram": "iXd0TsIUXVTSSYQLDFkD"
     }
    }
   ],
@@ -56530,10 +56530,52 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "krfA3LwwnMmrKo3vIZjd",
    "created_at": "2026-12-17T16:59:36.596Z",
-   "refile_of": "jgXB7O5ZHTqVydq9MbMV"
+   "refile_of": "jgXB7O5ZHTqVydq9MbMV",
+   "deleted_at": "2026-12-17T17:02:13.371Z",
+   "deleted_why": "re-created with the new file as iXd0TsIUXVTSSYQLDFkD"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-17T20:00:00Z",
+   "video": "dm-now-b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d9f616deca96ce8ea7da2ca2c945dd774f4e5839/brand/social/unspool-ad-dm-now-b.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. turn your notes into reels at unspool.cc (link in bio) #pixelart #relatable #studytok #dm",
+   "title": null,
+   "tags": [
+    "pixelart",
+    "relatable",
+    "studytok",
+    "dm"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "iXd0TsIUXVTSSYQLDFkD",
+   "created_at": "2026-12-17T17:02:13.371Z",
+   "refile_of": "krfA3LwwnMmrKo3vIZjd"
   }
  ],
  "comments": {
@@ -57359,10 +57401,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T03:38:21.083Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-15T03:50:40.979Z",
    "command": "sync"
   },
@@ -58156,6 +58194,10 @@
   },
   {
    "at": "2026-12-17T16:59:31.852Z",
+   "command": "refile"
+  },
+  {
+   "at": "2026-12-17T17:02:11.110Z",
    "command": "refile"
   }
  ],
@@ -62228,6 +62270,12 @@
   },
   {
    "at": "2026-12-17T16:59:36.596Z",
+   "kind": "post",
+   "decision": "re-created 1 scheduled dm-now-b posts with the new file",
+   "why": "the ad's file changed"
+  },
+  {
+   "at": "2026-12-17T17:02:13.371Z",
    "kind": "post",
    "decision": "re-created 1 scheduled dm-now-b posts with the new file",
    "why": "the ad's file changed"
