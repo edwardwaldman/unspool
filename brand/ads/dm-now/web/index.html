@@ -20,12 +20,14 @@ const R0 = Math.round(word("Unspool").start * FPS) - 3, R1 = Math.min(NF - 12, M
 window.DUR = LOOP; window.WIN = R0;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 await document.fonts.load("40px Arc");
-const DMS = [["HI!", "HEY! :)"], ["U UP?", "ALWAYS!"], ["R U REAL?", "100% REAL"], ["BIO HELP?", "ON IT!"], ["TEST ME", "OK GO!"], ["HELLO??", "HI!! <3"],
-  ["PROOF?", "SEE? :)"], ["PHOTO", "MAKING IT"], ["LOL HI", "HEY!"], ["QUIZ 2MRW", "GOT U!"]];
-const EV = []; { let k = 0; for (let b = 0; b < NF / BEAT; b++) { const at = b * BEAT + 3; if (at + 3 >= R0 - 12 && at < R1) continue; if (at + 4 >= NF) continue; EV.push({ at, rep: at + 3, k: k++ }); } }
+// [what they sent, Leo's instant reply, invented username]
+const DMS = [["hiii", "heyy :)", "jay.k_"], ["u up?", "always!", "mia.studies"], ["r u real??", "100% real", "noahh.r"], ["can u help w bio", "on it!", "lila.mp4"],
+  ["test me 👀", "ok go!", "sam_xo"], ["hello??", "hi!! 🫶", "kai.zz"], ["proof?", "see? 😌", "zoe_lol"], ["PHOTO", "making it rn", "ava.notes"], ["lol hi", "hey!", "eli.b"], ["quiz tmrw 😭", "got u!", "nina.k"],
+  ["omg hi", "hii!", "theo.w"], ["fr??", "fr fr", "ruby.s"], ["help me study", "say less", "max_dz"], ["yo", "yo!", "ivy.lu"]];
+const EV = []; { let k = 0; for (let b = 0; b < NF / BEAT; b++) { const at = b * BEAT + 3; if (at + 8 >= R0 - 6 && at < R1) continue; if (at + 9 >= NF) continue; EV.push({ at, rep: at + 8, k: k++ }); } }
 // the photo of notes lands on "picture"/"notes", the beat before the reel
 { const ph = EV.filter((e) => e.rep < R0).pop(); EV.forEach((e) => (e.k = e === ph ? 7 : e.k >= 7 ? e.k + 1 : e.k)); }
-EV.forEach((e, i) => { const d = DMS[e.k % DMS.length]; e.in = d[0]; e.out = d[1]; e.photo = d[0] === "PHOTO"; e.from = i % 4; });
+EV.forEach((e, i) => { const d = DMS[e.k % DMS.length]; e.in = d[0]; e.out = d[1]; e.user = d[2]; e.photo = d[0] === "PHOTO"; e.from = i % 4; });
 window.PLAN = Array.from({ length: NF }, (_, f) => ({ f, ms: null, st: f >= R0 && f < R1 ? "reel" : "chat" }));
 window.EVENTS = EV.map((e) => ({ t: e.at / FPS, reply: e.rep / FPS, photo: e.photo }));
 
@@ -49,7 +51,7 @@ const tw = (s) => s.length * 4 - 1;
 function ptext(s, x, y, c, sh) { for (const ch of s) { const g = G[ch] || G[" "]; for (let i = 0; i < 15; i++) if (g[i] === "1") { if (sh) px(x + (i % 3) + 1, y + ((i / 3) | 0) + 1, sh); px(x + (i % 3), y + ((i / 3) | 0), c); } x += 4; } }
 const C = { wall: "#1d1838", wall2: "#231d44", floor: "#4b3326", plank: "#2f1f18", skin: "#d9a07a", skin2: "#b97f5c", hair: "#5a2e1a", teal: "#ff7a3d", teal2: "#d65a22",
   jean: "#26262e", jean2: "#1c1c22", shoe: "#e0342a", lens: "#e9edf6", gold: "#ffc93c", lime: "#b6f24a", pink: "#ff5fa2", cyan: "#4fd8ff", paper: "#f3f1e6", ink: "#6f8fd6" };
-const PH0 = { x: 15, y: 10, w: 50, h: 96 }, SCRN = { x: 18, y: 17, w: 44, h: 82 };   // the phone and its screen
+const PH0 = { x: 8, y: 8, w: 62, h: 100 }, SCRN = { x: 11, y: 15, w: 56, h: 88 };   // the phone and its screen
 const KX = -44, KY = -48;
 function room(f) {
   R(0, 0, PW, 90, C.wall); for (let y = 0; y < 90; y += 2) for (let x = (y / 2) % 2 ? 1 : 0; x < PW; x += 4) if (y > 40) px(x, y, C.wall2);
@@ -87,7 +89,7 @@ function chat(f) {
 function phone(f, reel) {
   R(PH0.x - 1, PH0.y - 1, PH0.w + 2, PH0.h + 2, "#0b0a10"); R(PH0.x, PH0.y, PH0.w, PH0.h, "#2a2d3a"); R(PH0.x + 1, PH0.y + 1, 2, PH0.h - 2, "#3d4152");
   R(PH0.x + 20, PH0.y + 3, 10, 2, "#0b0a10");
-  if (!reel) chat(f); else R(SCRN.x, SCRN.y, SCRN.w, SCRN.h, "#08110e");
+  R(SCRN.x, SCRN.y, SCRN.w, SCRN.h, "#000");   // the screen itself is drawn at full size (inbox() / reelOnPhone())
 }
 const SH = { l: { x: 134, y: 108 }, r: { x: 150, y: 108 } };
 function kid(hand, face) {   // Imani, facing left toward the phone she holds up
@@ -182,6 +184,58 @@ function panel(g, f) {
   g.fillStyle = "rgba(255,255,255,.55)"; g.font = "24px Arc"; g.fillText("every DM · every time", 360, y0 + 180);
   g.restore(); }
 
+// An Instagram-style DM inbox (dark mode): header with the account name, search bar, Messages / Requests, then one row per
+// person (round avatar, username, last message, time, blue unread dot). A new DM jumps to the top, bold with a blue dot;
+// three frames later Leo has answered: "You: ..." and the dot is gone. Invented usernames, plain coloured avatars (no photos).
+const AV = ["#ff7a59", "#6c8cff", "#38c99a", "#ffb547", "#c46cff", "#ff5f8f", "#4fc3f7", "#9ccc65", "#f06292", "#7986cb"];
+function inbox(g, f) {
+  const sx = SCRN.x * S, sy = VP.y + SCRN.y * S, sw = SCRN.w * S, sh = SCRN.h * S;
+  g.save(); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip(); g.fillStyle = "#000"; g.fillRect(sx, sy, sw, sh);
+  const x0 = sx + 14, W = sw - 28; g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillStyle = "#fff"; g.font = "700 21px system-ui, sans-serif"; g.fillText("leo ⌄", x0 + 26, sy + 36); g.font = "700 22px system-ui"; g.fillText("‹", x0, sy + 37);
+  g.strokeStyle = "#fff"; g.lineWidth = 2; g.strokeRect(sx + sw - 38, sy + 20, 18, 18); g.beginPath(); g.moveTo(sx + sw - 30, sy + 33); g.lineTo(sx + sw - 18, sy + 20); g.stroke();
+  g.fillStyle = "#262626"; g.beginPath(); g.roundRect(x0, sy + 52, W, 32, 10); g.fill(); g.fillStyle = "#8e8e8e"; g.font = "16px system-ui"; g.fillText("🔍 Search", x0 + 10, sy + 74);
+  g.fillStyle = "#fff"; g.font = "700 17px system-ui"; g.fillText("Messages", x0, sy + 114); g.fillStyle = "#8e8e8e"; g.textAlign = "right"; g.font = "600 16px system-ui"; g.fillText("Requests", x0 + W, sy + 114); g.textAlign = "left";
+  // the rows: everyone who has messaged, most recent activity first (wrapping round the loop)
+  const ago = (t) => ((f - t) % NF + NF) % NF;
+  const rows = EV.map((e) => { const a = ago(e.at), r = ago(e.rep); const answered = r <= a; return { e, last: Math.min(a, r), answered, fresh: a < 3 }; })
+    .sort((p, q) => p.last - q.last);
+  let y = sy + 130; const RH = 62;
+  rows.forEach((r, i) => {
+    if (y > sy + sh) return;
+    const { e } = r, cy = y + RH / 2, pop = r.fresh ? 1 - r.last / 3 : 0;
+    if (pop > 0) { g.fillStyle = `rgba(0,149,246,${0.25 * pop})`; g.fillRect(sx, y, sw, RH); }
+    // avatar with a story ring on some
+    if (i % 3 === 0) { const gr = g.createLinearGradient(x0, cy + 24, x0 + 48, cy - 24); gr.addColorStop(0, "#feda75"); gr.addColorStop(0.5, "#d62976"); gr.addColorStop(1, "#4f5bd5"); g.fillStyle = gr; g.beginPath(); g.arc(x0 + 24, cy, 25, 0, 7); g.fill(); g.fillStyle = "#000"; g.beginPath(); g.arc(x0 + 24, cy, 22.5, 0, 7); g.fill(); }
+    g.fillStyle = AV[EV.indexOf(e) % AV.length]; g.beginPath(); g.arc(x0 + 24, cy, 21, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.font = "700 20px system-ui"; g.textAlign = "center"; g.fillText(e.user[0].toUpperCase(), x0 + 24, cy + 7); g.textAlign = "left";
+    const tx = x0 + 58, unread = !r.answered;
+    g.fillStyle = "#fff"; g.font = `${unread ? 700 : 500} 17px system-ui`; g.fillText(e.user, tx, cy - 4);
+    const prev = r.answered ? `You: ${e.out}` : e.photo ? "sent a photo" : e.in, when = r.last < 30 ? "now" : `${Math.round(r.last / 30)}s`;
+    g.fillStyle = unread ? "#fff" : "#a8a8a8"; g.font = `${unread ? 700 : 400} 15px system-ui`;
+    let pv = prev; while (g.measureText(`${pv} · ${when}`).width > W - 90 && pv.length > 3) pv = pv.slice(0, -2) + "…";
+    g.fillText(`${pv} · ${when}`, tx, cy + 18);
+    if (unread) { g.fillStyle = "#0095f6"; g.beginPath(); g.arc(x0 + W - 6, cy, 6, 0, 7); g.fill(); }
+    else { g.strokeStyle = "#a8a8a8"; g.lineWidth = 1.6; g.beginPath(); g.arc(x0 + W - 8, cy, 9, 0, 7); g.stroke(); g.beginPath(); g.arc(x0 + W - 8, cy, 3, 0, 7); g.stroke(); }   // the camera icon
+    y += RH;
+  });
+  g.restore();
+}
+// The spoken words as big captions in the middle of the screen, a few words at a time, the word being said in yellow.
+const WORDS = window.TL.words, CHUNKS = [];
+{ let cur = []; WORDS.forEach((w, i) => { cur.push(w); const next = WORDS[i + 1]; const end = /[.,]$/.test(w.text) || !next || cur.length >= 3 || next.start - w.end > 0.25; if (end) { CHUNKS.push(cur); cur = []; } }); }
+function captions(g, t) {
+  const c = CHUNKS.find((ch, i) => t >= ch[0].start - 0.05 && t < (CHUNKS[i + 1] ? CHUNKS[i + 1][0].start - 0.05 : ch[ch.length - 1].end + 0.35));
+  if (!c) return;
+  g.save(); g.font = "62px Arc"; g.textAlign = "left"; g.lineJoin = "round";
+  const parts = c.map((w) => w.text.replace(/[.,]$/, "").toUpperCase()), sp = g.measureText(" ").width, ws = parts.map((s) => g.measureText(s).width);
+  let total = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1); const k = total > 660 ? 660 / total : 1;
+  const y = 640, pop = Math.min(1, (t - c[0].start + 0.05) / 0.08);
+  g.translate(360, y); g.scale(k * (0.9 + 0.1 * pop), k * (0.9 + 0.1 * pop)); let x = -total / 2;
+  parts.forEach((s, i) => { const on = t >= c[i].start - 0.03 && t < (c[i + 1] ? c[i + 1].start : c[i].end + 0.35);
+    g.lineWidth = 12; g.strokeStyle = "#000"; g.strokeText(s, x, 22); g.fillStyle = on ? "#ffe03c" : "#fff"; g.fillText(s, x, 22); x += ws[i] + sp; });
+  g.restore();
+}
 window.renderAt = (t) => {
   const f = ((Math.round(t * FPS) % NF) + NF) % NF, reel = f >= R0 && f < R1;
   scene(f, reel);
@@ -192,6 +246,8 @@ window.renderAt = (t) => {
   if (!reel && sinceRep < 2) { g.fillStyle = `rgba(255,255,255,${sinceRep ? 0.04 : 0.09})`; g.fillRect(0, VP.y, 720, VP.h); }
   if (reel) { reelOnPhone(g, f); g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8);
     g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.9)"; g.shadowBlur = 8; g.fillText("their notes → an Unspool reel + quiz", 360, VP.y + VP.h - 22); g.restore(); }
+  else inbox(g, f);
+  captions(g, f / FPS);
   headline(g, f); band(g, reel); panel(g, f);
 };
 window.renderAt(0); setTimeout(() => (window.ready = true), 60);

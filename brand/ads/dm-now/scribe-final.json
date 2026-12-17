@@ -5,10 +5,10 @@
  "words": [
   {
    "text": "If",
-   "start": 0.48,
+   "start": 0.46,
    "end": 0.56,
    "type": "word",
-   "logprob": -0.1
+   "logprob": -0.13
   },
   {
    "text": " ",
@@ -34,13 +34,13 @@
   {
    "text": "DM",
    "start": 0.76,
-   "end": 1.0,
+   "end": 1.02,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 1.0,
+   "start": 1.02,
    "end": 1.06,
    "type": "spacing",
    "logprob": 0.0
@@ -117,42 +117,42 @@
   },
   {
    "text": "respond",
-   "start": 2.38,
-   "end": 2.86,
+   "start": 2.4,
+   "end": 2.8,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 2.86,
+   "start": 2.8,
    "end": 3.02,
    "type": "spacing",
-   "logprob": -0.01
+   "logprob": 0.0
   },
   {
    "text": "instantly.",
    "start": 3.02,
-   "end": 3.56,
+   "end": 3.58,
    "type": "word",
-   "logprob": -0.01
+   "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 3.56,
-   "end": 3.86,
+   "start": 3.58,
+   "end": 3.88,
    "type": "spacing",
    "logprob": 0.0
   },
   {
    "text": "Or",
-   "start": 3.86,
-   "end": 4.059,
+   "start": 3.88,
+   "end": 4.019,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 4.059,
+   "start": 4.019,
    "end": 4.2,
    "type": "spacing",
    "logprob": 0.0
@@ -160,13 +160,13 @@
   {
    "text": "just",
    "start": 4.2,
-   "end": 4.42,
+   "end": 4.44,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 4.42,
+   "start": 4.44,
    "end": 4.5,
    "type": "spacing",
    "logprob": 0.0
@@ -237,13 +237,13 @@
   {
    "text": " ",
    "start": 5.16,
-   "end": 5.22,
+   "end": 5.2,
    "type": "spacing",
    "logprob": 0.0
   },
   {
    "text": "notes,",
-   "start": 5.22,
+   "start": 5.2,
    "end": 5.52,
    "type": "word",
    "logprob": -0.07
@@ -274,7 +274,7 @@
    "start": 6.0,
    "end": 6.4,
    "type": "word",
-   "logprob": -0.05
+   "logprob": -0.07
   },
   {
    "text": " ",
@@ -323,14 +323,14 @@
    "start": 7.1,
    "end": 7.18,
    "type": "spacing",
-   "logprob": 0.0
+   "logprob": -0.01
   },
   {
    "text": "reels",
    "start": 7.18,
    "end": 7.54,
    "type": "word",
-   "logprob": 0.0
+   "logprob": -0.01
   },
   {
    "text": " ",
@@ -349,19 +349,19 @@
   {
    "text": " ",
    "start": 7.7,
-   "end": 7.76,
+   "end": 7.74,
    "type": "spacing",
    "logprob": 0.0
   },
   {
    "text": "quizzes.",
-   "start": 7.76,
+   "start": 7.74,
    "end": 8.18,
    "type": "word",
    "logprob": 0.0
   }
  ],
- "transcription_id": "P0zqfMIuBVoBDxVFlhfh",
+ "transcription_id": "bDHCS3Hifzj9WI0MwOz3",
  "audio_duration_secs": 9.0,
  "says_snap_line": true
 }
