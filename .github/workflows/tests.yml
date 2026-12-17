@@ -1,0 +1,64 @@
+# Automated tests on every pull request (and every push to a qa/ branch): the node:test suite in scripts/tests
+# (plans and prices, entitlements, A/B results maths, trial and checkout emails, the reel normalizer, and the API route
+# handlers' 401/403/404/400 answers) and the older offline test scripts in scripts/.
+#
+# Offline by design: the tests use made-up environment values, an in-memory database and module mocks for Stripe
+# and Resend, and refuse any network request. No secrets are used, the token is read-only, and nothing is deployed.
+# Node 24 is what Vercel runs in production (project setting 24.x; package.json has no engines field); 22 is what the
+# repo's other checks and local runs use.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: ["qa/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24, 22]
+    env:
+      # The suite's preload: "@/..." and extensionless imports, stubs for server-only, next/headers and next/server.
+      NODE_TEST_FLAGS: --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/test-register.mjs
+      # The older scripts' preload (scripts/lib/ts-register.mjs), as package.json runs them.
+      NODE_SCRIPT_FLAGS: --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      # With install scripts: ffmpeg-static's binary is needed by the voice and take tests.
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Unit and route tests (scripts/tests)
+        run: node $NODE_TEST_FLAGS --test --test-reporter=spec "scripts/tests/**/*.test.mts"
+
+      - name: Script tests (scripts/*-test.mts)
+        run: |
+          set -e
+          for t in contrast-test tts-inworld-test tts-voice-test tts-stream-test take-stream-test stream-player-test beat-lines-cap-test \
+                   shrink-image-test slim-office-test experiments-test scan-first-pages-test clean-trim-test early-paid-refund-test \
+                   plan-no-escalate-test readable-words-test scan-encrypted-test take-cut-test text-first-words-test voice-while-writing-test; do
+            echo "::group::$t"
+            node $NODE_SCRIPT_FLAGS "scripts/$t.mts"
+            echo "::endgroup::"
+          done
