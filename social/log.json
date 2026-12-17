@@ -2597,7 +2597,7 @@
     ],
     "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"",
     "done": {
-     "instagram": "IZwm7w0h2u1WluuS6mfL"
+     "instagram": "jgXB7O5ZHTqVydq9MbMV"
     }
    }
   ],
@@ -56447,9 +56447,51 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "IZwm7w0h2u1WluuS6mfL",
-   "created_at": "2026-12-17T15:45:37.428Z"
+   "created_at": "2026-12-17T15:45:37.428Z",
+   "deleted_at": "2026-12-17T16:56:36.469Z",
+   "deleted_why": "re-created with the new file as jgXB7O5ZHTqVydq9MbMV"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-17T20:00:00Z",
+   "video": "dm-now-b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b40530c38933c92bffe710197366220267d1fef6/brand/social/unspool-ad-dm-now-b.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. turn your notes into reels at unspool.cc (link in bio) #pixelart #relatable #studytok #dm",
+   "title": null,
+   "tags": [
+    "pixelart",
+    "relatable",
+    "studytok",
+    "dm"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "jgXB7O5ZHTqVydq9MbMV",
+   "created_at": "2026-12-17T16:56:36.469Z",
+   "refile_of": "IZwm7w0h2u1WluuS6mfL"
   }
  ],
  "comments": {
@@ -57275,10 +57317,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T01:38:26.980Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-15T01:38:32.407Z",
    "command": "collect"
   },
@@ -58073,6 +58111,10 @@
   {
    "at": "2026-12-17T15:45:43.224Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-17T16:56:32.947Z",
+   "command": "refile"
   }
  ],
  "manual_matches": {
@@ -62135,6 +62177,12 @@
    "kind": "post",
    "decision": "cancelled instagram balloon-pop at 2026-12-17T20:00:00Z",
    "why": "owner 2026-12-17: \"post it [dm-now-b, Australian voice] first thing at 3 pm est\": dm-now-b takes balloon-pop's 15:00 slot; balloon-pop stays unposted for another day"
+  },
+  {
+   "at": "2026-12-17T16:56:36.469Z",
+   "kind": "post",
+   "decision": "re-created 1 scheduled dm-now-b posts with the new file",
+   "why": "the ad's file changed"
   }
  ],
  "breakouts": [
