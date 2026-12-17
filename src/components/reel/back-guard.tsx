@@ -70,7 +70,7 @@ export function BackGuardSheet({ open, onStay, onLeave }: { open: boolean; onSta
         <button type="button" onClick={onStay} className="mt-5 min-h-[50px] w-full rounded-full bg-thread px-4 text-[15.5px] font-semibold text-paper hover:opacity-90" data-testid="back-guard-stay">
           Stay and watch
         </button>
-        <button type="button" onClick={onLeave} className="mt-2 w-full py-2 text-center text-[14px] font-medium text-muted hover:text-ink" data-testid="back-guard-leave">
+        <button type="button" onClick={onLeave} className="mt-2 min-h-[44px] w-full text-center text-[14px] font-medium text-muted hover:text-ink" data-testid="back-guard-leave">
           Leave
         </button>
       </div>

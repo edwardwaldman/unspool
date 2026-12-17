@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import { sentenceCase } from "../reel/text";
@@ -40,7 +41,6 @@ export function DemoVideos() {
   const [paused, setPaused] = useState(false);
   const [liked, setLiked] = useState<Set<number>>(new Set());
   const [saved, setSaved] = useState<Set<number>>(new Set());
-  const [following, setFollowing] = useState(false);
   const [progress, setProgress] = useState(0);
   // The reel that just finished: its quiz covers the video until they answer and move on (or watch again).
   const [ended, setEnded] = useState<number | null>(null);
@@ -179,7 +179,7 @@ export function DemoVideos() {
                 <button
                   type="button"
                   onClick={() => setMuted(false)}
-                  className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-thread px-4 py-2.5 text-[14px] ipad:gap-3 ipad:px-6 ipad:py-4 ipad:text-[22px] font-semibold text-[#08110e]"
+                  className="absolute left-1/2 top-1/2 flex min-h-[44px] -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-thread px-4 py-2.5 text-[14px] ipad:gap-3 ipad:px-6 ipad:py-4 ipad:text-[22px] font-semibold text-[#08110e]"
                 >
                   <VolumeIcon size={17} muted strokeWidth={2} /> Tap for sound
                 </button>
@@ -203,8 +203,9 @@ export function DemoVideos() {
                   </motion.div>
                 )}
               </AnimatePresence>
-              {/* Instagram Reels chrome */}
-              <div className="absolute bottom-24 right-2 z-10 flex origin-bottom-right flex-col items-center gap-5 text-white ipad:bottom-36 ipad:right-5 ipad:scale-[1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">
+              {/* Instagram Reels chrome. Each button is a 44px square around its icon, so the icons stay where they were (48px
+                  apart, 22px in from the edge) while each is easier to hit. */}
+              <div className="absolute bottom-24 right-0 z-10 flex origin-bottom-right flex-col items-center gap-1 text-white ipad:bottom-36 ipad:right-[7px] ipad:scale-[1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">
                 <RailButton label={liked.has(i) ? "Saved for later" : "Save for later"} onClick={() => { if (!liked.has(i)) toast("Saved for later"); setLiked((l) => toggle(l, i)); }}>
                   <Heart size={28} strokeWidth={1.8} fill={liked.has(i) ? "#ff3040" : "none"} color={liked.has(i) ? "#ff3040" : "currentColor"} />
                 </RailButton>
@@ -220,27 +221,29 @@ export function DemoVideos() {
                 <RailButton label="More" onClick={() => setSheet("more")}>
                   <MoreHorizontal size={24} strokeWidth={1.8} />
                 </RailButton>
-                <span className="h-7 w-7 rounded-full border-2 border-white bg-thread" aria-hidden />
+                <span className="mt-2 h-7 w-7 rounded-full border-2 border-white bg-thread" aria-hidden />
               </div>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3.5 pb-4 pt-20 pr-16 text-white ipad:[zoom:1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.5)]">
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element -- the small static app icon, as on every reel */}
                   <img src="/apple-touch-icon-180.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-full ring-2 ring-white/90" />
                   <span className="text-[14px] font-semibold">unspool.cc</span>
-                  <button
-                    type="button"
-                    onClick={() => setFollowing((f) => !f)}
-                    className="pointer-events-auto rounded-[8px] border border-white/80 px-3 py-[3px] text-[13px] font-semibold"
-                  >
-                    {following ? "Following" : "Follow"}
-                  </button>
+                  {/* Where "Follow" was (it only changed its own label): the way to make reels like these from your own
+                      notes. The home page opens the file picker straight away (/?upload=1), as from a shared reel. The
+                      link is 44px tall around the smaller chip, so it's easy to hit without pushing the caption down. */}
+                  <Link href="/?upload=1" className="pointer-events-auto -my-2 inline-flex min-h-[44px] items-center" data-testid="demo-make-own">
+                    <span className="rounded-[8px] bg-thread px-3 py-[4px] text-[13px] font-semibold text-[#08110e]">Make your own</span>
+                  </Link>
                 </div>
                 <p className="mt-2 line-clamp-2 text-[14px] leading-snug">{r.caption}</p>
                 <div className="mt-2 flex items-center gap-1.5 text-[12.5px] text-white/90">
                   <Music2 size={13} strokeWidth={2} /> <span className="truncate">unspool, original audio</span>
                 </div>
-                <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className="pointer-events-auto absolute bottom-4 right-3 rounded-full bg-black/40 p-2">
-                  <VolumeIcon size={18} muted={muted} />
+                {/* A 44px button around the same 34px circle, centred where the circle was. */}
+                <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className="pointer-events-auto absolute bottom-[11px] right-[7px] flex h-11 w-11 items-center justify-center">
+                  <span className="flex rounded-full bg-black/40 p-2">
+                    <VolumeIcon size={18} muted={muted} />
+                  </span>
                 </button>
               </div>
               <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/25">
@@ -294,7 +297,7 @@ export function DemoVideos() {
 
 function RailButton({ label, count, onClick, children }: { label: string; count?: string; onClick?: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-label={label} onClick={onClick} className="flex flex-col items-center gap-1 transition-transform active:scale-90">
+    <button type="button" aria-label={label} onClick={onClick} className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 transition-transform active:scale-90">
       {children}
       {count && <span className="text-[12.5px] font-semibold">{count}</span>}
     </button>
@@ -398,7 +401,7 @@ function MoreDemo({ speed, onSpeed, onQuiz, onRead, onNext }: { speed: number; o
             key={s}
             type="button"
             onClick={() => onSpeed(s)}
-            className={`-ml-px border px-2.5 py-1 font-mono text-[12px] ${speed === s ? "border-ink bg-ink text-paper" : "border-line text-muted"}`}
+            className={`-ml-px min-h-[44px] min-w-[44px] border px-2.5 font-mono text-[13px] ${speed === s ? "border-ink bg-ink text-paper" : "border-line text-muted"}`}
           >
             {s}x
           </button>
@@ -467,7 +470,7 @@ function QuizDemo({ reel }: { reel: DemoReel }) {
           {right ? "Correct. That's one you won't lose on the test." : `Not quite: it's ${reel.quiz.options[reel.quiz.answer].toLowerCase()}.`}
         </motion.p>
       )}
-      <p className="mt-4 text-[12.5px] text-muted">Every reel Unspool makes from your notes comes with a question like this.</p>
+      <p className="mt-4 text-[14px] leading-snug text-muted">Every reel Unspool makes from your notes comes with a question like this.</p>
     </div>
   );
 }

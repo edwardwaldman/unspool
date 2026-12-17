@@ -78,7 +78,7 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
   return (
     <div className="mt-2" aria-live="off" data-testid="wait-clock">
       {/* No bar and no percentage (the owner's calls): just the jobs racing, plus a line if it runs long. */}
-      <div className="flex items-center gap-2 text-[12.5px] text-muted">
+      <div className="flex items-center gap-2 text-[14px] text-muted">
         {slow && <span className="shrink-0">Almost there, bigger files take a little longer</span>}
       </div>
     </div>
@@ -220,7 +220,7 @@ export function LoadingReel({
                 <h2 className="font-display text-[24px] leading-[1.05] text-ink">
                   {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}` : "Unspooling your doc"}
                 </h2>
-                <p className="mt-1.5 text-[13.5px] leading-snug text-muted">
+                <p className="mt-1.5 text-[14px] leading-snug text-muted">
                   {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
                 </p>
                 <WaitClock since={spool?.createdAt} topic={topic} />
@@ -398,7 +398,7 @@ function LoadingTeaser({ reelIndex, title, hook, line }: { reelIndex: number; ti
       <div className="text-[12.5px] font-semibold uppercase tracking-wide text-thread">Reel {reelIndex}, up next</div>
       <h2 className="mt-1.5 font-display text-[25px] leading-[1.08] text-ink">{title}</h2>
       {hook && <p className="mt-3 border-l-2 border-thread pl-3 text-[15px] italic leading-snug text-ink/85">{hook}</p>}
-      <p className="mt-4 flex items-center gap-2 text-[13px] text-muted">
+      <p className="mt-4 flex items-center gap-2 text-[14px] text-muted">
         {dots}
         <span>{line}</span>
       </p>
@@ -421,7 +421,8 @@ function StopButton({ id }: { id: string }) {
         setState("idle");
         window.dispatchEvent(new Event("unspool:reload"));
       }}
-      className="mt-3 block text-[13px] text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50"
+      // 44px tall (the 13px link alone was about 18px), keeping its place under the card's last line.
+      className="-mb-3 mt-0.5 flex min-h-[44px] items-center text-[14px] text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50"
       data-testid="stop-reels"
     >
       {state === "busy" ? "Stopping…" : state === "err" ? "Couldn't stop. Try again" : "Stop making reels"}

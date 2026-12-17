@@ -71,8 +71,9 @@ export default async function TopicPage({ params }: PageProps<"/learn/[slug]">) 
     <MarketingPage>
       <JsonLd data={ld} />
       <article className="mx-auto max-w-[720px]">
+        {/* The links' padding makes each a 44px-tall tap target (the text alone was 14px) without moving the line. */}
         <nav className="mt-8 font-mono text-[12px] text-muted" aria-label="Breadcrumb">
-          <Link href="/learn" className="hover:text-ink">Learn</Link> / <Link href={`/learn#${t.subject.toLowerCase()}`} className="hover:text-ink">{t.subject}</Link> / {t.title}
+          <Link href="/learn" className="py-[15px] hover:text-ink">Learn</Link> / <Link href={`/learn#${t.subject.toLowerCase()}`} className="py-[15px] hover:text-ink">{t.subject}</Link> / {t.title}
         </nav>
         <div className="label mt-6">{t.subject}</div>
         <h1 className="mt-3 font-display text-[44px] leading-[1] sm:text-[56px]">{t.title}, explained simply</h1>
