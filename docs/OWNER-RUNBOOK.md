@@ -25,6 +25,16 @@ pages, the Supabase email templates, and a 15-minute weekly check.
 7. [Supabase email templates after PR #11](#7-supabase-email-templates-after-pr-11)
 8. [Weekly 15-minute check](#8-weekly-15-minute-check)
 
+### Quick answers
+
+| Something's wrong | Go to |
+|---|---|
+| The site broke right after a merge | [5.4 Rolling back](#54-rolling-back-when-production-breaks): Instant Rollback in Vercel, then ask Claude to look |
+| Reels aren't being made | Owner panel → **AI services**: a red line names the service that's out of credit or has a bad key |
+| Emails aren't arriving | Owner panel → **Deployment status** → **Send test**, then Resend → **Emails** for the delivery log |
+| A price or a test looks wrong | `/owner/experiments` and [1.3](#13-ab-tests-publicexperiments) |
+| You want to try a pipeline flag | [1.2](#12-reel-pipeline-flags-pipeline_flags): one flag at a time, check **Reel speed** a day later |
+
 ### How to run SQL (used throughout)
 
 1. Open the Supabase dashboard and pick the Unspool project (`ydlfimhjvvxejdpjgxuv`).
@@ -307,7 +317,8 @@ database, so that's a decision for you, not a default.
 
 ### 3.2 Every variable the app reads
 
-The required ones are needed for the site to work at all. "Missing" means not set in production on 17 Dec.
+The required ones are needed for the site to work at all. "Missing" means not set in production on 17 Dec. These are
+all 91 names the code in `src/` reads. No open pull request adds a new one (checked 17 Dec, about 20:10 UTC).
 
 **Required (all set):**
 
@@ -403,7 +414,8 @@ The push job doesn't record what it sent.
 | `/api/cron/cleanup` | `17 4 * * *`: in the 04:00 UTC hour every day (about 11 PM ET in winter) | Deletes signed-out uploads never unlocked after 7 days. Trims old logs: the usage log after 3 days (an account's upload rows stay, stripped of IP hash and document link), rate-limit hits after 2 days, content strikes after 31 days, the visit log after 90 days. Refreshes the temp-mail domain block list. Removes stored files whose document is gone. Re-reads subscriptions Stripe never sent an update for. Adds missing voiceover to reels saved without it. |
 | `/api/cron/push` | `43 20 * * *`: in the 20:00 UTC hour every day (about 3-4 PM ET in winter) | At most one push per account that turned on notifications: "Your free reel is ready" if a queued upload's turn has come, otherwise the "Daily refresh" nudge for accounts with reels. |
 
-Pull requests that change what the cleanup job does (the schedule itself stays the same):
+No open pull request changes `vercel.json`, so no new job is coming. Pull requests that change what the cleanup job
+does (the schedule itself stays the same):
 - **#5** (`qa/email`) adds a retry for welcome emails that failed to send.
 - **#15** (`qa/lifecycle`) adds the lifecycle emails step, which does nothing while its switch is off.
 
@@ -479,7 +491,8 @@ Things to know:
   say it's on Hobby. So roll back as soon as you spot the problem, before anything else is merged.
 - **After a rollback, merges stop going live.** Vercel turns off automatic production updates until you undo it. To
   undo: **Overview** → **Manage** on the Production Deployment tile → pick the deployment to put live → **Confirm**.
-- **Database changes aren't rolled back.** A migration you applied stays. Today's three are safe with the older code.
+- **Database changes aren't rolled back.** A migration you applied stays. Today's four are safe with the older code:
+  they only add things the older code doesn't read, and #10's keeps the same function signature.
 - **Environment variables aren't re-read.** The rolled-back deployment keeps the values it was built with.
 - **To undo a merge for good:** the merged pull request on GitHub has a **Revert** button. It opens a new pull request
   that removes the change. Merge that one and production redeploys without it.
