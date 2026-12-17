@@ -219,6 +219,7 @@ function writerFlags(flags: PipelineFlags) {
     ...(flags.writer_structured_json === true ? { structuredJson: true } : {}),
     ...(flags.compact_json === true ? { compactJson: true } : {}),
     ...(flags.reel_one_lean_fields === true ? { leanFields: true } : {}),
+    ...(flags.reel_one_three_beats === true ? { threeBeats: true } : {}),
     ...(flags.clean_trim === true ? { cleanTrim: true } : {}),
     ...(flags.reel_length_reminder === true ? { lengthReminder: true } : {}),
     ...(flags.short_header === true ? { shortHeader: true } : {}),
@@ -228,7 +229,7 @@ function writerFlags(flags: PipelineFlags) {
 
 /** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
 function writerNote(w: ReturnType<typeof writerFlags>) {
-  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}${w.leanFields ? " lf=1" : ""}${w.cleanTrim ? " ct=1" : ""}${w.lengthReminder ? " len=1" : ""}${w.shortHeader ? " sh=1" : ""}${w.rulesFirst ? ` rules_first=${w.rulesFirst === true ? 1 : w.rulesFirst}` : ""}`;
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}${w.leanFields ? " lf=1" : ""}${w.threeBeats ? " b3=1" : ""}${w.cleanTrim ? " ct=1" : ""}${w.lengthReminder ? " len=1" : ""}${w.shortHeader ? " sh=1" : ""}${w.rulesFirst ? ` rules_first=${w.rulesFirst === true ? 1 : w.rulesFirst}` : ""}`;
 }
 
 /** The planner settings the pipeline flags ask for (planner_no_thinking, compact_json). */
@@ -318,7 +319,8 @@ function friendlyError(err: unknown): string {
   if (/declined/i.test(msg)) return "We couldn't turn this document into reels.";
   // Say what actually happened, in plain words (the raw error stays in error_detail for the owner).
   if (status === 429 || status === 529 || /overloaded|rate.?limit/i.test(msg)) return "Unspool was too busy right then. Tap retry in a minute.";
-  if (status === 401 || status === 403 || /api.?key|authentication|not scoped/i.test(msg)) return "Our reel writer had a problem on our end, not yours. Tap retry.";
+  // An account problem on our side (a refused key, or the AI provider's credit balance running out: a 400, Dec 15) is ours, not the file's.
+  if (status === 401 || status === 403 || /api.?key|authentication|not scoped|credit balance|billing|quota/i.test(msg)) return "Our reel writer had a problem on our end, not yours. Tap retry in a few minutes.";
   if (/timed? ?out|timeout|deadline|aborted/i.test(msg)) return "This one took too long to make. Tap retry, or try a shorter document.";
   if (status >= 500) return "Our reel writer hit a hiccup. Tap retry.";
   return "Something went wrong while unspooling. Tap retry.";

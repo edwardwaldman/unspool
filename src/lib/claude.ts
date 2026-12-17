@@ -1274,6 +1274,11 @@ export async function writeReelScript(input: {
   reelOneLines?: string[];
   /** Pipeline flag short_header: the one-shot header's section notes at most 12 words each (ONE_SHOT_BRIEF_SHORT). */
   shortHeader?: boolean;
+  /**
+   * Pipeline flag reel_one_three_beats (reel 1 only, not an edit or a long reel): reel 1 written like the reels after it,
+   * the hook and 2 body beats (3 in all, ~40 words) instead of the hook and 3 (4 in all, ~42 words). Fewer tokens to write.
+   */
+  threeBeats?: boolean;
   /** Pipeline flag reel_length_reminder: a short reel's exact beat and word count said again, last (lengthReminder). */
   lengthReminder?: boolean;
   /** Pipeline flag clean_trim: a short reel's lines and outro are only cut where a sentence or clause ends. */
@@ -1321,10 +1326,12 @@ ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "T
     : "";
   // The parts of the request that are the same for every document (writer_rules_first moves them before it).
   const firstReelRules = index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : "";
-  const rules = `${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
+  // reel_one_three_beats: reel 1 shaped like the later short reels (3 beats).
+  const threeBeats = Boolean(input.threeBeats && index === 1 && !input.long && !input.edit);
+  const rules = `${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 && !threeBeats ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${input.lengthReminder && !input.long && !input.edit ? `${lengthReminder(index)}\n` : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${input.lengthReminder && !input.long && !input.edit ? `${lengthReminder(threeBeats ? 2 : index)}\n` : ""}`;
   const closing = `${leanFields ? LEAN_FIELDS_NOTE : `Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}.`} ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
   const rulesFirst = input.rulesFirst ? rulesFirstBlocks(input.fileName, input.text, `${firstReelRules}\n\n${rules}`, input.rulesFirst === "1h" ? "1h" : undefined) : null;
   const prompt = rulesFirst
@@ -1344,7 +1351,7 @@ ${rules}${closing}`;
 
   const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
   const system = rulesFirst ?? systemBlocks(input.fileName, input.text);
-  const maxBeats = input.long ? 12 : index === 1 ? 4 : 3;
+  const maxBeats = input.long ? 12 : index === 1 && !threeBeats ? 4 : 3;
   // voice_while_writing: the beats' lines, once, from the first request's reply as it streams in.
   const onBeats = input.onBeats;
   let told = false;
@@ -1368,7 +1375,7 @@ ${rules}${closing}`;
           }
           if (!onBeats || told || !closed.includes("beats") || !items.beats?.length) return;
           told = true;
-          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long, clean: input.cleanTrim });
+          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long, clean: input.cleanTrim, ...(threeBeats ? { capIndex: 2 } : {}) });
           if (lines?.length) onBeats(lines);
         }
       : undefined;
@@ -1448,7 +1455,7 @@ ${rules}${closing}`;
     if (out.outro?.say) out.outro = { ...out.outro, say: input.cleanTrim ? cleanOutroSay(outroSay!, out.outro.next_title ?? "") : trimSay(outroSay!, 9) };
     // The writer also runs ~40-50% over the lesson's word cap (35 words where 24 were asked, Dec 12): trim the
     // longest beats until the reel fits ~15 s with its quiz. Reel 1 keeps a little more room (it's the free one).
-    out.beats = (input.cleanTrim ? cleanCapBeatWords : capBeatWords)(out.beats, beatWordCap(index));
+    out.beats = (input.cleanTrim ? cleanCapBeatWords : capBeatWords)(out.beats, beatWordCap(threeBeats ? 2 : index));
   }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
@@ -1460,7 +1467,7 @@ ${rules}${closing}`;
  * the same normalizing as writeReelScript (with a stand-in quiz and outro, which don't touch the beats), then
  * buildSegments' speech. Null when they don't parse as beats yet (the finished script is voiced as usual).
  */
-function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean; clean?: boolean }): string[] | null {
+function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean; clean?: boolean; capIndex?: number }): string[] | null {
   try {
     const beatSchema = p.lean ? LeanReelScriptSchema.shape.beats : ReelScriptSchema.shape.beats;
     const parsed = beatSchema.safeParse(p.beats);
@@ -1480,7 +1487,7 @@ function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index
     // A short reel's lesson is trimmed to its word cap after it's written (writeReelScript): the same trim here, or a
     // writer that ran over the cap (most do) left lines that didn't match, and the take started early went unused
     // (Dec 13: 12 of 37 reel 1s, each a wasted beats take and ~0.24 s more before the first line was voiced).
-    const shaped = p.short ? { ...normalized, beats: (p.clean ? cleanCapBeatWords : capBeatWords)(normalized.beats, beatWordCap(p.index)) } : normalized;
+    const shaped = p.short ? { ...normalized, beats: (p.clean ? cleanCapBeatWords : capBeatWords)(normalized.beats, beatWordCap(p.capIndex ?? p.index)) } : normalized;
     return buildSegments(shaped)
       .filter((s) => s.kind === "beat")
       .map((s) => s.speech);
