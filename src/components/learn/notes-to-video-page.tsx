@@ -143,7 +143,10 @@ export function NotesToVideoPage({ slug = "notes-to-video" }: { slug?: string })
           <ul className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
             {SAMPLES.map((s) => (
               <li key={s.src} className="w-[150px] shrink-0 snap-start lg:w-auto">
-                <Link href="/s/demo" className="group block" aria-label={`Watch a sample reel: ${s.title}`}>
+                {/* Named by its own text (subject and title) after a hidden "Watch a sample reel:", so what a voice-control
+                    user reads on screen is part of the name (WCAG 2.5.3); the aria-label left the subject out. */}
+                <Link href="/s/demo" className="group block">
+                  <span className="sr-only">Watch a sample reel: </span>
                   <div className="relative overflow-hidden rounded-[18px] border border-line bg-black">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.src} alt="" width={540} height={960} loading="lazy" className="aspect-[9/16] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
