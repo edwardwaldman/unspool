@@ -30,7 +30,8 @@ export function HowSteps({ steps }: { steps: readonly Step[] }) {
   // null until they press Pause or Play: plays by itself unless the system asks for reduced motion.
   const [choice, setChoice] = useState<boolean | null>(null);
   const playing = choice ?? !reduce;
-  const paused = !playing || hovered || focused;
+  // A press of Play or Pause wins; until then it holds still while the pointer or keyboard focus is on it.
+  const paused = choice !== null ? !choice : !playing || hovered || focused;
 
   useEffect(() => {
     if (paused) return;

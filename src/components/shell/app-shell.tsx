@@ -148,10 +148,11 @@ export function AppShell({
             </>
           ) : user === false ? (
             <>
-              <button type="button" onClick={() => openAuth("login")} className="px-3 py-2 text-[14px] ipad:text-[17px] text-muted hover:text-ink">
+              {/* 44px tall: the bar's main actions (they were 37 and 39px) */}
+              <button type="button" onClick={() => openAuth("login")} className="min-h-[44px] px-3 py-2 text-[14px] ipad:text-[17px] text-muted hover:text-ink">
                 Log in
               </button>
-              <button type="button" onClick={() => openAuth("signup")} className="btn-primary px-4 py-2 text-[14px] ipad:text-[17px]">
+              <button type="button" onClick={() => openAuth("signup")} className="btn-primary min-h-[44px] px-4 py-2 text-[14px] ipad:text-[17px]">
                 Sign up
               </button>
             </>

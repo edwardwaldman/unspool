@@ -8,6 +8,8 @@
 //   --pages a,b,c      paths to check (default: every URL in <base>/sitemap.xml plus the signed-out app screens)
 //   --widths 390,1280  viewport widths (default 390 and 1280)
 //   --share <url>      a Vercel share link, visited once first so a protected preview can be loaded
+//   --sitemap <url>    where to read the page list from (default <base>/sitemap.xml; a protected preview's own
+//                      sitemap can't be fetched without the share cookie, so pass production's)
 //   --out <file>       also write the full results as JSON
 //   --reduced-motion   emulate prefers-reduced-motion: reduce
 //
@@ -37,7 +39,7 @@ const reducedMotion = args.includes("--reduced-motion");
 const APP_SCREENS = ["/r/demo", "/login", "/go"];
 
 async function sitemapPaths(): Promise<string[]> {
-  const res = await fetch(`${base}/sitemap.xml`, { redirect: "follow" }).catch(() => null);
+  const res = await fetch(opt("sitemap") ?? `${base}/sitemap.xml`, { redirect: "follow" }).catch(() => null);
   if (!res?.ok) return [];
   const xml = await res.text();
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p, i, all) => all.indexOf(p) === i);
