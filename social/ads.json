@@ -9437,6 +9437,108 @@
     ]
    },
    "transcript_final": "If you DM me right now, I will respond instantly. Or just take a picture of your notes, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "id": "dm-now-a",
+   "file": "brand/social/unspool-ad-dm-now-a.mp4",
+   "family": "dm-now-a",
+   "title": "If You DM Me Right Now, I Will Respond! (A)",
+   "duration_s": 12.0,
+   "size": "720x1280",
+   "caption_short_form": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a pixel-art DM promise reel, the A/B test of dm-now (owner 2026-12-17: \"Make dm to respond longer and more prominent and ab test that one with and without the unspool turns notes\", then \"Remove the text on the bottom and top too much is going on\"): Leo holds up a giant phone in his room at night; envelopes fly in on every beat into an Instagram-style dark-mode DM inbox (invented usernames, plain coloured avatars), each new DM jumps to the top bold with a blue dot and is answered a quarter second later (\"You: ...\"); the spoken words run as big captions in the middle, the word being said in yellow; no title, band or button. Version A (with the Unspool line): one DM is a photo of bio notes and on \"Unspool\" the phone opens them as an Unspool reel + quiz (photosynthesis); a 12.0 s loop (brand/ads/dm-now-a)",
+   "format_source_note": "our own idea and pixel art; no creator's art, words, music, characters or shots",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), trimmed and sped up within the rules by build-vo.py (see README); no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/dm-now-a",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me. Or just take a picture of your notes, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 184,
+   "elevenlabs_characters_why": "one take of the 184-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, a notification ding as each DM lands and a whoosh-pop as it is answered, a chime after \"Unspool\"; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and pixel art drawn in code: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pixelart",
+     "relatable",
+     "studytok",
+     "dm"
+    ]
+   },
+   "transcript_final": "If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me. Or just take a picture of your notes, and Unspool turns them into reels and quizzes.",
+   "ab_test": {
+    "name": "dm-now-unspool-line",
+    "arm": "A",
+    "other": "dm-now-b",
+    "varies": "with vs without the spoken Unspool line and the notes-to-reel moment"
+   }
+  },
+  {
+   "id": "dm-now-b",
+   "file": "brand/social/unspool-ad-dm-now-b.mp4",
+   "family": "dm-now-b",
+   "title": "If You DM Me Right Now, I Will Respond! (B, DM only)",
+   "duration_s": 8.4,
+   "size": "720x1280",
+   "caption_short_form": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me.",
+   "caption_instagram": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me.",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a pixel-art DM promise reel, the A/B test of dm-now (owner 2026-12-17: \"Make dm to respond longer and more prominent and ab test that one with and without the unspool turns notes\", then \"Remove the text on the bottom and top too much is going on\"): Leo holds up a giant phone in his room at night; envelopes fly in on every beat into an Instagram-style dark-mode DM inbox (invented usernames, plain coloured avatars), each new DM jumps to the top bold with a blue dot and is answered a quarter second later (\"You: ...\"); the spoken words run as big captions in the middle, the word being said in yellow; no title, band or button. Version B (DMs only, no Unspool line and no reel: the owner's A/B test); an 8.4 s loop (brand/ads/dm-now-b)",
+   "format_source_note": "our own idea and pixel art; no creator's art, words, music, characters or shots",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), trimmed and sped up within the rules by build-vo.py (see README); no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/dm-now-b",
+   "says_snap_line": false,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me.\" (no snap line, on purpose: the owner's A/B arm without it)",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 99,
+   "elevenlabs_characters_why": "one take of the 99-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, a notification ding as each DM lands and a whoosh-pop as it is answered, a chime after \"Unspool\"; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and pixel art drawn in code: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pixelart",
+     "relatable",
+     "studytok",
+     "dm"
+    ]
+   },
+   "transcript_final": "If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me.",
+   "ab_test": {
+    "name": "dm-now-unspool-line",
+    "arm": "B",
+    "other": "dm-now-a",
+    "varies": "with vs without the spoken Unspool line and the notes-to-reel moment"
+   },
+   "owner_approved_as_is": {
+    "date": "2026-12-17",
+    "quote": "Make dm to respond longer and more prominent and ab test that one with and without the unspool turns notes"
+   }
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
