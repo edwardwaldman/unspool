@@ -810,7 +810,7 @@ export function AuthModal() {
                   <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
                 </div>
                 <p className="mb-2.5 text-center text-[12.5px] leading-snug text-muted" data-testid="inapp-social-note">
-                  {!signup && "Signed up with Google? Use Email me a code above. "}
+                  {!signup && "Signed up with Google? Use “Email me a code” above. "}
                   These don&apos;t work inside {inApp.app ? `the ${inApp.app} app` : "this app"}: open Unspool in {browserFor(inApp.os)} first.
                 </p>
                 <SocialButtons onPick={social} disabled={busy} />
