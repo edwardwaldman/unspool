@@ -4,6 +4,7 @@ import { siteUrl } from "./config";
 import { sendAlertText, textAlertsConfigured } from "./alert-text";
 import { emailConfigured, letter, sendEmail } from "./email";
 import { ownerEmails } from "./owner";
+import { claimRate } from "./rate";
 import { adminClient } from "./supabase/admin";
 
 // Email (and text, when set up: see alert-text.ts) the owner when uploads start failing in a row, so a broken key costs minutes, not days (on Nov 23-25 the
@@ -49,6 +50,10 @@ export async function alertOnFailureStreak(documentId: string) {
   let streak = 0;
   while (streak < recent.length && recent[streak].status === "failed") streak++;
   if (!ALERT_AT.has(streak)) return;
+  // The same failure can be checked twice at once (on 15 Dec the 2-in-a-row alert went out twice, 6 seconds apart):
+  // the first check to claim this streak for this upload sends it, any other stays quiet. If the claim itself can't be
+  // made, the alert still goes: a duplicate is better than a missed outage.
+  if ((await claimRate(`failure-alert:${streak}:${recent[0].id}`, 1, 3600)) === false) return;
 
   // Only an error from an AI provider (saved as "<Name> <HTTP status>: ...") can say "key rejected" or "out of
   // credits": a parser's error can quote the uploaded file, so a document reading "invalid x-api-key" used to tell

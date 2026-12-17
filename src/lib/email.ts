@@ -1,5 +1,7 @@
 import "server-only";
+import { sendAlertText } from "./alert-text";
 import type { Mail } from "./email-layout";
+import { claimRate } from "./rate";
 // Email through Resend's REST API, all in one layout (letter()). Account emails (sign-up codes, password resets) are
 // sent by Supabase Auth from the templates in docs/supabase-email-templates.md, which share the look.
 
@@ -16,7 +18,26 @@ async function resend(path: string, body: unknown) {
     body: JSON.stringify(body),
   });
   const out = (await res.json().catch(() => ({}))) as { message?: string; name?: string };
-  return res.ok ? null : out.message ?? out.name ?? `Resend said ${res.status}`;
+  if (res.ok) return null;
+  const err = out.message ?? out.name ?? `Resend said ${res.status}`;
+  await alertIfSendingDown(res.status, err);
+  return err;
+}
+
+// Resend refusing the sending domain or the API key stops every email at once, the owner's alert emails included. On
+// 10-11 Dec the domain showed as unverified for well over a day and every email failed (welcomes, trial notices,
+// receipts) with nobody told. So that failure goes to the owner's phone (alert-text.ts), at most once an hour. Never
+// throws: the caller still gets the original error.
+const SENDING_DOWN = /domain is not verified|api key is invalid|restricted_api_key|missing_api_key/i;
+async function alertIfSendingDown(status: number, err: string) {
+  if (!(status === 401 || status === 403 || SENDING_DOWN.test(err))) return;
+  try {
+    if ((await claimRate("email-sending-down", 1, 3600)) === false) return;
+    const errs = await sendAlertText("Unspool: emails are not sending", `Resend refused an email: ${err.slice(0, 200)} Check the domain at resend.com/domains and RESEND_API_KEY in Vercel.`);
+    if (errs.length) console.error("[email] sending-down alert failed", errs);
+  } catch (e) {
+    console.error("[email] sending-down alert failed", e);
+  }
 }
 
 const payload = (m: Mail) => ({
@@ -45,7 +66,10 @@ export async function sendTracked(m: Mail, at?: Date): Promise<{ id: string } | 
       signal: AbortSignal.timeout(10_000),
     });
     const out = (await res.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
-    return res.ok && out.id ? { id: out.id } : { error: out.message ?? out.name ?? `Resend said ${res.status}` };
+    if (res.ok && out.id) return { id: out.id };
+    const error = out.message ?? out.name ?? `Resend said ${res.status}`;
+    if (!res.ok) await alertIfSendingDown(res.status, error);
+    return { error };
   } catch (err) {
     return { error: err instanceof Error ? err.message : String(err) };
   }
