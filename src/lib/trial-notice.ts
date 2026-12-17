@@ -5,9 +5,12 @@ import { adminClient } from "./supabase/admin";
 import { PLANS, TRIAL } from "./plans";
 
 // The free-trial emails. When a trial starts we send a confirmation (what happens when it ends, the price, how to
-// cancel) and schedule a reminder with Resend for a day before the first charge; if the trial is cancelled or
-// ends early, the scheduled reminder is cancelled. These are notices about the subscription the person just started,
-// so they go out even to addresses that unsubscribed from announcements.
+// cancel) and schedule a reminder with Resend for shortly before the first charge; if the trial is cancelled or
+// ends early, we try to call the scheduled reminder off. That can fail: an API key with sending access only can't
+// cancel a scheduled email (Dec 16 2026, production), and then the reminder goes out anyway. So the reminder never
+// depends on being called off: it reads true whether or not the trial was cancelled since (see reminder()).
+// These are notices about the subscription the person just started, so they go out even to addresses that
+// unsubscribed from announcements.
 //
 // Runs from syncSubscription, which several events reach at once (checkout return, subscription.created, .updated):
 // each email is claimed in the database first, so it goes out once.
@@ -73,15 +76,20 @@ export function reminder(sub: Stripe.Subscription, endMs: number) {
   // them if the reminder times change.
   const short = remindBefore(sub) === SHORT_REMIND_MS;
   const when_ = short ? "in about 3 hours" : "tomorrow";
+  // Written when the trial starts and sent hours later by Resend, whatever happened in between: a trial cancelled since
+  // still gets it whenever the scheduled email can't be called off (a sending-only API key, Dec 16 2026: someone who had
+  // cancelled was told "we'll charge" your card). So it says what happens either way, and never says the card will be
+  // charged without "if you haven't cancelled" (scripts/billing-trial-notice-test.mts checks this).
   return letter({
     subject: `Your Unspool trial ends ${when_}`,
     hero: short ? "reminder-3h" : "reminder",
     heroAlt: short ? "3 hours left on your trial" : "1 day left on your trial",
     headline: `Your trial ends ${when_}`,
+    preview: `Your free trial of Unspool ${trialName()} ends ${when_}. Already cancelled? You won't be charged.`,
     body: [
       `Your free trial of Unspool ${trialName()} ends ${short ? "in about 3 hours" : "in about 24 hours"}, on ${when(endMs)}.`,
-      `If you don't cancel before then, we'll charge ${priceLine(sub)} to the card you gave us, and your Unspool ${planName(sub)} subscription renews ${renewsEvery(sub)} until you cancel.`,
-      `If you'd like to keep going with ${planName(sub)}, you don't need to do anything.`,
+      "Already cancelled? Then you're all set: you won't be charged, and there's nothing more to do.",
+      `If you haven't cancelled, it becomes Unspool ${planName(sub)} when the trial ends: we'll charge ${priceLine(sub)} to the card you gave us, and it renews ${renewsEvery(sub)} until you cancel. To keep going with ${planName(sub)}, you don't need to do anything.`,
     ],
     button: { label: "Keep or cancel your trial", url: `${SITE}/profile` },
     after: [`To cancel, go to ${SITE}/profile and tap Manage subscription. Cancel before the trial ends and you won't be charged anything.`, "Questions? Just reply to this email or write to hello@unspool.cc."],
@@ -160,5 +168,10 @@ async function cancelReminder(subscriptionId: string, remindAt: number) {
   const { data: took } = await db.from("trial_users").update({ reminder_email_id: "cancelled" }).eq("subscription_id", subscriptionId).eq("reminder_email_id", id).select("user_id").maybeSingle();
   if (!took) return;
   const err = await cancelScheduled(id);
-  if (err) console.error("[trial] cancelling the reminder failed", subscriptionId, err);
+  if (!err) return;
+  console.error("[trial] cancelling the reminder failed", subscriptionId, err);
+  // Resend still has it scheduled, so the row keeps its id instead of saying "cancelled": a trial that's resumed then
+  // doesn't get a second reminder next to this one, and the next event for this subscription tries the cancel again.
+  // (It used to stay "cancelled", so every reminder that went out anyway looked called off.)
+  await db.from("trial_users").update({ reminder_email_id: id }).eq("subscription_id", subscriptionId).eq("reminder_email_id", "cancelled");
 }
