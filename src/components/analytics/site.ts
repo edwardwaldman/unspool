@@ -26,5 +26,7 @@ export function onSite(m: Metadata): Metadata {
   const card: Metadata["twitter"] = og
     ? { card: "summary_large_image", title: og.title ?? undefined, description: og.description ?? undefined, images: og.images ?? undefined }
     : undefined;
-  return { metadataBase: SITE_BASE, ...m, twitter: m.twitter ?? card };
+  const twitter = m.twitter ?? card;
+  // No card of its own and no Open Graph to copy: leave the key out so the root layout's card still applies.
+  return { metadataBase: SITE_BASE, ...m, ...(twitter ? { twitter } : {}) };
 }
