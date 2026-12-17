@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import { track } from "../analytics/track";
 import { useSessionUser } from "../auth/use-session";
+import { AiChip, AiContentLd, AiNote } from "../legal/ai-label";
 import { LockIcon } from "../ui/icons";
 import type { ReelDTO, SpoolDTO } from "@/lib/spool-types";
 import { ReelView } from "../reel/reel-view";
@@ -28,6 +29,8 @@ function Promo({ slug, compact = false }: { slug: string; compact?: boolean }) {
         {CTA}
       </Link>
       <p className="mt-2.5 text-center text-[12.5px] text-muted">No card needed. Your files stay private.</p>
+      {/* Whoever opens a shared reel didn't make it: say plainly that it's AI-made (EU AI Act Art. 50 transparency). */}
+      <AiNote className="mt-3 text-center text-[12.5px] leading-snug text-muted" />
       {/* Anyone can publish a reel here: a way to flag one (the owner can turn any link off from the owner panel). */}
       <a href={`mailto:hello@unspool.cc?subject=${encodeURIComponent(`Report reel ${slug}`)}`} className="mt-2 block text-center text-[12px] text-muted underline underline-offset-4 hover:text-ink">
         Report this reel
@@ -184,6 +187,9 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
             overlay={
               <>
                 {watermark}
+                {/* In the frame, opposite the watermark: on a phone the footer note is below the fold, and the label has
+                    to be there from the first second the reel is seen. */}
+                <AiChip className="absolute left-3 top-3 z-30 bg-paper/80 px-2 py-1 text-[11.5px] font-semibold text-white/90" />
                 {ended && (
                   <OutroCard
                     slug={slug}
@@ -212,6 +218,7 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
       />
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} spool={spool} reel={reel} viewer={null} publicUrl />
       <Toaster />
+      <AiContentLd />
     </div>
   );
 }
