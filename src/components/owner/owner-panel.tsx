@@ -17,7 +17,7 @@ type Ip = { ip: string; country: string | null };
 type CameFrom = { channel: string; via: string[]; landing: string | null; firstSeen: string | null };
 export type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[]; cameFrom?: CameFrom };
 type TrailEvent = { t: number; name: string; detail?: string };
-export type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; ua?: string | null; events: TrailEvent[] };
+export type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; paid?: string | null; duration: number; at: string; referrer: string | null; device: string | null; ua?: string | null; events: TrailEvent[] };
 export type StartCounts = { file: number; photo: number; topic: number; paste: number };
 export type Address = { ip: string; country: string | null; emails: string[]; lastSeen: string; visits: number; shared: boolean };
 export type BeforeSignup = {
@@ -42,7 +42,7 @@ type Outcomes = {
 };
 export type Data = {
   build: string;
-  funnel?: { since: string; signups: number; signupsPaywall: number; signupsTapped: number; sawPaywall: number; tapped: number; byProof: Record<"one" | "two" | "three", { people: number; tapped: number }> };
+  funnel?: { since: string; signups: number; signupsPaywall: number; signupsTapped: number; sawPaywall: number; tapped: number; trials: number; paid: number; signupsTrials: number; signupsPaid: number; byProof: Record<"one" | "two" | "three", { people: number; tapped: number }> };
   paywall?: { stale: boolean; last24h: PaywallCount; sinceUpdate: PaywallCount & { since: string }; recent: PaywallHit[] };
   openAccess: boolean;
   stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
@@ -50,7 +50,7 @@ export type Data = {
   deployment: { name: string; on: boolean; hint: string }[];
   accounts: Account[];
   documents: Doc[];
-  visits: Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number }; recent: Visit[] }>;
+  visits: Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number; signedUp: number; completedCheckout: number }; recent: Visit[] }>;
   addresses: Address[];
   beforeSignup: BeforeSignup;
   starts?: { last90: StartCounts; last7: StartCounts; last1?: StartCounts };
@@ -114,7 +114,7 @@ function PaywallFunnel({ data }: { data: NonNullable<Data["funnel"]> }) {
   return (
     <section className={card} data-testid="paywall-funnel">
       <div className="label">Sign-up → paywall → unlock</div>
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="border border-line p-3">
           <div className="font-mono text-[28px] leading-none">{pct(data.signupsPaywall, data.signups)}</div>
           <div className="mt-1 text-[12.5px] text-muted">of sign-ups reached the paywall ({data.signupsPaywall} of {data.signups})</div>
@@ -122,6 +122,11 @@ function PaywallFunnel({ data }: { data: NonNullable<Data["funnel"]> }) {
         <div className="border border-line p-3">
           <div className="font-mono text-[28px] leading-none">{pct(data.tapped, data.sawPaywall)}</div>
           <div className="mt-1 text-[12.5px] text-muted">of people at the paywall tapped Unlock ({data.tapped} of {data.sawPaywall}); sign-ups only: {pct(data.signupsTapped, data.signupsPaywall)}</div>
+        </div>
+        {/* Completed checkouts (Stripe's webhook), not taps: money taken, and free trials started. */}
+        <div className="col-span-2 border border-line p-3 sm:col-span-1">
+          <div className="font-mono text-[28px] leading-none">{pct(data.signupsPaid, data.signups)}</div>
+          <div className="mt-1 text-[12.5px] text-muted">of sign-ups paid ({data.signupsPaid} of {data.signups}); started a trial: {pct(data.signupsTrials, data.signups)} ({data.signupsTrials}). Everyone: {data.paid} paid, {data.trials} trials</div>
         </div>
       </div>
       <div className="mt-4 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-muted">Does more proof help?</div>
@@ -318,6 +323,7 @@ export function VisitDetail({ v }: { v: Visit }) {
         <IpTag ip={v.ip} country={v.country} />
         {v.returning && <Badge tone="border-line text-muted">RETURNING</Badge>}
         {v.signedUp && <Badge tone="border-sage text-sage">SIGNED UP</Badge>}
+        {v.paid && <Badge tone="border-sage text-sage">{v.paid === "trial" ? "TRIAL" : "PAID"}</Badge>}
         {v.checkout && <Badge tone="border-thread text-thread">CHECKOUT</Badge>}
         <span className="font-mono">Stayed {stay(v.duration)}</span>
         <span className="ml-auto flex gap-2">
@@ -1363,13 +1369,15 @@ function WhatPeopleDid({ data: bySegment, build }: { data: Data["visits"]; build
           </button>
         ))}
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {(
           [
             ["Visits", data.stats.visits],
             ["Saw the offer", data.stats.sawPricing],
             ["Pressed checkout", data.stats.pressedCheckout],
             ["% of them pressed", `${data.stats.pressedPct}%`],
+            ["Signed up", data.stats.signedUp],
+            ["Checkout completed", data.stats.completedCheckout],
           ] as const
         ).map(([label, n]) => (
           <div key={label} className="rounded-[14px] border border-line p-3">
@@ -1390,6 +1398,7 @@ function WhatPeopleDid({ data: bySegment, build }: { data: Data["visits"]; build
               {v.owner && <Badge tone="border-thread text-thread">OWNER</Badge>}
               {v.returning && <Badge tone="border-line text-muted">RETURNING</Badge>}
               {v.signedUp && <Badge tone="border-sage text-sage">SIGNED UP</Badge>}
+              {v.paid && <Badge tone="border-sage text-sage">{v.paid === "trial" ? "TRIAL" : "PAID"}</Badge>}
               {v.checkout && <Badge tone="border-thread text-thread">CHECKOUT</Badge>}
               <span className="ml-auto font-mono text-[11.5px] text-muted" title={new Date(v.at).toLocaleString()}>
                 {stay(v.duration)}, {ago(v.at)}
