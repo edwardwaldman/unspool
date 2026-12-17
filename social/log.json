@@ -26364,6 +26364,30 @@
       "saves": 0.2
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-17T18:10:50.388Z",
+     "age_h": 168.2,
+     "metrics": {
+      "views": 3018,
+      "watch": 13.048,
+      "avg_watch_s": 13.048,
+      "likes": 59,
+      "comments": 5,
+      "shares": 0,
+      "saves": 3,
+      "reach": 2530
+     },
+     "score": 0.556,
+     "ratios": {
+      "views": 0.39,
+      "watch": 1.5,
+      "likes": 0.54,
+      "comments": 0.12,
+      "shares": 0,
+      "saves": 0.18
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -53958,6 +53982,26 @@
       "comments": 0.48
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-17T18:10:57.759Z",
+     "age_h": 24.4,
+     "metrics": {
+      "views": 6,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.046,
+     "ratios": {
+      "views": 0,
+      "comments": 0.18
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -54886,7 +54930,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/80de0e1a522f34cdae7626188c8720ddaa57733a/brand/social/unspool-ad-timer-ding.mp4",
-   "caption": "pause it right when the timer dings ⏰ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right when the timer dings ⏰ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-zszvziwc\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause When The Timer Dings! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -54910,11 +54954,17 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-zszvziwc",
+   "link": "https://unspool.cc/go?utm_source=youtube-zszvziwc",
+   "status": "posted",
    "ayrshare_id": "zSzVziwCidwDbRsbCpND",
-   "created_at": "2026-12-16T22:45:42.092Z"
+   "created_at": "2026-12-16T22:45:42.092Z",
+   "posted_at": "2026-12-17T17:49:00Z",
+   "social_id": "42LwxlEBvnQ",
+   "url": "https://youtu.be/42LwxlEBvnQ",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-17T18:10:49.575Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-17",
@@ -54990,9 +55040,12 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "tTTzadXp2a4RFdpe7V5a",
-   "created_at": "2026-12-16T22:45:44.190Z"
+   "created_at": "2026-12-16T22:45:44.190Z",
+   "deleted_at": "2026-12-17T18:11:42.869Z",
+   "deleted_why": "replan: trend-explainer is weak on youtube (0.60x the account average over its 11 posts in the last 36 h; weak is under 0.7x)",
+   "replaced_by": "Wg62PivBKtMNe0e4Pnnv"
   },
   {
    "plan_date": "2026-12-17",
@@ -56451,7 +56504,34 @@
    "posted_at": "2026-12-17T12:00:00Z",
    "social_id": "7720241999701380365",
    "url": "https://www.tiktok.com/@unspoolccads/video/7720241999701380365",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-17T18:10:59.500Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 332,
+      "watch": 0.2717,
+      "avg_watch_s": 8.66,
+      "likes": 3,
+      "comments": 4,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 9.614
+     },
+     "score": 0.688,
+     "ratios": {
+      "views": 0.5,
+      "watch": 1.75,
+      "likes": 0.25,
+      "comments": 0.94,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-17",
@@ -56576,7 +56656,26 @@
    "posted_at": "2026-12-17T12:00:00Z",
    "social_id": "2736453420144286",
    "url": "https://www.facebook.com/reel/2736453420144286",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-17T18:11:04.035Z",
+     "age_h": 6.2,
+     "metrics": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 0
+     },
+     "score": 0.188,
+     "ratios": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0.94
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-17",
@@ -56632,9 +56731,12 @@
    "is_experiment": false,
    "bucket": null,
    "ayrshare_id": "SSIW9GT754iGZJfiPeuK",
-   "status": "scheduled",
+   "status": "deleted",
    "created_at": "2026-12-17T05:42:03Z",
-   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved",
+   "deleted_at": "2026-12-17T18:11:41.491Z",
+   "deleted_why": "replan: trend-explainer is weak on tiktok (0.67x the account average over its 5 posts in the last 36 h; weak is under 0.7x)",
+   "replaced_by": "YHXmAS97ppFF62SmiwWB"
   },
   {
    "plan_date": "2026-12-17",
@@ -56865,6 +56967,88 @@
    "ayrshare_id": "CrSY9iDk2Sf4xeLwOea7",
    "created_at": "2026-12-17T17:04:07.583Z",
    "refile_of": "iXd0TsIUXVTSSYQLDFkD"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "tiktok",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-17T20:30:00Z",
+   "video": "paper-tear",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9fe7ed6d09be0b52f1d174511c7a190a253c91c4/brand/social/unspool-ad-paper-tear.mp4",
+   "caption": "pause it right when the paper rips 📄 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "replan": "trend-explainer is weak on tiktok (0.67x the account average over its 5 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "YHXmAS97ppFF62SmiwWB",
+   "created_at": "2026-12-17T18:11:37.844Z",
+   "replaces": "SSIW9GT754iGZJfiPeuK"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "youtube",
+   "slot": "15:24",
+   "scheduled_for": "2026-12-17T20:24:00Z",
+   "video": "coffee-spill",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-coffee-spill.mp4",
+   "caption": "pause it right when the coffee spills ☕ comment your closest time 👇 I got +41 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Coffee Spills! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:24"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "replan": "trend-explainer is weak on youtube (0.60x the account average over its 11 posts in the last 36 h; weak is under 0.7x); trend-explainer is weak on youtube (0.60x the account average over its 11 posts in the last 36 h; weak is under 0.7x)",
+   "ayrshare_id": "Wg62PivBKtMNe0e4Pnnv",
+   "created_at": "2026-12-17T18:11:39.147Z",
+   "replaces": "tTTzadXp2a4RFdpe7V5a"
   }
  ],
  "comments": {
@@ -57663,52 +57847,32 @@
   },
   "2026-12-17": {
    "tiktok": {
-    "followers": 192,
+    "followers": 193,
     "total_views": 54624,
-    "total_likes": 6165,
-    "posts": 68
+    "total_likes": 6189,
+    "posts": 70
    },
    "instagram": {
-    "followers": 561,
+    "followers": 580,
     "total_views": null,
-    "total_likes": 16997,
+    "total_likes": 17761,
     "posts": 141
    },
    "youtube": {
-    "followers": 148,
+    "followers": 168,
     "total_views": 172670,
     "total_likes": 2525,
-    "posts": 73
+    "posts": 78
    },
    "facebook": {
     "followers": 6,
-    "total_views": 17380,
+    "total_views": 17394,
     "total_likes": null,
     "posts": null
    }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-15T03:50:58.440Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-15T03:58:26.387Z",
-   "command": "nightly"
-  },
-  {
-   "at": "2026-12-15T05:38:39.932Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T05:38:43.191Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T07:38:26.428Z",
-   "command": "sync"
-  },
   {
    "at": "2026-12-15T07:38:30.513Z",
    "command": "collect"
@@ -58488,6 +58652,26 @@
   {
    "at": "2026-12-17T17:37:55.035Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-17T18:10:41.568Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-17T18:10:49.842Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-17T18:11:04.241Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-17T18:11:18.360Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-17T18:11:36.255Z",
+   "command": "replan"
   }
  ],
  "manual_matches": {
@@ -59208,51 +59392,51 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-17T10:07:17.807Z",
-  "tested": 121,
-  "untested": 142,
+  "at": "2026-12-17T18:11:18.373Z",
+  "tested": 122,
+  "untested": 144,
   "top": [
    "the-text-part-2-walk",
-   "the-text-part-2-slap",
    "locked-in",
    "splat-drop",
-   "hypergamy",
+   "pencil-snap",
+   "locker-slam",
    "calc-slide",
    "ball-hoop",
-   "locker-slam",
-   "cap-flip",
-   "backpack-zip",
-   "bubble-pop",
    "the-text-part-8",
    "type-a-topic",
-   "the-text-part-6",
-   "the-text-part-5",
-   "pen-click",
+   "the-text-part-2-slap",
+   "backpack-zip",
    "rage-mvp-part-2",
-   "pencil-snap",
+   "rubber-band",
+   "the-text-part-6",
+   "bubble-pop",
    "rage-concert-ticket-part-2",
-   "the-text-part-7",
+   "pen-click",
+   "cap-flip",
    "rage-college-fund-part-2",
+   "the-text-part-5",
+   "volcano-erupt",
+   "the-text-part-7",
    "book-stack",
-   "paper-plane",
-   "chair-tip",
-   "the-text-part-2",
+   "hypergamy",
    "rage-science-fair-part-3",
    "rage-fake-screenshot-part-2",
    "rage-thanksgiving-essay",
+   "paper-plane",
    "rage-prom-queen-part-2",
+   "phone-catch",
    "the-text-part-9",
-   "speak-now-part-1",
-   "first-day-at-unspool",
+   "chair-tip",
    "rage-wrong-kid-part-2",
-   "the-text-part-3",
    "rage-college-fund",
    "rage-hall-pass",
    "rage-library-ban-part-3",
    "rage-fake-screenshot-part-3",
-   "derby-magnet",
-   "oh-you-dont-want-to-read",
-   "rage-lost-earbuds"
+   "the-text-part-4",
+   "the-text-part-3",
+   "rage-short-paycheck",
+   "speak-now-part-1"
   ],
   "retired": [
    "pdf-to-reels"
@@ -59452,112 +59636,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-07T19:27:08.860Z",
-   "kind": "rules",
-   "decision": "TikTok and YouTube: each ad goes up once per account, ever (no repeats, no hook variants of videos already there, nothing from the same family); spam guard counts 10 views or fewer (or 5% of usual) as held back",
-   "why": "the owner, 2026-12-07: \"Check your last two videos on every social platform they are getting cooked\". TikTok: last 4 posts at 8, 0, 1, 2 views (usual 412) since 11:30 p.m. ET Dec 6, after weeks of hand-reposted duplicates and then 7 a day; TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible. YouTube: PDF to Reels (a re-upload of an October video) 0 views at 4.8 h, The Text Part 1 2 views at 2.3 h; YouTube Shorts has downranked re-uploads since October 2026. The old exact-0 test never tripped the guard.",
-   "needs_owner": true
-  },
-  {
-   "at": "2026-12-07T23:23:49.726Z",
-   "kind": "post",
-   "decision": "re-created 1 scheduled AI-made Instagram/Facebook post(s) with the AI label: slime-asmr on instagram",
-   "why": "AI-made ads carry each platform's AI label (owner rule); Ayrshare now sends Instagram's and Facebook's, and Instagram's can't be added after a post is live"
-  },
-  {
-   "at": "2026-12-07T23:27:07.886Z",
-   "kind": "volume",
-   "platform": "tiktok",
-   "decision": "TikTok cut from 3 to 1 a day while the spam guard is on",
-   "why": "research 2026-12-07: For You share 0% on every post since 23:31 ET Dec 6 (Ayrshare analytics); TikTok says reused content and accounts with lots of it can be made ineligible, and creator sources agree posting more of the same cannot help; with no repeats on, each post uses that ad up on TikTok. One a day still shows when For You returns.",
-   "needs_owner": true
-  },
-  {
-   "at": "2026-12-07T23:45:00Z",
-   "why": "The owner, 2026-12-07: \"Yes no more reposts form now on make that a rule\". Every platform: an ad goes up once per account, ever; no second upload, no hook variant of a video the account already posted, nothing from the same family. Hand posts (history_posts, manual_history) count. Instagram story reels did about 12x our usual views (n=3), but only 3 story ads were still new to Instagram, and reposting the old ones is the duplicate pattern the platforms rank down.",
-   "decision": "No reposts on any platform (config.no_repeats.on). Instagram and Facebook move from the 14-day rule to once per account, ever, like TikTok and YouTube.",
-   "by_owner": true,
-   "kind": "rule"
-  },
-  {
-   "at": "2026-12-07T23:44:12.104Z",
-   "kind": "post",
-   "decision": "cancelled instagram pdf-to-reels at 2026-12-08T02:30:00Z",
-   "why": "repost: owner rule 2026-12-07, no reposts on any platform (a hook variant of a video this account already posted)"
-  },
-  {
-   "at": "2026-12-07T23:44:12.432Z",
-   "kind": "post",
-   "decision": "cancelled facebook hypergamy at 2026-12-08T00:30:00Z",
-   "why": "repost: owner rule 2026-12-07, no reposts on any platform (a hook variant of a video this account already posted)"
-  },
-  {
-   "at": "2026-12-07T23:44:12.679Z",
-   "kind": "post",
-   "decision": "cancelled youtube first-day-at-unspool at 2026-12-08T02:30:00Z",
-   "why": "repost: owner rule 2026-12-07, no reposts on any platform (a hook variant of a video this account already posted)"
-  },
-  {
-   "at": "2026-12-07T23:57:00.782Z",
-   "kind": "volume",
-   "platform": "youtube",
-   "decision": "spam guard: youtube cut from 6 to 3 a day for 72 h",
-   "why": "2 of the last 3 posts were held back at 6 h (2, 1, 1137 views; held back is 54 or fewer, the usual is 1084)",
-   "needs_owner": true
-  },
-  {
-   "at": "2026-12-07T23:57:00.880Z",
-   "kind": "volume",
-   "platform": "youtube",
-   "decision": "spam guard: cancelled 1 scheduled youtube post(s) on 2026-12-07 to stay at 3 that day (slime-asmr)",
-   "why": "the guard is on until 2026-12-10T23:57:00.782Z; queued ads among them wait in the queue",
-   "needs_owner": true
-  },
-  {
-   "at": "2026-12-08T04:20:00Z",
-   "kind": "rule",
-   "decision": "held 5 ads out of every plan (config.hold_ads): what-if-every-scroll, spool-skit, which-outfit, ap-five-club, why-tiktok-sticks",
-   "why": "today's research found reuse, copying, comment-bait or safety problems in each; the owner can release any of them",
-   "needs_owner": true
-  },
-  {
-   "at": "2026-12-08T04:14:39.223Z",
-   "kind": "plan",
-   "decision": "planned 2026-12-08 at the end of 2026-12-07",
-   "why": "tiktok: left out product-demo; instagram: left out trend-explainer; youtube: left out product-demo; facebook: no format left out"
-  },
-  {
-   "at": "2026-12-08T04:19:54.406Z",
-   "kind": "post",
-   "decision": "re-created 13 scheduled post(s) with the AI label: stock-market on tiktok, burger-barn on instagram, snap-a-page on instagram, active-recall-explainer on instagram, paste-homework on instagram, type-a-topic on instagram, learn-anything on youtube, burger-barn on youtube, derby-magnet on youtube, burger-barn on facebook, learn-anything on facebook, paste-homework on facebook, rise-and-fall on facebook",
-   "why": "ads with an AI-made video or an AI voice carry each platform's AI label (owner rules, 2026-12-07 and 2026-12-08 'label voices'); Instagram's and TikTok's can't be added after a post is live"
-  },
-  {
-   "at": "2026-12-08T04:22:22Z",
-   "kind": "rule",
-   "by_owner": true,
-   "decision": "paused new YouTube posts through 10 Dec (then 1 test post) and TikTok until the owner reads Account check; cancelled the 4 posts scheduled there for 8 Dec",
-   "why": "owner replied \"do all i connected everything\" to the research report (to-do 4); both accounts are being held back and under no reposts each ad has one shot per account"
-  },
-  {
-   "at": "2026-12-08T04:22:29.792Z",
-   "kind": "post",
-   "decision": "cancelled tiktok stock-market at 2026-12-08T12:00:00Z",
-   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
-  },
-  {
-   "at": "2026-12-08T04:22:30.534Z",
-   "kind": "post",
-   "decision": "cancelled youtube learn-anything at 2026-12-08T11:30:00Z",
-   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
-  },
-  {
-   "at": "2026-12-08T04:22:30.868Z",
-   "kind": "post",
-   "decision": "cancelled youtube burger-barn at 2026-12-08T14:30:00Z",
-   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
-  },
   {
    "at": "2026-12-08T04:22:31.291Z",
    "kind": "post",
@@ -62544,6 +62622,116 @@
    "kind": "post",
    "decision": "re-created 1 scheduled dm-now-b posts with the new file",
    "why": "the ad's file changed"
+  },
+  {
+   "at": "2026-12-17T18:11:18.380Z",
+   "kind": "ad",
+   "decision": "rubber-band: untested -> top",
+   "why": "score 1.311 over 1 post(s) on youtube; more top slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.380Z",
+   "kind": "ad",
+   "decision": "volcano-erupt: middle -> top",
+   "why": "score 1.087 over 2 post(s) on instagram+youtube; more top slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.380Z",
+   "kind": "ad",
+   "decision": "phone-catch: bottom -> top",
+   "why": "score 0.872 over 2 post(s) on instagram+youtube; more top slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "the-text-part-4: middle -> top",
+   "why": "score 0.672 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "rage-short-paycheck: middle -> top",
+   "why": "score 0.656 over 1 post(s) on facebook; more top slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "rage-lost-earbuds: top -> middle",
+   "why": "score 0.544 over 3 post(s) on facebook+tiktok+youtube; normal rotation"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "the-text-part-2: top -> middle",
+   "why": "score 0.467 over 2 post(s) on tiktok; normal rotation"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "oh-you-dont-want-to-read: top -> middle",
+   "why": "score 0.439 over 6 post(s) on tiktok+instagram+facebook+youtube; normal rotation"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "rage-cheer-tryouts: bottom -> middle",
+   "why": "score 0.395 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "derby-magnet: top -> middle",
+   "why": "score 0.376 over 2 post(s) on tiktok+facebook; normal rotation"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "rage-mvp-part-3: bottom -> middle",
+   "why": "score 0.367 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "locked-in-2: bottom -> middle",
+   "why": "score 0.36 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "the-chip-crunch: middle -> bottom",
+   "why": "score 0.35 over 4 post(s) on instagram+tiktok+youtube+facebook; fewer slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "first-day-at-unspool: top -> bottom",
+   "why": "score 0.313 over 1 post(s) on tiktok; fewer slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "rage-stolen-pitch: middle -> bottom",
+   "why": "score 0.306 over 2 post(s) on tiktok+instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-17T18:11:18.381Z",
+   "kind": "ad",
+   "decision": "addicted-to-studying: middle -> bottom",
+   "why": "score 0.11 over 1 post(s) on tiktok; fewer slots"
+  },
+  {
+   "at": "2026-12-17T18:11:41.491Z",
+   "kind": "replan",
+   "platform": "tiktok",
+   "decision": "tiktok 15:30: toast-pop [trend-explainer] swapped for paper-tear [trend-explainer]",
+   "why": "trend-explainer is weak on tiktok (0.67x the account average over its 5 posts in the last 36 h; weak is under 0.7x)"
+  },
+  {
+   "at": "2026-12-17T18:11:42.869Z",
+   "kind": "replan",
+   "platform": "youtube",
+   "decision": "youtube 15:24: apple-bite [trend-explainer] swapped for coffee-spill [trend-explainer]",
+   "why": "trend-explainer is weak on youtube (0.60x the account average over its 11 posts in the last 36 h; weak is under 0.7x)"
   }
  ],
  "breakouts": [
@@ -63138,7 +63326,9 @@
    "checkpoint": "6h",
    "score": 2.198,
    "views_ratio": 4.17,
-   "pushed": []
+   "pushed": [
+    "tiktok"
+   ]
   },
   {
    "at": "2026-12-17T09:39:06.902Z",
@@ -64118,6 +64308,35 @@
     "facebook": {
      "followers": 6,
      "total_views": 17380,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-17T18:11:18.157Z",
+   "snap": {
+    "tiktok": {
+     "followers": 193,
+     "total_views": 54624,
+     "total_likes": 6189,
+     "posts": 70
+    },
+    "instagram": {
+     "followers": 580,
+     "total_views": null,
+     "total_likes": 17761,
+     "posts": 141
+    },
+    "youtube": {
+     "followers": 168,
+     "total_views": 172670,
+     "total_likes": 2525,
+     "posts": 78
+    },
+    "facebook": {
+     "followers": 6,
+     "total_views": 17394,
      "total_likes": null,
      "posts": null
     }
