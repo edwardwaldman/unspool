@@ -63,6 +63,17 @@ const person = (userId: string | null, anonToken: string | null = null) => ({ us
 }
 {
   hits.clear();
+  // A class (or an office) on one network: every upload passes start, and the player calls ahead every 10 s while a
+  // reel is being made. Signed-in work is limited per account, so a busy network never blocks its own viewers here.
+  let allowed = 0;
+  for (let i = 0; i < 300; i++) {
+    const student = person(`student-${i}`);
+    for (let k = 0; k < 4; k++) if ((await limitPaidWork("start", student, "school-net", { failOpen: true })).ok && (await limitPaidWork("ahead", student, "school-net", { failOpen: true })).ok) allowed++;
+  }
+  check(allowed === 1200 && ![...hits.keys()].some((k) => k.includes(":n:")), `start and ahead: 300 accounts on one network aren't limited as a network (${allowed} of 1200)`);
+}
+{
+  hits.clear();
   ledgerDown = true;
   const r = await limitPaidWork("retry", person("user-a"), "net-1");
   check(!r.ok && r.status === 503, "ledger down: a route that starts paid work refuses (503)");

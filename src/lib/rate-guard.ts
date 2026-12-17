@@ -5,16 +5,25 @@ import type { Viewer } from "./viewer";
 
 /**
  * Limits for the routes that set paid work going (the writer, research, the reader and the voice) after a document
- * already exists: [hits, window in seconds], per viewer (the account, else the signed-out browser) and per network.
- * New documents are limited where they're made (/api/uploads: bursts and daily ledgers). These stop one viewer, or one
- * network of throwaway accounts, from hammering the routes that start or restart work on documents they already have.
- * The numbers are far above what someone using the app reaches (a reel at a time, a retry now and then).
+ * already exists: [hits, window in seconds], per viewer (the account, else the signed-out browser) and, for the routes
+ * that start new paid work, per network. New documents are limited where they're made (/api/uploads: bursts and daily
+ * ledgers). These stop one viewer, or one network of throwaway accounts, from hammering the routes that start or restart
+ * work on documents they already have. The numbers are far above what someone using the app reaches (a reel at a time, a
+ * retry now and then).
  */
 export const PAID_WORK_LIMITS = {
-  /** Reels just ahead of the one being watched: called as the viewer swipes. */
-  ahead: { viewer: [120, 600], network: [400, 600] },
-  /** The browser's "the file is in storage, start it": once per upload. */
-  start: { viewer: [30, 600], network: [120, 600] },
+  /**
+   * Reels just ahead of the one being watched: the player calls it as the viewer swipes, and every 10 s while the reel
+   * on screen is still being made (use-make-ahead.ts). Per viewer only: it sends only reels already paid for, and a class
+   * or an office watching on one network must not share one limit (signed-in work is limited per account, not per
+   * network: a class on one wifi used to block itself).
+   */
+  ahead: { viewer: [120, 600] },
+  /**
+   * The browser's "the file is in storage, start it": once per upload, and only an upload's first start does any work.
+   * Per viewer only: every upload passes here, and /api/uploads limits signed-in uploads per account, not per network.
+   */
+  start: { viewer: [30, 600] },
   /** Retry a failed reel or document (each document also has its own daily cap). */
   retry: { viewer: [30, 3600], network: [120, 3600] },
   /** The Ready button on a queued upload. */
