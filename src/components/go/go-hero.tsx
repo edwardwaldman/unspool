@@ -329,7 +329,8 @@ const scrollDown = () => {
 /** The main site's scroll cue: a spinning "see how it works" ring around a bouncing arrow. */
 function SeeHowItWorks() {
   return (
-    <motion.div className="shrink-0"
+    // tabIndex -1: whileTap would otherwise make motion give the badge tabindex 0, an unnamed tab stop before the button.
+    <motion.div className="shrink-0" tabIndex={-1}
       initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3, type: "spring", stiffness: 320, damping: 16 }} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.94 }}>
       <span className="relative flex h-[124px] w-[124px] items-center justify-center lg:[@media(min-height:860px)]:h-[144px] lg:[@media(min-height:860px)]:w-[144px]">
         {/* The ring (the label twice over) is decoration beside the button, not inside it: inside, the button's visible

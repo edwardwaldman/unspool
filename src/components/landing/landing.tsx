@@ -203,6 +203,9 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
           animate={{ scale: 1 }}
           transition={{ delay: 0.4, type: "spring", stiffness: 320, damping: 16 }}
           whileTap={{ scale: 0.94 }}
+          // whileTap makes motion give the badge tabindex 0: without this, keyboard users stopped on it (no name) before
+          // reaching the button inside.
+          tabIndex={-1}
           data-testid="phone-cue"
         >
           <span className="relative flex h-[70px] w-[70px] items-center justify-center">
@@ -266,6 +269,8 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
             transition={{ delay: 0.3, type: "spring", stiffness: 320, damping: 16 }}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
+            // Not a tab stop of its own (see the phone badge): the button inside is.
+            tabIndex={-1}
           >
             <span className="relative flex h-[124px] w-[124px] items-center justify-center min-[900px]:h-[144px] min-[900px]:w-[144px]">
               {/* Decoration beside the button, not inside it (see the phone badge above). */}
