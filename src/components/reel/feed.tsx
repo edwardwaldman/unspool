@@ -20,6 +20,8 @@ import { HomeScreenTip } from "./home-screen-tip";
 import { useMakeAhead } from "../spool/use-make-ahead";
 import { useExperiments } from "../analytics/experiments";
 import { useReelViewTracking } from "./use-view-tracking";
+import { unlockVoice } from "./voice";
+import { unlockReelAudio } from "./audio-session";
 import { PAYWALL_ONCE_MS, type ExperimentKey } from "@/lib/experiments-shared";
 
 /** The A/B tests a free (or signed-out) viewer of a document's reels takes part in; logged as seen when the feed opens. */
@@ -37,6 +39,27 @@ function paywallWhy(spool: SpoolDTO, viewer: ViewerDTO | null) {
 }
 
 export type FeedItem = { key: string; spool: SpoolDTO | null; reel: ReelDTO | null };
+
+/** How long a signed-out visitor's reel plays before it pauses for the sign-up sheet. */
+export const PREVIEW_SECONDS = 5;
+
+/**
+ * The signed-out preview (owner's call, Dec 15 2026). "poster": the first frame under "Your reel is ready. Tap to play".
+ * "preview": playing, for PREVIEW_SECONDS of reel time. "paused": held on the frame it reached, under "Sign up free to
+ * keep watching" (the sign-up sheet opens over it). "locked": the preview was already used in this browser (a reload):
+ * the first frame under the same sign-up button. Signed in, there is no gate and the reel carries on.
+ */
+export type PlayGateState = {
+  phase: "poster" | "preview" | "paused" | "locked";
+  /** Tapped the play pill (inside the tap, so the sound may start). */
+  play: () => void;
+  /** The preview's seconds ran out. */
+  reached: () => void;
+  /** Tapped "Sign up free to keep watching". */
+  signUp: () => void;
+};
+/** The reel plays (or holds where it stopped, still mounted) rather than sitting on its poster frame. */
+export const gateLetsPlay = (g: PlayGateState | undefined) => !g || g.phase === "preview" || g.phase === "paused";
 
 /**
  * What one feed slot shows for its reel: the loading reel while it's being written, the locked teaser,
@@ -56,7 +79,7 @@ export function ReelSlot({
   onEnded,
   onAdvance,
   onShare,
-  onPlayGate,
+  gate,
   trialEligible = false,
   unlockAll,
   replayGate,
@@ -86,8 +109,8 @@ export function ReelSlot({
   unlockAll?: () => void;
   /** Free plan: playing a finished free reel again opens the paywall (ReelView). */
   replayGate?: () => void;
-  /** Signed-out preview: hold the first frame under a play button; pressing it calls this (the sign-up). */
-  onPlayGate?: () => void;
+  /** Signed-out preview: the play pill, the 5-second preview and the sign-up button over the paused reel. */
+  gate?: PlayGateState;
   trialEligible?: boolean;
 }) {
   const r = item.reel;
@@ -95,7 +118,10 @@ export function ReelSlot({
   // even when the reel is ready sooner, so it reads as real work. A reel that was ready before its slot ever showed
   // the card plays at once.
   const loading = !r || (!r.locked && (r.status !== "ready" || !r.script));
-  const hold = useLoadingHold(item.key, loading, active || onScreen || visible);
+  // Real work earns the hold: a reel row still being made, an upload in flight, or a spool still being read/planned.
+  // A slot whose card only covered the feed fetching an already-finished reel (back from checkout, a reload) doesn't.
+  const working = r ? r.status !== "ready" : !!upload || (!!item.spool && item.spool.status !== "ready" && item.spool.status !== "failed");
+  const hold = useLoadingHold(item.key, loading, active || onScreen || visible, working);
   if (hold.held && r && !r.locked) {
     return <LoadingReel spool={item.spool} upload={upload} reelIndex={r.index} finishing holdKey={item.key} bottomInset={bottomInset} />;
   }
@@ -108,7 +134,7 @@ export function ReelSlot({
     const s = item.spool;
     return <LockedReel reel={r} total={total} bottomInset={bottomInset} topInset={topInset} onUnlock={onUnlock} gateOpen={onScreen && (!active || held)} trialEligible={trialEligible} freeAt={s ? freeAtFor(r.index, s.freeReels, s.nextFreeUnlockAt) : null} />;
   }
-  return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen || visible} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={onPlayGate ? <PlayGate onPlay={onPlayGate} /> : undefined} poster={Boolean(onPlayGate)} unlockAll={unlockAll} replayGate={replayGate} />;
+  return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen || visible} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={gate?.phase === "poster" ? <PlayGate onPlay={gate.play} /> : gate && gate.phase !== "preview" ? <KeepWatching onTap={gate.signUp} /> : undefined} poster={gate?.phase === "poster" || gate?.phase === "locked"} previewLimit={gate?.phase === "preview" ? { seconds: PREVIEW_SECONDS, onReached: gate.reached } : undefined} unlockAll={unlockAll} replayGate={replayGate} />;
 }
 
 /** The "more" sheet for a spool's reel (mute, speed, delete the document). */
@@ -149,7 +175,7 @@ export function Feed({
   upload,
   onRetry,
   onDeleted,
-  onPlayGate,
+  gate,
 }: {
   items: FeedItem[];
   viewer: ViewerDTO | null;
@@ -160,8 +186,8 @@ export function Feed({
   upload?: UploadState | null;
   onRetry?: (spool: SpoolDTO | null) => void;
   onDeleted?: (spool: SpoolDTO) => void;
-  /** Signed-out preview: the reel waits on its first frame behind a play button that asks them to sign up. */
-  onPlayGate?: () => void;
+  /** Signed-out preview: the play pill, 5 seconds of the reel, then the sign-up sheet. */
+  gate?: PlayGateState;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(initialIndex);
@@ -317,7 +343,7 @@ export function Feed({
 
   const total = (s: SpoolDTO | null) => s?.reels.length || s?.totalReels || MAX_REELS;
   // The first locked reel of the document on screen, for the unlock bar (free accounts only).
-  const lockedCount = viewer?.usage?.tier === "free" && !onPlayGate ? items.filter((it) => it.spool?.id === active?.spool?.id && it.reel?.locked).length : 0;
+  const lockedCount = viewer?.usage?.tier === "free" && !gate ? items.filter((it) => it.spool?.id === active?.spool?.id && it.reel?.locked).length : 0;
   const firstLocked = lockedCount ? items.findIndex((it) => it.spool?.id === active?.spool?.id && it.reel?.locked) : -1;
   const unlockAt = firstLocked >= 0 ? firstLocked : null;
   const barShown = useRef(false);
@@ -351,7 +377,7 @@ export function Feed({
           const locked = Boolean(it.reel?.locked);
           // Free plan (owner's call, Dec 9 2026): a free reel plays once; playing it again opens the offer on this
           // document's first locked reel. Nothing to unlock (every reel free already): no gate.
-          const firstLocked = viewer?.usage?.tier === "free" && !onPlayGate && it.spool && !it.spool.unlocked && !it.spool.demo && !locked ? items.findIndex((x) => x.spool?.id === it.spool?.id && x.reel?.locked) : -1;
+          const firstLocked = viewer?.usage?.tier === "free" && !gate && it.spool && !it.spool.unlocked && !it.spool.demo && !locked ? items.findIndex((x) => x.spool?.id === it.spool?.id && x.reel?.locked) : -1;
           const playing = locked ? isActive : i === live || (i === prevLive && visible);
           const content = !near ? (
             <div className="h-full w-full bg-paper" />
@@ -361,10 +387,10 @@ export function Feed({
               upload={i === 0 ? upload ?? null : null}
               // A sheet over the reel holds it where it is: going inactive reset it, so closing More, Share or the
               // unlock pop-up started the reel again from the top.
-              active={playing && !onPlayGate}
-              held={(isActive && sheet) || (!locked && (i !== index || i !== live))}
+              active={playing && gateLetsPlay(gate)}
+              held={(isActive && sheet) || (!locked && (i !== index || i !== live)) || gate?.phase === "paused"}
               visible={visible}
-              onPlayGate={onPlayGate}
+              gate={gate}
               trialEligible={Boolean(viewer?.usage?.trialEligible)}
               onScreen={isActive}
               total={total(it.spool)}
@@ -418,7 +444,7 @@ export function Feed({
 
       {/* Top tabs: This doc | All spools */}
       {/* Above the signed-out play gate, which covered Home and the tabs: every tap there opened sign-up. */}
-      <div className={`pointer-events-none absolute inset-x-0 top-0 ${onPlayGate ? "z-[45]" : "z-30"} flex items-center justify-center pt-3`} style={{ textShadow: "0 1px 0 rgba(0,0,0,.55)" }}>
+      <div className={`pointer-events-none absolute inset-x-0 top-0 ${gate ? "z-[45]" : "z-30"} flex items-center justify-center pt-3`} style={{ textShadow: "0 1px 0 rgba(0,0,0,.55)" }}>
         {/* A short screen (a phone on its side) makes the frame narrow: smaller tabs, so Home doesn't sit on "This doc". */}
         <div className="pointer-events-auto flex items-center gap-5 text-[15px] font-semibold [@media(max-height:560px)]:gap-3 [@media(max-height:560px)]:text-[13px]">
           {docHref ? (
@@ -532,16 +558,19 @@ export function Feed({
   );
 }
 
-/** The paused first frame of a signed-out preview: a play button over the reel; trying to play it opens sign-up. */
+/** The first frame of a signed-out preview: a play button over the reel; pressing it plays the 5-second preview. */
 function PlayGate({ onPlay }: { onPlay: () => void }) {
   return (
     <button
       type="button"
       onClick={(e) => {
         e.stopPropagation();
+        // Inside the tap: phones only allow the voice and music to start from a tap.
+        unlockVoice();
+        unlockReelAudio();
         onPlay();
       }}
-      aria-label="Play your reel (sign up free)"
+      aria-label="Play your reel"
       // One pill low in the frame, between the picture and the captions: a big round button in the middle sat right on
       // the hook's picture (the stopwatch, the heart), the one thing the first frame has to show.
       className="absolute inset-0 z-40 cursor-pointer bg-black/10"
@@ -553,6 +582,30 @@ function PlayGate({ onPlay }: { onPlay: () => void }) {
           <PlayIcon size={20} />
         </span>
         Your reel is ready. Tap to play
+      </span>
+    </button>
+  );
+}
+
+/** The signed-out reel after its preview: held on its frame, every tap on it goes to the sign-up (never plays on). */
+function KeepWatching({ onTap }: { onTap: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onTap();
+      }}
+      aria-label="Sign up free to keep watching"
+      className="absolute inset-0 z-40 cursor-pointer bg-black/25"
+      data-no-press
+      data-testid="keep-watching"
+    >
+      <span className="absolute left-1/2 top-[59%] flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-thread py-1.5 pl-1.5 pr-4 text-[15px] font-semibold text-[#08110e] shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#08110e] pl-0.5 text-thread">
+          <PlayIcon size={20} />
+        </span>
+        Sign up free to keep watching
       </span>
     </button>
   );

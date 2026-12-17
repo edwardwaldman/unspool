@@ -9,7 +9,7 @@ import { stripMarkup } from "@/lib/markup";
 import type { ReelDTO, SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { estimateDuration } from "@/lib/timing";
 import { fileLabel, reelAccent, reelTint } from "../reel/accent";
-import { ReelSlot, SpoolMoreSheet, type FeedItem } from "../reel/feed";
+import { gateLetsPlay, ReelSlot, SpoolMoreSheet, type FeedItem, type PlayGateState } from "../reel/feed";
 import { stageIndex, stageLine } from "../reel/loading-reel";
 import { UnlockSheet } from "../reel/drip-gate";
 import { ShareSheet } from "../reel/share-sheet";
@@ -584,7 +584,7 @@ export function Workbench({
   upload,
   onRetry,
   onDeleted,
-  onPlayGate,
+  gate,
 }: {
   items: FeedItem[];
   viewer: ViewerDTO | null;
@@ -593,8 +593,8 @@ export function Workbench({
   upload?: UploadState | null;
   onRetry?: (spool: SpoolDTO | null) => void;
   onDeleted?: (spool: SpoolDTO) => void;
-  /** Signed-out preview: the reel waits on its first frame behind a play button that asks them to sign up. */
-  onPlayGate?: () => void;
+  /** Signed-out preview: the play pill, 5 seconds of the reel, then the sign-up sheet (as in the phone feed). */
+  gate?: PlayGateState;
 }) {
   const [index, setIndex] = useState(initialIndex);
   const [paywall, setPaywall] = useState(false);
@@ -769,9 +769,9 @@ export function Workbench({
                 <ReelSlot
                   item={it}
                   upload={i === 0 ? upload ?? null : null}
-                  active={i === cur && !onPlayGate}
-                  held={i === cur && (paywall || moreOpen || shareOpen)}
-                  onPlayGate={onPlayGate}
+                  active={i === cur && gateLetsPlay(gate)}
+                  held={i === cur && (paywall || moreOpen || shareOpen || gate?.phase === "paused")}
+                  gate={gate}
                   trialEligible={Boolean(viewer?.usage?.trialEligible)}
                   onScreen={i === cur}
                   total={reels.length || MAX_REELS}

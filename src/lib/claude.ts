@@ -1122,6 +1122,23 @@ const LEAN_FIELDS_NOTE = `Leave out "index", "title" and "summary": they're fill
  * reel_one_lean_fields: the caption under the reel (and the summary sheet) from the lesson itself: the body beats'
  * spoken lines (the hook is already the headline above it), plain text, whole sentences, up to ~200 characters.
  */
+/**
+ * The language a document's script alone gives away: Japanese (kana), Korean (Hangul) or Thai, when most of its letters
+ * are in that script. Null otherwise (Latin, Cyrillic, Arabic and Chinese characters are shared by several languages,
+ * or the writer already gets them right).
+ */
+export function languageFromScript(text: string): string | null {
+  const sample = text.slice(0, 4000);
+  const letters = sample.match(/\p{L}/gu)?.length ?? 0;
+  if (letters < 20) return null;
+  const share = (re: RegExp) => (sample.match(re)?.length ?? 0) / letters;
+  // Japanese mixes kana with Chinese characters: a fifth of its letters in kana is already unmistakable.
+  if (share(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) > 0.2) return "Japanese";
+  if (share(/\p{Script=Hangul}/gu) > 0.5) return "Korean";
+  if (share(/\p{Script=Thai}/gu) > 0.5) return "Thai";
+  return null;
+}
+
 export function summaryFromBeats(beats: { say: string }[]): string {
   const said = (beats.length > 1 ? beats.slice(1) : beats).map((b) => stripMarkup(b.say).replace(/\s+/g, " ").trim()).filter(Boolean);
   let out = "";
@@ -1297,8 +1314,11 @@ export async function writeReelScript(input: {
   const partial = Boolean(input.partial && plan.reels[index]);
   const next = plan.reels[index];
   let language = plan.language?.trim();
+  // A script that names its language (kana, Hangul, Thai) is said outright: the writer named Japanese notes "English"
+  // every time (Dec 17 reliability run), though the guide's language rule is the same as for Chinese, which it got right.
+  const scriptLanguage = oneShot ? languageFromScript(input.text) : null;
   const inLanguage = oneShot
-    ? 'Write this whole reel (voiceover, on-screen words, quiz) in the language you named in "language".'
+    ? `Write this whole reel (voiceover, on-screen words, quiz) in the language you named in "language".${scriptLanguage ? ` This document is written in ${scriptLanguage}: "language" is "${scriptLanguage}" (unless it asks for another language).` : ""}`
     : language
       ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
       : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
@@ -1805,6 +1825,15 @@ const KNOWN_NOTES_SYSTEM = ((): string | null => {
     "- Only well-established facts you are certain of, as a textbook states them. Never state a number, date, name or rule you are not sure of: leave it out. If you don't know this topic well, or it is recent, niche or local, or about a particular website, app, product, company or person, or it depends on current facts, output exactly: NEED_SEARCH",
   );
 })();
+/**
+ * Pipeline flag known_notes_lenient: the same prompt, but everyday science, how-things-work, life skills and general advice
+ * count as known (seen asking for a search on those, which cost 5-7 s before reel 1). Still a search for anything recent,
+ * priced, ranked, local, niche or about a named product, company, person, course unit or website.
+ */
+const KNOWN_NOTES_LENIENT_SYSTEM = KNOWN_NOTES_SYSTEM?.replace(
+  "If you don't know this topic well, or it is recent, niche or local, or about a particular website, app, product, company or person, or it depends on current facts, output exactly: NEED_SEARCH",
+  "Everyday science, how things work, history, life skills and general advice are topics you know: write them. Only if it is recent, niche or local, or about a particular website, app, product, company, person or course unit, or it depends on current facts (prices, rates, rankings, \"best\" lists, news, versions), or it asks what is current, latest or true now, or you don't know it well, output exactly: NEED_SEARCH",
+) ?? null;
 if (!KNOWN_NOTES_SYSTEM) console.warn("[claude] the known-notes prompt no longer fits: quick_notes_from_knowledge is off until it's updated");
 
 /**
@@ -1828,8 +1857,9 @@ export function keepWholeParagraphs(text: string): string | null {
   return cut.split(/\s+/).filter(Boolean).length >= 120 ? cut : null;
 }
 
-export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void; maxTokens?: number } = {}): Promise<{ notes: string | null; why: string }> {
-  if (!KNOWN_NOTES_SYSTEM) return { notes: null, why: "no_prompt" };
+export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void; maxTokens?: number; lenient?: boolean } = {}): Promise<{ notes: string | null; why: string }> {
+  const system = opts.lenient && KNOWN_NOTES_LENIENT_SYSTEM !== KNOWN_NOTES_SYSTEM ? KNOWN_NOTES_LENIENT_SYSTEM : KNOWN_NOTES_SYSTEM;
+  if (!system) return { notes: null, why: "no_prompt" };
   const model = opts.model ?? SCRIPT_MODEL;
   const started = Date.now();
   const usage = noUsage();
@@ -1844,7 +1874,7 @@ export async function knownTopicNotes(request: string, opts: { model?: string; s
         output_config: { effort: "low" },
         // A Haiku-class model writes without thinking (the notes are short and plain); others keep their default.
         ...(/haiku/i.test(model) && !thinkingRefusedFor(`${model}:known`) ? { thinking: { type: "disabled" as const } } : {}),
-        system: KNOWN_NOTES_SYSTEM,
+        system,
         messages: [{ role: "user", content: `<request>${request.replace(/[<>]/g, "")}</request>` }],
       },
       { ...(opts.signal ? { signal: opts.signal } : {}), maxRetries: 0 },

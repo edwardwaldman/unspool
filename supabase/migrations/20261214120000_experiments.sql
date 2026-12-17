@@ -46,3 +46,5 @@ insert into public.experiments (key, name, note) values
   ('loading_5s', 'Loading card at 5 seconds', 'control: steps tick for 8 s; test: at 5 s reel N''s real title and hook, else "almost there"'),
   ('paywall_headline', 'Paywall headline', 'control: "N reels locked in this document"; test: "Don''t stop now: N more reels in this document"')
 on conflict (key) do nothing;
+-- Dec 15 2026: a forced arm (or the whole test) can end on its own; past forced_until everyone gets the site as before.
+alter table public.experiments add column if not exists forced_until timestamptz;

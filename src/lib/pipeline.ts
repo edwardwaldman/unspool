@@ -466,7 +466,10 @@ function quickFirstReel(source: QuickSource, doc: { id: string; user_id: string 
       // Pipeline flag known_notes_cap: a lower output cap on the known notes (true: 480 tokens; a number: 250-1200).
       const capV = flags.known_notes_cap;
       const cap = capV === true ? 480 : typeof capV === "number" && capV >= 250 && capV <= 1200 ? Math.round(capV) : 0;
-      const k = await knownTopicNotes(ask, { ...(known === true ? {} : { model: known }), ...(cap ? { maxTokens: cap } : {}), signal: stop.signal, report: callTiming(doc.id, "call_research_known", cap ? { note: `cap=${cap}` } : {}) }).catch(() => null);
+      // Pipeline flag known_notes_lenient: everyday science, how-things-work and general advice count as known.
+      const lenient = flags.known_notes_lenient === true;
+      const knownNote = [cap ? `cap=${cap}` : "", lenient ? "len=1" : ""].filter(Boolean).join(" ");
+      const k = await knownTopicNotes(ask, { ...(known === true ? {} : { model: known }), ...(cap ? { maxTokens: cap } : {}), ...(lenient ? { lenient } : {}), signal: stop.signal, report: callTiming(doc.id, "call_research_known", knownNote ? { note: knownNote } : {}) }).catch(() => null);
       if (stop.signal.aborted) return null;
       if (k?.notes && k.notes.split(/\s+/).length >= 120) {
         notes = k.notes;

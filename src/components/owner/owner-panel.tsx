@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { TerminalView } from "./terminal-view";
 import { ExperimentsTile } from "./experiments-dashboard";
+import { PurchasesCard } from "./purchases";
 import { pct as speedPct, sec, useSpeed, type SpeedRange } from "./speed-data";
 import type { PaywallHit } from "@/lib/visits";
 import { useRouter } from "next/navigation";
@@ -414,6 +415,36 @@ const Badge = ({ children, tone }: { children: React.ReactNode; tone: string }) 
  * The owner panel: deployment checklist, what visitors did, accounts by address, where people stopped
  * before signing up, accounts (grant plans, delete), and recent documents with their real errors.
  */
+/**
+ * The owner's own local time (and Eastern, which the day charts and the ad schedule count days in), ticking each second.
+ * Every time on this page is already shown in the browser's local zone; this says what that zone and "now" are.
+ */
+function LocalClock() {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(Date.now());
+    const t = window.setTimeout(tick, 0);
+    const i = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(t);
+      window.clearInterval(i);
+    };
+  }, []);
+  if (now === null) return null;
+  const d = new Date(now);
+  const zone = new Intl.DateTimeFormat(undefined, { timeZoneName: "short" }).formatToParts(d).find((x) => x.type === "timeZoneName")?.value ?? "";
+  const local = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
+  const day = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  const et = d.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+  const sameAsEt = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) === et;
+  return (
+    <p className="-mt-2 text-[13.5px] text-muted" data-testid="owner-clock" aria-live="off">
+      <span className="font-semibold tabular-nums text-ink">{local}</span> {zone}, {day}
+      {!sameAsEt && <span> · {et} ET</span>}
+    </p>
+  );
+}
+
 export function OwnerPanel() {
   const [data, setData] = useState<Data | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -482,11 +513,14 @@ export function OwnerPanel() {
           </button>
         </div>
       </div>
+      <LocalClock />
 
       {data.paywall && <PaywallHits data={data.paywall} />}
       {data.funnel && <PaywallFunnel data={data.funnel} />}
 
       <PremiumCard data={data} />
+
+      <PurchasesCard />
 
       <ExperimentsTile />
 

@@ -98,7 +98,8 @@ async function checkout(req: Request) {
       return_url: `${origin}${returnPath}`,
       flow_data: {
         type: "subscription_update_confirm",
-        subscription_update_confirm: { subscription: sub.id, items: [{ id: item.id, price: await planPrice(), quantity: 1 }] },
+        // The standard price (no A/B cents): the switch configuration lists one price per interval per product.
+        subscription_update_confirm: { subscription: sub.id, items: [{ id: item.id, price: await priceIdFor(tier, billing), quantity: 1 }] },
         after_completion: { type: "redirect", redirect: { return_url: `${origin}${returnPath}` } },
       },
     });

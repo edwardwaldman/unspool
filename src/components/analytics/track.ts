@@ -47,6 +47,17 @@ export type TrackName =
   | "demo_gate"
   | "watch_demo"
   | "reel_viewed"
+  /** A reel actually playing (past its first second, not the signed-out 5-second preview): detail is the reel number. */
+  | "reel_played"
+  /** Signed-out preview: tapped "Your reel is ready. Tap to play" (detail: reel number). */
+  | "play_tapped"
+  /** Signed-out preview: the 5 seconds ran out and the reel paused for the sign-up sheet. */
+  | "preview_paused"
+  /** Signed-out preview: tapped "Sign up free to keep watching" on the paused reel. */
+  | "preview_signup_tapped"
+  | "loading_back_asked"
+  | "loading_back_stay"
+  | "loading_back_leave"
   | "loading_shown"
   | "loading_left"
   | "loading_done"

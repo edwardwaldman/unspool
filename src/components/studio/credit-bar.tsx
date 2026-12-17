@@ -64,7 +64,7 @@ export function CreditBar({ size = "md", recharge = true }: { size?: "md" | "lg"
           <button type="button" onClick={() => setUsageOpen(true)} className="block w-full text-left" aria-live="polite" aria-label="See your credit usage" data-testid="credit-usage-open">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-[15px] font-semibold text-ink">Free reels today</span>
-              <span className="font-mono text-[15px] tabular-nums text-ink" data-testid="credit-count">
+              <span className="text-[15px] font-semibold tabular-nums text-ink" data-testid="credit-count">
                 {usage.freeUsedToday} of {usage.freePerDay} used
               </span>
             </div>
@@ -130,7 +130,7 @@ function UsageRow({ label, value, note, used, of }: { label: string; value: stri
     <div className="py-3">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-[14px] font-semibold text-ink">{label}</span>
-        <span className="font-mono text-[14px] tabular-nums text-ink">{value}</span>
+        <span className="text-[14px] font-semibold tabular-nums text-ink">{value}</span>
       </div>
       {pct != null && (
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>

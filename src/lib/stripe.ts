@@ -7,7 +7,6 @@ import { adminClient } from "./supabase/admin";
 import { thankForInvoice, thankForTopup } from "./thank-you";
 import { trialNotices } from "./trial-notice";
 import { withStoredView, type Profile } from "./viewer";
-import { PLUS_TEST_CENTS } from "./experiments-shared";
 
 let stripe: Stripe | null = null;
 
@@ -489,9 +488,11 @@ let planSwitch: Promise<string> | null = null;
 export function planSwitchConfiguration(origin: string): Promise<string> {
   planSwitch ??= (async () => {
     const stripe = getStripe();
-    // Every paid plan, weekly and yearly (missing prices are created, as checkout would).
-    // Plus's A/B test price too, so someone in that arm can switch onto it.
-    const ids = [...(await Promise.all(PAID_TIERS.flatMap((t) => (["week", "year"] as const).map((b) => priceIdFor(t, b))))), await priceIdFor("plus", "week", PLUS_TEST_CENTS)];
+    // Every paid plan, weekly and yearly (missing prices are created, as checkout would). Not Plus's A/B test price:
+    // Stripe allows one price per billing interval per product here, and listing it beside Plus's own weekly price
+    // made every plan switch fail ("its price must have unique billing intervals", Dec 16 2026). Someone already on the
+    // test price can still switch away from it; switching onto Plus weekly lands on the standard price.
+    const ids = await Promise.all(PAID_TIERS.flatMap((t) => (["week", "year"] as const).map((b) => priceIdFor(t, b))));
     const byProduct = new Map<string, string[]>();
     for (const id of ids) {
       const price = await stripe.prices.retrieve(id);

@@ -1,6 +1,7 @@
 import type Stripe from "stripe";
 import { error } from "@/lib/http";
 import { logCheckoutEvent } from "@/lib/checkout-events";
+import { sendCheckoutNudge } from "@/lib/checkout-nudge";
 import { fulfillCheckout, getStripe, invoicePaid, revokePayment, syncSubscription } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +23,10 @@ export async function POST(req: Request) {
   await logCheckoutEvent(event);
 
   switch (event.type) {
+    // A trial checkout left unfinished: one "No charge was made" email (lib/checkout-nudge.ts decides who gets it).
+    case "checkout.session.expired":
+      await sendCheckoutNudge(event.data.object);
+      break;
     case "checkout.session.completed":
     case "checkout.session.async_payment_succeeded":
       await fulfillCheckout(event.data.object);

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MAX_REELS } from "@/lib/config";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import type { SpoolDTO, ViewerDTO } from "@/lib/spool-types";
-import { Feed, type FeedItem } from "../reel/feed";
+import { Feed, PREVIEW_SECONDS, type FeedItem, type PlayGateState } from "../reel/feed";
+import { track } from "../analytics/track";
 import { openAuth } from "../auth/auth-store";
 import { toast } from "../ui/toast";
 import { useLayout } from "../ui/use-media";
@@ -33,7 +34,7 @@ type ViewProps = {
   onIndexChange?: (i: number) => void;
   onRetry?: () => void;
   onDeleted?: () => void;
-  onPlayGate?: () => void;
+  gate?: PlayGateState;
 };
 
 /** Phones and tablets get the vertical reel feed; desktops (>= 1024px) get the workbench around the same player. */
@@ -106,6 +107,7 @@ export function SpoolFeed({ id }: { id: string }) {
   }, [sessionId, id, initialReel, reload, router]);
 
   const items = useMemo(() => itemsFor(spool), [spool]);
+  const gate = usePlayPreview(id, viewer, reload);
 
   if (error?.status === 404) {
     return (
@@ -129,13 +131,12 @@ export function SpoolFeed({ id }: { id: string }) {
     );
   }
 
-  const preview = viewer !== null && !viewer.signedIn;
   return (
     <SpoolView
       items={items}
       viewer={viewer}
       docHref={`/s/${id}`}
-      onPlayGate={preview ? () => askToSignUp(id) : undefined}
+      gate={gate}
       initialIndex={initialReel}
       upload={upload}
       onIndexChange={(i) => {
@@ -155,11 +156,69 @@ export function SpoolFeed({ id }: { id: string }) {
   );
 }
 
-/** A signed-out visitor pressed play on their preview reel: sign up, attach the document to the account, play on. */
-function askToSignUp(id: string) {
-  openAuth("signup", {
-    // back to this exact reel (?reel=N), not just the document
-    next: `/s/${id}${window.location.search}`,
-    onDone: () => void fetch("/api/auth/claim", { method: "POST" }).finally(() => window.location.reload()),
-  });
+/** What the sign-up sheet says over the paused preview. True: a free account (Google, Apple or email; no card). */
+export const PREVIEW_REASON = "Make a free account to keep watching. No card needed, and your reel carries on from here.";
+const usedKey = (id: string) => `unspool:preview-used:${id}`;
+function previewUsed(id: string) {
+  try {
+    return localStorage.getItem(usedKey(id)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The signed-out preview (owner's call, Dec 15 2026; it replaced a play button that went straight to sign-up and never
+ * played anything): the play pill plays reel 1 for PREVIEW_SECONDS, then it pauses on that frame and the sign-up sheet
+ * opens with the reason. Closed, the reel stays paused under "Sign up free to keep watching". Signed up in place
+ * (email code or password), the document is attached and the same reel carries on from that frame with no reload and
+ * no second tap; a Google or Apple sign-in comes back to the same reel at the beat it reached. The preview is spent per
+ * document in this browser, so reloading never plays more of it signed out.
+ */
+function usePlayPreview(id: string, viewer: ViewerDTO | null, reload: () => void): PlayGateState | undefined {
+  const [phase, setPhase] = useState<PlayGateState["phase"]>(() => (typeof window !== "undefined" && previewUsed(id) ? "locked" : "poster"));
+  const signedOut = viewer !== null && !viewer.signedIn;
+  // Signed in after the preview (in place): wait for the refreshed viewer; if it never comes, reload as before.
+  const waiting = useRef(0);
+  useEffect(() => {
+    if (viewer?.signedIn) {
+      window.clearTimeout(waiting.current);
+      try {
+        localStorage.removeItem(usedKey(id));
+      } catch {}
+    }
+  }, [viewer?.signedIn, id]);
+  useEffect(() => () => window.clearTimeout(waiting.current), []);
+  const askToSignUp = useCallback(() => {
+    openAuth("signup", {
+      // back to this exact reel (?reel=N), not just the document
+      next: `/s/${id}${window.location.search}`,
+      reason: PREVIEW_REASON,
+      onDone: () => {
+        void fetch("/api/auth/claim", { method: "POST" })
+          .catch(() => undefined)
+          .finally(() => {
+            reload();
+            waiting.current = window.setTimeout(() => window.location.reload(), 6000);
+          });
+      },
+    });
+  }, [id, reload]);
+  const play = useCallback(() => {
+    track("play_tapped", 1);
+    setPhase("preview");
+  }, []);
+  const reached = useCallback(() => {
+    track("preview_paused", PREVIEW_SECONDS);
+    try {
+      localStorage.setItem(usedKey(id), "1");
+    } catch {}
+    setPhase("paused");
+    askToSignUp();
+  }, [id, askToSignUp]);
+  const signUp = useCallback(() => {
+    track("preview_signup_tapped");
+    askToSignUp();
+  }, [askToSignUp]);
+  return useMemo(() => (signedOut ? { phase, play, reached, signUp } : undefined), [signedOut, phase, play, reached, signUp]);
 }

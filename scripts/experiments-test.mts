@@ -297,7 +297,27 @@ const fresh = () => {
   const body = (await (await widgetGET()).json()) as { tests: Record<string, unknown>[] };
   const keys = new Set(body.tests.flatMap((t) => Object.keys(t)));
   check(body.tests.length === 5 && [...keys].every((k) => ["name", "on", "daysRunning", "verdict", "reason"].includes(k)), `widget fields are only name/on/daysRunning/verdict/reason (${[...keys].join(",")})`);
-  check(body.tests.every((t) => !/\d|\$/.test(`${t.verdict} ${t.reason}`)), "widget verdicts and reasons carry no numbers or money");
+  check(body.tests.every((t) => !/\$|%|\d+\s*\/\s*\d+/.test(`${t.verdict} ${t.reason}`)), "widget verdicts and reasons carry no money, rates or counts");
+}
+
+// 3d. A forced arm with an end date (the one-week $5.99): everyone gets it until then, then the site as before
+{
+  fresh();
+  const row = db.experiments.find((e) => e.key === "price_week")!;
+  row.forced_variant = "test";
+  row.forced_until = new Date(Date.now() + 864e5).toISOString();
+  clearExperimentCache();
+  jar().set(VISITOR_COOKIE, visitorIn("price_week", "control"));
+  const during = await resolveExperiments({ userId: null, profile: null }, { record: ["price_week"] });
+  check(during.variants.price_week === "test" && db.experiment_assignments.length === 0, "until the end date everyone gets the forced arm ($5.99), and nobody is logged as a test exposure");
+  const [res] = await experimentResults([row as never], "start");
+  check(/Everyone sees test until/.test(res.verdict.label), `verdict while forced: "${res.verdict.label}"`);
+  row.forced_until = new Date(Date.now() - 1000).toISOString();
+  clearExperimentCache();
+  const after = await resolveExperiments({ userId: null, profile: null });
+  check(after.variants.price_week === "control", "after the end date everyone is back on the control ($3.99) without anyone touching it");
+  const [done] = await experimentResults([row as never], "start");
+  check(done.verdict.label === "Ended" && !done.enabled && done.forced === null, "and the results page says Ended");
 }
 
 // 4. The checkout charges the arm read on the server

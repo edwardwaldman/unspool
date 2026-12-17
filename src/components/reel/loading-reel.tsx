@@ -11,6 +11,7 @@ import { NotifyWhenReady } from "../push/notify-ui";
 import { useExperiments } from "../analytics/experiments";
 import { LOADING_SWITCH_MS, type ExperimentKey } from "@/lib/experiments-shared";
 import { stripMarkup } from "@/lib/markup";
+import { BackGuardSheet, useBackGuard } from "./back-guard";
 
 /** The loading_5s A/B test: logged as seen when a real upload's loading card shows. */
 const LOADING_TESTS: ExperimentKey[] = ["loading_5s"];
@@ -90,13 +91,16 @@ export const LOADING_MIN_MS = 8000;
 /** When each feed slot first showed its loading card, and the slots whose hold is over (module-wide: survives re-renders). */
 const firstShown = new Map<string, number>();
 const holdDone = new Set<string>();
+/** Slots whose card was up while their reel was really being made (not just while the feed fetched it). */
+const sawWork = new Set<string>();
 
 /**
  * Keeps a slot's loading card up until LOADING_MIN_MS after it first showed, even once its reel is ready. A reel that
  * was ready before the card was ever on screen (a slot rendered off screen, the next reel written in the background)
- * is never held.
+ * is never held. Nor is one the card only covered while the feed was still fetching rows (`working` never true): a
+ * visitor coming back to a finished reel (from checkout, a reload) gets it at once instead of an 8 s replay of steps.
  */
-export function useLoadingHold(key: string, loading: boolean, onScreen: boolean): { held: boolean } {
+export function useLoadingHold(key: string, loading: boolean, onScreen: boolean, working = true): { held: boolean } {
   const [, bump] = useState(0);
   useEffect(() => {
     if (loading) {
@@ -105,6 +109,7 @@ export function useLoadingHold(key: string, loading: boolean, onScreen: boolean)
         firstShown.set(key, Date.now());
         holdDone.delete(key);
       }
+      if (working) sawWork.add(key);
       return;
     }
     const at = firstShown.get(key);
@@ -113,10 +118,11 @@ export function useLoadingHold(key: string, loading: boolean, onScreen: boolean)
       holdDone.add(key);
       bump((n) => n + 1);
     };
-    const t = window.setTimeout(end, Math.max(0, at + LOADING_MIN_MS - Date.now()));
+    // Only ever saw the fetch, never a reel being made: release at once.
+    const t = window.setTimeout(end, sawWork.has(key) ? Math.max(0, at + LOADING_MIN_MS - Date.now()) : 0);
     return () => window.clearTimeout(t);
-  }, [key, loading, onScreen]);
-  return { held: !loading && firstShown.has(key) && !holdDone.has(key) };
+  }, [key, loading, onScreen, working]);
+  return { held: !loading && firstShown.has(key) && !holdDone.has(key) && sawWork.has(key) };
 }
 
 /** The reel shown in the feed while generation runs: real pipeline stage + the status of each planned reel. */
@@ -181,10 +187,13 @@ export function LoadingReel({
   const mine = reels.find((r) => r.index === reelIndex);
   const teaserTitle = mine?.title ? stripMarkup(mine.title).trim() : "";
   const teaserHook = mine?.hook ? stripMarkup(mine.hook).trim() : "";
+  // First back press while reel 1 of a real upload is still being made asks before leaving (see useBackGuard).
+  const guard = useBackGuard(realUpload && !isError && !finishing && reelIndex === 1 && ready === 0);
 
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-paper text-ink" style={{ paddingBottom: bottomInset }}>
       <ParticleField active pulse={stage} />
+      <BackGuardSheet open={guard.asking} onStay={guard.stay} onLeave={guard.leave} />
 
       {/* Owner's call (Dec 13 2026): the loading isn't the whole screen. A card, like the Full Access one, over the
           reel's dimmed background: what it's writing, the short checklist, how many are ready, and the ways out. */}

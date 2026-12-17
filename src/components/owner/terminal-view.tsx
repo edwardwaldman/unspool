@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Account, Arrival, Data, DeviceCounts, Doc, VideoRow, Visit } from "./owner-panel";
 import { pct, sec, useSpeed } from "./speed-data";
 import { ExperimentsLine } from "./experiments-dashboard";
+import { PurchasesLines } from "./purchases";
 
 // The owner panel as one screen on a desktop: every section packed into a terminal-style grid, no page scroll, a live
 // clock, and a refresh every minute. Opened from the panel's "Terminal" button; Esc or "exit" goes back.
@@ -428,10 +429,15 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           ))}
         </Box>
 
-        {/* A/B tests: the results live on their own page (/owner/experiments?view=terminal) */}
-        <Box title="Experiments">
-          <ExperimentsLine />
+        {/* Credit purchases (top-ups), newest first */}
+        <Box title="Top-ups">
+          <PurchasesLines tick={refreshedAt} />
         </Box>
+
+        {/* A/B tests and the signed-out preview: everything lives on its own page (/owner/experiments?view=terminal) */}
+        <div className="border border-[#1d3b25] bg-[#060b08] px-2 py-1 text-[11.5px]">
+          <ExperimentsLine />
+        </div>
       </div>
     </div>
   );

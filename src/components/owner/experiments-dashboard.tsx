@@ -6,6 +6,7 @@ import type { ArmStats, DayPoint, ExperimentResult, ResultRange } from "@/lib/ex
 import { NEXT_EXPERIMENTS } from "@/lib/experiments-shared";
 import { MIN_EXPOSED_UI, MIN_TRIALS_UI } from "./experiments-limits";
 import { money, rate, summary, useExperimentResults, type Experiments } from "./experiments-data";
+import type { PreviewCompare, PreviewSide } from "@/lib/preview-results";
 
 // /owner/experiments: every A/B test on its own section (status, start, split, the funnel per arm, a daily chart, the
 // significance note), the owner's switches (each asks first), and the queue of next tests. Two looks: the panel's
@@ -211,6 +212,92 @@ function Section({ r, d, change }: { r: ExperimentResult; d: Experiments; change
   );
 }
 
+/** The signed-out preview's funnel, each step with its count and its share of the step before. */
+const PREVIEW_STEPS: [string, (s: PreviewSide) => number, (s: PreviewSide) => number][] = [
+  ["Uploaded (signed out)", (s) => s.uploaded, (s) => s.uploaded],
+  ["Reached the play pill", (s) => s.reachedPill, (s) => s.uploaded],
+  ["Tapped play", (s) => s.tappedPlay, (s) => s.reachedPill],
+  ["Saw the sign-up sheet", (s) => s.sawSignup, (s) => s.tappedPlay],
+  ["Signed up", (s) => s.signedUp, (s) => s.sawSignup],
+  ["Watched reel 1", (s) => s.watchedReelOne, (s) => s.signedUp],
+  ["Saw the paywall", (s) => s.sawPaywall, (s) => s.watchedReelOne],
+  ["Started a trial", (s) => s.startedTrial, (s) => s.sawPaywall],
+];
+const day = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const secs = (n: number | null) => (n === null ? "–" : n < 90 ? `${Math.round(n)} s` : `${(n / 60).toFixed(1)} min`);
+const previewExtras = (s: PreviewSide): [string, string][] => [
+  ["Signed up / uploaded", rate(s.signedUp, s.uploaded)],
+  ["Left at the sign-up sheet", `${s.leftAtSignup} · ${rate(s.leftAtSignup, s.sawSignup)}`],
+  ["Median pill → sign-up", secs(s.medianSignupSec)],
+];
+/** One line for the tile and the terminal. */
+export const previewLine = (p: PreviewCompare | null | undefined) =>
+  !p ? "" : !p.launchedAt || !p.before || !p.after ? "signed-out preview: launch not recorded" : `signed-out preview: sign-ups ${rate(p.before.signedUp, p.before.uploaded)} → ${rate(p.after.signedUp, p.after.uploaded)}${p.tooEarly ? " (too early)" : ""}`;
+
+/** The signed-out preview (shipped to everyone Dec 15 2026): the same length of time before and after its launch. */
+function SignedOutPreview({ p }: { p: PreviewCompare | null }) {
+  return (
+    <section className="rounded-[20px] border border-line bg-surface p-4 sm:p-5" data-testid="signed-out-preview">
+      <h2 className="text-[17px] font-semibold text-ink">Signed-out preview: before vs after</h2>
+      <div className="mt-0.5 text-[12px] text-muted">
+        The play pill now plays reel 1 for 5 seconds, then asks for a free account. Shipped to every signed-out visitor (no split), so this compares the same length of time on each side of the launch, up to 7 days. Signed-out uploaders only; you, your test accounts and bots are left out.
+      </div>
+      {!p ? (
+        <p className="mt-3 text-[13px] text-muted">Couldn&apos;t read it.</p>
+      ) : !p.before || !p.after ? (
+        <p className="mt-3 text-[13px] text-muted">{p.note}</p>
+      ) : (
+        <>
+          <div className={`mt-3 rounded-[14px] border px-3.5 py-2.5 ${p.tooEarly ? "border-line bg-paper" : "border-thread/60 bg-thread/10"} text-ink`} data-testid="preview-verdict">
+            <div className="text-[15px] font-semibold">{p.tooEarly ? "Too early to call" : "Before vs after"}</div>
+            <div className="mt-0.5 text-[12.5px] leading-snug text-muted">{p.note}</div>
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[320px] text-[12.5px]">
+              <thead>
+                <tr className="text-left text-muted">
+                  <th className="py-1 pr-2 font-normal">Launched {day(p.launchedAt!)} · {p.days} days each side</th>
+                  {([["Before", p.before], ["After", p.after]] as const).map(([label, s]) => (
+                    <th key={label} className="py-1 pr-2 align-top font-semibold text-ink">
+                      {label}
+                      <div className="font-normal text-muted">
+                        {day(s.from)} – {day(s.to)}
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PREVIEW_STEPS.map(([label, x, of], i) => (
+                  <tr key={label} className={`border-t border-line ${label === "Signed up" ? "font-semibold text-thread" : ""}`}>
+                    <td className="py-1 pr-2 text-muted">{label}</td>
+                    {[p.before!, p.after!].map((s, j) => (
+                      <td key={j} className="py-1 pr-2 tabular-nums">
+                        {x(s)}
+                        {i > 0 && ` · ${rate(x(s), of(s))}`}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+                {previewExtras(p.before).map(([label, v], i) => (
+                  <tr key={label} className="border-t border-line">
+                    <td className="py-1 pr-2 text-muted">{label}</td>
+                    <td className="py-1 pr-2 tabular-nums">{v}</td>
+                    <td className="py-1 pr-2 tabular-nums">{previewExtras(p.after!)[i][1]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-[11.5px] leading-snug text-muted">
+            Each rate is of the step above. Before the launch, tapping the pill opened the sign-up sheet at once, so there the sheet stands for the tap. Watched reel 1: reel 1 on screen after the account existed.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
 function Queue() {
   return (
     <section className="rounded-[20px] border border-line bg-surface p-4 sm:p-5" data-testid="experiment-queue">
@@ -266,6 +353,7 @@ export function ExperimentsDashboard() {
       </div>
       {err && <p className="text-[13px] text-coral">{err}</p>}
       {!d && !err && <p className="text-[13px] text-muted">Loading…</p>}
+      {d && <SignedOutPreview p={d.signedOut} />}
       {d && [...d.results].sort((a, b) => Number(b.enabled) - Number(a.enabled)).map((r) => <Section key={r.key} r={r} d={d} change={change} />)}
       <Queue />
     </div>
@@ -298,6 +386,7 @@ export function ExperimentsTerminal() {
       {err && <div className="mt-2 text-[#ff7a6a]">{err}</div>}
       {!d && !err && <div className="mt-2 text-[#3d8a52]">loading</div>}
       <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        {d && <SignedOutTerminal p={d.signedOut} />}
         {d?.results.map((r) => (
           <section key={r.key} className="border border-[#1d3b25] bg-[#060b08]">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d3b25] bg-[#0b1710] px-2 py-0.5 text-[10.5px] uppercase tracking-[0.12em] text-[#5fd27a]">
@@ -352,15 +441,60 @@ export function ExperimentsTerminal() {
   );
 }
 
+/** The signed-out preview's before vs after, in the terminal look. */
+function SignedOutTerminal({ p }: { p: PreviewCompare | null }) {
+  const sides = p?.before && p.after ? [p.before, p.after] : null;
+  return (
+    <section className="border border-[#1d3b25] bg-[#060b08] lg:col-span-2" data-testid="signed-out-preview-terminal">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d3b25] bg-[#0b1710] px-2 py-0.5 text-[10.5px] uppercase tracking-[0.12em] text-[#5fd27a]">
+        <span>[ signed-out preview · before vs after ]</span>
+        <span className="normal-case tracking-normal text-[#3d8a52]">{p?.launchedAt ? `launched ${day(p.launchedAt)} · ${p.days}d each side` : "not launched"}</span>
+      </div>
+      <div className="overflow-x-auto px-2 py-1.5 leading-[1.5]">
+        {!sides ? (
+          <div className="text-[#6fae80]">{p?.note ?? "couldn't read it"}</div>
+        ) : (
+          <>
+            <div className="flex gap-1 whitespace-nowrap text-[#3d8a52]">
+              <span className="w-[170px] shrink-0" />
+              <span className="w-[130px]">before</span>
+              <span className="w-[130px]">after</span>
+            </div>
+            {PREVIEW_STEPS.map(([label, x, of], i) => (
+              <div key={label} className="flex gap-1 whitespace-nowrap">
+                <span className="w-[170px] shrink-0 truncate text-[#6fae80]">{label}</span>
+                {sides.map((s, j) => (
+                  <span key={j} className={`w-[130px] ${label === "Signed up" ? "text-[#e9ff70]" : ""}`}>
+                    {x(s)}
+                    {i > 0 && ` · ${rate(x(s), of(s))}`}
+                  </span>
+                ))}
+              </div>
+            ))}
+            {previewExtras(sides[0]).map(([label, v], i) => (
+              <div key={label} className="flex gap-1 whitespace-nowrap">
+                <span className="w-[170px] shrink-0 truncate text-[#6fae80]">{label}</span>
+                <span className="w-[130px]">{v}</span>
+                <span className="w-[130px]">{previewExtras(sides[1])[i][1]}</span>
+              </div>
+            ))}
+            <div className={`mt-1 whitespace-normal ${p!.tooEarly ? "text-[#6fae80]" : "text-[#e9ff70]"}`}>▶ {p!.note}</div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /** The owner panel's compact tile. */
 export function ExperimentsTile() {
   const { d } = useExperimentResults();
   const s = summary(d);
   return (
     <Link href="/owner/experiments" className="flex items-center justify-between gap-3 rounded-[20px] border border-line bg-surface px-5 py-4 hover:border-thread" data-testid="experiments-tile">
-      <span className="text-[15px] font-semibold text-ink">A/B tests</span>
-      <span className="text-[13.5px] text-muted">
-        {d ? `${s.running} running · ${s.called} with a result${s.winners.length ? ` · ${s.winners.length} winner` : ""}` : "…"} <span className="text-thread">↗</span>
+      <span className="text-[15px] font-semibold text-ink">Tests &amp; experiments</span>
+      <span className="truncate text-[13.5px] text-muted">
+        {d ? `${s.running} running${d.signedOut?.launchedAt ? ` · ${previewLine(d.signedOut)}` : ""}` : "…"} <span className="text-thread">↗</span>
       </span>
     </Link>
   );
@@ -373,7 +507,7 @@ export function ExperimentsLine() {
   return (
     <div className="flex justify-between gap-2 whitespace-nowrap">
       <span className="text-[#6fae80]">
-        {d ? `${s.running} running · ${s.called} called` : "loading"}
+        {d ? `${s.running} running · ${s.called} called${d.signedOut?.launchedAt ? ` · ${previewLine(d.signedOut)}` : ""}` : "loading"}
         {s.winners.length ? <span className="text-[#e9ff70]"> · winner {s.winners.join(", ")}</span> : null}
       </span>
       <a href="/owner/experiments?view=terminal" className="text-[#7ad7ff] hover:underline">
