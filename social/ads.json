@@ -9308,6 +9308,49 @@
     ]
    },
    "transcript_final": "Pause it right when the paper ball hits the bin, or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "id": "dm-send",
+   "file": "brand/social/unspool-ad-dm-send.mp4",
+   "family": "dm-send",
+   "title": "Pause When The DM Sends! Can You Actually Stop at 0 ms?",
+   "duration_s": 9.6,
+   "size": "720x1280",
+   "caption_short_form": "pause it right when the DM sends 📩 DM me your closest time, I answer every DM ⚡ I got −33 ms 😩 what's yours? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "pause it right when the DM sends 📩 DM me your closest time, I answer every DM ⚡ I got −33 ms 😩 what's yours? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a 0 ms timing challenge (\"Pause When The DM Sends! Can you Actually Stop at 0 ms?\") with a DM call to action instead of comments (owner 2026-12-17: \"Make a reel that's like I am going to answer every dm that is sent to me instantly ... we can make dm message only ... copy that styling\"), built on paper-tear (the best timing reel so far, 3D, same panel and band): 8 rounds (SEND 1/8 … 8/8) where Ivy sends her bio notes to her friend in a chat on her phone, a blue sticker \"📩 DM me your time / I answer every DM ⚡\", a bottom panel with the verdict, a signed ms readout and an Early → 0 ms → Late bar, and the product band on every frame; on exactly one frame (204 of 288, 6.8 s, on \"Unspool\") it reads 0 ms ✓ PERFECT and a phone shows the notes (how a DM travels: radio waves are light, 300,000 km/s) as an Unspool reel + quiz; a seamless 9.6 s loop (brand/ads/dm-send)",
+   "format_source_note": "a common 0 ms pause challenge, in the same pipeline and layout as splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), trimmed and sped up within the rules by build-vo.py (see README); no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/dm-send",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"Pause it right when the DM sends, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 135,
+   "elevenlabs_characters_why": "one take of the 135-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, a tap, swoosh and pop as each message sends, a chime for the 0 ms round; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and 3D drawn in code: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the DM sends, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes."
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
