@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-17T05:39:47.021Z",
+ "updated_at": "2026-12-17T06:17:02.034Z",
  "date_et": "2026-12-17",
  "note": "Posts that went live (Ayrshare status posted), by platform. today and date_et use New York time. Refreshed every time the autoposter syncs (at least every 2 hours).",
  "totals": {
   "today": 1,
-  "scheduled_today": 32,
+  "scheduled_today": 33,
   "last_7_days": 218,
   "all_time": 297
  },
@@ -12,7 +12,7 @@
   "tiktok": {
    "name": "TikTok",
    "today": 0,
-   "scheduled_today": 3,
+   "scheduled_today": 4,
    "last_7_days": 27,
    "all_time": 43,
    "last_post_at": "2026-12-17T00:00:00Z",
