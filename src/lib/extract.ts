@@ -62,6 +62,20 @@ function countWords(text: string) {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
+/** Chinese, Japanese and Korean characters, and Thai: scripts written without spaces between words. */
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/gu;
+
+/**
+ * Roughly how many words a text holds, for the "enough to read" bar: words between spaces, plus one word per two
+ * characters of a script written without spaces (a Japanese page has almost no spaces, so it counted as a handful of
+ * "words" and was refused as unreadable, Dec 17 reliability run).
+ */
+export function readableWords(text: string) {
+  const unspaced = text.match(UNSPACED)?.length ?? 0;
+  const spaced = text.replace(UNSPACED, " ").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  return spaced + Math.floor(unspaced / 2);
+}
+
 function clean(text: string) {
   return text
     .replace(/\r\n?/g, "\n")
@@ -338,7 +352,7 @@ export async function extractDocument(
   const capped = capWords(clean(text), limits.maxWords ?? MAX_WORDS);
   // A photo is often one handout, diagram or a few lines of notes: a lower bar than a whole file.
   const isImage = Boolean(IMAGE_TYPES[ext]);
-  if (capped.words < (isImage ? 15 : 40)) {
+  if (readableWords(capped.text) < (isImage ? 15 : 40)) {
     throw new ExtractionError(
       isImage
         ? "We couldn't read enough in this photo. Try a closer, well-lit shot of the page, with the text in focus."
