@@ -1122,6 +1122,23 @@ const LEAN_FIELDS_NOTE = `Leave out "index", "title" and "summary": they're fill
  * reel_one_lean_fields: the caption under the reel (and the summary sheet) from the lesson itself: the body beats'
  * spoken lines (the hook is already the headline above it), plain text, whole sentences, up to ~200 characters.
  */
+/**
+ * The language a document's script alone gives away: Japanese (kana), Korean (Hangul) or Thai, when most of its letters
+ * are in that script. Null otherwise (Latin, Cyrillic, Arabic and Chinese characters are shared by several languages,
+ * or the writer already gets them right).
+ */
+export function languageFromScript(text: string): string | null {
+  const sample = text.slice(0, 4000);
+  const letters = sample.match(/\p{L}/gu)?.length ?? 0;
+  if (letters < 20) return null;
+  const share = (re: RegExp) => (sample.match(re)?.length ?? 0) / letters;
+  // Japanese mixes kana with Chinese characters: a fifth of its letters in kana is already unmistakable.
+  if (share(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) > 0.2) return "Japanese";
+  if (share(/\p{Script=Hangul}/gu) > 0.5) return "Korean";
+  if (share(/\p{Script=Thai}/gu) > 0.5) return "Thai";
+  return null;
+}
+
 export function summaryFromBeats(beats: { say: string }[]): string {
   const said = (beats.length > 1 ? beats.slice(1) : beats).map((b) => stripMarkup(b.say).replace(/\s+/g, " ").trim()).filter(Boolean);
   let out = "";
@@ -1302,8 +1319,11 @@ export async function writeReelScript(input: {
   const partial = Boolean(input.partial && plan.reels[index]);
   const next = plan.reels[index];
   let language = plan.language?.trim();
+  // A script that names its language (kana, Hangul, Thai) is said outright: the writer named Japanese notes "English"
+  // every time (Dec 17 reliability run), though the guide's language rule is the same as for Chinese, which it got right.
+  const scriptLanguage = oneShot ? languageFromScript(input.text) : null;
   const inLanguage = oneShot
-    ? 'Write this whole reel (voiceover, on-screen words, quiz) in the language you named in "language".'
+    ? `Write this whole reel (voiceover, on-screen words, quiz) in the language you named in "language".${scriptLanguage ? ` This document is written in ${scriptLanguage}: "language" is "${scriptLanguage}" (unless it asks for another language).` : ""}`
     : language
       ? `Write this whole reel (voiceover, on-screen words, quiz) in ${language}, the document's language.`
       : "Write this whole reel (voiceover, on-screen words, quiz) in the same language as the plan's titles and hooks below.";
