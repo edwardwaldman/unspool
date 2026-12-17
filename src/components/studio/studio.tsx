@@ -28,6 +28,7 @@ import { PICK_EVENT, WelcomeTour } from "./welcome-tour";
 import { ReelStylePanel, StyleUpsell } from "./reel-style-panel";
 import { DailyRefresh, type DailyRefreshQ } from "./daily-refresh";
 import { NotifyCard } from "../push/notify-ui";
+import { InviteCard } from "../referral/invite-card";
 
 export type StudioDoc = {
   id: string;
@@ -520,6 +521,9 @@ function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioPro
           <div className="pb-5 empty:hidden">
             <NotifyCard />
           </div>
+          <div className="pb-5 empty:hidden">
+            <InviteCard />
+          </div>
         </section>
         <section className="min-w-0">
           {done.length > 0 ? (
@@ -629,6 +633,10 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
       {/* Turn on notifications (hidden once on, blocked or dismissed) */}
       <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 empty:hidden ipad:max-w-[680px]">
         <NotifyCard />
+      </div>
+      {/* Invite a friend (only while referrals are on) */}
+      <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 empty:hidden ipad:max-w-[680px]">
+        <InviteCard />
       </div>
 
       {/* Done and watched: behind a pull-down bar, the grid of spools (with Edit to delete) */}

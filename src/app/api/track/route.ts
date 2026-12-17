@@ -15,6 +15,8 @@ const NAMES = new Set([
   "open", "page", "upload_started", "upload_done", "upload_queued", "signup_shown", "signup_closed", "signup_done", "login_shown", "login", "auth_social",
   "checkout_clicked", "checkout_cancelled", "checkout_reason", "checkout_retry", "paywall_shown", "paywall_closed", "demo_gate", "watch_demo", "reel_viewed", "reel_played", "play_tapped", "preview_paused", "preview_signup_tapped", "loading_shown", "loading_left", "loading_done", "loading_back_asked", "loading_back_stay", "loading_back_leave", "game_start", "game_over", "share_opened", "share_copied", "share_native", "share_app", "share_prompt_shown", "share_prompt_tapped", "keep_scrolling_shown", "keep_scrolling_signup", "keep_scrolling_skip", "starter_topic", "push_enabled", "push_denied", "push_disabled", "push_card_dismissed", "push_popup_shown", "scroll_demo", "demo_click", "cue_tap", "game_daily_done", "game_open", "follow_tiktok", "refresh_shown", "refresh_answered", "refresh_rewatch", "style_upsell_shown", "style_upsell_tapped", "plans_opened", "plan_picked", "unlock_bar_shown", "unlock_bar_tapped", "exp", "idle", "close",
 ]);
+// Invite links (src/lib/referral.ts): opened, and a reward first shown. Its own line, so lists added to above merge.
+for (const name of ["referral_link_opened", "referral_rewarded"]) NAMES.add(name);
 const MAX_BODY = 16_384;
 const MAX_BATCH = 50;
 /** Events kept per visit; the rest are dropped (in SQL, so parallel beacons can't overshoot). */
