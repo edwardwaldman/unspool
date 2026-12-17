@@ -12,13 +12,16 @@ export type FakePrice = {
   active: boolean;
   metadata: Record<string, string>;
 };
-type Listed = { customer: string; mode?: string; status?: string; id: string };
+type Listed = { customer: string; mode?: string; status?: string; id: string; payment_intent?: string; metadata?: Record<string, string>; client_reference_id?: string };
 
 export const stripeState = {
   prices: [] as FakePrice[],
   products: new Map<string, { id: string; tax_code: string | null }>(),
   sessions: [] as Listed[],
   subscriptions: [] as Listed[],
+  /** Full subscription objects by id, for retrieve and cancel. */
+  subs: new Map<string, Record<string, unknown>>(),
+  invoices: new Map<string, Record<string, unknown>>(),
   created: { prices: [] as FakePrice[], sessions: [] as Record<string, unknown>[], customers: [] as Record<string, unknown>[] },
   calls: [] as string[],
   reset() {
@@ -26,6 +29,8 @@ export const stripeState = {
     this.products = new Map();
     this.sessions = [];
     this.subscriptions = [];
+    this.subs = new Map();
+    this.invoices = new Map();
     this.created = { prices: [], sessions: [], customers: [] };
     this.calls = [];
   },
@@ -91,9 +96,9 @@ export class FakeStripe {
   };
   checkout = {
     sessions: {
-      list: async ({ customer, status }: { customer?: string; status?: string }) => {
+      list: async ({ customer, status, payment_intent }: { customer?: string; status?: string; payment_intent?: string }) => {
         s.calls.push("checkout.sessions.list");
-        return { data: s.sessions.filter((x) => (!customer || x.customer === customer) && (!status || x.status === status)) };
+        return { data: s.sessions.filter((x) => (!customer || x.customer === customer) && (!status || x.status === status) && (!payment_intent || x.payment_intent === payment_intent)) };
       },
       create: async (session: Record<string, unknown>) => {
         s.calls.push("checkout.sessions.create");
@@ -111,9 +116,27 @@ export class FakeStripe {
       s.calls.push("subscriptions.list");
       return { data: s.subscriptions.filter((x) => !customer || x.customer === customer) };
     },
-    retrieve: async () => {
+    retrieve: async (id: string) => {
       s.calls.push("subscriptions.retrieve");
-      throw missing("subscription");
+      const sub = s.subs.get(id);
+      if (!sub) throw missing("subscription");
+      return sub;
+    },
+    cancel: async (id: string) => {
+      s.calls.push("subscriptions.cancel");
+      const sub = s.subs.get(id);
+      if (!sub) throw missing("subscription");
+      sub.status = "canceled";
+      sub.canceled_at = Math.floor(Date.now() / 1000);
+      return sub;
+    },
+  };
+  invoices = {
+    retrieve: async (id: string) => {
+      s.calls.push("invoices.retrieve");
+      const inv = s.invoices.get(id);
+      if (!inv) throw missing("invoice");
+      return inv;
     },
   };
 }
