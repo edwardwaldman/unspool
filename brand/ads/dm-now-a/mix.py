@@ -33,10 +33,10 @@ def ding(): return np.concatenate([tone(note(88), 0.07, 30, (1, .3)), tone(note(
 def pop(d=0.12): t = np.arange(int(SR * d)) / SR; return np.sin(2 * np.pi * (300 + 900 * t / d) * t) * np.exp(-t * 35)
 for e in PL["events"]:
     add(sfx, e["t"] - 0.12, lp(rng.standard_normal(int(SR * 0.12)), 8) * np.linspace(0, 1, int(SR * 0.12)) ** 2, 0.18)   # the envelope flying in
-    add(sfx, e["t"], ding(), 0.16)
+    add(sfx, e["t"], ding(), 0.06)   # owner: "Voice louder than the ding"
     if e["photo"]: add(sfx, e["t"] + 0.02, hp(noise(0.05, 80), 2), 0.25)                                                  # camera click
     n = int(SR * 0.14); add(sfx, e["reply"], hp(rng.standard_normal(n), 3) * np.sin(np.linspace(0, np.pi, n)), 0.08)      # whoosh out
-    add(sfx, e["reply"] + 0.05, pop(), 0.22)
+    add(sfx, e["reply"] + 0.05, pop(), 0.1)
 u = next(w for w in TL["words"] if w["text"].startswith("Unspool"))
 for j, m in enumerate([81, 85, 88, 93]): add(sfx, u["end"] + j * 0.04, tone(note(m), 0.9, 4.5, (1, .25)), 0.075)
 U0, U1 = u["start"] - 0.08, u["end"]
@@ -44,7 +44,7 @@ gate = np.clip(np.minimum(T - U0, U1 - T) / 0.03, 0, 1); sfx *= 1 - gate; bed *=
 vw, vsr = sf.read(f"{D}/vo.wav"); vw = vw if vw.ndim == 1 else vw.mean(1); assert vsr == SR
 v = np.zeros(N); v[:min(N, len(vw))] = vw[:N]
 env = lp(np.abs(v), 2205); duck = 1 - 0.5 * np.clip(env / (env.max() * 0.3), 0, 1)
-m = np.tanh(bed * 1.3) / np.tanh(1.3) * duck * 0.55 + sfx * (0.6 + 0.4 * duck) + v
+m = np.tanh(bed * 1.3) / np.tanh(1.3) * duck * 0.5 + sfx * (0.25 + 1.5 * (duck - 0.5)) + v * 1.15   # sound effects drop well under the voice
 m /= np.abs(m).max() / 0.9
 sf.write(f"{D}/pre.wav", m.astype(np.float32), SR)
 def lufs(path):

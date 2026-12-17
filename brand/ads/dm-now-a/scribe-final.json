@@ -1,32 +1,18 @@
 {
  "language_code": "eng",
- "language_probability": 0.9718828201293945,
- "text": "[continuous beep sound] If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me. Or just take a picture of your notes, and Unspool turns them into reels and quizzes.",
+ "language_probability": 0.9771515130996704,
+ "text": "If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me. Or just take a picture of your notes, and Unspool turns them into reels and quizzes.",
  "words": [
-  {
-   "text": "[continuous beep sound]",
-   "start": 0.02,
-   "end": 0.48,
-   "type": "audio_event",
-   "logprob": -0.63
-  },
-  {
-   "text": " ",
-   "start": 0.48,
-   "end": 0.54,
-   "type": "spacing",
-   "logprob": 0.0
-  },
   {
    "text": "If",
    "start": 0.54,
-   "end": 0.6,
+   "end": 0.62,
    "type": "word",
-   "logprob": 0.0
+   "logprob": -0.02
   },
   {
    "text": " ",
-   "start": 0.6,
+   "start": 0.62,
    "end": 0.66,
    "type": "spacing",
    "logprob": 0.0
@@ -34,13 +20,13 @@
   {
    "text": "you",
    "start": 0.66,
-   "end": 0.74,
+   "end": 0.76,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 0.74,
+   "start": 0.76,
    "end": 0.84,
    "type": "spacing",
    "logprob": 0.0
@@ -48,13 +34,13 @@
   {
    "text": "DM",
    "start": 0.84,
-   "end": 1.1,
+   "end": 1.08,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 1.1,
+   "start": 1.08,
    "end": 1.14,
    "type": "spacing",
    "logprob": 0.0
@@ -83,13 +69,13 @@
   {
    "text": " ",
    "start": 1.56,
-   "end": 1.64,
+   "end": 1.62,
    "type": "spacing",
    "logprob": 0.0
   },
   {
    "text": "now,",
-   "start": 1.64,
+   "start": 1.62,
    "end": 1.78,
    "type": "word",
    "logprob": 0.0
@@ -117,7 +103,7 @@
   },
   {
    "text": "will",
-   "start": 2.24,
+   "start": 2.22,
    "end": 2.32,
    "type": "word",
    "logprob": 0.0
@@ -132,23 +118,23 @@
   {
    "text": "respond",
    "start": 2.36,
-   "end": 2.78,
+   "end": 2.8,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 2.78,
+   "start": 2.8,
    "end": 3.12,
    "type": "spacing",
-   "logprob": -0.03
+   "logprob": -0.04
   },
   {
    "text": "instantly.",
    "start": 3.12,
    "end": 3.62,
    "type": "word",
-   "logprob": -0.09
+   "logprob": -0.07
   },
   {
    "text": " ",
@@ -188,13 +174,13 @@
   {
    "text": "DM,",
    "start": 4.64,
-   "end": 4.92,
+   "end": 4.9,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 4.92,
+   "start": 4.9,
    "end": 5.26,
    "type": "spacing",
    "logprob": 0.0
@@ -202,13 +188,13 @@
   {
    "text": "day",
    "start": 5.26,
-   "end": 5.44,
+   "end": 5.46,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 5.44,
+   "start": 5.46,
    "end": 5.6,
    "type": "spacing",
    "logprob": 0.0
@@ -216,13 +202,13 @@
   {
    "text": "or",
    "start": 5.6,
-   "end": 5.7,
+   "end": 5.72,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 5.7,
+   "start": 5.72,
    "end": 5.76,
    "type": "spacing",
    "logprob": 0.0
@@ -230,13 +216,13 @@
   {
    "text": "night.",
    "start": 5.76,
-   "end": 5.98,
+   "end": 6.02,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 5.98,
+   "start": 6.02,
    "end": 6.22,
    "type": "spacing",
    "logprob": 0.0
@@ -244,13 +230,13 @@
   {
    "text": "Go",
    "start": 6.22,
-   "end": 6.3,
+   "end": 6.32,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 6.3,
+   "start": 6.32,
    "end": 6.34,
    "type": "spacing",
    "logprob": 0.0
@@ -258,13 +244,13 @@
   {
    "text": "ahead,",
    "start": 6.34,
-   "end": 6.56,
+   "end": 6.58,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 6.56,
+   "start": 6.58,
    "end": 6.88,
    "type": "spacing",
    "logprob": 0.0
@@ -342,13 +328,13 @@
   {
    "text": "a",
    "start": 8.18,
-   "end": 8.2,
+   "end": 8.22,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 8.2,
+   "start": 8.22,
    "end": 8.26,
    "type": "spacing",
    "logprob": 0.0
@@ -356,13 +342,13 @@
   {
    "text": "picture",
    "start": 8.26,
-   "end": 8.46,
+   "end": 8.48,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 8.46,
+   "start": 8.48,
    "end": 8.5,
    "type": "spacing",
    "logprob": 0.0
@@ -398,13 +384,13 @@
   {
    "text": "notes,",
    "start": 8.72,
-   "end": 8.96,
+   "end": 8.98,
    "type": "word",
-   "logprob": -0.06
+   "logprob": -0.07
   },
   {
    "text": " ",
-   "start": 8.96,
+   "start": 8.98,
    "end": 9.16,
    "type": "spacing",
    "logprob": 0.0
@@ -412,23 +398,23 @@
   {
    "text": "and",
    "start": 9.16,
-   "end": 9.26,
+   "end": 9.24,
    "type": "word",
    "logprob": 0.0
   },
   {
    "text": " ",
-   "start": 9.26,
+   "start": 9.24,
    "end": 9.3,
    "type": "spacing",
-   "logprob": 0.0
+   "logprob": -0.01
   },
   {
    "text": "Unspool",
    "start": 9.3,
    "end": 9.68,
    "type": "word",
-   "logprob": 0.0
+   "logprob": -0.01
   },
   {
    "text": " ",
@@ -481,7 +467,7 @@
   },
   {
    "text": "reels",
-   "start": 10.4,
+   "start": 10.38,
    "end": 10.68,
    "type": "word",
    "logprob": 0.0
@@ -515,7 +501,7 @@
    "logprob": 0.0
   }
  ],
- "transcription_id": "Lghk2U3zdEuw8GfnbImJ",
+ "transcription_id": "oqzLllWh1PyVjAXQ1w11",
  "audio_duration_secs": 12.0,
  "says_snap_line": true
 }
