@@ -185,7 +185,8 @@
        "coffee-spill",
        "laptop-slam",
        "textbook-drop",
-       "ruler-twang"
+       "ruler-twang",
+       "dm-now-b"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -260,7 +261,8 @@
       "coffee-spill",
       "laptop-slam",
       "textbook-drop",
-      "ruler-twang"
+      "ruler-twang",
+      "dm-now-b"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -2586,6 +2588,16 @@
     "why": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)",
     "done": {
      "instagram": "WCyb1cywfXIGTQKpMWdN"
+    }
+   },
+   {
+    "ad": "dm-now-b",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"",
+    "done": {
+     "instagram": "IZwm7w0h2u1WluuS6mfL"
     }
    }
   ],
@@ -54973,9 +54985,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "MS4B2oViBC0jI9MOnL1a",
-   "created_at": "2026-12-16T22:46:10.434Z"
+   "created_at": "2026-12-16T22:46:10.434Z",
+   "deleted_at": "2026-12-17T15:45:01.329Z",
+   "deleted_why": "owner 2026-12-17: \"post it [dm-now-b, Australian voice] first thing at 3 pm est\": dm-now-b takes balloon-pop's 15:00 slot; balloon-pop stays unposted for another day"
   },
   {
    "plan_date": "2026-12-17",
@@ -56397,6 +56411,45 @@
    "status": "scheduled",
    "created_at": "2026-12-17T11:41:55Z",
    "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-17T20:00:00Z",
+   "video": "dm-now-b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/914550872d63a872389ed57841265002cd0f198d/brand/social/unspool-ad-dm-now-b.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. turn your notes into reels at unspool.cc (link in bio) #pixelart #relatable #studytok #dm",
+   "title": null,
+   "tags": [
+    "pixelart",
+    "relatable",
+    "studytok",
+    "dm"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "IZwm7w0h2u1WluuS6mfL",
+   "created_at": "2026-12-17T15:45:37.428Z"
   }
  ],
  "comments": {
@@ -57222,18 +57275,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T21:38:35.668Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T00:07:35.586Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T00:07:36.887Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-15T01:38:26.980Z",
    "command": "sync"
   },
@@ -58020,6 +58061,18 @@
   {
    "at": "2026-12-17T15:38:49.260Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-17T15:45:00.839Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-17T15:45:33.400Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-17T15:45:43.224Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
@@ -58984,13 +59037,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-07T18:12:57.997Z",
-   "kind": "replan",
-   "platform": "instagram",
-   "decision": "instagram 19:30: hypergamy--hook-fifteen-seconds-2 [trend-explainer] swapped for slime-asmr [direct-pitch]",
-   "why": "trend-explainer is weak on instagram (0.37x the account average over its 2 posts in the last 36 h; weak is under 0.7x)"
-  },
   {
    "at": "2026-12-07T18:12:58.197Z",
    "kind": "replan",
@@ -62083,6 +62129,12 @@
    "kind": "post",
    "decision": "added 1 post(s) found on Ayrshare but missing from the log: facebook 2026-12-17 12:30 toast-pop",
    "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
+  },
+  {
+   "at": "2026-12-17T15:45:01.329Z",
+   "kind": "post",
+   "decision": "cancelled instagram balloon-pop at 2026-12-17T20:00:00Z",
+   "why": "owner 2026-12-17: \"post it [dm-now-b, Australian voice] first thing at 3 pm est\": dm-now-b takes balloon-pop's 15:00 slot; balloon-pop stays unposted for another day"
   }
  ],
  "breakouts": [
