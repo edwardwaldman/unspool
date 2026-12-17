@@ -73,7 +73,8 @@ const account = (over: Partial<AccountFacts> = {}): AccountFacts => ({
 test("addresses never written to", () => {
   assert.equal(rules.isAppleRelay("abc123@privaterelay.appleid.com"), true);
   assert.equal(rules.isAppleRelay(" X@PrivateRelay.AppleID.com "), true);
-  assert.equal(rules.isAppleRelay("someone@icloud.com"), false);
+  assert.equal(rules.isAppleRelay("abc123@private.icloud.com"), true, "Apple's newer relay domain");
+  assert.equal(rules.isAppleRelay("someone@icloud.com"), false, "a person's own iCloud inbox");
   assert.equal(rules.isAppleRelay("privaterelay.appleid.com@example.test"), false);
   assert.equal(rules.addressSkip(account({ email: "abc@privaterelay.appleid.com" })), "apple_relay");
   assert.equal(rules.addressSkip(account({ email: null })), "no_address");

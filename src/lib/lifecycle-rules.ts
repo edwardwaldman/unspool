@@ -84,10 +84,12 @@ export type SkipReason = "no_address" | "apple_relay" | "unconfirmed" | "banned"
 
 /**
  * Apple's Hide My Email relay only forwards mail from sending domains registered in the owner's Apple Developer account
- * (Sign in with Apple, email sources); anything else bounces, and bounces hurt unspool.cc's sending reputation for
- * everyone. Until the owner registers the domain with Apple, these addresses are skipped.
+ * (Sign in with Apple for Email Communication, email sources); anything else bounces, and bounces hurt unspool.cc's
+ * sending reputation for everyone. Until the owner registers the domain with Apple, these addresses are skipped. Relay
+ * addresses end in @privaterelay.appleid.com or, newer ones, @private.icloud.com. Plain @icloud.com addresses are
+ * people's own inboxes and are not skipped.
  */
-export const isAppleRelay = (email: string) => /@privaterelay\.appleid\.com$/i.test(email.trim());
+export const isAppleRelay = (email: string) => /@(privaterelay\.appleid\.com|private\.icloud\.com)$/i.test(email.trim());
 
 /** Why this account gets no lifecycle email at all, or null when its address may be written to. */
 export function addressSkip(a: AccountFacts): SkipReason | null {
@@ -210,7 +212,8 @@ export function planLifecycle(accounts: AccountFacts[], now: Date, max = Infinit
     if (typeof p === "string") skipped[p] = (skipped[p] ?? 0) + 1;
     else planned.push(p);
   }
-  const seen = (p: PlannedEmail) => Date.parse(accounts.find((a) => a.userId === p.userId)?.lastSeenAt ?? "") || 0;
+  const lastSeen = new Map(accounts.map((a) => [a.userId, Date.parse(a.lastSeenAt ?? "") || 0]));
+  const seen = (p: PlannedEmail) => lastSeen.get(p.userId) ?? 0;
   planned.sort((x, y) => (x.kind === y.kind ? (x.kind === "pick_up" ? seen(y) - seen(x) : y.doc.createdAt.localeCompare(x.doc.createdAt)) : x.kind === "reels_waiting" ? -1 : 1));
   return { planned: planned.slice(0, max), skipped, overCap: Math.max(0, planned.length - max) };
 }
