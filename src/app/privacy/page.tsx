@@ -4,13 +4,15 @@ import { LegalH3, LegalHeader, LegalSection, LegalSummary, LegalTable, LegalToc,
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { LIMITS } from "@/lib/config";
 import { STRIKE_DAYS, STRIKE_LIMIT } from "@/lib/moderation";
+import { onSite } from "@/components/analytics/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = onSite({
   title: "Privacy Policy",
   alternates: { canonical: "/privacy" },
   description:
     "What Unspool collects, feature by feature, why, which providers process it and where, what share links and Teams reveal, every cookie and storage key we use, how long we keep each kind of data, how AI and automated checks work, and how to exercise your privacy rights, including Do Not Sell or Share.",
-};
+  openGraph: { url: "/privacy", title: "Unspool Privacy Policy", description: "What Unspool collects, why, who processes it, how long it is kept, and your privacy rights.", siteName: "Unspool", type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool — One document into reels" }] },
+});
 
 const EFFECTIVE = "December 4, 2026";
 /** One address for everything: privacy questions, requests, complaints and security reports. */

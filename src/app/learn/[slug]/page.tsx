@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/learn/json-ld";
 import { TopicQuiz } from "@/components/learn/topic-quiz";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { relatedTopics, topicBySlug, TOPICS } from "@/lib/topics";
+import { onSite } from "@/components/analytics/site";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://unspool.cc";
 
@@ -17,12 +18,12 @@ export async function generateMetadata({ params }: PageProps<"/learn/[slug]">): 
   const t = topicBySlug((await params).slug);
   if (!t) return {};
   const title = `${t.title} explained simply (with a quiz)`;
-  return {
+  return onSite({
     title,
     description: t.blurb,
     alternates: { canonical: `/learn/${t.slug}` },
     openGraph: { url: `/learn/${t.slug}`, title: `${t.title}, explained simply`, description: t.blurb, siteName: "Unspool", type: "article", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${t.title}, explained` }] },
-  };
+  });
 }
 
 export default async function TopicPage({ params }: PageProps<"/learn/[slug]">) {

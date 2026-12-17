@@ -7,11 +7,12 @@ import { TeamsFlow } from "@/components/go/teams-flow";
 import { DemoRequestForm } from "@/components/go/demo-request";
 import { Toaster } from "@/components/ui/toast";
 import { ResumeStashedUpload } from "@/components/upload/use-uploader";
+import { onSite } from "@/components/analytics/site";
 
 // The landing page for the corporate-training ads (link it as /teams?utm_source=tiktok-teams).
 // Same one-job hero as /go, worded for training managers, plus a few sections below it for the people who open it on a
 // laptop and want to know what they'd be buying. Indexed for training-video searches (title, FAQ, structured data).
-export const metadata: Metadata = {
+export const metadata: Metadata = onSite({
   title: { absolute: "Turn training documents into short training videos | Unspool Teams" },
   description:
     "Unspool Teams turns employee handbooks, SOPs, policies and compliance docs into short training videos with a voiceover, captions and a quiz at the end of each one. Request a demo.",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool Teams" }],
   },
   twitter: { card: "summary_large_image", title: "Unspool Teams", description: "Training documents into short videos with a voiceover, captions and a quiz." },
-};
+});
 
 // Shown on the page and mirrored in the FAQPage structured data (Google only credits questions visible on the page).
 const FAQ: [string, string][] = [
