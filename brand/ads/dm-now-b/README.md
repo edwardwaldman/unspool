@@ -9,3 +9,4 @@ Owner 2026-12-17: "Make dm to respond longer and more prominent and ab test that
 - **Sound:** mix.py (original, made in code): ding on each DM, whoosh-pop on each reply (turned well down under the voice: owner "Voice louder than the ding"), a chime after "Unspool" (A) / after "Try me" (B).
 
 Build: gen-take.py (done once) → build-vo.py → dump-plan.mjs → mix.py → render-fresh.mjs (2D, no --gl) → encode.sh → scribe.py <mp4> scribe-final.json.
+- **Look (B, owner 2026-12-17 "Use much brighter eye catching colors and make the text a bit smaller"):** cyan wall, yellow floor, sunny window, hot-pink frame, blue jeans; captions 60px.

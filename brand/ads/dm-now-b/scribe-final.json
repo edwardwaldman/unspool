@@ -127,14 +127,14 @@
    "start": 3.1,
    "end": 3.44,
    "type": "spacing",
-   "logprob": -0.13
+   "logprob": -0.17
   },
   {
    "text": "instantly.",
    "start": 3.44,
    "end": 3.94,
    "type": "word",
-   "logprob": -0.13
+   "logprob": -0.17
   },
   {
    "text": " ",
@@ -277,7 +277,7 @@
    "logprob": 0.0
   }
  ],
- "transcription_id": "9UUBrdkpwLzZtjUON6B8",
+ "transcription_id": "tL1vSZqfQnkHD9RyhMzn",
  "audio_duration_secs": 8.4,
  "says_snap_line": false
 }
