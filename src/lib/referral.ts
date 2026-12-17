@@ -32,25 +32,30 @@ import { clientIpHash, withStoredView, type Profile } from "./viewer";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SETTINGS_TTL = 30_000;
-let settingsCache: { at: number; value: ReferralSettings } | null = null;
+/** A failed read (say, before the migration adds the column) is kept for 5 minutes, not asked again twice a minute. */
+const FAILED_TTL = 5 * 60_000;
+let settingsCache: { at: number; ttl: number; value: ReferralSettings } | null = null;
 let settingsWarned = false;
 
 /** The switch and its numbers, read at most every 30 s per server instance. A failed read means off. Never throws. */
 export async function referralSettings(): Promise<ReferralSettings> {
-  if (settingsCache && Date.now() - settingsCache.at < SETTINGS_TTL) return settingsCache.value;
+  if (settingsCache && Date.now() - settingsCache.at < settingsCache.ttl) return settingsCache.value;
   let value = REFERRAL_DEFAULTS;
+  let failed = false;
   try {
     const { data, error } = await adminClient().from("app_settings").select("referrals").eq("id", true).maybeSingle();
     // Before the migration adds the column the read fails: off, said once per instance.
     if (error) {
+      failed = true;
       if (!settingsWarned) console.warn("[referral] settings unavailable, referrals stay off:", error.message);
       settingsWarned = true;
     } else value = parseReferralSettings((data as { referrals?: unknown } | null)?.referrals);
   } catch (err) {
+    failed = true;
     if (!settingsWarned) console.warn("[referral] settings unavailable, referrals stay off:", (err as Error)?.message);
     settingsWarned = true;
   }
-  settingsCache = { at: Date.now(), value };
+  settingsCache = { at: Date.now(), ttl: failed ? FAILED_TTL : SETTINGS_TTL, value };
   return value;
 }
 

@@ -14,7 +14,7 @@ import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 
 // ---- next/headers: a cookie jar and request headers per test ----
-type G = { __jar: Map<string, string>; __hdr: Map<string, string> };
+type G = { __jar: Map<string, string>; __hdr: Map<string, string>; __noColumn?: boolean };
 const g = globalThis as unknown as G;
 g.__jar = new Map();
 g.__hdr = new Map();
@@ -131,6 +131,8 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     return reply(RPC[fn](body));
   }
   const table = url.pathname.replace("/rest/v1/", "") as (typeof TABLES)[number];
+  // Production before the migration: the column isn't there.
+  if (table === "app_settings" && g.__noColumn) return reply({ code: "42703", message: "column app_settings.referrals does not exist" }, 400);
   const rows = db[table];
   if (!rows) return reply({ message: `no table ${table}` }, 404);
   const prefer = new Headers(init?.headers).get("Prefer") ?? "";
@@ -330,6 +332,24 @@ test("off by default: no cookie, no record, no reward, and the card says off", a
   assert.equal(db.referrals.length, 0);
   assert.equal(await ref.rewardReferralForDocument(docWithReadyReel(friend)), "off");
   assert.equal(db.credit_events.length, 0);
+});
+
+test("before the migration (no settings column): off, and the failed read isn't repeated for 5 minutes", async () => {
+  reset();
+  turnOn();
+  g.__noColumn = true;
+  const friend = person("friend@example.test");
+  try {
+    assert.deepEqual(await ref.referralSettings(), { enabled: false, reward: 3, monthlyCap: 10 });
+    assert.equal(await ref.rewardReferralForDocument(docWithReadyReel(friend)), "off");
+    g.__noColumn = false;
+    // The column is there now (the migration ran) but this instance keeps its "off" for a few minutes.
+    assert.equal((await ref.referralSettings()).enabled, false, "the failed read is cached");
+  } finally {
+    g.__noColumn = false;
+  }
+  ref.clearReferralSettingsCache();
+  assert.equal((await ref.referralSettings()).enabled, true, "read again once the cache is cleared");
 });
 
 test("a new account through the link: recorded at sign-up, paid only once a reel is made, to both, once", async () => {
