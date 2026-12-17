@@ -6,6 +6,8 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { compose, letter } from "../../src/lib/email-layout.ts";
 import { nudgeLetter } from "../../src/lib/checkout-nudge-letter.ts";
+import { welcomeLetter } from "../../src/lib/welcome-email.ts";
+import { changeThanks, subscriptionThanks, topupThanks } from "../../src/lib/thank-you.ts";
 
 const KB = 1024;
 const UNSUB = "https://www.unspool.test/api/unsubscribe?e=c3R1ZGVudEBleGFtcGxlLnRlc3Q&t=abc123";
@@ -17,6 +19,11 @@ describe("size", () => {
     const mails = {
       nudge: nudgeLetter("https://www.unspool.test/s/123", UNSUB),
       broadcast: compose("What's new at Unspool", Array.from({ length: 12 }, (_, i) => `Paragraph ${i + 1}: ${"Reels from your notes. ".repeat(12)}`).join("\n\n"), "You're getting this because you have an Unspool account.", { unsubscribe: UNSUB }),
+      welcome: welcomeLetter(),
+      thanksPlus: subscriptionThanks("plus", false, true),
+      thanksUltraYearly: subscriptionThanks("ultra", true, false),
+      planChange: changeThanks("pro", false),
+      topup: topupThanks(400),
       everything: letter({ subject: "All parts", hero: "trial", headline: "Every part at once", body: ["One", "Two", "Three"], code: "123456", list: ["a", "b", "c", "d", "e"], button: { label: "Go", url: "https://www.unspool.test" }, after: ["After"], footer: "Footer", unsubscribe: UNSUB }),
     };
     for (const [name, m] of Object.entries(mails)) {
