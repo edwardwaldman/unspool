@@ -499,16 +499,19 @@ export function OwnerPanel() {
 
   return (
     <div className="mx-auto w-full max-w-[760px] space-y-5 px-5 py-10">
-      <div className="flex items-baseline justify-between gap-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-3">
         <h1 className="font-display text-[34px] leading-none">Owner</h1>
-        <div className="flex gap-2">
-          <Link href="/owner/schedule" className="btn-secondary px-4 py-2 text-[14px]" data-testid="schedule-link">
+        <div className="flex flex-wrap gap-2">
+          <Link href="/owner/ops" className="btn-secondary whitespace-nowrap px-4 py-2 text-[14px]" data-testid="ops-link">
+            Agents
+          </Link>
+          <Link href="/owner/schedule" className="btn-secondary whitespace-nowrap px-4 py-2 text-[14px]" data-testid="schedule-link">
             Ad schedule
           </Link>
-          <button type="button" onClick={() => setTerminalMode(true)} className="btn-secondary hidden px-4 py-2 font-mono text-[14px] lg:inline-flex" data-testid="terminal-toggle">
+          <button type="button" onClick={() => setTerminalMode(true)} className="btn-secondary hidden whitespace-nowrap px-4 py-2 font-mono text-[14px] lg:inline-flex" data-testid="terminal-toggle">
             &gt;_ Terminal
           </button>
-          <button type="button" onClick={() => void load()} className="btn-secondary px-4 py-2 text-[14px]">
+          <button type="button" onClick={() => void load()} className="btn-secondary whitespace-nowrap px-4 py-2 text-[14px]">
             Refresh
           </button>
         </div>

@@ -293,9 +293,14 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           ))}
           <div className="mt-1 flex justify-between text-[#6fae80]">
             <span>next up</span>
-            <a href="/owner/schedule" className="text-[#7ad7ff] hover:underline">
-              schedule ↗
-            </a>
+            <span className="flex gap-3">
+              <a href="/owner/ops" className="text-[#7ad7ff] hover:underline">
+                agents ↗
+              </a>
+              <a href="/owner/schedule" className="text-[#7ad7ff] hover:underline">
+                schedule ↗
+              </a>
+            </span>
           </div>
           {upcoming.slice(0, 4).map((v, i) => (
             <div key={i} className="flex gap-2 whitespace-nowrap">
