@@ -16,7 +16,7 @@ ws = json.load(open(os.path.join(HERE, "words-take.json")))["words"]
 shift = lambda x: x
 CUTS = CFG.get("cuts") or ([CUT] if CUT else [])   # each cut sits inside the silence between two sentences
 rms = lambda seg: np.sqrt(np.mean(seg[:len(seg) // 441 * 441].reshape(-1, 441) ** 2, axis=1)).max()
-for a, b in CUTS: assert rms(take[int(a * SR):int(b * SR)]) < 10 ** (-40 / 20) and any(w["text"].endswith(".") and w["start"] < a and b < ws[k + 1]["end"] for k, w in enumerate(ws[:-1])), "cut must sit inside the silence between the sentences"
+for a, b in CUTS: assert rms(take[int(a * SR):int(b * SR)]) < 10 ** (-40 / 20) and any(w["text"].endswith((".", "!", "?")) and w["start"] < a and b < ws[k + 1]["end"] for k, w in enumerate(ws[:-1])), "cut must sit inside the silence between the sentences"
 for a, b in sorted(CUTS, reverse=True): take = np.concatenate([take[:int(a * SR)], take[int(b * SR):]])
 def shift(x):
     y = x

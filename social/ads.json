@@ -9498,13 +9498,13 @@
    "caption_instagram": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me.",
    "eligible": true,
    "format": "trend-explainer",
-   "format_why": "a pixel-art DM promise reel, the A/B test of dm-now (owner 2026-12-17: \"Make dm to respond longer and more prominent and ab test that one with and without the unspool turns notes\", then \"Remove the text on the bottom and top too much is going on\"): Leo holds up a giant phone in his room at night; envelopes fly in on every beat into an Instagram-style dark-mode DM inbox (invented usernames, plain coloured avatars), each new DM jumps to the top bold with a blue dot and is answered a quarter second later (\"You: ...\"); the spoken words run as big captions in the middle, the word being said in yellow; no title, band or button. Version B (DMs only, no Unspool line and no reel: the owner's A/B test); an 8.4 s loop (brand/ads/dm-now-b)",
+   "format_why": "a pixel-art DM promise reel, the A/B test of dm-now (owner 2026-12-17: \"Make dm to respond longer and more prominent and ab test that one with and without the unspool turns notes\", then \"Remove the text on the bottom and top too much is going on\"): Leo holds up a giant phone in his room at night; envelopes fly in on every beat into an Instagram-style dark-mode DM inbox (invented usernames, plain coloured avatars), each new DM jumps to the top bold with a blue dot and is answered a quarter second later (\"You: ...\"); the spoken words run as big captions in the middle, the word being said in yellow; no title, band or button. Version B (DMs only, no Unspool line and no reel: the owner's A/B test); an 8.4 s loop (brand/ads/dm-now-b); then \"No make him mad like shouting Australian\": angry face (V brows, shouting mouth, red cheeks, anger mark) and a shouted take",
    "format_source_note": "our own idea and pixel art; no creator's art, words, music, characters or shots",
    "series": null,
    "voice": "narrated",
-   "voice_why": "one ElevenLabs narrator take (Charlie, Australian, eleven_v4), trimmed and sped up 1.08x within the rules by build-vo.py (see README); no take regenerated",
+   "voice_why": "one ElevenLabs take of Charlie (Australian) shouting angrily (eleven_v4, audio tag [shouting angrily], stability 0), 1.06x with one cut between sentences by build-vo.py (see README); no take regenerated",
    "voice_engine": "elevenlabs",
-   "voice_engine_why": "ElevenLabs eleven_v4: Charlie - Deep, Confident, Energetic (Australian) (IKne3meq5aSn9XLyUdCD), owner 2026-12-17: \"Do Australian voice for the second one\"; voice-take.mp3 + words-take.json in brand/ads/dm-now-b. The earlier Teke take is kept unused (voice-take-teke-unused.mp3)",
+   "voice_engine_why": "ElevenLabs eleven_v4: Charlie - Deep, Confident, Energetic (Australian) (IKne3meq5aSn9XLyUdCD); owner 2026-12-17: \"Do Australian voice for the second one\" then \"No make him mad like shouting Australian\". Earlier takes kept unused: voice-take-teke-unused.mp3, voice-take-charlie-calm-unused.mp3",
    "says_snap_line": false,
    "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me.\" (no snap line, on purpose: the owner's A/B arm without it)",
    "topic_tags": [
@@ -9514,8 +9514,8 @@
     "challenge"
    ],
    "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
-   "elevenlabs_characters": 198,
-   "elevenlabs_characters_why": "two takes of the 99-character line: Teke (replaced on the owner's order, kept as voice-take-teke-unused.mp3) and Charlie (used); neither regenerated",
+   "elevenlabs_characters": 316,
+   "elevenlabs_characters_why": "three takes, each made on an owner order and none regenerated: Teke (99, unused), Charlie calm (99, unused), Charlie shouting (118 with the audio tag, used)",
    "music": "original, made in code (mix.py): beats, bass and pads, a notification ding as each DM lands and a whoosh-pop as it is answered, a chime after \"Try me\"; no song",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and pixel art drawn in code: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
@@ -9533,7 +9533,7 @@
     "name": "dm-now-unspool-line",
     "arm": "B",
     "other": "dm-now-a",
-    "varies": "with vs without the spoken Unspool line and the notes-to-reel moment (B also has the Australian voice, on the owner's order, so the voice differs too)"
+    "varies": "with vs without the spoken Unspool line and the notes-to-reel moment (B also has the shouting Australian voice and angry face, on the owner's order, so voice and face differ too)"
    },
    "owner_approved_as_is": {
     "date": "2026-12-17",

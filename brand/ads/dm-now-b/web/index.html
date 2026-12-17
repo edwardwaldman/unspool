@@ -94,7 +94,7 @@ function phone(f, reel) {
   R(SCRN.x, SCRN.y, SCRN.w, SCRN.h, "#000");   // the screen itself is drawn at full size (inbox() / reelOnPhone())
 }
 const SH = { l: { x: 134, y: 108 }, r: { x: 150, y: 108 } };
-function kid(hand, face) {   // Imani, facing left toward the phone she holds up
+function kid(hand, face, fr = 0) {   // facing left toward the phone held up
   p.save(); p.translate(KX, KY);
   const hx = 142, hy = 92;
   R(135, 128, 6, 26, C.jean); R(143, 128, 6, 26, C.jean); R(141, 128, 2, 18, C.jean2); R(133, 154, 9, 4, C.shoe); R(142, 154, 9, 4, C.shoe); R(133, 157, 18, 1, "#9a988e");
@@ -105,10 +105,19 @@ function kid(hand, face) {   // Imani, facing left toward the phone she holds up
   R(hx - 7, hy - 9, 14, 5, C.hair); R(hx - 8, hy - 6, 2, 5, C.hair); R(hx + 5, hy - 6, 3, 6, C.hair);
   for (const [dx, dy] of [[-7, -10], [-4, -11], [-1, -10], [2, -11], [5, -10], [-6, -5], [-2, -5], [1, -5]]) R(hx + dx, hy + dy, 2, 2, C.hair);
   for (const [dx, dy] of [[-5, -9], [0, -9], [4, -8]]) px(hx + dx, hy + dy, "#7a4228");
-  R(hx - 5, hy - 2, 3, 1, C.hair); R(hx + 1, hy - 2, 3, 1, C.hair);   // brows
-  px(hx - 5, hy + 2, "#e98f7a"); px(hx + 3, hy + 2, "#e98f7a");      // cheeks
+  if (face === "mad") {   // owner 2026-12-17 "make him mad like shouting": dark brows slanted down to the middle, red cheeks, an anger mark
+    const B = "#2a120a";
+    R(hx - 6, hy - 3, 2, 1, B); R(hx - 4, hy - 2, 2, 1, B); R(hx - 2, hy - 1, 1, 1, B); R(hx - 6, hy - 4, 1, 1, B);
+    R(hx + 4, hy - 3, 2, 1, B); R(hx + 2, hy - 2, 2, 1, B); R(hx + 1, hy - 1, 1, 1, B); R(hx + 5, hy - 4, 1, 1, B);
+    R(hx - 7, hy + 2, 3, 2, "#e0503c"); R(hx + 4, hy + 2, 3, 2, "#e0503c");
+    for (const [dx, dy] of [[0, 0], [1, 1], [2, 2], [2, 0], [0, 2]]) px(hx + 3 + dx, hy - 10 + dy, "#ff3b30");
+  } else {
+    R(hx - 5, hy - 2, 3, 1, C.hair); R(hx + 1, hy - 2, 3, 1, C.hair);   // brows
+    px(hx - 5, hy + 2, "#e98f7a"); px(hx + 3, hy + 2, "#e98f7a");      // cheeks
+  }
   const eye = (x, y) => R(x, y, 1, 2, "#140c0a");
-  if (face === "wow") { eye(hx - 4, hy); eye(hx + 2, hy); R(hx - 3, hy + 4, 3, 3, "#3a1410"); }
+  if (face === "mad") { R(hx - 4, hy, 2, 1, "#140c0a"); R(hx + 2, hy, 2, 1, "#140c0a"); const o = Math.floor(fr / 3) % 2; R(hx - 3, hy + 3, 6, 5 + o, "#3a1410"); R(hx - 2, hy + 3, 4, 1, "#f2efe6"); R(hx - 2, hy + 7 + o, 4, 1, "#f2efe6"); R(hx - 2, hy + 6 + o, 4, 1, "#c8503c"); }
+  else if (face === "wow") { eye(hx - 4, hy); eye(hx + 2, hy); R(hx - 3, hy + 4, 3, 3, "#3a1410"); }
   else if (face === "grin") { R(hx - 5, hy + 1, 3, 1, "#140c0a"); R(hx + 1, hy + 1, 3, 1, "#140c0a"); R(hx - 4, hy + 4, 6, 2, "#f2efe6"); R(hx - 4, hy + 6, 6, 1, "#3a1410"); }
   else { eye(hx - 4, hy); eye(hx + 2, hy); R(hx - 4, hy + 4, 4, 1, "#3a1410"); px(hx, hy + 3, "#3a1410"); }
   const el = { x: (SH.l.x + hand.x) / 2 + 1, y: (SH.l.y + hand.y) / 2 + 4 };
@@ -123,7 +132,7 @@ function scene(f, reel) {
   p.save(); p.translate(shake, 0);
   phone(f, reel);
   p.restore();
-  kid({ x: PH0.x + PH0.w - 1 - KX + shake, y: 66 - KY, tap: sinceRep < 2 ? 1 : 0 }, reel ? "wow" : sinceRep < 12 ? "grin" : "focused");
+  kid({ x: PH0.x + PH0.w - 1 - KX + shake, y: 66 - KY, tap: sinceRep < 2 ? 1 : 0 }, reel ? "wow" : "mad", f);
   if (reel) return;
   // envelopes flying in (8 frames each) toward the phone
   for (const e of EV) { const u = (f - (e.at - 8)) / 8; if (u < 0 || u > 1) continue; const s = SPAWN[e.from], tx = PH0.x + PH0.w / 2, ty = PH0.y + PH0.h * 0.6, k = u * u;
