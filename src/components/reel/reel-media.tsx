@@ -196,12 +196,15 @@ export function ReelMedia({
             key={`wipe-${stageKey}`}
             aria-hidden
             // Hidden for reduced motion in CSS, not left out: the JS flag is unknown on the server (see DotGrid).
-            className="pointer-events-none absolute -inset-y-10 z-[3] w-[34%] -skew-x-12 motion-reduce:hidden"
-            style={{ background: "color-mix(in srgb, var(--thread) 16%, transparent)" }}
+            className="pointer-events-none absolute -inset-y-10 left-0 z-[3] w-[34%] motion-reduce:hidden"
+            // The slant is part of the animated transform (a skew class would be overwritten by it).
+            style={{ background: "color-mix(in srgb, var(--thread) 16%, transparent)", skewX: -12 }}
             // Slanted, its ends reach ~100px past its middle: it starts and stops well off screen, or a corner of it
-            // stayed parked in the frame.
-            initial={{ left: "-90%" }}
-            animate={{ left: "150%" }}
+            // stayed parked in the frame. It moves by transform, not `left`: animating `left` re-laid it out every
+            // frame, which counted as a layout shift on every beat (CLS 0.395 on a shared reel). A translate is a
+            // share of the band's own width (34% of the frame), so -264.7% / 441.2% are the old -90% / 150% of the frame.
+            initial={{ x: "-264.7%" }}
+            animate={{ x: "441.2%" }}
             transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
           />
         )}

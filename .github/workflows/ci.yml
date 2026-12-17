@@ -41,3 +41,7 @@ jobs:
 
       - name: Lint
         run: npx eslint src scripts
+
+      # Shared-reel link previews: every hook (Arabic, Hindi, emoji, very long) must still come back as an image.
+      - name: Link preview test
+        run: node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/perf-og-card-test.mts

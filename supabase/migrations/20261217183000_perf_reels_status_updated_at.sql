@@ -1,0 +1,11 @@
+-- Reel status lookups ("the newest ready reels", "ready reels updated since ...", voice repair and the owner panel)
+-- filter reels by status and sort or range on updated_at. With no index on those columns every call read the whole
+-- table (about 140 ms a call). This index serves the equality on status and the range / order on updated_at, in
+-- either direction.
+--
+-- CONCURRENTLY builds it without locking writes to reels while the pipeline is running. It cannot run inside a
+-- transaction block: run this file on its own (SQL editor or psql), not bundled with other statements.
+-- If a concurrent build is interrupted it leaves an INVALID index that "if not exists" would then skip; check with
+--   select indexrelid::regclass, indisvalid from pg_index where indexrelid = 'public.reels_status_updated_at_idx'::regclass;
+-- and if indisvalid is false, drop index concurrently public.reels_status_updated_at_idx; then run this again.
+create index concurrently if not exists reels_status_updated_at_idx on public.reels (status, updated_at);

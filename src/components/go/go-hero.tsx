@@ -216,8 +216,9 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
         <div className="relative flex min-w-0 flex-1 self-center">
         {/* While empty and not focused, an example topic types itself out behind the box (the real placeholder stays for screen readers). */}
         {!shown && !focused && (
-          // Bounded on both sides and clipped, so a long example never runs under the arrow button.
-          <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center overflow-hidden pr-1 text-[16px] leading-snug text-muted/70">
+          // Bounded on both sides and clipped, so a long example never runs under the arrow button. Muted at 90% (5.1:1 on
+          // the box): at 70% it was 3.6:1, under the 4.5:1 minimum for text.
+          <span aria-hidden className="pointer-events-none absolute inset-0 flex items-center overflow-hidden pr-1 text-[16px] leading-snug text-muted/90">
             <span className="min-w-0 truncate">e.g. {example}</span>
             <span className="typing-caret ml-px inline-block h-[1.1em] w-[2px] shrink-0 translate-y-[1px] bg-thread" />
           </span>
@@ -242,7 +243,7 @@ export function PromptBox({ className = "mt-4", topics = EXAMPLE_TOPICS, divider
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           placeholder={focused ? `e.g. ${short[0] ?? EXAMPLE_TOPICS[0]}` : ""}
-          className="min-w-0 flex-1 resize-none self-center bg-transparent py-2 text-[16px] leading-snug text-ink outline-none placeholder:text-muted/70"
+          className="min-w-0 flex-1 resize-none self-center bg-transparent py-2 text-[16px] leading-snug text-ink outline-none placeholder:text-muted/90"
         />
         </div>
         <input
@@ -328,22 +329,26 @@ const scrollDown = () => {
 /** The main site's scroll cue: a spinning "see how it works" ring around a bouncing arrow. */
 function SeeHowItWorks() {
   return (
-    <motion.button type="button" aria-label="See how it works" onClick={scrollDown} className="shrink-0"
+    <motion.div className="shrink-0"
       initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3, type: "spring", stiffness: 320, damping: 16 }} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.94 }}>
       <span className="relative flex h-[124px] w-[124px] items-center justify-center lg:[@media(min-height:860px)]:h-[144px] lg:[@media(min-height:860px)]:w-[144px]">
-        <motion.svg viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
+        {/* The ring (the label twice over) is decoration beside the button, not inside it: inside, the button's visible
+            text was "see how it works" twice, which its name ("See how it works") didn't contain. */}
+        <motion.svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
           <defs><path id="go-cue-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs>
           <text className="fill-ink font-mono uppercase" style={{ fontSize: 9.6 }}>
             <textPath href="#go-cue-ring" textLength="236" lengthAdjust="spacing">see how it works ✦ see how it works ✦</textPath>
           </text>
         </motion.svg>
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-thread text-paper lg:[@media(min-height:860px)]:h-20 lg:[@media(min-height:860px)]:w-20">
+        <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-thread text-paper lg:[@media(min-height:860px)]:h-20 lg:[@media(min-height:860px)]:w-20">
           <motion.svg width="26" height="26" viewBox="0 0 24 24" className="lg:[@media(min-height:860px)]:h-8 lg:[@media(min-height:860px)]:w-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" animate={{ y: [-3, 4, -3] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}>
             <path d="M12 4v15M5 12l7 7 7-7" />
           </motion.svg>
         </span>
+        {/* The button itself: the whole badge, over the ring and the arrow. */}
+        <button type="button" aria-label="See how it works" onClick={scrollDown} className="absolute inset-0 rounded-full" />
       </span>
-    </motion.button>
+    </motion.div>
   );
 }
 

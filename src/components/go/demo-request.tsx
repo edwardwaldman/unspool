@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const SIZES = ["1-25", "26-100", "101-500", "500+"];
-const field = "w-full rounded-[12px] border border-line bg-paper px-4 py-3 text-[15px] text-ink outline-none placeholder:text-muted/70 focus:border-thread";
+const field = "w-full rounded-[12px] border border-line bg-paper px-4 py-3 text-[15px] text-ink outline-none placeholder:text-muted/90 focus:border-thread";
 
 /** The Enterprise "Request a demo" form: a short form, then a thank-you. Sends to /api/demo-request. */
 export function DemoRequestForm() {
