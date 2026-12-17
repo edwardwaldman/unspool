@@ -560,6 +560,10 @@ export async function revokePayment(charge: Stripe.Charge, why: "refund" | "disp
       if (why === "refund") {
         const before = charge.amount ? Math.min(1, Math.max(0, opts.previouslyRefunded ?? 0) / charge.amount) : 0;
         taken = Math.ceil(credits * before);
+        // A dispute already took back the whole pack, less the refunds handled before it. A disputed charge can't be
+        // refunded, so a refund handled after the dispute (its delivery retried late) has nothing left to take.
+        const { data: disputed } = await db.from("credit_events").select("id").eq("kind", "topup").eq("stripe_session_id", `${session.id}:dispute`).maybeSingle();
+        if (disputed) return;
       } else {
         const { data: prior } = await db.from("credit_events").select("topup_delta").eq("kind", "topup").like("stripe_session_id", `${session.id.replace(/[\\%_]/g, "\\$&")}:refund%`);
         taken = -(prior ?? []).reduce((n, r) => n + Math.min(0, Number((r as { topup_delta?: unknown }).topup_delta) || 0), 0);

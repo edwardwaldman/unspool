@@ -8,7 +8,8 @@
 // - subscription events read Stripe's current state, so a late or out-of-order event can't undo a newer one;
 // - invoice.payment_failed drops paid access at once; customer.subscription.updated / deleted follow the plan;
 // - charge.refunded: two partial refunds of a top-up take back their own shares (in either order, retried or not);
-// - charge.dispute.created after a partial refund takes back only what's left of the pack;
+// - charge.dispute.created after a partial refund takes back only what's left of the pack, and a refund whose event is
+//   handled after the dispute's (a late retry) takes nothing more;
 // - a refunded or disputed first plan payment takes back the first-payment bonus; a refunded renewal doesn't;
 // - checkout.session.expired sends at most one nudge, however often it's delivered.
 import { register } from "node:module";
@@ -290,6 +291,17 @@ for (const order of ["in order", "out of order"] as const) {
   await deliver(eventOf("charge.dispute.created", { id: "dp_1", object: "dispute", charge: charge(600) }));
   await deliver(eventOf("charge.dispute.created", { id: "dp_1", object: "dispute", charge: charge(600) }));
   check(sumOf(topupRows("cs_pack")) === -100, `a dispute after the refunds takes back the rest, once (${sumOf(topupRows("cs_pack"))})`);
+}
+
+// 5b. A refund's event handled after the dispute's (its delivery retried late): the dispute already took the pack back
+{
+  freshProfile();
+  stripeState.sessions.push({ id: "cs_late", payment_intent: "pi_late", metadata: { kind: "topup", user_id: USER, credits: "100" }, client_reference_id: USER });
+  const charge = (refunded: number) => ({ id: "ch_late", object: "charge", amount: 1000, amount_refunded: refunded, payment_intent: "pi_late", customer: CUSTOMER, created: now() });
+  await deliver(eventOf("charge.dispute.created", { id: "dp_late", object: "dispute", charge: charge(300) }));
+  await deliver(eventOf("charge.refunded", charge(300), { amount_refunded: 0 }));
+  await deliver(eventOf("charge.refunded", charge(300), { amount_refunded: 0 }));
+  check(sumOf(topupRows("cs_late")) === -100, `a partial refund handled after the dispute takes nothing more (${sumOf(topupRows("cs_late"))} of 100)`);
 }
 
 // 6. The first-payment bonus goes with the payment that earned it
