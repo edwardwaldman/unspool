@@ -55195,6 +55195,25 @@
    "status": "scheduled",
    "ayrshare_id": "T99ihwgTsVhxlVgGMtUK",
    "created_at": "2026-12-17T03:52:30.607Z"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "tiktok",
+   "slot": "15:30",
+   "scheduled_for": "2026-12-17T20:30:00Z",
+   "video": "toast-pop",
+   "variant_id": null,
+   "format": "trend-explainer",
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/1346480d24cbf61069b32b77055a735594dc1a7f/brand/social/unspool-ad-toast-pop.mp4",
+   "caption": "pause it right before the toast pops 🍞 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": null,
+   "ayrshare_id": "SSIW9GT754iGZJfiPeuK",
+   "status": "scheduled",
+   "created_at": "2026-12-17T05:42:03Z",
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
   }
  ],
  "comments": {
@@ -55994,10 +56013,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T11:37:40.850Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-14T11:37:42.115Z",
    "command": "collect"
   },
@@ -56792,6 +56807,10 @@
   {
    "at": "2026-12-17T05:39:40.796Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-17T06:17:01.368Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
@@ -60856,6 +60875,12 @@
    "kind": "plan",
    "decision": "planned 2026-12-17 at the end of 2026-12-16",
    "why": "tiktok: no format left out; instagram: left out product-demo; youtube: left out product-demo; facebook: left out direct-pitch"
+  },
+  {
+   "at": "2026-12-17T06:17:02.011Z",
+   "kind": "post",
+   "decision": "added 1 post(s) found on Ayrshare but missing from the log: tiktok 2026-12-17 15:30 toast-pop",
+   "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
   }
  ],
  "breakouts": [
@@ -61435,7 +61460,9 @@
    "checkpoint": "24h",
    "score": 3.06,
    "views_ratio": 3.1,
-   "pushed": []
+   "pushed": [
+    "tiktok"
+   ]
   }
  ],
  "snapshot_series": [
