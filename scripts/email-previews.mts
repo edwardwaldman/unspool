@@ -41,10 +41,16 @@ function trialSub(days: number, cents: number): Stripe.Subscription {
 const oneDay = trialSub(1, 599);
 const week = trialSub(7, 599);
 
-/** Supabase's template variables, filled in the way Supabase does when it sends. */
+/**
+ * Supabase's template variables, filled in the way Supabase does when it sends. TokenHash and SiteURL aren't used by
+ * the templates here yet, but the sign-in work on qa/auth links its buttons with them: filling them now keeps the
+ * "no placeholder left" check passing once that lands.
+ */
 const fill = (s: string) =>
   s
     .replaceAll("{{ .Token }}", "482913")
+    .replaceAll("{{ .TokenHash }}", "sample")
+    .replaceAll("{{ .SiteURL }}", SITE)
     .replaceAll("{{ .Email }}", "you@example.com")
     .replaceAll("{{ .NewEmail }}", "new@example.com")
     .replaceAll("{{ .ConfirmationURL }}", `${SITE}/auth/callback?code=sample`);
