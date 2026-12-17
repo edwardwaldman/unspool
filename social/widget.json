@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-17T01:40:22.394Z",
+ "updated_at": "2026-12-17T03:38:50.729Z",
  "date_et": "2026-12-16",
  "note": "Posts that went live (Ayrshare status posted), by platform. today and date_et use New York time. Refreshed every time the autoposter syncs (at least every 2 hours).",
  "totals": {
-  "today": 25,
-  "scheduled_today": 7,
+  "today": 30,
+  "scheduled_today": 2,
   "last_7_days": 219,
-  "all_time": 289
+  "all_time": 294
  },
  "platforms": {
   "tiktok": {
@@ -20,21 +20,21 @@
   },
   "instagram": {
    "name": "Instagram",
-   "today": 8,
-   "scheduled_today": 6,
-   "last_7_days": 99,
-   "all_time": 118,
-   "last_post_at": "2026-12-17T01:30:00Z",
-   "next_post_at": "2026-12-17T02:00:00Z"
+   "today": 12,
+   "scheduled_today": 2,
+   "last_7_days": 98,
+   "all_time": 122,
+   "last_post_at": "2026-12-17T03:30:00Z",
+   "next_post_at": "2026-12-17T04:00:00Z"
   },
   "youtube": {
    "name": "YouTube",
-   "today": 11,
-   "scheduled_today": 1,
-   "last_7_days": 56,
-   "all_time": 70,
-   "last_post_at": "2026-12-17T01:00:00Z",
-   "next_post_at": "2026-12-17T01:45:00Z"
+   "today": 12,
+   "scheduled_today": 0,
+   "last_7_days": 57,
+   "all_time": 71,
+   "last_post_at": "2026-12-17T01:45:00Z",
+   "next_post_at": "2026-12-17T12:28:00Z"
   },
   "facebook": {
    "name": "Facebook",
