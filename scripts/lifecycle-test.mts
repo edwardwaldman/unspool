@@ -497,6 +497,8 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
       { user_id: u(2), last_seen_at: ago(9 * 24) },
       { user_id: u(6), last_seen_at: ago(1) },
       { user_id: null, last_seen_at: ago(4 * 24) },
+      // 1,200 newer visits first: u2's rows are only on the second page of 1000.
+      ...Array.from({ length: 1200 }, (_, i) => ({ id: `v${String(i).padStart(4, "0")}`, user_id: u(6), last_seen_at: ago(2 + i / 100) })),
     ],
     lifecycle_emails: [],
     email_unsubscribes: [{ email: "three@example.test" }],
@@ -539,11 +541,14 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
     assert.ok(rows, `known table ${name}`);
     if (method === "GET") {
       let out = rows.filter((r) => match(r, url.searchParams));
-      const order = url.searchParams.get("order");
-      if (order) {
-        const [col, dir] = order.split(".");
-        out = [...out].sort((a, b) => String(a[col]).localeCompare(String(b[col])) * (dir === "desc" ? -1 : 1));
-      }
+      const keys = (url.searchParams.get("order") ?? "").split(",").filter(Boolean).map((k) => k.split("."));
+      out = [...out].sort((a, b) => {
+        for (const [col, dir] of keys) {
+          const c = String(a[col] ?? "").localeCompare(String(b[col] ?? ""));
+          if (c) return dir === "desc" ? -c : c;
+        }
+        return 0;
+      });
       const offset = Number(url.searchParams.get("offset") ?? 0), limit = Number(url.searchParams.get("limit") ?? 1000);
       return ok(out.slice(offset, offset + Math.min(limit, 1000)));
     }
@@ -563,7 +568,8 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
     assert.deepEqual(one.docs.map((x) => x.id), [d(1)], "test-mode documents left out");
     assert.deepEqual({ reelCount: one.docs[0].reelCount, readyReels: one.docs[0].readyReels, watched: one.docs[0].watched }, { reelCount: 10, readyReels: 4, watched: 2 }, "watched: the owner's own (1) or the furthest opened (2), never the team member's");
     assert.equal(by.get(u(2))!.timeZone, "America/New_York");
-    assert.equal(by.get(u(2))!.lastSeenAt, ago(5 * 24), "the latest visit");
+    assert.equal(by.get(u(2))!.lastSeenAt, ago(5 * 24), "the latest visit, found on the second page");
+    assert.ok(requests.some((r) => r.startsWith("GET /rest/v1/visits?") && r.includes("offset=1000")), "visits read past the API's 1000-row cap");
     assert.equal(by.get(u(3))!.unsubscribed, true, "matched lower-cased");
     assert.equal(by.get(u(5))!.excluded, true, "owner test account");
     assert.equal(by.get(u(7))!.confirmed, false);

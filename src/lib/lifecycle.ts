@@ -125,10 +125,26 @@ const iso = (ms: number) => new Date(ms).toISOString();
 const chunks = <T>(list: T[], n: number) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 /** Each account's documents kept for the rules: the newest few (the latest for "pick up", recent ones for "waiting"). */
 const DOCS_PER_ACCOUNT = 5;
-/** Accounts looked at in one run, at most. */
+/** Accounts looked at in one run, at most (the newest documents' owners first). */
 const MAX_CANDIDATES = 2000;
 
 type DocRow = { id: string; user_id: string; title: string | null; reel_count: number | null; created_at: string; reached_reel: number | null };
+type Page<T> = PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
+
+/**
+ * Every row of a query, 1000 at a time: the API returns at most 1000 rows a request whatever .limit() asks for, and
+ * a silently cut list would undercount reels, miss accounts or miss an earlier email. Throws on a failed read.
+ */
+async function every<T>(page: (from: number, to: number) => Page<T>, maxPages = 50): Promise<T[]> {
+  const out: T[] = [];
+  for (let i = 0; i < maxPages; i++) {
+    const { data, error } = await page(i * 1000, i * 1000 + 999);
+    if (error) throw new Error(error.message);
+    out.push(...(data ?? []));
+    if ((data?.length ?? 0) < 1000) break;
+  }
+  return out;
+}
 
 /** The database side, through the service-role client. Any failed read throws: the run sends nothing rather than guess. */
 export const supabaseStore: LifecycleStore = {
@@ -141,17 +157,14 @@ export const supabaseStore: LifecycleStore = {
     };
     // Who might qualify: owners of documents made in the last two days ("waiting"), and accounts whose latest visit
     // was 2 to 90 days ago ("pick up": the rules decide on the exact send time, up to a day after this run).
-    const recent = must<{ user_id: string }[]>(
-      await db.from("documents").select("user_id").not("user_id", "is", null).eq("test_mode", false).in("status", ["ready", "scripting"]).gte("created_at", iso(t - 49 * HOUR)).limit(MAX_CANDIDATES),
+    const recent = await every<{ user_id: string }>((from, to) =>
+      db.from("documents").select("user_id").not("user_id", "is", null).eq("test_mode", false).in("status", ["ready", "scripting"]).gte("created_at", iso(t - 49 * HOUR)).order("created_at", { ascending: false }).order("id").range(from, to),
     );
     const lastSeen = new Map<string, string>();
-    for (let page = 0; page < 50; page++) {
-      const rows = must<{ user_id: string; last_seen_at: string }[]>(
-        await db.from("visits").select("user_id,last_seen_at").not("user_id", "is", null).gte("last_seen_at", iso(t - (PICK_UP.maxIdleHours + 24) * HOUR)).order("last_seen_at", { ascending: false }).range(page * 1000, page * 1000 + 999),
-      );
-      for (const v of rows) if (!lastSeen.has(v.user_id)) lastSeen.set(v.user_id, v.last_seen_at);
-      if (rows.length < 1000) break;
-    }
+    const visits = await every<{ user_id: string; last_seen_at: string }>((from, to) =>
+      db.from("visits").select("user_id,last_seen_at").not("user_id", "is", null).gte("last_seen_at", iso(t - (PICK_UP.maxIdleHours + 24) * HOUR)).order("last_seen_at", { ascending: false }).order("id").range(from, to),
+    );
+    for (const v of visits) if (!lastSeen.has(v.user_id)) lastSeen.set(v.user_id, v.last_seen_at);
     const idle = [...lastSeen].filter(([, at]) => t - Date.parse(at) >= PICK_UP.idleHours * HOUR - DAY).map(([id]) => id);
     const ids = [...new Set([...recent.map((r) => r.user_id), ...idle])].slice(0, MAX_CANDIDATES);
     if (!ids.length) return [];
@@ -175,13 +188,17 @@ export const supabaseStore: LifecycleStore = {
     // A few dozen ids per request: each id is ~40 characters of the request's address.
     for (const part of chunks(ids, 80)) {
       const [profiles, docs, sent] = await Promise.all([
-        db.from("profiles").select("id,time_zone").in("id", part),
-        db.from("documents").select("id,user_id,title,reel_count,created_at,reached_reel").in("user_id", part).eq("test_mode", false).in("status", ["ready", "scripting"]).order("created_at", { ascending: false }).limit(4000),
-        db.from("lifecycle_emails").select("user_id,kind,send_at,document_id").in("user_id", part).gte("send_at", iso(t - 120 * DAY)),
+        every<{ id: string; time_zone: string | null }>((from, to) => db.from("profiles").select("id,time_zone").in("id", part).order("id").range(from, to)),
+        every<DocRow>((from, to) =>
+          db.from("documents").select("id,user_id,title,reel_count,created_at,reached_reel").in("user_id", part).eq("test_mode", false).in("status", ["ready", "scripting"]).order("created_at", { ascending: false }).order("id").range(from, to),
+        ),
+        every<{ user_id: string; kind: LifecycleKind; send_at: string; document_id: string | null }>((from, to) =>
+          db.from("lifecycle_emails").select("user_id,kind,send_at,document_id").in("user_id", part).gte("send_at", iso(t - 120 * DAY)).order("id").range(from, to),
+        ),
       ]);
-      const zone = new Map(must<{ id: string; time_zone: string | null }[]>(profiles).map((p) => [p.id, p.time_zone]));
+      const zone = new Map(profiles.map((p) => [p.id, p.time_zone]));
       const perUser = new Map<string, DocRow[]>();
-      for (const d of must<DocRow[]>(docs)) {
+      for (const d of docs) {
         const list = perUser.get(d.user_id) ?? [];
         if (list.length < DOCS_PER_ACCOUNT) perUser.set(d.user_id, [...list, d]);
       }
@@ -189,10 +206,16 @@ export const supabaseStore: LifecycleStore = {
       const docIds = kept.map((d) => d.id);
       const reelRows: { document_id: string; status: string }[] = [];
       const progress: { user_id: string; document_id: string; reel_id: string }[] = [];
-      for (const few of chunks(docIds, 80)) {
-        const [r, w] = await Promise.all([db.from("reels").select("document_id,status").in("document_id", few), db.from("reel_progress").select("user_id,document_id,reel_id").in("document_id", few)]);
-        reelRows.push(...must<typeof reelRows>(r));
-        progress.push(...must<typeof progress>(w));
+      for (const few of chunks(docIds, 50)) {
+        const [r, w] = await Promise.all([
+          every<{ document_id: string; status: string }>((from, to) => db.from("reels").select("document_id,status").in("document_id", few).order("id").range(from, to)),
+          // Only the owners' own watches count, so only theirs are read (a team's training can have many watchers).
+          every<{ user_id: string; document_id: string; reel_id: string }>((from, to) =>
+            db.from("reel_progress").select("user_id,document_id,reel_id").in("document_id", few).in("user_id", part).order("reel_id").order("user_id").range(from, to),
+          ),
+        ]);
+        reelRows.push(...r);
+        progress.push(...w);
       }
       const total = new Map<string, number>(), ready = new Map<string, number>(), watched = new Map<string, Set<string>>();
       for (const r of reelRows) {
@@ -209,7 +232,7 @@ export const supabaseStore: LifecycleStore = {
       const emails = part.map((id) => auth.get(id)?.email?.toLowerCase().trim()).filter((e): e is string => Boolean(e));
       const unsub = new Set(emails.length ? must<{ email: string }[]>(await db.from("email_unsubscribes").select("email").in("email", emails)).map((u) => u.email.toLowerCase()) : []);
       const history = new Map<string, SentFacts[]>();
-      for (const s of must<{ user_id: string; kind: LifecycleKind; send_at: string; document_id: string | null }[]>(sent)) {
+      for (const s of sent) {
         history.set(s.user_id, [...(history.get(s.user_id) ?? []), { kind: s.kind, sendAt: s.send_at, documentId: s.document_id }]);
       }
       for (const id of part) {
