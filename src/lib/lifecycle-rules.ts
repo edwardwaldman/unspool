@@ -59,7 +59,10 @@ export type AccountFacts = {
   excluded: boolean;
   /** IANA time zone, when known (profiles.time_zone). */
   timeZone: string | null;
-  /** The latest signed-in visit (public.visits.last_seen_at, kept 90 days), or null. */
+  /**
+   * The latest signed-in visit (public.visits.last_seen_at, kept 90 days), moved later by a document they made or a
+   * reel of theirs they watched since (the visit log can miss visits), or null when the visit log has none.
+   */
   lastSeenAt: string | null;
   /** Ready documents (not test mode), newest first. */
   docs: DocFacts[];

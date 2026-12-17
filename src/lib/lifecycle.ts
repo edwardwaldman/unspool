@@ -205,13 +205,13 @@ export const supabaseStore: LifecycleStore = {
       const kept = [...perUser.values()].flat();
       const docIds = kept.map((d) => d.id);
       const reelRows: { document_id: string; status: string }[] = [];
-      const progress: { user_id: string; document_id: string; reel_id: string }[] = [];
+      const progress: { user_id: string; document_id: string; reel_id: string; updated_at: string | null }[] = [];
       for (const few of chunks(docIds, 50)) {
         const [r, w] = await Promise.all([
           every<{ document_id: string; status: string }>((from, to) => db.from("reels").select("document_id,status").in("document_id", few).order("id").range(from, to)),
           // Only the owners' own watches count, so only theirs are read (a team's training can have many watchers).
-          every<{ user_id: string; document_id: string; reel_id: string }>((from, to) =>
-            db.from("reel_progress").select("user_id,document_id,reel_id").in("document_id", few).in("user_id", part).order("reel_id").order("user_id").range(from, to),
+          every<{ user_id: string; document_id: string; reel_id: string; updated_at: string | null }>((from, to) =>
+            db.from("reel_progress").select("user_id,document_id,reel_id,updated_at").in("document_id", few).in("user_id", part).order("reel_id").order("user_id").range(from, to),
           ),
         ]);
         reelRows.push(...r);
@@ -223,10 +223,26 @@ export const supabaseStore: LifecycleStore = {
         if (r.status === "ready") ready.set(r.document_id, (ready.get(r.document_id) ?? 0) + 1);
       }
       const ownerOf = new Map(kept.map((d) => [d.id, d.user_id]));
+      // Making a document or watching one of its reels is a visit too. The visit log can miss visits (its beacon is
+      // rate-limited per network, as in a school, and can be blocked), and "Pick up where you left off" must never
+      // tell a student who was here yesterday that it's been a few days. Only ever moves a known last visit later.
+      const active = new Map<string, number>();
+      const touch = (id: string, at: string | null) => {
+        const ms = at ? Date.parse(at) : NaN;
+        if (Number.isFinite(ms) && ms > (active.get(id) ?? 0)) active.set(id, ms);
+      };
+      for (const d of kept) touch(d.user_id, d.created_at);
       for (const w of progress) {
         if (ownerOf.get(w.document_id) !== w.user_id) continue; // a team member's watch isn't the owner's
         watched.set(w.document_id, (watched.get(w.document_id) ?? new Set()).add(w.reel_id));
+        touch(w.user_id, w.updated_at);
       }
+      const lastVisit = (id: string) => {
+        const seen = lastSeen.get(id);
+        if (!seen) return null; // no visit on record: "pick up" isn't sent at all
+        const later = active.get(id) ?? 0;
+        return later > Date.parse(seen) ? iso(later) : seen;
+      };
       // Unsubscribed addresses among these (email_unsubscribes keeps them lower-cased). A failed read throws: never
       // "nobody unsubscribed" by accident.
       const emails = part.map((id) => auth.get(id)?.email?.toLowerCase().trim()).filter((e): e is string => Boolean(e));
@@ -254,7 +270,7 @@ export const supabaseStore: LifecycleStore = {
           unsubscribed: email ? unsub.has(email.toLowerCase().trim()) : false,
           excluded: excludedFromResults(email),
           timeZone: zone.get(id) ?? null,
-          lastSeenAt: lastSeen.get(id) ?? null,
+          lastSeenAt: lastVisit(id),
           docs: docFacts,
           sent: history.get(id) ?? [],
         });

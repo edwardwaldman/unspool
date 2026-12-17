@@ -475,7 +475,7 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
   const d = (n: number) => `d0000000-0000-4000-8000-00000000000${n}`;
   type Row = Record<string, unknown>;
   const tables: Record<string, Row[]> = {
-    profiles: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ id: u(n), time_zone: n === 2 ? "America/New_York" : null })),
+    profiles: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: u(n), time_zone: n === 2 ? "America/New_York" : null })),
     documents: [
       { id: d(1), user_id: u(1), title: "Photosynthesis", reel_count: 10, created_at: ago(20), reached_reel: 2, test_mode: false, status: "ready" },
       { id: d(2), user_id: u(2), title: "The French Revolution", reel_count: 9, created_at: ago(10 * 24), reached_reel: null, test_mode: false, status: "ready" },
@@ -484,19 +484,26 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
       { id: d(5), user_id: u(5), title: "Owner test", reel_count: 5, created_at: ago(20), reached_reel: null, test_mode: false, status: "ready" },
       { id: d(7), user_id: u(7), title: "Unconfirmed", reel_count: 5, created_at: ago(20), reached_reel: null, test_mode: false, status: "ready" },
       { id: d(8), user_id: u(1), title: "Owner test mode", reel_count: 5, created_at: ago(21), reached_reel: null, test_mode: true, status: "ready" },
+      { id: d(9), user_id: u(8), title: "Back yesterday", reel_count: 5, created_at: ago(10 * 24), reached_reel: null, test_mode: false, status: "ready" },
     ],
     reels: [
       ...Array.from({ length: 10 }, (_, i) => ({ document_id: d(1), status: i < 4 ? "ready" : "pending" })),
       ...Array.from({ length: 9 }, () => ({ document_id: d(2), status: "ready" })),
-      ...[3, 4, 5, 7].flatMap((n) => Array.from({ length: 5 }, () => ({ document_id: d(n), status: "ready" }))),
+      ...[3, 4, 5, 7, 9].flatMap((n) => Array.from({ length: 5 }, () => ({ document_id: d(n), status: "ready" }))),
     ],
-    // u1 watched 1 reel of d1; a team member (u6) watched 6 more of it, which isn't u1's progress.
-    reel_progress: [{ user_id: u(1), document_id: d(1), reel_id: "r1" }, ...["r2", "r3", "r4", "r5", "r6", "r7"].map((r) => ({ user_id: u(6), document_id: d(1), reel_id: r }))],
+    // u1 watched 1 reel of d1; a team member (u6) watched 6 more of it, which isn't u1's progress. u8 watched a reel
+    // 20 hours ago that the visit log missed (its last logged visit is 6 days old).
+    reel_progress: [
+      { user_id: u(1), document_id: d(1), reel_id: "r1" },
+      ...["r2", "r3", "r4", "r5", "r6", "r7"].map((r) => ({ user_id: u(6), document_id: d(1), reel_id: r })),
+      { user_id: u(8), document_id: d(9), reel_id: "r9", updated_at: ago(20) },
+    ],
     visits: [
       { user_id: u(1), last_seen_at: ago(19) },
       { user_id: u(2), last_seen_at: ago(5 * 24) },
       { user_id: u(2), last_seen_at: ago(9 * 24) },
       { user_id: u(6), last_seen_at: ago(1) },
+      { user_id: u(8), last_seen_at: ago(6 * 24) },
       { user_id: null, last_seen_at: ago(4 * 24) },
       // 1,200 newer visits first: u2's rows are only on the second page of 1000.
       ...Array.from({ length: 1200 }, (_, i) => ({ id: `v${String(i).padStart(4, "0")}`, user_id: u(6), last_seen_at: ago(2 + i / 100) })),
@@ -512,6 +519,7 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
     { id: u(5), email: "owner-test-3@unspool.cc", email_confirmed_at: ago(100) },
     { id: u(6), email: "six@example.test", email_confirmed_at: ago(100) },
     { id: u(7), email: "seven@example.test", email_confirmed_at: null },
+    { id: u(8), email: "eight@example.test", email_confirmed_at: ago(100) },
   ];
   const values = (f: string) => f.slice(4, -1).split(",").map((s) => s.replace(/^"|"$/g, ""));
   const match = (row: Row, params: URLSearchParams) => {
@@ -563,13 +571,15 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
   try {
     const facts = await supabaseStore.load(RUN);
     const by = new Map(facts.map((a) => [a.userId, a]));
-    assert.deepEqual([...by.keys()].sort(), [u(1), u(2), u(3), u(4), u(5), u(7)].sort(), "doc owners of the last 2 days and accounts idle 2+ days; not the active team member");
+    assert.deepEqual([...by.keys()].sort(), [u(1), u(2), u(3), u(4), u(5), u(7), u(8)].sort(), "doc owners of the last 2 days and accounts idle 2+ days; not the active team member");
     const one = by.get(u(1))!;
     assert.equal(one.email, "One@Example.test");
     assert.deepEqual(one.docs.map((x) => x.id), [d(1)], "test-mode documents left out");
     assert.deepEqual({ reelCount: one.docs[0].reelCount, readyReels: one.docs[0].readyReels, watched: one.docs[0].watched }, { reelCount: 10, readyReels: 4, watched: 2 }, "watched: the owner's own (1) or the furthest opened (2), never the team member's");
     assert.equal(by.get(u(2))!.timeZone, "America/New_York");
     assert.equal(by.get(u(2))!.lastSeenAt, ago(5 * 24), "the latest visit, found on the second page");
+    assert.equal(by.get(u(8))!.lastSeenAt, ago(20), "a reel watched after the last logged visit counts as a visit");
+    assert.equal(by.get(u(3))!.lastSeenAt, null, "no visit on record stays unknown, whatever else the account did");
     assert.ok(requests.some((r) => r.startsWith("GET /rest/v1/visits?") && r.includes("offset=1000")), "visits read past the API's 1000-row cap");
     assert.equal(by.get(u(3))!.unsubscribed, true, "matched lower-cased");
     assert.equal(by.get(u(5))!.excluded, true, "owner test account");
@@ -581,7 +591,7 @@ test("supabaseStore reads the right rows and claims through the RPC", async () =
       ["One@Example.test", "2026-12-17T14:00:00.000Z"],
       ["two@example.test", "2026-12-17T19:00:00.000Z"],
     ]);
-    assert.deepEqual(res.skipped, { unsubscribed: 1, apple_relay: 1, excluded: 1, unconfirmed: 1 });
+    assert.deepEqual(res.skipped, { unsubscribed: 1, apple_relay: 1, excluded: 1, unconfirmed: 1, nothing_due: 1 }, "u8 was here 20 hours ago: no 'pick up'");
     assert.deepEqual(rpcs.map((r) => [r.p_kind, r.p_key, r.p_gap_hours, r.p_kind_gap_hours, r.p_kind_max]), [
       ["reels_waiting", `reels_waiting:${d(1)}`, 72, 0, null],
       ["pick_up", `pick_up:${u(2)}:2026-12-17`, 72, 336, 2],
