@@ -1,6 +1,7 @@
 # Open pull requests: status, conflicts, merge order
 
-**Updated:** 17 Dec 2026, about 20:10 UTC. Production (`claude/blissful-brown-msfagf`) is at `0af2347`.
+**Updated:** 17 Dec 2026, about 20:20 UTC. Production (`claude/blissful-brown-msfagf`) is at `e6ab78d` (the owner panel's
+**Agents** board, live since about 20:13 UTC). Every pull request below still merges into it cleanly.
 
 **Sources:**
 - The lead's merge plan for today's QA run. It includes two full trial merges with typecheck and the tests.
@@ -20,8 +21,8 @@ means the typecheck/lint or test workflow passed (only #6 and #13 carry those wo
 | PR | Branch | What it does | Status | Migration | Conflicts or breaks with | Wave, step |
 |---|---|---|---|---|---|---|
 | #1 | `claude/gmail-dark-mode-email` | Emails keep their dark colours in Gmail's iPhone app | Clean, Vercel ✓. Its own notes say it waits on your check of the test emails in Gmail on iPhone. | none | #11 (generated `brand/email/*.html`). #3 needs a small fix once #1 is in. | A7 |
-| #2 | `claude/modest-ptolemy-wumgm8` | Autoposter: posting volume, hook variants, analytics checkpoints | **Vercel ✗: the preview build fails** on every push since 12 Dec (latest: `e9e6539`, ERROR). About 3.4 GB of files. The posting session's branch. | none | none in git | C19: **don't merge as it is** |
-| #3 | `claude/free-reel-deletion-email` | **Draft.** Free plan storage rules and the "Keep your reels" email (nothing sends or deletes yet) | Draft until you say yes. It changes the Terms and Privacy text. | none | Merges cleanly with #1, but then doesn't compile without a two-line fix | C18 |
+| #2 | `claude/modest-ptolemy-wumgm8` | Autoposter: posting volume, hook variants, analytics checkpoints | **Vercel ✗: the preview build fails** on every push since 12 Dec (latest: `e9e6539`, ERROR). About 3.4 GB of files. The posting session's branch. | none | none in git | C22: **don't merge as it is** |
+| #3 | `claude/free-reel-deletion-email` | **Draft.** Free plan storage rules and the "Keep your reels" email (nothing sends or deletes yet) | Draft until you say yes. It changes the Terms and Privacy text. | none | Merges cleanly with #1, but then doesn't compile without a two-line fix | C21 |
 | #4 | `social/stop-bar-batch` | 8 new study-panic reels (not queued) | Clean, Vercel ✓. Files under `social/` only. | none | none | A3 |
 | #5 | `qa/email` | Unsubscribe on reels-ready, Ultra trial banner, one failure alert, welcome retries | Clean, Vercel ✓ | none | #11 (`scripts/auth-email-templates.mts`, and #5's email preview check), #15 (`src/app/api/cron/cleanup/route.ts`) | A5 |
 | #6 | `qa/perf` | No layout shift on reels, link previews, accessibility fixes, lighter home animation, the **Typecheck and lint** check | Clean, Vercel ✓, CI ✓ | **yes:** `20261217183000_perf_reels_status_updated_at.sql` | none | B9 |
@@ -29,15 +30,18 @@ means the typecheck/lint or test workflow passed (only #6 and #13 carry those wo
 | #8 | `qa/reels` | `reel_one_three_beats` flag (off) and a clearer out-of-credit message | Clean, Vercel ✓. Its first commit is already in production; the rest still adds 4 files. | none | none | B8 |
 | #9 | `qa/security` | Signing keys fail closed (no built-in default secret); no `x-powered-by` header | Clean, Vercel ✓. Production has the secrets it needs. Previews don't, so after this, signed-out visits on previews are refused. | none | none | A2 |
 | #10 | `qa/growth` | Counts Google/Apple sign-ups and paid visits; SEO on www; App Store docs | Clean, Vercel ✓ | **yes:** `20261217190000_visits_oauth_signups.sql` | none | A6 |
-| #11 | `qa/auth` | Sign-in inside Instagram/Facebook/TikTok browsers: email first, log-in codes, links that open anywhere | Clean, Vercel ✓. **Templates to paste in Supabase** after its deploy ([runbook section 7](OWNER-RUNBOOK.md#7-supabase-email-templates-after-pr-11)). | none | #1, #5 | B17, last of wave B |
+| #11 | `qa/auth` | Sign-in inside Instagram/Facebook/TikTok browsers: email first, log-in codes, links that open anywhere | Clean, Vercel ✓. **Templates to paste in Supabase** after its deploy ([runbook section 7](OWNER-RUNBOOK.md#7-supabase-email-templates-after-pr-11)). | none | #1, #5 | B20, last of wave B |
 | #12 | `qa/lead` | Shared-file changes: eslint ignores, middleware skips robots/sitemap/video files | Clean, Vercel ✓ | none | none | A4 |
 | #13 | `qa/tests` | 168 offline tests and the **Tests** check on every pull request | Clean, Vercel ✓, CI ✓ (Node 24 and 22) | none | none | B10 |
 | #14 | `qa/hardening` | Stripe webhook gaps, limits on paid work, plain-text titles, voice retries, an authorization check | Clean, Vercel ✓. Higher risk: webhook, uploads, pipeline. | none | none | B11 |
-| #15 | `qa/lifecycle` | "Your reels are waiting" and "Pick up where you left off" emails, behind a switch that's **off** | Clean, Vercel ✓. Merging sends nothing. | **yes:** `20261217201000_lifecycle_emails.sql` | #5 | B13 |
+| #15 | `qa/lifecycle` | "Your reels are waiting" and "Pick up where you left off" emails, behind a switch that's **off** | Clean, Vercel ✓. Merging sends nothing. | **yes:** `20261217213700_lifecycle_emails.sql` | #5 | B13 |
 | #16 | `qa/ux` | Easier taps and clearer first-run screens on phones: sign-in screen, FAQ rows, demo gate, loading-card text size, footer | Clean, Vercel ✓. It changes text sizes on the loading card where the `loading_5s` test runs (including the test side's 5-second teaser), so note the merge date when you read that test. | none | none | B14 |
 | #17 | `qa/compliance` | An AI label on shared reels; the Privacy Policy and DPA updated to match the code | Clean, Vercel ✓. **Read the new Privacy Policy and DPA wording first**: it's your legal text. | none | none | B15 |
-| #18 | `qa/parent-pay` | "Ask a parent to pay" link for students with no card, behind a switch that's **off** | Clean, Vercel ✓. It changes the Stripe webhook and adds a parent checkout page. | **yes:** `20261217201000_parent_pay_links.sql`, **same version number as #15's file** | none in git | B12 |
+| #18 | `qa/parent-pay` | "Ask a parent to pay" link for students with no card, behind a switch that's **off** | Clean, Vercel ✓. It changes the Stripe webhook and adds a parent checkout page. | **yes:** `20261217201000_parent_pay_links.sql` | none in git | B12 |
 | #19 | `qa/seo-pages` | Comparison and use-case pages, structured data, `llms.txt` | Clean, Vercel ✓. The new pages reach the sitemap only after #10 is in, with the small follow-up its notes give. | none | none | B16 |
+| #21 | `qa/engagement` | Quiz "Why" line, missed-question review, share card, account study streak, each behind its own switch, all **off** | Clean, Vercel ✓. Merging changes nothing anyone sees. | **yes:** `20261217200000_engagement_switches_study_days.sql`, **same version number as production's `ops_board` file** | none in git | B17 |
+| #22 | `qa/perf-tbt` | Less JavaScript for signed-out visitors (no sign-in library until needed); the home page's lower sections wake up later | Clean, Vercel ✓. Browser-side only. | none | none | B18 |
+| #23 | `qa/owner-ab` | `/owner/experiments`: progress toward each test's call with a date, chance to beat control, guardrails, a before/after panel for a forced test | Clean, Vercel ✓. Owner page only: who sees which side and the prices don't change. | none | none | B19 |
 | #20 | `qa/runbook` | This file and `docs/OWNER-RUNBOOK.md` | Clean, Vercel ✓. Docs only. | none | none | any time |
 
 ## Merge order
@@ -64,26 +68,29 @@ One at a time. After each, wait for the production deployment to show **Ready** 
 10. **#13 tests.** Tests and the Tests workflow only.
 11. **#14 hardening.** After #13, so the tests run on it. Afterwards check Stripe → **Developers** → **Webhooks** → the
     endpoint: recent deliveries succeed (2xx).
-12. **#18 parent-pay.** After #14, since both change the Stripe webhook (they merge cleanly). First rename one of the
-    two `20261217201000_…` migration files on its own branch (see below). Then apply its migration. The switch stays
-    off.
+12. **#18 parent-pay.** After #14, since both change the Stripe webhook (they merge cleanly). Then apply its
+    migration. The switch stays off.
 13. **#15 lifecycle.** Any time after #5. First one catch-up merge on its branch that keeps both cleanup steps (see the
     conflicts below). Then apply its migration. The switch stays off.
 14. **#16 UX.**
 15. **#17 compliance.** Read the new legal wording first.
 16. **#19 SEO pages.** After #10. Then ask Claude for the follow-up in #19's notes that adds the new pages to the
     sitemap.
-17. **#11 auth, last.** It's the second of both conflicting pairs. Once #1 and #5 are in, ask Claude for one catch-up
+17. **#21 engagement.** First rename its `20261217200000_…` migration file on its branch, because production's
+    `ops_board` file has the same number. Then apply its migration. Every switch stays off until you turn it on.
+18. **#22 perf-tbt.** Browser-side only. After it, check that signing in and out still works on `/` and `/studio`.
+19. **#23 owner-ab.** Owner page only.
+20. **#11 auth, last.** It's the second of both conflicting pairs. Once #1 and #5 are in, ask Claude for one catch-up
     merge on `qa/auth` that resolves both (the resolution is written down below). Then paste the four Supabase
     templates after its deploy.
 
-Steps 12-16 can go in any order among themselves.
+Steps 12-19 can go in any order among themselves.
 
 ### Wave C: not ready
 
-18. **#3 (draft).** Only after #1, with the two-line fix below, and only once you've said yes to the storage rules
+21. **#3 (draft).** Only after #1, with the two-line fix below, and only once you've said yes to the storage rules
     and the Terms change.
-19. **#2: don't merge it as it is.** Its preview build fails on every push since 12 Dec. The lead's plan traces this to
+22. **#2: don't merge it as it is.** Its preview build fails on every push since 12 Dec. The lead's plan traces this to
     the `reel-system/remotion` files, which the root `tsconfig.json` type-checks without their packages. Merging it
     would make every production build fail: the site would keep serving the last good deploy, but nothing more could
     go live. It would also add about 2.7 GB of media to every production build. Two options, your call:
@@ -111,7 +118,7 @@ Consider making **Typecheck and lint** and **Tests** required checks on the prod
 | #1 × #11 | Conflict in the four generated `brand/email/*.html` files | Don't hand-merge generated HTML. Keep #1's `src/lib/email-layout.ts` and #11's script, then rebuild the four files with the script. |
 | #5 × #15 | Conflict in `src/app/api/cron/cleanup/route.ts`: both add a step at the same spot and both change the job's reply | Keep both imports. After the subscription re-read, run the welcome retry, then the lifecycle step. The reply includes `welcomes` and `lifecycle`. |
 | #1 × #3 | No git conflict, but #1 removes a helper (`gm()`) that #3's new notice box calls, so the merged code doesn't compile | On #3, after #1: call `onDark(` instead of `gm(` in the notice box, and give it #1's background fill |
-| #15 and #18 | No git conflict, but both migration files start `20261217201000_` | Fine for the SQL editor, which this runbook uses. The Supabase command-line tool keys migrations by that number, so rename one, for example #18's to `20261217201500_…`, on its own branch before it merges. |
+| #21 and production | No git conflict, but #21's migration starts `20261217200000_`, like production's `ops_board` file (already applied). The Supabase command-line tool keys migrations by that number. | Rename #21's, for example to `20261217200500_…`, on its branch before it merges. (#15 had the same clash with #18 and renamed its file to `20261217213700_…`.) |
 
 Several pull requests touch the same shared files without conflicting:
 - `package.json`: #5, #7 and #10 each add one `test:` line. The merged file was checked to parse.
@@ -126,9 +133,9 @@ re-run it before worrying.
 
 ## Still being built when this was written
 
-- On GitHub but no pull request yet: `qa/perf-tbt`, `qa/a11y`. As pushed so far, neither adds a migration, a switch
-  or a change to `vercel.json` or `package.json`.
-- Not pushed yet: `qa/engagement`, `qa/bugs`, `qa/bugs-ui`, `qa/help`, `qa/owner-ab`, `qa/referrals`.
+- On GitHub but no pull request yet: `qa/a11y`. As pushed so far, it adds no migration, switch, or change to
+  `vercel.json` or `package.json`.
+- Not pushed yet: `qa/bugs`, `qa/bugs-ui`, `qa/help`, `qa/referrals`.
 
 Each one's pull request will say whether it adds a migration or a switch and what it conflicts with. Until this file
 is refreshed, check the **Files changed** tab of each new pull request for `supabase/migrations/`.

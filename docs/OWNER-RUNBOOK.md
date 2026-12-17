@@ -4,9 +4,9 @@ One place for running Unspool day to day: every switch and how to flip it, the d
 requests, the settings production needs, the scheduled jobs, how to merge and undo a change, how to read the owner
 pages, the Supabase email templates, and a 15-minute weekly check.
 
-- **Checked against:** production commit `0af2347` (live on Vercel on 17 Dec 2026) and the pull requests open that
-  evening. When the code changes, a section here can go stale. Each section names the file it came from, so it can
-  be checked again.
+- **Checked against:** production commit `e6ab78d` (live on Vercel since about 20:13 UTC on 17 Dec 2026) and the pull
+  requests open that evening. When the code changes, a section here can go stale. Each section names the file it came
+  from, so it can be checked again.
 - **The open pull requests**, with their merge order, are in [`docs/PR-INDEX.md`](PR-INDEX.md).
 - **Words used here:**
   - A **pull request** (PR) is a proposed change.
@@ -55,6 +55,7 @@ first: it only reads.
 | A/B tests | `experiments` table | `/owner/experiments`, or SQL | Within 30 seconds |
 | Lifecycle emails (arrives with PR #15) | `app_settings.lifecycle_emails` | SQL only | Next daily cleanup run (the 04:00 UTC hour) |
 | "Ask a parent to pay" (arrives with PR #18) | `app_settings.parent_pay_enabled` | SQL only | Next page load |
+| Quiz "Why", missed-question review, share card, study streak (arrive with PR #21) | `app_settings.engagement_flags` | SQL only | Within 60 seconds |
 | Limits and prices | Vercel environment variables | Vercel settings, then a redeploy | After the redeploy ([section 3](#3-environment-variables)) |
 
 ### 1.1 The settings row (`public.app_settings`)
@@ -69,6 +70,7 @@ There is exactly one row (`id = true`). Its columns (from `supabase/migrations/*
 | `owner_ip_hashes` | Networks you've used recently, stored as salted hashes, never raw addresses. Test accounts made on them skip the per-network free limits for 7 days after you were last seen there. At most 5. Written automatically. | Empty | Don't edit. To forget them all (say, after using café wifi), run the SQL below. Your current network is added back on your next visit. |
 | `play_preview_launched_at` | When the signed-out 5-second preview went live (15 Dec). `/owner/experiments` compares the same length of time before and after it. If it's empty, that card says "The launch time isn't recorded yet." | Empty | SQL below (the time is filled in for you) |
 | `lifecycle_emails` | **Not live yet. Arrives with PR #15 and its migration.** On: the daily cleanup job sends the "Your reels are waiting" and "Pick up where you left off" emails. | Off | SQL below. Only after PR #15 is merged and its migration is applied. |
+| `engagement_flags` | **Not live yet. Arrives with PR #21 and its migration.** Four switches, each `true` or missing: `quiz_why` (a "Why:" line after each quiz answer), `quiz_review` (missed questions asked again at the end of the last reel), `share_card` ("Share what you learned" image card), `streak` (account study streak, one missed day a week forgiven). Anything but a literal `true` means off. | `{}` (all off) | SQL below. Only after PR #21 is merged and its migration is applied. |
 | `parent_pay_enabled` | **Not live yet. Arrives with PR #18 and its migration.** On: a student who answers "No card" after leaving checkout can send a parent a pay link. Off: the box is hidden and every link stops working at once; nothing is deleted. | Off | SQL below. Only after PR #18 is merged and its migration is applied. |
 | `updated_at` | When the row last changed. | | Automatic |
 
@@ -94,6 +96,10 @@ update public.app_settings set lifecycle_emails = false where id;
 -- "Ask a parent to pay" (only after PR #18 is merged AND its migration is applied)
 update public.app_settings set parent_pay_enabled = true  where id;
 update public.app_settings set parent_pay_enabled = false where id;
+
+-- Engagement switches (only after PR #21 is merged AND its migration is applied). One at a time:
+update public.app_settings set engagement_flags = engagement_flags || '{"quiz_why": true}'::jsonb where id;
+update public.app_settings set engagement_flags = engagement_flags - 'quiz_why' where id;
 ```
 
 ### 1.2 Reel pipeline flags (`pipeline_flags`)
@@ -244,25 +250,32 @@ Rules the code follows (`src/lib/experiments.ts`, `src/lib/experiment-results.ts
 **Rule of thumb:** a migration is applied by hand in the Supabase SQL Editor ([How to run SQL](#how-to-run-sql-used-throughout))
 after its pull request is merged and the production deployment shows **Ready**. Merging never applies it.
 
-All four of today's migrations are safe to apply after the merge. The code behind each one works or stays switched
-off until the migration is in. None has been run on production. The agents that wrote #10's and #15's files tried
-them on a throwaway local database.
+All five pull-request migrations below are safe to apply after the merge. The code behind each one works or stays
+switched off until the migration is in. None has been run on production. The agents that wrote #10's and #15's files
+tried them on a throwaway local database.
 
-| Order | File | Pull request | What it does | Notes |
+Already done: production commit `e6ab78d` (the owner panel's **Agents** board) came with
+`20261217200000_ops_board.sql`. It's already applied: Supabase's history lists `ops_board`.
+
+| Item | File | Pull request | What it does | Notes |
 |---|---|---|---|---|
 | 1 | `supabase/migrations/20261217183000_perf_reels_status_updated_at.sql` | #6 (`qa/perf`) | Adds an index so status lookups on reels stop reading the whole table (about 140 ms a call). | Run this file **on its own**, never pasted together with another file: `create index concurrently` can't run inside a transaction. If the run is interrupted, the file explains how to check for an invalid index and redo it. |
 | 2 | `supabase/migrations/20261217190000_visits_oauth_signups.sql` | #10 (`qa/growth`) | Google and Apple sign-ups also mark their visit as a sign-up (before, only email sign-ups did). Fixes the visits kept so far (90 days). | The owner panel works the same with or without it. This keeps the stored flag right for anything else that reads it. |
-| 3 | `supabase/migrations/20261217201000_lifecycle_emails.sql` | #15 (`qa/lifecycle`) | Adds the `lifecycle_emails` switch (off), a `profiles.time_zone` column, the `lifecycle_emails` log table and the function that claims each email before it's sent. | **Applying it sends nothing.** Emails start only when you turn the switch on ([1.1](#11-the-settings-row-publicapp_settings)). |
-| 4 | `supabase/migrations/20261217201000_parent_pay_links.sql` | #18 (`qa/parent-pay`) | Adds the `parent_pay_enabled` switch (off) and the `parent_pay_links` table: server only, nothing granted to signed-in or signed-out users. | Applying it shows nobody anything until you turn the switch on. **Its number is the same as #15's** (see below). |
+| 3 | `supabase/migrations/20261217213700_lifecycle_emails.sql` | #15 (`qa/lifecycle`) | Adds the `lifecycle_emails` switch (off), a `profiles.time_zone` column, the `lifecycle_emails` log table and the function that claims each email before it's sent. | **Applying it sends nothing.** Emails start only when you turn the switch on ([1.1](#11-the-settings-row-publicapp_settings)). |
+| 4 | `supabase/migrations/20261217201000_parent_pay_links.sql` | #18 (`qa/parent-pay`) | Adds the `parent_pay_enabled` switch (off) and the `parent_pay_links` table: server only, nothing granted to signed-in or signed-out users. | Applying it shows nobody anything until you turn the switch on. |
+| 5 | `supabase/migrations/20261217200000_engagement_switches_study_days.sql` | #21 (`qa/engagement`) | Adds the `engagement_flags` switches (all off) and the server-only `study_days` table for the streak. | Applying it changes nothing anyone sees until you turn a switch on. **Its number is the same as production's `ops_board` file** (see below). |
 
-The order follows the file names. The four are independent of each other, so a different order also works.
+Apply each one after its own pull request merges, in whatever order they merge: the five are independent of each
+other. In the merge order in [`docs/PR-INDEX.md`](PR-INDEX.md), that's #10's file first, then #6's, #18's, #15's and
+#21's.
 
-**Two files share the number `20261217201000`** (#15's and #18's). That doesn't matter in the SQL Editor. The Supabase
-command-line tool keys migrations by that number, though, so one of them (say #18's, to `20261217201500_…`) should be
-renamed on its own branch before it merges.
+**#21's file has the same number as production's `ops_board` file** (`20261217200000`). That doesn't matter in the
+SQL Editor. The Supabase command-line tool keys migrations by that number, though, so rename #21's file (for example
+to `20261217200500_…`) on its branch before it merges. #15 had the same problem with #18 and has already renamed its
+file.
 
 The other open pull requests add no migrations (checked with `git diff` against each branch's merge base, 17 Dec,
-about 20:05 UTC). Pull requests opened later may add more: [`docs/PR-INDEX.md`](PR-INDEX.md) has a "Migration" note
+about 20:20 UTC). Pull requests opened later may add more: [`docs/PR-INDEX.md`](PR-INDEX.md) has a "Migration" note
 for each one.
 
 **How to apply one:**
@@ -275,6 +288,7 @@ for each one.
      say `true`.
    - #15: `select lifecycle_emails from public.app_settings where id;` should say `false`.
    - #18: `select parent_pay_enabled from public.app_settings where id;` should say `false`.
+   - #21: `select engagement_flags from public.app_settings where id;` should say `{}`.
 
 > **Don't use `supabase db push` on this project.** The migration history Supabase keeps doesn't match the files in
 > the repo:
@@ -318,7 +332,8 @@ database, so that's a decision for you, not a default.
 ### 3.2 Every variable the app reads
 
 The required ones are needed for the site to work at all. "Missing" means not set in production on 17 Dec. These are
-all 91 names the code in `src/` reads. No open pull request adds a new one (checked 17 Dec, about 20:10 UTC).
+all 91 names the code in `src/` reads. The only new one in an open pull request is `ENGAGEMENT_SWITCHES` (#21). It's
+for local development only: production ignores it, so don't set it in Vercel (checked 17 Dec, about 20:20 UTC).
 
 **Required (all set):**
 
@@ -491,7 +506,7 @@ Things to know:
   say it's on Hobby. So roll back as soon as you spot the problem, before anything else is merged.
 - **After a rollback, merges stop going live.** Vercel turns off automatic production updates until you undo it. To
   undo: **Overview** → **Manage** on the Production Deployment tile → pick the deployment to put live → **Confirm**.
-- **Database changes aren't rolled back.** A migration you applied stays. Today's four are safe with the older code:
+- **Database changes aren't rolled back.** A migration you applied stays. Today's five are safe with the older code:
   they only add things the older code doesn't read, and #10's keeps the same function signature.
 - **Environment variables aren't re-read.** The rolled-back deployment keeps the values it was built with.
 - **To undo a merge for good:** the merged pull request on GitHub has a **Revert** button. It opens a new pull request
@@ -517,9 +532,10 @@ The cards, top to bottom:
 
 | Card | What it tells you | Worry when |
 |---|---|---|
-| Header: **Ad schedule**, **>_ Terminal** (desktop), **Refresh** | The posting schedule; the whole panel on one screen; reload | |
+| Header: **Agents**, **Ad schedule**, **>_ Terminal** (desktop), **Refresh** | **Agents** (`/owner/ops`, added 17 Dec) is a live board of the work Claude runs for you: workflows, agents, pull requests, report emails and the agents' machine, refreshed every 15 s while open. Then the posting schedule; the whole panel on one screen; reload. | The Agents board not updating while agents are meant to be running |
 | Clock | Your local time, plus Eastern time, which the day charts use | |
-| **Paywall hits**, **Sign-up → paywall → unlock** | How many people reached the paywall, and the funnel from sign-up to paying. The funnel card only appears once PR #10 is merged. | Under about 20 people, it's a hint, not a result |
+| **Paywall hits** | People who reached the paywall in the last 24 h and since the last deploy, how many tapped through, and the latest ones (each opens its visit) | The "Last:" time is red: nobody has reached the paywall in 12 hours, which can mean it's broken |
+| **Sign-up → paywall → unlock** | The funnel from sign-up to paying. The card only appears once PR #10 is merged. | Under about 20 people, it's a hint, not a result |
 | **Premium users** | How many paid, how many are on the free trial, the next payment due, and each subscriber with their status. If they cancelled, why. | **payment failed** (red), or "No payments coming" |
 | **Credit purchases (top-ups)** | Top-up packs bought | |
 | **Tests & experiments** | How many tests are running. Opens the A/B page. | |
@@ -573,6 +589,12 @@ The cards, top to bottom:
   - **For `price_week`,** while the test is on, a Stripe line confirms both prices exist at $3.99 and $5.99 (✓). Opening
     the page creates the $5.99 price if it's missing; nothing is charged. A red ✗ means checkout can't charge that
     price: ask for a fix.
+- **A forced test splits nobody.** While a side is forced (as `price_week` is until 23 Dec), nobody new is added to the
+  results, so its table stops growing and its verdict shows the forced side. Once PR #23 is merged, its card instead
+  compares the forced stretch with the same length of time just before it. That comparison is labelled "not
+  randomized": other things change over time too.
+- **PR #23 also adds** progress bars toward the call thresholds with an estimated "callable around" date, the chance
+  test beats control next to each p-value, and guardrail rows that flag a downstream number getting worse.
 - **Up next:** the queued test ideas.
 - **`?view=terminal`** (link top right) shows the same page in the terminal look.
 
