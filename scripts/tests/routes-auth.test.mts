@@ -299,3 +299,20 @@ describe("public forms refuse malformed input with 400", () => {
     assert.equal(supabase.callsTo("documents", "POST").length, 0, "no document was created");
   });
 });
+
+describe("the sign-in callback keeps people on this site", () => {
+  test("a next= that leaves the site falls back to the home page; a same-site one is kept", async () => {
+    const { GET } = await import(src("app/auth/callback/route.ts"));
+    const go = async (q: string) => new URL((await GET(request(`/auth/callback${q}`))).headers.get("location") ?? "");
+    for (const evil of ["https://evil.example", "//evil.example", "/\\evil.example"]) {
+      const to = await go(`?error=access_denied&next=${encodeURIComponent(evil)}`);
+      assert.equal(to.origin, "https://www.unspool.test");
+      assert.equal(to.searchParams.get("next"), "/", evil);
+    }
+    const kept = await go(`?error=access_denied&next=${encodeURIComponent("/s/abc?reel=2")}`);
+    assert.equal(kept.searchParams.get("next"), "/s/abc?reel=2");
+    const missing = await go("?next=/studio");
+    assert.equal(missing.pathname, "/login");
+    assert.equal(missing.searchParams.get("error"), "missing_code");
+  });
+});

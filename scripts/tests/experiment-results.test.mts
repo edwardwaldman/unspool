@@ -3,10 +3,12 @@
 // in-memory database. (Stickiness, the split and owner exclusion are covered by scripts/experiments-test.mts.)
 import { beforeEach, describe, test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { src, supabase, uuid } from "./helpers/app.mts";
 
 const { twoProportion, experimentResults, MIN_EXPOSED, MIN_TRIALS, isResultRange } = await import(src("lib/experiment-results.ts"));
-const { clearExperimentCache } = await import(src("lib/experiments.ts"));
+const { clearExperimentCache, excludedFromResults } = await import(src("lib/experiments.ts"));
+const { DEFAULT_OWNER_EMAILS } = await import(src("lib/owner.ts"));
 
 const close = (a: number | null, b: number, eps = 1e-6, what = "") => assert.ok(a !== null && Math.abs(a - b) < eps, `${what} ${a} ≈ ${b}`);
 
@@ -150,5 +152,24 @@ describe("calling a test", () => {
     const [day] = await experimentResults([row("paywall_once") as never], "1d");
     assert.equal(all.arms[1].exposed, 3);
     assert.equal(day.arms[1].exposed, 1);
+  });
+});
+
+describe("owner exclusion", () => {
+  // The SQL reports leave the owner out with encode(sha256(convert_to('unspool-owner:' || lower(trim(email)), 'UTF8')),
+  // 'hex') = this hash; the app must use the same rule, or the owner's own trials and payments count in one and not the other.
+  const SQL_OWNER_HASH = "54b44c863384b307c580a620303205b8cdb121afcbe05ec2506a7aa4aaf38bed";
+  test("the default owner address hashes to the SQL reports' owner hash", () => {
+    const sqlRule = (email: string) => createHash("sha256").update(`unspool-owner:${email.trim().toLowerCase()}`).digest("hex");
+    assert.equal(sqlRule(DEFAULT_OWNER_EMAILS[0]), SQL_OWNER_HASH);
+  });
+  test("the owner stays excluded through the hash even when OWNER_EMAILS names someone else", () => {
+    assert.notEqual(process.env.OWNER_EMAILS, DEFAULT_OWNER_EMAILS[0]);
+    const owner = DEFAULT_OWNER_EMAILS[0];
+    for (const variant of [owner, ` ${owner.toUpperCase()} `]) assert.equal(excludedFromResults(variant), true);
+    assert.equal(excludedFromResults("owner-test-42@unspool.cc"), true);
+    assert.equal(excludedFromResults("owner-test-42@unspool.cc.evil.example"), false);
+    assert.equal(excludedFromResults("student@example.test"), false);
+    assert.equal(excludedFromResults(null), false);
   });
 });
