@@ -3,13 +3,14 @@
 import { ArrowLeft, Check, Eye, EyeOff, Search, X } from "lucide-react";
 import Link from "next/link";
 import { animate } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { supabaseConfigured, NEXT_COOKIE } from "@/lib/config";
+import { inAppBrowser, type InAppBrowser } from "@/lib/device";
 import { TERMS_VERSION } from "@/lib/legal";
 import { markLinkRequested } from "@/lib/link-pending";
 import type { AuthError, AuthOtpResponse, AuthResponse, AuthTokenResponsePassword, OAuthResponse } from "@supabase/supabase-js";
 import { supabaseBrowser } from "./supabase-browser";
-import { PROVIDER_NAME, SocialButtons, startSocialSignIn, type SocialProvider } from "./social-sign-in";
+import { PROVIDER_NAME, SocialButtons, startSocialSignIn, useAppleSignIn, type SocialProvider } from "./social-sign-in";
 import { track } from "../analytics/track";
 import { fileLabel } from "../reel/accent";
 import { toast } from "../ui/toast";
@@ -186,7 +187,9 @@ function friendly(e: AuthErr) {
  * iPhone closes a backgrounded tab; coming back used to land on the start of sign-up with the picked file gone.
  */
 const PENDING_CODE = "unspool:pending-code";
-type PendingCode = { email: string; mode: "signup" | "login"; next: string | null; reason: string | null; at: number; resendAt: number };
+/** Which email the code came in: a sign-up confirmation, or a log-in code ("Email me a code"). */
+type CodeKind = "signup" | "email";
+type PendingCode = { email: string; mode: "signup" | "login"; kind?: CodeKind; next: string | null; reason: string | null; at: number; resendAt: number };
 function savePendingCode(p: PendingCode | null) {
   try {
     if (p) sessionStorage.setItem(PENDING_CODE, JSON.stringify(p));
@@ -202,15 +205,90 @@ function readPendingCode(): PendingCode | null {
   }
 }
 
+/** Supabase's answer to a log-in code for an address with no account: treated as sent, so the form never tells. */
+const noAccount = (e: AuthErr) => /signups? not allowed for otp/i.test(e.message);
+/** "Only request this after 42 seconds": a code went to this address moments ago, and it still works. */
+const codeJustSent = (e: AuthErr) => /after \d+ seconds?/i.test(e.message);
+
+const noSubscribe = () => () => {};
+/** The app whose built-in browser this is (Instagram, Facebook, TikTok...), read in the browser only. */
+function useInAppBrowser() {
+  const ua = useSyncExternalStore(noSubscribe, () => navigator.userAgent, () => "");
+  return inAppBrowser(ua);
+}
+
+const browserFor = (os: InAppBrowser["os"]) => (os === "iOS" ? "Safari" : os === "Android" ? "Chrome" : "Safari or Chrome");
+
+/** Opens this page in Chrome from an Android app's browser, or on the plain address when Chrome isn't installed. */
+function chromeIntent(l: Location) {
+  return `intent://${l.host}${l.pathname}${l.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(l.href)};end`;
+}
+
+/**
+ * Inside Instagram, Facebook, TikTok and other apps' browsers Google refuses to sign anyone in (and Apple often fails),
+ * so the pop-up says so up front, leads with email (which keeps the picked file: it lives in this browser), and gives a
+ * way out to a real browser for anyone who'd rather use Google.
+ */
+function InAppNotice({ app, os, apple, holdingFile }: InAppBrowser & { apple: boolean; holdingFile: boolean }) {
+  const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState<string | null>(null);
+  const where = app ? `the ${app} app's browser` : "an app's built-in browser";
+  const browser = browserFor(os);
+  const copy = async () => {
+    const href = window.location.href;
+    try {
+      await navigator.clipboard.writeText(href);
+      setCopied(true);
+      setManual(null);
+    } catch {
+      // Some app browsers block the clipboard: show the address, selected, to copy by hand.
+      setManual(href);
+    }
+  };
+  return (
+    <div className="mb-3 rounded-[16px] bg-paper px-4 py-3 text-[13px] leading-snug text-ink" role="note" data-testid="inapp-banner">
+      <p>
+        You&apos;re in {where}. {apple ? "Google and Apple sign-in don't" : "Google sign-in doesn't"} work here: use your email, or open Unspool in {browser}.
+      </p>
+      {os === "iOS" && <p className="mt-1.5 text-muted">Tap &bull;&bull;&bull; then Open in external browser.</p>}
+      {holdingFile && <p className="mt-1.5 text-muted">Your file stays here: in another browser you&apos;d pick it again.</p>}
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-semibold">
+        <button type="button" onClick={() => void copy()} className="text-thread hover:underline" data-testid="inapp-copy">
+          {copied ? "Link copied" : "Copy link"}
+        </button>
+        {os === "Android" && (
+          <a href={chromeIntent(window.location)} className="text-thread hover:underline" data-testid="inapp-chrome">
+            Open in Chrome
+          </a>
+        )}
+      </div>
+      {manual && (
+        <input
+          readOnly
+          value={manual}
+          autoFocus
+          onFocus={(e) => e.currentTarget.select()}
+          aria-label="This page's address"
+          className="field mt-2 w-full px-3 py-2 text-[12.5px]"
+        />
+      )}
+    </div>
+  );
+}
+
 /**
  * Sign up / log in popup. Sign-up is email + password, confirmed with a 6-digit code from the email,
  * so a visitor who picked a file never leaves the page. Google stays available (the picked file is
- * parked in IndexedDB across the redirect).
+ * parked in IndexedDB across the redirect). Log-in is a password or a 6-digit code by email. In an app's built-in
+ * browser (Instagram, Facebook, TikTok), where Google refuses to sign in, email comes first.
  */
 export function AuthModal() {
   const { open, mode, next, onDone, reason } = useAuthModal();
   const file = useHeldFile();
+  const inApp = useInAppBrowser();
+  const apple = useAppleSignIn();
   const [step, setStep] = useState<"form" | "code">("form");
+  const [codeKind, setCodeKind] = useState<CodeKind>("signup");
   const [email, setEmail] = useDraft("auth-email");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -248,6 +326,7 @@ export function AuthModal() {
     if (!p || open) return;
     const t = window.setTimeout(() => {
       openAuth(p.mode, { next: p.next ?? undefined, reason: p.reason ?? undefined });
+      setCodeKind(p.kind ?? "signup");
       setCodeEmail(p.email);
       setCode(emptyCode());
       setNow(Date.now());
@@ -295,14 +374,15 @@ export function AuthModal() {
     savePendingCode(null);
     setAuthMode(m);
   };
-  const toCode = (to: string) => {
+  const toCode = (to: string, kind: CodeKind = "signup") => {
+    setCodeKind(kind);
     setCodeEmail(to);
     setCode(emptyCode());
     const t = Date.now();
     setNow(t);
     setResendAt(t + RESEND_COOLDOWN_S * 1000);
     setStep("code");
-    savePendingCode({ email: to, mode, next, reason, at: t, resendAt: t + RESEND_COOLDOWN_S * 1000 });
+    savePendingCode({ email: to, mode, kind, next, reason, at: t, resendAt: t + RESEND_COOLDOWN_S * 1000 });
     // The picked file goes into the browser's storage too, so it survives the tab being closed while they're in Mail.
     if (file) void stashFile(file);
   };
@@ -436,6 +516,35 @@ export function AuthModal() {
     if (data.user) finish(data.user, false);
   };
 
+  /** Ask Supabase for a log-in code. Never makes an account. True once there's a code to type (or seems to be). */
+  const sendLoginCode = async (addr: string) => {
+    const { error } = await withTimeout<AuthOtpResponse>(
+      (await supabaseBrowser()).auth.signInWithOtp({ email: addr, options: { shouldCreateUser: false, emailRedirectTo: callback() } }),
+    );
+    // No account with this address, or a code went to it a moment ago: both carry on exactly like a fresh send, so the
+    // form never tells anyone which addresses have accounts (and the earlier code still works).
+    if (!error || noAccount(error) || codeJustSent(error)) return true;
+    fail(error);
+    return false;
+  };
+
+  /** "Email me a code": log in without a password (an account made with Google has none), typed in this window. */
+  const emailCode = async () => {
+    if (busy) return;
+    clearErr();
+    const addr = email.trim();
+    if (!addr) return setErr("Enter your email first.");
+    setBusy(true);
+    try {
+      const sent = await sendLoginCode(addr);
+      setBusy(false);
+      if (sent) toCode(addr, "email");
+    } catch {
+      setBusy(false);
+      setErr(UNREACHABLE);
+    }
+  };
+
   const verify = async (token = code.join("")) => {
     if (busy) return;
     clearErr();
@@ -443,7 +552,9 @@ export function AuthModal() {
     setBusy(true);
     let res;
     try {
-      res = await withTimeout<AuthResponse>((await supabaseBrowser()).auth.verifyOtp({ email: codeEmail, token, type: "signup" }));
+      // "email" checks both kinds of code Supabase sends for a log-in: the log-in code, or (for an account that never
+      // confirmed its sign-up) a fresh sign-up code.
+      res = await withTimeout<AuthResponse>((await supabaseBrowser()).auth.verifyOtp({ email: codeEmail, token, type: codeKind === "email" ? "email" : "signup" }));
     } catch {
       setBusy(false);
       return setErr(UNREACHABLE);
@@ -464,6 +575,10 @@ export function AuthModal() {
       setCode(emptyCode());
       return;
     }
+    if (codeKind === "email") {
+      if (data.session && data.user) return finish(data.user, false);
+      return setErr("That didn't sign you in. Ask for a new code.");
+    }
     // A brand-new account: Studio greets it with the welcome pop-up and tour.
     try {
       window.localStorage.setItem(WELCOME_FLAG, "1");
@@ -483,7 +598,9 @@ export function AuthModal() {
     clearErr();
     let error;
     try {
-      ({ error } = await withTimeout<AuthOtpResponse>((await supabaseBrowser()).auth.resend({ type: "signup", email: codeEmail, options: { emailRedirectTo: callback() } })));
+      if (codeKind === "email") {
+        if (!(await sendLoginCode(codeEmail))) return;
+      } else ({ error } = await withTimeout<AuthOtpResponse>((await supabaseBrowser()).auth.resend({ type: "signup", email: codeEmail, options: { emailRedirectTo: callback() } })));
     } catch {
       return setErr(UNREACHABLE);
     }
@@ -520,6 +637,86 @@ export function AuthModal() {
         </>
       )}
     </p>
+  );
+
+  const emailForm = (
+    <form onSubmit={submit} noValidate className="space-y-3">
+      <label className="block">
+        <span className="label">Email</span>
+        <input
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          autoComplete="email"
+          className="field mt-1.5 w-full px-3.5 py-2.5 text-[14px]"
+        />
+      </label>
+      <PasswordField
+        label="Password"
+        value={password}
+        onChange={editPassword(setPassword)}
+        invalid={Boolean(pwErr)}
+        shake={shake}
+        placeholder="Enter your password"
+        autoComplete={signup ? "new-password" : "current-password"}
+      />
+      {signup ? (
+        <>
+          {/* Asked for only once they've started a password, so the form starts short. */}
+          {(password || confirm) && (
+          <div className="animate-[term-in_.25s_ease-out]">
+          <PasswordField
+            label="Confirm password"
+            value={confirm}
+            onChange={editPassword(setConfirm)}
+            invalid={Boolean(pwErr)}
+            shake={shake}
+            placeholder="Re-enter your password"
+            autoComplete="new-password"
+          />
+          </div>
+          )}
+          {pwErr && (
+            <p className="-mt-1 text-[13px] text-coral" role="alert">
+              {pwErr}
+            </p>
+          )}
+          <label className="flex items-start gap-2.5 text-[12.5px] leading-snug text-muted">
+            <input type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--thread)]" />
+            <span>Send me occasional product updates. Optional.</span>
+          </label>
+        </>
+      ) : (
+        <>
+          {pwErr && (
+            <p className="-mt-1 text-[13px] text-coral" role="alert">
+              {pwErr}
+            </p>
+          )}
+          <button type="button" onClick={forgot} className="text-[13px] text-muted hover:text-ink">
+            Forgot password?
+          </button>
+        </>
+      )}
+      {errorBlock}
+      <button type="submit" disabled={busy} className="btn-primary w-full py-3 text-[14.5px]">
+        {busy ? "One moment" : signup ? "Create account" : "Log in"}
+      </button>
+      {!signup && (
+        <button type="button" onClick={() => void emailCode()} disabled={busy} className="btn-secondary w-full py-3 text-[14.5px]" data-testid="email-code-login">
+          Email me a code instead
+        </button>
+      )}
+      {signup && (
+        <p className="text-center text-[12px] leading-snug text-muted">
+          By creating an account, you agree to our{" "}
+          <Link href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms of Service</Link>, including the arbitration agreement and class action waiver, and our{" "}
+          <Link href="/privacy" target="_blank" className="text-ink underline underline-offset-2">Privacy Policy</Link>.
+        </p>
+      )}
+    </form>
   );
 
   return (
@@ -560,7 +757,11 @@ export function AuthModal() {
             <p className="mt-1.5 text-center text-[14px] text-muted">
               We sent a 6-digit code to <span className="text-ink">{codeEmail}</span>
             </p>
-            {signup && <p className="mt-1 text-center text-[12.5px] text-muted">No code? If this email already has an account, log in instead.</p>}
+            {codeKind === "email" ? (
+              <p className="mt-1 text-center text-[12.5px] text-muted">No code? Check the address, or create an account.</p>
+            ) : (
+              signup && <p className="mt-1 text-center text-[12.5px] text-muted">No code? If this email already has an account, log in instead.</p>
+            )}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -593,6 +794,7 @@ export function AuthModal() {
           </>
         ) : (
           <>
+            {inApp && <InAppNotice {...inApp} apple={apple} holdingFile={Boolean(file)} />}
             <p className="mt-1 text-center text-[13.5px] text-muted">
               {signup ? "Already have an account? " : "New to Unspool? "}
               <button type="button" onClick={() => switchMode(signup ? "login" : "signup")} className="text-thread hover:underline">
@@ -600,83 +802,29 @@ export function AuthModal() {
               </button>
             </p>
 
-            {/* The quickest ways in, so the biggest buttons (Apple appears once it's switched on in Supabase) */}
-            <SocialButtons className="mt-5" onPick={social} disabled={busy} />
-            <div className="label my-3.5 flex items-center gap-3 !text-[10px]">
-              <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or with email <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
-            </div>
-            <form onSubmit={submit} noValidate className="space-y-3">
-              <label className="block">
-                <span className="label">Email</span>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  autoComplete="email"
-                  className="field mt-1.5 w-full px-3.5 py-2.5 text-[14px]"
-                />
-              </label>
-              <PasswordField
-                label="Password"
-                value={password}
-                onChange={editPassword(setPassword)}
-                invalid={Boolean(pwErr)}
-                shake={shake}
-                placeholder="Enter your password"
-                autoComplete={signup ? "new-password" : "current-password"}
-              />
-              {signup ? (
-                <>
-                  {/* Asked for only once they've started a password, so the form starts short. */}
-                  {(password || confirm) && (
-                  <div className="animate-[term-in_.25s_ease-out]">
-                  <PasswordField
-                    label="Confirm password"
-                    value={confirm}
-                    onChange={editPassword(setConfirm)}
-                    invalid={Boolean(pwErr)}
-                    shake={shake}
-                    placeholder="Re-enter your password"
-                    autoComplete="new-password"
-                  />
-                  </div>
-                  )}
-                  {pwErr && (
-                    <p className="-mt-1 text-[13px] text-coral" role="alert">
-                      {pwErr}
-                    </p>
-                  )}
-                  <label className="flex items-start gap-2.5 text-[12.5px] leading-snug text-muted">
-                    <input type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--thread)]" />
-                    <span>Send me occasional product updates. Optional.</span>
-                  </label>
-                </>
-              ) : (
-                <>
-                  {pwErr && (
-                    <p className="-mt-1 text-[13px] text-coral" role="alert">
-                      {pwErr}
-                    </p>
-                  )}
-                  <button type="button" onClick={forgot} className="text-[13px] text-muted hover:text-ink">
-                    Forgot password?
-                  </button>
-                </>
-              )}
-              {errorBlock}
-              <button type="submit" disabled={busy} className="btn-primary w-full py-3 text-[14.5px]">
-                {busy ? "One moment" : signup ? "Create account" : "Log in"}
-              </button>
-              {signup && (
-                <p className="text-center text-[12px] leading-snug text-muted">
-                  By creating an account, you agree to our{" "}
-                  <Link href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms of Service</Link>, including the arbitration agreement and class action waiver, and our{" "}
-                  <Link href="/privacy" target="_blank" className="text-ink underline underline-offset-2">Privacy Policy</Link>.
+            {inApp ? (
+              <>
+                {/* In an app's browser Google refuses to sign in, and email keeps the picked file in this browser: email first. */}
+                <div className="mt-5">{emailForm}</div>
+                <div className="label my-3.5 flex items-center gap-3 !text-[10px]">
+                  <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
+                </div>
+                <p className="mb-2.5 text-center text-[12.5px] leading-snug text-muted" data-testid="inapp-social-note">
+                  {!signup && "Signed up with Google? Use Email me a code above. "}
+                  These don&apos;t work inside {inApp.app ? `the ${inApp.app} app` : "this app"}: open Unspool in {browserFor(inApp.os)} first.
                 </p>
-              )}
-            </form>
+                <SocialButtons onPick={social} disabled={busy} />
+              </>
+            ) : (
+              <>
+                {/* The quickest ways in, so the biggest buttons (Apple appears once it's switched on in Supabase) */}
+                <SocialButtons className="mt-5" onPick={social} disabled={busy} />
+                <div className="label my-3.5 flex items-center gap-3 !text-[10px]">
+                  <div className="h-px flex-1 rounded-full bg-white/[0.06]" /> Or with email <div className="h-px flex-1 rounded-full bg-white/[0.06]" />
+                </div>
+                {emailForm}
+              </>
+            )}
           </>
         )}
       </div>
