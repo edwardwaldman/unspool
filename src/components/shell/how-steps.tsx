@@ -1,8 +1,9 @@
 "use client";
 
 import { FileText, Heart, MessageCircle, Send, Upload } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
+import { useMedia } from "../ui/use-media";
 
 type Step = readonly [title: string, body: string];
 
@@ -17,10 +18,19 @@ const REELS = [
 /**
  * How it works, as a self-playing loop: a stage acts out the active step while the list beside it
  * highlights where we are. Advances on a timer (not scroll); click a step to jump to it.
+ * It holds still while the pointer or keyboard focus is on it, stops with the Pause button, and doesn't start at all
+ * with Reduce Motion on (WCAG 2.2.2: anything moving on its own for more than 5 seconds needs a way to stop it).
  */
 export function HowSteps({ steps }: { steps: readonly Step[] }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  // Read after hydration (false on the server), so the Pause / Play label never mismatches.
+  const reduce = useMedia("(prefers-reduced-motion: reduce)");
+  // null until they press Pause or Play: plays by itself unless the system asks for reduced motion.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const playing = choice ?? !reduce;
+  const paused = !playing || hovered || focused;
 
   useEffect(() => {
     if (paused) return;
@@ -29,10 +39,16 @@ export function HowSteps({ steps }: { steps: readonly Step[] }) {
   }, [active, paused, steps.length]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <section
       className="mt-24 grid items-center gap-10 border-t border-line pt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      // Keyboard focus only: a mouse click focuses the step too, and that shouldn't freeze the loop after the pointer leaves.
+      onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+      }}
     >
       <div className="rounded-[16px] relative mx-auto flex h-[300px] w-full max-w-[420px] items-center justify-center overflow-hidden border border-line bg-surface">
         <AnimatePresence mode="wait">
@@ -44,11 +60,12 @@ export function HowSteps({ steps }: { steps: readonly Step[] }) {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.35 }}
           >
-            {active === 0 ? <DropScene /> : active === 1 ? <ReadScene /> : <SwipeScene />}
+            {active === 0 ? <DropScene still={!playing} /> : active === 1 ? <ReadScene /> : <SwipeScene still={!playing} />}
           </motion.div>
         </AnimatePresence>
       </div>
 
+      <div>
       <ol className="flex flex-col">
         {steps.map(([title, body], i) => {
           const on = i === active;
@@ -82,12 +99,17 @@ export function HowSteps({ steps }: { steps: readonly Step[] }) {
           );
         })}
       </ol>
+      <button type="button" onClick={() => setChoice(!playing)} className="label mt-2 inline-flex min-h-[44px] items-center pl-6 hover:text-ink">
+        {playing ? "Pause" : "Play"}
+      </button>
+      </div>
     </section>
+    </MotionConfig>
   );
 }
 
 /** 01: a file drops into the upload zone. */
-function DropScene() {
+function DropScene({ still = false }: { still?: boolean }) {
   return (
     <div className="relative flex h-[190px] w-[260px] flex-col items-center justify-end border-2 border-dashed border-thread/50 pb-5">
       <motion.div
@@ -100,8 +122,8 @@ function DropScene() {
       </motion.div>
       <motion.div
         className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-thread"
-        animate={{ opacity: [0.5, 1, 0.5] }}
-        transition={{ duration: 1.4, repeat: Infinity }}
+        animate={still ? { opacity: 1 } : { opacity: [0.5, 1, 0.5] }}
+        transition={still ? { duration: 0 } : { duration: 1.4, repeat: Infinity }}
       >
         <Upload size={14} strokeWidth={2} /> Drop it here
       </motion.div>
@@ -146,12 +168,13 @@ function ReadScene() {
 }
 
 /** 03: reels swipe up on a phone. */
-function SwipeScene() {
+function SwipeScene({ still = false }: { still?: boolean }) {
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (still) return;
     const t = setInterval(() => setI((n) => (n + 1) % REELS.length), 1100);
     return () => clearInterval(t);
-  }, []);
+  }, [still]);
   const r = REELS[i];
   return (
     <div className="relative h-[250px] w-[142px] overflow-hidden rounded-[20px] border border-ink/30 bg-black p-[4px]">

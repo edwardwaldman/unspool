@@ -62,10 +62,11 @@ export function LegalH3({ children }: { children: React.ReactNode }) {
   return <h3 className="mt-6 mb-2 text-[16px] font-semibold text-ink">{children}</h3>;
 }
 
-/** Flat, bordered table that scrolls sideways on narrow screens instead of widening the page. */
+/** Flat, bordered table that scrolls sideways on narrow screens instead of widening the page. The scrolling box takes
+ * keyboard focus, so it can be scrolled with the arrow keys, and is named after its columns (WCAG 2.1.1). */
 export function LegalTable({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   return (
-    <div className="rounded-[16px] my-5 overflow-x-auto border border-line">
+    <div className="rounded-[16px] my-5 overflow-x-auto border border-line" tabIndex={0} role="region" aria-label={`Table: ${head.join(", ")}`}>
       <table className="w-full min-w-[560px] border-collapse text-left text-[13.5px] leading-[1.55]">
         <thead>
           <tr className="border-b border-line bg-surface">

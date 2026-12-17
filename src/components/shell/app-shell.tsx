@@ -117,6 +117,9 @@ export function AppShell({
         className={`fixed inset-x-0 top-0 z-40 h-16 ipad:h-20 items-center gap-8 border-b border-line bg-paper px-5 transition-transform duration-300 lg:px-10 ${
           feed || workbench ? `hidden lg:flex ${workbench ? "ipad:lg:hidden" : ""}` : "flex"
         } ${barShown || workbench ? "translate-y-0" : "-translate-y-full"}`}
+        // Tabbing onto its links brings the bar in: they were focusable while it sat off screen, so keyboard focus
+        // went somewhere nobody could see (WCAG 2.4.7 / 2.4.11).
+        onFocusCapture={() => setBarShown(true)}
       >
         <Link href="/" className="inline-block origin-left ipad:scale-[1.35]">
           <Wordmark size={24} />
