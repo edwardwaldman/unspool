@@ -239,13 +239,13 @@ const WORDS = window.TL.words, CHUNKS = [];
 function captions(g, t) {
   const c = CHUNKS.find((ch, i) => t >= ch[0].start - 0.05 && t < (CHUNKS[i + 1] ? CHUNKS[i + 1][0].start - 0.05 : ch[ch.length - 1].end + 0.35));
   if (!c) return;
-  g.save(); g.font = "60px Arc"; g.textAlign = "left"; g.lineJoin = "round";
+  g.save(); g.font = "46px Arc"; g.textAlign = "left"; g.lineJoin = "round";
   const parts = c.map((w) => w.text.replace(/[.,]$/, "").toUpperCase()), sp = g.measureText(" ").width, ws = parts.map((s) => g.measureText(s).width);
   let total = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1); const k = total > 660 ? 660 / total : 1;
   const y = 640, pop = Math.min(1, (t - c[0].start + 0.05) / 0.08);
   g.translate(360, y); g.scale(k * (0.9 + 0.1 * pop), k * (0.9 + 0.1 * pop)); let x = -total / 2;
   parts.forEach((s, i) => { const on = t >= c[i].start - 0.03 && t < (c[i + 1] ? c[i + 1].start : c[i].end + 0.35);
-    g.lineWidth = 12; g.strokeStyle = "#000"; g.strokeText(s, x, 22); g.fillStyle = on ? "#ffe03c" : "#fff"; g.fillText(s, x, 22); x += ws[i] + sp; });
+    g.lineWidth = 10; g.strokeStyle = "#000"; g.strokeText(s, x, 17); g.fillStyle = on ? "#ffe03c" : "#fff"; g.fillText(s, x, 17); x += ws[i] + sp; });
   g.restore();
 }
 window.renderAt = (t) => {
