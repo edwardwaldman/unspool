@@ -27,6 +27,11 @@ import { sentenceCase } from "./text";
 import { useReelSound } from "./sfx";
 import { track } from "../analytics/track";
 import { markEnded, markLeft, useWatchedOnce } from "./watched-once";
+import { DocumentEnd, isDocumentEnd } from "../engagement/document-end";
+import { useQuizLog } from "../engagement/quiz-log";
+import { whyLine } from "../engagement/quiz-why";
+import { markStudyDay } from "../engagement/study-day";
+import { useSwitches } from "../engagement/switches";
 
 export type ReelChrome = {
   /** Extra bottom inset (keeps overlays clear of the phone's home indicator). */
@@ -132,6 +137,25 @@ export function ReelView({
   const watchedOnce = useWatchedOnce(reel.id);
   const gated = Boolean(replayGate) && watchedOnce && !preview && !record;
   const pb = usePlayback({ script, audio: reel.audio, active: active && !gated, hold: summaryOpen || held, onEnded, silent: preview, video, record, onVideoError: () => setVideoBroken(true), resumeSeg });
+  // Learning and habit features (src/components/engagement), each behind its own switch, all off by default: the quiz's
+  // one-line "Why", the missed questions asked again at the end of the document (with the score and "Share what you
+  // learned"), and the account streak (a reel watched to its end or a quiz answered counts the day).
+  const studying = !preview && !record && !spool.id.startsWith("share-");
+  const sw = useSwitches(studying);
+  const teach = useMemo(() => (sw.quizWhy ? whyLine(script.quiz, script.beats) : undefined), [sw.quizWhy, script]);
+  useQuizLog(studying && (sw.quizReview || sw.shareCard) ? spool.id : null, reel.index, pb.quiz, script.quiz.answer);
+  const studied = studying && sw.streak && active && ((pb.quiz.revealed && pb.quiz.selected !== null) || pb.ended);
+  useEffect(() => {
+    if (studied) markStudyDay();
+  }, [studied]);
+  const [endClosed, setEndClosed] = useState(false);
+  const endShown = studying && (sw.quizReview || sw.shareCard) && active && pb.ended && !endClosed && isDocumentEnd(spool, reel);
+  // Replaying the last reel brings the end card back when it ends again.
+  useEffect(() => {
+    if (pb.ended || !endClosed) return;
+    const id = requestAnimationFrame(() => setEndClosed(false));
+    return () => cancelAnimationFrame(id);
+  }, [pb.ended, endClosed]);
   useEffect(() => {
     if (!active || preview || record) return;
     writeResume(pb.ended || pb.seg === 0 ? null : { id: reel.id, seg: pb.seg });
@@ -176,10 +200,11 @@ export function ReelView({
     advance.current = onAdvance;
   }, [onAdvance]);
   useEffect(() => {
-    if (!pb.ended || !active || held || summaryOpen) return;
+    // Not while the end-of-document card is up (in the All spools feed the next document's reel would take its place).
+    if (!pb.ended || !active || held || summaryOpen || endShown) return;
     const t = window.setTimeout(() => advance.current?.(), 900);
     return () => window.clearTimeout(t);
-  }, [pb.ended, active, held, summaryOpen]);
+  }, [pb.ended, active, held, summaryOpen, endShown]);
   // A single tap waits a beat to see if it's a double tap (a like), so a like doesn't pause and resume the reel. What
   // the tap means (pause, play, replay) is decided when the finger lands, and the delayed action asks for that state
   // instead of flipping it: a flip that landed after a swipe, a sheet or the reel's end inverted the reel (the reel
@@ -545,7 +570,7 @@ export function ReelView({
         // to the left of the frame). It stops above the mute button, which stays.
         <motion.div key="quiz-card" className="absolute inset-x-3 z-20 flex items-center justify-center" style={{ top: below + (nudgeRoom ? 70 : 4), bottom: bottom + (record ? 20 : 58) }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, pointerEvents: "none" }} transition={QUIZ_FADE}>
           <div className="h-full w-full max-w-[440px]">
-          <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} progress={kind === "quiz" && !pb.lineWaiting ? fraction : kind === "quiz" ? 0 : undefined} timing={{ speech: pb.segment.speech, words: pb.words }} onAnswer={(i) => {
+          <QuizCard quiz={script.quiz} state={pb.quiz} waitLeft={pb.quizWaitLeft} progress={kind === "quiz" && !pb.lineWaiting ? fraction : kind === "quiz" ? 0 : undefined} timing={{ speech: pb.segment.speech, words: pb.words }} teach={teach} onAnswer={(i) => {
             // Inside the tap: wake the sound engine so the verdict's chime / thud plays (it waits for it if needed).
             if (!preview && !record) unlockReelAudio();
             pb.answer(i);
@@ -724,6 +749,7 @@ export function ReelView({
           </span>
         </button>
       )}
+      {endShown && <DocumentEnd spool={spool} switches={sw} onClose={() => setEndClosed(true)} />}
       {overlay}
     </div>
   );

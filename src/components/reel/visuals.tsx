@@ -15,6 +15,7 @@ import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
 import { countable, cueOf, cuePassed, cueTimes, currentCue, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords, type WordTiming } from "./text";
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
+import { whyLabel, type Why } from "../engagement/quiz-why";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
 // (set on the frame), sits on the flat tinted backdrop, and uses solid, rounded, bordered panels.
@@ -695,6 +696,7 @@ export function QuizCard({
   onAnswer,
   progress,
   timing,
+  teach,
 }: {
   quiz: ReelScript["quiz"];
   state: QuizState;
@@ -703,6 +705,12 @@ export function QuizCard({
   /** How far through the question's clip the voice is (0..1), and its word times: each answer comes in as it's read. */
   progress?: number;
   timing?: WordTiming;
+  /**
+   * Switch quiz_why (src/components/engagement): the verdict reads as a tick or a cross with its word, and the panel
+   * under the card gives the one-line "Why" from the reel itself. null: the reel has nothing to say why (the panel
+   * keeps its explanation). Left out (the switch is off): the card as before.
+   */
+  teach?: Why | null;
 }) {
   const reduce = useReducedMotion();
   // The card speaks the reel's language (a Slovak reel's quiz said "Quick check" and "Not quite"): the language the
@@ -711,7 +719,9 @@ export function QuizCard({
   const t = playerWords(lang);
   const right = state.revealed && state.selected === quiz.answer;
   const wrong = state.revealed && state.selected !== null && state.selected !== quiz.answer;
-  const verdict = state.selected === null ? `⏰ ${t.timeUp}` : right ? `🎉 ${t.correct}` : `😬 ${t.notQuite}`;
+  // Right and wrong never by colour alone (sage and coral are 1.28:1 apart): with quiz_why a tick or a cross says it.
+  const verdicts = teach !== undefined ? [`⏰ ${t.timeUp}`, `✓ ${t.correct}`, `✗ ${t.notQuite}`] : [`⏰ ${t.timeUp}`, `🎉 ${t.correct}`, `😬 ${t.notQuite}`];
+  const verdict = state.selected === null ? verdicts[0] : right ? verdicts[1] : verdicts[2];
   const verdictColor = state.selected === null ? "rgba(255,255,255,.8)" : right ? "var(--sage)" : "var(--coral)";
   const secs = Math.ceil((waitLeft * QUIZ_WAIT_MS) / 1000);
   const urgent = state.waiting && secs <= 3;
@@ -768,7 +778,7 @@ export function QuizCard({
               the card 14 px and the verdict 42 px more, and the card, centred, jumped each time. */}
           {/* ml-auto: on a narrow card, where it drops under the sticker, it stays at the right edge (it sat mid-card). */}
           <span className="ml-auto grid items-center justify-items-end [&>*]:[grid-area:1/1]">
-            {[`⏰ ${t.timeUp}`, `🎉 ${t.correct}`, `😬 ${t.notQuite}`].map((v) => (
+            {verdicts.map((v) => (
               <span key={v} aria-hidden className="invisible whitespace-nowrap text-[18px] font-black leading-none">
                 {v}
               </span>
@@ -861,7 +871,14 @@ export function QuizCard({
             {[true, false].map((plus) => (
               <p key={String(plus)} className={state.revealed && plus === right ? "" : "invisible"}>
                 {plus && <span className="mr-1.5 font-black text-sage">+1 🧠</span>}
-                <MarkedText text={quiz.explain} />
+                {teach ? (
+                  <span data-testid="quiz-why">
+                    <span className="mr-1.5 font-black text-thread">{whyLabel(lang)}:</span>
+                    {teach.quoted ? `“${teach.text}”` : teach.text}
+                  </span>
+                ) : (
+                  <MarkedText text={quiz.explain} />
+                )}
               </p>
             ))}
           </div>
