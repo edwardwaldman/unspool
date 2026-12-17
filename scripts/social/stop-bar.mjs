@@ -91,7 +91,7 @@ const REELS = [
     ig: "stop the bar before the quiz bell rings 🔔 pop quiz energy, but make it a game." },
   { slug: "200-page-reading", clause: ["before you open the", "200-page reading"], label: "READING STARTS IN", green: [587, 90], miss: "short", v1: 720, v2: 980,
     title: "Stop the Bar Before You Open the 200-Page Reading 📚", short: "stop the bar before you open the 200-page reading 📚 how many pages are you behind?",
-    ig: "stop the bar before you open the 200-page reading 📚 skip the 40-page read, keep the point." },
+    ig: "stop the bar before you open the 200-page reading 📚 skip the 200-page read, keep the point." },
   { slug: "mom-checks-grades", clause: ["before mom checks", "your grades"], label: "GRADE CHECK IN", green: [667, 94], miss: "past", v1: 690, v2: 950,
     title: "Stop the Bar Before Mom Checks Your Grades 😳", short: "stop the bar before mom checks your grades 😳 one try. go.",
     ig: "stop the bar before mom checks your grades 😳 the portal refresh at 9 pm." },

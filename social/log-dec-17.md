@@ -109,3 +109,18 @@ real batch was rendered.
   - Whether each platform's upload accepts the files. That needs a real upload, which this run must not do.
 - **All 8 use the same timeline,** so they share the same audio bed and pacing. Only the hook, the countdown
   label, the green-zone position and the speeds change. If the format works, a later batch could vary the timing.
+
+## Review (second pass, about 17:55 UTC)
+
+A second pass re-checked this batch and fixed three small things. Nothing was posted or queued.
+
+- **Re-checked:** a fresh render of all 8 gave the same sha256 for every mp4 as `qa.json`. On the encoded files,
+  nothing at all (text or shapes) is drawn outside x 60..1020, y 220..1500: the brightest pixel there is 37 on every
+  frame, the background level. Typecheck and lint are clean.
+- **Fixed, `QUEUE-PLAN.md`:** every weekday in the table was one day off (18 Dec 2026 is a Friday, not a Thursday).
+  The stop rule no longer says 0.8 is the autoposter's own threshold: that is its 3-post rule for variants and
+  settings, and its weak-format line is `weak_score` 0.7. The plan also notes the posting branch's timing-challenge
+  conventions (own family per ad, owner-set topic tags) and its YouTube spam-guard entry, for the owner to weigh.
+- **Fixed, 200-page-reading caption:** the Instagram and Facebook text said "skip the 40-page read" under a
+  200-page hook; it now says "skip the 200-page read". The generator was changed and the JSON regenerated; the mp4
+  came out byte-identical, so `qa.json` still holds.

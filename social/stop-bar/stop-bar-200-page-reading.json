@@ -9,7 +9,7 @@
  "duration_s": 15,
  "size": "1080x1920",
  "caption_short_form": "stop the bar before you open the 200-page reading 📚 how many pages are you behind?",
- "caption_instagram": "stop the bar before you open the 200-page reading 📚 skip the 40-page read, keep the point. turn your notes into reels at unspool.cc (link in bio)",
+ "caption_instagram": "stop the bar before you open the 200-page reading 📚 skip the 200-page read, keep the point. turn your notes into reels at unspool.cc (link in bio)",
  "platforms": [
   "tiktok",
   "instagram",
@@ -48,7 +48,7 @@
    "text": "stop the bar before you open the 200-page reading 📚 how many pages are you behind? turn your notes into study reels at unspool.cc #studytok #studytips #study #studying"
   },
   "instagram": {
-   "text": "stop the bar before you open the 200-page reading 📚 skip the 40-page read, keep the point. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks"
+   "text": "stop the bar before you open the 200-page reading 📚 skip the 200-page read, keep the point. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks"
   },
   "youtube": {
    "title": "Stop the Bar Before You Open the 200-Page Reading 📚",
@@ -56,7 +56,7 @@
   },
   "facebook": {
    "title": "stop the bar before you open the 200-page reading 📚 how many pages are you behind?",
-   "text": "stop the bar before you open the 200-page reading 📚 skip the 40-page read, keep the point.\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #college #collegehacks"
+   "text": "stop the bar before you open the 200-page reading 📚 skip the 200-page read, keep the point.\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #college #collegehacks"
   }
  },
  "made_with": "scripts/social/stop-bar.mjs (ffmpeg only: flat brand shapes, brand fonts, synthesized audio; no voice)"
