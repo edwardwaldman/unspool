@@ -25,10 +25,11 @@ async function resend(path: string, body: unknown) {
   return err;
 }
 
-// Resend refusing the sending domain or the API key stops every email at once, the owner's alert emails included. On
-// 10-11 Dec the domain showed as unverified for well over a day and every email failed (welcomes, trial notices,
-// receipts) with nobody told. So that failure goes to the owner's phone (alert-text.ts), at most once an hour. Never
-// throws: the caller still gets the original error.
+// Resend refusing the sending domain or the API key stops every email at once, the owner's alert emails included. From
+// late November to 11 Dec the app's key belonged to a Resend account where unspool.cc wasn't verified, so sends were
+// refused ("domain is not verified": welcomes, reels-ready, trial notices, receipts, the owner's failure alert) and
+// nobody was told. So that failure goes to the owner's phone (alert-text.ts), at most once an hour. Never throws: the
+// caller still gets the original error.
 const SENDING_DOWN = /domain is not verified|api key is invalid|missing_api_key/i;
 async function alertIfSendingDown(status: number, err: string) {
   if (!(status === 401 || status === 403 || SENDING_DOWN.test(err))) return;

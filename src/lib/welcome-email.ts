@@ -8,10 +8,10 @@ import { adminClient } from "./supabase/admin";
 // the Google / email-link callback both call sendWelcome). What Unspool does, how to make the first reel, and what the
 // free plan includes, with a button straight to the Studio.
 //
-// A failed send is put back to "not sent", and sendMissedWelcomes() (for a daily job) tries those again: on 10-11 Dec
-// the sending domain was refused for over a day and the people who signed up then never got one, because only a later
-// sign-in could retry. The window is a week, so a late retry, or an email sign-up confirmed days after the form (its
-// profile dates from the form), still gets it.
+// A failed send is put back to "not sent", and sendMissedWelcomes() (for a daily job) tries those again: until 11 Dec
+// Resend refused every send (the app's key was from an account where the domain wasn't verified) and the people who
+// signed up then never got one, because only a later sign-in could retry. The window is a week, so a late retry, or an
+// email sign-up confirmed days after the form (its profile dates from the form), still gets it.
 
 const WINDOW_MS = 7 * 24 * 3600 * 1000;
 
