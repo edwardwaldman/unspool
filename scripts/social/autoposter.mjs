@@ -2125,7 +2125,7 @@ function cmdDaily(log, ads) {
   const followers = Object.entries(snap).filter(([pl]) => pls.includes(pl)).map(([pl, x]) => `${pl}: ${x.followers ?? "n/a"}${prevSnap[pl]?.followers != null && x.followers != null ? ` (${x.followers - prevSnap[pl].followers >= 0 ? "+" : ""}${x.followers - prevSnap[pl].followers} since ${snapDates[snapDates.length - 2]})` : ""}`);
   const trends = trendsCheck();
   const allChanges = (log.decisions || []).filter((d) => new Date(d.at) >= since && d.kind !== "report").reverse();
-  const changes = allChanges.slice(0, 20).map((d) => `${tzParts(new Date(d.at)).date} ${d.decision} (${d.why})`);
+  const changes = allChanges.slice(0, 20).map((d) => `${tzParts(new Date(d.at)).date} ${d.decision ?? "owner order noted"} (${d.why})`);   // owner-order notes carry only a why
   if (allChanges.length > 20) changes.push(`...and ${allChanges.length - 20} older ones (social/log.json "decisions").`);
   const guard = pls.filter((pl) => guardOn(log.config.platforms[pl])).map((pl) => `${pl}: SPAM GUARD ON until ${log.config.platforms[pl].spam_guard_until}, held at ${log.config.platforms[pl].per_day} a day`);
   const errors = log.posts.filter((p) => p.status === "error" && daysAgo(p.created_at || p.scheduled_for) < 1);
