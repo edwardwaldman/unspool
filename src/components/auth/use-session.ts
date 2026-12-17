@@ -53,9 +53,20 @@ function start() {
   // visitor just to say so (~250 KB, one of the longest tasks after the page loads); a sign-in loads it when needed.
   if (!hasSession()) {
     set(false);
+    // Signed in from another tab meanwhile: the cookie is there when this tab is looked at again, so check it then.
+    const back = () => {
+      if (document.visibilityState !== "visible" || !hasSession()) return;
+      document.removeEventListener("visibilitychange", back);
+      check();
+    };
+    document.addEventListener("visibilitychange", back);
     return;
   }
-  // The auth library loads on demand, after the page has painted and hydrated.
+  check();
+}
+
+/** Who the session cookie belongs to, asked of the auth library (loaded on demand, after the page has hydrated). */
+function check() {
   supabaseBrowser()
     .then((supabase) => supabase.auth.getUser())
     .then(({ data }: { data: { user: { id: string; email?: string } | null } }) =>
