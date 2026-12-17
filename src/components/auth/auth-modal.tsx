@@ -229,7 +229,8 @@ function chromeIntent(l: Location) {
  * so the pop-up says so up front, leads with email (which keeps the picked file: it lives in this browser), and gives a
  * way out to a real browser for anyone who'd rather use Google.
  */
-function InAppNotice({ app, os, apple, holdingFile }: InAppBrowser & { apple: boolean; holdingFile: boolean }) {
+function InAppNotice({ app, os, holdingFile }: InAppBrowser & { holdingFile: boolean }) {
+  const apple = useAppleSignIn();
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState<string | null>(null);
   const where = app ? `the ${app} app's browser` : "an app's built-in browser";
@@ -286,7 +287,6 @@ export function AuthModal() {
   const { open, mode, next, onDone, reason } = useAuthModal();
   const file = useHeldFile();
   const inApp = useInAppBrowser();
-  const apple = useAppleSignIn();
   const [step, setStep] = useState<"form" | "code">("form");
   const [codeKind, setCodeKind] = useState<CodeKind>("signup");
   const [email, setEmail] = useDraft("auth-email");
@@ -794,7 +794,7 @@ export function AuthModal() {
           </>
         ) : (
           <>
-            {inApp && <InAppNotice {...inApp} apple={apple} holdingFile={Boolean(file)} />}
+            {inApp && <InAppNotice {...inApp} holdingFile={Boolean(file)} />}
             <p className="mt-1 text-center text-[13.5px] text-muted">
               {signup ? "Already have an account? " : "New to Unspool? "}
               <button type="button" onClick={() => switchMode(signup ? "login" : "signup")} className="text-thread hover:underline">
