@@ -1025,6 +1025,25 @@ export const PlanSchema = z.object({
 
 export type Plan = z.infer<typeof PlanSchema>;
 
+/**
+ * A document's title as plain words, for saving: no tags, no control or direction-flipping characters, and no web or
+ * email address. Titles are the writer's (from the document's own text) or a typed topic's, and they reach places that
+ * turn addresses into links: the "reels are ready" email links every https:// address in its text, and mail apps link
+ * addresses by themselves. So a document written to steer the writer can't put a live link in an email from Unspool.
+ * A name written without "https://" or "www." (a topic like "Wikipedia.org") stays as it is.
+ */
+export function plainTitle(raw: string | null | undefined, max = 200): string {
+  return (raw ?? "")
+    .replace(/<\/?[a-z][\w-]*(?:\s[^<>]*)?\/?>/gi, " ")
+    .replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, " ")
+    .replace(/\b(?:https?|ftp|file):\/\/\S*|\b(?:javascript|vbscript):\S+|\bdata:[\w.+-]+\/[\w.+-]+\S*|\bwww\.\S+/gi, " ")
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max)
+    .trim();
+}
+
 // ---------------------------------------------------------------------------
 // Audio / timing (stored in reels.audio_paths, keyed by segment key)
 // ---------------------------------------------------------------------------

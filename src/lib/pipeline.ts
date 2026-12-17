@@ -9,6 +9,7 @@ import { isPastedDocument, tidyPrompt } from "./prompt-text";
 import { openingWords, openingWordsNotes, textFirstWordsFrom } from "./opening-words";
 import { dispatch } from "./jobs";
 import type { AudioMap, Plan, ReelScript } from "./schema";
+import { plainTitle } from "./schema";
 import { buildSegments } from "./segments";
 import { warmVoiceSoon, warmWriter } from "./warm";
 import { adminClient } from "./supabase/admin";
@@ -716,7 +717,7 @@ function earlyReelOne(ctx: {
     const details = () =>
       db
         .from("documents")
-        .update({ title: p.title, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked, ...(fromQuick ? { status: "planning", extracted_text: fromQuick.text } : {}) })
+        .update({ title: plainTitle(p.title) || null, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked, ...(fromQuick ? { status: "planning", extracted_text: fromQuick.text } : {}) })
         .eq("id", documentId);
     // A file's plan (not the quick notes): the two saves at once, one round trip less. Its details are what the whole
     // plan's save writes anyway, so one landing without the other changes nothing. From the quick plan they stay in turn
@@ -827,7 +828,7 @@ function earlyReelOne(ctx: {
           const { error } = await db
             .from("documents")
             .update({
-              title: plan.title,
+              title: plainTitle(plan.title) || null,
               doc_type: plan.doc_type,
               sensitive: plan.sensitive,
               reel_count: count,
@@ -1303,7 +1304,7 @@ async function savePlanAndFund(documentId: string, doc: FundableDoc, ent: Awaite
     .from("documents")
     .update({
       status: "scripting",
-      title: plan.title,
+      title: plainTitle(plan.title) || null,
       doc_type: plan.doc_type,
       sensitive: plan.sensitive,
       language: plan.language?.trim().slice(0, 40) || null,
