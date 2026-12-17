@@ -3,14 +3,9 @@ import { Wordmark } from "@/components/ui/icons";
 import type { ParentView } from "@/lib/parent-pay";
 import { PARENT_LINK_DAYS, shortDate } from "@/lib/parent-pay-shared";
 import { formatCents, PLANS, TRIAL } from "@/lib/plans";
+import { ParentPayButton } from "./ask-parent-button";
 
 // What a payer sees at /pay/<code> (app/pay/[code]/page.tsx): the offer for a live link, or why there's nothing to pay.
-
-/** Why the button sent the payer back (app/api/parent-pay/checkout/route.ts). */
-export const PAY_BACK: Record<string, string> = {
-  busy: "Too many tries from this network. Wait a few minutes, then try again.",
-  unavailable: "Payments aren't available right now. Try again in a few minutes.",
-};
 
 /** The other ways a link can be: none of them says anything about the student. */
 const STATES: Record<Exclude<ParentView["state"], "ok">, { title: string; body: string }> = {
@@ -22,12 +17,12 @@ const STATES: Record<Exclude<ParentView["state"], "ok">, { title: string; body: 
   has_plan: { title: "Nothing to pay", body: "This account already has a plan, so there's nothing to pay here." },
 };
 
-export function ParentPayPage({ code, view, note }: { code: string; view: ParentView; note?: string }) {
+export function ParentPayPage({ code, view }: { code: string; view: ParentView }) {
   return (
     <main className="min-h-[100dvh] bg-paper px-4 pb-[max(32px,env(safe-area-inset-bottom))] pt-6 text-ink" data-testid="parent-pay">
       <div className="mx-auto w-full max-w-[440px]">
         <Wordmark size={22} />
-        {view.state === "ok" ? <Offer code={code} view={view} note={note} /> : <Other {...STATES[view.state]} />}
+        {view.state === "ok" ? <Offer code={code} view={view} /> : <Other {...STATES[view.state]} />}
         <p className="mt-10 text-center text-[12.5px] text-muted">
           Questions? <a className="underline underline-offset-2" href="mailto:hello@unspool.cc">hello@unspool.cc</a> ·{" "}
           <Link className="underline underline-offset-2" href="/terms">
@@ -55,7 +50,7 @@ function Other({ title, body }: { title: string; body: string }) {
   );
 }
 
-function Offer({ code, view, note }: { code: string; view: Extract<ParentView, { state: "ok" }>; note?: string }) {
+function Offer({ code, view }: { code: string; view: Extract<ParentView, { state: "ok" }> }) {
   const { name, trial, cents, expiresAt } = view;
   const price = formatCents(cents);
   const plus = PLANS.plus;
@@ -131,18 +126,9 @@ function Offer({ code, view, note }: { code: string; view: Extract<ParentView, {
         <p>You&apos;ll see the total at Stripe before you pay. Unspool doesn&apos;t see your card and won&apos;t email you.</p>
       </section>
 
-      {note && (
-        <p role="alert" className="mt-5 text-[13.5px] text-coral" data-testid="parent-pay-note">
-          {note}
-        </p>
-      )}
-
-      <form method="post" action="/api/parent-pay/checkout" className="mt-6">
-        <input type="hidden" name="code" value={code} />
-        <button type="submit" className="btn-primary min-h-[52px] w-full px-5 text-[16px]" data-testid="parent-pay-button">
-          {trial ? "Continue: $0 today" : `Continue to pay ${price}`}
-        </button>
-      </form>
+      <div className="mt-6">
+        <ParentPayButton code={code} label={trial ? "Continue: $0 today" : `Continue to pay ${price}`} />
+      </div>
       <p className="mt-2.5 text-center text-[12.5px] text-muted">Secure checkout by Stripe</p>
 
       <p className="mt-6 text-[12.5px] leading-snug text-muted">

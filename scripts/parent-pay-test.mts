@@ -261,11 +261,11 @@ async function makeLink(kind: "trial" | "subscription" = "trial") {
   return { status: res.status, body: (await res.json()) as { url?: string; name?: string; expiresAt?: string; code?: string; error?: string } };
 }
 const codeOf = (url: string) => url.split("/pay/")[1];
+/** The payer's button: JSON in, the Stripe address (or why not) out. */
 async function press(code: string) {
-  const form = new FormData();
-  form.set("code", code);
-  const res = await payPOST(new Request("https://www.unspool.test/api/parent-pay/checkout", { method: "POST", body: form }));
-  return { status: res.status, location: res.headers.get("Location") ?? "" };
+  const res = await payPOST(new Request("https://www.unspool.test/api/parent-pay/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) }));
+  const body = (await res.json()) as { url?: string; code?: string };
+  return { status: res.status, url: body.url ?? "", code: body.code ?? "" };
 }
 async function webhook(type: string, object: Row) {
   const res = await webhookPOST(new Request("https://www.unspool.test/api/stripe/webhook", { method: "POST", headers: { "stripe-signature": "t=1,v1=offline" }, body: JSON.stringify({ id: `evt_${uuid()}`, type, data: { object } }) }));
@@ -300,7 +300,7 @@ async function webhook(type: string, object: Row) {
   failAppSettings = false;
   switchOn(false);
   check((await pp.parentView(pp.newParentCode(), "ip")).state === "off", "off: the parent page says the link isn't active");
-  check((await press(pp.newParentCode())).location.endsWith("?e=off"), "off: the button opens no checkout");
+  check((await press(pp.newParentCode())).code === "off" && sessions.length === 0, "off: the button opens no checkout");
 
   // The student's own checkout, off and on: the same session.
   const own = async () => {
@@ -396,7 +396,7 @@ async function webhook(type: string, object: Row) {
   viewer = { userId: null, email: null, profile: null, isOwner: false, realUserId: null, realEmail: null };
   const r = await press(code);
   const s = sessions.at(-1)! as Session & { client_reference_id?: string; subscription_data?: { metadata?: Record<string, string>; trial_period_days?: number }; line_items?: { price: string }[]; success_url?: string; cancel_url?: string; payment_method_collection?: string };
-  check(r.status === 303 && r.location === s.url, "the button goes straight to Stripe Checkout (303)");
+  check(r.status === 200 && r.url === s.url, "the button gets the Stripe Checkout address, and the page goes there");
   check(s.client_reference_id === id && s.metadata?.user_id === id && s.subscription_data?.metadata?.user_id === id, "the student's id is in client_reference_id and both metadata");
   check(s.metadata?.kind === "subscription" && s.metadata?.parent_link === db.parent_pay_links[0].id && s.subscription_data?.metadata?.parent_link === db.parent_pay_links[0].id, "it's the usual subscription checkout, tagged with the link");
   check(!("customer" in s && s.customer) && !("customer_email" in s), "no Stripe customer and no email filled in: the payer types their own");
@@ -422,7 +422,7 @@ async function webhook(type: string, object: Row) {
   check(db.parent_pay_links[0].paid_at != null && db.parent_pay_links[0].subscription_id === subId, "the link is spent (paid_at)");
   check(emails.every((e) => !e.to.includes(PAYER_EMAIL)), `no email to the payer (${emails.length} email(s) went to the student's account)`);
   check((await pp.parentView(code, "payer-ip")).state === "paid", "the page now says it's already paid");
-  check((await press(code)).location.endsWith("?e=paid"), "and the button opens nothing");
+  check((await press(code)).code === "paid" && sessions.length === 2, "and the button opens nothing");
   // Retried webhook: nothing changes.
   const at = db.parent_pay_links[0].paid_at;
   await webhook("checkout.session.completed", paid);
@@ -448,13 +448,14 @@ async function webhook(type: string, object: Row) {
 
   // The student got a plan some other way: nothing to pay.
   Object.assign(db.profiles[0], { plan: "sub", tier: "plus", stripe_subscription_id: "sub_other", subscription_status: "active", current_period_end: new Date(Date.now() + 864e5).toISOString() });
-  check((await pp.parentView(code, "ip-a")).state === "has_plan" && (await press(code)).location.endsWith("?e=has_plan"), "the student already has a plan: nothing to pay");
+  check((await pp.parentView(code, "ip-a")).state === "has_plan" && (await press(code)).code === "has_plan", "the student already has a plan: nothing to pay");
 
   // Expired.
   Object.assign(db.profiles[0], { plan: "free", tier: "free", stripe_subscription_id: null, subscription_status: null });
   db.parent_pay_links[0].expires_at = new Date(Date.now() - 1000).toISOString();
-  check((await pp.parentView(code, "ip-a")).state === "expired" && (await press(code)).location.endsWith("?e=expired"), "past 7 days: expired, and no checkout");
-  check((await pp.parentView(pp.newParentCode(), "ip-a")).state === "invalid", "an unknown code: invalid");
+  check((await pp.parentView(code, "ip-a")).state === "expired" && (await press(code)).code === "expired", "past 7 days: expired, and no checkout");
+  check((await pp.parentView(pp.newParentCode(), "ip-a")).state === "invalid" && (await press(pp.newParentCode())).code === "invalid", "an unknown code: invalid");
+  check((await press("../not-a-code")).code === "invalid", "anything that isn't a code is refused by the button's endpoint too");
 
   // Rate limits: links per student, looks and presses per network.
   fresh();
