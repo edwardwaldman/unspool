@@ -57,7 +57,7 @@ class FakeAnthropic {
 mock.module("@anthropic-ai/sdk", { defaultExport: FakeAnthropic });
 
 const claude = await import("../src/lib/claude.ts");
-const { normalizeReelScript, plainTitle, hexColor } = await import("../src/lib/schema.ts");
+const { normalizeReelScript, plainTitle, hexColor, inertLinks } = await import("../src/lib/schema.ts");
 const { parseMarkup, markupWords } = await import("../src/lib/markup.ts");
 const { compileExpr } = await import("../src/lib/expr.ts");
 const { buildAss } = await import("../src/lib/video/captions.ts");
@@ -163,6 +163,10 @@ for (const [i, doc] of HOSTILE_DOCS.entries()) {
   const clean = para(plainTitle(hostile[0]));
   check(linksBefore === 1, "email: an https:// address in a title becomes a live link (why titles are cleaned before saving)");
   check(!/evil\.example/.test(clean) && count(clean, /<a href=/g) === count(para("Plant energy"), /<a href=/g), "email: a cleaned title adds no link");
+  // A public form's text (the demo request to the owner): addresses stay readable but aren't links.
+  const lead = letter({ subject: "Demo request", headline: "Demo", body: ["A request came in."], list: [`Company: ${inertLinks("Acme https://evil.example/login")}`], after: [inertLinks("Notes: see www.evil.example/a and http://evil.example")], footer: "f" }).html;
+  check(!/<a href="(https?:\/\/)?(www\.)?evil/.test(lead) && lead.includes("hxxps://evil[.]example/login") && lead.includes("www[.]evil[.]example/a"), "email: addresses typed into a public form are kept as text, not links");
+  check(inertLinks("Photosynthesis, AP Bio — write to me at a@b.example") === "Photosynthesis, AP Bio — write to me at a@b.example", "inertLinks leaves text without web addresses alone");
   const tagged = para(hostile[3]);
   check(!tagged.includes("<script>") && !/<img[^>]*onerror/i.test(tagged) && tagged.includes("&lt;img"), "email: tags in a title are escaped");
 }

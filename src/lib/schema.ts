@@ -1044,6 +1044,18 @@ export function plainTitle(raw: string | null | undefined, max = 200): string {
     .trim();
 }
 
+/**
+ * Someone else's text for an email, with its web addresses still readable but no longer links ("hxxps://site[.]com/x",
+ * the usual way to quote an address safely): the email layout links every https:// address in its text, and mail apps
+ * link addresses by themselves. For text typed into a public form (the demo request), so the form can't put a live
+ * link in an email from Unspool. Email addresses are left alone.
+ */
+export function inertLinks(text: string): string {
+  return text.replace(/\b(?:(?:https?|ftp):\/\/|www\.)[^\s<>"']+/gi, (url) =>
+    url.replace(/^(h)tt(ps?:)/i, "$1xx$2").replace(/^([^/]*\/\/)?([^/?#]+)/, (_m, scheme: string | undefined, host: string) => `${scheme ?? ""}${host.replace(/\./g, "[.]")}`),
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Audio / timing (stored in reels.audio_paths, keyed by segment key)
 // ---------------------------------------------------------------------------
