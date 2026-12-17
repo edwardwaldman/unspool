@@ -9502,9 +9502,9 @@
    "format_source_note": "our own idea and pixel art; no creator's art, words, music, characters or shots",
    "series": null,
    "voice": "narrated",
-   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), trimmed and sped up within the rules by build-vo.py (see README); no take regenerated",
+   "voice_why": "one ElevenLabs narrator take (Charlie, Australian, eleven_v4), trimmed and sped up 1.08x within the rules by build-vo.py (see README); no take regenerated",
    "voice_engine": "elevenlabs",
-   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/dm-now-b",
+   "voice_engine_why": "ElevenLabs eleven_v4: Charlie - Deep, Confident, Energetic (Australian) (IKne3meq5aSn9XLyUdCD), owner 2026-12-17: \"Do Australian voice for the second one\"; voice-take.mp3 + words-take.json in brand/ads/dm-now-b. The earlier Teke take is kept unused (voice-take-teke-unused.mp3)",
    "says_snap_line": false,
    "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"If you DM me right now, I will respond instantly. Every single DM, day or night. Go ahead, try me.\" (no snap line, on purpose: the owner's A/B arm without it)",
    "topic_tags": [
@@ -9514,9 +9514,9 @@
     "challenge"
    ],
    "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
-   "elevenlabs_characters": 99,
-   "elevenlabs_characters_why": "one take of the 99-character narrator line (voice-take.mp3); no other takes",
-   "music": "original, made in code (mix.py): beats, bass and pads, a notification ding as each DM lands and a whoosh-pop as it is answered, a chime after \"Unspool\"; no song",
+   "elevenlabs_characters": 198,
+   "elevenlabs_characters_why": "two takes of the 99-character line: Teke (replaced on the owner's order, kept as voice-take-teke-unused.mp3) and Charlie (used); neither regenerated",
+   "music": "original, made in code (mix.py): beats, bass and pads, a notification ding as each DM lands and a whoosh-pop as it is answered, a chime after \"Try me\"; no song",
    "ai_generated": true,
    "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and pixel art drawn in code: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
    "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
@@ -9533,7 +9533,7 @@
     "name": "dm-now-unspool-line",
     "arm": "B",
     "other": "dm-now-a",
-    "varies": "with vs without the spoken Unspool line and the notes-to-reel moment"
+    "varies": "with vs without the spoken Unspool line and the notes-to-reel moment (B also has the Australian voice, on the owner's order, so the voice differs too)"
    },
    "owner_approved_as_is": {
     "date": "2026-12-17",

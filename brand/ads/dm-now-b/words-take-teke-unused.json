@@ -1,0 +1,132 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 99,
+ "made_at": "2026-12-17T12:21:38+00:00",
+ "text": "If you DM me right now, I will respond. Instantly. Every single DM, day or night. Go ahead. Try me.",
+ "words": [
+  {
+   "text": "If",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "DM",
+   "start": 0.4,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 0.72,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "right",
+   "start": 0.96,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "now,",
+   "start": 1.2,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 1.76,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "will",
+   "start": 1.92,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "respond.",
+   "start": 2.28,
+   "end": 2.76,
+   "type": "word"
+  },
+  {
+   "text": "Instantly.",
+   "start": 2.96,
+   "end": 3.72,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 3.92,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "single",
+   "start": 4.4,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "DM,",
+   "start": 4.8,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "day",
+   "start": 5.44,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 5.84,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "night.",
+   "start": 6.0,
+   "end": 6.52,
+   "type": "word"
+  },
+  {
+   "text": "Go",
+   "start": 6.72,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "ahead.",
+   "start": 6.88,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 7.52,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "me.",
+   "start": 7.84,
+   "end": 8.24,
+   "type": "word"
+  }
+ ]
+}
