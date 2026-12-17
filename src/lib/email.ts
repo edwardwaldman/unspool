@@ -20,7 +20,8 @@ async function resend(path: string, body: unknown) {
   const out = (await res.json().catch(() => ({}))) as { message?: string; name?: string };
   if (res.ok) return null;
   const err = out.message ?? out.name ?? `Resend said ${res.status}`;
-  await alertIfSendingDown(res.status, err);
+  // Only a refused send means mail is down: the sending-only key can't cancel a scheduled email, and that's not an outage.
+  if (path === "/emails" || path === "/emails/batch") await alertIfSendingDown(res.status, err);
   return err;
 }
 
@@ -28,7 +29,7 @@ async function resend(path: string, body: unknown) {
 // 10-11 Dec the domain showed as unverified for well over a day and every email failed (welcomes, trial notices,
 // receipts) with nobody told. So that failure goes to the owner's phone (alert-text.ts), at most once an hour. Never
 // throws: the caller still gets the original error.
-const SENDING_DOWN = /domain is not verified|api key is invalid|restricted_api_key|missing_api_key/i;
+const SENDING_DOWN = /domain is not verified|api key is invalid|missing_api_key/i;
 async function alertIfSendingDown(status: number, err: string) {
   if (!(status === 401 || status === 403 || SENDING_DOWN.test(err))) return;
   try {

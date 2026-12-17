@@ -4,8 +4,8 @@
 // Checks:
 // - the owner's "last 2 uploads failed" alert goes once when two checks of the same failure run at the same moment
 //   (it went twice, 6 seconds apart, on 15 Dec), and still goes when the claim itself can't be made;
-// - Resend refusing the sending domain alerts the owner's phone once an hour, and an ordinary refusal (a bad address)
-//   doesn't;
+// - Resend refusing the sending domain alerts the owner's phone once an hour; an ordinary refusal (a bad address) and
+//   a scheduled email the sending-only key can't cancel don't;
 // - the welcome email waits for a confirmed address, a failed send is put back to "not sent", and the retry pass
 //   (sendMissedWelcomes) delivers it later, once.
 
@@ -97,7 +97,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
 }) as typeof fetch;
 
 const { alertOnFailureStreak } = await import("../src/lib/failure-alert.ts");
-const { sendEmail } = await import("../src/lib/email.ts");
+const { cancelScheduled, sendEmail } = await import("../src/lib/email.ts");
 const { sendWelcome, sendMissedWelcomes } = await import("../src/lib/welcome-email.ts");
 const reset = () => {
   sent.length = 0;
@@ -149,6 +149,11 @@ reset();
 resendAnswer = { status: 422, body: { name: "validation_error", message: "Invalid `to` field." } };
 await sendEmail({ to: "bad", subject: "Hi", html: "<p>Hi</p>", text: "Hi" });
 check(pushes.length === 0, "a refused address alone doesn't page the owner");
+
+reset();
+resendAnswer = { status: 401, body: { name: "restricted_api_key", message: "This API key is restricted to only send emails" } };
+const cancelErr = await cancelScheduled("4ef9a417-02e9-4d39-ad75-9611e0fcc33c");
+check(Boolean(cancelErr?.includes("restricted")) && pushes.length === 0, "a scheduled email the sending-only key can't cancel doesn't page the owner (sending still works)");
 
 // --- The welcome email ---
 reset();
