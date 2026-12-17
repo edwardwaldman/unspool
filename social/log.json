@@ -2514,7 +2514,7 @@
     ],
     "why": "owner 2026-12-16 ~1 pm ET: \"No 15 posts for insta and 12 for yt like before\" (2026-12-17)",
     "done": {
-     "instagram": "biqr7HxNSUQRSHqsulcQ",
+     "instagram": "w6X8RlFFdX3P0D46vFDd",
      "youtube": "Yuccj85vQb9Sga07lhuI"
     },
     "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
@@ -2595,9 +2595,19 @@
     "platforms": [
      "instagram"
     ],
-    "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"",
+    "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET",
     "done": {
-     "instagram": "CrSY9iDk2Sf4xeLwOea7"
+     "instagram": "T6rJZ49lPwZ8HLfaLnIt"
+    }
+   },
+   {
+    "ad": "marker-cap",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-17: dm-now-b moved to marker-cap's 9 PM ET slot (best hour in our data); marker-cap takes the 3 PM slot dm-now-b left, so today stays at the owner's 15 Instagram posts",
+    "done": {
+     "instagram": "w6X8RlFFdX3P0D46vFDd"
     }
    }
   ],
@@ -54975,7 +54985,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4611d3cee534448765cc72e52268da85199fba3f/brand/social/unspool-ad-hand-clap.mp4",
-   "caption": "pause it right when her hands clap 👏 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right when her hands clap 👏 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-sfqdrxt1\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause When Her Hands Clap! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -54999,11 +55009,16 @@
    "bucket_pool": "timing (best not yet on youtube)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-sfqdrxt1",
+   "link": "https://unspool.cc/go?utm_source=youtube-sfqdrxt1",
+   "status": "posted",
    "ayrshare_id": "sfqDRxt1SoRqXGBofXoH",
-   "created_at": "2026-12-16T22:45:43.230Z"
+   "created_at": "2026-12-16T22:45:43.230Z",
+   "posted_at": "2026-12-17T19:06:00Z",
+   "social_id": "UMtVaSSr9_c",
+   "url": "https://youtu.be/UMtVaSSr9_c",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-17T19:34:46.427Z"
   },
   {
    "plan_date": "2026-12-17",
@@ -55747,9 +55762,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "biqr7HxNSUQRSHqsulcQ",
-   "created_at": "2026-12-16T22:46:34.595Z"
+   "created_at": "2026-12-16T22:46:34.595Z",
+   "deleted_at": "2026-12-17T19:34:10.242Z",
+   "deleted_why": "owner 2026-12-17: dm-now-b takes the 9 PM ET slot (best hour in our data); marker-cap moves to the 3 PM slot dm-now-b left"
   },
   {
    "plan_date": "2026-12-17",
@@ -56963,10 +56980,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "CrSY9iDk2Sf4xeLwOea7",
    "created_at": "2026-12-17T17:04:07.583Z",
-   "refile_of": "iXd0TsIUXVTSSYQLDFkD"
+   "refile_of": "iXd0TsIUXVTSSYQLDFkD",
+   "deleted_at": "2026-12-17T19:34:08.515Z",
+   "deleted_why": "owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\": moved from 3 PM to 9 PM ET (9 of the top 15 Instagram posts went out 8-11 PM ET; 9 PM hour median 7,153 views over 14 posts)"
   },
   {
    "plan_date": "2026-12-17",
@@ -57049,6 +57068,84 @@
    "ayrshare_id": "Wg62PivBKtMNe0e4Pnnv",
    "created_at": "2026-12-17T18:11:39.147Z",
    "replaces": "tTTzadXp2a4RFdpe7V5a"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-18T02:00:00Z",
+   "video": "dm-now-b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3f321d45decb7d00e200a02be6144aeb0ad724cf/brand/social/unspool-ad-dm-now-b.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. turn your notes into reels at unspool.cc (link in bio) #pixelart #relatable #studytok #dm",
+   "title": null,
+   "tags": [
+    "pixelart",
+    "relatable",
+    "studytok",
+    "dm"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "T6rJZ49lPwZ8HLfaLnIt",
+   "created_at": "2026-12-17T19:34:34.807Z"
+  },
+  {
+   "plan_date": "2026-12-17",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-17T20:00:00Z",
+   "video": "marker-cap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/a9a33fb88bafc7ef7f21efbc85afd7410dfb76d6/brand/social/unspool-ad-marker-cap.mp4",
+   "caption": "pause it right when the cap clicks on 🖊️ what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: dm-now-b moved to marker-cap's 9 PM ET slot (best hour in our data); marker-cap takes the 3 PM slot dm-now-b left, so today stays at the owner's 15 Instagram posts",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "w6X8RlFFdX3P0D46vFDd",
+   "created_at": "2026-12-17T19:34:37.609Z"
   }
  ],
  "comments": {
@@ -57874,26 +57971,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T07:38:30.513Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T09:38:23.494Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T09:38:27.309Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T10:05:36.493Z",
-   "command": "status"
-  },
-  {
-   "at": "2026-12-15T10:05:37.245Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-15T10:05:37.751Z",
    "command": "collect"
   },
@@ -58672,6 +58749,26 @@
   {
    "at": "2026-12-17T18:11:36.255Z",
    "command": "replan"
+  },
+  {
+   "at": "2026-12-17T19:34:07.953Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-17T19:34:08.737Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-17T19:34:30.663Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-17T19:34:34.978Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-17T19:34:44.147Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
@@ -59636,31 +59733,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-08T04:22:31.291Z",
-   "kind": "post",
-   "decision": "cancelled youtube derby-magnet at 2026-12-08T17:00:00Z",
-   "why": "platform paused (owner, 2026-12-08 do all): account is being held back; ad kept fresh for later"
-  },
-  {
-   "at": "2026-12-08T04:32:27.859Z",
-   "kind": "post",
-   "decision": "cancelled instagram snap-a-page at 2026-12-08T17:30:00Z",
-   "why": "slot given to The Text Part 4 (owner approved Part 4 taking Tuesday 12:30 pm ET, 2026-12-08 'do all'); ad stays new for later"
-  },
-  {
-   "at": "2026-12-08T04:32:28.176Z",
-   "kind": "post",
-   "decision": "cancelled facebook burger-barn at 2026-12-08T17:30:00Z",
-   "why": "slot given to The Text Part 4 (owner approved Part 4 taking Tuesday 12:30 pm ET, 2026-12-08 'do all'); ad stays new for later"
-  },
-  {
-   "at": "2026-12-08T08:20:00Z",
-   "kind": "volume",
-   "platform": "tiktok,youtube",
-   "decision": "unpaused TikTok and YouTube at 1 a day each (max 1)",
-   "why": "owner: \"Unpause both but be calm on those\""
-  },
   {
    "at": "2026-12-08T10:09:06.229Z",
    "kind": "report",
@@ -62732,6 +62804,18 @@
    "platform": "youtube",
    "decision": "youtube 15:24: apple-bite [trend-explainer] swapped for coffee-spill [trend-explainer]",
    "why": "trend-explainer is weak on youtube (0.60x the account average over its 11 posts in the last 36 h; weak is under 0.7x)"
+  },
+  {
+   "at": "2026-12-17T19:34:08.515Z",
+   "kind": "post",
+   "decision": "cancelled instagram dm-now-b at 2026-12-17T20:00:00Z",
+   "why": "owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\": moved from 3 PM to 9 PM ET (9 of the top 15 Instagram posts went out 8-11 PM ET; 9 PM hour median 7,153 views over 14 posts)"
+  },
+  {
+   "at": "2026-12-17T19:34:10.243Z",
+   "kind": "post",
+   "decision": "cancelled instagram marker-cap at 2026-12-18T02:00:00Z",
+   "why": "owner 2026-12-17: dm-now-b takes the 9 PM ET slot (best hour in our data); marker-cap moves to the 3 PM slot dm-now-b left"
   }
  ],
  "breakouts": [
