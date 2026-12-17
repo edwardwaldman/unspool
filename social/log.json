@@ -21056,6 +21056,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-17T13:37:47.219Z",
+     "age_h": 168.6,
+     "metrics": {
+      "views": 2980,
+      "watch": 5.551,
+      "avg_watch_s": 5.551,
+      "likes": 18,
+      "comments": 23,
+      "shares": 0,
+      "saves": 0,
+      "reach": 2325
+     },
+     "score": 0.393,
+     "ratios": {
+      "views": 0.38,
+      "watch": 0.82,
+      "likes": 0.19,
+      "comments": 0.58,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -56952,14 +56976,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-14T18:11:00.939Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-14T19:38:19.364Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-14T19:38:24.363Z",
    "command": "collect"
   },
@@ -57749,6 +57765,14 @@
   },
   {
    "at": "2026-12-17T12:56:09.141Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-17T13:37:45.695Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-17T13:37:46.897Z",
    "command": "collect"
   }
  ],
