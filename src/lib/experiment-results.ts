@@ -1,7 +1,8 @@
 import "server-only";
 import { parseDevice } from "./device";
 import { excludedFromResults, expired, type ExperimentRow } from "./experiments";
-import { EXPERIMENT_INFO, EXPERIMENT_KIND, isExperimentKey, isVariant, type ExperimentKey, type Variant } from "./experiments-shared";
+import { EXPERIMENT_INFO, EXPERIMENT_KIND, isExperimentKey, isVariant, plusWeekCents, type ExperimentKey, type Variant } from "./experiments-shared";
+import { bonferroni, breakEven, daysUntil, detectableAbove, familywiseChance, forcedWindows, latestEta, paceDays, probTestBeats, probTestBeatsScaled, progressTo, realisticLift, sampleSizePerArm, type FunnelPerson, type FunnelSide, type Progress } from "./experiment-power";
 import { adminClient } from "./supabase/admin";
 
 // The owner panel's A/B results: for each test and arm, how far each exposed person got, from the visit log, the
@@ -51,11 +52,65 @@ export type ExperimentResult = {
   call: { ready: boolean; note: string };
   /** The verdict in plain words, with the reason (what the owner reads first). */
   verdict: Verdict;
-  /** Two-proportion z-tests, test vs control. */
-  significance: { metric: string; control: number; test: number; z: number | null; p: number | null }[];
+  /** Two-proportion z-tests, test vs control, each with the chance test beats control (Beta(1,1) prior). */
+  significance: { metric: string; control: number; test: number; z: number | null; p: number | null; chance: number | null }[];
+  /** When it can be called: each arm's progress since the test started (whatever the range) and its 7-day pace. */
+  pace: CallPace;
+  /** Downstream numbers that shouldn't get worse while the deciding one moves; flagged at p < 0.05. */
+  guardrails: Guardrail[];
+  /** How many comparisons this card shows (significance + guardrails), and what that does to "p < 0.05". */
+  comparisons: { count: number; familywise: number; bonferroni: number };
+  /** A test forced to its test arm (nobody split): the forced stretch vs the same length of time before it. */
+  forcedCompare: ForcedCompare | null;
+};
+
+/** One arm on its way to a call: a bar per threshold (people and trials, or loading screens), and when all are met. */
+export type ArmPace = { variant: Variant; bars: (Progress & { what: string })[]; ready: { done: boolean; eta: string | null } };
+export type CallPace = {
+  /** Only a running split adds people; paused, forced and ended tests get no date. */
+  state: "running" | "paused" | "forced" | "ended";
+  /** Days the pace is measured over: the last 7, or since the start when sooner (at least 1). */
+  days: number;
+  arms: ArmPace[];
+  /** Every arm past every threshold, at this pace. */
+  callable: { done: boolean; eta: string | null };
+  /**
+   * How sure a call can be, on the deciding number: the base rate (both arms, since the start), a realistic lift from it
+   * (for the price test: the drop to break-even), the people per arm that lift needs (80% power, p < 0.05) and when the
+   * slower arm gets there; and the lowest rate the call threshold itself would catch.
+   */
+  power: { metric: string; base: number; target: number; needPerArm: number; eta: string | null; callN: number; detectableAtCall: number | null; breakEven: boolean } | null;
+};
+/** chance: that test is the better side (its rate lower, where lower is better); null with no data in either arm. */
+export type Guardrail = { metric: string; control: number; test: number; controlN: number; testN: number; p: number | null; chance: number | null; better: "higher" | "lower"; flag: "worse" | "better" | null };
+export type ForcedRate = { metric: string; before: number; after: number; beforeN: number; afterN: number; p: number | null; chance: number | null };
+export type ForcedCompare = {
+  variant: Variant;
+  label: string;
+  /** Start of the forced stretch: the latest of the last split exposure, the last change to the row and the start (see forcedCompare). */
+  since: string;
+  until: string | null;
+  ended: boolean;
+  /** Length of each side, in days. */
+  days: number;
+  before: FunnelSide;
+  after: FunnelSide;
+  rates: ForcedRate[];
+  /** price_week only: the break-even line on trials and on payments per paywall visitor. */
+  price: {
+    oldCents: number;
+    newCents: number;
+    share: number;
+    trials: { line: number | null; kept: number | null; earnsMore: boolean | null; chance: number | null };
+    paid: { line: number | null; kept: number | null; earnsMore: boolean | null; chance: number | null };
+    /** Paywall visitors per side a randomized split would need to catch a drop to break-even in trials. */
+    splitNeeds: number | null;
+  } | null;
 };
 
 type Assignment = { experiment: string; visitor_id: string; user_id: string | null; variant: string; assigned_at: string };
+/** One person in a test: an account when we know one, else a browser. */
+type Person = { variant: Variant; since: number; visitors: Set<string>; user: string | null; excluded: boolean };
 type Visit = { visitor_id: string; user_id: string | null; email: string | null; user_agent: string | null; started_at: string; events: { t: number; name: string; detail?: string }[] };
 
 const chunk = <T,>(xs: T[], n = 150) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
@@ -80,7 +135,8 @@ export function twoProportion(x1: number, n1: number, x2: number, n2: number): {
 const DAY_MS = 864e5;
 const easternDay = (ms: number) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
 
-export async function experimentResults(rows: ExperimentRow[], range: ResultRange = "start"): Promise<ExperimentResult[]> {
+/** opts.forcedCompare: false skips the forced test's before/after (its own read of the visit log), for callers that don't show it. */
+export async function experimentResults(rows: ExperimentRow[], range: ResultRange = "start", opts: { forcedCompare?: boolean } = {}): Promise<ExperimentResult[]> {
   const fromMs = range === "1d" ? Date.now() - DAY_MS : range === "7d" ? Date.now() - 7 * DAY_MS : range === "30d" ? Date.now() - 30 * DAY_MS : 0;
   const db = adminClient();
   const keys = rows.map((r) => r.key).filter(isExperimentKey);
@@ -117,10 +173,17 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     for (const r of (pu.data ?? []) as { user_id: string; amount: number; created_at: string }[]) push(billing, r.user_id, { event: "purchase", amount: r.amount, at: r.created_at });
   }
 
+  // A test forced to its test arm splits nobody: its forced stretch vs the same length of time before it (not randomized).
+  const forcedBy = new Map<string, ForcedCompare | null>();
+  for (const row of rows) {
+    if (opts.forcedCompare === false || !isExperimentKey(row.key) || row.forced_variant !== "test" || !row.enabled) continue;
+    forcedBy.set(row.key, await forcedCompare(row, assignments).catch((err) => (console.error("[experiment-results] forced compare failed", err), null)));
+  }
+
   return rows.filter((r) => isExperimentKey(r.key)).map((row) => {
     const key = row.key as ExperimentKey;
     // One person per account (else per browser): their arm, when they were first exposed, and their browsers.
-    const people = new Map<string, { variant: Variant; since: number; visitors: Set<string>; user: string | null; excluded: boolean }>();
+    const people = new Map<string, Person>();
     for (const a of assignments.filter((x) => x.experiment === key)) {
       const vs = visitsBy.get(a.visitor_id) ?? [];
       const user = a.user_id ?? vs.find((v) => v.user_id)?.user_id ?? null;
@@ -141,11 +204,10 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     }
 
     const kind = EXPERIMENT_KIND[key];
-    const days = new Map<string, DayPoint>();
-    const arms: ArmStats[] = (["control", "test"] as Variant[]).map((variant) => {
+    const armStats = (fromAt: number, days: Map<string, DayPoint>): ArmStats[] => (["control", "test"] as Variant[]).map((variant) => {
       const s: ArmStats = { variant, label: EXPERIMENT_INFO[key][variant], exposed: 0, paywallSeen: 0, tappedTrial: 0, checkoutStarted: 0, trialStarted: 0, cardDeclined: 0, trialCancelled: 0, paid: 0, revenueCents: 0, revenuePerExposedCents: 0, loadingSeen: 0, reelAfterLoading: 0, leftNoReel: 0 };
       for (const p of people.values()) {
-        if (p.excluded || p.variant !== variant || p.since < fromMs) continue;
+        if (p.excluded || p.variant !== variant || p.since < fromAt) continue;
         s.exposed++;
         const dayKey = easternDay(p.since);
         const day = days.get(dayKey) ?? { day: dayKey, control: { exposed: 0, converted: 0 }, test: { exposed: 0, converted: 0 } };
@@ -184,13 +246,17 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
       s.revenuePerExposedCents = s.exposed ? s.revenueCents / s.exposed : 0;
       return s;
     });
+    const days = new Map<string, DayPoint>();
+    const arms = armStats(fromMs, days);
+    // The call is about the whole test: since it started, whatever range the table shows.
+    const sinceStart = fromMs ? armStats(0, new Map()) : arms;
 
     const [c, t] = arms;
     // Enough to call: the paywall tests need ~100 people and 10+ trials per arm; the loading test ~100 loading screens.
     const ready = kind === "loading" ? arms.every((a) => a.loadingSeen >= MIN_EXPOSED) : arms.every((a) => a.exposed >= MIN_EXPOSED && a.trialStarted >= MIN_TRIALS);
     const sig = (metric: string, x: (a: ArmStats) => number, n: (a: ArmStats) => number) => {
       const r = twoProportion(x(c), n(c), x(t), n(t));
-      return { metric, control: n(c) ? x(c) / n(c) : 0, test: n(t) ? x(t) / n(t) : 0, ...r };
+      return { metric, control: n(c) ? x(c) / n(c) : 0, test: n(t) ? x(t) / n(t) : 0, ...r, chance: n(c) || n(t) ? probTestBeats(x(c), n(c), x(t), n(t)) : null };
     };
     const significance =
       kind === "loading"
@@ -210,6 +276,15 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
       } else if (main) note = main.p !== null && main.p < 0.05 ? `${main.test > main.control ? "test" : "control"} wins on ${main.metric} (p = ${main.p.toFixed(3)}).` : `No clear difference yet on ${main.metric} (p = ${main.p?.toFixed(3) ?? "–"}).`;
     }
     const verdict = verdictFor(key, kind, row, arms, ready, significance);
+    const pace = paceFor(key, kind, row, sinceStart, recentArrivals(people, visitsBy, trials));
+    const guardrails = GUARDRAILS[key].map(([metric, x, n, better]) => {
+      const r = twoProportion(x(c), n(c), x(t), n(t));
+      const flag: Guardrail["flag"] = r.p !== null && r.p < 0.05 ? ((r.z ?? 0) > 0 === (better === "higher") ? "better" : "worse") : null;
+      const higher = n(c) || n(t) ? probTestBeats(x(c), n(c), x(t), n(t)) : null;
+      const chance = higher === null ? null : better === "higher" ? higher : 1 - higher;
+      return { metric, control: n(c) ? x(c) / n(c) : 0, test: n(t) ? x(t) / n(t) : 0, controlN: n(c), testN: n(t), p: r.p, chance, better, flag };
+    });
+    const count = significance.length + guardrails.length;
     return {
       key,
       name: EXPERIMENT_INFO[key].name,
@@ -224,8 +299,224 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
       call: { ready, note },
       verdict,
       significance,
+      pace,
+      guardrails,
+      comparisons: { count, familywise: familywiseChance(count), bonferroni: bonferroni(count) },
+      forcedCompare: forcedBy.get(key) ?? null,
     };
   });
+}
+
+// ---- When it can be called, and how sure (the maths is in lib/experiment-power.ts) ----
+
+type Recent = Record<Variant, { exposed: number; trials: number; loading: number }>;
+/**
+ * Arrivals over the last 7 days, per arm: people first exposed, first trials after exposure and first loading screens
+ * after exposure that happened in that time (each person counted once, as in ArmStats).
+ */
+function recentArrivals(people: Map<string, Person>, visitsBy: Map<string, Visit[]>, trials: Map<string, string[]>, now = Date.now()): Recent {
+  const fromMs = now - 7 * DAY_MS;
+  const out: Recent = { control: { exposed: 0, trials: 0, loading: 0 }, test: { exposed: 0, trials: 0, loading: 0 } };
+  for (const p of people.values()) {
+    if (p.excluded) continue;
+    const r = out[p.variant];
+    const from = p.since - 60_000;
+    if (p.since >= fromMs) r.exposed++;
+    const firstTrial = Math.min(...(p.user ? (trials.get(p.user) ?? []) : []).map((iso) => Date.parse(iso)).filter((at) => at >= from));
+    if (Number.isFinite(firstTrial) && firstTrial >= fromMs) r.trials++;
+    const loads = [...p.visitors].flatMap((vid) => (visitsBy.get(vid) ?? []).flatMap((v) => v.events.filter((e) => e.name === "loading_shown").map((e) => Date.parse(v.started_at) + (e.t || 0))));
+    const firstLoad = Math.min(...loads.filter((at) => at >= from));
+    if (Number.isFinite(firstLoad) && firstLoad >= fromMs) r.loading++;
+  }
+  return out;
+}
+
+/** The deciding number's counts (the verdict's main metric): what "how sure" is about. */
+const DECIDING: Record<ExperimentKey, { metric: string; x: (a: ArmStats) => number; n: (a: ArmStats) => number; per: "person" | "paywall" | "loading" }> = {
+  price_week: { metric: "paid / exposed", x: (a) => a.paid, n: (a) => a.exposed, per: "person" },
+  card_note: { metric: "trial started / paywall seen", x: (a) => a.trialStarted, n: (a) => a.paywallSeen, per: "paywall" },
+  paywall_once: { metric: "trial started / exposed", x: (a) => a.trialStarted, n: (a) => a.exposed, per: "person" },
+  loading_5s: { metric: "watched a reel / loading screens", x: (a) => a.reelAfterLoading, n: (a) => a.loadingSeen, per: "loading" },
+  paywall_headline: { metric: "trial started / paywall seen", x: (a) => a.trialStarted, n: (a) => a.paywallSeen, per: "paywall" },
+};
+
+/** Each arm's bars toward the call thresholds, its 7-day pace and the dates; then how many people a sure answer takes. */
+function paceFor(key: ExperimentKey, kind: "paywall" | "loading", row: ExperimentRow, arms: ArmStats[], recent: Recent, now = Date.now()): CallPace {
+  // Off beats forced (experiments.ts shows a switched-off test's control to everyone, forced or not).
+  const state: CallPace["state"] = expired(row, now) ? "ended" : !row.enabled ? "paused" : isVariant(row.forced_variant) ? "forced" : "running";
+  const running = state === "running";
+  const startMs = row.started_at ? Date.parse(row.started_at) : null;
+  const days = paceDays(startMs, now);
+  const bar = (what: string, have: number, need: number, arrived: number) => ({ what, ...progressTo(have, need, running ? arrived : 0, days, now) });
+  const paces: ArmPace[] = arms.map((a) => {
+    const r = recent[a.variant];
+    const bars = kind === "loading" ? [bar("loading screens", a.loadingSeen, MIN_EXPOSED, r.loading)] : [bar("people", a.exposed, MIN_EXPOSED, r.exposed), bar("trials", a.trialStarted, MIN_TRIALS, r.trials)];
+    return { variant: a.variant, bars, ready: latestEta(bars) };
+  });
+  const callable = latestEta(paces.flatMap((p) => p.bars));
+
+  // How sure: a realistic lift on the deciding number from both arms' rate so far, and the people per arm it needs.
+  const d = DECIDING[key];
+  const x = arms.reduce((t, a) => t + d.x(a), 0);
+  const n = arms.reduce((t, a) => t + d.n(a), 0);
+  const base = n ? x / n : 0;
+  const priceTest = key === "price_week";
+  const target = priceTest ? base * (plusWeekCents("control") / plusWeekCents("test")) : realisticLift(base);
+  const needPerArm = target === null || !(base > 0 && base < 1) ? null : sampleSizePerArm(base, target);
+  let power: CallPace["power"] = null;
+  if (target !== null && needPerArm !== null) {
+    // The denominator's pace per arm: loading screens, or people (scaled by the share who saw the paywall).
+    const perDay = (a: ArmStats) => {
+      const r = recent[a.variant];
+      if (!running) return null;
+      if (d.per === "loading") return r.loading ? r.loading / days : null;
+      const share = d.per === "person" ? 1 : a.exposed ? d.n(a) / a.exposed : 0;
+      return r.exposed && share ? (r.exposed / days) * share : null;
+    };
+    const waits = arms.map((a) => daysUntil(needPerArm - d.n(a), perDay(a)));
+    const eta = waits.every((w) => w !== null) ? new Date(now + Math.max(...(waits as number[])) * DAY_MS).toISOString() : null;
+    power = { metric: d.metric, base, target, needPerArm, eta, callN: MIN_EXPOSED, detectableAtCall: priceTest ? null : detectableAbove(base, MIN_EXPOSED), breakEven: priceTest };
+  }
+  return { state, days, arms: paces, callable, power };
+}
+
+/** Downstream numbers that shouldn't get worse while the deciding one moves, and which way is better for each. */
+const GUARDRAILS: Record<ExperimentKey, [string, (a: ArmStats) => number, (a: ArmStats) => number, "higher" | "lower"][]> = {
+  price_week: [
+    ["tapped trial / paywall seen", (a) => a.tappedTrial, (a) => a.paywallSeen, "higher"],
+    ["trial cancelled / trial started", (a) => a.trialCancelled, (a) => a.trialStarted, "lower"],
+  ],
+  card_note: [
+    ["tapped trial / paywall seen", (a) => a.tappedTrial, (a) => a.paywallSeen, "higher"],
+    ["trial cancelled / trial started", (a) => a.trialCancelled, (a) => a.trialStarted, "lower"],
+  ],
+  paywall_once: [
+    ["tapped trial / exposed", (a) => a.tappedTrial, (a) => a.exposed, "higher"],
+    ["trial cancelled / trial started", (a) => a.trialCancelled, (a) => a.trialStarted, "lower"],
+  ],
+  loading_5s: [
+    ["paywall seen / exposed", (a) => a.paywallSeen, (a) => a.exposed, "higher"],
+    ["tapped trial / exposed", (a) => a.tappedTrial, (a) => a.exposed, "higher"],
+  ],
+  paywall_headline: [
+    ["tapped trial / paywall seen", (a) => a.tappedTrial, (a) => a.paywallSeen, "higher"],
+    ["trial cancelled / trial started", (a) => a.trialCancelled, (a) => a.trialStarted, "lower"],
+  ],
+};
+
+/** Each side of a forced test's before/after is at most this long. */
+const FORCED_MAX_DAYS = 14;
+const firstUser = (vs: Visit[]) => vs.find((v) => v.user_id)?.user_id ?? null;
+
+/**
+ * A test forced to its test arm splits nobody (experiments.ts logs no exposure while forced), so the only comparison is
+ * in time: the forced stretch against the same length of time just before it, on everyone who saw the paywall. Not
+ * randomized: the days, the traffic and the fixes shipped in between all differ.
+ * No column records when the force began, so it starts at the latest of the last split exposure (the log stops when
+ * forcing starts), the last change to the row (the owner's switch writes updated_at) and the start: the latest one of
+ * them is the safest. The "before" side leaves out anyone who had been in the split's test arm (they saw the same thing).
+ */
+async function forcedCompare(row: ExperimentRow, assignments: Assignment[], now = Date.now()): Promise<ForcedCompare | null> {
+  // Switched off, a forced arm shows nobody anything (experiments.ts), and updated_at would mark the switch-off instead.
+  if (!isExperimentKey(row.key) || row.forced_variant !== "test" || !row.enabled) return null;
+  const key = row.key;
+  const mine = assignments.filter((a) => a.experiment === key);
+  const marks = [...mine.map((a) => Date.parse(a.assigned_at)), Date.parse(row.updated_at), row.started_at ? Date.parse(row.started_at) : NaN].filter(Number.isFinite);
+  if (!marks.length) return null;
+  const sinceMs = Math.min(Math.max(...marks), now);
+  const untilMs = row.forced_until ? Date.parse(row.forced_until) : null;
+  const endMs = Math.max(sinceMs, Math.min(now, untilMs ?? now));
+  const span = Math.min(endMs - sinceMs, FORCED_MAX_DAYS * DAY_MS);
+  const w = { beforeStart: sinceMs - span, since: sinceMs, end: sinceMs + span };
+
+  // Every visit that could hold a step in either window (a visit can run for hours, so a day early).
+  const db = adminClient();
+  const visits: Visit[] = [];
+  for (let page = 0; page < 20; page++) {
+    const { data, error } = await db
+      .from("visits")
+      .select("visitor_id,user_id,email,user_agent,started_at,events")
+      .gte("started_at", new Date(w.beforeStart - DAY_MS).toISOString())
+      .lt("started_at", new Date(w.end).toISOString())
+      .order("started_at")
+      .range(page * 1000, page * 1000 + 999);
+    if (error) throw error;
+    visits.push(...((data ?? []) as Visit[]));
+    if (!data || data.length < 1000) break;
+  }
+  const byVisitor = new Map<string, Visit[]>();
+  for (const v of visits) byVisitor.set(v.visitor_id, [...(byVisitor.get(v.visitor_id) ?? []), v]);
+  const userIds = [...new Set(visits.map((v) => v.user_id).filter((x): x is string => Boolean(x)))];
+  const profiles = new Map<string, { email: string | null; experiments: Record<string, unknown> | null }>();
+  const trials = new Map<string, number[]>();
+  const paid = new Map<string, { at: number; cents: number }[]>();
+  for (const ids of chunk(userIds)) {
+    const [p, t, b] = await Promise.all([
+      db.from("profiles").select("id,email,experiments").in("id", ids),
+      db.from("trial_users").select("user_id,created_at").in("user_id", ids),
+      db.from("billing_events").select("user_id,amount,at").eq("event", "paid").in("user_id", ids),
+    ]);
+    for (const r of (p.data ?? []) as { id: string; email: string | null; experiments: Record<string, unknown> | null }[]) profiles.set(r.id, r);
+    for (const r of (t.data ?? []) as { user_id: string; created_at: string }[]) trials.set(r.user_id, [...(trials.get(r.user_id) ?? []), Date.parse(r.created_at)]);
+    for (const r of (b.data ?? []) as { user_id: string; amount: number; at: string }[]) paid.set(r.user_id, [...(paid.get(r.user_id) ?? []), { at: Date.parse(r.at), cents: r.amount || 0 }]);
+  }
+  const armOf = new Map(mine.map((a) => [a.visitor_id, a.variant]));
+
+  // One person per account (else per browser), as everywhere on this page; you, owner test accounts and bots left out.
+  const people = new Map<string, { visits: Visit[]; user: string | null; arm: boolean }>();
+  for (const [vid, vs] of byVisitor) {
+    const user = firstUser(vs);
+    const id = user ? `u:${user}` : `v:${vid}`;
+    const cur = people.get(id) ?? { visits: [], user, arm: false };
+    cur.visits.push(...vs);
+    cur.arm ||= armOf.get(vid) === "test";
+    people.set(id, cur);
+  }
+  const funnel: FunnelPerson[] = [];
+  for (const p of people.values()) {
+    const prof = p.user ? profiles.get(p.user) : undefined;
+    if (excludedFromResults(prof?.email) || p.visits.some((v) => excludedFromResults(v.email))) continue;
+    if (p.visits.every((v) => v.user_agent && parseDevice(v.user_agent).kind === "Bot")) continue;
+    const evs = p.visits.flatMap((v) => v.events.map((e) => ({ ...e, at: Date.parse(v.started_at) + (e.t || 0) })));
+    funnel.push({
+      paywall: evs.filter((e) => e.name === "paywall_shown" && !(e.detail ?? "").startsWith("free")).map((e) => e.at),
+      taps: evs.filter((e) => e.name === "checkout_clicked" && /trial/.test(e.detail ?? "")).map((e) => e.at),
+      trials: p.user ? (trials.get(p.user) ?? []) : [],
+      payments: p.user ? (paid.get(p.user) ?? []) : [],
+      sawForcedArm: p.arm || prof?.experiments?.[key] === "test",
+    });
+  }
+  const { before, after } = forcedWindows(funnel, w);
+  const rate = (metric: string, x: (s: FunnelSide) => number) => {
+    const r = twoProportion(x(before), before.paywall, x(after), after.paywall);
+    return { metric, before: before.paywall ? x(before) / before.paywall : 0, after: after.paywall ? x(after) / after.paywall : 0, beforeN: before.paywall, afterN: after.paywall, p: r.p, chance: probTestBeats(x(before), before.paywall, x(after), after.paywall) };
+  };
+  const rates = [rate("tapped trial / paywall seen", (s) => s.tapped), rate("trial started / paywall seen", (s) => s.trials), rate("paid / paywall seen", (s) => s.paid)];
+  let price: ForcedCompare["price"] = null;
+  if (key === "price_week") {
+    const oldCents = plusWeekCents("control");
+    const newCents = plusWeekCents("test");
+    const k = oldCents / newCents;
+    const line = (i: number, x: (s: FunnelSide) => number) => {
+      const r = rates[i];
+      const b = breakEven(oldCents, newCents, before.paywall ? r.before : null, after.paywall ? r.after : null);
+      return { line: b.line, kept: b.kept, earnsMore: b.earnsMore, chance: before.paywall && after.paywall ? probTestBeatsScaled(x(before), before.paywall, x(after), after.paywall, k) : null };
+    };
+    const t0 = rates[1].before;
+    price = { oldCents, newCents, share: k, trials: line(1, (s) => s.trials), paid: line(2, (s) => s.paid), splitNeeds: t0 > 0 && t0 < 1 ? sampleSizePerArm(t0, t0 * k) : null };
+  }
+  return {
+    variant: "test",
+    label: EXPERIMENT_INFO[key].test,
+    since: new Date(sinceMs).toISOString(),
+    until: row.forced_until,
+    ended: untilMs !== null && now >= untilMs,
+    days: span / DAY_MS,
+    before,
+    after,
+    rates,
+    price,
+  };
 }
 
 const pct = (x: number) => `${(x * 100).toFixed(0)}%`;

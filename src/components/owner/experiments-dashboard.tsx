@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { ArmStats, DayPoint, ExperimentResult, ResultRange } from "@/lib/experiment-results";
 import { NEXT_EXPERIMENTS } from "@/lib/experiments-shared";
+import { CallProgress, Confidence, ForcedPanel, TerminalConfidence } from "./experiment-confidence";
 import { MIN_EXPOSED_UI, MIN_TRIALS_UI } from "./experiments-limits";
 import { money, rate, summary, useExperimentResults, type Experiments } from "./experiments-data";
 import type { PreviewCompare, PreviewSide } from "@/lib/preview-results";
@@ -154,6 +155,8 @@ function Section({ r, d, change }: { r: ExperimentResult; d: Experiments; change
       </div>
 
       <Verdict r={r} />
+      {r.forcedCompare && <ForcedPanel f={r.forcedCompare} />}
+      {r.pace && (r.pace.state === "running" || r.pace.arms.some((a) => a.bars[0].have > 0)) && <CallProgress r={r} />}
 
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[320px] text-[12.5px]">
@@ -185,9 +188,7 @@ function Section({ r, d, change }: { r: ExperimentResult; d: Experiments; change
 
       <DailyChart daily={r.daily} kind={r.kind} />
 
-      <p className="mt-3 text-[11.5px] leading-snug text-muted">
-        {r.significance.map((s) => `${s.metric}: ${(s.control * 100).toFixed(1)}% vs ${(s.test * 100).toFixed(1)}% (p ${s.p === null ? "–" : s.p.toFixed(3)})`).join(" · ")}
-      </p>
+      <Confidence r={r} />
       {r.key === "price_week" && d.prices && (
         <p className="mt-1 text-[12px]">
           Stripe:{" "}
@@ -415,6 +416,7 @@ export function ExperimentsTerminal() {
                 ▶ {r.verdict.label}
               </div>
               <div className="whitespace-normal text-[#3d8a52]">{r.verdict.reason}</div>
+              <TerminalConfidence r={r} />
               <div className="mt-1 flex flex-wrap gap-3 text-[#7ad7ff]">
                 <button type="button" onClick={() => sw.toggle(r)} className="hover:underline">
                   [{r.enabled ? "pause" : "resume"}]
