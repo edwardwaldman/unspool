@@ -1,6 +1,8 @@
 // Module hooks for the test suite (scripts/tests): request-scoped stand-ins for the two Next.js modules the app's
 // server code imports, so route handlers can be called as plain functions with a Request.
-// - next/headers: cookies() is a jar the test fills (globalThis.__jar, a Map of name -> value); headers() returns
+// - next/headers: cookies() is a jar the test fills (globalThis.__jar, a Map of name -> the value as the Cookie header
+//   carries it). As in Next, get() and getAll() hand back the value decoded (decodeURIComponent) and leave out a cookie
+//   whose value doesn't decode, and set() stores it encoded, as Set-Cookie sends it. headers() returns
 //   globalThis.__headers (a Headers the test sets per request).
 // - next/server: NextResponse.json/next/redirect build ordinary Responses; after() collects its callbacks in
 //   globalThis.__afterCallbacks (the same contract as scripts/lib/ts-hooks.mjs) so a test can run or ignore them.
@@ -9,11 +11,13 @@
 const NEXT_HEADERS = `
 const jar = () => (globalThis.__jar ??= new Map());
 const nameOf = (n) => (typeof n === "object" && n ? n.name : n);
+const decoded = (raw) => { try { return decodeURIComponent(raw); } catch { return undefined; } };
+const read = () => [...jar()].flatMap(([name, raw]) => { const value = decoded(raw); return value === undefined ? [] : [{ name, value }]; });
 export const cookies = async () => ({
-  get: (n) => (jar().has(nameOf(n)) ? { name: nameOf(n), value: jar().get(nameOf(n)) } : undefined),
-  getAll: () => [...jar()].map(([name, value]) => ({ name, value })),
-  has: (n) => jar().has(nameOf(n)),
-  set: (n, v) => { if (typeof n === "object" && n) jar().set(n.name, String(n.value)); else jar().set(n, typeof v === "string" ? v : String(v?.value ?? "")); },
+  get: (n) => read().find((c) => c.name === nameOf(n)),
+  getAll: () => read(),
+  has: (n) => read().some((c) => c.name === nameOf(n)),
+  set: (n, v) => { if (typeof n === "object" && n) jar().set(n.name, encodeURIComponent(String(n.value))); else jar().set(n, encodeURIComponent(typeof v === "string" ? v : String(v?.value ?? ""))); },
   delete: (n) => { jar().delete(nameOf(n)); },
 });
 export const headers = async () => (globalThis.__headers ??= new Headers());

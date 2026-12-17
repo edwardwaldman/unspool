@@ -38,6 +38,8 @@ describe("documents/[id]", () => {
     assert.equal((await GET(request(`/api/documents/${docId}`), params({ id: docId }))).status, 404);
     actAs(signedIn(bob));
     assert.equal((await GET(request(`/api/documents/${docId}`), params({ id: docId }))).status, 404);
+    actAs(signedIn(alice));
+    assert.equal((await GET(request(`/api/documents/${docId}`), params({ id: docId }))).status, 200, "the owner gets it (so the 404s aren't missing test data)");
   });
   test("GET: a malformed id is 404 without a database read", async () => {
     const { GET } = await route("documents/[id]");
@@ -53,6 +55,8 @@ describe("documents/[id]", () => {
     assert.equal(res.status, 404);
     assert.equal(supabase.rows("documents").length, 1);
     assert.equal(supabase.callsTo("documents", "DELETE").length, 0);
+    actAs(signedIn(alice));
+    assert.equal((await DELETE(request(`/api/documents/${docId}`, { method: "DELETE" }), params({ id: docId }))).status, 200, "the owner can delete it");
   });
 });
 
@@ -75,6 +79,14 @@ describe("documents/[id]/stop, unlock, make, retry, ahead", () => {
     actAs(signedIn(paid("ultra", bob.id)));
     assert.equal((await call()).status, 404);
     assert.equal(supabase.calls.filter((c) => c.path.startsWith("rpc/claim_credits")).length, 0, "no credits were claimed");
+    supabase.rpcs.set("claim_credits", () => 3);
+    try {
+      actAs(signedIn(paid("ultra", alice.id)));
+      assert.equal((await call()).status, 200, "the owner gets past both checks");
+      assert.deepEqual(supabase.callsTo("rpc/claim_credits").map((c) => (c.body as { p_subject?: string }).p_subject), [`u:${alice.id}`], "only the owner's credits were claimed");
+    } finally {
+      supabase.rpcs.delete("claim_credits");
+    }
   });
   test("make: 401 signed out", async () => {
     const { POST } = await route("documents/[id]/make");
@@ -84,6 +96,8 @@ describe("documents/[id]/stop, unlock, make, retry, ahead", () => {
     const { POST } = await route("documents/[id]/retry");
     actAs(signedIn(bob));
     assert.equal((await POST(request(`/api/documents/${docId}/retry`, { method: "POST" }), params({ id: docId }))).status, 404);
+    actAs(signedIn(alice));
+    assert.equal((await POST(request(`/api/documents/${docId}/retry`, { method: "POST" }), params({ id: docId }))).status, 200, "the owner can retry it");
   });
   test("ahead: a reel index outside 1..MAX_REELS is 400; another account's document is 404", async () => {
     const { POST } = await route("documents/[id]/ahead");
@@ -94,6 +108,8 @@ describe("documents/[id]/stop, unlock, make, retry, ahead", () => {
     }
     actAs(signedIn(bob));
     assert.equal((await POST(request(`/api/documents/${docId}/ahead`, { method: "POST", json: { index: 2 } }), params({ id: docId }))).status, 404);
+    actAs(signedIn(alice));
+    assert.equal((await POST(request(`/api/documents/${docId}/ahead`, { method: "POST", json: { index: 2 } }), params({ id: docId }))).status, 200, "the owner gets a good index through");
   });
 });
 
@@ -314,5 +330,17 @@ describe("the sign-in callback keeps people on this site", () => {
     const missing = await go("?next=/studio");
     assert.equal(missing.pathname, "/login");
     assert.equal(missing.searchParams.get("error"), "missing_code");
+  });
+  test("without next=, the saved next-path cookie is used (written encoded, as the sign-in window writes it); one that doesn't decode is left out", async () => {
+    const { GET } = await import(src("app/auth/callback/route.ts"));
+    const { NEXT_COOKIE } = await import(src("lib/config.ts"));
+    const nextFrom = async (rawCookie: string) => {
+      const req = request("/auth/callback?error=access_denied");
+      (globalThis as unknown as { __jar: Map<string, string> }).__jar.set(NEXT_COOKIE, rawCookie);
+      return new URL((await GET(req)).headers.get("location") ?? "").searchParams.get("next");
+    };
+    assert.equal(await nextFrom(encodeURIComponent("/s/abc?reel=2")), "/s/abc?reel=2");
+    assert.equal(await nextFrom(encodeURIComponent("https://evil.example")), "/", "the cookie can't send anyone off the site either");
+    assert.equal(await nextFrom("%E0%A4%A"), "/", "Next leaves out a cookie whose value doesn't decode, so sign-in still finishes");
   });
 });
