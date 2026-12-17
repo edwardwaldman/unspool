@@ -79,7 +79,8 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
     <div className="mt-2" aria-live="off" data-testid="wait-clock">
       {/* No bar and no percentage (the owner's calls): just the jobs racing, plus a line if it runs long. */}
       <div className="flex items-center gap-2 text-[14px] text-muted">
-        {slow && <span className="shrink-0">Almost there, bigger files take a little longer</span>}
+        {/* Free to wrap: at 14px this line is about 277px wide, wider than the card's text on a 360px-wide phone. */}
+        {slow && <span>Almost there, bigger files take a little longer</span>}
       </div>
     </div>
   );

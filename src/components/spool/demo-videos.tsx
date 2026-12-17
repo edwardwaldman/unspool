@@ -203,8 +203,8 @@ export function DemoVideos() {
                   </motion.div>
                 )}
               </AnimatePresence>
-              {/* Instagram Reels chrome. Each button is a 44px square around its icon, so the icons stay where they were (48px
-                  apart, 22px in from the edge) while each is easier to hit. */}
+              {/* Instagram Reels chrome. Each button is a 44px square around its icon, so each is easier to hit. The icons keep
+                  their column, 22px in from the edge, and sit evenly 48px apart (up to 9px higher than before). */}
               <div className="absolute bottom-24 right-0 z-10 flex origin-bottom-right flex-col items-center gap-1 text-white ipad:bottom-36 ipad:right-[7px] ipad:scale-[1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">
                 <RailButton label={liked.has(i) ? "Saved for later" : "Save for later"} onClick={() => { if (!liked.has(i)) toast("Saved for later"); setLiked((l) => toggle(l, i)); }}>
                   <Heart size={28} strokeWidth={1.8} fill={liked.has(i) ? "#ff3040" : "none"} color={liked.has(i) ? "#ff3040" : "currentColor"} />
