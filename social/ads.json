@@ -9265,6 +9265,49 @@
     ]
    },
    "transcript_final": "Pause it right when the textbook hits the floor, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "id": "paper-toss",
+   "file": "brand/social/unspool-ad-paper-toss.mp4",
+   "family": "paper-toss",
+   "title": "Pause When The Paper Ball Hits The Bin! Can You Actually Stop at 0 ms?",
+   "duration_s": 9.6,
+   "size": "720x1280",
+   "caption_short_form": "pause it right when the paper ball hits the bin 🗑️ comment your closest time 👇 I got −33 ms 😩 what's yours? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "pause it right when the paper ball hits the bin 🗑️ comment your closest time 👇 I got −33 ms 😩 what's yours? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a 0 ms timing challenge (\"Pause When The Paper Ball Hits The Bin! Can you Actually Stop at 0 ms?\") in the mikan-style \"comment your closest time\" format (owner 2026-12-17: \"You can also make the timing 2d pixel art\"; our own pixel art, format only, none of that creator's character, art, script or audio), the first 2D pixel-art one (a 120 x 125 scene drawn pixel by pixel, scaled 6x), same panel and band as door-close / lightning-flash: 8 rounds (TOSS 1/8 … 8/8) where in 2D pixel art, Imani crumples a page of notes and tosses it in an arc into the metal bin (chalkboard: projectiles, steady sideways and faster downward, so the path is a parabola), a bottom panel with the verdict, a signed ms readout and an Early → 0 ms → Late bar, and the product band on every frame; on exactly one frame (204 of 288, 6.8 s, on \"Unspool\") it reads 0 ms ✓ PERFECT and a phone shows the same notes as an Unspool reel + quiz; a seamless 9.6 s loop (brand/ads/paper-toss)",
+   "format_source_note": "a common 0 ms pause challenge, in the same pipeline and layout as splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), trimmed and sped up within the rules by build-vo.py (see README); no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/paper-toss",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"Pause it right when the paper ball hits the bin, or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 150,
+   "elevenlabs_characters_why": "one take of the 150-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, a paper crunch + metal-bin ring on each late round, a chime for the 0 ms round; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and pixel art drawn in code: Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the paper ball hits the bin, or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes."
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
