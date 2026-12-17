@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-17T06:17:02.034Z",
+ "updated_at": "2026-12-17T07:38:10.659Z",
  "date_et": "2026-12-17",
  "note": "Posts that went live (Ayrshare status posted), by platform. today and date_et use New York time. Refreshed every time the autoposter syncs (at least every 2 hours).",
  "totals": {
   "today": 1,
   "scheduled_today": 33,
-  "last_7_days": 218,
+  "last_7_days": 217,
   "all_time": 297
  },
  "platforms": {
@@ -22,7 +22,7 @@
    "name": "Instagram",
    "today": 1,
    "scheduled_today": 15,
-   "last_7_days": 97,
+   "last_7_days": 96,
    "all_time": 125,
    "last_post_at": "2026-12-17T05:00:00Z",
    "next_post_at": "2026-12-17T20:00:00Z"
