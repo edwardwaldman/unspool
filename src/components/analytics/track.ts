@@ -42,6 +42,10 @@ export type TrackName =
   | "checkout_cancelled"
   | "checkout_reason"
   | "checkout_retry"
+  /** "Ask a parent to pay" (lib/parent-pay.ts): offered after a "No card" answer, a link made, a link shared (detail: how). */
+  | "parent_pay_offered"
+  | "parent_pay_link"
+  | "parent_pay_shared"
   | "paywall_shown"
   | "paywall_closed"
   | "demo_gate"
