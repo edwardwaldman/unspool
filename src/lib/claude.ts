@@ -1825,6 +1825,15 @@ const KNOWN_NOTES_SYSTEM = ((): string | null => {
     "- Only well-established facts you are certain of, as a textbook states them. Never state a number, date, name or rule you are not sure of: leave it out. If you don't know this topic well, or it is recent, niche or local, or about a particular website, app, product, company or person, or it depends on current facts, output exactly: NEED_SEARCH",
   );
 })();
+/**
+ * Pipeline flag known_notes_lenient: the same prompt, but everyday science, how-things-work, life skills and general advice
+ * count as known (seen asking for a search on those, which cost 5-7 s before reel 1). Still a search for anything recent,
+ * priced, ranked, local, niche or about a named product, company, person, course unit or website.
+ */
+const KNOWN_NOTES_LENIENT_SYSTEM = KNOWN_NOTES_SYSTEM?.replace(
+  "If you don't know this topic well, or it is recent, niche or local, or about a particular website, app, product, company or person, or it depends on current facts, output exactly: NEED_SEARCH",
+  "Everyday science, how things work, history, life skills and general advice are topics you know: write them. Only if it is recent, niche or local, or about a particular website, app, product, company, person or course unit, or it depends on current facts (prices, rates, rankings, \"best\" lists, news, versions), or it asks what is current, latest or true now, or you don't know it well, output exactly: NEED_SEARCH",
+) ?? null;
 if (!KNOWN_NOTES_SYSTEM) console.warn("[claude] the known-notes prompt no longer fits: quick_notes_from_knowledge is off until it's updated");
 
 /**
@@ -1848,8 +1857,9 @@ export function keepWholeParagraphs(text: string): string | null {
   return cut.split(/\s+/).filter(Boolean).length >= 120 ? cut : null;
 }
 
-export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void; maxTokens?: number } = {}): Promise<{ notes: string | null; why: string }> {
-  if (!KNOWN_NOTES_SYSTEM) return { notes: null, why: "no_prompt" };
+export async function knownTopicNotes(request: string, opts: { model?: string; signal?: AbortSignal; report?: (r: CallReport) => void; maxTokens?: number; lenient?: boolean } = {}): Promise<{ notes: string | null; why: string }> {
+  const system = opts.lenient && KNOWN_NOTES_LENIENT_SYSTEM !== KNOWN_NOTES_SYSTEM ? KNOWN_NOTES_LENIENT_SYSTEM : KNOWN_NOTES_SYSTEM;
+  if (!system) return { notes: null, why: "no_prompt" };
   const model = opts.model ?? SCRIPT_MODEL;
   const started = Date.now();
   const usage = noUsage();
@@ -1864,7 +1874,7 @@ export async function knownTopicNotes(request: string, opts: { model?: string; s
         output_config: { effort: "low" },
         // A Haiku-class model writes without thinking (the notes are short and plain); others keep their default.
         ...(/haiku/i.test(model) && !thinkingRefusedFor(`${model}:known`) ? { thinking: { type: "disabled" as const } } : {}),
-        system: KNOWN_NOTES_SYSTEM,
+        system,
         messages: [{ role: "user", content: `<request>${request.replace(/[<>]/g, "")}</request>` }],
       },
       { ...(opts.signal ? { signal: opts.signal } : {}), maxRetries: 0 },

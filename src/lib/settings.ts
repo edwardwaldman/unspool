@@ -281,6 +281,13 @@ export type PipelineFlags = {
    */
   known_notes_cap?: boolean | number;
   /**
+   * A typed topic's known notes treat everyday science, how-things-work, history, life skills and general advice as
+   * known instead of asking for a web search (which adds 5-7 s before reel 1); anything recent, priced, ranked, local,
+   * niche, about a named product/company/person/course unit, or asking what is current still searches. Lab: 28/28
+   * topics routed as expected vs 26/28. Timing note on call_research_known: len=1. Default off.
+   */
+  known_notes_lenient?: boolean;
+  /**
    * A short reel's writer is told its exact beat count and word limit once more, last (lengthReminder in claude.ts):
    * it wrote ~5 beats and ~90 words where 4 and 42 were asked, and the extra was output paid for and then cut. Timing
    * note on call_write: len=1. Default off.
