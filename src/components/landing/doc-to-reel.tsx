@@ -64,8 +64,9 @@ export function DocToReel() {
       <div className="w-[184px] shrink-0 rounded-[22px] border border-ink/30 bg-black p-[5px]">
         <div className="relative overflow-hidden rounded-[17px]" style={{ height: TILE }}>
           <motion.div animate={{ y: -i * TILE }} transition={{ type: "spring", stiffness: 140, damping: 22 }}>
+            {/* Only the reel in view and the one sliding out animate; the rest of the strip stays still. */}
             {REELS.map((r, n) => (
-              <ReelMock key={r.id} r={r} width={172} height={TILE} liked={n === i} />
+              <ReelMock key={r.id} r={r} width={172} height={TILE} liked={n === i} live={n === i || n === (i + REELS.length - 1) % REELS.length} />
             ))}
           </motion.div>
         </div>
