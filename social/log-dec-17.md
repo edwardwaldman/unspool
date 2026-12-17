@@ -112,7 +112,7 @@ real batch was rendered.
 
 ## Review (second pass, about 17:55 UTC)
 
-A second pass re-checked this batch and fixed three small things. Nothing was posted or queued.
+A second pass re-checked this batch and fixed four small things. Nothing was posted or queued.
 
 - **Re-checked:** a fresh render of all 8 gave the same sha256 for every mp4 as `qa.json`. On the encoded files,
   nothing at all (text or shapes) is drawn outside x 60..1020, y 220..1500: the brightest pixel there is 37 on every
@@ -124,3 +124,8 @@ A second pass re-checked this batch and fixed three small things. Nothing was po
 - **Fixed, 200-page-reading caption:** the Instagram and Facebook text said "skip the 40-page read" under a
   200-page hook; it now says "skip the 200-page read". The generator was changed and the JSON regenerated; the mp4
   came out byte-identical, so `qa.json` still holds.
+- **Fixed, generator QA:** the text and blank-frame checks passed when they had parsed no frames at all (for example
+  under an ffmpeg whose log lines look different): no measured frame read as "inside the safe area, no blank frame".
+  Each check must now have measured all 450 frames. With a test double that reformats the bbox log lines, the old
+  script passed the reel and the new one fails it, re-renders once and drops it. With the real ffmpeg, the reel passes
+  as before and its mp4 is unchanged.

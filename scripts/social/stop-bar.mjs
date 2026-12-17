@@ -417,6 +417,10 @@ function qa(file, reel) {
   if (!res.text.inside_safe_area) problems.push(`text outside safe area ${JSON.stringify(res.text.union)}`);
   if (res.text.frames_without_text > 0) problems.push(`${res.text.frames_without_text} frames without text`);
   if (res.blank.blank_frames > 0) problems.push(`${res.blank.blank_frames} blank frames`);
+  // Both checks must have measured every frame: a parse miss (other ffmpeg log format) must fail, not pass.
+  const want = Math.round(DUR * FPS);
+  if (res.text.frames !== want) problems.push(`text check measured ${res.text.frames} of ${want} frames`);
+  if (res.blank.frames !== want) problems.push(`blank check measured ${res.blank.frames} of ${want} frames`);
   res.problems = problems;
   res.pass = problems.length === 0;
   return res;
