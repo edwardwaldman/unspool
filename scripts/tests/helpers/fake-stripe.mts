@@ -39,7 +39,8 @@ export class FakeStripe {
   accounts = {
     retrieveCurrent: async () => {
       s.calls.push("accounts.retrieveCurrent");
-      return { id: process.env.STRIPE_ACCOUNT_ID, settings: { dashboard: { display_name: "Unspool" } } };
+      // The account the test environment pins (helpers/env.mts STRIPE_ACCOUNT_ID), fixed so a test can change the pin.
+      return { id: "acct_unspool_test", settings: { dashboard: { display_name: "Unspool" } } };
     },
   };
   customers = {
