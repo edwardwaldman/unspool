@@ -393,6 +393,8 @@ section('The "No charge was made" email: free-trial checkouts only');
   check(legacy === 1, "a trial checkout opened before the mark existed (nothing to pay today) still gets it", legacy);
   check(!isTrialCheckout({ mode: "payment", metadata: { trial: "1" }, amount_total: 0 } as never), "a top-up (payment) checkout is never a trial checkout");
   check(!isTrialCheckout({ mode: "subscription", metadata: {}, amount_total: 1999 } as never), "an unmarked subscription checkout with money due is a pay-now one");
+  check(isTrialCheckout({ mode: "subscription", metadata: {} } as never), "an unmarked one with no amount known counts as the trial's, as before (only money due rules it out)");
+  check(!isTrialCheckout({ mode: "subscription", metadata: { trial: "0" }, amount_total: 0 } as never), "a mark other than 1 is not the trial's");
 }
 
 // ======================================================================================================

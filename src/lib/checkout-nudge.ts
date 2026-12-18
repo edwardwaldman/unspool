@@ -16,13 +16,13 @@ import { unsubscribeUrl } from "./unsubscribe";
 /**
  * The free-trial checkout, not a pay-now one (a plan picked on /pricing or in All plans): both are subscription
  * checkouts, and a pay-now one that was left used to get this email, which says they opened the free trial checkout.
- * api/checkout marks the trial's session (metadata.trial); one opened before that mark existed is told apart by having
- * nothing to pay today.
+ * api/checkout marks the trial's session (metadata.trial); one opened before that mark existed counts as the trial's
+ * unless it had money to pay today.
  */
 export function isTrialCheckout(session: Pick<Stripe.Checkout.Session, "mode" | "metadata" | "amount_total">) {
   if (session.mode !== "subscription") return false;
   const mark = session.metadata?.trial;
-  return mark !== undefined ? mark === "1" : session.amount_total === 0;
+  return mark !== undefined ? mark === "1" : !((session.amount_total ?? 0) > 0);
 }
 
 /** Called from the Stripe webhook on checkout.session.expired. Never throws. */
