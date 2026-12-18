@@ -28,8 +28,8 @@ const now = Date.parse("2026-12-18T16:40:00Z");
 {
   const ctl = trialTermsLine({ now, trialDays: TRIAL.days, cents: plusWeekCents("control"), timeZone: "UTC" });
   const tst = trialTermsLine({ now, trialDays: TRIAL.days, cents: plusWeekCents("test"), timeZone: "UTC" });
-  check(ctl === "$0 today. Cancel by Sat 19 Dec, 4:40 PM. First charge $3.99 a week on Sat 19 Dec. Cancel online in Profile or at link.com.", `control price: "${ctl}"`);
-  check(tst === "$0 today. Cancel by Sat 19 Dec, 4:40 PM. First charge $5.99 a week on Sat 19 Dec. Cancel online in Profile or at link.com.", `test price: "${tst}"`);
+  check(ctl === "$0 today. Cancel by Sat 19 Dec, 4:40 PM. First charge $3.99 a week (plus tax where it applies) on Sat 19 Dec. Cancel online in Profile or at link.com.", `control price: "${ctl}"`);
+  check(tst === "$0 today. Cancel by Sat 19 Dec, 4:40 PM. First charge $5.99 a week (plus tax where it applies) on Sat 19 Dec. Cancel online in Profile or at link.com.", `test price: "${tst}"`);
   check(TRIAL.days === 1, "the trial is 1 day (lib/plans.ts TRIAL)");
   const three = trialTermsLine({ now, trialDays: 3, cents: 399, timeZone: "UTC" });
   check(Boolean(three?.includes("Cancel by Mon 21 Dec, 4:40 PM")) && Boolean(three?.includes("on Mon 21 Dec")), `a longer trial moves both dates ("${three}")`);

@@ -74,5 +74,5 @@ export function trialTermsLine({ now, trialDays, cents, timeZone }: { now: numbe
   const t = part({ hour: "numeric", minute: "2-digit", hour12: true }, "en-US");
   const date = `${d.weekday} ${d.day} ${d.month}`;
   const price = `$${(cents / 100).toFixed(2)}`;
-  return `$0 today. Cancel by ${date}, ${t.hour}:${t.minute} ${(t.dayPeriod ?? "").toUpperCase()}. First charge ${price} a week on ${date}. Cancel online in Profile or at link.com.`;
+  return `$0 today. Cancel by ${date}, ${t.hour}:${t.minute} ${(t.dayPeriod ?? "").toUpperCase()}. First charge ${price} a week (plus tax where it applies) on ${date}. Cancel online in Profile or at link.com.`;
 }
