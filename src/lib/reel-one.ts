@@ -68,7 +68,15 @@ export class VoiceFeed {
  */
 export type ReelOneVoicer = ((script: ReelScript) => Promise<ReelOneVoice | null>) & { feed?: VoiceFeed; early?: (lines: string[]) => void };
 
-export function startReelOne(input: {
+/**
+ * writeReelScript's settings from the pipeline flags (lean, noThinking, cleanTrim, lengthReminder, shortHeader...):
+ * every one of them reaches the writer. They were forwarded by name, and the ones added later (clean_trim,
+ * reel_length_reminder, short_header) were never added, so a reel 1 written ahead ignored them while the timing notes
+ * said they were on (a spread skips TypeScript's excess-property check, so nothing caught it).
+ */
+export type WriterSettings = Omit<Parameters<typeof writeReelScript>[0], "fileName" | "text" | "plan" | "index" | "long" | "edit" | "quick" | "partial" | "signal" | "onBeats" | "oneShot" | "reelOneLines" | "report">;
+
+export function startReelOne(input: WriterSettings & {
   fileName: string;
   text: string;
   plan: Plan;
@@ -78,17 +86,6 @@ export function startReelOne(input: {
   partial: boolean;
   /** Written from the quick research, not from the document's saved text. */
   fromQuickNotes?: boolean;
-  /** writeReelScript's lean writer, no-thinking and quiz settings (pipeline flags). */
-  lean?: boolean;
-  noThinking?: boolean;
-  plausibleDistractors?: boolean;
-  quizRepair?: boolean;
-  structuredJson?: boolean;
-  compactJson?: boolean;
-  /** writeReelScript's leanFields (pipeline flag reel_one_lean_fields). */
-  leanFields?: boolean;
-  /** writeReelScript's rulesFirst (pipeline flag writer_rules_first). */
-  rulesFirst?: boolean | "1h";
   /** The writing call's requests, time and token usage. */
   report?: (r: CallReport) => void;
   /** Voice the script as soon as it's written (pipeline flag prevoice_reel_one). Never started once dropped. */
@@ -101,32 +98,27 @@ export function startReelOne(input: {
   /** A stand-in for tests. */
   write?: typeof writeReelScript;
 }): ReelOneDraft {
-  const write = input.write ?? writeReelScript;
+  // Everything that isn't startReelOne's own goes to the writer as it came (the writer settings).
+  const { fileName, text, plan, quick, partial, fromQuickNotes, report, voice: voicer, oneShot, write: stub, ...writer } = input;
+  const write = stub ?? writeReelScript;
   const startedAt = Date.now();
   const stop = new AbortController();
-  const basis = { fileName: input.fileName, text: input.text, plan: input.plan, quick: input.quick, fromQuickNotes: Boolean(input.fromQuickNotes) };
+  const basis = { fileName, text, plan, quick, fromQuickNotes: Boolean(fromQuickNotes) };
   let announce: (h: OneShotHeader | null) => void = () => undefined;
-  const header = input.oneShot ? new Promise<OneShotHeader | null>((ok) => (announce = ok)) : undefined;
+  const header = oneShot ? new Promise<OneShotHeader | null>((ok) => (announce = ok)) : undefined;
   const result = write({
-    fileName: input.fileName,
-    text: input.text,
-    plan: input.plan,
+    ...writer,
+    fileName,
+    text,
+    plan,
     index: 1,
     long: false,
-    quick: input.quick,
-    partial: input.partial,
+    quick,
+    partial,
     signal: stop.signal,
-    ...(input.lean ? { lean: true } : {}),
-    ...(input.noThinking ? { noThinking: true } : {}),
-    ...(input.plausibleDistractors ? { plausibleDistractors: true } : {}),
-    ...(input.quizRepair ? { quizRepair: true } : {}),
-    ...(input.structuredJson ? { structuredJson: true } : {}),
-    ...(input.compactJson ? { compactJson: true } : {}),
-    ...(input.leanFields ? { leanFields: true } : {}),
-    ...(input.rulesFirst ? { rulesFirst: input.rulesFirst } : {}),
-    ...(input.voice?.early ? { onBeats: (lines: string[]) => !stop.signal.aborted && input.voice?.early?.(lines) } : {}),
-    ...(input.report ? { report: input.report } : {}),
-    ...(input.oneShot
+    ...(voicer?.early ? { onBeats: (lines: string[]) => !stop.signal.aborted && voicer?.early?.(lines) } : {}),
+    ...(report ? { report } : {}),
+    ...(oneShot
       ? {
           oneShot: {
             onHeader: (h: OneShotHeader) => {
@@ -145,7 +137,7 @@ export function startReelOne(input: {
   );
   // Written (or failed) without a header: nothing to wait for. A no-op once it has come.
   void result.then(() => announce(null));
-  const voice = input.voice;
+  const voice = voicer;
   const voiced = voice
     ? result.then((r) => ("script" in r && !stop.signal.aborted ? voice(r.script).catch(() => null) : null))
     : null;

@@ -602,8 +602,11 @@ export async function synthesizeReel(
     }
   };
 
-  const elevenLines = async () => {
-    await mapLimit(missing(), 3, async (i) => {
+  /** The ElevenLabs take was refused as busy (429): its lines are then voiced one at a time (see below). */
+  let tooBusy = false;
+  /** `width` lines at a time. */
+  const elevenLines = async (width = 3) => {
+    await mapLimit(missing(), width, async (i) => {
       put(i, await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1] ?? around?.before?.at(-1), next: lines[i + 1] ?? around?.after?.[0] })));
     });
   };
@@ -663,8 +666,12 @@ export async function synthesizeReel(
       lastTtsError = `elevenlabs: ${(err as Error).message?.slice(0, 300) ?? ""}`;
       console.error(`[tts] elevenlabs ${at ? "split take" : "one-take"} failed, voicing line by line`, (err as Error).message?.slice(0, 300));
       skipEleven = accountProblem(err as Error);
+      // Busy (429: too many requests at once on the account, shared by every reel being voiced): the missing lines one
+      // at a time. Three at a time per reel added to the load that was just refused (concurrent_limit_exceeded was
+      // the top production error, Dec 10-13), and every other reel's fallback did the same.
+      tooBusy = /\(429\)/.test((err as Error).message ?? "");
     }
-    if (missing().length && !skipEleven) await elevenLines();
+    if (missing().length && !skipEleven) await elevenLines(tooBusy ? 1 : 3);
     await fallBack("elevenlabs");
     return out;
   }
