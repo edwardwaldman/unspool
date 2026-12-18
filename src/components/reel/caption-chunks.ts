@@ -57,8 +57,17 @@ export function lineGroups(list: Word[], ids: number[]): number[][] {
   return out;
 }
 
+/**
+ * Thai words that open a clause ("เพื่อ", in order to; "แล้ว", then; "ซึ่ง", which). Thai has no commas, so these
+ * (and a space, which Thai puts between clauses) are where a new caption reads best: cut at the middle by length
+ * alone, a Thai line could split a word the dictionary got wrong ("แล้วกลับ", then back, is cut "แล้วก|ลับ").
+ */
+const OPENS = new Set(["เพื่อ", "แล้ว", "และ", "ซึ่ง", "แต่", "หรือ", "เมื่อ", "ถ้า", "เพราะ", "จึง", "โดย", "ที่", "ว่า", "ก็"]);
+
 export function captionChunks(list: Word[]): number[][] {
   const weak = (k: number) => leans(list[k].text);
+  // In a line of Chinese, Japanese or Thai: a real space, or a Thai word that opens a clause, starts the next caption.
+  const opens = (ids: number[], j: number) => OPENS.has(list[ids[j]].text) || (!list[ids[j]].glued && ids.some((k) => list[k].glued));
   // Never between two words of one key term ("heat | shield" split a marked term across two captions).
   const inTerm = (k: number) => Boolean(list[k].color) && list[k + 1]?.color === list[k].color;
   const len = (ids: number[]) => ids.reduce((n, k) => n + room(list[k]), 0);
@@ -70,7 +79,7 @@ export function captionChunks(list: Word[]): number[][] {
       const last = ids[j - 1];
       if (weak(last) || inTerm(last)) continue;
       const balance = Math.abs(len(ids.slice(0, j)) - len(ids.slice(j)));
-      const s = balance - (/[,;:—，、；：]$/.test(list[last].text) ? 60 : 0);
+      const s = balance - (/[,;:—，、；：]$/.test(list[last].text) ? 60 : 0) - (opens(ids, j) ? 40 : 0);
       if (s < score) {
         score = s;
         best = j;

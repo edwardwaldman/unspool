@@ -156,6 +156,14 @@ for (const t of ["*右侧*。它把缺氧的血送到肺部。", "*右侧。*它
   check(c.every((w) => !/^\p{M}/u.test(w.text) && !/[\u0e40-\u0e44]$/u.test(w.text)), "Thai: no word starts with a vowel sign or ends on a leading vowel");
 }
 {
+  // Thai has no commas: a long line is cut where a clause opens, not in the middle by length ("แล้วกลับ" was cut
+  // "แล้วก|ลับ" across two captions, a word the dictionary splits wrongly).
+  const th2 = "หัวใจห้องล่างขวาส่งเลือดที่ขาดออกซิเจนไปยังปอดเพื่อรับออกซิเจนแล้วกลับมาที่หัวใจห้องบนซ้าย";
+  const c = captionWords(th2);
+  const chunks = captionChunks(c).map((ch) => ch.map((k) => c[k].text).join(""));
+  check(chunks.length >= 2 && chunks.join("") === th2 && chunks.slice(1).every((t) => /^(ที่|เพื่อ|แล้ว|และ|ซึ่ง|แต่|หรือ|เมื่อ|ถ้า|เพราะ|จึง|โดย|ว่า|ก็)/u.test(t)), "Thai: a long line is cut where a clause opens", chunks);
+}
+{
   // Two spoken words of Chinese with a space between them: each half follows its own word's timing.
   const c = captionWords("第一部分 第二部分");
   const st = captionStarts(c, [0.2, 0.6]);
