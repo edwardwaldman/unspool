@@ -408,11 +408,18 @@ const GUARDRAILS: Record<ExperimentKey, [string, (a: ArmStats) => number, (a: Ar
 /** Each side of a forced test's before/after is at most this long. */
 const FORCED_MAX_DAYS = 14;
 const firstUser = (vs: Visit[]) => vs.find((v) => v.user_id)?.user_id ?? null;
+/**
+ * The paywall that offers the trial and Plus at its price: the free-reel gate a signed-in free account gets
+ * (paywall_shown "cap:N" or "wait:N", components/reel/drip-gate.tsx). The before/after counts only these: the signed-out
+ * sheet ("signin") is a sign-up form with no price, and its traffic moves with every sign-up change; "upgrade" goes to
+ * accounts that already pay; "free" is a ready free reel. A split's arms share that mix, a before/after doesn't.
+ */
+const OFFER_WALL = /^(cap|wait)(:|$)/;
 
 /**
  * A test forced to its test arm splits nobody (experiments.ts logs no exposure while forced), so the only comparison is
- * in time: the forced stretch against the same length of time just before it, on everyone who saw the paywall. Not
- * randomized: the days, the traffic and the fixes shipped in between all differ.
+ * in time: the forced stretch against the same length of time just before it, on everyone shown the free-reel paywall
+ * (OFFER_WALL). Not randomized: the days, the traffic and the fixes shipped in between all differ.
  * No column records when the force began, so it starts at the latest of the last split exposure (the log stops when
  * forcing starts), the last change to the row (the owner's switch writes updated_at) and the start: the latest one of
  * them is the safest. The "before" side leaves out anyone who had been in the split's test arm (they saw the same thing).
@@ -482,7 +489,7 @@ async function forcedCompare(row: ExperimentRow, assignments: Assignment[], now 
     if (p.visits.every((v) => v.user_agent && parseDevice(v.user_agent).kind === "Bot")) continue;
     const evs = p.visits.flatMap((v) => v.events.map((e) => ({ ...e, at: Date.parse(v.started_at) + (e.t || 0) })));
     funnel.push({
-      paywall: evs.filter((e) => e.name === "paywall_shown" && !(e.detail ?? "").startsWith("free")).map((e) => e.at),
+      paywall: evs.filter((e) => e.name === "paywall_shown" && OFFER_WALL.test(e.detail ?? "")).map((e) => e.at),
       taps: evs.filter((e) => e.name === "checkout_clicked" && /trial/.test(e.detail ?? "")).map((e) => e.at),
       trials: p.user ? (trials.get(p.user) ?? []) : [],
       payments: p.user ? (paid.get(p.user) ?? []) : [],

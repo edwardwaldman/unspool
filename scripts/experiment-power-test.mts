@@ -394,6 +394,12 @@ describe("the results page's new numbers", () => {
     // as "after" leaves out anyone seen on the "before" side; so the before counts stay 20 / 10 / 4 / 2.
     db.visits.push({ visitor_id: "rv-0", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(since - 3 * DAY), events: [{ t: 0, name: "paywall_shown", detail: "cap:3" }] });
     db.visits.push({ visitor_id: "rv-0", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(since - 1.5 * DAY), events: [{ t: 0, name: "paywall_shown", detail: "cap:3" }, { t: 5000, name: "checkout_clicked", detail: "trial" }] });
+    // Sheets that never offer the trial or Plus, so neither side counts them: the signed-out sign-up sheet (before and
+    // after) and a paying account's upgrade sheet (after).
+    db.visits.push({ visitor_id: "so-0", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(since - 0.5 * DAY), events: [{ t: 0, name: "paywall_shown", detail: "signin:2" }] });
+    db.visits.push({ visitor_id: "so-1", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(since + 0.5 * DAY), events: [{ t: 0, name: "paywall_shown", detail: "signin:2" }] });
+    db.visits.push({ visitor_id: "up-0", user_id: "33333333-0000-4000-8000-000000000000", email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(since + 0.6 * DAY), events: [{ t: 0, name: "paywall_shown", detail: "upgrade:4" }] });
+    db.profiles.push({ id: "33333333-0000-4000-8000-000000000000", email: "u0@example.test", experiments: {} });
     // Forced ($5.99): 10 paywall visitors, 5 tapped, 1 trial, nobody paid yet.
     for (let i = 0; i < 10; i++) {
       const user = `22222222-0000-4000-8000-${String(i).padStart(12, "0")}`;

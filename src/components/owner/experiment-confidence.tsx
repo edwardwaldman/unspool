@@ -171,8 +171,9 @@ export function ForcedPanel({ f }: { f: ForcedCompare }) {
       </div>
       <div className="mt-1 inline-block rounded-full bg-coral/15 px-2 py-0.5 text-[11.5px] font-semibold text-coral">Not randomized: days, traffic and fixes differ</div>
       <div className="mt-1.5 text-[12px] leading-snug text-muted">
-        Everyone has seen {f.label} since {day(f.since)} (the latest of the switch&apos;s last change, its start and the last split exposure){f.until ? `, ${f.ended ? "until" : "ending"} ${day(f.until)}` : ""}. Each side: {f.days.toFixed(1)} days, everyone who saw the paywall then but not in the {f.days.toFixed(1)} days
-        before (you, your test accounts and bots left out), and only what they did before their side ended.
+        Everyone has seen {f.label} since {day(f.since)} (the latest of the switch&apos;s last change, its start and the last split exposure){f.until ? `, ${f.ended ? "until" : "ending"} ${day(f.until)}` : ""}. Each side: {f.days.toFixed(1)} days, every signed-in free account shown the free-reel paywall (the one with the
+        trial and the price) then but not in the {f.days.toFixed(1)} days before (you, your test accounts and bots left out), and only what they
+        did before their side ended. The signed-out sign-up sheet and paid plans&apos; upgrade sheet aren&apos;t counted: neither offers the trial or Plus.
       </div>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[300px] text-[12px]">
