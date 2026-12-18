@@ -32,7 +32,9 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except static assets, images and the Stripe webhook (which needs the raw, untouched request).
-    "/((?!_next/static|_next/image|favicon.ico|api/stripe/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3|ico)$).*)",
+    // Everything except static assets, images, video, the web manifests, robots.txt, the sitemap and the Stripe webhook
+    // (which needs the raw, untouched request). Crawlers and first-time visitors fetching these have no cookie: running
+    // the proxy only handed them a fresh anonymous one and a no-store header, overriding /demo's cache header.
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|api/stripe/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|mp3|mp4|webm|ico|webmanifest)$).*)",
   ],
 };
