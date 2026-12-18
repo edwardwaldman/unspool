@@ -86,6 +86,12 @@ export type TrackName =
   | "keep_scrolling_shown"
   | "keep_scrolling_signup"
   | "keep_scrolling_skip"
+  /**
+   * The end-of-reel quiz, answered (detail: "3 right +2.4s wait 7s") or its answer shown with nothing picked, by "Show
+   * answer" or the timer ("3 tap +1.1s wait 7s", "3 timer wait 1.5s"): src/lib/quiz-wait.ts quizEventDetail.
+   */
+  | "quiz_answered"
+  | "quiz_revealed"
   | "idle"
   | "close";
 

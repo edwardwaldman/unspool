@@ -4,9 +4,11 @@ import { ArrowRight, Check, ChevronUp, X } from "lucide-react";
 import { MotionConfigContext, animate, motion, useReducedMotion } from "motion/react";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { COLOR_VAR } from "@/lib/markup";
+import { quizRing } from "@/lib/quiz-wait";
 import type { HighlightColor, Mood, ReelScript, SceneSpec, Visual } from "@/lib/schema";
 import { DIAGRAM_TYPES } from "@/lib/schema";
 import { DiagramStage } from "./diagrams";
+import { QuizWaitBar } from "./quiz-wait-bar";
 import { useFitText } from "./fit-text";
 import { useLoop, useReelLive } from "./reel-live";
 import { MarkedText } from "../ui/marked-text";
@@ -723,8 +725,8 @@ export function QuizCard({
   const verdicts = teach !== undefined ? [`⏰ ${t.timeUp}`, `✓ ${t.correct}`, `✗ ${t.notQuite}`] : [`⏰ ${t.timeUp}`, `🎉 ${t.correct}`, `😬 ${t.notQuite}`];
   const verdict = state.selected === null ? verdicts[0] : right ? verdicts[1] : verdicts[2];
   const verdictColor = state.selected === null ? "rgba(255,255,255,.8)" : right ? "var(--sage)" : "var(--coral)";
-  const secs = Math.ceil((waitLeft * QUIZ_WAIT_MS) / 1000);
-  const urgent = state.waiting && secs <= 3;
+  // With the switch quiz_wait_seconds on (state.wait), its longer wait under a calm ring, coral only at the very end.
+  const { secs, urgent } = quizRing({ left: waitLeft, waitMs: state.wait?.ms ?? QUIZ_WAIT_MS, calm: Boolean(state.wait), waiting: state.waiting });
   const R = 15, C = 2 * Math.PI * R;
   // The answers come in one by one as the voice reads them out (they all popped in at the start, seconds before the
   // reading got to them), the one being read marked. Once the reading is over, or the quiz answered, all are there.
@@ -797,7 +799,7 @@ export function QuizCard({
                 </svg>
                 <span className="relative text-[14px] font-black tabular-nums" style={{ color: urgent ? "var(--coral)" : "#fff" }}>{secs}</span>
               </motion.span>
-            ) : state.revealed ? (
+            ) : state.revealed && state.shown !== "tap" ? (
               <motion.span initial={{ opacity: 0, scale: 0.4, rotate: 8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 12 }} className="whitespace-nowrap text-[18px] font-black leading-none" style={{ color: verdictColor }}>
                 {verdict}
               </motion.span>
@@ -856,9 +858,13 @@ export function QuizCard({
           and without the "+1"), so the reveal changes nothing's size or place; it fades in there. Inside the card that
           room stood as an empty band at the bottom; out here it is clear, with what to do in it until the answer. */}
       <div className="mt-2.5 grid [&>*]:[grid-area:1/1]">
+        {state.wait ? (
+          <QuizWaitBar hint={t.tap} lang={lang} shown={allShown && !state.revealed} onShow={state.wait.show} />
+        ) : (
         <motion.p aria-hidden className="self-start text-center text-[14px] font-semibold text-white/60" initial={false} animate={{ opacity: allShown && !state.revealed ? 1 : 0 }} transition={{ duration: 0.2 }}>
           👆 {t.tap}
         </motion.p>
+        )}
         <motion.div
           aria-hidden={state.revealed ? undefined : true}
           className="rounded-[20px] border bg-[#0a100e]/[0.96] px-4 py-3.5 text-[15.5px] leading-snug text-white/85 [text-wrap:pretty]"
