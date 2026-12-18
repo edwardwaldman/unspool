@@ -2,7 +2,7 @@
 
 import { FileText } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import { ReelMock } from "./reel-mock";
 
@@ -20,6 +20,20 @@ export function DocToReel() {
     const t = setInterval(() => setI((n) => (n + 1) % REELS.length), STEP_MS);
     return () => clearInterval(t);
   }, []);
+  // The page loads with just the reels next to the one in view (all the first steps need); the rest of the strip is
+  // drawn once the page is idle, as an interruptible background render. Hydrating every reel up front was most of the
+  // home page's biggest load task (the hero was 551 of its 853 elements).
+  const [whole, setWhole] = useState(false);
+  useEffect(() => {
+    const draw = () => startTransition(() => setWhole(true));
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(draw, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = window.setTimeout(draw, 1200);
+    return () => window.clearTimeout(t);
+  }, []);
+  const near = (n: number) => n === i || n === (i + 1) % REELS.length || n === (i + REELS.length - 1) % REELS.length;
 
   return (
     <div className="flex items-center gap-6" aria-hidden>
@@ -64,9 +78,15 @@ export function DocToReel() {
       <div className="w-[184px] shrink-0 rounded-[22px] border border-ink/30 bg-black p-[5px]">
         <div className="relative overflow-hidden rounded-[17px]" style={{ height: TILE }}>
           <motion.div animate={{ y: -i * TILE }} transition={{ type: "spring", stiffness: 140, damping: 22 }}>
-            {REELS.map((r, n) => (
-              <ReelMock key={r.id} r={r} width={172} height={TILE} liked={n === i} />
-            ))}
+            {/* Only the reel in view and the one sliding out animate; the rest of the strip stays still. Until the page
+                is idle, reels away from the one in view are empty tiles of the same size. */}
+            {REELS.map((r, n) =>
+              whole || near(n) ? (
+                <ReelMock key={r.id} r={r} width={172} height={TILE} liked={n === i} live={n === i || n === (i + REELS.length - 1) % REELS.length} />
+              ) : (
+                <div key={r.id} style={{ width: 172, height: TILE }} />
+              ),
+            )}
           </motion.div>
         </div>
       </div>
