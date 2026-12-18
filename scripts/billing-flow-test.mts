@@ -199,28 +199,36 @@ const realViewer = await import(src("lib/viewer.ts"));
 mock.module(src("lib/viewer.ts"), {
   namedExports: { ...realViewer, getViewer: async () => ({ anonToken: null, isOwner: false, realUserId: null, realEmail: null, ownerUnlimited: false, ownerView: null, ...viewer, subscribed: realViewer.isSubscribed(viewer.profile) }) },
 });
-// usageFor reads the credit ledger: here it's the entitlement as is (what /profile's meter would show).
+// usageFor reads the credit ledger: here it's the entitlement as is (what /profile's meter would show), or a failed
+// read when `ledgerDown` is set (the page then has no usage to go on).
+let ledgerDown = false;
 const realCredits = await import(src("lib/credits.ts"));
 mock.module(src("lib/credits.ts"), {
   namedExports: {
     ...realCredits,
-    usageFor: async (ent: { tier: string; trialing: boolean; trialEndsAt: string | null; allowance: number; resetsAt: string }) => ({
-      tier: ent.tier,
-      trialing: ent.trialing,
-      trialEndsAt: ent.trialEndsAt,
-      trialEligible: false,
-      allowance: ent.allowance,
-      used: 0,
-      left: ent.allowance,
-      topup: 0,
-      resetsAt: ent.resetsAt,
-      freeUsedToday: 0,
-      freePerDay: 3,
-      freeIntervalMin: 5,
-      prices: { plus: { cents: 399 } },
-    }),
+    usageFor: async (ent: { tier: string; trialing: boolean; trialEndsAt: string | null; allowance: number; resetsAt: string }) => {
+      if (ledgerDown) throw new Error("credit ledger unavailable");
+      return usageOf(ent);
+    },
   },
 });
+function usageOf(ent: { tier: string; trialing: boolean; trialEndsAt: string | null; allowance: number; resetsAt: string }) {
+  return {
+    tier: ent.tier,
+    trialing: ent.trialing,
+    trialEndsAt: ent.trialEndsAt,
+    trialEligible: false,
+    allowance: ent.allowance,
+    used: 0,
+    left: ent.allowance,
+    topup: 0,
+    resetsAt: ent.resetsAt,
+    freeUsedToday: 0,
+    freePerDay: 3,
+    freeIntervalMin: 5,
+    prices: { plus: { cents: 399 } },
+  };
+}
 
 const day = 864e5;
 const uuid = () => crypto.randomUUID();
@@ -301,6 +309,10 @@ section("/profile during the free trial");
   check(t.plan === "Ultra trial" && /trial ends/.test(t.row ?? ""), `a trial's Plan row says "Ultra trial" (as the meter under it does), not "Plus trial"`, t.row);
   check(!t.buttons.some((b) => b.mode === "subscribe"), `a trial gets no "Upgrade to Pro" (it ended the free day at once and charged Pro, with fewer features)`, t.buttons);
   check(t.buttons.some((b) => b.mode === "portal" && b.label === "Manage subscription"), "a trial can still manage (or cancel) the subscription", t.buttons);
+  ledgerDown = true;
+  const down = await render(subscriber("plus", "trialing"));
+  ledgerDown = false;
+  check(down.plan === "Ultra trial" && /trial ends/.test(down.row ?? "") && !down.buttons.some((b) => b.mode === "subscribe"), `with the credits unreadable, a trial still reads "Ultra trial ... trial ends" (not "Ultra renews")`, down.row);
   const plus = await render(subscriber("plus", "active"));
   check(plus.plan === "Plus" && plus.buttons.some((b) => b.mode === "subscribe" && b.tier === "pro" && /^Upgrade to Pro, \$5\.99\/week$/.test(String(b.label))), "a paying Plus account still sees Plus and 'Upgrade to Pro, $5.99/week'", plus);
   const free = await render(profileOf({}));

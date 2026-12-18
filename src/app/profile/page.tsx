@@ -57,10 +57,11 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
             <Row label="Email">{viewer.email}</Row>
             <Row label="Plan">
               {PLANS[tier].name}
-              {usage?.trialing && " trial"}
+              {/* From the entitlement itself (usage.trialing is a copy of it), so a credits read that fails still says "trial". */}
+              {ent.trialing && " trial"}
               {viewer.subscribed && viewer.profile?.current_period_end && (
                 <span className="ml-2 font-mono text-[12px] text-muted">
-                  {viewer.profile.subscription_status === "past_due" ? "payment due" : usage?.trialing ? "trial ends" : "renews"}{" "}
+                  {viewer.profile.subscription_status === "past_due" ? "payment due" : ent.trialing ? "trial ends" : "renews"}{" "}
                   {new Date(viewer.profile.current_period_end).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}
                 </span>
               )}
