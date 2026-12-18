@@ -84,8 +84,14 @@ export async function deleteAccount(userId: string, email: string | null, opts: 
   const subId = (stored?.stripe_subscription_id as string | null | undefined) ?? null;
   if (stripeConfigured() && (customerId || subId)) {
     const stripe = getStripe();
-    if (customerId && !(await closeOpenCheckouts(stripe, customerId))) {
-      return { ok: false, status: 502, message: "Couldn't close a checkout page that's still open, so the account wasn't deleted. Try again in a minute." };
+    if (customerId) {
+      // Each page closed below fires Stripe's "expired" webhook, and its one "No charge was made" email
+      // (lib/checkout-nudge.ts) would go to someone deleting their account whenever it arrived before the deletion
+      // finished: mark that email as already sent first.
+      await db.from("profiles").update({ checkout_nudge_sent_at: new Date().toISOString() }).eq("id", userId).is("checkout_nudge_sent_at", null);
+      if (!(await closeOpenCheckouts(stripe, customerId))) {
+        return { ok: false, status: 502, message: "Couldn't close a checkout page that's still open, so the account wasn't deleted. Try again in a minute." };
+      }
     }
     const subs = await subscriptionsOf(stripe, customerId, subId);
     if (subs === null) return { ok: false, status: 502, message: "Couldn't check the subscription, so the account wasn't deleted. Try again in a minute." };

@@ -3,7 +3,8 @@
 //   node --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs scripts/account-privacy-test.mts
 // Checks:
 // - deleting an account closes every Checkout page still open for it (trial, plan or top-up) before the login goes,
-//   and fails closed (nothing deleted) when Stripe can't be asked or a page can't be closed;
+//   and fails closed (nothing deleted) when Stripe can't be asked or a page can't be closed; the "No charge was made"
+//   email that a closed trial page would trigger is marked sent first;
 // - the account's own delete still refuses while a trial or plan would charge, and ends what's left (a plan already
 //   set to end at the period's close) straight away;
 // - the owner panel's delete cancels every live subscription of the account, not only the one on the profile, and
@@ -90,6 +91,8 @@ let subs: Sub[] = [];
 let sessions: Session[] = [];
 let customers: { id: string; email: string | null; metadata: Record<string, string> }[] = [];
 const calls: string[] = [];
+// Whether the profile's "No charge was made" email was already marked sent each time a checkout page was closed.
+const nudgeMarkedAtExpire: boolean[] = [];
 const fail = new Set<string>(); // "list-sessions", "expire:<id>", "cancel:<id>", "list-subs"
 const stripeError = (code = "api_error") => Object.assign(new Error("stripe test error"), { code });
 class FakeStripe {
@@ -135,6 +138,7 @@ class FakeStripe {
       },
       expire: async (id: string) => {
         calls.push(`expire:${id}`);
+        nudgeMarkedAtExpire.push(Boolean(db.profiles[0]?.checkout_nudge_sent_at));
         const s = sessions.find((x) => x.id === id)!;
         if (fail.has(`expire:${id}`)) throw stripeError();
         if (fail.has(`paid-before-expire:${id}`)) {
@@ -164,6 +168,7 @@ const account = (over: Row = {}) => {
   sessions = [];
   customers = [];
   calls.length = 0;
+  nudgeMarkedAtExpire.length = 0;
   fail.clear();
   authUsers.push({ id: USER, email: "student@example.test", aud: "authenticated" });
   db.profiles.push({ id: USER, stripe_customer_id: CUS, stripe_subscription_id: null, subscription_status: null, ...over });
@@ -186,6 +191,7 @@ check(!calls.includes("expire:cs_other"), "another customer's checkout page is l
 check(calls.indexOf("expire:cs_trial") >= 0 && deletedUsers.includes(USER), "the login is deleted after the pages are closed");
 check(db.checkout_events[0].user_id === null, "the checkout-step log loses the account id");
 check(db.trial_cards[0].subscription_id === null, "the trial card fingerprint loses its subscription");
+check(nudgeMarkedAtExpire.length === 2 && nudgeMarkedAtExpire.every(Boolean), "the \"No charge was made\" email is marked sent before any page is closed (its webhook can't email someone deleting their account)");
 
 account();
 sessions = [{ id: "cs_trial", customer: CUS, status: "open", mode: "subscription" }];
