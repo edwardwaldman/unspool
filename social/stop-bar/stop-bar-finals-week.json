@@ -1,0 +1,63 @@
+{
+ "id": "stop-bar-finals-week",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See QUEUE-PLAN.md.",
+ "file": "social/stop-bar/stop-bar-finals-week.mp4",
+ "family": "stop-bar",
+ "title": "Stop the Bar Before Finals Week Hits 💀",
+ "on_screen_hook": "Stop the bar on green before finals week hits",
+ "duration_s": 15,
+ "size": "1080x1920",
+ "caption_short_form": "stop the bar before finals week hits 💀 what's your first final?",
+ "caption_instagram": "stop the bar before finals week hits 💀 everyone's study plan, day zero. turn your notes into reels at unspool.cc (link in bio)",
+ "platforms": [
+  "tiktok",
+  "instagram",
+  "youtube",
+  "facebook"
+ ],
+ "hashtags": {
+  "tiktok": [
+   "studytok",
+   "studytips",
+   "study",
+   "studying"
+  ],
+  "instagram": [
+   "studytips",
+   "study",
+   "college",
+   "collegehacks"
+  ],
+  "youtube": [
+   "studytips",
+   "study",
+   "studymotivation",
+   "studentlife"
+  ],
+  "facebook": [
+   "studytips",
+   "study",
+   "college",
+   "collegehacks"
+  ]
+ },
+ "hashtag_source": "social/tag-bank.json (checked_on 2026-12-06): the top 4 use_in_posts tags per platform, as the champion setting uses; Facebook uses the Instagram list",
+ "posts": {
+  "tiktok": {
+   "text": "stop the bar before finals week hits 💀 what's your first final? turn your notes into study reels at unspool.cc #studytok #studytips #study #studying"
+  },
+  "instagram": {
+   "text": "stop the bar before finals week hits 💀 everyone's study plan, day zero. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks"
+  },
+  "youtube": {
+   "title": "Stop the Bar Before Finals Week Hits 💀",
+   "text": "stop the bar before finals week hits 💀 what's your first final?\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #studymotivation #studentlife"
+  },
+  "facebook": {
+   "title": "stop the bar before finals week hits 💀 what's your first final?",
+   "text": "stop the bar before finals week hits 💀 everyone's study plan, day zero.\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #college #collegehacks"
+  }
+ },
+ "made_with": "scripts/social/stop-bar.mjs (ffmpeg only: flat brand shapes, brand fonts, synthesized audio; no voice)"
+}

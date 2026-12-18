@@ -1,0 +1,63 @@
+{
+ "id": "stop-bar-200-page-reading",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See QUEUE-PLAN.md.",
+ "file": "social/stop-bar/stop-bar-200-page-reading.mp4",
+ "family": "stop-bar",
+ "title": "Stop the Bar Before You Open the 200-Page Reading 📚",
+ "on_screen_hook": "Stop the bar on green before you open the 200-page reading",
+ "duration_s": 15,
+ "size": "1080x1920",
+ "caption_short_form": "stop the bar before you open the 200-page reading 📚 how many pages are you behind?",
+ "caption_instagram": "stop the bar before you open the 200-page reading 📚 skip the 200-page read, keep the point. turn your notes into reels at unspool.cc (link in bio)",
+ "platforms": [
+  "tiktok",
+  "instagram",
+  "youtube",
+  "facebook"
+ ],
+ "hashtags": {
+  "tiktok": [
+   "studytok",
+   "studytips",
+   "study",
+   "studying"
+  ],
+  "instagram": [
+   "studytips",
+   "study",
+   "college",
+   "collegehacks"
+  ],
+  "youtube": [
+   "studytips",
+   "study",
+   "studymotivation",
+   "studentlife"
+  ],
+  "facebook": [
+   "studytips",
+   "study",
+   "college",
+   "collegehacks"
+  ]
+ },
+ "hashtag_source": "social/tag-bank.json (checked_on 2026-12-06): the top 4 use_in_posts tags per platform, as the champion setting uses; Facebook uses the Instagram list",
+ "posts": {
+  "tiktok": {
+   "text": "stop the bar before you open the 200-page reading 📚 how many pages are you behind? turn your notes into study reels at unspool.cc #studytok #studytips #study #studying"
+  },
+  "instagram": {
+   "text": "stop the bar before you open the 200-page reading 📚 skip the 200-page read, keep the point. turn your notes into reels at unspool.cc (link in bio) #studytips #study #college #collegehacks"
+  },
+  "youtube": {
+   "title": "Stop the Bar Before You Open the 200-Page Reading 📚",
+   "text": "stop the bar before you open the 200-page reading 📚 how many pages are you behind?\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #studymotivation #studentlife"
+  },
+  "facebook": {
+   "title": "stop the bar before you open the 200-page reading 📚 how many pages are you behind?",
+   "text": "stop the bar before you open the 200-page reading 📚 skip the 200-page read, keep the point.\n\nTurn your notes into study reels: https://unspool.cc\n\n#studytips #study #college #collegehacks"
+  }
+ },
+ "made_with": "scripts/social/stop-bar.mjs (ffmpeg only: flat brand shapes, brand fonts, synthesized audio; no voice)"
+}

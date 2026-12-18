@@ -1,0 +1,506 @@
+{
+ "generator": "scripts/social/stop-bar.mjs",
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "spec": {
+  "size": "1080x1920",
+  "fps": 30,
+  "duration_s": 15,
+  "safe_area": {
+   "x1": 60,
+   "x2": 1020,
+   "y1": 220,
+   "y2": 1500
+  }
+ },
+ "reels": [
+  {
+   "slug": "exam-starts",
+   "file": "social/stop-bar/stop-bar-exam-starts.mp4",
+   "bytes": 575799,
+   "sha256": "4e352b2d61cda3e32b40519d55cd51114f08ec2ab6c148cbdd7e3d9cabad791c",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 575799
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 118,
+     "x2": 959,
+     "y1": 261,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "exam-starts-01s.png",
+    "near_miss": "exam-starts-near_miss.png",
+    "middle": "exam-starts-middle.png",
+    "hit": "exam-starts-hit.png",
+    "end": "exam-starts-end.png",
+    "sheet": "exam-starts-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 22.5,
+   "marker": {
+    "near_miss_x": 595,
+    "hit_x": 668,
+    "green": [
+     627,
+     98
+    ],
+    "second_try_px_per_s": 991
+   }
+  },
+  {
+   "slug": "essay-collected",
+   "file": "social/stop-bar/stop-bar-essay-collected.mp4",
+   "bytes": 609008,
+   "sha256": "3b3b40e18f2d4efa41c072597a04af32ae13b2df6c6a7a99e3f4a6a194c7a842",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 609008
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 105,
+     "x2": 977,
+     "y1": 262,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "essay-collected-01s.png",
+    "near_miss": "essay-collected-near_miss.png",
+    "middle": "essay-collected-middle.png",
+    "hit": "essay-collected-hit.png",
+    "end": "essay-collected-end.png",
+    "sheet": "essay-collected-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 25.4,
+   "marker": {
+    "near_miss_x": 639,
+    "hit_x": 567,
+    "green": [
+     527,
+     96
+    ],
+    "second_try_px_per_s": 948
+   }
+  },
+  {
+   "slug": "group-project",
+   "file": "social/stop-bar/stop-bar-group-project.mp4",
+   "bytes": 601396,
+   "sha256": "e35957ce1667d971f283feb5ac0183542d36a11e939d4fef398f4f43bd337358",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 601396
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 103,
+     "x2": 977,
+     "y1": 261,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "group-project-01s.png",
+    "near_miss": "group-project-near_miss.png",
+    "middle": "group-project-middle.png",
+    "hit": "group-project-hit.png",
+    "end": "group-project-end.png",
+    "sheet": "group-project-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 21.8,
+   "marker": {
+    "near_miss_x": 675,
+    "hit_x": 745,
+    "green": [
+     707,
+     92
+    ],
+    "second_try_px_per_s": 990
+   }
+  },
+  {
+   "slug": "quiz-bell",
+   "file": "social/stop-bar/stop-bar-quiz-bell.mp4",
+   "bytes": 571432,
+   "sha256": "2e9459c479b169bd66ca632c53152724035b8c92423970067f33da5d77c96a38",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 571432
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 118,
+     "x2": 959,
+     "y1": 261,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "quiz-bell-01s.png",
+    "near_miss": "quiz-bell-near_miss.png",
+    "middle": "quiz-bell-middle.png",
+    "hit": "quiz-bell-hit.png",
+    "end": "quiz-bell-end.png",
+    "sheet": "quiz-bell-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 21.4,
+   "marker": {
+    "near_miss_x": 559,
+    "hit_x": 487,
+    "green": [
+     447,
+     96
+    ],
+    "second_try_px_per_s": 948
+   }
+  },
+  {
+   "slug": "200-page-reading",
+   "file": "social/stop-bar/stop-bar-200-page-reading.mp4",
+   "bytes": 600548,
+   "sha256": "2314d5721ab4b6298b364679368f3fd8d3f207b53ff65cc8273661afca738d05",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 600548
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 102,
+     "x2": 978,
+     "y1": 261,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "200-page-reading-01s.png",
+    "near_miss": "200-page-reading-near_miss.png",
+    "middle": "200-page-reading-middle.png",
+    "hit": "200-page-reading-hit.png",
+    "end": "200-page-reading-end.png",
+    "sheet": "200-page-reading-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 22.9,
+   "marker": {
+    "near_miss_x": 555,
+    "hit_x": 624,
+    "green": [
+     587,
+     90
+    ],
+    "second_try_px_per_s": 990
+   }
+  },
+  {
+   "slug": "mom-checks-grades",
+   "file": "social/stop-bar/stop-bar-mom-checks-grades.mp4",
+   "bytes": 576501,
+   "sha256": "5da9dfd2b3c75b2d6f3b0836701db81fb1b1de750dbb237fa416459637e69eb5",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 576501
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 104,
+     "x2": 977,
+     "y1": 261,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "mom-checks-grades-01s.png",
+    "near_miss": "mom-checks-grades-near_miss.png",
+    "middle": "mom-checks-grades-middle.png",
+    "hit": "mom-checks-grades-hit.png",
+    "end": "mom-checks-grades-end.png",
+    "sheet": "mom-checks-grades-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 20.6,
+   "marker": {
+    "near_miss_x": 777,
+    "hit_x": 706,
+    "green": [
+     667,
+     94
+    ],
+    "second_try_px_per_s": 949
+   }
+  },
+  {
+   "slug": "finals-week",
+   "file": "social/stop-bar/stop-bar-finals-week.mp4",
+   "bytes": 570865,
+   "sha256": "0a54b88663e38871636441b566df8d4cba1b6382bf975e79f8bb22c111e7ccbe",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 570865
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 118,
+     "x2": 959,
+     "y1": 261,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "finals-week-01s.png",
+    "near_miss": "finals-week-near_miss.png",
+    "middle": "finals-week-middle.png",
+    "hit": "finals-week-hit.png",
+    "end": "finals-week-end.png",
+    "sheet": "finals-week-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 19.7,
+   "marker": {
+    "near_miss_x": 455,
+    "hit_x": 525,
+    "green": [
+     487,
+     92
+    ],
+    "second_try_px_per_s": 990
+   }
+  },
+  {
+   "slug": "all-nighter",
+   "file": "social/stop-bar/stop-bar-all-nighter.mp4",
+   "bytes": 583432,
+   "sha256": "4b948f33a67df173eff871d91dd4b2c99f973c1f2d9425aa9ba45173cd6321bf",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "avg_fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 15,
+    "bytes": 583432
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -4.8
+   },
+   "text": {
+    "frames": 450,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 94,
+     "x2": 985,
+     "y1": 261,
+     "y2": 1459
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 450,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "frames": {
+    "01s": "all-nighter-01s.png",
+    "near_miss": "all-nighter-near_miss.png",
+    "middle": "all-nighter-middle.png",
+    "hit": "all-nighter-hit.png",
+    "end": "all-nighter-end.png",
+    "sheet": "all-nighter-sheet.png"
+   },
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "render_s": 21.7,
+   "marker": {
+    "near_miss_x": 679,
+    "hit_x": 607,
+    "green": [
+     567,
+     96
+    ],
+    "second_try_px_per_s": 948
+   }
+  }
+ ],
+ "dropped": []
+}
