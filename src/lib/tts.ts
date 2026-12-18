@@ -477,14 +477,33 @@ export let lastTtsError = "";
 const retryable = (err: Error) => /\((429|5\d\d)\)|timeout|timed out|aborted|fetch failed|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up/i.test(`${err.name ?? ""} ${err.message ?? ""}`);
 /** A key that's refused or an account out of credits: every further call to that provider fails the same way. */
 const accountProblem = (err: Error) => /\((401|402|403)\)|quota|credit|insufficient|billing/i.test(err.message ?? "");
+/**
+ * Busy (429): ElevenLabs' limit on requests running at once is the account's, shared by every reel being voiced. The
+ * top production error (Dec 10-13: "concurrent_limit_exceeded", 58 times on /api/jobs/reel) came from one retry after
+ * a fixed 1.5 s: reels that hit the limit together came back together and hit it again, then fell to line by line
+ * (more requests at once). A busy answer now gets up to three more tries, each after a longer, random pause.
+ */
+const busy = (err: Error) => /\(429\)/.test(err.message ?? "");
+const BUSY_TRIES = 3;
+/** The pause before retry `n` (0-based): about 1.5 s, 3 s, 6 s, each between 0.6x and 1.4x so callers spread out. */
+export const retryPause = (n: number, random: () => number = Math.random) => Math.round(1500 * 2 ** n * (0.6 + random() * 0.8));
+
+/** `speak`, tried again after a pause when it fails in a way worth retrying (busy: up to BUSY_TRIES more times). */
+export async function withRetries<T>(speak: () => Promise<T>, wait: (ms: number) => Promise<unknown> = (ms) => new Promise((r) => setTimeout(r, ms))): Promise<T> {
+  for (let n = 0; ; n++) {
+    try {
+      return await speak();
+    } catch (err) {
+      const e = err as Error;
+      if (n >= (busy(e) ? BUSY_TRIES : retryable(e) ? 1 : 0)) throw e;
+      await wait(retryPause(n));
+    }
+  }
+}
 
 async function once<T>(p: Provider, speak: () => Promise<T>): Promise<T | null> {
   try {
-    return await speak().catch(async (err: Error) => {
-      if (!retryable(err)) throw err;
-      await new Promise((r) => setTimeout(r, 1500));
-      return speak();
-    });
+    return await withRetries(speak);
   } catch (err) {
     lastTtsError = `${p}: ${(err as Error).message?.slice(0, 300) ?? ""}`;
     console.error(`[tts] ${p} failed`, (err as Error).message?.slice(0, 300));
@@ -609,12 +628,7 @@ export async function synthesizeReel(
 
   if (provider === "elevenlabs") {
     let skipEleven = false;
-    const plainTake = (part: string[], o: ElevenOpts) =>
-      elevenlabsTake(part, o).catch(async (err: Error) => {
-        if (!retryable(err)) throw err;
-        await new Promise((r) => setTimeout(r, 1500));
-        return elevenlabsTake(part, o);
-      });
+    const plainTake = (part: string[], o: ElevenOpts) => withRetries(() => elevenlabsTake(part, o));
     /** `part` (the lines from `base` on) in one take: streamed when asked, each line kept as it lands. */
     const takeOf = async (part: string[], o: ElevenOpts, base: number): Promise<TtsResult[]> => {
       if (!stream) return plainTake(part, o);
