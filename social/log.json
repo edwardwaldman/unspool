@@ -70,20 +70,26 @@
    },
    "instagram": {
     "enabled": true,
-    "per_day": 4,
+    "per_day": 15,
     "default_slots": [
-     "15:07",
-     "16:09",
-     "17:13",
-     "18:16",
-     "19:19",
-     "20:22",
-     "21:26",
-     "22:31",
-     "23:36"
+     "15:00",
+     "15:48",
+     "16:36",
+     "17:24",
+     "18:12",
+     "19:00",
+     "19:48",
+     "20:36",
+     "21:24",
+     "22:12",
+     "23:00",
+     "23:48",
+     "24:36",
+     "25:24",
+     "26:12"
     ],
     "tag_source": "instagram",
-    "max_per_day": 12,
+    "max_per_day": 15,
     "target_per_day": 24,
     "link_type": "Instagram Login (hashtag search, brand lookups and music unavailable)",
     "link_checked_at": "2026-12-17T10:06:02.177Z",
@@ -269,7 +275,7 @@
      "why_2026_12_13": "owner 2026-12-12 21:4x ET: \"Also switch to more stories rather than timing\" (stories back on Instagram; timing challenges only as filler)",
      "bee_sting_why": "owner 2026-12-15 ~7:03 am ET, after watching it: \"Also video is good send that out 5 pm today\""
     },
-    "min_gap_minutes": 55,
+    "min_gap_minutes": 40,
     "volume_why": "owner 2026-12-10 2:38 pm ET: \"Only make videos on extra parts on already successful stories look at what's successful and post once every 2 hrs\". One every 2 hours on the odd hours ET (12 a day). Earlier the same day: one an hour; 2026-12-09: 3 an hour.",
     "stop_all_on_one_trip": false,
     "stop_all_why": "owner 2026-12-09: \"If one reel trips the spam stop all\": one Instagram post held back at 6 h (10 views or fewer) or rejected stops all Instagram posting and cancels every scheduled Instagram post, until the owner lifts it",
@@ -335,9 +341,8 @@
      "proven_why": "owner 2026-12-13 ~6:45 pm ET: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\". A story slot takes only a part of a series that already reached 5,000+ views on one Instagram post (from 2026-12-13 stats: The Text/Jake 55,399 on Part 2; Science Fair 9,295; College Fund 7,850; Prom Queen 7,176; MVP 6,828; Fake Screenshot 6,722; Library Ban 6,151; Concert Ticket 5,895; Stolen Painting 5,601). New, untested stories are not planned on Instagram."
     },
     "quiet_hours": {
-     "from": "03:00",
-     "to": "15:00",
-     "why": "owner 2026-12-14 4:22 am ET (correction, via another chat with their Allow): \"Post to Instagram only between 3 PM and 3 AM ET, and post nothing between 3 AM and 3 PM\""
+     "from": "03:01",
+     "to": "15:00"
     },
     "owner_rule_2026_12_15": {
      "quote": "ALSO INSTAGRAM SHOULD BE 2x an HOUR AND SO SBOULD YOUTUBE STOP YOUTUBE ONLY TOMINGS AND INSTAHRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES",
@@ -345,18 +350,30 @@
      "meaning": "Instagram 2 posts an hour, only proven stories (5,000+ views series) and timing ads; YouTube 2 an hour, timing ads only."
     },
     "owner_rule_2026_12_16": "Owner 2026-12-16 ~1 pm ET: \"No 15 posts for insta and 12 for yt like before\" (2026-12-17: Instagram 15 posts, timings + successful stories; YouTube 12 timing ads). Replaces why_3.",
-    "owner_count_2026_12_17": 15
+    "owner_count_2026_12_17": 15,
+    "owner_fixed_per_day": {
+     "n": 15,
+     "date": "2026-12-18",
+     "quote": "No for both yt and insta keep it 9 for yt and 15 for insta no matter what from 3pm to 3am",
+     "confirmed": "Yes spam guard off and keep pushing the dm reel it has good potential"
+    }
    },
    "youtube": {
     "enabled": true,
-    "per_day": 3,
+    "per_day": 9,
     "default_slots": [
-     "12:00",
-     "15:30",
-     "19:30"
+     "15:00",
+     "16:30",
+     "18:00",
+     "19:30",
+     "21:00",
+     "22:30",
+     "24:00",
+     "25:30",
+     "27:00"
     ],
     "tag_source": "youtube",
-    "max_per_day": 12,
+    "max_per_day": 9,
     "target_per_day": 12,
     "safe_per_day": 3,
     "lineup": {
@@ -378,7 +395,7 @@
     "no_repeats": true,
     "no_repeats_why": "2026-12-07: TikTok and YouTube stopped showing our posts. TikTok does not recommend duplicated or reproduced content and can make a whole account ineligible; YouTube Shorts has downranked re-uploads since October 2026. One upload per ad (and per family) per account, ever.",
     "spam_guard_at": "2026-12-18T05:38:38.376Z",
-    "spam_guard_until": "2026-12-21T05:38:38.376Z",
+    "spam_guard_until": null,
     "per_day_why": "owner 2026-12-13 ~1:40 pm ET: \"Keep YouTube posting at the same rate as Instagram\": 12 a day, 55 min apart, slots offset from Instagram's. The spam guard (on until 2026-12-16 17:38 UTC) still holds it to safe_per_day 3 until then; never loosened. Ayrshare documents YouTube at 10 uploads a day, so posts 11-12 may be refused.",
     "unpaused": {
      "at": "2026-12-08T08:20:00Z",
@@ -392,7 +409,7 @@
      }
     },
     "per_day_was": 3,
-    "min_gap_minutes": 55,
+    "min_gap_minutes": 75,
     "default_slots_was": [
      "06:30",
      "09:30",
@@ -420,6 +437,23 @@
     "owner_rule_2026_12_15": {
      "quote": "ALSO INSTAGRAM SHOULD BE 2x an HOUR AND SO SBOULD YOUTUBE STOP YOUTUBE ONLY TOMINGS",
      "at": "2026-12-15T22:21:51Z"
+    },
+    "quiet_hours": {
+     "from": "03:01",
+     "to": "15:00"
+    },
+    "spam_guard_off": true,
+    "owner_fixed_per_day": {
+     "n": 9,
+     "date": "2026-12-18",
+     "quote": "No for both yt and insta keep it 9 for yt and 15 for insta no matter what from 3pm to 3am",
+     "confirmed": "Yes spam guard off and keep pushing the dm reel it has good potential"
+    },
+    "spam_guard_lifted": {
+     "at": "2026-12-18T08:39:44Z",
+     "by": "owner",
+     "quote": "Yes spam guard off and keep pushing the dm reel it has good potential",
+     "was_until": "2026-12-21T05:38:38.376Z"
     }
    },
    "facebook": {
@@ -2597,11 +2631,15 @@
    {
     "ad": "dm-now-b",
     "platforms": [
-     "instagram"
+     "facebook",
+     "instagram",
+     "tiktok",
+     "youtube"
     ],
-    "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET",
+    "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET; owner 2026-12-18: \"keep pushing the dm reel it has good potential\" -> YouTube, TikTok and Facebook too",
     "done": {
-     "instagram": "T6rJZ49lPwZ8HLfaLnIt"
+     "instagram": "T6rJZ49lPwZ8HLfaLnIt",
+     "youtube": "J4kDpWyzhEUqxV2IRkeu"
     }
    },
    {
@@ -60833,9 +60871,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "WzG2TP4gARQ31nrflVjt",
-   "created_at": "2026-12-18T05:40:34.073Z"
+   "created_at": "2026-12-18T05:40:34.073Z",
+   "deleted_at": "2026-12-18T08:40:06.911Z",
+   "deleted_why": "owner 2026-12-18: YouTube 9 a day 15:00-03:00 ET (\"keep it 9 for yt ... from 3pm to 3am\"): re-planned on the new slots; this ad stays unposted"
   },
   {
    "plan_date": "2026-12-18",
@@ -60872,9 +60912,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "LPmeax6yMX8U9j2oEatr",
-   "created_at": "2026-12-18T05:40:34.973Z"
+   "created_at": "2026-12-18T05:40:34.973Z",
+   "deleted_at": "2026-12-18T08:40:07.936Z",
+   "deleted_why": "owner 2026-12-18: YouTube 9 a day 15:00-03:00 ET (\"keep it 9 for yt ... from 3pm to 3am\"): re-planned on the new slots; this ad stays unposted"
   },
   {
    "plan_date": "2026-12-18",
@@ -60911,9 +60953,11 @@
    "series": null,
    "utm_source": "youtube",
    "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "vhK5Uqt9OiAj2SvuZrwI",
-   "created_at": "2026-12-18T05:40:35.748Z"
+   "created_at": "2026-12-18T05:40:35.748Z",
+   "deleted_at": "2026-12-18T08:40:09.160Z",
+   "deleted_why": "owner 2026-12-18: YouTube 9 a day 15:00-03:00 ET (\"keep it 9 for yt ... from 3pm to 3am\"): re-planned on the new slots; this ad stays unposted"
   },
   {
    "plan_date": "2026-12-18",
@@ -61050,6 +61094,438 @@
    "status": "scheduled",
    "ayrshare_id": "Byz2TpkaLmYVXAw4SMA5",
    "created_at": "2026-12-18T07:39:14.602Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-19T02:00:00Z",
+   "video": "dm-now-b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3f321d45decb7d00e200a02be6144aeb0ad724cf/brand/social/unspool-ad-dm-now-b.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me.\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "If You DM Me Right Now, I WILL Respond! 📩",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET; owner 2026-12-18: \"keep pushing the dm reel it has good potential\" -> YouTube, TikTok and Facebook too",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "J4kDpWyzhEUqxV2IRkeu",
+   "created_at": "2026-12-18T08:40:40.788Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-18T21:30:00Z",
+   "video": "the-text-part-8",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/888205e6737ee133a2481bb1e0b50b354b35704c/brand/social/unspool-ad-the-text-part-8.mp4",
+   "caption": "part 8: you put Jake's sales list on the projector AND switched lab partners to Mia... then Mia did THIS 😤 A: expose Mia · B: make Jake pay back your $140. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #friendship #quiz #storytime",
+   "title": "The Text · Part 8",
+   "tags": [
+    "school",
+    "friendship",
+    "quiz",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "top",
+   "format": "story-series",
+   "series": "the-text",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "m17xpSfzaQLxM8I55jdG",
+   "created_at": "2026-12-18T08:40:41.529Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "18:00",
+   "scheduled_for": "2026-12-18T23:00:00Z",
+   "video": "rage-thanksgiving-essay",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b1034c12ceff5e34cf9ab1e5b53fcbf0c2e98bd8/brand/social/unspool-ad-rage-thanksgiving-essay.mp4",
+   "caption": "your aunt bragged your cousin got into Harvard... with YOUR college essay 😡 at Thanksgiving dinner. A: Read your email out loud at the table · B: Report it to Harvard. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#family #college #thanksgiving #storytime",
+   "title": "The Essay",
+   "tags": [
+    "family",
+    "college",
+    "thanksgiving",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-thanksgiving-essay",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "9N0mJ7BpsDcFelySHpjX",
+   "created_at": "2026-12-18T08:40:42.285Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-19T00:30:00Z",
+   "video": "stats-not-the-problem",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-stats-not-the-problem.mp4",
+   "caption": "6 hours vs 1 hour. same test 👀 which one are you?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "title": "6 Hours vs 1 Hour",
+   "tags": [
+    "studytips",
+    "study",
+    "studymotivation",
+    "studentlife"
+   ],
+   "tag_source": "youtube",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: direct-pitch)",
+   "format": "direct-pitch",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "LSLcPqKWrv2DeRl4nPmT",
+   "created_at": "2026-12-18T08:40:43.104Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-18T20:00:00Z",
+   "video": "lightning-flash",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0f8ad6b4065881f1988fb36e2f64a253c1939e41/brand/social/unspool-ad-lightning-flash.mp4",
+   "caption": "pause it right when the lightning flashes ⚡ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Lightning Flashes! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "rQHVzTR9CL6XrlFSh1n8",
+   "created_at": "2026-12-18T08:40:43.679Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-19T03:30:00Z",
+   "video": "bite-force-prehistoric",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/501f377da832f5ad95940cb0fe70a5db99bbdde0/brand/social/unspool-ad-bite-force-prehistoric.mp4",
+   "caption": "was T. rex really the hardest biter ever? 🦖 8 prehistoric bites ranked, dire wolf to Deinosuchus, every number a published model estimate (sources: Wroe 2005, McHenry 2007, Anderson & Westneat 2007, Bates & Falkingham 2012, Aureliano 2015, Erickson 2012). Studying for bio?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#learnontiktok #highschool #studytok #dinosaurs #edutok",
+   "title": "Bite Force, Prehistoric: Dire Wolf to Deinosuchus",
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "dinosaurs",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "vUmnEdqeBqbSXIWKjb4G",
+   "created_at": "2026-12-18T08:40:44.990Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "24:00",
+   "scheduled_for": "2026-12-19T05:00:00Z",
+   "video": "rage-anniversary-gift",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ed1b68809b1f1da336bbf636e15fa8bb598271ff/brand/social/unspool-ad-rage-anniversary-gift.mp4",
+   "caption": "I spent 3 months making my parents' anniversary photo book... my sister signed ONLY her name 😡 and they cried. A: Show Mom the drafts on my laptop · B: Let it go for their anniversary. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#family #siblings #gifts #storytime",
+   "title": "The Gift",
+   "tags": [
+    "family",
+    "siblings",
+    "gifts",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "24:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-anniversary-gift",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "rzZzgL1EYes3fpCenElu",
+   "created_at": "2026-12-18T08:40:46.004Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "25:30",
+   "scheduled_for": "2026-12-19T06:30:00Z",
+   "video": "rage-mvp-part-2",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ddcf7764eb086ce36619d8244c4f847718bb2b00/brand/social/unspool-ad-rage-mvp-part-2.mp4",
+   "caption": "part 2: you showed the scout the tape... it was TRIMMED 😤 then you transferred, aced the final, made starting five, and Coach Harlow got you benched against your old school. A: post the full tape online · B: challenge Derek one on one. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#basketball #sports #high school #storytime",
+   "title": "The MVP · Part 2",
+   "tags": [
+    "basketball",
+    "sports",
+    "high school",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "25:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "top",
+   "format": "story-series",
+   "series": "rage-mvp",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "8nbN7nu32MHZkEOSBzTf",
+   "created_at": "2026-12-18T08:40:46.900Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "youtube",
+   "slot": "27:00",
+   "scheduled_for": "2026-12-19T08:00:00Z",
+   "video": "rage-babysitting-money",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/00ee4da5e9ef3aa2513ab05211cb9252d669f32c/brand/social/unspool-ad-rage-babysitting-money.mp4",
+   "caption": "Rosa babysat the neighbors' twins for 10 Saturdays... and they paid her SISTER 😡 her sister kept it. A: Tell Mrs. Miller the truth · B: Make Gabi split the money. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#family #siblings #jobs #storytime",
+   "title": "The Babysitter",
+   "tags": [
+    "family",
+    "siblings",
+    "jobs",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "27:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-babysitting-money",
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "KP47yMgeg2exJepppeO7",
+   "created_at": "2026-12-18T08:40:47.869Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-19T00:00:00Z",
+   "video": "bite-force-prehistoric",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/501f377da832f5ad95940cb0fe70a5db99bbdde0/brand/social/unspool-ad-bite-force-prehistoric.mp4",
+   "caption": "study it in reels, not pages 📚 was T. rex really the hardest biter ever? 🦖 8 prehistoric bites ranked, dire wolf to Deinosuchus, every number a published model estimate (sources: Wroe 2005, McHenry 2007, Anderson & Westneat 2007, Bates & Falkingham 2012, Aureliano 2015, Erickson 2012). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #dinosaurs #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "dinosaurs",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "benefit",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "hook",
+   "variant": "benefit",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "ai (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "83TN9XGDi64DUd1yg9VW",
+   "created_at": "2026-12-18T08:41:06.987Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "19:48",
+   "scheduled_for": "2026-12-19T00:48:00Z",
+   "video": "bite-force-cats-bears",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/501f377da832f5ad95940cb0fe70a5db99bbdde0/brand/social/unspool-ad-bite-force-cats-bears.mp4",
+   "caption": "tiger, lion or bear: who bites harder? 🦁 8 big cats and bears ranked by estimated bite force, house cat to lion, every number from one published study (source: Wroe, McHenry & Thomason 2005, Proc. R. Soc. B, skull-model estimates). Studying for bio? turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #biology #edutok",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "biology",
+    "edutok"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:48"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "experiment",
+   "bucket_pool": "ai (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "cIr9DeKLdcr9S3KKt6WP",
+   "created_at": "2026-12-18T08:41:08.405Z"
   }
  ],
  "comments": {
@@ -61901,26 +62377,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T13:38:32.591Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T13:46:05.131Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T13:46:06.392Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T13:46:07.307Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T14:15:54.983Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-15T15:38:18.886Z",
    "command": "sync"
   },
@@ -62698,6 +63154,26 @@
   },
   {
    "at": "2026-12-18T07:39:12.164Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T08:40:04.361Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T08:40:07.075Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T08:40:08.099Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T08:40:38.369Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T08:41:05.428Z",
    "command": "plan"
   }
  ],
@@ -63685,30 +64161,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-09T02:26:32.426Z",
-   "kind": "post",
-   "decision": "cancelled tiktok stock-market at 2026-12-09T14:30:00Z",
-   "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
-  },
-  {
-   "at": "2026-12-09T02:26:32.729Z",
-   "kind": "post",
-   "decision": "cancelled youtube hiding-it at 2026-12-09T14:30:00Z",
-   "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\": One Reel Before Bed takes this slot"
-  },
-  {
-   "at": "2026-12-09T02:27:56Z",
-   "why": "owner 2026-12-08: \"recreate with unspool and post it for tomorrow\"",
-   "decision": "One Reel Before Bed scheduled Wed Dec 9 on all four: TikTok 7:00 pm, Instagram/Facebook/YouTube 7:30 pm ET. Took the cancelled Stock Market (TikTok), Hiding It (YouTube) and Still Blanked (Facebook) slots; daily counts unchanged (TikTok 3, YouTube 3). A temporary only.ads filter picked it on the guarded platforms and was removed right after.",
-   "kind": "schedule"
-  },
-  {
-   "at": "2026-12-09T02:34:28+00:00",
-   "why": "owner 2026-12-08, re the \"when is part 2???\" comment",
-   "decision": "The Text Part 2 (walk past them) scheduled on Instagram Wed Dec 9 4:30 pm ET: bridges Instagram Part 1's poll to Part 3.",
-   "kind": "schedule"
-  },
   {
    "at": "2026-12-09T02:43:52+00:00",
    "why": "owner 2026-12-08 request",
@@ -66768,6 +67220,32 @@
    "kind": "post",
    "decision": "added 1 post(s) found on Ayrshare but missing from the log: tiktok 2026-12-18 15:30 door-close",
    "why": "another run scheduled them but couldn't save social/log.json; logged so they're tracked and nothing is planned twice"
+  },
+  {
+   "at": "2026-12-18T08:39:44Z",
+   "kind": "volume",
+   "platform": "instagram+youtube",
+   "decision": "Instagram 15 a day and YouTube 9 a day, every day, 15:00-03:00 ET (slots past 24:00 are the next morning); spam guard off on both (its signs are still reported, nothing cut); YouTube's guard hold until 2026-12-21 lifted",
+   "why": "owner 2026-12-18 (relayed from the main session, verbatim): \"No for both yt and insta keep it 9 for yt and 15 for insta no matter what from 3pm to 3am\"; confirmed in this session: \"Yes spam guard off and keep pushing the dm reel it has good potential\"",
+   "needs_owner": false
+  },
+  {
+   "at": "2026-12-18T08:40:06.911Z",
+   "kind": "post",
+   "decision": "cancelled youtube apple-bite at 2026-12-18T17:00:00Z",
+   "why": "owner 2026-12-18: YouTube 9 a day 15:00-03:00 ET (\"keep it 9 for yt ... from 3pm to 3am\"): re-planned on the new slots; this ad stays unposted"
+  },
+  {
+   "at": "2026-12-18T08:40:07.936Z",
+   "kind": "post",
+   "decision": "cancelled youtube lightning-flash at 2026-12-18T20:30:00Z",
+   "why": "owner 2026-12-18: YouTube 9 a day 15:00-03:00 ET (\"keep it 9 for yt ... from 3pm to 3am\"): re-planned on the new slots; this ad stays unposted"
+  },
+  {
+   "at": "2026-12-18T08:40:09.160Z",
+   "kind": "post",
+   "decision": "cancelled youtube laptop-slam at 2026-12-19T00:30:00Z",
+   "why": "owner 2026-12-18: YouTube 9 a day 15:00-03:00 ET (\"keep it 9 for yt ... from 3pm to 3am\"): re-planned on the new slots; this ad stays unposted"
   }
  ],
  "breakouts": [

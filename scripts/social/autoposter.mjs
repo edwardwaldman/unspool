@@ -224,6 +224,12 @@ function tzParts(date, tz = TZ) {
 }
 // Local wall-clock time in TZ -> UTC Date (two passes handle DST).
 function zonedToUtc(dateStr, timeStr, tz = TZ) {
+  // a slot past "24:00" is the next morning of that posting day (owner 2026-12-18: posting runs "from 3pm to 3am")
+  const [hh, mm] = String(timeStr).split(":").map(Number);
+  if (hh >= 24) {
+    dateStr = new Date(Date.parse(`${dateStr}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
+    timeStr = `${String(hh - 24).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  }
   const guess = new Date(`${dateStr}T${timeStr}:00Z`);
   let t = guess.getTime();
   for (let i = 0; i < 2; i++) {
@@ -1476,7 +1482,8 @@ function spamGuard(log, decisions = []) {
   const med = (a) => { if (!a.length) return null; const x = [...a].sort((p, q) => p - q); return x[Math.floor(x.length / 2)]; };
   for (const [pl, pc] of Object.entries(log.config.platforms)) {
     // spam_guard_off: the owner turned the guard off for this platform (Instagram, 2026-12-09: "just remove the spam block")
-    if (!pc.enabled || !pc.safe_per_day || pc.spam_guard_off) continue;
+    // spam_guard_off (owner): the signs are still worked out and reported, but nothing is cut or cancelled (see below)
+    if (!pc.enabled || !pc.safe_per_day) continue;
     const views = (p, cp) => p.checkpoints?.[cp]?.metrics?.views;
     const since = pc.spam_guard_at ? new Date(pc.spam_guard_at).getTime() : 0;
     const mine = log.posts.filter((p) => p.platform === pl && p.status === "posted" && p.posted_at && new Date(p.posted_at).getTime() > since)
@@ -1500,6 +1507,8 @@ function spamGuard(log, decisions = []) {
     const trip = (watching && (zero6 >= 2 || low24)) || oneStrike;
     out[pl] = { usual_views: usual, watching, held_max: heldMax, zero_at_6h: zero6, last3_at_6h: at6.map((p) => views(p, "6h")), last3_at_24h: at24.map((p) => views(p, "24h")), tripped: trip, on_until: guardOn(pc) ? pc.spam_guard_until : null };
     if (!trip) continue;
+    // the owner turned the guard off here (Instagram 2026-12-09; Instagram and YouTube 2026-12-18 "Yes spam guard off"): report the trip, change nothing
+    if (pc.spam_guard_off) { out[pl].report_only = true; continue; }
     const was = pc.per_day;
     pc.per_day = Math.min(pc.per_day, pc.safe_per_day);
     pc.spam_guard_at = nowIso();
@@ -1530,6 +1539,8 @@ function adjustVolume(log, decisions) {
     const pc = log.config.platforms[pl];
     x.spam_guard = g[pl] || null;
     if (guardOn(pc)) continue; // the guard has it: no step up or down until it ends
+    // owner_fixed_per_day: the owner fixed the daily count ("keep it 9 for yt and 15 for insta no matter what"): no step up or down
+    if (pc.owner_fixed_per_day) { pc.per_day = pc.owner_fixed_per_day.n; continue; }
     if (x.throttled && pc.per_day > 1) {
       pc.per_day -= 1;
       decisions.push({ at: nowIso(), kind: "volume", platform: pl, decision: `${pl} stepped back to ${pc.per_day} a day`, why: x.rejected_3d >= 2 ? `${x.rejected_3d} posts rejected in 3 days` : `median views per post fell to ${x.views_ratio}x the week before while volume rose`, needs_owner: true });
@@ -1734,7 +1745,7 @@ async function cmdCollect(log) {
   const guard = spamGuard(log, gd);
   const enforced = await enforceGuard(log, gd);
   log.decisions = [...(log.decisions || []), ...gd].slice(-500);
-  console.log(JSON.stringify({ checkpoints: out, breakouts: flagged, winner_changes: changes, spam_guard: guard, spam_guard_tripped: gd.map((d) => `${d.decision} (${d.why})`), spam_guard_cancelled: enforced }, null, 1));
+  console.log(JSON.stringify({ checkpoints: out, breakouts: flagged, winner_changes: changes, spam_guard: guard, spam_guard_tripped: [...gd.map((d) => `${d.decision} (${d.why})`), ...Object.entries(guard || {}).filter(([, g]) => g?.report_only).map(([pl, g]) => `${pl}: SIGNS OF A SPAM BLOCK (guard off by the owner, nothing cut): last 3 at 6 h ${(g.last3_at_6h || []).join(", ")} views, usual ${g.usual_views}`)], spam_guard_cancelled: enforced }, null, 1));
 }
 
 function updateWinners(log) {
