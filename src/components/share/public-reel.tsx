@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLE_SPOOL } from "@/lib/sample";
+import { stripMarkup } from "@/lib/markup";
 import { track } from "../analytics/track";
 import { useSessionUser } from "../auth/use-session";
 import { LockIcon } from "../ui/icons";
@@ -54,7 +55,8 @@ function OutroCard({ slug, onReplay }: { slug: string; onReplay: () => void }) {
 }
 
 const SIGN_UP = "/login?mode=signup&next=%2Fstudio";
-const plainText = (t: string) => t.replace(/[*#^~]/g, "");
+// Only the highlight marks go ("the #1 cause" read "the 1 cause" when every * # ^ ~ was deleted).
+const plainText = (t: string) => stripMarkup(t);
 
 /** Locked, blurred reels: the ones a free account opens up (Unspool's sample reels). Tapping one asks to sign up. */
 function MoreReels({ onOpen, className = "" }: { onOpen: () => void; className?: string }) {

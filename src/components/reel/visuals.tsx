@@ -11,6 +11,7 @@ import { useFitText } from "./fit-text";
 import { useLoop, useReelLive } from "./reel-live";
 import { MarkedText } from "../ui/marked-text";
 import { CrowdCanvas } from "./crowd-canvas";
+import { stripMarkup } from "@/lib/markup";
 import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
 import { countable, cueOf, cuePassed, cueTimes, currentCue, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords, type WordTiming } from "./text";
@@ -880,7 +881,8 @@ const contentWords = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu
  * the document. Hidden when the outro's voice already says it, or it is only the title again.
  */
 export function outroTeaser(hook: string | undefined, outro: ReelScript["outro"]): string | null {
-  const t = (hook ?? "").replace(/[*#^~]+/g, "").replace(/\s+/g, " ").trim();
+  // Only the highlight marks go: "the #1 cause" read "the 1 cause" when every * # ^ ~ was deleted.
+  const t = stripMarkup(hook ?? "").replace(/\s+/g, " ").trim();
   const w = contentWords(t);
   if (w.length < 3) return null;
   const said = new Set([...contentWords(outro.say), ...contentWords(outro.next_title)]);
@@ -1029,7 +1031,7 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 /** The reel's language, found once per script: from its language field, else from the lines it says. */
 const QUIZ_LANG = new Map<string, PlayerLang>();
 const SCRIPT_LANG = new WeakMap<ReelScript, PlayerLang>();
-function scriptLang(script: ReelScript): PlayerLang {
+export function scriptLang(script: ReelScript): PlayerLang {
   const known = SCRIPT_LANG.get(script);
   if (known) return known;
   const field = (script as { language?: unknown }).language;
