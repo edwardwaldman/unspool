@@ -1,0 +1,150 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script>
+// "Useless study facts: sleep on your textbook" (useless-sleep): the absurd "what happens if you…" format (a deadpan question, a
+// fake-science build-up, "Day one, you ___, and you ___", an RIP payoff) with our own joke, our own pixel student (Theo, invented,
+// from pixel-flash), our own words, voice, music and drawings. Owner 2026-12-18 shared a viral video as the format reference;
+// none of its joke, script, characters, art or audio is used. Then the turn: snap your notes or upload a PDF, Unspool turns them
+// into reels and quizzes (the quiz paper goes from F to A+). Everything is drawn here: no outside art.
+(async () => {
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS); window.DUR = LOOP;
+const WD = window.TL.words, at = (s, k = 0) => WD.filter((w) => w.text.replace(/[^A-Za-z]/g, "").toLowerCase() === s)[k].start;
+const T = { q: at("happens"), sleep: at("sleep"), book: at("textbook"), inst: at("instead"), day: at("day"), go: at("go"), fail: at("fail"), or: at("or"), pic: at("picture"), pdf: at("pdf"), uns: at("unspool"), reels: at("reels"), quiz: at("quizzes") };
+window.T = T;
+await document.fonts.load("40px Arc");
+const PW = 144, PHh = 256, S = 5;
+const lc = document.createElement("canvas"); lc.width = PW; lc.height = PHh; const L = lc.getContext("2d");
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const VAR = {};
+const R = (x, y, w, h, c) => { L.fillStyle = c; L.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const line = (x0, y0, x1, y1, w, c) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) R(x0 + (x1 - x0) * i / n - w / 2, y0 + (y1 - y0) * i / n - w / 2, w, w, c); };
+// our 3x5 chalk font
+const GL = { A: "010101111101101", B: "110101110101110", C: "011100100100011", D: "110101101101110", E: "111100110100111", F: "111100110100100", G: "011100101101011", H: "101101111101101", I: "111010010010111", J: "001001001101010", K: "101101110101101", L: "100100100100111", M: "101111111101101", N: "110101101101101", O: "010101101101010", P: "110101110100100", Q: "010101101110011", R: "110101110101101", S: "011100010001110", T: "111010010010010", U: "101101101101111", V: "101101101101010", W: "101101111111101", X: "101101010101101", Y: "101101010010010", Z: "111001010100111",
+  0: "111101101101111", 1: "010110010010111", 2: "110001010100111", 3: "110001010001110", 4: "101101111001001", 5: "111100110001110", 6: "011100111101111", 7: "111001010010010", 8: "111101111101111", 9: "111101111001110",
+  "-": "000000111000000", ">": "100010001010100", ",": "000000000010100", "!": "010010010000010", ":": "000010000010000", ".": "000000000000010", "+": "000010111010000", "?": "110001010000010", "=": "000111000111000", "(": "010100100100010", ")": "010001001001010" };
+const txt = (s, x, y, c, k = 1) => { let cx = x; for (const ch of s.toUpperCase()) { const gl = GL[ch]; if (gl) for (let i = 0; i < 15; i++) if (gl[i] === "1") R(cx + (i % 3) * k, y + Math.floor(i / 3) * k, k, k, c); cx += 4 * k; } };
+const tw = (s, k = 1) => s.length * 4 * k - k;
+const PR = { body: "#f4f4f0", band: "#2a9a5a", cap: "#2a9a5a", tip: "#1a6a3a", ...(VAR.prop || {}) };
+const KID = { skin: "#c98a5a", shade: "#a86c42", hair: "#2a1a10", hoodie: "#f2c230", hood2: "#d8a418", ...(VAR.kid || {}) };
+const BD = VAR.board || { l: ["BIOLOGY: MITOSIS", "1 CELL -> 2 SAME CELLS", "PROPHASE, METAPHASE,", "ANAPHASE, TELOPHASE"], g: "QUIZ FRIDAY!" };
+
+function face(cx, cy, kind) {   // eyes, brows and mouth on the 26 x 24 head, centred at (cx, cy)
+  const ey = cy - 2, ex = [cx - 6, cx + 4];
+  const eye = (x, open = 3, look = 0) => { R(x, ey, 3, open, "#fff"); R(x + 1 + look, ey + (open > 2 ? 1 : 0), 2, Math.min(2, open), "#120a06"); };
+  const brow = (x, dy, tilt) => { R(x, ey - 3 + dy + (tilt > 0 ? 1 : 0), 2, 1, "#2a1a10"); R(x + 2, ey - 3 + dy + (tilt < 0 ? 1 : 0), 2, 1, "#2a1a10"); };
+  const shut = (x) => { R(x, ey + 1, 3, 1, "#120a06"); R(x - (x < cx ? 0 : 0), ey, 1, 1, "#120a06"); R(x + 2, ey, 1, 1, "#120a06"); };
+  const m = (k) => { const my = cy + 6;
+    if (k === "smile") { R(cx - 3, my, 1, 1, "#5a2a1e"); R(cx - 2, my + 1, 5, 1, "#5a2a1e"); R(cx + 3, my, 1, 1, "#5a2a1e"); }
+    else if (k === "grin") { R(cx - 4, my - 1, 9, 2, "#6a2020"); R(cx - 3, my + 1, 7, 2, "#6a2020"); R(cx - 3, my - 1, 7, 1, "#fff"); }
+    else if (k === "o") { R(cx - 1, my - 1, 3, 4, "#6a2020"); }
+    else if (k === "sad") { R(cx - 3, my + 1, 1, 1, "#5a2a1e"); R(cx - 2, my, 5, 1, "#5a2a1e"); R(cx + 3, my + 1, 1, 1, "#5a2a1e"); }
+    else if (k === "cry") { R(cx - 3, my - 1, 7, 3, "#6a2020"); }
+    else if (k === "wavy") { R(cx - 3, my, 2, 1, "#5a2a1e"); R(cx - 1, my + 1, 2, 1, "#5a2a1e"); R(cx + 1, my, 2, 1, "#5a2a1e"); }
+    else if (k === "smirk") { R(cx - 2, my + 1, 4, 1, "#5a2a1e"); R(cx + 2, my, 2, 1, "#5a2a1e"); }
+    else R(cx - 2, my, 5, 1, "#5a2a1e"); };
+  const sweat = () => { R(cx + 11, cy - 9, 2, 3, "#7ccfff"); R(cx + 10, cy - 7, 4, 3, "#7ccfff"); };
+  const blush = () => { R(cx - 10, cy + 3, 3, 1, "#e07a6a"); R(cx + 8, cy + 3, 3, 1, "#e07a6a"); };
+  switch (kind) {
+    case "happy": eye(ex[0]); eye(ex[1]); brow(ex[0], -1, 0); brow(ex[1], -1, 0); m("smile"); blush(); break;
+    case "grin": shut(ex[0]); shut(ex[1]); brow(ex[0], -2, 0); brow(ex[1], -2, 0); m("grin"); blush(); break;
+    case "determined": eye(ex[0], 2); eye(ex[1], 2); brow(ex[0], 1, 1); brow(ex[1], 1, -1); m(); break;
+    case "worried": eye(ex[0]); eye(ex[1]); brow(ex[0], 0, -1); brow(ex[1], 0, 1); m("wavy"); sweat(); break;
+    case "shock": eye(ex[0], 4); eye(ex[1], 4); brow(ex[0], -3, 0); brow(ex[1], -3, 0); m("o"); sweat(); break;
+    case "cry": eye(ex[0], 2); eye(ex[1], 2); brow(ex[0], 0, -1); brow(ex[1], 0, 1); m("cry"); R(ex[0], ey + 3, 1, 5, "#7ccfff"); R(ex[1] + 2, ey + 3, 1, 5, "#7ccfff"); break;
+    case "busted": eye(ex[0], 4, -1); eye(ex[1], 4, -1); brow(ex[0], -3, 0); brow(ex[1], -3, 0); m("sad"); sweat(); break;
+    case "sleep": R(ex[0], ey + 1, 3, 1, "#120a06"); R(ex[1], ey + 1, 3, 1, "#120a06"); R(cx - 1, cy + 5, 3, 2, "#6a2020"); break;
+    case "smug": eye(ex[0], 1, 1); eye(ex[1], 1, 1); brow(ex[0], 0, 0); brow(ex[1], -2, 0); m("smirk"); break;
+    default: eye(ex[0]); eye(ex[1]); brow(ex[0], 0, 0); brow(ex[1], 0, 0); m();
+  } }
+function head(cx, cy, kind) {
+  R(cx - 13, cy - 12, 26, 24, KID.skin); R(cx - 13, cy + 8, 26, 4, KID.shade);
+  R(cx - 15, cy - 3, 2, 6, KID.skin); R(cx + 13, cy - 3, 2, 6, KID.skin);                       // ears
+  R(cx - 14, cy - 16, 28, 7, KID.hair); R(cx - 14, cy - 9, 4, 6, KID.hair); R(cx + 10, cy - 9, 4, 5, KID.hair);   // hair + sides
+  for (let i = 0; i < 6; i++) R(cx - 10 + i * 4, cy - 9, 3, 2 + (i % 2), KID.hair);                // bangs
+  R(cx - 1, cy + 1, 2, 3, KID.shade);                                                              // nose
+  face(cx, cy, kind); }
+function body(cx, top) { R(cx - 22, top, 44, 50, KID.hoodie); R(cx - 24, top + 6, 48, 44, KID.hoodie); R(cx - 6, top, 12, 5, KID.hood2); R(cx - 3, top + 6, 1, 10, "#fff4c0"); R(cx + 2, top + 6, 1, 10, "#fff4c0"); R(cx - 10, top + 30, 20, 2, KID.hood2); }
+function legs(cx, top) { R(cx - 14, top, 11, 24, "#2a3350"); R(cx + 3, top, 11, 24, "#2a3350"); R(cx - 16, top + 24, 14, 4, "#1a1a22"); R(cx + 2, top + 24, 14, 4, "#1a1a22"); }
+function book(x, y, w = 26, h = 20) { R(x, y, w, h, "#c8302a"); R(x, y + h - 3, w, 3, "#f4efe0"); R(x + 2, y + 2, w - 4, 1, "#e85a4a"); txt("BIO", x + Math.round(w / 2) - 5, y + 6, "#ffe08a"); }
+function room(night) {
+  R(0, 0, PW, PHh, night ? "#1f2a52" : "#8fd0e8"); for (let y = 0; y < 196; y += 4) for (let x = (y / 4) % 2 * 3; x < PW; x += 6) R(x, y, 1, 1, night ? "#26335e" : "#82c4dc");
+  R(12, 44, 40, 44, "#f4f4f0"); R(14, 46, 36, 40, night ? "#0e1430" : "#cfeeff"); R(31, 46, 2, 40, "#f4f4f0"); R(14, 65, 36, 2, "#f4f4f0");
+  if (night) { R(38, 50, 7, 7, "#fff4b8"); R(36, 52, 2, 3, "#fff4b8"); for (const [x, y] of [[18, 52], [24, 72], [44, 78], [20, 80]]) R(x, y, 1, 1, "#fff"); }
+  else { R(38, 50, 8, 8, "#ffd84a"); R(18, 70, 10, 4, "#fff"); R(22, 68, 6, 2, "#fff"); }
+  R(0, 196, PW, 60, "#b8783e"); R(0, 196, PW, 3, "#d8985a"); for (let x = 0; x < PW; x += 24) R(x, 210 + (x % 3) * 9, 16, 1, "#a06a34");
+  R(30, 222, 84, 16, night ? "#7a2a3a" : "#d8505a"); R(34, 225, 76, 10, night ? "#8a3a4a" : "#e8707a"); }
+function qmark(x, y, k, c = "#1f2a5a") { txt("?", x, y, c, k); }
+function sticker(g, s, x, y, bg, fg, rot = -0.05, px = 40) { g.save(); g.translate(x, y); g.rotate(rot); g.font = `${px}px Arc`; const w = g.measureText(s).width + 32;
+  g.fillStyle = bg; g.strokeStyle = "#0b0a10"; g.lineWidth = 5; g.fillRect(-w / 2, -px * 0.85, w, px * 1.45); g.strokeRect(-w / 2, -px * 0.85, w, px * 1.45); g.fillStyle = fg; g.textAlign = "center"; g.fillText(s, 0, px * 0.35); g.restore(); }
+function phone(x, y, scr) { R(x, y, 40, 72, "#16181f"); R(x + 3, y + 4, 34, 62, "#08110e"); R(x + 16, y + 68, 8, 2, "#3a3c44"); scr(x + 3, y + 4); }
+const ui = document.getElementById("ui").getContext("2d");
+function caption(g, t) {   // two words at a time, white with a thick outline
+  let i = WD.findIndex((w, k) => t >= w.start && (k === WD.length - 1 || t < WD[k + 1].start)); if (i < 0 || t > WD[WD.length - 1].end + 0.25) return;
+  const GR = (window.GR ||= (() => { const G = []; let c = []; WD.forEach((w, k) => { c.push(k); if (c.length === 2 || (w.punct || /[,.?!]$/.test(w.text))) { G.push(c); c = []; } }); if (c.length) G.push(c); return G; })()), grp = GR.find((x) => x.includes(i)), s = grp.map((k) => WD[k]).map((w) => w.text.replace(/[,.?!]/g, "")).join(" ").toLowerCase();
+  g.save(); g.font = "58px Arc"; g.textAlign = "center"; g.lineJoin = "round"; g.lineWidth = 12; g.strokeStyle = "#0b0a10"; g.strokeText(s, 360, 1040); g.fillStyle = "#fff"; g.fillText(s, 360, 1040); g.restore(); }
+function band(g) { const y = 22, h = 78; g.save(); g.fillStyle = "rgba(14,13,20,.92)"; g.strokeStyle = "#b6f24a"; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "25px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 33);
+  g.font = "26px Arc"; const s = "unspool.cc", w = g.measureText(s).width + 28; g.fillStyle = "#b6f24a"; g.beginPath(); g.roundRect(360 - w / 2, y + 42, w, 30, 9); g.fill(); g.fillStyle = "#08110e"; g.fillText(s, 360, y + 66); g.restore(); }
+
+window.renderAt = (tt) => {
+  const f = ((Math.round(tt * FPS) % NF) + NF) % NF, t = f / FPS, g = ui;
+  L.clearRect(0, 0, PW, PHh); g.clearRect(0, 0, 720, 1280);
+  const bob = Math.round(Math.sin(f / 8)), cx = 72;
+  const stick = [];   // full-size stickers drawn after the pixels
+  if (t < T.day) {   // A: the question, the fake science
+    room(false); legs(cx, 172); body(cx, 124 + bob); head(cx, 108 + bob, t < T.inst ? "happy" : "determined");
+    line(cx - 20, 132 + bob, cx - 12, 150, 6, KID.hoodie); line(cx + 20, 132 + bob, cx + 12, 150, 6, KID.hoodie); book(cx - 13, 140); R(cx - 17, 148, 6, 6, KID.skin); R(cx + 11, 148, 6, 6, KID.skin);
+    if (t > T.q) { const n = Math.min(3, Math.floor((t - T.q) / 0.25) + 1); [[22, 100], [112, 92], [118, 130]].slice(0, n).forEach(([x, y], k) => qmark(x, y + Math.round(Math.sin(f / 6 + k)), 3)); }
+    if (t > T.book) {   // the "transfer" diagram: dotted arrows from the book up into the head
+      for (let k = 0; k < 6; k++) { const u = ((t - T.book) * 2 + k / 6) % 1; R(cx - 20 - 8 * Math.sin(u * 3), 140 - u * 44, 3, 3, "#ffffff"); R(cx + 18 + 8 * Math.sin(u * 3), 140 - u * 44, 3, 3, "#ffffff"); }
+      R(cx - 18, 72, 36, 14, "#16181f"); txt("BRAIN", cx - 16, 76, "#ff9ab0"); R(cx + 4, 76, 12, 5, "#2a2c34"); R(cx + 4, 76, 2, 5, "#39e04a");
+    }
+    if (t > T.inst) stick.push(["READING = OFF", 545, 650, "#ff3b3b", "#fff", 0.06, 28]);
+  } else if (t < T.fail) {   // B: day one, asleep on the textbook
+    room(true);
+    R(18, 176, 108, 22, "#f4f4f0"); R(18, 172, 108, 6, "#e8e8e0"); R(14, 160, 6, 40, "#8a5a2a"); R(124, 168, 6, 32, "#8a5a2a"); R(60, 170, 66, 20, "#4a6ad8"); R(60, 170, 66, 3, "#6a8af0");
+    if (t < T.go) { body(cx, 128 + bob); head(cx, 112 + bob, "happy"); legs(cx, 176); }
+    else { book(24, 160, 30, 12); head(40, 148, "sleep"); R(56, 160, 60, 14, KID.hoodie);
+      const z = (t - T.go) * 3; for (let k = 0; k < 3; k++) { const u = (z + k / 3) % 1; txt("Z", 56 + k * 6 + u * 10, 136 - u * 26, "#ffffff", 1 + k); } }
+    stick.push(["DAY 1", 560, 330, "#fff", "#e0342a", 0.05, 60]);
+    if (t > T.go) { R(cx - 26, 78, 52, 16, "#16181f"); txt("BRAIN", cx - 23, 83, "#ff9ab0"); R(cx - 1, 83, 24, 5, "#2a2c34"); txt("0%", cx + 4, 84, "#ff3b3b"); }
+  } else if (t < T.or) {   // C: and you fail. RIP.
+    const age = f - Math.round(T.fail * FPS);
+    R(0, 0, PW, PHh, "#2a1830"); R(0, 196, PW, 60, "#1e2a1e");
+    R(32, 120, 80, 92, "#7a7a86"); R(32, 116, 80, 8, "#8a8a96"); R(30, 204, 84, 8, "#5a5a66"); txt("R.I.P", 52, 130, "#2a2a36", 2); txt("MY GRADE", 42, 148, "#2a2a36", 1);
+    R(46, 160, 52, 40, "#fffdf6"); txt("QUIZ", 50, 164, "#1f2a5a"); txt("F", 62, 172, "#e0342a", 5);
+    stick.push(["RIP", 500, 470, "#e0342a", "#fff", -0.12, 90]);
+    if (age < 2) { L.fillStyle = "rgba(255,255,255,.85)"; L.fillRect(0, 0, PW, PHh); }
+  } else {   // D: or just snap your notes / upload a PDF -> E: Unspool turns them into reels and quizzes
+    room(false);
+    R(14, 150, 116, 46, "#c89a64"); R(14, 150, 116, 3, "#e0b884");                                  // the desk
+    R(22, 160, 48, 30, "#fbf8ee"); R(20, 160, 2, 30, "#2a6ad8"); for (let k = 0; k < 5; k++) R(26, 165 + k * 5, 38, 1, "#7a98c8");   // the notes
+    if (t < T.uns) {
+      body(cx + 28, 102 + bob); head(cx + 28, 86 + bob, "determined");
+      line(cx + 10, 112 + bob, cx - 2, 124, 6, KID.hoodie); R(cx - 6, 122, 6, 6, KID.skin);
+      phone(cx - 30, 96, (x, y) => { R(x, y, 34, 62, t > T.pic && t < T.pic + 0.12 ? "#fff" : "#26334a"); R(x + 6, y + 14, 22, 16, "#fbf8ee"); for (let k = 0; k < 3; k++) R(x + 8, y + 18 + k * 4, 18, 1, "#7a98c8"); if (t > T.pdf) { R(x + 8, y + 36, 18, 22, "#fff"); R(x + 8, y + 50, 18, 8, "#e0342a"); txt("PDF", x + 11, y + 51, "#fff"); } });
+      if (t > T.pic && t < T.pic + 0.6) stick.push(["SNAP!", 230, 420, "#ffd84a", "#0b0a10", -0.1, 54]);
+      if (t > T.pdf) { const u = clamp((t - T.pdf) / 0.3); stick.push(["+ PDF", 230 + 0 * u, 760, "#fff", "#e0342a", 0.06, 44]); }
+    } else {
+      body(cx + 36, 108 + bob); head(cx + 36, 92 + bob, "grin");
+      phone(cx - 44, 70, (x, y) => { R(x, y, 34, 62, "#08110e"); txt("UNSPOOL", x + 3, y + 3, "#b6f24a");
+        if (t < T.quiz) { R(x + 2, y + 11, 30, 18, "#16301e"); txt("REEL", x + 4, y + 14, "#f4f4ea"); for (let k = 0; k < 3; k++) R(x + 4, y + 21 + k * 3, 24 - k * 5, 1, "#cfe0d4"); }
+        if (t > T.reels - 0.1) { txt("QUIZ", x + 3, y + 33, "#f4f4ea"); R(x + 2, y + 40, 30, 6, "#b6f24a"); R(x + 2, y + 48, 30, 6, "#2a3a30"); R(x + 2, y + 56, 30, 4, "#2a3a30"); } });
+      R(80, 156, 40, 36, "#fffdf6"); txt("QUIZ", 84, 160, "#1f2a5a"); txt(t > T.quiz ? "A+" : "F", t > T.quiz ? 86 : 94, 168, t > T.quiz ? "#18a030" : "#e0342a", 3);
+      if (t > T.quiz) stick.push(["F → A+", 560, 640, "#39e04a", "#0b0a10", -0.06, 50]);
+    }
+  }
+  g.imageSmoothingEnabled = false; g.drawImage(lc, 0, 0, 720, 1280);
+  for (const s of stick) sticker(g, ...s);
+  band(g); caption(g, t);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+})();
+</script></body></html>

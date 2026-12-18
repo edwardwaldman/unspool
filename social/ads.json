@@ -9891,6 +9891,50 @@
    },
    "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.",
    "created": "2026-12-18"
+  },
+  {
+   "id": "useless-sleep",
+   "file": "brand/social/unspool-ad-useless-sleep.mp4",
+   "family": "useless-sleep",
+   "title": "What Happens If You Sleep On Your Textbook Instead Of Reading It? 💀",
+   "duration_s": 12.6,
+   "size": "720x1280",
+   "caption_short_form": "what happens if you sleep on your textbook instead of reading it 💀 snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "what happens if you sleep on your textbook instead of reading it 💀 snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "the absurd \"what happens if you…\" useless-fact format (owner 2026-12-18 shared a viral one: \"Make this an unspool thing to same joke and everything\"): a deadpan question, a fake-science build-up (a BRAIN meter, READING = OFF), \"Day one, you go to sleep, and you fail\" (DAY 1, Zzz on the textbook, RIP MY GRADE with an F), then the turn: snap your notes or upload a PDF and Unspool turns them into reels and quizzes (F → A+); our pixel student Theo; two-word captions; the product band on every frame (brand/ads/useless-sleep)",
+   "format_source_note": "the general \"what happens if you… day one, you…\" useless-fact structure only; a different joke (studying, not the reference's), none of its script, characters, art, music or audio (owner rule: only our own videos)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), two sentence-end pauses shortened and sped up 1.15x with pitch kept by build-vo.py; no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/useless-sleep",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"What happens if you sleep on your textbook instead of reading it? Day one, you go to sleep and you fail. Or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 174,
+   "elevenlabs_characters_why": "one take of the 174-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, ticks that speed up until the green frame, a whoosh on each pass over the green, a chime after \"Unspool\"; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family, so the no-reposts check does not treat it as a repost of another timing ad",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.",
+   "created": "2026-12-18"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
