@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { freeReelLimit, isUnlocked } from "./access";
 import { DOCUMENT_COLUMNS, type DocumentRow, type ReelRow } from "./db-types";
 import { extensionOf } from "./config";
@@ -13,10 +14,53 @@ import { VIDEO_BUCKET } from "./video/types";
 import type { Viewer } from "./viewer";
 
 /**
- * How long signed audio/video links work. The app refreshes reels it keeps after 45 minutes (use-spool), so an hour is
- * enough; six hours kept media playable long after access ended (a lapsed plan, a removed team member, a deletion).
+ * How long signed audio/video links work. The app swaps a reel it keeps for a freshly signed one after 30 minutes and
+ * fetches the whole spool at least every 15 while it is open (use-spool), so an hour is enough; six hours kept media
+ * playable long after access ended (a lapsed plan, a removed team member, a deletion).
  */
 const SIGNED_URL_TTL = 60 * 60;
+
+/**
+ * A link signed in the last 10 minutes is handed out again instead of being signed anew. The spool is fetched every
+ * 0.5-2 s while reels are made, and every fetch re-signed every clip of every playable reel (a Storage call per bucket
+ * with all the paths again), only for the browser to keep the links it had. Reused, a link still has at least 50 of its
+ * 60 minutes left, which covers the client's 30 + 15 above. It only ever goes to someone this request already allowed
+ * to play that reel, exactly as a freshly signed one would.
+ * Only where buildSpool is asked to (`reuseLinks`: the document route, whose page renews its links as above). Pages that
+ * load a spool once and keep it (All spools, a team's training) get freshly signed links, the full hour, as before.
+ */
+const SIGNED_REUSE_MS = 10 * 60e3;
+const SIGNED_CACHE_MAX = 5000;
+const signedCache = new Map<string, { url: string; at: number }>();
+
+/**
+ * Signed links for `paths` in `bucket`, reusing recent ones when `reuse`; a path whose signing failed is left out (as
+ * before). Every link signed here is remembered, for a later caller that reuses.
+ */
+async function signedUrls(bucket: string, paths: string[], reuse: boolean): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  const now = Date.now();
+  const missing: string[] = [];
+  for (const path of new Set(paths)) {
+    const hit = reuse ? signedCache.get(`${bucket}/${path}`) : undefined;
+    if (hit && now - hit.at < SIGNED_REUSE_MS) out.set(path, hit.url);
+    else missing.push(path);
+  }
+  if (!missing.length) return out;
+  const { data: signed } = await adminClient().storage.from(bucket).createSignedUrls(missing, SIGNED_URL_TTL);
+  for (const s of signed ?? []) {
+    if (!s.path || !s.signedUrl) continue;
+    out.set(s.path, s.signedUrl);
+    // Re-inserted, so the Map stays oldest first and the trim below drops the oldest.
+    signedCache.delete(`${bucket}/${s.path}`);
+    signedCache.set(`${bucket}/${s.path}`, { url: s.signedUrl, at: now });
+  }
+  for (const key of signedCache.keys()) {
+    if (signedCache.size <= SIGNED_CACHE_MAX) break;
+    signedCache.delete(key);
+  }
+  return out;
+}
 
 type ReelLite = Pick<
   ReelRow,
@@ -63,7 +107,7 @@ async function settleUploads(docs: DocumentRow[]) {
   }
 }
 
-export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?: boolean } = {}): Promise<SpoolDTO> {
+export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?: boolean; reuseLinks?: boolean } = {}): Promise<SpoolDTO> {
   await settleUploads([doc]);
   const db = adminClient();
   const unlocked = isUnlocked(doc, viewer);
@@ -100,18 +144,14 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
   const paths = visible.flatMap((r) =>
     r.status === "ready" || live(r) ? Object.values(r.audio_paths ?? {}).flatMap((a) => (a.path ? [a.path] : [])) : [],
   );
-  const urls = new Map<string, string>();
-  if (paths.length) {
-    const { data: signed } = await db.storage.from("audio").createSignedUrls(paths, SIGNED_URL_TTL);
-    for (const s of signed ?? []) if (s.path && s.signedUrl) urls.set(s.path, s.signedUrl);
-  }
   // Rendered videos: signed only for playable (unlocked or free) reels; locked reels never get one.
   const videoPaths = visible.flatMap((r) => (r.status === "ready" && r.video_path && r.video_meta ? [r.video_path] : []));
-  const videoUrls = new Map<string, string>();
-  if (videoPaths.length) {
-    const { data: signed } = await db.storage.from(VIDEO_BUCKET).createSignedUrls(videoPaths, SIGNED_URL_TTL);
-    for (const s of signed ?? []) if (s.path && s.signedUrl) videoUrls.set(s.path, s.signedUrl);
-  }
+  // Side by side (they were one after the other); with `reuseLinks`, only the links not signed in the last 10 minutes.
+  const reuse = Boolean(opts.reuseLinks);
+  const [urls, videoUrls] = await Promise.all([
+    paths.length ? signedUrls("audio", paths, reuse) : new Map<string, string>(),
+    videoPaths.length ? signedUrls(VIDEO_BUCKET, videoPaths, reuse) : new Map<string, string>(),
+  ]);
 
   const reels: ReelDTO[] = rows.map((r) => {
     const locked = r.index > playable;
@@ -151,6 +191,21 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
     reels,
     ...(doc.user_id && doc.user_id === viewer.userId && style ? { style } : {}),
   };
+}
+
+/**
+ * A version of a spool: the same whenever the spool is the same, apart from its media links being signed again. The
+ * polling client sends it back (use-spool), and while it matches, the document route answers "unchanged" in a few
+ * bytes instead of the whole spool (every reel's script and every clip's link, up to twice a second).
+ */
+export function spoolVersion(spool: SpoolDTO): string {
+  const unsigned = (u: string | undefined) => u?.split("?")[0];
+  const reels = spool.reels.map((r) => ({
+    ...r,
+    ...(r.videoUrl ? { videoUrl: unsigned(r.videoUrl) } : {}),
+    ...(r.audio ? { audio: Object.fromEntries(Object.entries(r.audio).map(([k, a]) => [k, { ...a, url: unsigned(a.url) }])) } : {}),
+  }));
+  return createHash("sha256").update(JSON.stringify({ ...spool, reels })).digest("base64url").slice(0, 22);
 }
 
 /** Documents visible to the viewer, newest first. */

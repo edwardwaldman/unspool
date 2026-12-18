@@ -130,6 +130,20 @@ export function SpoolFeed({ id }: { id: string }) {
       </div>
     );
   }
+  // Failed a few times in a row with nothing on screen yet (a 500, a timeout, no connection): say so, with Retry,
+  // instead of the loading screen spinning for good. It keeps trying behind this, backing off to once a minute.
+  if (!spool && error?.stalled) {
+    return (
+      <div className="flex h-full flex-col justify-center bg-paper px-8" data-testid="spool-error">
+        <div className="label">Not loading</div>
+        <h1 className="mt-3 font-display text-[34px] leading-[1.05]">Couldn&apos;t load this spool.</h1>
+        <p className="mt-2 text-[15px] text-muted">{error.status === 0 ? error.message : "Something went wrong on our side. We'll keep trying."}</p>
+        <button type="button" onClick={reload} className="btn-primary mt-6 self-start px-5 py-2.5 text-[14px]" data-testid="spool-retry">
+          Retry
+        </button>
+      </div>
+    );
+  }
 
   return (
     <SpoolView

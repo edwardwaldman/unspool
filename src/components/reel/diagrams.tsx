@@ -91,6 +91,17 @@ function curvePath(pieces: { f: (x: number) => number; from: number; to: number 
   return d;
 }
 
+type Curve = { color: string; pieces: { f: (x: number) => number; from: number; to: number }[] };
+
+/**
+ * The curves' SVG paths for the visible range. The panel re-renders on every frame of the beat and each curve is 901
+ * samples a piece, so they're sampled again only when the range moves (the zoom, 55-80% of the beat), not on every
+ * frame before and after it.
+ */
+function useCurvePaths(compiled: Curve[], breaks: number[], x0: number, x1: number, y0: number, y1: number) {
+  return useMemo(() => compiled.map((c) => ({ color: c.color, d: curvePath(c.pieces, [x0, x1], [y0, y1], breaks) })), [compiled, breaks, x0, x1, y0, y1]);
+}
+
 export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }) {
   const reduce = useReducedMotion();
   const clip = `plot${useId().replace(/[^a-z0-9]/gi, "")}`;
@@ -107,12 +118,13 @@ export function GraphPanel({ v, progress }: { v: GraphVisual; progress: number }
   );
   // Zoom eases in over 55%–80% of the beat.
   const z = v.zoom.show ? smooth(clamp01((p - 0.55) / 0.25)) : 0;
-  const xr = [lerp(v.x_range[0], v.zoom.x_range[0], z), lerp(v.x_range[1], v.zoom.x_range[1], z)];
-  const yr = [lerp(v.y_range[0], v.zoom.y_range[0], z), lerp(v.y_range[1], v.zoom.y_range[1], z)];
+  const x0 = lerp(v.x_range[0], v.zoom.x_range[0], z), x1 = lerp(v.x_range[1], v.zoom.x_range[1], z);
+  const y0 = lerp(v.y_range[0], v.zoom.y_range[0], z), y1 = lerp(v.y_range[1], v.zoom.y_range[1], z);
+  const xr = [x0, x1], yr = [y0, y1];
   const sx = (x: number) => PAD.l + ((x - xr[0]) / (xr[1] - xr[0])) * (W - PAD.l - PAD.r);
   const sy = (y: number) => PAD.t + (1 - (y - yr[0]) / (yr[1] - yr[0])) * (H - PAD.t - PAD.b);
-  const breaks = v.asymptotes.filter((a) => a.axis === "x").map((a) => a.at);
-  const paths = compiled.map((c) => ({ color: c.color, d: curvePath(c.pieces, xr, yr, breaks) }));
+  const breaks = useMemo(() => v.asymptotes.filter((a) => a.axis === "x").map((a) => a.at), [v.asymptotes]);
+  const paths = useCurvePaths(compiled, breaks, x0, x1, y0, y1);
   const draw = smooth(clamp01(p / 0.4));
   const pop = p >= 0.4;
   const ax = Math.min(Math.max(sx(0), PAD.l), W - PAD.r), ay = Math.min(Math.max(sy(0), PAD.t), H - PAD.b);
