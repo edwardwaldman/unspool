@@ -2,7 +2,7 @@
 
 import { Check, X, Zap } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { formatCents, TOPUP_PACKS, topupSavingsPct, type TopupPack } from "@/lib/plans";
 import type { UsageDTO } from "@/lib/spool-types";
@@ -12,31 +12,63 @@ import { shortDate } from "../billing/usage-meter";
 const POLL_MS = 20_000;
 const UNLIMITED = 100_000;
 
-/** The account's credits, kept live: polled while the tab is visible, and refreshed on focus and after any unlock or purchase. */
-export function useCredits() {
-  const [usage, setUsage] = useState<UsageDTO | null>(null);
-  const load = useCallback(async () => {
+// One copy of the account's credits for the page, however many components show them (the bar, the queue timer, the
+// style pop-up, the plan list). Each used to poll /api/credits on its own (3-4 at once on a free Studio, each a profile
+// read and two ledger queries), and one mounted later started empty, so its upgrade button took the pay-now path
+// before it knew the account could still take the free trial.
+let credits: UsageDTO | null = null;
+let creditsLoading: Promise<void> | null = null;
+const creditsListeners = new Set<() => void>();
+let stopPolling: (() => void) | null = null;
+
+/** Ask the server once; calls made while an ask is in flight share it. */
+function loadCredits(): Promise<void> {
+  creditsLoading ??= (async () => {
     const res = await fetch("/api/credits", { cache: "no-store" }).catch(() => null);
-    if (!res?.ok) return;
-    const body = (await res.json().catch(() => null)) as { usage?: UsageDTO } | null;
-    if (body?.usage) setUsage(body.usage);
-  }, []);
-  useEffect(() => {
-    const tick = () => document.visibilityState === "visible" && void load();
-    const first = window.setTimeout(() => void load(), 0);
+    const body = res?.ok ? ((await res.json().catch(() => null)) as { usage?: UsageDTO } | null) : null;
+    // Keep the last answer on a failure; and nothing is kept once no component shows the credits.
+    if (!body?.usage || !creditsListeners.size) return;
+    credits = body.usage;
+    creditsListeners.forEach((l) => l());
+  })().finally(() => {
+    creditsLoading = null;
+  });
+  return creditsLoading;
+}
+
+/** Every component that shows the credits asks for them as it mounts (shared), and one poll runs while any is shown. */
+function subscribeCredits(listener: () => void) {
+  creditsListeners.add(listener);
+  void loadCredits();
+  if (!stopPolling) {
+    const tick = () => document.visibilityState === "visible" && void loadCredits();
     const id = window.setInterval(tick, POLL_MS);
     window.addEventListener("focus", tick);
     window.addEventListener("unspool:reload", tick);
     document.addEventListener("visibilitychange", tick);
-    return () => {
-      window.clearTimeout(first);
+    stopPolling = () => {
       window.clearInterval(id);
       window.removeEventListener("focus", tick);
       window.removeEventListener("unspool:reload", tick);
       document.removeEventListener("visibilitychange", tick);
     };
-  }, [load]);
-  return usage;
+  }
+  return () => {
+    creditsListeners.delete(listener);
+    if (creditsListeners.size) return;
+    stopPolling?.();
+    stopPolling = null;
+    // Nothing shows them now: the next screen asks afresh (it may even be another account by then).
+    credits = null;
+  };
+}
+
+/** The shared store behind useCredits, for scripts/billing-flow-test.mts. */
+export const creditsStore = { subscribe: subscribeCredits, get: () => credits };
+
+/** The account's credits, kept live: polled while the tab is visible, and refreshed on focus and after any unlock or purchase. */
+export function useCredits() {
+  return useSyncExternalStore(subscribeCredits, () => credits, () => null);
 }
 
 /** Spendable credits: this week's allowance left plus top-ups (free accounts: top-ups, with free reels shown beside). */

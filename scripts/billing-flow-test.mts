@@ -8,7 +8,8 @@
 // - the cancel link carries the plan or pack that was picked, and "Try again" rebuilds exactly that checkout;
 // - the trial checkout is marked, and the "No charge was made" email goes to trial checkouts only;
 // - a trial ended early by a plan switch calls off its scheduled reminder (a trial that ran its course doesn't try);
-// - the buy buttons' request (requestCheckout): a dropped connection, a booked change asked about, a "no", sign-in.
+// - the buy buttons' request (requestCheckout): a dropped connection, a booked change asked about, a "no", sign-in;
+// - the credits store: one request and one poll for every component that shows the credits, ready for one opened later.
 import { register } from "node:module";
 import { mock } from "node:test";
 
@@ -272,7 +273,7 @@ section("/profile during the free trial");
     ["components/shell/billing-button.tsx", { BillingButton }],
     ["components/shell/app-shell.tsx", { AppShell: stub("AppShell") }],
     ["components/shell/account-actions.tsx", { CheckoutReturn: stub("CheckoutReturn"), SignInButtons: stub("SignInButtons") }],
-    ["components/billing/usage-meter.tsx", { UsageMeter: stub("UsageMeter") }],
+    ["components/billing/usage-meter.tsx", { UsageMeter: stub("UsageMeter"), shortDate: (iso: string) => iso }],
     ["components/account/manage-account-button.tsx", { ManageAccountButton: stub("ManageAccountButton") }],
     ["components/auth/sign-out-button.tsx", { SignOutButton: stub("SignOutButton") }],
   ];
@@ -508,6 +509,82 @@ section("The buy buttons' request (requestCheckout, which BillingButton now uses
   answer(() => reply({ url: "https://checkout.stripe.test/1" }));
   const go = await requestCheckout({ kind: "trial" });
   check(go === null && w.href === "https://checkout.stripe.test/1" && JSON.parse(w.stored.unspool_checkout_out ?? "{}").kind === "trial", "a trial checkout opens and leaves the note that tells a back-button return apart", { go, href: w.href, stored: w.stored });
+  globalThis.fetch = realFetch;
+}
+
+// ======================================================================================================
+section("The credits store: one ask and one poll for every component that shows the credits");
+{
+  type Usage = { tier: string; trialEligible: boolean; left: number };
+  const timers: { id: number; ms: number; fn: () => void; every: boolean }[] = [];
+  const handlers: { target: string; name: string; fn: () => void }[] = [];
+  let next = 1;
+  const target = (name: string) => ({
+    addEventListener: (ev: string, fn: () => void) => handlers.push({ target: name, name: ev, fn }),
+    removeEventListener: (ev: string, fn: () => void) => {
+      const i = handlers.findIndex((h) => h.target === name && h.name === ev && h.fn === fn);
+      if (i >= 0) handlers.splice(i, 1);
+    },
+  });
+  Object.assign(globalThis, {
+    window: {
+      ...target("window"),
+      setInterval: (fn: () => void, ms: number) => (timers.push({ id: next, ms, fn, every: true }), next++),
+      clearInterval: (id: number) => timers.splice(timers.findIndex((t) => t.id === id) >>> 0, 1),
+      setTimeout: (fn: () => void, ms: number) => (timers.push({ id: next, ms, fn, every: false }), next++),
+      clearTimeout: (id: number) => timers.splice(timers.findIndex((t) => t.id === id) >>> 0, 1),
+    },
+    document: { ...target("document"), visibilityState: "visible", referrer: "" },
+  });
+  let asks = 0;
+  let answer: Usage | null = { tier: "free", trialEligible: true, left: 3 };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    const u = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (!u.endsWith("/api/credits")) return new Response(null, { status: 204 });
+    asks++;
+    await new Promise((r) => setTimeout(r, 5));
+    return answer ? reply({ usage: answer }) : reply({ error: "down" }, 503);
+  }) as typeof fetch;
+  const settle = () => new Promise((r) => setTimeout(r, 30));
+  const fire = (t: string, name: string) => handlers.filter((h) => h.target === t && h.name === name).forEach((h) => h.fn());
+
+  const { creditsStore } = await import(src("components/studio/credit-bar.tsx"));
+  let seen = 0;
+  const offs = [0, 1, 2, 3].map(() => creditsStore.subscribe(() => seen++)); // the bar, the queue timer, the style pop-up, the plan list
+  await settle();
+  check(asks === 1, "four components showing the credits make one request between them (each used to make its own)", asks);
+  check(seen === 4 && (creditsStore.get() as Usage | null)?.trialEligible === true, "and each of them gets the answer", { seen, got: creditsStore.get() });
+  check(timers.filter((t) => t.every).length === 1 && handlers.filter((h) => h.name === "visibilitychange").length === 1, "one poll runs for all of them (each ran its own)", { timers: timers.length, handlers: handlers.length });
+
+  asks = 0;
+  const offLate = creditsStore.subscribe(() => undefined); // the skip-the-wait pop-up opens
+  check((creditsStore.get() as Usage | null)?.trialEligible === true, "a component that opens later has the answer at once (it used to start empty and take the pay-now path)");
+  await settle();
+  check(asks === 1, "and it still asks once for fresh numbers", asks);
+
+  asks = 0;
+  fire("window", "focus");
+  fire("document", "visibilitychange");
+  await settle();
+  check(asks === 1, "coming back to the tab (focus and visibilitychange together) asks once", asks);
+  asks = 0;
+  fire("window", "unspool:reload");
+  await settle();
+  check(asks === 1, "after an unlock or a purchase (unspool:reload) it asks once", asks);
+  asks = 0;
+  timers.find((t) => t.every)?.fn();
+  await settle();
+  check(asks === 1 && timers.find((t) => t.every)?.ms === 20_000, "the poll asks once every 20 seconds, as before", { asks, ms: timers.find((t) => t.every)?.ms });
+
+  answer = null;
+  fire("window", "unspool:reload");
+  await settle();
+  check((creditsStore.get() as Usage | null)?.left === 3, "a failed ask keeps the last answer");
+
+  [...offs, offLate].forEach((off) => off());
+  check(timers.filter((t) => t.every).length === 0 && handlers.length === 0, "with nothing showing the credits, the poll and its listeners stop", { timers, handlers: handlers.map((h) => h.name) });
+  check(creditsStore.get() === null, "and the answer is dropped, so the next screen (maybe another account) asks afresh");
   globalThis.fetch = realFetch;
 }
 
