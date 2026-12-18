@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { ArmStats, DayPoint, ExperimentResult, ResultRange } from "@/lib/experiment-results";
+import type { ArmStats, DayPoint, ExperimentResult, PriceSplit, ResultRange } from "@/lib/experiment-results";
 import { NEXT_EXPERIMENTS } from "@/lib/experiments-shared";
 import { MIN_EXPOSED_UI, MIN_TRIALS_UI } from "./experiments-limits";
 import { money, rate, summary, useExperimentResults, type Experiments } from "./experiments-data";
@@ -128,6 +128,48 @@ function Verdict({ r }: { r: ExperimentResult }) {
   );
 }
 
+/** paywall_terms by price arm: a 2x2 ($3.99 / $5.99 x control / test), each cell with its own "too small" note. */
+function PriceSplitTable({ split }: { split: PriceSplit }) {
+  return (
+    <div className="mt-3 rounded-[14px] border border-line bg-paper px-3 py-2.5" data-testid="price-split">
+      <div className="text-[13px] font-semibold text-ink">By price after the trial (price_week arm)</div>
+      <div className="mt-0.5 text-[12px] leading-snug text-muted">{split.note}</div>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full min-w-[320px] text-[12.5px]">
+          <thead>
+            <tr className="text-left text-muted">
+              <th className="py-1 pr-2 font-normal">Price</th>
+              <th className="py-1 pr-2 font-semibold text-ink">control</th>
+              <th className="py-1 pr-2 font-semibold text-ink">test</th>
+            </tr>
+          </thead>
+          <tbody>
+            {split.cells.map((c) => (
+              <tr key={c.price} className="border-t border-line align-top">
+                <td className="py-1 pr-2 text-muted">{c.priceLabel}</td>
+                {c.arms.map((a) => (
+                  <td key={a.variant} className="py-1 pr-2 tabular-nums">
+                    {a.trialStarted}/{a.paywallSeen} trials/paywall · {rate(a.trialStarted, a.paywallSeen)}
+                    <div className="text-muted">
+                      {a.exposed} people · {a.paid} paid · {money(a.revenuePerExposedCents)}/person
+                    </div>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {split.cells.map((c) => (
+        <div key={c.price} className={`mt-1 text-[12px] ${c.ready ? "text-ink" : "text-muted"}`}>
+          {c.priceLabel}: {c.note}
+        </div>
+      ))}
+      {split.unknownPrice > 0 && <div className="mt-1 text-[11.5px] text-muted">{split.unknownPrice} exposed with no price arm on record (not in the table).</div>}
+    </div>
+  );
+}
+
 function Section({ r, d, change }: { r: ExperimentResult; d: Experiments; change: (body: Record<string, unknown>) => Promise<void> }) {
   const sw = useSwitches(change);
   const pv = d.preview[r.key];
@@ -188,6 +230,7 @@ function Section({ r, d, change }: { r: ExperimentResult; d: Experiments; change
       <p className="mt-3 text-[11.5px] leading-snug text-muted">
         {r.significance.map((s) => `${s.metric}: ${(s.control * 100).toFixed(1)}% vs ${(s.test * 100).toFixed(1)}% (p ${s.p === null ? "–" : s.p.toFixed(3)})`).join(" · ")}
       </p>
+      {r.byPrice && <PriceSplitTable split={r.byPrice} />}
       {r.key === "price_week" && d.prices && (
         <p className="mt-1 text-[12px]">
           Stripe:{" "}
@@ -415,6 +458,17 @@ export function ExperimentsTerminal() {
                 ▶ {r.verdict.label}
               </div>
               <div className="whitespace-normal text-[#3d8a52]">{r.verdict.reason}</div>
+              {r.byPrice && (
+                <div className="mt-1 whitespace-normal" data-testid="price-split">
+                  <div className="text-[#6fae80]">by price (trials/paywall, control | test):</div>
+                  {r.byPrice.cells.map((c) => (
+                    <div key={c.price} className={c.ready ? "text-[#e9ff70]" : "text-[#3d8a52]"}>
+                      {c.priceLabel}: {c.arms.map((a) => `${a.trialStarted}/${a.paywallSeen}`).join(" | ")} · {c.note}
+                    </div>
+                  ))}
+                  <div className="text-[#3d8a52]">{r.byPrice.note}</div>
+                </div>
+              )}
               <div className="mt-1 flex flex-wrap gap-3 text-[#7ad7ff]">
                 <button type="button" onClick={() => sw.toggle(r)} className="hover:underline">
                   [{r.enabled ? "pause" : "resume"}]

@@ -54,7 +54,7 @@ const db = {
 };
 const resetDb = () => {
   for (const k of Object.keys(db) as (keyof typeof db)[]) db[k] = [];
-  for (const key of ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline"]) db.experiments.push({ key, name: key, variants: ["control", "test"], enabled: true, forced_variant: null, started_at: "2026-12-14T00:00:00Z", note: null, updated_at: "2026-12-14T00:00:00Z" });
+  for (const key of ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline", "paywall_terms"]) db.experiments.push({ key, name: key, variants: ["control", "test"], enabled: true, forced_variant: null, started_at: "2026-12-14T00:00:00Z", note: null, updated_at: "2026-12-14T00:00:00Z" });
 };
 /** PostgREST filters this test needs: eq., in.(...), is.null, gt. */
 function matches(row: Row, params: URLSearchParams) {
@@ -192,8 +192,10 @@ const fresh = () => {
 // 2. An even split, independent tests
 {
   const n = 20_000;
-  const counts: Record<string, number> = { price_week: 0, card_note: 0, paywall_once: 0, loading_5s: 0, paywall_headline: 0 };
+  const counts: Record<string, number> = { price_week: 0, card_note: 0, paywall_once: 0, loading_5s: 0, paywall_headline: 0, paywall_terms: 0 };
   let both = 0;
+  // paywall_terms x price_week: the 2x2 the owner reads, each cell about a quarter of visitors.
+  const cells: Record<string, number> = { "control/control": 0, "control/test": 0, "test/control": 0, "test/test": 0 };
   for (let i = 0; i < n; i++) {
     const id = uuid();
     const p = bucket("price_week", id) === "test";
@@ -203,8 +205,12 @@ const fresh = () => {
     if (bucket("paywall_once", id) === "test") counts.paywall_once++;
     if (bucket("loading_5s", id) === "test") counts.loading_5s++;
     if (bucket("paywall_headline", id) === "test") counts.paywall_headline++;
+    const terms = bucket("paywall_terms", id);
+    if (terms === "test") counts.paywall_terms++;
+    cells[`${p ? "test" : "control"}/${terms}`]++;
     if (p && c) both++;
   }
+  for (const [k, x] of Object.entries(cells)) check(Math.abs(x / n - 0.25) < 0.015, `price_week/paywall_terms ${k}: ${((x / n) * 100).toFixed(1)}% (~25%: the two tests cross independently)`);
   for (const [k, x] of Object.entries(counts)) check(Math.abs(x / n - 0.5) < 0.015, `${k}: ${((x / n) * 100).toFixed(1)}% in test (50/50 within 1.5 points)`);
   check(Math.abs(both / n - 0.25) < 0.015, `price_week and card_note are independent (${((both / n) * 100).toFixed(1)}% in both tests, ~25%)`);
 }
@@ -291,12 +297,48 @@ const fresh = () => {
   loadingRow.enabled = true;
 }
 
+// 3e. paywall_terms, read by price arm: a 2x2 ($3.99 / $5.99 x control / test), "too small" until each cell has enough
+{
+  fresh();
+  const now = new Date().toISOString();
+  const row = db.experiments.find((e) => e.key === "paywall_terms")!;
+  // Four people, one per cell; one more with no price arm on record. The price arm comes from the profile (signed in)
+  // or the browser's own price_week exposure.
+  const people: { vid: string; terms: "control" | "test"; price: "control" | "test" | null; user?: string; trial?: boolean }[] = [
+    { vid: "v-c399", terms: "control", price: "control", trial: true },
+    { vid: "v-t399", terms: "test", price: "control", user: uuid(), trial: true },
+    { vid: "v-c599", terms: "control", price: "test" },
+    { vid: "v-t599", terms: "test", price: "test", user: uuid(), trial: true },
+    { vid: "v-none", terms: "test", price: null },
+  ];
+  for (const p of people) {
+    db.experiment_assignments.push({ experiment: "paywall_terms", visitor_id: p.vid, user_id: p.user ?? null, variant: p.terms, assigned_at: now });
+    if (p.price && !p.user) db.experiment_assignments.push({ experiment: "price_week", visitor_id: p.vid, user_id: null, variant: p.price, assigned_at: now });
+    if (p.user) db.profiles.push({ id: p.user, email: `${p.vid}@example.test`, experiments: { paywall_terms: p.terms, price_week: p.price } });
+    if (p.user && p.trial) db.trial_users.push({ user_id: p.user, created_at: now });
+    db.visits.push({ visitor_id: p.vid, user_id: p.user ?? null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: now, events: [{ t: 5, name: "paywall_shown", detail: "wait:2" }] });
+  }
+  const [res] = await experimentResults([row as never], "start");
+  const split = res.byPrice;
+  check(Boolean(split) && split!.cells.length === 2 && split!.cells.every((c) => c.arms.length === 2), "paywall_terms results carry a 2x2 by price arm");
+  const cell = (price: string, v: string) => split!.cells.find((c) => c.price === price)!.arms.find((a) => a.variant === v)!;
+  check(cell("control", "control").exposed === 1 && cell("control", "test").exposed === 1 && cell("test", "control").exposed === 1 && cell("test", "test").exposed === 1, "each person lands in their own price x terms cell");
+  check(cell("control", "test").trialStarted === 1 && cell("test", "test").trialStarted === 1 && cell("test", "control").trialStarted === 0, "trials are counted per cell");
+  check(split!.cells.find((c) => c.price === "control")!.priceLabel === "$3.99/week" && split!.cells.find((c) => c.price === "test")!.priceLabel === "$5.99/week", "the cells are labelled with the two prices");
+  check(split!.unknownPrice === 1, `a person with no price arm is left out of the 2x2 and counted as such (got ${split!.unknownPrice})`);
+  check(split!.cells.every((c) => !c.ready && /too small/i.test(c.note)) && /too small/i.test(split!.note), `too small to read says so plainly ("${split!.cells[0].note}")`);
+  check(res.arms.find((a) => a.variant === "test")!.exposed === 3, "the combined arms still count everyone in the test");
+  check(res.significance.some((s) => s.metric === "trial started / paywall seen"), "paywall_terms is decided on trials per paywall visitor");
+  const [other] = await experimentResults([db.experiments.find((e) => e.key === "card_note") as never], "start");
+  check(other.byPrice === undefined, "other tests have no price split");
+}
+
 // 3c. The public widget feed: names, on/off, days, verdict and reason only, with no numbers at all
 {
   const { GET: widgetGET } = await import("../src/app/api/experiments/widget/route.ts");
   const body = (await (await widgetGET()).json()) as { tests: Record<string, unknown>[] };
   const keys = new Set(body.tests.flatMap((t) => Object.keys(t)));
-  check(body.tests.length === 5 && [...keys].every((k) => ["name", "on", "daysRunning", "verdict", "reason"].includes(k)), `widget fields are only name/on/daysRunning/verdict/reason (${[...keys].join(",")})`);
+  check(body.tests.length === 6 && [...keys].every((k) => ["name", "on", "daysRunning", "verdict", "reason"].includes(k)), `widget fields are only name/on/daysRunning/verdict/reason (${[...keys].join(",")})`);
   check(body.tests.every((t) => !/\$|%|\d+\s*\/\s*\d+/.test(`${t.verdict} ${t.reason}`)), "widget verdicts and reasons carry no money, rates or counts");
 }
 

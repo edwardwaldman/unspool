@@ -10,6 +10,8 @@ import { adminClient } from "./supabase/admin";
 // The owner and owner test accounts are always left out, as are bots.
 
 export const MIN_EXPOSED = 100;
+/** Paywall tests decided on trials per paywall visitor (not per exposed person). */
+const PER_PAYWALL_SEEN = new Set<ExperimentKey>(["card_note", "paywall_headline", "paywall_terms"]);
 export const MIN_TRIALS = 10;
 
 export type ArmStats = {
@@ -53,7 +55,12 @@ export type ExperimentResult = {
   verdict: Verdict;
   /** Two-proportion z-tests, test vs control. */
   significance: { metric: string; control: number; test: number; z: number | null; p: number | null }[];
+  /** paywall_terms only: the same arms read within each price_week arm (a 2x2), since the line shows the price. */
+  byPrice?: PriceSplit;
 };
+/** One price_week arm's people in a paywall test's two arms (paywall_terms). */
+export type PriceCell = { price: Variant; priceLabel: string; arms: ArmStats[]; significance: { metric: string; control: number; test: number; p: number | null }; ready: boolean; note: string };
+export type PriceSplit = { cells: PriceCell[]; /** Exposed people with no price_week arm on record (left out of the 2x2). */ unknownPrice: number; note: string };
 
 type Assignment = { experiment: string; visitor_id: string; user_id: string | null; variant: string; assigned_at: string };
 type Visit = { visitor_id: string; user_id: string | null; email: string | null; user_agent: string | null; started_at: string; events: { t: number; name: string; detail?: string }[] };
@@ -83,7 +90,8 @@ const easternDay = (ms: number) => new Intl.DateTimeFormat("en-CA", { timeZone: 
 export async function experimentResults(rows: ExperimentRow[], range: ResultRange = "start"): Promise<ExperimentResult[]> {
   const fromMs = range === "1d" ? Date.now() - DAY_MS : range === "7d" ? Date.now() - 7 * DAY_MS : range === "30d" ? Date.now() - 30 * DAY_MS : 0;
   const db = adminClient();
-  const keys = rows.map((r) => r.key).filter(isExperimentKey);
+  // price_week's assignments too: paywall_terms is read split by the price each person was shown.
+  const keys = [...new Set([...rows.map((r) => r.key).filter(isExperimentKey), "price_week"])];
   const { data: asg } = await db.from("experiment_assignments").select("experiment,visitor_id,user_id,variant,assigned_at").in("experiment", keys).limit(50_000);
   const assignments = (asg ?? []) as Assignment[];
   const visitorIds = [...new Set(assignments.map((a) => a.visitor_id))];
@@ -117,6 +125,10 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     for (const r of (pu.data ?? []) as { user_id: string; amount: number; created_at: string }[]) push(billing, r.user_id, { event: "purchase", amount: r.amount, at: r.created_at });
   }
 
+  // Each browser's price_week arm (the price its paywall showed), for the paywall_terms price split.
+  const priceArmByVisitor = new Map<string, Variant>();
+  for (const a of assignments) if (a.experiment === "price_week" && isVariant(a.variant)) priceArmByVisitor.set(a.visitor_id, a.variant);
+
   return rows.filter((r) => isExperimentKey(r.key)).map((row) => {
     const key = row.key as ExperimentKey;
     // One person per account (else per browser): their arm, when they were first exposed, and their browsers.
@@ -142,10 +154,13 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
 
     const kind = EXPERIMENT_KIND[key];
     const days = new Map<string, DayPoint>();
-    const arms: ArmStats[] = (["control", "test"] as Variant[]).map((variant) => {
+    type Person = typeof people extends Map<string, infer P> ? P : never;
+    // `only`: a subset of people (the price split); `daysTo`: where the daily chart is counted (the main arms only).
+    const armStats = (variant: Variant, only: (p: Person) => boolean = () => true, daysTo: Map<string, DayPoint> = new Map()): ArmStats => {
+      const days = daysTo;
       const s: ArmStats = { variant, label: EXPERIMENT_INFO[key][variant], exposed: 0, paywallSeen: 0, tappedTrial: 0, checkoutStarted: 0, trialStarted: 0, cardDeclined: 0, trialCancelled: 0, paid: 0, revenueCents: 0, revenuePerExposedCents: 0, loadingSeen: 0, reelAfterLoading: 0, leftNoReel: 0 };
       for (const p of people.values()) {
-        if (p.excluded || p.variant !== variant || p.since < fromMs) continue;
+        if (p.excluded || p.variant !== variant || p.since < fromMs || !only(p)) continue;
         s.exposed++;
         const dayKey = easternDay(p.since);
         const day = days.get(dayKey) ?? { day: dayKey, control: { exposed: 0, converted: 0 }, test: { exposed: 0, converted: 0 } };
@@ -183,7 +198,8 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
       }
       s.revenuePerExposedCents = s.exposed ? s.revenueCents / s.exposed : 0;
       return s;
-    });
+    };
+    const arms: ArmStats[] = (["control", "test"] as Variant[]).map((variant) => armStats(variant, undefined, days));
 
     const [c, t] = arms;
     // Enough to call: the paywall tests need ~100 people and 10+ trials per arm; the loading test ~100 loading screens.
@@ -198,18 +214,50 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
         : [
             sig("trial started / exposed", (a) => a.trialStarted, (a) => a.exposed),
             sig("paid / exposed", (a) => a.paid, (a) => a.exposed),
-            ...(key === "card_note" || key === "paywall_headline" ? [sig("trial started / paywall seen", (a) => a.trialStarted, (a) => a.paywallSeen)] : []),
+            ...(PER_PAYWALL_SEEN.has(key) ? [sig("trial started / paywall seen", (a) => a.trialStarted, (a) => a.paywallSeen)] : []),
           ];
     const need = arms.map((a) => (kind === "loading" ? `${a.variant}: ${a.loadingSeen}/${MIN_EXPOSED} loading screens` : `${a.variant}: ${a.exposed}/${MIN_EXPOSED} exposed, ${a.trialStarted}/${MIN_TRIALS} trials`)).join(" · ");
     let note = `Too early to call (${need}).`;
     if (ready) {
-      const main = key === "price_week" ? null : significance[key === "card_note" || key === "paywall_headline" ? 2 : 0];
+      const main = key === "price_week" ? null : significance[PER_PAYWALL_SEEN.has(key) ? 2 : 0];
       if (key === "price_week") {
         const lead = t.revenuePerExposedCents >= c.revenuePerExposedCents ? t : c;
         note = `Revenue per exposed visitor: control ${(c.revenuePerExposedCents / 100).toFixed(2)}, test ${(t.revenuePerExposedCents / 100).toFixed(2)} dollars. ${lead.variant} leads. Paid conversion p = ${significance[1].p?.toFixed(3) ?? "–"}.`;
       } else if (main) note = main.p !== null && main.p < 0.05 ? `${main.test > main.control ? "test" : "control"} wins on ${main.metric} (p = ${main.p.toFixed(3)}).` : `No clear difference yet on ${main.metric} (p = ${main.p?.toFixed(3) ?? "–"}).`;
     }
     const verdict = verdictFor(key, kind, row, arms, ready, significance);
+    // paywall_terms: the line shows the price, so the owner reads it within each price arm too ($3.99 / $5.99 x control / test).
+    let byPrice: PriceSplit | undefined;
+    if (key === "paywall_terms") {
+      const priceOf = (p: Person): Variant | null => {
+        const stored = p.user ? profiles.get(p.user)?.experiments?.price_week : undefined;
+        if (isVariant(stored)) return stored;
+        for (const vid of p.visitors) {
+          const a = priceArmByVisitor.get(vid);
+          if (a) return a;
+        }
+        return null;
+      };
+      const cells = (["control", "test"] as Variant[]).map((price): PriceCell => {
+        const cellArms = (["control", "test"] as Variant[]).map((v) => armStats(v, (p) => priceOf(p) === price));
+        const [cc, ct] = cellArms;
+        const r = twoProportion(cc.trialStarted, cc.paywallSeen, ct.trialStarted, ct.paywallSeen);
+        const significance = { metric: "trial started / paywall seen", control: cc.paywallSeen ? cc.trialStarted / cc.paywallSeen : 0, test: ct.paywallSeen ? ct.trialStarted / ct.paywallSeen : 0, p: r.p };
+        const cellReady = cellArms.every((a) => a.exposed >= MIN_EXPOSED && a.trialStarted >= MIN_TRIALS);
+        const need = cellArms.map((a) => `${a.variant} ${a.exposed}/${MIN_EXPOSED} people, ${a.trialStarted}/${MIN_TRIALS} trials`).join("; ");
+        const note = !cellReady
+          ? `Too small to read yet (${need}).`
+          : significance.p !== null && significance.p < 0.05
+            ? `${significance.test > significance.control ? "test" : "control"} wins at this price (p = ${significance.p.toFixed(3)}).`
+            : `No clear difference at this price (p = ${significance.p?.toFixed(3) ?? "–"}).`;
+        return { price, priceLabel: EXPERIMENT_INFO.price_week[price], arms: cellArms, significance, ready: cellReady, note };
+      });
+      const unknownPrice = [...people.values()].filter((p) => !p.excluded && p.since >= fromMs && priceOf(p) === null).length;
+      const note = cells.every((c) => c.ready)
+        ? "Each price cell has enough people to read on its own."
+        : `The samples are too small to read by price yet: each of the 4 cells needs about ${MIN_EXPOSED} people and ${MIN_TRIALS} trials, about 4 times what the whole test needs. Until then, read the combined result above.`;
+      byPrice = { cells, unknownPrice, note };
+    }
     return {
       key,
       name: EXPERIMENT_INFO[key].name,
@@ -224,6 +272,7 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
       call: { ready, note },
       verdict,
       significance,
+      ...(byPrice ? { byPrice } : {}),
     };
   });
 }
@@ -233,7 +282,7 @@ const dollars = (c: number) => `$${(c / 100).toFixed(2)}`;
 
 /**
  * The verdict in plain words. The deciding number: revenue per exposed person (price_week), share of loading screens
- * that turned into a watched reel (loading_5s), trials per paywall visitor (card_note, paywall_headline) or per exposed
+ * that turned into a watched reel (loading_5s), trials per paywall visitor (card_note, paywall_headline, paywall_terms) or per exposed
  * person (paywall_once). A winner needs enough data (MIN_EXPOSED / MIN_TRIALS) and p < 0.05 (for price_week: the higher
  * revenue per person with paid conversion not significantly worse).
  */

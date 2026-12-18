@@ -14,12 +14,33 @@ import { formatCountdown, useCountdown } from "../ui/use-countdown";
 import { nextEasternMidnight } from "@/lib/eastern";
 import { PaywallSheet } from "./paywall-sheet";
 import { track } from "../analytics/track";
-import { CARD_NOTE, headlineTest, type ExperimentKey } from "@/lib/experiments-shared";
+import { CARD_NOTE, headlineTest, trialTermsLine, type ExperimentKey } from "@/lib/experiments-shared";
 import { useExperiments } from "../analytics/experiments";
 
 /** The A/B tests this paywall shows: logged as seen when it opens (once per visitor). */
 const GATE_TESTS: ExperimentKey[] = ["paywall_headline"];
+/** The trial offer also shows paywall_terms (only there: it is about the trial's terms). */
+const TRIAL_GATE_TESTS: ExperimentKey[] = ["paywall_headline", "paywall_terms"];
 const NO_TESTS: ExperimentKey[] = [];
+
+/**
+ * paywall_terms "test" (card 16): the trial's dated terms at this visitor's own price, in their own time zone. Kept
+ * current while the offer is open (checked every 30 s). `cents` null (price not known yet): nothing shows.
+ */
+function TrialTermsLine({ cents }: { cents: number | null }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(t);
+  }, []);
+  const line = trialTermsLine({ now, trialDays: TRIAL.days, cents });
+  if (!line) return null;
+  return (
+    <p className="mt-2 text-center text-[12.5px] leading-snug text-muted" data-testid="trial-terms-line">
+      {line}
+    </p>
+  );
+}
 
 const NAME: Record<Tier, string> = { free: "Free", plus: "Plus", pro: "Pro", ultra: "Ultra" };
 
@@ -151,8 +172,12 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   const tried = useRef(false);
   const capped = usage.freeUsedToday >= usage.freePerDay;
   // paywall_headline A/B test: the arm comes from the server (usage.exp); opening the paywall logs it as seen.
-  useExperiments(open ? GATE_TESTS : NO_TESTS);
+  useExperiments(open ? (usage.trialEligible ? TRIAL_GATE_TESTS : GATE_TESTS) : NO_TESTS);
   const headlineArm = usage.exp?.paywall_headline === "test";
+  // paywall_terms A/B test (card 16), on the trial offer only: the dated terms line, a bigger Wait link, no loader.
+  // The price is the server's (usage.prices.plus follows price_week, as the checkout does); no arms known, no line.
+  const termsArm = usage.trialEligible && usage.exp?.paywall_terms === "test";
+  const termsCents = usage.exp && Number.isFinite(usage.prices?.plus?.cents) ? usage.prices.plus.cents : null;
   // Free reels reset at 12:00 AM Eastern.
   const resetLeft = useCountdown(nextEasternMidnight());
   const nextReel = spool.freeReels + 1;
@@ -223,7 +248,7 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
   // their own document), spells out the trial (card needed, $0 today, the dates, the reminder), and the free wait
   // becomes a small line with a clear "keep waiting" way out.
   return (
-    <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible} thinking={`Unspooling reel ${reel}…`}>
+    <Modal label="Watch every reel" onClose={onClose} compact closeButton={!usage.trialEligible} thinking={termsArm ? undefined : `Unspooling reel ${reel}…`}>
       {/* The trial offer (owner's call, Dec 9 2026): no X and no "Unlock the rest of your reels"; the heading is what's
           locked in their own document. Only "Keep waiting free" at the bottom closes it (no tap outside, no Escape). */}
       {usage.trialEligible ? (
@@ -271,7 +296,9 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
           Stripe's page before a card is entered, and the trial emails (confirmation, reminder 3 hours before) repeat them. */}
       {/* card_note A/B test: one small, true line under the trial button (TRIAL: card required, $0 today, a day of Ultra,
           cancel any time in Plan & billing). Control keeps the button bare, as before. */}
-      {usage.trialEligible && usage.exp?.card_note === "test" && (
+      {/* paywall_terms "test": the one dated line takes the place of card_note's line (card 16: one line, not two). */}
+      {termsArm && <TrialTermsLine cents={termsCents} />}
+      {usage.trialEligible && !termsArm && usage.exp?.card_note === "test" && (
         <p className="mt-2 text-center text-[12.5px] leading-snug text-muted" data-testid="card-note">
           {CARD_NOTE}
         </p>
@@ -285,7 +312,12 @@ export function DripGate({ open, onClose, spool, usage, reel }: { open: boolean;
 
       {/* The free way, kept but small: the wait and a clear way to take it. */}
       {!unlocking && (capped || left > 0) && (
-        <button type="button" onClick={onClose} className="mt-2.5 block w-full text-center text-[12px] text-muted/80 underline underline-offset-4 hover:text-ink" data-testid="keep-waiting">
+        <button
+          type="button"
+          onClick={onClose}
+          className={termsArm ? "mt-1 block min-h-[44px] w-full py-3 text-center text-[13px] leading-5 text-muted/80 underline underline-offset-4 hover:text-ink" : "mt-2.5 block w-full text-center text-[12px] text-muted/80 underline underline-offset-4 hover:text-ink"}
+          data-testid="keep-waiting"
+        >
           Wait <span className="font-mono tabular-nums" data-testid={capped ? "reset-countdown" : "drip-countdown"}>{formatCountdown(capped ? resetLeft : left)}</span> for 1 reel
         </button>
       )}
