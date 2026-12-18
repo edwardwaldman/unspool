@@ -63403,14 +63403,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T22:24:23.912Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T22:30:26.064Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-15T22:30:30.433Z",
    "command": "plan"
   },
@@ -64201,6 +64193,14 @@
   {
    "at": "2026-12-18T10:07:51.437Z",
    "command": "daily"
+  },
+  {
+   "at": "2026-12-18T11:38:01.905Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-18T11:38:02.721Z",
+   "command": "collect"
   }
  ],
  "manual_matches": {
@@ -65169,19 +65169,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-10T00:00:34.123Z",
-   "kind": "schedule",
-   "platform": "instagram",
-   "decision": "added 1 new rage-story short(s) to the library and the Instagram queue: rage-science-fair",
-   "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
-  },
-  {
-   "at": "2026-12-10T00:01:20.266Z",
-   "kind": "post",
-   "decision": "cancelled instagram speak-now-part-1 at 2026-12-11T02:30:00Z",
-   "why": "owner 2026-12-09 \"Make the sound effect a little lower and start with the cheating scene\": re-cut, re-scheduled at the same time"
-  },
   {
    "at": "2026-12-10T00:01:48.698Z",
    "kind": "volume",
