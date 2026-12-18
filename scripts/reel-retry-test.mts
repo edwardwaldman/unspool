@@ -88,6 +88,8 @@ const reelPatches: { body: Row; matched: boolean; at: number }[] = [];
 const dispatches: { reelId: string; at: number }[] = [];
 const rpcs: string[] = [];
 let failReadySave = false;
+let failDocPatch = false;
+const errors: string[] = [];
 /** Called on each reel update that matched (a test can stop the reel meanwhile). */
 let onPatch: ((body: Row) => void) | null = null;
 
@@ -126,6 +128,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   }
   if (url.pathname === "/rest/v1/app_settings") return json(one ? { pipeline_flags: {} } : [{ pipeline_flags: {} }]);
   if (url.pathname === "/rest/v1/documents") {
+    if (method === "PATCH" && failDocPatch) return json({ message: "upstream connect error", code: "", details: null, hint: null }, 503);
     if (method === "PATCH") Object.assign(doc, body);
     return json(one ? { ...doc } : [{ ...doc }]);
   }
@@ -162,7 +165,8 @@ console.warn = () => undefined;
 const error = console.error;
 console.error = (...args: unknown[]) => {
   const line = args.map(String).join(" ");
-  if (!/generateReel failed|saving the video failed/.test(line)) error(...args);
+  errors.push(line);
+  if (!/generateReel failed|saving the video failed|settling the document failed/.test(line)) error(...args);
 };
 
 const pipeline = await import("../src/lib/pipeline.ts");
@@ -256,6 +260,17 @@ check(hasSchedule && pipeline.transientCount("transient 7: APIError 529: overloa
   // And when the save works: ready, error_detail cleared (the transient count starts again next time).
   await run({ error_detail: "transient 3: APIError 529: overloaded" }, "ok", { budgetMs: 60_000 });
   check(reel.status === "ready" && reel.error_detail === null && dispatches.length === 0, `a reel made after transient failures is saved ready with error_detail cleared (status ${reel.status})`);
+}
+
+{
+  // Settling a document whose status update fails: not reported as settled, and said in the logs.
+  reel = freshReel({ status: "ready" });
+  doc.status = "scripting";
+  failDocPatch = true;
+  errors.length = 0;
+  const settled = await pipeline.settleDocument("doc-1");
+  failDocPatch = false;
+  check(settled === false && errors.some((l) => /settling the document failed/.test(l)), `a settle whose update fails isn't reported as settled (returned ${settled}) and is logged`);
 }
 
 console.info = info;
