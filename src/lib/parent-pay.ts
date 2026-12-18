@@ -71,6 +71,7 @@ export async function createParentLink(viewer: Viewer, kind: ParentKind, origin:
   if (tierOf(viewer.profile) !== "free") return { ok: false, status: 409, error: "You already have a plan.", code: "has_plan" };
   // A handful a day is plenty (one per parent); each link stays valid for its 7 days.
   if ((await claimRate(`parentpay:new:${viewer.userId}`, 6, 86400)) !== true) return { ok: false, status: 429, error: "That's a lot of links today. Send one you already made.", code: "rate" };
+  if (await failingPlan(viewer.profile)) return { ok: false, status: 409, error: "Your plan has a payment due. Update the card in Profile, Manage subscription.", code: "has_plan" };
   // The price arm read exactly as checkout reads it (and kept on the account the same way), for the payer's page.
   const { variants } = await resolveExperiments(viewer);
   const shownName = await shownNameFor(viewer.userId, viewer.realEmail ?? viewer.email ?? viewer.profile.email);
@@ -102,6 +103,21 @@ export function linkStatus(link: Pick<ParentLink, "paid_at" | "expires_at">, now
 async function loadStudent(userId: string): Promise<Profile | null> {
   const { data } = await adminClient().from("profiles").select("*").eq("id", userId).maybeSingle<Profile>();
   return data ?? null;
+}
+
+/**
+ * A plan whose renewal couldn't be paid (past due, unpaid): the account counts as free until it is, but the
+ * subscription is still there and Stripe keeps retrying it. The student's own checkout sends them to fix the card
+ * rather than start a second subscription beside it (app/api/checkout/route.ts), so a payer isn't offered one either:
+ * both could end up charging.
+ */
+export async function failingPlan(student: Pick<Profile, "stripe_subscription_id" | "subscription_status">): Promise<boolean> {
+  if (student.subscription_status === "past_due" || student.subscription_status === "unpaid") return true;
+  if (!student.stripe_subscription_id || !stripeConfigured()) return false;
+  const sub = await getStripe()
+    .subscriptions.retrieve(student.stripe_subscription_id)
+    .catch(() => null);
+  return sub?.status === "past_due" || sub?.status === "unpaid";
 }
 
 /**
@@ -159,7 +175,7 @@ export async function parentView(code: string, ipHash: string): Promise<ParentVi
   if (status !== "ok") return { state: status };
   const student = await loadStudent(link.user_id);
   if (!student) return { state: "invalid" };
-  if (tierOf(student) !== "free") return { state: "has_plan" };
+  if (tierOf(student) !== "free" || (await failingPlan(student))) return { state: "has_plan" };
   const offer = await offerFor(link, student);
   if (!link.opened_at) await adminClient().from("parent_pay_links").update({ opened_at: new Date().toISOString() }).eq("id", link.id).is("opened_at", null);
   return { state: "ok", name: link.shown_name, trial: offer.trial, cents: offer.cents, expiresAt: link.expires_at };
@@ -205,7 +221,7 @@ export async function startParentCheckout(code: string, origin: string, ipHash: 
   if (status !== "ok") return { fail: status };
   const student = await loadStudent(link.user_id);
   if (!student) return { fail: "invalid" };
-  if (tierOf(student) !== "free") return { fail: "has_plan" };
+  if (tierOf(student) !== "free" || (await failingPlan(student))) return { fail: "has_plan" };
   const wrong = await wrongStripeAccount();
   if (wrong) {
     console.error("[parent-pay] refused:", wrong);
@@ -256,6 +272,34 @@ export async function markParentLinkPaid(session: Stripe.Checkout.Session): Prom
 }
 
 /**
+ * A subscription checkout for this student went through (their own, or a payer's): every payer's checkout still open
+ * for them is closed, so it can't start a second plan beside the first. Pressing a link's button closes what's open at
+ * that moment, but a checkout the student opens afterwards, or a second payer's opened in the same instant, wasn't
+ * there to close (the student's own checkout only closes those on their Stripe customer, and a payer's has none).
+ * Never throws; until the table exists there's nothing to close.
+ */
+export async function closeParentCheckouts(session: Pick<Stripe.Checkout.Session, "id" | "mode" | "status" | "metadata">): Promise<void> {
+  const userId = session.metadata?.user_id;
+  if (session.mode !== "subscription" || session.status !== "complete" || !userId || !UUID.test(userId)) return;
+  try {
+    const { data, error } = await adminClient()
+      .from("parent_pay_links")
+      .select("checkout_session_id")
+      .eq("user_id", userId)
+      .is("paid_at", null)
+      .not("checkout_session_id", "is", null)
+      .gt("expires_at", new Date(Date.now() - 864e5).toISOString())
+      .limit(10);
+    if (error || !data?.length) return;
+    for (const row of data as { checkout_session_id: string }[]) {
+      if (row.checkout_session_id !== session.id) await getStripe().checkout.sessions.expire(row.checkout_session_id).catch(() => undefined);
+    }
+  } catch (err) {
+    console.error("[parent-pay] closing payers' checkouts failed", session.id, (err as Error)?.message);
+  }
+}
+
+/**
  * The payer is back from Stripe (/pay/done): the same fulfilment the webhook runs, so the student's plan is on even if
  * the webhook is late. Only for a payer's checkout.
  */
@@ -267,6 +311,7 @@ export async function finishParentCheckout(sessionId: string, ipHash: string): P
   try {
     const { fulfilled } = await fulfillCheckout(session);
     await markParentLinkPaid(session);
+    await closeParentCheckouts(session);
     return fulfilled ? "done" : "processing";
   } catch (err) {
     console.error("[parent-pay] finish failed", session.id, (err as Error)?.message);

@@ -503,5 +503,92 @@ async function webhook(type: string, object: Row) {
   check(s.includes("parent_pay_shared"), "the new events are accepted by /api/track");
 }
 
+// 9. One plan, not two: a plan whose renewal failed, and payers' checkouts still open when another checkout goes through
+{
+  const nobody = (): FakeViewer => ({ userId: null, email: null, profile: null, isOwner: false, realUserId: null, realEmail: null });
+  const subFor = (session: Session, subId: string, customer: string, trial: boolean) => {
+    const now = Math.floor(Date.now() / 1000);
+    subs.set(subId, { id: subId, customer, status: trial ? "trialing" : "active", ...(trial ? { trial_start: now, trial_end: now + 86400 } : {}), metadata: (session.subscription_data as Row | undefined)?.metadata, default_payment_method: `pm_${subId}`, items: { data: [{ price: prices.find((p) => p.unit_amount === 599), current_period_start: now, current_period_end: now + 86400 * (trial ? 1 : 7) }] }, cancel_at_period_end: false });
+    Object.assign(session, { status: "complete", payment_status: trial ? "no_payment_required" : "paid", subscription: subId, customer, amount_total: trial ? 0 : 599, currency: "usd", invoice: null });
+  };
+
+  // Past due: the account counts as free again, but its subscription is still there and Stripe keeps retrying it.
+  fresh();
+  switchOn(true);
+  forcePrice("test");
+  const id = student({ name: { given_name: "Ana" } });
+  const code = codeOf((await makeLink("subscription")).body.url!);
+  const p = db.profiles.find((x) => x.id === id)!;
+  Object.assign(p, { stripe_customer_id: "cus_student", stripe_subscription_id: "sub_failing", subscription_status: "past_due" });
+  subs.set("sub_failing", { id: "sub_failing", customer: "cus_student", status: "past_due", metadata: { user_id: id }, items: { data: [] } });
+  const studentViewer = { ...viewer, profile: { ...p } };
+  viewer = nobody();
+  check((await pp.parentView(code, "ip-c")).state === "has_plan" && (await press(code)).code === "has_plan" && sessions.length === 0, "a plan that's past due: the payer gets no second subscription beside it (page and button)");
+  p.subscription_status = null;
+  check((await pp.parentView(code, "ip-c")).state === "has_plan" && (await press(code)).code === "has_plan" && sessions.length === 0, "past due at Stripe while the account hasn't caught up: the same");
+  viewer = studentViewer;
+  const refused = await makeLink();
+  check(refused.status === 409 && refused.body.code === "has_plan" && db.parent_pay_links.length === 1, `and the student can't make a new link for it (${refused.status} ${refused.body.error})`);
+
+  // A payer's checkout is open, then the student pays for their own trial after all.
+  fresh();
+  switchOn(true);
+  forcePrice("test");
+  const id2 = student({ name: { given_name: "Ana" } });
+  const own2 = viewer;
+  const code2 = codeOf((await makeLink("trial")).body.url!);
+  viewer = nobody();
+  await press(code2);
+  const payer = sessions.at(-1)!;
+  viewer = own2;
+  await checkoutPOST(new Request("https://www.unspool.test/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "trial" }) }));
+  const ownSession = sessions.at(-1)!;
+  check(ownSession !== payer && payer.status === "open", "(the student's own checkout leaves the payer's open: a payer's checkout has no Stripe customer to find it by)");
+  subFor(ownSession, "sub_own_2", String(ownSession.customer), true);
+  await webhook("checkout.session.completed", ownSession);
+  check(db.profiles.find((x) => x.id === id2)!.stripe_subscription_id === "sub_own_2" && payer.status === "expired", "once the student's own checkout goes through, the payer's still-open checkout is closed");
+  viewer = nobody();
+  check((await press(code2)).code === "has_plan", "and the link has nothing left to pay");
+
+  // Two payers pressed in the same instant, so neither press saw the other's checkout: the first to pay closes the other.
+  fresh();
+  switchOn(true);
+  forcePrice("test");
+  student({ name: { given_name: "Ana" } });
+  const codeA = codeOf((await makeLink("subscription")).body.url!);
+  const codeB = codeOf((await makeLink("subscription")).body.url!);
+  viewer = nobody();
+  await press(codeA);
+  const sA = sessions.at(-1)!;
+  await press(codeB);
+  const sB = sessions.at(-1)!;
+  sA.status = "open";
+  subFor(sB, "sub_payer_b", "cus_payer_b", false);
+  await webhook("checkout.session.completed", sB);
+  check(sB.status === "complete" && sA.status === "expired", "two payers' checkouts open at once: the first to pay closes the other");
+  check(db.parent_pay_links.filter((l) => l.paid_at).length === 1, "and only the paid link is spent");
+
+  // The migration not applied yet (no table, as in production today): a student's own checkout goes through as before.
+  fresh();
+  const id4 = student({ name: { given_name: "Ana" } });
+  await checkoutPOST(new Request("https://www.unspool.test/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "trial" }) }));
+  const s4 = sessions.at(-1)!;
+  subFor(s4, "sub_own_4", String(s4.customer), true);
+  const realFetch = globalThis.fetch;
+  let asked = 0;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
+    if (!url.includes("/rest/v1/parent_pay_links")) return realFetch(input, init);
+    asked++;
+    return new Response(JSON.stringify({ code: "PGRST205", message: "Could not find the table 'public.parent_pay_links' in the schema cache" }), { status: 404, headers: { "Content-Type": "application/json" } });
+  }) as typeof fetch;
+  const status4 = await webhook("checkout.session.completed", s4);
+  globalThis.fetch = realFetch;
+  check(status4 === 200 && asked === 1 && db.profiles.find((x) => x.id === id4)!.stripe_subscription_id === "sub_own_4", "no table yet (migration not applied): the webhook still answers 200 and the student's own plan is attached");
+
+  // "Works until": the date for a US reader, not the server's UTC one (a link made on a US evening).
+  check(shared.shortDate("2026-12-25T02:30:00.000Z", "America/Los_Angeles") === "Dec 24" && shared.shortDate("2026-12-25T02:30:00.000Z", "UTC") === "Dec 25", "the link's last day is named in Pacific time (Dec 24, where UTC said Dec 25)");
+}
+
 console.log(failures ? `\n${failures} check(s) failed` : "\nall checks passed");
 process.exit(failures ? 1 : 0);

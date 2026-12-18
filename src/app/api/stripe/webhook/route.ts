@@ -2,7 +2,7 @@ import type Stripe from "stripe";
 import { error } from "@/lib/http";
 import { logCheckoutEvent } from "@/lib/checkout-events";
 import { sendCheckoutNudge } from "@/lib/checkout-nudge";
-import { isParentPaySession, markParentLinkPaid } from "@/lib/parent-pay";
+import { closeParentCheckouts, isParentPaySession, markParentLinkPaid } from "@/lib/parent-pay";
 import { fulfillCheckout, getStripe, invoicePaid, revokePayment, syncSubscription } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
@@ -35,6 +35,8 @@ export async function POST(req: Request) {
       await fulfillCheckout(event.data.object);
       // ...and its link is spent.
       if (isParentPaySession(event.data.object)) await markParentLinkPaid(event.data.object);
+      // Whoever paid, a payer's checkout still open for the same student is closed: one plan, not two.
+      await closeParentCheckouts(event.data.object);
       break;
     case "customer.subscription.created":
     case "customer.subscription.updated":

@@ -58,6 +58,9 @@ function Offer({ code, view }: { code: string; view: Extract<ParentView, { state
   const days = one ? "1 day" : `${TRIAL.days} days`;
   // "the free day ends" / "the free days end"
   const freeEnd = one ? "the free day ends" : `the ${days} free end`;
+  // The server renders in UTC, which named the next day for a link made in a US evening (it stops working the evening
+  // before). The date in Pacific time is never later than a reader's own anywhere in the mainland US.
+  const until = shortDate(expiresAt, "America/Los_Angeles");
   return (
     <>
       <div className="label mt-8">A request from {name}</div>
@@ -132,7 +135,7 @@ function Offer({ code, view }: { code: string; view: Extract<ParentView, { state
       <p className="mt-2.5 text-center text-[12.5px] text-muted">Secure checkout by Stripe</p>
 
       <p className="mt-6 text-[12.5px] leading-snug text-muted">
-        This link is only for {name}&apos;s account and works until {shortDate(expiresAt)}. Not expecting it? You can ignore it: nothing is charged unless you pay.
+        This link is only for {name}&apos;s account and works until {until}. Not expecting it? You can ignore it: nothing is charged unless you pay.
       </p>
     </>
   );
