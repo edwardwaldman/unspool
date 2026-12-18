@@ -3,7 +3,8 @@ import Link from "next/link";
 // The "made with AI" labels on reels shown to people who didn't make them (EU AI Act Article 50 transparency; what
 // each label covers, and what's still missing, is in docs/compliance/ai-content-labelling.md). Plain components with
 // no hooks, so a server page or a client component can use them. The wording lives here, so every surface says the
-// same thing: a reel's script is written by AI from a document, and its voice is synthetic.
+// same thing: a reel's script is written by AI (from a document or, for a typed topic, from web research notes), and
+// its voice is synthetic.
 
 /** The short label for a chip on the video itself. */
 export const AI_LABEL = "AI-generated";
@@ -30,7 +31,7 @@ export function AiChip({ className = "" }: { className?: string }) {
 export function AiNote({ className = "", linkClassName = "underline underline-offset-4 hover:text-ink" }: { className?: string; linkClassName?: string }) {
   return (
     <p className={className} data-testid="ai-note">
-      <strong className="font-semibold">Made with AI.</strong> This reel was written by AI from a document and is read by an AI voice, so it can contain mistakes.{" "}
+      <strong className="font-semibold">Made with AI.</strong> This reel was written by AI and is read by an AI voice, so it can contain mistakes.{" "}
       <Link href="/terms#ai-output" className={linkClassName}>
         About AI reels
       </Link>
@@ -48,7 +49,7 @@ export function AiContentLd() {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: "A study reel made with Unspool",
-    description: "A short study video whose script was written by AI from a document and whose voiceover is AI-generated.",
+    description: "A short study video whose script was written by AI and whose voiceover is AI-generated.",
     digitalSourceType: AI_SOURCE_TYPE,
     creditText: "Made with AI by Unspool",
     publisher: { "@type": "Organization", name: "Unspool", url: "https://www.unspool.cc" },

@@ -1,11 +1,12 @@
 # Cookies, device storage and EU consent
 
-Last checked against the code: 17 Dec 2026. The public list is in the Privacy Policy (`/privacy#cookies`); keep the
+Last checked against the code: 17 Dec 2026 (device storage re-checked 18 Dec 2026). The public list is in the Privacy Policy (`/privacy#cookies`); keep the
 two in step. This is an engineering note, not legal advice.
 
 ## What the site sets
 
-Cookies (all first-party, `Secure`, `SameSite=Lax`; none from other companies):
+Cookies (all first-party and `Secure` in production; `SameSite=Lax`, except the owner's passkey challenge and unlock
+cookies, which are `Strict` (`src/lib/owner-passkey.ts`); none from other companies):
 
 | Cookie | Set by | Lifetime | Purpose | Strictly necessary? |
 |---|---|---|---|---|
@@ -18,9 +19,16 @@ Cookies (all first-party, `Secure`, `SameSite=Lax`; none from other companies):
 | `unspool_ref` | `src/lib/supabase/proxy-session.ts` | 30 days | Credit the share link that brought a visitor | **No** (attribution) |
 | `unspool_owner_*`, `unspool_pk_chal`, `unspool_exp_preview` | owner tools | 5 min to 30 days | Operator only | Yes (operator only) |
 
-Device storage: player settings, saved reels, game scores, streaks, dismissed tips (localStorage); drafts, the visit
-ID, the sign-in code step, the checkout-return note (sessionStorage); a parked upload (IndexedDB). All of it serves a
-feature the visitor uses, except `unspool_visit` (the visit log's tab ID).
+Device storage: player settings, saved reels, game scores, streaks, dismissed tips and the welcome tour, reels
+watched to the end (`unspool_watched_once`, for the free plan's one play per reel), a spent signed-out preview
+(`unspool:preview-used:<document>`) (localStorage); drafts, the visit ID, the sign-in code step, the checkout-return
+note, the A/B test arms and price this tab was given (`unspool_exp`, `src/components/analytics/experiments.ts`)
+(sessionStorage); a parked upload (IndexedDB). All of it serves a feature the visitor uses, except `unspool_visit`
+(the visit log's tab ID) and `unspool_exp` (test arms), which need the same analysis as `unspool_vid` below.
+
+To re-check the list against the code, look for every `localStorage.setItem`, `sessionStorage.setItem`,
+`indexedDB.open`, `document.cookie =` and `cookies.set`/`jar.set` under `src/`, and follow each key constant to its
+value.
 
 Beyond cookies, the visit tracker (`src/components/analytics/track.ts`) is JavaScript that makes the browser send
 page views and actions to `/api/track`. The EDPB's Guidelines 2/2023 on the technical scope of Art. 5(3) ePrivacy

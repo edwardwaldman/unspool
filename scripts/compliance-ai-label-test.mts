@@ -53,7 +53,8 @@ await check("the chip says AI-generated, as real text a screen reader reads", ()
 await check("the note says Made with AI, says why it can be wrong, and links to the Terms' AI section", () => {
   const html = renderToStaticMarkup(createElement(mod.AiNote));
   assert.match(html, /<strong[^>]*>Made with AI\.<\/strong>/);
-  assert.match(html, /written by AI from a document and is read by an AI voice, so it can contain mistakes/);
+  // Not "from a document": a reel made from a typed topic is written from web research notes.
+  assert.match(html, /This reel was written by AI and is read by an AI voice, so it can contain mistakes/);
   assert.match(html, /<a [^>]*href="\/terms#ai-output"[^>]*>About AI reels<\/a>/);
 });
 

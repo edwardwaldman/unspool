@@ -27,16 +27,26 @@ protects viewers of a shared reel, who didn't make it and may not know it's AI.
 
 | Where | Visible label | Machine-readable mark | Code |
 |---|---|---|---|
-| Shared reel page `/r/<code>` | "AI-generated" chip in the corner of the video from the first frame; "Made with AI" note with a link to the Terms under the promo | schema.org JSON-LD `VideoObject` with `digitalSourceType: CompositeWithTrainedAlgorithmicMediaDigitalSource` | `src/components/legal/ai-label.tsx`, `src/components/share/public-reel.tsx` |
-| Demo `/s/demo` | Not yet (proposed change in the QA compliance PR) | Not yet | `src/components/spool/demo-videos.tsx` |
+| Shared reel page `/r/<code>` | "AI-generated" chip in the corner of the video from the first frame; "Made with AI" note with a link to the Terms under the promo | The page only: schema.org JSON-LD `VideoObject` with `digitalSourceType: CompositeWithTrainedAlgorithmicMediaDigitalSource`. It does not mark the reel's audio or video themselves (see "Still open" below) | `src/components/legal/ai-label.tsx`, `src/components/share/public-reel.tsx` |
+| Demo `/s/demo` | Not yet (proposed as a follow-up; that file is outside the compliance PR) | Not yet | `src/components/spool/demo-videos.tsx` |
 | Your own reels (Studio, "About this reel", More options) | Not yet (proposed); the person made it, so this is courtesy, not a duty | n/a | `src/components/spool/workbench.tsx`, `src/components/reel/more-sheet.tsx` |
 | MP4 download | Downloads are off (`src/lib/features.ts`) | Not yet: add the MP4 tags below before switching downloads on | `worker/record.ts` |
 | Demo MP4s in `public/demo/` | n/a | Not yet: re-mux with the tags below | |
-| Voiceover MP3s | n/a | None. They are streamed in pieces and cut, so ID3 tags would be in the way; mark the finished video instead | `src/lib/tts.ts` |
+| Voiceover MP3s | n/a | **None yet.** They are streamed in pieces and cut, so ID3 tags would be in the way | `src/lib/tts.ts` |
+
+### Still open: the mark on the output itself
+
+Art. 50(2) asks for the *outputs* to be marked. The JSON-LD above labels the share page; it does not travel with the
+audio, and a tool that checks a saved file will not see it. The synthetic part of every reel is its voiceover, which
+the player streams in the app and on `/r/<code>`, and it carries no mark yet. Downloads are off, so no MP4 leaves
+Unspool today. The Art. 111(4) window for systems already on the market closed on 2 Dec 2026, so treat this as the
+main open item, not a nice-to-have. Options (owner's decision, ideally with a lawyer): tags or a C2PA manifest on the
+stored voice take once the player can take them, an audio watermark if the voice provider offers one for API output,
+and the MP4 tags below on every file that leaves Unspool.
 
 The labels' wording lives in one place, `src/components/legal/ai-label.tsx`. Keep it true: the script is written by
-AI from a document, and the voice is synthetic. Don't call the visuals "AI images" unless image generation
-(`FAL_KEY` / `REPLICATE_API_TOKEN`) is switched on.
+AI (from a document or a typed topic), and the voice is synthetic. Don't call the visuals "AI images" unless image
+generation (`FAL_KEY` / `REPLICATE_API_TOKEN`) is switched on.
 
 ## The mark for files
 
