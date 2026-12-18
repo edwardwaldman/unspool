@@ -1,4 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Its own title and link-preview text: without them a 404 took the home page's (the root layout's defaults), so a
+// broken link showed up in tabs, history, bookmarks and shared previews as the home page.
+const TITLE = "Page not found";
+const DESCRIPTION = "That page doesn't exist on Unspool.";
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  robots: { index: false, follow: true },
+  openGraph: { title: `${TITLE} - Unspool`, description: DESCRIPTION, siteName: "Unspool", type: "website" },
+  twitter: { card: "summary", title: `${TITLE} - Unspool`, description: DESCRIPTION },
+};
 
 export default function NotFound() {
   return (

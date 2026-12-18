@@ -20,8 +20,8 @@ async function resend(path: string, body: unknown, timeoutMs = 10_000) {
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(timeoutMs),
     });
-  } catch (err) {
-    return err instanceof Error ? err.message : String(err);
+  } catch (e) {
+    return e instanceof Error ? e.message : String(e);
   }
   const out = (await res.json().catch(() => ({}))) as { message?: string; name?: string };
   return res.ok ? null : out.message ?? out.name ?? `Resend said ${res.status}`;
