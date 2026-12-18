@@ -212,19 +212,21 @@ reset(paidProfile, [queuedDoc, readyDoc], { ok: true, used: 0 });
 await runCron();
 check(pushes.length === 1 && pushes[0].tag === "queue" && pushes[0].title === "Your upload is ready to make ⏰", "paid account with an upload queued from its free days: paid wording", pushes);
 
-// The Daily refresh: skipped when today's question (Eastern day) was answered, sent otherwise.
+// The Daily refresh: skipped when today's question (Eastern day) was answered, sent otherwise. The times hold whenever
+// the script runs: today's answer is a moment ago (a minute ago is yesterday just after midnight Eastern), and the
+// earlier answer is 30 hours ago (an Eastern day can last 25 hours, so 24 hours ago can still be today).
 const visit = (startedAt: number, events: Row[]) => ({ id: crypto.randomUUID(), user_id: USER, started_at: new Date(startedAt).toISOString(), last_seen_at: new Date(startedAt + 60e3).toISOString(), events });
-reset(freeProfile, [readyDoc], { ok: true, used: 0 }, [visit(Date.now() - 60e3, [{ t: 0, name: "page" }, { t: 5000, name: "refresh_answered", detail: "right" }])]);
+reset(freeProfile, [readyDoc], { ok: true, used: 0 }, [visit(Date.now() - 5000, [{ t: 0, name: "page" }, { t: 4999, name: "refresh_answered", detail: "right" }])]);
 await runCron();
 check(pushes.length === 0, "today's question already answered: no Daily refresh push", pushes);
 
 const easternDay = (ms: number) => new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-const yesterday = Date.now() - 864e5;
-reset(freeProfile, [readyDoc], { ok: true, used: 0 }, [visit(yesterday, [{ t: 1000, name: "refresh_answered", detail: "wrong" }])]);
-// Seen today, but the answer was given yesterday (Eastern): still today's question to answer.
+const earlier = Date.now() - 30 * 3600e3;
+reset(freeProfile, [readyDoc], { ok: true, used: 0 }, [visit(earlier, [{ t: 1000, name: "refresh_answered", detail: "wrong" }])]);
+// Seen today, but the answer was given on an earlier day (Eastern): still today's question to answer.
 db.visits[0].last_seen_at = new Date().toISOString();
 await runCron();
-check(easternDay(yesterday) !== easternDay(Date.now()) && pushes.length === 1 && pushes[0].tag === "refresh", "yesterday's answer: today's Daily refresh push still goes", pushes);
+check(easternDay(earlier + 1000) !== easternDay(Date.now()) && pushes.length === 1 && pushes[0].tag === "refresh", "an answer from an earlier day: today's Daily refresh push still goes", pushes);
 
 reset(freeProfile, [readyDoc], { ok: true, used: 0 }, [visit(Date.now() - 60e3, [{ t: 0, name: "refresh_shown" }])]);
 await runCron();
