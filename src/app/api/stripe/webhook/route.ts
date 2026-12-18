@@ -5,6 +5,9 @@ import { sendCheckoutNudge } from "@/lib/checkout-nudge";
 import { fulfillCheckout, getStripe, invoicePaid, revokePayment, syncSubscription } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
+// Can start a reel or a document (src/lib/jobs.ts dispatch); when the job route can't be reached, the job runs after
+// this response, in this function: given the job route's time, so it isn't cut off part way and left stuck.
+export const maxDuration = 300;
 
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -41,9 +44,17 @@ export async function POST(req: Request) {
     case "invoice.paid":
       await invoicePaid(event.data.object);
       break;
+    // A renewal (or the first charge after a trial) couldn't be paid: the subscription is read again so paid access stops
+    // now (past_due is free until the payment goes through), even when its own update event is late or never comes.
+    case "invoice.payment_failed": {
+      const ref = event.data.object.parent?.subscription_details?.subscription;
+      const subId = typeof ref === "string" ? ref : ref?.id;
+      if (subId) await syncSubscription(await getStripe().subscriptions.retrieve(subId));
+      break;
+    }
     // Money taken back (a refund from the dashboard, or a chargeback): what it paid for stops.
     case "charge.refunded":
-      await revokePayment(event.data.object, "refund");
+      await revokePayment(event.data.object, "refund", { previouslyRefunded: event.data.previous_attributes?.amount_refunded ?? 0 });
       break;
     case "charge.dispute.created": {
       const d = event.data.object;

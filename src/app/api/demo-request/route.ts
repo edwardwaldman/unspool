@@ -3,6 +3,7 @@ import { emailConfigured, letter, sendEmail, validEmail } from "@/lib/email";
 import { error, json } from "@/lib/http";
 import { ownerEmails } from "@/lib/owner";
 import { claimRate } from "@/lib/rate";
+import { inertLinks } from "@/lib/schema";
 import { clientIpHash } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -20,9 +21,10 @@ const line = (s: string, n: number) => s.replace(/[\r\n\t]+/g, " ").replace(/\s+
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   if (clip(body.website, 200)) return json({ ok: true }); // honeypot: pretend it worked
-  const name = clip(body.name, 120), email = clip(body.email, 254).toLowerCase(), company = clip(body.company, 160);
+  // What's typed goes into an email to the owner: web addresses in it are kept as text, never made links.
+  const name = inertLinks(clip(body.name, 120)), email = clip(body.email, 254).toLowerCase(), company = inertLinks(clip(body.company, 160));
   const teamSize = TEAM_SIZES.includes(body.teamSize as (typeof TEAM_SIZES)[number]) ? (body.teamSize as string) : "";
-  const notes = clip(body.notes, 2000);
+  const notes = inertLinks(clip(body.notes, 2000));
   if (!name || !company || !teamSize) return error(400, "Please fill in your name, company and team size.");
   if (!validEmail(email)) return error(400, "Please enter a valid work email.");
 
