@@ -61011,6 +61011,45 @@
    "status": "scheduled",
    "created_at": "2026-12-18T05:41:04Z",
    "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "18:16",
+   "scheduled_for": "2026-12-18T23:16:00Z",
+   "video": "how-touchscreens-work",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ac9f675b7764ab1505c7b589a37c002b47e59ad9/brand/social/unspool-ad-how-touchscreens-work.mp4",
+   "caption": "Why your finger works on a touchscreen and a pen doesn't why does a finger work on your phone but a pen doesn't? 👆 a see-through grid of wires under the glass, and your skin steals less than 1 picofarad of charge. turn your notes into reels at unspool.cc (link in bio) #learnontiktok #highschool #studytok #physics",
+   "title": null,
+   "tags": [
+    "learnontiktok",
+    "highschool",
+    "studytok",
+    "physics"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:16"
+   },
+   "variable_tested": "hook",
+   "variant": "title",
+   "is_experiment": true,
+   "bucket": "experiment",
+   "bucket_pool": "ai (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "Byz2TpkaLmYVXAw4SMA5",
+   "created_at": "2026-12-18T07:39:14.602Z"
   }
  ],
  "comments": {
@@ -61862,10 +61901,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T13:38:25.241Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-15T13:38:32.591Z",
    "command": "collect"
   },
@@ -62660,6 +62695,10 @@
   {
    "at": "2026-12-18T07:37:55.935Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-18T07:39:12.164Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
