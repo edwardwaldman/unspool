@@ -62,7 +62,8 @@ One at a time. After each, wait for the production deployment to show **Ready** 
 3. **#4 social.** No app code. Nothing gets queued.
 4. **#12 lead.** Two shared files.
 5. **#5 email.** It goes before #1 so its email preview check is in place when #1 lands.
-6. **#10 growth.** Then apply its migration (optional for the owner panel, which works it out either way).
+6. **#10 growth.** Then apply its migration (optional for the owner panel, which works it out either way), once
+   Claude has compared the live `track_visit` function with the repo's copy: the file replaces the whole function.
 7. **#1 Gmail dark mode.** It must go before #3 and #11. It waits on your Gmail-on-iPhone check: if you haven't done
    it, hold #1 and use the variant under "If #11 should go sooner".
 
