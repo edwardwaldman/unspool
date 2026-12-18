@@ -272,13 +272,31 @@ export async function markParentLinkPaid(session: Stripe.Checkout.Session): Prom
 }
 
 /**
- * A subscription checkout for this student went through (their own, or a payer's): every payer's checkout still open
- * for them is closed, so it can't start a second plan beside the first. Pressing a link's button closes what's open at
- * that moment, but a checkout the student opens afterwards, or a second payer's opened in the same instant, wasn't
- * there to close (the student's own checkout only closes those on their Stripe customer, and a payer's has none).
- * Never throws; until the table exists there's nothing to close.
+ * For a payer's checkout: the student's own Stripe customer, read before the checkout is fulfilled, because fulfilment
+ * makes the payer's customer the account's (lib/stripe.ts syncSubscription). A checkout the student opened on their own
+ * customer after the payer pressed the button can then still be closed. Null for any other checkout.
  */
-export async function closeParentCheckouts(session: Pick<Stripe.Checkout.Session, "id" | "mode" | "status" | "metadata">): Promise<void> {
+export async function ownCustomerBefore(session: Pick<Stripe.Checkout.Session, "metadata" | "customer">): Promise<string | null> {
+  const userId = session.metadata?.user_id;
+  if (!isParentPaySession(session) || !userId || !UUID.test(userId)) return null;
+  try {
+    const { data } = await adminClient().from("profiles").select("stripe_customer_id").eq("id", userId).maybeSingle<{ stripe_customer_id: string | null }>();
+    const payer = typeof session.customer === "string" ? session.customer : (session.customer?.id ?? null);
+    return data?.stripe_customer_id && data.stripe_customer_id !== payer ? data.stripe_customer_id : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A subscription checkout for this student went through (their own, or a payer's): every other checkout still open for
+ * them is closed, so it can't start a second plan beside the first. Pressing a link's button closes what's open at that
+ * moment, but not a checkout opened afterwards: a second payer's opened in the same instant, or the student's own
+ * (which only closes those on their Stripe customer, and a payer's has none). `ownCustomer` (ownCustomerBefore): the
+ * student's own customer, whose open checkouts are closed too when a payer's checkout is the one that went through.
+ * Never throws; until the table exists there are no payers' checkouts to close.
+ */
+export async function closeParentCheckouts(session: Pick<Stripe.Checkout.Session, "id" | "mode" | "status" | "metadata">, ownCustomer?: string | null): Promise<void> {
   const userId = session.metadata?.user_id;
   if (session.mode !== "subscription" || session.status !== "complete" || !userId || !UUID.test(userId)) return;
   try {
@@ -290,12 +308,14 @@ export async function closeParentCheckouts(session: Pick<Stripe.Checkout.Session
       .not("checkout_session_id", "is", null)
       .gt("expires_at", new Date(Date.now() - 864e5).toISOString())
       .limit(10);
-    if (error || !data?.length) return;
-    for (const row of data as { checkout_session_id: string }[]) {
-      if (row.checkout_session_id !== session.id) await getStripe().checkout.sessions.expire(row.checkout_session_id).catch(() => undefined);
+    const open = error ? [] : ((data ?? []) as { checkout_session_id: string }[]).map((r) => r.checkout_session_id);
+    if (ownCustomer) {
+      const own = await getStripe().checkout.sessions.list({ customer: ownCustomer, status: "open", limit: 10 }).catch(() => null);
+      for (const s of own?.data ?? []) if (s.mode === "subscription") open.push(s.id);
     }
+    for (const id of open) if (id !== session.id) await getStripe().checkout.sessions.expire(id).catch(() => undefined);
   } catch (err) {
-    console.error("[parent-pay] closing payers' checkouts failed", session.id, (err as Error)?.message);
+    console.error("[parent-pay] closing other checkouts failed", session.id, (err as Error)?.message);
   }
 }
 
@@ -309,9 +329,10 @@ export async function finishParentCheckout(sessionId: string, ipHash: string): P
   const session = await getStripe().checkout.sessions.retrieve(sessionId).catch(() => null);
   if (!session || !isParentPaySession(session)) return "invalid";
   try {
+    const own = await ownCustomerBefore(session);
     const { fulfilled } = await fulfillCheckout(session);
     await markParentLinkPaid(session);
-    await closeParentCheckouts(session);
+    await closeParentCheckouts(session, own);
     return fulfilled ? "done" : "processing";
   } catch (err) {
     console.error("[parent-pay] finish failed", session.id, (err as Error)?.message);

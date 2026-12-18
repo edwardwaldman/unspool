@@ -568,6 +568,31 @@ async function webhook(type: string, object: Row) {
   check(sB.status === "complete" && sA.status === "expired", "two payers' checkouts open at once: the first to pay closes the other");
   check(db.parent_pay_links.filter((l) => l.paid_at).length === 1, "and only the paid link is spent");
 
+  // A payer presses, the student then opens their own checkout anyway, and the payer pays first. Fulfilment makes the
+  // payer's Stripe customer the account's, so the student's own customer is read before it (webhook, or /pay/done).
+  for (const via of ["webhook", "/pay/done"] as const) {
+    fresh();
+    switchOn(true);
+    forcePrice("test");
+    const id5 = student({ name: { given_name: "Ana" } });
+    const own5 = viewer;
+    const code5 = codeOf((await makeLink("trial")).body.url!);
+    viewer = nobody();
+    await press(code5);
+    const payer5 = sessions.at(-1)!;
+    viewer = own5;
+    await checkoutPOST(new Request("https://www.unspool.test/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "trial" }) }));
+    const ownS = sessions.at(-1)!;
+    const ownCustomer = db.profiles.find((x) => x.id === id5)!.stripe_customer_id;
+    subFor(payer5, "sub_payer_5", "cus_payer_5", true);
+    const first = via === "webhook" ? String(await webhook("checkout.session.completed", payer5)) : await pp.finishParentCheckout(payer5.id, "ip-d");
+    const after = db.profiles.find((x) => x.id === id5)!;
+    check(ownS !== payer5 && ownS.customer === ownCustomer && after.stripe_customer_id === "cus_payer_5" && after.stripe_subscription_id === "sub_payer_5" && ownS.status === "expired", `a payer pays first (${via}, ${first}): the checkout the student opened after the press is closed`);
+    // Then the other path runs too (Stripe's event after /pay/done, or the payer's return after the event): nothing more.
+    const second = via === "webhook" ? await pp.finishParentCheckout(payer5.id, "ip-d") : String(await webhook("checkout.session.completed", payer5));
+    check(["done", "200"].includes(second) && db.purchases.length === 1 && ownS.status === "expired", `and the second path changes nothing (${second})`);
+  }
+
   // The migration not applied yet (no table, as in production today): a student's own checkout goes through as before.
   fresh();
   const id4 = student({ name: { given_name: "Ana" } });
