@@ -126,6 +126,12 @@ function Offer({ code, view }: { code: string; view: Extract<ParentView, { state
           week already paid for runs to its end.
         </p>
         <p>Your card pays for {name}&apos;s plan from then on: if {name} moves to a bigger plan later, the difference is charged to it too.</p>
+        {/* The plan's Stripe customer is the payer's (lib/stripe.ts syncSubscription), and Manage subscription opens its
+            billing page, which shows the card and the billing email and lets them be changed (manageConfiguration). */}
+        <p>
+          {name}&apos;s billing page in Unspool (Profile, Manage subscription) shows this card&apos;s last 4 digits and the billing email you give Stripe, and
+          lets {name} replace the card or change that email.
+        </p>
         <p>You&apos;ll see the total at Stripe before you pay. Unspool doesn&apos;t see your card and won&apos;t email you.</p>
       </section>
 
