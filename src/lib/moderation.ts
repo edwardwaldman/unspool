@@ -2,6 +2,7 @@ import { adminClient } from "./supabase/admin";
 import { checkContent } from "./claude";
 import { ExtractionError } from "./extract";
 import { pipelineFlags } from "./settings";
+import { spendLimitError } from "./spend-limit";
 
 /** Shown on the failed spool. It's an ExtractionError so the message reaches the user, but it is never refunded. */
 export class ContentBlockedError extends ExtractionError {
@@ -29,7 +30,9 @@ export async function enforceContentRules(
   const check = lowEffort ? { lowEffort } : {};
   for (let i = 0; i < 3 && !verdict; i++) {
     verdict = await checkContent(text, check).catch((e) => {
-      if (i === 2) throw e; // the check keeps failing: stop rather than send it on unchecked
+      // The check keeps failing, or the AI account is at a spend limit (every try is refused the same way until the
+      // owner acts, src/lib/spend-limit.ts): stop rather than send it on unchecked.
+      if (i === 2 || spendLimitError(e)) throw e;
       return null;
     });
   }

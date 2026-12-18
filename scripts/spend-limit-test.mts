@@ -156,6 +156,7 @@ const { classifyFailure } = await import("../src/lib/ai-status.ts");
 const { alertOnFailureStreak } = await import("../src/lib/failure-alert.ts");
 const { generateReel } = await import("../src/lib/pipeline.ts");
 const { LIMITS } = await import("../src/lib/config.ts");
+const { enforceContentRules, ContentBlockedError } = await import("../src/lib/moderation.ts");
 
 /** The error as the pipeline saves it in error_detail (pipeline.ts errorDetail, without the key masking). */
 const detailOf = (err: unknown) => {
@@ -267,6 +268,21 @@ for (const name of ["plain 429 (rate limit)", "529 overloaded", "500 api error"]
   const r = await reelRun("other 400 (bad request)");
   check(r.requests === 1 && Boolean(r.failed) && !r.forGood && r.refunds === 0 && r.jobs.length === 0, "reel, other 400: failed as before (retry button, attempts and credit kept)");
   check(r.failed?.error !== SPEND_LIMIT_DOCUMENT_ERROR, "reel, other 400: not given the spend-limit message");
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// 4. The content check before each document (moderation.ts) tries 3 times on an error: not at a spend limit.
+// ---------------------------------------------------------------------------------------------------------------------
+for (const [name, want] of [["spend 400 (own limit)", 1], ["spend 429 (tier cap)", 1], ["plain 429 (rate limit)", 12], ["529 overloaded", 12]] as const) {
+  answer = name;
+  apiRequests = 0;
+  const err = await enforceContentRules("Notes about photosynthesis.", { id: "doc-1", user_id: null, ip_hash: "ip-test" }).then(
+    () => null,
+    (e: unknown) => e,
+  );
+  log(`  content check, ${name}: ${apiRequests} request(s)`);
+  check(apiRequests === want, `content check, ${name}: ${want === 1 ? "one request, then it stops" : "3 tries of 4 requests, as before"} (got ${apiRequests})`);
+  check(Boolean(err) && !(err instanceof ContentBlockedError) && spendLimitError(err) === (SPEND[name] ?? null), `content check, ${name}: fails with the API's own error (never "against the content rules")`);
 }
 
 console.error = quiet.error;
