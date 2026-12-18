@@ -208,7 +208,31 @@ export function subscriptionProfile(sub: Stripe.Subscription) {
   return { active, update };
 }
 
-type SyncedProfile = { stripe_subscription_id: string | null; tier: string | null; plan: string | null; subscription_status: string | null; current_period_start: string | null; billing_interval: string | null; allowance_override: number | null; allowance_period: string | null };
+type SyncedProfile = { stripe_subscription_id: string | null; tier: string | null; plan: string | null; subscription_status: string | null; current_period_start: string | null; current_period_end?: string | null; billing_interval: string | null; allowance_override: number | null; allowance_period: string | null };
+
+/**
+ * A period Stripe has started but not charged for yet. At a renewal, and when a trial turns paid, the subscription
+ * reads active with the new period about an hour before its invoice (a draft until then) is charged. That period used
+ * to open at once: a new week's full allowance (1,200 credits on Ultra) to reserve reels with, kept after the charge
+ * failed. Now the account stays on the period it had (its allowance, or the trial's limits) until the invoice is paid:
+ * invoicePaid syncs again then, and the stale-subscription healer catches a missed event. True only for the same
+ * subscription moving on from an active or trial period to a later one whose latest invoice is a draft or open with
+ * money due; when the invoice can't be read, the new period opens as before.
+ */
+async function unpaidNewPeriod(sub: Stripe.Subscription, cur: SyncedProfile | null, start: string | null): Promise<boolean> {
+  if (sub.status !== "active" || !start || !cur?.current_period_start) return false;
+  if (cur.stripe_subscription_id !== sub.id || !["active", "trialing"].includes(cur.subscription_status ?? "")) return false;
+  if (!(Date.parse(start) > Date.parse(cur.current_period_start))) return false;
+  const ref = sub.latest_invoice;
+  if (!ref) return false;
+  try {
+    const inv = typeof ref === "string" ? await getStripe().invoices.retrieve(ref) : ref;
+    return (inv.status === "draft" || inv.status === "open") && inv.amount_due > 0;
+  } catch (err) {
+    console.error("[stripe] couldn't read the latest invoice; opening the new period", sub.id, err);
+    return false;
+  }
+}
 
 /**
  * A weekly plan upgraded part way through its week: Stripe charges only the difference for the days left, so the new
@@ -264,7 +288,7 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   const { active, update } = subscriptionProfile(sub);
   const db = adminClient();
   const userId = sub.metadata?.user_id;
-  const q = db.from("profiles").select("stripe_subscription_id,tier,plan,subscription_status,current_period_start,billing_interval,allowance_override,allowance_period");
+  const q = db.from("profiles").select("stripe_subscription_id,tier,plan,subscription_status,current_period_start,current_period_end,billing_interval,allowance_override,allowance_period");
   const { data: cur } = await (userId ? q.eq("id", userId) : q.eq("stripe_customer_id", customerId)).maybeSingle<SyncedProfile>();
   // A late or retried event for an old, ended subscription must not downgrade the account's newer one.
   if (!active && cur?.stripe_subscription_id && cur.stripe_subscription_id !== sub.id) {
@@ -276,6 +300,17 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   const sameSub = !cur?.stripe_subscription_id || cur.stripe_subscription_id === sub.id;
   const { override, period } = sameSub ? upgradeAllowance(cur, update, sub) : { override: null, period: null };
   Object.assign(update, { allowance_override: override, allowance_period: period });
+  // The new period isn't paid for yet: the account keeps the one it had (and a trial its trial limits) until it is.
+  if (cur && (await unpaidNewPeriod(sub, cur, update.current_period_start as string | null))) {
+    console.warn("[stripe] new period not paid yet; keeping the current one", sub.id);
+    Object.assign(update, {
+      current_period_start: cur.current_period_start,
+      current_period_end: cur.current_period_end ?? null,
+      subscription_status: cur.subscription_status,
+      allowance_override: cur.allowance_override,
+      allowance_period: cur.allowance_period,
+    });
+  }
   if (userId) await db.from("profiles").update({ ...update, stripe_customer_id: customerId }).eq("id", userId);
   else await db.from("profiles").update(update).eq("stripe_customer_id", customerId);
   // The trial emails: a confirmation and a reminder before the first charge, or calling the reminder off.
@@ -442,6 +477,8 @@ export async function invoicePaid(inv: Stripe.Invoice) {
   if (!subId || !["subscription_create", "subscription_cycle", "subscription_update"].includes(inv.billing_reason ?? "")) return;
   const stripe = getStripe();
   const sub = await stripe.subscriptions.retrieve(subId);
+  // Paid: a new period held back until now (syncSubscription, unpaidNewPeriod) opens with the money in.
+  await syncSubscription(sub);
   let userId = sub.metadata?.user_id || null;
   if (!userId) {
     const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
