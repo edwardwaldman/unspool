@@ -6,7 +6,7 @@ html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; backgrou
 canvas { position: absolute; left: 0; top: 0; }
 </style></head>
 <body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
-<script src="tl.js"></script>
+<script src="tl.js"></script><script src="variant.js"></script>
 <script type="module">
 // "Cap It In The GREEN" (green-cap): a one-attempt timing challenge with a build-up, our own words, look and models, in the
 // marker-cap pipeline (owner 2026-12-18: build up for a while for retention and anticipation, one long try, not a repeat every
@@ -18,17 +18,19 @@ canvas { position: absolute; left: 0; top: 0; }
 // pointer is to the green, the closer the cap is to its seat. Only the general mechanic is shared with other pause challenges;
 // every word, character, scene, sound and shot is ours. Everything is drawn here: no outside art.
 import * as THREE from "./three/three.module.js";
-const TITLE = "Only 1% Can Cap It In The GREEN!";
+const VAR = window.VAR || {};
+const TITLE = VAR.title || "Only 1% Can Cap It In The GREEN!";
 const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS);
 const UNS = window.TL.words.find((w) => w.text === "Unspool");
 const WIN = Math.round(UNS.start * FPS);              // the one frame in the green, on "Unspool"
-const G = 0.7, W = 0.016;                              // the green strip: centre and half-width (bar units 0..1)
+const G = VAR.green ?? 0.7, W = 0.016;                              // the green strip: centre and half-width (bar units 0..1)
 window.DUR = LOOP; window.WIN = WIN;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 await document.fonts.load("40px Arc");
 // the pointer: turning points [frame, position]; eased (cosine) between them
 const ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * u);
-const PRE = [[0, 0.04], [42, 0.38], [72, 0.1], [112, 0.55], [136, 0.2], [162, 0.665], [178, 0.3], [192.4, 0.95], [203, 0.24]];
+const SC = WIN / 226;   // the build-up scales with where "Unspool" falls
+const PRE = [[0, 0.04], [42, 0.38], [72, 0.1], [112, G - 0.15], [136, 0.2], [162, G - 0.035], [178, 0.3], [192.4, 0.95], [203, 0.24]].map(([f, p], i) => [i ? f * SC : 0, p]);
 const FA = WIN - 9, PA = 0.22, PB = 0.97;              // the win sweep: from (FA, PA) through G exactly at WIN to (FB, PB)
 const FB = FA + (WIN - FA) / (Math.acos(1 - 2 * (G - PA) / (PB - PA)) / Math.PI);
 const POST = [[FB + 7.3, 0.14], [FB + 14.6, 0.96], [FB + 21.1, 0.1], [FB + 27.4, 0.985], [FB + 33.7, 0.16], [FB + 40.2, 0.93], [FB + 47.5, 0.2], [NF - 34, 0.62], [NF, 0.04]];
@@ -58,7 +60,7 @@ window.PLAN = PLAN.map(({ f, p, st }) => ({ f, p: +p.toFixed(4), st }));
 const EV = []; for (let f = 1; f < NF; f++) { const a = PLAN[f - 1].p - G, b = PLAN[f].p - G; if (f === WIN || (a < 0) !== (b < 0)) EV.push({ t: f / FPS, win: f === WIN || f === WIN + 1 }); }
 window.EVENTS = EV.filter((e, i, A) => !(e.win && A[i - 1]?.win));
 const CAP = { x: 360, y: 905 };
-const STICK = (P) => P.st === "missed" ? (P.f < WIN + 40 ? "it was green for ONE frame 💀" : "you blinked 😭") : P.st === "again" ? "pause it. go again 👀" : null;
+const STICK = (P) => P.st === "missed" ? (P.f < WIN + 40 ? (VAR.miss1 || "it was green for ONE frame 💀") : (VAR.miss2 || "you blinked 😭")) : P.st === "again" ? "pause it. go again 👀" : null;
 function caption(g, P) { const s = STICK(P); if (!s) return;
   g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.05); g.font = "32px Arc"; const w = g.measureText(s).width + 36;
   g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
@@ -158,9 +160,10 @@ box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: planks, roughness: 0.6 })
 box(30, 14, 0.3, M("#e8d8b0"), 0, 7, -2.6, sc);
 // the big whiteboard behind her: chemistry notes in blue and red marker (all correct)
 const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(0.2, 3.1, -2.43); BOARD.scale.setScalar(0.8);
-{ const b = canvasTex(1400, 700, (g) => { g.fillStyle = "#f6f7f4"; g.fillRect(0, 0, 1400, 700); g.fillStyle = "#1f3a9a"; g.font = "70px Arc"; g.fillText("Chemistry · evaporation", 60, 110);
-    g.font = "52px Arc"; g.fillText("liquid → gas (it takes energy)", 60, 215); g.fillText("warmer + moving air = faster", 60, 295); g.fillStyle = "#2a8a5a"; g.fillText("quiz Friday!", 60, 390);
-    g.fillStyle = "#c03030"; g.font = "48px Arc"; g.fillText("(CAP YOUR MARKERS please)", 60, 520); });
+{ const b = canvasTex(1400, 700, (g) => { g.fillStyle = "#f6f7f4"; g.fillRect(0, 0, 1400, 700); g.fillStyle = "#1f3a9a"; g.font = "70px Arc"; const BD = VAR.board || { t: "Chemistry · evaporation", l: ["liquid → gas (it takes energy)", "warmer + moving air = faster"], g: "quiz Friday!", red: "(CAP YOUR MARKERS please)" };
+    g.fillText(BD.t, 60, 110);
+    g.font = "52px Arc"; g.fillText(BD.l[0], 60, 215); g.fillText(BD.l[1], 60, 295); g.fillStyle = "#2a8a5a"; g.fillText(BD.g, 60, 390);
+    g.fillStyle = "#c03030"; g.font = "48px Arc"; g.fillText(BD.red, 60, 520); });
   box(5.2, 2.7, 0.06, M("#9aa0a8", { roughness: 0.4, metalness: 0.4 }), 0, 0, -0.02, BOARD);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 2.5), new THREE.MeshStandardMaterial({ map: b, roughness: 0.5 })); m.position.z = 0.015; BOARD.add(m);
   box(2.0, 0.06, 0.16, M("#9aa0a8"), 0, -1.36, 0.07, BOARD);
@@ -172,20 +175,21 @@ for (const sx of [DX - DW / 2 + 0.05, DX + DW / 2 - 0.05]) for (const sz of [0.2
 const KX = 1.05;   // where she sits
 box(1.0, 0.1, 0.9, M("#3a3a44"), KX, 0.55, -0.35, sc); box(1.0, 1.3, 0.1, M("#3a3a44"), KX, 1.2, -0.9, sc);
 // our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, sitting at the desk facing us
-const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
+const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010", ...(VAR.kid || {}) }); sc.add(KID.g);
 sit(KID, true); KID.g.position.set(KX, KID.g.position.y + 0.08, -0.1);
 // the marker (held level in her right hand, screen left) and its cap (in her other hand): plain white barrel, blue band, blue felt tip
-const MY = 1.66, MR = 0.075, ML = 0.95, CL = 0.3, CR = 0.092, TIPX = KX + 0.06;   // TIPX: where the barrel ends and the tip starts
+const PR = { MR: 0.075, ML: 0.95, CL: 0.3, CR: 0.092, body: "#f4f4f0", band: "#2a5ad8", cap: "#2a5ad8", tip: "#1f3a9a", ...(VAR.prop || {}) };
+const MY = 1.66, MR = PR.MR, ML = PR.ML, CL = PR.CL, CR = PR.CR, TIPX = KX + 0.06;   // TIPX: where the barrel ends and the tip starts
 const MARKER = new THREE.Group(); sc.add(MARKER);
-{ const body = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, ML, 28), M("#f4f4f0", { roughness: 0.35 })); body.rotation.z = Math.PI / 2; body.position.x = -ML / 2; body.castShadow = true; MARKER.add(body);
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(MR + 0.004, MR + 0.004, 0.18, 28), M("#2a5ad8", { roughness: 0.4 })); band.rotation.z = Math.PI / 2; band.position.x = -0.36; MARKER.add(band);
-  const end = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, 0.06, 28), M("#2a5ad8")); end.rotation.z = Math.PI / 2; end.position.x = -ML + 0.03; MARKER.add(end);
+{ const body = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, ML, 28), M(PR.body, { roughness: 0.35 })); body.rotation.z = Math.PI / 2; body.position.x = -ML / 2; body.castShadow = true; MARKER.add(body);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(MR + 0.004, MR + 0.004, 0.18, 28), M(PR.band, { roughness: 0.4 })); band.rotation.z = Math.PI / 2; band.position.x = -0.36; MARKER.add(band);
+  const end = new THREE.Mesh(new THREE.CylinderGeometry(MR, MR, 0.06, 28), M(PR.band)); end.rotation.z = Math.PI / 2; end.position.x = -ML + 0.03; MARKER.add(end);
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.045, MR, 0.08, 24), M("#e8e8e4")); neck.rotation.z = -Math.PI / 2; neck.position.x = 0.04; MARKER.add(neck);
-  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.04, 0.09, 16), M("#1f3a9a", { roughness: 0.9 })); tip.rotation.z = -Math.PI / 2; tip.position.x = 0.125; MARKER.add(tip); }
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.04, 0.09, 16), M(PR.tip, { roughness: 0.9 })); tip.rotation.z = -Math.PI / 2; tip.position.x = 0.125; MARKER.add(tip); }
 MARKER.position.set(TIPX, MY, 0.86);
 const CAPG = new THREE.Group(); sc.add(CAPG);   // its open end at x = 0, closed end at x = CL
-{ const shell = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR, CL, 28, 1, true), M("#2a5ad8", { roughness: 0.35, side: THREE.DoubleSide })); shell.rotation.z = Math.PI / 2; shell.position.x = CL / 2; shell.castShadow = true; CAPG.add(shell);
-  const top = new THREE.Mesh(new THREE.SphereGeometry(CR, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M("#2a5ad8", { roughness: 0.35 })); top.rotation.z = -Math.PI / 2; top.position.x = CL; CAPG.add(top);
+{ const shell = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR, CL, 28, 1, true), M(PR.cap, { roughness: 0.35, side: THREE.DoubleSide })); shell.rotation.z = Math.PI / 2; shell.position.x = CL / 2; shell.castShadow = true; CAPG.add(shell);
+  const top = new THREE.Mesh(new THREE.SphereGeometry(CR, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(PR.cap, { roughness: 0.35 })); top.rotation.z = -Math.PI / 2; top.position.x = CL; CAPG.add(top);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(CR, 0.008, 8, 28), M("#1f3a9a")); rim.rotation.y = Math.PI / 2; CAPG.add(rim);
   const clip = box(CL * 0.8, 0.02, 0.04, M("#1f3a9a", { roughness: 0.3 }), CL * 0.55, CR + 0.025, 0, CAPG); clip.castShadow = true; }
 const SEAT = TIPX - 0.03;   // where the cap's open end sits when it has clicked on
@@ -200,6 +204,11 @@ const notesTex = canvasTex(1400, 920, (g) => {
   g.fillStyle = "#c03030"; g.fillText("= cap it: CLICK", 50, 560);
   g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("evaporation", 760, 100); g.font = "36px Arc"; ["faster when it's warmer", "faster with moving air", "cap on: the vapor can't", "   escape → ink stays wet"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
   g.fillStyle = "#c03030"; g.fillText("dry marker = no notes", 760, 500); g.fillText("(snap them first!)", 760, 560); });
+if (VAR.notes) { const N = VAR.notes; notesTex.image.getContext("2d").save(); const g = notesTex.image.getContext("2d");
+  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920); g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
+  g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920); g.fillStyle = "#1f2a5a"; g.font = "54px Arc"; g.fillText(N.lt, 50, 100); g.font = "38px Arc"; N.l.forEach((x, i) => g.fillText(x, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText(N.lred, 50, 560); g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText(N.rt, 760, 100); g.font = "36px Arc"; N.r.forEach((x, i) => g.fillText(x, 760, 190 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText(N.r1, 760, 500); g.fillText(N.r2, 760, 560); notesTex.needsUpdate = true; }
 const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.2, TY + 0.06, 1.0); NB.rotation.set(0.3, 0.1, 0);
 box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
 const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
@@ -208,6 +217,7 @@ const REEL = { title: "Why you cap a marker", lines: ["ink = color + a solvent (
   illus: (g) => { g.fillStyle = "#f4f4f0"; g.fillRect(40, 146, 150, 22); g.fillStyle = "#2a5ad8"; g.fillRect(90, 146, 30, 22); g.fillStyle = "#1f3a9a"; g.beginPath(); g.moveTo(190, 148); g.lineTo(212, 152); g.lineTo(212, 162); g.lineTo(190, 166); g.fill();
     g.fillStyle = "#cfe8f2"; for (let k = 0; k < 4; k++) { g.globalAlpha = 0.8 - k * 0.18; g.beginPath(); g.arc(226 + k * 6, 146 - k * 16, 5 + k, 0, 7); g.fill(); } g.globalAlpha = 1;
     g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("evaporates", 250, 140); g.fillStyle = "#cfe8f2"; g.fillText("→ dry tip", 250, 170); } };
+if (VAR.reel) Object.assign(REEL, VAR.reel, { illus: (g) => { g.textAlign = "center"; g.fillStyle = "#b6f24a"; fit(g, VAR.reel.big, 180, 170, 300, 40); g.textAlign = "left"; } });
 // the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
 const PH_W = 0.86, PH_H = PH_W * 740 / 360;
 const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
@@ -273,7 +283,7 @@ const LIME = "#b6f24a", GOLD = "#ffc93c", RED = "#ff3b3b";
 function headline(g) {
   g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
   g.fillStyle = "#fff"; g.font = "50px Arc"; const tw = g.measureText(TITLE).width; if (tw > 680) g.font = `${Math.floor(50 * 680 / tw)}px Arc`; g.fillText(TITLE, 360, 66);
-  g.fillStyle = GOLD; g.font = "36px Arc"; g.fillText("Pause when the arrow hits green 👀", 360, 114); g.restore(); }
+  g.fillStyle = GOLD; g.font = "36px Arc"; g.fillText(VAR.sub || "Pause when the arrow hits green 👀", 360, 114); g.restore(); }
 function band(g, win) {
   const y = 138, h = 88;
   g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();

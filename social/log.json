@@ -192,7 +192,12 @@
        "dm-now-a",
        "rage-lost-earbuds",
        "rage-stepsister-room",
-       "green-cap"
+       "green-cap",
+       "green-cap-highlighter",
+       "green-cap-glue",
+       "green-cap-pen",
+       "green-cap-marker",
+       "green-cap-gel-pen"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -268,7 +273,12 @@
       "dm-now-a",
       "rage-lost-earbuds",
       "rage-stepsister-room",
-      "green-cap"
+      "green-cap",
+      "green-cap-highlighter",
+      "green-cap-glue",
+      "green-cap-pen",
+      "green-cap-marker",
+      "green-cap-gel-pen"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -2725,6 +2735,46 @@
     "done": {
      "instagram": "nmF3x5wnggRSRe85BNx9"
     }
+   },
+   {
+    "ad": "green-cap-highlighter",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+    "done": {}
+   },
+   {
+    "ad": "green-cap-glue",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+    "done": {}
+   },
+   {
+    "ad": "green-cap-pen",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+    "done": {}
+   },
+   {
+    "ad": "green-cap-marker",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+    "done": {}
+   },
+   {
+    "ad": "green-cap-gel-pen",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+    "done": {}
    }
   ],
   "no_repeats": {
