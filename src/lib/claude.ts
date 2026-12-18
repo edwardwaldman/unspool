@@ -4,6 +4,7 @@ import { MAX_REELS, MIN_REELS } from "./config";
 import { readPartialObject } from "./json-stream";
 import { stripMarkup } from "./markup";
 import { buildSegments } from "./segments";
+import { noRetryOnSpendLimit } from "./spend-limit";
 import {
   LeanReelScriptSchema,
   ORGANS,
@@ -86,7 +87,9 @@ function anthropic() {
     // Org-level keys (not created inside a workspace) must name the workspace on every request.
     const workspace = process.env.ANTHROPIC_WORKSPACE_ID?.trim();
     // Trimmed: a space or line break pasted into Vercel with the key makes Anthropic reject it as "invalid x-api-key".
-    client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY?.trim(), maxRetries: 3, ...(workspace ? { defaultHeaders: { "anthropic-workspace-id": workspace } } : {}) });
+    // Retried up to 3 times (a rate limit, an overloaded moment, a 5xx), except a spend limit, which keeps failing until
+    // the owner acts: its answer is marked not to be retried (noRetryOnSpendLimit, src/lib/spend-limit.ts).
+    client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY?.trim(), maxRetries: 3, middleware: [noRetryOnSpendLimit], ...(workspace ? { defaultHeaders: { "anthropic-workspace-id": workspace } } : {}) });
   }
   return client;
 }

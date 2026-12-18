@@ -2,6 +2,7 @@ import { ContentBlockedError, enforceContentRules } from "./moderation";
 import { knownTopicNotes, modelFor, oneShotPlan, researchTopic, writeReelScript, planSpool, type CallReport, type KeptReels } from "./claude";
 import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel, topupBalance } from "./credits";
+import { SPEND_LIMIT_DOCUMENT_ERROR, SPEND_LIMIT_REEL_ERROR, spendLimitError } from "./spend-limit";
 import { PLANS, TRIAL, TRIAL_PAGES_MESSAGE, maxWordsFor } from "./plans";
 import type { DocumentRow, ReelRow } from "./db-types";
 import { ExtractionError, extractDocument, warmReader, type FirstPages } from "./extract";
@@ -317,6 +318,8 @@ function errorDetail(err: unknown): string {
 
 function friendlyError(err: unknown): string {
   if (err instanceof ExtractionError) return err.message;
+  // A spend limit on the AI account: not "too busy", and not fixed in a minute (src/lib/spend-limit.ts).
+  if (spendLimitError(err)) return SPEND_LIMIT_DOCUMENT_ERROR;
   const msg = err instanceof Error ? err.message : String(err);
   const status = (err as { status?: number })?.status ?? 0;
   if (/declined/i.test(msg)) return "We couldn't turn this document into reels.";
@@ -330,11 +333,25 @@ function friendlyError(err: unknown): string {
 }
 
 /**
+ * A reel stopped at a spend limit on the AI account (src/lib/spend-limit.ts) would fail the same way on every try until
+ * the owner acts, so it fails for good at once: its own message, and its attempts used up, so neither Retry nor the
+ * queue sends it again. True when it was one (the caller gives its credit back); false for any other error.
+ */
+async function failedAtSpendLimit(reelId: string, err: unknown) {
+  if (!spendLimitError(err)) return false;
+  const { error } = await adminClient().from("reels").update({ error: SPEND_LIMIT_REEL_ERROR, attempts: LIMITS.maxReelAttempts }).eq("id", reelId).eq("status", "failed");
+  if (error) console.error("[pipeline] marking a spend-limited reel failed for good failed", reelId, error);
+  return true;
+}
+
+/**
  * A hiccup worth trying again (a storage or network timeout, a 5xx, the model being overloaded), as opposed to a
  * real failure (the document can't be read, the model declined it).
  */
 function transient(err: unknown): boolean {
   if (err instanceof ExtractionError) return false;
+  // A spend limit is a 429 (the tier's monthly cap) or a 400 that keeps failing until the owner acts: never retried.
+  if (spendLimitError(err)) return false;
   const e = err as { status?: number; statusCode?: number | string; message?: string; name?: string };
   const status = Number(e?.status ?? e?.statusCode);
   if (status === 408 || status === 429 || status >= 500) return true;
@@ -1223,6 +1240,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
           if (blocked.signal.aborted) throw err;
           // Reel 1 is already saved and paid for (early_reel_one): the reels planned so far are kept, never re-planned.
           if (early && (await early.committed())) return early.planSoFar(err);
+          // Stopped at a spend limit: planning afresh would be refused the same way.
+          if (spendLimitError(err)) throw err;
           // The plan wouldn't keep that reel 1: plan afresh, and reel 1 is written from the full notes.
           console.warn("[pipeline] the plan couldn't keep the quick reel 1, planning afresh", documentId, errorDetail(err));
           logTiming(documentId, "plan_keep_failed", Date.now() - t0);
@@ -1924,7 +1943,8 @@ async function runReel(reelId: string, opts: ReelRun) {
     const { error: failErr } = await db.from("reels").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err) }).eq("id", reelId);
     if (failErr) console.error("[pipeline] marking the reel failed failed: it stays generating until the healer sends it", reelId, failErr);
     // Out of attempts: this reel failed for good, so give its credit back.
-    if (reel.attempts + 1 >= LIMITS.maxReelAttempts) await refundReel(reelId);
+    // Stopped at a spend limit: failed for good at once (failedAtSpendLimit), and its credit given back too.
+    if ((await failedAtSpendLimit(reelId, err)) || reel.attempts + 1 >= LIMITS.maxReelAttempts) await refundReel(reelId);
     // A failed reel is settled too (it shows a retry button): if it was the last one in flight, the document
     // is done, instead of showing "making your reels" forever.
     await settleDocument(reel.document_id).catch((e) => console.error("[pipeline] settle failed", e));
