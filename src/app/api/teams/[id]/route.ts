@@ -71,9 +71,13 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/teams/[id]">) {
     // Members see the planner's title, never the manager's raw file name.
     return [{ id: d.id, name: (d.title ?? (manager ? d.file_name : "Training")).trim(), reels: ready, total: d.reel_count ?? ready }];
   });
-  // Progress rows by person, then document.
+  // Progress rows by person, then document. Each person's reel once: a row saved while the pages were being read moves
+  // the rows after it down one place, and the next page then repeats the last row of the one before.
   const byUser = new Map<string, Map<string, Progress[]>>();
+  const counted = new Set<string>();
   for (const p of progress) {
+    if (counted.has(`${p.user_id}:${p.reel_id}`)) continue;
+    counted.add(`${p.user_id}:${p.reel_id}`);
     const mine = byUser.get(p.user_id) ?? new Map<string, Progress[]>();
     mine.set(p.document_id, [...(mine.get(p.document_id) ?? []), p]);
     byUser.set(p.user_id, mine);
