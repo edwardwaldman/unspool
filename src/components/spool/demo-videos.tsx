@@ -29,7 +29,9 @@ const REELS = [
   { src: "/demo/reel-3.mp4", poster: "/demo/reel-3.jpg", title: "4 sampling methods", caption: "The one the test always asks 🎯 #apstats #finals",
     transcript: [[0.3, "Four ways to pick a sample, and the test will make you name one."], [3.9, "Simple random. Everyone has the same chance, like names in a hat."], [8.2, "Stratified. Split into groups, then sample from every group."], [11.8, "Cluster. Split into groups, then take a few whole groups."], [15.2, "Systematic. Pick a random start, then every tenth person."], [18.8, "Mix up stratified and cluster, and that's the trap."]] as [number, string][],
     quiz: { q: "A school picks 3 whole homerooms and surveys everyone in them. Which method is that?", options: ["Stratified", "Cluster", "Systematic", "Simple random"], answer: 1 },
-    summary: ["Simple random: everyone has the same chance, like names in a hat.", "Stratified: split into groups, then sample some from every group.", "Cluster: split into groups, then take a few whole groups.", "Systematic: random start, then every k-th person.", "The trap: stratified takes some from every group; cluster takes all of a few groups."] },
+    // Simple random means every group of that size has the same chance; everyone having the same chance is not enough
+    // (sources in lib/sample.ts, checked 18 Dec 2026). The transcript keeps the video's own words until it is re-rendered.
+    summary: ["Simple random: every group of that size has the same chance, like names in a hat.", "Stratified: split into groups, then sample some from every group.", "Cluster: split into groups, then take a few whole groups.", "Systematic: random start, then every k-th person.", "The trap: stratified takes some from every group; cluster takes all of a few groups."] },
 ];
 const GATE = REELS.length;
 
