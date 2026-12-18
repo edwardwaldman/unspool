@@ -61,13 +61,15 @@ test("every app message quoted is the app's own wording", () => {
 test("numbers mirrored from literals still match their source", () => {
   for (const [key, fact] of Object.entries(MIRRORED)) {
     assert.ok(read(fact.file).includes(fact.source), `${key}: ${fact.file} no longer has \`${fact.source}\``);
-    assert.ok(fact.source.includes(String(fact.value)), `${key}: the value isn't the one in its source line`);
+    // As a whole number: 9 mustn't pass against a source line that says 90.
+    assert.ok(new RegExp(`\\b${fact.value}\\b`).test(fact.source), `${key}: the value isn't the one in its source line`);
   }
 });
 
 test("the buttons and rules the answers describe are in the code", () => {
   const claims: [string, string, string][] = [
     ["cancel step 1 (phone)", "src/components/studio/account-menu.tsx", "Manage account"],
+    ["cancel step 1 (iPads get the phone layout, with the menu)", "src/components/ui/use-media.ts", 'hasAttribute("data-ipad") ? "desktop" : "mobile"'],
     ["cancel step 1 (computer)", "src/components/shell/app-shell.tsx", "onClick={openAccount}"],
     ["cancel step 2", "src/components/account/account-modal.tsx", '"Manage or cancel subscription"'],
     ["profile billing button", "src/app/profile/page.tsx", '"Manage subscription"'],
@@ -91,6 +93,8 @@ test("the buttons and rules the answers describe are in the code", () => {
     ["page and word limits by tier", "src/lib/pipeline.ts", "maxWords: maxWordsFor(ent.tier),"],
     ["long trial documents turned down", "src/lib/pipeline.ts", "throw new ExtractionError(TRIAL_PAGES_MESSAGE)"],
     ["a shortened document says trimmed (desktop workbench)", "src/components/spool/workbench.tsx", 'spool?.truncated ? "trimmed" : null'],
+    ["the operator can open a document's reels (Privacy Policy)", "src/app/privacy/page.tsx", "can open a document’s reels to help, fix or protect the Service"],
+    ["…and doesn't browse documents otherwise (Privacy Policy)", "src/app/privacy/page.tsx", "We do not browse people’s documents for any other reason"],
   ];
   for (const [what, file, needle] of claims) assert.ok(read(file).includes(needle), `${what}: ${file} no longer has ${needle}`);
 });
@@ -142,6 +146,13 @@ test("FAQPage structured data matches the visible questions, as plain text", () 
 
 test("the light slug list matches the articles", () => {
   assert.deepEqual(HELP_ARTICLES.map((a) => a.slug), [...HELP_SLUGS]);
+});
+
+test("privacy answers promise no more than the Privacy Policy", () => {
+  // The policy's operator access (/privacy#operator-access): the person who runs Unspool can open a document's reels.
+  const everything = allText().join(" ");
+  assert.ok(!/\bonly you\b|\bnobody else\b|\bno one else\b/i.test(everything), "says no one else can see a document, but the operator can");
+  assert.ok(everything.includes("(/privacy#operator-access)"), "the privacy answers point to the operator-access section");
 });
 
 test("no unreleased feature, no hard-coded price", () => {

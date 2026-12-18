@@ -93,7 +93,7 @@ export function fileTypeLines(accepted: readonly string[] = ACCEPTED_EXTENSIONS)
 
 /** Where cancel lives, as the app does it (account-modal.tsx SubscriptionLink, app-shell.tsx, account-menu.tsx, profile page). */
 const CANCEL_STEPS = [
-  "Sign in and go to your Studio, then open **Manage account**: on a phone, tap the menu (☰) at the top and choose **Manage account**; on a computer, click **Account** at the top of the page.",
+  "Sign in and go to your Studio, then open **Manage account**: on a phone or iPad, tap the menu (☰) at the top and choose **Manage account**; on a computer, click **Account** at the top of the page.",
   "Tap **Manage or cancel subscription** at the bottom. It opens Stripe's secure billing page for your account.",
   "Choose to cancel your subscription, and confirm. Stripe may ask why you're leaving first.",
 ];
@@ -413,7 +413,7 @@ const reelFailed: Article = {
       q: "It says my upload goes against the content rules",
       a: [
         { says: "This can't be made into reels: it goes against Unspool's content rules. Upload study material instead.", src: "src/lib/moderation.ts" },
-        { p: "An automated check reads everything before reels are made. Normal study material is allowed, even on hard subjects such as wars, sex education, drug policy or mental health. What's blocked is material that's mainly:" },
+        { p: "An automated check screens what you upload, type or paste before reels are made. Normal study material is allowed, even on hard subjects such as wars, sex education, drug policy or mental health. What's blocked is material that's mainly:" },
         {
           list: [
             "sexual content involving anyone under 18, or sexually explicit material;",
@@ -482,7 +482,7 @@ const privacy: Article = {
       id: "who-sees",
       q: "Who can see my documents and reels?",
       a: [
-        { p: "Only you. Documents you upload, topics you type and text you paste are private to your account, and we never publish them. A reel becomes visible to others only if:" },
+        { p: "Other users can't. Documents you upload, topics you type and text you paste are private to your account, and we never publish them. A reel becomes visible to others only if:" },
         {
           list: [
             "you create a share link for it: anyone with the link can watch that one reel, and you can turn the link off at any time;",
@@ -490,6 +490,7 @@ const privacy: Article = {
           ],
         },
         { p: "If you join a Team, its Managers see your name, a masked email, your role and your progress on that Team's training, and nothing else in your account." },
+        { p: "The person who runs Unspool can see account and document lists, and open a document's reels, in a protected admin panel. That's used only to run, support and protect the service, check content against our rules, look into abuse or a report, answer your requests or comply with the law, never to browse documents: see the [Privacy Policy](/privacy#operator-access)." },
       ],
     },
     {
@@ -500,7 +501,7 @@ const privacy: Article = {
         { p: "To make reels, parts of your content go to AI providers that work for us, and each gets only what it needs:" },
         {
           list: [
-            "Anthropic: the document's text, to check it against the content rules, read scans and photos, research typed topics and write the scripts;",
+            "Anthropic: the document's text and file name (for a scan or photo, the pages themselves), to check it against the content rules, read scans and photos, research typed topics and write the scripts;",
             "a text-to-speech provider (such as ElevenLabs or OpenAI): only the spoken lines, to make the voiceover;",
             "fal.ai or Replicate: only short scene descriptions, to make the illustrations.",
           ],
@@ -599,7 +600,8 @@ const parents: Article = {
       a: [
         {
           list: [
-            "Uploads and reels are private to your child's account. Nobody else sees them unless your child creates a share link for a reel (anyone with the link can watch it, and it can be turned off at any time) or joins a Team, whose Managers see their name, a masked email, their role and their progress on that Team's training.",
+            "Uploads and reels are private to your child's account: no other user sees them unless your child creates a share link for a reel (anyone with the link can watch it, and it can be turned off at any time). If your child joins a Team, its Managers see their name, a masked email, their role and their progress on that Team's training, and nothing else.",
+            "The person who runs Unspool can see an account's document list and open its reels in a protected admin panel, only to run, support and protect the service, as the [Privacy Policy](/privacy#operator-access) explains.",
             `Everything uploaded, typed or pasted is checked by an automated content check first. Sexual, graphically violent, hateful and dangerous material is blocked, and ${STRIKE_LIMIT} blocks within ${STRIKE_DAYS} days pause uploads.`,
             "We don't sell or share personal information for advertising, our pages have no advertising trackers, and files are never used to train AI.",
             "Push notifications are optional. We don't send text messages or make marketing calls: anyone who texts or calls claiming to be Unspool and asking for a code, password or payment isn't us.",
