@@ -1,0 +1,47 @@
+# Pull request check: TypeScript and ESLint must pass before a change is merged.
+# Runs with read-only repository access, uses no secrets and deploys nothing
+# (Vercel builds previews on its own; this job only reads the code).
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # --ignore-scripts: skip postinstall downloads (ffmpeg, sharp) that the checks never use.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # next typegen writes the route types (.next/types) that tsc checks PageProps and links against.
+      - name: Typecheck
+        run: |
+          npx next typegen
+          npx tsc --noEmit -p .
+
+      - name: Lint
+        run: npx eslint src scripts
+
+      # Shared-reel link previews: every hook (Arabic, Hindi, emoji, very long) must still come back as an image.
+      - name: Link preview test
+        run: node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/perf-og-card-test.mts

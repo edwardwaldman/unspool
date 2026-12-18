@@ -67,23 +67,27 @@ function MoreReels({ onOpen, className = "" }: { onOpen: () => void; className?:
         </button>
       </div>
       <div className="grid grid-cols-3 gap-2">
-        {SAMPLE_SPOOL.reels.slice(0, 3).map((r, i) => (
+        {SAMPLE_SPOOL.reels.slice(0, 3).map((r, i) => {
+          const headline = plainText(r.script?.headline ?? r.title);
+          return (
           <button
             key={r.id}
             type="button"
             onClick={onOpen}
             className="relative aspect-[9/16] overflow-hidden rounded-[12px] border border-line text-left"
             style={{ background: ["linear-gradient(160deg,#3b5a2a,#0d140f)", "linear-gradient(160deg,#2a3d5a,#0d0f14)", "linear-gradient(160deg,#4a2a5a,#120d14)"][i % 3] }}
-            aria-label="Locked reel: sign up to watch"
+            // The name starts with the (blurred) headline the tile shows, so it contains its visible text.
+            aria-label={`${headline}. Locked reel: sign up to watch`}
           >
-            <span className="absolute inset-x-2 top-3 text-[11px] font-bold leading-snug text-white blur-[3px]">{plainText(r.script?.headline ?? r.title)}</span>
+            <span className="absolute inset-x-2 top-3 text-[11px] font-bold leading-snug text-white blur-[3px]">{headline}</span>
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white">
                 <LockIcon size={16} />
               </span>
             </span>
           </button>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

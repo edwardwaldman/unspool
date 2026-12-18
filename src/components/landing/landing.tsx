@@ -196,23 +196,22 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
       {/* Phones: a smaller "see how it works" badge in the bottom-right corner, across from the Pull up tab
           (only when the screen is tall enough that it can't touch the Watch a demo button) */}
       {!lg && vh >= 640 && (
-        <motion.button
-          type="button"
-          aria-label="See how it works"
-          onClick={(e) => {
-            track("cue_tap", "phone");
-            e.currentTarget.closest("main")?.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
-          }}
+        <motion.div
           className="absolute bottom-1.5 right-1.5 z-10"
           style={{ opacity: cueFade }}
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ delay: 0.4, type: "spring", stiffness: 320, damping: 16 }}
           whileTap={{ scale: 0.94 }}
+          // whileTap makes motion give the badge tabindex 0: without this, keyboard users stopped on it (no name) before
+          // reaching the button inside.
+          tabIndex={-1}
           data-testid="phone-cue"
         >
           <span className="relative flex h-[70px] w-[70px] items-center justify-center">
-            <motion.svg viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
+            {/* The ring (the label twice over) is decoration beside the button, not inside it: inside, the button's
+                visible text was "see how it works" twice, which its name ("See how it works") didn't contain. */}
+            <motion.svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
               <defs>
                 <path id="cue-ring-sm" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
               </defs>
@@ -220,13 +219,23 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
                 <textPath href="#cue-ring-sm" textLength="236" lengthAdjust="spacing">see how it works ✦ see how it works ✦</textPath>
               </text>
             </motion.svg>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-thread text-paper">
+            <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-thread text-paper">
               <motion.svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" animate={{ y: [-2, 3, -2] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}>
                 <path d="M12 4v15M5 12l7 7 7-7" />
               </motion.svg>
             </span>
+            {/* The button itself: the whole badge, over the ring and the arrow. */}
+            <button
+              type="button"
+              aria-label="See how it works"
+              onClick={(e) => {
+                track("cue_tap", "phone");
+                e.currentTarget.closest("main")?.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" });
+              }}
+              className="absolute inset-0 rounded-full"
+            />
           </span>
-        </motion.button>
+        </motion.div>
       )}
       {/* Parallax: each layer leaves at its own speed as you scroll */}
       <motion.div ref={headRef} className="relative" style={lg ? { y: headY, opacity: headFade } : undefined}>
@@ -253,19 +262,19 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
           </div>
           <motion.div className="hidden items-center gap-5 min-[900px]:flex ipad:justify-self-start" style={{ opacity: cueFade, y: cueY }}>
           {/* Scroll cue: a spinning "see how it works" badge with a bouncing arrow */}
-          <motion.button
-            type="button"
-            aria-label="See how it works"
-            onClick={(e) => e.currentTarget.closest("main")?.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" })}
+          <motion.div
             className="shrink-0 min-[900px]:-my-6"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.3, type: "spring", stiffness: 320, damping: 16 }}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
+            // Not a tab stop of its own (see the phone badge): the button inside is.
+            tabIndex={-1}
           >
             <span className="relative flex h-[124px] w-[124px] items-center justify-center min-[900px]:h-[144px] min-[900px]:w-[144px]">
-              <motion.svg viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
+              {/* Decoration beside the button, not inside it (see the phone badge above). */}
+              <motion.svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0" animate={{ rotate: 360 }} transition={{ duration: 14, repeat: Infinity, ease: "linear" }}>
                 <defs>
                   <path id="cue-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
                 </defs>
@@ -273,13 +282,19 @@ export function Landing({ studioOnSignIn = true, faq }: { /** Off while the owne
                   <textPath href="#cue-ring" textLength="236" lengthAdjust="spacing">see how it works ✦ see how it works ✦</textPath>
                 </text>
               </motion.svg>
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-thread text-paper min-[900px]:h-20 min-[900px]:w-20">
+              <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-thread text-paper min-[900px]:h-20 min-[900px]:w-20">
                 <motion.svg width="26" height="26" viewBox="0 0 24 24" className="min-[900px]:h-8 min-[900px]:w-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" animate={{ y: [-3, 4, -3] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}>
                   <path d="M12 4v15M5 12l7 7 7-7" />
                 </motion.svg>
               </span>
+              <button
+                type="button"
+                aria-label="See how it works"
+                onClick={(e) => e.currentTarget.closest("main")?.scrollBy({ top: window.innerHeight * 0.9, behavior: "smooth" })}
+                className="absolute inset-0 rounded-full"
+              />
             </span>
-          </motion.button>
+          </motion.div>
           </motion.div>
         </div>
       </div>
