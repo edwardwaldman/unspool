@@ -2639,7 +2639,9 @@
     "why": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET; owner 2026-12-18: \"keep pushing the dm reel it has good potential\" -> YouTube, TikTok and Facebook too",
     "done": {
      "instagram": "T6rJZ49lPwZ8HLfaLnIt",
-     "youtube": "J4kDpWyzhEUqxV2IRkeu"
+     "youtube": "J4kDpWyzhEUqxV2IRkeu",
+     "facebook": "XCBUI3WoIrR2soiDbm9r",
+     "tiktok": "7qEKGHQdzukfCTORPzMy"
     }
    },
    {
@@ -61526,6 +61528,84 @@
    "status": "scheduled",
    "ayrshare_id": "cIr9DeKLdcr9S3KKt6WP",
    "created_at": "2026-12-18T08:41:08.405Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "facebook",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-19T02:00:00Z",
+   "video": "dm-now-b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3f321d45decb7d00e200a02be6144aeb0ad724cf/brand/social/unspool-ad-dm-now-b.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me.\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night.",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET; owner 2026-12-18: \"keep pushing the dm reel it has good potential\" -> YouTube, TikTok and Facebook too",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "XCBUI3WoIrR2soiDbm9r",
+   "created_at": "2026-12-18T08:43:57.738Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "tiktok",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-19T02:00:00Z",
+   "video": "dm-now-b",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3f321d45decb7d00e200a02be6144aeb0ad724cf/brand/social/unspool-ad-dm-now-b.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET; owner 2026-12-18: \"keep pushing the dm reel it has good potential\" -> YouTube, TikTok and Facebook too",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "7qEKGHQdzukfCTORPzMy",
+   "created_at": "2026-12-18T08:43:58.819Z"
   }
  ],
  "comments": {
@@ -62377,14 +62457,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T15:38:18.886Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T15:38:28.125Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-15T15:40:53.650Z",
    "command": "plan"
   },
@@ -63174,6 +63246,14 @@
   },
   {
    "at": "2026-12-18T08:41:05.428Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T08:43:56.515Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T08:43:57.888Z",
    "command": "plan"
   }
  ],
