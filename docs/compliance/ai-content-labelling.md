@@ -64,8 +64,10 @@ ffmpeg -i in.mp4 -map 0 -c copy -movflags +faststart \
   -metadata artist="Unspool (AI-generated)" out.mp4
 ```
 
-Plain tags are weak: most social platforms strip them on upload. The interoperable standard is **C2PA Content
-Credentials** (a signed manifest with the same `digitalSourceType`), which TikTok can read. Adding it needs a signing
+Plain tags are weak: most social platforms strip them on upload, and summaries of the final Code of Practice
+(10 Jun 2026) say it expects marking metadata to be digitally signed and time-stamped, which plain tags are not. The
+interoperable standard is **C2PA Content Credentials** (a signed manifest with the same `digitalSourceType`), which
+TikTok can read. The Code also offers official EU icons for visible labels; the chip on `/r/` uses text for now. Adding it needs a signing
 certificate and the `c2patool` binary in the recorder image: an owner decision, because it is a new vendor
 certificate and an install.
 
