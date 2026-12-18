@@ -17,8 +17,15 @@ import { PLANS, TRIAL } from "./plans";
 const REMIND_BEFORE_MS = 24 * 60 * 60 * 1000;
 /** A one-day trial (Dec 8 2026) is reminded 3 hours before instead: a day before would be the moment it starts. */
 const SHORT_REMIND_MS = 3 * 60 * 60 * 1000;
-const remindBefore = (sub: Stripe.Subscription) =>
-  sub.trial_start && sub.trial_end && (sub.trial_end - sub.trial_start) * 1000 <= 36 * 3_600_000 ? SHORT_REMIND_MS : REMIND_BEFORE_MS;
+const remindBefore = (sub: Stripe.Subscription, endMs = (sub.trial_end ?? 0) * 1000) =>
+  sub.trial_start && endMs && endMs - sub.trial_start * 1000 <= 36 * 3_600_000 ? SHORT_REMIND_MS : REMIND_BEFORE_MS;
+/**
+ * When the trial was set to end, which is when its reminder was scheduled from. A trial ended early by a plan switch
+ * (the switch portal's trial_update_behavior "end_trial") has its trial_end moved to that moment, so the reminder's
+ * time worked out from it was already past and the reminder was never called off: someone who had just paid for Ultra
+ * was told hours later that their trial ends soon and Plus would be charged.
+ */
+const plannedEnd = (sub: Stripe.Subscription) => Math.max((sub.trial_end ?? 0) * 1000, sub.trial_start ? (sub.trial_start + TRIAL.days * 86_400) * 1000 : 0);
 /** The plan the trial turns into (its price's tier), and the plan its features come from while it runs. */
 const planName = (sub: Stripe.Subscription) => PLANS[(sub.metadata?.tier as keyof typeof PLANS) in PLANS ? (sub.metadata.tier as keyof typeof PLANS) : TRIAL.tier].name;
 const trialName = () => PLANS[TRIAL.features].name;
@@ -101,7 +108,7 @@ export async function trialNotices(sub: Stripe.Subscription, userId: string): Pr
     const endMs = (sub.trial_end ?? 0) * 1000;
     // The no-card sample (Dec 8 2026) gets no trial emails: nothing will ever be charged, and it ends on its own.
     const live = sub.status === "trialing" && !sub.cancel_at_period_end && !sub.cancel_at && endMs > Date.now() && Boolean(sub.default_payment_method);
-    if (!live) return await cancelReminder(sub.id, endMs - remindBefore(sub));
+    if (!live) return await cancelReminder(sub.id, plannedEnd(sub) - remindBefore(sub, plannedEnd(sub)));
     const db = adminClient();
     let to: string | null | undefined;
     const address = async () => (to === undefined ? (to = await emailOf(userId)) : to);
