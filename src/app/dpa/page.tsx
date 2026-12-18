@@ -60,6 +60,8 @@ export default function DpaPage() {
         <LegalHeader
           title="Data Processing Addendum"
           effective={EFFECTIVE}
+          // A clarification (Dec 17 2026): the security list now says which IP addresses are hashed; no obligation changed.
+          updated="December 17, 2026"
           intro={
             <>
               <p className="mt-6">
@@ -161,7 +163,7 @@ export default function DpaPage() {
           <ul>
             <li><strong>Encryption.</strong> All connections to the Service use HTTPS (TLS), with HTTP Strict Transport Security. Data is stored with infrastructure providers that encrypt it at rest.</li>
             <li><strong>Access control in the database.</strong> Row-level security is enabled on our tables, and they are not readable or writable directly from the browser; data is reached only through our own server code, which checks the signed-in account and its role (for example, that someone is a Manager of the Team) on every request.</li>
-            <li><strong>Data minimization.</strong> Managers see a masked email address, not the full one, and only progress on their own Team’s training documents. IP addresses used for rate limiting and abuse prevention are stored as keyed hashes rather than in plain form.</li>
+            <li><strong>Data minimization.</strong> Managers see a masked email address, not the full one, and only progress on their own Team’s training documents. IP addresses used for rate limits are stored as keyed hashes rather than in plain form. (Our own visit log, which we keep as a controller under our Privacy Policy and not on Customer’s behalf, does keep IP addresses, for 90 days, for security and abuse prevention.)</li>
             <li><strong>Abuse protection.</strong> Rate limits on sign-in, uploads, joining Teams and other sensitive actions; cross-site request forgery protection; a content security policy and other security headers; and checks on uploaded files before they are read.</li>
             <li><strong>Administrative access.</strong> Administrative tools are limited to the operator’s account, and actions that change accounts or data require a fresh passkey confirmation. Administrative actions are logged.</li>
             <li><strong>Secrets.</strong> API keys and credentials are kept in our hosting provider’s encrypted environment settings, not in our source code, and are rotated when there is reason to.</li>
