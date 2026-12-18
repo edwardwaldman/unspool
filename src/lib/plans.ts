@@ -122,8 +122,17 @@ export function topupSavingsPct(pack: TopupPack) {
  * sample (lib/sample-trial.ts, which still ends any such sample once used).
  */
 export const TRIAL = { tier: "plus" as const, features: "ultra" as const, days: 1, maxReels: 30, maxPages: 150 };
-/** What a trial upload past TRIAL.maxPages is told (it's turned down, not cut short). */
-export const TRIAL_PAGES_MESSAGE = `Free trial mode doesn't support documents this long (over ${TRIAL.maxPages} pages). Upload a shorter part, or keep going with ${PLANS.pro.name} to use longer documents.`;
+/**
+ * What a trial upload past TRIAL.maxPages is told (it's turned down, not cut short). It names Ultra, the only plan whose
+ * page limit is above the trial's: Pro also stops at 150 pages, and longer files are cut to it. Shown on the failed
+ * upload (loading card, Studio), not on the paywall.
+ */
+export const TRIAL_PAGES_MESSAGE = `Free trial mode doesn't support documents this long (over ${TRIAL.maxPages} pages). Upload a shorter part, or keep going with ${longDocumentPlan().name} to use longer documents.`;
+
+/** The cheapest paid plan that takes documents longer than the trial does (Ultra today). */
+export function longDocumentPlan(): PlanDef {
+  return PAID_TIERS.map((t) => PLANS[t]).find((p) => p.maxPages > TRIAL.maxPages) ?? PLANS.ultra;
+}
 
 /**
  * Black Friday 2026: a real, time-boxed discount on new subscriptions (trial included: it applies once the trial ends).

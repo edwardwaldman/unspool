@@ -42,11 +42,12 @@ export function ReelMock({ r, width, height, liked = false, live = true }: { r: 
 
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
 
-        {/* action rail */}
-        <div className="absolute bottom-14 right-2 flex flex-col items-center gap-2.5 text-white">
-          <Rail icon={<Heart size={15} strokeWidth={2} fill={liked ? "#ff4d6d" : "none"} color={liked ? "#ff4d6d" : "currentColor"} />} n={`${(r.index * 3.7 + 1.2).toFixed(1)}K`} />
-          <Rail icon={<MessageCircle size={15} strokeWidth={2} />} n={`${r.index * 41 + 12}`} />
-          <Rail icon={<Send size={14} strokeWidth={2} />} n={`${r.index * 9 + 3}`} />
+        {/* action rail: icons only. The like, comment and send counts were made up (worked out from the reel's
+            number, "4.9K" likes on a mock-up), so none is shown. */}
+        <div className="absolute bottom-14 right-2 flex flex-col items-center gap-3.5 text-white">
+          <Heart size={15} strokeWidth={2} fill={liked ? "#ff4d6d" : "none"} color={liked ? "#ff4d6d" : "currentColor"} />
+          <MessageCircle size={15} strokeWidth={2} />
+          <Send size={14} strokeWidth={2} />
           <MoreHorizontal size={14} strokeWidth={2} />
         </div>
 
@@ -212,15 +213,6 @@ function Orbit({ accent, live }: GraphicProps) {
           <span className="absolute left-1/2 top-0 h-[9px] w-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
         </motion.div>
       ))}
-    </div>
-  );
-}
-
-function Rail({ icon, n }: { icon: React.ReactNode; n: string }) {
-  return (
-    <div className="flex flex-col items-center gap-[2px]">
-      {icon}
-      <span className="text-[7px] font-semibold">{n}</span>
     </div>
   );
 }

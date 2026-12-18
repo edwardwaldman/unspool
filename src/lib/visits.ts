@@ -95,6 +95,13 @@ export const SEGMENTS = {
   instagram: from(/instagram/),
   youtube: from(/youtube|youtu\.be/),
   google: from(/google\./),
+  /**
+   * The tracker keeps only utm_source, lowercased with anything but a-z, 0-9, _ and - taken out (track.ts), so a tag
+   * of "chatgpt.com" is stored as "chatgptcom": these match the name, never a dotted domain alone. "fb" counts only in
+   * the tag (utm_source=fb, fb_ads) or as the referrer's site (fb.me, fb.com), never inside an id in the landing path.
+   */
+  chatgpt: from(/chatgpt|chat\.?openai\.?com/),
+  facebook: from(/facebook|utm_source=fb|\/\/([a-z0-9-]+\.)?fb\.(com|me)\b/),
   /** Landed on /go, the TikTok and ads landing page. */
   adpage: (v: VisitRow, mine: boolean) => !mine && /^(https?:\/\/[^/]+)?\/go(\b|\/|\?|$)/.test(v.landing ?? ""),
   all: () => true,
