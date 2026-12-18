@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLooksLikeOwner } from "@/lib/owner-client";
 import { Wordmark } from "../ui/icons";
 import { FreeBanner } from "./free-banner";
@@ -67,6 +67,32 @@ export function AppShell({
   const user = useSessionUser();
   const isOwner = useLooksLikeOwner(user ? user.email : null);
   const [dragging, setDragging] = useState(false);
+  // The "Drop to unspool it." cover goes when the drag ends anywhere (dropped elsewhere, Esc, out of the window): it only
+  // went on a drop here or a dragleave on the shell itself, which its children almost cover, so a drag taken back out of
+  // the window or cancelled left the page covered until a reload. A drag over the page repeats dragover every few
+  // hundred milliseconds, so a quiet second means it's over (the browser doesn't always say so when Esc cancels it).
+  const dragQuiet = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => {
+    if (!dragging) return;
+    const stop = () => setDragging(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && stop();
+    const onOver = () => {
+      clearTimeout(dragQuiet.current);
+      dragQuiet.current = setTimeout(stop, 1500);
+    };
+    onOver();
+    window.addEventListener("dragend", stop);
+    window.addEventListener("drop", stop);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("dragover", onOver);
+    return () => {
+      clearTimeout(dragQuiet.current);
+      window.removeEventListener("dragend", stop);
+      window.removeEventListener("drop", stop);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("dragover", onOver);
+    };
+  }, [dragging]);
   // The top bar stays out of the way until the visitor scrolls (or tries to).
   const [barShown, setBarShownState] = useState(false);
   // Scroll and wheel events fire many times a frame: only touch React state when the answer changes.
@@ -87,7 +113,10 @@ export function AppShell({
         }
       }}
       onDragLeave={(e) => {
-        if (e.currentTarget === e.target) setDragging(false);
+        // Off the page (nothing under the pointer: out of the window) or onto something outside the shell. Moving from
+        // one of its children to another fires dragleave too, with that child as relatedTarget: that's still over it.
+        const to = e.relatedTarget;
+        if (!(to instanceof Node) || !e.currentTarget.contains(to)) setDragging(false);
       }}
       onDrop={(e) => {
         e.preventDefault();

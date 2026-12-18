@@ -1,5 +1,6 @@
 import { uploadsPaused } from "@/lib/moderation";
 import { ACCEPTED_EXTENSIONS, LIMITS, MAX_FILE_BYTES, extensionOf, isAccepted, supabaseConfigured } from "@/lib/config";
+import { fitFileName } from "@/lib/upload-rules";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerDevice } from "@/lib/owner-passkey";
 import { appSettings, pipelineFlags } from "@/lib/settings";
@@ -43,7 +44,8 @@ export async function POST(req: Request) {
   }
   // A long paste is a document (used as it is); a short one is a topic to research.
   const pasted = prompt !== null && isPastedDocument(prompt);
-  const fileName = prompt !== null ? promptTitle(prompt) : body?.fileName?.trim().slice(0, 200);
+  // Long names keep their extension when cut (fitFileName): cut blindly, a 209-character "...v2.pdf" lost its ".pdf".
+  const fileName = prompt !== null ? promptTitle(prompt) : typeof body?.fileName === "string" ? fitFileName(body.fileName) : undefined;
   const size = prompt !== null ? Buffer.byteLength(prompt) : Number(body?.size ?? 0);
   if (prompt === null) {
     if (!fileName || !isAccepted(fileName)) {

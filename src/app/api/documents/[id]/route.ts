@@ -20,12 +20,17 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/documents/[id]"
   return json({ spool, viewer: await viewerDTO(viewer) });
 }
 
-export async function DELETE(_req: Request, ctx: RouteContext<"/api/documents/[id]">) {
+export async function DELETE(req: Request, ctx: RouteContext<"/api/documents/[id]">) {
   if (!supabaseConfigured) return notConfigured();
   const { id } = await ctx.params;
   const viewer = await getViewer();
   const doc = await loadDocument(id, viewer);
   if (!doc) return error(404, "Not found");
+  // The queue's Remove (?queued=1) only removes an upload still waiting in the queue: a Studio that hadn't caught up
+  // (started from another tab or device meanwhile) could otherwise delete one that was being made.
+  if (new URL(req.url).searchParams.get("queued") === "1" && doc.status !== "queued") {
+    return error(409, "That upload isn't waiting in your queue any more.", { code: "not_queued" });
+  }
   await deleteDocument(doc);
   return json({ ok: true });
 }
