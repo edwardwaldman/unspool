@@ -13,6 +13,7 @@ import {
   mb,
   newest,
   num,
+  own,
   readAdvanced,
   repoUrl,
   safeUrl,
@@ -107,7 +108,7 @@ const GLYPH: Record<string, [string, string]> = {
   superseded: ["↺", "text-[#3d8a52]"],
   failed: ["✗", "text-[#ff7a6a]"],
 };
-const glyph = (s: string) => GLYPH[s] ?? ["?", "text-[#3d8a52]"];
+const glyph = (s: string) => own(GLYPH, s) ?? ["?", "text-[#3d8a52]"];
 
 function StatusBox({ snap, adv, now, live }: { snap: Snapshot; adv: Advanced | null; now: number; live: { live: boolean; label: string } }) {
   const t = snap.totals && typeof snap.totals === "object" ? snap.totals : ({} as Snapshot["totals"]);
@@ -364,7 +365,7 @@ function PrsBox({ snap, adv }: { snap: Snapshot; adv: Advanced | null }) {
         const x = extra.get(num(p.number));
         const c = p.checks && typeof p.checks === "object" ? p.checks : { passed: 0, failed: 0, pending: 0 };
         const url = safeUrl(p.url);
-        const [m, mt] = x ? (MERGE[x.mergeState] ?? [x.mergeState, "text-[#3d8a52]"]) : ["", ""];
+        const [m, mt] = x ? (own(MERGE, x.mergeState) ?? [x.mergeState, "text-[#3d8a52]"]) : ["", ""];
         return (
           <div key={`${num(p.number)}-${i}`} className="flex gap-2 whitespace-nowrap">
             <span className="shrink-0 w-[34px] text-right">
@@ -382,7 +383,7 @@ function PrsBox({ snap, adv }: { snap: Snapshot; adv: Advanced | null }) {
               {num(c.pending) > 0 ? <span className="text-[#e9ff70]">…{num(c.pending)} </span> : null}
               <span className="text-[#5fd27a]">✓{num(c.passed)}</span>
             </span>
-            <span className="shrink-0 w-[96px] text-right text-[#6fae80]">{x ? `${x.files}f +${x.additions} −${x.deletions}` : ""}</span>
+            <span className="shrink-0 w-[112px] text-right text-[#6fae80]">{x ? `${x.files}f +${x.additions} −${x.deletions}` : ""}</span>
             <span className="shrink-0 w-[110px] truncate text-[#3d8a52]">{str(p.branch)}</span>
             <span className="truncate text-[#9effb0]">{cut(str(p.title), 90)}</span>
           </div>

@@ -10,6 +10,7 @@ import {
   liveness,
   mb,
   num,
+  own,
   readAdvanced,
   repoUrl,
   stamp,
@@ -86,7 +87,7 @@ const STATUS: Record<string, { label: string; dot: string; text: string }> = {
   failed: { label: "failed", dot: "bg-coral", text: "text-coral" },
 };
 function StatusTag({ status }: { status: string }) {
-  const s = STATUS[status] ?? { label: status || "unknown", dot: "bg-muted", text: "text-muted" };
+  const s = own(STATUS, status) ?? { label: status || "unknown", dot: "bg-muted", text: "text-muted" };
   return (
     <span className={`inline-flex items-center gap-1.5 ${s.text}`}>
       <span className={`h-2 w-2 shrink-0 rounded-full ${s.dot}`} aria-hidden />
@@ -739,7 +740,7 @@ function PrChecks({ adv, prs, now }: { adv: Advanced; prs: Pr[]; now: number }) 
       <ul className="divide-y divide-line">
         {adv.prs.map((p) => {
           const url = repoUrl(`pull/${p.number}`);
-          const [label, tone] = MERGE[p.mergeState] ?? [p.mergeState, "text-muted"];
+          const [label, tone] = own(MERGE, p.mergeState) ?? [p.mergeState, "text-muted"];
           return (
             <li key={p.number} className="py-2.5 text-[12.5px]">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">

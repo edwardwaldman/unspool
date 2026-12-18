@@ -60,6 +60,11 @@ const obj = (x: unknown): Record<string, unknown> => (x !== null && typeof x ===
 const nums = (x: unknown, max: number) => (Array.isArray(x) ? x.slice(0, max).map(num) : []);
 const isoOrNull = (x: unknown) => (typeof x === "string" && Number.isFinite(Date.parse(x)) ? x : null);
 const numOrNull = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : null);
+/**
+ * A lookup table's own entry for a string from the snapshot, never one inherited from Object.prototype: a status of
+ * "constructor" or "toString" would otherwise return a function, and destructuring it would throw in render.
+ */
+export const own = <V,>(table: Record<string, V>, key: string): V | undefined => (Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined);
 
 /** Only https links to this repo on GitHub and to the site itself. Never *.vercel.app: anyone can deploy there. */
 export function safeUrl(u: unknown): string | null {
