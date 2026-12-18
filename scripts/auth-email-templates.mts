@@ -1,13 +1,21 @@
 // Builds the Supabase Auth email templates (sign-up code, sign-in link, password reset, email change) from the same
 // layout as every other Unspool email, into brand/email/*.html. Paste each into Supabase → Authentication → Email
 // Templates (docs/supabase-email-templates.md says where).
-//   npx tsx scripts/auth-email-templates.mts
+//   node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/auth-email-templates.mts
+//
+// The buttons link straight to this site with the link's own token ({{ .TokenHash }}), not to {{ .ConfirmationURL }}.
+// That one ends in a sign-in that only works in the browser that asked for the email, so a reset asked for inside
+// Instagram's or Facebook's browser failed when opened from Mail. /auth/confirm asks "Continue?" first and then signs
+// whichever browser opened it in.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { letter, type Letter } from "../src/lib/email-layout";
 
 const FOOTER = "You're getting this because someone used this address on unspool.cc. Account emails only, never marketing.";
+/** A button that signs in the browser it's opened in, after /auth/confirm's "Continue?" (see the note at the top). */
+const confirmLink = (type: "magiclink" | "recovery" | "email_change", next?: string) =>
+  `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=${type}${next ? `&next=${encodeURIComponent(next)}` : ""}`;
 
 export const TEMPLATES: Record<string, Letter> = {
   "confirm-signup": {
@@ -23,14 +31,17 @@ export const TEMPLATES: Record<string, Letter> = {
     footer: FOOTER,
   },
   "magic-link": {
-    subject: "Your Unspool sign-in link",
-    preview: "Tap to sign in. The link works once, for 1 hour.",
+    // Sent by the sign-in window's "Email me a code": the code is typed in that window (an app's browser can't open a
+    // link from Mail in itself); the button is for opening Unspool from this email instead.
+    subject: "Your Unspool sign-in code: {{ .Token }}",
+    preview: "Enter it in the Unspool window to sign in. It works once, for 1 hour.",
     hero: "brand",
     heroAlt: "Unspool",
-    headline: "Sign in to Unspool",
-    body: ["Tap the button to sign in to Unspool. The link works once and expires in 1 hour."],
-    button: { label: "Sign in", url: "{{ .ConfirmationURL }}" },
-    after: ["If you didn't ask to sign in with {{ .Email }}, you can ignore this email."],
+    headline: "Your sign-in code",
+    body: ["Enter this code in the Unspool window to sign in, or tap the button below."],
+    code: "{{ .Token }}",
+    button: { label: "Sign in", url: confirmLink("magiclink") },
+    after: ["The code and the button work once and expire in 1 hour. If you didn't ask to sign in with {{ .Email }}, you can ignore this email."],
     footer: FOOTER,
   },
   "reset-password": {
@@ -40,7 +51,7 @@ export const TEMPLATES: Record<string, Letter> = {
     heroAlt: "Pick a new password",
     headline: "Reset your password",
     body: ["Someone (we hope you) asked to reset the password for {{ .Email }}. Tap the button to pick a new one."],
-    button: { label: "Pick a new password", url: "{{ .ConfirmationURL }}" },
+    button: { label: "Pick a new password", url: confirmLink("recovery", "/reset") },
     after: ["The link works once and expires in 1 hour. If you didn't ask for this, ignore this email: your password stays the same."],
     footer: FOOTER,
   },
@@ -51,7 +62,7 @@ export const TEMPLATES: Record<string, Letter> = {
     heroAlt: "New email address",
     headline: "Confirm your new email",
     body: ["Tap the button to change your Unspool account's email from {{ .Email }} to {{ .NewEmail }}."],
-    button: { label: "Confirm the change", url: "{{ .ConfirmationURL }}" },
+    button: { label: "Confirm the change", url: confirmLink("email_change") },
     after: ["If you didn't ask for this, ignore this email and nothing changes."],
     footer: FOOTER,
   },
@@ -63,7 +74,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const [name, t] of Object.entries(TEMPLATES)) {
     const { html, subject } = letter(t);
     // Supabase reads {{ ... }} as template actions: only its own variables may appear that way.
-    const stray = html.match(/\{\{(?! \.(Token|Email|NewEmail|ConfirmationURL) \}\})/);
+    const stray = html.match(/\{\{(?! \.(Token|TokenHash|SiteURL|Email|NewEmail) \}\})/);
     if (stray) throw new Error(`${name}: stray "{{" in the template`);
     fs.writeFileSync(path.join(out, `${name}.html`), html + "\n");
     console.log(`${name}.html  subject: ${subject}`);

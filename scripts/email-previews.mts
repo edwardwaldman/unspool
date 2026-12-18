@@ -128,9 +128,9 @@ const EMAILS: Record<string, { mail: Omit<Mail, "to">; button?: string; source: 
     source: "src/app/api/owner/route.ts (mirrored)",
   },
   "account-signup-code": { mail: auth("confirm-signup"), source: "scripts/auth-email-templates.mts (Supabase: Confirm signup)" },
-  "account-magic-link": { mail: auth("magic-link"), button: `${SITE}/auth/callback?code=sample`, source: "scripts/auth-email-templates.mts (Supabase: Magic link)" },
-  "account-reset-password": { mail: auth("reset-password"), button: `${SITE}/auth/callback?code=sample`, source: "scripts/auth-email-templates.mts (Supabase: Reset password)" },
-  "account-change-email": { mail: auth("change-email"), button: `${SITE}/auth/callback?code=sample`, source: "scripts/auth-email-templates.mts (Supabase: Change email address)" },
+  "account-magic-link": { mail: auth("magic-link"), button: `${SITE}/auth/confirm?token_hash=sample&type=magiclink`, source: "scripts/auth-email-templates.mts (Supabase: Magic link)" },
+  "account-reset-password": { mail: auth("reset-password"), button: `${SITE}/auth/confirm?token_hash=sample&type=recovery&next=%2Freset`, source: "scripts/auth-email-templates.mts (Supabase: Reset password)" },
+  "account-change-email": { mail: auth("change-email"), button: `${SITE}/auth/confirm?token_hash=sample&type=email_change`, source: "scripts/auth-email-templates.mts (Supabase: Change email address)" },
 };
 
 const problems: string[] = [];
