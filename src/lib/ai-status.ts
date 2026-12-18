@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { spendLimitInDetail, spendLimitShort } from "@/lib/spend-limit";
 import { adminClient } from "@/lib/supabase/admin";
 
 // Owner panel: are the AI services that make reels working, and how much is left?
@@ -25,7 +26,7 @@ export type AiStatus = {
    * most recent one said: classified, plus the first line of the saved cause, which is stored with keys masked.
    */
   failed24h: number;
-  lastFailure: { at: string; reason: "bad_key" | "no_credit" | "other"; message: string } | null;
+  lastFailure: { at: string; reason: ReturnType<typeof classifyFailure>; message: string } | null;
   /** Uploads turned down for the person's own input in the last 24 hours (see rejectedInput): not counted in failed24h. */
   rejected24h: number;
   checkedAt: string;
@@ -34,6 +35,7 @@ export type AiStatus = {
 const LINKS = {
   anthropic: [
     { label: "Add credits / see balance", href: "https://console.anthropic.com/settings/billing" },
+    { label: "Spend limits", href: "https://platform.claude.com/spending/spend-limits" },
     { label: "API keys", href: "https://console.anthropic.com/settings/keys" },
   ],
   elevenlabs: [
@@ -49,8 +51,12 @@ const LINKS = {
 const key = (name: string) => process.env[name]?.trim() || "";
 const TIMEOUT = 6000;
 
-/** What a saved upload error means, without echoing anything secret. */
-export function classifyFailure(detail: string): "bad_key" | "no_credit" | "other" {
+/**
+ * What a saved upload error means, without echoing anything secret. "spend_limit": one of Anthropic's two spend-limit
+ * errors (src/lib/spend-limit.ts), checked first: it is fixed in the Console's limits, not by adding credit or a key.
+ */
+export function classifyFailure(detail: string): "bad_key" | "no_credit" | "spend_limit" | "other" {
+  if (spendLimitInDetail(detail)) return "spend_limit";
   const d = detail.toLowerCase();
   if (d.includes("credit balance") || d.includes("insufficient_quota") || d.includes("quota_exceeded") || d.includes("billing")) return "no_credit";
   if (d.includes("invalid x-api-key") || d.includes("authentication_error") || d.includes("invalid_api_key") || d.includes(" 401")) return "bad_key";
@@ -137,7 +143,8 @@ async function recentFailures() {
     const raw = String(last.error_detail ?? last.error ?? "no error saved");
     const reason = classifyFailure(raw);
     const said = raw.split("\n")[0].replace(/^Error: /, "").slice(0, 200);
-    const message = reason === "bad_key" ? "The AI key was rejected (invalid x-api-key)." : reason === "no_credit" ? "The AI account is out of credits." : `Something else went wrong while making reels: ${said}`;
+    const limit = reason === "spend_limit" ? spendLimitInDetail(raw) : null;
+    const message = reason === "bad_key" ? "The AI key was rejected (invalid x-api-key)." : reason === "no_credit" ? "The AI account is out of credits." : limit ? spendLimitShort(limit) : `Something else went wrong while making reels: ${said}`;
     lastFailure = { at: last.created_at, reason, message };
   }
   return { failed24h: faults.length, rejected24h: rows.length - faults.length, lastFailure };

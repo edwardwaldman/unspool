@@ -4,6 +4,7 @@ import { siteUrl } from "./config";
 import { sendAlertText, textAlertsConfigured } from "./alert-text";
 import { emailConfigured, letter, sendEmail } from "./email";
 import { ownerEmails } from "./owner";
+import { spendLimitAlert, spendLimitInDetail, spendLimitShort } from "./spend-limit";
 import { adminClient } from "./supabase/admin";
 
 // Email (and text, when set up: see alert-text.ts) the owner when uploads start failing in a row, so a broken key costs minutes, not days (on Nov 23-25 the
@@ -35,12 +36,16 @@ export async function alertOnFailureStreak(documentId: string) {
   // the owner to throw away a working key.
   const detail = String(recent[0].error_detail ?? "");
   const reason = /^[A-Za-z]+ \d{3}: /.test(detail) ? classifyFailure(detail) : "other";
+  // A spend limit says which one it is (the tier's monthly cap, or a limit set in the Console): each has its own fix.
+  const limit = reason === "spend_limit" ? spendLimitInDetail(detail) : null;
   const what =
     reason === "bad_key"
       ? "The AI key is being rejected (invalid x-api-key). Make a new key, set it as ANTHROPIC_API_KEY in Vercel (Production) and redeploy.\n\nAPI keys: https://console.anthropic.com/settings/keys"
       : reason === "no_credit"
         ? "The AI account is out of credits. Add credits, then press Check again in the owner panel.\n\nBilling: https://console.anthropic.com/settings/billing"
-        : "Something else is failing while making reels. The owner panel's AI services card shows which service and why.";
+        : limit
+          ? spendLimitAlert(limit)
+          : "Something else is failing while making reels. The owner panel's AI services card shows which service and why.";
   const panel = `${siteUrl()}/owner`;
   const mail = letter({
     subject: `⚠️ Unspool: the last ${streak} uploads failed`,
@@ -57,7 +62,7 @@ export async function alertOnFailureStreak(documentId: string) {
     if (err) console.error("[failure-alert] send failed", err);
   }
   // The same alert as a text / phone notification (short: the fix is in the email and the owner panel).
-  const short = reason === "bad_key" ? "AI key rejected: replace ANTHROPIC_API_KEY in Vercel and redeploy." : reason === "no_credit" ? "AI account out of credits: top up." : "Check the owner panel.";
+  const short = reason === "bad_key" ? "AI key rejected: replace ANTHROPIC_API_KEY in Vercel and redeploy." : reason === "no_credit" ? "AI account out of credits: top up." : limit ? spendLimitShort(limit) : "Check the owner panel.";
   const errs = await sendAlertText(`Unspool: last ${streak} uploads failed`, `${short} ${panel}`);
   if (errs.length) console.error("[failure-alert] text alert failed", errs);
 }
