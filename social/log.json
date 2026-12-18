@@ -191,7 +191,8 @@
        "dm-now",
        "dm-now-a",
        "rage-lost-earbuds",
-       "rage-stepsister-room"
+       "rage-stepsister-room",
+       "green-cap"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -266,7 +267,8 @@
       "dm-now",
       "dm-now-a",
       "rage-lost-earbuds",
-      "rage-stepsister-room"
+      "rage-stepsister-room",
+      "green-cap"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
@@ -2713,6 +2715,14 @@
     "done": {
      "instagram": "mQKDhtkP3wwY9Ua3pNxF"
     }
+   },
+   {
+    "ad": "green-cap",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"make that video, post that whatever time\" (new build-up timing ad)",
+    "done": {}
    }
   ],
   "no_repeats": {
