@@ -1,0 +1,31 @@
+{
+  "name": "unspool-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unspool's iPhone and Android apps: a Capacitor 9 shell that loads https://www.unspool.cc.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "sync": "cap sync",
+    "open:ios": "cap open ios",
+    "open:android": "cap open android",
+    "doctor": "cap doctor",
+    "config": "cap config --json",
+    "well-known": "node scripts/fill-well-known.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/ios": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3"
+  }
+}
